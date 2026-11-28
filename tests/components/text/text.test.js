@@ -56,7 +56,8 @@ test('renders the complete formatted value with shared container props', () => {
     componentBg: 'true',
   });
   const text = section.querySelector('.text.workshop__text');
-  expect(text.dataset.purpose).toBe('hours');
+  expect(section.dataset.purpose).toBe('hours');
+  expect(text.hasAttribute('data-purpose')).toBe(false);
   expect(text.querySelector('h2').textContent).toBe('Opening hours');
   expect(text.querySelector('p').textContent).toBe('Saturday and Sunday.');
 });

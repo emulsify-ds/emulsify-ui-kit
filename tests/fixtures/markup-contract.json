@@ -1,0 +1,121 @@
+{
+  "twig": [
+    {
+      "name": "defined element map and root variable",
+      "source": "{# class=\"ignored\" {{ bem('ignored') }} {{ add_attributes() }} {{ attributes }} #}\n{%- set example__label_attributes = { class: bem('label', [], example__base_class) } -%}\n<{{ element }} data-class=\"custom\" {{- add_attributes(example__attributes) -}}><span {{ add_attributes(example__label_attributes) }}>{{ item['attributes']|default('attributes') }}</span></{{ element }}>"
+    },
+    {
+      "name": "inline map",
+      "source": "<div {{ add_attributes({ class: 'example' }) }}></div>",
+      "issue": "pass one prefixed root or previously assigned element map"
+    },
+    {
+      "name": "empty call",
+      "source": "<div {{ add_attributes() }}></div>",
+      "issue": "pass one prefixed root or previously assigned element map"
+    },
+    {
+      "name": "multiple arguments",
+      "source": "<div {{ add_attributes(example__attributes, extra) }}></div>",
+      "issue": "pass one prefixed root or previously assigned element map"
+    },
+    {
+      "name": "filtered variable",
+      "source": "<div {{ add_attributes(example__attributes|default([])) }}></div>",
+      "issue": "pass one prefixed root or previously assigned element map"
+    },
+    {
+      "name": "string containing variable name",
+      "source": "<div {{ add_attributes('example__attributes') }}></div>",
+      "issue": "pass one prefixed root or previously assigned element map"
+    },
+    {
+      "name": "element map used before assignment",
+      "source": "<div {{ add_attributes(example__label_attributes) }}></div>{% set example__label_attributes = { class: bem('label', [], example__base_class) } %}",
+      "issue": "pass one prefixed root or previously assigned element map"
+    },
+    {
+      "name": "bem output",
+      "source": "<div {{- bem('example') -}}></div>",
+      "issue": "instead of printing it"
+    },
+    {
+      "name": "literal HTML class",
+      "source": "<{{ element }} class = \"example\"></{{ element }}>",
+      "issue": "instead of literal HTML"
+    },
+    {
+      "name": "generic attributes identifier",
+      "source": "{% set example__attributes = attributes.toArray() %}",
+      "issue": "instead of generic attributes"
+    },
+    {
+      "name": "an element map named after a prop",
+      "source": "{% set example__label_attributes = { class: bem('label', [], example__base_class) } %}",
+      "props": ["example__label_attributes"],
+      "issue": "shares a name with a prop"
+    },
+    {
+      "name": "normalizing a prop before creating a separate element map",
+      "source": "{% set example__link_attributes = example__link_attributes|default([]) %}{% set example__anchor_attributes = example__link_attributes|merge({ class: bem('link', [], example__base_class) }) %}<a {{ add_attributes(example__anchor_attributes) }}></a>",
+      "props": ["example__link_attributes"]
+    }
+  ],
+  "behavior": [
+    {
+      "name": "hook selectors and once on elements",
+      "source": "const root = '.js-example'; const child = '.js-example__button'; function select(context, selector) { return context.querySelectorAll(selector); } select(document, `:scope > ${root} ${child}`); element?.closest?.(`${root}, ${child}`); once('example', [element]); window.once('other', child, document); once.remove('example', document.querySelectorAll('.js-example'));"
+    },
+    {
+      "name": "styling class",
+      "source": "const selector = '.example__button'; element.querySelector(selector);",
+      "issue": "js- class selectors in querySelector(): .example__button"
+    },
+    {
+      "name": "data attribute selector forwarded through a local helper",
+      "source": "const select = (selector) => element.querySelectorAll(selector); select('[data-example]');",
+      "issue": "js- class selectors in querySelectorAll(): [data-example]"
+    },
+    {
+      "name": "bare tag through optional closest",
+      "source": "element?.closest?.('dialog');",
+      "issue": "js- class selectors in closest(): dialog"
+    },
+    {
+      "name": "attribute qualifier in matches",
+      "source": "element.matches('.js-example[aria-expanded]');",
+      "issue": "js- class selectors in matches(): .js-example[aria-expanded]"
+    },
+    {
+      "name": "template literal with ordinary class in once",
+      "source": "const selector = '.example'; once('example', `${selector}`);",
+      "issue": "js- class selectors in once(): .example"
+    },
+    {
+      "name": "once remove by role",
+      "source": "once.remove('example', '[role=menu]');",
+      "issue": "js- class selectors in once(): [role=menu]"
+    }
+  ],
+  "baseClass": [
+    {
+      "name": "nullable string with a default",
+      "props": {
+        "example__base_class": {
+          "type": ["string", "null"],
+          "default": "example"
+        }
+      }
+    },
+    {
+      "name": "missing declaration",
+      "props": {},
+      "issue": "declare the example__base_class prop"
+    },
+    {
+      "name": "missing default",
+      "props": { "example__base_class": { "type": ["string", "null"] } },
+      "issue": "give example__base_class a nullable string type and a default class"
+    }
+  ]
+}

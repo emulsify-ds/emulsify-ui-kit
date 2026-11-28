@@ -157,7 +157,13 @@ for (const schemaFile of componentSchemas) {
         ...videoSources,
         [attributesProp]: attributes,
       });
-      expect(normalize(template(context))).toMatchSnapshot();
+      const markup = normalize(template(context));
+      const outer = markup.firstElementChild;
+      expect(outer?.id).toBe('cms-region');
+      expect(outer?.classList.contains('contextual-region')).toBe(true);
+      expect(outer?.getAttribute('data-cms-region')).toBe('provided');
+      expect(markup.querySelectorAll('#cms-region')).toHaveLength(1);
+      expect(markup).toMatchSnapshot();
     });
   });
 }

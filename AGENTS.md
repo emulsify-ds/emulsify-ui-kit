@@ -47,11 +47,11 @@ Edit source files and regenerate output with the appropriate build. Leave `compo
 | Area | Rule |
 | --- | --- |
 | Files | A directory under `src/components/` with a `*.component.yml` is a component. Name `<name>.component.yml`, `<name>.twig`, `<name>.docs.js`, and `<name>.stories.js` after that directory. The layout primitives follow the same contract with `<name>.yml` in `src/layout/<name>/`. `<name>.scss`, `<name>.js`, `<name>.test.js`, and `_partials` are optional. |
-| Schema | Set `$schema` to `https://git.drupalcode.org/project/drupal/-/raw/HEAD/core/assets/schemas/v1/metadata.schema.json`. Set `name`, `description`, `group`, and `status`. Give every prop `type`, `title`, and `description`. Provide `examples`, `default`, or `enum` for each prop except `*__blockname`, `*__modifiers`, `*__additional_classes`, and `*__attributes`. Omit `data:` keys. Use distinct prop and slot names and declare a prop for each entry in `required`. |
-| Twig | Start with a `{# … #}` doc comment that names every prop and slot. Use stable IDs and omit `random()`. |
+| Schema | Set `$schema` to `https://git.drupalcode.org/project/drupal/-/raw/HEAD/core/assets/schemas/v1/metadata.schema.json`. Set `name`, `description`, `group`, and `status`. Give every prop `type`, `title`, and `description`. Provide `examples`, `default`, or `enum` for each prop except `*__base_class`, `*__blockname`, `*__modifiers`, `*__additional_classes`, and `*__attributes`. Omit `data:` keys. Use distinct prop and slot names and declare a prop for each entry in `required`. |
+| Twig | Start with a `{# … #}` doc comment that names every prop and slot. Use stable IDs and follow the attribute conventions below. |
 | Stories | Include the `autodocs` tag and set `parameters.docs` from the sibling `.docs.js` module. Write stories without JSX. |
 | Docs | Use this heading order. `## Overview`, `## Anatomy & composition`, `## Variants`, `## Accessibility`, `## Content guidelines`, `## Drupal usage`, `## Theming`, `## Changes from 1.x`. Keep Twig imports out of `.docs.js`. |
-| Behavior JS | Call `once()` for JavaScript outside stories, docs, and tests. Declare each npm import in `npmDependencies` on every manifest entry whose install directory contains the file. |
+| Behavior JS | Call `once()` for JavaScript outside stories, docs, and tests. Select component elements by static `js-` classes. Declare each npm import in `npmDependencies` on every manifest entry whose install directory contains the file. |
 | SCSS | Use color roles and omit hex colors and 1.x token custom properties. Declare package imports using the same rules as behavior JavaScript. |
 | Global | Each `*.component.yml` has a unique basename. `system.emulsify.json` lists exactly the component directories and names only dependencies that exist. |
 
@@ -182,7 +182,7 @@ Define one map per element directly above its tag, including inside loops. Set `
 - Pass a single named `<block>__attributes` or `<block>__<element>_attributes` map to `add_attributes()`. Component templates never reference the generic `attributes` variable, print `{{ bem() }}`, or write literal `class="…"`.
 - Use `null` for absent attributes. Give partials their own prefixed attribute prop when a caller needs to pass attributes. For example, use `input__attributes` for `_input.twig`.
 - Add `js-<block>` and `js-<block>__<element>` hooks through `bem()` extra classes. Name them after the default block and select only these classes in behaviors. Use data attributes for values, states, and variants.
-- Follow [Offcanvas](src/components/offcanvas/offcanvas.twig) for a root and [Banner](src/components/banner/banner.twig) for a section. Scaffold a component with `npm run new:component -- <name>` or add `--section` for the container pattern.
+- Follow [Offcanvas](src/components/offcanvas/offcanvas.twig) for a root and [Banner](src/components/banner/banner.twig) for a section. Scaffold a component with `npm run new:component -- <name>` or add `--section` for the container pattern. Capture the new component’s markup snapshots with `npm test -- --updateSnapshot --runTestsByPath tests/markup/markup.test.js`.
 
 ## Shared prop contracts
 
@@ -236,11 +236,11 @@ The generated token maps supply spacing, breakpoints, and typography. The global
 - The Twig `default` filter replaces `false`. For booleans that default to `true`, use `x is defined and x is not same as(null) ? x : true`.
 - Storybook's Twig.js drops a block declared inside another template's block. Render the child into a variable first.
 - Use `*.stories.js`, `*.docs.js`, `*.component.js`, `*.min.js`, or `*.test.js` for component files that stay out of the Vite JavaScript build. Treat other component `.js` files as Drupal assets. A leading underscore excludes SCSS partials only.
-- The first `bem()` or `add_attributes()` call consumes any generic `attributes` in its context. When that call builds a `class: bem()` entry, only the classes survive. Pass CMS attributes through `<block>__attributes`.
+- The first `bem()` or `add_attributes()` call consumes any generic `attributes` in its context. When that call builds a `class: bem()` entry, only the classes survive. Generic classes can also leak into isolated Twig.js includes, as the original Header did. Pass CMS attributes through `<block>__attributes`.
 - With SDC validation on, Drupal JSON-encodes props. A raw `Attribute` becomes a string and fails `type: object`. A class type rejects plain maps. Pass `attributes.toArray()` in Twig and `$attributes->toArray()` in PHP.
 - Normalize `<block>__attributes` with `toArray()` when it receives a Drupal `Attribute` object. Use `|default([])` before merging because Drupal passes `NULL` for empty props. The merge replaces the whole class key, so fold caller classes into `bem()` first.
 - Both renderers omit `null` attributes. Drupal also omits `''` and `[]`, which Storybook prints.
-- Twig.js writes `{% set %}` values into the render context. Give each test render a fresh context.
+- Twig.js writes `{% set %}` values into the render context. Give each test render a fresh context. Nested List previews can reuse the outer List context despite an isolated include. Pass `list__attributes: null` explicitly when rendering a nested List without caller attributes.
 - Storybook and Jest replace characters outside `[A-Za-z0-9_-]` in class names with hyphens, trim edge hyphens, and prefix a leading digit with an underscore. Drupal keeps class names as supplied. Start component class names with a lowercase letter and use lowercase letters, digits, hyphens, and underscores. Verify caller classes such as Tailwind utilities in Drupal.
 - Drupal validates props, applies component YAML defaults, and passes `NULL` for empty fields. Storybook skips validation and default application. Type optional props as nullable and normalize them before passing them to strictly typed children.
 - Restart Storybook after adding a component because it discovers CSS at startup.

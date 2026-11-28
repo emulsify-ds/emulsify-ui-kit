@@ -45,7 +45,7 @@ Coordinate the 19 refinement steps for the single Emulsify UI Kit 2.0.0 release.
 - [x] 14 Wave D: hero, header, page-title
 - [x] 15 Cleanup
 - [x] 16 Component npm packages (Emulsify CLI 2.5)
-- [ ] 17 Twig attribute convention
+- [x] 17 Twig attribute convention
 - [ ] 18 Content components: detail list, resource list, aside
 - [ ] 19 Docs, accessibility gate, ready for review
 
@@ -188,3 +188,11 @@ The report also found 30 global violations. The `blockquote.component.yml` basen
 - The installed component and layout source has no runtime npm imports. The Base reset uses a local copy of Normalize.css, and the Jest suites that need repository-only tools run from `tests/`. The manifest has no package declarations.
 - The contract limits each package to one runtime component directory. The Core 4.5.2 probe produced shared ES module imports for two components, which Drupal's default SDC script attachment cannot load. Bare Sass `@use 'swiper/css'` bundled into the component stylesheet. See the [component npm package guide](../component-npm-packages.md) for the full build results.
 - npm still publishes CLI 2.4.1 as the current version. In step 19, recheck availability. When CLI 2.5.0 or later is published, pin the same exact version in CI and the README, then add a post-install check for all declared packages in the starter's `package.json`.
+
+### Step 17 Twig attribute convention
+
+- Scaffold new components with `npm run new:component -- <name>`. Add `--section` to forward caller attributes and the shared layout props to Container. Use the [Twig conventions](../../AGENTS.md#twig-conventions) and refresh the markup snapshots.
+- Pass `attributes.toArray()` at the Drupal integration boundary. Empty arrays passed SDC prop validation. Keep the existing nullable object schemas and the template fallback that converts raw Attribute objects.
+- Preserve data attributes that carry values, state, or variants. Use static `js-` classes in behaviors, including when a caller overrides the BEM base class.
+- The markup suite verifies the caller’s attributes appear together on the outermost element. Use Drupal to check caller classes containing punctuation because Storybook cleans those class names.
+- Step 18 should use the scaffold for Detail List, Resource List, and Aside. Step 19 owns the documentation and accessibility gate and the Emulsify CLI pin follow-up.

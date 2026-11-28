@@ -6,6 +6,11 @@ import { load as parseYaml } from 'js-yaml';
 import scss from 'postcss-scss';
 import parseValue from 'postcss-value-parser';
 import {
+  checkBaseClass,
+  checkBehaviorSelectors,
+  checkTwigAttributes,
+} from './markup-contract.mjs';
+import {
   docStrings,
   javascriptPattern,
   moduleSources,
@@ -65,17 +70,18 @@ function* yamlEntries(mapping, path = '', ancestors = new Set()) {
   ancestors.delete(mapping);
 }
 
-function checkSchema(source, issue) {
+function checkSchema(source, block, issue) {
   let schema;
+  const empty = { props: [], slots: [] };
   try {
     schema = parseYaml(source);
   } catch (error) {
     issue(`invalid YAML (${error.reason ?? error.message})`);
-    return [];
+    return empty;
   }
   if (!isMapping(schema)) {
     issue('metadata must be a mapping');
-    return [];
+    return empty;
   }
   if (schema.$schema !== schemaUrl) issue(`set $schema to ${schemaUrl}`);
   for (const field of ['name', 'description', 'group', 'status']) {
@@ -89,6 +95,7 @@ function checkSchema(source, issue) {
   }
   if (!isMapping(props)) issue('props.properties must be a mapping');
   if (!isMapping(slots)) issue('slots must be a mapping');
+  checkBaseClass(isMapping(props) ? props : {}, block, issue);
   for (const [name, definition] of Object.entries(
     isMapping(props) ? props : {},
   )) {
@@ -100,7 +107,9 @@ function checkSchema(source, issue) {
       if (!isText(definition?.[field])) issue(`${name} needs a ${field}`);
     }
     if (
-      !/__(?:blockname|modifiers|additional_classes|attributes)$/.test(name) &&
+      !/__(?:base_class|blockname|modifiers|additional_classes|attributes)$/.test(
+        name,
+      ) &&
       !nonemptyArray(definition?.examples) &&
       !nonemptyArray(definition?.enum) &&
       !(isMapping(definition) && Object.hasOwn(definition, 'default'))
@@ -123,10 +132,10 @@ function checkSchema(source, issue) {
   for (const entry of yamlEntries(schema)) {
     if (entry.key === 'data') issue(`remove the data key at ${entry.path}`);
   }
-  return [
-    ...Object.keys(isMapping(props) ? props : {}),
-    ...Object.keys(isMapping(slots) ? slots : {}),
-  ];
+  return {
+    props: Object.keys(isMapping(props) ? props : {}),
+    slots: Object.keys(isMapping(slots) ? slots : {}),
+  };
 }
 
 function checkTwig(source, names, issue) {
@@ -273,6 +282,7 @@ function checkBehavior(program, issue) {
     );
   });
   if (!callsOnce) issue('use once() to initialize behaviors');
+  checkBehaviorSelectors(program, issue);
 }
 
 function checkScss(source, file, issue) {
@@ -312,7 +322,7 @@ function checkComponent(path, schemas, expectedSchema, componentDirectories) {
   const issues = [];
   const record = (file) => (message) =>
     issues.push(`${posixPath(file)}: ${message}`);
-  const files = globSync(['**/*.js', '**/*.jsx', '**/*.twig', '**/*.scss'], {
+  const files = globSync(['**/*.{js,jsx,mjs,cjs,ts,tsx,mts,cts,twig,scss}'], {
     cwd: path,
   })
     .filter((file) => {
@@ -334,11 +344,19 @@ function checkComponent(path, schemas, expectedSchema, componentDirectories) {
   }
 
   const names = [];
+  const props = new Set();
   for (const schema of schemas) {
     if (schema !== expectedSchema)
       record(schema)(`metadata must be named ${expectedSchema}`);
-    const declaredNames = checkSchema(read(join(path, schema)), record(schema));
-    if (schema === expectedSchema) names.push(...declaredNames);
+    const declared = checkSchema(
+      read(join(path, schema)),
+      name.replaceAll('-', '_'),
+      record(schema),
+    );
+    if (schema === expectedSchema) {
+      names.push(...declared.props, ...declared.slots);
+      for (const prop of declared.props) props.add(prop);
+    }
   }
 
   for (const file of files) {
@@ -346,12 +364,13 @@ function checkComponent(path, schemas, expectedSchema, componentDirectories) {
     const source = read(join(path, file));
     if (file.endsWith('.twig')) {
       checkTwig(source, file === expectedTwig ? names : null, issue);
+      checkTwigAttributes(source, props, issue);
     } else if (file.endsWith('.scss')) {
       checkScss(source, join(path, file), issue);
     } else if (
       file === stories ||
       file === docs ||
-      !/\.(?:stories|docs|test|spec)\.js$/.test(file)
+      !/\.(?:stories|docs|test|spec)\.[^.]+$/.test(file)
     ) {
       const program = parseProgram(source, file, issue);
       if (!program) continue;
@@ -566,6 +585,44 @@ for (const directory of layoutDirectories) {
 
 test('global component contract', () => {
   assertNoIssues(checkGlobals(schemas, componentDirectories));
+});
+
+test('Storybook templates follow the Twig attributes contract', () => {
+  const issues = [];
+  const files = globSync('src/{base,storybook,util}/**/*.twig', { cwd: root });
+  for (const file of files.sort()) {
+    checkTwigAttributes(read(join(root, file)), new Set(), (issue) =>
+      issues.push(`${posixPath(file)}: ${issue}`),
+    );
+  }
+  assertNoIssues(issues);
+});
+
+test('markup contract fixtures', async (context) => {
+  const fixtures = readJson(
+    join(import.meta.dirname, 'fixtures/markup-contract.json'),
+  );
+  const checks = {
+    twig: ({ source, props }, record) =>
+      checkTwigAttributes(source, new Set(props), record),
+    behavior: ({ source }, record) =>
+      checkBehaviorSelectors(parseJavaScript(source, 'fixture.js'), record),
+    baseClass: ({ props }, record) => checkBaseClass(props, 'example', record),
+  };
+  for (const [group, cases] of Object.entries(fixtures)) {
+    for (const fixture of cases) {
+      await context.test(`${group}: ${fixture.name}`, () => {
+        const issues = [];
+        checks[group](fixture, (issue) => issues.push(issue));
+        if (fixture.issue) {
+          assert.equal(issues.length, 1, issues.join('\n'));
+          assert(issues[0].includes(fixture.issue), issues[0]);
+        } else {
+          assertNoIssues(issues);
+        }
+      });
+    }
+  }
 });
 
 test('npm package imports are portable across CLI installs', () => {
