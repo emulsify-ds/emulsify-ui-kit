@@ -57,7 +57,7 @@ jobs:
         with:
           node-version-file: .nvmrc
       - name: Install CLI
-        run: npm install -g @emulsify/cli@2.4.1
+        run: npm install -g @emulsify/cli@2.5.0
       - name: Install starter
         run: emulsify init "Emulsify Drupal Starter" . --platform drupal --yes
       - name: Install system and all components
@@ -65,3 +65,25 @@ jobs:
           git branch emulsify-ci-system "$GITHUB_SHA"
           cd emulsify_drupal_starter
           emulsify system install --repository "$GITHUB_WORKSPACE" --checkout emulsify-ci-system --all --yes
+      - name: Verify declared component packages
+        working-directory: emulsify_drupal_starter
+        run: |
+          node --input-type=module <<'NODE'
+          import { readFileSync } from 'node:fs';
+          import { join } from 'node:path';
+
+          const readJson = (path) => JSON.parse(readFileSync(path, 'utf8'));
+          const system = readJson(join(process.env.GITHUB_WORKSPACE, 'system.emulsify.json'));
+          const { components } = system.variants.find(({ platform }) => platform === 'drupal');
+          const declared = new Set(
+            components.flatMap(({ npmDependencies }) => Object.keys(npmDependencies ?? {})),
+          );
+          const starter = readJson('package.json');
+          const dependencyFields = ['dependencies', 'devDependencies', 'optionalDependencies', 'peerDependencies'];
+          const missing = [...declared].filter((name) =>
+            dependencyFields.every((field) => !Object.hasOwn(starter[field] ?? {}, name)),
+          );
+          if (missing.length) {
+            throw new Error(`Starter package.json is missing declared packages: ${missing.join(', ')}`);
+          }
+          NODE
