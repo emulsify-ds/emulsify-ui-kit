@@ -94,12 +94,95 @@ render: renderTwig(
 
 ## Twig conventions
 
-- Build classes and attribute objects with `bem()` and `add_attributes()`.
+- Pass CMS attributes through the component’s `<block>__attributes` prop. Use the same wiring for includes by path and by SDC ID.
 - Prefix props with the block name in `snake_case`.
 - Express variants with data attributes and keep the markup structure consistent across variants.
 - Derive IDs from a stable prop. Avoid `random()`.
 - Include siblings by path as `@components/<name>/<name>.twig` with `with_context: false`. The SDC ID prefix is the consuming theme's machine name.
 - Name slots `<block>__<thing>_content` and keep their names distinct from props.
+
+### Wiring
+
+```twig
+{{ include('@components/offcanvas/offcanvas.twig', {
+  offcanvas__attributes: attributes.toArray(),
+  offcanvas__heading: content.field_heading,
+}, with_context: false) }}
+```
+
+For a PHP component render array (`#type` set to `component`), pass a plain array in the prefixed prop under `#props`, using `$attributes->toArray()`.
+
+### Root
+
+Build the root attribute map in the component's own `<block>__attributes` prop. Normalize it first and feed existing caller classes into `bem()` before merging. Default `<block>__base_class` to the component's stock block class. Add a static `js-<block>` extra class when the root has a behavior.
+
+```twig
+{% set offcanvas__base_class = offcanvas__base_class|default('offcanvas') %}
+{% set offcanvas__attributes = offcanvas__attributes|default([]) %}
+{% if offcanvas__attributes.toArray is defined %}
+  {% set offcanvas__attributes = offcanvas__attributes.toArray() %}
+{% endif %}
+{% set offcanvas__classes = offcanvas__attributes.class|default([]) %}
+{% if offcanvas__classes is not iterable %}
+  {% set offcanvas__classes = [offcanvas__classes] %}
+{% endif %}
+{% set offcanvas__classes = offcanvas__additional_classes|default([])|merge(offcanvas__classes)|merge(['js-offcanvas']) %}
+{% set offcanvas__attributes = offcanvas__attributes|merge({
+  class: bem(offcanvas__base_class, offcanvas__modifiers, offcanvas__blockname, offcanvas__classes),
+}) %}
+<div {{ add_attributes(offcanvas__attributes) }}>
+```
+
+### Sections
+
+Normalize and merge section-level attributes into `<block>__attributes` before forwarding it as `container__attributes`. Keep the component's BEM classes and its behavior hook on an inner element.
+
+```twig
+{% set banner__base_class = banner__base_class|default('banner') %}
+{% set banner__attributes = banner__attributes|default([]) %}
+{% if banner__attributes.toArray is defined %}
+  {% set banner__attributes = banner__attributes.toArray() %}
+{% endif %}
+{% set banner__attributes = banner__attributes|merge({
+  'aria-labelledby': banner__heading_id,
+}) %}
+{% embed '@layout/container/container.twig' with {
+  container__attributes: banner__attributes,
+  banner__base_class: banner__base_class,
+  banner__blockname: banner__blockname,
+  banner__modifiers: banner__modifiers,
+  banner__additional_classes: banner__additional_classes,
+} only %}
+  {% block container__content %}
+    {% set banner__inner_attributes = {
+      class: bem(banner__base_class, banner__modifiers, banner__blockname, banner__additional_classes|default([])),
+    } %}
+    <div {{ add_attributes(banner__inner_attributes) }}>
+      {# Render the section content here. #}
+    </div>
+  {% endblock %}
+{% endembed %}
+```
+
+### Elements
+
+Define one map per element directly above its tag, including inside loops. Set `class` using `bem()` and use `<block>__base_class` as the block argument.
+
+```twig
+{% set offcanvas__dialog_attributes = {
+  id: offcanvas__id,
+  class: bem('dialog', [], offcanvas__base_class, ['js-offcanvas__dialog']),
+  'aria-labelledby': offcanvas__heading_id,
+  'data-offcanvas-type': offcanvas__type,
+  'data-component-theme': [offcanvas__theme, offcanvas__theme__variation]|join(' ')|trim ?: null,
+} %}
+<dialog {{ add_attributes(offcanvas__dialog_attributes) }}>
+```
+
+- Pass a single named `<block>__attributes` or `<block>__<element>_attributes` map to `add_attributes()`. Component templates never reference the generic `attributes` variable, print `{{ bem() }}`, or write literal `class="…"`.
+- Use `null` for absent attributes. Give partials their own prefixed attribute prop when a caller needs to pass attributes. For example, use `input__attributes` for `_input.twig`.
+- Add `js-<block>` and `js-<block>__<element>` hooks through `bem()` extra classes. Name them after the default block and select only these classes in behaviors. Use data attributes for values, states, and variants.
+- Follow [Offcanvas](src/components/offcanvas/offcanvas.twig) for a root and [Banner](src/components/banner/banner.twig) for a section. Scaffold a component with `npm run new:component -- <name>` or add `--section` for the container pattern.
 
 ## Shared prop contracts
 
@@ -109,6 +192,7 @@ render: renderTwig(
 | `<block>__image__*` | Forward these props to `image`. |
 | `<block>__media_content` | Provide this slot for composed media. |
 | `__width`, `__theme`, `__theme__variation`, `__bg_color`, `__spacing`, `__id`, `__container__modifiers` | Prefix each with the block name and forward through the shared container contract. |
+| `__base_class` | Override the default BEM block class. Behavior hooks keep the stock block name. |
 | `__blockname`, `__modifiers`, `__additional_classes`, `__attributes` | Prefix each with the block name for class and attribute customization. |
 | `__heading`, `__heading_level` | Prefix each with the block name. Support heading levels 2–6. |
 
@@ -152,7 +236,12 @@ The generated token maps supply spacing, breakpoints, and typography. The global
 - The Twig `default` filter replaces `false`. For booleans that default to `true`, use `x is defined and x is not same as(null) ? x : true`.
 - Storybook's Twig.js drops a block declared inside another template's block. Render the child into a variable first.
 - Use `*.stories.js`, `*.docs.js`, `*.component.js`, `*.min.js`, or `*.test.js` for component files that stay out of the Vite JavaScript build. Treat other component `.js` files as Drupal assets. A leading underscore excludes SCSS partials only.
-- `add_attributes()` drops `NULL`, `''`, and `[]` in Drupal. Storybook retains those values.
+- The first `bem()` or `add_attributes()` call consumes any generic `attributes` in its context. When that call builds a `class: bem()` entry, only the classes survive. Pass CMS attributes through `<block>__attributes`.
+- With SDC validation on, Drupal JSON-encodes props. A raw `Attribute` becomes a string and fails `type: object`. A class type rejects plain maps. Pass `attributes.toArray()` in Twig and `$attributes->toArray()` in PHP.
+- Normalize `<block>__attributes` with `toArray()` when it receives a Drupal `Attribute` object. Use `|default([])` before merging because Drupal passes `NULL` for empty props. The merge replaces the whole class key, so fold caller classes into `bem()` first.
+- Both renderers omit `null` attributes. Drupal also omits `''` and `[]`, which Storybook prints.
+- Twig.js writes `{% set %}` values into the render context. Give each test render a fresh context.
+- Storybook and Jest replace characters outside `[A-Za-z0-9_-]` in class names with hyphens, trim edge hyphens, and prefix a leading digit with an underscore. Drupal keeps class names as supplied. Start component class names with a lowercase letter and use lowercase letters, digits, hyphens, and underscores. Verify caller classes such as Tailwind utilities in Drupal.
 - Drupal validates props, applies component YAML defaults, and passes `NULL` for empty fields. Storybook skips validation and default application. Type optional props as nullable and normalize them before passing them to strictly typed children.
 - Restart Storybook after adding a component because it discovers CSS at startup.
 - `breakpoint()` emits `@container` queries. Give the component an ancestor with `container-type` because queries never match the element that establishes the container. Pass `$media: true` for viewport rules.

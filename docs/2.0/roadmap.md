@@ -1,6 +1,6 @@
 # Emulsify UI Kit 2.0 roadmap
 
-Coordinate the 17 refinement steps for the single Emulsify UI Kit 2.0.0 release.
+Coordinate the 19 refinement steps for the single Emulsify UI Kit 2.0.0 release.
 
 ## Decisions
 
@@ -20,6 +20,13 @@ Coordinate the 17 refinement steps for the single Emulsify UI Kit 2.0.0 release.
 - Fix all 8 prop/slot name collisions, import the five forms partials, and fix the "[object Object]" token output.
 - Single 2.0.0 release: this branch merges into release-2.x, and release-2.x is later squash-merged into main.
 
+- Twig wiring uses `<block>__attributes: attributes.toArray()` for path includes and SDC IDs. PHP component render arrays pass `$attributes->toArray()` under the same prefixed prop in `#props`. Components avoid the generic `attributes` variable.
+- Roots normalize `<block>__attributes` (including raw Drupal Attribute objects as a fallback), fold caller classes into `bem()`, and merge the resulting class list and other attributes back into the prop.
+- Sections forward normalized `<block>__attributes`, with section-level attributes, to the outer container. Their own classes go in the inner element's map.
+- Elements put `class: bem()` and other attributes in a named map directly above each tag. `add_attributes()` takes just that map or the root prop. Omit inline calls to `bem()` and literal class attributes. Use `null` for absent values and prefixed attribute props for partials.
+- Every component and layout primitive exposes an optional `<block>__base_class`. Element BEM classes use it. Behaviors select only static `js-<block>` or `js-<block>__<element>` classes tied to the default block, with data attributes reserved for values, state, and variants.
+- Apply the Twig convention in components, layout, Storybook, utilities, and base templates.
+
 ## Steps
 
 - [x] 1 Tooling and hygiene
@@ -38,7 +45,9 @@ Coordinate the 17 refinement steps for the single Emulsify UI Kit 2.0.0 release.
 - [x] 14 Wave D: hero, header, page-title
 - [x] 15 Cleanup
 - [x] 16 Component npm packages (Emulsify CLI 2.5)
-- [ ] 17 Docs, accessibility gate, ready for review
+- [ ] 17 Twig attribute convention
+- [ ] 18 Content components: detail list, resource list, aside
+- [ ] 19 Docs, accessibility gate, ready for review
 
 ## Notes for later steps
 
@@ -178,4 +187,4 @@ The report also found 30 global violations. The `blockquote.component.yml` basen
 
 - The installed component and layout source has no runtime npm imports. The Base reset uses a local copy of Normalize.css, and the Jest suites that need repository-only tools run from `tests/`. The manifest has no package declarations.
 - The contract limits each package to one runtime component directory. The Core 4.5.2 probe produced shared ES module imports for two components, which Drupal's default SDC script attachment cannot load. Bare Sass `@use 'swiper/css'` bundled into the component stylesheet. See the [component npm package guide](../component-npm-packages.md) for the full build results.
-- npm still publishes CLI 2.4.1 as the current version. In step 17, recheck availability. When CLI 2.5.0 or later is published, pin the same exact version in CI and the README, then add a post-install check for all declared packages in the starter's `package.json`.
+- npm still publishes CLI 2.4.1 as the current version. In step 19, recheck availability. When CLI 2.5.0 or later is published, pin the same exact version in CI and the README, then add a post-install check for all declared packages in the starter's `package.json`.
