@@ -6,12 +6,23 @@
   - placeholder__additional_classes: Additional classes for the root.
   - placeholder__attributes: Attributes for the root.
 #}
-{% set placeholder__attributes = placeholder__attributes|default({})|merge({
-  class: bem('placeholder', placeholder__modifiers|default([]), '', placeholder__additional_classes|default([])),
+{% set placeholder__base_class = placeholder__base_class|default('placeholder') %}
+{% set placeholder__attributes = placeholder__attributes|default([]) %}
+{% if placeholder__attributes.toArray is defined %}
+  {% set placeholder__attributes = placeholder__attributes.toArray() %}
+{% endif %}
+{% set placeholder__classes = placeholder__attributes.class|default([]) %}
+{% if placeholder__classes is not iterable %}
+  {% set placeholder__classes = [placeholder__classes] %}
+{% endif %}
+{% set placeholder__classes = placeholder__additional_classes|default([])|merge(placeholder__classes) %}
+{% set placeholder__attributes = placeholder__attributes|merge({
+  class: bem(placeholder__base_class, placeholder__modifiers, '', placeholder__classes),
 }) %}
 
 <div {{ add_attributes(placeholder__attributes) }}>
-  <span {{ bem('content', [], 'placeholder') }}>
+  {% set placeholder__content_attributes = { class: bem('content', [], placeholder__base_class) } %}
+  <span {{ add_attributes(placeholder__content_attributes) }}>
     {{ placeholder__text|default('Placeholder'|t)|escape }}
   </span>
 </div>

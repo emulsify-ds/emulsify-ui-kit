@@ -5971,7 +5971,7 @@ exports[`Examples/Basic basic 1`] = `
         tabindex="-1"
       >
         <div
-          class="container"
+          class="container js-container"
           data-align-container-intro="left"
           data-component-alignment="center"
           data-component-layout="stacked"
@@ -6075,7 +6075,7 @@ exports[`Examples/Basic basic 1`] = `
           </div>
         </div>
         <article
-          class="container"
+          class="container js-container"
           data-align-container-intro="left"
           data-component-alignment="center"
           data-component-layout="stacked"
@@ -6135,7 +6135,7 @@ exports[`Examples/Basic basic 1`] = `
           </div>
         </article>
         <section
-          class="container"
+          class="container js-container"
           data-align-container-intro="left"
           data-component-alignment="center"
           data-component-layout="stacked"
@@ -6209,7 +6209,7 @@ exports[`Examples/Basic basic 1`] = `
           </div>
         </section>
         <section
-          class="container"
+          class="container js-container"
           data-align-container-intro="left"
           data-component-alignment="center"
           data-component-layout="stacked"
@@ -7085,7 +7085,7 @@ exports[`Examples/Home home 1`] = `
       >
         <section
           aria-labelledby="hero-heading-home-introduction"
-          class="container container--with-bg"
+          class="container container--with-bg js-container"
           data-align-container-intro="left"
           data-component-alignment="center"
           data-component-bg="true"
@@ -7164,7 +7164,7 @@ exports[`Examples/Home home 1`] = `
           id="student-stories"
         >
           <section
-            class="container container--with-bg"
+            class="container container--with-bg js-container"
             data-align-container-intro="left"
             data-component-alignment="center"
             data-component-bg="true"
@@ -7403,7 +7403,7 @@ exports[`Examples/Home home 1`] = `
           </section>
         </div>
         <section
-          class="container container--with-bg"
+          class="container container--with-bg js-container"
           data-align-container-intro="left"
           data-component-alignment="center"
           data-component-bg="true"
@@ -7624,7 +7624,7 @@ exports[`Examples/Home home 1`] = `
           </div>
         </section>
         <section
-          class="container"
+          class="container js-container"
           data-align-container-intro="left"
           data-component-alignment="center"
           data-component-layout="stacked"
@@ -7885,7 +7885,7 @@ exports[`Examples/Teaser grid Resources 1`] = `
     data-emulsify-twig-story=""
   >
     <section
-      class="container container--with-bg"
+      class="container container--with-bg js-container"
       data-align-container-intro="left"
       data-component-alignment="center"
       data-component-bg="true"
@@ -8006,7 +8006,7 @@ exports[`Examples/Teaser grid Workshops 1`] = `
     data-emulsify-twig-story=""
   >
     <section
-      class="container container--with-bg"
+      class="container container--with-bg js-container"
       data-align-container-intro="left"
       data-component-alignment="center"
       data-component-bg="true"
@@ -8362,7 +8362,7 @@ exports[`Welcome 1`] = `
 exports[`src/components/accordion/accordion.component.yml CMS attributes 1`] = `
 <DocumentFragment>
   <section
-    class="container"
+    class="container js-container"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-layout="stacked"
@@ -8547,7 +8547,7 @@ exports[`src/components/accordion/accordion.component.yml CMS attributes 1`] = `
 exports[`src/components/accordion/accordion.component.yml accordion__alignment = "center" 1`] = `
 <DocumentFragment>
   <section
-    class="container"
+    class="container js-container"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-layout="stacked"
@@ -8730,7 +8730,7 @@ exports[`src/components/accordion/accordion.component.yml accordion__alignment =
 exports[`src/components/accordion/accordion.component.yml accordion__alignment = "left" 1`] = `
 <DocumentFragment>
   <section
-    class="container"
+    class="container js-container"
     data-align-container-intro="left"
     data-component-alignment="left"
     data-component-layout="stacked"
@@ -8913,7 +8913,7 @@ exports[`src/components/accordion/accordion.component.yml accordion__alignment =
 exports[`src/components/accordion/accordion.component.yml accordion__alignment = "right" 1`] = `
 <DocumentFragment>
   <section
-    class="container"
+    class="container js-container"
     data-align-container-intro="left"
     data-component-alignment="right"
     data-component-layout="stacked"
@@ -9096,7 +9096,7 @@ exports[`src/components/accordion/accordion.component.yml accordion__alignment =
 exports[`src/components/accordion/accordion.component.yml accordion__alignment = null 1`] = `
 <DocumentFragment>
   <section
-    class="container"
+    class="container js-container"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-layout="stacked"
@@ -9279,7 +9279,7 @@ exports[`src/components/accordion/accordion.component.yml accordion__alignment =
 exports[`src/components/accordion/accordion.component.yml accordion__heading_level = 2 1`] = `
 <DocumentFragment>
   <section
-    class="container"
+    class="container js-container"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-layout="stacked"
@@ -9462,7 +9462,7 @@ exports[`src/components/accordion/accordion.component.yml accordion__heading_lev
 exports[`src/components/accordion/accordion.component.yml accordion__heading_level = 3 1`] = `
 <DocumentFragment>
   <section
-    class="container"
+    class="container js-container"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-layout="stacked"
@@ -9645,7 +9645,7 @@ exports[`src/components/accordion/accordion.component.yml accordion__heading_lev
 exports[`src/components/accordion/accordion.component.yml accordion__heading_level = 4 1`] = `
 <DocumentFragment>
   <section
-    class="container"
+    class="container js-container"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-layout="stacked"
@@ -9828,7 +9828,7 @@ exports[`src/components/accordion/accordion.component.yml accordion__heading_lev
 exports[`src/components/accordion/accordion.component.yml accordion__heading_level = 5 1`] = `
 <DocumentFragment>
   <section
-    class="container"
+    class="container js-container"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-layout="stacked"
@@ -10011,7 +10011,7 @@ exports[`src/components/accordion/accordion.component.yml accordion__heading_lev
 exports[`src/components/accordion/accordion.component.yml accordion__heading_level = 6 1`] = `
 <DocumentFragment>
   <section
-    class="container"
+    class="container js-container"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-layout="stacked"
@@ -10194,7 +10194,7 @@ exports[`src/components/accordion/accordion.component.yml accordion__heading_lev
 exports[`src/components/accordion/accordion.component.yml accordion__heading_level = null 1`] = `
 <DocumentFragment>
   <section
-    class="container"
+    class="container js-container"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-layout="stacked"
@@ -10377,7 +10377,7 @@ exports[`src/components/accordion/accordion.component.yml accordion__heading_lev
 exports[`src/components/accordion/accordion.component.yml accordion__item__heading_level = 2 1`] = `
 <DocumentFragment>
   <section
-    class="container"
+    class="container js-container"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-layout="stacked"
@@ -10560,7 +10560,7 @@ exports[`src/components/accordion/accordion.component.yml accordion__item__headi
 exports[`src/components/accordion/accordion.component.yml accordion__item__heading_level = 3 1`] = `
 <DocumentFragment>
   <section
-    class="container"
+    class="container js-container"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-layout="stacked"
@@ -10743,7 +10743,7 @@ exports[`src/components/accordion/accordion.component.yml accordion__item__headi
 exports[`src/components/accordion/accordion.component.yml accordion__item__heading_level = 4 1`] = `
 <DocumentFragment>
   <section
-    class="container"
+    class="container js-container"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-layout="stacked"
@@ -10926,7 +10926,7 @@ exports[`src/components/accordion/accordion.component.yml accordion__item__headi
 exports[`src/components/accordion/accordion.component.yml accordion__item__heading_level = 5 1`] = `
 <DocumentFragment>
   <section
-    class="container"
+    class="container js-container"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-layout="stacked"
@@ -11109,7 +11109,7 @@ exports[`src/components/accordion/accordion.component.yml accordion__item__headi
 exports[`src/components/accordion/accordion.component.yml accordion__item__heading_level = 6 1`] = `
 <DocumentFragment>
   <section
-    class="container"
+    class="container js-container"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-layout="stacked"
@@ -11292,7 +11292,7 @@ exports[`src/components/accordion/accordion.component.yml accordion__item__headi
 exports[`src/components/accordion/accordion.component.yml accordion__item__heading_level = null 1`] = `
 <DocumentFragment>
   <section
-    class="container"
+    class="container js-container"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-layout="stacked"
@@ -11475,7 +11475,7 @@ exports[`src/components/accordion/accordion.component.yml accordion__item__headi
 exports[`src/components/accordion/accordion.component.yml accordion__theme = "default" 1`] = `
 <DocumentFragment>
   <section
-    class="container"
+    class="container js-container"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-layout="stacked"
@@ -11659,7 +11659,7 @@ exports[`src/components/accordion/accordion.component.yml accordion__theme = "de
 exports[`src/components/accordion/accordion.component.yml accordion__theme = null 1`] = `
 <DocumentFragment>
   <section
-    class="container"
+    class="container js-container"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-layout="stacked"
@@ -11842,7 +11842,7 @@ exports[`src/components/accordion/accordion.component.yml accordion__theme = nul
 exports[`src/components/accordion/accordion.component.yml accordion__theme__variation = "dark" 1`] = `
 <DocumentFragment>
   <section
-    class="container"
+    class="container js-container"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-layout="stacked"
@@ -12026,7 +12026,7 @@ exports[`src/components/accordion/accordion.component.yml accordion__theme__vari
 exports[`src/components/accordion/accordion.component.yml accordion__theme__variation = "light" 1`] = `
 <DocumentFragment>
   <section
-    class="container"
+    class="container js-container"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-layout="stacked"
@@ -12210,7 +12210,7 @@ exports[`src/components/accordion/accordion.component.yml accordion__theme__vari
 exports[`src/components/accordion/accordion.component.yml accordion__theme__variation = null 1`] = `
 <DocumentFragment>
   <section
-    class="container"
+    class="container js-container"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-layout="stacked"
@@ -12393,7 +12393,7 @@ exports[`src/components/accordion/accordion.component.yml accordion__theme__vari
 exports[`src/components/accordion/accordion.component.yml accordion__width = "content" 1`] = `
 <DocumentFragment>
   <section
-    class="container"
+    class="container js-container"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-layout="stacked"
@@ -12576,7 +12576,7 @@ exports[`src/components/accordion/accordion.component.yml accordion__width = "co
 exports[`src/components/accordion/accordion.component.yml accordion__width = "full" 1`] = `
 <DocumentFragment>
   <section
-    class="container"
+    class="container js-container"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-layout="stacked"
@@ -12759,7 +12759,7 @@ exports[`src/components/accordion/accordion.component.yml accordion__width = "fu
 exports[`src/components/accordion/accordion.component.yml accordion__width = "narrow" 1`] = `
 <DocumentFragment>
   <section
-    class="container"
+    class="container js-container"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-layout="stacked"
@@ -12942,7 +12942,7 @@ exports[`src/components/accordion/accordion.component.yml accordion__width = "na
 exports[`src/components/accordion/accordion.component.yml accordion__width = "wide" 1`] = `
 <DocumentFragment>
   <section
-    class="container"
+    class="container js-container"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-layout="stacked"
@@ -13125,7 +13125,7 @@ exports[`src/components/accordion/accordion.component.yml accordion__width = "wi
 exports[`src/components/accordion/accordion.component.yml accordion__width = null 1`] = `
 <DocumentFragment>
   <section
-    class="container"
+    class="container js-container"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-layout="stacked"
@@ -13308,7 +13308,7 @@ exports[`src/components/accordion/accordion.component.yml accordion__width = nul
 exports[`src/components/accordion/accordion.component.yml schema args 1`] = `
 <DocumentFragment>
   <section
-    class="container"
+    class="container js-container"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-layout="stacked"
@@ -14281,7 +14281,7 @@ exports[`src/components/audio-player/audio-player.component.yml schema args 1`] 
 exports[`src/components/banner/banner.component.yml CMS attributes 1`] = `
 <DocumentFragment>
   <section
-    class="container container--with-bg"
+    class="container container--with-bg js-container"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-bg="true"
@@ -14354,7 +14354,7 @@ exports[`src/components/banner/banner.component.yml CMS attributes 1`] = `
 exports[`src/components/banner/banner.component.yml banner__alignment = "center" 1`] = `
 <DocumentFragment>
   <section
-    class="container container--with-bg"
+    class="container container--with-bg js-container"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-bg="true"
@@ -14425,7 +14425,7 @@ exports[`src/components/banner/banner.component.yml banner__alignment = "center"
 exports[`src/components/banner/banner.component.yml banner__alignment = "left" 1`] = `
 <DocumentFragment>
   <section
-    class="container container--with-bg"
+    class="container container--with-bg js-container"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-bg="true"
@@ -14496,7 +14496,7 @@ exports[`src/components/banner/banner.component.yml banner__alignment = "left" 1
 exports[`src/components/banner/banner.component.yml banner__alignment = "right" 1`] = `
 <DocumentFragment>
   <section
-    class="container container--with-bg"
+    class="container container--with-bg js-container"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-bg="true"
@@ -14567,7 +14567,7 @@ exports[`src/components/banner/banner.component.yml banner__alignment = "right" 
 exports[`src/components/banner/banner.component.yml banner__alignment = null 1`] = `
 <DocumentFragment>
   <section
-    class="container container--with-bg"
+    class="container container--with-bg js-container"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-bg="true"
@@ -14638,7 +14638,7 @@ exports[`src/components/banner/banner.component.yml banner__alignment = null 1`]
 exports[`src/components/banner/banner.component.yml banner__heading_level = 2 1`] = `
 <DocumentFragment>
   <section
-    class="container container--with-bg"
+    class="container container--with-bg js-container"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-bg="true"
@@ -14709,7 +14709,7 @@ exports[`src/components/banner/banner.component.yml banner__heading_level = 2 1`
 exports[`src/components/banner/banner.component.yml banner__heading_level = 3 1`] = `
 <DocumentFragment>
   <section
-    class="container container--with-bg"
+    class="container container--with-bg js-container"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-bg="true"
@@ -14780,7 +14780,7 @@ exports[`src/components/banner/banner.component.yml banner__heading_level = 3 1`
 exports[`src/components/banner/banner.component.yml banner__heading_level = 4 1`] = `
 <DocumentFragment>
   <section
-    class="container container--with-bg"
+    class="container container--with-bg js-container"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-bg="true"
@@ -14851,7 +14851,7 @@ exports[`src/components/banner/banner.component.yml banner__heading_level = 4 1`
 exports[`src/components/banner/banner.component.yml banner__heading_level = 5 1`] = `
 <DocumentFragment>
   <section
-    class="container container--with-bg"
+    class="container container--with-bg js-container"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-bg="true"
@@ -14922,7 +14922,7 @@ exports[`src/components/banner/banner.component.yml banner__heading_level = 5 1`
 exports[`src/components/banner/banner.component.yml banner__heading_level = 6 1`] = `
 <DocumentFragment>
   <section
-    class="container container--with-bg"
+    class="container container--with-bg js-container"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-bg="true"
@@ -14993,7 +14993,7 @@ exports[`src/components/banner/banner.component.yml banner__heading_level = 6 1`
 exports[`src/components/banner/banner.component.yml banner__heading_level = null 1`] = `
 <DocumentFragment>
   <section
-    class="container container--with-bg"
+    class="container container--with-bg js-container"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-bg="true"
@@ -15064,7 +15064,7 @@ exports[`src/components/banner/banner.component.yml banner__heading_level = null
 exports[`src/components/banner/banner.component.yml banner__media_alignment = "left" 1`] = `
 <DocumentFragment>
   <section
-    class="container container--with-bg"
+    class="container container--with-bg js-container"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-bg="true"
@@ -15135,7 +15135,7 @@ exports[`src/components/banner/banner.component.yml banner__media_alignment = "l
 exports[`src/components/banner/banner.component.yml banner__media_alignment = "right" 1`] = `
 <DocumentFragment>
   <section
-    class="container container--with-bg"
+    class="container container--with-bg js-container"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-bg="true"
@@ -15206,7 +15206,7 @@ exports[`src/components/banner/banner.component.yml banner__media_alignment = "r
 exports[`src/components/banner/banner.component.yml banner__media_alignment = null 1`] = `
 <DocumentFragment>
   <section
-    class="container container--with-bg"
+    class="container container--with-bg js-container"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-bg="true"
@@ -15277,7 +15277,7 @@ exports[`src/components/banner/banner.component.yml banner__media_alignment = nu
 exports[`src/components/banner/banner.component.yml banner__theme = "default" 1`] = `
 <DocumentFragment>
   <section
-    class="container container--with-bg"
+    class="container container--with-bg js-container"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-bg="true"
@@ -15349,7 +15349,7 @@ exports[`src/components/banner/banner.component.yml banner__theme = "default" 1`
 exports[`src/components/banner/banner.component.yml banner__theme = null 1`] = `
 <DocumentFragment>
   <section
-    class="container container--with-bg"
+    class="container container--with-bg js-container"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-bg="true"
@@ -15420,7 +15420,7 @@ exports[`src/components/banner/banner.component.yml banner__theme = null 1`] = `
 exports[`src/components/banner/banner.component.yml banner__theme__variation = "dark" 1`] = `
 <DocumentFragment>
   <section
-    class="container container--with-bg"
+    class="container container--with-bg js-container"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-bg="true"
@@ -15492,7 +15492,7 @@ exports[`src/components/banner/banner.component.yml banner__theme__variation = "
 exports[`src/components/banner/banner.component.yml banner__theme__variation = "light" 1`] = `
 <DocumentFragment>
   <section
-    class="container container--with-bg"
+    class="container container--with-bg js-container"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-bg="true"
@@ -15564,7 +15564,7 @@ exports[`src/components/banner/banner.component.yml banner__theme__variation = "
 exports[`src/components/banner/banner.component.yml banner__theme__variation = null 1`] = `
 <DocumentFragment>
   <section
-    class="container container--with-bg"
+    class="container container--with-bg js-container"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-bg="true"
@@ -15635,7 +15635,7 @@ exports[`src/components/banner/banner.component.yml banner__theme__variation = n
 exports[`src/components/banner/banner.component.yml banner__width = "content" 1`] = `
 <DocumentFragment>
   <section
-    class="container container--with-bg"
+    class="container container--with-bg js-container"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-bg="true"
@@ -15706,7 +15706,7 @@ exports[`src/components/banner/banner.component.yml banner__width = "content" 1`
 exports[`src/components/banner/banner.component.yml banner__width = "full" 1`] = `
 <DocumentFragment>
   <section
-    class="container container--with-bg"
+    class="container container--with-bg js-container"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-bg="true"
@@ -15777,7 +15777,7 @@ exports[`src/components/banner/banner.component.yml banner__width = "full" 1`] =
 exports[`src/components/banner/banner.component.yml banner__width = "narrow" 1`] = `
 <DocumentFragment>
   <section
-    class="container container--with-bg"
+    class="container container--with-bg js-container"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-bg="true"
@@ -15848,7 +15848,7 @@ exports[`src/components/banner/banner.component.yml banner__width = "narrow" 1`]
 exports[`src/components/banner/banner.component.yml banner__width = "wide" 1`] = `
 <DocumentFragment>
   <section
-    class="container container--with-bg"
+    class="container container--with-bg js-container"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-bg="true"
@@ -15919,7 +15919,7 @@ exports[`src/components/banner/banner.component.yml banner__width = "wide" 1`] =
 exports[`src/components/banner/banner.component.yml banner__width = null 1`] = `
 <DocumentFragment>
   <section
-    class="container container--with-bg"
+    class="container container--with-bg js-container"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-bg="true"
@@ -15990,7 +15990,7 @@ exports[`src/components/banner/banner.component.yml banner__width = null 1`] = `
 exports[`src/components/banner/banner.component.yml schema args 1`] = `
 <DocumentFragment>
   <section
-    class="container container--with-bg"
+    class="container container--with-bg js-container"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-bg="true"
@@ -16243,7 +16243,7 @@ exports[`src/components/blockquote/blockquote.component.yml schema args 1`] = `
 exports[`src/components/callout/callout.component.yml CMS attributes 1`] = `
 <DocumentFragment>
   <section
-    class="container"
+    class="container js-container"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-layout="stacked"
@@ -16324,7 +16324,7 @@ exports[`src/components/callout/callout.component.yml CMS attributes 1`] = `
 exports[`src/components/callout/callout.component.yml callout__alignment = "center" 1`] = `
 <DocumentFragment>
   <section
-    class="container"
+    class="container js-container"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-layout="stacked"
@@ -16403,7 +16403,7 @@ exports[`src/components/callout/callout.component.yml callout__alignment = "cent
 exports[`src/components/callout/callout.component.yml callout__alignment = "left" 1`] = `
 <DocumentFragment>
   <section
-    class="container"
+    class="container js-container"
     data-align-container-intro="left"
     data-component-alignment="left"
     data-component-layout="stacked"
@@ -16482,7 +16482,7 @@ exports[`src/components/callout/callout.component.yml callout__alignment = "left
 exports[`src/components/callout/callout.component.yml callout__alignment = "right" 1`] = `
 <DocumentFragment>
   <section
-    class="container"
+    class="container js-container"
     data-align-container-intro="left"
     data-component-alignment="right"
     data-component-layout="stacked"
@@ -16561,7 +16561,7 @@ exports[`src/components/callout/callout.component.yml callout__alignment = "righ
 exports[`src/components/callout/callout.component.yml callout__alignment = null 1`] = `
 <DocumentFragment>
   <section
-    class="container"
+    class="container js-container"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-layout="stacked"
@@ -16640,7 +16640,7 @@ exports[`src/components/callout/callout.component.yml callout__alignment = null 
 exports[`src/components/callout/callout.component.yml callout__heading_level = 2 1`] = `
 <DocumentFragment>
   <section
-    class="container"
+    class="container js-container"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-layout="stacked"
@@ -16719,7 +16719,7 @@ exports[`src/components/callout/callout.component.yml callout__heading_level = 2
 exports[`src/components/callout/callout.component.yml callout__heading_level = 3 1`] = `
 <DocumentFragment>
   <section
-    class="container"
+    class="container js-container"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-layout="stacked"
@@ -16798,7 +16798,7 @@ exports[`src/components/callout/callout.component.yml callout__heading_level = 3
 exports[`src/components/callout/callout.component.yml callout__heading_level = 4 1`] = `
 <DocumentFragment>
   <section
-    class="container"
+    class="container js-container"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-layout="stacked"
@@ -16877,7 +16877,7 @@ exports[`src/components/callout/callout.component.yml callout__heading_level = 4
 exports[`src/components/callout/callout.component.yml callout__heading_level = 5 1`] = `
 <DocumentFragment>
   <section
-    class="container"
+    class="container js-container"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-layout="stacked"
@@ -16956,7 +16956,7 @@ exports[`src/components/callout/callout.component.yml callout__heading_level = 5
 exports[`src/components/callout/callout.component.yml callout__heading_level = 6 1`] = `
 <DocumentFragment>
   <section
-    class="container"
+    class="container js-container"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-layout="stacked"
@@ -17035,7 +17035,7 @@ exports[`src/components/callout/callout.component.yml callout__heading_level = 6
 exports[`src/components/callout/callout.component.yml callout__heading_level = null 1`] = `
 <DocumentFragment>
   <section
-    class="container"
+    class="container js-container"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-layout="stacked"
@@ -17114,7 +17114,7 @@ exports[`src/components/callout/callout.component.yml callout__heading_level = n
 exports[`src/components/callout/callout.component.yml callout__spacing = "four" 1`] = `
 <DocumentFragment>
   <section
-    class="container"
+    class="container js-container"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-layout="stacked"
@@ -17193,7 +17193,7 @@ exports[`src/components/callout/callout.component.yml callout__spacing = "four" 
 exports[`src/components/callout/callout.component.yml callout__spacing = "four-bottom" 1`] = `
 <DocumentFragment>
   <section
-    class="container"
+    class="container js-container"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-layout="stacked"
@@ -17272,7 +17272,7 @@ exports[`src/components/callout/callout.component.yml callout__spacing = "four-b
 exports[`src/components/callout/callout.component.yml callout__spacing = "four-top" 1`] = `
 <DocumentFragment>
   <section
-    class="container"
+    class="container js-container"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-layout="stacked"
@@ -17351,7 +17351,7 @@ exports[`src/components/callout/callout.component.yml callout__spacing = "four-t
 exports[`src/components/callout/callout.component.yml callout__spacing = "half" 1`] = `
 <DocumentFragment>
   <section
-    class="container"
+    class="container js-container"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-layout="stacked"
@@ -17430,7 +17430,7 @@ exports[`src/components/callout/callout.component.yml callout__spacing = "half" 
 exports[`src/components/callout/callout.component.yml callout__spacing = "half-bottom" 1`] = `
 <DocumentFragment>
   <section
-    class="container"
+    class="container js-container"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-layout="stacked"
@@ -17509,7 +17509,7 @@ exports[`src/components/callout/callout.component.yml callout__spacing = "half-b
 exports[`src/components/callout/callout.component.yml callout__spacing = "half-top" 1`] = `
 <DocumentFragment>
   <section
-    class="container"
+    class="container js-container"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-layout="stacked"
@@ -17588,7 +17588,7 @@ exports[`src/components/callout/callout.component.yml callout__spacing = "half-t
 exports[`src/components/callout/callout.component.yml callout__spacing = "none" 1`] = `
 <DocumentFragment>
   <section
-    class="container"
+    class="container js-container"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-layout="stacked"
@@ -17667,7 +17667,7 @@ exports[`src/components/callout/callout.component.yml callout__spacing = "none" 
 exports[`src/components/callout/callout.component.yml callout__spacing = "one" 1`] = `
 <DocumentFragment>
   <section
-    class="container"
+    class="container js-container"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-layout="stacked"
@@ -17746,7 +17746,7 @@ exports[`src/components/callout/callout.component.yml callout__spacing = "one" 1
 exports[`src/components/callout/callout.component.yml callout__spacing = "one-bottom" 1`] = `
 <DocumentFragment>
   <section
-    class="container"
+    class="container js-container"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-layout="stacked"
@@ -17825,7 +17825,7 @@ exports[`src/components/callout/callout.component.yml callout__spacing = "one-bo
 exports[`src/components/callout/callout.component.yml callout__spacing = "one-top" 1`] = `
 <DocumentFragment>
   <section
-    class="container"
+    class="container js-container"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-layout="stacked"
@@ -17904,7 +17904,7 @@ exports[`src/components/callout/callout.component.yml callout__spacing = "one-to
 exports[`src/components/callout/callout.component.yml callout__spacing = "quarter" 1`] = `
 <DocumentFragment>
   <section
-    class="container"
+    class="container js-container"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-layout="stacked"
@@ -17983,7 +17983,7 @@ exports[`src/components/callout/callout.component.yml callout__spacing = "quarte
 exports[`src/components/callout/callout.component.yml callout__spacing = "quarter-bottom" 1`] = `
 <DocumentFragment>
   <section
-    class="container"
+    class="container js-container"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-layout="stacked"
@@ -18062,7 +18062,7 @@ exports[`src/components/callout/callout.component.yml callout__spacing = "quarte
 exports[`src/components/callout/callout.component.yml callout__spacing = "quarter-top" 1`] = `
 <DocumentFragment>
   <section
-    class="container"
+    class="container js-container"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-layout="stacked"
@@ -18141,7 +18141,7 @@ exports[`src/components/callout/callout.component.yml callout__spacing = "quarte
 exports[`src/components/callout/callout.component.yml callout__spacing = "three" 1`] = `
 <DocumentFragment>
   <section
-    class="container"
+    class="container js-container"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-layout="stacked"
@@ -18220,7 +18220,7 @@ exports[`src/components/callout/callout.component.yml callout__spacing = "three"
 exports[`src/components/callout/callout.component.yml callout__spacing = "three-bottom" 1`] = `
 <DocumentFragment>
   <section
-    class="container"
+    class="container js-container"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-layout="stacked"
@@ -18299,7 +18299,7 @@ exports[`src/components/callout/callout.component.yml callout__spacing = "three-
 exports[`src/components/callout/callout.component.yml callout__spacing = "three-top" 1`] = `
 <DocumentFragment>
   <section
-    class="container"
+    class="container js-container"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-layout="stacked"
@@ -18378,7 +18378,7 @@ exports[`src/components/callout/callout.component.yml callout__spacing = "three-
 exports[`src/components/callout/callout.component.yml callout__spacing = "two" 1`] = `
 <DocumentFragment>
   <section
-    class="container"
+    class="container js-container"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-layout="stacked"
@@ -18457,7 +18457,7 @@ exports[`src/components/callout/callout.component.yml callout__spacing = "two" 1
 exports[`src/components/callout/callout.component.yml callout__spacing = "two-bottom" 1`] = `
 <DocumentFragment>
   <section
-    class="container"
+    class="container js-container"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-layout="stacked"
@@ -18536,7 +18536,7 @@ exports[`src/components/callout/callout.component.yml callout__spacing = "two-bo
 exports[`src/components/callout/callout.component.yml callout__spacing = "two-top" 1`] = `
 <DocumentFragment>
   <section
-    class="container"
+    class="container js-container"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-layout="stacked"
@@ -18615,7 +18615,7 @@ exports[`src/components/callout/callout.component.yml callout__spacing = "two-to
 exports[`src/components/callout/callout.component.yml callout__spacing = null 1`] = `
 <DocumentFragment>
   <section
-    class="container"
+    class="container js-container"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-layout="stacked"
@@ -18694,7 +18694,7 @@ exports[`src/components/callout/callout.component.yml callout__spacing = null 1`
 exports[`src/components/callout/callout.component.yml callout__theme = "default" 1`] = `
 <DocumentFragment>
   <section
-    class="container"
+    class="container js-container"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-layout="stacked"
@@ -18774,7 +18774,7 @@ exports[`src/components/callout/callout.component.yml callout__theme = "default"
 exports[`src/components/callout/callout.component.yml callout__theme = null 1`] = `
 <DocumentFragment>
   <section
-    class="container"
+    class="container js-container"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-layout="stacked"
@@ -18853,7 +18853,7 @@ exports[`src/components/callout/callout.component.yml callout__theme = null 1`] 
 exports[`src/components/callout/callout.component.yml callout__theme__variation = "dark" 1`] = `
 <DocumentFragment>
   <section
-    class="container"
+    class="container js-container"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-layout="stacked"
@@ -18933,7 +18933,7 @@ exports[`src/components/callout/callout.component.yml callout__theme__variation 
 exports[`src/components/callout/callout.component.yml callout__theme__variation = "light" 1`] = `
 <DocumentFragment>
   <section
-    class="container"
+    class="container js-container"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-layout="stacked"
@@ -19013,7 +19013,7 @@ exports[`src/components/callout/callout.component.yml callout__theme__variation 
 exports[`src/components/callout/callout.component.yml callout__theme__variation = null 1`] = `
 <DocumentFragment>
   <section
-    class="container"
+    class="container js-container"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-layout="stacked"
@@ -19092,7 +19092,7 @@ exports[`src/components/callout/callout.component.yml callout__theme__variation 
 exports[`src/components/callout/callout.component.yml callout__width = "content" 1`] = `
 <DocumentFragment>
   <section
-    class="container"
+    class="container js-container"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-layout="stacked"
@@ -19171,7 +19171,7 @@ exports[`src/components/callout/callout.component.yml callout__width = "content"
 exports[`src/components/callout/callout.component.yml callout__width = "full" 1`] = `
 <DocumentFragment>
   <section
-    class="container"
+    class="container js-container"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-layout="stacked"
@@ -19250,7 +19250,7 @@ exports[`src/components/callout/callout.component.yml callout__width = "full" 1`
 exports[`src/components/callout/callout.component.yml callout__width = "narrow" 1`] = `
 <DocumentFragment>
   <section
-    class="container"
+    class="container js-container"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-layout="stacked"
@@ -19329,7 +19329,7 @@ exports[`src/components/callout/callout.component.yml callout__width = "narrow" 
 exports[`src/components/callout/callout.component.yml callout__width = "wide" 1`] = `
 <DocumentFragment>
   <section
-    class="container"
+    class="container js-container"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-layout="stacked"
@@ -19408,7 +19408,7 @@ exports[`src/components/callout/callout.component.yml callout__width = "wide" 1`
 exports[`src/components/callout/callout.component.yml callout__width = null 1`] = `
 <DocumentFragment>
   <section
-    class="container"
+    class="container js-container"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-layout="stacked"
@@ -19487,7 +19487,7 @@ exports[`src/components/callout/callout.component.yml callout__width = null 1`] 
 exports[`src/components/callout/callout.component.yml schema args 1`] = `
 <DocumentFragment>
   <section
-    class="container"
+    class="container js-container"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-layout="stacked"
@@ -19941,7 +19941,7 @@ exports[`src/components/cta/cta.component.yml schema args 1`] = `
 exports[`src/components/embed/embed.component.yml CMS attributes 1`] = `
 <DocumentFragment>
   <section
-    class="container"
+    class="container js-container"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-layout="stacked"
@@ -19997,7 +19997,7 @@ exports[`src/components/embed/embed.component.yml CMS attributes 1`] = `
 exports[`src/components/embed/embed.component.yml embed__alignment = "center" 1`] = `
 <DocumentFragment>
   <section
-    class="container"
+    class="container js-container"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-layout="stacked"
@@ -20051,7 +20051,7 @@ exports[`src/components/embed/embed.component.yml embed__alignment = "center" 1`
 exports[`src/components/embed/embed.component.yml embed__alignment = "left" 1`] = `
 <DocumentFragment>
   <section
-    class="container"
+    class="container js-container"
     data-align-container-intro="left"
     data-component-alignment="left"
     data-component-layout="stacked"
@@ -20105,7 +20105,7 @@ exports[`src/components/embed/embed.component.yml embed__alignment = "left" 1`] 
 exports[`src/components/embed/embed.component.yml embed__alignment = "right" 1`] = `
 <DocumentFragment>
   <section
-    class="container"
+    class="container js-container"
     data-align-container-intro="left"
     data-component-alignment="right"
     data-component-layout="stacked"
@@ -20159,7 +20159,7 @@ exports[`src/components/embed/embed.component.yml embed__alignment = "right" 1`]
 exports[`src/components/embed/embed.component.yml embed__alignment = null 1`] = `
 <DocumentFragment>
   <section
-    class="container"
+    class="container js-container"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-layout="stacked"
@@ -20213,7 +20213,7 @@ exports[`src/components/embed/embed.component.yml embed__alignment = null 1`] = 
 exports[`src/components/embed/embed.component.yml embed__heading_level = 2 1`] = `
 <DocumentFragment>
   <section
-    class="container"
+    class="container js-container"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-layout="stacked"
@@ -20267,7 +20267,7 @@ exports[`src/components/embed/embed.component.yml embed__heading_level = 2 1`] =
 exports[`src/components/embed/embed.component.yml embed__heading_level = 3 1`] = `
 <DocumentFragment>
   <section
-    class="container"
+    class="container js-container"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-layout="stacked"
@@ -20321,7 +20321,7 @@ exports[`src/components/embed/embed.component.yml embed__heading_level = 3 1`] =
 exports[`src/components/embed/embed.component.yml embed__heading_level = 4 1`] = `
 <DocumentFragment>
   <section
-    class="container"
+    class="container js-container"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-layout="stacked"
@@ -20375,7 +20375,7 @@ exports[`src/components/embed/embed.component.yml embed__heading_level = 4 1`] =
 exports[`src/components/embed/embed.component.yml embed__heading_level = 5 1`] = `
 <DocumentFragment>
   <section
-    class="container"
+    class="container js-container"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-layout="stacked"
@@ -20429,7 +20429,7 @@ exports[`src/components/embed/embed.component.yml embed__heading_level = 5 1`] =
 exports[`src/components/embed/embed.component.yml embed__heading_level = 6 1`] = `
 <DocumentFragment>
   <section
-    class="container"
+    class="container js-container"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-layout="stacked"
@@ -20483,7 +20483,7 @@ exports[`src/components/embed/embed.component.yml embed__heading_level = 6 1`] =
 exports[`src/components/embed/embed.component.yml embed__heading_level = null 1`] = `
 <DocumentFragment>
   <section
-    class="container"
+    class="container js-container"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-layout="stacked"
@@ -20537,7 +20537,7 @@ exports[`src/components/embed/embed.component.yml embed__heading_level = null 1`
 exports[`src/components/embed/embed.component.yml embed__ratio = "1-1" 1`] = `
 <DocumentFragment>
   <section
-    class="container"
+    class="container js-container"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-layout="stacked"
@@ -20591,7 +20591,7 @@ exports[`src/components/embed/embed.component.yml embed__ratio = "1-1" 1`] = `
 exports[`src/components/embed/embed.component.yml embed__ratio = "4-3" 1`] = `
 <DocumentFragment>
   <section
-    class="container"
+    class="container js-container"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-layout="stacked"
@@ -20645,7 +20645,7 @@ exports[`src/components/embed/embed.component.yml embed__ratio = "4-3" 1`] = `
 exports[`src/components/embed/embed.component.yml embed__ratio = "16-9" 1`] = `
 <DocumentFragment>
   <section
-    class="container"
+    class="container js-container"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-layout="stacked"
@@ -20699,7 +20699,7 @@ exports[`src/components/embed/embed.component.yml embed__ratio = "16-9" 1`] = `
 exports[`src/components/embed/embed.component.yml embed__ratio = "custom" 1`] = `
 <DocumentFragment>
   <section
-    class="container"
+    class="container js-container"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-layout="stacked"
@@ -20754,7 +20754,7 @@ exports[`src/components/embed/embed.component.yml embed__ratio = "custom" 1`] = 
 exports[`src/components/embed/embed.component.yml embed__ratio = null 1`] = `
 <DocumentFragment>
   <section
-    class="container"
+    class="container js-container"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-layout="stacked"
@@ -20808,7 +20808,7 @@ exports[`src/components/embed/embed.component.yml embed__ratio = null 1`] = `
 exports[`src/components/embed/embed.component.yml embed__theme = "default" 1`] = `
 <DocumentFragment>
   <section
-    class="container"
+    class="container js-container"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-layout="stacked"
@@ -20863,7 +20863,7 @@ exports[`src/components/embed/embed.component.yml embed__theme = "default" 1`] =
 exports[`src/components/embed/embed.component.yml embed__theme = null 1`] = `
 <DocumentFragment>
   <section
-    class="container"
+    class="container js-container"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-layout="stacked"
@@ -20917,7 +20917,7 @@ exports[`src/components/embed/embed.component.yml embed__theme = null 1`] = `
 exports[`src/components/embed/embed.component.yml embed__theme__variation = "dark" 1`] = `
 <DocumentFragment>
   <section
-    class="container"
+    class="container js-container"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-layout="stacked"
@@ -20972,7 +20972,7 @@ exports[`src/components/embed/embed.component.yml embed__theme__variation = "dar
 exports[`src/components/embed/embed.component.yml embed__theme__variation = "light" 1`] = `
 <DocumentFragment>
   <section
-    class="container"
+    class="container js-container"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-layout="stacked"
@@ -21027,7 +21027,7 @@ exports[`src/components/embed/embed.component.yml embed__theme__variation = "lig
 exports[`src/components/embed/embed.component.yml embed__theme__variation = null 1`] = `
 <DocumentFragment>
   <section
-    class="container"
+    class="container js-container"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-layout="stacked"
@@ -21081,7 +21081,7 @@ exports[`src/components/embed/embed.component.yml embed__theme__variation = null
 exports[`src/components/embed/embed.component.yml embed__width = "content" 1`] = `
 <DocumentFragment>
   <section
-    class="container"
+    class="container js-container"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-layout="stacked"
@@ -21135,7 +21135,7 @@ exports[`src/components/embed/embed.component.yml embed__width = "content" 1`] =
 exports[`src/components/embed/embed.component.yml embed__width = "full" 1`] = `
 <DocumentFragment>
   <section
-    class="container"
+    class="container js-container"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-layout="stacked"
@@ -21189,7 +21189,7 @@ exports[`src/components/embed/embed.component.yml embed__width = "full" 1`] = `
 exports[`src/components/embed/embed.component.yml embed__width = "narrow" 1`] = `
 <DocumentFragment>
   <section
-    class="container"
+    class="container js-container"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-layout="stacked"
@@ -21243,7 +21243,7 @@ exports[`src/components/embed/embed.component.yml embed__width = "narrow" 1`] = 
 exports[`src/components/embed/embed.component.yml embed__width = "wide" 1`] = `
 <DocumentFragment>
   <section
-    class="container"
+    class="container js-container"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-layout="stacked"
@@ -21297,7 +21297,7 @@ exports[`src/components/embed/embed.component.yml embed__width = "wide" 1`] = `
 exports[`src/components/embed/embed.component.yml embed__width = null 1`] = `
 <DocumentFragment>
   <section
-    class="container"
+    class="container js-container"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-layout="stacked"
@@ -21351,7 +21351,7 @@ exports[`src/components/embed/embed.component.yml embed__width = null 1`] = `
 exports[`src/components/embed/embed.component.yml schema args 1`] = `
 <DocumentFragment>
   <section
-    class="container"
+    class="container js-container"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-layout="stacked"
@@ -23991,7 +23991,7 @@ exports[`src/components/hero/hero.component.yml CMS attributes 1`] = `
 <DocumentFragment>
   <section
     aria-labelledby="hero-heading-introducing-the-studio"
-    class="container container--with-bg"
+    class="container container--with-bg js-container"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-bg="true"
@@ -24074,7 +24074,7 @@ exports[`src/components/hero/hero.component.yml hero__heading_level = 1 1`] = `
 <DocumentFragment>
   <section
     aria-labelledby="hero-heading-introducing-the-studio"
-    class="container container--with-bg"
+    class="container container--with-bg js-container"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-bg="true"
@@ -24155,7 +24155,7 @@ exports[`src/components/hero/hero.component.yml hero__heading_level = 2 1`] = `
 <DocumentFragment>
   <section
     aria-labelledby="hero-heading-introducing-the-studio"
-    class="container container--with-bg"
+    class="container container--with-bg js-container"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-bg="true"
@@ -24236,7 +24236,7 @@ exports[`src/components/hero/hero.component.yml hero__heading_level = 3 1`] = `
 <DocumentFragment>
   <section
     aria-labelledby="hero-heading-introducing-the-studio"
-    class="container container--with-bg"
+    class="container container--with-bg js-container"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-bg="true"
@@ -24317,7 +24317,7 @@ exports[`src/components/hero/hero.component.yml hero__heading_level = 4 1`] = `
 <DocumentFragment>
   <section
     aria-labelledby="hero-heading-introducing-the-studio"
-    class="container container--with-bg"
+    class="container container--with-bg js-container"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-bg="true"
@@ -24398,7 +24398,7 @@ exports[`src/components/hero/hero.component.yml hero__heading_level = 5 1`] = `
 <DocumentFragment>
   <section
     aria-labelledby="hero-heading-introducing-the-studio"
-    class="container container--with-bg"
+    class="container container--with-bg js-container"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-bg="true"
@@ -24479,7 +24479,7 @@ exports[`src/components/hero/hero.component.yml hero__heading_level = 6 1`] = `
 <DocumentFragment>
   <section
     aria-labelledby="hero-heading-introducing-the-studio"
-    class="container container--with-bg"
+    class="container container--with-bg js-container"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-bg="true"
@@ -24560,7 +24560,7 @@ exports[`src/components/hero/hero.component.yml hero__heading_level = null 1`] =
 <DocumentFragment>
   <section
     aria-labelledby="hero-heading-introducing-the-studio"
-    class="container container--with-bg"
+    class="container container--with-bg js-container"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-bg="true"
@@ -24641,7 +24641,7 @@ exports[`src/components/hero/hero.component.yml hero__height = "auto" 1`] = `
 <DocumentFragment>
   <section
     aria-labelledby="hero-heading-introducing-the-studio"
-    class="container container--with-bg"
+    class="container container--with-bg js-container"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-bg="true"
@@ -24722,7 +24722,7 @@ exports[`src/components/hero/hero.component.yml hero__height = "tall" 1`] = `
 <DocumentFragment>
   <section
     aria-labelledby="hero-heading-introducing-the-studio"
-    class="container container--with-bg"
+    class="container container--with-bg js-container"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-bg="true"
@@ -24803,7 +24803,7 @@ exports[`src/components/hero/hero.component.yml hero__height = null 1`] = `
 <DocumentFragment>
   <section
     aria-labelledby="hero-heading-introducing-the-studio"
-    class="container container--with-bg"
+    class="container container--with-bg js-container"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-bg="true"
@@ -24884,7 +24884,7 @@ exports[`src/components/hero/hero.component.yml hero__media_alignment = "left" 1
 <DocumentFragment>
   <section
     aria-labelledby="hero-heading-introducing-the-studio"
-    class="container container--with-bg"
+    class="container container--with-bg js-container"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-bg="true"
@@ -24965,7 +24965,7 @@ exports[`src/components/hero/hero.component.yml hero__media_alignment = "right" 
 <DocumentFragment>
   <section
     aria-labelledby="hero-heading-introducing-the-studio"
-    class="container container--with-bg"
+    class="container container--with-bg js-container"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-bg="true"
@@ -25046,7 +25046,7 @@ exports[`src/components/hero/hero.component.yml hero__media_alignment = null 1`]
 <DocumentFragment>
   <section
     aria-labelledby="hero-heading-introducing-the-studio"
-    class="container container--with-bg"
+    class="container container--with-bg js-container"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-bg="true"
@@ -25127,7 +25127,7 @@ exports[`src/components/hero/hero.component.yml hero__media_type = "image" 1`] =
 <DocumentFragment>
   <section
     aria-labelledby="hero-heading-introducing-the-studio"
-    class="container container--with-bg"
+    class="container container--with-bg js-container"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-bg="true"
@@ -25208,7 +25208,7 @@ exports[`src/components/hero/hero.component.yml hero__media_type = "none" 1`] = 
 <DocumentFragment>
   <section
     aria-labelledby="hero-heading-introducing-the-studio"
-    class="container container--with-bg"
+    class="container container--with-bg js-container"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-bg="true"
@@ -25289,7 +25289,7 @@ exports[`src/components/hero/hero.component.yml hero__media_type = "video" 1`] =
 <DocumentFragment>
   <section
     aria-labelledby="hero-heading-introducing-the-studio"
-    class="container container--with-bg"
+    class="container container--with-bg js-container"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-bg="true"
@@ -25370,7 +25370,7 @@ exports[`src/components/hero/hero.component.yml hero__media_type = null 1`] = `
 <DocumentFragment>
   <section
     aria-labelledby="hero-heading-introducing-the-studio"
-    class="container container--with-bg"
+    class="container container--with-bg js-container"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-bg="true"
@@ -25451,7 +25451,7 @@ exports[`src/components/hero/hero.component.yml hero__theme__variation = "dark" 
 <DocumentFragment>
   <section
     aria-labelledby="hero-heading-introducing-the-studio"
-    class="container container--with-bg"
+    class="container container--with-bg js-container"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-bg="true"
@@ -25533,7 +25533,7 @@ exports[`src/components/hero/hero.component.yml hero__theme__variation = "light"
 <DocumentFragment>
   <section
     aria-labelledby="hero-heading-introducing-the-studio"
-    class="container container--with-bg"
+    class="container container--with-bg js-container"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-bg="true"
@@ -25615,7 +25615,7 @@ exports[`src/components/hero/hero.component.yml hero__theme__variation = null 1`
 <DocumentFragment>
   <section
     aria-labelledby="hero-heading-introducing-the-studio"
-    class="container container--with-bg"
+    class="container container--with-bg js-container"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-bg="true"
@@ -25696,7 +25696,7 @@ exports[`src/components/hero/hero.component.yml hero__video__aspect_ratio = "1:1
 <DocumentFragment>
   <section
     aria-labelledby="hero-heading-introducing-the-studio"
-    class="container container--with-bg"
+    class="container container--with-bg js-container"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-bg="true"
@@ -25777,7 +25777,7 @@ exports[`src/components/hero/hero.component.yml hero__video__aspect_ratio = "4:3
 <DocumentFragment>
   <section
     aria-labelledby="hero-heading-introducing-the-studio"
-    class="container container--with-bg"
+    class="container container--with-bg js-container"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-bg="true"
@@ -25858,7 +25858,7 @@ exports[`src/components/hero/hero.component.yml hero__video__aspect_ratio = "16:
 <DocumentFragment>
   <section
     aria-labelledby="hero-heading-introducing-the-studio"
-    class="container container--with-bg"
+    class="container container--with-bg js-container"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-bg="true"
@@ -25939,7 +25939,7 @@ exports[`src/components/hero/hero.component.yml hero__video__aspect_ratio = null
 <DocumentFragment>
   <section
     aria-labelledby="hero-heading-introducing-the-studio"
-    class="container container--with-bg"
+    class="container container--with-bg js-container"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-bg="true"
@@ -26020,7 +26020,7 @@ exports[`src/components/hero/hero.component.yml hero__video__type = "embed" 1`] 
 <DocumentFragment>
   <section
     aria-labelledby="hero-heading-introducing-the-studio"
-    class="container container--with-bg"
+    class="container container--with-bg js-container"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-bg="true"
@@ -26101,7 +26101,7 @@ exports[`src/components/hero/hero.component.yml hero__video__type = "html5" 1`] 
 <DocumentFragment>
   <section
     aria-labelledby="hero-heading-introducing-the-studio"
-    class="container container--with-bg"
+    class="container container--with-bg js-container"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-bg="true"
@@ -26182,7 +26182,7 @@ exports[`src/components/hero/hero.component.yml hero__video__type = null 1`] = `
 <DocumentFragment>
   <section
     aria-labelledby="hero-heading-introducing-the-studio"
-    class="container container--with-bg"
+    class="container container--with-bg js-container"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-bg="true"
@@ -26263,7 +26263,7 @@ exports[`src/components/hero/hero.component.yml hero__width = "content" 1`] = `
 <DocumentFragment>
   <section
     aria-labelledby="hero-heading-introducing-the-studio"
-    class="container container--with-bg"
+    class="container container--with-bg js-container"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-bg="true"
@@ -26344,7 +26344,7 @@ exports[`src/components/hero/hero.component.yml hero__width = "full" 1`] = `
 <DocumentFragment>
   <section
     aria-labelledby="hero-heading-introducing-the-studio"
-    class="container container--with-bg"
+    class="container container--with-bg js-container"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-bg="true"
@@ -26425,7 +26425,7 @@ exports[`src/components/hero/hero.component.yml hero__width = "narrow" 1`] = `
 <DocumentFragment>
   <section
     aria-labelledby="hero-heading-introducing-the-studio"
-    class="container container--with-bg"
+    class="container container--with-bg js-container"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-bg="true"
@@ -26506,7 +26506,7 @@ exports[`src/components/hero/hero.component.yml hero__width = "wide" 1`] = `
 <DocumentFragment>
   <section
     aria-labelledby="hero-heading-introducing-the-studio"
-    class="container container--with-bg"
+    class="container container--with-bg js-container"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-bg="true"
@@ -26587,7 +26587,7 @@ exports[`src/components/hero/hero.component.yml hero__width = null 1`] = `
 <DocumentFragment>
   <section
     aria-labelledby="hero-heading-introducing-the-studio"
-    class="container container--with-bg"
+    class="container container--with-bg js-container"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-bg="true"
@@ -26668,7 +26668,7 @@ exports[`src/components/hero/hero.component.yml schema args 1`] = `
 <DocumentFragment>
   <section
     aria-labelledby="hero-heading-introducing-the-studio"
-    class="container container--with-bg"
+    class="container container--with-bg js-container"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-bg="true"
@@ -26849,7 +26849,7 @@ exports[`src/components/image/image.component.yml schema args 1`] = `
 exports[`src/components/link-group/link-group.component.yml CMS attributes 1`] = `
 <DocumentFragment>
   <div
-    class="container container--link-group"
+    class="container container--link-group js-container"
     data-align-container-intro="left"
     data-component-alignment="left"
     data-component-layout="stacked"
@@ -26960,7 +26960,7 @@ exports[`src/components/link-group/link-group.component.yml CMS attributes 1`] =
 exports[`src/components/link-group/link-group.component.yml link_group__alignment = "center" 1`] = `
 <DocumentFragment>
   <div
-    class="container container--link-group"
+    class="container container--link-group js-container"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-layout="stacked"
@@ -27069,7 +27069,7 @@ exports[`src/components/link-group/link-group.component.yml link_group__alignmen
 exports[`src/components/link-group/link-group.component.yml link_group__alignment = "left" 1`] = `
 <DocumentFragment>
   <div
-    class="container container--link-group"
+    class="container container--link-group js-container"
     data-align-container-intro="left"
     data-component-alignment="left"
     data-component-layout="stacked"
@@ -27178,7 +27178,7 @@ exports[`src/components/link-group/link-group.component.yml link_group__alignmen
 exports[`src/components/link-group/link-group.component.yml link_group__alignment = "right" 1`] = `
 <DocumentFragment>
   <div
-    class="container container--link-group"
+    class="container container--link-group js-container"
     data-align-container-intro="left"
     data-component-alignment="right"
     data-component-layout="stacked"
@@ -27287,7 +27287,7 @@ exports[`src/components/link-group/link-group.component.yml link_group__alignmen
 exports[`src/components/link-group/link-group.component.yml link_group__alignment = null 1`] = `
 <DocumentFragment>
   <div
-    class="container container--link-group"
+    class="container container--link-group js-container"
     data-align-container-intro="left"
     data-component-alignment="left"
     data-component-layout="stacked"
@@ -27396,7 +27396,7 @@ exports[`src/components/link-group/link-group.component.yml link_group__alignmen
 exports[`src/components/link-group/link-group.component.yml link_group__display = "boxes" 1`] = `
 <DocumentFragment>
   <div
-    class="container container--link-group"
+    class="container container--link-group js-container"
     data-align-container-intro="left"
     data-component-alignment="left"
     data-component-layout="stacked"
@@ -27515,7 +27515,7 @@ exports[`src/components/link-group/link-group.component.yml link_group__display 
 exports[`src/components/link-group/link-group.component.yml link_group__display = "button" 1`] = `
 <DocumentFragment>
   <div
-    class="container container--link-group"
+    class="container container--link-group js-container"
     data-align-container-intro="left"
     data-component-alignment="left"
     data-component-layout="stacked"
@@ -27624,7 +27624,7 @@ exports[`src/components/link-group/link-group.component.yml link_group__display 
 exports[`src/components/link-group/link-group.component.yml link_group__display = null 1`] = `
 <DocumentFragment>
   <div
-    class="container container--link-group"
+    class="container container--link-group js-container"
     data-align-container-intro="left"
     data-component-alignment="left"
     data-component-layout="stacked"
@@ -27733,7 +27733,7 @@ exports[`src/components/link-group/link-group.component.yml link_group__display 
 exports[`src/components/link-group/link-group.component.yml link_group__heading_level = 2 1`] = `
 <DocumentFragment>
   <div
-    class="container container--link-group"
+    class="container container--link-group js-container"
     data-align-container-intro="left"
     data-component-alignment="left"
     data-component-layout="stacked"
@@ -27842,7 +27842,7 @@ exports[`src/components/link-group/link-group.component.yml link_group__heading_
 exports[`src/components/link-group/link-group.component.yml link_group__heading_level = 3 1`] = `
 <DocumentFragment>
   <div
-    class="container container--link-group"
+    class="container container--link-group js-container"
     data-align-container-intro="left"
     data-component-alignment="left"
     data-component-layout="stacked"
@@ -27951,7 +27951,7 @@ exports[`src/components/link-group/link-group.component.yml link_group__heading_
 exports[`src/components/link-group/link-group.component.yml link_group__heading_level = 4 1`] = `
 <DocumentFragment>
   <div
-    class="container container--link-group"
+    class="container container--link-group js-container"
     data-align-container-intro="left"
     data-component-alignment="left"
     data-component-layout="stacked"
@@ -28060,7 +28060,7 @@ exports[`src/components/link-group/link-group.component.yml link_group__heading_
 exports[`src/components/link-group/link-group.component.yml link_group__heading_level = 5 1`] = `
 <DocumentFragment>
   <div
-    class="container container--link-group"
+    class="container container--link-group js-container"
     data-align-container-intro="left"
     data-component-alignment="left"
     data-component-layout="stacked"
@@ -28169,7 +28169,7 @@ exports[`src/components/link-group/link-group.component.yml link_group__heading_
 exports[`src/components/link-group/link-group.component.yml link_group__heading_level = 6 1`] = `
 <DocumentFragment>
   <div
-    class="container container--link-group"
+    class="container container--link-group js-container"
     data-align-container-intro="left"
     data-component-alignment="left"
     data-component-layout="stacked"
@@ -28278,7 +28278,7 @@ exports[`src/components/link-group/link-group.component.yml link_group__heading_
 exports[`src/components/link-group/link-group.component.yml link_group__heading_level = null 1`] = `
 <DocumentFragment>
   <div
-    class="container container--link-group"
+    class="container container--link-group js-container"
     data-align-container-intro="left"
     data-component-alignment="left"
     data-component-layout="stacked"
@@ -28387,7 +28387,7 @@ exports[`src/components/link-group/link-group.component.yml link_group__heading_
 exports[`src/components/link-group/link-group.component.yml link_group__theme = "default" 1`] = `
 <DocumentFragment>
   <div
-    class="container container--link-group"
+    class="container container--link-group js-container"
     data-align-container-intro="left"
     data-component-alignment="left"
     data-component-layout="stacked"
@@ -28497,7 +28497,7 @@ exports[`src/components/link-group/link-group.component.yml link_group__theme = 
 exports[`src/components/link-group/link-group.component.yml link_group__theme = null 1`] = `
 <DocumentFragment>
   <div
-    class="container container--link-group"
+    class="container container--link-group js-container"
     data-align-container-intro="left"
     data-component-alignment="left"
     data-component-layout="stacked"
@@ -28606,7 +28606,7 @@ exports[`src/components/link-group/link-group.component.yml link_group__theme = 
 exports[`src/components/link-group/link-group.component.yml link_group__theme__variation = "dark" 1`] = `
 <DocumentFragment>
   <div
-    class="container container--link-group"
+    class="container container--link-group js-container"
     data-align-container-intro="left"
     data-component-alignment="left"
     data-component-layout="stacked"
@@ -28716,7 +28716,7 @@ exports[`src/components/link-group/link-group.component.yml link_group__theme__v
 exports[`src/components/link-group/link-group.component.yml link_group__theme__variation = "light" 1`] = `
 <DocumentFragment>
   <div
-    class="container container--link-group"
+    class="container container--link-group js-container"
     data-align-container-intro="left"
     data-component-alignment="left"
     data-component-layout="stacked"
@@ -28826,7 +28826,7 @@ exports[`src/components/link-group/link-group.component.yml link_group__theme__v
 exports[`src/components/link-group/link-group.component.yml link_group__theme__variation = null 1`] = `
 <DocumentFragment>
   <div
-    class="container container--link-group"
+    class="container container--link-group js-container"
     data-align-container-intro="left"
     data-component-alignment="left"
     data-component-layout="stacked"
@@ -28935,7 +28935,7 @@ exports[`src/components/link-group/link-group.component.yml link_group__theme__v
 exports[`src/components/link-group/link-group.component.yml link_group__width = "content" 1`] = `
 <DocumentFragment>
   <div
-    class="container container--link-group"
+    class="container container--link-group js-container"
     data-align-container-intro="left"
     data-component-alignment="left"
     data-component-layout="stacked"
@@ -29044,7 +29044,7 @@ exports[`src/components/link-group/link-group.component.yml link_group__width = 
 exports[`src/components/link-group/link-group.component.yml link_group__width = "full" 1`] = `
 <DocumentFragment>
   <div
-    class="container container--link-group"
+    class="container container--link-group js-container"
     data-align-container-intro="left"
     data-component-alignment="left"
     data-component-layout="stacked"
@@ -29153,7 +29153,7 @@ exports[`src/components/link-group/link-group.component.yml link_group__width = 
 exports[`src/components/link-group/link-group.component.yml link_group__width = "narrow" 1`] = `
 <DocumentFragment>
   <div
-    class="container container--link-group"
+    class="container container--link-group js-container"
     data-align-container-intro="left"
     data-component-alignment="left"
     data-component-layout="stacked"
@@ -29262,7 +29262,7 @@ exports[`src/components/link-group/link-group.component.yml link_group__width = 
 exports[`src/components/link-group/link-group.component.yml link_group__width = "wide" 1`] = `
 <DocumentFragment>
   <div
-    class="container container--link-group"
+    class="container container--link-group js-container"
     data-align-container-intro="left"
     data-component-alignment="left"
     data-component-layout="stacked"
@@ -29371,7 +29371,7 @@ exports[`src/components/link-group/link-group.component.yml link_group__width = 
 exports[`src/components/link-group/link-group.component.yml link_group__width = null 1`] = `
 <DocumentFragment>
   <div
-    class="container container--link-group"
+    class="container container--link-group js-container"
     data-align-container-intro="left"
     data-component-alignment="left"
     data-component-layout="stacked"
@@ -29480,7 +29480,7 @@ exports[`src/components/link-group/link-group.component.yml link_group__width = 
 exports[`src/components/link-group/link-group.component.yml schema args 1`] = `
 <DocumentFragment>
   <div
-    class="container container--link-group"
+    class="container container--link-group js-container"
     data-align-container-intro="left"
     data-component-alignment="left"
     data-component-layout="stacked"
@@ -29825,7 +29825,7 @@ exports[`src/components/logo/logo.component.yml schema args 1`] = `
 exports[`src/components/media-box/media-box.component.yml CMS attributes 1`] = `
 <DocumentFragment>
   <div
-    class="container"
+    class="container js-container"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-layout="stacked"
@@ -29871,7 +29871,7 @@ exports[`src/components/media-box/media-box.component.yml CMS attributes 1`] = `
 exports[`src/components/media-box/media-box.component.yml media_box__heading_level = "2" 1`] = `
 <DocumentFragment>
   <div
-    class="container"
+    class="container js-container"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-layout="stacked"
@@ -29915,7 +29915,7 @@ exports[`src/components/media-box/media-box.component.yml media_box__heading_lev
 exports[`src/components/media-box/media-box.component.yml media_box__heading_level = "3" 1`] = `
 <DocumentFragment>
   <div
-    class="container"
+    class="container js-container"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-layout="stacked"
@@ -29959,7 +29959,7 @@ exports[`src/components/media-box/media-box.component.yml media_box__heading_lev
 exports[`src/components/media-box/media-box.component.yml media_box__heading_level = "4" 1`] = `
 <DocumentFragment>
   <div
-    class="container"
+    class="container js-container"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-layout="stacked"
@@ -30003,7 +30003,7 @@ exports[`src/components/media-box/media-box.component.yml media_box__heading_lev
 exports[`src/components/media-box/media-box.component.yml media_box__heading_level = "5" 1`] = `
 <DocumentFragment>
   <div
-    class="container"
+    class="container js-container"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-layout="stacked"
@@ -30047,7 +30047,7 @@ exports[`src/components/media-box/media-box.component.yml media_box__heading_lev
 exports[`src/components/media-box/media-box.component.yml media_box__heading_level = "6" 1`] = `
 <DocumentFragment>
   <div
-    class="container"
+    class="container js-container"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-layout="stacked"
@@ -30091,7 +30091,7 @@ exports[`src/components/media-box/media-box.component.yml media_box__heading_lev
 exports[`src/components/media-box/media-box.component.yml media_box__heading_level = 2 1`] = `
 <DocumentFragment>
   <div
-    class="container"
+    class="container js-container"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-layout="stacked"
@@ -30135,7 +30135,7 @@ exports[`src/components/media-box/media-box.component.yml media_box__heading_lev
 exports[`src/components/media-box/media-box.component.yml media_box__heading_level = 3 1`] = `
 <DocumentFragment>
   <div
-    class="container"
+    class="container js-container"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-layout="stacked"
@@ -30179,7 +30179,7 @@ exports[`src/components/media-box/media-box.component.yml media_box__heading_lev
 exports[`src/components/media-box/media-box.component.yml media_box__heading_level = 4 1`] = `
 <DocumentFragment>
   <div
-    class="container"
+    class="container js-container"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-layout="stacked"
@@ -30223,7 +30223,7 @@ exports[`src/components/media-box/media-box.component.yml media_box__heading_lev
 exports[`src/components/media-box/media-box.component.yml media_box__heading_level = 5 1`] = `
 <DocumentFragment>
   <div
-    class="container"
+    class="container js-container"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-layout="stacked"
@@ -30267,7 +30267,7 @@ exports[`src/components/media-box/media-box.component.yml media_box__heading_lev
 exports[`src/components/media-box/media-box.component.yml media_box__heading_level = 6 1`] = `
 <DocumentFragment>
   <div
-    class="container"
+    class="container js-container"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-layout="stacked"
@@ -30311,7 +30311,7 @@ exports[`src/components/media-box/media-box.component.yml media_box__heading_lev
 exports[`src/components/media-box/media-box.component.yml media_box__heading_level = null 1`] = `
 <DocumentFragment>
   <div
-    class="container"
+    class="container js-container"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-layout="stacked"
@@ -30355,7 +30355,7 @@ exports[`src/components/media-box/media-box.component.yml media_box__heading_lev
 exports[`src/components/media-box/media-box.component.yml media_box__image__loading = "eager" 1`] = `
 <DocumentFragment>
   <div
-    class="container"
+    class="container js-container"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-layout="stacked"
@@ -30399,7 +30399,7 @@ exports[`src/components/media-box/media-box.component.yml media_box__image__load
 exports[`src/components/media-box/media-box.component.yml media_box__image__loading = "lazy" 1`] = `
 <DocumentFragment>
   <div
-    class="container"
+    class="container js-container"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-layout="stacked"
@@ -30443,7 +30443,7 @@ exports[`src/components/media-box/media-box.component.yml media_box__image__load
 exports[`src/components/media-box/media-box.component.yml media_box__image__loading = null 1`] = `
 <DocumentFragment>
   <div
-    class="container"
+    class="container js-container"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-layout="stacked"
@@ -30487,7 +30487,7 @@ exports[`src/components/media-box/media-box.component.yml media_box__image__load
 exports[`src/components/media-box/media-box.component.yml media_box__spacing = "four" 1`] = `
 <DocumentFragment>
   <div
-    class="container"
+    class="container js-container"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-layout="stacked"
@@ -30531,7 +30531,7 @@ exports[`src/components/media-box/media-box.component.yml media_box__spacing = "
 exports[`src/components/media-box/media-box.component.yml media_box__spacing = "four-bottom" 1`] = `
 <DocumentFragment>
   <div
-    class="container"
+    class="container js-container"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-layout="stacked"
@@ -30575,7 +30575,7 @@ exports[`src/components/media-box/media-box.component.yml media_box__spacing = "
 exports[`src/components/media-box/media-box.component.yml media_box__spacing = "four-top" 1`] = `
 <DocumentFragment>
   <div
-    class="container"
+    class="container js-container"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-layout="stacked"
@@ -30619,7 +30619,7 @@ exports[`src/components/media-box/media-box.component.yml media_box__spacing = "
 exports[`src/components/media-box/media-box.component.yml media_box__spacing = "half" 1`] = `
 <DocumentFragment>
   <div
-    class="container"
+    class="container js-container"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-layout="stacked"
@@ -30663,7 +30663,7 @@ exports[`src/components/media-box/media-box.component.yml media_box__spacing = "
 exports[`src/components/media-box/media-box.component.yml media_box__spacing = "half-bottom" 1`] = `
 <DocumentFragment>
   <div
-    class="container"
+    class="container js-container"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-layout="stacked"
@@ -30707,7 +30707,7 @@ exports[`src/components/media-box/media-box.component.yml media_box__spacing = "
 exports[`src/components/media-box/media-box.component.yml media_box__spacing = "half-top" 1`] = `
 <DocumentFragment>
   <div
-    class="container"
+    class="container js-container"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-layout="stacked"
@@ -30751,7 +30751,7 @@ exports[`src/components/media-box/media-box.component.yml media_box__spacing = "
 exports[`src/components/media-box/media-box.component.yml media_box__spacing = "none" 1`] = `
 <DocumentFragment>
   <div
-    class="container"
+    class="container js-container"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-layout="stacked"
@@ -30795,7 +30795,7 @@ exports[`src/components/media-box/media-box.component.yml media_box__spacing = "
 exports[`src/components/media-box/media-box.component.yml media_box__spacing = "none-bottom" 1`] = `
 <DocumentFragment>
   <div
-    class="container"
+    class="container js-container"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-layout="stacked"
@@ -30839,7 +30839,7 @@ exports[`src/components/media-box/media-box.component.yml media_box__spacing = "
 exports[`src/components/media-box/media-box.component.yml media_box__spacing = "none-top" 1`] = `
 <DocumentFragment>
   <div
-    class="container"
+    class="container js-container"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-layout="stacked"
@@ -30883,7 +30883,7 @@ exports[`src/components/media-box/media-box.component.yml media_box__spacing = "
 exports[`src/components/media-box/media-box.component.yml media_box__spacing = "one" 1`] = `
 <DocumentFragment>
   <div
-    class="container"
+    class="container js-container"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-layout="stacked"
@@ -30927,7 +30927,7 @@ exports[`src/components/media-box/media-box.component.yml media_box__spacing = "
 exports[`src/components/media-box/media-box.component.yml media_box__spacing = "one-bottom" 1`] = `
 <DocumentFragment>
   <div
-    class="container"
+    class="container js-container"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-layout="stacked"
@@ -30971,7 +30971,7 @@ exports[`src/components/media-box/media-box.component.yml media_box__spacing = "
 exports[`src/components/media-box/media-box.component.yml media_box__spacing = "one-top" 1`] = `
 <DocumentFragment>
   <div
-    class="container"
+    class="container js-container"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-layout="stacked"
@@ -31015,7 +31015,7 @@ exports[`src/components/media-box/media-box.component.yml media_box__spacing = "
 exports[`src/components/media-box/media-box.component.yml media_box__spacing = "quarter" 1`] = `
 <DocumentFragment>
   <div
-    class="container"
+    class="container js-container"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-layout="stacked"
@@ -31059,7 +31059,7 @@ exports[`src/components/media-box/media-box.component.yml media_box__spacing = "
 exports[`src/components/media-box/media-box.component.yml media_box__spacing = "quarter-bottom" 1`] = `
 <DocumentFragment>
   <div
-    class="container"
+    class="container js-container"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-layout="stacked"
@@ -31103,7 +31103,7 @@ exports[`src/components/media-box/media-box.component.yml media_box__spacing = "
 exports[`src/components/media-box/media-box.component.yml media_box__spacing = "quarter-top" 1`] = `
 <DocumentFragment>
   <div
-    class="container"
+    class="container js-container"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-layout="stacked"
@@ -31147,7 +31147,7 @@ exports[`src/components/media-box/media-box.component.yml media_box__spacing = "
 exports[`src/components/media-box/media-box.component.yml media_box__spacing = "three" 1`] = `
 <DocumentFragment>
   <div
-    class="container"
+    class="container js-container"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-layout="stacked"
@@ -31191,7 +31191,7 @@ exports[`src/components/media-box/media-box.component.yml media_box__spacing = "
 exports[`src/components/media-box/media-box.component.yml media_box__spacing = "three-bottom" 1`] = `
 <DocumentFragment>
   <div
-    class="container"
+    class="container js-container"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-layout="stacked"
@@ -31235,7 +31235,7 @@ exports[`src/components/media-box/media-box.component.yml media_box__spacing = "
 exports[`src/components/media-box/media-box.component.yml media_box__spacing = "three-top" 1`] = `
 <DocumentFragment>
   <div
-    class="container"
+    class="container js-container"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-layout="stacked"
@@ -31279,7 +31279,7 @@ exports[`src/components/media-box/media-box.component.yml media_box__spacing = "
 exports[`src/components/media-box/media-box.component.yml media_box__spacing = "two" 1`] = `
 <DocumentFragment>
   <div
-    class="container"
+    class="container js-container"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-layout="stacked"
@@ -31323,7 +31323,7 @@ exports[`src/components/media-box/media-box.component.yml media_box__spacing = "
 exports[`src/components/media-box/media-box.component.yml media_box__spacing = "two-bottom" 1`] = `
 <DocumentFragment>
   <div
-    class="container"
+    class="container js-container"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-layout="stacked"
@@ -31367,7 +31367,7 @@ exports[`src/components/media-box/media-box.component.yml media_box__spacing = "
 exports[`src/components/media-box/media-box.component.yml media_box__spacing = "two-top" 1`] = `
 <DocumentFragment>
   <div
-    class="container"
+    class="container js-container"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-layout="stacked"
@@ -31411,7 +31411,7 @@ exports[`src/components/media-box/media-box.component.yml media_box__spacing = "
 exports[`src/components/media-box/media-box.component.yml media_box__spacing = null 1`] = `
 <DocumentFragment>
   <div
-    class="container"
+    class="container js-container"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-layout="stacked"
@@ -31455,7 +31455,7 @@ exports[`src/components/media-box/media-box.component.yml media_box__spacing = n
 exports[`src/components/media-box/media-box.component.yml media_box__theme__variation = "dark" 1`] = `
 <DocumentFragment>
   <div
-    class="container"
+    class="container js-container"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-layout="stacked"
@@ -31500,7 +31500,7 @@ exports[`src/components/media-box/media-box.component.yml media_box__theme__vari
 exports[`src/components/media-box/media-box.component.yml media_box__theme__variation = "light" 1`] = `
 <DocumentFragment>
   <div
-    class="container"
+    class="container js-container"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-layout="stacked"
@@ -31545,7 +31545,7 @@ exports[`src/components/media-box/media-box.component.yml media_box__theme__vari
 exports[`src/components/media-box/media-box.component.yml media_box__theme__variation = null 1`] = `
 <DocumentFragment>
   <div
-    class="container"
+    class="container js-container"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-layout="stacked"
@@ -31589,7 +31589,7 @@ exports[`src/components/media-box/media-box.component.yml media_box__theme__vari
 exports[`src/components/media-box/media-box.component.yml media_box__type = "image" 1`] = `
 <DocumentFragment>
   <div
-    class="container"
+    class="container js-container"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-layout="stacked"
@@ -31633,7 +31633,7 @@ exports[`src/components/media-box/media-box.component.yml media_box__type = "ima
 exports[`src/components/media-box/media-box.component.yml media_box__type = "video" 1`] = `
 <DocumentFragment>
   <div
-    class="container"
+    class="container js-container"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-layout="stacked"
@@ -31666,7 +31666,7 @@ exports[`src/components/media-box/media-box.component.yml media_box__type = "vid
 exports[`src/components/media-box/media-box.component.yml media_box__type = null 1`] = `
 <DocumentFragment>
   <div
-    class="container"
+    class="container js-container"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-layout="stacked"
@@ -31710,7 +31710,7 @@ exports[`src/components/media-box/media-box.component.yml media_box__type = null
 exports[`src/components/media-box/media-box.component.yml media_box__video__aspect_ratio = "1:1" 1`] = `
 <DocumentFragment>
   <div
-    class="container"
+    class="container js-container"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-layout="stacked"
@@ -31754,7 +31754,7 @@ exports[`src/components/media-box/media-box.component.yml media_box__video__aspe
 exports[`src/components/media-box/media-box.component.yml media_box__video__aspect_ratio = "4:3" 1`] = `
 <DocumentFragment>
   <div
-    class="container"
+    class="container js-container"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-layout="stacked"
@@ -31798,7 +31798,7 @@ exports[`src/components/media-box/media-box.component.yml media_box__video__aspe
 exports[`src/components/media-box/media-box.component.yml media_box__video__aspect_ratio = "16:9" 1`] = `
 <DocumentFragment>
   <div
-    class="container"
+    class="container js-container"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-layout="stacked"
@@ -31842,7 +31842,7 @@ exports[`src/components/media-box/media-box.component.yml media_box__video__aspe
 exports[`src/components/media-box/media-box.component.yml media_box__video__aspect_ratio = null 1`] = `
 <DocumentFragment>
   <div
-    class="container"
+    class="container js-container"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-layout="stacked"
@@ -31886,7 +31886,7 @@ exports[`src/components/media-box/media-box.component.yml media_box__video__aspe
 exports[`src/components/media-box/media-box.component.yml media_box__video__type = "embed" 1`] = `
 <DocumentFragment>
   <div
-    class="container"
+    class="container js-container"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-layout="stacked"
@@ -31930,7 +31930,7 @@ exports[`src/components/media-box/media-box.component.yml media_box__video__type
 exports[`src/components/media-box/media-box.component.yml media_box__video__type = "html5" 1`] = `
 <DocumentFragment>
   <div
-    class="container"
+    class="container js-container"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-layout="stacked"
@@ -31974,7 +31974,7 @@ exports[`src/components/media-box/media-box.component.yml media_box__video__type
 exports[`src/components/media-box/media-box.component.yml media_box__video__type = null 1`] = `
 <DocumentFragment>
   <div
-    class="container"
+    class="container js-container"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-layout="stacked"
@@ -32018,7 +32018,7 @@ exports[`src/components/media-box/media-box.component.yml media_box__video__type
 exports[`src/components/media-box/media-box.component.yml media_box__width = "content" 1`] = `
 <DocumentFragment>
   <div
-    class="container"
+    class="container js-container"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-layout="stacked"
@@ -32062,7 +32062,7 @@ exports[`src/components/media-box/media-box.component.yml media_box__width = "co
 exports[`src/components/media-box/media-box.component.yml media_box__width = "full" 1`] = `
 <DocumentFragment>
   <div
-    class="container"
+    class="container js-container"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-layout="stacked"
@@ -32106,7 +32106,7 @@ exports[`src/components/media-box/media-box.component.yml media_box__width = "fu
 exports[`src/components/media-box/media-box.component.yml media_box__width = "narrow" 1`] = `
 <DocumentFragment>
   <div
-    class="container"
+    class="container js-container"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-layout="stacked"
@@ -32150,7 +32150,7 @@ exports[`src/components/media-box/media-box.component.yml media_box__width = "na
 exports[`src/components/media-box/media-box.component.yml media_box__width = "wide" 1`] = `
 <DocumentFragment>
   <div
-    class="container"
+    class="container js-container"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-layout="stacked"
@@ -32194,7 +32194,7 @@ exports[`src/components/media-box/media-box.component.yml media_box__width = "wi
 exports[`src/components/media-box/media-box.component.yml media_box__width = null 1`] = `
 <DocumentFragment>
   <div
-    class="container"
+    class="container js-container"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-layout="stacked"
@@ -32238,7 +32238,7 @@ exports[`src/components/media-box/media-box.component.yml media_box__width = nul
 exports[`src/components/media-box/media-box.component.yml schema args 1`] = `
 <DocumentFragment>
   <div
-    class="container"
+    class="container js-container"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-layout="stacked"
@@ -35610,7 +35610,7 @@ exports[`src/components/offcanvas/offcanvas.component.yml schema args 1`] = `
 exports[`src/components/page-title/page-title.component.yml CMS attributes 1`] = `
 <DocumentFragment>
   <div
-    class="container"
+    class="container js-container"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-layout="stacked"
@@ -35651,7 +35651,7 @@ exports[`src/components/page-title/page-title.component.yml CMS attributes 1`] =
 exports[`src/components/page-title/page-title.component.yml page_title__alignment = "center" 1`] = `
 <DocumentFragment>
   <div
-    class="container"
+    class="container js-container"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-layout="stacked"
@@ -35690,7 +35690,7 @@ exports[`src/components/page-title/page-title.component.yml page_title__alignmen
 exports[`src/components/page-title/page-title.component.yml page_title__alignment = "left" 1`] = `
 <DocumentFragment>
   <div
-    class="container"
+    class="container js-container"
     data-align-container-intro="left"
     data-component-alignment="left"
     data-component-layout="stacked"
@@ -35729,7 +35729,7 @@ exports[`src/components/page-title/page-title.component.yml page_title__alignmen
 exports[`src/components/page-title/page-title.component.yml page_title__alignment = "right" 1`] = `
 <DocumentFragment>
   <div
-    class="container"
+    class="container js-container"
     data-align-container-intro="left"
     data-component-alignment="right"
     data-component-layout="stacked"
@@ -35768,7 +35768,7 @@ exports[`src/components/page-title/page-title.component.yml page_title__alignmen
 exports[`src/components/page-title/page-title.component.yml page_title__alignment = null 1`] = `
 <DocumentFragment>
   <div
-    class="container"
+    class="container js-container"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-layout="stacked"
@@ -35807,7 +35807,7 @@ exports[`src/components/page-title/page-title.component.yml page_title__alignmen
 exports[`src/components/page-title/page-title.component.yml page_title__layout = "inline" 1`] = `
 <DocumentFragment>
   <div
-    class="container"
+    class="container js-container"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-layout="stacked"
@@ -35846,7 +35846,7 @@ exports[`src/components/page-title/page-title.component.yml page_title__layout =
 exports[`src/components/page-title/page-title.component.yml page_title__layout = "stacked" 1`] = `
 <DocumentFragment>
   <div
-    class="container"
+    class="container js-container"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-layout="stacked"
@@ -35885,7 +35885,7 @@ exports[`src/components/page-title/page-title.component.yml page_title__layout =
 exports[`src/components/page-title/page-title.component.yml page_title__layout = null 1`] = `
 <DocumentFragment>
   <div
-    class="container"
+    class="container js-container"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-layout="stacked"
@@ -35924,7 +35924,7 @@ exports[`src/components/page-title/page-title.component.yml page_title__layout =
 exports[`src/components/page-title/page-title.component.yml page_title__media_alignment = "left" 1`] = `
 <DocumentFragment>
   <div
-    class="container"
+    class="container js-container"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-layout="stacked"
@@ -35963,7 +35963,7 @@ exports[`src/components/page-title/page-title.component.yml page_title__media_al
 exports[`src/components/page-title/page-title.component.yml page_title__media_alignment = "right" 1`] = `
 <DocumentFragment>
   <div
-    class="container"
+    class="container js-container"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-layout="stacked"
@@ -36002,7 +36002,7 @@ exports[`src/components/page-title/page-title.component.yml page_title__media_al
 exports[`src/components/page-title/page-title.component.yml page_title__media_alignment = null 1`] = `
 <DocumentFragment>
   <div
-    class="container"
+    class="container js-container"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-layout="stacked"
@@ -36041,7 +36041,7 @@ exports[`src/components/page-title/page-title.component.yml page_title__media_al
 exports[`src/components/page-title/page-title.component.yml page_title__theme__variation = "dark" 1`] = `
 <DocumentFragment>
   <div
-    class="container"
+    class="container js-container"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-layout="stacked"
@@ -36081,7 +36081,7 @@ exports[`src/components/page-title/page-title.component.yml page_title__theme__v
 exports[`src/components/page-title/page-title.component.yml page_title__theme__variation = "light" 1`] = `
 <DocumentFragment>
   <div
-    class="container"
+    class="container js-container"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-layout="stacked"
@@ -36121,7 +36121,7 @@ exports[`src/components/page-title/page-title.component.yml page_title__theme__v
 exports[`src/components/page-title/page-title.component.yml page_title__theme__variation = null 1`] = `
 <DocumentFragment>
   <div
-    class="container"
+    class="container js-container"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-layout="stacked"
@@ -36160,7 +36160,7 @@ exports[`src/components/page-title/page-title.component.yml page_title__theme__v
 exports[`src/components/page-title/page-title.component.yml page_title__width = "content" 1`] = `
 <DocumentFragment>
   <div
-    class="container"
+    class="container js-container"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-layout="stacked"
@@ -36199,7 +36199,7 @@ exports[`src/components/page-title/page-title.component.yml page_title__width = 
 exports[`src/components/page-title/page-title.component.yml page_title__width = "full" 1`] = `
 <DocumentFragment>
   <div
-    class="container"
+    class="container js-container"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-layout="stacked"
@@ -36238,7 +36238,7 @@ exports[`src/components/page-title/page-title.component.yml page_title__width = 
 exports[`src/components/page-title/page-title.component.yml page_title__width = "narrow" 1`] = `
 <DocumentFragment>
   <div
-    class="container"
+    class="container js-container"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-layout="stacked"
@@ -36277,7 +36277,7 @@ exports[`src/components/page-title/page-title.component.yml page_title__width = 
 exports[`src/components/page-title/page-title.component.yml page_title__width = "wide" 1`] = `
 <DocumentFragment>
   <div
-    class="container"
+    class="container js-container"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-layout="stacked"
@@ -36316,7 +36316,7 @@ exports[`src/components/page-title/page-title.component.yml page_title__width = 
 exports[`src/components/page-title/page-title.component.yml page_title__width = null 1`] = `
 <DocumentFragment>
   <div
-    class="container"
+    class="container js-container"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-layout="stacked"
@@ -36355,7 +36355,7 @@ exports[`src/components/page-title/page-title.component.yml page_title__width = 
 exports[`src/components/page-title/page-title.component.yml schema args 1`] = `
 <DocumentFragment>
   <div
-    class="container"
+    class="container js-container"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-layout="stacked"
@@ -36514,7 +36514,7 @@ exports[`src/components/search/search.component.yml schema args 1`] = `
 exports[`src/components/stats-group/stats-group.component.yml CMS attributes 1`] = `
 <DocumentFragment>
   <section
-    class="container"
+    class="container js-container"
     data-align-container-intro="left"
     data-component-alignment="left"
     data-component-layout="stacked"
@@ -36609,7 +36609,7 @@ exports[`src/components/stats-group/stats-group.component.yml CMS attributes 1`]
 exports[`src/components/stats-group/stats-group.component.yml schema args 1`] = `
 <DocumentFragment>
   <section
-    class="container"
+    class="container js-container"
     data-align-container-intro="left"
     data-component-alignment="left"
     data-component-layout="stacked"
@@ -36702,7 +36702,7 @@ exports[`src/components/stats-group/stats-group.component.yml schema args 1`] = 
 exports[`src/components/stats-group/stats-group.component.yml stats_group__alignment = "center" 1`] = `
 <DocumentFragment>
   <section
-    class="container"
+    class="container js-container"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-layout="stacked"
@@ -36795,7 +36795,7 @@ exports[`src/components/stats-group/stats-group.component.yml stats_group__align
 exports[`src/components/stats-group/stats-group.component.yml stats_group__alignment = "left" 1`] = `
 <DocumentFragment>
   <section
-    class="container"
+    class="container js-container"
     data-align-container-intro="left"
     data-component-alignment="left"
     data-component-layout="stacked"
@@ -36888,7 +36888,7 @@ exports[`src/components/stats-group/stats-group.component.yml stats_group__align
 exports[`src/components/stats-group/stats-group.component.yml stats_group__alignment = "right" 1`] = `
 <DocumentFragment>
   <section
-    class="container"
+    class="container js-container"
     data-align-container-intro="left"
     data-component-alignment="right"
     data-component-layout="stacked"
@@ -36981,7 +36981,7 @@ exports[`src/components/stats-group/stats-group.component.yml stats_group__align
 exports[`src/components/stats-group/stats-group.component.yml stats_group__alignment = null 1`] = `
 <DocumentFragment>
   <section
-    class="container"
+    class="container js-container"
     data-align-container-intro="left"
     data-component-alignment="left"
     data-component-layout="stacked"
@@ -37074,7 +37074,7 @@ exports[`src/components/stats-group/stats-group.component.yml stats_group__align
 exports[`src/components/stats-group/stats-group.component.yml stats_group__grid_columns = 1 1`] = `
 <DocumentFragment>
   <section
-    class="container"
+    class="container js-container"
     data-align-container-intro="left"
     data-component-alignment="left"
     data-component-layout="stacked"
@@ -37167,7 +37167,7 @@ exports[`src/components/stats-group/stats-group.component.yml stats_group__grid_
 exports[`src/components/stats-group/stats-group.component.yml stats_group__grid_columns = 2 1`] = `
 <DocumentFragment>
   <section
-    class="container"
+    class="container js-container"
     data-align-container-intro="left"
     data-component-alignment="left"
     data-component-layout="stacked"
@@ -37260,7 +37260,7 @@ exports[`src/components/stats-group/stats-group.component.yml stats_group__grid_
 exports[`src/components/stats-group/stats-group.component.yml stats_group__grid_columns = 3 1`] = `
 <DocumentFragment>
   <section
-    class="container"
+    class="container js-container"
     data-align-container-intro="left"
     data-component-alignment="left"
     data-component-layout="stacked"
@@ -37353,7 +37353,7 @@ exports[`src/components/stats-group/stats-group.component.yml stats_group__grid_
 exports[`src/components/stats-group/stats-group.component.yml stats_group__grid_columns = 4 1`] = `
 <DocumentFragment>
   <section
-    class="container"
+    class="container js-container"
     data-align-container-intro="left"
     data-component-alignment="left"
     data-component-layout="stacked"
@@ -37446,7 +37446,7 @@ exports[`src/components/stats-group/stats-group.component.yml stats_group__grid_
 exports[`src/components/stats-group/stats-group.component.yml stats_group__grid_columns = 5 1`] = `
 <DocumentFragment>
   <section
-    class="container"
+    class="container js-container"
     data-align-container-intro="left"
     data-component-alignment="left"
     data-component-layout="stacked"
@@ -37539,7 +37539,7 @@ exports[`src/components/stats-group/stats-group.component.yml stats_group__grid_
 exports[`src/components/stats-group/stats-group.component.yml stats_group__grid_columns = 6 1`] = `
 <DocumentFragment>
   <section
-    class="container"
+    class="container js-container"
     data-align-container-intro="left"
     data-component-alignment="left"
     data-component-layout="stacked"
@@ -37632,7 +37632,7 @@ exports[`src/components/stats-group/stats-group.component.yml stats_group__grid_
 exports[`src/components/stats-group/stats-group.component.yml stats_group__grid_columns = null 1`] = `
 <DocumentFragment>
   <section
-    class="container"
+    class="container js-container"
     data-align-container-intro="left"
     data-component-alignment="left"
     data-component-layout="stacked"
@@ -37725,7 +37725,7 @@ exports[`src/components/stats-group/stats-group.component.yml stats_group__grid_
 exports[`src/components/stats-group/stats-group.component.yml stats_group__heading_level = 2 1`] = `
 <DocumentFragment>
   <section
-    class="container"
+    class="container js-container"
     data-align-container-intro="left"
     data-component-alignment="left"
     data-component-layout="stacked"
@@ -37818,7 +37818,7 @@ exports[`src/components/stats-group/stats-group.component.yml stats_group__headi
 exports[`src/components/stats-group/stats-group.component.yml stats_group__heading_level = 3 1`] = `
 <DocumentFragment>
   <section
-    class="container"
+    class="container js-container"
     data-align-container-intro="left"
     data-component-alignment="left"
     data-component-layout="stacked"
@@ -37911,7 +37911,7 @@ exports[`src/components/stats-group/stats-group.component.yml stats_group__headi
 exports[`src/components/stats-group/stats-group.component.yml stats_group__heading_level = 4 1`] = `
 <DocumentFragment>
   <section
-    class="container"
+    class="container js-container"
     data-align-container-intro="left"
     data-component-alignment="left"
     data-component-layout="stacked"
@@ -38004,7 +38004,7 @@ exports[`src/components/stats-group/stats-group.component.yml stats_group__headi
 exports[`src/components/stats-group/stats-group.component.yml stats_group__heading_level = 5 1`] = `
 <DocumentFragment>
   <section
-    class="container"
+    class="container js-container"
     data-align-container-intro="left"
     data-component-alignment="left"
     data-component-layout="stacked"
@@ -38097,7 +38097,7 @@ exports[`src/components/stats-group/stats-group.component.yml stats_group__headi
 exports[`src/components/stats-group/stats-group.component.yml stats_group__heading_level = 6 1`] = `
 <DocumentFragment>
   <section
-    class="container"
+    class="container js-container"
     data-align-container-intro="left"
     data-component-alignment="left"
     data-component-layout="stacked"
@@ -38190,7 +38190,7 @@ exports[`src/components/stats-group/stats-group.component.yml stats_group__headi
 exports[`src/components/stats-group/stats-group.component.yml stats_group__heading_level = null 1`] = `
 <DocumentFragment>
   <section
-    class="container"
+    class="container js-container"
     data-align-container-intro="left"
     data-component-alignment="left"
     data-component-layout="stacked"
@@ -38283,7 +38283,7 @@ exports[`src/components/stats-group/stats-group.component.yml stats_group__headi
 exports[`src/components/stats-group/stats-group.component.yml stats_group__theme = "default" 1`] = `
 <DocumentFragment>
   <section
-    class="container"
+    class="container js-container"
     data-align-container-intro="left"
     data-component-alignment="left"
     data-component-layout="stacked"
@@ -38377,7 +38377,7 @@ exports[`src/components/stats-group/stats-group.component.yml stats_group__theme
 exports[`src/components/stats-group/stats-group.component.yml stats_group__theme = null 1`] = `
 <DocumentFragment>
   <section
-    class="container"
+    class="container js-container"
     data-align-container-intro="left"
     data-component-alignment="left"
     data-component-layout="stacked"
@@ -38470,7 +38470,7 @@ exports[`src/components/stats-group/stats-group.component.yml stats_group__theme
 exports[`src/components/stats-group/stats-group.component.yml stats_group__theme__variation = "dark" 1`] = `
 <DocumentFragment>
   <section
-    class="container"
+    class="container js-container"
     data-align-container-intro="left"
     data-component-alignment="left"
     data-component-layout="stacked"
@@ -38564,7 +38564,7 @@ exports[`src/components/stats-group/stats-group.component.yml stats_group__theme
 exports[`src/components/stats-group/stats-group.component.yml stats_group__theme__variation = "light" 1`] = `
 <DocumentFragment>
   <section
-    class="container"
+    class="container js-container"
     data-align-container-intro="left"
     data-component-alignment="left"
     data-component-layout="stacked"
@@ -38658,7 +38658,7 @@ exports[`src/components/stats-group/stats-group.component.yml stats_group__theme
 exports[`src/components/stats-group/stats-group.component.yml stats_group__theme__variation = null 1`] = `
 <DocumentFragment>
   <section
-    class="container"
+    class="container js-container"
     data-align-container-intro="left"
     data-component-alignment="left"
     data-component-layout="stacked"
@@ -38751,7 +38751,7 @@ exports[`src/components/stats-group/stats-group.component.yml stats_group__theme
 exports[`src/components/stats-group/stats-group.component.yml stats_group__width = "content" 1`] = `
 <DocumentFragment>
   <section
-    class="container"
+    class="container js-container"
     data-align-container-intro="left"
     data-component-alignment="left"
     data-component-layout="stacked"
@@ -38844,7 +38844,7 @@ exports[`src/components/stats-group/stats-group.component.yml stats_group__width
 exports[`src/components/stats-group/stats-group.component.yml stats_group__width = "full" 1`] = `
 <DocumentFragment>
   <section
-    class="container"
+    class="container js-container"
     data-align-container-intro="left"
     data-component-alignment="left"
     data-component-layout="stacked"
@@ -38937,7 +38937,7 @@ exports[`src/components/stats-group/stats-group.component.yml stats_group__width
 exports[`src/components/stats-group/stats-group.component.yml stats_group__width = "narrow" 1`] = `
 <DocumentFragment>
   <section
-    class="container"
+    class="container js-container"
     data-align-container-intro="left"
     data-component-alignment="left"
     data-component-layout="stacked"
@@ -39030,7 +39030,7 @@ exports[`src/components/stats-group/stats-group.component.yml stats_group__width
 exports[`src/components/stats-group/stats-group.component.yml stats_group__width = "wide" 1`] = `
 <DocumentFragment>
   <section
-    class="container"
+    class="container js-container"
     data-align-container-intro="left"
     data-component-alignment="left"
     data-component-layout="stacked"
@@ -39123,7 +39123,7 @@ exports[`src/components/stats-group/stats-group.component.yml stats_group__width
 exports[`src/components/stats-group/stats-group.component.yml stats_group__width = null 1`] = `
 <DocumentFragment>
   <section
-    class="container"
+    class="container js-container"
     data-align-container-intro="left"
     data-component-alignment="left"
     data-component-layout="stacked"
@@ -39622,7 +39622,7 @@ exports[`src/components/table/table.component.yml schema args 1`] = `
 exports[`src/components/tabs/tabs.component.yml CMS attributes 1`] = `
 <DocumentFragment>
   <div
-    class="container"
+    class="container js-container"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-layout="stacked"
@@ -39773,7 +39773,7 @@ exports[`src/components/tabs/tabs.component.yml CMS attributes 1`] = `
 exports[`src/components/tabs/tabs.component.yml schema args 1`] = `
 <DocumentFragment>
   <div
-    class="container"
+    class="container js-container"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-layout="stacked"
@@ -39923,7 +39923,7 @@ exports[`src/components/tabs/tabs.component.yml schema args 1`] = `
 exports[`src/components/tabs/tabs.component.yml tabs__alignment = "center" 1`] = `
 <DocumentFragment>
   <div
-    class="container"
+    class="container js-container"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-layout="stacked"
@@ -40073,7 +40073,7 @@ exports[`src/components/tabs/tabs.component.yml tabs__alignment = "center" 1`] =
 exports[`src/components/tabs/tabs.component.yml tabs__alignment = "left" 1`] = `
 <DocumentFragment>
   <div
-    class="container"
+    class="container js-container"
     data-align-container-intro="left"
     data-component-alignment="left"
     data-component-layout="stacked"
@@ -40223,7 +40223,7 @@ exports[`src/components/tabs/tabs.component.yml tabs__alignment = "left" 1`] = `
 exports[`src/components/tabs/tabs.component.yml tabs__alignment = "right" 1`] = `
 <DocumentFragment>
   <div
-    class="container"
+    class="container js-container"
     data-align-container-intro="left"
     data-component-alignment="right"
     data-component-layout="stacked"
@@ -40373,7 +40373,7 @@ exports[`src/components/tabs/tabs.component.yml tabs__alignment = "right" 1`] = 
 exports[`src/components/tabs/tabs.component.yml tabs__alignment = null 1`] = `
 <DocumentFragment>
   <div
-    class="container"
+    class="container js-container"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-layout="stacked"
@@ -40523,7 +40523,7 @@ exports[`src/components/tabs/tabs.component.yml tabs__alignment = null 1`] = `
 exports[`src/components/tabs/tabs.component.yml tabs__display = "horizontal-plain" 1`] = `
 <DocumentFragment>
   <div
-    class="container"
+    class="container js-container"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-layout="stacked"
@@ -40673,7 +40673,7 @@ exports[`src/components/tabs/tabs.component.yml tabs__display = "horizontal-plai
 exports[`src/components/tabs/tabs.component.yml tabs__display = null 1`] = `
 <DocumentFragment>
   <div
-    class="container"
+    class="container js-container"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-layout="stacked"
@@ -40823,7 +40823,7 @@ exports[`src/components/tabs/tabs.component.yml tabs__display = null 1`] = `
 exports[`src/components/tabs/tabs.component.yml tabs__heading_level = 2 1`] = `
 <DocumentFragment>
   <div
-    class="container"
+    class="container js-container"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-layout="stacked"
@@ -40973,7 +40973,7 @@ exports[`src/components/tabs/tabs.component.yml tabs__heading_level = 2 1`] = `
 exports[`src/components/tabs/tabs.component.yml tabs__heading_level = 3 1`] = `
 <DocumentFragment>
   <div
-    class="container"
+    class="container js-container"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-layout="stacked"
@@ -41123,7 +41123,7 @@ exports[`src/components/tabs/tabs.component.yml tabs__heading_level = 3 1`] = `
 exports[`src/components/tabs/tabs.component.yml tabs__heading_level = 4 1`] = `
 <DocumentFragment>
   <div
-    class="container"
+    class="container js-container"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-layout="stacked"
@@ -41273,7 +41273,7 @@ exports[`src/components/tabs/tabs.component.yml tabs__heading_level = 4 1`] = `
 exports[`src/components/tabs/tabs.component.yml tabs__heading_level = 5 1`] = `
 <DocumentFragment>
   <div
-    class="container"
+    class="container js-container"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-layout="stacked"
@@ -41423,7 +41423,7 @@ exports[`src/components/tabs/tabs.component.yml tabs__heading_level = 5 1`] = `
 exports[`src/components/tabs/tabs.component.yml tabs__heading_level = 6 1`] = `
 <DocumentFragment>
   <div
-    class="container"
+    class="container js-container"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-layout="stacked"
@@ -41573,7 +41573,7 @@ exports[`src/components/tabs/tabs.component.yml tabs__heading_level = 6 1`] = `
 exports[`src/components/tabs/tabs.component.yml tabs__heading_level = null 1`] = `
 <DocumentFragment>
   <div
-    class="container"
+    class="container js-container"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-layout="stacked"
@@ -41723,7 +41723,7 @@ exports[`src/components/tabs/tabs.component.yml tabs__heading_level = null 1`] =
 exports[`src/components/tabs/tabs.component.yml tabs__theme = "default" 1`] = `
 <DocumentFragment>
   <div
-    class="container"
+    class="container js-container"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-layout="stacked"
@@ -41874,7 +41874,7 @@ exports[`src/components/tabs/tabs.component.yml tabs__theme = "default" 1`] = `
 exports[`src/components/tabs/tabs.component.yml tabs__theme = null 1`] = `
 <DocumentFragment>
   <div
-    class="container"
+    class="container js-container"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-layout="stacked"
@@ -42024,7 +42024,7 @@ exports[`src/components/tabs/tabs.component.yml tabs__theme = null 1`] = `
 exports[`src/components/tabs/tabs.component.yml tabs__theme__variation = "dark" 1`] = `
 <DocumentFragment>
   <div
-    class="container"
+    class="container js-container"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-layout="stacked"
@@ -42175,7 +42175,7 @@ exports[`src/components/tabs/tabs.component.yml tabs__theme__variation = "dark" 
 exports[`src/components/tabs/tabs.component.yml tabs__theme__variation = "light" 1`] = `
 <DocumentFragment>
   <div
-    class="container"
+    class="container js-container"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-layout="stacked"
@@ -42326,7 +42326,7 @@ exports[`src/components/tabs/tabs.component.yml tabs__theme__variation = "light"
 exports[`src/components/tabs/tabs.component.yml tabs__theme__variation = null 1`] = `
 <DocumentFragment>
   <div
-    class="container"
+    class="container js-container"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-layout="stacked"
@@ -42476,7 +42476,7 @@ exports[`src/components/tabs/tabs.component.yml tabs__theme__variation = null 1`
 exports[`src/components/tabs/tabs.component.yml tabs__width = "content" 1`] = `
 <DocumentFragment>
   <div
-    class="container"
+    class="container js-container"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-layout="stacked"
@@ -42626,7 +42626,7 @@ exports[`src/components/tabs/tabs.component.yml tabs__width = "content" 1`] = `
 exports[`src/components/tabs/tabs.component.yml tabs__width = "full" 1`] = `
 <DocumentFragment>
   <div
-    class="container"
+    class="container js-container"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-layout="stacked"
@@ -42776,7 +42776,7 @@ exports[`src/components/tabs/tabs.component.yml tabs__width = "full" 1`] = `
 exports[`src/components/tabs/tabs.component.yml tabs__width = "narrow" 1`] = `
 <DocumentFragment>
   <div
-    class="container"
+    class="container js-container"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-layout="stacked"
@@ -42926,7 +42926,7 @@ exports[`src/components/tabs/tabs.component.yml tabs__width = "narrow" 1`] = `
 exports[`src/components/tabs/tabs.component.yml tabs__width = "wide" 1`] = `
 <DocumentFragment>
   <div
-    class="container"
+    class="container js-container"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-layout="stacked"
@@ -43076,7 +43076,7 @@ exports[`src/components/tabs/tabs.component.yml tabs__width = "wide" 1`] = `
 exports[`src/components/tabs/tabs.component.yml tabs__width = null 1`] = `
 <DocumentFragment>
   <div
-    class="container"
+    class="container js-container"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-layout="stacked"
@@ -46290,7 +46290,7 @@ exports[`src/components/teaser/teaser.component.yml teaser__style = null 1`] = `
 exports[`src/components/text/text.component.yml CMS attributes 1`] = `
 <DocumentFragment>
   <div
-    class="container"
+    class="container js-container"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-layout="stacked"
@@ -46350,7 +46350,7 @@ exports[`src/components/text/text.component.yml CMS attributes 1`] = `
 exports[`src/components/text/text.component.yml schema args 1`] = `
 <DocumentFragment>
   <div
-    class="container"
+    class="container js-container"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-layout="stacked"
@@ -46408,7 +46408,7 @@ exports[`src/components/text/text.component.yml schema args 1`] = `
 exports[`src/components/text/text.component.yml text__alignment = "center" 1`] = `
 <DocumentFragment>
   <div
-    class="container"
+    class="container js-container"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-layout="stacked"
@@ -46466,7 +46466,7 @@ exports[`src/components/text/text.component.yml text__alignment = "center" 1`] =
 exports[`src/components/text/text.component.yml text__alignment = "left" 1`] = `
 <DocumentFragment>
   <div
-    class="container"
+    class="container js-container"
     data-align-container-intro="left"
     data-component-alignment="left"
     data-component-layout="stacked"
@@ -46524,7 +46524,7 @@ exports[`src/components/text/text.component.yml text__alignment = "left" 1`] = `
 exports[`src/components/text/text.component.yml text__alignment = "right" 1`] = `
 <DocumentFragment>
   <div
-    class="container"
+    class="container js-container"
     data-align-container-intro="left"
     data-component-alignment="right"
     data-component-layout="stacked"
@@ -46582,7 +46582,7 @@ exports[`src/components/text/text.component.yml text__alignment = "right" 1`] = 
 exports[`src/components/text/text.component.yml text__alignment = null 1`] = `
 <DocumentFragment>
   <div
-    class="container"
+    class="container js-container"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-layout="stacked"
@@ -46640,7 +46640,7 @@ exports[`src/components/text/text.component.yml text__alignment = null 1`] = `
 exports[`src/components/text/text.component.yml text__heading_level = 2 1`] = `
 <DocumentFragment>
   <div
-    class="container"
+    class="container js-container"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-layout="stacked"
@@ -46698,7 +46698,7 @@ exports[`src/components/text/text.component.yml text__heading_level = 2 1`] = `
 exports[`src/components/text/text.component.yml text__heading_level = 3 1`] = `
 <DocumentFragment>
   <div
-    class="container"
+    class="container js-container"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-layout="stacked"
@@ -46756,7 +46756,7 @@ exports[`src/components/text/text.component.yml text__heading_level = 3 1`] = `
 exports[`src/components/text/text.component.yml text__heading_level = 4 1`] = `
 <DocumentFragment>
   <div
-    class="container"
+    class="container js-container"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-layout="stacked"
@@ -46814,7 +46814,7 @@ exports[`src/components/text/text.component.yml text__heading_level = 4 1`] = `
 exports[`src/components/text/text.component.yml text__heading_level = 5 1`] = `
 <DocumentFragment>
   <div
-    class="container"
+    class="container js-container"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-layout="stacked"
@@ -46872,7 +46872,7 @@ exports[`src/components/text/text.component.yml text__heading_level = 5 1`] = `
 exports[`src/components/text/text.component.yml text__heading_level = 6 1`] = `
 <DocumentFragment>
   <div
-    class="container"
+    class="container js-container"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-layout="stacked"
@@ -46930,7 +46930,7 @@ exports[`src/components/text/text.component.yml text__heading_level = 6 1`] = `
 exports[`src/components/text/text.component.yml text__heading_level = null 1`] = `
 <DocumentFragment>
   <div
-    class="container"
+    class="container js-container"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-layout="stacked"
@@ -46988,7 +46988,7 @@ exports[`src/components/text/text.component.yml text__heading_level = null 1`] =
 exports[`src/components/text/text.component.yml text__spacing = "four" 1`] = `
 <DocumentFragment>
   <div
-    class="container"
+    class="container js-container"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-layout="stacked"
@@ -47046,7 +47046,7 @@ exports[`src/components/text/text.component.yml text__spacing = "four" 1`] = `
 exports[`src/components/text/text.component.yml text__spacing = "four-bottom" 1`] = `
 <DocumentFragment>
   <div
-    class="container"
+    class="container js-container"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-layout="stacked"
@@ -47104,7 +47104,7 @@ exports[`src/components/text/text.component.yml text__spacing = "four-bottom" 1`
 exports[`src/components/text/text.component.yml text__spacing = "four-top" 1`] = `
 <DocumentFragment>
   <div
-    class="container"
+    class="container js-container"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-layout="stacked"
@@ -47162,7 +47162,7 @@ exports[`src/components/text/text.component.yml text__spacing = "four-top" 1`] =
 exports[`src/components/text/text.component.yml text__spacing = "half" 1`] = `
 <DocumentFragment>
   <div
-    class="container"
+    class="container js-container"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-layout="stacked"
@@ -47220,7 +47220,7 @@ exports[`src/components/text/text.component.yml text__spacing = "half" 1`] = `
 exports[`src/components/text/text.component.yml text__spacing = "half-bottom" 1`] = `
 <DocumentFragment>
   <div
-    class="container"
+    class="container js-container"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-layout="stacked"
@@ -47278,7 +47278,7 @@ exports[`src/components/text/text.component.yml text__spacing = "half-bottom" 1`
 exports[`src/components/text/text.component.yml text__spacing = "half-top" 1`] = `
 <DocumentFragment>
   <div
-    class="container"
+    class="container js-container"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-layout="stacked"
@@ -47336,7 +47336,7 @@ exports[`src/components/text/text.component.yml text__spacing = "half-top" 1`] =
 exports[`src/components/text/text.component.yml text__spacing = "none" 1`] = `
 <DocumentFragment>
   <div
-    class="container"
+    class="container js-container"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-layout="stacked"
@@ -47394,7 +47394,7 @@ exports[`src/components/text/text.component.yml text__spacing = "none" 1`] = `
 exports[`src/components/text/text.component.yml text__spacing = "none-bottom" 1`] = `
 <DocumentFragment>
   <div
-    class="container"
+    class="container js-container"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-layout="stacked"
@@ -47452,7 +47452,7 @@ exports[`src/components/text/text.component.yml text__spacing = "none-bottom" 1`
 exports[`src/components/text/text.component.yml text__spacing = "none-top" 1`] = `
 <DocumentFragment>
   <div
-    class="container"
+    class="container js-container"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-layout="stacked"
@@ -47510,7 +47510,7 @@ exports[`src/components/text/text.component.yml text__spacing = "none-top" 1`] =
 exports[`src/components/text/text.component.yml text__spacing = "one" 1`] = `
 <DocumentFragment>
   <div
-    class="container"
+    class="container js-container"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-layout="stacked"
@@ -47568,7 +47568,7 @@ exports[`src/components/text/text.component.yml text__spacing = "one" 1`] = `
 exports[`src/components/text/text.component.yml text__spacing = "one-bottom" 1`] = `
 <DocumentFragment>
   <div
-    class="container"
+    class="container js-container"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-layout="stacked"
@@ -47626,7 +47626,7 @@ exports[`src/components/text/text.component.yml text__spacing = "one-bottom" 1`]
 exports[`src/components/text/text.component.yml text__spacing = "one-top" 1`] = `
 <DocumentFragment>
   <div
-    class="container"
+    class="container js-container"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-layout="stacked"
@@ -47684,7 +47684,7 @@ exports[`src/components/text/text.component.yml text__spacing = "one-top" 1`] = 
 exports[`src/components/text/text.component.yml text__spacing = "quarter" 1`] = `
 <DocumentFragment>
   <div
-    class="container"
+    class="container js-container"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-layout="stacked"
@@ -47742,7 +47742,7 @@ exports[`src/components/text/text.component.yml text__spacing = "quarter" 1`] = 
 exports[`src/components/text/text.component.yml text__spacing = "quarter-bottom" 1`] = `
 <DocumentFragment>
   <div
-    class="container"
+    class="container js-container"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-layout="stacked"
@@ -47800,7 +47800,7 @@ exports[`src/components/text/text.component.yml text__spacing = "quarter-bottom"
 exports[`src/components/text/text.component.yml text__spacing = "quarter-top" 1`] = `
 <DocumentFragment>
   <div
-    class="container"
+    class="container js-container"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-layout="stacked"
@@ -47858,7 +47858,7 @@ exports[`src/components/text/text.component.yml text__spacing = "quarter-top" 1`
 exports[`src/components/text/text.component.yml text__spacing = "three" 1`] = `
 <DocumentFragment>
   <div
-    class="container"
+    class="container js-container"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-layout="stacked"
@@ -47916,7 +47916,7 @@ exports[`src/components/text/text.component.yml text__spacing = "three" 1`] = `
 exports[`src/components/text/text.component.yml text__spacing = "three-bottom" 1`] = `
 <DocumentFragment>
   <div
-    class="container"
+    class="container js-container"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-layout="stacked"
@@ -47974,7 +47974,7 @@ exports[`src/components/text/text.component.yml text__spacing = "three-bottom" 1
 exports[`src/components/text/text.component.yml text__spacing = "three-top" 1`] = `
 <DocumentFragment>
   <div
-    class="container"
+    class="container js-container"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-layout="stacked"
@@ -48032,7 +48032,7 @@ exports[`src/components/text/text.component.yml text__spacing = "three-top" 1`] 
 exports[`src/components/text/text.component.yml text__spacing = "two" 1`] = `
 <DocumentFragment>
   <div
-    class="container"
+    class="container js-container"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-layout="stacked"
@@ -48090,7 +48090,7 @@ exports[`src/components/text/text.component.yml text__spacing = "two" 1`] = `
 exports[`src/components/text/text.component.yml text__spacing = "two-bottom" 1`] = `
 <DocumentFragment>
   <div
-    class="container"
+    class="container js-container"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-layout="stacked"
@@ -48148,7 +48148,7 @@ exports[`src/components/text/text.component.yml text__spacing = "two-bottom" 1`]
 exports[`src/components/text/text.component.yml text__spacing = "two-top" 1`] = `
 <DocumentFragment>
   <div
-    class="container"
+    class="container js-container"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-layout="stacked"
@@ -48206,7 +48206,7 @@ exports[`src/components/text/text.component.yml text__spacing = "two-top" 1`] = 
 exports[`src/components/text/text.component.yml text__spacing = null 1`] = `
 <DocumentFragment>
   <div
-    class="container"
+    class="container js-container"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-layout="stacked"
@@ -48264,7 +48264,7 @@ exports[`src/components/text/text.component.yml text__spacing = null 1`] = `
 exports[`src/components/text/text.component.yml text__theme__variation = "dark" 1`] = `
 <DocumentFragment>
   <div
-    class="container"
+    class="container js-container"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-layout="stacked"
@@ -48322,7 +48322,7 @@ exports[`src/components/text/text.component.yml text__theme__variation = "dark" 
 exports[`src/components/text/text.component.yml text__theme__variation = "light" 1`] = `
 <DocumentFragment>
   <div
-    class="container"
+    class="container js-container"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-layout="stacked"
@@ -48380,7 +48380,7 @@ exports[`src/components/text/text.component.yml text__theme__variation = "light"
 exports[`src/components/text/text.component.yml text__theme__variation = null 1`] = `
 <DocumentFragment>
   <div
-    class="container"
+    class="container js-container"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-layout="stacked"
@@ -48438,7 +48438,7 @@ exports[`src/components/text/text.component.yml text__theme__variation = null 1`
 exports[`src/components/text/text.component.yml text__width = "content" 1`] = `
 <DocumentFragment>
   <div
-    class="container"
+    class="container js-container"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-layout="stacked"
@@ -48496,7 +48496,7 @@ exports[`src/components/text/text.component.yml text__width = "content" 1`] = `
 exports[`src/components/text/text.component.yml text__width = "full" 1`] = `
 <DocumentFragment>
   <div
-    class="container"
+    class="container js-container"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-layout="stacked"
@@ -48554,7 +48554,7 @@ exports[`src/components/text/text.component.yml text__width = "full" 1`] = `
 exports[`src/components/text/text.component.yml text__width = "narrow" 1`] = `
 <DocumentFragment>
   <div
-    class="container"
+    class="container js-container"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-layout="stacked"
@@ -48612,7 +48612,7 @@ exports[`src/components/text/text.component.yml text__width = "narrow" 1`] = `
 exports[`src/components/text/text.component.yml text__width = "wide" 1`] = `
 <DocumentFragment>
   <div
-    class="container"
+    class="container js-container"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-layout="stacked"
@@ -48670,7 +48670,7 @@ exports[`src/components/text/text.component.yml text__width = "wide" 1`] = `
 exports[`src/components/text/text.component.yml text__width = null 1`] = `
 <DocumentFragment>
   <div
-    class="container"
+    class="container js-container"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-layout="stacked"
@@ -48728,7 +48728,7 @@ exports[`src/components/text/text.component.yml text__width = null 1`] = `
 exports[`src/components/text-with-image/text-with-image.component.yml CMS attributes 1`] = `
 <DocumentFragment>
   <div
-    class="container"
+    class="container js-container"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-layout="stacked"
@@ -48789,7 +48789,7 @@ exports[`src/components/text-with-image/text-with-image.component.yml CMS attrib
 exports[`src/components/text-with-image/text-with-image.component.yml schema args 1`] = `
 <DocumentFragment>
   <div
-    class="container"
+    class="container js-container"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-layout="stacked"
@@ -48848,7 +48848,7 @@ exports[`src/components/text-with-image/text-with-image.component.yml schema arg
 exports[`src/components/text-with-image/text-with-image.component.yml text_with_image__focus = "equal" 1`] = `
 <DocumentFragment>
   <div
-    class="container"
+    class="container js-container"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-layout="stacked"
@@ -48907,7 +48907,7 @@ exports[`src/components/text-with-image/text-with-image.component.yml text_with_
 exports[`src/components/text-with-image/text-with-image.component.yml text_with_image__focus = "image" 1`] = `
 <DocumentFragment>
   <div
-    class="container"
+    class="container js-container"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-layout="stacked"
@@ -48966,7 +48966,7 @@ exports[`src/components/text-with-image/text-with-image.component.yml text_with_
 exports[`src/components/text-with-image/text-with-image.component.yml text_with_image__focus = "text" 1`] = `
 <DocumentFragment>
   <div
-    class="container"
+    class="container js-container"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-layout="stacked"
@@ -49025,7 +49025,7 @@ exports[`src/components/text-with-image/text-with-image.component.yml text_with_
 exports[`src/components/text-with-image/text-with-image.component.yml text_with_image__focus = null 1`] = `
 <DocumentFragment>
   <div
-    class="container"
+    class="container js-container"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-layout="stacked"
@@ -49084,7 +49084,7 @@ exports[`src/components/text-with-image/text-with-image.component.yml text_with_
 exports[`src/components/text-with-image/text-with-image.component.yml text_with_image__heading_level = "2" 1`] = `
 <DocumentFragment>
   <div
-    class="container"
+    class="container js-container"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-layout="stacked"
@@ -49143,7 +49143,7 @@ exports[`src/components/text-with-image/text-with-image.component.yml text_with_
 exports[`src/components/text-with-image/text-with-image.component.yml text_with_image__heading_level = "3" 1`] = `
 <DocumentFragment>
   <div
-    class="container"
+    class="container js-container"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-layout="stacked"
@@ -49202,7 +49202,7 @@ exports[`src/components/text-with-image/text-with-image.component.yml text_with_
 exports[`src/components/text-with-image/text-with-image.component.yml text_with_image__heading_level = "4" 1`] = `
 <DocumentFragment>
   <div
-    class="container"
+    class="container js-container"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-layout="stacked"
@@ -49261,7 +49261,7 @@ exports[`src/components/text-with-image/text-with-image.component.yml text_with_
 exports[`src/components/text-with-image/text-with-image.component.yml text_with_image__heading_level = "5" 1`] = `
 <DocumentFragment>
   <div
-    class="container"
+    class="container js-container"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-layout="stacked"
@@ -49320,7 +49320,7 @@ exports[`src/components/text-with-image/text-with-image.component.yml text_with_
 exports[`src/components/text-with-image/text-with-image.component.yml text_with_image__heading_level = "6" 1`] = `
 <DocumentFragment>
   <div
-    class="container"
+    class="container js-container"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-layout="stacked"
@@ -49379,7 +49379,7 @@ exports[`src/components/text-with-image/text-with-image.component.yml text_with_
 exports[`src/components/text-with-image/text-with-image.component.yml text_with_image__heading_level = 2 1`] = `
 <DocumentFragment>
   <div
-    class="container"
+    class="container js-container"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-layout="stacked"
@@ -49438,7 +49438,7 @@ exports[`src/components/text-with-image/text-with-image.component.yml text_with_
 exports[`src/components/text-with-image/text-with-image.component.yml text_with_image__heading_level = 3 1`] = `
 <DocumentFragment>
   <div
-    class="container"
+    class="container js-container"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-layout="stacked"
@@ -49497,7 +49497,7 @@ exports[`src/components/text-with-image/text-with-image.component.yml text_with_
 exports[`src/components/text-with-image/text-with-image.component.yml text_with_image__heading_level = 4 1`] = `
 <DocumentFragment>
   <div
-    class="container"
+    class="container js-container"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-layout="stacked"
@@ -49556,7 +49556,7 @@ exports[`src/components/text-with-image/text-with-image.component.yml text_with_
 exports[`src/components/text-with-image/text-with-image.component.yml text_with_image__heading_level = 5 1`] = `
 <DocumentFragment>
   <div
-    class="container"
+    class="container js-container"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-layout="stacked"
@@ -49615,7 +49615,7 @@ exports[`src/components/text-with-image/text-with-image.component.yml text_with_
 exports[`src/components/text-with-image/text-with-image.component.yml text_with_image__heading_level = 6 1`] = `
 <DocumentFragment>
   <div
-    class="container"
+    class="container js-container"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-layout="stacked"
@@ -49674,7 +49674,7 @@ exports[`src/components/text-with-image/text-with-image.component.yml text_with_
 exports[`src/components/text-with-image/text-with-image.component.yml text_with_image__heading_level = null 1`] = `
 <DocumentFragment>
   <div
-    class="container"
+    class="container js-container"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-layout="stacked"
@@ -49733,7 +49733,7 @@ exports[`src/components/text-with-image/text-with-image.component.yml text_with_
 exports[`src/components/text-with-image/text-with-image.component.yml text_with_image__media_alignment = "left" 1`] = `
 <DocumentFragment>
   <div
-    class="container"
+    class="container js-container"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-layout="stacked"
@@ -49792,7 +49792,7 @@ exports[`src/components/text-with-image/text-with-image.component.yml text_with_
 exports[`src/components/text-with-image/text-with-image.component.yml text_with_image__media_alignment = "right" 1`] = `
 <DocumentFragment>
   <div
-    class="container"
+    class="container js-container"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-layout="stacked"
@@ -49851,7 +49851,7 @@ exports[`src/components/text-with-image/text-with-image.component.yml text_with_
 exports[`src/components/text-with-image/text-with-image.component.yml text_with_image__media_alignment = null 1`] = `
 <DocumentFragment>
   <div
-    class="container"
+    class="container js-container"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-layout="stacked"
@@ -49910,7 +49910,7 @@ exports[`src/components/text-with-image/text-with-image.component.yml text_with_
 exports[`src/components/text-with-image/text-with-image.component.yml text_with_image__spacing = "four" 1`] = `
 <DocumentFragment>
   <div
-    class="container"
+    class="container js-container"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-layout="stacked"
@@ -49969,7 +49969,7 @@ exports[`src/components/text-with-image/text-with-image.component.yml text_with_
 exports[`src/components/text-with-image/text-with-image.component.yml text_with_image__spacing = "four-bottom" 1`] = `
 <DocumentFragment>
   <div
-    class="container"
+    class="container js-container"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-layout="stacked"
@@ -50028,7 +50028,7 @@ exports[`src/components/text-with-image/text-with-image.component.yml text_with_
 exports[`src/components/text-with-image/text-with-image.component.yml text_with_image__spacing = "four-top" 1`] = `
 <DocumentFragment>
   <div
-    class="container"
+    class="container js-container"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-layout="stacked"
@@ -50087,7 +50087,7 @@ exports[`src/components/text-with-image/text-with-image.component.yml text_with_
 exports[`src/components/text-with-image/text-with-image.component.yml text_with_image__spacing = "half" 1`] = `
 <DocumentFragment>
   <div
-    class="container"
+    class="container js-container"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-layout="stacked"
@@ -50146,7 +50146,7 @@ exports[`src/components/text-with-image/text-with-image.component.yml text_with_
 exports[`src/components/text-with-image/text-with-image.component.yml text_with_image__spacing = "half-bottom" 1`] = `
 <DocumentFragment>
   <div
-    class="container"
+    class="container js-container"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-layout="stacked"
@@ -50205,7 +50205,7 @@ exports[`src/components/text-with-image/text-with-image.component.yml text_with_
 exports[`src/components/text-with-image/text-with-image.component.yml text_with_image__spacing = "half-top" 1`] = `
 <DocumentFragment>
   <div
-    class="container"
+    class="container js-container"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-layout="stacked"
@@ -50264,7 +50264,7 @@ exports[`src/components/text-with-image/text-with-image.component.yml text_with_
 exports[`src/components/text-with-image/text-with-image.component.yml text_with_image__spacing = "none" 1`] = `
 <DocumentFragment>
   <div
-    class="container"
+    class="container js-container"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-layout="stacked"
@@ -50323,7 +50323,7 @@ exports[`src/components/text-with-image/text-with-image.component.yml text_with_
 exports[`src/components/text-with-image/text-with-image.component.yml text_with_image__spacing = "none-bottom" 1`] = `
 <DocumentFragment>
   <div
-    class="container"
+    class="container js-container"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-layout="stacked"
@@ -50382,7 +50382,7 @@ exports[`src/components/text-with-image/text-with-image.component.yml text_with_
 exports[`src/components/text-with-image/text-with-image.component.yml text_with_image__spacing = "none-top" 1`] = `
 <DocumentFragment>
   <div
-    class="container"
+    class="container js-container"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-layout="stacked"
@@ -50441,7 +50441,7 @@ exports[`src/components/text-with-image/text-with-image.component.yml text_with_
 exports[`src/components/text-with-image/text-with-image.component.yml text_with_image__spacing = "one" 1`] = `
 <DocumentFragment>
   <div
-    class="container"
+    class="container js-container"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-layout="stacked"
@@ -50500,7 +50500,7 @@ exports[`src/components/text-with-image/text-with-image.component.yml text_with_
 exports[`src/components/text-with-image/text-with-image.component.yml text_with_image__spacing = "one-bottom" 1`] = `
 <DocumentFragment>
   <div
-    class="container"
+    class="container js-container"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-layout="stacked"
@@ -50559,7 +50559,7 @@ exports[`src/components/text-with-image/text-with-image.component.yml text_with_
 exports[`src/components/text-with-image/text-with-image.component.yml text_with_image__spacing = "one-top" 1`] = `
 <DocumentFragment>
   <div
-    class="container"
+    class="container js-container"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-layout="stacked"
@@ -50618,7 +50618,7 @@ exports[`src/components/text-with-image/text-with-image.component.yml text_with_
 exports[`src/components/text-with-image/text-with-image.component.yml text_with_image__spacing = "quarter" 1`] = `
 <DocumentFragment>
   <div
-    class="container"
+    class="container js-container"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-layout="stacked"
@@ -50677,7 +50677,7 @@ exports[`src/components/text-with-image/text-with-image.component.yml text_with_
 exports[`src/components/text-with-image/text-with-image.component.yml text_with_image__spacing = "quarter-bottom" 1`] = `
 <DocumentFragment>
   <div
-    class="container"
+    class="container js-container"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-layout="stacked"
@@ -50736,7 +50736,7 @@ exports[`src/components/text-with-image/text-with-image.component.yml text_with_
 exports[`src/components/text-with-image/text-with-image.component.yml text_with_image__spacing = "quarter-top" 1`] = `
 <DocumentFragment>
   <div
-    class="container"
+    class="container js-container"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-layout="stacked"
@@ -50795,7 +50795,7 @@ exports[`src/components/text-with-image/text-with-image.component.yml text_with_
 exports[`src/components/text-with-image/text-with-image.component.yml text_with_image__spacing = "three" 1`] = `
 <DocumentFragment>
   <div
-    class="container"
+    class="container js-container"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-layout="stacked"
@@ -50854,7 +50854,7 @@ exports[`src/components/text-with-image/text-with-image.component.yml text_with_
 exports[`src/components/text-with-image/text-with-image.component.yml text_with_image__spacing = "three-bottom" 1`] = `
 <DocumentFragment>
   <div
-    class="container"
+    class="container js-container"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-layout="stacked"
@@ -50913,7 +50913,7 @@ exports[`src/components/text-with-image/text-with-image.component.yml text_with_
 exports[`src/components/text-with-image/text-with-image.component.yml text_with_image__spacing = "three-top" 1`] = `
 <DocumentFragment>
   <div
-    class="container"
+    class="container js-container"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-layout="stacked"
@@ -50972,7 +50972,7 @@ exports[`src/components/text-with-image/text-with-image.component.yml text_with_
 exports[`src/components/text-with-image/text-with-image.component.yml text_with_image__spacing = "two" 1`] = `
 <DocumentFragment>
   <div
-    class="container"
+    class="container js-container"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-layout="stacked"
@@ -51031,7 +51031,7 @@ exports[`src/components/text-with-image/text-with-image.component.yml text_with_
 exports[`src/components/text-with-image/text-with-image.component.yml text_with_image__spacing = "two-bottom" 1`] = `
 <DocumentFragment>
   <div
-    class="container"
+    class="container js-container"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-layout="stacked"
@@ -51090,7 +51090,7 @@ exports[`src/components/text-with-image/text-with-image.component.yml text_with_
 exports[`src/components/text-with-image/text-with-image.component.yml text_with_image__spacing = "two-top" 1`] = `
 <DocumentFragment>
   <div
-    class="container"
+    class="container js-container"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-layout="stacked"
@@ -51149,7 +51149,7 @@ exports[`src/components/text-with-image/text-with-image.component.yml text_with_
 exports[`src/components/text-with-image/text-with-image.component.yml text_with_image__spacing = null 1`] = `
 <DocumentFragment>
   <div
-    class="container"
+    class="container js-container"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-layout="stacked"
@@ -51208,7 +51208,7 @@ exports[`src/components/text-with-image/text-with-image.component.yml text_with_
 exports[`src/components/text-with-image/text-with-image.component.yml text_with_image__theme__variation = "dark" 1`] = `
 <DocumentFragment>
   <div
-    class="container"
+    class="container js-container"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-layout="stacked"
@@ -51268,7 +51268,7 @@ exports[`src/components/text-with-image/text-with-image.component.yml text_with_
 exports[`src/components/text-with-image/text-with-image.component.yml text_with_image__theme__variation = "light" 1`] = `
 <DocumentFragment>
   <div
-    class="container"
+    class="container js-container"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-layout="stacked"
@@ -51328,7 +51328,7 @@ exports[`src/components/text-with-image/text-with-image.component.yml text_with_
 exports[`src/components/text-with-image/text-with-image.component.yml text_with_image__theme__variation = null 1`] = `
 <DocumentFragment>
   <div
-    class="container"
+    class="container js-container"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-layout="stacked"
@@ -51387,7 +51387,7 @@ exports[`src/components/text-with-image/text-with-image.component.yml text_with_
 exports[`src/components/text-with-image/text-with-image.component.yml text_with_image__width = "content" 1`] = `
 <DocumentFragment>
   <div
-    class="container"
+    class="container js-container"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-layout="stacked"
@@ -51446,7 +51446,7 @@ exports[`src/components/text-with-image/text-with-image.component.yml text_with_
 exports[`src/components/text-with-image/text-with-image.component.yml text_with_image__width = "full" 1`] = `
 <DocumentFragment>
   <div
-    class="container"
+    class="container js-container"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-layout="stacked"
@@ -51505,7 +51505,7 @@ exports[`src/components/text-with-image/text-with-image.component.yml text_with_
 exports[`src/components/text-with-image/text-with-image.component.yml text_with_image__width = "narrow" 1`] = `
 <DocumentFragment>
   <div
-    class="container"
+    class="container js-container"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-layout="stacked"
@@ -51564,7 +51564,7 @@ exports[`src/components/text-with-image/text-with-image.component.yml text_with_
 exports[`src/components/text-with-image/text-with-image.component.yml text_with_image__width = "wide" 1`] = `
 <DocumentFragment>
   <div
-    class="container"
+    class="container js-container"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-layout="stacked"
@@ -51623,7 +51623,7 @@ exports[`src/components/text-with-image/text-with-image.component.yml text_with_
 exports[`src/components/text-with-image/text-with-image.component.yml text_with_image__width = null 1`] = `
 <DocumentFragment>
   <div
-    class="container"
+    class="container js-container"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-layout="stacked"
@@ -51896,7 +51896,7 @@ exports[`src/components/video/video.component.yml video__type = null 1`] = `
 exports[`src/layout/container/container.yml CMS attributes 1`] = `
 <DocumentFragment>
   <div
-    class="container"
+    class="container contextual-region js-container"
     data-align-container-intro="left"
     data-cms-region="provided"
     data-component-alignment="center"
@@ -51956,7 +51956,7 @@ exports[`src/layout/container/container.yml CMS attributes 1`] = `
 exports[`src/layout/container/container.yml container__align_intro = "center" 1`] = `
 <DocumentFragment>
   <div
-    class="container"
+    class="container js-container"
     data-align-container-intro="center"
     data-component-alignment="center"
     data-component-layout="stacked"
@@ -52014,7 +52014,7 @@ exports[`src/layout/container/container.yml container__align_intro = "center" 1`
 exports[`src/layout/container/container.yml container__align_intro = "left" 1`] = `
 <DocumentFragment>
   <div
-    class="container"
+    class="container js-container"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-layout="stacked"
@@ -52072,7 +52072,7 @@ exports[`src/layout/container/container.yml container__align_intro = "left" 1`] 
 exports[`src/layout/container/container.yml container__align_intro = "right" 1`] = `
 <DocumentFragment>
   <div
-    class="container"
+    class="container js-container"
     data-align-container-intro="right"
     data-component-alignment="center"
     data-component-layout="stacked"
@@ -52130,7 +52130,7 @@ exports[`src/layout/container/container.yml container__align_intro = "right" 1`]
 exports[`src/layout/container/container.yml container__align_intro = null 1`] = `
 <DocumentFragment>
   <div
-    class="container"
+    class="container js-container"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-layout="stacked"
@@ -52188,7 +52188,7 @@ exports[`src/layout/container/container.yml container__align_intro = null 1`] = 
 exports[`src/layout/container/container.yml container__alignment = "center" 1`] = `
 <DocumentFragment>
   <div
-    class="container"
+    class="container js-container"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-layout="stacked"
@@ -52246,7 +52246,7 @@ exports[`src/layout/container/container.yml container__alignment = "center" 1`] 
 exports[`src/layout/container/container.yml container__alignment = "left" 1`] = `
 <DocumentFragment>
   <div
-    class="container"
+    class="container js-container"
     data-align-container-intro="left"
     data-component-alignment="left"
     data-component-layout="stacked"
@@ -52304,7 +52304,7 @@ exports[`src/layout/container/container.yml container__alignment = "left" 1`] = 
 exports[`src/layout/container/container.yml container__alignment = "right" 1`] = `
 <DocumentFragment>
   <div
-    class="container"
+    class="container js-container"
     data-align-container-intro="left"
     data-component-alignment="right"
     data-component-layout="stacked"
@@ -52362,7 +52362,7 @@ exports[`src/layout/container/container.yml container__alignment = "right" 1`] =
 exports[`src/layout/container/container.yml container__alignment = null 1`] = `
 <DocumentFragment>
   <div
-    class="container"
+    class="container js-container"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-layout="stacked"
@@ -52420,7 +52420,7 @@ exports[`src/layout/container/container.yml container__alignment = null 1`] = `
 exports[`src/layout/container/container.yml container__element = "article" 1`] = `
 <DocumentFragment>
   <article
-    class="container"
+    class="container js-container"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-layout="stacked"
@@ -52478,7 +52478,7 @@ exports[`src/layout/container/container.yml container__element = "article" 1`] =
 exports[`src/layout/container/container.yml container__element = "aside" 1`] = `
 <DocumentFragment>
   <aside
-    class="container"
+    class="container js-container"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-layout="stacked"
@@ -52536,7 +52536,7 @@ exports[`src/layout/container/container.yml container__element = "aside" 1`] = `
 exports[`src/layout/container/container.yml container__element = "div" 1`] = `
 <DocumentFragment>
   <div
-    class="container"
+    class="container js-container"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-layout="stacked"
@@ -52594,7 +52594,7 @@ exports[`src/layout/container/container.yml container__element = "div" 1`] = `
 exports[`src/layout/container/container.yml container__element = "footer" 1`] = `
 <DocumentFragment>
   <footer
-    class="container"
+    class="container js-container"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-layout="stacked"
@@ -52652,7 +52652,7 @@ exports[`src/layout/container/container.yml container__element = "footer" 1`] = 
 exports[`src/layout/container/container.yml container__element = "header" 1`] = `
 <DocumentFragment>
   <header
-    class="container"
+    class="container js-container"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-layout="stacked"
@@ -52710,7 +52710,7 @@ exports[`src/layout/container/container.yml container__element = "header" 1`] = 
 exports[`src/layout/container/container.yml container__element = "main" 1`] = `
 <DocumentFragment>
   <main
-    class="container"
+    class="container js-container"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-layout="stacked"
@@ -52768,7 +52768,7 @@ exports[`src/layout/container/container.yml container__element = "main" 1`] = `
 exports[`src/layout/container/container.yml container__element = "nav" 1`] = `
 <DocumentFragment>
   <nav
-    class="container"
+    class="container js-container"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-layout="stacked"
@@ -52826,7 +52826,7 @@ exports[`src/layout/container/container.yml container__element = "nav" 1`] = `
 exports[`src/layout/container/container.yml container__element = "section" 1`] = `
 <DocumentFragment>
   <section
-    class="container"
+    class="container js-container"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-layout="stacked"
@@ -52884,7 +52884,7 @@ exports[`src/layout/container/container.yml container__element = "section" 1`] =
 exports[`src/layout/container/container.yml container__element = null 1`] = `
 <DocumentFragment>
   <div
-    class="container"
+    class="container js-container"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-layout="stacked"
@@ -52942,7 +52942,7 @@ exports[`src/layout/container/container.yml container__element = null 1`] = `
 exports[`src/layout/container/container.yml container__heading_level = "2" 1`] = `
 <DocumentFragment>
   <div
-    class="container"
+    class="container js-container"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-layout="stacked"
@@ -53000,7 +53000,7 @@ exports[`src/layout/container/container.yml container__heading_level = "2" 1`] =
 exports[`src/layout/container/container.yml container__heading_level = "3" 1`] = `
 <DocumentFragment>
   <div
-    class="container"
+    class="container js-container"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-layout="stacked"
@@ -53058,7 +53058,7 @@ exports[`src/layout/container/container.yml container__heading_level = "3" 1`] =
 exports[`src/layout/container/container.yml container__heading_level = "4" 1`] = `
 <DocumentFragment>
   <div
-    class="container"
+    class="container js-container"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-layout="stacked"
@@ -53116,7 +53116,7 @@ exports[`src/layout/container/container.yml container__heading_level = "4" 1`] =
 exports[`src/layout/container/container.yml container__heading_level = "5" 1`] = `
 <DocumentFragment>
   <div
-    class="container"
+    class="container js-container"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-layout="stacked"
@@ -53174,7 +53174,7 @@ exports[`src/layout/container/container.yml container__heading_level = "5" 1`] =
 exports[`src/layout/container/container.yml container__heading_level = "6" 1`] = `
 <DocumentFragment>
   <div
-    class="container"
+    class="container js-container"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-layout="stacked"
@@ -53232,7 +53232,7 @@ exports[`src/layout/container/container.yml container__heading_level = "6" 1`] =
 exports[`src/layout/container/container.yml container__heading_level = 2 1`] = `
 <DocumentFragment>
   <div
-    class="container"
+    class="container js-container"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-layout="stacked"
@@ -53290,7 +53290,7 @@ exports[`src/layout/container/container.yml container__heading_level = 2 1`] = `
 exports[`src/layout/container/container.yml container__heading_level = 3 1`] = `
 <DocumentFragment>
   <div
-    class="container"
+    class="container js-container"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-layout="stacked"
@@ -53348,7 +53348,7 @@ exports[`src/layout/container/container.yml container__heading_level = 3 1`] = `
 exports[`src/layout/container/container.yml container__heading_level = 4 1`] = `
 <DocumentFragment>
   <div
-    class="container"
+    class="container js-container"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-layout="stacked"
@@ -53406,7 +53406,7 @@ exports[`src/layout/container/container.yml container__heading_level = 4 1`] = `
 exports[`src/layout/container/container.yml container__heading_level = 5 1`] = `
 <DocumentFragment>
   <div
-    class="container"
+    class="container js-container"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-layout="stacked"
@@ -53464,7 +53464,7 @@ exports[`src/layout/container/container.yml container__heading_level = 5 1`] = `
 exports[`src/layout/container/container.yml container__heading_level = 6 1`] = `
 <DocumentFragment>
   <div
-    class="container"
+    class="container js-container"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-layout="stacked"
@@ -53522,7 +53522,7 @@ exports[`src/layout/container/container.yml container__heading_level = 6 1`] = `
 exports[`src/layout/container/container.yml container__heading_level = null 1`] = `
 <DocumentFragment>
   <div
-    class="container"
+    class="container js-container"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-layout="stacked"
@@ -53580,7 +53580,7 @@ exports[`src/layout/container/container.yml container__heading_level = null 1`] 
 exports[`src/layout/container/container.yml container__layout = "inline" 1`] = `
 <DocumentFragment>
   <div
-    class="container"
+    class="container js-container"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-layout="inline"
@@ -53638,7 +53638,7 @@ exports[`src/layout/container/container.yml container__layout = "inline" 1`] = `
 exports[`src/layout/container/container.yml container__layout = "stacked" 1`] = `
 <DocumentFragment>
   <div
-    class="container"
+    class="container js-container"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-layout="stacked"
@@ -53696,7 +53696,7 @@ exports[`src/layout/container/container.yml container__layout = "stacked" 1`] = 
 exports[`src/layout/container/container.yml container__layout = null 1`] = `
 <DocumentFragment>
   <div
-    class="container"
+    class="container js-container"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-layout="stacked"
@@ -53754,7 +53754,7 @@ exports[`src/layout/container/container.yml container__layout = null 1`] = `
 exports[`src/layout/container/container.yml container__spacing = "four" 1`] = `
 <DocumentFragment>
   <div
-    class="container"
+    class="container js-container"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-layout="stacked"
@@ -53812,7 +53812,7 @@ exports[`src/layout/container/container.yml container__spacing = "four" 1`] = `
 exports[`src/layout/container/container.yml container__spacing = "four-bottom" 1`] = `
 <DocumentFragment>
   <div
-    class="container"
+    class="container js-container"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-layout="stacked"
@@ -53870,7 +53870,7 @@ exports[`src/layout/container/container.yml container__spacing = "four-bottom" 1
 exports[`src/layout/container/container.yml container__spacing = "four-top" 1`] = `
 <DocumentFragment>
   <div
-    class="container"
+    class="container js-container"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-layout="stacked"
@@ -53928,7 +53928,7 @@ exports[`src/layout/container/container.yml container__spacing = "four-top" 1`] 
 exports[`src/layout/container/container.yml container__spacing = "half" 1`] = `
 <DocumentFragment>
   <div
-    class="container"
+    class="container js-container"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-layout="stacked"
@@ -53986,7 +53986,7 @@ exports[`src/layout/container/container.yml container__spacing = "half" 1`] = `
 exports[`src/layout/container/container.yml container__spacing = "half-bottom" 1`] = `
 <DocumentFragment>
   <div
-    class="container"
+    class="container js-container"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-layout="stacked"
@@ -54044,7 +54044,7 @@ exports[`src/layout/container/container.yml container__spacing = "half-bottom" 1
 exports[`src/layout/container/container.yml container__spacing = "half-top" 1`] = `
 <DocumentFragment>
   <div
-    class="container"
+    class="container js-container"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-layout="stacked"
@@ -54102,7 +54102,7 @@ exports[`src/layout/container/container.yml container__spacing = "half-top" 1`] 
 exports[`src/layout/container/container.yml container__spacing = "none" 1`] = `
 <DocumentFragment>
   <div
-    class="container"
+    class="container js-container"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-layout="stacked"
@@ -54160,7 +54160,7 @@ exports[`src/layout/container/container.yml container__spacing = "none" 1`] = `
 exports[`src/layout/container/container.yml container__spacing = "none-bottom" 1`] = `
 <DocumentFragment>
   <div
-    class="container"
+    class="container js-container"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-layout="stacked"
@@ -54218,7 +54218,7 @@ exports[`src/layout/container/container.yml container__spacing = "none-bottom" 1
 exports[`src/layout/container/container.yml container__spacing = "none-top" 1`] = `
 <DocumentFragment>
   <div
-    class="container"
+    class="container js-container"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-layout="stacked"
@@ -54276,7 +54276,7 @@ exports[`src/layout/container/container.yml container__spacing = "none-top" 1`] 
 exports[`src/layout/container/container.yml container__spacing = "one" 1`] = `
 <DocumentFragment>
   <div
-    class="container"
+    class="container js-container"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-layout="stacked"
@@ -54334,7 +54334,7 @@ exports[`src/layout/container/container.yml container__spacing = "one" 1`] = `
 exports[`src/layout/container/container.yml container__spacing = "one-bottom" 1`] = `
 <DocumentFragment>
   <div
-    class="container"
+    class="container js-container"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-layout="stacked"
@@ -54392,7 +54392,7 @@ exports[`src/layout/container/container.yml container__spacing = "one-bottom" 1`
 exports[`src/layout/container/container.yml container__spacing = "one-top" 1`] = `
 <DocumentFragment>
   <div
-    class="container"
+    class="container js-container"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-layout="stacked"
@@ -54450,7 +54450,7 @@ exports[`src/layout/container/container.yml container__spacing = "one-top" 1`] =
 exports[`src/layout/container/container.yml container__spacing = "quarter" 1`] = `
 <DocumentFragment>
   <div
-    class="container"
+    class="container js-container"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-layout="stacked"
@@ -54508,7 +54508,7 @@ exports[`src/layout/container/container.yml container__spacing = "quarter" 1`] =
 exports[`src/layout/container/container.yml container__spacing = "quarter-bottom" 1`] = `
 <DocumentFragment>
   <div
-    class="container"
+    class="container js-container"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-layout="stacked"
@@ -54566,7 +54566,7 @@ exports[`src/layout/container/container.yml container__spacing = "quarter-bottom
 exports[`src/layout/container/container.yml container__spacing = "quarter-top" 1`] = `
 <DocumentFragment>
   <div
-    class="container"
+    class="container js-container"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-layout="stacked"
@@ -54624,7 +54624,7 @@ exports[`src/layout/container/container.yml container__spacing = "quarter-top" 1
 exports[`src/layout/container/container.yml container__spacing = "three" 1`] = `
 <DocumentFragment>
   <div
-    class="container"
+    class="container js-container"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-layout="stacked"
@@ -54682,7 +54682,7 @@ exports[`src/layout/container/container.yml container__spacing = "three" 1`] = `
 exports[`src/layout/container/container.yml container__spacing = "three-bottom" 1`] = `
 <DocumentFragment>
   <div
-    class="container"
+    class="container js-container"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-layout="stacked"
@@ -54740,7 +54740,7 @@ exports[`src/layout/container/container.yml container__spacing = "three-bottom" 
 exports[`src/layout/container/container.yml container__spacing = "three-top" 1`] = `
 <DocumentFragment>
   <div
-    class="container"
+    class="container js-container"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-layout="stacked"
@@ -54798,7 +54798,7 @@ exports[`src/layout/container/container.yml container__spacing = "three-top" 1`]
 exports[`src/layout/container/container.yml container__spacing = "two" 1`] = `
 <DocumentFragment>
   <div
-    class="container"
+    class="container js-container"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-layout="stacked"
@@ -54856,7 +54856,7 @@ exports[`src/layout/container/container.yml container__spacing = "two" 1`] = `
 exports[`src/layout/container/container.yml container__spacing = "two-bottom" 1`] = `
 <DocumentFragment>
   <div
-    class="container"
+    class="container js-container"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-layout="stacked"
@@ -54914,7 +54914,7 @@ exports[`src/layout/container/container.yml container__spacing = "two-bottom" 1`
 exports[`src/layout/container/container.yml container__spacing = "two-top" 1`] = `
 <DocumentFragment>
   <div
-    class="container"
+    class="container js-container"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-layout="stacked"
@@ -54972,7 +54972,7 @@ exports[`src/layout/container/container.yml container__spacing = "two-top" 1`] =
 exports[`src/layout/container/container.yml container__spacing = null 1`] = `
 <DocumentFragment>
   <div
-    class="container"
+    class="container js-container"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-layout="stacked"
@@ -55030,7 +55030,7 @@ exports[`src/layout/container/container.yml container__spacing = null 1`] = `
 exports[`src/layout/container/container.yml container__style = "contained" 1`] = `
 <DocumentFragment>
   <div
-    class="container"
+    class="container js-container"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-layout="stacked"
@@ -55088,7 +55088,7 @@ exports[`src/layout/container/container.yml container__style = "contained" 1`] =
 exports[`src/layout/container/container.yml container__style = "none" 1`] = `
 <DocumentFragment>
   <div
-    class="container"
+    class="container js-container"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-layout="stacked"
@@ -55146,7 +55146,7 @@ exports[`src/layout/container/container.yml container__style = "none" 1`] = `
 exports[`src/layout/container/container.yml container__style = null 1`] = `
 <DocumentFragment>
   <div
-    class="container"
+    class="container js-container"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-layout="stacked"
@@ -55204,7 +55204,7 @@ exports[`src/layout/container/container.yml container__style = null 1`] = `
 exports[`src/layout/container/container.yml container__theme__variation = "dark" 1`] = `
 <DocumentFragment>
   <div
-    class="container"
+    class="container js-container"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-layout="stacked"
@@ -55263,7 +55263,7 @@ exports[`src/layout/container/container.yml container__theme__variation = "dark"
 exports[`src/layout/container/container.yml container__theme__variation = "light" 1`] = `
 <DocumentFragment>
   <div
-    class="container"
+    class="container js-container"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-layout="stacked"
@@ -55322,7 +55322,7 @@ exports[`src/layout/container/container.yml container__theme__variation = "light
 exports[`src/layout/container/container.yml container__theme__variation = null 1`] = `
 <DocumentFragment>
   <div
-    class="container"
+    class="container js-container"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-layout="stacked"
@@ -55380,7 +55380,7 @@ exports[`src/layout/container/container.yml container__theme__variation = null 1
 exports[`src/layout/container/container.yml container__width = "content" 1`] = `
 <DocumentFragment>
   <div
-    class="container"
+    class="container js-container"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-layout="stacked"
@@ -55438,7 +55438,7 @@ exports[`src/layout/container/container.yml container__width = "content" 1`] = `
 exports[`src/layout/container/container.yml container__width = "full" 1`] = `
 <DocumentFragment>
   <div
-    class="container"
+    class="container js-container"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-layout="stacked"
@@ -55496,7 +55496,7 @@ exports[`src/layout/container/container.yml container__width = "full" 1`] = `
 exports[`src/layout/container/container.yml container__width = "narrow" 1`] = `
 <DocumentFragment>
   <div
-    class="container"
+    class="container js-container"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-layout="stacked"
@@ -55554,7 +55554,7 @@ exports[`src/layout/container/container.yml container__width = "narrow" 1`] = `
 exports[`src/layout/container/container.yml container__width = "wide" 1`] = `
 <DocumentFragment>
   <div
-    class="container"
+    class="container js-container"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-layout="stacked"
@@ -55612,7 +55612,7 @@ exports[`src/layout/container/container.yml container__width = "wide" 1`] = `
 exports[`src/layout/container/container.yml container__width = null 1`] = `
 <DocumentFragment>
   <div
-    class="container"
+    class="container js-container"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-layout="stacked"
@@ -55670,7 +55670,7 @@ exports[`src/layout/container/container.yml container__width = null 1`] = `
 exports[`src/layout/container/container.yml schema args 1`] = `
 <DocumentFragment>
   <div
-    class="container"
+    class="container js-container"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-layout="stacked"
@@ -55728,7 +55728,7 @@ exports[`src/layout/container/container.yml schema args 1`] = `
 exports[`src/layout/grid/grid.yml CMS attributes 1`] = `
 <DocumentFragment>
   <div
-    class="grid"
+    class="contextual-region grid"
     data-cms-region="provided"
     data-grid-alignment="left"
     data-grid-columns="3"
@@ -57683,7 +57683,7 @@ exports[`src/layout/grid/grid.yml schema args 1`] = `
 exports[`src/layout/placeholder/placeholder.yml CMS attributes 1`] = `
 <DocumentFragment>
   <div
-    class="placeholder"
+    class="contextual-region placeholder"
     data-cms-region="provided"
     id="cms-region"
   >
