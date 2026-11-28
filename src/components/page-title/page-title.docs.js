@@ -17,6 +17,15 @@ Inline media sits beside the copy when the component has enough space. Set the m
 
 Page Title renders one h1. Use it once inside the main landmark and place the rest of the page under h2 headings. Keep breadcrumbs in a labelled navigation landmark and give meaningful media a text alternative.
 
+The heading, supporting copy, and links render without JavaScript. Keep navigation separate from the heading text and use descriptive CTA labels. If you supply a custom media slot, provide a meaningful alternative and keyboard access for any interactive media.
+
+### Testing checklist
+
+- Use the keyboard to tab through the breadcrumbs, CTAs, and media controls in the page’s reading order.
+- With a screen reader, verify the single main h1 and any breadcrumb landmark, link names, or media alternatives.
+- At 400% zoom, check that the title, description, actions, and media fit the available width.
+- Check contrast for heading, copy, links, and focus indicators in light and dark themes.
+
 ## Content guidelines
 
 Name the page directly. Use the subheading for short supporting text and the description slot for formatted content. Keep actions focused on the main tasks and use distinct link labels.

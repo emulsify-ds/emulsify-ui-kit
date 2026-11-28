@@ -17,6 +17,15 @@ Use a linked logo for site navigation or a static logo for branding. The \`heade
 
 Supply a text alternative on every logo. For a linked logo, describe the destination, such as “Emulsify UI Kit home”. The image text provides the link name.
 
+An unlinked logo is a static image. A linked logo uses the normal tab order and Enter activation. The source, alternative, and any destination render without JavaScript.
+
+### Testing checklist
+
+- Use the keyboard to tab to the linked logo and follow it with Enter. Verify an unlinked logo adds no tab stop.
+- With a screen reader, check that the alternative identifies the organization or the destination as appropriate.
+- At 400% zoom, confirm the logo fits the header and remains recognizable.
+- Check contrast for the linked logo’s focus indicator and its readability against both light and dark backgrounds.
+
 ## Content guidelines
 
 Use the brand name in the text alternative. Choose an image asset that remains legible on the surrounding surface.

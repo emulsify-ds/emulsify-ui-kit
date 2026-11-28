@@ -17,11 +17,14 @@ Rows stack in a narrow container and align labels and values in columns at the m
 
 Native description list markup keeps each label associated with its values. Icons stay hidden from assistive technology, so the label carries the complete meaning.
 
+Linked values are native anchors and follow the description order. Plain labels and values remain readable without JavaScript. Group repeated values under one term and describe each link destination explicitly.
+
 ### Testing checklist
 
-- Check that each label and its values are read together by a screen reader.
-- Tab through linked values and confirm the focus indicator is visible in both themes.
-- At 400% zoom, check that long entries wrap in reading order.
+- Tab through linked values and follow them with Enter. Verify static terms and values stay outside the tab order.
+- With a screen reader, check that each term is associated with all its values and decorative icons are skipped.
+- At 400% zoom, verify that long terms and entries wrap in reading order.
+- Check contrast for text, links, and keyboard focus against the enclosing background in light and dark themes.
 
 ## Content guidelines
 

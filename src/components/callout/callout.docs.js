@@ -17,6 +17,15 @@ With two actions, the first is primary and the second is secondary. The section 
 
 Choose a heading level that fits the page outline. Each action uses a native link, follows the source order, and inherits the CTA focus and target styles.
 
+The rendered heading and links are available without JavaScript. Use meaningful CTA labels and keep essential information in text. Give a named section a unique ID and a heading that identifies its purpose.
+
+### Testing checklist
+
+- Use the keyboard to tab through both actions and follow each link with Enter. Check their order against the callout copy.
+- With a screen reader, check the heading and action names, including any repeated actions elsewhere on the page.
+- At 400% zoom, check that the heading, text, and actions wrap within the container.
+- Check text and focus contrast against each callout background in light and dark themes.
+
 ## Content guidelines
 
 Use a short heading and descriptive action labels. Give the two actions distinct destinations.

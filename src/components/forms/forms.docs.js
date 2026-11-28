@@ -17,6 +17,16 @@ The stories show native checkboxes, radio buttons, a select menu, and text input
 
 Connect each label to its field with matching \`for\` and \`id\` values. Mark required fields with \`required\` and a visible indicator. Use \`aria-describedby\` to reference the description and any inline error. Mark invalid fields with \`aria-invalid="true"\` and explain how to fix the error. Keep browser keyboard support for every native control.
 
+Keep DOM order aligned with the visual layout. Tab moves between controls and the browser implements keys for native controls. Use a fieldset and legend to name a related group. When enhanced validation is unavailable, submit to a server route that returns the entered values, validates the request, and explains each error.
+
+### Testing checklist
+
+- Use the keyboard to use Tab and Shift+Tab through each field and use the native keys for changing values and submitting.
+- With a screen reader, verify labels, legends, required states, descriptions, and error messages.
+- At 400% zoom, check wrapping and make sure every input, error, and button remains visible.
+- Check contrast for text, boundaries, error states, and focus indicators in light and dark themes.
+- Submit an invalid value with JavaScript enabled and disabled. Confirm errors remain associated with the field and previously entered values are retained.
+
 ## Content guidelines
 
 Use specific labels and concise help. Tell people which values are expected before submission and explain how to fix each validation error.

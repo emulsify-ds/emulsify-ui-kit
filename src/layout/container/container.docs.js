@@ -17,6 +17,15 @@ Choose \`narrow\`, \`content\`, \`wide\`, or \`full\` for width and \`left\`, \`
 
 Choose a wrapper element appropriate to the page structure. Use a heading level from 2 to 6 that follows the page outline. A section anchor uses a stable, unique suffix. Test the reading order when placing the introduction after the content.
 
+The container itself adds no keyboard stop. Choose landmark elements only when they support the page structure and give each important region a useful name. Child content and links remain available without JavaScript. The enhancement marks viewport state for optional effects.
+
+### Testing checklist
+
+- Use the keyboard to tab through the children and check that moving the introduction after the content preserves a meaningful focus order.
+- With a screen reader, check the selected wrapper semantics, heading level, and order of the introduction and children.
+- At 400% zoom, check that padding leaves enough space for readable children and reachable controls.
+- Check contrast for text, controls, and focus against the container background in light and dark themes.
+
 ## Content guidelines
 
 Use a short overline, a descriptive heading, and supporting text where needed. Give the introduction link a label that describes its destination.

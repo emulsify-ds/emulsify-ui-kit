@@ -18,6 +18,16 @@ The inline layout uses the large container breakpoint. In narrower containers, t
 
 Point \`header__skip_target\` to the page's main landmark and put \`tabindex="-1"\` on that landmark so it receives focus. The skip link is visible on keyboard focus. Without JavaScript, the navigation and search form remain available inline. Escape closes the modal dialog and returns focus to Menu. [Bypass blocks](https://www.w3.org/WAI/WCAG22/Understanding/bypass-blocks.html) · [Modal dialog pattern](https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/)
 
+Place a clear label on each navigation landmark. Native links remain in the tab order, and menu and search disclosures respond to Enter and Space. When the header is composed into a sticky layout, scroll to confirm the header leaves the focused control visible.
+
+### Testing checklist
+
+- Activate the skip link, use the compact menu and search with the keyboard, and check where focus returns after Escape.
+- With a screen reader, check landmark names, disclosure states, the active page, and the modal title.
+- At 400% zoom, verify the compact layout keeps navigation, search, and the skip link reachable.
+- Check contrast for link text, icons, and keyboard focus against the header and dialog surfaces in light and dark themes.
+- Disable JavaScript and verify the inline navigation and search form can still be used.
+
 ## Content guidelines
 
 Give the logo descriptive alternative text and use concise navigation labels. Translate the skip, menu, and search labels for the site language.

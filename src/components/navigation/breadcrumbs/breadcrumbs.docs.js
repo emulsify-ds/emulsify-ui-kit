@@ -17,6 +17,15 @@ The trail wraps at narrow widths, including with long labels.
 
 The landmark defaults to “Breadcrumb”. Ancestors use native links when a URL is available, and the final item has \`aria-current="page"\`. Separators are decorative.
 
+The trail is a native navigation list and the current location is plain text. Give each ancestor a descriptive name. Links and the current location remain available without JavaScript.
+
+### Testing checklist
+
+- Use the keyboard to tab through the ancestor links and follow them with Enter. Check that the current page adds no tab stop.
+- With a screen reader, confirm the breadcrumb landmark name, list order, and current page announcement.
+- At 400% zoom, check that long ancestor labels wrap and remain legible.
+- Check contrast for trail text, links, and their focus indicators in light and dark themes.
+
 ## Content guidelines
 
 Use short page titles and preserve the site's ancestor order.

@@ -17,6 +17,16 @@ Choose up to six columns depending on the number of items. The grid reduces the 
 
 Labels and values follow the same order on screen and in the document. Set the section heading level to match the page outline. Optional entrance motion respects reduced-motion preferences.
 
+Use a concise text label that conveys the meaning and units of each value. The stats render as a native description list and remain readable without JavaScript. Static stats add no keyboard stops.
+
+### Testing checklist
+
+- Use the keyboard to tab through any links or controls in the enclosing section and check that static stats stay outside the tab order.
+- With a screen reader, verify the group heading, terms, and values, including units.
+- At 400% zoom, confirm large values and long labels wrap without obscuring adjacent content.
+- Check value and label contrast against the section background in light and dark themes.
+- Verify the values are visible with JavaScript disabled and with reduced motion enabled.
+
 ## Content guidelines
 
 Use concise labels that tell readers what is measured. Include units and provide dates or context in the introduction when they affect interpretation.

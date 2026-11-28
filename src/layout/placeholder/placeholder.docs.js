@@ -20,6 +20,15 @@ the surrounding example needs a distinct presentation.
 The visible label describes the area even when styling is unavailable.
 Use the surrounding template to provide any headings and landmarks.
 
+The placeholder renders static text without JavaScript and adds no tab stop. Give the label a short name that identifies its purpose during layout review. Replace the sample with real content before publishing.
+
+### Testing checklist
+
+- Use the keyboard to tab through the surrounding layout and confirm that focus passes over the placeholder.
+- With a screen reader, verify that the label is readable where the placeholder appears.
+- At 400% zoom, check that the label wraps and the surrounding layout reflows.
+- Check the label’s contrast against the area fill in light and dark themes.
+
 ## Content guidelines
 
 Keep labels short and name what the finished layout would contain, such as

@@ -17,6 +17,16 @@ Use \`video__type: 'html5'\` with \`video__sources\` or \`video__type: 'embed'\`
 
 Give each video a title that identifies it. Provide synchronized captions for spoken and meaningful audio. Use a transcript or audio descriptions when visual content conveys essential information. Native controls are available before JavaScript loads. Background video starts muted only when the viewer allows motion and offers a pause control. Set \`video__decorative\` for ambient background footage so assistive technology can skip the footage while the enhanced playback button remains available.
 
+The browser determines keyboard commands and announcements for its native player. An iframe provider determines its own accessibility support. The pause enhancement and motion preference listener require JavaScript. Test the player and any alternatives in the deployment context.
+
+### Testing checklist
+
+- Use the keyboard to reach and operate playback, captions, and the pause control where available.
+- With a screen reader, confirm the video title, playback controls, and labels. Review captions and descriptions against the media.
+- At 400% zoom, confirm the player and its controls fit and remain reachable.
+- Check contrast for captions, playback controls, and visible focus against their surfaces in light and dark themes.
+- Enable reduced motion before loading a background video, then check that it stays paused until activated.
+
 ## Content guidelines
 
 Use posters that establish context for the video. Describe any essential information in the poster through the surrounding text. Include provider-specific caption support when embedding a third-party player.

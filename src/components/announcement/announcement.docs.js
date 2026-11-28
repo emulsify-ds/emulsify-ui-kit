@@ -17,6 +17,16 @@ Use the default surface or choose \`announcement__variant: 'tint'\` to emphasize
 
 Choose a heading level that fits the page. The optional icon is decorative. The dismissal action is a named native button that appears when Drupal behaviors attach. The notice and its links stay available without JavaScript.
 
+Use a concise summary and descriptive action labels. Dismissal hides the notice and its controls. Publish critical information somewhere readers can find it again.
+
+### Testing checklist
+
+- Use the keyboard to tab to the links and dismiss button, activate the button with Enter and Space, and confirm you can continue navigating the page after dismissal.
+- With a screen reader, check the announcement heading, link labels, and dismiss button name.
+- At 400% zoom, check that the copy and actions wrap and the dismiss control remains reachable.
+- Check contrast for text, links, and focus indicators against the notice background in light and dark themes.
+- Disable JavaScript and confirm the notice and its links remain available.
+
 ## Content guidelines
 
 Explain what changed and when. Use descriptive action labels. Offer dismissal for notices that users can safely hide for the current page visit.

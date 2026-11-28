@@ -17,6 +17,16 @@ The form is visible by default. Set \`search__show_toggle\` with a unique \`sear
 
 A native label names the input, including when the label is visually hidden. The disclosure moves focus to the input on open. Escape closes the form and restores focus to the disclosure button. The form remains usable without JavaScript.
 
+Give each search landmark a distinct name when using several on one page. When present, the disclosure uses \`aria-expanded\` and points to its pane with \`aria-controls\`. The native search input and submit control remain in normal keyboard order. Keep the search endpoint available without the disclosure enhancement.
+
+### Testing checklist
+
+- Use the keyboard to open the disclosure with Enter and Space, confirm focus reaches the input, submit a query, and test Escape and return focus.
+- With a screen reader, verify the search landmark, input label, submit name, and disclosure state.
+- At 400% zoom, check that the input, submit button, and their focus indicators remain visible and usable.
+- Check contrast for text, control boundaries, and visible focus in light and dark themes.
+- Disable JavaScript and verify the form can still be reached and submitted.
+
 ## Content guidelines
 
 Use a label that describes the scope of the search. Give search landmarks distinct names when several searches share a page.

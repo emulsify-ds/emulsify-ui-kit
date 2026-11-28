@@ -22,6 +22,15 @@ Tab to the labelled code region to scroll long lines with the keyboard.
 Provide a distinct \`aria-label\` in \`code__attributes\` when several panels
 appear together. Use text alongside an example when readers need an explanation.
 
+The labelled code region provides a keyboard target even without JavaScript. Preserve significant spaces and line breaks. A long code sample may need its own horizontal scrollbar. Keep surrounding prose and the page itself within the viewport.
+
+### Testing checklist
+
+- Tab to the code region, scroll with the keyboard, and confirm that Tab can leave it.
+- With a screen reader, identify the code region by its label and check the reading order of the sample and explanation.
+- At 400% zoom, confirm any horizontal scrolling stays inside the code region.
+- Check contrast for code text and the region’s visible focus indicator in light and dark themes.
+
 ## Content guidelines
 
 Use short, readable examples. Include significant spaces and line breaks in

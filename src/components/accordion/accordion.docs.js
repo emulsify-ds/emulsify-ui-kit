@@ -17,6 +17,16 @@ Set \`accordion__show_controls: true\` to offer Expand all and Collapse all butt
 
 Enter and Space toggle the focused disclosure. Tab and Shift+Tab follow the document order. Collapsed panels use the native \`hidden\` attribute. Server markup exposes the headings and panels while the buttons are hidden. A matching URL fragment opens its item and any containing accordion items. [WAI-ARIA Accordion pattern](https://www.w3.org/WAI/ARIA/apg/patterns/accordion/)
 
+Each disclosure button uses \`aria-expanded\` and references its panel through \`aria-controls\`. Supply unique panel IDs and use a concise heading that describes the content. The URL fragment enhancement requires JavaScript.
+
+### Testing checklist
+
+- Use the keyboard to tab through the controls, then open and close panels with Enter and Space. Check the optional expand-all and collapse-all actions.
+- With a screen reader, verify each button’s label, expanded state, and associated content.
+- At 400% zoom, verify long headings wrap and expanded content stays readable.
+- Check contrast for text, toggle icons, and visible focus against their backgrounds in light and dark themes.
+- Disable JavaScript and verify every panel is still readable. Re-enable it and open a deep link to a nested panel.
+
 ## Content guidelines
 
 Write headings that help readers predict the panel contents. Set the item heading level to fit the surrounding document outline.

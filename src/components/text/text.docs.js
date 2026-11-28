@@ -17,6 +17,15 @@ The whole-field component accepts shared container width, theme, alignment, and 
 
 Use heading levels that follow the page outline. Use real lists and descriptive anchor text. Preserve the emphasis and structure of the document when preparing the field.
 
+Submitted text renders as HTML without JavaScript. Use native links and controls in document order. Ensure author-supplied tables, images, and other embedded content have their own accessible labels and alternatives.
+
+### Testing checklist
+
+- Use the keyboard to tab through links and any controls in the supplied content and operate them using the appropriate keys.
+- With a screen reader, check headings, lists, and whether link names make sense out of context.
+- At 400% zoom, verify that long words, links, and authored content wrap or scroll within their own regions.
+- Check contrast for authored text, links, and focus indicators in light and dark themes.
+
 ## Content guidelines
 
 Break longer content into short sections with descriptive headings. Use a divider between related groups where the transition is meaningful.

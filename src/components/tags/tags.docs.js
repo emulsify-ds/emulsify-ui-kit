@@ -17,6 +17,15 @@ Tags have an outline by default. Set an item's \`color\` to \`primary\`, \`dark\
 
 Tags preserve list semantics with markers hidden. Links have a visible underline and focus indicator. Static labels stay outside the tab order. Labels use theme foreground colors, including when an accent is present.
 
+Links use their native keyboard behavior. Keep the text meaningful on its own because color accents are decorative. The list and valid links render without JavaScript. Theme-specific custom colors also need a contrast check wherever they are configured.
+
+### Testing checklist
+
+- Use the keyboard to tab through linked tags and activate them with Enter. Check that static tags add no extra stops.
+- With a screen reader, confirm the list structure and the meaning of each link label.
+- At 400% zoom, verify the tags wrap and their labels and focus rings remain visible.
+- Check contrast for default and custom accents, text, links, and visible focus in light and dark themes.
+
 ## Content guidelines
 
 Use short, specific topic names. Make the label describe the destination when the tag links somewhere.

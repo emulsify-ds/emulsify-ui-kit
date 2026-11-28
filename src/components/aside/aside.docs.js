@@ -17,11 +17,14 @@ Use \`aside__ctas_placement\` to place up to two actions at the bottom, at the t
 
 Use the default \`aside\` for complementary content at the page level. Set \`aside__label\` to describe the panel and give each complementary landmark a distinct name when the page has more than one. An existing \`aria-labelledby\` can point to a visible heading. An otherwise unnamed landmark uses “Related information.” Use the \`div\` variant within an existing landmark when another complementary landmark would add noise.
 
+Read the facts as an HTML description list. Links and CTAs follow document order and work without JavaScript. When supplying a custom list slot, preserve its reading order between the CTA groups.
+
 ### Testing checklist
 
-- With a screen reader, check the landmark name and how each term and its values are announced.
-- Tab through links in reading order and check visible focus against both theme backgrounds.
-- Check that long labels and values wrap within a sidebar at 400% zoom.
+- Use the keyboard to tab through links and actions in each placement variant. Check that focus follows the displayed order.
+- With a screen reader, check the landmark name and that each term is associated with its values.
+- At 400% zoom, confirm long labels and values wrap within a narrow sidebar.
+- Check contrast for text, links, and focus indicators against the panel background in light and dark themes.
 
 ## Content guidelines
 

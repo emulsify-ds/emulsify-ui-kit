@@ -17,6 +17,15 @@ The copy stacks above the media in narrow sections. At the medium container brea
 
 Choose a heading level that fits the page. Supply a unique \`banner__id\` to make the heading label the section. Give informative images meaningful alternative text and mark decorative images accordingly. Give video a descriptive title and supply captions for meaningful audio. Video uses native controls and starts paused.
 
+CTA actions follow source order and use their native keyboard behavior. Static text, links, and media remain available without Drupal behavior attachment. Keep any essential information visible in the banner text, including when decorative media is unavailable.
+
+### Testing checklist
+
+- Tab through CTA and media controls in order and confirm each can be operated from the keyboard.
+- With a screen reader, check the heading, section name, action labels, and informational media alternatives.
+- At 400% zoom, check that content wraps and media controls fit the banner.
+- Check contrast for text, links, and focus indicators against the actual banner background in light and dark themes.
+
 ## Content guidelines
 
 Keep the heading short. Use the supporting copy to explain why readers should follow the action. Give each action a distinct destination and descriptive label.

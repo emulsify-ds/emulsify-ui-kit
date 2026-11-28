@@ -17,6 +17,15 @@ The button display wraps compact CTAs. The boxes display uses a full-width link 
 
 Both displays use native links in list order. Set \`link_group__nav_label\` to give an important group a distinct navigation landmark. Icons are decorative. Include any essential information in the visible link labels.
 
+All destinations remain available without JavaScript. Use each link for navigation and choose a label that identifies its purpose out of context. Supply a distinct landmark name when multiple navigation regions appear on one page.
+
+### Testing checklist
+
+- Use the keyboard to tab through both displays in source order and follow each link with Enter.
+- With a screen reader, check the list structure, optional landmark name, and link labels.
+- At 400% zoom, verify long link labels wrap and targets remain reachable.
+- Check contrast for link text, button styling, and focus indicators in light and dark themes.
+
 ## Content guidelines
 
 Use short labels that describe where each link goes. Group links that help readers accomplish a shared task.
