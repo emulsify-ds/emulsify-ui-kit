@@ -23,6 +23,8 @@ Give the dialog a heading that identifies its purpose. Use a trigger label that 
 
 ## Drupal usage
 
+In a Drupal template, pass the CMS attributes as \`offcanvas__attributes: attributes.toArray()\` and isolate the component's context.
+
 Supply a heading and body content. Set a unique \`offcanvas__id\` for each instance when headings repeat. Use \`offcanvas__body_content\` and \`offcanvas__footer_content\` to override the body and footer. Inline trigger content can use \`offcanvas__trigger_content\`. Attach Drupal behaviors to enable the dialog controls.
 
 ## Theming

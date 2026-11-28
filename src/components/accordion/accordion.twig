@@ -12,21 +12,19 @@
  # Slot: accordion__items_content overrides the generated items.
  #}
 
+{% set accordion__base_class = accordion__base_class|default('accordion') %}
 {% set accordion_level = accordion__heading_level in [2, 3, 4, 5, 6] ? accordion__heading_level : 2 %}
 {% set item_level = accordion__item__heading_level in [2, 3, 4, 5, 6] ? accordion__item__heading_level : (accordion__heading ? min(accordion_level + 1, 6) : 2) %}
-{% set wrapper_attrs = accordion__attributes|default({}) %}
-{% set wrapper_classes = wrapper_attrs.class|default([]) %}
-{% set wrapper_classes = wrapper_classes is iterable ? wrapper_classes : [wrapper_classes] %}
-{% set wrapper_classes = wrapper_classes|merge(accordion__additional_classes|default([]))|merge(accordion__blockname ? ['accordion'] : []) %}
-{% set wrapper_attrs = wrapper_attrs|merge({
-  class: bem('accordion', accordion__modifiers, accordion__blockname, wrapper_classes),
-  'data-accordion': 'true',
-}) %}
+{% set accordion__attributes = accordion__attributes|default([]) %}
+{% if accordion__attributes.toArray is defined %}
+  {% set accordion__attributes = accordion__attributes.toArray() %}
+{% endif %}
 
 {# Prepare Twig component output before entering the slot blocks. #}
 {% set controls_markup %}
   {% if accordion__show_controls is same as(true) %}
     {{ include('@components/accordion/_accordion-controls.twig', {
+      accordion__base_class: accordion__base_class,
       accordion__controls_label: accordion__controls_label,
       accordion__expand_all_label: accordion__expand_all_label,
       accordion__collapse_all_label: accordion__collapse_all_label,
@@ -39,6 +37,7 @@
   {% for item in accordion__items|default([]) %}
     {% set item_id = item.id|default('') %}
     {{ include('@components/accordion/_accordion-item.twig', {
+      accordion__base_class: accordion__base_class,
       accordion__id: accordion__id,
       accordion__item__id: item_id in used_ids ? '' : item_id,
       accordion__item__heading: item.heading,
@@ -50,7 +49,12 @@
 {% endset %}
 
 {% set accordion_markup %}
-  <div {{ add_attributes(wrapper_attrs) }}>
+  {% set accordion__inner_classes = accordion__additional_classes|default([])|merge(accordion__blockname ? ['accordion'] : [])|merge(['js-accordion']) %}
+  {% set accordion__inner_attributes = {
+    class: bem(accordion__base_class, accordion__modifiers, accordion__blockname, accordion__inner_classes),
+    'data-accordion': 'true',
+  } %}
+  <div {{ add_attributes(accordion__inner_attributes) }}>
     {{ controls_markup }}
     {% block accordion__items_content %}
       {{ accordion__items_content|default(items_markup) }}
@@ -59,6 +63,7 @@
 {% endset %}
 
 {% embed '@layout/container/container.twig' with {
+  container__attributes: accordion__attributes,
   container__element: 'section',
   container__id: accordion__id,
   container__modifiers: accordion__container__modifiers,

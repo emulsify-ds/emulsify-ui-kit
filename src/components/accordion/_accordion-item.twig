@@ -5,19 +5,22 @@
  # Block: accordion__item__body_content overrides the panel content.
  #}
 
+{% set accordion__base_class = accordion__base_class|default('accordion') %}
 {% set id_pattern = '/^[A-Za-z0-9]+(?:[-_][A-Za-z0-9]+)*$/' %}
 {% set level = accordion__item__heading_level in [2, 3, 4, 5, 6] ? accordion__item__heading_level : 2 %}
 {% set item_id = accordion__id|default('') matches id_pattern and accordion__item__id|default('') matches id_pattern ? 'accordion-' ~ accordion__id ~ '--' ~ accordion__item__id : null %}
 {% set panel_id = item_id ? item_id ~ '--panel' : null %}
-{% set item_attrs = { class: bem('item', [], 'accordion'), 'data-accordion-item': 'true' } %}
+{% set accordion__item_attributes = { class: bem('item', [], accordion__base_class, ['js-accordion__item']), 'data-accordion-item': 'true' } %}
 {% if item_id %}
-  {% set item_attrs = item_attrs|merge({ id: item_id }) %}
+  {% set accordion__item_attributes = accordion__item_attributes|merge({ id: item_id }) %}
 {% endif %}
 
-<div {{ add_attributes(item_attrs) }}>
-  <h{{ level }} {{ add_attributes({ class: bem('heading', [], 'accordion'), 'data-accordion-static-heading': 'true' }) }}>{{ accordion__item__heading|e('html', null, true) }}</h{{ level }}>
+<div {{ add_attributes(accordion__item_attributes) }}>
+  {% set accordion__static_heading_attributes = { class: bem('heading', [], accordion__base_class, ['js-accordion__static-heading']), 'data-accordion-static-heading': 'true' } %}
+  <h{{ level }} {{ add_attributes(accordion__static_heading_attributes) }}>{{ accordion__item__heading|e('html', null, true) }}</h{{ level }}>
   {% if panel_id %}
-    <h{{ level }} {{ add_attributes({ class: bem('heading', [], 'accordion') }) }} hidden>
+    {% set accordion__heading_attributes = { class: bem('heading', [], accordion__base_class) } %}
+    <h{{ level }} {{ add_attributes(accordion__heading_attributes) }} hidden>
       {{ include('@components/cta/cta.twig', {
         cta__element: 'button',
         cta__button_type: 'button',
@@ -25,7 +28,7 @@
         cta__modifiers: ['clean'],
         cta__icon: 'angle-down',
         cta__icon_position: 'right',
-        cta__additional_classes: ['accordion__toggle'],
+        cta__additional_classes: [accordion__base_class ~ '__toggle', 'js-accordion__toggle'],
         cta__attributes: {
           'aria-controls': panel_id,
           'aria-expanded': 'true',
@@ -35,11 +38,11 @@
       }, with_context: false) }}
     </h{{ level }}>
   {% endif %}
-  {% set panel_attrs = { class: bem('panel', [], 'accordion') } %}
+  {% set accordion__panel_attributes = { class: bem('panel', [], accordion__base_class) } %}
   {% if panel_id %}
-    {% set panel_attrs = panel_attrs|merge({ id: panel_id }) %}
+    {% set accordion__panel_attributes = accordion__panel_attributes|merge({ id: panel_id }) %}
   {% endif %}
-  <div {{ add_attributes(panel_attrs) }}>
+  <div {{ add_attributes(accordion__panel_attributes) }}>
     {% block accordion__item__body_content %}{{ accordion__item__content }}{% endblock %}
   </div>
 </div>

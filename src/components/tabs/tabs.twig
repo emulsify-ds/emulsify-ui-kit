@@ -18,6 +18,7 @@
  # - tabs__panels_content: Replace the generated tab panels.
  #}
 
+{% set tabs__base_class = tabs__base_class|default('tabs') %}
 {% set tabs_id = tabs__id|default('')|trim %}
 {% set widget_id = 'tabs-' ~ tabs_id %}
 {% set heading_id = widget_id ~ ':heading' %}
@@ -36,32 +37,31 @@
   {% set item_ids = item_ids|merge([item.id]) %}
 {% endfor %}
 {% set active_id = tabs__active in item_ids ? tabs__active : item_ids|first %}
-{% set wrapper_attributes = tabs__attributes|default({}) %}
-{% set wrapper_classes = wrapper_attributes.class|default([]) %}
-{% set wrapper_classes = wrapper_classes is iterable ? wrapper_classes : [wrapper_classes] %}
-{% set wrapper_classes = wrapper_classes|merge(tabs__additional_classes|default([]))|merge(tabs__blockname ? ['tabs'] : []) %}
-{% set wrapper_attributes = wrapper_attributes|merge({
-  class: bem('tabs', tabs__modifiers, tabs__blockname, wrapper_classes),
-  id: valid_instance ? widget_id : null,
-  'data-tabs-display': tabs__display|default('horizontal-plain'),
-}) %}
+{% set tabs__attributes = tabs__attributes|default([]) %}
+{% if tabs__attributes.toArray is defined %}
+  {% set tabs__attributes = tabs__attributes.toArray() %}
+{% endif %}
 
 {% set navigation %}
   {% if valid_items and items %}
-    {% set list_attributes = {
-      class: bem('nav', [], 'tabs'),
+    {% set tabs__nav_attributes = {
+      class: bem('nav', [], tabs__base_class, ['js-tabs__nav']),
       role: 'tablist',
     } %}
-    {% set list_attributes = list_attributes|merge(heading ? {
+    {% set tabs__nav_attributes = tabs__nav_attributes|merge(heading ? {
       'aria-labelledby': heading_id,
     } : {
       'aria-label': tabs__label|default('')|trim|default('Tabbed content'|t),
     }) %}
-    <ul {{ add_attributes(list_attributes) }} hidden>
+    <ul {{ add_attributes(tabs__nav_attributes) }} hidden>
       {% for item in items %}
         {% set tab_id = widget_id ~ ':tab:' ~ item.id %}
         {% set selected = item.id is same as(active_id) %}
-        <li {{ bem('item', [], 'tabs') }} role="presentation">
+        {% set tabs__item_attributes = {
+          class: bem('item', [], tabs__base_class),
+          role: 'presentation',
+        } %}
+        <li {{ add_attributes(tabs__item_attributes) }}>
           {{ include('@components/cta/cta.twig', {
             cta__element: 'button',
             cta__button_type: 'button',
@@ -69,7 +69,7 @@
             cta__icon: item.icon|default(null),
             cta__icon_position: 'left',
             cta__modifiers: ['clean'],
-            cta__additional_classes: ['tabs__tab'],
+            cta__additional_classes: [tabs__base_class ~ '__tab', 'js-tabs__tab'],
             cta__attributes: {
               id: tab_id,
               role: 'tab',
@@ -86,17 +86,18 @@
 
 {% set default_panels %}
   {% for item in items %}
-    {% set panel_attributes = { class: bem('panel', [], 'tabs') } %}
+    {% set tabs__panel_attributes = { class: bem('panel', [], tabs__base_class, ['js-tabs__panel']) } %}
     {% if valid_items %}
-      {% set panel_attributes = panel_attributes|merge({
+      {% set tabs__panel_attributes = tabs__panel_attributes|merge({
         id: widget_id ~ ':panel:' ~ item.id,
         role: 'tabpanel',
         'aria-labelledby': widget_id ~ ':tab:' ~ item.id,
         tabindex: '0',
       }) %}
     {% endif %}
-    <div {{ add_attributes(panel_attributes) }}>
-      <h{{ panel_heading_level }} {{ bem('panel-heading', [], 'tabs') }}>{{ item.label|e('html', null, true) }}</h{{ panel_heading_level }}>
+    <div {{ add_attributes(tabs__panel_attributes) }}>
+      {% set tabs__panel_heading_attributes = { class: bem('panel-heading', [], tabs__base_class) } %}
+      <h{{ panel_heading_level }} {{ add_attributes(tabs__panel_heading_attributes) }}>{{ item.label|e('html', null, true) }}</h{{ panel_heading_level }}>
       {{ item.content }}
     </div>
   {% endfor %}
@@ -109,24 +110,33 @@
 {% endset %}
 
 {% set markup %}
-  <div {{ add_attributes(wrapper_attributes) }}>
+  {% set tabs__inner_classes = tabs__additional_classes|default([])|merge(tabs__blockname ? ['tabs'] : [])|merge(['js-tabs']) %}
+  {% set tabs__inner_attributes = {
+    class: bem(tabs__base_class, tabs__modifiers, tabs__blockname, tabs__inner_classes),
+    id: valid_instance ? widget_id : null,
+    'data-tabs-display': tabs__display|default('horizontal-plain'),
+  } %}
+  <div {{ add_attributes(tabs__inner_attributes) }}>
     {% if heading %}
       {{ include('@components/heading/heading.twig', {
         heading__content: heading,
         heading__level: heading_level,
-        heading__blockname: 'tabs',
+        heading__blockname: tabs__base_class,
         heading__attributes: valid_instance ? { id: heading_id } : {},
       }, with_context: false) }}
     {% endif %}
     {% if tabs__text %}
-      <div {{ bem('intro', [], 'tabs') }}>{{ tabs__text }}</div>
+      {% set tabs__intro_attributes = { class: bem('intro', [], tabs__base_class) } %}
+      <div {{ add_attributes(tabs__intro_attributes) }}>{{ tabs__text }}</div>
     {% endif %}
     {{ navigation }}
-    <div {{ bem('panels', [], 'tabs') }}>{{ panels }}</div>
+    {% set tabs__panels_attributes = { class: bem('panels', [], tabs__base_class, ['js-tabs__panels']) } %}
+    <div {{ add_attributes(tabs__panels_attributes) }}>{{ panels }}</div>
   </div>
 {% endset %}
 
 {% embed '@layout/container/container.twig' with {
+  container__attributes: tabs__attributes,
   container__width: tabs__width|default('wide'),
   container__alignment: tabs__alignment|default('center'),
   container__theme: tabs__theme,

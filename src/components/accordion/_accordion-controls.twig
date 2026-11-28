@@ -3,17 +3,20 @@
  # accordion__collapse_all_label.
  #}
 
-<div {{ add_attributes({
-  class: bem('controls', [], 'accordion'),
+{% set accordion__base_class = accordion__base_class|default('accordion') %}
+{% set accordion__controls_attributes = {
+  class: bem('controls', [], accordion__base_class, ['js-accordion__controls']),
   role: 'group',
   'aria-label': accordion__controls_label|default('Accordion controls'|t),
   'data-accordion-controls': 'true',
-}) }} hidden>
+} %}
+<div {{ add_attributes(accordion__controls_attributes) }} hidden>
   {{ include('@components/cta/cta.twig', {
     cta__element: 'button',
     cta__button_type: 'button',
     cta__text: accordion__expand_all_label|default('Expand all'|t),
     cta__modifiers: ['clean'],
+    cta__additional_classes: ['js-accordion__bulk'],
     cta__attributes: { 'data-accordion-bulk': 'expand' },
   }, with_context: false) }}
   {{ include('@components/cta/cta.twig', {
@@ -21,6 +24,7 @@
     cta__button_type: 'button',
     cta__text: accordion__collapse_all_label|default('Collapse all'|t),
     cta__modifiers: ['clean'],
+    cta__additional_classes: ['js-accordion__bulk'],
     cta__attributes: { 'data-accordion-bulk': 'collapse' },
   }, with_context: false) }}
 </div>
