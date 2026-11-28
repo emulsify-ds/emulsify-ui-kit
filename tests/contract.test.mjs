@@ -249,18 +249,24 @@ function checkStories(program, docsFile, issue) {
 }
 
 function checkDocs(program, issue) {
-  const headings = docStrings(program)
+  const docs = docStrings(program)
     .sort((a, b) => a.start - b.start)
-    .flatMap(({ text }) =>
-      [...text.matchAll(/^[ \t]*##[ \t]+(.+?)[ \t]*$/gm)].map(
-        (match) => match[1],
-      ),
-    );
+    .map(({ text }) => text)
+    .join('\n');
+  const headings = [...docs.matchAll(/^[ \t]*##[ \t]+(.+?)[ \t]*$/gm)].map(
+    (match) => match[1],
+  );
   const relevant = headings.filter((heading) => docsHeadings.includes(heading));
   if (relevant.join('\n') !== docsHeadings.join('\n')) {
     issue(
       `include these headings in order: ${docsHeadings.map((heading) => `## ${heading}`).join(', ')}`,
     );
+  }
+  const accessibility = docs
+    .split(/^[ \t]*#{1,2}[ \t]+/m)
+    .find((section) => /^Accessibility[ \t]*\r?\n/.test(section));
+  if (!/^[ \t]*###[ \t]+Testing checklist[ \t]*\r?$/m.test(accessibility ?? '')) {
+    issue('include ### Testing checklist under ## Accessibility');
   }
   for (const source of moduleSources(program)) {
     if (typeof source !== 'string') {
