@@ -1,0 +1,63 @@
+{#
+ # Description list shared by Detail List and Aside.
+ # - detail_list__items: Items with an optional icon, a label, and values.
+ # - detail_list__base_class: Default block for BEM element classes.
+ # - detail_list__compact: Stack and tighten the rows inside a sidebar.
+ #}
+{% set detail_list__base_class = detail_list__base_class|default('detail-list') %}
+
+{% set detail_list__rows %}
+  {% for item in detail_list__items|default([]) %}
+    {% set label = item.label|default('')|trim %}
+    {% if label is not empty %}
+      {% set values %}
+        {% for value in item.values|default([]) %}
+          {% set content = value is iterable ? value.content|default(null) : value %}
+          {% if content is not null and content|trim is not empty %}
+            {% set href = value.url|default('')|trim %}
+            {% set url_prefix = href|split(':')|first %}
+            {% if ':' in href and '/' not in url_prefix and '?' not in url_prefix and '#' not in url_prefix and url_prefix|lower not in ['http', 'https', 'mailto', 'tel'] %}
+              {% set href = '' %}
+            {% endif %}
+            {% set detail_list__value_attributes = { class: bem('value', [], detail_list__base_class) } %}
+            <dd {{ add_attributes(detail_list__value_attributes) }}>
+              {%- if href is not empty -%}
+                {%- set detail_list__link_attributes = { class: bem('link', [], detail_list__base_class), href: href } -%}
+                <a {{ add_attributes(detail_list__link_attributes) }}>{{ content|e('html', null, true) }}</a>
+              {%- else -%}
+                {{ content|e('html', null, true) }}
+              {%- endif -%}
+            </dd>
+          {% endif %}
+        {% endfor %}
+      {% endset %}
+      {% if values|trim is not empty %}
+        {% set detail_list__item_attributes = { class: bem('item', [], detail_list__base_class) } %}
+        <div {{ add_attributes(detail_list__item_attributes) }}>
+          {% set detail_list__label_attributes = { class: bem('label', [], detail_list__base_class) } %}
+          <dt {{ add_attributes(detail_list__label_attributes) }}>
+            {% if item.icon is not empty %}
+              {{ include('@components/icon/icon.twig', {
+                icon__base_class: 'icon',
+                icon__name: item.icon,
+                icon__blockname: detail_list__base_class,
+                icon__decorative: true,
+              }, with_context: false) }}
+            {% endif %}
+            {% set detail_list__label_text_attributes = { class: bem('label-text', [], detail_list__base_class) } %}
+            <span {{ add_attributes(detail_list__label_text_attributes) }}>{{ label|e('html', null, true) }}</span>
+          </dt>
+          {{ values }}
+        </div>
+      {% endif %}
+    {% endif %}
+  {% endfor %}
+{% endset %}
+
+{% if detail_list__rows|trim is not empty %}
+  {% set detail_list__list_attributes = {
+    class: bem('list', [], detail_list__base_class),
+    'data-detail-list-compact': detail_list__compact ? 'true' : null,
+  } %}
+  <dl {{ add_attributes(detail_list__list_attributes) }}>{{ detail_list__rows }}</dl>
+{% endif %}

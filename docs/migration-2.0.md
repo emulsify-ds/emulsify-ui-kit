@@ -196,6 +196,10 @@ The updated Emulsify system installs and registers `./src/base/` and `./src/layo
 
 ## Components
 
+### New components
+
+- **Detail List** groups labels and values in a description list, with optional decorative icons. Pass facts in `detail_list__items` and follow-up content in `detail_list__suffix_content`. Use the shared container props for the section.
+
 ### Twig attributes and classes
 
 Pass Drupal's attributes as a plain map in the component's own `<block>__attributes` prop. Use the same wiring for a path include and an SDC ID, with an isolated context.

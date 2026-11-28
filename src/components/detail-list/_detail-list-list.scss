@@ -1,0 +1,69 @@
+@use '../../base' as *;
+
+@mixin detail-list-list {
+  .detail-list__list {
+    display: grid;
+    margin: 0;
+    color: var(--clr-body);
+  }
+
+  .detail-list__item {
+    display: grid;
+    gap: space(4);
+    padding-block: space(16);
+    border-block-end: var(--bw-sm) solid
+      var(--detail-list-rule, var(--clr-border));
+  }
+
+  .detail-list__label {
+    display: flex;
+    align-items: flex-start;
+    gap: space(8);
+    font-weight: font-weight('primary-bold');
+    overflow-wrap: anywhere;
+  }
+
+  .detail-list__icon {
+    inline-size: space(20);
+    block-size: space(20);
+    flex: none;
+    fill: currentcolor;
+  }
+
+  .detail-list__value {
+    margin: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .detail-list__link {
+    display: inline-block;
+    min-inline-size: space(24);
+    min-block-size: space(24);
+  }
+
+  .detail-list__list[data-detail-list-compact='true'] {
+    gap: space(16);
+
+    .detail-list__item {
+      padding: 0;
+      border: 0;
+    }
+  }
+
+  @include breakpoint('md') {
+    .detail-list__list:not([data-detail-list-compact='true']) {
+      .detail-list__item {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+        column-gap: space(24);
+      }
+
+      .detail-list__label {
+        grid-column: 1;
+      }
+
+      .detail-list__value {
+        grid-column: 2;
+      }
+    }
+  }
+}

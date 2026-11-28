@@ -19627,6 +19627,3850 @@ exports[`src/components/cta/cta.component.yml schema args 1`] = `
 </DocumentFragment>
 `;
 
+exports[`src/components/detail-list/detail-list.component.yml CMS attributes 1`] = `
+<DocumentFragment>
+  <section
+    class="container contextual-region js-container"
+    data-align-container-intro="left"
+    data-cms-region="provided"
+    data-component-alignment="center"
+    data-component-layout="stacked"
+    data-component-spacing="one"
+    data-component-style="none"
+    data-component-width="content"
+    id="cms-region"
+  >
+    <div
+      class="container__inner"
+    >
+      <div
+        class="detail-list"
+      >
+        <dl
+          class="detail-list__list"
+        >
+           
+          <div
+            class="detail-list__item"
+          >
+            <dt
+              class="detail-list__label"
+            >
+              <svg
+                aria-hidden="true"
+                class="detail-list__icon icon"
+                focusable="false"
+                viewBox="0 0 512 512"
+              >
+                <path
+                  d="M256 0C114.6 0 0 114.6 0 256s114.6 256 256 256s256-114.6 256-256S397.4 0 256 0zM256 464c-114.7 0-208-93.31-208-208S141.3 48 256 48s208 93.31 208 208S370.7 464 256 464zM296 336h-16V248C280 234.8 269.3 224 256 224H224C210.8 224 200 234.8 200 248S210.8 272 224 272h8v64h-16C202.8 336 192 346.8 192 360S202.8 384 216 384h80c13.25 0 24-10.75 24-24S309.3 336 296 336zM256 192c17.67 0 32-14.33 32-32c0-17.67-14.33-32-32-32S224 142.3 224 160C224 177.7 238.3 192 256 192z"
+                />
+              </svg>
+              <span
+                class="detail-list__label-text"
+              >
+                Date
+              </span>
+            </dt>
+            <dd
+              class="detail-list__value"
+            >
+              Saturday, May 15, 2027
+            </dd>
+          </div>
+          <div
+            class="detail-list__item"
+          >
+            <dt
+              class="detail-list__label"
+            >
+              <span
+                class="detail-list__label-text"
+              >
+                Location
+              </span>
+            </dt>
+            <dd
+              class="detail-list__value"
+            >
+              Community Learning Center
+            </dd>
+            <dd
+              class="detail-list__value"
+            >
+              14 Orchard Lane
+            </dd>
+          </div>
+          <div
+            class="detail-list__item"
+          >
+            <dt
+              class="detail-list__label"
+            >
+              <span
+                class="detail-list__label-text"
+              >
+                Cost
+              </span>
+            </dt>
+            <dd
+              class="detail-list__value"
+            >
+              Free
+            </dd>
+          </div>
+          <div
+            class="detail-list__item"
+          >
+            <dt
+              class="detail-list__label"
+            >
+              <span
+                class="detail-list__label-text"
+              >
+                Schedule
+              </span>
+            </dt>
+            <dd
+              class="detail-list__value"
+            >
+              <a
+                class="detail-list__link"
+                href="/workshops/schedule"
+              >
+                View the workshop schedule
+              </a>
+            </dd>
+          </div>
+        </dl>
+      </div>
+    </div>
+  </section>
+</DocumentFragment>
+`;
+
+exports[`src/components/detail-list/detail-list.component.yml detail_list__spacing = "four" 1`] = `
+<DocumentFragment>
+  <section
+    class="container js-container"
+    data-align-container-intro="left"
+    data-component-alignment="center"
+    data-component-layout="stacked"
+    data-component-spacing="four"
+    data-component-style="none"
+    data-component-width="content"
+  >
+    <div
+      class="container__inner"
+    >
+      <div
+        class="detail-list"
+      >
+        <dl
+          class="detail-list__list"
+        >
+           
+          <div
+            class="detail-list__item"
+          >
+            <dt
+              class="detail-list__label"
+            >
+              <svg
+                aria-hidden="true"
+                class="detail-list__icon icon"
+                focusable="false"
+                viewBox="0 0 512 512"
+              >
+                <path
+                  d="M256 0C114.6 0 0 114.6 0 256s114.6 256 256 256s256-114.6 256-256S397.4 0 256 0zM256 464c-114.7 0-208-93.31-208-208S141.3 48 256 48s208 93.31 208 208S370.7 464 256 464zM296 336h-16V248C280 234.8 269.3 224 256 224H224C210.8 224 200 234.8 200 248S210.8 272 224 272h8v64h-16C202.8 336 192 346.8 192 360S202.8 384 216 384h80c13.25 0 24-10.75 24-24S309.3 336 296 336zM256 192c17.67 0 32-14.33 32-32c0-17.67-14.33-32-32-32S224 142.3 224 160C224 177.7 238.3 192 256 192z"
+                />
+              </svg>
+              <span
+                class="detail-list__label-text"
+              >
+                Date
+              </span>
+            </dt>
+            <dd
+              class="detail-list__value"
+            >
+              Saturday, May 15, 2027
+            </dd>
+          </div>
+          <div
+            class="detail-list__item"
+          >
+            <dt
+              class="detail-list__label"
+            >
+              <span
+                class="detail-list__label-text"
+              >
+                Location
+              </span>
+            </dt>
+            <dd
+              class="detail-list__value"
+            >
+              Community Learning Center
+            </dd>
+            <dd
+              class="detail-list__value"
+            >
+              14 Orchard Lane
+            </dd>
+          </div>
+          <div
+            class="detail-list__item"
+          >
+            <dt
+              class="detail-list__label"
+            >
+              <span
+                class="detail-list__label-text"
+              >
+                Cost
+              </span>
+            </dt>
+            <dd
+              class="detail-list__value"
+            >
+              Free
+            </dd>
+          </div>
+          <div
+            class="detail-list__item"
+          >
+            <dt
+              class="detail-list__label"
+            >
+              <span
+                class="detail-list__label-text"
+              >
+                Schedule
+              </span>
+            </dt>
+            <dd
+              class="detail-list__value"
+            >
+              <a
+                class="detail-list__link"
+                href="/workshops/schedule"
+              >
+                View the workshop schedule
+              </a>
+            </dd>
+          </div>
+        </dl>
+      </div>
+    </div>
+  </section>
+</DocumentFragment>
+`;
+
+exports[`src/components/detail-list/detail-list.component.yml detail_list__spacing = "four-bottom" 1`] = `
+<DocumentFragment>
+  <section
+    class="container js-container"
+    data-align-container-intro="left"
+    data-component-alignment="center"
+    data-component-layout="stacked"
+    data-component-spacing="four-bottom"
+    data-component-style="none"
+    data-component-width="content"
+  >
+    <div
+      class="container__inner"
+    >
+      <div
+        class="detail-list"
+      >
+        <dl
+          class="detail-list__list"
+        >
+           
+          <div
+            class="detail-list__item"
+          >
+            <dt
+              class="detail-list__label"
+            >
+              <svg
+                aria-hidden="true"
+                class="detail-list__icon icon"
+                focusable="false"
+                viewBox="0 0 512 512"
+              >
+                <path
+                  d="M256 0C114.6 0 0 114.6 0 256s114.6 256 256 256s256-114.6 256-256S397.4 0 256 0zM256 464c-114.7 0-208-93.31-208-208S141.3 48 256 48s208 93.31 208 208S370.7 464 256 464zM296 336h-16V248C280 234.8 269.3 224 256 224H224C210.8 224 200 234.8 200 248S210.8 272 224 272h8v64h-16C202.8 336 192 346.8 192 360S202.8 384 216 384h80c13.25 0 24-10.75 24-24S309.3 336 296 336zM256 192c17.67 0 32-14.33 32-32c0-17.67-14.33-32-32-32S224 142.3 224 160C224 177.7 238.3 192 256 192z"
+                />
+              </svg>
+              <span
+                class="detail-list__label-text"
+              >
+                Date
+              </span>
+            </dt>
+            <dd
+              class="detail-list__value"
+            >
+              Saturday, May 15, 2027
+            </dd>
+          </div>
+          <div
+            class="detail-list__item"
+          >
+            <dt
+              class="detail-list__label"
+            >
+              <span
+                class="detail-list__label-text"
+              >
+                Location
+              </span>
+            </dt>
+            <dd
+              class="detail-list__value"
+            >
+              Community Learning Center
+            </dd>
+            <dd
+              class="detail-list__value"
+            >
+              14 Orchard Lane
+            </dd>
+          </div>
+          <div
+            class="detail-list__item"
+          >
+            <dt
+              class="detail-list__label"
+            >
+              <span
+                class="detail-list__label-text"
+              >
+                Cost
+              </span>
+            </dt>
+            <dd
+              class="detail-list__value"
+            >
+              Free
+            </dd>
+          </div>
+          <div
+            class="detail-list__item"
+          >
+            <dt
+              class="detail-list__label"
+            >
+              <span
+                class="detail-list__label-text"
+              >
+                Schedule
+              </span>
+            </dt>
+            <dd
+              class="detail-list__value"
+            >
+              <a
+                class="detail-list__link"
+                href="/workshops/schedule"
+              >
+                View the workshop schedule
+              </a>
+            </dd>
+          </div>
+        </dl>
+      </div>
+    </div>
+  </section>
+</DocumentFragment>
+`;
+
+exports[`src/components/detail-list/detail-list.component.yml detail_list__spacing = "four-top" 1`] = `
+<DocumentFragment>
+  <section
+    class="container js-container"
+    data-align-container-intro="left"
+    data-component-alignment="center"
+    data-component-layout="stacked"
+    data-component-spacing="four-top"
+    data-component-style="none"
+    data-component-width="content"
+  >
+    <div
+      class="container__inner"
+    >
+      <div
+        class="detail-list"
+      >
+        <dl
+          class="detail-list__list"
+        >
+           
+          <div
+            class="detail-list__item"
+          >
+            <dt
+              class="detail-list__label"
+            >
+              <svg
+                aria-hidden="true"
+                class="detail-list__icon icon"
+                focusable="false"
+                viewBox="0 0 512 512"
+              >
+                <path
+                  d="M256 0C114.6 0 0 114.6 0 256s114.6 256 256 256s256-114.6 256-256S397.4 0 256 0zM256 464c-114.7 0-208-93.31-208-208S141.3 48 256 48s208 93.31 208 208S370.7 464 256 464zM296 336h-16V248C280 234.8 269.3 224 256 224H224C210.8 224 200 234.8 200 248S210.8 272 224 272h8v64h-16C202.8 336 192 346.8 192 360S202.8 384 216 384h80c13.25 0 24-10.75 24-24S309.3 336 296 336zM256 192c17.67 0 32-14.33 32-32c0-17.67-14.33-32-32-32S224 142.3 224 160C224 177.7 238.3 192 256 192z"
+                />
+              </svg>
+              <span
+                class="detail-list__label-text"
+              >
+                Date
+              </span>
+            </dt>
+            <dd
+              class="detail-list__value"
+            >
+              Saturday, May 15, 2027
+            </dd>
+          </div>
+          <div
+            class="detail-list__item"
+          >
+            <dt
+              class="detail-list__label"
+            >
+              <span
+                class="detail-list__label-text"
+              >
+                Location
+              </span>
+            </dt>
+            <dd
+              class="detail-list__value"
+            >
+              Community Learning Center
+            </dd>
+            <dd
+              class="detail-list__value"
+            >
+              14 Orchard Lane
+            </dd>
+          </div>
+          <div
+            class="detail-list__item"
+          >
+            <dt
+              class="detail-list__label"
+            >
+              <span
+                class="detail-list__label-text"
+              >
+                Cost
+              </span>
+            </dt>
+            <dd
+              class="detail-list__value"
+            >
+              Free
+            </dd>
+          </div>
+          <div
+            class="detail-list__item"
+          >
+            <dt
+              class="detail-list__label"
+            >
+              <span
+                class="detail-list__label-text"
+              >
+                Schedule
+              </span>
+            </dt>
+            <dd
+              class="detail-list__value"
+            >
+              <a
+                class="detail-list__link"
+                href="/workshops/schedule"
+              >
+                View the workshop schedule
+              </a>
+            </dd>
+          </div>
+        </dl>
+      </div>
+    </div>
+  </section>
+</DocumentFragment>
+`;
+
+exports[`src/components/detail-list/detail-list.component.yml detail_list__spacing = "half" 1`] = `
+<DocumentFragment>
+  <section
+    class="container js-container"
+    data-align-container-intro="left"
+    data-component-alignment="center"
+    data-component-layout="stacked"
+    data-component-spacing="half"
+    data-component-style="none"
+    data-component-width="content"
+  >
+    <div
+      class="container__inner"
+    >
+      <div
+        class="detail-list"
+      >
+        <dl
+          class="detail-list__list"
+        >
+           
+          <div
+            class="detail-list__item"
+          >
+            <dt
+              class="detail-list__label"
+            >
+              <svg
+                aria-hidden="true"
+                class="detail-list__icon icon"
+                focusable="false"
+                viewBox="0 0 512 512"
+              >
+                <path
+                  d="M256 0C114.6 0 0 114.6 0 256s114.6 256 256 256s256-114.6 256-256S397.4 0 256 0zM256 464c-114.7 0-208-93.31-208-208S141.3 48 256 48s208 93.31 208 208S370.7 464 256 464zM296 336h-16V248C280 234.8 269.3 224 256 224H224C210.8 224 200 234.8 200 248S210.8 272 224 272h8v64h-16C202.8 336 192 346.8 192 360S202.8 384 216 384h80c13.25 0 24-10.75 24-24S309.3 336 296 336zM256 192c17.67 0 32-14.33 32-32c0-17.67-14.33-32-32-32S224 142.3 224 160C224 177.7 238.3 192 256 192z"
+                />
+              </svg>
+              <span
+                class="detail-list__label-text"
+              >
+                Date
+              </span>
+            </dt>
+            <dd
+              class="detail-list__value"
+            >
+              Saturday, May 15, 2027
+            </dd>
+          </div>
+          <div
+            class="detail-list__item"
+          >
+            <dt
+              class="detail-list__label"
+            >
+              <span
+                class="detail-list__label-text"
+              >
+                Location
+              </span>
+            </dt>
+            <dd
+              class="detail-list__value"
+            >
+              Community Learning Center
+            </dd>
+            <dd
+              class="detail-list__value"
+            >
+              14 Orchard Lane
+            </dd>
+          </div>
+          <div
+            class="detail-list__item"
+          >
+            <dt
+              class="detail-list__label"
+            >
+              <span
+                class="detail-list__label-text"
+              >
+                Cost
+              </span>
+            </dt>
+            <dd
+              class="detail-list__value"
+            >
+              Free
+            </dd>
+          </div>
+          <div
+            class="detail-list__item"
+          >
+            <dt
+              class="detail-list__label"
+            >
+              <span
+                class="detail-list__label-text"
+              >
+                Schedule
+              </span>
+            </dt>
+            <dd
+              class="detail-list__value"
+            >
+              <a
+                class="detail-list__link"
+                href="/workshops/schedule"
+              >
+                View the workshop schedule
+              </a>
+            </dd>
+          </div>
+        </dl>
+      </div>
+    </div>
+  </section>
+</DocumentFragment>
+`;
+
+exports[`src/components/detail-list/detail-list.component.yml detail_list__spacing = "half-bottom" 1`] = `
+<DocumentFragment>
+  <section
+    class="container js-container"
+    data-align-container-intro="left"
+    data-component-alignment="center"
+    data-component-layout="stacked"
+    data-component-spacing="half-bottom"
+    data-component-style="none"
+    data-component-width="content"
+  >
+    <div
+      class="container__inner"
+    >
+      <div
+        class="detail-list"
+      >
+        <dl
+          class="detail-list__list"
+        >
+           
+          <div
+            class="detail-list__item"
+          >
+            <dt
+              class="detail-list__label"
+            >
+              <svg
+                aria-hidden="true"
+                class="detail-list__icon icon"
+                focusable="false"
+                viewBox="0 0 512 512"
+              >
+                <path
+                  d="M256 0C114.6 0 0 114.6 0 256s114.6 256 256 256s256-114.6 256-256S397.4 0 256 0zM256 464c-114.7 0-208-93.31-208-208S141.3 48 256 48s208 93.31 208 208S370.7 464 256 464zM296 336h-16V248C280 234.8 269.3 224 256 224H224C210.8 224 200 234.8 200 248S210.8 272 224 272h8v64h-16C202.8 336 192 346.8 192 360S202.8 384 216 384h80c13.25 0 24-10.75 24-24S309.3 336 296 336zM256 192c17.67 0 32-14.33 32-32c0-17.67-14.33-32-32-32S224 142.3 224 160C224 177.7 238.3 192 256 192z"
+                />
+              </svg>
+              <span
+                class="detail-list__label-text"
+              >
+                Date
+              </span>
+            </dt>
+            <dd
+              class="detail-list__value"
+            >
+              Saturday, May 15, 2027
+            </dd>
+          </div>
+          <div
+            class="detail-list__item"
+          >
+            <dt
+              class="detail-list__label"
+            >
+              <span
+                class="detail-list__label-text"
+              >
+                Location
+              </span>
+            </dt>
+            <dd
+              class="detail-list__value"
+            >
+              Community Learning Center
+            </dd>
+            <dd
+              class="detail-list__value"
+            >
+              14 Orchard Lane
+            </dd>
+          </div>
+          <div
+            class="detail-list__item"
+          >
+            <dt
+              class="detail-list__label"
+            >
+              <span
+                class="detail-list__label-text"
+              >
+                Cost
+              </span>
+            </dt>
+            <dd
+              class="detail-list__value"
+            >
+              Free
+            </dd>
+          </div>
+          <div
+            class="detail-list__item"
+          >
+            <dt
+              class="detail-list__label"
+            >
+              <span
+                class="detail-list__label-text"
+              >
+                Schedule
+              </span>
+            </dt>
+            <dd
+              class="detail-list__value"
+            >
+              <a
+                class="detail-list__link"
+                href="/workshops/schedule"
+              >
+                View the workshop schedule
+              </a>
+            </dd>
+          </div>
+        </dl>
+      </div>
+    </div>
+  </section>
+</DocumentFragment>
+`;
+
+exports[`src/components/detail-list/detail-list.component.yml detail_list__spacing = "half-top" 1`] = `
+<DocumentFragment>
+  <section
+    class="container js-container"
+    data-align-container-intro="left"
+    data-component-alignment="center"
+    data-component-layout="stacked"
+    data-component-spacing="half-top"
+    data-component-style="none"
+    data-component-width="content"
+  >
+    <div
+      class="container__inner"
+    >
+      <div
+        class="detail-list"
+      >
+        <dl
+          class="detail-list__list"
+        >
+           
+          <div
+            class="detail-list__item"
+          >
+            <dt
+              class="detail-list__label"
+            >
+              <svg
+                aria-hidden="true"
+                class="detail-list__icon icon"
+                focusable="false"
+                viewBox="0 0 512 512"
+              >
+                <path
+                  d="M256 0C114.6 0 0 114.6 0 256s114.6 256 256 256s256-114.6 256-256S397.4 0 256 0zM256 464c-114.7 0-208-93.31-208-208S141.3 48 256 48s208 93.31 208 208S370.7 464 256 464zM296 336h-16V248C280 234.8 269.3 224 256 224H224C210.8 224 200 234.8 200 248S210.8 272 224 272h8v64h-16C202.8 336 192 346.8 192 360S202.8 384 216 384h80c13.25 0 24-10.75 24-24S309.3 336 296 336zM256 192c17.67 0 32-14.33 32-32c0-17.67-14.33-32-32-32S224 142.3 224 160C224 177.7 238.3 192 256 192z"
+                />
+              </svg>
+              <span
+                class="detail-list__label-text"
+              >
+                Date
+              </span>
+            </dt>
+            <dd
+              class="detail-list__value"
+            >
+              Saturday, May 15, 2027
+            </dd>
+          </div>
+          <div
+            class="detail-list__item"
+          >
+            <dt
+              class="detail-list__label"
+            >
+              <span
+                class="detail-list__label-text"
+              >
+                Location
+              </span>
+            </dt>
+            <dd
+              class="detail-list__value"
+            >
+              Community Learning Center
+            </dd>
+            <dd
+              class="detail-list__value"
+            >
+              14 Orchard Lane
+            </dd>
+          </div>
+          <div
+            class="detail-list__item"
+          >
+            <dt
+              class="detail-list__label"
+            >
+              <span
+                class="detail-list__label-text"
+              >
+                Cost
+              </span>
+            </dt>
+            <dd
+              class="detail-list__value"
+            >
+              Free
+            </dd>
+          </div>
+          <div
+            class="detail-list__item"
+          >
+            <dt
+              class="detail-list__label"
+            >
+              <span
+                class="detail-list__label-text"
+              >
+                Schedule
+              </span>
+            </dt>
+            <dd
+              class="detail-list__value"
+            >
+              <a
+                class="detail-list__link"
+                href="/workshops/schedule"
+              >
+                View the workshop schedule
+              </a>
+            </dd>
+          </div>
+        </dl>
+      </div>
+    </div>
+  </section>
+</DocumentFragment>
+`;
+
+exports[`src/components/detail-list/detail-list.component.yml detail_list__spacing = "none" 1`] = `
+<DocumentFragment>
+  <section
+    class="container js-container"
+    data-align-container-intro="left"
+    data-component-alignment="center"
+    data-component-layout="stacked"
+    data-component-spacing="none"
+    data-component-style="none"
+    data-component-width="content"
+  >
+    <div
+      class="container__inner"
+    >
+      <div
+        class="detail-list"
+      >
+        <dl
+          class="detail-list__list"
+        >
+           
+          <div
+            class="detail-list__item"
+          >
+            <dt
+              class="detail-list__label"
+            >
+              <svg
+                aria-hidden="true"
+                class="detail-list__icon icon"
+                focusable="false"
+                viewBox="0 0 512 512"
+              >
+                <path
+                  d="M256 0C114.6 0 0 114.6 0 256s114.6 256 256 256s256-114.6 256-256S397.4 0 256 0zM256 464c-114.7 0-208-93.31-208-208S141.3 48 256 48s208 93.31 208 208S370.7 464 256 464zM296 336h-16V248C280 234.8 269.3 224 256 224H224C210.8 224 200 234.8 200 248S210.8 272 224 272h8v64h-16C202.8 336 192 346.8 192 360S202.8 384 216 384h80c13.25 0 24-10.75 24-24S309.3 336 296 336zM256 192c17.67 0 32-14.33 32-32c0-17.67-14.33-32-32-32S224 142.3 224 160C224 177.7 238.3 192 256 192z"
+                />
+              </svg>
+              <span
+                class="detail-list__label-text"
+              >
+                Date
+              </span>
+            </dt>
+            <dd
+              class="detail-list__value"
+            >
+              Saturday, May 15, 2027
+            </dd>
+          </div>
+          <div
+            class="detail-list__item"
+          >
+            <dt
+              class="detail-list__label"
+            >
+              <span
+                class="detail-list__label-text"
+              >
+                Location
+              </span>
+            </dt>
+            <dd
+              class="detail-list__value"
+            >
+              Community Learning Center
+            </dd>
+            <dd
+              class="detail-list__value"
+            >
+              14 Orchard Lane
+            </dd>
+          </div>
+          <div
+            class="detail-list__item"
+          >
+            <dt
+              class="detail-list__label"
+            >
+              <span
+                class="detail-list__label-text"
+              >
+                Cost
+              </span>
+            </dt>
+            <dd
+              class="detail-list__value"
+            >
+              Free
+            </dd>
+          </div>
+          <div
+            class="detail-list__item"
+          >
+            <dt
+              class="detail-list__label"
+            >
+              <span
+                class="detail-list__label-text"
+              >
+                Schedule
+              </span>
+            </dt>
+            <dd
+              class="detail-list__value"
+            >
+              <a
+                class="detail-list__link"
+                href="/workshops/schedule"
+              >
+                View the workshop schedule
+              </a>
+            </dd>
+          </div>
+        </dl>
+      </div>
+    </div>
+  </section>
+</DocumentFragment>
+`;
+
+exports[`src/components/detail-list/detail-list.component.yml detail_list__spacing = "none-bottom" 1`] = `
+<DocumentFragment>
+  <section
+    class="container js-container"
+    data-align-container-intro="left"
+    data-component-alignment="center"
+    data-component-layout="stacked"
+    data-component-spacing="none-bottom"
+    data-component-style="none"
+    data-component-width="content"
+  >
+    <div
+      class="container__inner"
+    >
+      <div
+        class="detail-list"
+      >
+        <dl
+          class="detail-list__list"
+        >
+           
+          <div
+            class="detail-list__item"
+          >
+            <dt
+              class="detail-list__label"
+            >
+              <svg
+                aria-hidden="true"
+                class="detail-list__icon icon"
+                focusable="false"
+                viewBox="0 0 512 512"
+              >
+                <path
+                  d="M256 0C114.6 0 0 114.6 0 256s114.6 256 256 256s256-114.6 256-256S397.4 0 256 0zM256 464c-114.7 0-208-93.31-208-208S141.3 48 256 48s208 93.31 208 208S370.7 464 256 464zM296 336h-16V248C280 234.8 269.3 224 256 224H224C210.8 224 200 234.8 200 248S210.8 272 224 272h8v64h-16C202.8 336 192 346.8 192 360S202.8 384 216 384h80c13.25 0 24-10.75 24-24S309.3 336 296 336zM256 192c17.67 0 32-14.33 32-32c0-17.67-14.33-32-32-32S224 142.3 224 160C224 177.7 238.3 192 256 192z"
+                />
+              </svg>
+              <span
+                class="detail-list__label-text"
+              >
+                Date
+              </span>
+            </dt>
+            <dd
+              class="detail-list__value"
+            >
+              Saturday, May 15, 2027
+            </dd>
+          </div>
+          <div
+            class="detail-list__item"
+          >
+            <dt
+              class="detail-list__label"
+            >
+              <span
+                class="detail-list__label-text"
+              >
+                Location
+              </span>
+            </dt>
+            <dd
+              class="detail-list__value"
+            >
+              Community Learning Center
+            </dd>
+            <dd
+              class="detail-list__value"
+            >
+              14 Orchard Lane
+            </dd>
+          </div>
+          <div
+            class="detail-list__item"
+          >
+            <dt
+              class="detail-list__label"
+            >
+              <span
+                class="detail-list__label-text"
+              >
+                Cost
+              </span>
+            </dt>
+            <dd
+              class="detail-list__value"
+            >
+              Free
+            </dd>
+          </div>
+          <div
+            class="detail-list__item"
+          >
+            <dt
+              class="detail-list__label"
+            >
+              <span
+                class="detail-list__label-text"
+              >
+                Schedule
+              </span>
+            </dt>
+            <dd
+              class="detail-list__value"
+            >
+              <a
+                class="detail-list__link"
+                href="/workshops/schedule"
+              >
+                View the workshop schedule
+              </a>
+            </dd>
+          </div>
+        </dl>
+      </div>
+    </div>
+  </section>
+</DocumentFragment>
+`;
+
+exports[`src/components/detail-list/detail-list.component.yml detail_list__spacing = "none-top" 1`] = `
+<DocumentFragment>
+  <section
+    class="container js-container"
+    data-align-container-intro="left"
+    data-component-alignment="center"
+    data-component-layout="stacked"
+    data-component-spacing="none-top"
+    data-component-style="none"
+    data-component-width="content"
+  >
+    <div
+      class="container__inner"
+    >
+      <div
+        class="detail-list"
+      >
+        <dl
+          class="detail-list__list"
+        >
+           
+          <div
+            class="detail-list__item"
+          >
+            <dt
+              class="detail-list__label"
+            >
+              <svg
+                aria-hidden="true"
+                class="detail-list__icon icon"
+                focusable="false"
+                viewBox="0 0 512 512"
+              >
+                <path
+                  d="M256 0C114.6 0 0 114.6 0 256s114.6 256 256 256s256-114.6 256-256S397.4 0 256 0zM256 464c-114.7 0-208-93.31-208-208S141.3 48 256 48s208 93.31 208 208S370.7 464 256 464zM296 336h-16V248C280 234.8 269.3 224 256 224H224C210.8 224 200 234.8 200 248S210.8 272 224 272h8v64h-16C202.8 336 192 346.8 192 360S202.8 384 216 384h80c13.25 0 24-10.75 24-24S309.3 336 296 336zM256 192c17.67 0 32-14.33 32-32c0-17.67-14.33-32-32-32S224 142.3 224 160C224 177.7 238.3 192 256 192z"
+                />
+              </svg>
+              <span
+                class="detail-list__label-text"
+              >
+                Date
+              </span>
+            </dt>
+            <dd
+              class="detail-list__value"
+            >
+              Saturday, May 15, 2027
+            </dd>
+          </div>
+          <div
+            class="detail-list__item"
+          >
+            <dt
+              class="detail-list__label"
+            >
+              <span
+                class="detail-list__label-text"
+              >
+                Location
+              </span>
+            </dt>
+            <dd
+              class="detail-list__value"
+            >
+              Community Learning Center
+            </dd>
+            <dd
+              class="detail-list__value"
+            >
+              14 Orchard Lane
+            </dd>
+          </div>
+          <div
+            class="detail-list__item"
+          >
+            <dt
+              class="detail-list__label"
+            >
+              <span
+                class="detail-list__label-text"
+              >
+                Cost
+              </span>
+            </dt>
+            <dd
+              class="detail-list__value"
+            >
+              Free
+            </dd>
+          </div>
+          <div
+            class="detail-list__item"
+          >
+            <dt
+              class="detail-list__label"
+            >
+              <span
+                class="detail-list__label-text"
+              >
+                Schedule
+              </span>
+            </dt>
+            <dd
+              class="detail-list__value"
+            >
+              <a
+                class="detail-list__link"
+                href="/workshops/schedule"
+              >
+                View the workshop schedule
+              </a>
+            </dd>
+          </div>
+        </dl>
+      </div>
+    </div>
+  </section>
+</DocumentFragment>
+`;
+
+exports[`src/components/detail-list/detail-list.component.yml detail_list__spacing = "one" 1`] = `
+<DocumentFragment>
+  <section
+    class="container js-container"
+    data-align-container-intro="left"
+    data-component-alignment="center"
+    data-component-layout="stacked"
+    data-component-spacing="one"
+    data-component-style="none"
+    data-component-width="content"
+  >
+    <div
+      class="container__inner"
+    >
+      <div
+        class="detail-list"
+      >
+        <dl
+          class="detail-list__list"
+        >
+           
+          <div
+            class="detail-list__item"
+          >
+            <dt
+              class="detail-list__label"
+            >
+              <svg
+                aria-hidden="true"
+                class="detail-list__icon icon"
+                focusable="false"
+                viewBox="0 0 512 512"
+              >
+                <path
+                  d="M256 0C114.6 0 0 114.6 0 256s114.6 256 256 256s256-114.6 256-256S397.4 0 256 0zM256 464c-114.7 0-208-93.31-208-208S141.3 48 256 48s208 93.31 208 208S370.7 464 256 464zM296 336h-16V248C280 234.8 269.3 224 256 224H224C210.8 224 200 234.8 200 248S210.8 272 224 272h8v64h-16C202.8 336 192 346.8 192 360S202.8 384 216 384h80c13.25 0 24-10.75 24-24S309.3 336 296 336zM256 192c17.67 0 32-14.33 32-32c0-17.67-14.33-32-32-32S224 142.3 224 160C224 177.7 238.3 192 256 192z"
+                />
+              </svg>
+              <span
+                class="detail-list__label-text"
+              >
+                Date
+              </span>
+            </dt>
+            <dd
+              class="detail-list__value"
+            >
+              Saturday, May 15, 2027
+            </dd>
+          </div>
+          <div
+            class="detail-list__item"
+          >
+            <dt
+              class="detail-list__label"
+            >
+              <span
+                class="detail-list__label-text"
+              >
+                Location
+              </span>
+            </dt>
+            <dd
+              class="detail-list__value"
+            >
+              Community Learning Center
+            </dd>
+            <dd
+              class="detail-list__value"
+            >
+              14 Orchard Lane
+            </dd>
+          </div>
+          <div
+            class="detail-list__item"
+          >
+            <dt
+              class="detail-list__label"
+            >
+              <span
+                class="detail-list__label-text"
+              >
+                Cost
+              </span>
+            </dt>
+            <dd
+              class="detail-list__value"
+            >
+              Free
+            </dd>
+          </div>
+          <div
+            class="detail-list__item"
+          >
+            <dt
+              class="detail-list__label"
+            >
+              <span
+                class="detail-list__label-text"
+              >
+                Schedule
+              </span>
+            </dt>
+            <dd
+              class="detail-list__value"
+            >
+              <a
+                class="detail-list__link"
+                href="/workshops/schedule"
+              >
+                View the workshop schedule
+              </a>
+            </dd>
+          </div>
+        </dl>
+      </div>
+    </div>
+  </section>
+</DocumentFragment>
+`;
+
+exports[`src/components/detail-list/detail-list.component.yml detail_list__spacing = "one-bottom" 1`] = `
+<DocumentFragment>
+  <section
+    class="container js-container"
+    data-align-container-intro="left"
+    data-component-alignment="center"
+    data-component-layout="stacked"
+    data-component-spacing="one-bottom"
+    data-component-style="none"
+    data-component-width="content"
+  >
+    <div
+      class="container__inner"
+    >
+      <div
+        class="detail-list"
+      >
+        <dl
+          class="detail-list__list"
+        >
+           
+          <div
+            class="detail-list__item"
+          >
+            <dt
+              class="detail-list__label"
+            >
+              <svg
+                aria-hidden="true"
+                class="detail-list__icon icon"
+                focusable="false"
+                viewBox="0 0 512 512"
+              >
+                <path
+                  d="M256 0C114.6 0 0 114.6 0 256s114.6 256 256 256s256-114.6 256-256S397.4 0 256 0zM256 464c-114.7 0-208-93.31-208-208S141.3 48 256 48s208 93.31 208 208S370.7 464 256 464zM296 336h-16V248C280 234.8 269.3 224 256 224H224C210.8 224 200 234.8 200 248S210.8 272 224 272h8v64h-16C202.8 336 192 346.8 192 360S202.8 384 216 384h80c13.25 0 24-10.75 24-24S309.3 336 296 336zM256 192c17.67 0 32-14.33 32-32c0-17.67-14.33-32-32-32S224 142.3 224 160C224 177.7 238.3 192 256 192z"
+                />
+              </svg>
+              <span
+                class="detail-list__label-text"
+              >
+                Date
+              </span>
+            </dt>
+            <dd
+              class="detail-list__value"
+            >
+              Saturday, May 15, 2027
+            </dd>
+          </div>
+          <div
+            class="detail-list__item"
+          >
+            <dt
+              class="detail-list__label"
+            >
+              <span
+                class="detail-list__label-text"
+              >
+                Location
+              </span>
+            </dt>
+            <dd
+              class="detail-list__value"
+            >
+              Community Learning Center
+            </dd>
+            <dd
+              class="detail-list__value"
+            >
+              14 Orchard Lane
+            </dd>
+          </div>
+          <div
+            class="detail-list__item"
+          >
+            <dt
+              class="detail-list__label"
+            >
+              <span
+                class="detail-list__label-text"
+              >
+                Cost
+              </span>
+            </dt>
+            <dd
+              class="detail-list__value"
+            >
+              Free
+            </dd>
+          </div>
+          <div
+            class="detail-list__item"
+          >
+            <dt
+              class="detail-list__label"
+            >
+              <span
+                class="detail-list__label-text"
+              >
+                Schedule
+              </span>
+            </dt>
+            <dd
+              class="detail-list__value"
+            >
+              <a
+                class="detail-list__link"
+                href="/workshops/schedule"
+              >
+                View the workshop schedule
+              </a>
+            </dd>
+          </div>
+        </dl>
+      </div>
+    </div>
+  </section>
+</DocumentFragment>
+`;
+
+exports[`src/components/detail-list/detail-list.component.yml detail_list__spacing = "one-top" 1`] = `
+<DocumentFragment>
+  <section
+    class="container js-container"
+    data-align-container-intro="left"
+    data-component-alignment="center"
+    data-component-layout="stacked"
+    data-component-spacing="one-top"
+    data-component-style="none"
+    data-component-width="content"
+  >
+    <div
+      class="container__inner"
+    >
+      <div
+        class="detail-list"
+      >
+        <dl
+          class="detail-list__list"
+        >
+           
+          <div
+            class="detail-list__item"
+          >
+            <dt
+              class="detail-list__label"
+            >
+              <svg
+                aria-hidden="true"
+                class="detail-list__icon icon"
+                focusable="false"
+                viewBox="0 0 512 512"
+              >
+                <path
+                  d="M256 0C114.6 0 0 114.6 0 256s114.6 256 256 256s256-114.6 256-256S397.4 0 256 0zM256 464c-114.7 0-208-93.31-208-208S141.3 48 256 48s208 93.31 208 208S370.7 464 256 464zM296 336h-16V248C280 234.8 269.3 224 256 224H224C210.8 224 200 234.8 200 248S210.8 272 224 272h8v64h-16C202.8 336 192 346.8 192 360S202.8 384 216 384h80c13.25 0 24-10.75 24-24S309.3 336 296 336zM256 192c17.67 0 32-14.33 32-32c0-17.67-14.33-32-32-32S224 142.3 224 160C224 177.7 238.3 192 256 192z"
+                />
+              </svg>
+              <span
+                class="detail-list__label-text"
+              >
+                Date
+              </span>
+            </dt>
+            <dd
+              class="detail-list__value"
+            >
+              Saturday, May 15, 2027
+            </dd>
+          </div>
+          <div
+            class="detail-list__item"
+          >
+            <dt
+              class="detail-list__label"
+            >
+              <span
+                class="detail-list__label-text"
+              >
+                Location
+              </span>
+            </dt>
+            <dd
+              class="detail-list__value"
+            >
+              Community Learning Center
+            </dd>
+            <dd
+              class="detail-list__value"
+            >
+              14 Orchard Lane
+            </dd>
+          </div>
+          <div
+            class="detail-list__item"
+          >
+            <dt
+              class="detail-list__label"
+            >
+              <span
+                class="detail-list__label-text"
+              >
+                Cost
+              </span>
+            </dt>
+            <dd
+              class="detail-list__value"
+            >
+              Free
+            </dd>
+          </div>
+          <div
+            class="detail-list__item"
+          >
+            <dt
+              class="detail-list__label"
+            >
+              <span
+                class="detail-list__label-text"
+              >
+                Schedule
+              </span>
+            </dt>
+            <dd
+              class="detail-list__value"
+            >
+              <a
+                class="detail-list__link"
+                href="/workshops/schedule"
+              >
+                View the workshop schedule
+              </a>
+            </dd>
+          </div>
+        </dl>
+      </div>
+    </div>
+  </section>
+</DocumentFragment>
+`;
+
+exports[`src/components/detail-list/detail-list.component.yml detail_list__spacing = "quarter" 1`] = `
+<DocumentFragment>
+  <section
+    class="container js-container"
+    data-align-container-intro="left"
+    data-component-alignment="center"
+    data-component-layout="stacked"
+    data-component-spacing="quarter"
+    data-component-style="none"
+    data-component-width="content"
+  >
+    <div
+      class="container__inner"
+    >
+      <div
+        class="detail-list"
+      >
+        <dl
+          class="detail-list__list"
+        >
+           
+          <div
+            class="detail-list__item"
+          >
+            <dt
+              class="detail-list__label"
+            >
+              <svg
+                aria-hidden="true"
+                class="detail-list__icon icon"
+                focusable="false"
+                viewBox="0 0 512 512"
+              >
+                <path
+                  d="M256 0C114.6 0 0 114.6 0 256s114.6 256 256 256s256-114.6 256-256S397.4 0 256 0zM256 464c-114.7 0-208-93.31-208-208S141.3 48 256 48s208 93.31 208 208S370.7 464 256 464zM296 336h-16V248C280 234.8 269.3 224 256 224H224C210.8 224 200 234.8 200 248S210.8 272 224 272h8v64h-16C202.8 336 192 346.8 192 360S202.8 384 216 384h80c13.25 0 24-10.75 24-24S309.3 336 296 336zM256 192c17.67 0 32-14.33 32-32c0-17.67-14.33-32-32-32S224 142.3 224 160C224 177.7 238.3 192 256 192z"
+                />
+              </svg>
+              <span
+                class="detail-list__label-text"
+              >
+                Date
+              </span>
+            </dt>
+            <dd
+              class="detail-list__value"
+            >
+              Saturday, May 15, 2027
+            </dd>
+          </div>
+          <div
+            class="detail-list__item"
+          >
+            <dt
+              class="detail-list__label"
+            >
+              <span
+                class="detail-list__label-text"
+              >
+                Location
+              </span>
+            </dt>
+            <dd
+              class="detail-list__value"
+            >
+              Community Learning Center
+            </dd>
+            <dd
+              class="detail-list__value"
+            >
+              14 Orchard Lane
+            </dd>
+          </div>
+          <div
+            class="detail-list__item"
+          >
+            <dt
+              class="detail-list__label"
+            >
+              <span
+                class="detail-list__label-text"
+              >
+                Cost
+              </span>
+            </dt>
+            <dd
+              class="detail-list__value"
+            >
+              Free
+            </dd>
+          </div>
+          <div
+            class="detail-list__item"
+          >
+            <dt
+              class="detail-list__label"
+            >
+              <span
+                class="detail-list__label-text"
+              >
+                Schedule
+              </span>
+            </dt>
+            <dd
+              class="detail-list__value"
+            >
+              <a
+                class="detail-list__link"
+                href="/workshops/schedule"
+              >
+                View the workshop schedule
+              </a>
+            </dd>
+          </div>
+        </dl>
+      </div>
+    </div>
+  </section>
+</DocumentFragment>
+`;
+
+exports[`src/components/detail-list/detail-list.component.yml detail_list__spacing = "quarter-bottom" 1`] = `
+<DocumentFragment>
+  <section
+    class="container js-container"
+    data-align-container-intro="left"
+    data-component-alignment="center"
+    data-component-layout="stacked"
+    data-component-spacing="quarter-bottom"
+    data-component-style="none"
+    data-component-width="content"
+  >
+    <div
+      class="container__inner"
+    >
+      <div
+        class="detail-list"
+      >
+        <dl
+          class="detail-list__list"
+        >
+           
+          <div
+            class="detail-list__item"
+          >
+            <dt
+              class="detail-list__label"
+            >
+              <svg
+                aria-hidden="true"
+                class="detail-list__icon icon"
+                focusable="false"
+                viewBox="0 0 512 512"
+              >
+                <path
+                  d="M256 0C114.6 0 0 114.6 0 256s114.6 256 256 256s256-114.6 256-256S397.4 0 256 0zM256 464c-114.7 0-208-93.31-208-208S141.3 48 256 48s208 93.31 208 208S370.7 464 256 464zM296 336h-16V248C280 234.8 269.3 224 256 224H224C210.8 224 200 234.8 200 248S210.8 272 224 272h8v64h-16C202.8 336 192 346.8 192 360S202.8 384 216 384h80c13.25 0 24-10.75 24-24S309.3 336 296 336zM256 192c17.67 0 32-14.33 32-32c0-17.67-14.33-32-32-32S224 142.3 224 160C224 177.7 238.3 192 256 192z"
+                />
+              </svg>
+              <span
+                class="detail-list__label-text"
+              >
+                Date
+              </span>
+            </dt>
+            <dd
+              class="detail-list__value"
+            >
+              Saturday, May 15, 2027
+            </dd>
+          </div>
+          <div
+            class="detail-list__item"
+          >
+            <dt
+              class="detail-list__label"
+            >
+              <span
+                class="detail-list__label-text"
+              >
+                Location
+              </span>
+            </dt>
+            <dd
+              class="detail-list__value"
+            >
+              Community Learning Center
+            </dd>
+            <dd
+              class="detail-list__value"
+            >
+              14 Orchard Lane
+            </dd>
+          </div>
+          <div
+            class="detail-list__item"
+          >
+            <dt
+              class="detail-list__label"
+            >
+              <span
+                class="detail-list__label-text"
+              >
+                Cost
+              </span>
+            </dt>
+            <dd
+              class="detail-list__value"
+            >
+              Free
+            </dd>
+          </div>
+          <div
+            class="detail-list__item"
+          >
+            <dt
+              class="detail-list__label"
+            >
+              <span
+                class="detail-list__label-text"
+              >
+                Schedule
+              </span>
+            </dt>
+            <dd
+              class="detail-list__value"
+            >
+              <a
+                class="detail-list__link"
+                href="/workshops/schedule"
+              >
+                View the workshop schedule
+              </a>
+            </dd>
+          </div>
+        </dl>
+      </div>
+    </div>
+  </section>
+</DocumentFragment>
+`;
+
+exports[`src/components/detail-list/detail-list.component.yml detail_list__spacing = "quarter-top" 1`] = `
+<DocumentFragment>
+  <section
+    class="container js-container"
+    data-align-container-intro="left"
+    data-component-alignment="center"
+    data-component-layout="stacked"
+    data-component-spacing="quarter-top"
+    data-component-style="none"
+    data-component-width="content"
+  >
+    <div
+      class="container__inner"
+    >
+      <div
+        class="detail-list"
+      >
+        <dl
+          class="detail-list__list"
+        >
+           
+          <div
+            class="detail-list__item"
+          >
+            <dt
+              class="detail-list__label"
+            >
+              <svg
+                aria-hidden="true"
+                class="detail-list__icon icon"
+                focusable="false"
+                viewBox="0 0 512 512"
+              >
+                <path
+                  d="M256 0C114.6 0 0 114.6 0 256s114.6 256 256 256s256-114.6 256-256S397.4 0 256 0zM256 464c-114.7 0-208-93.31-208-208S141.3 48 256 48s208 93.31 208 208S370.7 464 256 464zM296 336h-16V248C280 234.8 269.3 224 256 224H224C210.8 224 200 234.8 200 248S210.8 272 224 272h8v64h-16C202.8 336 192 346.8 192 360S202.8 384 216 384h80c13.25 0 24-10.75 24-24S309.3 336 296 336zM256 192c17.67 0 32-14.33 32-32c0-17.67-14.33-32-32-32S224 142.3 224 160C224 177.7 238.3 192 256 192z"
+                />
+              </svg>
+              <span
+                class="detail-list__label-text"
+              >
+                Date
+              </span>
+            </dt>
+            <dd
+              class="detail-list__value"
+            >
+              Saturday, May 15, 2027
+            </dd>
+          </div>
+          <div
+            class="detail-list__item"
+          >
+            <dt
+              class="detail-list__label"
+            >
+              <span
+                class="detail-list__label-text"
+              >
+                Location
+              </span>
+            </dt>
+            <dd
+              class="detail-list__value"
+            >
+              Community Learning Center
+            </dd>
+            <dd
+              class="detail-list__value"
+            >
+              14 Orchard Lane
+            </dd>
+          </div>
+          <div
+            class="detail-list__item"
+          >
+            <dt
+              class="detail-list__label"
+            >
+              <span
+                class="detail-list__label-text"
+              >
+                Cost
+              </span>
+            </dt>
+            <dd
+              class="detail-list__value"
+            >
+              Free
+            </dd>
+          </div>
+          <div
+            class="detail-list__item"
+          >
+            <dt
+              class="detail-list__label"
+            >
+              <span
+                class="detail-list__label-text"
+              >
+                Schedule
+              </span>
+            </dt>
+            <dd
+              class="detail-list__value"
+            >
+              <a
+                class="detail-list__link"
+                href="/workshops/schedule"
+              >
+                View the workshop schedule
+              </a>
+            </dd>
+          </div>
+        </dl>
+      </div>
+    </div>
+  </section>
+</DocumentFragment>
+`;
+
+exports[`src/components/detail-list/detail-list.component.yml detail_list__spacing = "three" 1`] = `
+<DocumentFragment>
+  <section
+    class="container js-container"
+    data-align-container-intro="left"
+    data-component-alignment="center"
+    data-component-layout="stacked"
+    data-component-spacing="three"
+    data-component-style="none"
+    data-component-width="content"
+  >
+    <div
+      class="container__inner"
+    >
+      <div
+        class="detail-list"
+      >
+        <dl
+          class="detail-list__list"
+        >
+           
+          <div
+            class="detail-list__item"
+          >
+            <dt
+              class="detail-list__label"
+            >
+              <svg
+                aria-hidden="true"
+                class="detail-list__icon icon"
+                focusable="false"
+                viewBox="0 0 512 512"
+              >
+                <path
+                  d="M256 0C114.6 0 0 114.6 0 256s114.6 256 256 256s256-114.6 256-256S397.4 0 256 0zM256 464c-114.7 0-208-93.31-208-208S141.3 48 256 48s208 93.31 208 208S370.7 464 256 464zM296 336h-16V248C280 234.8 269.3 224 256 224H224C210.8 224 200 234.8 200 248S210.8 272 224 272h8v64h-16C202.8 336 192 346.8 192 360S202.8 384 216 384h80c13.25 0 24-10.75 24-24S309.3 336 296 336zM256 192c17.67 0 32-14.33 32-32c0-17.67-14.33-32-32-32S224 142.3 224 160C224 177.7 238.3 192 256 192z"
+                />
+              </svg>
+              <span
+                class="detail-list__label-text"
+              >
+                Date
+              </span>
+            </dt>
+            <dd
+              class="detail-list__value"
+            >
+              Saturday, May 15, 2027
+            </dd>
+          </div>
+          <div
+            class="detail-list__item"
+          >
+            <dt
+              class="detail-list__label"
+            >
+              <span
+                class="detail-list__label-text"
+              >
+                Location
+              </span>
+            </dt>
+            <dd
+              class="detail-list__value"
+            >
+              Community Learning Center
+            </dd>
+            <dd
+              class="detail-list__value"
+            >
+              14 Orchard Lane
+            </dd>
+          </div>
+          <div
+            class="detail-list__item"
+          >
+            <dt
+              class="detail-list__label"
+            >
+              <span
+                class="detail-list__label-text"
+              >
+                Cost
+              </span>
+            </dt>
+            <dd
+              class="detail-list__value"
+            >
+              Free
+            </dd>
+          </div>
+          <div
+            class="detail-list__item"
+          >
+            <dt
+              class="detail-list__label"
+            >
+              <span
+                class="detail-list__label-text"
+              >
+                Schedule
+              </span>
+            </dt>
+            <dd
+              class="detail-list__value"
+            >
+              <a
+                class="detail-list__link"
+                href="/workshops/schedule"
+              >
+                View the workshop schedule
+              </a>
+            </dd>
+          </div>
+        </dl>
+      </div>
+    </div>
+  </section>
+</DocumentFragment>
+`;
+
+exports[`src/components/detail-list/detail-list.component.yml detail_list__spacing = "three-bottom" 1`] = `
+<DocumentFragment>
+  <section
+    class="container js-container"
+    data-align-container-intro="left"
+    data-component-alignment="center"
+    data-component-layout="stacked"
+    data-component-spacing="three-bottom"
+    data-component-style="none"
+    data-component-width="content"
+  >
+    <div
+      class="container__inner"
+    >
+      <div
+        class="detail-list"
+      >
+        <dl
+          class="detail-list__list"
+        >
+           
+          <div
+            class="detail-list__item"
+          >
+            <dt
+              class="detail-list__label"
+            >
+              <svg
+                aria-hidden="true"
+                class="detail-list__icon icon"
+                focusable="false"
+                viewBox="0 0 512 512"
+              >
+                <path
+                  d="M256 0C114.6 0 0 114.6 0 256s114.6 256 256 256s256-114.6 256-256S397.4 0 256 0zM256 464c-114.7 0-208-93.31-208-208S141.3 48 256 48s208 93.31 208 208S370.7 464 256 464zM296 336h-16V248C280 234.8 269.3 224 256 224H224C210.8 224 200 234.8 200 248S210.8 272 224 272h8v64h-16C202.8 336 192 346.8 192 360S202.8 384 216 384h80c13.25 0 24-10.75 24-24S309.3 336 296 336zM256 192c17.67 0 32-14.33 32-32c0-17.67-14.33-32-32-32S224 142.3 224 160C224 177.7 238.3 192 256 192z"
+                />
+              </svg>
+              <span
+                class="detail-list__label-text"
+              >
+                Date
+              </span>
+            </dt>
+            <dd
+              class="detail-list__value"
+            >
+              Saturday, May 15, 2027
+            </dd>
+          </div>
+          <div
+            class="detail-list__item"
+          >
+            <dt
+              class="detail-list__label"
+            >
+              <span
+                class="detail-list__label-text"
+              >
+                Location
+              </span>
+            </dt>
+            <dd
+              class="detail-list__value"
+            >
+              Community Learning Center
+            </dd>
+            <dd
+              class="detail-list__value"
+            >
+              14 Orchard Lane
+            </dd>
+          </div>
+          <div
+            class="detail-list__item"
+          >
+            <dt
+              class="detail-list__label"
+            >
+              <span
+                class="detail-list__label-text"
+              >
+                Cost
+              </span>
+            </dt>
+            <dd
+              class="detail-list__value"
+            >
+              Free
+            </dd>
+          </div>
+          <div
+            class="detail-list__item"
+          >
+            <dt
+              class="detail-list__label"
+            >
+              <span
+                class="detail-list__label-text"
+              >
+                Schedule
+              </span>
+            </dt>
+            <dd
+              class="detail-list__value"
+            >
+              <a
+                class="detail-list__link"
+                href="/workshops/schedule"
+              >
+                View the workshop schedule
+              </a>
+            </dd>
+          </div>
+        </dl>
+      </div>
+    </div>
+  </section>
+</DocumentFragment>
+`;
+
+exports[`src/components/detail-list/detail-list.component.yml detail_list__spacing = "three-top" 1`] = `
+<DocumentFragment>
+  <section
+    class="container js-container"
+    data-align-container-intro="left"
+    data-component-alignment="center"
+    data-component-layout="stacked"
+    data-component-spacing="three-top"
+    data-component-style="none"
+    data-component-width="content"
+  >
+    <div
+      class="container__inner"
+    >
+      <div
+        class="detail-list"
+      >
+        <dl
+          class="detail-list__list"
+        >
+           
+          <div
+            class="detail-list__item"
+          >
+            <dt
+              class="detail-list__label"
+            >
+              <svg
+                aria-hidden="true"
+                class="detail-list__icon icon"
+                focusable="false"
+                viewBox="0 0 512 512"
+              >
+                <path
+                  d="M256 0C114.6 0 0 114.6 0 256s114.6 256 256 256s256-114.6 256-256S397.4 0 256 0zM256 464c-114.7 0-208-93.31-208-208S141.3 48 256 48s208 93.31 208 208S370.7 464 256 464zM296 336h-16V248C280 234.8 269.3 224 256 224H224C210.8 224 200 234.8 200 248S210.8 272 224 272h8v64h-16C202.8 336 192 346.8 192 360S202.8 384 216 384h80c13.25 0 24-10.75 24-24S309.3 336 296 336zM256 192c17.67 0 32-14.33 32-32c0-17.67-14.33-32-32-32S224 142.3 224 160C224 177.7 238.3 192 256 192z"
+                />
+              </svg>
+              <span
+                class="detail-list__label-text"
+              >
+                Date
+              </span>
+            </dt>
+            <dd
+              class="detail-list__value"
+            >
+              Saturday, May 15, 2027
+            </dd>
+          </div>
+          <div
+            class="detail-list__item"
+          >
+            <dt
+              class="detail-list__label"
+            >
+              <span
+                class="detail-list__label-text"
+              >
+                Location
+              </span>
+            </dt>
+            <dd
+              class="detail-list__value"
+            >
+              Community Learning Center
+            </dd>
+            <dd
+              class="detail-list__value"
+            >
+              14 Orchard Lane
+            </dd>
+          </div>
+          <div
+            class="detail-list__item"
+          >
+            <dt
+              class="detail-list__label"
+            >
+              <span
+                class="detail-list__label-text"
+              >
+                Cost
+              </span>
+            </dt>
+            <dd
+              class="detail-list__value"
+            >
+              Free
+            </dd>
+          </div>
+          <div
+            class="detail-list__item"
+          >
+            <dt
+              class="detail-list__label"
+            >
+              <span
+                class="detail-list__label-text"
+              >
+                Schedule
+              </span>
+            </dt>
+            <dd
+              class="detail-list__value"
+            >
+              <a
+                class="detail-list__link"
+                href="/workshops/schedule"
+              >
+                View the workshop schedule
+              </a>
+            </dd>
+          </div>
+        </dl>
+      </div>
+    </div>
+  </section>
+</DocumentFragment>
+`;
+
+exports[`src/components/detail-list/detail-list.component.yml detail_list__spacing = "two" 1`] = `
+<DocumentFragment>
+  <section
+    class="container js-container"
+    data-align-container-intro="left"
+    data-component-alignment="center"
+    data-component-layout="stacked"
+    data-component-spacing="two"
+    data-component-style="none"
+    data-component-width="content"
+  >
+    <div
+      class="container__inner"
+    >
+      <div
+        class="detail-list"
+      >
+        <dl
+          class="detail-list__list"
+        >
+           
+          <div
+            class="detail-list__item"
+          >
+            <dt
+              class="detail-list__label"
+            >
+              <svg
+                aria-hidden="true"
+                class="detail-list__icon icon"
+                focusable="false"
+                viewBox="0 0 512 512"
+              >
+                <path
+                  d="M256 0C114.6 0 0 114.6 0 256s114.6 256 256 256s256-114.6 256-256S397.4 0 256 0zM256 464c-114.7 0-208-93.31-208-208S141.3 48 256 48s208 93.31 208 208S370.7 464 256 464zM296 336h-16V248C280 234.8 269.3 224 256 224H224C210.8 224 200 234.8 200 248S210.8 272 224 272h8v64h-16C202.8 336 192 346.8 192 360S202.8 384 216 384h80c13.25 0 24-10.75 24-24S309.3 336 296 336zM256 192c17.67 0 32-14.33 32-32c0-17.67-14.33-32-32-32S224 142.3 224 160C224 177.7 238.3 192 256 192z"
+                />
+              </svg>
+              <span
+                class="detail-list__label-text"
+              >
+                Date
+              </span>
+            </dt>
+            <dd
+              class="detail-list__value"
+            >
+              Saturday, May 15, 2027
+            </dd>
+          </div>
+          <div
+            class="detail-list__item"
+          >
+            <dt
+              class="detail-list__label"
+            >
+              <span
+                class="detail-list__label-text"
+              >
+                Location
+              </span>
+            </dt>
+            <dd
+              class="detail-list__value"
+            >
+              Community Learning Center
+            </dd>
+            <dd
+              class="detail-list__value"
+            >
+              14 Orchard Lane
+            </dd>
+          </div>
+          <div
+            class="detail-list__item"
+          >
+            <dt
+              class="detail-list__label"
+            >
+              <span
+                class="detail-list__label-text"
+              >
+                Cost
+              </span>
+            </dt>
+            <dd
+              class="detail-list__value"
+            >
+              Free
+            </dd>
+          </div>
+          <div
+            class="detail-list__item"
+          >
+            <dt
+              class="detail-list__label"
+            >
+              <span
+                class="detail-list__label-text"
+              >
+                Schedule
+              </span>
+            </dt>
+            <dd
+              class="detail-list__value"
+            >
+              <a
+                class="detail-list__link"
+                href="/workshops/schedule"
+              >
+                View the workshop schedule
+              </a>
+            </dd>
+          </div>
+        </dl>
+      </div>
+    </div>
+  </section>
+</DocumentFragment>
+`;
+
+exports[`src/components/detail-list/detail-list.component.yml detail_list__spacing = "two-bottom" 1`] = `
+<DocumentFragment>
+  <section
+    class="container js-container"
+    data-align-container-intro="left"
+    data-component-alignment="center"
+    data-component-layout="stacked"
+    data-component-spacing="two-bottom"
+    data-component-style="none"
+    data-component-width="content"
+  >
+    <div
+      class="container__inner"
+    >
+      <div
+        class="detail-list"
+      >
+        <dl
+          class="detail-list__list"
+        >
+           
+          <div
+            class="detail-list__item"
+          >
+            <dt
+              class="detail-list__label"
+            >
+              <svg
+                aria-hidden="true"
+                class="detail-list__icon icon"
+                focusable="false"
+                viewBox="0 0 512 512"
+              >
+                <path
+                  d="M256 0C114.6 0 0 114.6 0 256s114.6 256 256 256s256-114.6 256-256S397.4 0 256 0zM256 464c-114.7 0-208-93.31-208-208S141.3 48 256 48s208 93.31 208 208S370.7 464 256 464zM296 336h-16V248C280 234.8 269.3 224 256 224H224C210.8 224 200 234.8 200 248S210.8 272 224 272h8v64h-16C202.8 336 192 346.8 192 360S202.8 384 216 384h80c13.25 0 24-10.75 24-24S309.3 336 296 336zM256 192c17.67 0 32-14.33 32-32c0-17.67-14.33-32-32-32S224 142.3 224 160C224 177.7 238.3 192 256 192z"
+                />
+              </svg>
+              <span
+                class="detail-list__label-text"
+              >
+                Date
+              </span>
+            </dt>
+            <dd
+              class="detail-list__value"
+            >
+              Saturday, May 15, 2027
+            </dd>
+          </div>
+          <div
+            class="detail-list__item"
+          >
+            <dt
+              class="detail-list__label"
+            >
+              <span
+                class="detail-list__label-text"
+              >
+                Location
+              </span>
+            </dt>
+            <dd
+              class="detail-list__value"
+            >
+              Community Learning Center
+            </dd>
+            <dd
+              class="detail-list__value"
+            >
+              14 Orchard Lane
+            </dd>
+          </div>
+          <div
+            class="detail-list__item"
+          >
+            <dt
+              class="detail-list__label"
+            >
+              <span
+                class="detail-list__label-text"
+              >
+                Cost
+              </span>
+            </dt>
+            <dd
+              class="detail-list__value"
+            >
+              Free
+            </dd>
+          </div>
+          <div
+            class="detail-list__item"
+          >
+            <dt
+              class="detail-list__label"
+            >
+              <span
+                class="detail-list__label-text"
+              >
+                Schedule
+              </span>
+            </dt>
+            <dd
+              class="detail-list__value"
+            >
+              <a
+                class="detail-list__link"
+                href="/workshops/schedule"
+              >
+                View the workshop schedule
+              </a>
+            </dd>
+          </div>
+        </dl>
+      </div>
+    </div>
+  </section>
+</DocumentFragment>
+`;
+
+exports[`src/components/detail-list/detail-list.component.yml detail_list__spacing = "two-top" 1`] = `
+<DocumentFragment>
+  <section
+    class="container js-container"
+    data-align-container-intro="left"
+    data-component-alignment="center"
+    data-component-layout="stacked"
+    data-component-spacing="two-top"
+    data-component-style="none"
+    data-component-width="content"
+  >
+    <div
+      class="container__inner"
+    >
+      <div
+        class="detail-list"
+      >
+        <dl
+          class="detail-list__list"
+        >
+           
+          <div
+            class="detail-list__item"
+          >
+            <dt
+              class="detail-list__label"
+            >
+              <svg
+                aria-hidden="true"
+                class="detail-list__icon icon"
+                focusable="false"
+                viewBox="0 0 512 512"
+              >
+                <path
+                  d="M256 0C114.6 0 0 114.6 0 256s114.6 256 256 256s256-114.6 256-256S397.4 0 256 0zM256 464c-114.7 0-208-93.31-208-208S141.3 48 256 48s208 93.31 208 208S370.7 464 256 464zM296 336h-16V248C280 234.8 269.3 224 256 224H224C210.8 224 200 234.8 200 248S210.8 272 224 272h8v64h-16C202.8 336 192 346.8 192 360S202.8 384 216 384h80c13.25 0 24-10.75 24-24S309.3 336 296 336zM256 192c17.67 0 32-14.33 32-32c0-17.67-14.33-32-32-32S224 142.3 224 160C224 177.7 238.3 192 256 192z"
+                />
+              </svg>
+              <span
+                class="detail-list__label-text"
+              >
+                Date
+              </span>
+            </dt>
+            <dd
+              class="detail-list__value"
+            >
+              Saturday, May 15, 2027
+            </dd>
+          </div>
+          <div
+            class="detail-list__item"
+          >
+            <dt
+              class="detail-list__label"
+            >
+              <span
+                class="detail-list__label-text"
+              >
+                Location
+              </span>
+            </dt>
+            <dd
+              class="detail-list__value"
+            >
+              Community Learning Center
+            </dd>
+            <dd
+              class="detail-list__value"
+            >
+              14 Orchard Lane
+            </dd>
+          </div>
+          <div
+            class="detail-list__item"
+          >
+            <dt
+              class="detail-list__label"
+            >
+              <span
+                class="detail-list__label-text"
+              >
+                Cost
+              </span>
+            </dt>
+            <dd
+              class="detail-list__value"
+            >
+              Free
+            </dd>
+          </div>
+          <div
+            class="detail-list__item"
+          >
+            <dt
+              class="detail-list__label"
+            >
+              <span
+                class="detail-list__label-text"
+              >
+                Schedule
+              </span>
+            </dt>
+            <dd
+              class="detail-list__value"
+            >
+              <a
+                class="detail-list__link"
+                href="/workshops/schedule"
+              >
+                View the workshop schedule
+              </a>
+            </dd>
+          </div>
+        </dl>
+      </div>
+    </div>
+  </section>
+</DocumentFragment>
+`;
+
+exports[`src/components/detail-list/detail-list.component.yml detail_list__spacing = null 1`] = `
+<DocumentFragment>
+  <section
+    class="container js-container"
+    data-align-container-intro="left"
+    data-component-alignment="center"
+    data-component-layout="stacked"
+    data-component-spacing="one"
+    data-component-style="none"
+    data-component-width="content"
+  >
+    <div
+      class="container__inner"
+    >
+      <div
+        class="detail-list"
+      >
+        <dl
+          class="detail-list__list"
+        >
+           
+          <div
+            class="detail-list__item"
+          >
+            <dt
+              class="detail-list__label"
+            >
+              <svg
+                aria-hidden="true"
+                class="detail-list__icon icon"
+                focusable="false"
+                viewBox="0 0 512 512"
+              >
+                <path
+                  d="M256 0C114.6 0 0 114.6 0 256s114.6 256 256 256s256-114.6 256-256S397.4 0 256 0zM256 464c-114.7 0-208-93.31-208-208S141.3 48 256 48s208 93.31 208 208S370.7 464 256 464zM296 336h-16V248C280 234.8 269.3 224 256 224H224C210.8 224 200 234.8 200 248S210.8 272 224 272h8v64h-16C202.8 336 192 346.8 192 360S202.8 384 216 384h80c13.25 0 24-10.75 24-24S309.3 336 296 336zM256 192c17.67 0 32-14.33 32-32c0-17.67-14.33-32-32-32S224 142.3 224 160C224 177.7 238.3 192 256 192z"
+                />
+              </svg>
+              <span
+                class="detail-list__label-text"
+              >
+                Date
+              </span>
+            </dt>
+            <dd
+              class="detail-list__value"
+            >
+              Saturday, May 15, 2027
+            </dd>
+          </div>
+          <div
+            class="detail-list__item"
+          >
+            <dt
+              class="detail-list__label"
+            >
+              <span
+                class="detail-list__label-text"
+              >
+                Location
+              </span>
+            </dt>
+            <dd
+              class="detail-list__value"
+            >
+              Community Learning Center
+            </dd>
+            <dd
+              class="detail-list__value"
+            >
+              14 Orchard Lane
+            </dd>
+          </div>
+          <div
+            class="detail-list__item"
+          >
+            <dt
+              class="detail-list__label"
+            >
+              <span
+                class="detail-list__label-text"
+              >
+                Cost
+              </span>
+            </dt>
+            <dd
+              class="detail-list__value"
+            >
+              Free
+            </dd>
+          </div>
+          <div
+            class="detail-list__item"
+          >
+            <dt
+              class="detail-list__label"
+            >
+              <span
+                class="detail-list__label-text"
+              >
+                Schedule
+              </span>
+            </dt>
+            <dd
+              class="detail-list__value"
+            >
+              <a
+                class="detail-list__link"
+                href="/workshops/schedule"
+              >
+                View the workshop schedule
+              </a>
+            </dd>
+          </div>
+        </dl>
+      </div>
+    </div>
+  </section>
+</DocumentFragment>
+`;
+
+exports[`src/components/detail-list/detail-list.component.yml detail_list__theme__variation = "dark" 1`] = `
+<DocumentFragment>
+  <section
+    class="container js-container"
+    data-align-container-intro="left"
+    data-component-alignment="center"
+    data-component-layout="stacked"
+    data-component-spacing="one"
+    data-component-style="none"
+    data-component-theme="default dark"
+    data-component-width="content"
+  >
+    <div
+      class="container__inner"
+    >
+      <div
+        class="detail-list"
+      >
+        <dl
+          class="detail-list__list"
+        >
+           
+          <div
+            class="detail-list__item"
+          >
+            <dt
+              class="detail-list__label"
+            >
+              <svg
+                aria-hidden="true"
+                class="detail-list__icon icon"
+                focusable="false"
+                viewBox="0 0 512 512"
+              >
+                <path
+                  d="M256 0C114.6 0 0 114.6 0 256s114.6 256 256 256s256-114.6 256-256S397.4 0 256 0zM256 464c-114.7 0-208-93.31-208-208S141.3 48 256 48s208 93.31 208 208S370.7 464 256 464zM296 336h-16V248C280 234.8 269.3 224 256 224H224C210.8 224 200 234.8 200 248S210.8 272 224 272h8v64h-16C202.8 336 192 346.8 192 360S202.8 384 216 384h80c13.25 0 24-10.75 24-24S309.3 336 296 336zM256 192c17.67 0 32-14.33 32-32c0-17.67-14.33-32-32-32S224 142.3 224 160C224 177.7 238.3 192 256 192z"
+                />
+              </svg>
+              <span
+                class="detail-list__label-text"
+              >
+                Date
+              </span>
+            </dt>
+            <dd
+              class="detail-list__value"
+            >
+              Saturday, May 15, 2027
+            </dd>
+          </div>
+          <div
+            class="detail-list__item"
+          >
+            <dt
+              class="detail-list__label"
+            >
+              <span
+                class="detail-list__label-text"
+              >
+                Location
+              </span>
+            </dt>
+            <dd
+              class="detail-list__value"
+            >
+              Community Learning Center
+            </dd>
+            <dd
+              class="detail-list__value"
+            >
+              14 Orchard Lane
+            </dd>
+          </div>
+          <div
+            class="detail-list__item"
+          >
+            <dt
+              class="detail-list__label"
+            >
+              <span
+                class="detail-list__label-text"
+              >
+                Cost
+              </span>
+            </dt>
+            <dd
+              class="detail-list__value"
+            >
+              Free
+            </dd>
+          </div>
+          <div
+            class="detail-list__item"
+          >
+            <dt
+              class="detail-list__label"
+            >
+              <span
+                class="detail-list__label-text"
+              >
+                Schedule
+              </span>
+            </dt>
+            <dd
+              class="detail-list__value"
+            >
+              <a
+                class="detail-list__link"
+                href="/workshops/schedule"
+              >
+                View the workshop schedule
+              </a>
+            </dd>
+          </div>
+        </dl>
+      </div>
+    </div>
+  </section>
+</DocumentFragment>
+`;
+
+exports[`src/components/detail-list/detail-list.component.yml detail_list__theme__variation = "light" 1`] = `
+<DocumentFragment>
+  <section
+    class="container js-container"
+    data-align-container-intro="left"
+    data-component-alignment="center"
+    data-component-layout="stacked"
+    data-component-spacing="one"
+    data-component-style="none"
+    data-component-theme="default light"
+    data-component-width="content"
+  >
+    <div
+      class="container__inner"
+    >
+      <div
+        class="detail-list"
+      >
+        <dl
+          class="detail-list__list"
+        >
+           
+          <div
+            class="detail-list__item"
+          >
+            <dt
+              class="detail-list__label"
+            >
+              <svg
+                aria-hidden="true"
+                class="detail-list__icon icon"
+                focusable="false"
+                viewBox="0 0 512 512"
+              >
+                <path
+                  d="M256 0C114.6 0 0 114.6 0 256s114.6 256 256 256s256-114.6 256-256S397.4 0 256 0zM256 464c-114.7 0-208-93.31-208-208S141.3 48 256 48s208 93.31 208 208S370.7 464 256 464zM296 336h-16V248C280 234.8 269.3 224 256 224H224C210.8 224 200 234.8 200 248S210.8 272 224 272h8v64h-16C202.8 336 192 346.8 192 360S202.8 384 216 384h80c13.25 0 24-10.75 24-24S309.3 336 296 336zM256 192c17.67 0 32-14.33 32-32c0-17.67-14.33-32-32-32S224 142.3 224 160C224 177.7 238.3 192 256 192z"
+                />
+              </svg>
+              <span
+                class="detail-list__label-text"
+              >
+                Date
+              </span>
+            </dt>
+            <dd
+              class="detail-list__value"
+            >
+              Saturday, May 15, 2027
+            </dd>
+          </div>
+          <div
+            class="detail-list__item"
+          >
+            <dt
+              class="detail-list__label"
+            >
+              <span
+                class="detail-list__label-text"
+              >
+                Location
+              </span>
+            </dt>
+            <dd
+              class="detail-list__value"
+            >
+              Community Learning Center
+            </dd>
+            <dd
+              class="detail-list__value"
+            >
+              14 Orchard Lane
+            </dd>
+          </div>
+          <div
+            class="detail-list__item"
+          >
+            <dt
+              class="detail-list__label"
+            >
+              <span
+                class="detail-list__label-text"
+              >
+                Cost
+              </span>
+            </dt>
+            <dd
+              class="detail-list__value"
+            >
+              Free
+            </dd>
+          </div>
+          <div
+            class="detail-list__item"
+          >
+            <dt
+              class="detail-list__label"
+            >
+              <span
+                class="detail-list__label-text"
+              >
+                Schedule
+              </span>
+            </dt>
+            <dd
+              class="detail-list__value"
+            >
+              <a
+                class="detail-list__link"
+                href="/workshops/schedule"
+              >
+                View the workshop schedule
+              </a>
+            </dd>
+          </div>
+        </dl>
+      </div>
+    </div>
+  </section>
+</DocumentFragment>
+`;
+
+exports[`src/components/detail-list/detail-list.component.yml detail_list__theme__variation = null 1`] = `
+<DocumentFragment>
+  <section
+    class="container js-container"
+    data-align-container-intro="left"
+    data-component-alignment="center"
+    data-component-layout="stacked"
+    data-component-spacing="one"
+    data-component-style="none"
+    data-component-width="content"
+  >
+    <div
+      class="container__inner"
+    >
+      <div
+        class="detail-list"
+      >
+        <dl
+          class="detail-list__list"
+        >
+           
+          <div
+            class="detail-list__item"
+          >
+            <dt
+              class="detail-list__label"
+            >
+              <svg
+                aria-hidden="true"
+                class="detail-list__icon icon"
+                focusable="false"
+                viewBox="0 0 512 512"
+              >
+                <path
+                  d="M256 0C114.6 0 0 114.6 0 256s114.6 256 256 256s256-114.6 256-256S397.4 0 256 0zM256 464c-114.7 0-208-93.31-208-208S141.3 48 256 48s208 93.31 208 208S370.7 464 256 464zM296 336h-16V248C280 234.8 269.3 224 256 224H224C210.8 224 200 234.8 200 248S210.8 272 224 272h8v64h-16C202.8 336 192 346.8 192 360S202.8 384 216 384h80c13.25 0 24-10.75 24-24S309.3 336 296 336zM256 192c17.67 0 32-14.33 32-32c0-17.67-14.33-32-32-32S224 142.3 224 160C224 177.7 238.3 192 256 192z"
+                />
+              </svg>
+              <span
+                class="detail-list__label-text"
+              >
+                Date
+              </span>
+            </dt>
+            <dd
+              class="detail-list__value"
+            >
+              Saturday, May 15, 2027
+            </dd>
+          </div>
+          <div
+            class="detail-list__item"
+          >
+            <dt
+              class="detail-list__label"
+            >
+              <span
+                class="detail-list__label-text"
+              >
+                Location
+              </span>
+            </dt>
+            <dd
+              class="detail-list__value"
+            >
+              Community Learning Center
+            </dd>
+            <dd
+              class="detail-list__value"
+            >
+              14 Orchard Lane
+            </dd>
+          </div>
+          <div
+            class="detail-list__item"
+          >
+            <dt
+              class="detail-list__label"
+            >
+              <span
+                class="detail-list__label-text"
+              >
+                Cost
+              </span>
+            </dt>
+            <dd
+              class="detail-list__value"
+            >
+              Free
+            </dd>
+          </div>
+          <div
+            class="detail-list__item"
+          >
+            <dt
+              class="detail-list__label"
+            >
+              <span
+                class="detail-list__label-text"
+              >
+                Schedule
+              </span>
+            </dt>
+            <dd
+              class="detail-list__value"
+            >
+              <a
+                class="detail-list__link"
+                href="/workshops/schedule"
+              >
+                View the workshop schedule
+              </a>
+            </dd>
+          </div>
+        </dl>
+      </div>
+    </div>
+  </section>
+</DocumentFragment>
+`;
+
+exports[`src/components/detail-list/detail-list.component.yml detail_list__width = "content" 1`] = `
+<DocumentFragment>
+  <section
+    class="container js-container"
+    data-align-container-intro="left"
+    data-component-alignment="center"
+    data-component-layout="stacked"
+    data-component-spacing="one"
+    data-component-style="none"
+    data-component-width="content"
+  >
+    <div
+      class="container__inner"
+    >
+      <div
+        class="detail-list"
+      >
+        <dl
+          class="detail-list__list"
+        >
+           
+          <div
+            class="detail-list__item"
+          >
+            <dt
+              class="detail-list__label"
+            >
+              <svg
+                aria-hidden="true"
+                class="detail-list__icon icon"
+                focusable="false"
+                viewBox="0 0 512 512"
+              >
+                <path
+                  d="M256 0C114.6 0 0 114.6 0 256s114.6 256 256 256s256-114.6 256-256S397.4 0 256 0zM256 464c-114.7 0-208-93.31-208-208S141.3 48 256 48s208 93.31 208 208S370.7 464 256 464zM296 336h-16V248C280 234.8 269.3 224 256 224H224C210.8 224 200 234.8 200 248S210.8 272 224 272h8v64h-16C202.8 336 192 346.8 192 360S202.8 384 216 384h80c13.25 0 24-10.75 24-24S309.3 336 296 336zM256 192c17.67 0 32-14.33 32-32c0-17.67-14.33-32-32-32S224 142.3 224 160C224 177.7 238.3 192 256 192z"
+                />
+              </svg>
+              <span
+                class="detail-list__label-text"
+              >
+                Date
+              </span>
+            </dt>
+            <dd
+              class="detail-list__value"
+            >
+              Saturday, May 15, 2027
+            </dd>
+          </div>
+          <div
+            class="detail-list__item"
+          >
+            <dt
+              class="detail-list__label"
+            >
+              <span
+                class="detail-list__label-text"
+              >
+                Location
+              </span>
+            </dt>
+            <dd
+              class="detail-list__value"
+            >
+              Community Learning Center
+            </dd>
+            <dd
+              class="detail-list__value"
+            >
+              14 Orchard Lane
+            </dd>
+          </div>
+          <div
+            class="detail-list__item"
+          >
+            <dt
+              class="detail-list__label"
+            >
+              <span
+                class="detail-list__label-text"
+              >
+                Cost
+              </span>
+            </dt>
+            <dd
+              class="detail-list__value"
+            >
+              Free
+            </dd>
+          </div>
+          <div
+            class="detail-list__item"
+          >
+            <dt
+              class="detail-list__label"
+            >
+              <span
+                class="detail-list__label-text"
+              >
+                Schedule
+              </span>
+            </dt>
+            <dd
+              class="detail-list__value"
+            >
+              <a
+                class="detail-list__link"
+                href="/workshops/schedule"
+              >
+                View the workshop schedule
+              </a>
+            </dd>
+          </div>
+        </dl>
+      </div>
+    </div>
+  </section>
+</DocumentFragment>
+`;
+
+exports[`src/components/detail-list/detail-list.component.yml detail_list__width = "full" 1`] = `
+<DocumentFragment>
+  <section
+    class="container js-container"
+    data-align-container-intro="left"
+    data-component-alignment="center"
+    data-component-layout="stacked"
+    data-component-spacing="one"
+    data-component-style="none"
+    data-component-width="full"
+  >
+    <div
+      class="container__inner"
+    >
+      <div
+        class="detail-list"
+      >
+        <dl
+          class="detail-list__list"
+        >
+           
+          <div
+            class="detail-list__item"
+          >
+            <dt
+              class="detail-list__label"
+            >
+              <svg
+                aria-hidden="true"
+                class="detail-list__icon icon"
+                focusable="false"
+                viewBox="0 0 512 512"
+              >
+                <path
+                  d="M256 0C114.6 0 0 114.6 0 256s114.6 256 256 256s256-114.6 256-256S397.4 0 256 0zM256 464c-114.7 0-208-93.31-208-208S141.3 48 256 48s208 93.31 208 208S370.7 464 256 464zM296 336h-16V248C280 234.8 269.3 224 256 224H224C210.8 224 200 234.8 200 248S210.8 272 224 272h8v64h-16C202.8 336 192 346.8 192 360S202.8 384 216 384h80c13.25 0 24-10.75 24-24S309.3 336 296 336zM256 192c17.67 0 32-14.33 32-32c0-17.67-14.33-32-32-32S224 142.3 224 160C224 177.7 238.3 192 256 192z"
+                />
+              </svg>
+              <span
+                class="detail-list__label-text"
+              >
+                Date
+              </span>
+            </dt>
+            <dd
+              class="detail-list__value"
+            >
+              Saturday, May 15, 2027
+            </dd>
+          </div>
+          <div
+            class="detail-list__item"
+          >
+            <dt
+              class="detail-list__label"
+            >
+              <span
+                class="detail-list__label-text"
+              >
+                Location
+              </span>
+            </dt>
+            <dd
+              class="detail-list__value"
+            >
+              Community Learning Center
+            </dd>
+            <dd
+              class="detail-list__value"
+            >
+              14 Orchard Lane
+            </dd>
+          </div>
+          <div
+            class="detail-list__item"
+          >
+            <dt
+              class="detail-list__label"
+            >
+              <span
+                class="detail-list__label-text"
+              >
+                Cost
+              </span>
+            </dt>
+            <dd
+              class="detail-list__value"
+            >
+              Free
+            </dd>
+          </div>
+          <div
+            class="detail-list__item"
+          >
+            <dt
+              class="detail-list__label"
+            >
+              <span
+                class="detail-list__label-text"
+              >
+                Schedule
+              </span>
+            </dt>
+            <dd
+              class="detail-list__value"
+            >
+              <a
+                class="detail-list__link"
+                href="/workshops/schedule"
+              >
+                View the workshop schedule
+              </a>
+            </dd>
+          </div>
+        </dl>
+      </div>
+    </div>
+  </section>
+</DocumentFragment>
+`;
+
+exports[`src/components/detail-list/detail-list.component.yml detail_list__width = "narrow" 1`] = `
+<DocumentFragment>
+  <section
+    class="container js-container"
+    data-align-container-intro="left"
+    data-component-alignment="center"
+    data-component-layout="stacked"
+    data-component-spacing="one"
+    data-component-style="none"
+    data-component-width="narrow"
+  >
+    <div
+      class="container__inner"
+    >
+      <div
+        class="detail-list"
+      >
+        <dl
+          class="detail-list__list"
+        >
+           
+          <div
+            class="detail-list__item"
+          >
+            <dt
+              class="detail-list__label"
+            >
+              <svg
+                aria-hidden="true"
+                class="detail-list__icon icon"
+                focusable="false"
+                viewBox="0 0 512 512"
+              >
+                <path
+                  d="M256 0C114.6 0 0 114.6 0 256s114.6 256 256 256s256-114.6 256-256S397.4 0 256 0zM256 464c-114.7 0-208-93.31-208-208S141.3 48 256 48s208 93.31 208 208S370.7 464 256 464zM296 336h-16V248C280 234.8 269.3 224 256 224H224C210.8 224 200 234.8 200 248S210.8 272 224 272h8v64h-16C202.8 336 192 346.8 192 360S202.8 384 216 384h80c13.25 0 24-10.75 24-24S309.3 336 296 336zM256 192c17.67 0 32-14.33 32-32c0-17.67-14.33-32-32-32S224 142.3 224 160C224 177.7 238.3 192 256 192z"
+                />
+              </svg>
+              <span
+                class="detail-list__label-text"
+              >
+                Date
+              </span>
+            </dt>
+            <dd
+              class="detail-list__value"
+            >
+              Saturday, May 15, 2027
+            </dd>
+          </div>
+          <div
+            class="detail-list__item"
+          >
+            <dt
+              class="detail-list__label"
+            >
+              <span
+                class="detail-list__label-text"
+              >
+                Location
+              </span>
+            </dt>
+            <dd
+              class="detail-list__value"
+            >
+              Community Learning Center
+            </dd>
+            <dd
+              class="detail-list__value"
+            >
+              14 Orchard Lane
+            </dd>
+          </div>
+          <div
+            class="detail-list__item"
+          >
+            <dt
+              class="detail-list__label"
+            >
+              <span
+                class="detail-list__label-text"
+              >
+                Cost
+              </span>
+            </dt>
+            <dd
+              class="detail-list__value"
+            >
+              Free
+            </dd>
+          </div>
+          <div
+            class="detail-list__item"
+          >
+            <dt
+              class="detail-list__label"
+            >
+              <span
+                class="detail-list__label-text"
+              >
+                Schedule
+              </span>
+            </dt>
+            <dd
+              class="detail-list__value"
+            >
+              <a
+                class="detail-list__link"
+                href="/workshops/schedule"
+              >
+                View the workshop schedule
+              </a>
+            </dd>
+          </div>
+        </dl>
+      </div>
+    </div>
+  </section>
+</DocumentFragment>
+`;
+
+exports[`src/components/detail-list/detail-list.component.yml detail_list__width = "wide" 1`] = `
+<DocumentFragment>
+  <section
+    class="container js-container"
+    data-align-container-intro="left"
+    data-component-alignment="center"
+    data-component-layout="stacked"
+    data-component-spacing="one"
+    data-component-style="none"
+    data-component-width="wide"
+  >
+    <div
+      class="container__inner"
+    >
+      <div
+        class="detail-list"
+      >
+        <dl
+          class="detail-list__list"
+        >
+           
+          <div
+            class="detail-list__item"
+          >
+            <dt
+              class="detail-list__label"
+            >
+              <svg
+                aria-hidden="true"
+                class="detail-list__icon icon"
+                focusable="false"
+                viewBox="0 0 512 512"
+              >
+                <path
+                  d="M256 0C114.6 0 0 114.6 0 256s114.6 256 256 256s256-114.6 256-256S397.4 0 256 0zM256 464c-114.7 0-208-93.31-208-208S141.3 48 256 48s208 93.31 208 208S370.7 464 256 464zM296 336h-16V248C280 234.8 269.3 224 256 224H224C210.8 224 200 234.8 200 248S210.8 272 224 272h8v64h-16C202.8 336 192 346.8 192 360S202.8 384 216 384h80c13.25 0 24-10.75 24-24S309.3 336 296 336zM256 192c17.67 0 32-14.33 32-32c0-17.67-14.33-32-32-32S224 142.3 224 160C224 177.7 238.3 192 256 192z"
+                />
+              </svg>
+              <span
+                class="detail-list__label-text"
+              >
+                Date
+              </span>
+            </dt>
+            <dd
+              class="detail-list__value"
+            >
+              Saturday, May 15, 2027
+            </dd>
+          </div>
+          <div
+            class="detail-list__item"
+          >
+            <dt
+              class="detail-list__label"
+            >
+              <span
+                class="detail-list__label-text"
+              >
+                Location
+              </span>
+            </dt>
+            <dd
+              class="detail-list__value"
+            >
+              Community Learning Center
+            </dd>
+            <dd
+              class="detail-list__value"
+            >
+              14 Orchard Lane
+            </dd>
+          </div>
+          <div
+            class="detail-list__item"
+          >
+            <dt
+              class="detail-list__label"
+            >
+              <span
+                class="detail-list__label-text"
+              >
+                Cost
+              </span>
+            </dt>
+            <dd
+              class="detail-list__value"
+            >
+              Free
+            </dd>
+          </div>
+          <div
+            class="detail-list__item"
+          >
+            <dt
+              class="detail-list__label"
+            >
+              <span
+                class="detail-list__label-text"
+              >
+                Schedule
+              </span>
+            </dt>
+            <dd
+              class="detail-list__value"
+            >
+              <a
+                class="detail-list__link"
+                href="/workshops/schedule"
+              >
+                View the workshop schedule
+              </a>
+            </dd>
+          </div>
+        </dl>
+      </div>
+    </div>
+  </section>
+</DocumentFragment>
+`;
+
+exports[`src/components/detail-list/detail-list.component.yml detail_list__width = null 1`] = `
+<DocumentFragment>
+  <section
+    class="container js-container"
+    data-align-container-intro="left"
+    data-component-alignment="center"
+    data-component-layout="stacked"
+    data-component-spacing="one"
+    data-component-style="none"
+    data-component-width="content"
+  >
+    <div
+      class="container__inner"
+    >
+      <div
+        class="detail-list"
+      >
+        <dl
+          class="detail-list__list"
+        >
+           
+          <div
+            class="detail-list__item"
+          >
+            <dt
+              class="detail-list__label"
+            >
+              <svg
+                aria-hidden="true"
+                class="detail-list__icon icon"
+                focusable="false"
+                viewBox="0 0 512 512"
+              >
+                <path
+                  d="M256 0C114.6 0 0 114.6 0 256s114.6 256 256 256s256-114.6 256-256S397.4 0 256 0zM256 464c-114.7 0-208-93.31-208-208S141.3 48 256 48s208 93.31 208 208S370.7 464 256 464zM296 336h-16V248C280 234.8 269.3 224 256 224H224C210.8 224 200 234.8 200 248S210.8 272 224 272h8v64h-16C202.8 336 192 346.8 192 360S202.8 384 216 384h80c13.25 0 24-10.75 24-24S309.3 336 296 336zM256 192c17.67 0 32-14.33 32-32c0-17.67-14.33-32-32-32S224 142.3 224 160C224 177.7 238.3 192 256 192z"
+                />
+              </svg>
+              <span
+                class="detail-list__label-text"
+              >
+                Date
+              </span>
+            </dt>
+            <dd
+              class="detail-list__value"
+            >
+              Saturday, May 15, 2027
+            </dd>
+          </div>
+          <div
+            class="detail-list__item"
+          >
+            <dt
+              class="detail-list__label"
+            >
+              <span
+                class="detail-list__label-text"
+              >
+                Location
+              </span>
+            </dt>
+            <dd
+              class="detail-list__value"
+            >
+              Community Learning Center
+            </dd>
+            <dd
+              class="detail-list__value"
+            >
+              14 Orchard Lane
+            </dd>
+          </div>
+          <div
+            class="detail-list__item"
+          >
+            <dt
+              class="detail-list__label"
+            >
+              <span
+                class="detail-list__label-text"
+              >
+                Cost
+              </span>
+            </dt>
+            <dd
+              class="detail-list__value"
+            >
+              Free
+            </dd>
+          </div>
+          <div
+            class="detail-list__item"
+          >
+            <dt
+              class="detail-list__label"
+            >
+              <span
+                class="detail-list__label-text"
+              >
+                Schedule
+              </span>
+            </dt>
+            <dd
+              class="detail-list__value"
+            >
+              <a
+                class="detail-list__link"
+                href="/workshops/schedule"
+              >
+                View the workshop schedule
+              </a>
+            </dd>
+          </div>
+        </dl>
+      </div>
+    </div>
+  </section>
+</DocumentFragment>
+`;
+
+exports[`src/components/detail-list/detail-list.component.yml schema args 1`] = `
+<DocumentFragment>
+  <section
+    class="container js-container"
+    data-align-container-intro="left"
+    data-component-alignment="center"
+    data-component-layout="stacked"
+    data-component-spacing="one"
+    data-component-style="none"
+    data-component-width="content"
+  >
+    <div
+      class="container__inner"
+    >
+      <div
+        class="detail-list"
+      >
+        <dl
+          class="detail-list__list"
+        >
+           
+          <div
+            class="detail-list__item"
+          >
+            <dt
+              class="detail-list__label"
+            >
+              <svg
+                aria-hidden="true"
+                class="detail-list__icon icon"
+                focusable="false"
+                viewBox="0 0 512 512"
+              >
+                <path
+                  d="M256 0C114.6 0 0 114.6 0 256s114.6 256 256 256s256-114.6 256-256S397.4 0 256 0zM256 464c-114.7 0-208-93.31-208-208S141.3 48 256 48s208 93.31 208 208S370.7 464 256 464zM296 336h-16V248C280 234.8 269.3 224 256 224H224C210.8 224 200 234.8 200 248S210.8 272 224 272h8v64h-16C202.8 336 192 346.8 192 360S202.8 384 216 384h80c13.25 0 24-10.75 24-24S309.3 336 296 336zM256 192c17.67 0 32-14.33 32-32c0-17.67-14.33-32-32-32S224 142.3 224 160C224 177.7 238.3 192 256 192z"
+                />
+              </svg>
+              <span
+                class="detail-list__label-text"
+              >
+                Date
+              </span>
+            </dt>
+            <dd
+              class="detail-list__value"
+            >
+              Saturday, May 15, 2027
+            </dd>
+          </div>
+          <div
+            class="detail-list__item"
+          >
+            <dt
+              class="detail-list__label"
+            >
+              <span
+                class="detail-list__label-text"
+              >
+                Location
+              </span>
+            </dt>
+            <dd
+              class="detail-list__value"
+            >
+              Community Learning Center
+            </dd>
+            <dd
+              class="detail-list__value"
+            >
+              14 Orchard Lane
+            </dd>
+          </div>
+          <div
+            class="detail-list__item"
+          >
+            <dt
+              class="detail-list__label"
+            >
+              <span
+                class="detail-list__label-text"
+              >
+                Cost
+              </span>
+            </dt>
+            <dd
+              class="detail-list__value"
+            >
+              Free
+            </dd>
+          </div>
+          <div
+            class="detail-list__item"
+          >
+            <dt
+              class="detail-list__label"
+            >
+              <span
+                class="detail-list__label-text"
+              >
+                Schedule
+              </span>
+            </dt>
+            <dd
+              class="detail-list__value"
+            >
+              <a
+                class="detail-list__link"
+                href="/workshops/schedule"
+              >
+                View the workshop schedule
+              </a>
+            </dd>
+          </div>
+        </dl>
+      </div>
+    </div>
+  </section>
+</DocumentFragment>
+`;
+
 exports[`src/components/embed/embed.component.yml CMS attributes 1`] = `
 <DocumentFragment>
   <section

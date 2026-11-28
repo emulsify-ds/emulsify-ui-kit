@@ -271,6 +271,11 @@
           "dependency": ["icon"]
         },
         {
+          "name": "detail-list",
+          "structure": "components",
+          "dependency": ["icon"]
+        },
+        {
           "name": "embed",
           "structure": "components",
           "dependency": []
