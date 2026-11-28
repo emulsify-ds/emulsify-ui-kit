@@ -1,6 +1,13 @@
-<div class="sb-cover" data-component-theme="default dark">
-  <h1 class="sb-cover__title">Emulsify UI Kit</h1>
-  <div class="sb-cover__links">
+{% set cover__base_class = cover__base_class|default('sb-cover') %}
+{% set cover__attributes = {
+  class: bem(cover__base_class),
+  'data-component-theme': 'default dark',
+} %}
+<div {{ add_attributes(cover__attributes) }}>
+  {% set cover__title_attributes = { class: bem('title', [], cover__base_class) } %}
+  <h1 {{ add_attributes(cover__title_attributes) }}>Emulsify UI Kit</h1>
+  {% set cover__links_attributes = { class: bem('links', [], cover__base_class) } %}
+  <div {{ add_attributes(cover__links_attributes) }}>
     {{ include('@components/cta/cta.twig', {
       cta__text: 'Figma UI Kit',
       cta__url: 'https://www.figma.com/community/file/1141071510618977331',

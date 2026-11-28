@@ -1,5 +1,11 @@
-<footer class="example__footer" data-component-theme="default dark">
-  <div class="example__footer-inner">
+{% set example__base_class = example__base_class|default('example') %}
+{% set example__footer_attributes = {
+  class: bem('footer', [], example__base_class),
+  'data-component-theme': 'default dark',
+} %}
+<footer {{ add_attributes(example__footer_attributes) }}>
+  {% set example__footer_inner_attributes = { class: bem('footer-inner', [], example__base_class) } %}
+  <div {{ add_attributes(example__footer_inner_attributes) }}>
     {{ include('@components/logo/logo.twig', {
       logo__src: 'assets/images/logo.svg',
       logo__alt: 'Emulsify UI Kit home',
@@ -9,8 +15,16 @@
     {{ include('@components/navigation/social/social.twig', {
       social__items: social_menu_items,
     }, with_context: false) }}
-    <nav aria-label="Quick links and resources">
-      <ul class="example__quick-links" role="list">
+    {% set example__navigation_attributes = {
+      class: bem('', [], example__base_class),
+      'aria-label': 'Quick links and resources',
+    } %}
+    <nav {{ add_attributes(example__navigation_attributes) }}>
+      {% set example__quick_links_attributes = {
+        class: bem('quick-links', [], example__base_class),
+        role: 'list',
+      } %}
+      <ul {{ add_attributes(example__quick_links_attributes) }}>
         <li><a href="/accessibility">Accessibility Statement</a></li>
         <li><a href="/advising">Advising</a></li>
         <li><a href="/career-development">Career Development</a></li>

@@ -1,8 +1,11 @@
-<button {{ add_attributes({
-  'type': 'button',
-  'class': ['sb-copy-trigger', 'js-copy-trigger'],
+{% set copy_usage__base_class = copy_usage__base_class|default('sb-copy-trigger') %}
+{% set copy_usage__attributes = {
+  type: 'button',
+  class: bem(copy_usage__base_class, [], '', ['js-copy-trigger']),
   'data-usage': usage,
   'aria-label': ('Copy'|t) ~ ' ' ~ usage,
-}) }}>
-  <code class="sb-custom-property-name">{{ usage|e }}</code>
+} %}
+<button {{ add_attributes(copy_usage__attributes) }}>
+  {% set copy_usage__snippet_attributes = { class: bem('sb-custom-property-name') } %}
+  <code {{ add_attributes(copy_usage__snippet_attributes) }}>{{ usage|e }}</code>
 </button>

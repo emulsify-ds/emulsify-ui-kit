@@ -1,3 +1,4 @@
+{% set example__base_class = example__base_class|default('example') %}
 {% set breadcrumb_trail %}
   {{ include('@components/navigation/breadcrumbs/breadcrumbs.twig', {
     breadcrumbs__items: breadcrumb,
@@ -5,13 +6,32 @@
 {% endset %}
 
 {% set application_fields %}
-  <div class="form-item">
-    <label for="application-name">Name <span>(required)</span></label>
-    <input id="application-name" name="name" type="text" autocomplete="name" required>
+  {% set example__form_item_attributes = { class: bem('', [], example__base_class, ['form-item']) } %}
+  <div {{ add_attributes(example__form_item_attributes) }}>
+    {% set example__label_attributes = { class: bem('', [], example__base_class), for: 'application-name' } %}
+    <label {{ add_attributes(example__label_attributes) }}>Name <span>(required)</span></label>
+    {% set example__input_attributes = {
+      class: bem('', [], example__base_class),
+      id: 'application-name',
+      name: 'name',
+      type: 'text',
+      autocomplete: 'name',
+      required: true,
+    } %}
+    <input {{ add_attributes(example__input_attributes) }}>
   </div>
-  <div class="form-item">
-    <label for="application-email">Email address</label>
-    <input id="application-email" name="email" type="email" autocomplete="email">
+  {% set example__form_item_attributes = { class: bem('', [], example__base_class, ['form-item']) } %}
+  <div {{ add_attributes(example__form_item_attributes) }}>
+    {% set example__label_attributes = { class: bem('', [], example__base_class), for: 'application-email' } %}
+    <label {{ add_attributes(example__label_attributes) }}>Email address</label>
+    {% set example__input_attributes = {
+      class: bem('', [], example__base_class),
+      id: 'application-email',
+      name: 'email',
+      type: 'email',
+      autocomplete: 'email',
+    } %}
+    <input {{ add_attributes(example__input_attributes) }}>
   </div>
   {{ include('@components/cta/cta.twig', {
     cta__text: 'Apply today',
@@ -21,9 +41,15 @@
   }, with_context: false) }}
 {% endset %}
 
-<div class="example">
+{% set example__attributes = { class: bem(example__base_class) } %}
+<div {{ add_attributes(example__attributes) }}>
   {{ include('@examples/examples/assets/_header.twig', {menu_items: menu_items}, with_context: false) }}
-  <main id="main-content" tabindex="-1">
+  {% set example__main_attributes = {
+    class: bem('', [], example__base_class),
+    id: 'main-content',
+    tabindex: '-1',
+  } %}
+  <main {{ add_attributes(example__main_attributes) }}>
     {{ include('@components/page-title/page-title.twig', {
       page_title__heading: 'Undergraduate Courses',
       page_title__breadcrumbs_content: breadcrumb_trail,
@@ -33,11 +59,13 @@
 
     {% embed '@layout/container/container.twig' with {
       container__element: 'article',
+      example__base_class: example__base_class,
       container__spacing: 'one-bottom',
       container__width: 'content',
     } only %}
       {% block container__content %}
-        <div class="example__prose">
+        {% set example__prose_attributes = { class: bem('prose', [], example__base_class) } %}
+        <div {{ add_attributes(example__prose_attributes) }}>
           {{ include('@components/heading/heading.twig', {
             heading__content: 'Unveiling the Rich Tapestry of Film History',
             heading__level: 2,

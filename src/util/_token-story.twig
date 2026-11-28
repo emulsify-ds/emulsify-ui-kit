@@ -1,4 +1,9 @@
-<section class="sb-token-story" data-component-theme="default {{ theme|default('light') }}">
+{% set token_story__base_class = token_story__base_class|default('sb-token-story') %}
+{% set token_story__attributes = {
+  class: bem(token_story__base_class),
+  'data-component-theme': 'default ' ~ theme|default('light'),
+} %}
+<section {{ add_attributes(token_story__attributes) }}>
   <h1>{{ heading }}</h1>
   {% if description is defined %}
     <p>{{ description }}</p>

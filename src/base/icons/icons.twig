@@ -1,6 +1,9 @@
-<ul class="icons-demo">
+{% set icons_demo__base_class = icons_demo__base_class|default('icons-demo') %}
+{% set icons_demo__list_attributes = { class: bem(icons_demo__base_class) } %}
+<ul {{ add_attributes(icons_demo__list_attributes) }}>
   {% for name in icons %}
-    <li class="icons-demo__item">
+    {% set icons_demo__item_attributes = { class: bem('item', [], icons_demo__base_class) } %}
+    <li {{ add_attributes(icons_demo__item_attributes) }}>
       {{ include('@components/icon/icon.twig', {
         icon__name: name,
         icon__decorative: true,

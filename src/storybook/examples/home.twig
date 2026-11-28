@@ -1,6 +1,13 @@
-<div class="example">
+{% set example__base_class = example__base_class|default('example') %}
+{% set example__attributes = { class: bem(example__base_class) } %}
+<div {{ add_attributes(example__attributes) }}>
   {{ include('@examples/examples/assets/_header.twig', {menu_items: menu_items}, with_context: false) }}
-  <main id="main-content" tabindex="-1">
+  {% set example__main_attributes = {
+    class: bem('', [], example__base_class),
+    id: 'main-content',
+    tabindex: '-1',
+  } %}
+  <main {{ add_attributes(example__main_attributes) }}>
     {{ include('@components/hero/hero.twig', {
       hero__heading: 'Future of Education',
       hero__heading_level: 1,
@@ -16,7 +23,11 @@
       hero__bg_color: true,
       hero__width: 'wide',
     }, with_context: false) }}
-    <div id="student-stories">
+    {% set example__student_stories_attributes = {
+      class: bem('', [], example__base_class),
+      id: 'student-stories',
+    } %}
+    <div {{ add_attributes(example__student_stories_attributes) }}>
       {{ include('@components/teaser/examples/_teaser-grid.twig', {
         heading: 'The Ones to Watch',
         teasers: teasers,
