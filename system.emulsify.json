@@ -241,6 +241,11 @@
           "dependency": ["cta", "icon", "heading"]
         },
         {
+          "name": "aside",
+          "structure": "components",
+          "dependency": ["cta", "detail-list"]
+        },
+        {
           "name": "audio-player",
           "structure": "components",
           "dependency": []
