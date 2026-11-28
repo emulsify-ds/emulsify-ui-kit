@@ -190,6 +190,11 @@ props:
       description: Extra class names for the component wrapper.
       items:
         type: string
+    text_with_image__base_class:
+      type: [string, 'null']
+      title: Base class
+      description: Optional BEM base class for the component.
+      default: text-with-image
     text_with_image__attributes:
       type: [object, 'null']
       title: Attributes

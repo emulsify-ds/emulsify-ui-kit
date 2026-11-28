@@ -78,6 +78,11 @@ props:
       description: Extra classes for the navigation landmark.
       items:
         type: string
+    main__base_class:
+      type: [string, 'null']
+      title: Base class
+      description: Optional BEM base class for the component.
+      default: main-nav
     main__attributes:
       type: [object, 'null']
       title: HTML attributes

@@ -138,6 +138,11 @@ props:
       description: Additional classes for the tabs wrapper.
       items:
         type: string
+    tabs__base_class:
+      type: [string, 'null']
+      title: Base class
+      description: Optional BEM base class for the component.
+      default: tabs
     tabs__attributes:
       type: [object, 'null']
       title: Attributes

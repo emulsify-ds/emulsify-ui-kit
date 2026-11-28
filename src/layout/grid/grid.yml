@@ -71,6 +71,11 @@ props:
       description: Optional classes applied to the outer grid.
       items:
         type: string
+    grid__base_class:
+      type: [string, 'null']
+      title: Base class
+      description: Optional BEM base class for the component.
+      default: grid
     grid__attributes:
       type: [object, 'null']
       title: Wrapper attributes

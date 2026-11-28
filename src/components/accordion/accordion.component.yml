@@ -141,6 +141,11 @@ props:
       description: Extra CSS classes for the accordion wrapper.
       items:
         type: string
+    accordion__base_class:
+      type: [string, 'null']
+      title: Base class
+      description: Optional BEM base class for the component.
+      default: accordion
     accordion__attributes:
       type: [object, 'null']
       title: Attributes

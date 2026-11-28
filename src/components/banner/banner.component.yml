@@ -195,6 +195,11 @@ props:
       description: Additional classes for the banner wrapper.
       items:
         type: string
+    banner__base_class:
+      type: [string, 'null']
+      title: Base class
+      description: Optional BEM base class for the component.
+      default: banner
     banner__attributes:
       type: [object, 'null']
       title: Attributes

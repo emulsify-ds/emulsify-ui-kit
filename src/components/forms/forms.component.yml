@@ -22,6 +22,11 @@ props:
       description: Additional CSS classes applied to the form.
       items:
         type: string
+    forms__base_class:
+      type: [string, 'null']
+      title: Base class
+      description: Optional BEM base class for the component.
+      default: forms
     forms__attributes:
       type: [object, 'null']
       title: Form attributes

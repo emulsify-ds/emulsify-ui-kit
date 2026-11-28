@@ -66,6 +66,11 @@ props:
       description: Extra classes for the root element.
       items:
         type: string
+    cta__base_class:
+      type: [string, 'null']
+      title: Base class
+      description: Optional BEM base class for the component.
+      default: cta
     cta__attributes:
       type: [object, 'null']
       title: Attributes

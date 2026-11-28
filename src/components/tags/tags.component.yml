@@ -53,6 +53,11 @@ props:
       description: Additional classes for the list.
       items:
         type: string
+    tags__base_class:
+      type: [string, 'null']
+      title: Base class
+      description: Optional BEM base class for the component.
+      default: tags
     tags__attributes:
       type: [object, 'null']
       title: Attributes

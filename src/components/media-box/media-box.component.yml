@@ -290,6 +290,11 @@ props:
       description: Additional classes on the media wrapper.
       items:
         type: string
+    media_box__base_class:
+      type: [string, 'null']
+      title: Base class
+      description: Optional BEM base class for the component.
+      default: media-box
     media_box__attributes:
       type: [object, 'null']
       title: Attributes

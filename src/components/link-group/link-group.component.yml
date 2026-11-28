@@ -130,6 +130,11 @@ props:
       description: Additional classes for the list wrapper.
       items:
         type: string
+    link_group__base_class:
+      type: [string, 'null']
+      title: Base class
+      description: Optional BEM base class for the component.
+      default: link-group
     link_group__attributes:
       type: [object, 'null']
       title: Attributes

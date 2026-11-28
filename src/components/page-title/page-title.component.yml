@@ -123,6 +123,11 @@ props:
       description: Additional classes for the Page Title wrapper.
       items:
         type: string
+    page_title__base_class:
+      type: [string, 'null']
+      title: Base class
+      description: Optional BEM base class for the component.
+      default: page-title
     page_title__attributes:
       type: [object, 'null']
       title: Attributes
