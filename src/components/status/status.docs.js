@@ -17,6 +17,16 @@ Choose \`info\`, \`success\`, \`warning\`, or \`error\`. The Drupal \`status\` k
 
 Info and success use \`role="status"\`. Warning and error use \`role="alert"\`. Use alerts for feedback that needs immediate attention. Messages are readable without JavaScript. Dismissing a message moves focus to a remaining dismiss button or to the message group wrapper.
 
+Use concise messages that describe what happened and give any next step. Dismiss buttons use native keyboard activation and appear after behavior attachment. A message already present when the page loads can be read in document order. A live role is useful when the application inserts or updates a message.
+
+### Testing checklist
+
+- Use the keyboard to tab to each dismiss button, activate it with Enter or Space, and confirm focus moves to the expected control or wrapper.
+- With a screen reader, check announced message text and dismissal names for both live-role types.
+- At 400% zoom, verify lengthy messages wrap and dismiss buttons remain reachable.
+- Check contrast for text, icons, and focus indicators for each status in light and dark themes.
+- Disable JavaScript and verify the message text remains visible.
+
 ## Content guidelines
 
 Explain what happened and include a specific next step when a problem needs to be resolved. Keep messages brief and avoid relying on the color of the box.

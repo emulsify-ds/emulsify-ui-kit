@@ -17,6 +17,15 @@ Set \`text_with_image__media_alignment\` to \`left\` or \`right\`. At the medium
 
 Choose the heading level from the page outline. Provide descriptive alternative text for an informative image. Set \`text_with_image__image__decorative\` only for an image whose removal leaves the meaning unchanged. The copy comes first in reading and focus order for either alignment. Keep any controls in composed media operable by keyboard.
 
+The source preserves the reading order regardless of the visual placement. Text and native links render without JavaScript. Add any meaningful media alternatives in the component or the supplied media slot.
+
+### Testing checklist
+
+- Use the keyboard to tab through copy links and any media controls for each alignment and verify focus order.
+- With a screen reader, check the heading, body order, and media text alternatives.
+- At 400% zoom, make sure text and media stack in a readable order without horizontal scrolling.
+- Check contrast for text, links, and focus indicators against the enclosing surface in light and dark themes.
+
 ## Content guidelines
 
 Use a concise heading, a short block of formatted copy, and media that supports the topic. Give each action a distinct label that describes its destination.

@@ -9,7 +9,7 @@ import '../../components/header/header.js';
 
 export default {
   title: 'Examples/Home',
-  parameters: { layout: 'fullscreen' },
+  parameters: { layout: 'fullscreen', hasPageMain: true },
   render: renderTwig(template),
 };
 

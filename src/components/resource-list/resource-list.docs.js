@@ -19,11 +19,14 @@ Choose a heading level that fits the page outline. Give the section a page-uniqu
 
 Pair a localized date label with an ISO date in \`datetime\`. An ISO date supplied as the label also provides a machine-readable date. A localized date label alone appears as plain text.
 
+Resources use native links in list order, with file information in the same link name. Links and the optional heading render without JavaScript. Provide meaningful titles, valid destinations, and a machine-readable date when available.
+
 ### Testing checklist
 
-- Tab through each link and verify that focus is visible in light and dark themes.
-- Confirm a screen reader announces one list and reads the title and file details together.
-- Check that long titles and metadata wrap at 400% zoom.
+- Use the keyboard to tab through each resource in order and follow the links with Enter.
+- With a screen reader, verify the list, optional section name, and each link name including supplied file details.
+- At 400% zoom, confirm that long titles and metadata wrap in reading order.
+- Check contrast for titles, metadata, and visible link focus in light and dark themes.
 
 ## Content guidelines
 

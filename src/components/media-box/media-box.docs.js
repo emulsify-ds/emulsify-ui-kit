@@ -17,6 +17,15 @@ Select \`image\` or \`video\` with \`media_box__type\`. For video, choose \`html
 
 Provide meaningful alt text for images or mark them decorative. Choose a heading level that fits the page outline. Name videos and supply captions and a transcript when the content needs them. Check that any controls in composed media work with a keyboard and have visible focus.
 
+The description and actions are available before any media behavior attaches. Include a textual alternative for any essential information in a custom media slot. The embedded player or service determines its own control names and keyboard support.
+
+### Testing checklist
+
+- Use the keyboard to tab through any media controls and links, operate them, and confirm focus can leave the media.
+- With a screen reader, check the heading level, media names, and available alternatives.
+- At 400% zoom, verify the media, caption, and actions fit the enclosing layout.
+- Check contrast for text and focus indicators in light and dark themes, including any controls in the supplied slot.
+
 ## Content guidelines
 
 Keep the introduction short. Use captions to explain how the media relates to the section and credits to identify the source.

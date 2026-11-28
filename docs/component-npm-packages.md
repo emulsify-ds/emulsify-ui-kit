@@ -1,6 +1,6 @@
 # Component npm packages
 
-Start with native HTML and CSS, a Drupal core library, or a small local behavior. When a package earns its place, check its maintenance, ESM support, bundle size, and compatibility with the kit's license. Review its install scripts because npm can run them on install. Check that the component still meets the accessibility baseline and keeps its content available without JavaScript.
+Start with native HTML and CSS, a Drupal core library, or a small local behavior. When a package earns its place, check its maintenance, ESM support, bundle size, and compatibility with GPL-3.0-or-later, the kit's license. Review its install scripts because npm can run them on install. Check that the component still meets the accessibility baseline and keeps its content available without JavaScript.
 
 ## How installation works
 
@@ -51,7 +51,7 @@ import Swiper from 'swiper';
 
 Drupal.behaviors.exampleSlider = {
   attach(context) {
-    once('example-slider', '[data-example-slider]', context).forEach((element) => {
+    once('example-slider', '.js-slider', context).forEach((element) => {
       new Swiper(element);
     });
   },
@@ -64,7 +64,7 @@ Load its CSS in `slider.scss`.
 @use 'swiper/css';
 ```
 
-Keep the slides readable in the server markup. Document Swiper in the Drupal usage section and implement the keyboard, focus, and motion behavior before offering a carousel to consumers.
+Add the static `js-slider` hook through `bem()`'s extra classes. Keep the slides readable in the server markup. Document Swiper in the Drupal usage section and implement the keyboard, focus, and motion behavior before offering a carousel to consumers.
 
 ## Build limits in Emulsify Core 4.5.2
 

@@ -31,7 +31,7 @@ const preview = withStorybookContainer((args) => {
 export default {
   title: 'Components/Header',
   tags: ['autodocs'],
-  parameters: { docs, layout: 'fullscreen' },
+  parameters: { docs, layout: 'fullscreen', hasPageMain: true },
   args: {
     ...argsFromSchema(schema.props),
     ...theme.args,

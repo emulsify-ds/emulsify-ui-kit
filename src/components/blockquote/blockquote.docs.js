@@ -17,6 +17,15 @@ Set \`blockquote__style\` to \`bar-left\`, \`bar-right\`, or \`quote-left\` to c
 
 Use this component for actual quotations. Keep the attribution distinct from the quoted text. The decorative quotation mark is hidden from assistive technology.
 
+The native quotation and caption remain available without JavaScript. A plain quote adds no tab stop. If the quote or attribution includes a link, give it a descriptive label and keep it in reading order.
+
+### Testing checklist
+
+- Use the keyboard to tab past a plain quotation and through any links inside a linked quotation.
+- With a screen reader, check that the quotation and attribution are understandable in reading order.
+- At 400% zoom, verify long quotations and attribution text wrap without overlap.
+- Check contrast for quote and attribution text, plus any link focus indicators, in light and dark themes.
+
 ## Content guidelines
 
 Preserve the wording of the original quotation. Name the speaker or source when known.

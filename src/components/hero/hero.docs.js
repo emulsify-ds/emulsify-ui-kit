@@ -17,6 +17,16 @@ Set the media type to image, video, or none. Place media on either side when the
 
 Provide alternative text when an image adds information. An image without alternative text is decorative by default. Give informative video a descriptive title, captions for meaningful audio, and a transcript or description when required. Reserve background playback for decorative footage. It starts muted only when the viewer allows motion, responds to changes in that setting, and offers a visible play or pause button. The native controls work before the enhancement attaches. [WCAG Pause, Stop, Hide](https://www.w3.org/WAI/WCAG22/Understanding/pause-stop-hide.html)
 
+Choose the heading level from the page outline and preserve the source order of the copy, actions, and media. Essential information belongs in the readable copy or accessible foreground media. CTA navigation remains available without JavaScript.
+
+### Testing checklist
+
+- Use the keyboard to tab through the CTA and video controls. Operate the playback button using Enter and Space.
+- With a screen reader, confirm the heading level, action names, and alternatives for informative media.
+- At 400% zoom, verify the heading, copy, actions, and media all fit their containers.
+- Check contrast for copy and focus indicators against the hero background in light and dark themes.
+- Enable reduced motion and verify background media remains paused until requested.
+
 ## Content guidelines
 
 Introduce the page in the heading and keep supporting text brief. Put the most important action first. Choose a silent clip and a useful still image for a background video. Put any essential information in the copy.

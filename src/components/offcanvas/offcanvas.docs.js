@@ -17,6 +17,16 @@ A pane opens at a viewport edge and leaves the surrounding page available. A mod
 
 Opening the dialog moves focus to the close button unless the content sets an autofocus target. In a modal, Tab and Shift+Tab wrap within the dialog. Escape closes the modal or the focused pane. Closing returns focus to the trigger. The heading stays available as the accessible name when visually hidden. [WAI-ARIA APG Modal Dialog Pattern](https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/)
 
+Native dialog semantics expose the heading referenced by \`aria-labelledby\`. The modal prevents interaction with the rest of the page while open. The pane lets focus leave it. Before behavior attachment, the dialog is open in the page flow and the open and close controls are hidden so the content remains readable. Use a clear heading and label all controls inside the dialog.
+
+### Testing checklist
+
+- Use the keyboard to open with Enter and Space. Tab through the dialog in both directions and verify the modal wraps focus and the pane permits exit. Close with Escape and check return focus.
+- With a screen reader, verify the dialog name and locate its heading, close button, and content.
+- At 400% zoom, check that scrollable content and the close button remain reachable.
+- Check contrast for the trigger, dialog surfaces, and focus indicators in light and dark themes.
+- Disable JavaScript and verify the content remains visible in the flow of the page.
+
 ## Content guidelines
 
 Give the dialog a heading that identifies its purpose. Use a trigger label that tells users what they will open. Keep the footer short so the body has room to scroll.

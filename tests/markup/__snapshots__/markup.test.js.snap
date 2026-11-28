@@ -2458,7 +2458,7 @@ exports[`Base/Typography Typography 1`] = `
           <p
             style="font-family: Inter; font-weight: 400; line-height: 1.5; font-size: 8.75rem; letter-spacing: 0; text-transform: none; text-decoration: none; "
           >
-            Emulsify UI Kit
+            Aa
           </p>
           <button
             aria-label="Copy @include typography('primary-colossus-default');"
@@ -2482,7 +2482,7 @@ exports[`Base/Typography Typography 1`] = `
           <p
             style="font-family: Inter; font-weight: 700; line-height: 1.5; font-size: 8.75rem; letter-spacing: 0; text-transform: none; text-decoration: none; "
           >
-            Emulsify UI Kit
+            Aa
           </p>
           <button
             aria-label="Copy @include typography('primary-colossus-bold');"
@@ -14638,13 +14638,10 @@ exports[`src/components/audio-player/audio-player.component.yml CMS attributes 1
         src="assets/audio/ball.mp3"
         type="audio/mpeg"
       />
-      <p>
-        Your browser does not support audio playback.
-      </p>
       <a
         href="assets/audio/ball.ogg"
       >
-        Open the audio file
+        Your browser does not support audio playback. Open the audio file.
       </a>
     </audio>
   </div>
@@ -14670,13 +14667,10 @@ exports[`src/components/audio-player/audio-player.component.yml audio_player__pr
         src="assets/audio/ball.mp3"
         type="audio/mpeg"
       />
-      <p>
-        Your browser does not support audio playback.
-      </p>
       <a
         href="assets/audio/ball.ogg"
       >
-        Open the audio file
+        Your browser does not support audio playback. Open the audio file.
       </a>
     </audio>
   </div>
@@ -14702,13 +14696,10 @@ exports[`src/components/audio-player/audio-player.component.yml audio_player__pr
         src="assets/audio/ball.mp3"
         type="audio/mpeg"
       />
-      <p>
-        Your browser does not support audio playback.
-      </p>
       <a
         href="assets/audio/ball.ogg"
       >
-        Open the audio file
+        Your browser does not support audio playback. Open the audio file.
       </a>
     </audio>
   </div>
@@ -14734,13 +14725,10 @@ exports[`src/components/audio-player/audio-player.component.yml audio_player__pr
         src="assets/audio/ball.mp3"
         type="audio/mpeg"
       />
-      <p>
-        Your browser does not support audio playback.
-      </p>
       <a
         href="assets/audio/ball.ogg"
       >
-        Open the audio file
+        Your browser does not support audio playback. Open the audio file.
       </a>
     </audio>
   </div>
@@ -14766,13 +14754,10 @@ exports[`src/components/audio-player/audio-player.component.yml audio_player__pr
         src="assets/audio/ball.mp3"
         type="audio/mpeg"
       />
-      <p>
-        Your browser does not support audio playback.
-      </p>
       <a
         href="assets/audio/ball.ogg"
       >
-        Open the audio file
+        Your browser does not support audio playback. Open the audio file.
       </a>
     </audio>
   </div>
@@ -14798,13 +14783,10 @@ exports[`src/components/audio-player/audio-player.component.yml schema args 1`] 
         src="assets/audio/ball.mp3"
         type="audio/mpeg"
       />
-      <p>
-        Your browser does not support audio playback.
-      </p>
       <a
         href="assets/audio/ball.ogg"
       >
-        Open the audio file
+        Your browser does not support audio playback. Open the audio file.
       </a>
     </audio>
   </div>

@@ -50,10 +50,11 @@
           {% set audio_player__source_attributes = { class: bem('', [], audio_player__base_class), src: source.src, type: source.type ?: null } %}
           <source {{ add_attributes(audio_player__source_attributes) }}>
         {% endfor %}
-        <p>{{ 'Your browser does not support audio playback.'|t }}</p>
-        {% if audio_player__no_download is not same as(true) %}
+        {% if audio_player__no_download is same as(true) %}
+          <p>{{ 'Your browser does not support audio playback.'|t }}</p>
+        {% else %}
           {% set audio_player__download_attributes = { class: bem('', [], audio_player__base_class), href: sources[0].src } %}
-          <a {{ add_attributes(audio_player__download_attributes) }}>{{ 'Open the audio file'|t }}</a>
+          <a {{ add_attributes(audio_player__download_attributes) }}>{{ 'Your browser does not support audio playback. Open the audio file.'|t }}</a>
         {% endif %}
       </audio>
     {% endif %}

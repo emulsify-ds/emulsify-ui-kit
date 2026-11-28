@@ -20,6 +20,10 @@ function storyRootOrder(glob) {
 export function extendConfig(config) {
   return {
     ...config,
+    previewAnnotations: [
+      ...(config.previewAnnotations ?? []),
+      fileURLToPath(new URL('./preview.js', import.meta.url)),
+    ],
     stories: [
       // Welcome and guides are MDX pages. Example stories come last.
       `${sourcePath}storybook/**/*.mdx`,

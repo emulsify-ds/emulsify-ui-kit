@@ -26,6 +26,15 @@ can place the last item on a separate row and align it within that row.
 Keep items in reading order in the source. The grid keeps that order at every
 size. Use a descriptive heading when the collection starts a new section.
 
+The grid uses CSS layout. Child semantics and the order of links and controls come from the supplied templates. Children remain in document order without JavaScript. Use a native list in the composition when the collection needs list semantics.
+
+### Testing checklist
+
+- Use the keyboard to tab through child links or buttons on both wide and narrow containers and compare focus order with the content order.
+- With a screen reader, check the section heading and the relationships between the supplied items.
+- At 400% zoom, verify the grid collapses to readable columns and its children fit.
+- Check child content and focus contrast in light and dark themes.
+
 ## Content guidelines
 
 Group items with a shared purpose and similar amounts of content. Use a

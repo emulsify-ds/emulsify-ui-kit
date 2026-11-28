@@ -17,6 +17,15 @@ Use a full pager for numbered links and a mini pager when Views only provides ad
 
 The landmark defaults to “Pagination”. The current page has \`aria-current="page"\`. Directional controls have visually hidden labels and visible symbols, and all links remain in the normal tab order.
 
+Use a distinct landmark label when the page includes more than one pager. Native destinations work without JavaScript. Send users to the page named or implied by each link.
+
+### Testing checklist
+
+- Use the keyboard to tab through the available page and directional links and follow them with Enter.
+- With a screen reader, verify first, previous, next, and last labels, the current-page announcement, and the landmark name.
+- At 400% zoom, verify wrapped page links remain in reading order and operable.
+- Check contrast for directional icons, page indicators, and visible focus in light and dark themes.
+
 ## Content guidelines
 
 Keep the same order and number range across the results pages. Give multiple pagers distinct landmark names.

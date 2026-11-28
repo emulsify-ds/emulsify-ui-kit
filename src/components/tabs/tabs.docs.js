@@ -17,6 +17,16 @@ The horizontal list wraps onto additional lines in a narrow container. Use \`tab
 
 Tab enters the list at the selected tab and then moves to the current panel. Left and Right Arrow move focus and select the next tab in that direction, wrapping at the ends. Home and End select the first or last tab. Up and Down Arrow preserve normal browser scrolling. [WAI-ARIA Tabs Pattern](https://www.w3.org/WAI/ARIA/apg/patterns/tabs/)
 
+The selected tab uses \`aria-selected\` and references its panel with \`aria-controls\`. Give each tab a short name and use stable IDs. Before behavior attachment, the tab list is hidden and the panel content stays in document order.
+
+### Testing checklist
+
+- Use the keyboard to use Tab to reach the selected tab, then check Left and Right Arrow wrapping and Home and End. Tab onwards into the current panel.
+- With a screen reader, verify the tab-list name, selected state, and the panel’s name.
+- At 400% zoom, check that tab labels wrap and focus remains visible as panels change.
+- Check contrast for labels, selected states, and focus indicators in light and dark themes.
+- Disable JavaScript and verify every panel remains available in reading order.
+
 ## Content guidelines
 
 Use concise, distinct labels. Keep all panel content local so keyboard selection updates immediately. Provide a visible heading for the set or a specific \`tabs__label\`.

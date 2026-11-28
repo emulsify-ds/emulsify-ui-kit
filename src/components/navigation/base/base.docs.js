@@ -17,6 +17,16 @@ The top level can be ordered or unordered. Enable either the menu toggle or subm
 
 Buttons use native Enter and Space activation. Escape closes the nearest open disclosure and returns focus to its button. Without JavaScript, the links and child lists remain visible. [WAI-ARIA Disclosure Navigation](https://www.w3.org/WAI/ARIA/apg/patterns/disclosure/examples/disclosure-navigation/)
 
+The named navigation landmark contains native lists, links, and disclosure buttons. Each button controls its own panel and reports its state with \`aria-expanded\`. Tab and Shift+Tab move through the visible links and buttons in order. Provide distinct labels and stable menu IDs when multiple instances appear on the page.
+
+### Testing checklist
+
+- Use the keyboard to tab through the root and submenu controls, activate them with Enter and Space, and verify focus returns to the controlling button on Escape.
+- With a screen reader, check the named navigation landmark, nested lists, disclosure states, and current page.
+- At 400% zoom, verify that labels wrap and that deeper links remain reachable.
+- Check contrast for links, disclosure icons, and focus indicators in light and dark themes.
+- Disable JavaScript and check that the destinations and child lists remain visible.
+
 ## Content guidelines
 
 Choose a list name that helps users distinguish it from the other navigation landmarks. Use short labels and meaningful destinations.

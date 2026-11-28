@@ -17,6 +17,15 @@ Choose the HTML level with \`heading__level\`. The first \`h1\`–\`h6\` or \`di
 
 Set the level from the page structure. Use descriptive link text when the title navigates somewhere. The plain link inherits Base link and focus styles.
 
+The selected HTML level conveys the heading hierarchy with or without JavaScript. A plain heading adds no keyboard stop. Apply visual sizing separately from the heading level so readers can navigate the page outline.
+
+### Testing checklist
+
+- Use the keyboard to tab to any linked heading and activate it with Enter. Verify plain headings stay outside the tab order.
+- With a screen reader, use heading navigation to verify the level and the linked title’s name.
+- At 400% zoom, check long titles wrap and remain readable.
+- Check contrast for heading text and any link focus indicators in light and dark themes.
+
 ## Content guidelines
 
 Use a concise, descriptive title. Use rendered phrasing content for emphasis inside the heading.

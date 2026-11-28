@@ -17,6 +17,15 @@ Choose \`ol\` for sequences and \`ul\` for groups. The \`plain\` modifier hides 
 
 Use ordered lists when order matters. Plain and inline lists preserve list semantics for assistive technology. Use a descriptive link label when an item contains a link.
 
+The browser exposes the native list and item structure without JavaScript. Keep related entries at the same level and nest lists only to communicate a relationship. Keyboard focus stays on actionable content inside each item.
+
+### Testing checklist
+
+- Use the keyboard to tab through links or controls in the list and check that focus follows the item order.
+- With a screen reader, verify the list type, item count, and nesting, including plain and inline styling.
+- At 400% zoom, check marker placement and wrapping for long and nested items.
+- Check contrast for item text, markers that convey meaning, and link focus in light and dark themes.
+
 ## Content guidelines
 
 Keep items parallel in tone and structure. Use nested lists when child items depend on their parent.

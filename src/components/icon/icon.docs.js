@@ -17,6 +17,15 @@ Set \`icon__name\` to a filename from Base → Icons. Set \`icon__decorative\` w
 
 Give a meaningful icon a concise title. Add a unique \`icon__id\` to generate title and description references. Icons without an instance ID use a direct accessible label. An unnamed icon is hidden from assistive technology. Label the control itself when an icon is its only visible content.
 
+SVG accessibility names are rendered in HTML and require no behavior attachment. Standalone icons stay out of the tab order. Put interactive icons inside a native labelled control and check that the control name carries their purpose.
+
+### Testing checklist
+
+- Use the keyboard to tab through controls that contain icons and verify focus reaches the control only.
+- With a screen reader, confirm decorative icons are skipped and meaningful icons have a concise name.
+- At 400% zoom, check that the icon and adjacent text fit without clipping.
+- Check meaningful icon contrast and any enclosing control focus indicator in light and dark themes.
+
 ## Content guidelines
 
 Use familiar symbols and add visible text when a symbol may have more than one meaning.

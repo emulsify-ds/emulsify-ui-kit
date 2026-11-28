@@ -17,6 +17,15 @@ Choose 16:9, 4:3, square, or a custom positive ratio such as 21 / 9. Custom rati
 
 Give each iframe a short title that identifies its content. For example, use “Library entrances map”. Embed omits media with an absent or blank iframe title. The embedded service supplies its own keyboard and screen-reader experience.
 
+The parent page can name the frame and position it in the normal tab sequence. The embedded service controls its internal focus, semantics, zoom, and contrast. Give users a descriptive direct link or an equivalent accessible alternative when the service is unavailable, requires JavaScript, or presents a barrier.
+
+### Testing checklist
+
+- Tab into and out of the frame, and verify every required task inside it works with the keyboard.
+- With a screen reader, confirm the frame title and check the names and roles of its controls.
+- At 400% zoom, verify both the outer layout and framed content remain usable.
+- Check the frame and any fallback link in light and dark themes. Verify contrast inside the provider content separately.
+
 ## Content guidelines
 
 Use the introduction to explain why the embed is useful. Use captions for context such as the coverage area or recording date.

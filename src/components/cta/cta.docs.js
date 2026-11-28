@@ -17,6 +17,16 @@ Set \`cta__modifiers\` to \`['primary']\` for the main filled action, \`['second
 
 Give each CTA a descriptive label. A button uses \`type="button"\` by default. Pass \`cta__button_type\` as \`submit\` or \`reset\` when you intend to submit or reset a form. When \`cta__new_tab\` opens a link in a new tab, the accessible name includes “(opens in a new tab)” and the link protects the opener. Focus indicators and target sizes apply in both theme variations.
 
+Use a native anchor with an actual destination for navigation. Enter follows a link, and Enter and Space activate a button. HTML navigation and form submission work without JavaScript. If a button depends on a behavior, provide an equivalent path for the essential action. A presentational \`span\` stays outside the tab order.
+
+### Testing checklist
+
+- Use the keyboard to tab through buttons and links, activate them with the applicable keys, and check the destination or form outcome.
+- With a screen reader, confirm the control role, its visible label in the accessible name, and the new-tab announcement when enabled.
+- At 400% zoom, confirm labels wrap and the full action stays visible and operable.
+- Check label and focus contrast for each CTA variant in light and dark themes.
+- Measure the interactive target at a minimum of 24 × 24 CSS pixels.
+
 ## Content guidelines
 
 Use a short label that names the action or destination, such as “View event details”. Use a primary CTA for the main next step and secondary CTAs for supporting actions. Use regular anchors in body copy.

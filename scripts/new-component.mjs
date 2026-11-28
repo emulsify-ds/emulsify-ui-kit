@@ -169,10 +169,14 @@ ${section ? 'Use the container width, theme, and spacing props to adapt the sect
 
 ## Accessibility
 
+Describe the component's semantics, keyboard behavior, and content requirements. Explain the experience without JavaScript and note any limitations the integrator should test.
+
 ### Testing checklist
 
-- Check reading and focus order with keyboard and assistive technology.
-- Check content at 400% zoom and in light and dark themes.
+- Use the keyboard to check focus order, visible focus, and activation of each control.
+- With a screen reader, check reading order, labels, and states.
+- At 400% zoom, check that content reflows and remains operable.
+- Check text, controls, and focus contrast in light and dark themes.
 
 ## Content guidelines
 

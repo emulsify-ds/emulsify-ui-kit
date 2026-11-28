@@ -17,6 +17,15 @@ Use \`image__srcset\` and \`image__sizes\` for browser-selected sizes. Use \`ima
 
 Describe what the image contributes to the page. Set \`image__decorative: true\` and \`image__alt: ''\` for decoration. Supply alternative text that names the destination for linked images.
 
+The browser displays the image and its native text alternative without JavaScript. If the image is a link, it becomes a native keyboard stop. Captions and credits are separate visible text. Describe essential visual information in the alternative or nearby text.
+
+### Testing checklist
+
+- Use the keyboard to tab to linked images and activate them with Enter. Check that unlinked images add no tab stop.
+- With a screen reader, verify the image alternative or link name and check that decorative images are skipped.
+- At 400% zoom, check that the image fits and its caption and credit wrap.
+- Check caption, credit, and link focus contrast in light and dark themes.
+
 ## Content guidelines
 
 Use captions for context and credits for attribution. Pass intrinsic dimensions to reserve the image's space. Use eager loading for an image above the fold.

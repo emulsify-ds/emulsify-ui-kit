@@ -17,6 +17,16 @@ The menu measures its inline links against its available width. When the links c
 
 Enter and Space activate the focused disclosure. Tab and Shift+Tab move through links and controls in document order. Escape closes the nearest open submenu and returns focus to its button. Links and child lists remain visible before behavior attachment. [WAI-ARIA Disclosure Navigation](https://www.w3.org/WAI/ARIA/apg/patterns/disclosure/examples/disclosure-navigation/)
 
+Assign a distinct navigation landmark name and unique IDs. \`aria-expanded\` reports each disclosure state, and \`aria-current\` identifies the current page. The component adapts to available width by moving from inline navigation to its compact disclosure. Keep normal Tab order when composing it into a header.
+
+### Testing checklist
+
+- Use the keyboard to test Tab, Enter, Space, and Escape with the navigation inline and compact. Check focus when a focused link moves into the compact menu.
+- With a screen reader, check landmark and control names, expanded states, and the current-page link.
+- At 400% zoom, confirm all links remain reachable through the compact menu.
+- Check link, disclosure icon, and focus contrast in both light and dark themes.
+- Disable JavaScript and confirm links and child lists remain available.
+
 ## Content guidelines
 
 Choose short names that describe the destinations. Give each top-level category a distinct label.
