@@ -2458,7 +2458,7 @@ exports[`Base/Typography Typography 1`] = `
           <p
             style="font-family: Inter; font-weight: 400; line-height: 1.5; font-size: 8.75rem; letter-spacing: 0; text-transform: none; text-decoration: none; "
           >
-            Emulsify UI Kit
+            Aa
           </p>
           <button
             aria-label="Copy @include typography('primary-colossus-default');"
@@ -2482,7 +2482,7 @@ exports[`Base/Typography Typography 1`] = `
           <p
             style="font-family: Inter; font-weight: 700; line-height: 1.5; font-size: 8.75rem; letter-spacing: 0; text-transform: none; text-decoration: none; "
           >
-            Emulsify UI Kit
+            Aa
           </p>
           <button
             aria-label="Copy @include typography('primary-colossus-bold');"

@@ -12,7 +12,7 @@ import '../../components/header/header.js';
 export default {
   title: 'Examples/Basic',
   tags: ['autodocs'],
-  parameters: { docs, layout: 'fullscreen' },
+  parameters: { docs, layout: 'fullscreen', hasPageMain: true },
   render: renderTwig(template),
 };
 

@@ -20,7 +20,7 @@
           class: bem('', [], typography__base_class),
           style: typography__sample_style,
         } %}
-        <p {{ add_attributes(typography__sample_attributes) }}>Emulsify UI Kit</p>
+        <p {{ add_attributes(typography__sample_attributes) }}>{{ name starts with 'primary-colossus-' ? 'Aa' : 'Emulsify UI Kit' }}</p>
         {% include '../../util/_copy-usage.twig' with { usage: "@include typography('" ~ name ~ "');" } only %}
       </li>
     {% endfor %}
