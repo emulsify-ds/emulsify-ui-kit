@@ -23,6 +23,8 @@ Name the destination in the heading and use the summary to explain what someone 
 
 ## Drupal usage
 
+In a Drupal template, pass the CMS attributes as \`teaser__attributes: attributes.toArray()\` and isolate the component's context.
+
 Include \`@components/teaser/teaser.twig\` by path with an isolated Twig context. Pass the heading and destination as \`teaser__heading\` and \`teaser__url\`. The first CTA item's URL can supply the destination when the prop is empty. Each label inherits that destination when its URL is omitted. Labels with a different URL are omitted. Rendered CTA labels are presentational and stay out of the tab order.
 
 Set \`teaser__image__src\` and \`teaser__image__alt\` for an image, or populate \`teaser__media_content\` with unlinked media. Populate \`teaser__summary_content\` with formatted text Drupal has processed through a text format. Set \`teaser__id\` to a unique, stable value if the wrapper needs an anchor.

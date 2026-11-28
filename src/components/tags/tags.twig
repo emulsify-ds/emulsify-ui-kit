@@ -10,6 +10,7 @@
  # Slots:
  # - tags__items_content: Replace the generated list-item markup.
  #}
+{% set tags__base_class = tags__base_class|default('tags') %}
 {% set tags_rendered_items %}
   {% block tags__items_content %}
     {% if tags__items_content is defined and tags__items_content is not null %}
@@ -24,18 +25,17 @@
             {% set tag_url = '' %}
           {% endif %}
           {% set tag_color = item.color|default('')|trim %}
-          {% set tag_label_attributes = {class: bem('link', [], 'tags')} %}
-          {% if tag_color in ['primary', 'dark', 'yellow', 'green'] %}
-            {% set tag_label_attributes = tag_label_attributes|merge({'data-tag-color': tag_color}) %}
-          {% elseif tag_color %}
-            {% set tag_label_attributes = tag_label_attributes|merge({'data-tag-custom-color': tag_color}) %}
-          {% endif %}
-          {% if tag_url %}
-            {% set tag_label_attributes = tag_label_attributes|merge({href: tag_url}) %}
-          {% endif %}
+          {% set is_palette_color = tag_color in ['primary', 'dark', 'yellow', 'green'] %}
           {% set tag_element = tag_url ? 'a' : 'span' %}
-          <li {{ bem('item', [], 'tags') }}>
-            <{{ tag_element }} {{ add_attributes(tag_label_attributes) }}>{{ tag_label|e('html', null, true) }}</{{ tag_element }}>
+          {% set tags__item_attributes = { class: bem('item', [], tags__base_class) } %}
+          <li {{ add_attributes(tags__item_attributes) }}>
+            {% set tags__link_attributes = {
+              class: bem('link', [], tags__base_class, ['js-tags__link']),
+              'data-tag-color': is_palette_color ? tag_color : null,
+              'data-tag-custom-color': is_palette_color ? null : tag_color ?: null,
+              href: tag_url ?: null,
+            } %}
+            <{{ tag_element }} {{ add_attributes(tags__link_attributes) }}>{{ tag_label|e('html', null, true) }}</{{ tag_element }}>
           </li>
         {% endif %}
       {% endfor %}
@@ -44,13 +44,19 @@
 {% endset %}
 
 {% if tags_rendered_items|trim %}
-  {% set tags_wrapper_attributes = tags__attributes|default({}) %}
-  {% set tag_attribute_classes = tags_wrapper_attributes.class|default([]) %}
-  {% set tag_attribute_classes = tag_attribute_classes is iterable ? tag_attribute_classes : [tag_attribute_classes] %}
-  {% set tag_classes = tags__additional_classes|default([])|merge(tag_attribute_classes)|merge(tags__blockname ? ['tags'] : []) %}
+  {% set tags__attributes = tags__attributes|default([]) %}
+  {% if tags__attributes.toArray is defined %}
+    {% set tags__attributes = tags__attributes.toArray() %}
+  {% endif %}
+  {% set tags__classes = tags__attributes.class|default([]) %}
+  {% if tags__classes is not iterable %}
+    {% set tags__classes = [tags__classes] %}
+  {% endif %}
+  {% set tags__classes = tags__additional_classes|default([])|merge(tags__classes)|merge(tags__blockname ? [tags__base_class] : []) %}
   {# Keep list semantics in Safari when markers are hidden. #}
-  <ul {{ add_attributes(tags_wrapper_attributes|merge({
-    class: bem('tags', tags__modifiers, tags__blockname, tag_classes),
+  {% set tags__attributes = tags__attributes|merge({
+    class: bem(tags__base_class, tags__modifiers, tags__blockname, tags__classes),
     role: 'list',
-  })) }}>{{ tags_rendered_items }}</ul>
+  }) %}
+  <ul {{ add_attributes(tags__attributes) }}>{{ tags_rendered_items }}</ul>
 {% endif %}

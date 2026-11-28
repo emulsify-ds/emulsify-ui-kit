@@ -100,6 +100,8 @@ test('labels a navigation landmark and forwards the shared container and wrapper
 
   expect(container.id).toBe('section-visit');
   expect(container.matches('.container--resources')).toBe(true);
+  expect(container.classList.contains('resources')).toBe(true);
+  expect(container.dataset.test).toBe('links');
   expect(container.dataset).toMatchObject({
     componentWidth: 'wide',
     componentAlignment: 'right',
@@ -110,10 +112,9 @@ test('labels a navigation landmark and forwards the shared container and wrapper
   });
   expect(container.querySelector('h3').textContent).toBe('Library visit');
   const nav = container.querySelector(
-    'nav.library__link-group.link-group.related.resources',
+    'nav.library__link-group.link-group.related',
   );
   expect(nav.getAttribute('aria-label')).toBe('Library resources');
-  expect(nav.dataset.test).toBe('links');
   const link = nav.querySelector('ul > li > a');
   expect(link.dataset.ctaVariant).toBe('clean');
   expect(link.getAttribute('aria-label')).toBeNull();

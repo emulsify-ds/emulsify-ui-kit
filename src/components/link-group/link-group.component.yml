@@ -138,7 +138,7 @@ props:
     link_group__attributes:
       type: [object, 'null']
       title: Attributes
-      description: Additional HTML attributes for the list wrapper.
+      description: Additional HTML attributes for the outer container.
 slots:
   link_group__items_content:
     title: List items

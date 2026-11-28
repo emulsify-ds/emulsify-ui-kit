@@ -77,9 +77,10 @@ test('forwards section, image, and credit props', () => {
     componentBg: 'true',
   });
   expect(container.classList.contains('container--example')).toBe(true);
+  expect(container.classList.contains('extra')).toBe(true);
+  expect(container.dataset.test).toBe('media');
   expect(container.querySelector('h3').textContent).toBe('Behind the lens');
-  const media = container.querySelector('.media-box.extra');
-  expect(media.dataset.test).toBe('media');
+  const media = container.querySelector('.media-box');
   const image = media.querySelector('figure img');
   expect(image.getAttribute('alt')).toBe('A film camera on a tripod');
   expect(image.getAttribute('srcset')).toBe('/camera.png 847w');

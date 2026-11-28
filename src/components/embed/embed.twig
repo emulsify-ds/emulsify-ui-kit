@@ -11,6 +11,7 @@
  # Slot: embed__content, for trusted composed markup with a title on every iframe.
  #}
 
+{% set embed__base_class = embed__base_class|default('embed') %}
 {% set src = embed__src|default('')|trim %}
 {% set title = embed__title|default('')|trim %}
 {% set scheme = src|split(':')|first %}
@@ -25,12 +26,14 @@
     {% elseif embed__iframe %}
       {{ embed__iframe|raw }}
     {% elseif src and title %}
-      <iframe {{ add_attributes({
+      {% set embed__iframe_attributes = {
+        class: bem('', [], embed__base_class),
         src: src,
         title: title,
         loading: 'lazy',
         referrerpolicy: 'strict-origin-when-cross-origin',
-      }) }} allowfullscreen></iframe>
+      } %}
+      <iframe {{ add_attributes(embed__iframe_attributes) }} allowfullscreen></iframe>
     {% endif %}
   {% endblock %}
 {% endset %}
@@ -54,32 +57,35 @@
   {% if ratio == 'custom' and custom_ratio matches ratio_pattern and ratio_values[0]|trim > 0 and ratio_values[1]|default('1')|trim > 0 %}
     {% set media_style = '--embed-aspect-ratio: ' ~ custom_ratio ~ ';' %}
   {% endif %}
-  {% set embed_attrs = embed__attributes|default({}) %}
-  {% set embed_classes = embed_attrs.class|default([]) %}
-  {% set embed_classes = embed_classes is iterable ? embed_classes : [embed_classes] %}
-  {% set embed_classes = embed_classes|merge(embed__additional_classes|default([]))|merge(embed__blockname ? ['embed'] : []) %}
-  {% set embed_attrs = embed_attrs|merge({
-    class: bem('embed', embed__modifiers, embed__blockname, embed_classes),
-  }) %}
+  {% set embed__attributes = embed__attributes|default([]) %}
+  {% if embed__attributes.toArray is defined %}
+    {% set embed__attributes = embed__attributes.toArray() %}
+  {% endif %}
   {% set embed_markup %}
     {% if has_media %}
       {% set media_tag = embed__caption ? 'figure' : 'div' %}
-      <{{ media_tag }} {{ add_attributes(embed_attrs) }}>
-        <div {{ add_attributes({
-          class: bem('media', embed__media_modifiers, 'embed'),
+      {% set embed__inner_attributes = {
+        class: bem(embed__base_class, embed__modifiers, embed__blockname, embed__additional_classes|default([])|merge(embed__blockname ? [embed__base_class] : [])),
+      } %}
+      <{{ media_tag }} {{ add_attributes(embed__inner_attributes) }}>
+        {% set embed__media_attributes = {
+          class: bem('media', embed__media_modifiers, embed__base_class),
           'data-embed-ratio': ratio,
           style: media_style,
-        }) }}>
+        } %}
+        <div {{ add_attributes(embed__media_attributes) }}>
           {{ media }}
         </div>
         {% if embed__caption %}
-          <figcaption {{ bem('caption', [], 'embed') }}>{{ embed__caption|e('html', null, true) }}</figcaption>
+          {% set embed__caption_attributes = { class: bem('caption', [], embed__base_class) } %}
+          <figcaption {{ add_attributes(embed__caption_attributes) }}>{{ embed__caption|e('html', null, true) }}</figcaption>
         {% endif %}
       </{{ media_tag }}>
     {% endif %}
   {% endset %}
 
   {% embed '@layout/container/container.twig' with {
+    container__attributes: embed__attributes,
     container__element: 'section',
     container__heading: embed__heading,
     container__heading_level: embed__heading_level,

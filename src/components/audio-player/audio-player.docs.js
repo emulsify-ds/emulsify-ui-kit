@@ -23,6 +23,8 @@ Use a link label that identifies the transcript, especially when there are sever
 
 ## Drupal usage
 
+In a Drupal template, pass the CMS attributes as \`audio_player__attributes: attributes.toArray()\` and isolate the component's context.
+
 Pass \`audio_player__sources\` as source URLs or objects with \`src\` and an optional MIME \`type\`. Set \`audio_player__transcript_url\` to a page or an anchor containing the transcript.
 
 ## Theming

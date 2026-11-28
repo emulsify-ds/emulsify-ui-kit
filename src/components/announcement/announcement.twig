@@ -13,12 +13,18 @@
  #   announcement__additional_classes, announcement__attributes: Wrapper overrides.
  #}
 
-{% set announcement_attributes = announcement__attributes|default({}) %}
-{% set announcement_classes = announcement_attributes.class|default([]) %}
-{% set announcement_classes = announcement_classes is iterable ? announcement_classes : [announcement_classes] %}
-{% set announcement_classes = announcement_classes|merge(announcement__additional_classes|default([]))|merge(announcement__blockname ? ['announcement'] : []) %}
-{% set announcement_attributes = announcement_attributes|merge({
-  class: bem('announcement', announcement__modifiers, announcement__blockname, announcement_classes),
+{% set announcement__base_class = announcement__base_class|default('announcement') %}
+{% set announcement__attributes = announcement__attributes|default([]) %}
+{% if announcement__attributes.toArray is defined %}
+  {% set announcement__attributes = announcement__attributes.toArray() %}
+{% endif %}
+{% set announcement__classes = announcement__attributes.class|default([]) %}
+{% if announcement__classes is not iterable %}
+  {% set announcement__classes = [announcement__classes] %}
+{% endif %}
+{% set announcement__classes = announcement__additional_classes|default([])|merge(announcement__classes)|merge(announcement__blockname ? [announcement__base_class] : [])|merge(['js-announcement']) %}
+{% set announcement__attributes = announcement__attributes|merge({
+  class: bem(announcement__base_class, announcement__modifiers, announcement__blockname, announcement__classes),
   'data-announcement-variant': announcement__variant == 'tint' ? 'tint' : 'default',
 }) %}
 {% set heading_level = announcement__heading_level in [2, 3, 4, 5, 6, '2', '3', '4', '5', '6'] ? announcement__heading_level : 4 %}
@@ -43,31 +49,36 @@
       cta__element: 'button',
       cta__text: 'Dismiss announcement'|t,
       cta__modifiers: ['clean'],
+      cta__additional_classes: ['js-announcement__dismiss'],
       cta__attributes: { 'data-announcement-dismiss': 'true', hidden: 'hidden' },
     }, with_context: false) }}
   {% endif %}
 {% endset %}
 
-<div {{ add_attributes(announcement_attributes) }}>
-  <div {{ bem('body', [], 'announcement') }}>
+<div {{ add_attributes(announcement__attributes) }}>
+  {% set announcement__body_attributes = { class: bem('body', [], announcement__base_class) } %}
+  <div {{ add_attributes(announcement__body_attributes) }}>
     {% if announcement__icon %}
       {{ include('@components/icon/icon.twig', {
         icon__name: announcement__icon,
-        icon__blockname: 'announcement',
+        icon__blockname: announcement__base_class,
         icon__decorative: true,
       }, with_context: false) }}
     {% endif %}
-    <div {{ bem('text', [], 'announcement') }}>
+    {% set announcement__text_attributes = { class: bem('text', [], announcement__base_class) } %}
+    <div {{ add_attributes(announcement__text_attributes) }}>
       {{ include('@components/heading/heading.twig', {
         heading__level: heading_level,
         heading__content: announcement__heading|e('html', null, true),
-        heading__blockname: 'announcement',
+        heading__blockname: announcement__base_class,
         heading__modifiers: ['h4'],
       }, with_context: false) }}
-      <p {{ bem('content', [], 'announcement') }}>{{ announcement__content|e('html', null, true) }}</p>
+      {% set announcement__content_attributes = { class: bem('content', [], announcement__base_class) } %}
+      <p {{ add_attributes(announcement__content_attributes) }}>{{ announcement__content|e('html', null, true) }}</p>
     </div>
   </div>
   {% if announcement_actions|trim %}
-    <div {{ bem('actions', [], 'announcement') }}>{{ announcement_actions }}</div>
+    {% set announcement__actions_attributes = { class: bem('actions', [], announcement__base_class) } %}
+    <div {{ add_attributes(announcement__actions_attributes) }}>{{ announcement_actions }}</div>
   {% endif %}
 </div>

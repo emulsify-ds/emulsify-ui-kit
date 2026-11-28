@@ -23,6 +23,8 @@ Keep the introduction short. Use captions to explain how the media relates to th
 
 ## Drupal usage
 
+In a Drupal template, pass the CMS attributes as \`media_box__attributes: attributes.toArray()\` and isolate the component's context.
+
 \`\`\`twig
 {{ include('@components/media-box/media-box.twig', {
   media_box__heading: heading,

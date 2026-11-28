@@ -23,6 +23,8 @@ Use the introduction to explain why the embed is useful. Use captions for contex
 
 ## Drupal usage
 
+In a Drupal template, pass the CMS attributes as \`embed__attributes: attributes.toArray()\` and isolate the component's context.
+
 Pass \`embed__src\` with \`embed__title\` to generate a lazy-loaded iframe. For widgets that need provider markup, pass trusted or sanitized markup in \`embed__iframe\` or supply template-authored markup in the \`embed__content\` slot. The title check verifies the attribute. Sanitize CMS input before passing it to Embed. The slot takes priority, followed by markup from the prop and then the generated iframe.
 
 ## Theming

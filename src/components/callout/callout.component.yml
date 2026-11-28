@@ -151,4 +151,4 @@ props:
     callout__attributes:
       type: [object, 'null']
       title: Attributes
-      description: Additional attributes for the callout panel.
+      description: Additional HTML attributes for the outer container.

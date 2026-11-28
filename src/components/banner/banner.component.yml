@@ -203,7 +203,7 @@ props:
     banner__attributes:
       type: [object, 'null']
       title: Attributes
-      description: Additional attributes for the banner wrapper.
+      description: Additional HTML attributes for the outer container.
 slots:
   banner__media_content:
     title: Media content

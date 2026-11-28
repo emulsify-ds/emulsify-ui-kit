@@ -125,7 +125,7 @@ props:
     stats_group__attributes:
       type: [object, 'null']
       title: Attributes
-      description: Attributes for the statistics wrapper.
+      description: Additional HTML attributes for the outer container.
 slots:
   stats_group__items_content:
     title: Statistics content

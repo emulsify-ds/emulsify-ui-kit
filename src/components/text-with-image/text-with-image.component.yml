@@ -18,10 +18,10 @@ props:
       description: Text or rendered phrasing content for the section heading.
       examples: ['Learn to film an interview']
     text_with_image__heading_level:
-      type: [integer, string, 'null']
+      type: [integer, 'null']
       title: Heading level
       description: Semantic heading level within the page outline.
-      enum: [2, 3, 4, 5, 6, '2', '3', '4', '5', '6', null]
+      enum: [2, 3, 4, 5, 6, null]
       default: 2
     text_with_image__text:
       type: [string, object]
@@ -198,7 +198,7 @@ props:
     text_with_image__attributes:
       type: [object, 'null']
       title: Attributes
-      description: Additional HTML attributes for the component wrapper.
+      description: Additional HTML attributes for the outer container.
 slots:
   text_with_image__media_content:
     title: Media content

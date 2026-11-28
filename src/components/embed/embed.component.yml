@@ -121,7 +121,7 @@ props:
     embed__attributes:
       type: [object, 'null']
       title: Attributes
-      description: Attributes for the media wrapper.
+      description: Additional HTML attributes for the outer container.
     embed__media_modifiers:
       type: [array, 'null']
       title: Media modifiers

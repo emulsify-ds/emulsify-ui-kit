@@ -13491,7 +13491,7 @@ exports[`src/components/accordion/accordion.component.yml schema args 1`] = `
 exports[`src/components/announcement/announcement.component.yml CMS attributes 1`] = `
 <DocumentFragment>
   <div
-    class="announcement contextual-region"
+    class="announcement contextual-region js-announcement"
     data-announcement-variant="default"
     data-cms-region="provided"
     id="cms-region"
@@ -13547,7 +13547,7 @@ exports[`src/components/announcement/announcement.component.yml CMS attributes 1
 exports[`src/components/announcement/announcement.component.yml announcement__heading_level = 2 1`] = `
 <DocumentFragment>
   <div
-    class="announcement"
+    class="announcement js-announcement"
     data-announcement-variant="default"
   >
     <div
@@ -13601,7 +13601,7 @@ exports[`src/components/announcement/announcement.component.yml announcement__he
 exports[`src/components/announcement/announcement.component.yml announcement__heading_level = 3 1`] = `
 <DocumentFragment>
   <div
-    class="announcement"
+    class="announcement js-announcement"
     data-announcement-variant="default"
   >
     <div
@@ -13655,7 +13655,7 @@ exports[`src/components/announcement/announcement.component.yml announcement__he
 exports[`src/components/announcement/announcement.component.yml announcement__heading_level = 4 1`] = `
 <DocumentFragment>
   <div
-    class="announcement"
+    class="announcement js-announcement"
     data-announcement-variant="default"
   >
     <div
@@ -13709,7 +13709,7 @@ exports[`src/components/announcement/announcement.component.yml announcement__he
 exports[`src/components/announcement/announcement.component.yml announcement__heading_level = 5 1`] = `
 <DocumentFragment>
   <div
-    class="announcement"
+    class="announcement js-announcement"
     data-announcement-variant="default"
   >
     <div
@@ -13763,7 +13763,7 @@ exports[`src/components/announcement/announcement.component.yml announcement__he
 exports[`src/components/announcement/announcement.component.yml announcement__heading_level = 6 1`] = `
 <DocumentFragment>
   <div
-    class="announcement"
+    class="announcement js-announcement"
     data-announcement-variant="default"
   >
     <div
@@ -13817,7 +13817,7 @@ exports[`src/components/announcement/announcement.component.yml announcement__he
 exports[`src/components/announcement/announcement.component.yml announcement__heading_level = null 1`] = `
 <DocumentFragment>
   <div
-    class="announcement"
+    class="announcement js-announcement"
     data-announcement-variant="default"
   >
     <div
@@ -13871,7 +13871,7 @@ exports[`src/components/announcement/announcement.component.yml announcement__he
 exports[`src/components/announcement/announcement.component.yml announcement__variant = "default" 1`] = `
 <DocumentFragment>
   <div
-    class="announcement"
+    class="announcement js-announcement"
     data-announcement-variant="default"
   >
     <div
@@ -13925,7 +13925,7 @@ exports[`src/components/announcement/announcement.component.yml announcement__va
 exports[`src/components/announcement/announcement.component.yml announcement__variant = "tint" 1`] = `
 <DocumentFragment>
   <div
-    class="announcement"
+    class="announcement js-announcement"
     data-announcement-variant="tint"
   >
     <div
@@ -13979,7 +13979,7 @@ exports[`src/components/announcement/announcement.component.yml announcement__va
 exports[`src/components/announcement/announcement.component.yml announcement__variant = null 1`] = `
 <DocumentFragment>
   <div
-    class="announcement"
+    class="announcement js-announcement"
     data-announcement-variant="default"
   >
     <div
@@ -14033,7 +14033,7 @@ exports[`src/components/announcement/announcement.component.yml announcement__va
 exports[`src/components/announcement/announcement.component.yml schema args 1`] = `
 <DocumentFragment>
   <div
-    class="announcement"
+    class="announcement js-announcement"
     data-announcement-variant="default"
   >
     <div
@@ -14281,24 +14281,24 @@ exports[`src/components/audio-player/audio-player.component.yml schema args 1`] 
 exports[`src/components/banner/banner.component.yml CMS attributes 1`] = `
 <DocumentFragment>
   <section
-    class="container container--with-bg js-container"
+    class="container container--with-bg contextual-region js-container"
     data-align-container-intro="left"
+    data-cms-region="provided"
     data-component-alignment="center"
     data-component-bg="true"
     data-component-layout="stacked"
     data-component-spacing="one"
     data-component-style="none"
     data-component-width="wide"
+    id="cms-region"
   >
     <div
       class="container__inner"
     >
       <div
-        class="banner contextual-region"
+        class="banner"
         data-banner-alignment="left"
         data-banner-media-alignment="right"
-        data-cms-region="provided"
-        id="cms-region"
       >
         <div
           class="banner__content"
@@ -16243,21 +16243,21 @@ exports[`src/components/blockquote/blockquote.component.yml schema args 1`] = `
 exports[`src/components/callout/callout.component.yml CMS attributes 1`] = `
 <DocumentFragment>
   <section
-    class="container js-container"
+    class="container contextual-region js-container"
     data-align-container-intro="left"
+    data-cms-region="provided"
     data-component-alignment="center"
     data-component-layout="stacked"
     data-component-spacing="one"
     data-component-style="none"
     data-component-width="content"
+    id="cms-region"
   >
     <div
       class="container__inner"
     >
       <div
-        class="callout contextual-region"
-        data-cms-region="provided"
-        id="cms-region"
+        class="callout"
       >
         <div
           class="callout__copy"
@@ -19941,13 +19941,15 @@ exports[`src/components/cta/cta.component.yml schema args 1`] = `
 exports[`src/components/embed/embed.component.yml CMS attributes 1`] = `
 <DocumentFragment>
   <section
-    class="container js-container"
+    class="container contextual-region js-container"
     data-align-container-intro="left"
+    data-cms-region="provided"
     data-component-alignment="center"
     data-component-layout="stacked"
     data-component-spacing="one"
     data-component-style="none"
     data-component-width="content"
+    id="cms-region"
   >
     <div
       class="container__inner"
@@ -19967,9 +19969,7 @@ exports[`src/components/embed/embed.component.yml CMS attributes 1`] = `
         </div>
       </div>
       <figure
-        class="contextual-region embed"
-        data-cms-region="provided"
-        id="cms-region"
+        class="embed"
       >
         <div
           class="embed__media"
@@ -26849,14 +26849,16 @@ exports[`src/components/image/image.component.yml schema args 1`] = `
 exports[`src/components/link-group/link-group.component.yml CMS attributes 1`] = `
 <DocumentFragment>
   <div
-    class="container container--link-group js-container"
+    class="container container--link-group contextual-region js-container"
     data-align-container-intro="left"
+    data-cms-region="provided"
     data-component-alignment="left"
     data-component-layout="stacked"
     data-component-spacing="one"
     data-component-style="none"
     data-component-width="content"
     data-link-group-display="button"
+    id="cms-region"
   >
     <div
       class="container__inner"
@@ -26876,9 +26878,7 @@ exports[`src/components/link-group/link-group.component.yml CMS attributes 1`] =
         </div>
       </div>
       <div
-        class="contextual-region link-group"
-        data-cms-region="provided"
-        id="cms-region"
+        class="link-group"
       >
         <ul
           class="link-group__list"
@@ -29823,13 +29823,15 @@ exports[`src/components/logo/logo.component.yml schema args 1`] = `
 exports[`src/components/media-box/media-box.component.yml CMS attributes 1`] = `
 <DocumentFragment>
   <div
-    class="container js-container"
+    class="container contextual-region js-container"
     data-align-container-intro="left"
+    data-cms-region="provided"
     data-component-alignment="center"
     data-component-layout="stacked"
     data-component-spacing="one"
     data-component-style="none"
     data-component-width="content"
+    id="cms-region"
   >
     <div
       class="container__inner"
@@ -29842,228 +29844,6 @@ exports[`src/components/media-box/media-box.component.yml CMS attributes 1`] = `
         >
           Behind the lens
         </h2>
-        <div
-          class="container__text"
-        >
-          See the equipment used to make this photograph.
-        </div>
-      </div>
-      <div
-        class="contextual-region media-box"
-        data-cms-region="provided"
-        data-media-type="image"
-        id="cms-region"
-      >
-        <img
-          alt="A film camera on a tripod"
-          class="image"
-          loading="lazy"
-          src="assets/images/example/basic-camera-image.png"
-        />
-      </div>
-    </div>
-  </div>
-</DocumentFragment>
-`;
-
-exports[`src/components/media-box/media-box.component.yml media_box__heading_level = "2" 1`] = `
-<DocumentFragment>
-  <div
-    class="container js-container"
-    data-align-container-intro="left"
-    data-component-alignment="center"
-    data-component-layout="stacked"
-    data-component-spacing="one"
-    data-component-style="none"
-    data-component-width="content"
-  >
-    <div
-      class="container__inner"
-    >
-      <div
-        class="container__intro"
-      >
-        <h2
-          class="container__heading"
-        >
-          Behind the lens
-        </h2>
-        <div
-          class="container__text"
-        >
-          See the equipment used to make this photograph.
-        </div>
-      </div>
-      <div
-        class="media-box"
-        data-media-type="image"
-      >
-        <img
-          alt="A film camera on a tripod"
-          class="image"
-          loading="lazy"
-          src="assets/images/example/basic-camera-image.png"
-        />
-      </div>
-    </div>
-  </div>
-</DocumentFragment>
-`;
-
-exports[`src/components/media-box/media-box.component.yml media_box__heading_level = "3" 1`] = `
-<DocumentFragment>
-  <div
-    class="container js-container"
-    data-align-container-intro="left"
-    data-component-alignment="center"
-    data-component-layout="stacked"
-    data-component-spacing="one"
-    data-component-style="none"
-    data-component-width="content"
-  >
-    <div
-      class="container__inner"
-    >
-      <div
-        class="container__intro"
-      >
-        <h3
-          class="container__heading"
-        >
-          Behind the lens
-        </h3>
-        <div
-          class="container__text"
-        >
-          See the equipment used to make this photograph.
-        </div>
-      </div>
-      <div
-        class="media-box"
-        data-media-type="image"
-      >
-        <img
-          alt="A film camera on a tripod"
-          class="image"
-          loading="lazy"
-          src="assets/images/example/basic-camera-image.png"
-        />
-      </div>
-    </div>
-  </div>
-</DocumentFragment>
-`;
-
-exports[`src/components/media-box/media-box.component.yml media_box__heading_level = "4" 1`] = `
-<DocumentFragment>
-  <div
-    class="container js-container"
-    data-align-container-intro="left"
-    data-component-alignment="center"
-    data-component-layout="stacked"
-    data-component-spacing="one"
-    data-component-style="none"
-    data-component-width="content"
-  >
-    <div
-      class="container__inner"
-    >
-      <div
-        class="container__intro"
-      >
-        <h4
-          class="container__heading"
-        >
-          Behind the lens
-        </h4>
-        <div
-          class="container__text"
-        >
-          See the equipment used to make this photograph.
-        </div>
-      </div>
-      <div
-        class="media-box"
-        data-media-type="image"
-      >
-        <img
-          alt="A film camera on a tripod"
-          class="image"
-          loading="lazy"
-          src="assets/images/example/basic-camera-image.png"
-        />
-      </div>
-    </div>
-  </div>
-</DocumentFragment>
-`;
-
-exports[`src/components/media-box/media-box.component.yml media_box__heading_level = "5" 1`] = `
-<DocumentFragment>
-  <div
-    class="container js-container"
-    data-align-container-intro="left"
-    data-component-alignment="center"
-    data-component-layout="stacked"
-    data-component-spacing="one"
-    data-component-style="none"
-    data-component-width="content"
-  >
-    <div
-      class="container__inner"
-    >
-      <div
-        class="container__intro"
-      >
-        <h5
-          class="container__heading"
-        >
-          Behind the lens
-        </h5>
-        <div
-          class="container__text"
-        >
-          See the equipment used to make this photograph.
-        </div>
-      </div>
-      <div
-        class="media-box"
-        data-media-type="image"
-      >
-        <img
-          alt="A film camera on a tripod"
-          class="image"
-          loading="lazy"
-          src="assets/images/example/basic-camera-image.png"
-        />
-      </div>
-    </div>
-  </div>
-</DocumentFragment>
-`;
-
-exports[`src/components/media-box/media-box.component.yml media_box__heading_level = "6" 1`] = `
-<DocumentFragment>
-  <div
-    class="container js-container"
-    data-align-container-intro="left"
-    data-component-alignment="center"
-    data-component-layout="stacked"
-    data-component-spacing="one"
-    data-component-style="none"
-    data-component-width="content"
-  >
-    <div
-      class="container__inner"
-    >
-      <div
-        class="container__intro"
-      >
-        <h6
-          class="container__heading"
-        >
-          Behind the lens
-        </h6>
         <div
           class="container__text"
         >
@@ -36512,13 +36292,15 @@ exports[`src/components/search/search.component.yml schema args 1`] = `
 exports[`src/components/stats-group/stats-group.component.yml CMS attributes 1`] = `
 <DocumentFragment>
   <section
-    class="container js-container"
+    class="container contextual-region js-container"
     data-align-container-intro="left"
+    data-cms-region="provided"
     data-component-alignment="left"
     data-component-layout="stacked"
     data-component-spacing="two"
     data-component-style="none"
     data-component-width="narrow"
+    id="cms-region"
   >
     <div
       class="container__inner"
@@ -36538,10 +36320,8 @@ exports[`src/components/stats-group/stats-group.component.yml CMS attributes 1`]
         </div>
       </div>
       <div
-        class="contextual-region stats-group"
-        data-cms-region="provided"
+        class="stats-group"
         data-stats-group-animate="false"
-        id="cms-region"
       >
         <div
           class="grid"
@@ -39215,14 +38995,14 @@ exports[`src/components/status/status.component.yml CMS attributes 1`] = `
 <DocumentFragment>
   <div
     aria-label="Status messages"
-    class="contextual-region status"
+    class="contextual-region js-status status"
     data-cms-region="provided"
     id="cms-region"
     role="group"
   >
      
     <div
-      class="status__message"
+      class="js-status__message status__message"
       data-status-type="info"
     >
       <div
@@ -39250,7 +39030,7 @@ exports[`src/components/status/status.component.yml CMS attributes 1`] = `
       </div>
     </div>
     <div
-      class="status__message"
+      class="js-status__message status__message"
       data-status-type="success"
     >
       <div
@@ -39278,7 +39058,7 @@ exports[`src/components/status/status.component.yml CMS attributes 1`] = `
       </div>
     </div>
     <div
-      class="status__message"
+      class="js-status__message status__message"
       data-status-type="warning"
     >
       <div
@@ -39306,7 +39086,7 @@ exports[`src/components/status/status.component.yml CMS attributes 1`] = `
       </div>
     </div>
     <div
-      class="status__message"
+      class="js-status__message status__message"
       data-status-type="error"
     >
       <div
@@ -39341,12 +39121,12 @@ exports[`src/components/status/status.component.yml schema args 1`] = `
 <DocumentFragment>
   <div
     aria-label="Status messages"
-    class="status"
+    class="js-status status"
     role="group"
   >
      
     <div
-      class="status__message"
+      class="js-status__message status__message"
       data-status-type="info"
     >
       <div
@@ -39374,7 +39154,7 @@ exports[`src/components/status/status.component.yml schema args 1`] = `
       </div>
     </div>
     <div
-      class="status__message"
+      class="js-status__message status__message"
       data-status-type="success"
     >
       <div
@@ -39402,7 +39182,7 @@ exports[`src/components/status/status.component.yml schema args 1`] = `
       </div>
     </div>
     <div
-      class="status__message"
+      class="js-status__message status__message"
       data-status-type="warning"
     >
       <div
@@ -39430,7 +39210,7 @@ exports[`src/components/status/status.component.yml schema args 1`] = `
       </div>
     </div>
     <div
-      class="status__message"
+      class="js-status__message status__message"
       data-status-type="error"
     >
       <div
@@ -39464,13 +39244,13 @@ exports[`src/components/status/status.component.yml schema args 1`] = `
 exports[`src/components/table/table.component.yml CMS attributes 1`] = `
 <DocumentFragment>
   <div
-    class="table__scroll"
+    class="contextual-region js-table__scroll table__scroll"
+    data-cms-region="provided"
     data-table-scroll-label="Community center hours"
+    id="cms-region"
   >
     <table
-      class="contextual-region table"
-      data-cms-region="provided"
-      id="cms-region"
+      class="js-table__table table"
     >
       <caption>
         Community center hours
@@ -39543,11 +39323,11 @@ exports[`src/components/table/table.component.yml CMS attributes 1`] = `
 exports[`src/components/table/table.component.yml schema args 1`] = `
 <DocumentFragment>
   <div
-    class="table__scroll"
+    class="js-table__scroll table__scroll"
     data-table-scroll-label="Community center hours"
   >
     <table
-      class="table"
+      class="js-table__table table"
     >
       <caption>
         Community center hours
@@ -43234,7 +43014,7 @@ exports[`src/components/tags/tags.component.yml CMS attributes 1`] = `
       class="tags__item"
     >
       <span
-        class="tags__link"
+        class="js-tags__link tags__link"
       >
         Community
       </span>
@@ -43243,7 +43023,7 @@ exports[`src/components/tags/tags.component.yml CMS attributes 1`] = `
       class="tags__item"
     >
       <a
-        class="tags__link"
+        class="js-tags__link tags__link"
         data-tag-color="primary"
         href="/topics/photography"
       >
@@ -43254,7 +43034,7 @@ exports[`src/components/tags/tags.component.yml CMS attributes 1`] = `
       class="tags__item"
     >
       <a
-        class="tags__link"
+        class="js-tags__link tags__link"
         data-tag-color="green"
         href="/topics/outdoors"
       >
@@ -43276,7 +43056,7 @@ exports[`src/components/tags/tags.component.yml schema args 1`] = `
       class="tags__item"
     >
       <span
-        class="tags__link"
+        class="js-tags__link tags__link"
       >
         Community
       </span>
@@ -43285,7 +43065,7 @@ exports[`src/components/tags/tags.component.yml schema args 1`] = `
       class="tags__item"
     >
       <a
-        class="tags__link"
+        class="js-tags__link tags__link"
         data-tag-color="primary"
         href="/topics/photography"
       >
@@ -43296,7 +43076,7 @@ exports[`src/components/tags/tags.component.yml schema args 1`] = `
       class="tags__item"
     >
       <a
-        class="tags__link"
+        class="js-tags__link tags__link"
         data-tag-color="green"
         href="/topics/outdoors"
       >
@@ -48725,23 +48505,23 @@ exports[`src/components/text/text.component.yml text__width = null 1`] = `
 exports[`src/components/text-with-image/text-with-image.component.yml CMS attributes 1`] = `
 <DocumentFragment>
   <div
-    class="container js-container"
+    class="container contextual-region js-container"
     data-align-container-intro="left"
+    data-cms-region="provided"
     data-component-alignment="center"
     data-component-layout="stacked"
     data-component-spacing="one"
     data-component-style="none"
     data-component-width="content"
+    id="cms-region"
   >
     <div
       class="container__inner"
     >
       <div
-        class="contextual-region text-with-image"
-        data-cms-region="provided"
+        class="text-with-image"
         data-component-focus="equal"
         data-media-alignment="left"
-        id="cms-region"
       >
         <div
           class="text-with-image__content"
@@ -49052,301 +48832,6 @@ exports[`src/components/text-with-image/text-with-image.component.yml text_with_
           >
             Learn to film an interview
           </h2>
-          <div
-            class="text-with-image__text"
-          >
-            <p>
-              Practice framing an interview and recording clear audio in a hands-on workshop.
-            </p>
-          </div>
-        </div>
-        <div
-          class="text-with-image__media"
-        >
-          <img
-            alt="Video camera mounted on a tripod"
-            class="image"
-            height="451"
-            loading="lazy"
-            src="assets/images/example/basic-camera-image.png"
-            width="847"
-          />
-        </div>
-      </div>
-    </div>
-  </div>
-</DocumentFragment>
-`;
-
-exports[`src/components/text-with-image/text-with-image.component.yml text_with_image__heading_level = "2" 1`] = `
-<DocumentFragment>
-  <div
-    class="container js-container"
-    data-align-container-intro="left"
-    data-component-alignment="center"
-    data-component-layout="stacked"
-    data-component-spacing="one"
-    data-component-style="none"
-    data-component-width="content"
-  >
-    <div
-      class="container__inner"
-    >
-      <div
-        class="text-with-image"
-        data-component-focus="equal"
-        data-media-alignment="left"
-      >
-        <div
-          class="text-with-image__content"
-        >
-          <div
-            class="text-with-image__overline"
-          >
-            Workshop series
-          </div>
-          <h2
-            class="heading text-with-image__heading text-with-image__heading--h2"
-            data-heading-style="h2"
-          >
-            Learn to film an interview
-          </h2>
-          <div
-            class="text-with-image__text"
-          >
-            <p>
-              Practice framing an interview and recording clear audio in a hands-on workshop.
-            </p>
-          </div>
-        </div>
-        <div
-          class="text-with-image__media"
-        >
-          <img
-            alt="Video camera mounted on a tripod"
-            class="image"
-            height="451"
-            loading="lazy"
-            src="assets/images/example/basic-camera-image.png"
-            width="847"
-          />
-        </div>
-      </div>
-    </div>
-  </div>
-</DocumentFragment>
-`;
-
-exports[`src/components/text-with-image/text-with-image.component.yml text_with_image__heading_level = "3" 1`] = `
-<DocumentFragment>
-  <div
-    class="container js-container"
-    data-align-container-intro="left"
-    data-component-alignment="center"
-    data-component-layout="stacked"
-    data-component-spacing="one"
-    data-component-style="none"
-    data-component-width="content"
-  >
-    <div
-      class="container__inner"
-    >
-      <div
-        class="text-with-image"
-        data-component-focus="equal"
-        data-media-alignment="left"
-      >
-        <div
-          class="text-with-image__content"
-        >
-          <div
-            class="text-with-image__overline"
-          >
-            Workshop series
-          </div>
-          <h3
-            class="heading text-with-image__heading text-with-image__heading--h2"
-            data-heading-style="h2"
-          >
-            Learn to film an interview
-          </h3>
-          <div
-            class="text-with-image__text"
-          >
-            <p>
-              Practice framing an interview and recording clear audio in a hands-on workshop.
-            </p>
-          </div>
-        </div>
-        <div
-          class="text-with-image__media"
-        >
-          <img
-            alt="Video camera mounted on a tripod"
-            class="image"
-            height="451"
-            loading="lazy"
-            src="assets/images/example/basic-camera-image.png"
-            width="847"
-          />
-        </div>
-      </div>
-    </div>
-  </div>
-</DocumentFragment>
-`;
-
-exports[`src/components/text-with-image/text-with-image.component.yml text_with_image__heading_level = "4" 1`] = `
-<DocumentFragment>
-  <div
-    class="container js-container"
-    data-align-container-intro="left"
-    data-component-alignment="center"
-    data-component-layout="stacked"
-    data-component-spacing="one"
-    data-component-style="none"
-    data-component-width="content"
-  >
-    <div
-      class="container__inner"
-    >
-      <div
-        class="text-with-image"
-        data-component-focus="equal"
-        data-media-alignment="left"
-      >
-        <div
-          class="text-with-image__content"
-        >
-          <div
-            class="text-with-image__overline"
-          >
-            Workshop series
-          </div>
-          <h4
-            class="heading text-with-image__heading text-with-image__heading--h2"
-            data-heading-style="h2"
-          >
-            Learn to film an interview
-          </h4>
-          <div
-            class="text-with-image__text"
-          >
-            <p>
-              Practice framing an interview and recording clear audio in a hands-on workshop.
-            </p>
-          </div>
-        </div>
-        <div
-          class="text-with-image__media"
-        >
-          <img
-            alt="Video camera mounted on a tripod"
-            class="image"
-            height="451"
-            loading="lazy"
-            src="assets/images/example/basic-camera-image.png"
-            width="847"
-          />
-        </div>
-      </div>
-    </div>
-  </div>
-</DocumentFragment>
-`;
-
-exports[`src/components/text-with-image/text-with-image.component.yml text_with_image__heading_level = "5" 1`] = `
-<DocumentFragment>
-  <div
-    class="container js-container"
-    data-align-container-intro="left"
-    data-component-alignment="center"
-    data-component-layout="stacked"
-    data-component-spacing="one"
-    data-component-style="none"
-    data-component-width="content"
-  >
-    <div
-      class="container__inner"
-    >
-      <div
-        class="text-with-image"
-        data-component-focus="equal"
-        data-media-alignment="left"
-      >
-        <div
-          class="text-with-image__content"
-        >
-          <div
-            class="text-with-image__overline"
-          >
-            Workshop series
-          </div>
-          <h5
-            class="heading text-with-image__heading text-with-image__heading--h2"
-            data-heading-style="h2"
-          >
-            Learn to film an interview
-          </h5>
-          <div
-            class="text-with-image__text"
-          >
-            <p>
-              Practice framing an interview and recording clear audio in a hands-on workshop.
-            </p>
-          </div>
-        </div>
-        <div
-          class="text-with-image__media"
-        >
-          <img
-            alt="Video camera mounted on a tripod"
-            class="image"
-            height="451"
-            loading="lazy"
-            src="assets/images/example/basic-camera-image.png"
-            width="847"
-          />
-        </div>
-      </div>
-    </div>
-  </div>
-</DocumentFragment>
-`;
-
-exports[`src/components/text-with-image/text-with-image.component.yml text_with_image__heading_level = "6" 1`] = `
-<DocumentFragment>
-  <div
-    class="container js-container"
-    data-align-container-intro="left"
-    data-component-alignment="center"
-    data-component-layout="stacked"
-    data-component-spacing="one"
-    data-component-style="none"
-    data-component-width="content"
-  >
-    <div
-      class="container__inner"
-    >
-      <div
-        class="text-with-image"
-        data-component-focus="equal"
-        data-media-alignment="left"
-      >
-        <div
-          class="text-with-image__content"
-        >
-          <div
-            class="text-with-image__overline"
-          >
-            Workshop series
-          </div>
-          <h6
-            class="heading text-with-image__heading text-with-image__heading--h2"
-            data-heading-style="h2"
-          >
-            Learn to film an interview
-          </h6>
           <div
             class="text-with-image__text"
           >

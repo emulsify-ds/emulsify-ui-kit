@@ -82,4 +82,4 @@ props:
     table__attributes:
       type: [object, 'null']
       title: Attributes
-      description: Attributes to add to the table.
+      description: Attributes to add to the outer scroll wrapper.

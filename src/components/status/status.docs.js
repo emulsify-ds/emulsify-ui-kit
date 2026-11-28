@@ -23,6 +23,8 @@ Explain what happened and include a specific next step when a problem needs to b
 
 ## Drupal usage
 
+In a Drupal template, pass the CMS attributes as \`status__attributes: attributes.toArray()\` and isolate the component's context.
+
 Pass the Drupal message list as \`status__messages\` and translated status headings as \`status__labels\` when needed. Set \`status__dismissible\` for feedback people can dismiss.
 
 ## Theming

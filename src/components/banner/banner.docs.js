@@ -23,6 +23,8 @@ Keep the heading short. Use the supporting copy to explain why readers should fo
 
 ## Drupal usage
 
+In a Drupal template, pass the CMS attributes as \`banner__attributes: attributes.toArray()\` and isolate the component's context.
+
 Render \`banner\` with the consuming theme's SDC prefix. Supply \`banner__ctas\` as a list of items with \`content\` and \`url\`. Use an entity or field identifier as \`banner__id\` and link to \`#section-{id}\`. For custom media, fill \`banner__media_content\` and optionally \`banner__media_caption_content\`.
 
 ## Theming

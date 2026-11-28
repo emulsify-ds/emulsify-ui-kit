@@ -23,6 +23,8 @@ Use short, specific topic names. Make the label describe the destination when th
 
 ## Drupal usage
 
+In a Drupal template, pass the CMS attributes as \`tags__attributes: attributes.toArray()\` and isolate the component's context.
+
 Include \`@components/tags/tags.twig\` with an isolated context and pass \`tags__items\`. Set \`title\` for each item and include \`url\` for linked topics. Load the component's behavior and Drupal once for custom tints.
 
 ## Theming

@@ -12,14 +12,11 @@
  # stats_group__additional_classes, stats_group__attributes.
  # Slot: stats_group__items_content.
  #}
-{% set group_attributes = stats_group__attributes|default({}) %}
-{% set group_classes = group_attributes.class|default([]) %}
-{% set group_classes = group_classes is iterable ? group_classes : [group_classes] %}
-{% set group_classes = group_classes|merge(stats_group__additional_classes|default([]))|merge(stats_group__blockname ? ['stats-group'] : []) %}
-{% set group_attributes = group_attributes|merge({
-  class: bem('stats-group', stats_group__modifiers, stats_group__blockname, group_classes),
-  'data-stats-group-animate': stats_group__animate is same as(true) ? 'true' : 'false',
-}) %}
+{% set stats_group__base_class = stats_group__base_class|default('stats-group') %}
+{% set stats_group__attributes = stats_group__attributes|default([]) %}
+{% if stats_group__attributes.toArray is defined %}
+  {% set stats_group__attributes = stats_group__attributes.toArray() %}
+{% endif %}
 
 {% set statistics %}
   {% block stats_group__items_content %}
@@ -28,9 +25,12 @@
     {% else %}
       {% for item in stats_group__items|default([]) %}
         {% if item.description|default('')|trim and item.metric is defined and item.metric is not null and item.metric ~ '' != '' %}
-          <dl {{ bem('item', [], 'stats-group') }}>
-            <dt {{ bem('description', [], 'stats-group') }}>{{ item.description|e('html', null, true) }}</dt>
-            <dd {{ bem('metric', [], 'stats-group') }}>{{ item.metric|e('html', null, true) }}</dd>
+          {% set stats_group__item_attributes = { class: bem('item', [], stats_group__base_class) } %}
+          <dl {{ add_attributes(stats_group__item_attributes) }}>
+            {% set stats_group__description_attributes = { class: bem('description', [], stats_group__base_class) } %}
+            <dt {{ add_attributes(stats_group__description_attributes) }}>{{ item.description|e('html', null, true) }}</dt>
+            {% set stats_group__metric_attributes = { class: bem('metric', [], stats_group__base_class) } %}
+            <dd {{ add_attributes(stats_group__metric_attributes) }}>{{ item.metric|e('html', null, true) }}</dd>
           </dl>
         {% endif %}
       {% endfor %}
@@ -39,7 +39,11 @@
 {% endset %}
 
 {% set stats_group_markup %}
-  <div {{ add_attributes(group_attributes) }}>
+  {% set stats_group__inner_attributes = {
+    class: bem(stats_group__base_class, stats_group__modifiers, stats_group__blockname, stats_group__additional_classes|default([])|merge(stats_group__blockname ? [stats_group__base_class] : [])),
+    'data-stats-group-animate': stats_group__animate is same as(true) ? 'true' : 'false',
+  } %}
+  <div {{ add_attributes(stats_group__inner_attributes) }}>
     {% if statistics|trim %}
       {{ include('@layout/grid/grid.twig', {
         grid__columns: stats_group__grid_columns,
@@ -50,6 +54,7 @@
 {% endset %}
 
 {% embed '@layout/container/container.twig' with {
+  container__attributes: stats_group__attributes,
   container__element: 'section',
   container__heading: stats_group__heading,
   container__heading_level: stats_group__heading_level,
