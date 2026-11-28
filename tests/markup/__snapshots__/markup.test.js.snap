@@ -16061,7 +16061,7 @@ exports[`src/components/banner/banner.component.yml schema args 1`] = `
 exports[`src/components/blockquote/blockquote.component.yml CMS attributes 1`] = `
 <DocumentFragment>
   <figure
-    class="blockquote"
+    class="blockquote contextual-region"
     data-blockquote-style="bar-left"
     data-cms-region="provided"
     id="cms-region"
@@ -23835,7 +23835,7 @@ exports[`src/components/header/header.component.yml schema args 1`] = `
 exports[`src/components/heading/heading.component.yml CMS attributes 1`] = `
 <DocumentFragment>
   <h1
-    class="heading"
+    class="contextual-region heading"
     data-cms-region="provided"
     data-heading-style="h1"
     id="cms-region"
@@ -29604,10 +29604,8 @@ exports[`src/components/list/list.component.yml CMS attributes 1`] = `
     >
        Prepare the presentation 
       <ul
-        class="contextual-region list"
-        data-cms-region="provided"
+        class="list"
         data-list-style="default"
-        id="cms-region"
       >
         <li
           class="list__item"
@@ -46290,23 +46288,22 @@ exports[`src/components/teaser/teaser.component.yml teaser__style = null 1`] = `
 exports[`src/components/text/text.component.yml CMS attributes 1`] = `
 <DocumentFragment>
   <div
-    class="container js-container"
+    class="container contextual-region js-container"
     data-align-container-intro="left"
+    data-cms-region="provided"
     data-component-alignment="center"
     data-component-layout="stacked"
     data-component-spacing="one"
     data-component-style="none"
     data-component-theme="default light"
     data-component-width="narrow"
-    id="section-visiting-information"
+    id="cms-region"
   >
     <div
       class="container__inner"
     >
       <div
         class="text"
-        data-cms-region="provided"
-        id="cms-region"
       >
         <h2>
           Plan your visit
@@ -51682,7 +51679,7 @@ exports[`src/components/text-with-image/text-with-image.component.yml text_with_
 exports[`src/components/video/video.component.yml CMS attributes 1`] = `
 <DocumentFragment>
   <div
-    class="contextual-region video"
+    class="contextual-region js-video video"
     data-cms-region="provided"
     data-video-player="true"
     id="cms-region"
@@ -51692,7 +51689,7 @@ exports[`src/components/video/video.component.yml CMS attributes 1`] = `
     >
       <video
         aria-label="A sample video"
-        class="video__media"
+        class="js-video__media video__media"
         controls=""
         playsinline=""
         preload="metadata"
@@ -51713,7 +51710,7 @@ exports[`src/components/video/video.component.yml schema args 1`] = `<DocumentFr
 exports[`src/components/video/video.component.yml video__aspect_ratio = "1:1" 1`] = `
 <DocumentFragment>
   <div
-    class="video"
+    class="js-video video"
     data-video-player="true"
   >
     <div
@@ -51721,7 +51718,7 @@ exports[`src/components/video/video.component.yml video__aspect_ratio = "1:1" 1`
     >
       <video
         aria-label="A sample video"
-        class="video__media"
+        class="js-video__media video__media"
         controls=""
         playsinline=""
         preload="metadata"
@@ -51740,7 +51737,7 @@ exports[`src/components/video/video.component.yml video__aspect_ratio = "1:1" 1`
 exports[`src/components/video/video.component.yml video__aspect_ratio = "4:3" 1`] = `
 <DocumentFragment>
   <div
-    class="video"
+    class="js-video video"
     data-video-player="true"
   >
     <div
@@ -51748,7 +51745,7 @@ exports[`src/components/video/video.component.yml video__aspect_ratio = "4:3" 1`
     >
       <video
         aria-label="A sample video"
-        class="video__media"
+        class="js-video__media video__media"
         controls=""
         playsinline=""
         preload="metadata"
@@ -51767,7 +51764,7 @@ exports[`src/components/video/video.component.yml video__aspect_ratio = "4:3" 1`
 exports[`src/components/video/video.component.yml video__aspect_ratio = "16:9" 1`] = `
 <DocumentFragment>
   <div
-    class="video"
+    class="js-video video"
     data-video-player="true"
   >
     <div
@@ -51775,7 +51772,7 @@ exports[`src/components/video/video.component.yml video__aspect_ratio = "16:9" 1
     >
       <video
         aria-label="A sample video"
-        class="video__media"
+        class="js-video__media video__media"
         controls=""
         playsinline=""
         preload="metadata"
@@ -51794,7 +51791,7 @@ exports[`src/components/video/video.component.yml video__aspect_ratio = "16:9" 1
 exports[`src/components/video/video.component.yml video__aspect_ratio = null 1`] = `
 <DocumentFragment>
   <div
-    class="video"
+    class="js-video video"
     data-video-player="true"
   >
     <div
@@ -51802,7 +51799,7 @@ exports[`src/components/video/video.component.yml video__aspect_ratio = null 1`]
     >
       <video
         aria-label="A sample video"
-        class="video__media"
+        class="js-video__media video__media"
         controls=""
         playsinline=""
         preload="metadata"
@@ -51821,7 +51818,7 @@ exports[`src/components/video/video.component.yml video__aspect_ratio = null 1`]
 exports[`src/components/video/video.component.yml video__type = "embed" 1`] = `
 <DocumentFragment>
   <div
-    class="video"
+    class="js-video video"
     data-video-player="true"
   >
     <div
@@ -51842,7 +51839,7 @@ exports[`src/components/video/video.component.yml video__type = "embed" 1`] = `
 exports[`src/components/video/video.component.yml video__type = "html5" 1`] = `
 <DocumentFragment>
   <div
-    class="video"
+    class="js-video video"
     data-video-player="true"
   >
     <div
@@ -51850,7 +51847,7 @@ exports[`src/components/video/video.component.yml video__type = "html5" 1`] = `
     >
       <video
         aria-label="A sample video"
-        class="video__media"
+        class="js-video__media video__media"
         controls=""
         playsinline=""
         preload="metadata"
@@ -51869,7 +51866,7 @@ exports[`src/components/video/video.component.yml video__type = "html5" 1`] = `
 exports[`src/components/video/video.component.yml video__type = null 1`] = `
 <DocumentFragment>
   <div
-    class="video"
+    class="js-video video"
     data-video-player="true"
   >
     <div
@@ -51877,7 +51874,7 @@ exports[`src/components/video/video.component.yml video__type = null 1`] = `
     >
       <video
         aria-label="A sample video"
-        class="video__media"
+        class="js-video__media video__media"
         controls=""
         playsinline=""
         preload="metadata"

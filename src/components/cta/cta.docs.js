@@ -23,6 +23,8 @@ Use a short label that names the action or destination, such as “View event de
 
 ## Drupal usage
 
+In a Drupal template, pass the CMS attributes as \`cta__attributes: attributes.toArray()\` and isolate the component's context.
+
 Include the template by path with an isolated context. Pass \`cta__text\` and \`cta__url\`, or pass a Drupal link render array as \`cta__link\`. Keep interactive elements outside the label slot.
 
 \`\`\`twig

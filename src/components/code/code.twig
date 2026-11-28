@@ -4,13 +4,23 @@
  # code__additional_classes, code__attributes.
  # Slot: code__snippet_content.
  #}
-{% set code__classes = code__additional_classes|default([])|merge(code__blockname ? ['code'] : []) %}
-{% set attributes = bem('code', code__modifiers, code__blockname, code__classes) %}
+{% set code__base_class = code__base_class|default('code') %}
+{% set code__attributes = code__attributes|default([]) %}
+{% if code__attributes.toArray is defined %}
+  {% set code__attributes = code__attributes.toArray() %}
+{% endif %}
+{% set code__classes = code__attributes.class|default([]) %}
+{% if code__classes is not iterable %}
+  {% set code__classes = [code__classes] %}
+{% endif %}
+{% set code__classes = code__additional_classes|default([])|merge(code__classes)|merge(code__blockname ? ['code'] : []) %}
 {% set code__attributes = {
   tabindex: '0',
   role: 'region',
   'aria-label': 'Code sample'|t,
-}|merge(code__attributes|default({})) %}
+}|merge(code__attributes)|merge({
+  class: bem(code__base_class, code__modifiers, code__blockname, code__classes),
+}) %}
 
 <pre {{ add_attributes(code__attributes) }}><code>{%- block code__snippet_content -%}
   {{- code__content|default('')|e -}}

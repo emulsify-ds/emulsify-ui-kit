@@ -23,6 +23,8 @@ Use familiar symbols and add visible text when a symbol may have more than one m
 
 ## Drupal usage
 
+In a Drupal template, pass the CMS attributes as \`icon__attributes: attributes.toArray()\` and isolate the component's context.
+
 Include \`@components/icon/icon.twig\` with an isolated context. Register \`assets: assets\` under \`components.namespaces\` in the theme's \`.info.yml\` so Twig can load the inline artwork.
 
 ## Theming

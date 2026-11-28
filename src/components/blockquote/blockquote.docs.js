@@ -23,6 +23,8 @@ Preserve the wording of the original quotation. Name the speaker or source when 
 
 ## Drupal usage
 
+In a Drupal template, pass the CMS attributes as \`blockquote__attributes: attributes.toArray()\` and isolate the component's context.
+
 Include \`@components/blockquote/blockquote.twig\` by path. Pass rendered rich text as \`blockquote__quote\` or populate \`blockquote__quote_content\`.
 
 ## Theming

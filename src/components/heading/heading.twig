@@ -30,8 +30,15 @@
     {% set heading__style = modifier %}
   {% endif %}
 {% endfor %}
-{% set heading__attributes = heading__attributes|default({}) %}
-{% set heading__classes = heading__additional_classes|default([]) %}
+{% set heading__attributes = heading__attributes|default([]) %}
+{% if heading__attributes.toArray is defined %}
+  {% set heading__attributes = heading__attributes.toArray() %}
+{% endif %}
+{% set heading__classes = heading__attributes.class|default([]) %}
+{% if heading__classes is not iterable %}
+  {% set heading__classes = [heading__classes] %}
+{% endif %}
+{% set heading__classes = heading__additional_classes|default([])|merge(heading__classes) %}
 {% if heading__blockname or heading__base_class != 'heading' %}
   {% set heading__classes = heading__classes|merge(['heading']) %}
 {% endif %}
@@ -49,14 +56,17 @@
 
 <h{{ heading__level }} {{ add_attributes(heading__attributes) }}>
   {%- if heading__href -%}
-    {% set heading__link_attributes = heading__link_attributes|default({}) %}
+    {% set heading__link_attributes = heading__link_attributes|default([]) %}
+    {% if heading__link_attributes.toArray is defined %}
+      {% set heading__link_attributes = heading__link_attributes.toArray() %}
+    {% endif %}
     {% set heading__link_classes = heading__link_attributes.class|default([]) %}
     {% set heading__link_classes = heading__link_classes is iterable ? heading__link_classes : [heading__link_classes] %}
-    {% set heading__link_attributes = heading__link_attributes|merge({
+    {% set heading__anchor_attributes = heading__link_attributes|merge({
       class: bem(heading__link_base_class|default('link'), heading__link_modifiers, heading__link_blockname, heading__link_classes),
       href: heading__href,
     }) %}
-    <a {{ add_attributes(heading__link_attributes) }}>{{ heading__content }}</a>
+    <a {{ add_attributes(heading__anchor_attributes) }}>{{ heading__content }}</a>
   {%- else -%}
     {{- heading__content -}}
   {%- endif -%}

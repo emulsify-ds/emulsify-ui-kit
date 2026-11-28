@@ -13,14 +13,24 @@
 {% set list__item_children = list__item_object ? list__item.children|default({}) : {} %}
 {% set list__item_modifiers = list__item__modifiers|default(list__item_object ? list__item.modifiers|default([]) : []) %}
 {% set list__item_classes = list__item__additional_classes|default(list__item_object ? list__item.additional_classes|default([]) : []) %}
-{% set list__item_attrs = list__item__attributes|default(list__item_object ? list__item.attributes|default({}) : {}) %}
-{% set attributes = bem(list__item__base_class|default('item'), list__item_modifiers, list__item__blockname|default('list'), list__item_classes) %}
+{% set list__item__attributes = (list__item__attributes ?? (list__item_object ? list__item['attributes']|default([]) : []))|default([]) %}
+{% if list__item__attributes.toArray is defined %}
+  {% set list__item__attributes = list__item__attributes.toArray() %}
+{% endif %}
+{% set list__item_caller_classes = list__item__attributes.class|default([]) %}
+{% if list__item_caller_classes is not iterable %}
+  {% set list__item_caller_classes = [list__item_caller_classes] %}
+{% endif %}
+{% set list__item__attributes = list__item__attributes|merge({
+  class: bem(list__item__base_class|default('item'), list__item_modifiers, list__item__blockname|default('list'), list__item_classes|merge(list__item_caller_classes)),
+}) %}
 
-<li {{ add_attributes(list__item_attrs) }}>
+<li {{ add_attributes(list__item__attributes) }}>
   {% block list__item__content %}{{ list__item_value }}{% endblock %}
   {% if list__item_children.items|default([])|length %}
     {{ include('@components/list/list.twig', {
       list__items: list__item_children.items,
+      list__attributes: null,
       list__type: list__item_children.type|default(list__type),
       list__modifiers: list__item_children.modifiers|default([]),
     }, with_context: false) }}

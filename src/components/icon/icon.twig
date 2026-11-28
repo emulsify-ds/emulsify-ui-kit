@@ -17,19 +17,26 @@
   {% if icon__source starts with '<svg' %}
     {% set icon__parts = icon__source|split('>', 2) %}
     {% set icon__view_box = icon__parts[0]|split('viewBox="', 2)[1]|default('')|split('"', 2)|first %}
-    {% set icon__attributes = icon__attributes|default({}) %}
+    {% set icon__attributes = icon__attributes|default([]) %}
+    {% if icon__attributes.toArray is defined %}
+      {% set icon__attributes = icon__attributes.toArray() %}
+    {% endif %}
     {% set icon__title = icon__title|default(icon__attributes['aria-label']|default('')) %}
     {% set icon__decorative = icon__decorative is same as(true) or icon__title is empty %}
     {% set icon__id = icon__id|default(icon__attributes.id|default('')) %}
     {% set icon__title_id = icon__id ? icon__id ~ '-title' : null %}
     {% set icon__desc_id = icon__id ? icon__id ~ '-description' : null %}
     {% set icon__base_class = icon__base_class|default('icon') %}
-    {% set icon__classes = icon__additional_classes|default([]) %}
+    {% set icon__classes = icon__attributes.class|default([]) %}
+    {% if icon__classes is not iterable %}
+      {% set icon__classes = [icon__classes] %}
+    {% endif %}
+    {% set icon__classes = icon__additional_classes|default([])|merge(icon__classes) %}
     {% if icon__blockname or icon__base_class != 'icon' %}
       {% set icon__classes = icon__classes|merge(['icon']) %}
     {% endif %}
-    {% set attributes = bem(icon__base_class, icon__modifiers|default([]), icon__blockname, icon__classes) %}
     {% set icon__attributes = icon__attributes|merge({
+      class: bem(icon__base_class, icon__modifiers, icon__blockname, icon__classes),
       viewBox: icon__view_box,
       focusable: 'false',
       role: icon__decorative ? null : icon__role|default('img'),

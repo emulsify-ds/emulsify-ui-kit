@@ -23,6 +23,8 @@ Keep items parallel in tone and structure. Use nested lists when child items dep
 
 ## Drupal usage
 
+In a Drupal template, pass the CMS attributes as \`list__attributes: attributes.toArray()\` and isolate the component's context.
+
 Include \`@components/list/list.twig\` with an isolated context. Pass \`list__items\` or use the \`list__content\` slot with list items. Use \`@components/list/_list-item.twig\` for composed items.
 
 ## Theming

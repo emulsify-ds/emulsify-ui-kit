@@ -15,13 +15,18 @@
  # Slots:
  # - text__formatted_content: Replaces the default formatted text.
  #}
+{% set text__base_class = text__base_class|default('text') %}
+{% set text__attributes = text__attributes|default([]) %}
+{% if text__attributes.toArray is defined %}
+  {% set text__attributes = text__attributes.toArray() %}
+{% endif %}
 {% set text__classes = text__additional_classes|default([])|merge(text__blockname ? ['text'] : []) %}
-{% set text__attributes = text__attributes|default({})|merge({
-  class: bem('text', text__modifiers, text__blockname, text__classes),
-}) %}
+{% set text__inner_attributes = {
+  class: bem(text__base_class, text__modifiers, text__blockname, text__classes),
+} %}
 
 {% set text__rendered %}
-  <div {{ add_attributes(text__attributes) }}>
+  <div {{ add_attributes(text__inner_attributes) }}>
     {%- block text__formatted_content -%}
       {{- text__formatted_content|default(text__content) -}}
     {%- endblock -%}
@@ -29,6 +34,7 @@
 {% endset %}
 
 {% embed '@layout/container/container.twig' with {
+  container__attributes: text__attributes,
   container__width: text__width|default('narrow'),
   container__alignment: text__alignment,
   container__theme: text__theme,
