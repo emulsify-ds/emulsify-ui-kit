@@ -5363,7 +5363,7 @@ exports[`Examples/Basic basic 1`] = `
       class="example"
     >
       <header
-        class="header"
+        class="header js-header"
         data-header="true"
         id="example-header"
       >
@@ -5379,14 +5379,14 @@ exports[`Examples/Basic basic 1`] = `
           </span>
         </a>
         <div
-          class="header__bar"
+          class="header__bar js-header__bar"
           data-header-bar=""
         >
           <div
             class="header__branding"
           >
             <div
-              class="header logo"
+              class="logo"
             >
               <a
                 class="logo__link"
@@ -5402,15 +5402,16 @@ exports[`Examples/Basic basic 1`] = `
             </div>
           </div>
           <div
-            class="header__navigation"
+            class="header__navigation js-header__nav-home"
             data-header-nav-home=""
           >
             <div
+              class="js-header__menu"
               data-header-menu=""
             >
               <nav
                 aria-label="Main navigation"
-                class="base-menu header js-main-nav js-menu main-nav"
+                class="base-menu js-main-nav js-menu main-nav"
                 data-menu="true"
                 data-menu-collapse-on-overflow="true"
                 id="example-header-navigation"
@@ -5816,7 +5817,7 @@ exports[`Examples/Basic basic 1`] = `
             class="header__search"
           >
             <div
-              class="header js-search search"
+              class="js-search search"
               data-search="true"
             >
               <button
@@ -5897,7 +5898,7 @@ exports[`Examples/Basic basic 1`] = `
             </div>
           </div>
           <div
-            class="header__drawer js-offcanvas offcanvas"
+            class="header__drawer js-header__drawer js-offcanvas offcanvas"
             data-header-drawer="true"
             data-offcanvas="true"
             hidden=""
@@ -5962,9 +5963,9 @@ exports[`Examples/Basic basic 1`] = `
                 class="offcanvas__content"
               >
                 <div
+                  class="js-header__nav-drawer"
                   data-header-nav-drawer=""
                 />
-                 
               </div>
             </dialog>
           </div>
@@ -6476,7 +6477,7 @@ exports[`Examples/Home home 1`] = `
       class="example"
     >
       <header
-        class="header"
+        class="header js-header"
         data-header="true"
         id="example-header"
       >
@@ -6492,14 +6493,14 @@ exports[`Examples/Home home 1`] = `
           </span>
         </a>
         <div
-          class="header__bar"
+          class="header__bar js-header__bar"
           data-header-bar=""
         >
           <div
             class="header__branding"
           >
             <div
-              class="header logo"
+              class="logo"
             >
               <a
                 class="logo__link"
@@ -6515,15 +6516,16 @@ exports[`Examples/Home home 1`] = `
             </div>
           </div>
           <div
-            class="header__navigation"
+            class="header__navigation js-header__nav-home"
             data-header-nav-home=""
           >
             <div
+              class="js-header__menu"
               data-header-menu=""
             >
               <nav
                 aria-label="Main navigation"
-                class="base-menu header js-main-nav js-menu main-nav"
+                class="base-menu js-main-nav js-menu main-nav"
                 data-menu="true"
                 data-menu-collapse-on-overflow="true"
                 id="example-header-navigation"
@@ -6929,7 +6931,7 @@ exports[`Examples/Home home 1`] = `
             class="header__search"
           >
             <div
-              class="header js-search search"
+              class="js-search search"
               data-search="true"
             >
               <button
@@ -7010,7 +7012,7 @@ exports[`Examples/Home home 1`] = `
             </div>
           </div>
           <div
-            class="header__drawer js-offcanvas offcanvas"
+            class="header__drawer js-header__drawer js-offcanvas offcanvas"
             data-header-drawer="true"
             data-offcanvas="true"
             hidden=""
@@ -7075,9 +7077,9 @@ exports[`Examples/Home home 1`] = `
                 class="offcanvas__content"
               >
                 <div
+                  class="js-header__nav-drawer"
                   data-header-nav-drawer=""
                 />
-                 
               </div>
             </dialog>
           </div>
@@ -21426,10 +21428,10 @@ exports[`src/components/forms/forms.component.yml schema args 1`] = `
 exports[`src/components/header/header.component.yml CMS attributes 1`] = `
 <DocumentFragment>
   <header
-    class="contextual-region header"
+    class="contextual-region header js-header"
     data-cms-region="provided"
     data-header="true"
-    id="site-header"
+    id="cms-region"
   >
     <a
       class="cta cta--primary header__skip-link"
@@ -21443,14 +21445,14 @@ exports[`src/components/header/header.component.yml CMS attributes 1`] = `
       </span>
     </a>
     <div
-      class="header__bar"
+      class="header__bar js-header__bar"
       data-header-bar=""
     >
       <div
         class="header__branding"
       >
         <div
-          class="contextual-region header logo"
+          class="logo"
         >
           <a
             class="logo__link"
@@ -21468,15 +21470,16 @@ exports[`src/components/header/header.component.yml CMS attributes 1`] = `
         </div>
       </div>
       <div
-        class="header__navigation"
+        class="header__navigation js-header__nav-home"
         data-header-nav-home=""
       >
         <div
+          class="js-header__menu"
           data-header-menu=""
         >
           <nav
             aria-label="Main navigation"
-            class="base-menu contextual-region header js-main-nav js-menu main-nav"
+            class="base-menu js-main-nav js-menu main-nav"
             data-menu="true"
             data-menu-collapse-on-overflow="true"
             id="site-header-navigation"
@@ -21611,7 +21614,7 @@ exports[`src/components/header/header.component.yml CMS attributes 1`] = `
         class="header__search"
       >
         <div
-          class="contextual-region header js-search search"
+          class="js-search search"
           data-search="true"
         >
           <button
@@ -21692,7 +21695,7 @@ exports[`src/components/header/header.component.yml CMS attributes 1`] = `
         </div>
       </div>
       <div
-        class="header__drawer js-offcanvas offcanvas"
+        class="header__drawer js-header__drawer js-offcanvas offcanvas"
         data-header-drawer="true"
         data-offcanvas="true"
         hidden=""
@@ -21757,9 +21760,9 @@ exports[`src/components/header/header.component.yml CMS attributes 1`] = `
             class="offcanvas__content"
           >
             <div
+              class="js-header__nav-drawer"
               data-header-nav-drawer=""
             />
-             
           </div>
         </dialog>
       </div>
@@ -21771,7 +21774,7 @@ exports[`src/components/header/header.component.yml CMS attributes 1`] = `
 exports[`src/components/header/header.component.yml header__theme = "default" 1`] = `
 <DocumentFragment>
   <header
-    class="header"
+    class="header js-header"
     data-component-theme="default light"
     data-header="true"
     id="site-header"
@@ -21788,14 +21791,14 @@ exports[`src/components/header/header.component.yml header__theme = "default" 1`
       </span>
     </a>
     <div
-      class="header__bar"
+      class="header__bar js-header__bar"
       data-header-bar=""
     >
       <div
         class="header__branding"
       >
         <div
-          class="header logo"
+          class="logo"
         >
           <a
             class="logo__link"
@@ -21813,15 +21816,16 @@ exports[`src/components/header/header.component.yml header__theme = "default" 1`
         </div>
       </div>
       <div
-        class="header__navigation"
+        class="header__navigation js-header__nav-home"
         data-header-nav-home=""
       >
         <div
+          class="js-header__menu"
           data-header-menu=""
         >
           <nav
             aria-label="Main navigation"
-            class="base-menu header js-main-nav js-menu main-nav"
+            class="base-menu js-main-nav js-menu main-nav"
             data-menu="true"
             data-menu-collapse-on-overflow="true"
             id="site-header-navigation"
@@ -21956,7 +21960,7 @@ exports[`src/components/header/header.component.yml header__theme = "default" 1`
         class="header__search"
       >
         <div
-          class="header js-search search"
+          class="js-search search"
           data-search="true"
         >
           <button
@@ -22037,7 +22041,7 @@ exports[`src/components/header/header.component.yml header__theme = "default" 1`
         </div>
       </div>
       <div
-        class="header__drawer js-offcanvas offcanvas"
+        class="header__drawer js-header__drawer js-offcanvas offcanvas"
         data-header-drawer="true"
         data-offcanvas="true"
         hidden=""
@@ -22102,9 +22106,9 @@ exports[`src/components/header/header.component.yml header__theme = "default" 1`
             class="offcanvas__content"
           >
             <div
+              class="js-header__nav-drawer"
               data-header-nav-drawer=""
             />
-             
           </div>
         </dialog>
       </div>
@@ -22116,7 +22120,7 @@ exports[`src/components/header/header.component.yml header__theme = "default" 1`
 exports[`src/components/header/header.component.yml header__theme = null 1`] = `
 <DocumentFragment>
   <header
-    class="header"
+    class="header js-header"
     data-header="true"
     id="site-header"
   >
@@ -22132,14 +22136,14 @@ exports[`src/components/header/header.component.yml header__theme = null 1`] = `
       </span>
     </a>
     <div
-      class="header__bar"
+      class="header__bar js-header__bar"
       data-header-bar=""
     >
       <div
         class="header__branding"
       >
         <div
-          class="header logo"
+          class="logo"
         >
           <a
             class="logo__link"
@@ -22157,15 +22161,16 @@ exports[`src/components/header/header.component.yml header__theme = null 1`] = `
         </div>
       </div>
       <div
-        class="header__navigation"
+        class="header__navigation js-header__nav-home"
         data-header-nav-home=""
       >
         <div
+          class="js-header__menu"
           data-header-menu=""
         >
           <nav
             aria-label="Main navigation"
-            class="base-menu header js-main-nav js-menu main-nav"
+            class="base-menu js-main-nav js-menu main-nav"
             data-menu="true"
             data-menu-collapse-on-overflow="true"
             id="site-header-navigation"
@@ -22300,7 +22305,7 @@ exports[`src/components/header/header.component.yml header__theme = null 1`] = `
         class="header__search"
       >
         <div
-          class="header js-search search"
+          class="js-search search"
           data-search="true"
         >
           <button
@@ -22381,7 +22386,7 @@ exports[`src/components/header/header.component.yml header__theme = null 1`] = `
         </div>
       </div>
       <div
-        class="header__drawer js-offcanvas offcanvas"
+        class="header__drawer js-header__drawer js-offcanvas offcanvas"
         data-header-drawer="true"
         data-offcanvas="true"
         hidden=""
@@ -22446,9 +22451,9 @@ exports[`src/components/header/header.component.yml header__theme = null 1`] = `
             class="offcanvas__content"
           >
             <div
+              class="js-header__nav-drawer"
               data-header-nav-drawer=""
             />
-             
           </div>
         </dialog>
       </div>
@@ -22460,7 +22465,7 @@ exports[`src/components/header/header.component.yml header__theme = null 1`] = `
 exports[`src/components/header/header.component.yml header__theme__variation = "dark" 1`] = `
 <DocumentFragment>
   <header
-    class="header"
+    class="header js-header"
     data-component-theme="default dark"
     data-header="true"
     id="site-header"
@@ -22477,14 +22482,14 @@ exports[`src/components/header/header.component.yml header__theme__variation = "
       </span>
     </a>
     <div
-      class="header__bar"
+      class="header__bar js-header__bar"
       data-header-bar=""
     >
       <div
         class="header__branding"
       >
         <div
-          class="header logo"
+          class="logo"
         >
           <a
             class="logo__link"
@@ -22502,15 +22507,16 @@ exports[`src/components/header/header.component.yml header__theme__variation = "
         </div>
       </div>
       <div
-        class="header__navigation"
+        class="header__navigation js-header__nav-home"
         data-header-nav-home=""
       >
         <div
+          class="js-header__menu"
           data-header-menu=""
         >
           <nav
             aria-label="Main navigation"
-            class="base-menu header js-main-nav js-menu main-nav"
+            class="base-menu js-main-nav js-menu main-nav"
             data-menu="true"
             data-menu-collapse-on-overflow="true"
             id="site-header-navigation"
@@ -22645,7 +22651,7 @@ exports[`src/components/header/header.component.yml header__theme__variation = "
         class="header__search"
       >
         <div
-          class="header js-search search"
+          class="js-search search"
           data-search="true"
         >
           <button
@@ -22726,7 +22732,7 @@ exports[`src/components/header/header.component.yml header__theme__variation = "
         </div>
       </div>
       <div
-        class="header__drawer js-offcanvas offcanvas"
+        class="header__drawer js-header__drawer js-offcanvas offcanvas"
         data-header-drawer="true"
         data-offcanvas="true"
         hidden=""
@@ -22791,9 +22797,9 @@ exports[`src/components/header/header.component.yml header__theme__variation = "
             class="offcanvas__content"
           >
             <div
+              class="js-header__nav-drawer"
               data-header-nav-drawer=""
             />
-             
           </div>
         </dialog>
       </div>
@@ -22805,7 +22811,7 @@ exports[`src/components/header/header.component.yml header__theme__variation = "
 exports[`src/components/header/header.component.yml header__theme__variation = "light" 1`] = `
 <DocumentFragment>
   <header
-    class="header"
+    class="header js-header"
     data-component-theme="default light"
     data-header="true"
     id="site-header"
@@ -22822,14 +22828,14 @@ exports[`src/components/header/header.component.yml header__theme__variation = "
       </span>
     </a>
     <div
-      class="header__bar"
+      class="header__bar js-header__bar"
       data-header-bar=""
     >
       <div
         class="header__branding"
       >
         <div
-          class="header logo"
+          class="logo"
         >
           <a
             class="logo__link"
@@ -22847,15 +22853,16 @@ exports[`src/components/header/header.component.yml header__theme__variation = "
         </div>
       </div>
       <div
-        class="header__navigation"
+        class="header__navigation js-header__nav-home"
         data-header-nav-home=""
       >
         <div
+          class="js-header__menu"
           data-header-menu=""
         >
           <nav
             aria-label="Main navigation"
-            class="base-menu header js-main-nav js-menu main-nav"
+            class="base-menu js-main-nav js-menu main-nav"
             data-menu="true"
             data-menu-collapse-on-overflow="true"
             id="site-header-navigation"
@@ -22990,7 +22997,7 @@ exports[`src/components/header/header.component.yml header__theme__variation = "
         class="header__search"
       >
         <div
-          class="header js-search search"
+          class="js-search search"
           data-search="true"
         >
           <button
@@ -23071,7 +23078,7 @@ exports[`src/components/header/header.component.yml header__theme__variation = "
         </div>
       </div>
       <div
-        class="header__drawer js-offcanvas offcanvas"
+        class="header__drawer js-header__drawer js-offcanvas offcanvas"
         data-header-drawer="true"
         data-offcanvas="true"
         hidden=""
@@ -23136,9 +23143,9 @@ exports[`src/components/header/header.component.yml header__theme__variation = "
             class="offcanvas__content"
           >
             <div
+              class="js-header__nav-drawer"
               data-header-nav-drawer=""
             />
-             
           </div>
         </dialog>
       </div>
@@ -23150,7 +23157,7 @@ exports[`src/components/header/header.component.yml header__theme__variation = "
 exports[`src/components/header/header.component.yml header__theme__variation = null 1`] = `
 <DocumentFragment>
   <header
-    class="header"
+    class="header js-header"
     data-header="true"
     id="site-header"
   >
@@ -23166,14 +23173,14 @@ exports[`src/components/header/header.component.yml header__theme__variation = n
       </span>
     </a>
     <div
-      class="header__bar"
+      class="header__bar js-header__bar"
       data-header-bar=""
     >
       <div
         class="header__branding"
       >
         <div
-          class="header logo"
+          class="logo"
         >
           <a
             class="logo__link"
@@ -23191,15 +23198,16 @@ exports[`src/components/header/header.component.yml header__theme__variation = n
         </div>
       </div>
       <div
-        class="header__navigation"
+        class="header__navigation js-header__nav-home"
         data-header-nav-home=""
       >
         <div
+          class="js-header__menu"
           data-header-menu=""
         >
           <nav
             aria-label="Main navigation"
-            class="base-menu header js-main-nav js-menu main-nav"
+            class="base-menu js-main-nav js-menu main-nav"
             data-menu="true"
             data-menu-collapse-on-overflow="true"
             id="site-header-navigation"
@@ -23334,7 +23342,7 @@ exports[`src/components/header/header.component.yml header__theme__variation = n
         class="header__search"
       >
         <div
-          class="header js-search search"
+          class="js-search search"
           data-search="true"
         >
           <button
@@ -23415,7 +23423,7 @@ exports[`src/components/header/header.component.yml header__theme__variation = n
         </div>
       </div>
       <div
-        class="header__drawer js-offcanvas offcanvas"
+        class="header__drawer js-header__drawer js-offcanvas offcanvas"
         data-header-drawer="true"
         data-offcanvas="true"
         hidden=""
@@ -23480,9 +23488,9 @@ exports[`src/components/header/header.component.yml header__theme__variation = n
             class="offcanvas__content"
           >
             <div
+              class="js-header__nav-drawer"
               data-header-nav-drawer=""
             />
-             
           </div>
         </dialog>
       </div>
@@ -23494,7 +23502,7 @@ exports[`src/components/header/header.component.yml header__theme__variation = n
 exports[`src/components/header/header.component.yml schema args 1`] = `
 <DocumentFragment>
   <header
-    class="header"
+    class="header js-header"
     data-header="true"
     id="site-header"
   >
@@ -23510,14 +23518,14 @@ exports[`src/components/header/header.component.yml schema args 1`] = `
       </span>
     </a>
     <div
-      class="header__bar"
+      class="header__bar js-header__bar"
       data-header-bar=""
     >
       <div
         class="header__branding"
       >
         <div
-          class="header logo"
+          class="logo"
         >
           <a
             class="logo__link"
@@ -23535,15 +23543,16 @@ exports[`src/components/header/header.component.yml schema args 1`] = `
         </div>
       </div>
       <div
-        class="header__navigation"
+        class="header__navigation js-header__nav-home"
         data-header-nav-home=""
       >
         <div
+          class="js-header__menu"
           data-header-menu=""
         >
           <nav
             aria-label="Main navigation"
-            class="base-menu header js-main-nav js-menu main-nav"
+            class="base-menu js-main-nav js-menu main-nav"
             data-menu="true"
             data-menu-collapse-on-overflow="true"
             id="site-header-navigation"
@@ -23678,7 +23687,7 @@ exports[`src/components/header/header.component.yml schema args 1`] = `
         class="header__search"
       >
         <div
-          class="header js-search search"
+          class="js-search search"
           data-search="true"
         >
           <button
@@ -23759,7 +23768,7 @@ exports[`src/components/header/header.component.yml schema args 1`] = `
         </div>
       </div>
       <div
-        class="header__drawer js-offcanvas offcanvas"
+        class="header__drawer js-header__drawer js-offcanvas offcanvas"
         data-header-drawer="true"
         data-offcanvas="true"
         hidden=""
@@ -23824,9 +23833,9 @@ exports[`src/components/header/header.component.yml schema args 1`] = `
             class="offcanvas__content"
           >
             <div
+              class="js-header__nav-drawer"
               data-header-nav-drawer=""
             />
-             
           </div>
         </dialog>
       </div>
@@ -23994,26 +24003,25 @@ exports[`src/components/hero/hero.component.yml CMS attributes 1`] = `
 <DocumentFragment>
   <section
     aria-labelledby="hero-heading-introducing-the-studio"
-    class="container container--with-bg js-container"
+    class="container container--with-bg contextual-region js-container"
     data-align-container-intro="left"
+    data-cms-region="provided"
     data-component-alignment="center"
     data-component-bg="true"
     data-component-layout="stacked"
     data-component-spacing="two"
     data-component-style="none"
     data-component-width="wide"
-    id="section-introducing-the-studio"
+    id="cms-region"
   >
     <div
       class="container__inner"
     >
       <div
-        class="contextual-region hero"
-        data-cms-region="provided"
+        class="hero"
         data-hero-height="auto"
         data-hero-media-alignment="right"
         data-hero-media-type="none"
-        id="cms-region"
       >
         <div
           class="hero__content"
@@ -35391,23 +35399,23 @@ exports[`src/components/offcanvas/offcanvas.component.yml schema args 1`] = `
 exports[`src/components/page-title/page-title.component.yml CMS attributes 1`] = `
 <DocumentFragment>
   <div
-    class="container js-container"
+    class="container contextual-region js-container"
     data-align-container-intro="left"
+    data-cms-region="provided"
     data-component-alignment="center"
     data-component-layout="stacked"
     data-component-spacing="two"
     data-component-style="none"
     data-component-width="wide"
+    id="cms-region"
   >
     <div
       class="container__inner"
     >
       <div
-        class="contextual-region page-title"
-        data-cms-region="provided"
+        class="page-title"
         data-media-alignment="right"
         data-page-title-layout="inline"
-        id="cms-region"
       >
         <div
           class="page-title__body"

@@ -23,6 +23,8 @@ Introduce the page in the heading and keep supporting text brief. Put the most i
 
 ## Drupal usage
 
+In a Drupal template, pass the CMS attributes as \`hero__attributes: attributes.toArray()\` and isolate the component's context.
+
 Pass a page-unique ID for the section anchor and the heading relationship. Map Image and Video props explicitly or pass rendered content through the media slot. Attach the Video behavior and Drupal once for enhanced background playback.
 
 \`\`\`twig
