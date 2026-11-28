@@ -29,6 +29,8 @@ the source text.
 
 ## Drupal usage
 
+In a Drupal template, pass the CMS attributes as \`code__attributes: attributes.toArray()\` and isolate the component's context.
+
 Include \`@components/code/code.twig\` with an isolated context and pass
 \`code__content\`. The component escapes literal code, including HTML tags.
 

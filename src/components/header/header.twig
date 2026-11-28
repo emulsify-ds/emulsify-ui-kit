@@ -1,4 +1,5 @@
 {#
+ # - header__base_class: BEM base class. Defaults to header.
  # Props: header__id, header__items, header__nav_label, header__menu_label,
  # header__logo__src, header__logo__alt, header__logo__url, header__logo__width,
  # header__logo__height, header__skip_target, header__skip_label,
@@ -9,22 +10,24 @@
  # Slots: header__branding_content, header__navigation_content,
  # header__search_content, header__search_form_content.
  #}
+{% set header__base_class = header__base_class|default('header') %}
 {% set header_id = header__id|default('site-header')|trim ?: 'site-header' %}
 {% set menu_label = header__menu_label|default('Menu'|t) %}
-{% set attributes = header__attributes ?? additional_attributes ?? {} %}
-{% if attributes.toArray is defined %}
-  {% set attributes = attributes.toArray() %}
+{% set header__attributes = header__attributes|default([]) %}
+{% if header__attributes.toArray is defined %}
+  {% set header__attributes = header__attributes.toArray() %}
 {% endif %}
-{% set classes = attributes.class|default([]) %}
-{% set classes = classes is iterable ? classes : [classes] %}
-{% set classes = classes|merge(header__additional_classes|default([])) %}
-{% set attributes = attributes|merge({
-  class: bem('header', header__modifiers, header__blockname, classes|merge(header__blockname ? ['header'] : [])),
-  id: header_id,
-  'data-header': 'true',
+{% set header__classes = header__attributes.class|default([]) %}
+{% if header__classes is not iterable %}
+  {% set header__classes = [header__classes] %}
+{% endif %}
+{% set header__classes = header__additional_classes|default([])|merge(header__classes)|merge(header__blockname ? ['header'] : [])|merge(['js-header']) %}
+{% set header__attributes = header__attributes|merge({
+  class: bem(header__base_class, header__modifiers, header__blockname, header__classes),
+  id: header__attributes.id|default(header_id),
 }) %}
 {% if header__theme or header__theme__variation %}
-  {% set attributes = attributes|merge({
+  {% set header__attributes = header__attributes|merge({
     'data-component-theme': header__theme|default('default') ~ ' ' ~ (header__theme__variation == 'dark' ? 'dark' : 'light'),
   }) %}
 {% endif %}
@@ -76,27 +79,43 @@
 {% endset %}
 
 {% set skip_target = header__skip_target|default('')|trim %}
-{% set drawer_content %}<div data-header-nav-drawer></div>{% endset %}
-<header {{ add_attributes(attributes) }}>
+{% set drawer_content %}
+  {% set header__nav_drawer_attributes = {
+    class: bem('', [], header__base_class, ['js-header__nav-drawer']),
+  } %}
+  <div {{ add_attributes(header__nav_drawer_attributes) }}></div>
+{% endset %}
+<header {{ add_attributes(header__attributes) }}>
   {% if skip_target %}
     {{ include('@components/cta/cta.twig', {
       cta__text: header__skip_label|default('Skip to main content'|t),
       cta__url: '#' ~ skip_target|url_encode,
       cta__modifiers: ['primary'],
-      cta__additional_classes: ['header__skip-link'],
+      cta__additional_classes: [header__base_class ~ '__skip-link'],
     }, with_context: false) }}
   {% endif %}
-  <div {{ bem('bar', [], 'header') }} data-header-bar>
+  {% set header__bar_attributes = {
+    class: bem('bar', [], header__base_class, ['js-header__bar']),
+  } %}
+  <div {{ add_attributes(header__bar_attributes) }}>
     {% if branding|trim %}
-      <div {{ bem('branding', [], 'header') }}>{{ branding }}</div>
+      {% set header__branding_attributes = { class: bem('branding', [], header__base_class) } %}
+      <div {{ add_attributes(header__branding_attributes) }}>{{ branding }}</div>
     {% endif %}
     {% if navigation|trim %}
-      <div {{ bem('navigation', [], 'header') }} data-header-nav-home>
-        <div data-header-menu>{{ navigation }}</div>
+      {% set header__navigation_attributes = {
+        class: bem('navigation', [], header__base_class, ['js-header__nav-home']),
+      } %}
+      <div {{ add_attributes(header__navigation_attributes) }}>
+        {% set header__menu_attributes = {
+          class: bem('', [], header__base_class, ['js-header__menu']),
+        } %}
+        <div {{ add_attributes(header__menu_attributes) }}>{{ navigation }}</div>
       </div>
     {% endif %}
     {% if search|trim %}
-      <div {{ bem('search', [], 'header') }}>{{ search }}</div>
+      {% set header__search_attributes = { class: bem('search', [], header__base_class) } %}
+      <div {{ add_attributes(header__search_attributes) }}>{{ search }}</div>
     {% endif %}
     {% if navigation|trim %}
       {{ include('@components/offcanvas/offcanvas.twig', {
@@ -104,8 +123,8 @@
         offcanvas__heading: menu_label,
         offcanvas__type: 'modal',
         offcanvas__content: drawer_content,
-        offcanvas__additional_classes: ['header__drawer'],
-        offcanvas__attributes: {'data-header-drawer': 'true', hidden: true},
+        offcanvas__additional_classes: [header__base_class ~ '__drawer', 'js-header__drawer'],
+        offcanvas__attributes: {hidden: true},
       }, with_context: false) }}
     {% endif %}
   </div>

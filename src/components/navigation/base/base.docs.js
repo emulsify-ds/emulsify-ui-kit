@@ -23,6 +23,8 @@ Choose a list name that helps users distinguish it from the other navigation lan
 
 ## Drupal usage
 
+Pass the CMS attribute map with \`base__attributes: attributes.toArray()\` and isolate the component's context with \`with_context: false\`.
+
 Supply a stable, page-unique ID for each menu. Pass menu entries with title, url and below from Drupal, or use plain items with title, url and children. An item's id or key stabilizes its submenu ID when its position changes.
 
 ## Theming

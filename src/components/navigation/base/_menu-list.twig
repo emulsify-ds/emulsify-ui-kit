@@ -3,10 +3,12 @@
   {% import _self as lists %}
   {% if items %}
     {% set used_keys = [] %}
-    <{{ level == 0 ? options.element : 'ul' }} {{ add_attributes({
+    {% set menu__base_class = options.class %}
+    {% set menu__list_attributes = {
       id: panel_id,
-      class: bem('menu-list', ['level-' ~ level], options.class, ['base-menu__list']),
-    }) }}>
+      class: bem('menu-list', ['level-' ~ level], menu__base_class, ['base-menu__list', 'js-menu__list']),
+    } %}
+    <{{ level == 0 ? options.element : 'ul' }} {{ add_attributes(menu__list_attributes) }}>
       {% for key, item in items %}
         {% set item_key = item.id|default(item.key|default(key)) ~ '' %}
         {% set stable_key = item_key matches '/^[A-Za-z0-9]+(?:[-_][A-Za-z0-9]+)*$/' and item_key not in used_keys %}
@@ -21,7 +23,7 @@
           menu_item: item,
           menu_item__submenu_id: submenu_id,
           menu_item__children_content: submenu,
-          menu__base_class: options.class,
+          menu__base_class: menu__base_class,
           menu__level: level,
         }, with_context: false) }}
       {% endfor %}

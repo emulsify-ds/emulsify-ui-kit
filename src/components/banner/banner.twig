@@ -1,4 +1,5 @@
 {#
+ # - banner__base_class: BEM base class. Defaults to banner.
  # Banner section with introductory copy, actions, and optional media.
  #
  # Content: banner__overline, banner__heading, banner__heading_level,
@@ -14,18 +15,17 @@
  # Slots: banner__media_content, banner__media_caption_content.
  #}
 
+{% set banner__base_class = banner__base_class|default('banner') %}
 {% set banner_alignment = banner__alignment in ['center', 'right'] ? banner__alignment : 'left' %}
 {% set banner_heading_level = banner__heading_level in [2, 3, 4, 5, 6] ? banner__heading_level : 2 %}
 {% set banner_heading_id = banner__id is not empty and banner__heading ? 'banner-heading-' ~ banner__id : null %}
-{% set banner_attributes = banner__attributes|default({}) %}
-{% set attribute_classes = banner_attributes.class|default([]) %}
-{% set attribute_classes = attribute_classes is iterable ? attribute_classes : [attribute_classes] %}
-{% set banner_classes = banner__additional_classes|default([])|merge(attribute_classes)|merge(banner__blockname ? ['banner'] : []) %}
-{% set banner_attributes = banner_attributes|merge({
-  class: bem('banner', banner__modifiers, banner__blockname, banner_classes),
-  'data-banner-alignment': banner_alignment,
-  'data-banner-media-alignment': banner__media_alignment == 'left' ? 'left' : 'right',
-}) %}
+{% set banner__attributes = banner__attributes|default([]) %}
+{% if banner__attributes.toArray is defined %}
+  {% set banner__attributes = banner__attributes.toArray() %}
+{% endif %}
+{% if banner_heading_id %}
+  {% set banner__attributes = banner__attributes|merge({ 'aria-labelledby': banner_heading_id }) %}
+{% endif %}
 
 {% set banner_media %}
   {% block banner__media_content %}
@@ -75,16 +75,23 @@
 {% endset %}
 
 {% set banner_panel %}
-  <div {{ add_attributes(banner_attributes) }}>
-    <div {{ bem('content', [], 'banner') }}>
+  {% set banner__inner_attributes = {
+    class: bem(banner__base_class, banner__modifiers, banner__blockname, banner__additional_classes|default([])|merge(banner__blockname ? [banner__base_class] : [])),
+    'data-banner-alignment': banner_alignment,
+    'data-banner-media-alignment': banner__media_alignment == 'left' ? 'left' : 'right',
+  } %}
+  <div {{ add_attributes(banner__inner_attributes) }}>
+    {% set banner__content_attributes = { class: bem('content', [], banner__base_class) } %}
+    <div {{ add_attributes(banner__content_attributes) }}>
       {% if banner__overline %}
-        <p {{ bem('overline', [], 'banner') }}>{{ banner__overline }}</p>
+        {% set banner__overline_attributes = { class: bem('overline', [], banner__base_class) } %}
+        <p {{ add_attributes(banner__overline_attributes) }}>{{ banner__overline }}</p>
       {% endif %}
       {% if banner__heading %}
         {{ include('@components/heading/heading.twig', {
           heading__content: banner__heading,
           heading__level: banner_heading_level,
-          heading__blockname: 'banner',
+          heading__blockname: banner__base_class,
           heading__modifiers: ['h2'],
           heading__attributes: banner_heading_id ? { id: banner_heading_id } : {},
         }, with_context: false) }}
@@ -93,19 +100,22 @@
         {{ include('@components/text/_text.twig', {
           text__element: 'div',
           text__content: banner__text,
-          text__blockname: 'banner',
+          text__blockname: banner__base_class,
         }, with_context: false) }}
       {% endif %}
       {% if banner_actions|trim %}
-        <div {{ bem('actions', [], 'banner') }}>{{ banner_actions }}</div>
+        {% set banner__actions_attributes = { class: bem('actions', [], banner__base_class) } %}
+        <div {{ add_attributes(banner__actions_attributes) }}>{{ banner_actions }}</div>
       {% endif %}
     </div>
     {% if banner_media|trim %}
       {% set media_element = banner_caption|trim ? 'figure' : 'div' %}
-      <{{ media_element }} {{ bem('media', [], 'banner') }}>
+      {% set banner__media_attributes = { class: bem('media', [], banner__base_class) } %}
+      <{{ media_element }} {{ add_attributes(banner__media_attributes) }}>
         {{ banner_media }}
         {% if banner_caption|trim %}
-          <figcaption {{ bem('caption', [], 'banner') }}>{{ banner_caption }}</figcaption>
+          {% set banner__caption_attributes = { class: bem('caption', [], banner__base_class) } %}
+          <figcaption {{ add_attributes(banner__caption_attributes) }}>{{ banner_caption }}</figcaption>
         {% endif %}
       </{{ media_element }}>
     {% endif %}
@@ -121,7 +131,7 @@
   container__spacing: banner__spacing,
   container__id: banner__id,
   container__modifiers: banner__container__modifiers,
-  container__attributes: banner_heading_id ? { 'aria-labelledby': banner_heading_id } : {},
+  container__attributes: banner__attributes,
   banner_panel: banner_panel,
 } only %}
   {% block container__content %}{{ banner_panel }}{% endblock %}

@@ -1,4 +1,5 @@
 {#
+ # - callout__base_class: BEM base class. Defaults to callout.
  # A section that introduces a next step and offers up to two actions.
  #
  # Props:
@@ -21,15 +22,11 @@
  # - callout__attributes: Additional attributes for the panel.
  #}
 
-{% set panel_attributes = callout__attributes|default({}) %}
-{% set attribute_classes = panel_attributes.class|default([]) %}
-{% set panel_classes = callout__additional_classes|default([])|merge(attribute_classes is iterable ? attribute_classes : [attribute_classes]) %}
-{% if callout__blockname %}
-  {% set panel_classes = panel_classes|merge(['callout']) %}
+{% set callout__base_class = callout__base_class|default('callout') %}
+{% set callout__attributes = callout__attributes|default([]) %}
+{% if callout__attributes.toArray is defined %}
+  {% set callout__attributes = callout__attributes.toArray() %}
 {% endif %}
-{% set panel_attributes = panel_attributes|merge({
-  class: bem('callout', callout__modifiers, callout__blockname, panel_classes),
-}) %}
 
 {% set actions %}
   {% set action_count = 0 %}
@@ -48,35 +45,42 @@
 {% endset %}
 
 {% set panel %}
-  <div {{ add_attributes(panel_attributes) }}>
+  {% set callout__inner_attributes = {
+    class: bem(callout__base_class, callout__modifiers, callout__blockname, callout__additional_classes|default([])|merge(callout__blockname ? [callout__base_class] : [])),
+  } %}
+  <div {{ add_attributes(callout__inner_attributes) }}>
     {% if callout__overline or callout__heading or callout__text %}
-      <div {{ bem('copy', [], 'callout') }}>
+      {% set callout__copy_attributes = { class: bem('copy', [], callout__base_class) } %}
+      <div {{ add_attributes(callout__copy_attributes) }}>
         {% if callout__overline %}
-          <p {{ bem('overline', [], 'callout') }}>{{ callout__overline }}</p>
+          {% set callout__overline_attributes = { class: bem('overline', [], callout__base_class) } %}
+          <p {{ add_attributes(callout__overline_attributes) }}>{{ callout__overline }}</p>
         {% endif %}
         {% if callout__heading %}
           {{ include('@components/heading/heading.twig', {
             heading__content: callout__heading,
             heading__level: callout__heading_level in [2, 3, 4, 5, 6] ? callout__heading_level : 2,
-            heading__blockname: 'callout',
+            heading__blockname: callout__base_class,
           }, with_context: false) }}
         {% endif %}
         {% if callout__text %}
           {{ include('@components/text/_text.twig', {
             text__element: 'div',
             text__content: callout__text,
-            text__blockname: 'callout',
+            text__blockname: callout__base_class,
           }, with_context: false) }}
         {% endif %}
       </div>
     {% endif %}
     {% if actions|trim %}
-      <div {{ bem('actions', [], 'callout') }}>{{ actions }}</div>
+      {% set callout__actions_attributes = { class: bem('actions', [], callout__base_class) } %}
+      <div {{ add_attributes(callout__actions_attributes) }}>{{ actions }}</div>
     {% endif %}
   </div>
 {% endset %}
 
 {% embed '@layout/container/container.twig' with {
+  container__attributes: callout__attributes,
   container__element: 'section',
   container__width: callout__width,
   container__alignment: callout__alignment,

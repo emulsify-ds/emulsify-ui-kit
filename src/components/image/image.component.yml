@@ -114,6 +114,11 @@ props:
       description: Extra classes applied to the image element.
       items:
         type: string
+    image__base_class:
+      type: [string, 'null']
+      title: Base class
+      description: Optional BEM base class for the component.
+      default: image
     image__attributes:
       type: [object, 'null']
       title: Attributes

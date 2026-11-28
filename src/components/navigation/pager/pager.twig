@@ -1,4 +1,5 @@
 {#
+ # - pager__base_class: BEM base class. Defaults to pager.
  # A labelled pagination landmark for full and mini Drupal pagers.
  #
  # Props: pager__items, pager__current, pager__ellipses, pager__label,
@@ -20,66 +21,88 @@
 } %}
 
 {% if page_numbers is not empty or pager_items.first.href or pager_items.previous.href or pager_items.next.href or pager_items.last.href %}
-  {% set nav_attributes = pager__attributes|default({}) %}
-  {% set classes = nav_attributes.class|default([]) %}
+  {% set pager__base_class = pager__base_class|default('pager') %}
+  {% set pager__attributes = pager__attributes|default([]) %}
+  {% if pager__attributes.toArray is defined %}
+    {% set pager__attributes = pager__attributes.toArray() %}
+  {% endif %}
+  {% set classes = pager__attributes.class|default([]) %}
   {% set classes = classes is iterable ? classes : [classes] %}
-  {% set classes = classes|merge(pager__additional_classes|default([]))|merge(pager__blockname ? ['pager'] : []) %}
-  {% set nav_attributes = nav_attributes|merge({
-    class: bem('pager', pager__modifiers, pager__blockname, classes),
+  {% set classes = pager__additional_classes|default([])|merge(classes)|merge(pager__blockname ? [pager__base_class] : []) %}
+  {% set pager__attributes = pager__attributes|merge({
+    class: bem(pager__base_class, pager__modifiers, pager__blockname, classes),
     'aria-label': pager__label|default(pagination_id|default('Pagination'|t)),
   }) %}
-  <nav {{ add_attributes(nav_attributes) }}>
-    <ul {{ bem('items', [], 'pager') }} role="list">
+  <nav {{ add_attributes(pager__attributes) }}>
+    {% set pager__list_attributes = {class: bem('items', [], pager__base_class), role: 'list'} %}
+    <ul {{ add_attributes(pager__list_attributes) }}>
       {% for position in ['first', 'previous', 'pages', 'next', 'last'] %}
         {% if position == 'pages' %}
           {% if pager_ellipses.previous or pager_ellipses.prev %}
-            <li {{ bem('item', ['ellipsis'], 'pager') }}>
-              <span aria-hidden="true">…</span>
-              <span class="visually-hidden">{{ 'More previous pages'|t }}</span>
+            {% set pager__item_attributes = {class: bem('item', ['ellipsis'], pager__base_class)} %}
+            <li {{ add_attributes(pager__item_attributes) }}>
+              {% set pager__ellipsis_attributes = {class: bem(null, [], pager__base_class), 'aria-hidden': 'true'} %}
+              <span {{ add_attributes(pager__ellipsis_attributes) }}>…</span>
+              {% set pager__sr_attributes = {class: bem(null, [], pager__base_class, ['visually-hidden'])} %}
+              <span {{ add_attributes(pager__sr_attributes) }}>{{ 'More previous pages'|t }}</span>
             </li>
           {% endif %}
           {% for number in page_numbers %}
             {% set page = pages[number]|default({}) %}
             {% set is_current = pager_current != '' and pager_current == number ~ '' %}
-            {% set item_attributes = page.attributes|default({}) %}
-            {% set item_classes = item_attributes.class|default([]) %}
+            {% set pager__link_attributes = page['attributes']|default([]) %}
+            {% if pager__link_attributes.toArray is defined %}
+              {% set pager__link_attributes = pager__link_attributes.toArray() %}
+            {% endif %}
+            {% set item_classes = pager__link_attributes.class|default([]) %}
             {% set item_classes = item_classes is iterable ? item_classes : [item_classes] %}
-            {% set item_attributes = item_attributes|merge({
-              class: bem('link', is_current ? ['current'] : [], 'pager', item_classes),
+            {% set pager__link_attributes = pager__link_attributes|merge({
+              class: bem('link', is_current ? ['current'] : [], pager__base_class, item_classes),
               href: not is_current ? page.href|default(null) : null,
               'aria-current': is_current ? 'page' : null,
             }) %}
             {% set tag = not is_current and page.href ? 'a' : 'span' %}
-            <li {{ bem('item', [], 'pager') }}>
-              <{{ tag }} {{ add_attributes(item_attributes) }}><span class="visually-hidden">{{ 'Page'|t }} </span>{{ number }}</{{ tag }}>
+            {% set pager__item_attributes = {class: bem('item', [], pager__base_class)} %}
+            <li {{ add_attributes(pager__item_attributes) }}>
+              <{{ tag }} {{ add_attributes(pager__link_attributes) }}>{% set pager__sr_attributes = {class: bem(null, [], pager__base_class, ['visually-hidden'])} %}<span {{ add_attributes(pager__sr_attributes) }}>{{ 'Page'|t }} </span>{{ number }}</{{ tag }}>
             </li>
           {% endfor %}
           {% if pager_ellipses.next %}
-            <li {{ bem('item', ['ellipsis'], 'pager') }}>
-              <span aria-hidden="true">…</span>
-              <span class="visually-hidden">{{ 'More next pages'|t }}</span>
+            {% set pager__item_attributes = {class: bem('item', ['ellipsis'], pager__base_class)} %}
+            <li {{ add_attributes(pager__item_attributes) }}>
+              {% set pager__ellipsis_attributes = {class: bem(null, [], pager__base_class), 'aria-hidden': 'true'} %}
+              <span {{ add_attributes(pager__ellipsis_attributes) }}>…</span>
+              {% set pager__sr_attributes = {class: bem(null, [], pager__base_class, ['visually-hidden'])} %}
+              <span {{ add_attributes(pager__sr_attributes) }}>{{ 'More next pages'|t }}</span>
             </li>
           {% endif %}
         {% elseif pager_items[position].href %}
           {% set item = pager_items[position] %}
           {% set control = controls[position] %}
-          {% set item_attributes = item.attributes|default({}) %}
-          {% set item_classes = item_attributes.class|default([]) %}
+          {% set pager__link_attributes = item['attributes']|default([]) %}
+          {% if pager__link_attributes.toArray is defined %}
+            {% set pager__link_attributes = pager__link_attributes.toArray() %}
+          {% endif %}
+          {% set item_classes = pager__link_attributes.class|default([]) %}
           {% set item_classes = item_classes is iterable ? item_classes : [item_classes] %}
-          {% set item_attributes = item_attributes|merge({
-            class: bem('link', [position], 'pager', item_classes),
+          {% set pager__link_attributes = pager__link_attributes|merge({
+            class: bem('link', [position], pager__base_class, item_classes),
             href: item.href,
-            rel: control.rel|default(item_attributes.rel|default(null)),
+            rel: control.rel|default(pager__link_attributes.rel|default(null)),
             'aria-current': null,
           }) %}
-          <li {{ bem('item', [position], 'pager') }}>
-            <a {{ add_attributes(item_attributes) }}>
+          {% set pager__item_attributes = {class: bem('item', [position], pager__base_class)} %}
+          <li {{ add_attributes(pager__item_attributes) }}>
+            <a {{ add_attributes(pager__link_attributes) }}>
               {% if item.text %}
-                <span aria-hidden="true">{{ item.text }}</span>
+                {% set pager__text_attributes = {class: bem(null, [], pager__base_class), 'aria-hidden': 'true'} %}
+                <span {{ add_attributes(pager__text_attributes) }}>{{ item.text }}</span>
               {% else %}
-                <span {{ bem('glyph', [], 'pager') }} aria-hidden="true">{{ control.glyph }}</span>
+                {% set pager__glyph_attributes = {class: bem('glyph', [], pager__base_class), 'aria-hidden': 'true'} %}
+                <span {{ add_attributes(pager__glyph_attributes) }}>{{ control.glyph }}</span>
               {% endif %}
-              <span class="visually-hidden">{{ item.text|default(control.label) }}</span>
+              {% set pager__sr_attributes = {class: bem(null, [], pager__base_class, ['visually-hidden'])} %}
+              <span {{ add_attributes(pager__sr_attributes) }}>{{ item.text|default(control.label) }}</span>
             </a>
           </li>
         {% endif %}

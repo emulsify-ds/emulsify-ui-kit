@@ -1,5 +1,5 @@
 Drupal.behaviors.emulsifyStatus = (() => {
-  const dismissSelector = '[data-status-dismiss]';
+  const dismissSelector = '.js-status__dismiss';
   const behaviorId = 'emulsify-status-dismiss';
 
   function buttonsIn(context) {
@@ -10,12 +10,13 @@ Drupal.behaviors.emulsifyStatus = (() => {
 
   function dismissMessage(event) {
     const { currentTarget: button } = event;
-    const message = button.closest('.status__message');
-    const group = message.closest('.status');
+    const message = button.closest('.js-status__message');
+    const group = message.closest('.js-status');
 
     message.hidden = true;
-    const next = group.querySelector(
-      `.status__message:not([hidden]) ${dismissSelector}:not([hidden])`,
+    const next = [...group.querySelectorAll(dismissSelector)].find(
+      (control) =>
+        !control.hidden && !control.closest('.js-status__message')?.hidden,
     );
     (next ?? group).focus();
   }

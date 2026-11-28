@@ -1,0 +1,197 @@
+import { walkJavaScript } from './npm-package-imports.mjs';
+
+const twigTag =
+  /\{#[\s\S]*?#\}|\{([{%])-?((?:"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|(?![%}]\})[^"'])*)[%}]\}/gs;
+const quoted = /"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'/gs;
+const rootAttributes = /^[a-z][a-z0-9]*(?:_[a-z0-9]+)*__attributes$/;
+const elementAttributes =
+  /^[a-z][a-z0-9]*(?:_[a-z0-9]+)*__[a-z][a-z0-9]*(?:_[a-z0-9]+)*_attributes$/;
+
+export function checkTwigAttributes(source, props, issue) {
+  const assigned = new Set();
+  const collisions = new Set();
+  const isElementProp = (name) =>
+    elementAttributes.test(name) && props.has(name);
+  const markup = source.replace(twigTag, (_, tag, expression) => {
+    if (!tag) return ' ';
+    const code = expression.replace(quoted, (string) =>
+      '\0'.repeat(string.length),
+    );
+    const assignment = /^\s*set\s+([a-z][a-z0-9_]*)\s*=/i.exec(code)?.[1];
+    // A prop can be normalized in place before becoming input to a separate map.
+    if (assignment && isElementProp(assignment) && /\bbem\s*\(/.test(code)) {
+      collisions.add(assignment);
+    }
+    if (/\battributes\b/.test(code)) {
+      issue('use a prefixed attributes variable instead of generic attributes');
+    }
+    if (tag === '{' && /\bbem\s*\(/.test(code)) {
+      issue('put bem() in an attributes map instead of printing it');
+    }
+    for (const match of code.matchAll(/\badd_attributes\s*\(/g)) {
+      const name = /^\s*([a-z][a-z0-9_]*)\s*\)/.exec(
+        code.slice(match.index + match[0].length),
+      )?.[1];
+      if (name && isElementProp(name)) collisions.add(name);
+      if (
+        !name ||
+        (!rootAttributes.test(name) &&
+          !(elementAttributes.test(name) && assigned.has(name)))
+      ) {
+        issue(
+          'pass one prefixed root or previously assigned element map to add_attributes()',
+        );
+      }
+    }
+    if (assignment) assigned.add(assignment);
+    return ' ';
+  });
+  if (/<[^<>]*\sclass\s*=/i.test(markup)) {
+    issue('put class in a named attributes map instead of literal HTML');
+  }
+  for (const name of collisions) {
+    issue(`element attributes map ${name} shares a name with a prop`);
+  }
+}
+
+export function checkBaseClass(props, block, issue) {
+  const name = `${block}__base_class`;
+  const prop = props[name];
+  if (!Object.hasOwn(props, name)) {
+    issue(`declare the ${name} prop`);
+  } else if (
+    !Array.isArray(prop?.type) ||
+    prop.type.length !== 2 ||
+    !prop.type.includes('string') ||
+    !prop.type.includes('null') ||
+    typeof prop.default !== 'string' ||
+    !prop.default.trim()
+  ) {
+    issue(`give ${name} a nullable string type and a default class`);
+  }
+}
+
+const selectorMethods = new Set([
+  'querySelector',
+  'querySelectorAll',
+  'closest',
+  'matches',
+]);
+const onceMethods = new Set(['filter', 'remove']);
+const memberName = (node) =>
+  node?.computed ? node.property?.value : node?.property?.name;
+const isOnce = (node) =>
+  node?.name === 'once' ||
+  (['window', 'globalThis'].includes(node?.object?.name) &&
+    memberName(node) === 'once');
+
+function selectorCalls(program) {
+  const bindings = new Map();
+  const implementations = new Map();
+  const calls = [];
+  for (const [node, parent] of walkJavaScript(program)) {
+    if (
+      node.type === 'VariableDeclarator' &&
+      node.id.type === 'Identifier' &&
+      parent?.kind === 'const'
+    ) {
+      const { name } = node.id;
+      const { init } = node;
+      if (
+        ['ArrowFunctionExpression', 'FunctionExpression'].includes(init?.type)
+      ) {
+        implementations.set(name, init.params);
+      } else {
+        const values = bindings.get(name) ?? [];
+        values.push(init);
+        bindings.set(name, values);
+      }
+    } else if (node.type === 'FunctionDeclaration' && node.id) {
+      implementations.set(node.id.name, node.params);
+    } else if (
+      ['CallExpression', 'OptionalCallExpression'].includes(node.type)
+    ) {
+      calls.push(node);
+    }
+  }
+
+  // Resolve selector arguments forwarded through a named local helper, such as
+  // accordion's within(context, selector) and owned(root, selector).
+  for (const { callee, arguments: args } of calls) {
+    implementations.get(callee.name)?.forEach((param, index) => {
+      if (param.type !== 'Identifier') return;
+      const values = bindings.get(param.name) ?? [];
+      values.push(args[index]);
+      bindings.set(param.name, values);
+    });
+  }
+
+  function resolve(node, seen = new Set()) {
+    if (!node || seen.has(node)) return [null];
+    const next = new Set(seen).add(node);
+    if (node.type === 'StringLiteral') return [node.value];
+    if (node.type === 'Identifier' && bindings.has(node.name)) {
+      return bindings.get(node.name).flatMap((value) => resolve(value, next));
+    }
+    if (node.type === 'TemplateLiteral') {
+      let values = [node.quasis[0].value.cooked];
+      node.expressions.forEach((expression, index) => {
+        const suffix = node.quasis[index + 1].value.cooked;
+        values = values.flatMap((prefix) =>
+          resolve(expression, next).map((value) =>
+            prefix === null || value === null ? null : prefix + value + suffix,
+          ),
+        );
+      });
+      return values;
+    }
+    if (node.type === 'BinaryExpression' && node.operator === '+') {
+      return resolve(node.left, next).flatMap((left) =>
+        resolve(node.right, next).map((right) =>
+          left === null || right === null ? null : left + right,
+        ),
+      );
+    }
+    if (node.type === 'ConditionalExpression') {
+      return [
+        ...resolve(node.consequent, next),
+        ...resolve(node.alternate, next),
+      ];
+    }
+    return [null];
+  }
+
+  return { calls, resolve };
+}
+
+export function checkBehaviorSelectors(program, issue) {
+  const { calls, resolve } = selectorCalls(program);
+  // Permit selector lists, normal CSS combinators, and :scope for a direct child.
+  const hook = String.raw`(?:\.js-[a-z][a-z0-9_-]*)+`;
+  const scope = String.raw`(?::scope(?:\s*[>+~]\s*|\s+))?`;
+  const group = new RegExp(
+    `^${scope}${hook}(?:(?:\\s*[>+~]\\s*|\\s+)${hook})*$`,
+  );
+  for (const { callee, arguments: args, loc } of calls) {
+    const method = memberName(callee);
+    const usesOnce =
+      isOnce(callee) || (onceMethods.has(method) && isOnce(callee.object));
+    if (!usesOnce && !selectorMethods.has(method)) continue;
+    const selectors = resolve(args[usesOnce ? 1 : 0]);
+    // Drupal once can receive an element or a collection instead of a selector.
+    for (const selector of new Set(selectors)) {
+      if (selector === null) {
+        if (!usesOnce)
+          issue(
+            `line ${loc.start.line}: use a statically checkable js- class selector in ${method}()`,
+          );
+      } else if (
+        !selector.split(',').every((part) => group.test(part.trim()))
+      ) {
+        issue(
+          `line ${loc.start.line}: use only js- class selectors in ${usesOnce ? 'once' : method}(): ${selector}`,
+        );
+      }
+    }
+  }
+}

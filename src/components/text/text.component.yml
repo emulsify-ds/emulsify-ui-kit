@@ -113,6 +113,11 @@ props:
       description: Extra classes for the formatted text wrapper.
       items:
         type: string
+    text__base_class:
+      type: [string, 'null']
+      title: Base class
+      description: Optional BEM base class for the component.
+      default: text
     text__attributes:
       type: [object, 'null']
       title: Attributes

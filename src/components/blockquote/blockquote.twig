@@ -1,4 +1,5 @@
 {#
+ # - blockquote__base_class: BEM base class. Defaults to blockquote.
  # Quotation with an optional attribution caption.
  #
  # Props:
@@ -15,10 +16,19 @@
  # - blockquote__quote_content: Replaces the quote prop.
  # - blockquote__attribution_content: Replaces the attribution props.
  #}
+{% set blockquote__base_class = blockquote__base_class|default('blockquote') %}
 {% set blockquote__style = blockquote__style in ['bar-left', 'bar-right', 'quote-left'] ? blockquote__style : 'bar-left' %}
-{% set blockquote__classes = blockquote__additional_classes|default([])|merge(blockquote__blockname ? ['blockquote'] : []) %}
-{% set blockquote__attributes = blockquote__attributes|default({})|merge({
-  class: bem('blockquote', blockquote__modifiers, blockquote__blockname, blockquote__classes),
+{% set blockquote__attributes = blockquote__attributes|default([]) %}
+{% if blockquote__attributes.toArray is defined %}
+  {% set blockquote__attributes = blockquote__attributes.toArray() %}
+{% endif %}
+{% set blockquote__classes = blockquote__attributes.class|default([]) %}
+{% if blockquote__classes is not iterable %}
+  {% set blockquote__classes = [blockquote__classes] %}
+{% endif %}
+{% set blockquote__classes = blockquote__additional_classes|default([])|merge(blockquote__classes)|merge(blockquote__blockname ? ['blockquote'] : []) %}
+{% set blockquote__attributes = blockquote__attributes|merge({
+  class: bem(blockquote__base_class, blockquote__modifiers, blockquote__blockname, blockquote__classes),
   'data-blockquote-style': blockquote__style,
 }) %}
 
@@ -28,22 +38,26 @@
       {{ blockquote__attribution_content }}
     {% else %}
       {% if blockquote__attribution %}
-        <span {{ bem('attribution', [], 'blockquote') }}>{{ blockquote__attribution|e('html', null, true) }}</span>
+        {% set blockquote__attribution_attributes = { class: bem('attribution', [], blockquote__base_class) } %}
+        <span {{ add_attributes(blockquote__attribution_attributes) }}>{{ blockquote__attribution|e('html', null, true) }}</span>
       {% endif %}
       {% if blockquote__attribution_secondary %}
-        <span {{ bem('attribution-secondary', [], 'blockquote') }}>{{ blockquote__attribution_secondary|e('html', null, true) }}</span>
+        {% set blockquote__attribution_secondary_attributes = { class: bem('attribution-secondary', [], blockquote__base_class) } %}
+        <span {{ add_attributes(blockquote__attribution_secondary_attributes) }}>{{ blockquote__attribution_secondary|e('html', null, true) }}</span>
       {% endif %}
     {% endif %}
   {%- endblock -%}
 {% endset %}
 
 <figure {{ add_attributes(blockquote__attributes) }}>
-  <blockquote {{ bem('quote', [], 'blockquote') }}>
+  {% set blockquote__quote_attributes = { class: bem('quote', [], blockquote__base_class) } %}
+  <blockquote {{ add_attributes(blockquote__quote_attributes) }}>
     {%- block blockquote__quote_content -%}
       {{- blockquote__quote_content|default(blockquote__quote) -}}
     {%- endblock -%}
   </blockquote>
   {% if blockquote__rendered_attribution|trim is not empty %}
-    <figcaption {{ bem('caption', [], 'blockquote') }}>{{ blockquote__rendered_attribution }}</figcaption>
+    {% set blockquote__caption_attributes = { class: bem('caption', [], blockquote__base_class) } %}
+    <figcaption {{ add_attributes(blockquote__caption_attributes) }}>{{ blockquote__rendered_attribution }}</figcaption>
   {% endif %}
 </figure>

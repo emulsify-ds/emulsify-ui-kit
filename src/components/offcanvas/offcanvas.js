@@ -1,9 +1,49 @@
 Drupal.behaviors.emulsifyOffcanvas = (() => {
-  const selector = '[data-offcanvas]';
+  const selector = '.js-offcanvas';
   const behaviorId = 'emulsify-offcanvas';
   const cleanupByInstance = new WeakMap();
-  const tabbableSelector =
-    'a[href], area[href], button, input:not([type="hidden"]), select, textarea, iframe, summary, audio[controls], video[controls], [contenteditable], [tabindex]';
+  const formControls = new Set(['button', 'input', 'select', 'textarea']);
+  const defaultTabStops = new Set(['iframe', 'summary']);
+
+  function isTabStop(element) {
+    const { localName, tabIndex } = element;
+    if (tabIndex < 0 || element.disabled) return false;
+    if (
+      !element.hasAttribute('tabindex') &&
+      !element.hasAttribute('contenteditable') &&
+      !defaultTabStops.has(localName) &&
+      !formControls.has(localName) &&
+      !(['a', 'area'].includes(localName) && element.hasAttribute('href')) &&
+      !(['audio', 'video'].includes(localName) && element.controls)
+    )
+      return false;
+
+    for (let parent = element; parent; parent = parent.parentElement) {
+      if (parent.hidden || parent.inert || parent.hasAttribute('inert'))
+        return false;
+      if (
+        formControls.has(localName) &&
+        parent.localName === 'fieldset' &&
+        parent.disabled
+      ) {
+        const legend = [...parent.children].find(
+          (child) => child.localName === 'legend',
+        );
+        if (!legend?.contains(element)) return false;
+      }
+    }
+    return (
+      element.checkVisibility?.({ visibilityProperty: true }) ??
+      element.getClientRects().length > 0
+    );
+  }
+
+  function owningDialog(element) {
+    while (element && element.localName !== 'dialog') {
+      element = element.parentElement;
+    }
+    return element;
+  }
 
   function instancesIn(context) {
     const wrappers = [...context.querySelectorAll(selector)];
@@ -14,14 +54,7 @@ Drupal.behaviors.emulsifyOffcanvas = (() => {
   function wrapModalTab(event, dialog) {
     // Native modality keeps page controls inert. Wrap the edges before
     // Chrome moves focus from the dialog to its browser chrome.
-    const tabbable = [...dialog.querySelectorAll(tabbableSelector)].filter(
-      (element) =>
-        element.tabIndex >= 0 &&
-        !element.matches(':disabled') &&
-        !element.closest('[hidden], [inert]') &&
-        (element.checkVisibility?.({ visibilityProperty: true }) ??
-          element.getClientRects().length > 0),
-    );
+    const tabbable = [...dialog.getElementsByTagName('*')].filter(isTabStop);
     const first = tabbable[0];
     const last = tabbable.at(-1);
     const from = event.shiftKey ? first : last;
@@ -33,9 +66,9 @@ Drupal.behaviors.emulsifyOffcanvas = (() => {
   }
 
   function enhance(wrapper) {
-    const trigger = wrapper.querySelector(':scope > [data-offcanvas-trigger]');
-    const dialog = wrapper.querySelector(':scope > dialog');
-    const close = dialog?.querySelector('[data-offcanvas-close]');
+    const trigger = wrapper.querySelector(':scope > .js-offcanvas__trigger');
+    const dialog = wrapper.querySelector(':scope > .js-offcanvas__dialog');
+    const close = dialog?.querySelector('.js-offcanvas__close');
     const modal = dialog?.dataset.offcanvasType === 'modal';
     if (
       !trigger ||
@@ -76,7 +109,10 @@ Drupal.behaviors.emulsifyOffcanvas = (() => {
           dialog.show();
         }
         setExpanded(true);
-        (dialog.querySelector('[autofocus]') ?? close).focus();
+        const initialFocus = [...dialog.getElementsByTagName('*')].find(
+          (element) => element.hasAttribute('autofocus'),
+        );
+        (initialFocus ?? close).focus();
       },
       { signal },
     );
@@ -93,7 +129,7 @@ Drupal.behaviors.emulsifyOffcanvas = (() => {
     dialog.addEventListener(
       'keydown',
       (event) => {
-        if (event.defaultPrevented || event.target.closest('dialog') !== dialog)
+        if (event.defaultPrevented || owningDialog(event.target) !== dialog)
           return;
         closePaneOnEscape(event);
         if (modal && event.key === 'Tab' && dialog.open)

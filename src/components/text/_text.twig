@@ -13,9 +13,19 @@
  # Slots:
  # - text__element_content: Replaces the default element content.
  #}
+{% set text__base_class = text__base_class|default('text') %}
 {% set text__element = text__element in ['p', 'div', 'span'] ? text__element : 'p' %}
-{% set text__attributes = text__attributes|default({})|merge({
-  class: bem(text__base_class|default('text'), text__modifiers, text__blockname, text__additional_classes),
+{% set text__attributes = text__attributes|default([]) %}
+{% if text__attributes.toArray is defined %}
+  {% set text__attributes = text__attributes.toArray() %}
+{% endif %}
+{% set text__classes = text__attributes.class|default([]) %}
+{% if text__classes is not iterable %}
+  {% set text__classes = [text__classes] %}
+{% endif %}
+{% set text__classes = text__additional_classes|default([])|merge(text__classes) %}
+{% set text__attributes = text__attributes|merge({
+  class: bem(text__base_class, text__modifiers, text__blockname, text__classes),
 }) %}
 
 <{{ text__element }} {{ add_attributes(text__attributes) }}>

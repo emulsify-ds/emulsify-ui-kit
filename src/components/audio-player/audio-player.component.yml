@@ -79,6 +79,11 @@ props:
       description: Additional classes for the player wrapper.
       items:
         type: string
+    audio_player__base_class:
+      type: [string, 'null']
+      title: Base class
+      description: Optional BEM base class for the component.
+      default: audio-player
     audio_player__attributes:
       type: [object, 'null']
       title: Attributes

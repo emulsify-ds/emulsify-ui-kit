@@ -1,5 +1,5 @@
 Drupal.behaviors.emulsifyTable = (() => {
-  const selector = '[data-table-scroll-label]';
+  const selector = '.js-table__scroll';
   const behaviorId = 'emulsify-table';
   const observers = new WeakMap();
 
@@ -27,7 +27,8 @@ Drupal.behaviors.emulsifyTable = (() => {
         const observer = new ResizeObserver(() => updateRegion(region));
         observers.set(region, observer);
         observer.observe(region);
-        observer.observe(region.querySelector('table'));
+        const table = region.querySelector('.js-table__table');
+        if (table) observer.observe(table);
         updateRegion(region);
       });
     },

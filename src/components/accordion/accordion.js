@@ -1,8 +1,8 @@
 Drupal.behaviors.accordion = (() => {
-  const rootSelector = '[data-accordion]';
-  const itemSelector = '[data-accordion-item]';
-  const toggleSelector = 'button[data-accordion-toggle]';
-  const bulkSelector = 'button[data-accordion-bulk]';
+  const rootSelector = '.js-accordion';
+  const itemSelector = '.js-accordion__item';
+  const toggleSelector = '.js-accordion__toggle';
+  const bulkSelector = '.js-accordion__bulk';
 
   const within = (context, selector) => [
     ...(context.matches?.(selector) ? [context] : []),
@@ -37,7 +37,7 @@ Drupal.behaviors.accordion = (() => {
     const toggles = owned(root, toggleSelector).filter(
       (toggle) => !toggle.hidden,
     );
-    const controls = owned(root, '[data-accordion-controls]')[0];
+    const controls = owned(root, '.js-accordion__controls')[0];
     if (controls) controls.hidden = !toggles.length;
     owned(root, bulkSelector).forEach((button) => {
       const expanded = button.dataset.accordionBulk === 'expand';
@@ -116,7 +116,7 @@ Drupal.behaviors.accordion = (() => {
           toggle.hidden = false;
           toggle.parentElement.hidden = false;
           const fallback = toggle.parentElement.previousElementSibling;
-          if (fallback?.matches('[data-accordion-static-heading]'))
+          if (fallback?.matches('.js-accordion__static-heading'))
             fallback.hidden = true;
           setExpanded(toggle, false);
         });

@@ -23,6 +23,8 @@ Explain what changed and when. Use descriptive action labels. Offer dismissal fo
 
 ## Drupal usage
 
+In a Drupal template, pass the CMS attributes as \`announcement__attributes: attributes.toArray()\` and isolate the component's context.
+
 Render \`announcement\` with the consuming theme's SDC prefix. Pass one or two \`{ content, url, icon?, icon_position? }\` objects in \`announcement__ctas\` and set \`announcement__dismissible\` when appropriate.
 
 ## Theming

@@ -113,10 +113,15 @@ props:
       description: Additional classes for the media wrapper.
       items:
         type: string
+    embed__base_class:
+      type: [string, 'null']
+      title: Base class
+      description: Optional BEM base class for the component.
+      default: embed
     embed__attributes:
       type: [object, 'null']
       title: Attributes
-      description: Attributes for the media wrapper.
+      description: Additional HTML attributes for the outer container.
     embed__media_modifiers:
       type: [array, 'null']
       title: Media modifiers

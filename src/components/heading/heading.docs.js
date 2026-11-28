@@ -23,6 +23,8 @@ Use a concise, descriptive title. Use rendered phrasing content for emphasis ins
 
 ## Drupal usage
 
+In a Drupal template, pass the CMS attributes as \`heading__attributes: attributes.toArray()\` and isolate the component's context.
+
 Include \`@components/heading/heading.twig\` by path and pass \`heading__content\` with the appropriate level. A link can receive additional anchor attributes through \`heading__link_attributes\`.
 
 ## Theming

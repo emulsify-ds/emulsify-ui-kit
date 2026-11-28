@@ -23,6 +23,8 @@ Keep the same order and number range across the results pages. Give multiple pag
 
 ## Drupal usage
 
+Pass the CMS attribute map with \`pager__attributes: attributes.toArray()\` and isolate the component's context with \`with_context: false\`.
+
 Pass Drupal's pager data as \`pager__items\`, \`pager__current\`, and \`pager__ellipses\`. Views can supply its current page in \`pager__items.current\` when it omits the numbered page array. Set \`pager__label\` for a distinct navigation label.
 
 ## Theming

@@ -23,6 +23,8 @@ Use a concise heading, a short block of formatted copy, and media that supports 
 
 ## Drupal usage
 
+In a Drupal template, pass the CMS attributes as \`text_with_image__attributes: attributes.toArray()\` and isolate the component's context.
+
 Include \`@components/text-with-image/text-with-image.twig\` by path and pass the heading and processed text field. Use the shared container props for width, theme, vertical spacing, and a section anchor. Pass action items as objects with \`content\`, \`url\`, and optional \`icon\` and \`icon_position\` keys.
 
 ## Theming

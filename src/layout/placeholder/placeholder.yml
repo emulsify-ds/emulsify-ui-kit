@@ -23,6 +23,11 @@ props:
       type: [array, 'null']
       items:
         type: string
+    placeholder__base_class:
+      type: [string, 'null']
+      title: Base class
+      description: Optional BEM base class for the component.
+      default: placeholder
     placeholder__attributes:
       title: Attributes
       description: HTML attributes to add to the outer element.

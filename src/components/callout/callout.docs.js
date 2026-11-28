@@ -23,6 +23,8 @@ Use a short heading and descriptive action labels. Give the two actions distinct
 
 ## Drupal usage
 
+In a Drupal template, pass the CMS attributes as \`callout__attributes: attributes.toArray()\` and isolate the component's context.
+
 Render \`callout\` with the consuming theme's SDC prefix. Supply \`callout__ctas\` as a list of items with \`content\` and \`url\`. Set \`callout__id\` to add a section anchor.
 
 ## Theming

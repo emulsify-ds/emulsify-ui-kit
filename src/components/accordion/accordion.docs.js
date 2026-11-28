@@ -23,6 +23,8 @@ Write headings that help readers predict the panel contents. Set the item headin
 
 ## Drupal usage
 
+In a Drupal template, pass the CMS attributes as \`accordion__attributes: attributes.toArray()\` and isolate the component's context.
+
 Pass a unique \`accordion__id\` for each instance. Pass \`id\`, \`heading\`, and \`content\` for each item. Use identifiers with letters and digits separated by single hyphens or underscores. Link to an item using \`#accordion-{accordion__id}--{item.id}\`. To compose disclosures in a slot, use \`accordion__items_content\` and include \`@components/accordion/_accordion-item.twig\` with the accordion ID and a distinct item ID.
 
 ## Theming

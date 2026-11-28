@@ -74,7 +74,12 @@ props:
       type: [array, 'null']
       title: Classes
       description: Classes to add to the table.
+    table__base_class:
+      type: [string, 'null']
+      title: Base class
+      description: Optional BEM base class for the component.
+      default: table
     table__attributes:
       type: [object, 'null']
       title: Attributes
-      description: Attributes to add to the table.
+      description: Attributes to add to the outer scroll wrapper.

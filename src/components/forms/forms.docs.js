@@ -23,7 +23,31 @@ Use specific labels and concise help. Tell people which values are expected befo
 
 ## Drupal usage
 
-Retain Drupal Form API attributes, hidden fields, and rendered children. The element, label, and fieldset partials accept Drupal's template variables, including \`attributes\`, \`description\`, and \`errors\`. Drupal's \`#description\` associates the input with its description. For a custom inline error ID, pass it in \`error_attributes\` and append it to the input's \`aria-describedby\`.
+Pass the CMS attribute map with \`forms__attributes: attributes.toArray()\` and isolate the component's context with \`with_context: false\`.
+
+Retain Drupal Form API attributes, hidden fields, and rendered children. For example, a Drupal \`input.html.twig\` override passes the map and the children explicitly.
+
+\`\`\`twig
+{{ include('@components/forms/_input.twig', {
+  input__attributes: attributes.toArray(),
+  children: children,
+}, with_context: false) }}
+\`\`\`
+
+Apply the same wiring when including the other partials.
+
+| Partial | Map the Drupal attributes to |
+| --- | --- |
+| \`_form-element.twig\` | \`form_element__attributes: attributes.toArray()\` |
+| \`_form-label.twig\` | \`form_label__attributes: attributes.toArray()\` |
+| \`_fieldset.twig\` | \`fieldset__attributes: attributes.toArray()\` |
+| \`_checkboxes.twig\` | \`checkboxes__attributes: attributes.toArray()\` |
+| \`_radios.twig\` | \`radios__attributes: attributes.toArray()\` |
+| \`_select-element.twig\` | \`select__attributes: attributes.toArray()\` |
+| \`_textarea.twig\` | \`textarea__attributes: attributes.toArray()\` and \`textarea__wrapper_attributes: wrapper_attributes.toArray()\` |
+| \`_multi-value.twig\` | \`multi_value__attributes: attributes.toArray()\` when you have wrapper attributes |
+
+Forward the other variables the partial uses, such as \`label\`, \`description\`, and \`errors\`, as data. Drupal's \`#description\` associates the input with its description. For a custom inline error ID, pass it in \`error_attributes\` and append it to the input's \`aria-describedby\`.
 
 ## Theming
 

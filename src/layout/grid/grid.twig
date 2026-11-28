@@ -1,4 +1,5 @@
 {#
+ # - grid__base_class: BEM base class. Defaults to grid.
  # Responsive item grid.
  #
  # Layout props: grid__columns, grid__alignment, grid__last_item_alignment,
@@ -9,6 +10,7 @@
  # Blocks: grid__heading, grid__prefix, grid__content, grid__suffix.
  #}
 
+{% set grid__base_class = grid__base_class|default('grid') %}
 {% set grid__columns = grid__columns|default(3) ~ '' %}
 {% set grid__columns = grid__columns in ['1', '2', '3', '4', '5', '6'] ? grid__columns : '3' %}
 {% set grid__column_focus = grid__column_focus|default('') ~ '' %}
@@ -18,12 +20,18 @@
   and grid__column_focus <= grid__columns %}
 
 {% set grid__blockname = grid__blockname|default('') %}
-{% set grid__attributes = grid__attributes|default({}) %}
-{% set grid__inner__attributes = grid__inner__attributes|default({}) %}
-{% set grid__classes = grid__additional_classes|default([])|merge(grid__blockname ? ['grid'] : []) %}
+{% set grid__attributes = grid__attributes|default([]) %}
+{% if grid__attributes.toArray is defined %}
+  {% set grid__attributes = grid__attributes.toArray() %}
+{% endif %}
+{% set grid__classes = grid__attributes.class|default([]) %}
+{% if grid__classes is not iterable %}
+  {% set grid__classes = [grid__classes] %}
+{% endif %}
+{% set grid__classes = grid__additional_classes|default([])|merge(grid__classes)|merge(grid__blockname ? ['grid'] : []) %}
 
 {% set grid__attributes = grid__attributes|merge({
-  class: bem('grid', grid__modifiers|default([]), grid__blockname, grid__classes),
+  class: bem(grid__base_class, grid__modifiers|default([]), grid__blockname, grid__classes),
   'data-grid-columns': grid__columns,
   'data-grid-alignment': grid__alignment|default('left'),
   'data-grid-last-item-alignment': grid__last_item_alignment|default('none'),
@@ -31,14 +39,23 @@
   'data-grid-column-focus': grid__focus_active ? grid__column_focus : null,
   'data-grid-spacing': grid__spacing|default('one'),
 }) %}
-{% set grid__inner__attributes = grid__inner__attributes|merge({
-  class: bem('inner', [], 'grid', grid__inner__additional_classes|default([])),
-}) %}
 
 <div {{ add_attributes(grid__attributes) }}>
   {% block grid__heading %}{% endblock %}
   {% block grid__prefix %}{% endblock %}
-  <div {{ add_attributes(grid__inner__attributes) }}>
+  {% set grid__inner__attributes = grid__inner__attributes|default([]) %}
+  {% if grid__inner__attributes.toArray is defined %}
+    {% set grid__inner__attributes = grid__inner__attributes.toArray() %}
+  {% endif %}
+  {% set grid__inner_classes = grid__inner__attributes.class|default([]) %}
+  {% if grid__inner_classes is not iterable %}
+    {% set grid__inner_classes = [grid__inner_classes] %}
+  {% endif %}
+  {% set grid__inner_classes = grid__inner__additional_classes|default([])|merge(grid__inner_classes) %}
+  {% set grid__inner_attributes = grid__inner__attributes|merge({
+    class: bem('inner', [], grid__base_class, grid__inner_classes),
+  }) %}
+  <div {{ add_attributes(grid__inner_attributes) }}>
     {% block grid__content %}
       {% if grid__inner__content is not empty %}
         {{ grid__inner__content }}

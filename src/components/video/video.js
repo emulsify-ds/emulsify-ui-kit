@@ -1,4 +1,4 @@
-const videoSelector = '[data-video-player]';
+const videoSelector = '.js-video';
 const behaviorId = 'emulsify-video';
 const subscriptions = new WeakMap();
 
@@ -11,8 +11,8 @@ function videosIn(context) {
 Drupal.behaviors.emulsifyVideo = {
   attach(context) {
     once(behaviorId, videosIn(context)).forEach((wrapper) => {
-      const media = wrapper.querySelector('.video__media');
-      const button = wrapper.querySelector('[data-video-toggle]');
+      const media = wrapper.querySelector('.js-video__media');
+      const button = wrapper.querySelector('.js-video__play');
       if (!media || !button) return;
 
       const controller = new AbortController();

@@ -143,7 +143,12 @@ props:
       description: Additional classes for the callout panel.
       items:
         type: string
+    callout__base_class:
+      type: [string, 'null']
+      title: Base class
+      description: Optional BEM base class for the component.
+      default: callout
     callout__attributes:
       type: [object, 'null']
       title: Attributes
-      description: Additional attributes for the callout panel.
+      description: Additional HTML attributes for the outer container.

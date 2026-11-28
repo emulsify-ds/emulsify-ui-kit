@@ -78,10 +78,10 @@ props:
       description: Heading text or a render array.
       examples: ['Behind the lens']
     media_box__heading_level:
-      type: [integer, string, 'null']
+      type: [integer, 'null']
       title: Heading level
       description: Level of the heading in the page outline.
-      enum: [2, 3, 4, 5, 6, '2', '3', '4', '5', '6', null]
+      enum: [2, 3, 4, 5, 6, null]
       default: 2
     media_box__subheading:
       type: [string, object, 'null']
@@ -290,10 +290,15 @@ props:
       description: Additional classes on the media wrapper.
       items:
         type: string
+    media_box__base_class:
+      type: [string, 'null']
+      title: Base class
+      description: Optional BEM base class for the component.
+      default: media-box
     media_box__attributes:
       type: [object, 'null']
       title: Attributes
-      description: Additional HTML attributes on the media wrapper.
+      description: Additional HTML attributes for the outer container.
 slots:
   media_box__media_content:
     title: Media content

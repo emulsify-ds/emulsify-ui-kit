@@ -78,6 +78,11 @@ props:
       description: Additional classes for the pager wrapper.
       items:
         type: string
+    pager__base_class:
+      type: [string, 'null']
+      title: Base class
+      description: Optional BEM base class for the component.
+      default: pager
     pager__attributes:
       type: [object, 'null']
       title: Attributes

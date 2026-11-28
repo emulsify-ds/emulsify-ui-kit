@@ -54,6 +54,11 @@ props:
       description: Additional classes for the logo wrapper.
       items:
         type: string
+    logo__base_class:
+      type: [string, 'null']
+      title: Base class
+      description: Optional BEM base class for the component.
+      default: logo
     logo__attributes:
       type: [object, 'null']
       title: Attributes

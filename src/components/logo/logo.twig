@@ -1,10 +1,12 @@
 {#
+ # - logo__base_class: BEM base class. Defaults to logo.
  # A logo image with required alternative text and an optional link.
  #
  # Props: logo__src, logo__alt, logo__url, logo__width, logo__height,
  # logo__blockname, logo__modifiers, logo__additional_classes,
  # logo__attributes.
  #}
+{% set logo__base_class = logo__base_class|default('logo') %}
 {% set logo_src = logo__src|default('')|trim %}
 {% set logo_alt = logo__alt|default('')|trim %}
 {% if logo_src and logo_alt %}
@@ -14,12 +16,17 @@
     {% set logo_url = '' %}
   {% endif %}
 
-  {% set logo_attributes = logo__attributes|default({}) %}
-  {% set logo_classes = logo_attributes.class|default([]) %}
-  {% set logo_classes = logo_classes is iterable ? logo_classes : [logo_classes] %}
-  {% set logo_classes = logo_classes|merge(logo__additional_classes|default([]))|merge(logo__blockname ? ['logo'] : []) %}
-  {% set logo_attributes = logo_attributes|merge({
-    class: bem('logo', logo__modifiers, logo__blockname, logo_classes),
+  {% set logo__attributes = logo__attributes|default([]) %}
+  {% if logo__attributes.toArray is defined %}
+    {% set logo__attributes = logo__attributes.toArray() %}
+  {% endif %}
+  {% set logo__classes = logo__attributes.class|default([]) %}
+  {% if logo__classes is not iterable %}
+    {% set logo__classes = [logo__classes] %}
+  {% endif %}
+  {% set logo__classes = logo__additional_classes|default([])|merge(logo__classes)|merge(logo__blockname ? [logo__base_class] : []) %}
+  {% set logo__attributes = logo__attributes|merge({
+    class: bem(logo__base_class, logo__modifiers, logo__blockname, logo__classes),
   }) %}
 
   {% set logo_image %}
@@ -29,13 +36,14 @@
       image__width: logo__width|default(null),
       image__height: logo__height|default(null),
       image__loading: 'eager',
-      image__blockname: 'logo',
+      image__blockname: logo__base_class,
     }, with_context: false) }}
   {% endset %}
 
-  <div {{ add_attributes(logo_attributes) }}>
+  <div {{ add_attributes(logo__attributes) }}>
     {% if logo_url %}
-      <a {{ add_attributes({ class: bem('link', [], 'logo'), href: logo_url }) }}>{{ logo_image }}</a>
+      {% set logo__link_attributes = { class: bem('link', [], logo__base_class), href: logo_url } %}
+      <a {{ add_attributes(logo__link_attributes) }}>{{ logo_image }}</a>
     {% else %}
       {{ logo_image }}
     {% endif %}

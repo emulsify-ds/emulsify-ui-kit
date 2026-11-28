@@ -1,4 +1,5 @@
 {#
+ # - hero__base_class: BEM base class. Defaults to hero.
  # Page introduction with copy, up to two actions, and optional media.
  # Content: hero__heading, hero__heading_level, hero__text, hero__ctas,
  # hero__height, hero__media_type, hero__media_alignment.
@@ -16,15 +17,16 @@
  # Slot: hero__media_content.
  #}
 
+{% set hero__base_class = hero__base_class|default('hero') %}
 {% set media_type = hero__media_type in ['video', 'none'] ? hero__media_type : 'image' %}
 {% set hero_heading_id = hero__id ? 'hero-heading-' ~ hero__id : null %}
-{% set hero_attributes = hero__attributes|default({}) %}
-{% if hero_attributes.toArray is defined %}
-  {% set hero_attributes = hero_attributes.toArray() %}
+{% set hero__attributes = hero__attributes|default([]) %}
+{% if hero__attributes.toArray is defined %}
+  {% set hero__attributes = hero__attributes.toArray() %}
 {% endif %}
-{% set attribute_classes = hero_attributes.class|default([]) %}
-{% set attribute_classes = attribute_classes is iterable ? attribute_classes : [attribute_classes] %}
-{% set hero_classes = hero__additional_classes|default([])|merge(attribute_classes)|merge(hero__blockname ? ['hero'] : []) %}
+{% set hero__attributes = hero__attributes|merge({
+  'aria-labelledby': hero_heading_id ?: hero__attributes['aria-labelledby']|default(null),
+}) %}
 
 {% set media %}
   {% block hero__media_content %}
@@ -85,17 +87,20 @@
 {% endset %}
 
 {% set content %}
-  <div {{ add_attributes(hero_attributes|merge({
-    class: bem('hero', hero__modifiers, hero__blockname, hero_classes),
+  {% set hero__inner_classes = hero__additional_classes|default([])|merge(hero__blockname ? ['hero'] : []) %}
+  {% set hero__inner_attributes = {
+    class: bem(hero__base_class, hero__modifiers, hero__blockname, hero__inner_classes),
     'data-hero-height': hero__height == 'tall' ? 'tall' : 'auto',
     'data-hero-media-type': media_type != 'none' and media|trim ? media_type : 'none',
     'data-hero-media-alignment': hero__media_alignment == 'left' ? 'left' : 'right',
-  })) }}>
-    <div {{ bem('content', [], 'hero') }}>
+  } %}
+  <div {{ add_attributes(hero__inner_attributes) }}>
+    {% set hero__content_attributes = { class: bem('content', [], hero__base_class) } %}
+    <div {{ add_attributes(hero__content_attributes) }}>
       {{ include('@components/heading/heading.twig', {
         heading__content: hero__heading,
         heading__level: hero__heading_level,
-        heading__blockname: 'hero',
+        heading__blockname: hero__base_class,
         heading__modifiers: ['display'],
         heading__attributes: hero_heading_id ? { id: hero_heading_id } : {},
       }, with_context: false) }}
@@ -103,15 +108,17 @@
         {{ include('@components/text/_text.twig', {
           text__element: 'div',
           text__content: hero__text,
-          text__blockname: 'hero',
+          text__blockname: hero__base_class,
         }, with_context: false) }}
       {% endif %}
       {% if actions|trim %}
-        <div {{ bem('actions', [], 'hero') }}>{{ actions }}</div>
+        {% set hero__actions_attributes = { class: bem('actions', [], hero__base_class) } %}
+        <div {{ add_attributes(hero__actions_attributes) }}>{{ actions }}</div>
       {% endif %}
     </div>
     {% if media_type != 'none' and media|trim %}
-      <div {{ bem('media', [], 'hero') }}>{{ media }}</div>
+      {% set hero__media_attributes = { class: bem('media', [], hero__base_class) } %}
+      <div {{ add_attributes(hero__media_attributes) }}>{{ media }}</div>
     {% endif %}
   </div>
 {% endset %}
@@ -125,7 +132,7 @@
   container__spacing: hero__spacing|default('two'),
   container__id: hero__id,
   container__modifiers: hero__container__modifiers,
-  container__attributes: hero_heading_id ? { 'aria-labelledby': hero_heading_id } : {},
+  container__attributes: hero__attributes,
   hero__heading: hero__heading,
   content: content,
 } only %}

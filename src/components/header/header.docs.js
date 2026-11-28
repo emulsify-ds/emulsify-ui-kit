@@ -24,6 +24,8 @@ Give the logo descriptive alternative text and use concise navigation labels. Tr
 
 ## Drupal usage
 
+In a Drupal template, pass the CMS attributes as \`header__attributes: attributes.toArray()\` and isolate the component's context.
+
 Supply a page-unique \`header__id\` to prefix the navigation, dialog, and search IDs. Pass Drupal's menu tree as \`header__items\` and a rendered Form API form through \`header__search_form_content\` when needed. Load the Main Navigation and shared menu toggle, Offcanvas, Search, and Header behaviors through the theme.
 
 ## Theming

@@ -23,6 +23,8 @@ Use concise labels that tell readers what is measured. Include units and provide
 
 ## Drupal usage
 
+In a Drupal template, pass the CMS attributes as \`stats_group__attributes: attributes.toArray()\` and isolate the component's context.
+
 Supply \`stats_group__items\` as a list of objects with \`metric\` and \`description\`. Use the \`stats_group__items_content\` slot for complete custom statistic items, preserving the label and value relationship.
 
 ## Theming

@@ -86,6 +86,11 @@ props:
       description: Extra CSS classes on the wrapper.
       items:
         type: string
+    announcement__base_class:
+      type: [string, 'null']
+      title: Base class
+      description: Optional BEM base class for the component.
+      default: announcement
     announcement__attributes:
       type: [object, 'null']
       title: Attributes

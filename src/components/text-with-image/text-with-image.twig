@@ -1,4 +1,5 @@
 {#
+ # - text_with_image__base_class: BEM base class. Defaults to text-with-image.
  # Section pairing formatted copy with an image or composed media.
  #
  # Props:
@@ -25,16 +26,11 @@
  # Slots:
  # - text_with_image__media_content: Replaces the image with composed media.
  #}
-{% set text_with_image__attributes = text_with_image__attributes|default({}) %}
-{% set extra_classes = text_with_image__attributes.class|default([]) %}
-{% set extra_classes = extra_classes is iterable ? extra_classes : [extra_classes] %}
-{% set extra_classes = extra_classes|merge(text_with_image__additional_classes|default([])) %}
-{% set extra_classes = extra_classes|merge(text_with_image__blockname ? ['text-with-image'] : []) %}
-{% set text_with_image__attributes = text_with_image__attributes|merge({
-  'class': bem('text-with-image', text_with_image__modifiers, text_with_image__blockname, extra_classes),
-  'data-media-alignment': text_with_image__media_alignment == 'right' ? 'right' : 'left',
-  'data-component-focus': text_with_image__focus in ['image', 'text'] ? text_with_image__focus : 'equal',
-}) %}
+{% set text_with_image__base_class = text_with_image__base_class|default('text-with-image') %}
+{% set text_with_image__attributes = text_with_image__attributes|default([]) %}
+{% if text_with_image__attributes.toArray is defined %}
+  {% set text_with_image__attributes = text_with_image__attributes.toArray() %}
+{% endif %}
 {% set text_with_image__heading_level = text_with_image__heading_level in [2, 3, 4, 5, 6, '2', '3', '4', '5', '6'] ? text_with_image__heading_level : 2 %}
 
 {% set media %}
@@ -72,33 +68,43 @@
 {% endset %}
 
 {% set content %}
-  <div {{ add_attributes(text_with_image__attributes) }}>
-    <div {{ bem('content', [], 'text-with-image') }}>
+  {% set text_with_image__inner_attributes = {
+    class: bem(text_with_image__base_class, text_with_image__modifiers, text_with_image__blockname, text_with_image__additional_classes|default([])|merge(text_with_image__blockname ? [text_with_image__base_class] : [])),
+    'data-media-alignment': text_with_image__media_alignment == 'right' ? 'right' : 'left',
+    'data-component-focus': text_with_image__focus in ['image', 'text'] ? text_with_image__focus : 'equal',
+  } %}
+  <div {{ add_attributes(text_with_image__inner_attributes) }}>
+    {% set text_with_image__content_attributes = { class: bem('content', [], text_with_image__base_class) } %}
+    <div {{ add_attributes(text_with_image__content_attributes) }}>
       {% if text_with_image__overline %}
-        <div {{ bem('overline', [], 'text-with-image') }}>{{ text_with_image__overline }}</div>
+        {% set text_with_image__overline_attributes = { class: bem('overline', [], text_with_image__base_class) } %}
+        <div {{ add_attributes(text_with_image__overline_attributes) }}>{{ text_with_image__overline }}</div>
       {% endif %}
       {{ include('@components/heading/heading.twig', {
         heading__content: text_with_image__heading,
         heading__level: text_with_image__heading_level,
-        heading__blockname: 'text-with-image',
+        heading__blockname: text_with_image__base_class,
         heading__modifiers: ['h2'],
       }, with_context: false) }}
       {{ include('@components/text/_text.twig', {
         text__element: 'div',
         text__content: text_with_image__text,
-        text__blockname: 'text-with-image',
+        text__blockname: text_with_image__base_class,
       }, with_context: false) }}
       {% if actions|trim is not empty %}
-        <div {{ bem('actions', [], 'text-with-image') }}>{{ actions }}</div>
+        {% set text_with_image__actions_attributes = { class: bem('actions', [], text_with_image__base_class) } %}
+        <div {{ add_attributes(text_with_image__actions_attributes) }}>{{ actions }}</div>
       {% endif %}
     </div>
     {% if media|trim is not empty %}
-      <div {{ bem('media', [], 'text-with-image') }}>{{ media }}</div>
+      {% set text_with_image__media_attributes = { class: bem('media', [], text_with_image__base_class) } %}
+      <div {{ add_attributes(text_with_image__media_attributes) }}>{{ media }}</div>
     {% endif %}
   </div>
 {% endset %}
 
 {% embed '@layout/container/container.twig' with {
+  container__attributes: text_with_image__attributes,
   container__width: text_with_image__width,
   container__theme: text_with_image__theme,
   container__theme__variation: text_with_image__theme__variation,

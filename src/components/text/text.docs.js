@@ -23,6 +23,8 @@ Break longer content into short sections with descriptive headings. Use a divide
 
 ## Drupal usage
 
+In a Drupal template, pass the CMS attributes as \`text__attributes: attributes.toArray()\` and isolate the component's context.
+
 Pass a rendered text field or a value Drupal has processed through a text format. For a single composed element, pass \`text__element\` and the element's content to the partial with an isolated Twig context.
 
 ## Theming

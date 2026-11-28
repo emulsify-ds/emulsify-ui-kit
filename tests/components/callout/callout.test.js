@@ -70,6 +70,8 @@ test('forwards section props and keeps the heading and formatted copy', () => {
   expect(section.tagName).toBe('SECTION');
   expect(section.id).toBe('section-workshops');
   expect(section.classList.contains('container--quiet')).toBe(true);
+  expect(section.classList.contains('panel')).toBe(true);
+  expect(section.dataset.test).toBe('workshops');
   expect(section.dataset).toMatchObject({
     componentWidth: 'wide',
     componentAlignment: 'right',
@@ -77,8 +79,7 @@ test('forwards section props and keeps the heading and formatted copy', () => {
     componentSpacing: 'two-bottom',
     componentBg: 'true',
   });
-  const panel = section.querySelector('.callout.events__callout.feature.panel');
-  expect(panel.dataset.test).toBe('workshops');
+  const panel = section.querySelector('.callout.events__callout.feature');
   expect(panel.querySelector('h3').textContent.trim()).toBe(
     'Library workshops',
   );

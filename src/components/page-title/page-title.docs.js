@@ -23,6 +23,8 @@ Name the page directly. Use the subheading for short supporting text and the des
 
 ## Drupal usage
 
+In a Drupal template, pass the CMS attributes as \`page_title__attributes: attributes.toArray()\` and isolate the component's context.
+
 Pass the page heading as \`page_title__heading\`. Place the Drupal breadcrumbs render array or Breadcrumbs component in \`page_title__breadcrumbs_content\`. Pass rendered copy and media using \`page_title__description_content\` and \`page_title__media_content\`. Pass up to two actions as \`page_title__ctas\` with content, url, and optional icon and icon_position fields.
 
 ## Theming

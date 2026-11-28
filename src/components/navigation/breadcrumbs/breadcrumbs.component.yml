@@ -51,6 +51,11 @@ props:
       description: Additional classes for the breadcrumb landmark.
       items:
         type: string
+    breadcrumbs__base_class:
+      type: [string, 'null']
+      title: Base class
+      description: Optional BEM base class for the component.
+      default: breadcrumbs
     breadcrumbs__attributes:
       type: [object, 'null']
       title: Attributes

@@ -14,27 +14,31 @@
 {% endif %}
 
 {% if label %}
-  <li {{ bem('item', [], 'social-nav') }}>
+  {% set social__item_attributes = {class: bem('item', [], social__base_class)} %}
+  <li {{ add_attributes(social__item_attributes) }}>
     {% if destination %}
       {% set social_icon %}
         {{ include('@components/icon/icon.twig', {
           icon__name: item.icon|default(label|lower),
-          icon__blockname: 'social-nav',
+          icon__blockname: social__base_class,
           icon__decorative: true,
         }, with_context: false) }}
       {% endset %}
       {% set social_content %}
         {{ social_icon }}
-        <span {{ bem('text', [], 'social-nav', social_icon|trim ? ['visually-hidden'] : []) }}>{{ label|e('html', null, true) }}</span>
+        {% set social__text_attributes = {class: bem('text', [], social__base_class, social_icon|trim ? ['visually-hidden'] : [])} %}
+        <span {{ add_attributes(social__text_attributes) }}>{{ label|e('html', null, true) }}</span>
       {% endset %}
-      {% set link_attrs = bem('link', [], 'social-nav') %}
       {% if drupal_url %}
-        {{ link(social_content, destination, link_attrs.toArray())|render }}
+        {% set social__link_attributes = bem('link', [], social__base_class) %}
+        {{ link(social_content, destination, social__link_attributes.toArray())|render }}
       {% else %}
-        <a {{ add_attributes({class: link_attrs, href: destination}) }}>{{ social_content }}</a>
+        {% set social__link_attributes = {class: bem('link', [], social__base_class), href: destination} %}
+        <a {{ add_attributes(social__link_attributes) }}>{{ social_content }}</a>
       {% endif %}
     {% else %}
-      <span {{ bem('text', [], 'social-nav') }}>{{ label|e('html', null, true) }}</span>
+      {% set social__text_attributes = {class: bem('text', [], social__base_class)} %}
+      <span {{ add_attributes(social__text_attributes) }}>{{ label|e('html', null, true) }}</span>
     {% endif %}
   </li>
 {% endif %}

@@ -54,6 +54,11 @@ props:
       description: Additional CSS classes applied to the navigation wrapper.
       items:
         type: string
+    social__base_class:
+      type: [string, 'null']
+      title: Base class
+      description: Optional BEM base class for the component.
+      default: social-nav
     social__attributes:
       type: [object, 'null']
       title: Navigation attributes

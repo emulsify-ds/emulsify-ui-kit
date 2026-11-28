@@ -117,10 +117,15 @@ props:
       description: Additional classes for the statistics wrapper.
       items:
         type: string
+    stats_group__base_class:
+      type: [string, 'null']
+      title: Base class
+      description: Optional BEM base class for the component.
+      default: stats-group
     stats_group__attributes:
       type: [object, 'null']
       title: Attributes
-      description: Attributes for the statistics wrapper.
+      description: Additional HTML attributes for the outer container.
 slots:
   stats_group__items_content:
     title: Statistics content

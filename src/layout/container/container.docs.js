@@ -23,6 +23,8 @@ Use a short overline, a descriptive heading, and supporting text where needed. G
 
 ## Drupal usage
 
+In a Drupal template, pass the CMS attributes as \`container__attributes: attributes.toArray()\` and isolate the component's context.
+
 Embed \`@layout/container/container.twig\` by path and fill \`container__content\`. Forward layout props from the embedding component and preserve any required props when isolating the Twig context.
 
 ## Theming

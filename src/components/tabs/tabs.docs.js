@@ -23,6 +23,8 @@ Use concise, distinct labels. Keep all panel content local so keyboard selection
 
 ## Drupal usage
 
+In a Drupal template, pass the CMS attributes as \`tabs__attributes: attributes.toArray()\` and isolate the component's context.
+
 Provide a page-unique \`tabs__id\` and stable, unique \`id\` values for items. Tab IDs use \`tabs-{tabs__id}:tab:{id}\`. Panel IDs use \`tabs-{tabs__id}:panel:{id}\`. Link to a panel ID for a direct link. Use the \`tabs__panels_content\` slot for custom panels with matching IDs, \`role="tabpanel"\`, \`aria-labelledby\`, and \`tabindex="0"\`.
 
 ## Theming

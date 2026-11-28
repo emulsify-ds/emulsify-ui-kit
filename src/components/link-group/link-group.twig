@@ -1,4 +1,5 @@
 {#
+ # - link_group__base_class: BEM base class. Defaults to link-group.
  # Props:
  # - link_group__heading, link_group__heading_level, link_group__text: Section introduction.
  # - link_group__items: Links with label, url, optional icon, and optional icon_label.
@@ -13,19 +14,16 @@
  # Slot: link_group__items_content replaces the generated list items.
  #}
 
+{% set link_group__base_class = link_group__base_class|default('link-group') %}
 {% set display = link_group__display == 'boxes' ? 'boxes' : 'button' %}
 {% set nav_label = link_group__nav_label|default('')|trim %}
 {% set group_element = nav_label ? 'nav' : 'div' %}
-{% set group_attributes = link_group__attributes|default({}) %}
-{% set group_classes = group_attributes.class|default([]) %}
-{% set group_classes = group_classes is iterable ? group_classes : [group_classes] %}
-{% set group_classes = group_classes|merge(link_group__additional_classes|default([]))|merge(link_group__blockname ? ['link-group'] : []) %}
-{% set group_attributes = group_attributes|merge({
-  class: bem('link-group', link_group__modifiers, link_group__blockname, group_classes),
-}) %}
-{% if nav_label %}
-  {% set group_attributes = group_attributes|merge({'aria-label': nav_label}) %}
+{% set link_group__attributes = link_group__attributes|default([]) %}
+{% if link_group__attributes.toArray is defined %}
+  {% set link_group__attributes = link_group__attributes.toArray() %}
 {% endif %}
+{% set link_group__attributes = link_group__attributes|merge({ 'data-link-group-display': display }) %}
+
 
 {# Capture CTA output before entering the slot block for Twig.js. #}
 {% set default_items %}
@@ -34,14 +32,15 @@
     {% set url = item.url|default('')|trim %}
     {% if label and url %}
       {% set icon_label = item.icon_label|default('')|trim %}
-      <li {{ bem('item', [], 'link-group') }}>
+      {% set link_group__item_attributes = { class: bem('item', [], link_group__base_class) } %}
+      <li {{ add_attributes(link_group__item_attributes) }}>
         {{ include('@components/cta/cta.twig', {
           cta__text: label,
           cta__url: url,
           cta__modifiers: [display == 'boxes' ? 'clean' : 'primary'],
           cta__icon: display == 'boxes' ? 'arrow-right' : item.icon|default(null),
           cta__icon_position: display == 'boxes' ? 'right' : 'left',
-          cta__additional_classes: ['link-group__link'],
+          cta__additional_classes: [link_group__base_class ~ '__link'],
           cta__attributes: display == 'button' and item.icon and icon_label ? {
             'aria-label': label ~ ' ' ~ icon_label,
           } : {},
@@ -59,9 +58,14 @@
 
 {% set group_markup %}
   {% if items_markup|trim %}
-    <{{ group_element }} {{ add_attributes(group_attributes) }}>
+    {% set link_group__inner_attributes = {
+      class: bem(link_group__base_class, link_group__modifiers, link_group__blockname, link_group__additional_classes|default([])|merge(link_group__blockname ? [link_group__base_class] : [])),
+      'aria-label': nav_label ?: null,
+    } %}
+    <{{ group_element }} {{ add_attributes(link_group__inner_attributes) }}>
       {# Keep list semantics in Safari when markers are hidden. #}
-      <ul {{ bem('list', [], 'link-group') }} role="list">{{ items_markup }}</ul>
+      {% set link_group__list_attributes = { class: bem('list', [], link_group__base_class), role: 'list' } %}
+      <ul {{ add_attributes(link_group__list_attributes) }}>{{ items_markup }}</ul>
     </{{ group_element }}>
   {% endif %}
 {% endset %}
@@ -69,7 +73,7 @@
 {% if group_markup|trim or link_group__heading or link_group__text %}
   {% embed '@layout/container/container.twig' with {
     container__modifiers: link_group__container__modifiers|default([])|merge(['link-group']),
-    container__attributes: { 'data-link-group-display': display },
+    container__attributes: link_group__attributes,
     container__heading: link_group__heading,
     container__heading_level: link_group__heading_level,
     container__text: link_group__text,

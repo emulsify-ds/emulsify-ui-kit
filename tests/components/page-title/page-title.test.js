@@ -103,9 +103,11 @@ test('supports breadcrumbs and media slots with the shared Container controls', 
     componentSpacing: 'half',
   });
   const title = container.querySelector('.library__page-title.page-title');
-  expect(title.matches('.feature.custom')).toBe(true);
+  expect(container.classList.contains('custom')).toBe(true);
+  expect(container.dataset.source).toBe('collection');
+  expect(title.matches('.feature:not(.custom)')).toBe(true);
+  expect(title.hasAttribute('data-source')).toBe(false);
   expect(title.dataset).toMatchObject({
-    source: 'collection',
     pageTitleLayout: 'inline',
     mediaAlignment: 'left',
   });

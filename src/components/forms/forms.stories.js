@@ -7,7 +7,12 @@ import formsTwig from './forms.twig';
 import checkboxTwig from './checkbox/checkbox.twig';
 import radioTwig from './radio/radio.twig';
 import selectTwig from './select/select.twig';
-import textfieldsTwig from './textfields/textfields.twig';
+import fieldsetTwig from './_fieldset.twig';
+import formElementTwig from './_form-element.twig';
+import formLabelTwig from './_form-label.twig';
+import inputTwig from './_input.twig';
+import textareaTwig from './_textarea.twig';
+import ctaTwig from '../cta/cta.twig';
 
 const themeControls = createContainerThemeControls();
 
@@ -66,6 +71,89 @@ export const SelectDropdowns = {
   },
 };
 
+function renderTextfield({ title, help, error, multiline, ...field }) {
+  const helpId = help ? `${field.id}--description` : null;
+  const errorId = error ? `${field.id}--error` : null;
+  const fieldAttributes = {
+    ...field,
+    'aria-describedby': [helpId, errorId].filter(Boolean).join(' ') || null,
+    'aria-invalid': error ? 'true' : null,
+  };
+  const label = formLabelTwig({
+    form_label__attributes: { for: field.id },
+    title,
+    required: field.required,
+  });
+  const children = multiline
+    ? textareaTwig({ textarea__attributes: fieldAttributes })
+    : inputTwig({ input__attributes: fieldAttributes });
+
+  return formElementTwig({
+    label,
+    label_display: 'before',
+    description: { content: help, attributes: { id: helpId } },
+    description_display: 'after',
+    errors: error,
+    error_attributes: { id: errorId },
+    children,
+  });
+}
+
 export const TextfieldsExamples = {
-  render: renderForm(textfieldsTwig),
+  render: renderForm(({ fields }) => {
+    const group = fieldsetTwig({
+      legend: { title: 'Workshop registration' },
+      children: fields.map(renderTextfield).join(''),
+    });
+    const submit = ctaTwig({
+      cta__element: 'button',
+      cta__button_type: 'submit',
+      cta__text: 'Register',
+      cta__modifiers: ['primary'],
+    });
+    return group + submit;
+  }),
+  args: {
+    fields: [
+      {
+        id: 'forms-name',
+        name: 'name',
+        type: 'text',
+        title: 'Name',
+        required: true,
+        autocomplete: 'name',
+      },
+      {
+        id: 'forms-email',
+        name: 'email',
+        type: 'email',
+        title: 'Email address',
+        autocomplete: 'email',
+        required: true,
+        value: 'reader@',
+        help: 'We will send a confirmation to this address.',
+        error: 'Enter a complete email address, such as reader@example.com.',
+      },
+      {
+        id: 'forms-website',
+        name: 'website',
+        type: 'url',
+        title: 'Website',
+        autocomplete: 'url',
+      },
+      {
+        id: 'forms-places',
+        name: 'places',
+        type: 'number',
+        title: 'Places needed',
+      },
+      {
+        id: 'forms-notes',
+        name: 'notes',
+        rows: 3,
+        title: 'Access needs',
+        multiline: true,
+      },
+    ],
+  },
 };

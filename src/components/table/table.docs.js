@@ -23,7 +23,9 @@ Use short labels and put units in headers when they apply to an entire column. U
 
 ## Drupal usage
 
-Pass Drupal's header, rows, footer, and caption variables as \`table__header\`, \`table__rows\`, \`table__footer\`, and \`table__caption\`. Rows keep their \`cells\` arrays. Use \`table__attributes\` for attributes on the table and add \`table__scroll_label\` when a caption does not identify the scroll region.
+In a Drupal template, pass the CMS attributes as \`table__attributes: attributes.toArray()\` and isolate the component's context.
+
+Pass Drupal's header, rows, footer, and caption variables as \`table__header\`, \`table__rows\`, \`table__footer\`, and \`table__caption\`. Rows keep their \`cells\` arrays. The scroll wrapper receives \`table__attributes\`. Add \`table__scroll_label\` when a caption does not identify the scroll region.
 
 ## Theming
 

@@ -50,6 +50,11 @@ props:
       description: Additional classes for the message wrapper.
       items:
         type: string
+    status__base_class:
+      type: [string, 'null']
+      title: Base class
+      description: Optional BEM base class for the component.
+      default: status
     status__attributes:
       type: [object, 'null']
       title: Attributes

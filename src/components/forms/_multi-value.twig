@@ -4,6 +4,7 @@
  * Theme override for an individual form element.
  *
  * Available variables for all fields:
+ * - multi_value__attributes: HTML attributes for the multiple-value wrapper.
  * - multiple: Whether there are multiple instances of the field.
  *
  * Available variables for single cardinality fields:
@@ -20,10 +21,28 @@
  */
 #}
 {% if multiple %}
-  <div class="js-form-item form-item">
+  {% set multi_value__attributes = multi_value__attributes|default([]) %}
+  {% if multi_value__attributes.toArray is defined %}
+    {% set multi_value__attributes = multi_value__attributes.toArray() %}
+  {% endif %}
+  {% set multi_value__classes = multi_value__attributes.class|default([]) %}
+  {% if multi_value__classes is not iterable %}
+    {% set multi_value__classes = [multi_value__classes] %}
+  {% endif %}
+  {% set multi_value__attributes = multi_value__attributes|merge({class: bem('form-item', [], null, multi_value__classes|merge(['js-form-item']))}) %}
+  <div {{ add_attributes(multi_value__attributes) }}>
     {{ table }}
     {% if description.content %}
-      <div{{ description.attributes.addClass('form-item__description') }} >{{ description.content }}</div>
+      {% set multi_value__description_attributes = description['attributes']|default([]) %}
+      {% if multi_value__description_attributes.toArray is defined %}
+        {% set multi_value__description_attributes = multi_value__description_attributes.toArray() %}
+      {% endif %}
+      {% set multi_value__description_classes = multi_value__description_attributes.class|default([]) %}
+      {% if multi_value__description_classes is not iterable %}
+        {% set multi_value__description_classes = [multi_value__description_classes] %}
+      {% endif %}
+      {% set multi_value__description_attributes = multi_value__description_attributes|merge({class: bem('form-item__description', [], null, multi_value__description_classes)}) %}
+      <div {{ add_attributes(multi_value__description_attributes) }}>{{ description.content }}</div>
     {% endif %}
     {% if button %}
       {{ button }}

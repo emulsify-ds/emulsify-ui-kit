@@ -77,6 +77,11 @@ props:
       description: Additional CSS classes applied to the wrapper.
       items:
         type: string
+    search__base_class:
+      type: [string, 'null']
+      title: Base class
+      description: Optional BEM base class for the component.
+      default: search
     search__attributes:
       type: [object, 'null']
       title: Search attributes

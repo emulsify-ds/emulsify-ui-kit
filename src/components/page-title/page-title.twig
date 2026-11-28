@@ -1,4 +1,5 @@
 {#
+ # - page_title__base_class: BEM base class. Defaults to page-title.
  # Page introduction with the page's h1 and optional supporting material.
  #
  # Props:
@@ -20,15 +21,11 @@
  # - page_title__media_content: Composed image or video.
  #}
 
-{% set title_attributes = page_title__attributes|default({}) %}
-{% set title_classes = title_attributes.class|default([]) %}
-{% set title_classes = title_classes is iterable ? title_classes : [title_classes] %}
-{% set title_classes = title_classes|merge(page_title__additional_classes|default([]))|merge(page_title__blockname ? ['page-title'] : []) %}
-{% set title_attributes = title_attributes|merge({
-  class: bem('page-title', page_title__modifiers, page_title__blockname, title_classes),
-  'data-page-title-layout': page_title__layout == 'stacked' ? 'stacked' : 'inline',
-  'data-media-alignment': page_title__media_alignment == 'left' ? 'left' : 'right',
-}) %}
+{% set page_title__base_class = page_title__base_class|default('page-title') %}
+{% set page_title__attributes = page_title__attributes|default([]) %}
+{% if page_title__attributes.toArray is defined %}
+  {% set page_title__attributes = page_title__attributes.toArray() %}
+{% endif %}
 
 {% set breadcrumbs %}
   {% block page_title__breadcrumbs_content %}{{ page_title__breadcrumbs_content }}{% endblock %}
@@ -56,14 +53,24 @@
 {% endset %}
 
 {% set content %}
-  <div {{ add_attributes(title_attributes) }}>
+  {% set page_title__inner_classes = page_title__additional_classes|default([])|merge(page_title__blockname ? ['page-title'] : []) %}
+  {% set page_title__inner_attributes = {
+    class: bem(page_title__base_class, page_title__modifiers, page_title__blockname, page_title__inner_classes),
+    'data-page-title-layout': page_title__layout == 'stacked' ? 'stacked' : 'inline',
+    'data-media-alignment': page_title__media_alignment == 'left' ? 'left' : 'right',
+  } %}
+  <div {{ add_attributes(page_title__inner_attributes) }}>
     {% if breadcrumbs|trim %}
-      <div {{ bem('breadcrumbs', [], 'page-title') }}>{{ breadcrumbs }}</div>
+      {% set page_title__breadcrumbs_attributes = { class: bem('breadcrumbs', [], page_title__base_class) } %}
+      <div {{ add_attributes(page_title__breadcrumbs_attributes) }}>{{ breadcrumbs }}</div>
     {% endif %}
-    <div {{ bem('body', [], 'page-title') }}>
-      <div {{ bem('copy', [], 'page-title') }}>
+    {% set page_title__body_attributes = { class: bem('body', [], page_title__base_class) } %}
+    <div {{ add_attributes(page_title__body_attributes) }}>
+      {% set page_title__copy_attributes = { class: bem('copy', [], page_title__base_class) } %}
+      <div {{ add_attributes(page_title__copy_attributes) }}>
         {% if page_title__overline %}
-          <p {{ bem('overline', [], 'page-title') }}>
+          {% set page_title__overline_attributes = { class: bem('overline', [], page_title__base_class) } %}
+          <p {{ add_attributes(page_title__overline_attributes) }}>
             {% if page_title__overline__url %}
               {{ include('@components/cta/cta.twig', {
                 cta__text: page_title__overline,
@@ -78,26 +85,31 @@
         {{ include('@components/heading/heading.twig', {
           heading__content: page_title__heading|e,
           heading__level: 1,
-          heading__blockname: 'page-title',
+          heading__blockname: page_title__base_class,
         }, with_context: false) }}
         {% if page_title__subheading %}
-          <p {{ bem('subheading', [], 'page-title') }}>{{ page_title__subheading|e }}</p>
+          {% set page_title__subheading_attributes = { class: bem('subheading', [], page_title__base_class) } %}
+          <p {{ add_attributes(page_title__subheading_attributes) }}>{{ page_title__subheading|e }}</p>
         {% endif %}
         {% if description|trim %}
-          <div {{ bem('description', [], 'page-title') }}>{{ description }}</div>
+          {% set page_title__description_attributes = { class: bem('description', [], page_title__base_class) } %}
+          <div {{ add_attributes(page_title__description_attributes) }}>{{ description }}</div>
         {% endif %}
         {% if actions|trim %}
-          <div {{ bem('actions', [], 'page-title') }}>{{ actions }}</div>
+          {% set page_title__actions_attributes = { class: bem('actions', [], page_title__base_class) } %}
+          <div {{ add_attributes(page_title__actions_attributes) }}>{{ actions }}</div>
         {% endif %}
       </div>
       {% if media|trim %}
-        <div {{ bem('media', [], 'page-title') }}>{{ media }}</div>
+        {% set page_title__media_attributes = { class: bem('media', [], page_title__base_class) } %}
+        <div {{ add_attributes(page_title__media_attributes) }}>{{ media }}</div>
       {% endif %}
     </div>
   </div>
 {% endset %}
 
 {% embed '@layout/container/container.twig' with {
+  container__attributes: page_title__attributes,
   container__width: page_title__width|default('wide'),
   container__alignment: page_title__alignment,
   container__theme: page_title__theme,

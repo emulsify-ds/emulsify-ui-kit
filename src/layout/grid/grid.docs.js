@@ -34,6 +34,8 @@ Base placement mixins when arranging parts of one component.
 
 ## Drupal usage
 
+In a Drupal template, pass the CMS attributes as \`grid__attributes: attributes.toArray()\` and isolate the component's context.
+
 Embed \`@layout/grid/grid.twig\` and fill \`grid__content\` with the rendered
 item templates. Each item should be a direct child of the inner grid.
 

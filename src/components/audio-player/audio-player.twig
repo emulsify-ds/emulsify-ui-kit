@@ -1,4 +1,5 @@
 {#
+ # - audio_player__base_class: BEM base class. Defaults to audio-player.
  # Native audio with user-controlled playback and an optional transcript link.
  #
  # Props: audio_player__sources, audio_player__label, audio_player__preload,
@@ -7,6 +8,7 @@
  # audio_player__blockname, audio_player__modifiers,
  # audio_player__additional_classes, audio_player__attributes.
  #}
+{% set audio_player__base_class = audio_player__base_class|default('audio-player') %}
 {% set sources = [] %}
 {% for source in audio_player__sources|default([]) %}
   {% set source_url = (source is iterable ? source.src : source)|default('')|trim %}
@@ -23,35 +25,44 @@
 {% endif %}
 
 {% if sources or transcript_url %}
-  {% set wrapper_attributes = audio_player__attributes|default({}) %}
-  {% set wrapper_classes = wrapper_attributes.class|default([]) %}
-  {% set wrapper_classes = wrapper_classes is iterable ? wrapper_classes : [wrapper_classes] %}
-  {% set wrapper_classes = wrapper_classes|merge(audio_player__additional_classes|default([]))|merge(audio_player__blockname ? ['audio-player'] : []) %}
-  {% set wrapper_attributes = wrapper_attributes|merge({
-    class: bem('audio-player', audio_player__modifiers, audio_player__blockname, wrapper_classes),
+  {% set audio_player__attributes = audio_player__attributes|default([]) %}
+  {% if audio_player__attributes.toArray is defined %}
+    {% set audio_player__attributes = audio_player__attributes.toArray() %}
+  {% endif %}
+  {% set audio_player__classes = audio_player__attributes.class|default([]) %}
+  {% if audio_player__classes is not iterable %}
+    {% set audio_player__classes = [audio_player__classes] %}
+  {% endif %}
+  {% set audio_player__classes = audio_player__additional_classes|default([])|merge(audio_player__classes)|merge(audio_player__blockname ? [audio_player__base_class] : []) %}
+  {% set audio_player__attributes = audio_player__attributes|merge({
+    class: bem(audio_player__base_class, audio_player__modifiers, audio_player__blockname, audio_player__classes),
   }) %}
 
-  <div {{ add_attributes(wrapper_attributes) }}>
+  <div {{ add_attributes(audio_player__attributes) }}>
     {% if sources %}
-      <audio {{ add_attributes({
-        class: bem('player', [], 'audio-player'),
+      {% set audio_player__player_attributes = {
+        class: bem('player', [], audio_player__base_class),
         'aria-label': audio_player__label|default('Audio player'|t),
         preload: audio_player__preload in ['none', 'metadata', 'auto'] ? audio_player__preload : 'none',
-      }) }} controls{% if audio_player__loop is same as(true) %} loop{% endif %}{% if audio_player__muted is same as(true) %} muted{% endif %}{% if audio_player__no_download is same as(true) %} controlslist="nodownload"{% endif %}>
+      } %}
+      <audio {{ add_attributes(audio_player__player_attributes) }} controls{% if audio_player__loop is same as(true) %} loop{% endif %}{% if audio_player__muted is same as(true) %} muted{% endif %}{% if audio_player__no_download is same as(true) %} controlslist="nodownload"{% endif %}>
         {% for source in sources %}
-          <source {{ add_attributes(source.type ? { src: source.src, type: source.type } : { src: source.src }) }}>
+          {% set audio_player__source_attributes = { class: bem('', [], audio_player__base_class), src: source.src, type: source.type ?: null } %}
+          <source {{ add_attributes(audio_player__source_attributes) }}>
         {% endfor %}
         <p>{{ 'Your browser does not support audio playback.'|t }}</p>
         {% if audio_player__no_download is not same as(true) %}
-          <a {{ add_attributes({ href: sources[0].src }) }}>{{ 'Open the audio file'|t }}</a>
+          {% set audio_player__download_attributes = { class: bem('', [], audio_player__base_class), href: sources[0].src } %}
+          <a {{ add_attributes(audio_player__download_attributes) }}>{{ 'Open the audio file'|t }}</a>
         {% endif %}
       </audio>
     {% endif %}
     {% if transcript_url %}
-      <a {{ add_attributes({
-        class: bem('transcript', [], 'audio-player'),
+      {% set audio_player__transcript_attributes = {
+        class: bem('transcript', [], audio_player__base_class),
         href: transcript_url,
-      }) }}>{{ audio_player__transcript_label|default('Read the transcript'|t) }}</a>
+      } %}
+      <a {{ add_attributes(audio_player__transcript_attributes) }}>{{ audio_player__transcript_label|default('Read the transcript'|t) }}</a>
     {% endif %}
   </div>
 {% endif %}

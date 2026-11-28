@@ -25,7 +25,7 @@
   color: var(--clr-heading);
   font-size: font-size('h4');
 
-  &[data-accordion-static-heading] {
+  &.js-accordion__static-heading {
     padding-block: space(12);
   }
 }

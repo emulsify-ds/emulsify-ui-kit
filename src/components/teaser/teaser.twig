@@ -1,4 +1,5 @@
 {#
+ # - teaser__base_class: BEM base class. Defaults to teaser.
  # A standalone preview of one destination.
  #
  # Content props: teaser__heading, teaser__heading_level, teaser__url,
@@ -15,6 +16,7 @@
  # teaser__attributes.
  # Slots: teaser__media_content, teaser__summary_content.
  #}
+{% set teaser__base_class = teaser__base_class|default('teaser') %}
 {% set element = teaser__element == 'div' ? 'div' : 'article' %}
 {% set heading_level = teaser__heading_level in [2, 3, 4, 5, 6] ? teaser__heading_level : 3 %}
 {% set ctas = teaser__ctas|default([])|slice(0, 2) %}
@@ -22,19 +24,24 @@
 {% set heading_url = heading_url|default(ctas[0].url|default('')|trim) %}
 {% set show_media = teaser__show_media is defined and teaser__show_media is not same as(null) ? teaser__show_media : true %}
 
-{% set teaser_attributes = teaser__attributes|default({}) %}
-{% set attribute_classes = teaser_attributes.class|default([]) %}
-{% set attribute_classes = attribute_classes is iterable ? attribute_classes : [attribute_classes] %}
-{% set classes = teaser__additional_classes|default([])|merge(attribute_classes)|merge(teaser__blockname ? ['teaser'] : []) %}
-{% set teaser_attributes = teaser_attributes|merge({
-  class: bem('teaser', teaser__modifiers, teaser__blockname, classes),
+{% set teaser__attributes = teaser__attributes|default([]) %}
+{% if teaser__attributes.toArray is defined %}
+  {% set teaser__attributes = teaser__attributes.toArray() %}
+{% endif %}
+{% set teaser__classes = teaser__attributes.class|default([]) %}
+{% if teaser__classes is not iterable %}
+  {% set teaser__classes = [teaser__classes] %}
+{% endif %}
+{% set teaser__classes = teaser__additional_classes|default([])|merge(teaser__classes)|merge(teaser__blockname ? [teaser__base_class] : []) %}
+{% set teaser__attributes = teaser__attributes|merge({
+  class: bem(teaser__base_class, teaser__modifiers, teaser__blockname, teaser__classes),
   'data-teaser-layout': teaser__layout|default('stacked'),
   'data-teaser-style': teaser__style|default('minimal'),
   'data-teaser-media-alignment': teaser__media__alignment|default('right'),
   'data-teaser-media-shape': teaser__media__shape|default('landscape'),
 }) %}
 {% if teaser__id %}
-  {% set teaser_attributes = teaser_attributes|merge({ id: 'teaser-' ~ teaser__id }) %}
+  {% set teaser__attributes = teaser__attributes|merge({ id: 'teaser-' ~ teaser__id }) %}
 {% endif %}
 
 {% set media %}
@@ -56,7 +63,7 @@
           image__title: teaser__image__title|default(null),
           image__caption: teaser__image__caption|default(null),
           image__credit: teaser__image__credit|default(null),
-          image__blockname: 'teaser',
+          image__blockname: teaser__base_class,
         }, with_context: false) -}}
       {%- endif -%}
     {%- endblock -%}
@@ -71,7 +78,7 @@
         text__element: 'p',
         text__content: teaser__content|e('html', null, true),
         text__base_class: 'summary',
-        text__blockname: 'teaser',
+        text__blockname: teaser__base_class,
       }, with_context: false) -}}
     {%- endif -%}
   {%- endblock -%}
@@ -82,7 +89,7 @@
       {%- if cta.content and cta.url|default('')|trim|default(heading_url) == heading_url -%}
         {{- include('@components/cta/cta.twig', {
           cta__element: 'span',
-          cta__blockname: 'teaser',
+          cta__blockname: teaser__base_class,
           cta__modifiers: ['clean'],
           cta__text: cta.content,
           cta__icon: cta.icon|default(null),
@@ -94,34 +101,42 @@
   {%- endif -%}
 {% endset %}
 
-<{{ element }} {{ add_attributes(teaser_attributes) }}>
-  <div {{ bem('inner', [], 'teaser') }}>
+<{{ element }} {{ add_attributes(teaser__attributes) }}>
+  {% set teaser__inner_attributes = { class: bem('inner', [], teaser__base_class) } %}
+  <div {{ add_attributes(teaser__inner_attributes) }}>
     {% if media|trim %}
-      <div {{ bem('media', [], 'teaser') }}>{{ media }}</div>
+      {% set teaser__media_attributes = { class: bem('media', [], teaser__base_class) } %}
+      <div {{ add_attributes(teaser__media_attributes) }}>{{ media }}</div>
     {% endif %}
-    <div {{ bem('content', [], 'teaser') }}>
+    {% set teaser__content_attributes = { class: bem('content', [], teaser__base_class) } %}
+    <div {{ add_attributes(teaser__content_attributes) }}>
       {% if teaser__overline %}
-        <p {{ bem('overline', [], 'teaser') }}>{{ teaser__overline|e('html', null, true) }}</p>
+        {% set teaser__overline_attributes = { class: bem('overline', [], teaser__base_class) } %}
+        <p {{ add_attributes(teaser__overline_attributes) }}>{{ teaser__overline|e('html', null, true) }}</p>
       {% endif %}
       {{ include('@components/heading/heading.twig', {
         heading__level: heading_level,
         heading__content: teaser__heading|e('html', null, true),
         heading__url: heading_url,
-        heading__blockname: 'teaser',
+        heading__blockname: teaser__base_class,
         heading__link_base_class: 'heading-link',
         heading__link_blockname: 'teaser',
         heading__modifiers: ['h4'],
       }, with_context: false) }}
       {% if teaser__subheading %}
-        <p {{ bem('subheading', [], 'teaser') }}>{{ teaser__subheading|e('html', null, true) }}</p>
+        {% set teaser__subheading_attributes = { class: bem('subheading', [], teaser__base_class) } %}
+        <p {{ add_attributes(teaser__subheading_attributes) }}>{{ teaser__subheading|e('html', null, true) }}</p>
       {% endif %}
       {% if summary|trim %}
-        <div {{ bem('summary-wrapper', [], 'teaser') }}>{{ summary }}</div>
+        {% set teaser__summary_wrapper_attributes = { class: bem('summary-wrapper', [], teaser__base_class) } %}
+        <div {{ add_attributes(teaser__summary_wrapper_attributes) }}>{{ summary }}</div>
       {% endif %}
       {% if teaser__meta %}
-        <dl {{ bem('meta', [], 'teaser') }}>
+        {% set teaser__meta_attributes = { class: bem('meta', [], teaser__base_class) } %}
+        <dl {{ add_attributes(teaser__meta_attributes) }}>
           {% for item in teaser__meta %}
-            <div {{ bem('meta-item', [], 'teaser') }}>
+            {% set teaser__meta_item_attributes = { class: bem('meta-item', [], teaser__base_class) } %}
+            <div {{ add_attributes(teaser__meta_item_attributes) }}>
               <dt>{{ item.label|e('html', null, true) }}</dt>
               <dd>{{ item.value|e('html', null, true) }}</dd>
             </div>
@@ -129,7 +144,8 @@
         </dl>
       {% endif %}
       {% if labels|trim %}
-        <div {{ bem('labels', [], 'teaser') }}>{{ labels }}</div>
+        {% set teaser__labels_attributes = { class: bem('labels', [], teaser__base_class) } %}
+        <div {{ add_attributes(teaser__labels_attributes) }}>{{ labels }}</div>
       {% endif %}
     </div>
   </div>

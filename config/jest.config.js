@@ -3,8 +3,12 @@ export default {
   testEnvironment: 'jsdom',
   testMatch: [
     '<rootDir>/{components,src}/**/*.{test,spec}.{js,mjs,cjs}',
-    '<rootDir>/tests/{components,layout}/**/*.test.js',
+    '<rootDir>/tests/{components,layout,markup}/**/*.test.js',
   ],
+  transform: {
+    'src/base/icons/icons\\.stories\\.js$':
+      '<rootDir>/tests/markup/vite-glob.cjs',
+  },
   collectCoverageFrom: [
     'components/**/*.{js,mjs,cjs}',
     'src/**/*.{js,mjs,cjs}',

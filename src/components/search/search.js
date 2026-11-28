@@ -1,5 +1,5 @@
 Drupal.behaviors.headerSearch = (() => {
-  const selector = '[data-search]';
+  const selector = '.js-search';
   const behaviorId = 'emulsify-search';
   const cleanups = new WeakMap();
 
@@ -9,8 +9,8 @@ Drupal.behaviors.headerSearch = (() => {
   ];
 
   function enhance(search) {
-    const toggle = search.querySelector(':scope > [data-search-toggle]');
-    const panel = search.querySelector(':scope > [data-search-panel]');
+    const toggle = search.querySelector(':scope > .js-search__toggle');
+    const panel = search.querySelector(':scope > .js-search__panel');
     if (
       !toggle ||
       !panel ||
@@ -35,9 +35,15 @@ Drupal.behaviors.headerSearch = (() => {
         const open = panel.hidden;
         setOpen(open);
         if (open) {
-          panel
-            .querySelector('input[type="search"], input[type="text"]')
-            ?.focus();
+          const input = panel.querySelector('.js-search__input');
+          // A caller-supplied form can expose its own native search field.
+          const fallback = () =>
+            [...panel.getElementsByTagName('*')].find(
+              (element) =>
+                element.localName === 'input' &&
+                ['search', 'text'].includes(element.getAttribute('type')),
+            );
+          (input ?? fallback())?.focus();
         }
       },
       { signal },

@@ -259,6 +259,11 @@ props:
       description: Extra classes for the Hero wrapper.
       items:
         type: string
+    hero__base_class:
+      type: [string, 'null']
+      title: Base class
+      description: Optional BEM base class for the component.
+      default: hero
     hero__attributes:
       type: [object, 'null']
       title: Attributes

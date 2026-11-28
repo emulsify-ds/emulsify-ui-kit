@@ -57,7 +57,7 @@ test('renders scoped headers, data cells, and optional footer', () => {
 
   expect(region.dataset.tableScrollLabel).toBe('Room capacities');
   expect(region.querySelector('caption').textContent).toBe('Room capacities');
-  expect(region.querySelector('table').classList).toContain('room-capacities');
+  expect(region.classList).toContain('room-capacities');
   expect(region.querySelectorAll('thead th[scope="col"]')).toHaveLength(2);
   expect(region.querySelector('tbody [data-room="studio"] th').scope).toBe(
     'row',

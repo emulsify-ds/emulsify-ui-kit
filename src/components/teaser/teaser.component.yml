@@ -214,6 +214,11 @@ props:
       description: Extra classes for the wrapper.
       items:
         type: string
+    teaser__base_class:
+      type: [string, 'null']
+      title: Base class
+      description: Optional BEM base class for the component.
+      default: teaser
     teaser__attributes:
       type: [object, 'null']
       title: Attributes

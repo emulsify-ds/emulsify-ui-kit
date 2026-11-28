@@ -27,6 +27,8 @@ Keep labels short and name what the finished layout would contain, such as
 
 ## Drupal usage
 
+In a Drupal template, pass the CMS attributes as \`placeholder__attributes: attributes.toArray()\` and isolate the component's context.
+
 \`\`\`twig
 {% include '@layout/placeholder/placeholder.twig' with {
   placeholder__text: 'Main content'|t,

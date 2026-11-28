@@ -130,6 +130,11 @@ props:
       description: Extra classes for the header.
       items:
         type: string
+    header__base_class:
+      type: [string, 'null']
+      title: Base class
+      description: Optional BEM base class for the component.
+      default: header
     header__attributes:
       type: [object, 'null']
       title: HTML attributes

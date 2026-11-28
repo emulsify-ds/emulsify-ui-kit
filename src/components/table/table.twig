@@ -1,17 +1,21 @@
 {#
+ # - table__base_class: BEM base class. Defaults to table.
  # Data: table__caption, table__header, table__rows, table__footer,
  # table__colgroups, table__empty, table__header_columns.
  # Scroll region: table__scroll_label.
  # Table element: table__blockname, table__modifiers,
  # table__additional_classes, table__attributes.
  #}
-{% set table_attributes = table__attributes|default({}) %}
-{% set table_classes = table_attributes.class|default([]) %}
-{% set table_classes = table_classes is iterable ? table_classes : [table_classes] %}
-{% set table_classes = table_classes|merge(table__additional_classes|default([]))|merge(table__blockname ? ['table'] : []) %}
-{% set table_attributes = table_attributes|merge({
-  class: bem('table', table__modifiers, table__blockname, table_classes),
-}) %}
+{% set table__base_class = table__base_class|default('table') %}
+{% set table__attributes = table__attributes|default([]) %}
+{% if table__attributes.toArray is defined %}
+  {% set table__attributes = table__attributes.toArray() %}
+{% endif %}
+{% set table__classes = table__attributes.class|default([]) %}
+{% if table__classes is not iterable %}
+  {% set table__classes = [table__classes] %}
+{% endif %}
+{% set table__classes = table__classes|merge(['js-table__scroll']) %}
 {% set scroll_label = table__scroll_label|default('')|trim ?: table__caption|default('')|striptags|trim ?: 'Scrollable table'|t %}
 
 {% set header_rows = table__header|default([]) %}
@@ -26,27 +30,45 @@
 {% if body_rows is empty and table__empty is not empty %}
   {% set column_count = 0 %}
   {% for cell in (header_rows|first).cells|default([]) %}
-    {% set column_count = column_count + cell.colspan|default(cell.attributes.colspan|default(1)) %}
+    {% set column_count = column_count + cell.colspan|default(cell['attributes'].colspan|default(1)) %}
   {% endfor %}
   {% set body_rows = [{ cells: [{
     content: table__empty,
     colspan: table__header_columns|default(column_count ?: 1),
-    attributes: { class: ['table__cell--empty'] },
+    'attributes': { class: [table__base_class ~ '__cell--empty'] },
   }] }] %}
 {% endif %}
 
-<div {{ add_attributes({
-  class: bem('scroll', [], 'table'),
+{% set table__attributes = table__attributes|merge({
+  class: bem('scroll', [], table__base_class, table__classes),
   'data-table-scroll-label': scroll_label,
-}) }}>
-  <table {{ add_attributes(table_attributes) }}>
+}) %}
+<div {{ add_attributes(table__attributes) }}>
+  {% set table__table_attributes = {
+    class: bem(table__base_class, table__modifiers, table__blockname, table__additional_classes|default([])|merge(table__blockname ? [table__base_class] : [])|merge(['js-table__table'])),
+  } %}
+  <table {{ add_attributes(table__table_attributes) }}>
     {% if table__caption|default('')|trim %}
       <caption>{{ table__caption|e('html', null, true) }}</caption>
     {% endif %}
     {% for group in table__colgroups|default([]) %}
-      <colgroup {{ add_attributes(group.attributes|default({})) }}>
+      {% set table__colgroup_attributes = group['attributes']|default([]) %}
+      {% if table__colgroup_attributes.toArray is defined %}
+        {% set table__colgroup_attributes = table__colgroup_attributes.toArray() %}
+      {% endif %}
+      {% set table__colgroup_attributes = table__colgroup_attributes|merge({
+        class: bem('', [], table__base_class, table__colgroup_attributes.class|default([])),
+      }) %}
+      <colgroup {{ add_attributes(table__colgroup_attributes) }}>
         {% for column in group.cols|default([]) %}
-          <col {{ add_attributes(column.attributes|default({})) }}>
+          {% set table__column_attributes = column['attributes']|default([]) %}
+          {% if table__column_attributes.toArray is defined %}
+            {% set table__column_attributes = table__column_attributes.toArray() %}
+          {% endif %}
+          {% set table__column_attributes = table__column_attributes|merge({
+            class: bem('', [], table__base_class, table__column_attributes.class|default([])),
+          }) %}
+          <col {{ add_attributes(table__column_attributes) }}>
         {% endfor %}
       </colgroup>
     {% endfor %}
@@ -54,10 +76,18 @@
       {% if rows %}
         <{{ section }}>
           {% for row in rows %}
-            <tr {{ add_attributes(row.attributes|default({})) }}>
+            {% set table__row_attributes = row['attributes']|default([]) %}
+            {% if table__row_attributes.toArray is defined %}
+              {% set table__row_attributes = table__row_attributes.toArray() %}
+            {% endif %}
+            {% set table__row_attributes = table__row_attributes|merge({
+              class: bem('', [], table__base_class, table__row_attributes.class|default([])),
+            }) %}
+            <tr {{ add_attributes(table__row_attributes) }}>
               {% for cell in row.cells|default([]) %}
                 {{ include('@components/table/_table-cell.twig', {
                   table_cell: cell,
+                  table__base_class: table__base_class,
                   default_scope: section == 'thead' ? 'col' : 'row',
                 }, with_context: false) }}
               {% endfor %}

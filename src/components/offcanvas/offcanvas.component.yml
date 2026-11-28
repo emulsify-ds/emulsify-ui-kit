@@ -88,6 +88,11 @@ props:
       description: Additional classes on the wrapper.
       items:
         type: string
+    offcanvas__base_class:
+      type: [string, 'null']
+      title: Base class
+      description: Optional BEM base class for the component.
+      default: offcanvas
     offcanvas__attributes:
       type: [object, 'null']
       title: Attributes

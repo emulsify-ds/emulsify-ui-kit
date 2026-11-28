@@ -1,11 +1,26 @@
-<section class="sb-token-story" data-component-theme="default light">
+{% set typography__base_class = typography__base_class|default('sb-token-story') %}
+{% set typography__attributes = {
+  class: bem(typography__base_class),
+  'data-component-theme': 'default light',
+} %}
+<section {{ add_attributes(typography__attributes) }}>
   <h1>Typography</h1>
   <h2>Type styles</h2>
-  <ul class="sb-token-grid" role="list">
+  {% set typography__grid_attributes = {
+    class: bem('sb-token-grid'),
+    role: 'list',
+  } %}
+  <ul {{ add_attributes(typography__grid_attributes) }}>
     {% for name, properties in styles %}
-      <li class="sb-token-card">
+      {% set typography__card_attributes = { class: bem('sb-token-card') } %}
+      <li {{ add_attributes(typography__card_attributes) }}>
         <h3>{{ name }}</h3>
-        <p style="{% for property, value in properties %}{{ property }}: {{ value }}; {% endfor %}">Emulsify UI Kit</p>
+        {% set typography__sample_style %}{% for property, value in properties %}{{ property }}: {{ value }}; {% endfor %}{% endset %}
+        {% set typography__sample_attributes = {
+          class: bem('', [], typography__base_class),
+          style: typography__sample_style,
+        } %}
+        <p {{ add_attributes(typography__sample_attributes) }}>Emulsify UI Kit</p>
         {% include '../../util/_copy-usage.twig' with { usage: "@include typography('" ~ name ~ "');" } only %}
       </li>
     {% endfor %}

@@ -23,6 +23,8 @@ Use a label that describes the scope of the search. Give search landmarks distin
 
 ## Drupal usage
 
+Pass the CMS attribute map with \`search__attributes: attributes.toArray()\` and isolate the component's context with \`with_context: false\`.
+
 Set \`search__action\` and \`search__input_name\` to match the search route. Pass a Drupal search block in \`search__form_content\` to replace the built-in GET form. The supplied form should have its own accessible input label and a submit control.
 
 ## Theming

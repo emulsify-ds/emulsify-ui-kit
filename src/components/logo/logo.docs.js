@@ -23,6 +23,8 @@ Use the brand name in the text alternative. Choose an image asset that remains l
 
 ## Drupal usage
 
+In a Drupal template, pass the CMS attributes as \`logo__attributes: attributes.toArray()\` and isolate the component's context.
+
 Pass the image URL and text alternative as \`logo__src\` and \`logo__alt\`. Set \`logo__url\` when the logo should navigate. Intrinsic dimensions reserve the space before the image loads.
 
 ## Theming

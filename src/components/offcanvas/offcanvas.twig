@@ -1,4 +1,5 @@
 {#
+ # - offcanvas__base_class: BEM base class. Defaults to offcanvas.
  # Props:
  # - offcanvas__id: Unique dialog ID. Defaults to a slug of the heading.
  # - offcanvas__heading: Dialog heading and accessible name.
@@ -17,6 +18,7 @@
  # - offcanvas__body_content: Replace the default body.
  # - offcanvas__footer_content: Replace the default footer.
  #}
+{% set offcanvas__base_class = offcanvas__base_class|default('offcanvas') %}
 {% set heading = offcanvas__heading|default('')|trim ?: 'Details'|t %}
 {% set level = offcanvas__heading_level in [2, 3, 4, 5, 6] ? offcanvas__heading_level : 2 %}
 {% set dialog_id = offcanvas__id|default('offcanvas-' ~ heading|lower|replace({' ': '-', '_': '-'})|url_encode) %}
@@ -26,16 +28,20 @@
 
 {% set theme = offcanvas__theme|default('') %}
 {% set variation = offcanvas__theme__variation|default(theme in ['light', 'dark'] ? theme : 'light') %}
-{% set wrapper_attributes = offcanvas__attributes|default({}) %}
-{% set wrapper_classes = wrapper_attributes.class|default([]) %}
-{% set wrapper_classes = wrapper_classes is iterable ? wrapper_classes : [wrapper_classes] %}
-{% set wrapper_classes = wrapper_classes|merge(offcanvas__additional_classes|default([])) %}
-{% set wrapper_attributes = wrapper_attributes|merge({
-  class: bem('offcanvas', offcanvas__modifiers, offcanvas__blockname, wrapper_classes|merge(offcanvas__blockname ? ['offcanvas'] : [])),
-  'data-offcanvas': 'true',
+{% set offcanvas__attributes = offcanvas__attributes|default([]) %}
+{% if offcanvas__attributes.toArray is defined %}
+  {% set offcanvas__attributes = offcanvas__attributes.toArray() %}
+{% endif %}
+{% set offcanvas__classes = offcanvas__attributes.class|default([]) %}
+{% if offcanvas__classes is not iterable %}
+  {% set offcanvas__classes = [offcanvas__classes] %}
+{% endif %}
+{% set offcanvas__classes = offcanvas__additional_classes|default([])|merge(offcanvas__classes)|merge(offcanvas__blockname ? ['offcanvas'] : [])|merge(['js-offcanvas']) %}
+{% set offcanvas__attributes = offcanvas__attributes|merge({
+  class: bem(offcanvas__base_class, offcanvas__modifiers, offcanvas__blockname, offcanvas__classes),
 }) %}
 {% if theme or offcanvas__theme__variation %}
-  {% set wrapper_attributes = wrapper_attributes|merge({
+  {% set offcanvas__attributes = offcanvas__attributes|merge({
     'data-component-theme': 'default ' ~ (variation == 'dark' ? 'dark' : 'light'),
   }) %}
 {% endif %}
@@ -49,17 +55,16 @@
   cta__element: 'button',
   cta__button_type: 'button',
   cta__modifiers: ['primary'],
-  cta__additional_classes: ['offcanvas__trigger'],
+  cta__additional_classes: [offcanvas__base_class ~ '__trigger', 'js-offcanvas__trigger'],
   cta__attributes: {
     hidden: true,
-    'data-offcanvas-trigger': 'true',
     'aria-haspopup': 'dialog',
     'aria-expanded': 'false',
     'aria-controls': dialog_id,
   },
 } %}
 
-<div {{ add_attributes(wrapper_attributes) }}>
+<div {{ add_attributes(offcanvas__attributes) }}>
   {% if trigger_content|trim %}
     {% embed '@components/cta/cta.twig' with trigger_props|merge({ trigger_content: trigger_content, offcanvas__heading: offcanvas__heading }) only %}
       {% block cta__content %}{{ trigger_content }}{% endblock %}
@@ -68,30 +73,34 @@
     {{ include('@components/cta/cta.twig', trigger_props, with_context: false) }}
   {% endif %}
 
-  <dialog open {{ add_attributes({
+  {% set offcanvas__dialog_attributes = {
     id: dialog_id,
-    class: bem('dialog', [], 'offcanvas'),
+    class: bem('dialog', [], offcanvas__base_class, ['js-offcanvas__dialog']),
     'aria-labelledby': heading_id,
     'data-offcanvas-type': type,
     'data-offcanvas-direction': type == 'pane' ? direction : null,
-  }) }}>
-    <div {{ bem('header', [], 'offcanvas') }}>
-      <h{{ level }} {{ add_attributes({
+  } %}
+  <dialog open {{ add_attributes(offcanvas__dialog_attributes) }}>
+    {% set offcanvas__header_attributes = { class: bem('header', [], offcanvas__base_class) } %}
+    <div {{ add_attributes(offcanvas__header_attributes) }}>
+      {% set offcanvas__heading_attributes = {
         id: heading_id,
-        class: bem('heading', [], 'offcanvas', offcanvas__show_heading is same as(false) ? ['visually-hidden'] : []),
-      }) }}>{{ heading|e('html', null, true) }}</h{{ level }}>
+        class: bem('heading', [], offcanvas__base_class, offcanvas__show_heading is same as(false) ? ['visually-hidden'] : []),
+      } %}
+      <h{{ level }} {{ add_attributes(offcanvas__heading_attributes) }}>{{ heading|e('html', null, true) }}</h{{ level }}>
       {{ include('@components/cta/cta.twig', {
         cta__text: 'Close'|t,
         cta__element: 'button',
         cta__button_type: 'button',
         cta__modifiers: ['clean'],
         cta__icon: 'xmark',
-        cta__additional_classes: ['offcanvas__close'],
-        cta__attributes: { hidden: true, 'data-offcanvas-close': 'true' },
+        cta__additional_classes: [offcanvas__base_class ~ '__close', 'js-offcanvas__close'],
+        cta__attributes: { hidden: true },
       }, with_context: false) }}
     </div>
 
-    <div {{ bem('content', [], 'offcanvas') }}>
+    {% set offcanvas__content_attributes = { class: bem('content', [], offcanvas__base_class) } %}
+    <div {{ add_attributes(offcanvas__content_attributes) }}>
       {% block offcanvas__body_content %}{{ offcanvas__body_content ?? offcanvas__content }}{% endblock %}
     </div>
 
@@ -99,7 +108,8 @@
       {% block offcanvas__footer_content %}{{ offcanvas__footer_content ?? offcanvas__suffix }}{% endblock %}
     {% endset %}
     {% if footer_content|trim %}
-      <footer {{ bem('suffix', [], 'offcanvas') }}>{{ footer_content }}</footer>
+      {% set offcanvas__suffix_attributes = { class: bem('suffix', [], offcanvas__base_class) } %}
+      <footer {{ add_attributes(offcanvas__suffix_attributes) }}>{{ footer_content }}</footer>
     {% endif %}
   </dialog>
 </div>

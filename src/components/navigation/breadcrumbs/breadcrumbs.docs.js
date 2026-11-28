@@ -23,6 +23,8 @@ Use short page titles and preserve the site's ancestor order.
 
 ## Drupal usage
 
+Pass the CMS attribute map with \`breadcrumbs__attributes: attributes.toArray()\` and isolate the component's context with \`with_context: false\`.
+
 Pass the Drupal breadcrumb array as \`breadcrumbs__items\`, with \`text\` and an optional \`url\` on each item. Include the current page as the last item.
 
 ## Theming
