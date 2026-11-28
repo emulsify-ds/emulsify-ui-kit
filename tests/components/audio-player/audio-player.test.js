@@ -49,8 +49,10 @@ test('uses native controls with ordered sources and user-initiated playback', ()
     ['/audio/recording.ogg', 'audio/ogg'],
     ['/audio/recording.mp3', null],
   ]);
-  expect(audio.querySelector('a').getAttribute('href')).toBe(
-    '/audio/recording.ogg',
+  const fallback = audio.querySelector('a');
+  expect(fallback.getAttribute('href')).toBe('/audio/recording.ogg');
+  expect(fallback.textContent).toBe(
+    'Your browser does not support audio playback. Open the audio file.',
   );
 });
 
@@ -71,6 +73,9 @@ test('forwards playback preferences without hiding the transcript', () => {
   expect(audio.defaultMuted).toBe(true);
   expect(audio.getAttribute('controlslist')).toBe('nodownload');
   expect(audio.querySelector('a')).toBeNull();
+  expect(audio.querySelector('p').textContent).toBe(
+    'Your browser does not support audio playback.',
+  );
   const transcript = player.querySelector('.audio-player__transcript');
   expect(transcript.getAttribute('href')).toBe('/transcripts/interview');
   expect(transcript.textContent).toBe('Read the interview transcript');
