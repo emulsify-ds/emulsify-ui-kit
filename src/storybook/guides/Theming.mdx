@@ -1,0 +1,46 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+
+<Meta title="Guides/Theming" />
+
+# Theming
+
+Base supplies shared spacing, type, and color tokens. Load its compiled stylesheet in the theme and use semantic roles such as `--clr-body`, `--clr-background`, and `--clr-focus`. A component inherits the roles at its location.
+
+## Use the default theme
+
+Set `data-component-theme="default light"` or `data-component-theme="default dark"` on a containing element. Section components can set it through their theme and theme variation props. Omit both props to inherit the theme. Enable the section's background prop when the section should paint its background role.
+
+The dark variation changes the same role properties that the light variation uses. A component should use the role for its text, links, outlines, and background in both variations. Use the Appearance controls or a dark story to review a different scope in Storybook.
+
+## Add a named theme
+
+Define the named theme's roles in a consuming-theme stylesheet loaded after Base. Base generates the two default variations. Keep theme-specific overrides in the consuming theme.
+
+```css
+[data-component-theme~='studio'][data-component-theme~='light'] {
+  --clr-link: var(--studio-link-light);
+  --clr-link-hover: var(--studio-link-hover-light);
+}
+
+[data-component-theme~='studio'][data-component-theme~='dark'] {
+  --clr-link: var(--studio-link-dark);
+  --clr-link-hover: var(--studio-link-hover-dark);
+}
+```
+
+Define the `--studio-*` values in your theme's tokens. Set `data-component-theme="studio dark"` on the containing element and let the component inherit. Extend the schema and Storybook theme control choices if your theme exposes a new name as a component prop. Verify text, focus, and control contrast in both variations.
+
+## Override one component
+
+Use the component's documented custom properties on a wrapper to scope an override to that instance. The default values come from Base roles.
+
+```css
+.newsletter-actions {
+  --cta-background-color: var(--clr-body);
+  --cta-color: var(--clr-background);
+  --cta-background-color-hover: var(--clr-link);
+  --cta-color-hover: var(--clr-background);
+}
+```
+
+Update shared values in `src/tokens/figma.tokens.json` and run `npm run tokens:build` from the kit. Use the installed-theme setup to rebuild tokens in a consumer. [Token build instructions](https://github.com/emulsify-ds/emulsify-ui-kit#rebuild-tokens-in-an-installed-theme)

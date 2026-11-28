@@ -1,0 +1,26 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+
+<Meta title="Guides/Contributing" />
+
+# Contributing
+
+Start at the repository root with Node.js 24.13.0 or later. Run `nvm use` and `npm ci` to install the locked dependencies.
+
+## Add or refine a component
+
+Use `npm run new:component -- <name>` to scaffold a component. Add `--section` if it should wrap its content in Container. The scaffold creates the component files, a render test, and the system entry. Reuse the shared prop shapes, render Twig with isolated contexts, and assemble attributes through the prefixed prop and named element maps. Add component dependencies to the manifest.
+
+Write the component's stories with `autodocs` and keep the Testing checklist under Accessibility in its docs. Refresh the markup snapshots after changing rendered output and review the diff. [Component contract](https://github.com/emulsify-ds/emulsify-ui-kit/blob/main/AGENTS.md#component-contract) · [Design decisions](https://github.com/emulsify-ds/emulsify-ui-kit/blob/main/docs/design-decisions.md)
+
+```sh
+npm test -- --updateSnapshot --runTestsByPath tests/markup/markup.test.js
+npm run validate
+npm run storybook-build
+npm run a11y
+```
+
+Use Conventional Commits and run Husky's commit hooks. Include the updated stories and migration notes when a change affects consumers.
+
+## Use a package when a component needs one
+
+Prefer native HTML and CSS, a Drupal library, or a focused local behavior. If a runtime package is necessary, check its compatibility and declare the tested range in both the system manifest and the root package dependencies. Emulsify CLI 2.5.0 or later installs the declared dependencies. [Component npm package guide](https://github.com/emulsify-ds/emulsify-ui-kit/blob/main/docs/component-npm-packages.md)

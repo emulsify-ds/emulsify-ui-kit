@@ -1,37 +1,29 @@
 [![Emulsify Design System](https://user-images.githubusercontent.com/409903/170579210-327abcdd-2c98-4922-87bb-36446a4cc013.svg)](https://www.emulsify.info/)
 
-# Emulsify UI kit vision
+# Emulsify UI Kit 2.0
 
-The Emulsify UI Kit is a tool for designers and front-end engineers to build high-quality user interfaces effectively and efficiently while maintaining WCAG 2.2 AA standards and project performance goals.
+Build Drupal themes with Single Directory Components, a shared token system, and Storybook. The kit includes layout primitives, light and dark themes, and accessible components for content, navigation, and forms.
 
-The Emulsify UI Kit gives users access to a library of prebuilt tokens and components that follow accessibility best practices and are easy to customize. The components in the kit are fully responsive, carefully designed, and can be implemented for modification in every project.
-
-## The goals of the Emulsify UI Kit are to
-
-- Create efficiency in the user interface design process
-- Establish consistency in user interface design
-- Maintain high accessibility standards
-
-The Emulsify UI Kit has two distinct building blocks: the Figma and the code repo. These two items are kept in alignment for a seamless experience.
-
-## What the Emulsify UI Kit is not
-
-- Handcuffs. If using the kit is a barrier to a successful project, do what you need to for your project to be successful and provide feedback on why the kit was a barrier.
-- A "default" visual design. Your visual design work should be tailor-made for each of your clients.
-
-## There are two parts of this UI Kit
-
+- [Storybook](https://emulsify-ds.github.io/emulsify-ui-kit/)
 - [Figma UI Kit](https://www.figma.com/community/file/1141071510618977331)
-- [Storybook](emulsify-ds.github.io/emulsify-ui-kit/)
+- [Contributing and component contract](AGENTS.md)
+- [Design decisions](docs/design-decisions.md)
+- [Migrating from 1.x](docs/migration-2.0.md)
+- [Component npm package guide](docs/component-npm-packages.md)
 
-## Two ways to get started
+## Requirements
+
+- Node.js 24.13.0 or later. The repository selects Node 24 LTS in `.nvmrc`.
+- Emulsify CLI 2.5.0 or later to install this system.
+
+## Get started
 
 ### Use the Emulsify CLI
 
-Use Node.js 24.13.0 or newer and run these commands from the directory where you want to create the Drupal starter.
+Run these commands from the directory where you want to create the Drupal starter.
 
 ```sh
-npm install -g @emulsify/cli@2.4.1
+npm install -g @emulsify/cli@2.5.0
 emulsify init "Emulsify Drupal Starter" . --platform drupal --yes
 cd emulsify_drupal_starter
 emulsify system install \
@@ -41,7 +33,7 @@ emulsify system install \
 
 Replace `release-2.x` with the tag or branch you want to install.
 
-Emulsify CLI 2.5.0 or later installs the npm packages a component declares. The 2.0 kit has no component package declarations and uses CLI 2.4.1 in CI. [Component npm package guide](docs/component-npm-packages.md)
+Emulsify CLI 2.5.0 or later installs the npm packages a component declares. The 2.0 kit installs without component package declarations. [Component npm package guide](docs/component-npm-packages.md)
 
 ### Deploy to Netlify
 
@@ -69,13 +61,9 @@ Add `"tokens:build": "node ./src/tokens/build-tokens.mjs"` to `scripts` in the t
 
 ## Creating a component
 
-A complete component meets the following criteria:
+Run `npm run new:component -- <name>` to create the source, schema, docs, story, test, and system manifest entry. Add `--section` for a component that uses Container for width, spacing, and theme.
 
-1. Design tokens are defined as their own set in Figma, in the Token Studio plugin, and they use references to values defined in `semantic` as much as possible.
-2. The component has an independent frame in Figma.
-3. Use the generated Base tokens and expose component custom properties for local overrides. See the CTA example below.
-4. A component's story connects to the corresponding Figma frame, defined in `config/configma.json`.
-5. The component passes WCAG 2.2 AA.
+Use Base design tokens and expose component custom properties for local overrides. When a Figma frame is available, link it in the story through `config/configma.json`. Follow the component contract and WCAG 2.2 AA baseline. [Contributor guide](AGENTS.md#component-contract)
 
 ## Example component
 
@@ -124,8 +112,17 @@ npm ci
 npm run develop
 ```
 
-Before opening a pull request, run `npm run validate` and `npm run storybook-build`.
-Validation includes lint, the component contract, release tests, Sass tests, and Jest.
+| Command | Use |
+| --- | --- |
+| `npm run develop` | Watch assets and run Storybook together. |
+| `npm run build` | Build Drupal templates and assets. |
+| `npm run storybook` | Start Storybook locally. |
+| `npm run storybook-build` | Build Drupal assets and export static Storybook. |
+| `npm run validate` | Run lint, contract, release, Sass, and Jest checks. |
+| `npm run a11y` | Build Storybook and run the WCAG accessibility gate. |
+| `npm run tokens:build` | Regenerate Base tokens from Tokens Studio source. |
+
+Before opening a pull request, run `npm run validate`, `npm run storybook-build`, and `npm run a11y`.
 
 ### Releases
 
@@ -155,6 +152,12 @@ administrators, so a token owned
 by an administrator can push the version commit. The workflow uses this token
 for checkout, the version commit, tags, and the GitHub release; it falls back to
 `GITHUB_TOKEN` for repositories whose rules already permit the workflow token.
+
+## License
+
+Emulsify UI Kit is licensed under GPL-3.0-or-later. [License text](LICENSE)
+
+The Sentinel font license permits redistribution in this repository, confirmed on 28 November 2026.
 
 ### Contributors
 

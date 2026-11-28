@@ -2,11 +2,11 @@
 
 ## Requirements
 
-Use Node.js 24.13.0 or newer.
-
-The 2.0 kit installs with Emulsify CLI 2.4.1. A system with component `npmDependencies` requires Emulsify CLI 2.5.0 or later. The kit's 2.0 manifest has no package declarations. [Component npm package guide](component-npm-packages.md)
+Use Node.js 24.13.0 or later and install the system with Emulsify CLI 2.5.0 or later. The CLI supports component `npmDependencies`. The kit's 2.0 manifest has no package declarations. [Component npm package guide](component-npm-packages.md)
 
 To rebuild tokens in an installed theme, add `style-dictionary` and `@tokens-studio/sd-transforms` as development dependencies. [Theme token setup](../README.md#rebuild-tokens-in-an-installed-theme)
+
+Emulsify UI Kit 2.0 is distributed under GPL-3.0-or-later. [License text](../LICENSE)
 
 ## Paths and namespaces
 
@@ -20,7 +20,7 @@ Repository Jest suites that use Twig or other test tools now live under `tests/c
 
 Replace JSX decorators in `.stories.js` with Twig render callbacks. For themed previews, pass a `withStorybookContainer()` callback to `renderTwig()`, and map component args inside that callback. See the [Storybook conventions](../AGENTS.md#storybook-conventions).
 
-Move custom Welcome pages and examples from `src/components/docs/` to `src/storybook/`. Use the project's `examples` structure implementation and `@examples` Twig namespace for shared example templates. Example styles now build under `dist/storybook/`.
+Move custom Welcome pages and examples from `src/components/docs/` to `src/storybook/`. Use the project's `examples` structure implementation and `@examples` Twig namespace for shared example templates. Example styles now build under `dist/storybook/`. Put standalone MDX documentation in `src/storybook/guides/` and load component docs from the adjacent `.docs.js`.
 
 Update bookmarks, embeds, and other links to renamed Storybook entries.
 
@@ -40,8 +40,8 @@ Update bookmarks, embeds, and other links to renamed Storybook entries.
 | `components-call-to-action--call-to-action` | `components-callout--callout` |
 | `components-headers-page-title--*` | `components-page-title--*` |
 | `components-media-*` | `components-*` |
-| `components-button--*` | `deprecated-button--*` |
-| `components-typography-links--*` | `deprecated-link--*` |
+| `components-button--*` | `components-cta--docs` |
+| `components-typography-links--*` | `components-cta--docs` for action links. Base styles plain text anchors. |
 | `components-typography--headings` | `components-heading--heading` |
 | `components-typography--random` | `components-text--inline-elements` |
 | `components-typography--blockquote` | `components-blockquote--bar-left` |
@@ -111,7 +111,7 @@ Use `--mo-duration` and `--mo-easing` for the shared motion defaults. The headin
 
 ### Component tokens
 
-The Tokens Studio `components/*` and `storybook` sets remain available for design work. The pipeline emits shared tokens from `global`, `semantic`, and the default theme sets. Migrate component-specific global properties such as `--status-color-warning-bg`, `--radius-fieldset`, and `--button-primary-*` to the relevant component's local custom-property hooks. The component migration entries will name each hook as those components are refined.
+The Tokens Studio `components/*` and `storybook` sets remain available for design work. The pipeline emits shared tokens from `global`, `semantic`, and the default theme sets. Migrate component-specific global properties such as `--status-color-warning-bg`, `--radius-fieldset`, and `--button-primary-*` to the relevant component's local custom-property hooks. Find available hooks in each component's Storybook Theming section.
 
 ## Breakpoints
 
@@ -198,6 +198,8 @@ The updated Emulsify system installs and registers `./src/base/` and `./src/layo
 
 ### New components
 
+- **Hero** presents a page introduction with optional media and up to two calls to action. [Hero props](#hero)
+- **Teaser** presents a single linked item in a grid or list, including a card variant. [Card migration](#card--teaser)
 - **Detail List** groups labels and values in a description list, with optional decorative icons. Pass facts in `detail_list__items` and follow-up content in `detail_list__suffix_content`. Use the shared container props for the section.
 - **Resource List** groups plain resource links and optional dates under a section heading. Set the heading level with `resource_list__heading_level`. File type and size are part of each link’s name.
 - **Aside** adds a compact list of supporting facts and up to two CTAs inside an existing layout. Set `aside__label` to distinguish complementary landmarks. Use `aside__list_content` to replace the list while keeping the CTAs.
@@ -387,7 +389,7 @@ Media stacks below the copy on narrow sections and sits beside it at wider width
 
 ### Tags
 
-- Rename `items` to `tags__items`, the `tags__items` block to `tags__items_content`, and `tags__addition_classes` to `tags__additional_classes`. Use `tags__blockname` or `tags__additional_classes` for custom classes formerly supplied via `tags__base_class`.
+- Rename `items` to `tags__items`, the `tags__items` block to `tags__items_content`, and `tags__addition_classes` to `tags__additional_classes`. Use `tags__base_class` to override the BEM block or `tags__additional_classes` to append classes.
 - Items keep `title`, `url`, and `color`. The color tints the background while text uses the active theme foreground. Use `.tags__link` for styling linked and static labels.
 
 ### Status
@@ -399,14 +401,14 @@ Media stacks below the copy on narrow sections and sits beside it at wider width
 ### Table
 
 - Replace the `tables` SDC and `@components/tables/tables.twig` with `table` and `@components/table/table.twig`.
-- Prefix `caption`, `header`, `rows`, `footer`, `empty`, `header_columns`, and `colgroups` with `table__`. Pass HTML attributes as `table__attributes` and use `table__blockname` or `table__additional_classes` in place of `table__base_class`.
+- Prefix `caption`, `header`, `rows`, `footer`, `empty`, `header_columns`, and `colgroups` with `table__`. Pass HTML attributes as `table__attributes` on the scroll wrapper. Use `table__base_class` to override the BEM block.
 - Use `tag: 'th'` for row headings. The template sets column scope in the header and row scope for other heading cells. Set `scope` explicitly for grouped headers. Use `.table__cell` for cell styling.
 - Attach the Table behavior with Drupal once to enable named keyboard scrolling when the table overflows. Its label defaults to the caption. Set `table__scroll_label` for a distinct name when the table has no caption.
 
 ### Embed
 
 - Replace the `embed_content` prop with `embed__iframe` for trusted markup. Rename the `embed_content` slot to `embed__content`. Every iframe needs a descriptive, nonempty `title`; markup containing untitled iframes is omitted.
-- Use `embed__src` and `embed__title` to generate an iframe from a URL. Use `embed__container__modifiers` for Container modifiers and the shared `embed__blockname` or `embed__additional_classes` in place of `embed__base_class`.
+- Use `embed__src` and `embed__title` to generate an iframe from a URL. Use `embed__container__modifiers` for Container modifiers and `embed__base_class` to override the BEM block.
 - Pass `embed__heading_level` as an integer from 2 to 6. Custom aspect ratios take a positive number or two positive numbers separated by a slash, such as `21 / 9`.
 
 ### Audio Player
@@ -417,7 +419,7 @@ Media stacks below the copy on narrow sections and sits beside it at wider width
 
 ### Logo
 
-- Pass `logo__src` and `logo__alt` in place of `image_src` and `image_alt`. Both are required, including in Header branding overrides. Use the shared block name or class props in place of `logo__base_class`.
+- Pass `logo__src` and `logo__alt` in place of `image_src` and `image_alt`. Both are required, including in Header branding overrides. Use `logo__base_class` to override the BEM block.
 - Supply `logo__url: '/'` to keep the former default home link. Omit the URL for a static logo. Logo renders its image directly through Image, and the image alt names the link when present.
 
 ### Link Group
@@ -515,6 +517,8 @@ Supply one `page_title__heading` for the page's h1. Pass a rendered navigation t
 
 ## Removed
 
+- Remove the old token-transformer output and direct imports of global component token properties. The shared Base build expands composite tokens and emits role properties. [Token migration tables](#tokens)
+- Remove the old private package registry settings from any copied `.npmrc`. The kit uses packages from the public npm registry.
+- Replace raw global `attributes` wiring and former JavaScript-only data selectors with explicit component props and static hook classes. [Twig and behavior migration](#twig-attributes-and-classes)
 - Replace the Button and Link SDCs, Twig includes, and Sass imports with CTA or the Base link styles. The Deprecated stories are removed. [CTA prop mappings](#button-and-link--cta)
-- Replace 1.x token custom properties with Base role properties, `space()`, or local component hooks. Remove imports of the transitional token and motion styles. [Token migration tables](#tokens)
 - Seed Storybook controls with `argsFromSchema()` and wrap previews with `withStorybookContainer()`. These replace `mapDataToTwig()`, `controlData.yml`, and `withStorybookPadding()`.

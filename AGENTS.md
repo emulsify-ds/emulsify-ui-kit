@@ -8,6 +8,8 @@ Emulsify UI Kit is a public library of Drupal Single Directory Components with S
 
 Run commands from the repository root. `nvm use` selects Node 24 LTS from `.nvmrc`. The minimum version is 24.13.0. Run `npm ci` to install the locked dependencies.
 
+Install the kit into Drupal with Emulsify CLI 2.5.0 or later. [Installation commands](README.md#use-the-emulsify-cli)
+
 | Command | Use |
 | --- | --- |
 | `npm run develop` | Start the asset watcher and Storybook together. |
@@ -22,8 +24,9 @@ Run commands from the repository root. `nvm use` selects Node 24 LTS from `.nvmr
 | `npm run inspect:components` | Inspect components with Emulsify Core. |
 | `npm run a11y` | Build Storybook and run its accessibility audit. |
 | `npm run tokens:build` | Transform Figma tokens and rebuild the generated token files. |
+| `npm run new:component -- <name>` | Scaffold a component, its render test, and its manifest entry. Add `--section` for a Container wrapper. |
 
-The Tests workflow runs `npm ci` and `npm run validate` on pull requests. It runs `npm run storybook-build` and Percy when the workflow detects relevant changes. GitHub Pages runs `npm run storybook-build`. Create tokens runs `npm run tokens:build`, and Release runs `npm run test:release`. Use `npm run a11y` locally for accessibility work.
+The Tests workflow runs validation, the WCAG 2.2 accessibility audit, and a CLI install check on pull requests. It builds Storybook for Percy when the workflow detects relevant changes. GitHub Pages runs `npm run storybook-build`. Create tokens runs `npm run tokens:build`, and Release runs `npm run test:release`.
 
 ## Directory map
 
@@ -37,8 +40,9 @@ The Tests workflow runs `npm ci` and `npm run validate` on pull requests. It run
 | `src/storybook/` | Welcome, guides, and examples. The `examples` implementation provides the `@examples` Twig namespace. |
 | `assets/` | Fonts, icons, images, audio, and video. |
 | `config/` | Emulsify Core, Figma, Jest, and token build configuration. |
-| `tests/` | Repository-wide contract and release checks. |
-| `docs/` | The [2.0 roadmap](docs/2.0/roadmap.md) and [migration guide](docs/migration-2.0.md). |
+| `scripts/` | Component scaffold and repository scripts. |
+| `tests/` | Repository-wide contracts, component and layout render tests, markup snapshots, Sass tests, and release checks. |
+| `docs/` | [Design decisions](docs/design-decisions.md), [component npm package guide](docs/component-npm-packages.md), and [migration guide](docs/migration-2.0.md). |
 
 Edit source files and regenerate output with the appropriate build. Leave `components/` and the generated `dist/` and `.out/` directories untouched by hand. Edit `src/tokens/figma.tokens.json` and run `npm run tokens:build` to update `_maps.scss`, `_custom-properties.scss`, and `tokens.json` in `src/base/tokens/`.
 
@@ -50,7 +54,7 @@ Edit source files and regenerate output with the appropriate build. Leave `compo
 | Schema | Set `$schema` to `https://git.drupalcode.org/project/drupal/-/raw/HEAD/core/assets/schemas/v1/metadata.schema.json`. Set `name`, `description`, `group`, and `status`. Give every prop `type`, `title`, and `description`. Provide `examples`, `default`, or `enum` for each prop except `*__base_class`, `*__blockname`, `*__modifiers`, `*__additional_classes`, and `*__attributes`. Omit `data:` keys. Use distinct prop and slot names and declare a prop for each entry in `required`. |
 | Twig | Start with a `{# … #}` doc comment that names every prop and slot. Use stable IDs and follow the attribute conventions below. |
 | Stories | Include the `autodocs` tag and set `parameters.docs` from the sibling `.docs.js` module. Write stories without JSX. |
-| Docs | Use this heading order. `## Overview`, `## Anatomy & composition`, `## Variants`, `## Accessibility`, `## Content guidelines`, `## Drupal usage`, `## Theming`, `## Changes from 1.x`. Keep Twig imports out of `.docs.js`. |
+| Docs | Use this heading order. `## Overview`, `## Anatomy & composition`, `## Variants`, `## Accessibility`, `## Content guidelines`, `## Drupal usage`, `## Theming`, `## Changes from 1.x`. Include `### Testing checklist` under Accessibility. Keep Twig imports out of `.docs.js`. |
 | Behavior JS | Call `once()` for JavaScript outside stories, docs, and tests. Select component elements by static `js-` classes. Declare each npm import in `npmDependencies` on every manifest entry whose install directory contains the file. |
 | SCSS | Use color roles and omit hex colors and 1.x token custom properties. Declare package imports using the same rules as behavior JavaScript. |
 | Global | Each `*.component.yml` has a unique basename. `system.emulsify.json` lists exactly the component directories and names only dependencies that exist. |
@@ -62,7 +66,7 @@ Edit source files and regenerate output with the appropriate build. Leave `compo
 1. Bring its component YAML, Twig, SCSS, JavaScript, docs, and stories up to the contract.
 2. Check accessibility against the baseline below and fix failures.
 3. Add a Jest test for any logic. Keep tests that need repository-only tools under `tests/components/` or `tests/layout/`.
-4. Replace button and link includes with `cta`.
+4. Use CTA for prominent actions and plain links in running text.
 5. If it is a section, forward the container props using the shared contract below.
 6. If it needs an npm package, follow [the component npm package guide](docs/component-npm-packages.md).
 7. Update `system.emulsify.json` and [the migration guide](docs/migration-2.0.md) for the change.
@@ -71,6 +75,7 @@ Edit source files and regenerate output with the appropriate build. Leave `compo
 ## Components with npm packages
 
 - Declare packages on component entries and match the effective range in the root `package.json` dependencies. Name each package in the component's Drupal usage documentation. The contract limits a runtime package to one importing component directory.
+- When install directories nest, declare the package on each applicable component entry. The CLI follows component dependencies. The 2.0 kit ships without any component npm declarations.
 - Installed stories, docs, and tests can import local files, Emulsify Core, and packages their component declares. Tests can also import Node built-ins. Keep Base and Layout runtime imports local. Shared helpers can import Emulsify Core.
 - Follow the installation, review, and build instructions in the [component npm package guide](docs/component-npm-packages.md).
 
@@ -110,7 +115,7 @@ render: renderTwig(
 }, with_context: false) }}
 ```
 
-For a PHP component render array (`#type` set to `component`), pass a plain array in the prefixed prop under `#props`, using `$attributes->toArray()`.
+For an SDC include, use the same prop map with the theme's SDC ID. For a PHP component render array (`#type` set to `component`), pass a plain array in the prefixed prop under `#props`, using `$attributes->toArray()`. Empty maps pass SDC prop validation. Verify the actual attachment, contextual links, and Layout Builder markup in Drupal.
 
 ### Root
 
@@ -135,7 +140,7 @@ Build the root attribute map in the component's own `<block>__attributes` prop. 
 
 ### Sections
 
-Normalize and merge section-level attributes into `<block>__attributes` before forwarding it as `container__attributes`. Keep the component's BEM classes and its behavior hook on an inner element.
+Normalize and merge section-level attributes into `<block>__attributes` before forwarding it as `container__attributes`. The Container emits the CMS ID, classes, data, and contextual-link attributes on the section's outermost element. Keep the component's BEM classes and its behavior hook on an inner element.
 
 ```twig
 {% set banner__base_class = banner__base_class|default('banner') %}
@@ -143,24 +148,24 @@ Normalize and merge section-level attributes into `<block>__attributes` before f
 {% if banner__attributes.toArray is defined %}
   {% set banner__attributes = banner__attributes.toArray() %}
 {% endif %}
-{% set banner__attributes = banner__attributes|merge({
-  'aria-labelledby': banner__heading_id,
-}) %}
+{% set banner_heading_id = banner__heading and banner__id is not empty ? 'banner-heading-' ~ banner__id : null %}
+{% if banner_heading_id %}
+  {% set banner__attributes = banner__attributes|merge({ 'aria-labelledby': banner_heading_id }) %}
+{% endif %}
+{% set banner_panel %}
+  {% set banner__inner_attributes = {
+    class: bem(banner__base_class, banner__modifiers, banner__blockname, banner__additional_classes|default([])),
+  } %}
+  <div {{ add_attributes(banner__inner_attributes) }}>
+    {# Render the section heading with banner_heading_id and add the content. #}
+  </div>
+{% endset %}
 {% embed '@layout/container/container.twig' with {
   container__attributes: banner__attributes,
-  banner__base_class: banner__base_class,
-  banner__blockname: banner__blockname,
-  banner__modifiers: banner__modifiers,
-  banner__additional_classes: banner__additional_classes,
+  container__id: banner__id,
+  banner_panel: banner_panel,
 } only %}
-  {% block container__content %}
-    {% set banner__inner_attributes = {
-      class: bem(banner__base_class, banner__modifiers, banner__blockname, banner__additional_classes|default([])),
-    } %}
-    <div {{ add_attributes(banner__inner_attributes) }}>
-      {# Render the section content here. #}
-    </div>
-  {% endblock %}
+  {% block container__content %}{{ banner_panel }}{% endblock %}
 {% endembed %}
 ```
 
@@ -174,7 +179,6 @@ Define one map per element directly above its tag, including inside loops. Set `
   class: bem('dialog', [], offcanvas__base_class, ['js-offcanvas__dialog']),
   'aria-labelledby': offcanvas__heading_id,
   'data-offcanvas-type': offcanvas__type,
-  'data-component-theme': [offcanvas__theme, offcanvas__theme__variation]|join(' ')|trim ?: null,
 } %}
 <dialog {{ add_attributes(offcanvas__dialog_attributes) }}>
 ```
@@ -228,7 +232,39 @@ The global stylesheet establishes a root query container for standalone componen
 | `focus`, `focus-styles`, `visually-hidden` | Apply the shared focus treatment, reuse its outline declarations, or hide content visually while keeping it available to assistive technology. |
 | `motion-safe`, `transition($properties, $duration: 0.3s, $delay: 0ms, $allow-discrete: false)` | Apply motion only when the user expresses no reduced-motion preference. |
 
-The generated token maps supply spacing, breakpoints, and typography. The global focus treatment uses `--clr-focus`. The container and grid both establish query containers on their outer and inner wrappers. Use the Base/Placement guide for an example of scoped 12-track placement inside a section.
+The generated token maps supply spacing, breakpoints, and typography. The global focus treatment uses `--clr-focus`. Container and Grid establish query containers on their outer and inner wrappers. Set `--content-width-narrow`, `--content-width`, `--content-width-wide`, or `--content-width-full` on a wrapper to scope Container's width. Scope `--grid-spacing` for a custom gap. [Base/Placement guide](src/storybook/guides/Placement.mdx)
+
+```scss
+@use '../../base' as *;
+
+.feature {
+  container-type: inline-size;
+  padding: space(24);
+  color: var(--clr-body);
+}
+
+.feature__tracks {
+  @include grid-tracks;
+}
+
+.feature__description {
+  @include grid-column(5);
+}
+
+.feature__media {
+  @include grid-column(7, $start: 6);
+}
+
+.feature__heading {
+  @include typography(h2);
+  color: var(--clr-heading);
+}
+
+.feature__link {
+  @include focus;
+  @include link-underline;
+}
+```
 
 ## Traps
 
@@ -255,6 +291,8 @@ Meet WCAG 2.2 AA and follow the WAI-ARIA Authoring Practices for interactive pat
 - Put motion behind `prefers-reduced-motion`.
 - Size interactive targets to at least 24 × 24 CSS pixels.
 - Keep content readable without JavaScript.
+- Use the Testing checklist under Accessibility in each component's Docs tab. Check keyboard operation, screen-reader names and states, reflow at 400% zoom, and contrast in the default light and dark variations.
+- Run `npm run a11y` to check the Storybook stories. Exercise interactive states and Drupal integrations with manual tests as well.
 
 ## Git
 
