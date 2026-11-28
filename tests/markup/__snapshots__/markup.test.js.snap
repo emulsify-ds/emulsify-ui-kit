@@ -4994,7 +4994,7 @@ exports[`Components/Forms Checkboxes 1`] = `
                   class="form-item--checkbox__item--label"
                   for="checkbox0"
                 >
-                   Book repair 
+                  Book repair
                 </label>
               </li>
               <li
@@ -5009,7 +5009,7 @@ exports[`Components/Forms Checkboxes 1`] = `
                   class="form-item--checkbox__item--label"
                   for="checkbox1"
                 >
-                   Printmaking 
+                  Printmaking
                 </label>
               </li>
               <li
@@ -5025,7 +5025,7 @@ exports[`Components/Forms Checkboxes 1`] = `
                   class="form-item--checkbox__item--label form-item--checkbox__item--label__disabled"
                   for="checkbox2"
                 >
-                   Community archives 
+                  Community archives
                 </label>
               </li>
             </ul>
@@ -5081,7 +5081,7 @@ exports[`Components/Forms RadioButtons 1`] = `
                   class="form-item--radio__item--label"
                   for="radio0"
                 >
-                   Morning 
+                  Morning
                 </label>
               </li>
               <li
@@ -5097,7 +5097,7 @@ exports[`Components/Forms RadioButtons 1`] = `
                   class="form-item--radio__item--label"
                   for="radio1"
                 >
-                   Afternoon 
+                  Afternoon
                 </label>
               </li>
               <li
@@ -5114,7 +5114,7 @@ exports[`Components/Forms RadioButtons 1`] = `
                   class="form-item--radio__item--label form-item--radio__item--label__disabled"
                   for="radio2"
                 >
-                   Evening 
+                  Evening
                 </label>
               </li>
             </ul>
@@ -5216,10 +5216,12 @@ exports[`Components/Forms TextfieldsExamples 1`] = `
           method="post"
         >
           <fieldset
-            class="form-fieldset"
+            class="form-fieldset form-item form-wrapper js-form-item js-form-wrapper"
           >
             <legend>
-              Workshop registration
+              <span>
+                Workshop registration
+              </span>
             </legend>
             <div
               class="form-item js-form-item"
@@ -5316,7 +5318,7 @@ exports[`Components/Forms TextfieldsExamples 1`] = `
               />
             </div>
             <div
-              class="form-item"
+              class="form-item js-form-item"
             >
               <label
                 class="form-item__label"
@@ -5324,12 +5326,14 @@ exports[`Components/Forms TextfieldsExamples 1`] = `
               >
                 Access needs
               </label>
-              <textarea
-                class="form-item__textfield"
-                id="forms-notes"
-                name="notes"
-                rows="3"
-              />
+              <div>
+                <textarea
+                  class="form-item__textarea form-item__textfield"
+                  id="forms-notes"
+                  name="notes"
+                  rows="3"
+                />
+              </div>
             </div>
           </fieldset>
           <button
@@ -5406,7 +5410,7 @@ exports[`Examples/Basic basic 1`] = `
             >
               <nav
                 aria-label="Main navigation"
-                class="base-menu header main-nav"
+                class="base-menu header js-main-nav js-menu main-nav"
                 data-menu="true"
                 data-menu-collapse-on-overflow="true"
                 id="example-header-navigation"
@@ -5414,7 +5418,7 @@ exports[`Examples/Basic basic 1`] = `
                 <button
                   aria-controls="example-header-navigation--panel"
                   aria-expanded="true"
-                  class="base-menu__toggle cta cta--clean main-nav__toggle"
+                  class="base-menu__toggle cta cta--clean js-menu__toggle main-nav__toggle"
                   data-cta-variant="clean"
                   data-menu-toggle="root"
                   hidden=""
@@ -5437,13 +5441,13 @@ exports[`Examples/Basic basic 1`] = `
                   </span>
                 </button>
                 <div
-                  class="base-menu__panel main-nav__menu-list-wrapper main-nav__menu-list-wrapper--level-0"
+                  class="base-menu__panel js-menu__root-panel main-nav__menu-list-wrapper main-nav__menu-list-wrapper--level-0"
                   data-menu-root-panel="true"
                   id="example-header-navigation--panel"
                 >
                    
                   <ul
-                    class="base-menu__list main-nav__menu-list main-nav__menu-list--level-0"
+                    class="base-menu__list js-menu__list main-nav__menu-list main-nav__menu-list--level-0"
                   >
                     <li
                       class="base-menu__item main-nav__item main-nav__item--level-0"
@@ -5452,7 +5456,7 @@ exports[`Examples/Basic basic 1`] = `
                         class="base-menu__item-label main-nav__item-label"
                       >
                         <span
-                          class="base-menu__label main-nav__placeholder"
+                          class="base-menu__label js-menu__fallback-label main-nav__placeholder"
                           data-menu-fallback-label="true"
                         >
                           Academics
@@ -5460,7 +5464,7 @@ exports[`Examples/Basic basic 1`] = `
                         <button
                           aria-controls="example-header-navigation--key-0--submenu"
                           aria-expanded="true"
-                          class="base-menu__toggle cta cta--clean main-nav__toggle"
+                          class="base-menu__toggle cta cta--clean js-menu__toggle main-nav__toggle"
                           data-cta-variant="clean"
                           data-menu-toggle="submenu"
                           hidden=""
@@ -5484,7 +5488,7 @@ exports[`Examples/Basic basic 1`] = `
                         </button>
                       </div>
                       <ul
-                        class="base-menu__list main-nav__menu-list main-nav__menu-list--level-1"
+                        class="base-menu__list js-menu__list main-nav__menu-list main-nav__menu-list--level-1"
                         id="example-header-navigation--key-0--submenu"
                       >
                         <li
@@ -5494,7 +5498,7 @@ exports[`Examples/Basic basic 1`] = `
                             class="base-menu__item-label main-nav__item-label"
                           >
                             <a
-                              class="base-menu__link main-nav__link"
+                              class="base-menu__link js-menu__link main-nav__link"
                               href="#"
                             >
                               Menu Item 1 Sub 1
@@ -5508,7 +5512,7 @@ exports[`Examples/Basic basic 1`] = `
                             class="base-menu__item-label main-nav__item-label"
                           >
                             <span
-                              class="base-menu__label main-nav__placeholder"
+                              class="base-menu__label js-menu__fallback-label main-nav__placeholder"
                               data-menu-fallback-label="true"
                             >
                               Menu Item 1 Sub 2
@@ -5516,7 +5520,7 @@ exports[`Examples/Basic basic 1`] = `
                             <button
                               aria-controls="example-header-navigation--key-0--key-1--submenu"
                               aria-expanded="true"
-                              class="base-menu__toggle cta cta--clean main-nav__toggle"
+                              class="base-menu__toggle cta cta--clean js-menu__toggle main-nav__toggle"
                               data-cta-variant="clean"
                               data-menu-toggle="submenu"
                               hidden=""
@@ -5540,7 +5544,7 @@ exports[`Examples/Basic basic 1`] = `
                             </button>
                           </div>
                           <ul
-                            class="base-menu__list main-nav__menu-list main-nav__menu-list--level-2"
+                            class="base-menu__list js-menu__list main-nav__menu-list main-nav__menu-list--level-2"
                             id="example-header-navigation--key-0--key-1--submenu"
                           >
                             <li
@@ -5550,7 +5554,7 @@ exports[`Examples/Basic basic 1`] = `
                                 class="base-menu__item-label main-nav__item-label"
                               >
                                 <a
-                                  class="base-menu__link main-nav__link"
+                                  class="base-menu__link js-menu__link main-nav__link"
                                   href="#"
                                 >
                                   Menu Item 1 Sub Sub 1
@@ -5564,7 +5568,7 @@ exports[`Examples/Basic basic 1`] = `
                                 class="base-menu__item-label main-nav__item-label"
                               >
                                 <a
-                                  class="base-menu__link main-nav__link"
+                                  class="base-menu__link js-menu__link main-nav__link"
                                   href="#"
                                 >
                                   Menu Item 1 Sub Sub 2
@@ -5580,7 +5584,7 @@ exports[`Examples/Basic basic 1`] = `
                             class="base-menu__item-label main-nav__item-label"
                           >
                             <a
-                              class="base-menu__link main-nav__link"
+                              class="base-menu__link js-menu__link main-nav__link"
                               href="#"
                             >
                               Menu Item 1 Sub 3
@@ -5594,7 +5598,7 @@ exports[`Examples/Basic basic 1`] = `
                             class="base-menu__item-label main-nav__item-label"
                           >
                             <a
-                              class="base-menu__link main-nav__link"
+                              class="base-menu__link js-menu__link main-nav__link"
                               href="#"
                             >
                               Menu Item 1 Sub 4
@@ -5610,7 +5614,7 @@ exports[`Examples/Basic basic 1`] = `
                         class="base-menu__item-label main-nav__item-label"
                       >
                         <span
-                          class="base-menu__label main-nav__placeholder"
+                          class="base-menu__label js-menu__fallback-label main-nav__placeholder"
                           data-menu-fallback-label="true"
                         >
                           Admissions
@@ -5618,7 +5622,7 @@ exports[`Examples/Basic basic 1`] = `
                         <button
                           aria-controls="example-header-navigation--key-1--submenu"
                           aria-expanded="true"
-                          class="base-menu__toggle cta cta--clean main-nav__toggle"
+                          class="base-menu__toggle cta cta--clean js-menu__toggle main-nav__toggle"
                           data-cta-variant="clean"
                           data-menu-toggle="submenu"
                           hidden=""
@@ -5642,7 +5646,7 @@ exports[`Examples/Basic basic 1`] = `
                         </button>
                       </div>
                       <ul
-                        class="base-menu__list main-nav__menu-list main-nav__menu-list--level-1"
+                        class="base-menu__list js-menu__list main-nav__menu-list main-nav__menu-list--level-1"
                         id="example-header-navigation--key-1--submenu"
                       >
                         <li
@@ -5652,7 +5656,7 @@ exports[`Examples/Basic basic 1`] = `
                             class="base-menu__item-label main-nav__item-label"
                           >
                             <a
-                              class="base-menu__link main-nav__link"
+                              class="base-menu__link js-menu__link main-nav__link"
                               href="#"
                             >
                               Menu Item 2 Sub 1
@@ -5666,7 +5670,7 @@ exports[`Examples/Basic basic 1`] = `
                             class="base-menu__item-label main-nav__item-label"
                           >
                             <a
-                              class="base-menu__link main-nav__link"
+                              class="base-menu__link js-menu__link main-nav__link"
                               href="#"
                             >
                               Menu Item 2 Sub 2
@@ -5680,7 +5684,7 @@ exports[`Examples/Basic basic 1`] = `
                             class="base-menu__item-label main-nav__item-label"
                           >
                             <a
-                              class="base-menu__link main-nav__link"
+                              class="base-menu__link js-menu__link main-nav__link"
                               href="#"
                             >
                               Menu Item 2 Sub 3
@@ -5696,7 +5700,7 @@ exports[`Examples/Basic basic 1`] = `
                         class="base-menu__item-label main-nav__item-label"
                       >
                         <span
-                          class="base-menu__label main-nav__placeholder"
+                          class="base-menu__label js-menu__fallback-label main-nav__placeholder"
                           data-menu-fallback-label="true"
                         >
                           Research
@@ -5704,7 +5708,7 @@ exports[`Examples/Basic basic 1`] = `
                         <button
                           aria-controls="example-header-navigation--key-2--submenu"
                           aria-expanded="true"
-                          class="base-menu__toggle cta cta--clean main-nav__toggle"
+                          class="base-menu__toggle cta cta--clean js-menu__toggle main-nav__toggle"
                           data-cta-variant="clean"
                           data-menu-toggle="submenu"
                           hidden=""
@@ -5728,7 +5732,7 @@ exports[`Examples/Basic basic 1`] = `
                         </button>
                       </div>
                       <ul
-                        class="base-menu__list main-nav__menu-list main-nav__menu-list--level-1"
+                        class="base-menu__list js-menu__list main-nav__menu-list main-nav__menu-list--level-1"
                         id="example-header-navigation--key-2--submenu"
                       >
                         <li
@@ -5738,7 +5742,7 @@ exports[`Examples/Basic basic 1`] = `
                             class="base-menu__item-label main-nav__item-label"
                           >
                             <a
-                              class="base-menu__link main-nav__link"
+                              class="base-menu__link js-menu__link main-nav__link"
                               href="#"
                             >
                               Menu Item 3 Sub 1
@@ -5752,7 +5756,7 @@ exports[`Examples/Basic basic 1`] = `
                             class="base-menu__item-label main-nav__item-label"
                           >
                             <a
-                              class="base-menu__link main-nav__link"
+                              class="base-menu__link js-menu__link main-nav__link"
                               href="#"
                             >
                               Menu Item 3 Sub 2
@@ -5766,7 +5770,7 @@ exports[`Examples/Basic basic 1`] = `
                             class="base-menu__item-label main-nav__item-label"
                           >
                             <a
-                              class="base-menu__link main-nav__link"
+                              class="base-menu__link js-menu__link main-nav__link"
                               href="#"
                             >
                               Menu Item 3 Sub 3
@@ -5780,7 +5784,7 @@ exports[`Examples/Basic basic 1`] = `
                             class="base-menu__item-label main-nav__item-label"
                           >
                             <a
-                              class="base-menu__link main-nav__link"
+                              class="base-menu__link js-menu__link main-nav__link"
                               href="#"
                             >
                               Menu Item 3 Sub 4
@@ -5796,7 +5800,7 @@ exports[`Examples/Basic basic 1`] = `
                         class="base-menu__item-label main-nav__item-label"
                       >
                         <a
-                          class="base-menu__link main-nav__link"
+                          class="base-menu__link js-menu__link main-nav__link"
                           href="#"
                         >
                           About
@@ -5812,13 +5816,13 @@ exports[`Examples/Basic basic 1`] = `
             class="header__search"
           >
             <div
-              class="header search"
+              class="header js-search search"
               data-search="true"
             >
               <button
                 aria-controls="example-header-search"
                 aria-expanded="true"
-                class="cta cta--clean search__toggle"
+                class="cta cta--clean js-search__toggle search__toggle"
                 data-cta-variant="clean"
                 data-search-toggle="true"
                 hidden=""
@@ -5843,7 +5847,7 @@ exports[`Examples/Basic basic 1`] = `
               </button>
               <search
                 aria-label="Site search"
-                class="search__panel"
+                class="js-search__panel search__panel"
                 data-search-panel="true"
                 id="example-header-search"
               >
@@ -5861,7 +5865,7 @@ exports[`Examples/Basic basic 1`] = `
                       Search this site
                     </span>
                     <input
-                      class="search__input"
+                      class="js-search__input search__input"
                       name="keys"
                       type="search"
                     />
@@ -6519,7 +6523,7 @@ exports[`Examples/Home home 1`] = `
             >
               <nav
                 aria-label="Main navigation"
-                class="base-menu header main-nav"
+                class="base-menu header js-main-nav js-menu main-nav"
                 data-menu="true"
                 data-menu-collapse-on-overflow="true"
                 id="example-header-navigation"
@@ -6527,7 +6531,7 @@ exports[`Examples/Home home 1`] = `
                 <button
                   aria-controls="example-header-navigation--panel"
                   aria-expanded="true"
-                  class="base-menu__toggle cta cta--clean main-nav__toggle"
+                  class="base-menu__toggle cta cta--clean js-menu__toggle main-nav__toggle"
                   data-cta-variant="clean"
                   data-menu-toggle="root"
                   hidden=""
@@ -6550,13 +6554,13 @@ exports[`Examples/Home home 1`] = `
                   </span>
                 </button>
                 <div
-                  class="base-menu__panel main-nav__menu-list-wrapper main-nav__menu-list-wrapper--level-0"
+                  class="base-menu__panel js-menu__root-panel main-nav__menu-list-wrapper main-nav__menu-list-wrapper--level-0"
                   data-menu-root-panel="true"
                   id="example-header-navigation--panel"
                 >
                    
                   <ul
-                    class="base-menu__list main-nav__menu-list main-nav__menu-list--level-0"
+                    class="base-menu__list js-menu__list main-nav__menu-list main-nav__menu-list--level-0"
                   >
                     <li
                       class="base-menu__item main-nav__item main-nav__item--level-0"
@@ -6565,7 +6569,7 @@ exports[`Examples/Home home 1`] = `
                         class="base-menu__item-label main-nav__item-label"
                       >
                         <span
-                          class="base-menu__label main-nav__placeholder"
+                          class="base-menu__label js-menu__fallback-label main-nav__placeholder"
                           data-menu-fallback-label="true"
                         >
                           Academics
@@ -6573,7 +6577,7 @@ exports[`Examples/Home home 1`] = `
                         <button
                           aria-controls="example-header-navigation--key-0--submenu"
                           aria-expanded="true"
-                          class="base-menu__toggle cta cta--clean main-nav__toggle"
+                          class="base-menu__toggle cta cta--clean js-menu__toggle main-nav__toggle"
                           data-cta-variant="clean"
                           data-menu-toggle="submenu"
                           hidden=""
@@ -6597,7 +6601,7 @@ exports[`Examples/Home home 1`] = `
                         </button>
                       </div>
                       <ul
-                        class="base-menu__list main-nav__menu-list main-nav__menu-list--level-1"
+                        class="base-menu__list js-menu__list main-nav__menu-list main-nav__menu-list--level-1"
                         id="example-header-navigation--key-0--submenu"
                       >
                         <li
@@ -6607,7 +6611,7 @@ exports[`Examples/Home home 1`] = `
                             class="base-menu__item-label main-nav__item-label"
                           >
                             <a
-                              class="base-menu__link main-nav__link"
+                              class="base-menu__link js-menu__link main-nav__link"
                               href="#"
                             >
                               Menu Item 1 Sub 1
@@ -6621,7 +6625,7 @@ exports[`Examples/Home home 1`] = `
                             class="base-menu__item-label main-nav__item-label"
                           >
                             <span
-                              class="base-menu__label main-nav__placeholder"
+                              class="base-menu__label js-menu__fallback-label main-nav__placeholder"
                               data-menu-fallback-label="true"
                             >
                               Menu Item 1 Sub 2
@@ -6629,7 +6633,7 @@ exports[`Examples/Home home 1`] = `
                             <button
                               aria-controls="example-header-navigation--key-0--key-1--submenu"
                               aria-expanded="true"
-                              class="base-menu__toggle cta cta--clean main-nav__toggle"
+                              class="base-menu__toggle cta cta--clean js-menu__toggle main-nav__toggle"
                               data-cta-variant="clean"
                               data-menu-toggle="submenu"
                               hidden=""
@@ -6653,7 +6657,7 @@ exports[`Examples/Home home 1`] = `
                             </button>
                           </div>
                           <ul
-                            class="base-menu__list main-nav__menu-list main-nav__menu-list--level-2"
+                            class="base-menu__list js-menu__list main-nav__menu-list main-nav__menu-list--level-2"
                             id="example-header-navigation--key-0--key-1--submenu"
                           >
                             <li
@@ -6663,7 +6667,7 @@ exports[`Examples/Home home 1`] = `
                                 class="base-menu__item-label main-nav__item-label"
                               >
                                 <a
-                                  class="base-menu__link main-nav__link"
+                                  class="base-menu__link js-menu__link main-nav__link"
                                   href="#"
                                 >
                                   Menu Item 1 Sub Sub 1
@@ -6677,7 +6681,7 @@ exports[`Examples/Home home 1`] = `
                                 class="base-menu__item-label main-nav__item-label"
                               >
                                 <a
-                                  class="base-menu__link main-nav__link"
+                                  class="base-menu__link js-menu__link main-nav__link"
                                   href="#"
                                 >
                                   Menu Item 1 Sub Sub 2
@@ -6693,7 +6697,7 @@ exports[`Examples/Home home 1`] = `
                             class="base-menu__item-label main-nav__item-label"
                           >
                             <a
-                              class="base-menu__link main-nav__link"
+                              class="base-menu__link js-menu__link main-nav__link"
                               href="#"
                             >
                               Menu Item 1 Sub 3
@@ -6707,7 +6711,7 @@ exports[`Examples/Home home 1`] = `
                             class="base-menu__item-label main-nav__item-label"
                           >
                             <a
-                              class="base-menu__link main-nav__link"
+                              class="base-menu__link js-menu__link main-nav__link"
                               href="#"
                             >
                               Menu Item 1 Sub 4
@@ -6723,7 +6727,7 @@ exports[`Examples/Home home 1`] = `
                         class="base-menu__item-label main-nav__item-label"
                       >
                         <span
-                          class="base-menu__label main-nav__placeholder"
+                          class="base-menu__label js-menu__fallback-label main-nav__placeholder"
                           data-menu-fallback-label="true"
                         >
                           Admissions
@@ -6731,7 +6735,7 @@ exports[`Examples/Home home 1`] = `
                         <button
                           aria-controls="example-header-navigation--key-1--submenu"
                           aria-expanded="true"
-                          class="base-menu__toggle cta cta--clean main-nav__toggle"
+                          class="base-menu__toggle cta cta--clean js-menu__toggle main-nav__toggle"
                           data-cta-variant="clean"
                           data-menu-toggle="submenu"
                           hidden=""
@@ -6755,7 +6759,7 @@ exports[`Examples/Home home 1`] = `
                         </button>
                       </div>
                       <ul
-                        class="base-menu__list main-nav__menu-list main-nav__menu-list--level-1"
+                        class="base-menu__list js-menu__list main-nav__menu-list main-nav__menu-list--level-1"
                         id="example-header-navigation--key-1--submenu"
                       >
                         <li
@@ -6765,7 +6769,7 @@ exports[`Examples/Home home 1`] = `
                             class="base-menu__item-label main-nav__item-label"
                           >
                             <a
-                              class="base-menu__link main-nav__link"
+                              class="base-menu__link js-menu__link main-nav__link"
                               href="#"
                             >
                               Menu Item 2 Sub 1
@@ -6779,7 +6783,7 @@ exports[`Examples/Home home 1`] = `
                             class="base-menu__item-label main-nav__item-label"
                           >
                             <a
-                              class="base-menu__link main-nav__link"
+                              class="base-menu__link js-menu__link main-nav__link"
                               href="#"
                             >
                               Menu Item 2 Sub 2
@@ -6793,7 +6797,7 @@ exports[`Examples/Home home 1`] = `
                             class="base-menu__item-label main-nav__item-label"
                           >
                             <a
-                              class="base-menu__link main-nav__link"
+                              class="base-menu__link js-menu__link main-nav__link"
                               href="#"
                             >
                               Menu Item 2 Sub 3
@@ -6809,7 +6813,7 @@ exports[`Examples/Home home 1`] = `
                         class="base-menu__item-label main-nav__item-label"
                       >
                         <span
-                          class="base-menu__label main-nav__placeholder"
+                          class="base-menu__label js-menu__fallback-label main-nav__placeholder"
                           data-menu-fallback-label="true"
                         >
                           Research
@@ -6817,7 +6821,7 @@ exports[`Examples/Home home 1`] = `
                         <button
                           aria-controls="example-header-navigation--key-2--submenu"
                           aria-expanded="true"
-                          class="base-menu__toggle cta cta--clean main-nav__toggle"
+                          class="base-menu__toggle cta cta--clean js-menu__toggle main-nav__toggle"
                           data-cta-variant="clean"
                           data-menu-toggle="submenu"
                           hidden=""
@@ -6841,7 +6845,7 @@ exports[`Examples/Home home 1`] = `
                         </button>
                       </div>
                       <ul
-                        class="base-menu__list main-nav__menu-list main-nav__menu-list--level-1"
+                        class="base-menu__list js-menu__list main-nav__menu-list main-nav__menu-list--level-1"
                         id="example-header-navigation--key-2--submenu"
                       >
                         <li
@@ -6851,7 +6855,7 @@ exports[`Examples/Home home 1`] = `
                             class="base-menu__item-label main-nav__item-label"
                           >
                             <a
-                              class="base-menu__link main-nav__link"
+                              class="base-menu__link js-menu__link main-nav__link"
                               href="#"
                             >
                               Menu Item 3 Sub 1
@@ -6865,7 +6869,7 @@ exports[`Examples/Home home 1`] = `
                             class="base-menu__item-label main-nav__item-label"
                           >
                             <a
-                              class="base-menu__link main-nav__link"
+                              class="base-menu__link js-menu__link main-nav__link"
                               href="#"
                             >
                               Menu Item 3 Sub 2
@@ -6879,7 +6883,7 @@ exports[`Examples/Home home 1`] = `
                             class="base-menu__item-label main-nav__item-label"
                           >
                             <a
-                              class="base-menu__link main-nav__link"
+                              class="base-menu__link js-menu__link main-nav__link"
                               href="#"
                             >
                               Menu Item 3 Sub 3
@@ -6893,7 +6897,7 @@ exports[`Examples/Home home 1`] = `
                             class="base-menu__item-label main-nav__item-label"
                           >
                             <a
-                              class="base-menu__link main-nav__link"
+                              class="base-menu__link js-menu__link main-nav__link"
                               href="#"
                             >
                               Menu Item 3 Sub 4
@@ -6909,7 +6913,7 @@ exports[`Examples/Home home 1`] = `
                         class="base-menu__item-label main-nav__item-label"
                       >
                         <a
-                          class="base-menu__link main-nav__link"
+                          class="base-menu__link js-menu__link main-nav__link"
                           href="#"
                         >
                           About
@@ -6925,13 +6929,13 @@ exports[`Examples/Home home 1`] = `
             class="header__search"
           >
             <div
-              class="header search"
+              class="header js-search search"
               data-search="true"
             >
               <button
                 aria-controls="example-header-search"
                 aria-expanded="true"
-                class="cta cta--clean search__toggle"
+                class="cta cta--clean js-search__toggle search__toggle"
                 data-cta-variant="clean"
                 data-search-toggle="true"
                 hidden=""
@@ -6956,7 +6960,7 @@ exports[`Examples/Home home 1`] = `
               </button>
               <search
                 aria-label="Site search"
-                class="search__panel"
+                class="js-search__panel search__panel"
                 data-search-panel="true"
                 id="example-header-search"
               >
@@ -6974,7 +6978,7 @@ exports[`Examples/Home home 1`] = `
                       Search this site
                     </span>
                     <input
-                      class="search__input"
+                      class="js-search__input search__input"
                       name="keys"
                       type="search"
                     />
@@ -21472,7 +21476,7 @@ exports[`src/components/header/header.component.yml CMS attributes 1`] = `
         >
           <nav
             aria-label="Main navigation"
-            class="base-menu contextual-region header main-nav"
+            class="base-menu contextual-region header js-main-nav js-menu main-nav"
             data-menu="true"
             data-menu-collapse-on-overflow="true"
             id="site-header-navigation"
@@ -21480,7 +21484,7 @@ exports[`src/components/header/header.component.yml CMS attributes 1`] = `
             <button
               aria-controls="site-header-navigation--panel"
               aria-expanded="true"
-              class="base-menu__toggle cta cta--clean main-nav__toggle"
+              class="base-menu__toggle cta cta--clean js-menu__toggle main-nav__toggle"
               data-cta-variant="clean"
               data-menu-toggle="root"
               hidden=""
@@ -21503,13 +21507,13 @@ exports[`src/components/header/header.component.yml CMS attributes 1`] = `
               </span>
             </button>
             <div
-              class="base-menu__panel main-nav__menu-list-wrapper main-nav__menu-list-wrapper--level-0"
+              class="base-menu__panel js-menu__root-panel main-nav__menu-list-wrapper main-nav__menu-list-wrapper--level-0"
               data-menu-root-panel="true"
               id="site-header-navigation--panel"
             >
                
               <ul
-                class="base-menu__list main-nav__menu-list main-nav__menu-list--level-0"
+                class="base-menu__list js-menu__list main-nav__menu-list main-nav__menu-list--level-0"
               >
                 <li
                   class="base-menu__item main-nav__item main-nav__item--level-0"
@@ -21518,7 +21522,7 @@ exports[`src/components/header/header.component.yml CMS attributes 1`] = `
                     class="base-menu__item-label main-nav__item-label"
                   >
                     <a
-                      class="base-menu__link main-nav__link"
+                      class="base-menu__link js-menu__link main-nav__link"
                       href="/collections"
                     >
                       Collections
@@ -21526,7 +21530,7 @@ exports[`src/components/header/header.component.yml CMS attributes 1`] = `
                     <button
                       aria-controls="site-header-navigation--key-collections--submenu"
                       aria-expanded="true"
-                      class="base-menu__toggle cta cta--clean main-nav__toggle"
+                      class="base-menu__toggle cta cta--clean js-menu__toggle main-nav__toggle"
                       data-cta-variant="clean"
                       data-menu-icon-only="true"
                       data-menu-toggle="submenu"
@@ -21551,7 +21555,7 @@ exports[`src/components/header/header.component.yml CMS attributes 1`] = `
                     </button>
                   </div>
                   <ul
-                    class="base-menu__list main-nav__menu-list main-nav__menu-list--level-1"
+                    class="base-menu__list js-menu__list main-nav__menu-list main-nav__menu-list--level-1"
                     id="site-header-navigation--key-collections--submenu"
                   >
                     <li
@@ -21561,7 +21565,7 @@ exports[`src/components/header/header.component.yml CMS attributes 1`] = `
                         class="base-menu__item-label main-nav__item-label"
                       >
                         <a
-                          class="base-menu__link main-nav__link"
+                          class="base-menu__link js-menu__link main-nav__link"
                           href="/collections/archive"
                         >
                           Digital archive
@@ -21577,7 +21581,7 @@ exports[`src/components/header/header.component.yml CMS attributes 1`] = `
                     class="base-menu__item-label main-nav__item-label"
                   >
                     <a
-                      class="base-menu__link main-nav__link"
+                      class="base-menu__link js-menu__link main-nav__link"
                       href="/events"
                     >
                       Events
@@ -21591,7 +21595,7 @@ exports[`src/components/header/header.component.yml CMS attributes 1`] = `
                     class="base-menu__item-label main-nav__item-label"
                   >
                     <a
-                      class="base-menu__link main-nav__link"
+                      class="base-menu__link js-menu__link main-nav__link"
                       href="/visit"
                     >
                       Visit
@@ -21607,13 +21611,13 @@ exports[`src/components/header/header.component.yml CMS attributes 1`] = `
         class="header__search"
       >
         <div
-          class="contextual-region header search"
+          class="contextual-region header js-search search"
           data-search="true"
         >
           <button
             aria-controls="site-header-search"
             aria-expanded="true"
-            class="cta cta--clean search__toggle"
+            class="cta cta--clean js-search__toggle search__toggle"
             data-cta-variant="clean"
             data-search-toggle="true"
             hidden=""
@@ -21638,7 +21642,7 @@ exports[`src/components/header/header.component.yml CMS attributes 1`] = `
           </button>
           <search
             aria-label="Site search"
-            class="search__panel"
+            class="js-search__panel search__panel"
             data-search-panel="true"
             id="site-header-search"
           >
@@ -21656,7 +21660,7 @@ exports[`src/components/header/header.component.yml CMS attributes 1`] = `
                   Search this site
                 </span>
                 <input
-                  class="search__input"
+                  class="js-search__input search__input"
                   name="keys"
                   type="search"
                 />
@@ -21817,7 +21821,7 @@ exports[`src/components/header/header.component.yml header__theme = "default" 1`
         >
           <nav
             aria-label="Main navigation"
-            class="base-menu header main-nav"
+            class="base-menu header js-main-nav js-menu main-nav"
             data-menu="true"
             data-menu-collapse-on-overflow="true"
             id="site-header-navigation"
@@ -21825,7 +21829,7 @@ exports[`src/components/header/header.component.yml header__theme = "default" 1`
             <button
               aria-controls="site-header-navigation--panel"
               aria-expanded="true"
-              class="base-menu__toggle cta cta--clean main-nav__toggle"
+              class="base-menu__toggle cta cta--clean js-menu__toggle main-nav__toggle"
               data-cta-variant="clean"
               data-menu-toggle="root"
               hidden=""
@@ -21848,13 +21852,13 @@ exports[`src/components/header/header.component.yml header__theme = "default" 1`
               </span>
             </button>
             <div
-              class="base-menu__panel main-nav__menu-list-wrapper main-nav__menu-list-wrapper--level-0"
+              class="base-menu__panel js-menu__root-panel main-nav__menu-list-wrapper main-nav__menu-list-wrapper--level-0"
               data-menu-root-panel="true"
               id="site-header-navigation--panel"
             >
                
               <ul
-                class="base-menu__list main-nav__menu-list main-nav__menu-list--level-0"
+                class="base-menu__list js-menu__list main-nav__menu-list main-nav__menu-list--level-0"
               >
                 <li
                   class="base-menu__item main-nav__item main-nav__item--level-0"
@@ -21863,7 +21867,7 @@ exports[`src/components/header/header.component.yml header__theme = "default" 1`
                     class="base-menu__item-label main-nav__item-label"
                   >
                     <a
-                      class="base-menu__link main-nav__link"
+                      class="base-menu__link js-menu__link main-nav__link"
                       href="/collections"
                     >
                       Collections
@@ -21871,7 +21875,7 @@ exports[`src/components/header/header.component.yml header__theme = "default" 1`
                     <button
                       aria-controls="site-header-navigation--key-collections--submenu"
                       aria-expanded="true"
-                      class="base-menu__toggle cta cta--clean main-nav__toggle"
+                      class="base-menu__toggle cta cta--clean js-menu__toggle main-nav__toggle"
                       data-cta-variant="clean"
                       data-menu-icon-only="true"
                       data-menu-toggle="submenu"
@@ -21896,7 +21900,7 @@ exports[`src/components/header/header.component.yml header__theme = "default" 1`
                     </button>
                   </div>
                   <ul
-                    class="base-menu__list main-nav__menu-list main-nav__menu-list--level-1"
+                    class="base-menu__list js-menu__list main-nav__menu-list main-nav__menu-list--level-1"
                     id="site-header-navigation--key-collections--submenu"
                   >
                     <li
@@ -21906,7 +21910,7 @@ exports[`src/components/header/header.component.yml header__theme = "default" 1`
                         class="base-menu__item-label main-nav__item-label"
                       >
                         <a
-                          class="base-menu__link main-nav__link"
+                          class="base-menu__link js-menu__link main-nav__link"
                           href="/collections/archive"
                         >
                           Digital archive
@@ -21922,7 +21926,7 @@ exports[`src/components/header/header.component.yml header__theme = "default" 1`
                     class="base-menu__item-label main-nav__item-label"
                   >
                     <a
-                      class="base-menu__link main-nav__link"
+                      class="base-menu__link js-menu__link main-nav__link"
                       href="/events"
                     >
                       Events
@@ -21936,7 +21940,7 @@ exports[`src/components/header/header.component.yml header__theme = "default" 1`
                     class="base-menu__item-label main-nav__item-label"
                   >
                     <a
-                      class="base-menu__link main-nav__link"
+                      class="base-menu__link js-menu__link main-nav__link"
                       href="/visit"
                     >
                       Visit
@@ -21952,13 +21956,13 @@ exports[`src/components/header/header.component.yml header__theme = "default" 1`
         class="header__search"
       >
         <div
-          class="header search"
+          class="header js-search search"
           data-search="true"
         >
           <button
             aria-controls="site-header-search"
             aria-expanded="true"
-            class="cta cta--clean search__toggle"
+            class="cta cta--clean js-search__toggle search__toggle"
             data-cta-variant="clean"
             data-search-toggle="true"
             hidden=""
@@ -21983,7 +21987,7 @@ exports[`src/components/header/header.component.yml header__theme = "default" 1`
           </button>
           <search
             aria-label="Site search"
-            class="search__panel"
+            class="js-search__panel search__panel"
             data-search-panel="true"
             id="site-header-search"
           >
@@ -22001,7 +22005,7 @@ exports[`src/components/header/header.component.yml header__theme = "default" 1`
                   Search this site
                 </span>
                 <input
-                  class="search__input"
+                  class="js-search__input search__input"
                   name="keys"
                   type="search"
                 />
@@ -22161,7 +22165,7 @@ exports[`src/components/header/header.component.yml header__theme = null 1`] = `
         >
           <nav
             aria-label="Main navigation"
-            class="base-menu header main-nav"
+            class="base-menu header js-main-nav js-menu main-nav"
             data-menu="true"
             data-menu-collapse-on-overflow="true"
             id="site-header-navigation"
@@ -22169,7 +22173,7 @@ exports[`src/components/header/header.component.yml header__theme = null 1`] = `
             <button
               aria-controls="site-header-navigation--panel"
               aria-expanded="true"
-              class="base-menu__toggle cta cta--clean main-nav__toggle"
+              class="base-menu__toggle cta cta--clean js-menu__toggle main-nav__toggle"
               data-cta-variant="clean"
               data-menu-toggle="root"
               hidden=""
@@ -22192,13 +22196,13 @@ exports[`src/components/header/header.component.yml header__theme = null 1`] = `
               </span>
             </button>
             <div
-              class="base-menu__panel main-nav__menu-list-wrapper main-nav__menu-list-wrapper--level-0"
+              class="base-menu__panel js-menu__root-panel main-nav__menu-list-wrapper main-nav__menu-list-wrapper--level-0"
               data-menu-root-panel="true"
               id="site-header-navigation--panel"
             >
                
               <ul
-                class="base-menu__list main-nav__menu-list main-nav__menu-list--level-0"
+                class="base-menu__list js-menu__list main-nav__menu-list main-nav__menu-list--level-0"
               >
                 <li
                   class="base-menu__item main-nav__item main-nav__item--level-0"
@@ -22207,7 +22211,7 @@ exports[`src/components/header/header.component.yml header__theme = null 1`] = `
                     class="base-menu__item-label main-nav__item-label"
                   >
                     <a
-                      class="base-menu__link main-nav__link"
+                      class="base-menu__link js-menu__link main-nav__link"
                       href="/collections"
                     >
                       Collections
@@ -22215,7 +22219,7 @@ exports[`src/components/header/header.component.yml header__theme = null 1`] = `
                     <button
                       aria-controls="site-header-navigation--key-collections--submenu"
                       aria-expanded="true"
-                      class="base-menu__toggle cta cta--clean main-nav__toggle"
+                      class="base-menu__toggle cta cta--clean js-menu__toggle main-nav__toggle"
                       data-cta-variant="clean"
                       data-menu-icon-only="true"
                       data-menu-toggle="submenu"
@@ -22240,7 +22244,7 @@ exports[`src/components/header/header.component.yml header__theme = null 1`] = `
                     </button>
                   </div>
                   <ul
-                    class="base-menu__list main-nav__menu-list main-nav__menu-list--level-1"
+                    class="base-menu__list js-menu__list main-nav__menu-list main-nav__menu-list--level-1"
                     id="site-header-navigation--key-collections--submenu"
                   >
                     <li
@@ -22250,7 +22254,7 @@ exports[`src/components/header/header.component.yml header__theme = null 1`] = `
                         class="base-menu__item-label main-nav__item-label"
                       >
                         <a
-                          class="base-menu__link main-nav__link"
+                          class="base-menu__link js-menu__link main-nav__link"
                           href="/collections/archive"
                         >
                           Digital archive
@@ -22266,7 +22270,7 @@ exports[`src/components/header/header.component.yml header__theme = null 1`] = `
                     class="base-menu__item-label main-nav__item-label"
                   >
                     <a
-                      class="base-menu__link main-nav__link"
+                      class="base-menu__link js-menu__link main-nav__link"
                       href="/events"
                     >
                       Events
@@ -22280,7 +22284,7 @@ exports[`src/components/header/header.component.yml header__theme = null 1`] = `
                     class="base-menu__item-label main-nav__item-label"
                   >
                     <a
-                      class="base-menu__link main-nav__link"
+                      class="base-menu__link js-menu__link main-nav__link"
                       href="/visit"
                     >
                       Visit
@@ -22296,13 +22300,13 @@ exports[`src/components/header/header.component.yml header__theme = null 1`] = `
         class="header__search"
       >
         <div
-          class="header search"
+          class="header js-search search"
           data-search="true"
         >
           <button
             aria-controls="site-header-search"
             aria-expanded="true"
-            class="cta cta--clean search__toggle"
+            class="cta cta--clean js-search__toggle search__toggle"
             data-cta-variant="clean"
             data-search-toggle="true"
             hidden=""
@@ -22327,7 +22331,7 @@ exports[`src/components/header/header.component.yml header__theme = null 1`] = `
           </button>
           <search
             aria-label="Site search"
-            class="search__panel"
+            class="js-search__panel search__panel"
             data-search-panel="true"
             id="site-header-search"
           >
@@ -22345,7 +22349,7 @@ exports[`src/components/header/header.component.yml header__theme = null 1`] = `
                   Search this site
                 </span>
                 <input
-                  class="search__input"
+                  class="js-search__input search__input"
                   name="keys"
                   type="search"
                 />
@@ -22506,7 +22510,7 @@ exports[`src/components/header/header.component.yml header__theme__variation = "
         >
           <nav
             aria-label="Main navigation"
-            class="base-menu header main-nav"
+            class="base-menu header js-main-nav js-menu main-nav"
             data-menu="true"
             data-menu-collapse-on-overflow="true"
             id="site-header-navigation"
@@ -22514,7 +22518,7 @@ exports[`src/components/header/header.component.yml header__theme__variation = "
             <button
               aria-controls="site-header-navigation--panel"
               aria-expanded="true"
-              class="base-menu__toggle cta cta--clean main-nav__toggle"
+              class="base-menu__toggle cta cta--clean js-menu__toggle main-nav__toggle"
               data-cta-variant="clean"
               data-menu-toggle="root"
               hidden=""
@@ -22537,13 +22541,13 @@ exports[`src/components/header/header.component.yml header__theme__variation = "
               </span>
             </button>
             <div
-              class="base-menu__panel main-nav__menu-list-wrapper main-nav__menu-list-wrapper--level-0"
+              class="base-menu__panel js-menu__root-panel main-nav__menu-list-wrapper main-nav__menu-list-wrapper--level-0"
               data-menu-root-panel="true"
               id="site-header-navigation--panel"
             >
                
               <ul
-                class="base-menu__list main-nav__menu-list main-nav__menu-list--level-0"
+                class="base-menu__list js-menu__list main-nav__menu-list main-nav__menu-list--level-0"
               >
                 <li
                   class="base-menu__item main-nav__item main-nav__item--level-0"
@@ -22552,7 +22556,7 @@ exports[`src/components/header/header.component.yml header__theme__variation = "
                     class="base-menu__item-label main-nav__item-label"
                   >
                     <a
-                      class="base-menu__link main-nav__link"
+                      class="base-menu__link js-menu__link main-nav__link"
                       href="/collections"
                     >
                       Collections
@@ -22560,7 +22564,7 @@ exports[`src/components/header/header.component.yml header__theme__variation = "
                     <button
                       aria-controls="site-header-navigation--key-collections--submenu"
                       aria-expanded="true"
-                      class="base-menu__toggle cta cta--clean main-nav__toggle"
+                      class="base-menu__toggle cta cta--clean js-menu__toggle main-nav__toggle"
                       data-cta-variant="clean"
                       data-menu-icon-only="true"
                       data-menu-toggle="submenu"
@@ -22585,7 +22589,7 @@ exports[`src/components/header/header.component.yml header__theme__variation = "
                     </button>
                   </div>
                   <ul
-                    class="base-menu__list main-nav__menu-list main-nav__menu-list--level-1"
+                    class="base-menu__list js-menu__list main-nav__menu-list main-nav__menu-list--level-1"
                     id="site-header-navigation--key-collections--submenu"
                   >
                     <li
@@ -22595,7 +22599,7 @@ exports[`src/components/header/header.component.yml header__theme__variation = "
                         class="base-menu__item-label main-nav__item-label"
                       >
                         <a
-                          class="base-menu__link main-nav__link"
+                          class="base-menu__link js-menu__link main-nav__link"
                           href="/collections/archive"
                         >
                           Digital archive
@@ -22611,7 +22615,7 @@ exports[`src/components/header/header.component.yml header__theme__variation = "
                     class="base-menu__item-label main-nav__item-label"
                   >
                     <a
-                      class="base-menu__link main-nav__link"
+                      class="base-menu__link js-menu__link main-nav__link"
                       href="/events"
                     >
                       Events
@@ -22625,7 +22629,7 @@ exports[`src/components/header/header.component.yml header__theme__variation = "
                     class="base-menu__item-label main-nav__item-label"
                   >
                     <a
-                      class="base-menu__link main-nav__link"
+                      class="base-menu__link js-menu__link main-nav__link"
                       href="/visit"
                     >
                       Visit
@@ -22641,13 +22645,13 @@ exports[`src/components/header/header.component.yml header__theme__variation = "
         class="header__search"
       >
         <div
-          class="header search"
+          class="header js-search search"
           data-search="true"
         >
           <button
             aria-controls="site-header-search"
             aria-expanded="true"
-            class="cta cta--clean search__toggle"
+            class="cta cta--clean js-search__toggle search__toggle"
             data-cta-variant="clean"
             data-search-toggle="true"
             hidden=""
@@ -22672,7 +22676,7 @@ exports[`src/components/header/header.component.yml header__theme__variation = "
           </button>
           <search
             aria-label="Site search"
-            class="search__panel"
+            class="js-search__panel search__panel"
             data-search-panel="true"
             id="site-header-search"
           >
@@ -22690,7 +22694,7 @@ exports[`src/components/header/header.component.yml header__theme__variation = "
                   Search this site
                 </span>
                 <input
-                  class="search__input"
+                  class="js-search__input search__input"
                   name="keys"
                   type="search"
                 />
@@ -22851,7 +22855,7 @@ exports[`src/components/header/header.component.yml header__theme__variation = "
         >
           <nav
             aria-label="Main navigation"
-            class="base-menu header main-nav"
+            class="base-menu header js-main-nav js-menu main-nav"
             data-menu="true"
             data-menu-collapse-on-overflow="true"
             id="site-header-navigation"
@@ -22859,7 +22863,7 @@ exports[`src/components/header/header.component.yml header__theme__variation = "
             <button
               aria-controls="site-header-navigation--panel"
               aria-expanded="true"
-              class="base-menu__toggle cta cta--clean main-nav__toggle"
+              class="base-menu__toggle cta cta--clean js-menu__toggle main-nav__toggle"
               data-cta-variant="clean"
               data-menu-toggle="root"
               hidden=""
@@ -22882,13 +22886,13 @@ exports[`src/components/header/header.component.yml header__theme__variation = "
               </span>
             </button>
             <div
-              class="base-menu__panel main-nav__menu-list-wrapper main-nav__menu-list-wrapper--level-0"
+              class="base-menu__panel js-menu__root-panel main-nav__menu-list-wrapper main-nav__menu-list-wrapper--level-0"
               data-menu-root-panel="true"
               id="site-header-navigation--panel"
             >
                
               <ul
-                class="base-menu__list main-nav__menu-list main-nav__menu-list--level-0"
+                class="base-menu__list js-menu__list main-nav__menu-list main-nav__menu-list--level-0"
               >
                 <li
                   class="base-menu__item main-nav__item main-nav__item--level-0"
@@ -22897,7 +22901,7 @@ exports[`src/components/header/header.component.yml header__theme__variation = "
                     class="base-menu__item-label main-nav__item-label"
                   >
                     <a
-                      class="base-menu__link main-nav__link"
+                      class="base-menu__link js-menu__link main-nav__link"
                       href="/collections"
                     >
                       Collections
@@ -22905,7 +22909,7 @@ exports[`src/components/header/header.component.yml header__theme__variation = "
                     <button
                       aria-controls="site-header-navigation--key-collections--submenu"
                       aria-expanded="true"
-                      class="base-menu__toggle cta cta--clean main-nav__toggle"
+                      class="base-menu__toggle cta cta--clean js-menu__toggle main-nav__toggle"
                       data-cta-variant="clean"
                       data-menu-icon-only="true"
                       data-menu-toggle="submenu"
@@ -22930,7 +22934,7 @@ exports[`src/components/header/header.component.yml header__theme__variation = "
                     </button>
                   </div>
                   <ul
-                    class="base-menu__list main-nav__menu-list main-nav__menu-list--level-1"
+                    class="base-menu__list js-menu__list main-nav__menu-list main-nav__menu-list--level-1"
                     id="site-header-navigation--key-collections--submenu"
                   >
                     <li
@@ -22940,7 +22944,7 @@ exports[`src/components/header/header.component.yml header__theme__variation = "
                         class="base-menu__item-label main-nav__item-label"
                       >
                         <a
-                          class="base-menu__link main-nav__link"
+                          class="base-menu__link js-menu__link main-nav__link"
                           href="/collections/archive"
                         >
                           Digital archive
@@ -22956,7 +22960,7 @@ exports[`src/components/header/header.component.yml header__theme__variation = "
                     class="base-menu__item-label main-nav__item-label"
                   >
                     <a
-                      class="base-menu__link main-nav__link"
+                      class="base-menu__link js-menu__link main-nav__link"
                       href="/events"
                     >
                       Events
@@ -22970,7 +22974,7 @@ exports[`src/components/header/header.component.yml header__theme__variation = "
                     class="base-menu__item-label main-nav__item-label"
                   >
                     <a
-                      class="base-menu__link main-nav__link"
+                      class="base-menu__link js-menu__link main-nav__link"
                       href="/visit"
                     >
                       Visit
@@ -22986,13 +22990,13 @@ exports[`src/components/header/header.component.yml header__theme__variation = "
         class="header__search"
       >
         <div
-          class="header search"
+          class="header js-search search"
           data-search="true"
         >
           <button
             aria-controls="site-header-search"
             aria-expanded="true"
-            class="cta cta--clean search__toggle"
+            class="cta cta--clean js-search__toggle search__toggle"
             data-cta-variant="clean"
             data-search-toggle="true"
             hidden=""
@@ -23017,7 +23021,7 @@ exports[`src/components/header/header.component.yml header__theme__variation = "
           </button>
           <search
             aria-label="Site search"
-            class="search__panel"
+            class="js-search__panel search__panel"
             data-search-panel="true"
             id="site-header-search"
           >
@@ -23035,7 +23039,7 @@ exports[`src/components/header/header.component.yml header__theme__variation = "
                   Search this site
                 </span>
                 <input
-                  class="search__input"
+                  class="js-search__input search__input"
                   name="keys"
                   type="search"
                 />
@@ -23195,7 +23199,7 @@ exports[`src/components/header/header.component.yml header__theme__variation = n
         >
           <nav
             aria-label="Main navigation"
-            class="base-menu header main-nav"
+            class="base-menu header js-main-nav js-menu main-nav"
             data-menu="true"
             data-menu-collapse-on-overflow="true"
             id="site-header-navigation"
@@ -23203,7 +23207,7 @@ exports[`src/components/header/header.component.yml header__theme__variation = n
             <button
               aria-controls="site-header-navigation--panel"
               aria-expanded="true"
-              class="base-menu__toggle cta cta--clean main-nav__toggle"
+              class="base-menu__toggle cta cta--clean js-menu__toggle main-nav__toggle"
               data-cta-variant="clean"
               data-menu-toggle="root"
               hidden=""
@@ -23226,13 +23230,13 @@ exports[`src/components/header/header.component.yml header__theme__variation = n
               </span>
             </button>
             <div
-              class="base-menu__panel main-nav__menu-list-wrapper main-nav__menu-list-wrapper--level-0"
+              class="base-menu__panel js-menu__root-panel main-nav__menu-list-wrapper main-nav__menu-list-wrapper--level-0"
               data-menu-root-panel="true"
               id="site-header-navigation--panel"
             >
                
               <ul
-                class="base-menu__list main-nav__menu-list main-nav__menu-list--level-0"
+                class="base-menu__list js-menu__list main-nav__menu-list main-nav__menu-list--level-0"
               >
                 <li
                   class="base-menu__item main-nav__item main-nav__item--level-0"
@@ -23241,7 +23245,7 @@ exports[`src/components/header/header.component.yml header__theme__variation = n
                     class="base-menu__item-label main-nav__item-label"
                   >
                     <a
-                      class="base-menu__link main-nav__link"
+                      class="base-menu__link js-menu__link main-nav__link"
                       href="/collections"
                     >
                       Collections
@@ -23249,7 +23253,7 @@ exports[`src/components/header/header.component.yml header__theme__variation = n
                     <button
                       aria-controls="site-header-navigation--key-collections--submenu"
                       aria-expanded="true"
-                      class="base-menu__toggle cta cta--clean main-nav__toggle"
+                      class="base-menu__toggle cta cta--clean js-menu__toggle main-nav__toggle"
                       data-cta-variant="clean"
                       data-menu-icon-only="true"
                       data-menu-toggle="submenu"
@@ -23274,7 +23278,7 @@ exports[`src/components/header/header.component.yml header__theme__variation = n
                     </button>
                   </div>
                   <ul
-                    class="base-menu__list main-nav__menu-list main-nav__menu-list--level-1"
+                    class="base-menu__list js-menu__list main-nav__menu-list main-nav__menu-list--level-1"
                     id="site-header-navigation--key-collections--submenu"
                   >
                     <li
@@ -23284,7 +23288,7 @@ exports[`src/components/header/header.component.yml header__theme__variation = n
                         class="base-menu__item-label main-nav__item-label"
                       >
                         <a
-                          class="base-menu__link main-nav__link"
+                          class="base-menu__link js-menu__link main-nav__link"
                           href="/collections/archive"
                         >
                           Digital archive
@@ -23300,7 +23304,7 @@ exports[`src/components/header/header.component.yml header__theme__variation = n
                     class="base-menu__item-label main-nav__item-label"
                   >
                     <a
-                      class="base-menu__link main-nav__link"
+                      class="base-menu__link js-menu__link main-nav__link"
                       href="/events"
                     >
                       Events
@@ -23314,7 +23318,7 @@ exports[`src/components/header/header.component.yml header__theme__variation = n
                     class="base-menu__item-label main-nav__item-label"
                   >
                     <a
-                      class="base-menu__link main-nav__link"
+                      class="base-menu__link js-menu__link main-nav__link"
                       href="/visit"
                     >
                       Visit
@@ -23330,13 +23334,13 @@ exports[`src/components/header/header.component.yml header__theme__variation = n
         class="header__search"
       >
         <div
-          class="header search"
+          class="header js-search search"
           data-search="true"
         >
           <button
             aria-controls="site-header-search"
             aria-expanded="true"
-            class="cta cta--clean search__toggle"
+            class="cta cta--clean js-search__toggle search__toggle"
             data-cta-variant="clean"
             data-search-toggle="true"
             hidden=""
@@ -23361,7 +23365,7 @@ exports[`src/components/header/header.component.yml header__theme__variation = n
           </button>
           <search
             aria-label="Site search"
-            class="search__panel"
+            class="js-search__panel search__panel"
             data-search-panel="true"
             id="site-header-search"
           >
@@ -23379,7 +23383,7 @@ exports[`src/components/header/header.component.yml header__theme__variation = n
                   Search this site
                 </span>
                 <input
-                  class="search__input"
+                  class="js-search__input search__input"
                   name="keys"
                   type="search"
                 />
@@ -23539,7 +23543,7 @@ exports[`src/components/header/header.component.yml schema args 1`] = `
         >
           <nav
             aria-label="Main navigation"
-            class="base-menu header main-nav"
+            class="base-menu header js-main-nav js-menu main-nav"
             data-menu="true"
             data-menu-collapse-on-overflow="true"
             id="site-header-navigation"
@@ -23547,7 +23551,7 @@ exports[`src/components/header/header.component.yml schema args 1`] = `
             <button
               aria-controls="site-header-navigation--panel"
               aria-expanded="true"
-              class="base-menu__toggle cta cta--clean main-nav__toggle"
+              class="base-menu__toggle cta cta--clean js-menu__toggle main-nav__toggle"
               data-cta-variant="clean"
               data-menu-toggle="root"
               hidden=""
@@ -23570,13 +23574,13 @@ exports[`src/components/header/header.component.yml schema args 1`] = `
               </span>
             </button>
             <div
-              class="base-menu__panel main-nav__menu-list-wrapper main-nav__menu-list-wrapper--level-0"
+              class="base-menu__panel js-menu__root-panel main-nav__menu-list-wrapper main-nav__menu-list-wrapper--level-0"
               data-menu-root-panel="true"
               id="site-header-navigation--panel"
             >
                
               <ul
-                class="base-menu__list main-nav__menu-list main-nav__menu-list--level-0"
+                class="base-menu__list js-menu__list main-nav__menu-list main-nav__menu-list--level-0"
               >
                 <li
                   class="base-menu__item main-nav__item main-nav__item--level-0"
@@ -23585,7 +23589,7 @@ exports[`src/components/header/header.component.yml schema args 1`] = `
                     class="base-menu__item-label main-nav__item-label"
                   >
                     <a
-                      class="base-menu__link main-nav__link"
+                      class="base-menu__link js-menu__link main-nav__link"
                       href="/collections"
                     >
                       Collections
@@ -23593,7 +23597,7 @@ exports[`src/components/header/header.component.yml schema args 1`] = `
                     <button
                       aria-controls="site-header-navigation--key-collections--submenu"
                       aria-expanded="true"
-                      class="base-menu__toggle cta cta--clean main-nav__toggle"
+                      class="base-menu__toggle cta cta--clean js-menu__toggle main-nav__toggle"
                       data-cta-variant="clean"
                       data-menu-icon-only="true"
                       data-menu-toggle="submenu"
@@ -23618,7 +23622,7 @@ exports[`src/components/header/header.component.yml schema args 1`] = `
                     </button>
                   </div>
                   <ul
-                    class="base-menu__list main-nav__menu-list main-nav__menu-list--level-1"
+                    class="base-menu__list js-menu__list main-nav__menu-list main-nav__menu-list--level-1"
                     id="site-header-navigation--key-collections--submenu"
                   >
                     <li
@@ -23628,7 +23632,7 @@ exports[`src/components/header/header.component.yml schema args 1`] = `
                         class="base-menu__item-label main-nav__item-label"
                       >
                         <a
-                          class="base-menu__link main-nav__link"
+                          class="base-menu__link js-menu__link main-nav__link"
                           href="/collections/archive"
                         >
                           Digital archive
@@ -23644,7 +23648,7 @@ exports[`src/components/header/header.component.yml schema args 1`] = `
                     class="base-menu__item-label main-nav__item-label"
                   >
                     <a
-                      class="base-menu__link main-nav__link"
+                      class="base-menu__link js-menu__link main-nav__link"
                       href="/events"
                     >
                       Events
@@ -23658,7 +23662,7 @@ exports[`src/components/header/header.component.yml schema args 1`] = `
                     class="base-menu__item-label main-nav__item-label"
                   >
                     <a
-                      class="base-menu__link main-nav__link"
+                      class="base-menu__link js-menu__link main-nav__link"
                       href="/visit"
                     >
                       Visit
@@ -23674,13 +23678,13 @@ exports[`src/components/header/header.component.yml schema args 1`] = `
         class="header__search"
       >
         <div
-          class="header search"
+          class="header js-search search"
           data-search="true"
         >
           <button
             aria-controls="site-header-search"
             aria-expanded="true"
-            class="cta cta--clean search__toggle"
+            class="cta cta--clean js-search__toggle search__toggle"
             data-cta-variant="clean"
             data-search-toggle="true"
             hidden=""
@@ -23705,7 +23709,7 @@ exports[`src/components/header/header.component.yml schema args 1`] = `
           </button>
           <search
             aria-label="Site search"
-            class="search__panel"
+            class="js-search__panel search__panel"
             data-search-panel="true"
             id="site-header-search"
           >
@@ -23723,7 +23727,7 @@ exports[`src/components/header/header.component.yml schema args 1`] = `
                   Search this site
                 </span>
                 <input
-                  class="search__input"
+                  class="js-search__input search__input"
                   name="keys"
                   type="search"
                 />
@@ -32060,19 +32064,19 @@ exports[`src/components/navigation/base/base.component.yml CMS attributes 1`] = 
 <DocumentFragment>
   <nav
     aria-label="Library resources"
-    class="base-menu contextual-region menu"
+    class="base-menu contextual-region js-menu menu"
     data-cms-region="provided"
     data-menu="true"
-    id="library-resources"
+    id="cms-region"
   >
     <div
-      class="base-menu__panel menu__menu-list-wrapper menu__menu-list-wrapper--level-0"
+      class="base-menu__panel js-menu__root-panel menu__menu-list-wrapper menu__menu-list-wrapper--level-0"
       data-menu-root-panel="true"
       id="library-resources--panel"
     >
        
       <ul
-        class="base-menu__list menu__menu-list menu__menu-list--level-0"
+        class="base-menu__list js-menu__list menu__menu-list menu__menu-list--level-0"
       >
         <li
           class="base-menu__item menu__item menu__item--level-0"
@@ -32081,7 +32085,7 @@ exports[`src/components/navigation/base/base.component.yml CMS attributes 1`] = 
             class="base-menu__item-label menu__item-label"
           >
             <a
-              class="base-menu__link menu__link"
+              class="base-menu__link js-menu__link menu__link"
               href="/catalog"
             >
               Catalog
@@ -32095,14 +32099,14 @@ exports[`src/components/navigation/base/base.component.yml CMS attributes 1`] = 
             class="base-menu__item-label menu__item-label"
           >
             <span
-              class="base-menu__label menu__placeholder"
+              class="base-menu__label js-menu__fallback-label menu__placeholder"
               data-menu-fallback-label="true"
             >
               Accounts
             </span>
           </div>
           <ul
-            class="base-menu__list menu__menu-list menu__menu-list--level-1"
+            class="base-menu__list js-menu__list menu__menu-list menu__menu-list--level-1"
           >
             <li
               class="base-menu__item menu__item menu__item--level-1"
@@ -32111,7 +32115,7 @@ exports[`src/components/navigation/base/base.component.yml CMS attributes 1`] = 
                 class="base-menu__item-label menu__item-label"
               >
                 <a
-                  class="base-menu__link menu__link"
+                  class="base-menu__link js-menu__link menu__link"
                   href="/loans/renew"
                 >
                   Renew loans
@@ -32125,7 +32129,7 @@ exports[`src/components/navigation/base/base.component.yml CMS attributes 1`] = 
                 class="base-menu__item-label menu__item-label"
               >
                 <a
-                  class="base-menu__link menu__link"
+                  class="base-menu__link js-menu__link menu__link"
                   href="/card"
                 >
                   Get a library card
@@ -32144,18 +32148,18 @@ exports[`src/components/navigation/base/base.component.yml base__list_type = "ol
 <DocumentFragment>
   <nav
     aria-label="Library resources"
-    class="base-menu menu"
+    class="base-menu js-menu menu"
     data-menu="true"
     id="library-resources"
   >
     <div
-      class="base-menu__panel menu__menu-list-wrapper menu__menu-list-wrapper--level-0"
+      class="base-menu__panel js-menu__root-panel menu__menu-list-wrapper menu__menu-list-wrapper--level-0"
       data-menu-root-panel="true"
       id="library-resources--panel"
     >
        
       <ol
-        class="base-menu__list menu__menu-list menu__menu-list--level-0"
+        class="base-menu__list js-menu__list menu__menu-list menu__menu-list--level-0"
       >
         <li
           class="base-menu__item menu__item menu__item--level-0"
@@ -32164,7 +32168,7 @@ exports[`src/components/navigation/base/base.component.yml base__list_type = "ol
             class="base-menu__item-label menu__item-label"
           >
             <a
-              class="base-menu__link menu__link"
+              class="base-menu__link js-menu__link menu__link"
               href="/catalog"
             >
               Catalog
@@ -32178,14 +32182,14 @@ exports[`src/components/navigation/base/base.component.yml base__list_type = "ol
             class="base-menu__item-label menu__item-label"
           >
             <span
-              class="base-menu__label menu__placeholder"
+              class="base-menu__label js-menu__fallback-label menu__placeholder"
               data-menu-fallback-label="true"
             >
               Accounts
             </span>
           </div>
           <ul
-            class="base-menu__list menu__menu-list menu__menu-list--level-1"
+            class="base-menu__list js-menu__list menu__menu-list menu__menu-list--level-1"
           >
             <li
               class="base-menu__item menu__item menu__item--level-1"
@@ -32194,7 +32198,7 @@ exports[`src/components/navigation/base/base.component.yml base__list_type = "ol
                 class="base-menu__item-label menu__item-label"
               >
                 <a
-                  class="base-menu__link menu__link"
+                  class="base-menu__link js-menu__link menu__link"
                   href="/loans/renew"
                 >
                   Renew loans
@@ -32208,7 +32212,7 @@ exports[`src/components/navigation/base/base.component.yml base__list_type = "ol
                 class="base-menu__item-label menu__item-label"
               >
                 <a
-                  class="base-menu__link menu__link"
+                  class="base-menu__link js-menu__link menu__link"
                   href="/card"
                 >
                   Get a library card
@@ -32227,18 +32231,18 @@ exports[`src/components/navigation/base/base.component.yml base__list_type = "ul
 <DocumentFragment>
   <nav
     aria-label="Library resources"
-    class="base-menu menu"
+    class="base-menu js-menu menu"
     data-menu="true"
     id="library-resources"
   >
     <div
-      class="base-menu__panel menu__menu-list-wrapper menu__menu-list-wrapper--level-0"
+      class="base-menu__panel js-menu__root-panel menu__menu-list-wrapper menu__menu-list-wrapper--level-0"
       data-menu-root-panel="true"
       id="library-resources--panel"
     >
        
       <ul
-        class="base-menu__list menu__menu-list menu__menu-list--level-0"
+        class="base-menu__list js-menu__list menu__menu-list menu__menu-list--level-0"
       >
         <li
           class="base-menu__item menu__item menu__item--level-0"
@@ -32247,7 +32251,7 @@ exports[`src/components/navigation/base/base.component.yml base__list_type = "ul
             class="base-menu__item-label menu__item-label"
           >
             <a
-              class="base-menu__link menu__link"
+              class="base-menu__link js-menu__link menu__link"
               href="/catalog"
             >
               Catalog
@@ -32261,14 +32265,14 @@ exports[`src/components/navigation/base/base.component.yml base__list_type = "ul
             class="base-menu__item-label menu__item-label"
           >
             <span
-              class="base-menu__label menu__placeholder"
+              class="base-menu__label js-menu__fallback-label menu__placeholder"
               data-menu-fallback-label="true"
             >
               Accounts
             </span>
           </div>
           <ul
-            class="base-menu__list menu__menu-list menu__menu-list--level-1"
+            class="base-menu__list js-menu__list menu__menu-list menu__menu-list--level-1"
           >
             <li
               class="base-menu__item menu__item menu__item--level-1"
@@ -32277,7 +32281,7 @@ exports[`src/components/navigation/base/base.component.yml base__list_type = "ul
                 class="base-menu__item-label menu__item-label"
               >
                 <a
-                  class="base-menu__link menu__link"
+                  class="base-menu__link js-menu__link menu__link"
                   href="/loans/renew"
                 >
                   Renew loans
@@ -32291,7 +32295,7 @@ exports[`src/components/navigation/base/base.component.yml base__list_type = "ul
                 class="base-menu__item-label menu__item-label"
               >
                 <a
-                  class="base-menu__link menu__link"
+                  class="base-menu__link js-menu__link menu__link"
                   href="/card"
                 >
                   Get a library card
@@ -32310,18 +32314,18 @@ exports[`src/components/navigation/base/base.component.yml base__list_type = nul
 <DocumentFragment>
   <nav
     aria-label="Library resources"
-    class="base-menu menu"
+    class="base-menu js-menu menu"
     data-menu="true"
     id="library-resources"
   >
     <div
-      class="base-menu__panel menu__menu-list-wrapper menu__menu-list-wrapper--level-0"
+      class="base-menu__panel js-menu__root-panel menu__menu-list-wrapper menu__menu-list-wrapper--level-0"
       data-menu-root-panel="true"
       id="library-resources--panel"
     >
        
       <ul
-        class="base-menu__list menu__menu-list menu__menu-list--level-0"
+        class="base-menu__list js-menu__list menu__menu-list menu__menu-list--level-0"
       >
         <li
           class="base-menu__item menu__item menu__item--level-0"
@@ -32330,7 +32334,7 @@ exports[`src/components/navigation/base/base.component.yml base__list_type = nul
             class="base-menu__item-label menu__item-label"
           >
             <a
-              class="base-menu__link menu__link"
+              class="base-menu__link js-menu__link menu__link"
               href="/catalog"
             >
               Catalog
@@ -32344,14 +32348,14 @@ exports[`src/components/navigation/base/base.component.yml base__list_type = nul
             class="base-menu__item-label menu__item-label"
           >
             <span
-              class="base-menu__label menu__placeholder"
+              class="base-menu__label js-menu__fallback-label menu__placeholder"
               data-menu-fallback-label="true"
             >
               Accounts
             </span>
           </div>
           <ul
-            class="base-menu__list menu__menu-list menu__menu-list--level-1"
+            class="base-menu__list js-menu__list menu__menu-list menu__menu-list--level-1"
           >
             <li
               class="base-menu__item menu__item menu__item--level-1"
@@ -32360,7 +32364,7 @@ exports[`src/components/navigation/base/base.component.yml base__list_type = nul
                 class="base-menu__item-label menu__item-label"
               >
                 <a
-                  class="base-menu__link menu__link"
+                  class="base-menu__link js-menu__link menu__link"
                   href="/loans/renew"
                 >
                   Renew loans
@@ -32374,7 +32378,7 @@ exports[`src/components/navigation/base/base.component.yml base__list_type = nul
                 class="base-menu__item-label menu__item-label"
               >
                 <a
-                  class="base-menu__link menu__link"
+                  class="base-menu__link js-menu__link menu__link"
                   href="/card"
                 >
                   Get a library card
@@ -32393,18 +32397,18 @@ exports[`src/components/navigation/base/base.component.yml schema args 1`] = `
 <DocumentFragment>
   <nav
     aria-label="Library resources"
-    class="base-menu menu"
+    class="base-menu js-menu menu"
     data-menu="true"
     id="library-resources"
   >
     <div
-      class="base-menu__panel menu__menu-list-wrapper menu__menu-list-wrapper--level-0"
+      class="base-menu__panel js-menu__root-panel menu__menu-list-wrapper menu__menu-list-wrapper--level-0"
       data-menu-root-panel="true"
       id="library-resources--panel"
     >
        
       <ul
-        class="base-menu__list menu__menu-list menu__menu-list--level-0"
+        class="base-menu__list js-menu__list menu__menu-list menu__menu-list--level-0"
       >
         <li
           class="base-menu__item menu__item menu__item--level-0"
@@ -32413,7 +32417,7 @@ exports[`src/components/navigation/base/base.component.yml schema args 1`] = `
             class="base-menu__item-label menu__item-label"
           >
             <a
-              class="base-menu__link menu__link"
+              class="base-menu__link js-menu__link menu__link"
               href="/catalog"
             >
               Catalog
@@ -32427,14 +32431,14 @@ exports[`src/components/navigation/base/base.component.yml schema args 1`] = `
             class="base-menu__item-label menu__item-label"
           >
             <span
-              class="base-menu__label menu__placeholder"
+              class="base-menu__label js-menu__fallback-label menu__placeholder"
               data-menu-fallback-label="true"
             >
               Accounts
             </span>
           </div>
           <ul
-            class="base-menu__list menu__menu-list menu__menu-list--level-1"
+            class="base-menu__list js-menu__list menu__menu-list menu__menu-list--level-1"
           >
             <li
               class="base-menu__item menu__item menu__item--level-1"
@@ -32443,7 +32447,7 @@ exports[`src/components/navigation/base/base.component.yml schema args 1`] = `
                 class="base-menu__item-label menu__item-label"
               >
                 <a
-                  class="base-menu__link menu__link"
+                  class="base-menu__link js-menu__link menu__link"
                   href="/loans/renew"
                 >
                   Renew loans
@@ -32457,7 +32461,7 @@ exports[`src/components/navigation/base/base.component.yml schema args 1`] = `
                 class="base-menu__item-label menu__item-label"
               >
                 <a
-                  class="base-menu__link menu__link"
+                  class="base-menu__link js-menu__link menu__link"
                   href="/card"
                 >
                   Get a library card
@@ -32622,16 +32626,16 @@ exports[`src/components/navigation/main/main.component.yml CMS attributes 1`] = 
 <DocumentFragment>
   <nav
     aria-label="Main navigation"
-    class="base-menu contextual-region main-nav"
+    class="base-menu contextual-region js-main-nav js-menu main-nav"
     data-cms-region="provided"
     data-menu="true"
     data-menu-collapse-on-overflow="true"
-    id="main-nav"
+    id="cms-region"
   >
     <button
       aria-controls="main-nav--panel"
       aria-expanded="true"
-      class="base-menu__toggle cta cta--clean main-nav__toggle"
+      class="base-menu__toggle cta cta--clean js-menu__toggle main-nav__toggle"
       data-cta-variant="clean"
       data-menu-toggle="root"
       hidden=""
@@ -32654,13 +32658,13 @@ exports[`src/components/navigation/main/main.component.yml CMS attributes 1`] = 
       </span>
     </button>
     <div
-      class="base-menu__panel main-nav__menu-list-wrapper main-nav__menu-list-wrapper--level-0"
+      class="base-menu__panel js-menu__root-panel main-nav__menu-list-wrapper main-nav__menu-list-wrapper--level-0"
       data-menu-root-panel="true"
       id="main-nav--panel"
     >
        
       <ul
-        class="base-menu__list main-nav__menu-list main-nav__menu-list--level-0"
+        class="base-menu__list js-menu__list main-nav__menu-list main-nav__menu-list--level-0"
       >
         <li
           class="base-menu__item main-nav__item main-nav__item--level-0"
@@ -32669,7 +32673,7 @@ exports[`src/components/navigation/main/main.component.yml CMS attributes 1`] = 
             class="base-menu__item-label main-nav__item-label"
           >
             <a
-              class="base-menu__link main-nav__link"
+              class="base-menu__link js-menu__link main-nav__link"
               href="/visit"
             >
               Plan a visit
@@ -32677,7 +32681,7 @@ exports[`src/components/navigation/main/main.component.yml CMS attributes 1`] = 
             <button
               aria-controls="main-nav--key-visit--submenu"
               aria-expanded="true"
-              class="base-menu__toggle cta cta--clean main-nav__toggle"
+              class="base-menu__toggle cta cta--clean js-menu__toggle main-nav__toggle"
               data-cta-variant="clean"
               data-menu-icon-only="true"
               data-menu-toggle="submenu"
@@ -32702,7 +32706,7 @@ exports[`src/components/navigation/main/main.component.yml CMS attributes 1`] = 
             </button>
           </div>
           <ul
-            class="base-menu__list main-nav__menu-list main-nav__menu-list--level-1"
+            class="base-menu__list js-menu__list main-nav__menu-list main-nav__menu-list--level-1"
             id="main-nav--key-visit--submenu"
           >
             <li
@@ -32712,7 +32716,7 @@ exports[`src/components/navigation/main/main.component.yml CMS attributes 1`] = 
                 class="base-menu__item-label main-nav__item-label"
               >
                 <a
-                  class="base-menu__link main-nav__link"
+                  class="base-menu__link js-menu__link main-nav__link"
                   href="/visit/hours"
                 >
                   Opening hours
@@ -32726,7 +32730,7 @@ exports[`src/components/navigation/main/main.component.yml CMS attributes 1`] = 
                 class="base-menu__item-label main-nav__item-label"
               >
                 <a
-                  class="base-menu__link main-nav__link"
+                  class="base-menu__link js-menu__link main-nav__link"
                   href="/visit/accessibility"
                 >
                   Accessibility
@@ -32742,7 +32746,7 @@ exports[`src/components/navigation/main/main.component.yml CMS attributes 1`] = 
             class="base-menu__item-label main-nav__item-label"
           >
             <span
-              class="base-menu__label main-nav__placeholder"
+              class="base-menu__label js-menu__fallback-label main-nav__placeholder"
               data-menu-fallback-label="true"
             >
               Borrow and renew
@@ -32750,7 +32754,7 @@ exports[`src/components/navigation/main/main.component.yml CMS attributes 1`] = 
             <button
               aria-controls="main-nav--key-borrow--submenu"
               aria-expanded="true"
-              class="base-menu__toggle cta cta--clean main-nav__toggle"
+              class="base-menu__toggle cta cta--clean js-menu__toggle main-nav__toggle"
               data-cta-variant="clean"
               data-menu-toggle="submenu"
               hidden=""
@@ -32774,7 +32778,7 @@ exports[`src/components/navigation/main/main.component.yml CMS attributes 1`] = 
             </button>
           </div>
           <ul
-            class="base-menu__list main-nav__menu-list main-nav__menu-list--level-1"
+            class="base-menu__list js-menu__list main-nav__menu-list main-nav__menu-list--level-1"
             id="main-nav--key-borrow--submenu"
           >
             <li
@@ -32784,7 +32788,7 @@ exports[`src/components/navigation/main/main.component.yml CMS attributes 1`] = 
                 class="base-menu__item-label main-nav__item-label"
               >
                 <a
-                  class="base-menu__link main-nav__link"
+                  class="base-menu__link js-menu__link main-nav__link"
                   href="/borrow/card"
                 >
                   Get a library card
@@ -32798,7 +32802,7 @@ exports[`src/components/navigation/main/main.component.yml CMS attributes 1`] = 
                 class="base-menu__item-label main-nav__item-label"
               >
                 <a
-                  class="base-menu__link main-nav__link"
+                  class="base-menu__link js-menu__link main-nav__link"
                   href="/borrow/renew"
                 >
                   Renew items
@@ -32806,7 +32810,7 @@ exports[`src/components/navigation/main/main.component.yml CMS attributes 1`] = 
                 <button
                   aria-controls="main-nav--key-borrow--key-renew--submenu"
                   aria-expanded="true"
-                  class="base-menu__toggle cta cta--clean main-nav__toggle"
+                  class="base-menu__toggle cta cta--clean js-menu__toggle main-nav__toggle"
                   data-cta-variant="clean"
                   data-menu-icon-only="true"
                   data-menu-toggle="submenu"
@@ -32831,7 +32835,7 @@ exports[`src/components/navigation/main/main.component.yml CMS attributes 1`] = 
                 </button>
               </div>
               <ul
-                class="base-menu__list main-nav__menu-list main-nav__menu-list--level-2"
+                class="base-menu__list js-menu__list main-nav__menu-list main-nav__menu-list--level-2"
                 id="main-nav--key-borrow--key-renew--submenu"
               >
                 <li
@@ -32841,7 +32845,7 @@ exports[`src/components/navigation/main/main.component.yml CMS attributes 1`] = 
                     class="base-menu__item-label main-nav__item-label"
                   >
                     <a
-                      class="base-menu__link main-nav__link"
+                      class="base-menu__link js-menu__link main-nav__link"
                       href="/borrow/renew/loan-periods"
                     >
                       Loan periods
@@ -32859,7 +32863,7 @@ exports[`src/components/navigation/main/main.component.yml CMS attributes 1`] = 
             class="base-menu__item-label main-nav__item-label"
           >
             <a
-              class="base-menu__link main-nav__link"
+              class="base-menu__link js-menu__link main-nav__link"
               href="/programs"
             >
               Programs and events
@@ -32873,7 +32877,7 @@ exports[`src/components/navigation/main/main.component.yml CMS attributes 1`] = 
             class="base-menu__item-label main-nav__item-label"
           >
             <a
-              class="base-menu__link main-nav__link"
+              class="base-menu__link js-menu__link main-nav__link"
               href="/about"
             >
               About the library
@@ -32890,7 +32894,7 @@ exports[`src/components/navigation/main/main.component.yml schema args 1`] = `
 <DocumentFragment>
   <nav
     aria-label="Main navigation"
-    class="base-menu main-nav"
+    class="base-menu js-main-nav js-menu main-nav"
     data-menu="true"
     data-menu-collapse-on-overflow="true"
     id="main-nav"
@@ -32898,7 +32902,7 @@ exports[`src/components/navigation/main/main.component.yml schema args 1`] = `
     <button
       aria-controls="main-nav--panel"
       aria-expanded="true"
-      class="base-menu__toggle cta cta--clean main-nav__toggle"
+      class="base-menu__toggle cta cta--clean js-menu__toggle main-nav__toggle"
       data-cta-variant="clean"
       data-menu-toggle="root"
       hidden=""
@@ -32921,13 +32925,13 @@ exports[`src/components/navigation/main/main.component.yml schema args 1`] = `
       </span>
     </button>
     <div
-      class="base-menu__panel main-nav__menu-list-wrapper main-nav__menu-list-wrapper--level-0"
+      class="base-menu__panel js-menu__root-panel main-nav__menu-list-wrapper main-nav__menu-list-wrapper--level-0"
       data-menu-root-panel="true"
       id="main-nav--panel"
     >
        
       <ul
-        class="base-menu__list main-nav__menu-list main-nav__menu-list--level-0"
+        class="base-menu__list js-menu__list main-nav__menu-list main-nav__menu-list--level-0"
       >
         <li
           class="base-menu__item main-nav__item main-nav__item--level-0"
@@ -32936,7 +32940,7 @@ exports[`src/components/navigation/main/main.component.yml schema args 1`] = `
             class="base-menu__item-label main-nav__item-label"
           >
             <a
-              class="base-menu__link main-nav__link"
+              class="base-menu__link js-menu__link main-nav__link"
               href="/visit"
             >
               Plan a visit
@@ -32944,7 +32948,7 @@ exports[`src/components/navigation/main/main.component.yml schema args 1`] = `
             <button
               aria-controls="main-nav--key-visit--submenu"
               aria-expanded="true"
-              class="base-menu__toggle cta cta--clean main-nav__toggle"
+              class="base-menu__toggle cta cta--clean js-menu__toggle main-nav__toggle"
               data-cta-variant="clean"
               data-menu-icon-only="true"
               data-menu-toggle="submenu"
@@ -32969,7 +32973,7 @@ exports[`src/components/navigation/main/main.component.yml schema args 1`] = `
             </button>
           </div>
           <ul
-            class="base-menu__list main-nav__menu-list main-nav__menu-list--level-1"
+            class="base-menu__list js-menu__list main-nav__menu-list main-nav__menu-list--level-1"
             id="main-nav--key-visit--submenu"
           >
             <li
@@ -32979,7 +32983,7 @@ exports[`src/components/navigation/main/main.component.yml schema args 1`] = `
                 class="base-menu__item-label main-nav__item-label"
               >
                 <a
-                  class="base-menu__link main-nav__link"
+                  class="base-menu__link js-menu__link main-nav__link"
                   href="/visit/hours"
                 >
                   Opening hours
@@ -32993,7 +32997,7 @@ exports[`src/components/navigation/main/main.component.yml schema args 1`] = `
                 class="base-menu__item-label main-nav__item-label"
               >
                 <a
-                  class="base-menu__link main-nav__link"
+                  class="base-menu__link js-menu__link main-nav__link"
                   href="/visit/accessibility"
                 >
                   Accessibility
@@ -33009,7 +33013,7 @@ exports[`src/components/navigation/main/main.component.yml schema args 1`] = `
             class="base-menu__item-label main-nav__item-label"
           >
             <span
-              class="base-menu__label main-nav__placeholder"
+              class="base-menu__label js-menu__fallback-label main-nav__placeholder"
               data-menu-fallback-label="true"
             >
               Borrow and renew
@@ -33017,7 +33021,7 @@ exports[`src/components/navigation/main/main.component.yml schema args 1`] = `
             <button
               aria-controls="main-nav--key-borrow--submenu"
               aria-expanded="true"
-              class="base-menu__toggle cta cta--clean main-nav__toggle"
+              class="base-menu__toggle cta cta--clean js-menu__toggle main-nav__toggle"
               data-cta-variant="clean"
               data-menu-toggle="submenu"
               hidden=""
@@ -33041,7 +33045,7 @@ exports[`src/components/navigation/main/main.component.yml schema args 1`] = `
             </button>
           </div>
           <ul
-            class="base-menu__list main-nav__menu-list main-nav__menu-list--level-1"
+            class="base-menu__list js-menu__list main-nav__menu-list main-nav__menu-list--level-1"
             id="main-nav--key-borrow--submenu"
           >
             <li
@@ -33051,7 +33055,7 @@ exports[`src/components/navigation/main/main.component.yml schema args 1`] = `
                 class="base-menu__item-label main-nav__item-label"
               >
                 <a
-                  class="base-menu__link main-nav__link"
+                  class="base-menu__link js-menu__link main-nav__link"
                   href="/borrow/card"
                 >
                   Get a library card
@@ -33065,7 +33069,7 @@ exports[`src/components/navigation/main/main.component.yml schema args 1`] = `
                 class="base-menu__item-label main-nav__item-label"
               >
                 <a
-                  class="base-menu__link main-nav__link"
+                  class="base-menu__link js-menu__link main-nav__link"
                   href="/borrow/renew"
                 >
                   Renew items
@@ -33073,7 +33077,7 @@ exports[`src/components/navigation/main/main.component.yml schema args 1`] = `
                 <button
                   aria-controls="main-nav--key-borrow--key-renew--submenu"
                   aria-expanded="true"
-                  class="base-menu__toggle cta cta--clean main-nav__toggle"
+                  class="base-menu__toggle cta cta--clean js-menu__toggle main-nav__toggle"
                   data-cta-variant="clean"
                   data-menu-icon-only="true"
                   data-menu-toggle="submenu"
@@ -33098,7 +33102,7 @@ exports[`src/components/navigation/main/main.component.yml schema args 1`] = `
                 </button>
               </div>
               <ul
-                class="base-menu__list main-nav__menu-list main-nav__menu-list--level-2"
+                class="base-menu__list js-menu__list main-nav__menu-list main-nav__menu-list--level-2"
                 id="main-nav--key-borrow--key-renew--submenu"
               >
                 <li
@@ -33108,7 +33112,7 @@ exports[`src/components/navigation/main/main.component.yml schema args 1`] = `
                     class="base-menu__item-label main-nav__item-label"
                   >
                     <a
-                      class="base-menu__link main-nav__link"
+                      class="base-menu__link js-menu__link main-nav__link"
                       href="/borrow/renew/loan-periods"
                     >
                       Loan periods
@@ -33126,7 +33130,7 @@ exports[`src/components/navigation/main/main.component.yml schema args 1`] = `
             class="base-menu__item-label main-nav__item-label"
           >
             <a
-              class="base-menu__link main-nav__link"
+              class="base-menu__link js-menu__link main-nav__link"
               href="/programs"
             >
               Programs and events
@@ -33140,7 +33144,7 @@ exports[`src/components/navigation/main/main.component.yml schema args 1`] = `
             class="base-menu__item-label main-nav__item-label"
           >
             <a
-              class="base-menu__link main-nav__link"
+              class="base-menu__link js-menu__link main-nav__link"
               href="/about"
             >
               About the library
@@ -36171,14 +36175,14 @@ exports[`src/components/page-title/page-title.component.yml schema args 1`] = `
 exports[`src/components/search/search.component.yml CMS attributes 1`] = `
 <DocumentFragment>
   <div
-    class="contextual-region search"
+    class="contextual-region js-search search"
     data-cms-region="provided"
     data-search="true"
     id="cms-region"
   >
     <search
       aria-label="Site search"
-      class="search__panel"
+      class="js-search__panel search__panel"
       data-search-panel="true"
     >
       <form
@@ -36195,7 +36199,7 @@ exports[`src/components/search/search.component.yml CMS attributes 1`] = `
             Search this site
           </span>
           <input
-            class="search__input"
+            class="js-search__input search__input"
             name="keys"
             placeholder="Enter search terms"
             type="search"
@@ -36232,12 +36236,12 @@ exports[`src/components/search/search.component.yml CMS attributes 1`] = `
 exports[`src/components/search/search.component.yml schema args 1`] = `
 <DocumentFragment>
   <div
-    class="search"
+    class="js-search search"
     data-search="true"
   >
     <search
       aria-label="Site search"
-      class="search__panel"
+      class="js-search__panel search__panel"
       data-search-panel="true"
     >
       <form
@@ -36254,7 +36258,7 @@ exports[`src/components/search/search.component.yml schema args 1`] = `
             Search this site
           </span>
           <input
-            class="search__input"
+            class="js-search__input search__input"
             name="keys"
             placeholder="Enter search terms"
             type="search"

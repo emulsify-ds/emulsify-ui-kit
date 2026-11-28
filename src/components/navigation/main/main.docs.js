@@ -23,6 +23,8 @@ Choose short names that describe the destinations. Give each top-level category 
 
 ## Drupal usage
 
+Pass the CMS attribute map with \`main__attributes: attributes.toArray()\` and isolate the component's context with \`with_context: false\`.
+
 Pass a unique \`main__id\` when rendering multiple instances and set \`main__items\` to the Drupal menu tree or a list of plain items. Supply an id or key for each item to keep its submenu ID stable when items are reordered. Include the shared menu toggle and main menu behaviors.
 
 ## Theming

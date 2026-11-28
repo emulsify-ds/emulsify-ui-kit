@@ -7,20 +7,21 @@
  * - title: The label's text.
  * - title_display: Elements title_display setting.
  * - required: An indicator for whether the associated form element is required.
- * - attributes: A list of HTML attributes for the label.
+ * - form_label__attributes: A list of HTML attributes for the label.
  *
  * @see template_preprocess_form_element_label()
  */
 #}
-{%
-  set classes = [
-    title_display == 'after' ? 'option' : '',
-    title_display == 'invisible' ? 'visually-hidden' : '',
-    required ? 'js-form-required' : '',
-    required ? 'form-required' : '',
-    'form-item__label'
-  ]
-%}
+
 {% if title is not empty or required -%}
-  <label {{ attributes.addClass(classes) }}>{{ title }}{% if required %} <span class="forms__required">{{ '(required)'|t }}</span>{% endif %}</label>
+  {% set form_label__attributes = form_label__attributes|default([]) %}
+  {% if form_label__attributes.toArray is defined %}
+    {% set form_label__attributes = form_label__attributes.toArray() %}
+  {% endif %}
+  {% set form_label__classes = form_label__attributes.class|default([]) %}
+  {% if form_label__classes is not iterable %}
+    {% set form_label__classes = [form_label__classes] %}
+  {% endif %}
+  {% set form_label__attributes = form_label__attributes|merge({class: bem('form-item__label', [], null, form_label__classes|merge([title_display == 'after' ? 'option' : null, title_display == 'invisible' ? 'visually-hidden' : null, required ? 'js-form-required' : null, required ? 'form-required' : null]))}) %}
+  <label {{ add_attributes(form_label__attributes) }}>{{ title }}{% if required %} {% set form_label__required_attributes = {class: bem('forms__required')} %}<span {{ add_attributes(form_label__required_attributes) }}>{{ '(required)'|t }}</span>{% endif %}</label>
 {%- endif %}

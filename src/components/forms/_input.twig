@@ -4,10 +4,19 @@
  * Theme override for an 'input' #type form element.
  *
  * Available variables:
- * - attributes: A list of HTML attributes for the input element.
+ * - input__attributes: A list of HTML attributes for the input element.
  * - children: Optional additional rendered elements.
  *
  * @see template_preprocess_input()
  */
 #}
-<input {{ attributes.addClass('form-item__textfield') }} />{{ children }}
+{% set input__attributes = input__attributes|default([]) %}
+{% if input__attributes.toArray is defined %}
+  {% set input__attributes = input__attributes.toArray() %}
+{% endif %}
+{% set input__classes = input__attributes.class|default([]) %}
+{% if input__classes is not iterable %}
+  {% set input__classes = [input__classes] %}
+{% endif %}
+{% set input__attributes = input__attributes|merge({class: bem('form-item__textfield', [], null, input__classes)}) %}
+<input {{ add_attributes(input__attributes) }} />{{ children }}

@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
-import { URL } from 'node:url';
+import { fileURLToPath, URL } from 'node:url';
 import { registerTwigExtensions } from '@emulsify/core/extensions/twig';
 import { createTwigIncludeFunction } from '@emulsify/core/storybook/twig/include-function';
 
@@ -13,6 +13,7 @@ const require = createRequire(import.meta.url);
 const requireCore = createRequire(
   require.resolve('@emulsify/core/package.json'),
 );
+const { renderToStaticMarkup } = requireCore('react-dom/server');
 const twig = registerTwigExtensions(requireCore('twig').factory());
 const read = (path) => readFileSync(new URL(path, sourceDirectory), 'utf8');
 const parse = (path) => twig.twig({ data: read(path), rethrow: true });
@@ -44,10 +45,44 @@ twig.extendFunction(
 );
 
 const forms = parse('./forms.twig');
-const textfields = parse('./textfields/textfields.twig');
 const select = parse('./select/select.twig');
 const checkboxes = parse('./checkbox/checkbox.twig');
 const radios = parse('./radio/radio.twig');
+const { jest } = import.meta;
+for (const path of [
+  './forms.twig',
+  './select/select.twig',
+  './checkbox/checkbox.twig',
+  './radio/radio.twig',
+  './_fieldset.twig',
+  './_form-element.twig',
+  './_form-label.twig',
+  './_input.twig',
+  './_textarea.twig',
+  '../cta/cta.twig',
+]) {
+  const template = parse(path);
+  jest.unstable_mockModule(
+    fileURLToPath(new URL(path, sourceDirectory)),
+    () => ({
+      default: (props) => template.render(props),
+    }),
+  );
+}
+const { TextfieldsExamples, default: formStories } =
+  await import('../../../src/components/forms/forms.stories.js');
+
+const textfields = {
+  render() {
+    const story = TextfieldsExamples.render(
+      { ...formStories.args, ...TextfieldsExamples.args },
+      { viewMode: 'story' },
+    );
+    const preview = document.createElement('template');
+    preview.innerHTML = renderToStaticMarkup(story);
+    return preview.content.querySelector('form').innerHTML;
+  },
+};
 
 function render(fields, props = {}, formsProps = {}) {
   document.body.innerHTML = forms.render({
@@ -70,7 +105,11 @@ test('renders one native form with the supplied Drupal attributes and classes', 
   expect(document.querySelectorAll('form')).toHaveLength(1);
   expect(form.id).toBe('workshop');
   expect(form.method).toBe('post');
-  expect([...form.classList]).toEqual(['forms', 'custom', 'form-layout']);
+  expect([...form.classList].sort()).toEqual([
+    'custom',
+    'form-layout',
+    'forms',
+  ]);
   expect(form.querySelector('button').type).toBe('submit');
 });
 

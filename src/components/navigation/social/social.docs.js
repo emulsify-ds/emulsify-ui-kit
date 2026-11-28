@@ -23,6 +23,8 @@ Name links for the profiles they open. Use a short, specific name for the group.
 
 ## Drupal usage
 
+Pass the CMS attribute map with \`social__attributes: attributes.toArray()\` and isolate the component's context with \`with_context: false\`.
+
 Pass \`social__items\` with a title and URL for each link. Supply an icon name when one is available. Use \`social__items_content\` for custom list items.
 
 ## Theming

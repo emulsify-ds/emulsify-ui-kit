@@ -17,36 +17,45 @@
   {% set search__action = '/search' %}
 {% endif %}
 
+{% set search__base_class = search__base_class|default('search') %}
+{% set search__attributes = search__attributes|default([]) %}
+{% if search__attributes.toArray is defined %}
+  {% set search__attributes = search__attributes.toArray() %}
+{% endif %}
 {% set search__classes = search__attributes.class|default([]) %}
 {% set search__classes = search__classes is iterable ? search__classes : [search__classes] %}
-{% set search__classes = search__classes|merge(search__additional_classes|default([]))|merge(search__blockname ? ['search'] : []) %}
-{% set search__wrapper_attributes = search__attributes|default({})|merge({
-  class: bem('search', search__modifiers, search__blockname, search__classes),
+{% set search__classes = search__additional_classes|default([])|merge(search__classes)|merge(search__blockname ? [search__base_class] : [])|merge(['js-search']) %}
+{% set search__attributes = search__attributes|merge({
+  class: bem(search__base_class, search__modifiers, search__blockname, search__classes),
   'data-search': 'true',
 }) %}
 
 {% set default_form %}
-  <form {{ add_attributes({class: bem('form', [], 'search'), action: search__action, method: 'get'}) }}>
-    <label {{ bem('field', [], 'search') }}>
-      <span {{ bem('label', [], 'search', search__show_label is same as(false) ? ['visually-hidden'] : []) }}>{{ search__label|default('Search this site'|t)|e('html', null, true) }}</span>
-      <input {{ add_attributes({
-        class: bem('input', [], 'search'),
+  {% set search__form_attributes = {class: bem('form', [], search__base_class), action: search__action, method: 'get'} %}
+  <form {{ add_attributes(search__form_attributes) }}>
+    {% set search__field_attributes = {class: bem('field', [], search__base_class)} %}
+    <label {{ add_attributes(search__field_attributes) }}>
+      {% set search__label_attributes = {class: bem('label', [], search__base_class, search__show_label is same as(false) ? ['visually-hidden'] : [])} %}
+      <span {{ add_attributes(search__label_attributes) }}>{{ search__label|default('Search this site'|t)|e('html', null, true) }}</span>
+      {% set search__input_attributes = {
+        class: bem('input', [], search__base_class, ['js-search__input']),
         type: 'search',
         name: search__input_name|default('keys'),
         placeholder: search__placeholder,
-      }) }}>
+      } %}
+      <input {{ add_attributes(search__input_attributes) }}>
     </label>
     {{ include('@components/cta/cta.twig', {
       cta__element: 'button',
       cta__button_type: 'submit',
       cta__text: search__submit_label|default('Search'|t),
       cta__icon: 'search',
-      cta__additional_classes: ['search__submit'],
+      cta__additional_classes: [search__base_class ~ '__submit'],
     }, with_context: false) }}
   </form>
 {% endset %}
 
-<div {{ add_attributes(search__wrapper_attributes) }}>
+<div {{ add_attributes(search__attributes) }}>
   {% if search__show_toggle %}
     {{ include('@components/cta/cta.twig', {
       cta__element: 'button',
@@ -54,7 +63,7 @@
       cta__text: search__toggle_label|default('Search'|t),
       cta__icon: 'search',
       cta__modifiers: ['clean'],
-      cta__additional_classes: ['search__toggle'],
+      cta__additional_classes: [search__base_class ~ '__toggle', 'js-search__toggle'],
       cta__attributes: {
         'aria-controls': search__id,
         'aria-expanded': 'true',
@@ -63,12 +72,13 @@
       },
     }, with_context: false) }}
   {% endif %}
-  <search {{ add_attributes({
+  {% set search__panel_attributes = {
     id: search__id ?: null,
-    class: bem('panel', [], 'search'),
+    class: bem('panel', [], search__base_class, ['js-search__panel']),
     'aria-label': search__landmark_label|default('Site search'|t),
     'data-search-panel': 'true',
-  }) }}>
+  } %}
+  <search {{ add_attributes(search__panel_attributes) }}>
     {% block search__form_content %}
       {{ search__form_content ?? search_form ?? default_form }}
     {% endblock %}

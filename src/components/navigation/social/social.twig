@@ -6,11 +6,16 @@
  # social__additional_classes, social__attributes.
  # Slots: social__items_content.
  #}
+{% set social__base_class = social__base_class|default('social-nav') %}
+{% set social__attributes = social__attributes|default([]) %}
+{% if social__attributes.toArray is defined %}
+  {% set social__attributes = social__attributes.toArray() %}
+{% endif %}
 {% set social__classes = social__attributes.class|default([]) %}
 {% set social__classes = social__classes is iterable ? social__classes : [social__classes] %}
-{% set social__classes = social__classes|merge(social__additional_classes|default([]))|merge(social__blockname ? ['social-nav'] : []) %}
-{% set social__nav_attributes = social__attributes|default({})|merge({
-  class: bem('social-nav', social__modifiers|default([]), social__blockname, social__classes),
+{% set social__classes = social__additional_classes|default([])|merge(social__classes)|merge(social__blockname ? [social__base_class] : []) %}
+{% set social__attributes = social__attributes|merge({
+  class: bem(social__base_class, social__modifiers|default([]), social__blockname, social__classes),
   'aria-label': social__label|default('Social media'|t),
 }) %}
 
@@ -18,6 +23,7 @@
   {% for social_item in social__items ?? items ?? [] %}
     {{ include('@components/navigation/social/_social-item.twig', {
       item: social_item,
+      social__base_class: social__base_class,
     }, with_context: false) }}
   {% endfor %}
 {% endset %}
@@ -28,8 +34,9 @@
 {% endset %}
 
 {% if rendered_items|trim %}
-  <nav {{ add_attributes(social__nav_attributes) }}>
-    <ul {{ bem('menu-list', [], 'social-nav') }} role="list">
+  <nav {{ add_attributes(social__attributes) }}>
+    {% set social__list_attributes = {class: bem('menu-list', [], social__base_class), role: 'list'} %}
+    <ul {{ add_attributes(social__list_attributes) }}>
       {{ rendered_items }}
     </ul>
   </nav>

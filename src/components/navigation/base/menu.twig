@@ -5,26 +5,26 @@
  # menu__level_toggle, menu__toggle_label, or menu__items_content.
  #}
 {% import '@components/navigation/base/_menu-list.twig' as menu_list %}
-{% set menu_class = menu__base_class|default('menu') %}
-{% set nav_attributes = menu__attributes|default({}) %}
-{% if nav_attributes.toArray is defined %}
-  {% set nav_attributes = nav_attributes.toArray() %}
+{% set menu__base_class = menu__base_class|default('menu') %}
+{% set menu__attributes = menu__attributes|default([]) %}
+{% if menu__attributes.toArray is defined %}
+  {% set menu__attributes = menu__attributes.toArray() %}
 {% endif %}
-{% set nav_id = menu__id|default(nav_attributes.id|default(menu_class)) %}
+{% set nav_id = menu__id|default(menu__attributes.id|default(menu__base_class)) %}
 {% set nav_label = menu__name|default('Navigation'|t) %}
 {% set panel_id = nav_id ~ '--panel' %}
 {% set nav_items = menu__items|default(items|default([])) %}
-{% set extra_classes = nav_attributes.class|default([]) %}
+{% set extra_classes = menu__attributes.class|default([]) %}
 {% set extra_classes = extra_classes is iterable ? extra_classes : [extra_classes] %}
-{% set extra_classes = extra_classes|merge(menu__additional_classes|default([]))|merge(['base-menu']) %}
-{% set nav_attributes = nav_attributes|merge({
-  id: nav_id,
-  class: bem(menu_class, menu__modifiers|default([]), menu__blockname|default(''), extra_classes),
+{% set extra_classes = menu__additional_classes|default([])|merge(extra_classes)|merge(['base-menu', 'js-menu']) %}
+{% set menu__attributes = menu__attributes|merge({
+  id: menu__attributes.id|default(nav_id),
+  class: bem(menu__base_class, menu__modifiers|default([]), menu__blockname|default(''), extra_classes),
   'aria-label': nav_label,
   'data-menu': 'true',
 }) %}
 {% set options = {
-  class: menu_class,
+  class: menu__base_class,
   element: menu__list__type == 'ol' ? 'ol' : 'ul',
   disclosures: menu__level_toggle is same as(true),
 } %}
@@ -32,7 +32,8 @@
 {% set list %}
   {% block menu_list__content %}
     {% if menu__items_content is not empty %}
-      <{{ options.element }} {{ bem('menu-list', ['level-0'], menu_class, ['base-menu__list']) }}>{{ menu__items_content }}</{{ options.element }}>
+      {% set menu__list_attributes = {class: bem('menu-list', ['level-0'], menu__base_class, ['base-menu__list', 'js-menu__list'])} %}
+      <{{ options.element }} {{ add_attributes(menu__list_attributes) }}>{{ menu__items_content }}</{{ options.element }}>
     {% else %}
       {{ menu_list.render(nav_items, options, nav_id, 0) }}
     {% endif %}
@@ -40,7 +41,7 @@
 {% endset %}
 
 {% if list|trim %}
-  <nav {{ add_attributes(nav_attributes) }}>
+  <nav {{ add_attributes(menu__attributes) }}>
     {% block menu_prefix %}{% endblock %}
     {% if menu__toggle is same as(true) %}
       {% block menu_toggle__toggle %}
@@ -49,15 +50,16 @@
           menu_toggle__controls: panel_id,
           menu_toggle__is_root: true,
           menu_toggle__icon: 'menu',
-          menu__base_class: menu_class,
+          menu__base_class: menu__base_class,
         }, with_context: false) }}
       {% endblock %}
     {% endif %}
-    <div {{ add_attributes({
+    {% set menu__root_panel_attributes = {
       id: panel_id,
-      class: bem('menu-list-wrapper', ['level-0'], menu_class, ['base-menu__panel']),
+      class: bem('menu-list-wrapper', ['level-0'], menu__base_class, ['base-menu__panel', 'js-menu__root-panel']),
       'data-menu-root-panel': 'true',
-    }) }}>{{ list }}</div>
+    } %}
+    <div {{ add_attributes(menu__root_panel_attributes) }}>{{ list }}</div>
     {% block menu_suffix %}{% endblock %}
   </nav>
 {% endif %}

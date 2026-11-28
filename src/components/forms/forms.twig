@@ -6,14 +6,20 @@
  # forms__attributes.
  # Slot: forms__fields_content contains rendered fields and actions.
  #}
-{% set form_attrs = forms__attributes|default({}) %}
-{% set form_classes = form_attrs.class|default([]) %}
-{% set form_classes = form_classes is iterable ? form_classes : [form_classes] %}
-{% set form_classes = form_classes|merge(forms__additional_classes|default([]))|merge(forms__blockname ? ['forms'] : []) %}
-{% set form_attrs = form_attrs|merge({
-  class: bem('forms', forms__modifiers, forms__blockname, form_classes),
+{% set forms__base_class = forms__base_class|default('forms') %}
+{% set forms__attributes = forms__attributes|default([]) %}
+{% if forms__attributes.toArray is defined %}
+  {% set forms__attributes = forms__attributes.toArray() %}
+{% endif %}
+{% set forms__classes = forms__attributes.class|default([]) %}
+{% if forms__classes is not iterable %}
+  {% set forms__classes = [forms__classes] %}
+{% endif %}
+{% set forms__classes = forms__additional_classes|default([])|merge(forms__classes)|merge(forms__blockname ? [forms__base_class] : []) %}
+{% set forms__attributes = forms__attributes|merge({
+  class: bem(forms__base_class, forms__modifiers, forms__blockname, forms__classes),
 }) %}
 
-<form {{ add_attributes(form_attrs) }}>
+<form {{ add_attributes(forms__attributes) }}>
   {% block forms__fields_content %}{{ forms__fields_content }}{% endblock %}
 </form>

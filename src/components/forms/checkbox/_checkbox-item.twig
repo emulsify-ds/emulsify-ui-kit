@@ -1,8 +1,18 @@
-{% set labelClasses = checkbox_item_disabled ? 'form-item--checkbox__item--label__disabled' : '' %}
-
-<li class="form-item--checkbox__item">
-	<input id="checkbox{{ key }}" name="checkbox" type="checkbox" {% if checkbox_item_checked %} checked="{{ checkbox_item_checked }}" {% endif %} {% if checkbox_item_disabled %} disabled="{{ checkbox_item_disabled }}" {% endif %}>
-	<label for="checkbox{{ key }}" class="form-item--checkbox__item--label {{ labelClasses }}">
-		{{ checkbox_item }}
-	</label>
+{% set checkbox__id = 'checkbox' ~ key %}
+{% set checkbox__item_attributes = {class: bem('form-item--checkbox__item')} %}
+<li {{ add_attributes(checkbox__item_attributes) }}>
+  {% set checkbox__input_attributes = {
+    class: bem(null),
+    id: checkbox__id,
+    name: 'checkbox',
+    type: 'checkbox',
+    checked: checkbox_item_checked ?: null,
+    disabled: checkbox_item_disabled ?: null,
+  } %}
+  <input {{ add_attributes(checkbox__input_attributes) }}>
+  {% set checkbox__label_attributes = {
+    class: bem('form-item--checkbox__item--label', [], null, checkbox_item_disabled ? ['form-item--checkbox__item--label__disabled'] : []),
+    for: checkbox__id,
+  } %}
+  <label {{ add_attributes(checkbox__label_attributes) }}>{{ checkbox_item }}</label>
 </li>
