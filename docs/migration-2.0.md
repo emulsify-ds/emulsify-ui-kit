@@ -199,6 +199,7 @@ The updated Emulsify system installs and registers `./src/base/` and `./src/layo
 ### New components
 
 - **Detail List** groups labels and values in a description list, with optional decorative icons. Pass facts in `detail_list__items` and follow-up content in `detail_list__suffix_content`. Use the shared container props for the section.
+- **Resource List** groups plain resource links and optional dates under a section heading. Set the heading level with `resource_list__heading_level`. File type and size are part of each link’s name.
 
 ### Twig attributes and classes
 

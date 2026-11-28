@@ -376,6 +376,11 @@
           "dependency": ["cta", "heading", "image", "navigation/breadcrumbs"]
         },
         {
+          "name": "resource-list",
+          "structure": "components",
+          "dependency": ["heading"]
+        },
+        {
           "name": "search",
           "structure": "components",
           "dependency": ["cta"]

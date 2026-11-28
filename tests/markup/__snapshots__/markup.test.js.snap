@@ -39520,6 +39520,3392 @@ exports[`src/components/page-title/page-title.component.yml schema args 1`] = `
 </DocumentFragment>
 `;
 
+exports[`src/components/resource-list/resource-list.component.yml CMS attributes 1`] = `
+<DocumentFragment>
+  <section
+    class="container contextual-region js-container"
+    data-align-container-intro="left"
+    data-cms-region="provided"
+    data-component-alignment="center"
+    data-component-layout="stacked"
+    data-component-spacing="one"
+    data-component-style="none"
+    data-component-width="content"
+    id="cms-region"
+  >
+    <div
+      class="container__inner"
+    >
+      <div
+        class="resource-list"
+      >
+        <h2
+          class="heading resource-list__heading resource-list__heading--h2"
+          data-heading-style="h2"
+        >
+          Community reports
+        </h2>
+        <ul
+          class="resource-list__list"
+          role="list"
+        >
+           
+          <li
+            class="resource-list__item"
+          >
+            <div
+              class="resource-list__meta"
+            >
+              <span
+                class="resource-list__type"
+              >
+                Report
+              </span>
+              <time
+                class="resource-list__date"
+                datetime="2025-04-15"
+              >
+                April 15, 2025
+              </time>
+            </div>
+            <a
+              class="resource-list__link"
+              href="/files/annual-report.pdf"
+            >
+              Annual report (PDF, 2 MB)
+            </a>
+          </li>
+          <li
+            class="resource-list__item"
+          >
+            <div
+              class="resource-list__meta"
+            >
+              <span
+                class="resource-list__type"
+              >
+                Guide
+              </span>
+            </div>
+            <a
+              class="resource-list__link"
+              href="/programs/handbook"
+            >
+              Program handbook
+            </a>
+          </li>
+          <li
+            class="resource-list__item"
+          >
+            <a
+              class="resource-list__link"
+              href="/meetings/schedule"
+            >
+              Meeting schedule
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</DocumentFragment>
+`;
+
+exports[`src/components/resource-list/resource-list.component.yml resource_list__heading_level = 2 1`] = `
+<DocumentFragment>
+  <section
+    class="container js-container"
+    data-align-container-intro="left"
+    data-component-alignment="center"
+    data-component-layout="stacked"
+    data-component-spacing="one"
+    data-component-style="none"
+    data-component-width="content"
+  >
+    <div
+      class="container__inner"
+    >
+      <div
+        class="resource-list"
+      >
+        <h2
+          class="heading resource-list__heading resource-list__heading--h2"
+          data-heading-style="h2"
+        >
+          Community reports
+        </h2>
+        <ul
+          class="resource-list__list"
+          role="list"
+        >
+           
+          <li
+            class="resource-list__item"
+          >
+            <div
+              class="resource-list__meta"
+            >
+              <span
+                class="resource-list__type"
+              >
+                Report
+              </span>
+              <time
+                class="resource-list__date"
+                datetime="2025-04-15"
+              >
+                April 15, 2025
+              </time>
+            </div>
+            <a
+              class="resource-list__link"
+              href="/files/annual-report.pdf"
+            >
+              Annual report (PDF, 2 MB)
+            </a>
+          </li>
+          <li
+            class="resource-list__item"
+          >
+            <div
+              class="resource-list__meta"
+            >
+              <span
+                class="resource-list__type"
+              >
+                Guide
+              </span>
+            </div>
+            <a
+              class="resource-list__link"
+              href="/programs/handbook"
+            >
+              Program handbook
+            </a>
+          </li>
+          <li
+            class="resource-list__item"
+          >
+            <a
+              class="resource-list__link"
+              href="/meetings/schedule"
+            >
+              Meeting schedule
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</DocumentFragment>
+`;
+
+exports[`src/components/resource-list/resource-list.component.yml resource_list__heading_level = 3 1`] = `
+<DocumentFragment>
+  <section
+    class="container js-container"
+    data-align-container-intro="left"
+    data-component-alignment="center"
+    data-component-layout="stacked"
+    data-component-spacing="one"
+    data-component-style="none"
+    data-component-width="content"
+  >
+    <div
+      class="container__inner"
+    >
+      <div
+        class="resource-list"
+      >
+        <h3
+          class="heading resource-list__heading resource-list__heading--h2"
+          data-heading-style="h2"
+        >
+          Community reports
+        </h3>
+        <ul
+          class="resource-list__list"
+          role="list"
+        >
+           
+          <li
+            class="resource-list__item"
+          >
+            <div
+              class="resource-list__meta"
+            >
+              <span
+                class="resource-list__type"
+              >
+                Report
+              </span>
+              <time
+                class="resource-list__date"
+                datetime="2025-04-15"
+              >
+                April 15, 2025
+              </time>
+            </div>
+            <a
+              class="resource-list__link"
+              href="/files/annual-report.pdf"
+            >
+              Annual report (PDF, 2 MB)
+            </a>
+          </li>
+          <li
+            class="resource-list__item"
+          >
+            <div
+              class="resource-list__meta"
+            >
+              <span
+                class="resource-list__type"
+              >
+                Guide
+              </span>
+            </div>
+            <a
+              class="resource-list__link"
+              href="/programs/handbook"
+            >
+              Program handbook
+            </a>
+          </li>
+          <li
+            class="resource-list__item"
+          >
+            <a
+              class="resource-list__link"
+              href="/meetings/schedule"
+            >
+              Meeting schedule
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</DocumentFragment>
+`;
+
+exports[`src/components/resource-list/resource-list.component.yml resource_list__heading_level = 4 1`] = `
+<DocumentFragment>
+  <section
+    class="container js-container"
+    data-align-container-intro="left"
+    data-component-alignment="center"
+    data-component-layout="stacked"
+    data-component-spacing="one"
+    data-component-style="none"
+    data-component-width="content"
+  >
+    <div
+      class="container__inner"
+    >
+      <div
+        class="resource-list"
+      >
+        <h4
+          class="heading resource-list__heading resource-list__heading--h2"
+          data-heading-style="h2"
+        >
+          Community reports
+        </h4>
+        <ul
+          class="resource-list__list"
+          role="list"
+        >
+           
+          <li
+            class="resource-list__item"
+          >
+            <div
+              class="resource-list__meta"
+            >
+              <span
+                class="resource-list__type"
+              >
+                Report
+              </span>
+              <time
+                class="resource-list__date"
+                datetime="2025-04-15"
+              >
+                April 15, 2025
+              </time>
+            </div>
+            <a
+              class="resource-list__link"
+              href="/files/annual-report.pdf"
+            >
+              Annual report (PDF, 2 MB)
+            </a>
+          </li>
+          <li
+            class="resource-list__item"
+          >
+            <div
+              class="resource-list__meta"
+            >
+              <span
+                class="resource-list__type"
+              >
+                Guide
+              </span>
+            </div>
+            <a
+              class="resource-list__link"
+              href="/programs/handbook"
+            >
+              Program handbook
+            </a>
+          </li>
+          <li
+            class="resource-list__item"
+          >
+            <a
+              class="resource-list__link"
+              href="/meetings/schedule"
+            >
+              Meeting schedule
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</DocumentFragment>
+`;
+
+exports[`src/components/resource-list/resource-list.component.yml resource_list__heading_level = 5 1`] = `
+<DocumentFragment>
+  <section
+    class="container js-container"
+    data-align-container-intro="left"
+    data-component-alignment="center"
+    data-component-layout="stacked"
+    data-component-spacing="one"
+    data-component-style="none"
+    data-component-width="content"
+  >
+    <div
+      class="container__inner"
+    >
+      <div
+        class="resource-list"
+      >
+        <h5
+          class="heading resource-list__heading resource-list__heading--h2"
+          data-heading-style="h2"
+        >
+          Community reports
+        </h5>
+        <ul
+          class="resource-list__list"
+          role="list"
+        >
+           
+          <li
+            class="resource-list__item"
+          >
+            <div
+              class="resource-list__meta"
+            >
+              <span
+                class="resource-list__type"
+              >
+                Report
+              </span>
+              <time
+                class="resource-list__date"
+                datetime="2025-04-15"
+              >
+                April 15, 2025
+              </time>
+            </div>
+            <a
+              class="resource-list__link"
+              href="/files/annual-report.pdf"
+            >
+              Annual report (PDF, 2 MB)
+            </a>
+          </li>
+          <li
+            class="resource-list__item"
+          >
+            <div
+              class="resource-list__meta"
+            >
+              <span
+                class="resource-list__type"
+              >
+                Guide
+              </span>
+            </div>
+            <a
+              class="resource-list__link"
+              href="/programs/handbook"
+            >
+              Program handbook
+            </a>
+          </li>
+          <li
+            class="resource-list__item"
+          >
+            <a
+              class="resource-list__link"
+              href="/meetings/schedule"
+            >
+              Meeting schedule
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</DocumentFragment>
+`;
+
+exports[`src/components/resource-list/resource-list.component.yml resource_list__heading_level = 6 1`] = `
+<DocumentFragment>
+  <section
+    class="container js-container"
+    data-align-container-intro="left"
+    data-component-alignment="center"
+    data-component-layout="stacked"
+    data-component-spacing="one"
+    data-component-style="none"
+    data-component-width="content"
+  >
+    <div
+      class="container__inner"
+    >
+      <div
+        class="resource-list"
+      >
+        <h6
+          class="heading resource-list__heading resource-list__heading--h2"
+          data-heading-style="h2"
+        >
+          Community reports
+        </h6>
+        <ul
+          class="resource-list__list"
+          role="list"
+        >
+           
+          <li
+            class="resource-list__item"
+          >
+            <div
+              class="resource-list__meta"
+            >
+              <span
+                class="resource-list__type"
+              >
+                Report
+              </span>
+              <time
+                class="resource-list__date"
+                datetime="2025-04-15"
+              >
+                April 15, 2025
+              </time>
+            </div>
+            <a
+              class="resource-list__link"
+              href="/files/annual-report.pdf"
+            >
+              Annual report (PDF, 2 MB)
+            </a>
+          </li>
+          <li
+            class="resource-list__item"
+          >
+            <div
+              class="resource-list__meta"
+            >
+              <span
+                class="resource-list__type"
+              >
+                Guide
+              </span>
+            </div>
+            <a
+              class="resource-list__link"
+              href="/programs/handbook"
+            >
+              Program handbook
+            </a>
+          </li>
+          <li
+            class="resource-list__item"
+          >
+            <a
+              class="resource-list__link"
+              href="/meetings/schedule"
+            >
+              Meeting schedule
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</DocumentFragment>
+`;
+
+exports[`src/components/resource-list/resource-list.component.yml resource_list__heading_level = null 1`] = `
+<DocumentFragment>
+  <section
+    class="container js-container"
+    data-align-container-intro="left"
+    data-component-alignment="center"
+    data-component-layout="stacked"
+    data-component-spacing="one"
+    data-component-style="none"
+    data-component-width="content"
+  >
+    <div
+      class="container__inner"
+    >
+      <div
+        class="resource-list"
+      >
+        <h2
+          class="heading resource-list__heading resource-list__heading--h2"
+          data-heading-style="h2"
+        >
+          Community reports
+        </h2>
+        <ul
+          class="resource-list__list"
+          role="list"
+        >
+           
+          <li
+            class="resource-list__item"
+          >
+            <div
+              class="resource-list__meta"
+            >
+              <span
+                class="resource-list__type"
+              >
+                Report
+              </span>
+              <time
+                class="resource-list__date"
+                datetime="2025-04-15"
+              >
+                April 15, 2025
+              </time>
+            </div>
+            <a
+              class="resource-list__link"
+              href="/files/annual-report.pdf"
+            >
+              Annual report (PDF, 2 MB)
+            </a>
+          </li>
+          <li
+            class="resource-list__item"
+          >
+            <div
+              class="resource-list__meta"
+            >
+              <span
+                class="resource-list__type"
+              >
+                Guide
+              </span>
+            </div>
+            <a
+              class="resource-list__link"
+              href="/programs/handbook"
+            >
+              Program handbook
+            </a>
+          </li>
+          <li
+            class="resource-list__item"
+          >
+            <a
+              class="resource-list__link"
+              href="/meetings/schedule"
+            >
+              Meeting schedule
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</DocumentFragment>
+`;
+
+exports[`src/components/resource-list/resource-list.component.yml resource_list__spacing = "four" 1`] = `
+<DocumentFragment>
+  <section
+    class="container js-container"
+    data-align-container-intro="left"
+    data-component-alignment="center"
+    data-component-layout="stacked"
+    data-component-spacing="four"
+    data-component-style="none"
+    data-component-width="content"
+  >
+    <div
+      class="container__inner"
+    >
+      <div
+        class="resource-list"
+      >
+        <h2
+          class="heading resource-list__heading resource-list__heading--h2"
+          data-heading-style="h2"
+        >
+          Community reports
+        </h2>
+        <ul
+          class="resource-list__list"
+          role="list"
+        >
+           
+          <li
+            class="resource-list__item"
+          >
+            <div
+              class="resource-list__meta"
+            >
+              <span
+                class="resource-list__type"
+              >
+                Report
+              </span>
+              <time
+                class="resource-list__date"
+                datetime="2025-04-15"
+              >
+                April 15, 2025
+              </time>
+            </div>
+            <a
+              class="resource-list__link"
+              href="/files/annual-report.pdf"
+            >
+              Annual report (PDF, 2 MB)
+            </a>
+          </li>
+          <li
+            class="resource-list__item"
+          >
+            <div
+              class="resource-list__meta"
+            >
+              <span
+                class="resource-list__type"
+              >
+                Guide
+              </span>
+            </div>
+            <a
+              class="resource-list__link"
+              href="/programs/handbook"
+            >
+              Program handbook
+            </a>
+          </li>
+          <li
+            class="resource-list__item"
+          >
+            <a
+              class="resource-list__link"
+              href="/meetings/schedule"
+            >
+              Meeting schedule
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</DocumentFragment>
+`;
+
+exports[`src/components/resource-list/resource-list.component.yml resource_list__spacing = "four-bottom" 1`] = `
+<DocumentFragment>
+  <section
+    class="container js-container"
+    data-align-container-intro="left"
+    data-component-alignment="center"
+    data-component-layout="stacked"
+    data-component-spacing="four-bottom"
+    data-component-style="none"
+    data-component-width="content"
+  >
+    <div
+      class="container__inner"
+    >
+      <div
+        class="resource-list"
+      >
+        <h2
+          class="heading resource-list__heading resource-list__heading--h2"
+          data-heading-style="h2"
+        >
+          Community reports
+        </h2>
+        <ul
+          class="resource-list__list"
+          role="list"
+        >
+           
+          <li
+            class="resource-list__item"
+          >
+            <div
+              class="resource-list__meta"
+            >
+              <span
+                class="resource-list__type"
+              >
+                Report
+              </span>
+              <time
+                class="resource-list__date"
+                datetime="2025-04-15"
+              >
+                April 15, 2025
+              </time>
+            </div>
+            <a
+              class="resource-list__link"
+              href="/files/annual-report.pdf"
+            >
+              Annual report (PDF, 2 MB)
+            </a>
+          </li>
+          <li
+            class="resource-list__item"
+          >
+            <div
+              class="resource-list__meta"
+            >
+              <span
+                class="resource-list__type"
+              >
+                Guide
+              </span>
+            </div>
+            <a
+              class="resource-list__link"
+              href="/programs/handbook"
+            >
+              Program handbook
+            </a>
+          </li>
+          <li
+            class="resource-list__item"
+          >
+            <a
+              class="resource-list__link"
+              href="/meetings/schedule"
+            >
+              Meeting schedule
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</DocumentFragment>
+`;
+
+exports[`src/components/resource-list/resource-list.component.yml resource_list__spacing = "four-top" 1`] = `
+<DocumentFragment>
+  <section
+    class="container js-container"
+    data-align-container-intro="left"
+    data-component-alignment="center"
+    data-component-layout="stacked"
+    data-component-spacing="four-top"
+    data-component-style="none"
+    data-component-width="content"
+  >
+    <div
+      class="container__inner"
+    >
+      <div
+        class="resource-list"
+      >
+        <h2
+          class="heading resource-list__heading resource-list__heading--h2"
+          data-heading-style="h2"
+        >
+          Community reports
+        </h2>
+        <ul
+          class="resource-list__list"
+          role="list"
+        >
+           
+          <li
+            class="resource-list__item"
+          >
+            <div
+              class="resource-list__meta"
+            >
+              <span
+                class="resource-list__type"
+              >
+                Report
+              </span>
+              <time
+                class="resource-list__date"
+                datetime="2025-04-15"
+              >
+                April 15, 2025
+              </time>
+            </div>
+            <a
+              class="resource-list__link"
+              href="/files/annual-report.pdf"
+            >
+              Annual report (PDF, 2 MB)
+            </a>
+          </li>
+          <li
+            class="resource-list__item"
+          >
+            <div
+              class="resource-list__meta"
+            >
+              <span
+                class="resource-list__type"
+              >
+                Guide
+              </span>
+            </div>
+            <a
+              class="resource-list__link"
+              href="/programs/handbook"
+            >
+              Program handbook
+            </a>
+          </li>
+          <li
+            class="resource-list__item"
+          >
+            <a
+              class="resource-list__link"
+              href="/meetings/schedule"
+            >
+              Meeting schedule
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</DocumentFragment>
+`;
+
+exports[`src/components/resource-list/resource-list.component.yml resource_list__spacing = "half" 1`] = `
+<DocumentFragment>
+  <section
+    class="container js-container"
+    data-align-container-intro="left"
+    data-component-alignment="center"
+    data-component-layout="stacked"
+    data-component-spacing="half"
+    data-component-style="none"
+    data-component-width="content"
+  >
+    <div
+      class="container__inner"
+    >
+      <div
+        class="resource-list"
+      >
+        <h2
+          class="heading resource-list__heading resource-list__heading--h2"
+          data-heading-style="h2"
+        >
+          Community reports
+        </h2>
+        <ul
+          class="resource-list__list"
+          role="list"
+        >
+           
+          <li
+            class="resource-list__item"
+          >
+            <div
+              class="resource-list__meta"
+            >
+              <span
+                class="resource-list__type"
+              >
+                Report
+              </span>
+              <time
+                class="resource-list__date"
+                datetime="2025-04-15"
+              >
+                April 15, 2025
+              </time>
+            </div>
+            <a
+              class="resource-list__link"
+              href="/files/annual-report.pdf"
+            >
+              Annual report (PDF, 2 MB)
+            </a>
+          </li>
+          <li
+            class="resource-list__item"
+          >
+            <div
+              class="resource-list__meta"
+            >
+              <span
+                class="resource-list__type"
+              >
+                Guide
+              </span>
+            </div>
+            <a
+              class="resource-list__link"
+              href="/programs/handbook"
+            >
+              Program handbook
+            </a>
+          </li>
+          <li
+            class="resource-list__item"
+          >
+            <a
+              class="resource-list__link"
+              href="/meetings/schedule"
+            >
+              Meeting schedule
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</DocumentFragment>
+`;
+
+exports[`src/components/resource-list/resource-list.component.yml resource_list__spacing = "half-bottom" 1`] = `
+<DocumentFragment>
+  <section
+    class="container js-container"
+    data-align-container-intro="left"
+    data-component-alignment="center"
+    data-component-layout="stacked"
+    data-component-spacing="half-bottom"
+    data-component-style="none"
+    data-component-width="content"
+  >
+    <div
+      class="container__inner"
+    >
+      <div
+        class="resource-list"
+      >
+        <h2
+          class="heading resource-list__heading resource-list__heading--h2"
+          data-heading-style="h2"
+        >
+          Community reports
+        </h2>
+        <ul
+          class="resource-list__list"
+          role="list"
+        >
+           
+          <li
+            class="resource-list__item"
+          >
+            <div
+              class="resource-list__meta"
+            >
+              <span
+                class="resource-list__type"
+              >
+                Report
+              </span>
+              <time
+                class="resource-list__date"
+                datetime="2025-04-15"
+              >
+                April 15, 2025
+              </time>
+            </div>
+            <a
+              class="resource-list__link"
+              href="/files/annual-report.pdf"
+            >
+              Annual report (PDF, 2 MB)
+            </a>
+          </li>
+          <li
+            class="resource-list__item"
+          >
+            <div
+              class="resource-list__meta"
+            >
+              <span
+                class="resource-list__type"
+              >
+                Guide
+              </span>
+            </div>
+            <a
+              class="resource-list__link"
+              href="/programs/handbook"
+            >
+              Program handbook
+            </a>
+          </li>
+          <li
+            class="resource-list__item"
+          >
+            <a
+              class="resource-list__link"
+              href="/meetings/schedule"
+            >
+              Meeting schedule
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</DocumentFragment>
+`;
+
+exports[`src/components/resource-list/resource-list.component.yml resource_list__spacing = "half-top" 1`] = `
+<DocumentFragment>
+  <section
+    class="container js-container"
+    data-align-container-intro="left"
+    data-component-alignment="center"
+    data-component-layout="stacked"
+    data-component-spacing="half-top"
+    data-component-style="none"
+    data-component-width="content"
+  >
+    <div
+      class="container__inner"
+    >
+      <div
+        class="resource-list"
+      >
+        <h2
+          class="heading resource-list__heading resource-list__heading--h2"
+          data-heading-style="h2"
+        >
+          Community reports
+        </h2>
+        <ul
+          class="resource-list__list"
+          role="list"
+        >
+           
+          <li
+            class="resource-list__item"
+          >
+            <div
+              class="resource-list__meta"
+            >
+              <span
+                class="resource-list__type"
+              >
+                Report
+              </span>
+              <time
+                class="resource-list__date"
+                datetime="2025-04-15"
+              >
+                April 15, 2025
+              </time>
+            </div>
+            <a
+              class="resource-list__link"
+              href="/files/annual-report.pdf"
+            >
+              Annual report (PDF, 2 MB)
+            </a>
+          </li>
+          <li
+            class="resource-list__item"
+          >
+            <div
+              class="resource-list__meta"
+            >
+              <span
+                class="resource-list__type"
+              >
+                Guide
+              </span>
+            </div>
+            <a
+              class="resource-list__link"
+              href="/programs/handbook"
+            >
+              Program handbook
+            </a>
+          </li>
+          <li
+            class="resource-list__item"
+          >
+            <a
+              class="resource-list__link"
+              href="/meetings/schedule"
+            >
+              Meeting schedule
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</DocumentFragment>
+`;
+
+exports[`src/components/resource-list/resource-list.component.yml resource_list__spacing = "none" 1`] = `
+<DocumentFragment>
+  <section
+    class="container js-container"
+    data-align-container-intro="left"
+    data-component-alignment="center"
+    data-component-layout="stacked"
+    data-component-spacing="none"
+    data-component-style="none"
+    data-component-width="content"
+  >
+    <div
+      class="container__inner"
+    >
+      <div
+        class="resource-list"
+      >
+        <h2
+          class="heading resource-list__heading resource-list__heading--h2"
+          data-heading-style="h2"
+        >
+          Community reports
+        </h2>
+        <ul
+          class="resource-list__list"
+          role="list"
+        >
+           
+          <li
+            class="resource-list__item"
+          >
+            <div
+              class="resource-list__meta"
+            >
+              <span
+                class="resource-list__type"
+              >
+                Report
+              </span>
+              <time
+                class="resource-list__date"
+                datetime="2025-04-15"
+              >
+                April 15, 2025
+              </time>
+            </div>
+            <a
+              class="resource-list__link"
+              href="/files/annual-report.pdf"
+            >
+              Annual report (PDF, 2 MB)
+            </a>
+          </li>
+          <li
+            class="resource-list__item"
+          >
+            <div
+              class="resource-list__meta"
+            >
+              <span
+                class="resource-list__type"
+              >
+                Guide
+              </span>
+            </div>
+            <a
+              class="resource-list__link"
+              href="/programs/handbook"
+            >
+              Program handbook
+            </a>
+          </li>
+          <li
+            class="resource-list__item"
+          >
+            <a
+              class="resource-list__link"
+              href="/meetings/schedule"
+            >
+              Meeting schedule
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</DocumentFragment>
+`;
+
+exports[`src/components/resource-list/resource-list.component.yml resource_list__spacing = "none-bottom" 1`] = `
+<DocumentFragment>
+  <section
+    class="container js-container"
+    data-align-container-intro="left"
+    data-component-alignment="center"
+    data-component-layout="stacked"
+    data-component-spacing="none-bottom"
+    data-component-style="none"
+    data-component-width="content"
+  >
+    <div
+      class="container__inner"
+    >
+      <div
+        class="resource-list"
+      >
+        <h2
+          class="heading resource-list__heading resource-list__heading--h2"
+          data-heading-style="h2"
+        >
+          Community reports
+        </h2>
+        <ul
+          class="resource-list__list"
+          role="list"
+        >
+           
+          <li
+            class="resource-list__item"
+          >
+            <div
+              class="resource-list__meta"
+            >
+              <span
+                class="resource-list__type"
+              >
+                Report
+              </span>
+              <time
+                class="resource-list__date"
+                datetime="2025-04-15"
+              >
+                April 15, 2025
+              </time>
+            </div>
+            <a
+              class="resource-list__link"
+              href="/files/annual-report.pdf"
+            >
+              Annual report (PDF, 2 MB)
+            </a>
+          </li>
+          <li
+            class="resource-list__item"
+          >
+            <div
+              class="resource-list__meta"
+            >
+              <span
+                class="resource-list__type"
+              >
+                Guide
+              </span>
+            </div>
+            <a
+              class="resource-list__link"
+              href="/programs/handbook"
+            >
+              Program handbook
+            </a>
+          </li>
+          <li
+            class="resource-list__item"
+          >
+            <a
+              class="resource-list__link"
+              href="/meetings/schedule"
+            >
+              Meeting schedule
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</DocumentFragment>
+`;
+
+exports[`src/components/resource-list/resource-list.component.yml resource_list__spacing = "none-top" 1`] = `
+<DocumentFragment>
+  <section
+    class="container js-container"
+    data-align-container-intro="left"
+    data-component-alignment="center"
+    data-component-layout="stacked"
+    data-component-spacing="none-top"
+    data-component-style="none"
+    data-component-width="content"
+  >
+    <div
+      class="container__inner"
+    >
+      <div
+        class="resource-list"
+      >
+        <h2
+          class="heading resource-list__heading resource-list__heading--h2"
+          data-heading-style="h2"
+        >
+          Community reports
+        </h2>
+        <ul
+          class="resource-list__list"
+          role="list"
+        >
+           
+          <li
+            class="resource-list__item"
+          >
+            <div
+              class="resource-list__meta"
+            >
+              <span
+                class="resource-list__type"
+              >
+                Report
+              </span>
+              <time
+                class="resource-list__date"
+                datetime="2025-04-15"
+              >
+                April 15, 2025
+              </time>
+            </div>
+            <a
+              class="resource-list__link"
+              href="/files/annual-report.pdf"
+            >
+              Annual report (PDF, 2 MB)
+            </a>
+          </li>
+          <li
+            class="resource-list__item"
+          >
+            <div
+              class="resource-list__meta"
+            >
+              <span
+                class="resource-list__type"
+              >
+                Guide
+              </span>
+            </div>
+            <a
+              class="resource-list__link"
+              href="/programs/handbook"
+            >
+              Program handbook
+            </a>
+          </li>
+          <li
+            class="resource-list__item"
+          >
+            <a
+              class="resource-list__link"
+              href="/meetings/schedule"
+            >
+              Meeting schedule
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</DocumentFragment>
+`;
+
+exports[`src/components/resource-list/resource-list.component.yml resource_list__spacing = "one" 1`] = `
+<DocumentFragment>
+  <section
+    class="container js-container"
+    data-align-container-intro="left"
+    data-component-alignment="center"
+    data-component-layout="stacked"
+    data-component-spacing="one"
+    data-component-style="none"
+    data-component-width="content"
+  >
+    <div
+      class="container__inner"
+    >
+      <div
+        class="resource-list"
+      >
+        <h2
+          class="heading resource-list__heading resource-list__heading--h2"
+          data-heading-style="h2"
+        >
+          Community reports
+        </h2>
+        <ul
+          class="resource-list__list"
+          role="list"
+        >
+           
+          <li
+            class="resource-list__item"
+          >
+            <div
+              class="resource-list__meta"
+            >
+              <span
+                class="resource-list__type"
+              >
+                Report
+              </span>
+              <time
+                class="resource-list__date"
+                datetime="2025-04-15"
+              >
+                April 15, 2025
+              </time>
+            </div>
+            <a
+              class="resource-list__link"
+              href="/files/annual-report.pdf"
+            >
+              Annual report (PDF, 2 MB)
+            </a>
+          </li>
+          <li
+            class="resource-list__item"
+          >
+            <div
+              class="resource-list__meta"
+            >
+              <span
+                class="resource-list__type"
+              >
+                Guide
+              </span>
+            </div>
+            <a
+              class="resource-list__link"
+              href="/programs/handbook"
+            >
+              Program handbook
+            </a>
+          </li>
+          <li
+            class="resource-list__item"
+          >
+            <a
+              class="resource-list__link"
+              href="/meetings/schedule"
+            >
+              Meeting schedule
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</DocumentFragment>
+`;
+
+exports[`src/components/resource-list/resource-list.component.yml resource_list__spacing = "one-bottom" 1`] = `
+<DocumentFragment>
+  <section
+    class="container js-container"
+    data-align-container-intro="left"
+    data-component-alignment="center"
+    data-component-layout="stacked"
+    data-component-spacing="one-bottom"
+    data-component-style="none"
+    data-component-width="content"
+  >
+    <div
+      class="container__inner"
+    >
+      <div
+        class="resource-list"
+      >
+        <h2
+          class="heading resource-list__heading resource-list__heading--h2"
+          data-heading-style="h2"
+        >
+          Community reports
+        </h2>
+        <ul
+          class="resource-list__list"
+          role="list"
+        >
+           
+          <li
+            class="resource-list__item"
+          >
+            <div
+              class="resource-list__meta"
+            >
+              <span
+                class="resource-list__type"
+              >
+                Report
+              </span>
+              <time
+                class="resource-list__date"
+                datetime="2025-04-15"
+              >
+                April 15, 2025
+              </time>
+            </div>
+            <a
+              class="resource-list__link"
+              href="/files/annual-report.pdf"
+            >
+              Annual report (PDF, 2 MB)
+            </a>
+          </li>
+          <li
+            class="resource-list__item"
+          >
+            <div
+              class="resource-list__meta"
+            >
+              <span
+                class="resource-list__type"
+              >
+                Guide
+              </span>
+            </div>
+            <a
+              class="resource-list__link"
+              href="/programs/handbook"
+            >
+              Program handbook
+            </a>
+          </li>
+          <li
+            class="resource-list__item"
+          >
+            <a
+              class="resource-list__link"
+              href="/meetings/schedule"
+            >
+              Meeting schedule
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</DocumentFragment>
+`;
+
+exports[`src/components/resource-list/resource-list.component.yml resource_list__spacing = "one-top" 1`] = `
+<DocumentFragment>
+  <section
+    class="container js-container"
+    data-align-container-intro="left"
+    data-component-alignment="center"
+    data-component-layout="stacked"
+    data-component-spacing="one-top"
+    data-component-style="none"
+    data-component-width="content"
+  >
+    <div
+      class="container__inner"
+    >
+      <div
+        class="resource-list"
+      >
+        <h2
+          class="heading resource-list__heading resource-list__heading--h2"
+          data-heading-style="h2"
+        >
+          Community reports
+        </h2>
+        <ul
+          class="resource-list__list"
+          role="list"
+        >
+           
+          <li
+            class="resource-list__item"
+          >
+            <div
+              class="resource-list__meta"
+            >
+              <span
+                class="resource-list__type"
+              >
+                Report
+              </span>
+              <time
+                class="resource-list__date"
+                datetime="2025-04-15"
+              >
+                April 15, 2025
+              </time>
+            </div>
+            <a
+              class="resource-list__link"
+              href="/files/annual-report.pdf"
+            >
+              Annual report (PDF, 2 MB)
+            </a>
+          </li>
+          <li
+            class="resource-list__item"
+          >
+            <div
+              class="resource-list__meta"
+            >
+              <span
+                class="resource-list__type"
+              >
+                Guide
+              </span>
+            </div>
+            <a
+              class="resource-list__link"
+              href="/programs/handbook"
+            >
+              Program handbook
+            </a>
+          </li>
+          <li
+            class="resource-list__item"
+          >
+            <a
+              class="resource-list__link"
+              href="/meetings/schedule"
+            >
+              Meeting schedule
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</DocumentFragment>
+`;
+
+exports[`src/components/resource-list/resource-list.component.yml resource_list__spacing = "quarter" 1`] = `
+<DocumentFragment>
+  <section
+    class="container js-container"
+    data-align-container-intro="left"
+    data-component-alignment="center"
+    data-component-layout="stacked"
+    data-component-spacing="quarter"
+    data-component-style="none"
+    data-component-width="content"
+  >
+    <div
+      class="container__inner"
+    >
+      <div
+        class="resource-list"
+      >
+        <h2
+          class="heading resource-list__heading resource-list__heading--h2"
+          data-heading-style="h2"
+        >
+          Community reports
+        </h2>
+        <ul
+          class="resource-list__list"
+          role="list"
+        >
+           
+          <li
+            class="resource-list__item"
+          >
+            <div
+              class="resource-list__meta"
+            >
+              <span
+                class="resource-list__type"
+              >
+                Report
+              </span>
+              <time
+                class="resource-list__date"
+                datetime="2025-04-15"
+              >
+                April 15, 2025
+              </time>
+            </div>
+            <a
+              class="resource-list__link"
+              href="/files/annual-report.pdf"
+            >
+              Annual report (PDF, 2 MB)
+            </a>
+          </li>
+          <li
+            class="resource-list__item"
+          >
+            <div
+              class="resource-list__meta"
+            >
+              <span
+                class="resource-list__type"
+              >
+                Guide
+              </span>
+            </div>
+            <a
+              class="resource-list__link"
+              href="/programs/handbook"
+            >
+              Program handbook
+            </a>
+          </li>
+          <li
+            class="resource-list__item"
+          >
+            <a
+              class="resource-list__link"
+              href="/meetings/schedule"
+            >
+              Meeting schedule
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</DocumentFragment>
+`;
+
+exports[`src/components/resource-list/resource-list.component.yml resource_list__spacing = "quarter-bottom" 1`] = `
+<DocumentFragment>
+  <section
+    class="container js-container"
+    data-align-container-intro="left"
+    data-component-alignment="center"
+    data-component-layout="stacked"
+    data-component-spacing="quarter-bottom"
+    data-component-style="none"
+    data-component-width="content"
+  >
+    <div
+      class="container__inner"
+    >
+      <div
+        class="resource-list"
+      >
+        <h2
+          class="heading resource-list__heading resource-list__heading--h2"
+          data-heading-style="h2"
+        >
+          Community reports
+        </h2>
+        <ul
+          class="resource-list__list"
+          role="list"
+        >
+           
+          <li
+            class="resource-list__item"
+          >
+            <div
+              class="resource-list__meta"
+            >
+              <span
+                class="resource-list__type"
+              >
+                Report
+              </span>
+              <time
+                class="resource-list__date"
+                datetime="2025-04-15"
+              >
+                April 15, 2025
+              </time>
+            </div>
+            <a
+              class="resource-list__link"
+              href="/files/annual-report.pdf"
+            >
+              Annual report (PDF, 2 MB)
+            </a>
+          </li>
+          <li
+            class="resource-list__item"
+          >
+            <div
+              class="resource-list__meta"
+            >
+              <span
+                class="resource-list__type"
+              >
+                Guide
+              </span>
+            </div>
+            <a
+              class="resource-list__link"
+              href="/programs/handbook"
+            >
+              Program handbook
+            </a>
+          </li>
+          <li
+            class="resource-list__item"
+          >
+            <a
+              class="resource-list__link"
+              href="/meetings/schedule"
+            >
+              Meeting schedule
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</DocumentFragment>
+`;
+
+exports[`src/components/resource-list/resource-list.component.yml resource_list__spacing = "quarter-top" 1`] = `
+<DocumentFragment>
+  <section
+    class="container js-container"
+    data-align-container-intro="left"
+    data-component-alignment="center"
+    data-component-layout="stacked"
+    data-component-spacing="quarter-top"
+    data-component-style="none"
+    data-component-width="content"
+  >
+    <div
+      class="container__inner"
+    >
+      <div
+        class="resource-list"
+      >
+        <h2
+          class="heading resource-list__heading resource-list__heading--h2"
+          data-heading-style="h2"
+        >
+          Community reports
+        </h2>
+        <ul
+          class="resource-list__list"
+          role="list"
+        >
+           
+          <li
+            class="resource-list__item"
+          >
+            <div
+              class="resource-list__meta"
+            >
+              <span
+                class="resource-list__type"
+              >
+                Report
+              </span>
+              <time
+                class="resource-list__date"
+                datetime="2025-04-15"
+              >
+                April 15, 2025
+              </time>
+            </div>
+            <a
+              class="resource-list__link"
+              href="/files/annual-report.pdf"
+            >
+              Annual report (PDF, 2 MB)
+            </a>
+          </li>
+          <li
+            class="resource-list__item"
+          >
+            <div
+              class="resource-list__meta"
+            >
+              <span
+                class="resource-list__type"
+              >
+                Guide
+              </span>
+            </div>
+            <a
+              class="resource-list__link"
+              href="/programs/handbook"
+            >
+              Program handbook
+            </a>
+          </li>
+          <li
+            class="resource-list__item"
+          >
+            <a
+              class="resource-list__link"
+              href="/meetings/schedule"
+            >
+              Meeting schedule
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</DocumentFragment>
+`;
+
+exports[`src/components/resource-list/resource-list.component.yml resource_list__spacing = "three" 1`] = `
+<DocumentFragment>
+  <section
+    class="container js-container"
+    data-align-container-intro="left"
+    data-component-alignment="center"
+    data-component-layout="stacked"
+    data-component-spacing="three"
+    data-component-style="none"
+    data-component-width="content"
+  >
+    <div
+      class="container__inner"
+    >
+      <div
+        class="resource-list"
+      >
+        <h2
+          class="heading resource-list__heading resource-list__heading--h2"
+          data-heading-style="h2"
+        >
+          Community reports
+        </h2>
+        <ul
+          class="resource-list__list"
+          role="list"
+        >
+           
+          <li
+            class="resource-list__item"
+          >
+            <div
+              class="resource-list__meta"
+            >
+              <span
+                class="resource-list__type"
+              >
+                Report
+              </span>
+              <time
+                class="resource-list__date"
+                datetime="2025-04-15"
+              >
+                April 15, 2025
+              </time>
+            </div>
+            <a
+              class="resource-list__link"
+              href="/files/annual-report.pdf"
+            >
+              Annual report (PDF, 2 MB)
+            </a>
+          </li>
+          <li
+            class="resource-list__item"
+          >
+            <div
+              class="resource-list__meta"
+            >
+              <span
+                class="resource-list__type"
+              >
+                Guide
+              </span>
+            </div>
+            <a
+              class="resource-list__link"
+              href="/programs/handbook"
+            >
+              Program handbook
+            </a>
+          </li>
+          <li
+            class="resource-list__item"
+          >
+            <a
+              class="resource-list__link"
+              href="/meetings/schedule"
+            >
+              Meeting schedule
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</DocumentFragment>
+`;
+
+exports[`src/components/resource-list/resource-list.component.yml resource_list__spacing = "three-bottom" 1`] = `
+<DocumentFragment>
+  <section
+    class="container js-container"
+    data-align-container-intro="left"
+    data-component-alignment="center"
+    data-component-layout="stacked"
+    data-component-spacing="three-bottom"
+    data-component-style="none"
+    data-component-width="content"
+  >
+    <div
+      class="container__inner"
+    >
+      <div
+        class="resource-list"
+      >
+        <h2
+          class="heading resource-list__heading resource-list__heading--h2"
+          data-heading-style="h2"
+        >
+          Community reports
+        </h2>
+        <ul
+          class="resource-list__list"
+          role="list"
+        >
+           
+          <li
+            class="resource-list__item"
+          >
+            <div
+              class="resource-list__meta"
+            >
+              <span
+                class="resource-list__type"
+              >
+                Report
+              </span>
+              <time
+                class="resource-list__date"
+                datetime="2025-04-15"
+              >
+                April 15, 2025
+              </time>
+            </div>
+            <a
+              class="resource-list__link"
+              href="/files/annual-report.pdf"
+            >
+              Annual report (PDF, 2 MB)
+            </a>
+          </li>
+          <li
+            class="resource-list__item"
+          >
+            <div
+              class="resource-list__meta"
+            >
+              <span
+                class="resource-list__type"
+              >
+                Guide
+              </span>
+            </div>
+            <a
+              class="resource-list__link"
+              href="/programs/handbook"
+            >
+              Program handbook
+            </a>
+          </li>
+          <li
+            class="resource-list__item"
+          >
+            <a
+              class="resource-list__link"
+              href="/meetings/schedule"
+            >
+              Meeting schedule
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</DocumentFragment>
+`;
+
+exports[`src/components/resource-list/resource-list.component.yml resource_list__spacing = "three-top" 1`] = `
+<DocumentFragment>
+  <section
+    class="container js-container"
+    data-align-container-intro="left"
+    data-component-alignment="center"
+    data-component-layout="stacked"
+    data-component-spacing="three-top"
+    data-component-style="none"
+    data-component-width="content"
+  >
+    <div
+      class="container__inner"
+    >
+      <div
+        class="resource-list"
+      >
+        <h2
+          class="heading resource-list__heading resource-list__heading--h2"
+          data-heading-style="h2"
+        >
+          Community reports
+        </h2>
+        <ul
+          class="resource-list__list"
+          role="list"
+        >
+           
+          <li
+            class="resource-list__item"
+          >
+            <div
+              class="resource-list__meta"
+            >
+              <span
+                class="resource-list__type"
+              >
+                Report
+              </span>
+              <time
+                class="resource-list__date"
+                datetime="2025-04-15"
+              >
+                April 15, 2025
+              </time>
+            </div>
+            <a
+              class="resource-list__link"
+              href="/files/annual-report.pdf"
+            >
+              Annual report (PDF, 2 MB)
+            </a>
+          </li>
+          <li
+            class="resource-list__item"
+          >
+            <div
+              class="resource-list__meta"
+            >
+              <span
+                class="resource-list__type"
+              >
+                Guide
+              </span>
+            </div>
+            <a
+              class="resource-list__link"
+              href="/programs/handbook"
+            >
+              Program handbook
+            </a>
+          </li>
+          <li
+            class="resource-list__item"
+          >
+            <a
+              class="resource-list__link"
+              href="/meetings/schedule"
+            >
+              Meeting schedule
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</DocumentFragment>
+`;
+
+exports[`src/components/resource-list/resource-list.component.yml resource_list__spacing = "two" 1`] = `
+<DocumentFragment>
+  <section
+    class="container js-container"
+    data-align-container-intro="left"
+    data-component-alignment="center"
+    data-component-layout="stacked"
+    data-component-spacing="two"
+    data-component-style="none"
+    data-component-width="content"
+  >
+    <div
+      class="container__inner"
+    >
+      <div
+        class="resource-list"
+      >
+        <h2
+          class="heading resource-list__heading resource-list__heading--h2"
+          data-heading-style="h2"
+        >
+          Community reports
+        </h2>
+        <ul
+          class="resource-list__list"
+          role="list"
+        >
+           
+          <li
+            class="resource-list__item"
+          >
+            <div
+              class="resource-list__meta"
+            >
+              <span
+                class="resource-list__type"
+              >
+                Report
+              </span>
+              <time
+                class="resource-list__date"
+                datetime="2025-04-15"
+              >
+                April 15, 2025
+              </time>
+            </div>
+            <a
+              class="resource-list__link"
+              href="/files/annual-report.pdf"
+            >
+              Annual report (PDF, 2 MB)
+            </a>
+          </li>
+          <li
+            class="resource-list__item"
+          >
+            <div
+              class="resource-list__meta"
+            >
+              <span
+                class="resource-list__type"
+              >
+                Guide
+              </span>
+            </div>
+            <a
+              class="resource-list__link"
+              href="/programs/handbook"
+            >
+              Program handbook
+            </a>
+          </li>
+          <li
+            class="resource-list__item"
+          >
+            <a
+              class="resource-list__link"
+              href="/meetings/schedule"
+            >
+              Meeting schedule
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</DocumentFragment>
+`;
+
+exports[`src/components/resource-list/resource-list.component.yml resource_list__spacing = "two-bottom" 1`] = `
+<DocumentFragment>
+  <section
+    class="container js-container"
+    data-align-container-intro="left"
+    data-component-alignment="center"
+    data-component-layout="stacked"
+    data-component-spacing="two-bottom"
+    data-component-style="none"
+    data-component-width="content"
+  >
+    <div
+      class="container__inner"
+    >
+      <div
+        class="resource-list"
+      >
+        <h2
+          class="heading resource-list__heading resource-list__heading--h2"
+          data-heading-style="h2"
+        >
+          Community reports
+        </h2>
+        <ul
+          class="resource-list__list"
+          role="list"
+        >
+           
+          <li
+            class="resource-list__item"
+          >
+            <div
+              class="resource-list__meta"
+            >
+              <span
+                class="resource-list__type"
+              >
+                Report
+              </span>
+              <time
+                class="resource-list__date"
+                datetime="2025-04-15"
+              >
+                April 15, 2025
+              </time>
+            </div>
+            <a
+              class="resource-list__link"
+              href="/files/annual-report.pdf"
+            >
+              Annual report (PDF, 2 MB)
+            </a>
+          </li>
+          <li
+            class="resource-list__item"
+          >
+            <div
+              class="resource-list__meta"
+            >
+              <span
+                class="resource-list__type"
+              >
+                Guide
+              </span>
+            </div>
+            <a
+              class="resource-list__link"
+              href="/programs/handbook"
+            >
+              Program handbook
+            </a>
+          </li>
+          <li
+            class="resource-list__item"
+          >
+            <a
+              class="resource-list__link"
+              href="/meetings/schedule"
+            >
+              Meeting schedule
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</DocumentFragment>
+`;
+
+exports[`src/components/resource-list/resource-list.component.yml resource_list__spacing = "two-top" 1`] = `
+<DocumentFragment>
+  <section
+    class="container js-container"
+    data-align-container-intro="left"
+    data-component-alignment="center"
+    data-component-layout="stacked"
+    data-component-spacing="two-top"
+    data-component-style="none"
+    data-component-width="content"
+  >
+    <div
+      class="container__inner"
+    >
+      <div
+        class="resource-list"
+      >
+        <h2
+          class="heading resource-list__heading resource-list__heading--h2"
+          data-heading-style="h2"
+        >
+          Community reports
+        </h2>
+        <ul
+          class="resource-list__list"
+          role="list"
+        >
+           
+          <li
+            class="resource-list__item"
+          >
+            <div
+              class="resource-list__meta"
+            >
+              <span
+                class="resource-list__type"
+              >
+                Report
+              </span>
+              <time
+                class="resource-list__date"
+                datetime="2025-04-15"
+              >
+                April 15, 2025
+              </time>
+            </div>
+            <a
+              class="resource-list__link"
+              href="/files/annual-report.pdf"
+            >
+              Annual report (PDF, 2 MB)
+            </a>
+          </li>
+          <li
+            class="resource-list__item"
+          >
+            <div
+              class="resource-list__meta"
+            >
+              <span
+                class="resource-list__type"
+              >
+                Guide
+              </span>
+            </div>
+            <a
+              class="resource-list__link"
+              href="/programs/handbook"
+            >
+              Program handbook
+            </a>
+          </li>
+          <li
+            class="resource-list__item"
+          >
+            <a
+              class="resource-list__link"
+              href="/meetings/schedule"
+            >
+              Meeting schedule
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</DocumentFragment>
+`;
+
+exports[`src/components/resource-list/resource-list.component.yml resource_list__spacing = null 1`] = `
+<DocumentFragment>
+  <section
+    class="container js-container"
+    data-align-container-intro="left"
+    data-component-alignment="center"
+    data-component-layout="stacked"
+    data-component-spacing="one"
+    data-component-style="none"
+    data-component-width="content"
+  >
+    <div
+      class="container__inner"
+    >
+      <div
+        class="resource-list"
+      >
+        <h2
+          class="heading resource-list__heading resource-list__heading--h2"
+          data-heading-style="h2"
+        >
+          Community reports
+        </h2>
+        <ul
+          class="resource-list__list"
+          role="list"
+        >
+           
+          <li
+            class="resource-list__item"
+          >
+            <div
+              class="resource-list__meta"
+            >
+              <span
+                class="resource-list__type"
+              >
+                Report
+              </span>
+              <time
+                class="resource-list__date"
+                datetime="2025-04-15"
+              >
+                April 15, 2025
+              </time>
+            </div>
+            <a
+              class="resource-list__link"
+              href="/files/annual-report.pdf"
+            >
+              Annual report (PDF, 2 MB)
+            </a>
+          </li>
+          <li
+            class="resource-list__item"
+          >
+            <div
+              class="resource-list__meta"
+            >
+              <span
+                class="resource-list__type"
+              >
+                Guide
+              </span>
+            </div>
+            <a
+              class="resource-list__link"
+              href="/programs/handbook"
+            >
+              Program handbook
+            </a>
+          </li>
+          <li
+            class="resource-list__item"
+          >
+            <a
+              class="resource-list__link"
+              href="/meetings/schedule"
+            >
+              Meeting schedule
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</DocumentFragment>
+`;
+
+exports[`src/components/resource-list/resource-list.component.yml resource_list__theme__variation = "dark" 1`] = `
+<DocumentFragment>
+  <section
+    class="container js-container"
+    data-align-container-intro="left"
+    data-component-alignment="center"
+    data-component-layout="stacked"
+    data-component-spacing="one"
+    data-component-style="none"
+    data-component-theme="default dark"
+    data-component-width="content"
+  >
+    <div
+      class="container__inner"
+    >
+      <div
+        class="resource-list"
+      >
+        <h2
+          class="heading resource-list__heading resource-list__heading--h2"
+          data-heading-style="h2"
+        >
+          Community reports
+        </h2>
+        <ul
+          class="resource-list__list"
+          role="list"
+        >
+           
+          <li
+            class="resource-list__item"
+          >
+            <div
+              class="resource-list__meta"
+            >
+              <span
+                class="resource-list__type"
+              >
+                Report
+              </span>
+              <time
+                class="resource-list__date"
+                datetime="2025-04-15"
+              >
+                April 15, 2025
+              </time>
+            </div>
+            <a
+              class="resource-list__link"
+              href="/files/annual-report.pdf"
+            >
+              Annual report (PDF, 2 MB)
+            </a>
+          </li>
+          <li
+            class="resource-list__item"
+          >
+            <div
+              class="resource-list__meta"
+            >
+              <span
+                class="resource-list__type"
+              >
+                Guide
+              </span>
+            </div>
+            <a
+              class="resource-list__link"
+              href="/programs/handbook"
+            >
+              Program handbook
+            </a>
+          </li>
+          <li
+            class="resource-list__item"
+          >
+            <a
+              class="resource-list__link"
+              href="/meetings/schedule"
+            >
+              Meeting schedule
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</DocumentFragment>
+`;
+
+exports[`src/components/resource-list/resource-list.component.yml resource_list__theme__variation = "light" 1`] = `
+<DocumentFragment>
+  <section
+    class="container js-container"
+    data-align-container-intro="left"
+    data-component-alignment="center"
+    data-component-layout="stacked"
+    data-component-spacing="one"
+    data-component-style="none"
+    data-component-theme="default light"
+    data-component-width="content"
+  >
+    <div
+      class="container__inner"
+    >
+      <div
+        class="resource-list"
+      >
+        <h2
+          class="heading resource-list__heading resource-list__heading--h2"
+          data-heading-style="h2"
+        >
+          Community reports
+        </h2>
+        <ul
+          class="resource-list__list"
+          role="list"
+        >
+           
+          <li
+            class="resource-list__item"
+          >
+            <div
+              class="resource-list__meta"
+            >
+              <span
+                class="resource-list__type"
+              >
+                Report
+              </span>
+              <time
+                class="resource-list__date"
+                datetime="2025-04-15"
+              >
+                April 15, 2025
+              </time>
+            </div>
+            <a
+              class="resource-list__link"
+              href="/files/annual-report.pdf"
+            >
+              Annual report (PDF, 2 MB)
+            </a>
+          </li>
+          <li
+            class="resource-list__item"
+          >
+            <div
+              class="resource-list__meta"
+            >
+              <span
+                class="resource-list__type"
+              >
+                Guide
+              </span>
+            </div>
+            <a
+              class="resource-list__link"
+              href="/programs/handbook"
+            >
+              Program handbook
+            </a>
+          </li>
+          <li
+            class="resource-list__item"
+          >
+            <a
+              class="resource-list__link"
+              href="/meetings/schedule"
+            >
+              Meeting schedule
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</DocumentFragment>
+`;
+
+exports[`src/components/resource-list/resource-list.component.yml resource_list__theme__variation = null 1`] = `
+<DocumentFragment>
+  <section
+    class="container js-container"
+    data-align-container-intro="left"
+    data-component-alignment="center"
+    data-component-layout="stacked"
+    data-component-spacing="one"
+    data-component-style="none"
+    data-component-width="content"
+  >
+    <div
+      class="container__inner"
+    >
+      <div
+        class="resource-list"
+      >
+        <h2
+          class="heading resource-list__heading resource-list__heading--h2"
+          data-heading-style="h2"
+        >
+          Community reports
+        </h2>
+        <ul
+          class="resource-list__list"
+          role="list"
+        >
+           
+          <li
+            class="resource-list__item"
+          >
+            <div
+              class="resource-list__meta"
+            >
+              <span
+                class="resource-list__type"
+              >
+                Report
+              </span>
+              <time
+                class="resource-list__date"
+                datetime="2025-04-15"
+              >
+                April 15, 2025
+              </time>
+            </div>
+            <a
+              class="resource-list__link"
+              href="/files/annual-report.pdf"
+            >
+              Annual report (PDF, 2 MB)
+            </a>
+          </li>
+          <li
+            class="resource-list__item"
+          >
+            <div
+              class="resource-list__meta"
+            >
+              <span
+                class="resource-list__type"
+              >
+                Guide
+              </span>
+            </div>
+            <a
+              class="resource-list__link"
+              href="/programs/handbook"
+            >
+              Program handbook
+            </a>
+          </li>
+          <li
+            class="resource-list__item"
+          >
+            <a
+              class="resource-list__link"
+              href="/meetings/schedule"
+            >
+              Meeting schedule
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</DocumentFragment>
+`;
+
+exports[`src/components/resource-list/resource-list.component.yml resource_list__width = "content" 1`] = `
+<DocumentFragment>
+  <section
+    class="container js-container"
+    data-align-container-intro="left"
+    data-component-alignment="center"
+    data-component-layout="stacked"
+    data-component-spacing="one"
+    data-component-style="none"
+    data-component-width="content"
+  >
+    <div
+      class="container__inner"
+    >
+      <div
+        class="resource-list"
+      >
+        <h2
+          class="heading resource-list__heading resource-list__heading--h2"
+          data-heading-style="h2"
+        >
+          Community reports
+        </h2>
+        <ul
+          class="resource-list__list"
+          role="list"
+        >
+           
+          <li
+            class="resource-list__item"
+          >
+            <div
+              class="resource-list__meta"
+            >
+              <span
+                class="resource-list__type"
+              >
+                Report
+              </span>
+              <time
+                class="resource-list__date"
+                datetime="2025-04-15"
+              >
+                April 15, 2025
+              </time>
+            </div>
+            <a
+              class="resource-list__link"
+              href="/files/annual-report.pdf"
+            >
+              Annual report (PDF, 2 MB)
+            </a>
+          </li>
+          <li
+            class="resource-list__item"
+          >
+            <div
+              class="resource-list__meta"
+            >
+              <span
+                class="resource-list__type"
+              >
+                Guide
+              </span>
+            </div>
+            <a
+              class="resource-list__link"
+              href="/programs/handbook"
+            >
+              Program handbook
+            </a>
+          </li>
+          <li
+            class="resource-list__item"
+          >
+            <a
+              class="resource-list__link"
+              href="/meetings/schedule"
+            >
+              Meeting schedule
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</DocumentFragment>
+`;
+
+exports[`src/components/resource-list/resource-list.component.yml resource_list__width = "full" 1`] = `
+<DocumentFragment>
+  <section
+    class="container js-container"
+    data-align-container-intro="left"
+    data-component-alignment="center"
+    data-component-layout="stacked"
+    data-component-spacing="one"
+    data-component-style="none"
+    data-component-width="full"
+  >
+    <div
+      class="container__inner"
+    >
+      <div
+        class="resource-list"
+      >
+        <h2
+          class="heading resource-list__heading resource-list__heading--h2"
+          data-heading-style="h2"
+        >
+          Community reports
+        </h2>
+        <ul
+          class="resource-list__list"
+          role="list"
+        >
+           
+          <li
+            class="resource-list__item"
+          >
+            <div
+              class="resource-list__meta"
+            >
+              <span
+                class="resource-list__type"
+              >
+                Report
+              </span>
+              <time
+                class="resource-list__date"
+                datetime="2025-04-15"
+              >
+                April 15, 2025
+              </time>
+            </div>
+            <a
+              class="resource-list__link"
+              href="/files/annual-report.pdf"
+            >
+              Annual report (PDF, 2 MB)
+            </a>
+          </li>
+          <li
+            class="resource-list__item"
+          >
+            <div
+              class="resource-list__meta"
+            >
+              <span
+                class="resource-list__type"
+              >
+                Guide
+              </span>
+            </div>
+            <a
+              class="resource-list__link"
+              href="/programs/handbook"
+            >
+              Program handbook
+            </a>
+          </li>
+          <li
+            class="resource-list__item"
+          >
+            <a
+              class="resource-list__link"
+              href="/meetings/schedule"
+            >
+              Meeting schedule
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</DocumentFragment>
+`;
+
+exports[`src/components/resource-list/resource-list.component.yml resource_list__width = "narrow" 1`] = `
+<DocumentFragment>
+  <section
+    class="container js-container"
+    data-align-container-intro="left"
+    data-component-alignment="center"
+    data-component-layout="stacked"
+    data-component-spacing="one"
+    data-component-style="none"
+    data-component-width="narrow"
+  >
+    <div
+      class="container__inner"
+    >
+      <div
+        class="resource-list"
+      >
+        <h2
+          class="heading resource-list__heading resource-list__heading--h2"
+          data-heading-style="h2"
+        >
+          Community reports
+        </h2>
+        <ul
+          class="resource-list__list"
+          role="list"
+        >
+           
+          <li
+            class="resource-list__item"
+          >
+            <div
+              class="resource-list__meta"
+            >
+              <span
+                class="resource-list__type"
+              >
+                Report
+              </span>
+              <time
+                class="resource-list__date"
+                datetime="2025-04-15"
+              >
+                April 15, 2025
+              </time>
+            </div>
+            <a
+              class="resource-list__link"
+              href="/files/annual-report.pdf"
+            >
+              Annual report (PDF, 2 MB)
+            </a>
+          </li>
+          <li
+            class="resource-list__item"
+          >
+            <div
+              class="resource-list__meta"
+            >
+              <span
+                class="resource-list__type"
+              >
+                Guide
+              </span>
+            </div>
+            <a
+              class="resource-list__link"
+              href="/programs/handbook"
+            >
+              Program handbook
+            </a>
+          </li>
+          <li
+            class="resource-list__item"
+          >
+            <a
+              class="resource-list__link"
+              href="/meetings/schedule"
+            >
+              Meeting schedule
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</DocumentFragment>
+`;
+
+exports[`src/components/resource-list/resource-list.component.yml resource_list__width = "wide" 1`] = `
+<DocumentFragment>
+  <section
+    class="container js-container"
+    data-align-container-intro="left"
+    data-component-alignment="center"
+    data-component-layout="stacked"
+    data-component-spacing="one"
+    data-component-style="none"
+    data-component-width="wide"
+  >
+    <div
+      class="container__inner"
+    >
+      <div
+        class="resource-list"
+      >
+        <h2
+          class="heading resource-list__heading resource-list__heading--h2"
+          data-heading-style="h2"
+        >
+          Community reports
+        </h2>
+        <ul
+          class="resource-list__list"
+          role="list"
+        >
+           
+          <li
+            class="resource-list__item"
+          >
+            <div
+              class="resource-list__meta"
+            >
+              <span
+                class="resource-list__type"
+              >
+                Report
+              </span>
+              <time
+                class="resource-list__date"
+                datetime="2025-04-15"
+              >
+                April 15, 2025
+              </time>
+            </div>
+            <a
+              class="resource-list__link"
+              href="/files/annual-report.pdf"
+            >
+              Annual report (PDF, 2 MB)
+            </a>
+          </li>
+          <li
+            class="resource-list__item"
+          >
+            <div
+              class="resource-list__meta"
+            >
+              <span
+                class="resource-list__type"
+              >
+                Guide
+              </span>
+            </div>
+            <a
+              class="resource-list__link"
+              href="/programs/handbook"
+            >
+              Program handbook
+            </a>
+          </li>
+          <li
+            class="resource-list__item"
+          >
+            <a
+              class="resource-list__link"
+              href="/meetings/schedule"
+            >
+              Meeting schedule
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</DocumentFragment>
+`;
+
+exports[`src/components/resource-list/resource-list.component.yml resource_list__width = null 1`] = `
+<DocumentFragment>
+  <section
+    class="container js-container"
+    data-align-container-intro="left"
+    data-component-alignment="center"
+    data-component-layout="stacked"
+    data-component-spacing="one"
+    data-component-style="none"
+    data-component-width="content"
+  >
+    <div
+      class="container__inner"
+    >
+      <div
+        class="resource-list"
+      >
+        <h2
+          class="heading resource-list__heading resource-list__heading--h2"
+          data-heading-style="h2"
+        >
+          Community reports
+        </h2>
+        <ul
+          class="resource-list__list"
+          role="list"
+        >
+           
+          <li
+            class="resource-list__item"
+          >
+            <div
+              class="resource-list__meta"
+            >
+              <span
+                class="resource-list__type"
+              >
+                Report
+              </span>
+              <time
+                class="resource-list__date"
+                datetime="2025-04-15"
+              >
+                April 15, 2025
+              </time>
+            </div>
+            <a
+              class="resource-list__link"
+              href="/files/annual-report.pdf"
+            >
+              Annual report (PDF, 2 MB)
+            </a>
+          </li>
+          <li
+            class="resource-list__item"
+          >
+            <div
+              class="resource-list__meta"
+            >
+              <span
+                class="resource-list__type"
+              >
+                Guide
+              </span>
+            </div>
+            <a
+              class="resource-list__link"
+              href="/programs/handbook"
+            >
+              Program handbook
+            </a>
+          </li>
+          <li
+            class="resource-list__item"
+          >
+            <a
+              class="resource-list__link"
+              href="/meetings/schedule"
+            >
+              Meeting schedule
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</DocumentFragment>
+`;
+
+exports[`src/components/resource-list/resource-list.component.yml schema args 1`] = `
+<DocumentFragment>
+  <section
+    class="container js-container"
+    data-align-container-intro="left"
+    data-component-alignment="center"
+    data-component-layout="stacked"
+    data-component-spacing="one"
+    data-component-style="none"
+    data-component-width="content"
+  >
+    <div
+      class="container__inner"
+    >
+      <div
+        class="resource-list"
+      >
+        <h2
+          class="heading resource-list__heading resource-list__heading--h2"
+          data-heading-style="h2"
+        >
+          Community reports
+        </h2>
+        <ul
+          class="resource-list__list"
+          role="list"
+        >
+           
+          <li
+            class="resource-list__item"
+          >
+            <div
+              class="resource-list__meta"
+            >
+              <span
+                class="resource-list__type"
+              >
+                Report
+              </span>
+              <time
+                class="resource-list__date"
+                datetime="2025-04-15"
+              >
+                April 15, 2025
+              </time>
+            </div>
+            <a
+              class="resource-list__link"
+              href="/files/annual-report.pdf"
+            >
+              Annual report (PDF, 2 MB)
+            </a>
+          </li>
+          <li
+            class="resource-list__item"
+          >
+            <div
+              class="resource-list__meta"
+            >
+              <span
+                class="resource-list__type"
+              >
+                Guide
+              </span>
+            </div>
+            <a
+              class="resource-list__link"
+              href="/programs/handbook"
+            >
+              Program handbook
+            </a>
+          </li>
+          <li
+            class="resource-list__item"
+          >
+            <a
+              class="resource-list__link"
+              href="/meetings/schedule"
+            >
+              Meeting schedule
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</DocumentFragment>
+`;
+
 exports[`src/components/search/search.component.yml CMS attributes 1`] = `
 <DocumentFragment>
   <div
