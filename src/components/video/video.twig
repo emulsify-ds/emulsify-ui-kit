@@ -31,7 +31,6 @@
   {% set video__classes = ['video']|merge(video__classes)|merge(video__additional_classes|default([]))|merge(['js-video']) %}
   {% set video__attributes = video__attributes|merge({
     class: bem(video__base_class, video__modifiers, video__blockname, video__classes),
-    'data-video-player': 'true',
     'data-video-autoplay': video__autoplay and video__type == 'html5' ? 'true' : null,
     'data-video-decorative': video__decorative is same as(true) and video__autoplay and video__type == 'html5' ? 'true' : null,
   }) %}
@@ -83,7 +82,6 @@
             {% set video__play_attributes = {
               class: bem('play', [], video__base_class, ['js-video__play']),
               type: 'button',
-              'data-video-toggle': 'true',
               'data-video-play-label': 'Play video'|t,
               'data-video-pause-label': 'Pause video'|t,
             } %}

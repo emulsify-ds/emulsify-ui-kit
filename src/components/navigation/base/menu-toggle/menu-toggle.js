@@ -1,6 +1,6 @@
 Drupal.behaviors.menuToggle = (() => {
-  const menuSelector = '[data-menu]';
-  const toggleSelector = 'button[data-menu-toggle]';
+  const menuSelector = '.js-menu';
+  const toggleSelector = '.js-menu__toggle';
   const behaviorId = 'emulsify-menu';
   const toggleId = 'emulsify-menu-toggle';
   const listeners = new WeakMap();
@@ -115,7 +115,7 @@ Drupal.behaviors.menuToggle = (() => {
   }
 
   function fallbackLabelFor(toggle) {
-    return toggle.parentElement.querySelector('[data-menu-fallback-label]');
+    return toggle.parentElement.querySelector('.js-menu__fallback-label');
   }
 
   return {

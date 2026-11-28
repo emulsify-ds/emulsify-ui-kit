@@ -196,6 +196,58 @@ The updated Emulsify system installs and registers `./src/base/` and `./src/layo
 
 ## Components
 
+### Twig attributes and classes
+
+Pass Drupal's attributes as a plain map in the component's own `<block>__attributes` prop. Use the same wiring for a path include and an SDC ID, with an isolated context.
+
+```twig
+{{ include('@components/offcanvas/offcanvas.twig', {
+  offcanvas__attributes: attributes.toArray(),
+  offcanvas__heading: content.field_heading,
+}, with_context: false) }}
+```
+
+In a PHP component render array, put the map in `#props`.
+
+```php
+$build = [
+  '#type' => 'component',
+  '#component' => 'my_theme:offcanvas',
+  '#props' => [
+    'offcanvas__attributes' => $attributes->toArray(),
+    'offcanvas__heading' => $heading,
+  ],
+];
+```
+
+Container-based sections put these attributes on the container's outer element. Table puts them on its scroll wrapper. Image and Logo put them on whichever element is outermost in that variant. Update selectors that relied on caller attributes landing on an inner element. A caller-supplied outer ID takes precedence over the generated root ID. Keep component instance ID props unique when they key internal controls or labels.
+
+Each component and layout primitive now accepts an optional `<block>__base_class` prop to customize its BEM block. Its behavior hooks keep the default block name.
+
+#### JavaScript hooks
+
+Use the new hooks in behaviors and in custom markup that replaces part of a component.
+
+| Component | Previous behavior selector | JavaScript hook |
+| --- | --- | --- |
+| Accordion | `[data-accordion]`, `[data-accordion-item]`, `[data-accordion-toggle]`, `[data-accordion-controls]`, `[data-accordion-static-heading]` | `.js-accordion`, `.js-accordion__item`, `.js-accordion__toggle`, `.js-accordion__controls`, `.js-accordion__static-heading` |
+| Accordion | `button[data-accordion-bulk]` | `.js-accordion__bulk` |
+| Announcement | `.announcement`, `[data-announcement-dismiss]` | `.js-announcement`, `.js-announcement__dismiss` |
+| Container | `.container` | `.js-container` |
+| Header | `[data-header]`, `[data-header-bar]`, `[data-header-drawer]`, `[data-header-menu]`, `[data-header-nav-drawer]`, `[data-header-nav-home]` | `.js-header`, `.js-header__bar`, `.js-header__drawer`, `.js-header__menu`, `.js-header__nav-drawer`, `.js-header__nav-home` |
+| Navigation | `[data-menu]`, `[data-menu-root-panel]`, `[data-menu-fallback-label]` | `.js-menu`, `.js-menu__root-panel`, `.js-menu__fallback-label` |
+| Navigation | `button[data-menu-toggle]`, `[data-menu-collapse-on-overflow]`, `.base-menu__list`, links discovered by element | `.js-menu__toggle`, `.js-main-nav`, `.js-menu__list`, `.js-menu__link` |
+| Offcanvas | `[data-offcanvas]`, `[data-offcanvas-trigger]`, `[data-offcanvas-close]`, `dialog` | `.js-offcanvas`, `.js-offcanvas__trigger`, `.js-offcanvas__close`, `.js-offcanvas__dialog` |
+| Search | `[data-search]`, `[data-search-panel]`, `[data-search-toggle]`, inputs discovered by element | `.js-search`, `.js-search__panel`, `.js-search__toggle`, `.js-search__input` |
+| Status | `.status`, `.status__message`, `[data-status-dismiss]` | `.js-status`, `.js-status__message`, `.js-status__dismiss` |
+| Table | `[data-table-scroll-label]`, `table` | `.js-table__scroll`, `.js-table__table` |
+| Tabs | `.tabs[data-tabs-display]`, `.tabs__nav`, `[role="tab"]`, `.tabs__panels`, `[role="tabpanel"]` | `.js-tabs`, `.js-tabs__nav`, `.js-tabs__tab`, `.js-tabs__panels`, `.js-tabs__panel` |
+| Tags | `.tags__link[data-tag-custom-color]` | `.js-tags__link` |
+| Video | `[data-video-player]`, `.video__media`, `[data-video-toggle]` | `.js-video`, `.js-video__media`, `.js-video__play` |
+
+BEM styling classes remain available. Keep the data attributes that supply behavior values or state, including `data-accordion-bulk`, `data-menu-toggle`, `data-menu-collapse-on-overflow`, `data-table-scroll-label`, `data-tabs-display`, and `data-tag-custom-color`. Where a data attribute served only to locate an element, use the corresponding class in the table.
+
+
 ### Button and Link → CTA
 
 Use `@components/cta/cta.twig` for calls to action. Use a plain anchor for in-text links and let the Base stylesheet supply the themed underline, hover, and focus styles. Update Storybook links to Components → CTA.
@@ -277,9 +329,13 @@ The heading carries the destination. Move secondary destinations, including link
 
 ### Media Box
 
+Pass `media_box__heading_level` as an integer from 2 through 6 or null.
+
 - Rename the `media_box__media` slot to `media_box__media_content`. Use `media_box__image__src` and `media_box__image__alt` for images, or `media_box__video__sources` or `media_box__video__embed_url` with `media_box__video__title` for video. Supply real sources in place of the old demo placeholders. For built-in media, prefer `media_box__image__caption` and `media_box__image__credit` or the corresponding `__video__*` fields. Include attribution in custom slot markup when overriding the media.
 
 ### Text with Image
+
+Pass `text_with_image__heading_level` as an integer from 2 through 6 or null.
 
 - Rename the `text_with_image__image` slot to `text_with_image__media_content`, or use the `text_with_image__image__*` props. Move image caption and copyright to `text_with_image__image__caption` and `text_with_image__image__credit`. Omit these values to hide them.
 - Replace `text_with_image__position` with `text_with_image__media_alignment: 'left'` or `'right'`. The `data-media-alignment` attribute controls desktop placement and the copy comes first in source and stacked order. Choose a standard container width. Use `text_with_image__focus` to set the relative column widths.
@@ -373,7 +429,7 @@ Media stacks below the copy on narrow sections and sits beside it at wider width
 ### Tabs
 
 - Replace the `tabs` prop with `tabs__items` and map each `tab__label`, `tab__content`, and `tab__icon` item key to `label`, `content`, and `icon`. Add a unique `id` to each item and a page-unique `tabs__id` to the component.
-- Replace the `tab__content` slot with `tabs__panels_content`. Custom panels need an ID of `tabs-{tabs__id}:panel:{id}` and `aria-labelledby="tabs-{tabs__id}:tab:{id}"` to match their controls. Update existing tab fragments to the new panel IDs.
+- Replace the `tab__content` slot with `tabs__panels_content`. Custom panels need the `js-tabs__panel` class, an ID of `tabs-{tabs__id}:panel:{id}`, and `aria-labelledby="tabs-{tabs__id}:tab:{id}"` to match their controls. Update existing tab fragments to the new panel IDs.
 - Replace `container__component_width` and `tab__component_theme` inputs with `tabs__width` and the shared Tabs theme props. Use the corrected `horizontal-plain` display name. Tabs wrap at narrow widths in place of the old overflow scroll controls. Use `.tabs__tab` and `.tabs__panel` for component styling.
 
 ### Offcanvas
@@ -417,6 +473,7 @@ Media stacks below the copy on narrow sections and sits beside it at wider width
 ### Forms
 
 - `forms.component.yml` defines the Forms SDC. The former `forms.yml` demo data now lives in the stories. Pass fields and actions through the `forms__fields_content` slot when using the native wrapper. Keep the wrapper supplied by Drupal for Form API forms.
+- The installed Forms templates no longer include `forms/textfields/textfields.twig`. Its Storybook demo composes the same partials as the real field overrides. Forward each template’s attributes as a plain array in its prefixed prop, such as `input__attributes: attributes.toArray()` for `_input.twig`. The Forms Drupal usage docs list the partials and their props.
 - Compile `forms.scss` to include the five field style groups. Form API and the field partials use native labels, descriptions, required states, and errors. Keep each field's existing `aria-describedby` IDs and append the error ID when adding an inline error. Style theme variations through the inherited color roles.
 
 ### Hero
@@ -432,7 +489,7 @@ Media stacks below the copy on narrow sections and sits beside it at wider width
 | `header__branding` slot | `header__branding_content` or the `header__logo__*` props. Supply an image source and a text alternative for the default Logo composition. |
 | `header__menu` slot | `header__navigation_content`. Pass the menu tree in `header__items`. Twig still accepts the `header__menu` data alias. |
 | `header__search` slot | `header__search_content` for the entire search region, or `header__search_form_content` for a rendered form inside Search. Twig still accepts the `search_form` variable. |
-| `additional_attributes` | `header__attributes`. Use `header__id` for the instance ID. |
+| `additional_attributes` fallback | Pass `header__attributes: attributes.toArray()` explicitly. Use `header__id` for the instance ID. |
 | Custom selectors on `.header__menu` | Use `.header__navigation` for the inline placement. Offcanvas contains the same navigation at smaller container widths. |
 
 Load the Header, Main Navigation, shared menu toggle, Offcanvas, and Search behaviors. Give each Header a stable `header__id`. To enable the skip link, point `header__skip_target` to the bare ID of a `<main>` with `tabindex="-1"`.

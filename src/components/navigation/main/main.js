@@ -1,5 +1,5 @@
 Drupal.behaviors.mainNav = (() => {
-  const selector = '[data-menu-collapse-on-overflow]';
+  const selector = '.js-main-nav';
   const behaviorId = 'emulsify-main-navigation';
   const cleanups = new WeakMap();
 
@@ -7,13 +7,15 @@ Drupal.behaviors.mainNav = (() => {
     const menus = new Set(context.querySelectorAll(selector));
     const owner = context.closest?.(selector);
     if (owner) menus.add(owner);
-    return menus;
+    return [...menus].filter(
+      (menu) => menu.dataset.menuCollapseOnOverflow !== undefined,
+    );
   }
 
   function updateMode(menu) {
-    const panel = menu.querySelector(':scope > [data-menu-root-panel]');
-    const toggle = menu.querySelector(':scope > [data-menu-toggle="root"]');
-    const list = panel?.querySelector(':scope > .base-menu__list');
+    const panel = menu.querySelector(':scope > .js-menu__root-panel');
+    const toggle = menu.querySelector(':scope > .js-menu__toggle');
+    const list = panel?.querySelector(':scope > .js-menu__list');
     const available = menu.clientWidth;
     if (!list || !toggle || !available) return;
 
@@ -34,13 +36,15 @@ Drupal.behaviors.mainNav = (() => {
     if (mode === 'compact' && panel.contains(active)) {
       toggle.focus();
     } else if (mode === 'inline' && active === toggle) {
-      list.querySelector('a[href], button:not([hidden])')?.focus();
+      [...list.querySelectorAll('.js-menu__link, .js-menu__toggle')]
+        .find((control) => !control.hidden)
+        ?.focus();
     }
   }
 
   return {
     attach(context) {
-      const menus = [...menusIn(context)];
+      const menus = menusIn(context);
       once(behaviorId, menus).forEach((menu) => {
         const observer = new ResizeObserver(() => updateMode(menu));
         const fonts = menu.ownerDocument.fonts;
@@ -56,9 +60,7 @@ Drupal.behaviors.mainNav = (() => {
     },
     detach(context, settings, trigger) {
       if (trigger !== 'unload') return;
-      const menus = [...menusIn(context)].filter((menu) =>
-        context.contains(menu),
-      );
+      const menus = menusIn(context).filter((menu) => context.contains(menu));
       once.remove(behaviorId, menus).forEach((menu) => {
         cleanups.get(menu)?.();
         cleanups.delete(menu);

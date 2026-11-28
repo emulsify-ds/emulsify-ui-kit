@@ -8,7 +8,6 @@
   class: bem('controls', [], accordion__base_class, ['js-accordion__controls']),
   role: 'group',
   'aria-label': accordion__controls_label|default('Accordion controls'|t),
-  'data-accordion-controls': 'true',
 } %}
 <div {{ add_attributes(accordion__controls_attributes) }} hidden>
   {{ include('@components/cta/cta.twig', {

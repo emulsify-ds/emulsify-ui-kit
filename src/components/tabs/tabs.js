@@ -1,5 +1,5 @@
 (() => {
-  const selector = '.tabs[data-tabs-display]';
+  const selector = '.js-tabs';
   const behaviorId = 'emulsify-tabs';
   const cleanups = new WeakMap();
 
@@ -10,14 +10,16 @@
   }
 
   function enhance(widget) {
-    const list = widget.querySelector(':scope > .tabs__nav');
+    const list = widget.querySelector(':scope > .js-tabs__nav');
     if (!list) return;
 
-    const tabs = [...list.querySelectorAll(':scope > li > [role="tab"]')];
+    const tabs = [...list.children]
+      .map((item) => item.querySelector(':scope > .js-tabs__tab'))
+      .filter(Boolean);
     const panels = new Map(
       [
         ...widget.querySelectorAll(
-          ':scope > .tabs__panels > [role="tabpanel"]',
+          ':scope > .js-tabs__panels > .js-tabs__panel',
         ),
       ].map((panel) => [panel.id, panel]),
     );
@@ -82,7 +84,7 @@
     list.addEventListener(
       'click',
       (event) => {
-        const index = tabs.indexOf(event.target.closest?.('[role="tab"]'));
+        const index = tabs.indexOf(event.target.closest?.('.js-tabs__tab'));
         if (index === -1) return;
 
         select(index);

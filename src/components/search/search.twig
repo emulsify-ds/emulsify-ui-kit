@@ -27,7 +27,6 @@
 {% set search__classes = search__additional_classes|default([])|merge(search__classes)|merge(search__blockname ? [search__base_class] : [])|merge(['js-search']) %}
 {% set search__attributes = search__attributes|merge({
   class: bem(search__base_class, search__modifiers, search__blockname, search__classes),
-  'data-search': 'true',
 }) %}
 
 {% set default_form %}
@@ -67,7 +66,6 @@
       cta__attributes: {
         'aria-controls': search__id,
         'aria-expanded': 'true',
-        'data-search-toggle': 'true',
         hidden: true,
       },
     }, with_context: false) }}
@@ -76,7 +74,6 @@
     id: search__id ?: null,
     class: bem('panel', [], search__base_class, ['js-search__panel']),
     'aria-label': search__landmark_label|default('Site search'|t),
-    'data-search-panel': 'true',
   } %}
   <search {{ add_attributes(search__panel_attributes) }}>
     {% block search__form_content %}

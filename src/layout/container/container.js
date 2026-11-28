@@ -1,4 +1,4 @@
-const selector = '.container';
+const selector = '.js-container';
 const onceId = 'container-viewport-state';
 let observer;
 

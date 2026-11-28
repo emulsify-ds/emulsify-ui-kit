@@ -25,7 +25,6 @@
 {% set header__attributes = header__attributes|merge({
   class: bem(header__base_class, header__modifiers, header__blockname, header__classes),
   id: header__attributes.id|default(header_id),
-  'data-header': 'true',
 }) %}
 {% if header__theme or header__theme__variation %}
   {% set header__attributes = header__attributes|merge({
@@ -83,7 +82,6 @@
 {% set drawer_content %}
   {% set header__nav_drawer_attributes = {
     class: bem('', [], header__base_class, ['js-header__nav-drawer']),
-    'data-header-nav-drawer': true,
   } %}
   <div {{ add_attributes(header__nav_drawer_attributes) }}></div>
 {% endset %}
@@ -98,7 +96,6 @@
   {% endif %}
   {% set header__bar_attributes = {
     class: bem('bar', [], header__base_class, ['js-header__bar']),
-    'data-header-bar': true,
   } %}
   <div {{ add_attributes(header__bar_attributes) }}>
     {% if branding|trim %}
@@ -108,12 +105,10 @@
     {% if navigation|trim %}
       {% set header__navigation_attributes = {
         class: bem('navigation', [], header__base_class, ['js-header__nav-home']),
-        'data-header-nav-home': true,
       } %}
       <div {{ add_attributes(header__navigation_attributes) }}>
         {% set header__menu_attributes = {
           class: bem('', [], header__base_class, ['js-header__menu']),
-          'data-header-menu': true,
         } %}
         <div {{ add_attributes(header__menu_attributes) }}>{{ navigation }}</div>
       </div>
@@ -129,7 +124,7 @@
         offcanvas__type: 'modal',
         offcanvas__content: drawer_content,
         offcanvas__additional_classes: [header__base_class ~ '__drawer', 'js-header__drawer'],
-        offcanvas__attributes: {'data-header-drawer': 'true', hidden: true},
+        offcanvas__attributes: {hidden: true},
       }, with_context: false) }}
     {% endif %}
   </div>

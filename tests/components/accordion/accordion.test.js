@@ -69,7 +69,7 @@ const render = (props = {}) =>
 const getToggle = (id = 'hours') =>
   document
     .getElementById(`accordion-library--${id}`)
-    .querySelector('[data-accordion-toggle]');
+    .querySelector('.js-accordion__toggle');
 const getPanel = (toggle) =>
   document.getElementById(toggle.getAttribute('aria-controls'));
 let behavior;
@@ -109,7 +109,7 @@ test('renders readable headings and panels with hidden controls before enhanceme
     textContent: 'Opening hours',
     hidden: false,
   });
-  expect(document.querySelector('[data-accordion-controls]').hidden).toBe(true);
+  expect(document.querySelector('.js-accordion__controls').hidden).toBe(true);
 });
 
 test('opens and closes with Enter and Space and follows the native Tab sequence', async () => {
@@ -148,7 +148,7 @@ test('activates optional bulk controls by keyboard and keeps their disabled stat
   document.body.innerHTML = render({ accordion__show_controls: true });
   behavior.attach(document);
   const user = userEvent.setup();
-  const controls = document.querySelector('[data-accordion-controls]');
+  const controls = document.querySelector('.js-accordion__controls');
   const [expand, collapse] = controls.querySelectorAll('button');
   expect(controls.hidden).toBe(false);
   expect(collapse.getAttribute('aria-disabled')).toBe('true');
@@ -181,7 +181,7 @@ test('opens a matching fragment on attach and after hash changes', () => {
   window.history.replaceState(null, '', '#accordion-library--rooms');
   window.dispatchEvent(new HashChangeEvent('hashchange'));
   expect(getPanel(getToggle('rooms')).hidden).toBe(false);
-  expect(document.querySelector('[data-accordion-controls]')).toBeNull();
+  expect(document.querySelector('.js-accordion__controls')).toBeNull();
 });
 
 test('keeps IDs distinct across instances and renders invalid or duplicate items as readable content', () => {
@@ -201,7 +201,7 @@ test('keeps IDs distinct across instances and renders invalid or duplicate items
     document.getElementById('accordion-annex--hours--panel'),
   ).not.toBeNull();
   const staticItems = [
-    ...document.querySelectorAll('[data-accordion-item]:not([id])'),
+    ...document.querySelectorAll('.js-accordion__item:not([id])'),
   ];
   expect(staticItems).toHaveLength(2);
   expect(
@@ -220,13 +220,13 @@ test('accepts composed items and enhances new AJAX markup once', () => {
       accordion__item__content: 'See the schedule.',
     });
   document.body.innerHTML = render({ accordion__items_content: item('hours') });
-  const root = document.querySelector('[data-accordion]');
+  const root = document.querySelector('.js-accordion');
   behavior.attach(root);
   expect(getToggle('hours')).not.toBeNull();
-  expect(root.querySelectorAll('[data-accordion-item]')).toHaveLength(1);
+  expect(root.querySelectorAll('.js-accordion__item')).toHaveLength(1);
 
   root.insertAdjacentHTML('beforeend', item('rooms'));
-  const added = getToggle('rooms').closest('[data-accordion-item]');
+  const added = getToggle('rooms').closest('.js-accordion__item');
   behavior.attach(added);
   behavior.attach(root);
   expect(getPanel(getToggle('rooms')).hidden).toBe(true);

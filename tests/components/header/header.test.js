@@ -128,7 +128,7 @@ test('renders a skip link, logo, and one inline navigation without JavaScript', 
   expect(
     header.querySelector('[href="/archive"]').closest('[hidden]'),
   ).toBeNull();
-  expect(header.querySelector('[data-header-drawer]').hidden).toBe(true);
+  expect(header.querySelector('.js-header__drawer').hidden).toBe(true);
   expect(header.querySelector('search').id).toBe('library-header-search');
   expect(header.querySelector('search').hidden).toBe(false);
 });
@@ -166,13 +166,13 @@ test('passes a custom form into Search and namespaces each instance', () => {
 
 test('moves the same menu into the modal and restores focus across sizes', () => {
   const header = render();
-  const bar = header.querySelector('[data-header-bar]');
+  const bar = header.querySelector('.js-header__bar');
   const navigation = header.querySelector('nav');
-  const home = header.querySelector('[data-header-nav-home]');
-  const target = header.querySelector('[data-header-nav-drawer]');
-  const drawer = header.querySelector('[data-header-drawer]');
-  const trigger = drawer.querySelector('[data-offcanvas-trigger]');
-  const dialog = drawer.querySelector('dialog');
+  const home = header.querySelector('.js-header__nav-home');
+  const target = header.querySelector('.js-header__nav-drawer');
+  const drawer = header.querySelector('.js-header__drawer');
+  const trigger = drawer.querySelector('.js-offcanvas__trigger');
+  const dialog = drawer.querySelector('.js-offcanvas__dialog');
   dialog.showModal = () => {
     dialog.open = true;
   };
@@ -196,14 +196,14 @@ test('moves the same menu into the modal and restores focus across sizes', () =>
   expect(target.querySelector('nav')).toBe(navigation);
   expect(header.querySelectorAll('nav')).toHaveLength(1);
   expect(document.activeElement).toBe(trigger);
-  expect(navigation.querySelector('[data-menu-toggle="root"]').hidden).toBe(
+  expect(navigation.querySelector(':scope > .js-menu__toggle').hidden).toBe(
     true,
   );
-  expect(navigation.querySelector('[data-menu-root-panel]').hidden).toBe(false);
+  expect(navigation.querySelector('.js-menu__root-panel').hidden).toBe(false);
   trigger.click();
   expect(dialog.open).toBe(true);
   expect(document.activeElement).toBe(
-    dialog.querySelector('[data-offcanvas-close]'),
+    dialog.querySelector('.js-offcanvas__close'),
   );
 
   firstLink.focus();

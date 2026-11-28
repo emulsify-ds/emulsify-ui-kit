@@ -54,7 +54,6 @@
     {% else %}
       {% set menu_item__placeholder_attributes = {
         class: bem('placeholder', [], menu__base_class, ['base-menu__label', 'js-menu__fallback-label']),
-        'data-menu-fallback-label': 'true',
       } %}
       <span {{ add_attributes(menu_item__placeholder_attributes) }}>{{ item_label|e }}</span>
     {% endif %}

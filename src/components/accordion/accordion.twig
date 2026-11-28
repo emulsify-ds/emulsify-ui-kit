@@ -52,7 +52,6 @@
   {% set accordion__inner_classes = accordion__additional_classes|default([])|merge(accordion__blockname ? ['accordion'] : [])|merge(['js-accordion']) %}
   {% set accordion__inner_attributes = {
     class: bem(accordion__base_class, accordion__modifiers, accordion__blockname, accordion__inner_classes),
-    'data-accordion': 'true',
   } %}
   <div {{ add_attributes(accordion__inner_attributes) }}>
     {{ controls_markup }}

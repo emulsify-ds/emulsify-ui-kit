@@ -5364,7 +5364,6 @@ exports[`Examples/Basic basic 1`] = `
     >
       <header
         class="header js-header"
-        data-header="true"
         id="example-header"
       >
         <a
@@ -5380,7 +5379,6 @@ exports[`Examples/Basic basic 1`] = `
         </a>
         <div
           class="header__bar js-header__bar"
-          data-header-bar=""
         >
           <div
             class="header__branding"
@@ -5403,16 +5401,13 @@ exports[`Examples/Basic basic 1`] = `
           </div>
           <div
             class="header__navigation js-header__nav-home"
-            data-header-nav-home=""
           >
             <div
               class="js-header__menu"
-              data-header-menu=""
             >
               <nav
                 aria-label="Main navigation"
                 class="base-menu js-main-nav js-menu main-nav"
-                data-menu="true"
                 data-menu-collapse-on-overflow="true"
                 id="example-header-navigation"
               >
@@ -5443,7 +5438,6 @@ exports[`Examples/Basic basic 1`] = `
                 </button>
                 <div
                   class="base-menu__panel js-menu__root-panel main-nav__menu-list-wrapper main-nav__menu-list-wrapper--level-0"
-                  data-menu-root-panel="true"
                   id="example-header-navigation--panel"
                 >
                    
@@ -5458,7 +5452,6 @@ exports[`Examples/Basic basic 1`] = `
                       >
                         <span
                           class="base-menu__label js-menu__fallback-label main-nav__placeholder"
-                          data-menu-fallback-label="true"
                         >
                           Academics
                         </span>
@@ -5514,7 +5507,6 @@ exports[`Examples/Basic basic 1`] = `
                           >
                             <span
                               class="base-menu__label js-menu__fallback-label main-nav__placeholder"
-                              data-menu-fallback-label="true"
                             >
                               Menu Item 1 Sub 2
                             </span>
@@ -5616,7 +5608,6 @@ exports[`Examples/Basic basic 1`] = `
                       >
                         <span
                           class="base-menu__label js-menu__fallback-label main-nav__placeholder"
-                          data-menu-fallback-label="true"
                         >
                           Admissions
                         </span>
@@ -5702,7 +5693,6 @@ exports[`Examples/Basic basic 1`] = `
                       >
                         <span
                           class="base-menu__label js-menu__fallback-label main-nav__placeholder"
-                          data-menu-fallback-label="true"
                         >
                           Research
                         </span>
@@ -5818,14 +5808,12 @@ exports[`Examples/Basic basic 1`] = `
           >
             <div
               class="js-search search"
-              data-search="true"
             >
               <button
                 aria-controls="example-header-search"
                 aria-expanded="true"
                 class="cta cta--clean js-search__toggle search__toggle"
                 data-cta-variant="clean"
-                data-search-toggle="true"
                 hidden=""
                 type="button"
               >
@@ -5849,7 +5837,6 @@ exports[`Examples/Basic basic 1`] = `
               <search
                 aria-label="Site search"
                 class="js-search__panel search__panel"
-                data-search-panel="true"
                 id="example-header-search"
               >
                 <form
@@ -5899,8 +5886,6 @@ exports[`Examples/Basic basic 1`] = `
           </div>
           <div
             class="header__drawer js-header__drawer js-offcanvas offcanvas"
-            data-header-drawer="true"
-            data-offcanvas="true"
             hidden=""
           >
             <button
@@ -5909,7 +5894,6 @@ exports[`Examples/Basic basic 1`] = `
               aria-haspopup="dialog"
               class="cta cta--primary js-offcanvas__trigger offcanvas__trigger"
               data-cta-variant="primary"
-              data-offcanvas-trigger="true"
               hidden=""
               type="button"
             >
@@ -5938,7 +5922,6 @@ exports[`Examples/Basic basic 1`] = `
                 <button
                   class="cta cta--clean js-offcanvas__close offcanvas__close"
                   data-cta-variant="clean"
-                  data-offcanvas-close="true"
                   hidden=""
                   type="button"
                 >
@@ -5964,7 +5947,6 @@ exports[`Examples/Basic basic 1`] = `
               >
                 <div
                   class="js-header__nav-drawer"
-                  data-header-nav-drawer=""
                 />
               </div>
             </dialog>
@@ -6478,7 +6460,6 @@ exports[`Examples/Home home 1`] = `
     >
       <header
         class="header js-header"
-        data-header="true"
         id="example-header"
       >
         <a
@@ -6494,7 +6475,6 @@ exports[`Examples/Home home 1`] = `
         </a>
         <div
           class="header__bar js-header__bar"
-          data-header-bar=""
         >
           <div
             class="header__branding"
@@ -6517,16 +6497,13 @@ exports[`Examples/Home home 1`] = `
           </div>
           <div
             class="header__navigation js-header__nav-home"
-            data-header-nav-home=""
           >
             <div
               class="js-header__menu"
-              data-header-menu=""
             >
               <nav
                 aria-label="Main navigation"
                 class="base-menu js-main-nav js-menu main-nav"
-                data-menu="true"
                 data-menu-collapse-on-overflow="true"
                 id="example-header-navigation"
               >
@@ -6557,7 +6534,6 @@ exports[`Examples/Home home 1`] = `
                 </button>
                 <div
                   class="base-menu__panel js-menu__root-panel main-nav__menu-list-wrapper main-nav__menu-list-wrapper--level-0"
-                  data-menu-root-panel="true"
                   id="example-header-navigation--panel"
                 >
                    
@@ -6572,7 +6548,6 @@ exports[`Examples/Home home 1`] = `
                       >
                         <span
                           class="base-menu__label js-menu__fallback-label main-nav__placeholder"
-                          data-menu-fallback-label="true"
                         >
                           Academics
                         </span>
@@ -6628,7 +6603,6 @@ exports[`Examples/Home home 1`] = `
                           >
                             <span
                               class="base-menu__label js-menu__fallback-label main-nav__placeholder"
-                              data-menu-fallback-label="true"
                             >
                               Menu Item 1 Sub 2
                             </span>
@@ -6730,7 +6704,6 @@ exports[`Examples/Home home 1`] = `
                       >
                         <span
                           class="base-menu__label js-menu__fallback-label main-nav__placeholder"
-                          data-menu-fallback-label="true"
                         >
                           Admissions
                         </span>
@@ -6816,7 +6789,6 @@ exports[`Examples/Home home 1`] = `
                       >
                         <span
                           class="base-menu__label js-menu__fallback-label main-nav__placeholder"
-                          data-menu-fallback-label="true"
                         >
                           Research
                         </span>
@@ -6932,14 +6904,12 @@ exports[`Examples/Home home 1`] = `
           >
             <div
               class="js-search search"
-              data-search="true"
             >
               <button
                 aria-controls="example-header-search"
                 aria-expanded="true"
                 class="cta cta--clean js-search__toggle search__toggle"
                 data-cta-variant="clean"
-                data-search-toggle="true"
                 hidden=""
                 type="button"
               >
@@ -6963,7 +6933,6 @@ exports[`Examples/Home home 1`] = `
               <search
                 aria-label="Site search"
                 class="js-search__panel search__panel"
-                data-search-panel="true"
                 id="example-header-search"
               >
                 <form
@@ -7013,8 +6982,6 @@ exports[`Examples/Home home 1`] = `
           </div>
           <div
             class="header__drawer js-header__drawer js-offcanvas offcanvas"
-            data-header-drawer="true"
-            data-offcanvas="true"
             hidden=""
           >
             <button
@@ -7023,7 +6990,6 @@ exports[`Examples/Home home 1`] = `
               aria-haspopup="dialog"
               class="cta cta--primary js-offcanvas__trigger offcanvas__trigger"
               data-cta-variant="primary"
-              data-offcanvas-trigger="true"
               hidden=""
               type="button"
             >
@@ -7052,7 +7018,6 @@ exports[`Examples/Home home 1`] = `
                 <button
                   class="cta cta--clean js-offcanvas__close offcanvas__close"
                   data-cta-variant="clean"
-                  data-offcanvas-close="true"
                   hidden=""
                   type="button"
                 >
@@ -7078,7 +7043,6 @@ exports[`Examples/Home home 1`] = `
               >
                 <div
                   class="js-header__nav-drawer"
-                  data-header-nav-drawer=""
                 />
               </div>
             </dialog>
@@ -8397,16 +8361,13 @@ exports[`src/components/accordion/accordion.component.yml CMS attributes 1`] = `
       </div>
       <div
         class="accordion js-accordion"
-        data-accordion="true"
       >
         <div
           class="accordion__item js-accordion__item"
-          data-accordion-item="true"
           id="accordion-library-services--library-card"
         >
           <h3
             class="accordion__heading js-accordion__static-heading"
-            data-accordion-static-heading="true"
           >
             How do I get a library card?
           </h3>
@@ -8418,7 +8379,6 @@ exports[`src/components/accordion/accordion.component.yml CMS attributes 1`] = `
               aria-controls="accordion-library-services--library-card--panel"
               aria-expanded="true"
               class="accordion__toggle cta cta--clean js-accordion__toggle"
-              data-accordion-toggle="true"
               data-cta-variant="clean"
               hidden="hidden"
               type="button"
@@ -8449,12 +8409,10 @@ exports[`src/components/accordion/accordion.component.yml CMS attributes 1`] = `
         </div>
         <div
           class="accordion__item js-accordion__item"
-          data-accordion-item="true"
           id="accordion-library-services--meeting-rooms"
         >
           <h3
             class="accordion__heading js-accordion__static-heading"
-            data-accordion-static-heading="true"
           >
             Can I reserve a meeting room?
           </h3>
@@ -8466,7 +8424,6 @@ exports[`src/components/accordion/accordion.component.yml CMS attributes 1`] = `
               aria-controls="accordion-library-services--meeting-rooms--panel"
               aria-expanded="true"
               class="accordion__toggle cta cta--clean js-accordion__toggle"
-              data-accordion-toggle="true"
               data-cta-variant="clean"
               hidden="hidden"
               type="button"
@@ -8497,12 +8454,10 @@ exports[`src/components/accordion/accordion.component.yml CMS attributes 1`] = `
         </div>
         <div
           class="accordion__item js-accordion__item"
-          data-accordion-item="true"
           id="accordion-library-services--returns"
         >
           <h3
             class="accordion__heading js-accordion__static-heading"
-            data-accordion-static-heading="true"
           >
             Where can I return books?
           </h3>
@@ -8514,7 +8469,6 @@ exports[`src/components/accordion/accordion.component.yml CMS attributes 1`] = `
               aria-controls="accordion-library-services--returns--panel"
               aria-expanded="true"
               class="accordion__toggle cta cta--clean js-accordion__toggle"
-              data-accordion-toggle="true"
               data-cta-variant="clean"
               hidden="hidden"
               type="button"
@@ -8580,16 +8534,13 @@ exports[`src/components/accordion/accordion.component.yml accordion__alignment =
       </div>
       <div
         class="accordion js-accordion"
-        data-accordion="true"
       >
         <div
           class="accordion__item js-accordion__item"
-          data-accordion-item="true"
           id="accordion-library-services--library-card"
         >
           <h3
             class="accordion__heading js-accordion__static-heading"
-            data-accordion-static-heading="true"
           >
             How do I get a library card?
           </h3>
@@ -8601,7 +8552,6 @@ exports[`src/components/accordion/accordion.component.yml accordion__alignment =
               aria-controls="accordion-library-services--library-card--panel"
               aria-expanded="true"
               class="accordion__toggle cta cta--clean js-accordion__toggle"
-              data-accordion-toggle="true"
               data-cta-variant="clean"
               hidden="hidden"
               type="button"
@@ -8632,12 +8582,10 @@ exports[`src/components/accordion/accordion.component.yml accordion__alignment =
         </div>
         <div
           class="accordion__item js-accordion__item"
-          data-accordion-item="true"
           id="accordion-library-services--meeting-rooms"
         >
           <h3
             class="accordion__heading js-accordion__static-heading"
-            data-accordion-static-heading="true"
           >
             Can I reserve a meeting room?
           </h3>
@@ -8649,7 +8597,6 @@ exports[`src/components/accordion/accordion.component.yml accordion__alignment =
               aria-controls="accordion-library-services--meeting-rooms--panel"
               aria-expanded="true"
               class="accordion__toggle cta cta--clean js-accordion__toggle"
-              data-accordion-toggle="true"
               data-cta-variant="clean"
               hidden="hidden"
               type="button"
@@ -8680,12 +8627,10 @@ exports[`src/components/accordion/accordion.component.yml accordion__alignment =
         </div>
         <div
           class="accordion__item js-accordion__item"
-          data-accordion-item="true"
           id="accordion-library-services--returns"
         >
           <h3
             class="accordion__heading js-accordion__static-heading"
-            data-accordion-static-heading="true"
           >
             Where can I return books?
           </h3>
@@ -8697,7 +8642,6 @@ exports[`src/components/accordion/accordion.component.yml accordion__alignment =
               aria-controls="accordion-library-services--returns--panel"
               aria-expanded="true"
               class="accordion__toggle cta cta--clean js-accordion__toggle"
-              data-accordion-toggle="true"
               data-cta-variant="clean"
               hidden="hidden"
               type="button"
@@ -8763,16 +8707,13 @@ exports[`src/components/accordion/accordion.component.yml accordion__alignment =
       </div>
       <div
         class="accordion js-accordion"
-        data-accordion="true"
       >
         <div
           class="accordion__item js-accordion__item"
-          data-accordion-item="true"
           id="accordion-library-services--library-card"
         >
           <h3
             class="accordion__heading js-accordion__static-heading"
-            data-accordion-static-heading="true"
           >
             How do I get a library card?
           </h3>
@@ -8784,7 +8725,6 @@ exports[`src/components/accordion/accordion.component.yml accordion__alignment =
               aria-controls="accordion-library-services--library-card--panel"
               aria-expanded="true"
               class="accordion__toggle cta cta--clean js-accordion__toggle"
-              data-accordion-toggle="true"
               data-cta-variant="clean"
               hidden="hidden"
               type="button"
@@ -8815,12 +8755,10 @@ exports[`src/components/accordion/accordion.component.yml accordion__alignment =
         </div>
         <div
           class="accordion__item js-accordion__item"
-          data-accordion-item="true"
           id="accordion-library-services--meeting-rooms"
         >
           <h3
             class="accordion__heading js-accordion__static-heading"
-            data-accordion-static-heading="true"
           >
             Can I reserve a meeting room?
           </h3>
@@ -8832,7 +8770,6 @@ exports[`src/components/accordion/accordion.component.yml accordion__alignment =
               aria-controls="accordion-library-services--meeting-rooms--panel"
               aria-expanded="true"
               class="accordion__toggle cta cta--clean js-accordion__toggle"
-              data-accordion-toggle="true"
               data-cta-variant="clean"
               hidden="hidden"
               type="button"
@@ -8863,12 +8800,10 @@ exports[`src/components/accordion/accordion.component.yml accordion__alignment =
         </div>
         <div
           class="accordion__item js-accordion__item"
-          data-accordion-item="true"
           id="accordion-library-services--returns"
         >
           <h3
             class="accordion__heading js-accordion__static-heading"
-            data-accordion-static-heading="true"
           >
             Where can I return books?
           </h3>
@@ -8880,7 +8815,6 @@ exports[`src/components/accordion/accordion.component.yml accordion__alignment =
               aria-controls="accordion-library-services--returns--panel"
               aria-expanded="true"
               class="accordion__toggle cta cta--clean js-accordion__toggle"
-              data-accordion-toggle="true"
               data-cta-variant="clean"
               hidden="hidden"
               type="button"
@@ -8946,16 +8880,13 @@ exports[`src/components/accordion/accordion.component.yml accordion__alignment =
       </div>
       <div
         class="accordion js-accordion"
-        data-accordion="true"
       >
         <div
           class="accordion__item js-accordion__item"
-          data-accordion-item="true"
           id="accordion-library-services--library-card"
         >
           <h3
             class="accordion__heading js-accordion__static-heading"
-            data-accordion-static-heading="true"
           >
             How do I get a library card?
           </h3>
@@ -8967,7 +8898,6 @@ exports[`src/components/accordion/accordion.component.yml accordion__alignment =
               aria-controls="accordion-library-services--library-card--panel"
               aria-expanded="true"
               class="accordion__toggle cta cta--clean js-accordion__toggle"
-              data-accordion-toggle="true"
               data-cta-variant="clean"
               hidden="hidden"
               type="button"
@@ -8998,12 +8928,10 @@ exports[`src/components/accordion/accordion.component.yml accordion__alignment =
         </div>
         <div
           class="accordion__item js-accordion__item"
-          data-accordion-item="true"
           id="accordion-library-services--meeting-rooms"
         >
           <h3
             class="accordion__heading js-accordion__static-heading"
-            data-accordion-static-heading="true"
           >
             Can I reserve a meeting room?
           </h3>
@@ -9015,7 +8943,6 @@ exports[`src/components/accordion/accordion.component.yml accordion__alignment =
               aria-controls="accordion-library-services--meeting-rooms--panel"
               aria-expanded="true"
               class="accordion__toggle cta cta--clean js-accordion__toggle"
-              data-accordion-toggle="true"
               data-cta-variant="clean"
               hidden="hidden"
               type="button"
@@ -9046,12 +8973,10 @@ exports[`src/components/accordion/accordion.component.yml accordion__alignment =
         </div>
         <div
           class="accordion__item js-accordion__item"
-          data-accordion-item="true"
           id="accordion-library-services--returns"
         >
           <h3
             class="accordion__heading js-accordion__static-heading"
-            data-accordion-static-heading="true"
           >
             Where can I return books?
           </h3>
@@ -9063,7 +8988,6 @@ exports[`src/components/accordion/accordion.component.yml accordion__alignment =
               aria-controls="accordion-library-services--returns--panel"
               aria-expanded="true"
               class="accordion__toggle cta cta--clean js-accordion__toggle"
-              data-accordion-toggle="true"
               data-cta-variant="clean"
               hidden="hidden"
               type="button"
@@ -9129,16 +9053,13 @@ exports[`src/components/accordion/accordion.component.yml accordion__alignment =
       </div>
       <div
         class="accordion js-accordion"
-        data-accordion="true"
       >
         <div
           class="accordion__item js-accordion__item"
-          data-accordion-item="true"
           id="accordion-library-services--library-card"
         >
           <h3
             class="accordion__heading js-accordion__static-heading"
-            data-accordion-static-heading="true"
           >
             How do I get a library card?
           </h3>
@@ -9150,7 +9071,6 @@ exports[`src/components/accordion/accordion.component.yml accordion__alignment =
               aria-controls="accordion-library-services--library-card--panel"
               aria-expanded="true"
               class="accordion__toggle cta cta--clean js-accordion__toggle"
-              data-accordion-toggle="true"
               data-cta-variant="clean"
               hidden="hidden"
               type="button"
@@ -9181,12 +9101,10 @@ exports[`src/components/accordion/accordion.component.yml accordion__alignment =
         </div>
         <div
           class="accordion__item js-accordion__item"
-          data-accordion-item="true"
           id="accordion-library-services--meeting-rooms"
         >
           <h3
             class="accordion__heading js-accordion__static-heading"
-            data-accordion-static-heading="true"
           >
             Can I reserve a meeting room?
           </h3>
@@ -9198,7 +9116,6 @@ exports[`src/components/accordion/accordion.component.yml accordion__alignment =
               aria-controls="accordion-library-services--meeting-rooms--panel"
               aria-expanded="true"
               class="accordion__toggle cta cta--clean js-accordion__toggle"
-              data-accordion-toggle="true"
               data-cta-variant="clean"
               hidden="hidden"
               type="button"
@@ -9229,12 +9146,10 @@ exports[`src/components/accordion/accordion.component.yml accordion__alignment =
         </div>
         <div
           class="accordion__item js-accordion__item"
-          data-accordion-item="true"
           id="accordion-library-services--returns"
         >
           <h3
             class="accordion__heading js-accordion__static-heading"
-            data-accordion-static-heading="true"
           >
             Where can I return books?
           </h3>
@@ -9246,7 +9161,6 @@ exports[`src/components/accordion/accordion.component.yml accordion__alignment =
               aria-controls="accordion-library-services--returns--panel"
               aria-expanded="true"
               class="accordion__toggle cta cta--clean js-accordion__toggle"
-              data-accordion-toggle="true"
               data-cta-variant="clean"
               hidden="hidden"
               type="button"
@@ -9312,16 +9226,13 @@ exports[`src/components/accordion/accordion.component.yml accordion__heading_lev
       </div>
       <div
         class="accordion js-accordion"
-        data-accordion="true"
       >
         <div
           class="accordion__item js-accordion__item"
-          data-accordion-item="true"
           id="accordion-library-services--library-card"
         >
           <h3
             class="accordion__heading js-accordion__static-heading"
-            data-accordion-static-heading="true"
           >
             How do I get a library card?
           </h3>
@@ -9333,7 +9244,6 @@ exports[`src/components/accordion/accordion.component.yml accordion__heading_lev
               aria-controls="accordion-library-services--library-card--panel"
               aria-expanded="true"
               class="accordion__toggle cta cta--clean js-accordion__toggle"
-              data-accordion-toggle="true"
               data-cta-variant="clean"
               hidden="hidden"
               type="button"
@@ -9364,12 +9274,10 @@ exports[`src/components/accordion/accordion.component.yml accordion__heading_lev
         </div>
         <div
           class="accordion__item js-accordion__item"
-          data-accordion-item="true"
           id="accordion-library-services--meeting-rooms"
         >
           <h3
             class="accordion__heading js-accordion__static-heading"
-            data-accordion-static-heading="true"
           >
             Can I reserve a meeting room?
           </h3>
@@ -9381,7 +9289,6 @@ exports[`src/components/accordion/accordion.component.yml accordion__heading_lev
               aria-controls="accordion-library-services--meeting-rooms--panel"
               aria-expanded="true"
               class="accordion__toggle cta cta--clean js-accordion__toggle"
-              data-accordion-toggle="true"
               data-cta-variant="clean"
               hidden="hidden"
               type="button"
@@ -9412,12 +9319,10 @@ exports[`src/components/accordion/accordion.component.yml accordion__heading_lev
         </div>
         <div
           class="accordion__item js-accordion__item"
-          data-accordion-item="true"
           id="accordion-library-services--returns"
         >
           <h3
             class="accordion__heading js-accordion__static-heading"
-            data-accordion-static-heading="true"
           >
             Where can I return books?
           </h3>
@@ -9429,7 +9334,6 @@ exports[`src/components/accordion/accordion.component.yml accordion__heading_lev
               aria-controls="accordion-library-services--returns--panel"
               aria-expanded="true"
               class="accordion__toggle cta cta--clean js-accordion__toggle"
-              data-accordion-toggle="true"
               data-cta-variant="clean"
               hidden="hidden"
               type="button"
@@ -9495,16 +9399,13 @@ exports[`src/components/accordion/accordion.component.yml accordion__heading_lev
       </div>
       <div
         class="accordion js-accordion"
-        data-accordion="true"
       >
         <div
           class="accordion__item js-accordion__item"
-          data-accordion-item="true"
           id="accordion-library-services--library-card"
         >
           <h4
             class="accordion__heading js-accordion__static-heading"
-            data-accordion-static-heading="true"
           >
             How do I get a library card?
           </h4>
@@ -9516,7 +9417,6 @@ exports[`src/components/accordion/accordion.component.yml accordion__heading_lev
               aria-controls="accordion-library-services--library-card--panel"
               aria-expanded="true"
               class="accordion__toggle cta cta--clean js-accordion__toggle"
-              data-accordion-toggle="true"
               data-cta-variant="clean"
               hidden="hidden"
               type="button"
@@ -9547,12 +9447,10 @@ exports[`src/components/accordion/accordion.component.yml accordion__heading_lev
         </div>
         <div
           class="accordion__item js-accordion__item"
-          data-accordion-item="true"
           id="accordion-library-services--meeting-rooms"
         >
           <h4
             class="accordion__heading js-accordion__static-heading"
-            data-accordion-static-heading="true"
           >
             Can I reserve a meeting room?
           </h4>
@@ -9564,7 +9462,6 @@ exports[`src/components/accordion/accordion.component.yml accordion__heading_lev
               aria-controls="accordion-library-services--meeting-rooms--panel"
               aria-expanded="true"
               class="accordion__toggle cta cta--clean js-accordion__toggle"
-              data-accordion-toggle="true"
               data-cta-variant="clean"
               hidden="hidden"
               type="button"
@@ -9595,12 +9492,10 @@ exports[`src/components/accordion/accordion.component.yml accordion__heading_lev
         </div>
         <div
           class="accordion__item js-accordion__item"
-          data-accordion-item="true"
           id="accordion-library-services--returns"
         >
           <h4
             class="accordion__heading js-accordion__static-heading"
-            data-accordion-static-heading="true"
           >
             Where can I return books?
           </h4>
@@ -9612,7 +9507,6 @@ exports[`src/components/accordion/accordion.component.yml accordion__heading_lev
               aria-controls="accordion-library-services--returns--panel"
               aria-expanded="true"
               class="accordion__toggle cta cta--clean js-accordion__toggle"
-              data-accordion-toggle="true"
               data-cta-variant="clean"
               hidden="hidden"
               type="button"
@@ -9678,16 +9572,13 @@ exports[`src/components/accordion/accordion.component.yml accordion__heading_lev
       </div>
       <div
         class="accordion js-accordion"
-        data-accordion="true"
       >
         <div
           class="accordion__item js-accordion__item"
-          data-accordion-item="true"
           id="accordion-library-services--library-card"
         >
           <h5
             class="accordion__heading js-accordion__static-heading"
-            data-accordion-static-heading="true"
           >
             How do I get a library card?
           </h5>
@@ -9699,7 +9590,6 @@ exports[`src/components/accordion/accordion.component.yml accordion__heading_lev
               aria-controls="accordion-library-services--library-card--panel"
               aria-expanded="true"
               class="accordion__toggle cta cta--clean js-accordion__toggle"
-              data-accordion-toggle="true"
               data-cta-variant="clean"
               hidden="hidden"
               type="button"
@@ -9730,12 +9620,10 @@ exports[`src/components/accordion/accordion.component.yml accordion__heading_lev
         </div>
         <div
           class="accordion__item js-accordion__item"
-          data-accordion-item="true"
           id="accordion-library-services--meeting-rooms"
         >
           <h5
             class="accordion__heading js-accordion__static-heading"
-            data-accordion-static-heading="true"
           >
             Can I reserve a meeting room?
           </h5>
@@ -9747,7 +9635,6 @@ exports[`src/components/accordion/accordion.component.yml accordion__heading_lev
               aria-controls="accordion-library-services--meeting-rooms--panel"
               aria-expanded="true"
               class="accordion__toggle cta cta--clean js-accordion__toggle"
-              data-accordion-toggle="true"
               data-cta-variant="clean"
               hidden="hidden"
               type="button"
@@ -9778,12 +9665,10 @@ exports[`src/components/accordion/accordion.component.yml accordion__heading_lev
         </div>
         <div
           class="accordion__item js-accordion__item"
-          data-accordion-item="true"
           id="accordion-library-services--returns"
         >
           <h5
             class="accordion__heading js-accordion__static-heading"
-            data-accordion-static-heading="true"
           >
             Where can I return books?
           </h5>
@@ -9795,7 +9680,6 @@ exports[`src/components/accordion/accordion.component.yml accordion__heading_lev
               aria-controls="accordion-library-services--returns--panel"
               aria-expanded="true"
               class="accordion__toggle cta cta--clean js-accordion__toggle"
-              data-accordion-toggle="true"
               data-cta-variant="clean"
               hidden="hidden"
               type="button"
@@ -9861,16 +9745,13 @@ exports[`src/components/accordion/accordion.component.yml accordion__heading_lev
       </div>
       <div
         class="accordion js-accordion"
-        data-accordion="true"
       >
         <div
           class="accordion__item js-accordion__item"
-          data-accordion-item="true"
           id="accordion-library-services--library-card"
         >
           <h6
             class="accordion__heading js-accordion__static-heading"
-            data-accordion-static-heading="true"
           >
             How do I get a library card?
           </h6>
@@ -9882,7 +9763,6 @@ exports[`src/components/accordion/accordion.component.yml accordion__heading_lev
               aria-controls="accordion-library-services--library-card--panel"
               aria-expanded="true"
               class="accordion__toggle cta cta--clean js-accordion__toggle"
-              data-accordion-toggle="true"
               data-cta-variant="clean"
               hidden="hidden"
               type="button"
@@ -9913,12 +9793,10 @@ exports[`src/components/accordion/accordion.component.yml accordion__heading_lev
         </div>
         <div
           class="accordion__item js-accordion__item"
-          data-accordion-item="true"
           id="accordion-library-services--meeting-rooms"
         >
           <h6
             class="accordion__heading js-accordion__static-heading"
-            data-accordion-static-heading="true"
           >
             Can I reserve a meeting room?
           </h6>
@@ -9930,7 +9808,6 @@ exports[`src/components/accordion/accordion.component.yml accordion__heading_lev
               aria-controls="accordion-library-services--meeting-rooms--panel"
               aria-expanded="true"
               class="accordion__toggle cta cta--clean js-accordion__toggle"
-              data-accordion-toggle="true"
               data-cta-variant="clean"
               hidden="hidden"
               type="button"
@@ -9961,12 +9838,10 @@ exports[`src/components/accordion/accordion.component.yml accordion__heading_lev
         </div>
         <div
           class="accordion__item js-accordion__item"
-          data-accordion-item="true"
           id="accordion-library-services--returns"
         >
           <h6
             class="accordion__heading js-accordion__static-heading"
-            data-accordion-static-heading="true"
           >
             Where can I return books?
           </h6>
@@ -9978,7 +9853,6 @@ exports[`src/components/accordion/accordion.component.yml accordion__heading_lev
               aria-controls="accordion-library-services--returns--panel"
               aria-expanded="true"
               class="accordion__toggle cta cta--clean js-accordion__toggle"
-              data-accordion-toggle="true"
               data-cta-variant="clean"
               hidden="hidden"
               type="button"
@@ -10044,16 +9918,13 @@ exports[`src/components/accordion/accordion.component.yml accordion__heading_lev
       </div>
       <div
         class="accordion js-accordion"
-        data-accordion="true"
       >
         <div
           class="accordion__item js-accordion__item"
-          data-accordion-item="true"
           id="accordion-library-services--library-card"
         >
           <h6
             class="accordion__heading js-accordion__static-heading"
-            data-accordion-static-heading="true"
           >
             How do I get a library card?
           </h6>
@@ -10065,7 +9936,6 @@ exports[`src/components/accordion/accordion.component.yml accordion__heading_lev
               aria-controls="accordion-library-services--library-card--panel"
               aria-expanded="true"
               class="accordion__toggle cta cta--clean js-accordion__toggle"
-              data-accordion-toggle="true"
               data-cta-variant="clean"
               hidden="hidden"
               type="button"
@@ -10096,12 +9966,10 @@ exports[`src/components/accordion/accordion.component.yml accordion__heading_lev
         </div>
         <div
           class="accordion__item js-accordion__item"
-          data-accordion-item="true"
           id="accordion-library-services--meeting-rooms"
         >
           <h6
             class="accordion__heading js-accordion__static-heading"
-            data-accordion-static-heading="true"
           >
             Can I reserve a meeting room?
           </h6>
@@ -10113,7 +9981,6 @@ exports[`src/components/accordion/accordion.component.yml accordion__heading_lev
               aria-controls="accordion-library-services--meeting-rooms--panel"
               aria-expanded="true"
               class="accordion__toggle cta cta--clean js-accordion__toggle"
-              data-accordion-toggle="true"
               data-cta-variant="clean"
               hidden="hidden"
               type="button"
@@ -10144,12 +10011,10 @@ exports[`src/components/accordion/accordion.component.yml accordion__heading_lev
         </div>
         <div
           class="accordion__item js-accordion__item"
-          data-accordion-item="true"
           id="accordion-library-services--returns"
         >
           <h6
             class="accordion__heading js-accordion__static-heading"
-            data-accordion-static-heading="true"
           >
             Where can I return books?
           </h6>
@@ -10161,7 +10026,6 @@ exports[`src/components/accordion/accordion.component.yml accordion__heading_lev
               aria-controls="accordion-library-services--returns--panel"
               aria-expanded="true"
               class="accordion__toggle cta cta--clean js-accordion__toggle"
-              data-accordion-toggle="true"
               data-cta-variant="clean"
               hidden="hidden"
               type="button"
@@ -10227,16 +10091,13 @@ exports[`src/components/accordion/accordion.component.yml accordion__heading_lev
       </div>
       <div
         class="accordion js-accordion"
-        data-accordion="true"
       >
         <div
           class="accordion__item js-accordion__item"
-          data-accordion-item="true"
           id="accordion-library-services--library-card"
         >
           <h3
             class="accordion__heading js-accordion__static-heading"
-            data-accordion-static-heading="true"
           >
             How do I get a library card?
           </h3>
@@ -10248,7 +10109,6 @@ exports[`src/components/accordion/accordion.component.yml accordion__heading_lev
               aria-controls="accordion-library-services--library-card--panel"
               aria-expanded="true"
               class="accordion__toggle cta cta--clean js-accordion__toggle"
-              data-accordion-toggle="true"
               data-cta-variant="clean"
               hidden="hidden"
               type="button"
@@ -10279,12 +10139,10 @@ exports[`src/components/accordion/accordion.component.yml accordion__heading_lev
         </div>
         <div
           class="accordion__item js-accordion__item"
-          data-accordion-item="true"
           id="accordion-library-services--meeting-rooms"
         >
           <h3
             class="accordion__heading js-accordion__static-heading"
-            data-accordion-static-heading="true"
           >
             Can I reserve a meeting room?
           </h3>
@@ -10296,7 +10154,6 @@ exports[`src/components/accordion/accordion.component.yml accordion__heading_lev
               aria-controls="accordion-library-services--meeting-rooms--panel"
               aria-expanded="true"
               class="accordion__toggle cta cta--clean js-accordion__toggle"
-              data-accordion-toggle="true"
               data-cta-variant="clean"
               hidden="hidden"
               type="button"
@@ -10327,12 +10184,10 @@ exports[`src/components/accordion/accordion.component.yml accordion__heading_lev
         </div>
         <div
           class="accordion__item js-accordion__item"
-          data-accordion-item="true"
           id="accordion-library-services--returns"
         >
           <h3
             class="accordion__heading js-accordion__static-heading"
-            data-accordion-static-heading="true"
           >
             Where can I return books?
           </h3>
@@ -10344,7 +10199,6 @@ exports[`src/components/accordion/accordion.component.yml accordion__heading_lev
               aria-controls="accordion-library-services--returns--panel"
               aria-expanded="true"
               class="accordion__toggle cta cta--clean js-accordion__toggle"
-              data-accordion-toggle="true"
               data-cta-variant="clean"
               hidden="hidden"
               type="button"
@@ -10410,16 +10264,13 @@ exports[`src/components/accordion/accordion.component.yml accordion__item__headi
       </div>
       <div
         class="accordion js-accordion"
-        data-accordion="true"
       >
         <div
           class="accordion__item js-accordion__item"
-          data-accordion-item="true"
           id="accordion-library-services--library-card"
         >
           <h2
             class="accordion__heading js-accordion__static-heading"
-            data-accordion-static-heading="true"
           >
             How do I get a library card?
           </h2>
@@ -10431,7 +10282,6 @@ exports[`src/components/accordion/accordion.component.yml accordion__item__headi
               aria-controls="accordion-library-services--library-card--panel"
               aria-expanded="true"
               class="accordion__toggle cta cta--clean js-accordion__toggle"
-              data-accordion-toggle="true"
               data-cta-variant="clean"
               hidden="hidden"
               type="button"
@@ -10462,12 +10312,10 @@ exports[`src/components/accordion/accordion.component.yml accordion__item__headi
         </div>
         <div
           class="accordion__item js-accordion__item"
-          data-accordion-item="true"
           id="accordion-library-services--meeting-rooms"
         >
           <h2
             class="accordion__heading js-accordion__static-heading"
-            data-accordion-static-heading="true"
           >
             Can I reserve a meeting room?
           </h2>
@@ -10479,7 +10327,6 @@ exports[`src/components/accordion/accordion.component.yml accordion__item__headi
               aria-controls="accordion-library-services--meeting-rooms--panel"
               aria-expanded="true"
               class="accordion__toggle cta cta--clean js-accordion__toggle"
-              data-accordion-toggle="true"
               data-cta-variant="clean"
               hidden="hidden"
               type="button"
@@ -10510,12 +10357,10 @@ exports[`src/components/accordion/accordion.component.yml accordion__item__headi
         </div>
         <div
           class="accordion__item js-accordion__item"
-          data-accordion-item="true"
           id="accordion-library-services--returns"
         >
           <h2
             class="accordion__heading js-accordion__static-heading"
-            data-accordion-static-heading="true"
           >
             Where can I return books?
           </h2>
@@ -10527,7 +10372,6 @@ exports[`src/components/accordion/accordion.component.yml accordion__item__headi
               aria-controls="accordion-library-services--returns--panel"
               aria-expanded="true"
               class="accordion__toggle cta cta--clean js-accordion__toggle"
-              data-accordion-toggle="true"
               data-cta-variant="clean"
               hidden="hidden"
               type="button"
@@ -10593,16 +10437,13 @@ exports[`src/components/accordion/accordion.component.yml accordion__item__headi
       </div>
       <div
         class="accordion js-accordion"
-        data-accordion="true"
       >
         <div
           class="accordion__item js-accordion__item"
-          data-accordion-item="true"
           id="accordion-library-services--library-card"
         >
           <h3
             class="accordion__heading js-accordion__static-heading"
-            data-accordion-static-heading="true"
           >
             How do I get a library card?
           </h3>
@@ -10614,7 +10455,6 @@ exports[`src/components/accordion/accordion.component.yml accordion__item__headi
               aria-controls="accordion-library-services--library-card--panel"
               aria-expanded="true"
               class="accordion__toggle cta cta--clean js-accordion__toggle"
-              data-accordion-toggle="true"
               data-cta-variant="clean"
               hidden="hidden"
               type="button"
@@ -10645,12 +10485,10 @@ exports[`src/components/accordion/accordion.component.yml accordion__item__headi
         </div>
         <div
           class="accordion__item js-accordion__item"
-          data-accordion-item="true"
           id="accordion-library-services--meeting-rooms"
         >
           <h3
             class="accordion__heading js-accordion__static-heading"
-            data-accordion-static-heading="true"
           >
             Can I reserve a meeting room?
           </h3>
@@ -10662,7 +10500,6 @@ exports[`src/components/accordion/accordion.component.yml accordion__item__headi
               aria-controls="accordion-library-services--meeting-rooms--panel"
               aria-expanded="true"
               class="accordion__toggle cta cta--clean js-accordion__toggle"
-              data-accordion-toggle="true"
               data-cta-variant="clean"
               hidden="hidden"
               type="button"
@@ -10693,12 +10530,10 @@ exports[`src/components/accordion/accordion.component.yml accordion__item__headi
         </div>
         <div
           class="accordion__item js-accordion__item"
-          data-accordion-item="true"
           id="accordion-library-services--returns"
         >
           <h3
             class="accordion__heading js-accordion__static-heading"
-            data-accordion-static-heading="true"
           >
             Where can I return books?
           </h3>
@@ -10710,7 +10545,6 @@ exports[`src/components/accordion/accordion.component.yml accordion__item__headi
               aria-controls="accordion-library-services--returns--panel"
               aria-expanded="true"
               class="accordion__toggle cta cta--clean js-accordion__toggle"
-              data-accordion-toggle="true"
               data-cta-variant="clean"
               hidden="hidden"
               type="button"
@@ -10776,16 +10610,13 @@ exports[`src/components/accordion/accordion.component.yml accordion__item__headi
       </div>
       <div
         class="accordion js-accordion"
-        data-accordion="true"
       >
         <div
           class="accordion__item js-accordion__item"
-          data-accordion-item="true"
           id="accordion-library-services--library-card"
         >
           <h4
             class="accordion__heading js-accordion__static-heading"
-            data-accordion-static-heading="true"
           >
             How do I get a library card?
           </h4>
@@ -10797,7 +10628,6 @@ exports[`src/components/accordion/accordion.component.yml accordion__item__headi
               aria-controls="accordion-library-services--library-card--panel"
               aria-expanded="true"
               class="accordion__toggle cta cta--clean js-accordion__toggle"
-              data-accordion-toggle="true"
               data-cta-variant="clean"
               hidden="hidden"
               type="button"
@@ -10828,12 +10658,10 @@ exports[`src/components/accordion/accordion.component.yml accordion__item__headi
         </div>
         <div
           class="accordion__item js-accordion__item"
-          data-accordion-item="true"
           id="accordion-library-services--meeting-rooms"
         >
           <h4
             class="accordion__heading js-accordion__static-heading"
-            data-accordion-static-heading="true"
           >
             Can I reserve a meeting room?
           </h4>
@@ -10845,7 +10673,6 @@ exports[`src/components/accordion/accordion.component.yml accordion__item__headi
               aria-controls="accordion-library-services--meeting-rooms--panel"
               aria-expanded="true"
               class="accordion__toggle cta cta--clean js-accordion__toggle"
-              data-accordion-toggle="true"
               data-cta-variant="clean"
               hidden="hidden"
               type="button"
@@ -10876,12 +10703,10 @@ exports[`src/components/accordion/accordion.component.yml accordion__item__headi
         </div>
         <div
           class="accordion__item js-accordion__item"
-          data-accordion-item="true"
           id="accordion-library-services--returns"
         >
           <h4
             class="accordion__heading js-accordion__static-heading"
-            data-accordion-static-heading="true"
           >
             Where can I return books?
           </h4>
@@ -10893,7 +10718,6 @@ exports[`src/components/accordion/accordion.component.yml accordion__item__headi
               aria-controls="accordion-library-services--returns--panel"
               aria-expanded="true"
               class="accordion__toggle cta cta--clean js-accordion__toggle"
-              data-accordion-toggle="true"
               data-cta-variant="clean"
               hidden="hidden"
               type="button"
@@ -10959,16 +10783,13 @@ exports[`src/components/accordion/accordion.component.yml accordion__item__headi
       </div>
       <div
         class="accordion js-accordion"
-        data-accordion="true"
       >
         <div
           class="accordion__item js-accordion__item"
-          data-accordion-item="true"
           id="accordion-library-services--library-card"
         >
           <h5
             class="accordion__heading js-accordion__static-heading"
-            data-accordion-static-heading="true"
           >
             How do I get a library card?
           </h5>
@@ -10980,7 +10801,6 @@ exports[`src/components/accordion/accordion.component.yml accordion__item__headi
               aria-controls="accordion-library-services--library-card--panel"
               aria-expanded="true"
               class="accordion__toggle cta cta--clean js-accordion__toggle"
-              data-accordion-toggle="true"
               data-cta-variant="clean"
               hidden="hidden"
               type="button"
@@ -11011,12 +10831,10 @@ exports[`src/components/accordion/accordion.component.yml accordion__item__headi
         </div>
         <div
           class="accordion__item js-accordion__item"
-          data-accordion-item="true"
           id="accordion-library-services--meeting-rooms"
         >
           <h5
             class="accordion__heading js-accordion__static-heading"
-            data-accordion-static-heading="true"
           >
             Can I reserve a meeting room?
           </h5>
@@ -11028,7 +10846,6 @@ exports[`src/components/accordion/accordion.component.yml accordion__item__headi
               aria-controls="accordion-library-services--meeting-rooms--panel"
               aria-expanded="true"
               class="accordion__toggle cta cta--clean js-accordion__toggle"
-              data-accordion-toggle="true"
               data-cta-variant="clean"
               hidden="hidden"
               type="button"
@@ -11059,12 +10876,10 @@ exports[`src/components/accordion/accordion.component.yml accordion__item__headi
         </div>
         <div
           class="accordion__item js-accordion__item"
-          data-accordion-item="true"
           id="accordion-library-services--returns"
         >
           <h5
             class="accordion__heading js-accordion__static-heading"
-            data-accordion-static-heading="true"
           >
             Where can I return books?
           </h5>
@@ -11076,7 +10891,6 @@ exports[`src/components/accordion/accordion.component.yml accordion__item__headi
               aria-controls="accordion-library-services--returns--panel"
               aria-expanded="true"
               class="accordion__toggle cta cta--clean js-accordion__toggle"
-              data-accordion-toggle="true"
               data-cta-variant="clean"
               hidden="hidden"
               type="button"
@@ -11142,16 +10956,13 @@ exports[`src/components/accordion/accordion.component.yml accordion__item__headi
       </div>
       <div
         class="accordion js-accordion"
-        data-accordion="true"
       >
         <div
           class="accordion__item js-accordion__item"
-          data-accordion-item="true"
           id="accordion-library-services--library-card"
         >
           <h6
             class="accordion__heading js-accordion__static-heading"
-            data-accordion-static-heading="true"
           >
             How do I get a library card?
           </h6>
@@ -11163,7 +10974,6 @@ exports[`src/components/accordion/accordion.component.yml accordion__item__headi
               aria-controls="accordion-library-services--library-card--panel"
               aria-expanded="true"
               class="accordion__toggle cta cta--clean js-accordion__toggle"
-              data-accordion-toggle="true"
               data-cta-variant="clean"
               hidden="hidden"
               type="button"
@@ -11194,12 +11004,10 @@ exports[`src/components/accordion/accordion.component.yml accordion__item__headi
         </div>
         <div
           class="accordion__item js-accordion__item"
-          data-accordion-item="true"
           id="accordion-library-services--meeting-rooms"
         >
           <h6
             class="accordion__heading js-accordion__static-heading"
-            data-accordion-static-heading="true"
           >
             Can I reserve a meeting room?
           </h6>
@@ -11211,7 +11019,6 @@ exports[`src/components/accordion/accordion.component.yml accordion__item__headi
               aria-controls="accordion-library-services--meeting-rooms--panel"
               aria-expanded="true"
               class="accordion__toggle cta cta--clean js-accordion__toggle"
-              data-accordion-toggle="true"
               data-cta-variant="clean"
               hidden="hidden"
               type="button"
@@ -11242,12 +11049,10 @@ exports[`src/components/accordion/accordion.component.yml accordion__item__headi
         </div>
         <div
           class="accordion__item js-accordion__item"
-          data-accordion-item="true"
           id="accordion-library-services--returns"
         >
           <h6
             class="accordion__heading js-accordion__static-heading"
-            data-accordion-static-heading="true"
           >
             Where can I return books?
           </h6>
@@ -11259,7 +11064,6 @@ exports[`src/components/accordion/accordion.component.yml accordion__item__headi
               aria-controls="accordion-library-services--returns--panel"
               aria-expanded="true"
               class="accordion__toggle cta cta--clean js-accordion__toggle"
-              data-accordion-toggle="true"
               data-cta-variant="clean"
               hidden="hidden"
               type="button"
@@ -11325,16 +11129,13 @@ exports[`src/components/accordion/accordion.component.yml accordion__item__headi
       </div>
       <div
         class="accordion js-accordion"
-        data-accordion="true"
       >
         <div
           class="accordion__item js-accordion__item"
-          data-accordion-item="true"
           id="accordion-library-services--library-card"
         >
           <h3
             class="accordion__heading js-accordion__static-heading"
-            data-accordion-static-heading="true"
           >
             How do I get a library card?
           </h3>
@@ -11346,7 +11147,6 @@ exports[`src/components/accordion/accordion.component.yml accordion__item__headi
               aria-controls="accordion-library-services--library-card--panel"
               aria-expanded="true"
               class="accordion__toggle cta cta--clean js-accordion__toggle"
-              data-accordion-toggle="true"
               data-cta-variant="clean"
               hidden="hidden"
               type="button"
@@ -11377,12 +11177,10 @@ exports[`src/components/accordion/accordion.component.yml accordion__item__headi
         </div>
         <div
           class="accordion__item js-accordion__item"
-          data-accordion-item="true"
           id="accordion-library-services--meeting-rooms"
         >
           <h3
             class="accordion__heading js-accordion__static-heading"
-            data-accordion-static-heading="true"
           >
             Can I reserve a meeting room?
           </h3>
@@ -11394,7 +11192,6 @@ exports[`src/components/accordion/accordion.component.yml accordion__item__headi
               aria-controls="accordion-library-services--meeting-rooms--panel"
               aria-expanded="true"
               class="accordion__toggle cta cta--clean js-accordion__toggle"
-              data-accordion-toggle="true"
               data-cta-variant="clean"
               hidden="hidden"
               type="button"
@@ -11425,12 +11222,10 @@ exports[`src/components/accordion/accordion.component.yml accordion__item__headi
         </div>
         <div
           class="accordion__item js-accordion__item"
-          data-accordion-item="true"
           id="accordion-library-services--returns"
         >
           <h3
             class="accordion__heading js-accordion__static-heading"
-            data-accordion-static-heading="true"
           >
             Where can I return books?
           </h3>
@@ -11442,7 +11237,6 @@ exports[`src/components/accordion/accordion.component.yml accordion__item__headi
               aria-controls="accordion-library-services--returns--panel"
               aria-expanded="true"
               class="accordion__toggle cta cta--clean js-accordion__toggle"
-              data-accordion-toggle="true"
               data-cta-variant="clean"
               hidden="hidden"
               type="button"
@@ -11509,16 +11303,13 @@ exports[`src/components/accordion/accordion.component.yml accordion__theme = "de
       </div>
       <div
         class="accordion js-accordion"
-        data-accordion="true"
       >
         <div
           class="accordion__item js-accordion__item"
-          data-accordion-item="true"
           id="accordion-library-services--library-card"
         >
           <h3
             class="accordion__heading js-accordion__static-heading"
-            data-accordion-static-heading="true"
           >
             How do I get a library card?
           </h3>
@@ -11530,7 +11321,6 @@ exports[`src/components/accordion/accordion.component.yml accordion__theme = "de
               aria-controls="accordion-library-services--library-card--panel"
               aria-expanded="true"
               class="accordion__toggle cta cta--clean js-accordion__toggle"
-              data-accordion-toggle="true"
               data-cta-variant="clean"
               hidden="hidden"
               type="button"
@@ -11561,12 +11351,10 @@ exports[`src/components/accordion/accordion.component.yml accordion__theme = "de
         </div>
         <div
           class="accordion__item js-accordion__item"
-          data-accordion-item="true"
           id="accordion-library-services--meeting-rooms"
         >
           <h3
             class="accordion__heading js-accordion__static-heading"
-            data-accordion-static-heading="true"
           >
             Can I reserve a meeting room?
           </h3>
@@ -11578,7 +11366,6 @@ exports[`src/components/accordion/accordion.component.yml accordion__theme = "de
               aria-controls="accordion-library-services--meeting-rooms--panel"
               aria-expanded="true"
               class="accordion__toggle cta cta--clean js-accordion__toggle"
-              data-accordion-toggle="true"
               data-cta-variant="clean"
               hidden="hidden"
               type="button"
@@ -11609,12 +11396,10 @@ exports[`src/components/accordion/accordion.component.yml accordion__theme = "de
         </div>
         <div
           class="accordion__item js-accordion__item"
-          data-accordion-item="true"
           id="accordion-library-services--returns"
         >
           <h3
             class="accordion__heading js-accordion__static-heading"
-            data-accordion-static-heading="true"
           >
             Where can I return books?
           </h3>
@@ -11626,7 +11411,6 @@ exports[`src/components/accordion/accordion.component.yml accordion__theme = "de
               aria-controls="accordion-library-services--returns--panel"
               aria-expanded="true"
               class="accordion__toggle cta cta--clean js-accordion__toggle"
-              data-accordion-toggle="true"
               data-cta-variant="clean"
               hidden="hidden"
               type="button"
@@ -11692,16 +11476,13 @@ exports[`src/components/accordion/accordion.component.yml accordion__theme = nul
       </div>
       <div
         class="accordion js-accordion"
-        data-accordion="true"
       >
         <div
           class="accordion__item js-accordion__item"
-          data-accordion-item="true"
           id="accordion-library-services--library-card"
         >
           <h3
             class="accordion__heading js-accordion__static-heading"
-            data-accordion-static-heading="true"
           >
             How do I get a library card?
           </h3>
@@ -11713,7 +11494,6 @@ exports[`src/components/accordion/accordion.component.yml accordion__theme = nul
               aria-controls="accordion-library-services--library-card--panel"
               aria-expanded="true"
               class="accordion__toggle cta cta--clean js-accordion__toggle"
-              data-accordion-toggle="true"
               data-cta-variant="clean"
               hidden="hidden"
               type="button"
@@ -11744,12 +11524,10 @@ exports[`src/components/accordion/accordion.component.yml accordion__theme = nul
         </div>
         <div
           class="accordion__item js-accordion__item"
-          data-accordion-item="true"
           id="accordion-library-services--meeting-rooms"
         >
           <h3
             class="accordion__heading js-accordion__static-heading"
-            data-accordion-static-heading="true"
           >
             Can I reserve a meeting room?
           </h3>
@@ -11761,7 +11539,6 @@ exports[`src/components/accordion/accordion.component.yml accordion__theme = nul
               aria-controls="accordion-library-services--meeting-rooms--panel"
               aria-expanded="true"
               class="accordion__toggle cta cta--clean js-accordion__toggle"
-              data-accordion-toggle="true"
               data-cta-variant="clean"
               hidden="hidden"
               type="button"
@@ -11792,12 +11569,10 @@ exports[`src/components/accordion/accordion.component.yml accordion__theme = nul
         </div>
         <div
           class="accordion__item js-accordion__item"
-          data-accordion-item="true"
           id="accordion-library-services--returns"
         >
           <h3
             class="accordion__heading js-accordion__static-heading"
-            data-accordion-static-heading="true"
           >
             Where can I return books?
           </h3>
@@ -11809,7 +11584,6 @@ exports[`src/components/accordion/accordion.component.yml accordion__theme = nul
               aria-controls="accordion-library-services--returns--panel"
               aria-expanded="true"
               class="accordion__toggle cta cta--clean js-accordion__toggle"
-              data-accordion-toggle="true"
               data-cta-variant="clean"
               hidden="hidden"
               type="button"
@@ -11876,16 +11650,13 @@ exports[`src/components/accordion/accordion.component.yml accordion__theme__vari
       </div>
       <div
         class="accordion js-accordion"
-        data-accordion="true"
       >
         <div
           class="accordion__item js-accordion__item"
-          data-accordion-item="true"
           id="accordion-library-services--library-card"
         >
           <h3
             class="accordion__heading js-accordion__static-heading"
-            data-accordion-static-heading="true"
           >
             How do I get a library card?
           </h3>
@@ -11897,7 +11668,6 @@ exports[`src/components/accordion/accordion.component.yml accordion__theme__vari
               aria-controls="accordion-library-services--library-card--panel"
               aria-expanded="true"
               class="accordion__toggle cta cta--clean js-accordion__toggle"
-              data-accordion-toggle="true"
               data-cta-variant="clean"
               hidden="hidden"
               type="button"
@@ -11928,12 +11698,10 @@ exports[`src/components/accordion/accordion.component.yml accordion__theme__vari
         </div>
         <div
           class="accordion__item js-accordion__item"
-          data-accordion-item="true"
           id="accordion-library-services--meeting-rooms"
         >
           <h3
             class="accordion__heading js-accordion__static-heading"
-            data-accordion-static-heading="true"
           >
             Can I reserve a meeting room?
           </h3>
@@ -11945,7 +11713,6 @@ exports[`src/components/accordion/accordion.component.yml accordion__theme__vari
               aria-controls="accordion-library-services--meeting-rooms--panel"
               aria-expanded="true"
               class="accordion__toggle cta cta--clean js-accordion__toggle"
-              data-accordion-toggle="true"
               data-cta-variant="clean"
               hidden="hidden"
               type="button"
@@ -11976,12 +11743,10 @@ exports[`src/components/accordion/accordion.component.yml accordion__theme__vari
         </div>
         <div
           class="accordion__item js-accordion__item"
-          data-accordion-item="true"
           id="accordion-library-services--returns"
         >
           <h3
             class="accordion__heading js-accordion__static-heading"
-            data-accordion-static-heading="true"
           >
             Where can I return books?
           </h3>
@@ -11993,7 +11758,6 @@ exports[`src/components/accordion/accordion.component.yml accordion__theme__vari
               aria-controls="accordion-library-services--returns--panel"
               aria-expanded="true"
               class="accordion__toggle cta cta--clean js-accordion__toggle"
-              data-accordion-toggle="true"
               data-cta-variant="clean"
               hidden="hidden"
               type="button"
@@ -12060,16 +11824,13 @@ exports[`src/components/accordion/accordion.component.yml accordion__theme__vari
       </div>
       <div
         class="accordion js-accordion"
-        data-accordion="true"
       >
         <div
           class="accordion__item js-accordion__item"
-          data-accordion-item="true"
           id="accordion-library-services--library-card"
         >
           <h3
             class="accordion__heading js-accordion__static-heading"
-            data-accordion-static-heading="true"
           >
             How do I get a library card?
           </h3>
@@ -12081,7 +11842,6 @@ exports[`src/components/accordion/accordion.component.yml accordion__theme__vari
               aria-controls="accordion-library-services--library-card--panel"
               aria-expanded="true"
               class="accordion__toggle cta cta--clean js-accordion__toggle"
-              data-accordion-toggle="true"
               data-cta-variant="clean"
               hidden="hidden"
               type="button"
@@ -12112,12 +11872,10 @@ exports[`src/components/accordion/accordion.component.yml accordion__theme__vari
         </div>
         <div
           class="accordion__item js-accordion__item"
-          data-accordion-item="true"
           id="accordion-library-services--meeting-rooms"
         >
           <h3
             class="accordion__heading js-accordion__static-heading"
-            data-accordion-static-heading="true"
           >
             Can I reserve a meeting room?
           </h3>
@@ -12129,7 +11887,6 @@ exports[`src/components/accordion/accordion.component.yml accordion__theme__vari
               aria-controls="accordion-library-services--meeting-rooms--panel"
               aria-expanded="true"
               class="accordion__toggle cta cta--clean js-accordion__toggle"
-              data-accordion-toggle="true"
               data-cta-variant="clean"
               hidden="hidden"
               type="button"
@@ -12160,12 +11917,10 @@ exports[`src/components/accordion/accordion.component.yml accordion__theme__vari
         </div>
         <div
           class="accordion__item js-accordion__item"
-          data-accordion-item="true"
           id="accordion-library-services--returns"
         >
           <h3
             class="accordion__heading js-accordion__static-heading"
-            data-accordion-static-heading="true"
           >
             Where can I return books?
           </h3>
@@ -12177,7 +11932,6 @@ exports[`src/components/accordion/accordion.component.yml accordion__theme__vari
               aria-controls="accordion-library-services--returns--panel"
               aria-expanded="true"
               class="accordion__toggle cta cta--clean js-accordion__toggle"
-              data-accordion-toggle="true"
               data-cta-variant="clean"
               hidden="hidden"
               type="button"
@@ -12243,16 +11997,13 @@ exports[`src/components/accordion/accordion.component.yml accordion__theme__vari
       </div>
       <div
         class="accordion js-accordion"
-        data-accordion="true"
       >
         <div
           class="accordion__item js-accordion__item"
-          data-accordion-item="true"
           id="accordion-library-services--library-card"
         >
           <h3
             class="accordion__heading js-accordion__static-heading"
-            data-accordion-static-heading="true"
           >
             How do I get a library card?
           </h3>
@@ -12264,7 +12015,6 @@ exports[`src/components/accordion/accordion.component.yml accordion__theme__vari
               aria-controls="accordion-library-services--library-card--panel"
               aria-expanded="true"
               class="accordion__toggle cta cta--clean js-accordion__toggle"
-              data-accordion-toggle="true"
               data-cta-variant="clean"
               hidden="hidden"
               type="button"
@@ -12295,12 +12045,10 @@ exports[`src/components/accordion/accordion.component.yml accordion__theme__vari
         </div>
         <div
           class="accordion__item js-accordion__item"
-          data-accordion-item="true"
           id="accordion-library-services--meeting-rooms"
         >
           <h3
             class="accordion__heading js-accordion__static-heading"
-            data-accordion-static-heading="true"
           >
             Can I reserve a meeting room?
           </h3>
@@ -12312,7 +12060,6 @@ exports[`src/components/accordion/accordion.component.yml accordion__theme__vari
               aria-controls="accordion-library-services--meeting-rooms--panel"
               aria-expanded="true"
               class="accordion__toggle cta cta--clean js-accordion__toggle"
-              data-accordion-toggle="true"
               data-cta-variant="clean"
               hidden="hidden"
               type="button"
@@ -12343,12 +12090,10 @@ exports[`src/components/accordion/accordion.component.yml accordion__theme__vari
         </div>
         <div
           class="accordion__item js-accordion__item"
-          data-accordion-item="true"
           id="accordion-library-services--returns"
         >
           <h3
             class="accordion__heading js-accordion__static-heading"
-            data-accordion-static-heading="true"
           >
             Where can I return books?
           </h3>
@@ -12360,7 +12105,6 @@ exports[`src/components/accordion/accordion.component.yml accordion__theme__vari
               aria-controls="accordion-library-services--returns--panel"
               aria-expanded="true"
               class="accordion__toggle cta cta--clean js-accordion__toggle"
-              data-accordion-toggle="true"
               data-cta-variant="clean"
               hidden="hidden"
               type="button"
@@ -12426,16 +12170,13 @@ exports[`src/components/accordion/accordion.component.yml accordion__width = "co
       </div>
       <div
         class="accordion js-accordion"
-        data-accordion="true"
       >
         <div
           class="accordion__item js-accordion__item"
-          data-accordion-item="true"
           id="accordion-library-services--library-card"
         >
           <h3
             class="accordion__heading js-accordion__static-heading"
-            data-accordion-static-heading="true"
           >
             How do I get a library card?
           </h3>
@@ -12447,7 +12188,6 @@ exports[`src/components/accordion/accordion.component.yml accordion__width = "co
               aria-controls="accordion-library-services--library-card--panel"
               aria-expanded="true"
               class="accordion__toggle cta cta--clean js-accordion__toggle"
-              data-accordion-toggle="true"
               data-cta-variant="clean"
               hidden="hidden"
               type="button"
@@ -12478,12 +12218,10 @@ exports[`src/components/accordion/accordion.component.yml accordion__width = "co
         </div>
         <div
           class="accordion__item js-accordion__item"
-          data-accordion-item="true"
           id="accordion-library-services--meeting-rooms"
         >
           <h3
             class="accordion__heading js-accordion__static-heading"
-            data-accordion-static-heading="true"
           >
             Can I reserve a meeting room?
           </h3>
@@ -12495,7 +12233,6 @@ exports[`src/components/accordion/accordion.component.yml accordion__width = "co
               aria-controls="accordion-library-services--meeting-rooms--panel"
               aria-expanded="true"
               class="accordion__toggle cta cta--clean js-accordion__toggle"
-              data-accordion-toggle="true"
               data-cta-variant="clean"
               hidden="hidden"
               type="button"
@@ -12526,12 +12263,10 @@ exports[`src/components/accordion/accordion.component.yml accordion__width = "co
         </div>
         <div
           class="accordion__item js-accordion__item"
-          data-accordion-item="true"
           id="accordion-library-services--returns"
         >
           <h3
             class="accordion__heading js-accordion__static-heading"
-            data-accordion-static-heading="true"
           >
             Where can I return books?
           </h3>
@@ -12543,7 +12278,6 @@ exports[`src/components/accordion/accordion.component.yml accordion__width = "co
               aria-controls="accordion-library-services--returns--panel"
               aria-expanded="true"
               class="accordion__toggle cta cta--clean js-accordion__toggle"
-              data-accordion-toggle="true"
               data-cta-variant="clean"
               hidden="hidden"
               type="button"
@@ -12609,16 +12343,13 @@ exports[`src/components/accordion/accordion.component.yml accordion__width = "fu
       </div>
       <div
         class="accordion js-accordion"
-        data-accordion="true"
       >
         <div
           class="accordion__item js-accordion__item"
-          data-accordion-item="true"
           id="accordion-library-services--library-card"
         >
           <h3
             class="accordion__heading js-accordion__static-heading"
-            data-accordion-static-heading="true"
           >
             How do I get a library card?
           </h3>
@@ -12630,7 +12361,6 @@ exports[`src/components/accordion/accordion.component.yml accordion__width = "fu
               aria-controls="accordion-library-services--library-card--panel"
               aria-expanded="true"
               class="accordion__toggle cta cta--clean js-accordion__toggle"
-              data-accordion-toggle="true"
               data-cta-variant="clean"
               hidden="hidden"
               type="button"
@@ -12661,12 +12391,10 @@ exports[`src/components/accordion/accordion.component.yml accordion__width = "fu
         </div>
         <div
           class="accordion__item js-accordion__item"
-          data-accordion-item="true"
           id="accordion-library-services--meeting-rooms"
         >
           <h3
             class="accordion__heading js-accordion__static-heading"
-            data-accordion-static-heading="true"
           >
             Can I reserve a meeting room?
           </h3>
@@ -12678,7 +12406,6 @@ exports[`src/components/accordion/accordion.component.yml accordion__width = "fu
               aria-controls="accordion-library-services--meeting-rooms--panel"
               aria-expanded="true"
               class="accordion__toggle cta cta--clean js-accordion__toggle"
-              data-accordion-toggle="true"
               data-cta-variant="clean"
               hidden="hidden"
               type="button"
@@ -12709,12 +12436,10 @@ exports[`src/components/accordion/accordion.component.yml accordion__width = "fu
         </div>
         <div
           class="accordion__item js-accordion__item"
-          data-accordion-item="true"
           id="accordion-library-services--returns"
         >
           <h3
             class="accordion__heading js-accordion__static-heading"
-            data-accordion-static-heading="true"
           >
             Where can I return books?
           </h3>
@@ -12726,7 +12451,6 @@ exports[`src/components/accordion/accordion.component.yml accordion__width = "fu
               aria-controls="accordion-library-services--returns--panel"
               aria-expanded="true"
               class="accordion__toggle cta cta--clean js-accordion__toggle"
-              data-accordion-toggle="true"
               data-cta-variant="clean"
               hidden="hidden"
               type="button"
@@ -12792,16 +12516,13 @@ exports[`src/components/accordion/accordion.component.yml accordion__width = "na
       </div>
       <div
         class="accordion js-accordion"
-        data-accordion="true"
       >
         <div
           class="accordion__item js-accordion__item"
-          data-accordion-item="true"
           id="accordion-library-services--library-card"
         >
           <h3
             class="accordion__heading js-accordion__static-heading"
-            data-accordion-static-heading="true"
           >
             How do I get a library card?
           </h3>
@@ -12813,7 +12534,6 @@ exports[`src/components/accordion/accordion.component.yml accordion__width = "na
               aria-controls="accordion-library-services--library-card--panel"
               aria-expanded="true"
               class="accordion__toggle cta cta--clean js-accordion__toggle"
-              data-accordion-toggle="true"
               data-cta-variant="clean"
               hidden="hidden"
               type="button"
@@ -12844,12 +12564,10 @@ exports[`src/components/accordion/accordion.component.yml accordion__width = "na
         </div>
         <div
           class="accordion__item js-accordion__item"
-          data-accordion-item="true"
           id="accordion-library-services--meeting-rooms"
         >
           <h3
             class="accordion__heading js-accordion__static-heading"
-            data-accordion-static-heading="true"
           >
             Can I reserve a meeting room?
           </h3>
@@ -12861,7 +12579,6 @@ exports[`src/components/accordion/accordion.component.yml accordion__width = "na
               aria-controls="accordion-library-services--meeting-rooms--panel"
               aria-expanded="true"
               class="accordion__toggle cta cta--clean js-accordion__toggle"
-              data-accordion-toggle="true"
               data-cta-variant="clean"
               hidden="hidden"
               type="button"
@@ -12892,12 +12609,10 @@ exports[`src/components/accordion/accordion.component.yml accordion__width = "na
         </div>
         <div
           class="accordion__item js-accordion__item"
-          data-accordion-item="true"
           id="accordion-library-services--returns"
         >
           <h3
             class="accordion__heading js-accordion__static-heading"
-            data-accordion-static-heading="true"
           >
             Where can I return books?
           </h3>
@@ -12909,7 +12624,6 @@ exports[`src/components/accordion/accordion.component.yml accordion__width = "na
               aria-controls="accordion-library-services--returns--panel"
               aria-expanded="true"
               class="accordion__toggle cta cta--clean js-accordion__toggle"
-              data-accordion-toggle="true"
               data-cta-variant="clean"
               hidden="hidden"
               type="button"
@@ -12975,16 +12689,13 @@ exports[`src/components/accordion/accordion.component.yml accordion__width = "wi
       </div>
       <div
         class="accordion js-accordion"
-        data-accordion="true"
       >
         <div
           class="accordion__item js-accordion__item"
-          data-accordion-item="true"
           id="accordion-library-services--library-card"
         >
           <h3
             class="accordion__heading js-accordion__static-heading"
-            data-accordion-static-heading="true"
           >
             How do I get a library card?
           </h3>
@@ -12996,7 +12707,6 @@ exports[`src/components/accordion/accordion.component.yml accordion__width = "wi
               aria-controls="accordion-library-services--library-card--panel"
               aria-expanded="true"
               class="accordion__toggle cta cta--clean js-accordion__toggle"
-              data-accordion-toggle="true"
               data-cta-variant="clean"
               hidden="hidden"
               type="button"
@@ -13027,12 +12737,10 @@ exports[`src/components/accordion/accordion.component.yml accordion__width = "wi
         </div>
         <div
           class="accordion__item js-accordion__item"
-          data-accordion-item="true"
           id="accordion-library-services--meeting-rooms"
         >
           <h3
             class="accordion__heading js-accordion__static-heading"
-            data-accordion-static-heading="true"
           >
             Can I reserve a meeting room?
           </h3>
@@ -13044,7 +12752,6 @@ exports[`src/components/accordion/accordion.component.yml accordion__width = "wi
               aria-controls="accordion-library-services--meeting-rooms--panel"
               aria-expanded="true"
               class="accordion__toggle cta cta--clean js-accordion__toggle"
-              data-accordion-toggle="true"
               data-cta-variant="clean"
               hidden="hidden"
               type="button"
@@ -13075,12 +12782,10 @@ exports[`src/components/accordion/accordion.component.yml accordion__width = "wi
         </div>
         <div
           class="accordion__item js-accordion__item"
-          data-accordion-item="true"
           id="accordion-library-services--returns"
         >
           <h3
             class="accordion__heading js-accordion__static-heading"
-            data-accordion-static-heading="true"
           >
             Where can I return books?
           </h3>
@@ -13092,7 +12797,6 @@ exports[`src/components/accordion/accordion.component.yml accordion__width = "wi
               aria-controls="accordion-library-services--returns--panel"
               aria-expanded="true"
               class="accordion__toggle cta cta--clean js-accordion__toggle"
-              data-accordion-toggle="true"
               data-cta-variant="clean"
               hidden="hidden"
               type="button"
@@ -13158,16 +12862,13 @@ exports[`src/components/accordion/accordion.component.yml accordion__width = nul
       </div>
       <div
         class="accordion js-accordion"
-        data-accordion="true"
       >
         <div
           class="accordion__item js-accordion__item"
-          data-accordion-item="true"
           id="accordion-library-services--library-card"
         >
           <h3
             class="accordion__heading js-accordion__static-heading"
-            data-accordion-static-heading="true"
           >
             How do I get a library card?
           </h3>
@@ -13179,7 +12880,6 @@ exports[`src/components/accordion/accordion.component.yml accordion__width = nul
               aria-controls="accordion-library-services--library-card--panel"
               aria-expanded="true"
               class="accordion__toggle cta cta--clean js-accordion__toggle"
-              data-accordion-toggle="true"
               data-cta-variant="clean"
               hidden="hidden"
               type="button"
@@ -13210,12 +12910,10 @@ exports[`src/components/accordion/accordion.component.yml accordion__width = nul
         </div>
         <div
           class="accordion__item js-accordion__item"
-          data-accordion-item="true"
           id="accordion-library-services--meeting-rooms"
         >
           <h3
             class="accordion__heading js-accordion__static-heading"
-            data-accordion-static-heading="true"
           >
             Can I reserve a meeting room?
           </h3>
@@ -13227,7 +12925,6 @@ exports[`src/components/accordion/accordion.component.yml accordion__width = nul
               aria-controls="accordion-library-services--meeting-rooms--panel"
               aria-expanded="true"
               class="accordion__toggle cta cta--clean js-accordion__toggle"
-              data-accordion-toggle="true"
               data-cta-variant="clean"
               hidden="hidden"
               type="button"
@@ -13258,12 +12955,10 @@ exports[`src/components/accordion/accordion.component.yml accordion__width = nul
         </div>
         <div
           class="accordion__item js-accordion__item"
-          data-accordion-item="true"
           id="accordion-library-services--returns"
         >
           <h3
             class="accordion__heading js-accordion__static-heading"
-            data-accordion-static-heading="true"
           >
             Where can I return books?
           </h3>
@@ -13275,7 +12970,6 @@ exports[`src/components/accordion/accordion.component.yml accordion__width = nul
               aria-controls="accordion-library-services--returns--panel"
               aria-expanded="true"
               class="accordion__toggle cta cta--clean js-accordion__toggle"
-              data-accordion-toggle="true"
               data-cta-variant="clean"
               hidden="hidden"
               type="button"
@@ -13341,16 +13035,13 @@ exports[`src/components/accordion/accordion.component.yml schema args 1`] = `
       </div>
       <div
         class="accordion js-accordion"
-        data-accordion="true"
       >
         <div
           class="accordion__item js-accordion__item"
-          data-accordion-item="true"
           id="accordion-library-services--library-card"
         >
           <h3
             class="accordion__heading js-accordion__static-heading"
-            data-accordion-static-heading="true"
           >
             How do I get a library card?
           </h3>
@@ -13362,7 +13053,6 @@ exports[`src/components/accordion/accordion.component.yml schema args 1`] = `
               aria-controls="accordion-library-services--library-card--panel"
               aria-expanded="true"
               class="accordion__toggle cta cta--clean js-accordion__toggle"
-              data-accordion-toggle="true"
               data-cta-variant="clean"
               hidden="hidden"
               type="button"
@@ -13393,12 +13083,10 @@ exports[`src/components/accordion/accordion.component.yml schema args 1`] = `
         </div>
         <div
           class="accordion__item js-accordion__item"
-          data-accordion-item="true"
           id="accordion-library-services--meeting-rooms"
         >
           <h3
             class="accordion__heading js-accordion__static-heading"
-            data-accordion-static-heading="true"
           >
             Can I reserve a meeting room?
           </h3>
@@ -13410,7 +13098,6 @@ exports[`src/components/accordion/accordion.component.yml schema args 1`] = `
               aria-controls="accordion-library-services--meeting-rooms--panel"
               aria-expanded="true"
               class="accordion__toggle cta cta--clean js-accordion__toggle"
-              data-accordion-toggle="true"
               data-cta-variant="clean"
               hidden="hidden"
               type="button"
@@ -13441,12 +13128,10 @@ exports[`src/components/accordion/accordion.component.yml schema args 1`] = `
         </div>
         <div
           class="accordion__item js-accordion__item"
-          data-accordion-item="true"
           id="accordion-library-services--returns"
         >
           <h3
             class="accordion__heading js-accordion__static-heading"
-            data-accordion-static-heading="true"
           >
             Where can I return books?
           </h3>
@@ -13458,7 +13143,6 @@ exports[`src/components/accordion/accordion.component.yml schema args 1`] = `
               aria-controls="accordion-library-services--returns--panel"
               aria-expanded="true"
               class="accordion__toggle cta cta--clean js-accordion__toggle"
-              data-accordion-toggle="true"
               data-cta-variant="clean"
               hidden="hidden"
               type="button"
@@ -21430,7 +21114,6 @@ exports[`src/components/header/header.component.yml CMS attributes 1`] = `
   <header
     class="contextual-region header js-header"
     data-cms-region="provided"
-    data-header="true"
     id="cms-region"
   >
     <a
@@ -21446,7 +21129,6 @@ exports[`src/components/header/header.component.yml CMS attributes 1`] = `
     </a>
     <div
       class="header__bar js-header__bar"
-      data-header-bar=""
     >
       <div
         class="header__branding"
@@ -21471,16 +21153,13 @@ exports[`src/components/header/header.component.yml CMS attributes 1`] = `
       </div>
       <div
         class="header__navigation js-header__nav-home"
-        data-header-nav-home=""
       >
         <div
           class="js-header__menu"
-          data-header-menu=""
         >
           <nav
             aria-label="Main navigation"
             class="base-menu js-main-nav js-menu main-nav"
-            data-menu="true"
             data-menu-collapse-on-overflow="true"
             id="site-header-navigation"
           >
@@ -21511,7 +21190,6 @@ exports[`src/components/header/header.component.yml CMS attributes 1`] = `
             </button>
             <div
               class="base-menu__panel js-menu__root-panel main-nav__menu-list-wrapper main-nav__menu-list-wrapper--level-0"
-              data-menu-root-panel="true"
               id="site-header-navigation--panel"
             >
                
@@ -21615,14 +21293,12 @@ exports[`src/components/header/header.component.yml CMS attributes 1`] = `
       >
         <div
           class="js-search search"
-          data-search="true"
         >
           <button
             aria-controls="site-header-search"
             aria-expanded="true"
             class="cta cta--clean js-search__toggle search__toggle"
             data-cta-variant="clean"
-            data-search-toggle="true"
             hidden=""
             type="button"
           >
@@ -21646,7 +21322,6 @@ exports[`src/components/header/header.component.yml CMS attributes 1`] = `
           <search
             aria-label="Site search"
             class="js-search__panel search__panel"
-            data-search-panel="true"
             id="site-header-search"
           >
             <form
@@ -21696,8 +21371,6 @@ exports[`src/components/header/header.component.yml CMS attributes 1`] = `
       </div>
       <div
         class="header__drawer js-header__drawer js-offcanvas offcanvas"
-        data-header-drawer="true"
-        data-offcanvas="true"
         hidden=""
       >
         <button
@@ -21706,7 +21379,6 @@ exports[`src/components/header/header.component.yml CMS attributes 1`] = `
           aria-haspopup="dialog"
           class="cta cta--primary js-offcanvas__trigger offcanvas__trigger"
           data-cta-variant="primary"
-          data-offcanvas-trigger="true"
           hidden=""
           type="button"
         >
@@ -21735,7 +21407,6 @@ exports[`src/components/header/header.component.yml CMS attributes 1`] = `
             <button
               class="cta cta--clean js-offcanvas__close offcanvas__close"
               data-cta-variant="clean"
-              data-offcanvas-close="true"
               hidden=""
               type="button"
             >
@@ -21761,7 +21432,6 @@ exports[`src/components/header/header.component.yml CMS attributes 1`] = `
           >
             <div
               class="js-header__nav-drawer"
-              data-header-nav-drawer=""
             />
           </div>
         </dialog>
@@ -21776,7 +21446,6 @@ exports[`src/components/header/header.component.yml header__theme = "default" 1`
   <header
     class="header js-header"
     data-component-theme="default light"
-    data-header="true"
     id="site-header"
   >
     <a
@@ -21792,7 +21461,6 @@ exports[`src/components/header/header.component.yml header__theme = "default" 1`
     </a>
     <div
       class="header__bar js-header__bar"
-      data-header-bar=""
     >
       <div
         class="header__branding"
@@ -21817,16 +21485,13 @@ exports[`src/components/header/header.component.yml header__theme = "default" 1`
       </div>
       <div
         class="header__navigation js-header__nav-home"
-        data-header-nav-home=""
       >
         <div
           class="js-header__menu"
-          data-header-menu=""
         >
           <nav
             aria-label="Main navigation"
             class="base-menu js-main-nav js-menu main-nav"
-            data-menu="true"
             data-menu-collapse-on-overflow="true"
             id="site-header-navigation"
           >
@@ -21857,7 +21522,6 @@ exports[`src/components/header/header.component.yml header__theme = "default" 1`
             </button>
             <div
               class="base-menu__panel js-menu__root-panel main-nav__menu-list-wrapper main-nav__menu-list-wrapper--level-0"
-              data-menu-root-panel="true"
               id="site-header-navigation--panel"
             >
                
@@ -21961,14 +21625,12 @@ exports[`src/components/header/header.component.yml header__theme = "default" 1`
       >
         <div
           class="js-search search"
-          data-search="true"
         >
           <button
             aria-controls="site-header-search"
             aria-expanded="true"
             class="cta cta--clean js-search__toggle search__toggle"
             data-cta-variant="clean"
-            data-search-toggle="true"
             hidden=""
             type="button"
           >
@@ -21992,7 +21654,6 @@ exports[`src/components/header/header.component.yml header__theme = "default" 1`
           <search
             aria-label="Site search"
             class="js-search__panel search__panel"
-            data-search-panel="true"
             id="site-header-search"
           >
             <form
@@ -22042,8 +21703,6 @@ exports[`src/components/header/header.component.yml header__theme = "default" 1`
       </div>
       <div
         class="header__drawer js-header__drawer js-offcanvas offcanvas"
-        data-header-drawer="true"
-        data-offcanvas="true"
         hidden=""
       >
         <button
@@ -22052,7 +21711,6 @@ exports[`src/components/header/header.component.yml header__theme = "default" 1`
           aria-haspopup="dialog"
           class="cta cta--primary js-offcanvas__trigger offcanvas__trigger"
           data-cta-variant="primary"
-          data-offcanvas-trigger="true"
           hidden=""
           type="button"
         >
@@ -22081,7 +21739,6 @@ exports[`src/components/header/header.component.yml header__theme = "default" 1`
             <button
               class="cta cta--clean js-offcanvas__close offcanvas__close"
               data-cta-variant="clean"
-              data-offcanvas-close="true"
               hidden=""
               type="button"
             >
@@ -22107,7 +21764,6 @@ exports[`src/components/header/header.component.yml header__theme = "default" 1`
           >
             <div
               class="js-header__nav-drawer"
-              data-header-nav-drawer=""
             />
           </div>
         </dialog>
@@ -22121,7 +21777,6 @@ exports[`src/components/header/header.component.yml header__theme = null 1`] = `
 <DocumentFragment>
   <header
     class="header js-header"
-    data-header="true"
     id="site-header"
   >
     <a
@@ -22137,7 +21792,6 @@ exports[`src/components/header/header.component.yml header__theme = null 1`] = `
     </a>
     <div
       class="header__bar js-header__bar"
-      data-header-bar=""
     >
       <div
         class="header__branding"
@@ -22162,16 +21816,13 @@ exports[`src/components/header/header.component.yml header__theme = null 1`] = `
       </div>
       <div
         class="header__navigation js-header__nav-home"
-        data-header-nav-home=""
       >
         <div
           class="js-header__menu"
-          data-header-menu=""
         >
           <nav
             aria-label="Main navigation"
             class="base-menu js-main-nav js-menu main-nav"
-            data-menu="true"
             data-menu-collapse-on-overflow="true"
             id="site-header-navigation"
           >
@@ -22202,7 +21853,6 @@ exports[`src/components/header/header.component.yml header__theme = null 1`] = `
             </button>
             <div
               class="base-menu__panel js-menu__root-panel main-nav__menu-list-wrapper main-nav__menu-list-wrapper--level-0"
-              data-menu-root-panel="true"
               id="site-header-navigation--panel"
             >
                
@@ -22306,14 +21956,12 @@ exports[`src/components/header/header.component.yml header__theme = null 1`] = `
       >
         <div
           class="js-search search"
-          data-search="true"
         >
           <button
             aria-controls="site-header-search"
             aria-expanded="true"
             class="cta cta--clean js-search__toggle search__toggle"
             data-cta-variant="clean"
-            data-search-toggle="true"
             hidden=""
             type="button"
           >
@@ -22337,7 +21985,6 @@ exports[`src/components/header/header.component.yml header__theme = null 1`] = `
           <search
             aria-label="Site search"
             class="js-search__panel search__panel"
-            data-search-panel="true"
             id="site-header-search"
           >
             <form
@@ -22387,8 +22034,6 @@ exports[`src/components/header/header.component.yml header__theme = null 1`] = `
       </div>
       <div
         class="header__drawer js-header__drawer js-offcanvas offcanvas"
-        data-header-drawer="true"
-        data-offcanvas="true"
         hidden=""
       >
         <button
@@ -22397,7 +22042,6 @@ exports[`src/components/header/header.component.yml header__theme = null 1`] = `
           aria-haspopup="dialog"
           class="cta cta--primary js-offcanvas__trigger offcanvas__trigger"
           data-cta-variant="primary"
-          data-offcanvas-trigger="true"
           hidden=""
           type="button"
         >
@@ -22426,7 +22070,6 @@ exports[`src/components/header/header.component.yml header__theme = null 1`] = `
             <button
               class="cta cta--clean js-offcanvas__close offcanvas__close"
               data-cta-variant="clean"
-              data-offcanvas-close="true"
               hidden=""
               type="button"
             >
@@ -22452,7 +22095,6 @@ exports[`src/components/header/header.component.yml header__theme = null 1`] = `
           >
             <div
               class="js-header__nav-drawer"
-              data-header-nav-drawer=""
             />
           </div>
         </dialog>
@@ -22467,7 +22109,6 @@ exports[`src/components/header/header.component.yml header__theme__variation = "
   <header
     class="header js-header"
     data-component-theme="default dark"
-    data-header="true"
     id="site-header"
   >
     <a
@@ -22483,7 +22124,6 @@ exports[`src/components/header/header.component.yml header__theme__variation = "
     </a>
     <div
       class="header__bar js-header__bar"
-      data-header-bar=""
     >
       <div
         class="header__branding"
@@ -22508,16 +22148,13 @@ exports[`src/components/header/header.component.yml header__theme__variation = "
       </div>
       <div
         class="header__navigation js-header__nav-home"
-        data-header-nav-home=""
       >
         <div
           class="js-header__menu"
-          data-header-menu=""
         >
           <nav
             aria-label="Main navigation"
             class="base-menu js-main-nav js-menu main-nav"
-            data-menu="true"
             data-menu-collapse-on-overflow="true"
             id="site-header-navigation"
           >
@@ -22548,7 +22185,6 @@ exports[`src/components/header/header.component.yml header__theme__variation = "
             </button>
             <div
               class="base-menu__panel js-menu__root-panel main-nav__menu-list-wrapper main-nav__menu-list-wrapper--level-0"
-              data-menu-root-panel="true"
               id="site-header-navigation--panel"
             >
                
@@ -22652,14 +22288,12 @@ exports[`src/components/header/header.component.yml header__theme__variation = "
       >
         <div
           class="js-search search"
-          data-search="true"
         >
           <button
             aria-controls="site-header-search"
             aria-expanded="true"
             class="cta cta--clean js-search__toggle search__toggle"
             data-cta-variant="clean"
-            data-search-toggle="true"
             hidden=""
             type="button"
           >
@@ -22683,7 +22317,6 @@ exports[`src/components/header/header.component.yml header__theme__variation = "
           <search
             aria-label="Site search"
             class="js-search__panel search__panel"
-            data-search-panel="true"
             id="site-header-search"
           >
             <form
@@ -22733,8 +22366,6 @@ exports[`src/components/header/header.component.yml header__theme__variation = "
       </div>
       <div
         class="header__drawer js-header__drawer js-offcanvas offcanvas"
-        data-header-drawer="true"
-        data-offcanvas="true"
         hidden=""
       >
         <button
@@ -22743,7 +22374,6 @@ exports[`src/components/header/header.component.yml header__theme__variation = "
           aria-haspopup="dialog"
           class="cta cta--primary js-offcanvas__trigger offcanvas__trigger"
           data-cta-variant="primary"
-          data-offcanvas-trigger="true"
           hidden=""
           type="button"
         >
@@ -22772,7 +22402,6 @@ exports[`src/components/header/header.component.yml header__theme__variation = "
             <button
               class="cta cta--clean js-offcanvas__close offcanvas__close"
               data-cta-variant="clean"
-              data-offcanvas-close="true"
               hidden=""
               type="button"
             >
@@ -22798,7 +22427,6 @@ exports[`src/components/header/header.component.yml header__theme__variation = "
           >
             <div
               class="js-header__nav-drawer"
-              data-header-nav-drawer=""
             />
           </div>
         </dialog>
@@ -22813,7 +22441,6 @@ exports[`src/components/header/header.component.yml header__theme__variation = "
   <header
     class="header js-header"
     data-component-theme="default light"
-    data-header="true"
     id="site-header"
   >
     <a
@@ -22829,7 +22456,6 @@ exports[`src/components/header/header.component.yml header__theme__variation = "
     </a>
     <div
       class="header__bar js-header__bar"
-      data-header-bar=""
     >
       <div
         class="header__branding"
@@ -22854,16 +22480,13 @@ exports[`src/components/header/header.component.yml header__theme__variation = "
       </div>
       <div
         class="header__navigation js-header__nav-home"
-        data-header-nav-home=""
       >
         <div
           class="js-header__menu"
-          data-header-menu=""
         >
           <nav
             aria-label="Main navigation"
             class="base-menu js-main-nav js-menu main-nav"
-            data-menu="true"
             data-menu-collapse-on-overflow="true"
             id="site-header-navigation"
           >
@@ -22894,7 +22517,6 @@ exports[`src/components/header/header.component.yml header__theme__variation = "
             </button>
             <div
               class="base-menu__panel js-menu__root-panel main-nav__menu-list-wrapper main-nav__menu-list-wrapper--level-0"
-              data-menu-root-panel="true"
               id="site-header-navigation--panel"
             >
                
@@ -22998,14 +22620,12 @@ exports[`src/components/header/header.component.yml header__theme__variation = "
       >
         <div
           class="js-search search"
-          data-search="true"
         >
           <button
             aria-controls="site-header-search"
             aria-expanded="true"
             class="cta cta--clean js-search__toggle search__toggle"
             data-cta-variant="clean"
-            data-search-toggle="true"
             hidden=""
             type="button"
           >
@@ -23029,7 +22649,6 @@ exports[`src/components/header/header.component.yml header__theme__variation = "
           <search
             aria-label="Site search"
             class="js-search__panel search__panel"
-            data-search-panel="true"
             id="site-header-search"
           >
             <form
@@ -23079,8 +22698,6 @@ exports[`src/components/header/header.component.yml header__theme__variation = "
       </div>
       <div
         class="header__drawer js-header__drawer js-offcanvas offcanvas"
-        data-header-drawer="true"
-        data-offcanvas="true"
         hidden=""
       >
         <button
@@ -23089,7 +22706,6 @@ exports[`src/components/header/header.component.yml header__theme__variation = "
           aria-haspopup="dialog"
           class="cta cta--primary js-offcanvas__trigger offcanvas__trigger"
           data-cta-variant="primary"
-          data-offcanvas-trigger="true"
           hidden=""
           type="button"
         >
@@ -23118,7 +22734,6 @@ exports[`src/components/header/header.component.yml header__theme__variation = "
             <button
               class="cta cta--clean js-offcanvas__close offcanvas__close"
               data-cta-variant="clean"
-              data-offcanvas-close="true"
               hidden=""
               type="button"
             >
@@ -23144,7 +22759,6 @@ exports[`src/components/header/header.component.yml header__theme__variation = "
           >
             <div
               class="js-header__nav-drawer"
-              data-header-nav-drawer=""
             />
           </div>
         </dialog>
@@ -23158,7 +22772,6 @@ exports[`src/components/header/header.component.yml header__theme__variation = n
 <DocumentFragment>
   <header
     class="header js-header"
-    data-header="true"
     id="site-header"
   >
     <a
@@ -23174,7 +22787,6 @@ exports[`src/components/header/header.component.yml header__theme__variation = n
     </a>
     <div
       class="header__bar js-header__bar"
-      data-header-bar=""
     >
       <div
         class="header__branding"
@@ -23199,16 +22811,13 @@ exports[`src/components/header/header.component.yml header__theme__variation = n
       </div>
       <div
         class="header__navigation js-header__nav-home"
-        data-header-nav-home=""
       >
         <div
           class="js-header__menu"
-          data-header-menu=""
         >
           <nav
             aria-label="Main navigation"
             class="base-menu js-main-nav js-menu main-nav"
-            data-menu="true"
             data-menu-collapse-on-overflow="true"
             id="site-header-navigation"
           >
@@ -23239,7 +22848,6 @@ exports[`src/components/header/header.component.yml header__theme__variation = n
             </button>
             <div
               class="base-menu__panel js-menu__root-panel main-nav__menu-list-wrapper main-nav__menu-list-wrapper--level-0"
-              data-menu-root-panel="true"
               id="site-header-navigation--panel"
             >
                
@@ -23343,14 +22951,12 @@ exports[`src/components/header/header.component.yml header__theme__variation = n
       >
         <div
           class="js-search search"
-          data-search="true"
         >
           <button
             aria-controls="site-header-search"
             aria-expanded="true"
             class="cta cta--clean js-search__toggle search__toggle"
             data-cta-variant="clean"
-            data-search-toggle="true"
             hidden=""
             type="button"
           >
@@ -23374,7 +22980,6 @@ exports[`src/components/header/header.component.yml header__theme__variation = n
           <search
             aria-label="Site search"
             class="js-search__panel search__panel"
-            data-search-panel="true"
             id="site-header-search"
           >
             <form
@@ -23424,8 +23029,6 @@ exports[`src/components/header/header.component.yml header__theme__variation = n
       </div>
       <div
         class="header__drawer js-header__drawer js-offcanvas offcanvas"
-        data-header-drawer="true"
-        data-offcanvas="true"
         hidden=""
       >
         <button
@@ -23434,7 +23037,6 @@ exports[`src/components/header/header.component.yml header__theme__variation = n
           aria-haspopup="dialog"
           class="cta cta--primary js-offcanvas__trigger offcanvas__trigger"
           data-cta-variant="primary"
-          data-offcanvas-trigger="true"
           hidden=""
           type="button"
         >
@@ -23463,7 +23065,6 @@ exports[`src/components/header/header.component.yml header__theme__variation = n
             <button
               class="cta cta--clean js-offcanvas__close offcanvas__close"
               data-cta-variant="clean"
-              data-offcanvas-close="true"
               hidden=""
               type="button"
             >
@@ -23489,7 +23090,6 @@ exports[`src/components/header/header.component.yml header__theme__variation = n
           >
             <div
               class="js-header__nav-drawer"
-              data-header-nav-drawer=""
             />
           </div>
         </dialog>
@@ -23503,7 +23103,6 @@ exports[`src/components/header/header.component.yml schema args 1`] = `
 <DocumentFragment>
   <header
     class="header js-header"
-    data-header="true"
     id="site-header"
   >
     <a
@@ -23519,7 +23118,6 @@ exports[`src/components/header/header.component.yml schema args 1`] = `
     </a>
     <div
       class="header__bar js-header__bar"
-      data-header-bar=""
     >
       <div
         class="header__branding"
@@ -23544,16 +23142,13 @@ exports[`src/components/header/header.component.yml schema args 1`] = `
       </div>
       <div
         class="header__navigation js-header__nav-home"
-        data-header-nav-home=""
       >
         <div
           class="js-header__menu"
-          data-header-menu=""
         >
           <nav
             aria-label="Main navigation"
             class="base-menu js-main-nav js-menu main-nav"
-            data-menu="true"
             data-menu-collapse-on-overflow="true"
             id="site-header-navigation"
           >
@@ -23584,7 +23179,6 @@ exports[`src/components/header/header.component.yml schema args 1`] = `
             </button>
             <div
               class="base-menu__panel js-menu__root-panel main-nav__menu-list-wrapper main-nav__menu-list-wrapper--level-0"
-              data-menu-root-panel="true"
               id="site-header-navigation--panel"
             >
                
@@ -23688,14 +23282,12 @@ exports[`src/components/header/header.component.yml schema args 1`] = `
       >
         <div
           class="js-search search"
-          data-search="true"
         >
           <button
             aria-controls="site-header-search"
             aria-expanded="true"
             class="cta cta--clean js-search__toggle search__toggle"
             data-cta-variant="clean"
-            data-search-toggle="true"
             hidden=""
             type="button"
           >
@@ -23719,7 +23311,6 @@ exports[`src/components/header/header.component.yml schema args 1`] = `
           <search
             aria-label="Site search"
             class="js-search__panel search__panel"
-            data-search-panel="true"
             id="site-header-search"
           >
             <form
@@ -23769,8 +23360,6 @@ exports[`src/components/header/header.component.yml schema args 1`] = `
       </div>
       <div
         class="header__drawer js-header__drawer js-offcanvas offcanvas"
-        data-header-drawer="true"
-        data-offcanvas="true"
         hidden=""
       >
         <button
@@ -23779,7 +23368,6 @@ exports[`src/components/header/header.component.yml schema args 1`] = `
           aria-haspopup="dialog"
           class="cta cta--primary js-offcanvas__trigger offcanvas__trigger"
           data-cta-variant="primary"
-          data-offcanvas-trigger="true"
           hidden=""
           type="button"
         >
@@ -23808,7 +23396,6 @@ exports[`src/components/header/header.component.yml schema args 1`] = `
             <button
               class="cta cta--clean js-offcanvas__close offcanvas__close"
               data-cta-variant="clean"
-              data-offcanvas-close="true"
               hidden=""
               type="button"
             >
@@ -23834,7 +23421,6 @@ exports[`src/components/header/header.component.yml schema args 1`] = `
           >
             <div
               class="js-header__nav-drawer"
-              data-header-nav-drawer=""
             />
           </div>
         </dialog>
@@ -32074,12 +31660,10 @@ exports[`src/components/navigation/base/base.component.yml CMS attributes 1`] = 
     aria-label="Library resources"
     class="base-menu contextual-region js-menu menu"
     data-cms-region="provided"
-    data-menu="true"
     id="cms-region"
   >
     <div
       class="base-menu__panel js-menu__root-panel menu__menu-list-wrapper menu__menu-list-wrapper--level-0"
-      data-menu-root-panel="true"
       id="library-resources--panel"
     >
        
@@ -32108,7 +31692,6 @@ exports[`src/components/navigation/base/base.component.yml CMS attributes 1`] = 
           >
             <span
               class="base-menu__label js-menu__fallback-label menu__placeholder"
-              data-menu-fallback-label="true"
             >
               Accounts
             </span>
@@ -32157,12 +31740,10 @@ exports[`src/components/navigation/base/base.component.yml base__list_type = "ol
   <nav
     aria-label="Library resources"
     class="base-menu js-menu menu"
-    data-menu="true"
     id="library-resources"
   >
     <div
       class="base-menu__panel js-menu__root-panel menu__menu-list-wrapper menu__menu-list-wrapper--level-0"
-      data-menu-root-panel="true"
       id="library-resources--panel"
     >
        
@@ -32191,7 +31772,6 @@ exports[`src/components/navigation/base/base.component.yml base__list_type = "ol
           >
             <span
               class="base-menu__label js-menu__fallback-label menu__placeholder"
-              data-menu-fallback-label="true"
             >
               Accounts
             </span>
@@ -32240,12 +31820,10 @@ exports[`src/components/navigation/base/base.component.yml base__list_type = "ul
   <nav
     aria-label="Library resources"
     class="base-menu js-menu menu"
-    data-menu="true"
     id="library-resources"
   >
     <div
       class="base-menu__panel js-menu__root-panel menu__menu-list-wrapper menu__menu-list-wrapper--level-0"
-      data-menu-root-panel="true"
       id="library-resources--panel"
     >
        
@@ -32274,7 +31852,6 @@ exports[`src/components/navigation/base/base.component.yml base__list_type = "ul
           >
             <span
               class="base-menu__label js-menu__fallback-label menu__placeholder"
-              data-menu-fallback-label="true"
             >
               Accounts
             </span>
@@ -32323,12 +31900,10 @@ exports[`src/components/navigation/base/base.component.yml base__list_type = nul
   <nav
     aria-label="Library resources"
     class="base-menu js-menu menu"
-    data-menu="true"
     id="library-resources"
   >
     <div
       class="base-menu__panel js-menu__root-panel menu__menu-list-wrapper menu__menu-list-wrapper--level-0"
-      data-menu-root-panel="true"
       id="library-resources--panel"
     >
        
@@ -32357,7 +31932,6 @@ exports[`src/components/navigation/base/base.component.yml base__list_type = nul
           >
             <span
               class="base-menu__label js-menu__fallback-label menu__placeholder"
-              data-menu-fallback-label="true"
             >
               Accounts
             </span>
@@ -32406,12 +31980,10 @@ exports[`src/components/navigation/base/base.component.yml schema args 1`] = `
   <nav
     aria-label="Library resources"
     class="base-menu js-menu menu"
-    data-menu="true"
     id="library-resources"
   >
     <div
       class="base-menu__panel js-menu__root-panel menu__menu-list-wrapper menu__menu-list-wrapper--level-0"
-      data-menu-root-panel="true"
       id="library-resources--panel"
     >
        
@@ -32440,7 +32012,6 @@ exports[`src/components/navigation/base/base.component.yml schema args 1`] = `
           >
             <span
               class="base-menu__label js-menu__fallback-label menu__placeholder"
-              data-menu-fallback-label="true"
             >
               Accounts
             </span>
@@ -32636,7 +32207,6 @@ exports[`src/components/navigation/main/main.component.yml CMS attributes 1`] = 
     aria-label="Main navigation"
     class="base-menu contextual-region js-main-nav js-menu main-nav"
     data-cms-region="provided"
-    data-menu="true"
     data-menu-collapse-on-overflow="true"
     id="cms-region"
   >
@@ -32667,7 +32237,6 @@ exports[`src/components/navigation/main/main.component.yml CMS attributes 1`] = 
     </button>
     <div
       class="base-menu__panel js-menu__root-panel main-nav__menu-list-wrapper main-nav__menu-list-wrapper--level-0"
-      data-menu-root-panel="true"
       id="main-nav--panel"
     >
        
@@ -32755,7 +32324,6 @@ exports[`src/components/navigation/main/main.component.yml CMS attributes 1`] = 
           >
             <span
               class="base-menu__label js-menu__fallback-label main-nav__placeholder"
-              data-menu-fallback-label="true"
             >
               Borrow and renew
             </span>
@@ -32903,7 +32471,6 @@ exports[`src/components/navigation/main/main.component.yml schema args 1`] = `
   <nav
     aria-label="Main navigation"
     class="base-menu js-main-nav js-menu main-nav"
-    data-menu="true"
     data-menu-collapse-on-overflow="true"
     id="main-nav"
   >
@@ -32934,7 +32501,6 @@ exports[`src/components/navigation/main/main.component.yml schema args 1`] = `
     </button>
     <div
       class="base-menu__panel js-menu__root-panel main-nav__menu-list-wrapper main-nav__menu-list-wrapper--level-0"
-      data-menu-root-panel="true"
       id="main-nav--panel"
     >
        
@@ -33022,7 +32588,6 @@ exports[`src/components/navigation/main/main.component.yml schema args 1`] = `
           >
             <span
               class="base-menu__label js-menu__fallback-label main-nav__placeholder"
-              data-menu-fallback-label="true"
             >
               Borrow and renew
             </span>
@@ -33486,7 +33051,6 @@ exports[`src/components/offcanvas/offcanvas.component.yml CMS attributes 1`] = `
   <div
     class="contextual-region js-offcanvas offcanvas"
     data-cms-region="provided"
-    data-offcanvas="true"
     id="cms-region"
   >
     <button
@@ -33495,7 +33059,6 @@ exports[`src/components/offcanvas/offcanvas.component.yml CMS attributes 1`] = `
       aria-haspopup="dialog"
       class="cta cta--primary js-offcanvas__trigger offcanvas__trigger"
       data-cta-variant="primary"
-      data-offcanvas-trigger="true"
       hidden=""
       type="button"
     >
@@ -33525,7 +33088,6 @@ exports[`src/components/offcanvas/offcanvas.component.yml CMS attributes 1`] = `
         <button
           class="cta cta--clean js-offcanvas__close offcanvas__close"
           data-cta-variant="clean"
-          data-offcanvas-close="true"
           hidden=""
           type="button"
         >
@@ -33570,7 +33132,6 @@ exports[`src/components/offcanvas/offcanvas.component.yml offcanvas__direction =
 <DocumentFragment>
   <div
     class="js-offcanvas offcanvas"
-    data-offcanvas="true"
   >
     <button
       aria-controls="offcanvas-workshop-details"
@@ -33578,7 +33139,6 @@ exports[`src/components/offcanvas/offcanvas.component.yml offcanvas__direction =
       aria-haspopup="dialog"
       class="cta cta--primary js-offcanvas__trigger offcanvas__trigger"
       data-cta-variant="primary"
-      data-offcanvas-trigger="true"
       hidden=""
       type="button"
     >
@@ -33608,7 +33168,6 @@ exports[`src/components/offcanvas/offcanvas.component.yml offcanvas__direction =
         <button
           class="cta cta--clean js-offcanvas__close offcanvas__close"
           data-cta-variant="clean"
-          data-offcanvas-close="true"
           hidden=""
           type="button"
         >
@@ -33653,7 +33212,6 @@ exports[`src/components/offcanvas/offcanvas.component.yml offcanvas__direction =
 <DocumentFragment>
   <div
     class="js-offcanvas offcanvas"
-    data-offcanvas="true"
   >
     <button
       aria-controls="offcanvas-workshop-details"
@@ -33661,7 +33219,6 @@ exports[`src/components/offcanvas/offcanvas.component.yml offcanvas__direction =
       aria-haspopup="dialog"
       class="cta cta--primary js-offcanvas__trigger offcanvas__trigger"
       data-cta-variant="primary"
-      data-offcanvas-trigger="true"
       hidden=""
       type="button"
     >
@@ -33691,7 +33248,6 @@ exports[`src/components/offcanvas/offcanvas.component.yml offcanvas__direction =
         <button
           class="cta cta--clean js-offcanvas__close offcanvas__close"
           data-cta-variant="clean"
-          data-offcanvas-close="true"
           hidden=""
           type="button"
         >
@@ -33736,7 +33292,6 @@ exports[`src/components/offcanvas/offcanvas.component.yml offcanvas__direction =
 <DocumentFragment>
   <div
     class="js-offcanvas offcanvas"
-    data-offcanvas="true"
   >
     <button
       aria-controls="offcanvas-workshop-details"
@@ -33744,7 +33299,6 @@ exports[`src/components/offcanvas/offcanvas.component.yml offcanvas__direction =
       aria-haspopup="dialog"
       class="cta cta--primary js-offcanvas__trigger offcanvas__trigger"
       data-cta-variant="primary"
-      data-offcanvas-trigger="true"
       hidden=""
       type="button"
     >
@@ -33774,7 +33328,6 @@ exports[`src/components/offcanvas/offcanvas.component.yml offcanvas__direction =
         <button
           class="cta cta--clean js-offcanvas__close offcanvas__close"
           data-cta-variant="clean"
-          data-offcanvas-close="true"
           hidden=""
           type="button"
         >
@@ -33819,7 +33372,6 @@ exports[`src/components/offcanvas/offcanvas.component.yml offcanvas__direction =
 <DocumentFragment>
   <div
     class="js-offcanvas offcanvas"
-    data-offcanvas="true"
   >
     <button
       aria-controls="offcanvas-workshop-details"
@@ -33827,7 +33379,6 @@ exports[`src/components/offcanvas/offcanvas.component.yml offcanvas__direction =
       aria-haspopup="dialog"
       class="cta cta--primary js-offcanvas__trigger offcanvas__trigger"
       data-cta-variant="primary"
-      data-offcanvas-trigger="true"
       hidden=""
       type="button"
     >
@@ -33857,7 +33408,6 @@ exports[`src/components/offcanvas/offcanvas.component.yml offcanvas__direction =
         <button
           class="cta cta--clean js-offcanvas__close offcanvas__close"
           data-cta-variant="clean"
-          data-offcanvas-close="true"
           hidden=""
           type="button"
         >
@@ -33902,7 +33452,6 @@ exports[`src/components/offcanvas/offcanvas.component.yml offcanvas__direction =
 <DocumentFragment>
   <div
     class="js-offcanvas offcanvas"
-    data-offcanvas="true"
   >
     <button
       aria-controls="offcanvas-workshop-details"
@@ -33910,7 +33459,6 @@ exports[`src/components/offcanvas/offcanvas.component.yml offcanvas__direction =
       aria-haspopup="dialog"
       class="cta cta--primary js-offcanvas__trigger offcanvas__trigger"
       data-cta-variant="primary"
-      data-offcanvas-trigger="true"
       hidden=""
       type="button"
     >
@@ -33940,7 +33488,6 @@ exports[`src/components/offcanvas/offcanvas.component.yml offcanvas__direction =
         <button
           class="cta cta--clean js-offcanvas__close offcanvas__close"
           data-cta-variant="clean"
-          data-offcanvas-close="true"
           hidden=""
           type="button"
         >
@@ -33985,7 +33532,6 @@ exports[`src/components/offcanvas/offcanvas.component.yml offcanvas__heading_lev
 <DocumentFragment>
   <div
     class="js-offcanvas offcanvas"
-    data-offcanvas="true"
   >
     <button
       aria-controls="offcanvas-workshop-details"
@@ -33993,7 +33539,6 @@ exports[`src/components/offcanvas/offcanvas.component.yml offcanvas__heading_lev
       aria-haspopup="dialog"
       class="cta cta--primary js-offcanvas__trigger offcanvas__trigger"
       data-cta-variant="primary"
-      data-offcanvas-trigger="true"
       hidden=""
       type="button"
     >
@@ -34023,7 +33568,6 @@ exports[`src/components/offcanvas/offcanvas.component.yml offcanvas__heading_lev
         <button
           class="cta cta--clean js-offcanvas__close offcanvas__close"
           data-cta-variant="clean"
-          data-offcanvas-close="true"
           hidden=""
           type="button"
         >
@@ -34068,7 +33612,6 @@ exports[`src/components/offcanvas/offcanvas.component.yml offcanvas__heading_lev
 <DocumentFragment>
   <div
     class="js-offcanvas offcanvas"
-    data-offcanvas="true"
   >
     <button
       aria-controls="offcanvas-workshop-details"
@@ -34076,7 +33619,6 @@ exports[`src/components/offcanvas/offcanvas.component.yml offcanvas__heading_lev
       aria-haspopup="dialog"
       class="cta cta--primary js-offcanvas__trigger offcanvas__trigger"
       data-cta-variant="primary"
-      data-offcanvas-trigger="true"
       hidden=""
       type="button"
     >
@@ -34106,7 +33648,6 @@ exports[`src/components/offcanvas/offcanvas.component.yml offcanvas__heading_lev
         <button
           class="cta cta--clean js-offcanvas__close offcanvas__close"
           data-cta-variant="clean"
-          data-offcanvas-close="true"
           hidden=""
           type="button"
         >
@@ -34151,7 +33692,6 @@ exports[`src/components/offcanvas/offcanvas.component.yml offcanvas__heading_lev
 <DocumentFragment>
   <div
     class="js-offcanvas offcanvas"
-    data-offcanvas="true"
   >
     <button
       aria-controls="offcanvas-workshop-details"
@@ -34159,7 +33699,6 @@ exports[`src/components/offcanvas/offcanvas.component.yml offcanvas__heading_lev
       aria-haspopup="dialog"
       class="cta cta--primary js-offcanvas__trigger offcanvas__trigger"
       data-cta-variant="primary"
-      data-offcanvas-trigger="true"
       hidden=""
       type="button"
     >
@@ -34189,7 +33728,6 @@ exports[`src/components/offcanvas/offcanvas.component.yml offcanvas__heading_lev
         <button
           class="cta cta--clean js-offcanvas__close offcanvas__close"
           data-cta-variant="clean"
-          data-offcanvas-close="true"
           hidden=""
           type="button"
         >
@@ -34234,7 +33772,6 @@ exports[`src/components/offcanvas/offcanvas.component.yml offcanvas__heading_lev
 <DocumentFragment>
   <div
     class="js-offcanvas offcanvas"
-    data-offcanvas="true"
   >
     <button
       aria-controls="offcanvas-workshop-details"
@@ -34242,7 +33779,6 @@ exports[`src/components/offcanvas/offcanvas.component.yml offcanvas__heading_lev
       aria-haspopup="dialog"
       class="cta cta--primary js-offcanvas__trigger offcanvas__trigger"
       data-cta-variant="primary"
-      data-offcanvas-trigger="true"
       hidden=""
       type="button"
     >
@@ -34272,7 +33808,6 @@ exports[`src/components/offcanvas/offcanvas.component.yml offcanvas__heading_lev
         <button
           class="cta cta--clean js-offcanvas__close offcanvas__close"
           data-cta-variant="clean"
-          data-offcanvas-close="true"
           hidden=""
           type="button"
         >
@@ -34317,7 +33852,6 @@ exports[`src/components/offcanvas/offcanvas.component.yml offcanvas__heading_lev
 <DocumentFragment>
   <div
     class="js-offcanvas offcanvas"
-    data-offcanvas="true"
   >
     <button
       aria-controls="offcanvas-workshop-details"
@@ -34325,7 +33859,6 @@ exports[`src/components/offcanvas/offcanvas.component.yml offcanvas__heading_lev
       aria-haspopup="dialog"
       class="cta cta--primary js-offcanvas__trigger offcanvas__trigger"
       data-cta-variant="primary"
-      data-offcanvas-trigger="true"
       hidden=""
       type="button"
     >
@@ -34355,7 +33888,6 @@ exports[`src/components/offcanvas/offcanvas.component.yml offcanvas__heading_lev
         <button
           class="cta cta--clean js-offcanvas__close offcanvas__close"
           data-cta-variant="clean"
-          data-offcanvas-close="true"
           hidden=""
           type="button"
         >
@@ -34400,7 +33932,6 @@ exports[`src/components/offcanvas/offcanvas.component.yml offcanvas__heading_lev
 <DocumentFragment>
   <div
     class="js-offcanvas offcanvas"
-    data-offcanvas="true"
   >
     <button
       aria-controls="offcanvas-workshop-details"
@@ -34408,7 +33939,6 @@ exports[`src/components/offcanvas/offcanvas.component.yml offcanvas__heading_lev
       aria-haspopup="dialog"
       class="cta cta--primary js-offcanvas__trigger offcanvas__trigger"
       data-cta-variant="primary"
-      data-offcanvas-trigger="true"
       hidden=""
       type="button"
     >
@@ -34438,7 +33968,6 @@ exports[`src/components/offcanvas/offcanvas.component.yml offcanvas__heading_lev
         <button
           class="cta cta--clean js-offcanvas__close offcanvas__close"
           data-cta-variant="clean"
-          data-offcanvas-close="true"
           hidden=""
           type="button"
         >
@@ -34484,7 +34013,6 @@ exports[`src/components/offcanvas/offcanvas.component.yml offcanvas__theme = "da
   <div
     class="js-offcanvas offcanvas"
     data-component-theme="default dark"
-    data-offcanvas="true"
   >
     <button
       aria-controls="offcanvas-workshop-details"
@@ -34492,7 +34020,6 @@ exports[`src/components/offcanvas/offcanvas.component.yml offcanvas__theme = "da
       aria-haspopup="dialog"
       class="cta cta--primary js-offcanvas__trigger offcanvas__trigger"
       data-cta-variant="primary"
-      data-offcanvas-trigger="true"
       hidden=""
       type="button"
     >
@@ -34522,7 +34049,6 @@ exports[`src/components/offcanvas/offcanvas.component.yml offcanvas__theme = "da
         <button
           class="cta cta--clean js-offcanvas__close offcanvas__close"
           data-cta-variant="clean"
-          data-offcanvas-close="true"
           hidden=""
           type="button"
         >
@@ -34568,7 +34094,6 @@ exports[`src/components/offcanvas/offcanvas.component.yml offcanvas__theme = "de
   <div
     class="js-offcanvas offcanvas"
     data-component-theme="default light"
-    data-offcanvas="true"
   >
     <button
       aria-controls="offcanvas-workshop-details"
@@ -34576,7 +34101,6 @@ exports[`src/components/offcanvas/offcanvas.component.yml offcanvas__theme = "de
       aria-haspopup="dialog"
       class="cta cta--primary js-offcanvas__trigger offcanvas__trigger"
       data-cta-variant="primary"
-      data-offcanvas-trigger="true"
       hidden=""
       type="button"
     >
@@ -34606,7 +34130,6 @@ exports[`src/components/offcanvas/offcanvas.component.yml offcanvas__theme = "de
         <button
           class="cta cta--clean js-offcanvas__close offcanvas__close"
           data-cta-variant="clean"
-          data-offcanvas-close="true"
           hidden=""
           type="button"
         >
@@ -34652,7 +34175,6 @@ exports[`src/components/offcanvas/offcanvas.component.yml offcanvas__theme = "li
   <div
     class="js-offcanvas offcanvas"
     data-component-theme="default light"
-    data-offcanvas="true"
   >
     <button
       aria-controls="offcanvas-workshop-details"
@@ -34660,7 +34182,6 @@ exports[`src/components/offcanvas/offcanvas.component.yml offcanvas__theme = "li
       aria-haspopup="dialog"
       class="cta cta--primary js-offcanvas__trigger offcanvas__trigger"
       data-cta-variant="primary"
-      data-offcanvas-trigger="true"
       hidden=""
       type="button"
     >
@@ -34690,7 +34211,6 @@ exports[`src/components/offcanvas/offcanvas.component.yml offcanvas__theme = "li
         <button
           class="cta cta--clean js-offcanvas__close offcanvas__close"
           data-cta-variant="clean"
-          data-offcanvas-close="true"
           hidden=""
           type="button"
         >
@@ -34735,7 +34255,6 @@ exports[`src/components/offcanvas/offcanvas.component.yml offcanvas__theme = nul
 <DocumentFragment>
   <div
     class="js-offcanvas offcanvas"
-    data-offcanvas="true"
   >
     <button
       aria-controls="offcanvas-workshop-details"
@@ -34743,7 +34262,6 @@ exports[`src/components/offcanvas/offcanvas.component.yml offcanvas__theme = nul
       aria-haspopup="dialog"
       class="cta cta--primary js-offcanvas__trigger offcanvas__trigger"
       data-cta-variant="primary"
-      data-offcanvas-trigger="true"
       hidden=""
       type="button"
     >
@@ -34773,7 +34291,6 @@ exports[`src/components/offcanvas/offcanvas.component.yml offcanvas__theme = nul
         <button
           class="cta cta--clean js-offcanvas__close offcanvas__close"
           data-cta-variant="clean"
-          data-offcanvas-close="true"
           hidden=""
           type="button"
         >
@@ -34819,7 +34336,6 @@ exports[`src/components/offcanvas/offcanvas.component.yml offcanvas__theme__vari
   <div
     class="js-offcanvas offcanvas"
     data-component-theme="default dark"
-    data-offcanvas="true"
   >
     <button
       aria-controls="offcanvas-workshop-details"
@@ -34827,7 +34343,6 @@ exports[`src/components/offcanvas/offcanvas.component.yml offcanvas__theme__vari
       aria-haspopup="dialog"
       class="cta cta--primary js-offcanvas__trigger offcanvas__trigger"
       data-cta-variant="primary"
-      data-offcanvas-trigger="true"
       hidden=""
       type="button"
     >
@@ -34857,7 +34372,6 @@ exports[`src/components/offcanvas/offcanvas.component.yml offcanvas__theme__vari
         <button
           class="cta cta--clean js-offcanvas__close offcanvas__close"
           data-cta-variant="clean"
-          data-offcanvas-close="true"
           hidden=""
           type="button"
         >
@@ -34903,7 +34417,6 @@ exports[`src/components/offcanvas/offcanvas.component.yml offcanvas__theme__vari
   <div
     class="js-offcanvas offcanvas"
     data-component-theme="default light"
-    data-offcanvas="true"
   >
     <button
       aria-controls="offcanvas-workshop-details"
@@ -34911,7 +34424,6 @@ exports[`src/components/offcanvas/offcanvas.component.yml offcanvas__theme__vari
       aria-haspopup="dialog"
       class="cta cta--primary js-offcanvas__trigger offcanvas__trigger"
       data-cta-variant="primary"
-      data-offcanvas-trigger="true"
       hidden=""
       type="button"
     >
@@ -34941,7 +34453,6 @@ exports[`src/components/offcanvas/offcanvas.component.yml offcanvas__theme__vari
         <button
           class="cta cta--clean js-offcanvas__close offcanvas__close"
           data-cta-variant="clean"
-          data-offcanvas-close="true"
           hidden=""
           type="button"
         >
@@ -34986,7 +34497,6 @@ exports[`src/components/offcanvas/offcanvas.component.yml offcanvas__theme__vari
 <DocumentFragment>
   <div
     class="js-offcanvas offcanvas"
-    data-offcanvas="true"
   >
     <button
       aria-controls="offcanvas-workshop-details"
@@ -34994,7 +34504,6 @@ exports[`src/components/offcanvas/offcanvas.component.yml offcanvas__theme__vari
       aria-haspopup="dialog"
       class="cta cta--primary js-offcanvas__trigger offcanvas__trigger"
       data-cta-variant="primary"
-      data-offcanvas-trigger="true"
       hidden=""
       type="button"
     >
@@ -35024,7 +34533,6 @@ exports[`src/components/offcanvas/offcanvas.component.yml offcanvas__theme__vari
         <button
           class="cta cta--clean js-offcanvas__close offcanvas__close"
           data-cta-variant="clean"
-          data-offcanvas-close="true"
           hidden=""
           type="button"
         >
@@ -35069,7 +34577,6 @@ exports[`src/components/offcanvas/offcanvas.component.yml offcanvas__type = "mod
 <DocumentFragment>
   <div
     class="js-offcanvas offcanvas"
-    data-offcanvas="true"
   >
     <button
       aria-controls="offcanvas-workshop-details"
@@ -35077,7 +34584,6 @@ exports[`src/components/offcanvas/offcanvas.component.yml offcanvas__type = "mod
       aria-haspopup="dialog"
       class="cta cta--primary js-offcanvas__trigger offcanvas__trigger"
       data-cta-variant="primary"
-      data-offcanvas-trigger="true"
       hidden=""
       type="button"
     >
@@ -35106,7 +34612,6 @@ exports[`src/components/offcanvas/offcanvas.component.yml offcanvas__type = "mod
         <button
           class="cta cta--clean js-offcanvas__close offcanvas__close"
           data-cta-variant="clean"
-          data-offcanvas-close="true"
           hidden=""
           type="button"
         >
@@ -35151,7 +34656,6 @@ exports[`src/components/offcanvas/offcanvas.component.yml offcanvas__type = "pan
 <DocumentFragment>
   <div
     class="js-offcanvas offcanvas"
-    data-offcanvas="true"
   >
     <button
       aria-controls="offcanvas-workshop-details"
@@ -35159,7 +34663,6 @@ exports[`src/components/offcanvas/offcanvas.component.yml offcanvas__type = "pan
       aria-haspopup="dialog"
       class="cta cta--primary js-offcanvas__trigger offcanvas__trigger"
       data-cta-variant="primary"
-      data-offcanvas-trigger="true"
       hidden=""
       type="button"
     >
@@ -35189,7 +34692,6 @@ exports[`src/components/offcanvas/offcanvas.component.yml offcanvas__type = "pan
         <button
           class="cta cta--clean js-offcanvas__close offcanvas__close"
           data-cta-variant="clean"
-          data-offcanvas-close="true"
           hidden=""
           type="button"
         >
@@ -35234,7 +34736,6 @@ exports[`src/components/offcanvas/offcanvas.component.yml offcanvas__type = null
 <DocumentFragment>
   <div
     class="js-offcanvas offcanvas"
-    data-offcanvas="true"
   >
     <button
       aria-controls="offcanvas-workshop-details"
@@ -35242,7 +34743,6 @@ exports[`src/components/offcanvas/offcanvas.component.yml offcanvas__type = null
       aria-haspopup="dialog"
       class="cta cta--primary js-offcanvas__trigger offcanvas__trigger"
       data-cta-variant="primary"
-      data-offcanvas-trigger="true"
       hidden=""
       type="button"
     >
@@ -35272,7 +34772,6 @@ exports[`src/components/offcanvas/offcanvas.component.yml offcanvas__type = null
         <button
           class="cta cta--clean js-offcanvas__close offcanvas__close"
           data-cta-variant="clean"
-          data-offcanvas-close="true"
           hidden=""
           type="button"
         >
@@ -35317,7 +34816,6 @@ exports[`src/components/offcanvas/offcanvas.component.yml schema args 1`] = `
 <DocumentFragment>
   <div
     class="js-offcanvas offcanvas"
-    data-offcanvas="true"
   >
     <button
       aria-controls="offcanvas-workshop-details"
@@ -35325,7 +34823,6 @@ exports[`src/components/offcanvas/offcanvas.component.yml schema args 1`] = `
       aria-haspopup="dialog"
       class="cta cta--primary js-offcanvas__trigger offcanvas__trigger"
       data-cta-variant="primary"
-      data-offcanvas-trigger="true"
       hidden=""
       type="button"
     >
@@ -35355,7 +34852,6 @@ exports[`src/components/offcanvas/offcanvas.component.yml schema args 1`] = `
         <button
           class="cta cta--clean js-offcanvas__close offcanvas__close"
           data-cta-variant="clean"
-          data-offcanvas-close="true"
           hidden=""
           type="button"
         >
@@ -36185,13 +35681,11 @@ exports[`src/components/search/search.component.yml CMS attributes 1`] = `
   <div
     class="contextual-region js-search search"
     data-cms-region="provided"
-    data-search="true"
     id="cms-region"
   >
     <search
       aria-label="Site search"
       class="js-search__panel search__panel"
-      data-search-panel="true"
     >
       <form
         action="/search"
@@ -36245,12 +35739,10 @@ exports[`src/components/search/search.component.yml schema args 1`] = `
 <DocumentFragment>
   <div
     class="js-search search"
-    data-search="true"
   >
     <search
       aria-label="Site search"
       class="js-search__panel search__panel"
-      data-search-panel="true"
     >
       <form
         action="/search"
@@ -51177,7 +50669,6 @@ exports[`src/components/video/video.component.yml CMS attributes 1`] = `
   <div
     class="contextual-region js-video video"
     data-cms-region="provided"
-    data-video-player="true"
     id="cms-region"
   >
     <div
@@ -51207,7 +50698,6 @@ exports[`src/components/video/video.component.yml video__aspect_ratio = "1:1" 1`
 <DocumentFragment>
   <div
     class="js-video video"
-    data-video-player="true"
   >
     <div
       class="video__wrap"
@@ -51234,7 +50724,6 @@ exports[`src/components/video/video.component.yml video__aspect_ratio = "4:3" 1`
 <DocumentFragment>
   <div
     class="js-video video"
-    data-video-player="true"
   >
     <div
       class="video__wrap"
@@ -51261,7 +50750,6 @@ exports[`src/components/video/video.component.yml video__aspect_ratio = "16:9" 1
 <DocumentFragment>
   <div
     class="js-video video"
-    data-video-player="true"
   >
     <div
       class="video__wrap"
@@ -51288,7 +50776,6 @@ exports[`src/components/video/video.component.yml video__aspect_ratio = null 1`]
 <DocumentFragment>
   <div
     class="js-video video"
-    data-video-player="true"
   >
     <div
       class="video__wrap"
@@ -51315,7 +50802,6 @@ exports[`src/components/video/video.component.yml video__type = "embed" 1`] = `
 <DocumentFragment>
   <div
     class="js-video video"
-    data-video-player="true"
   >
     <div
       class="video__wrap"
@@ -51336,7 +50822,6 @@ exports[`src/components/video/video.component.yml video__type = "html5" 1`] = `
 <DocumentFragment>
   <div
     class="js-video video"
-    data-video-player="true"
   >
     <div
       class="video__wrap"
@@ -51363,7 +50848,6 @@ exports[`src/components/video/video.component.yml video__type = null 1`] = `
 <DocumentFragment>
   <div
     class="js-video video"
-    data-video-player="true"
   >
     <div
       class="video__wrap"

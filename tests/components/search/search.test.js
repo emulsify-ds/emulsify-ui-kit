@@ -91,8 +91,8 @@ test('allows a visually hidden label and a Drupal form override', () => {
 test('keeps the form in its landmark and restores focus on Escape', () => {
   const search = render({ search__id: 'catalog', search__show_toggle: true });
   const panel = search.querySelector('search');
-  const toggle = search.querySelector('[data-search-toggle]');
-  const field = panel.querySelector('input');
+  const toggle = search.querySelector('.js-search__toggle');
+  const field = panel.querySelector('.js-search__input');
 
   expect(toggle.hidden).toBe(true);
   expect(panel.hidden).toBe(false);
@@ -124,6 +124,6 @@ test('keeps the form in its landmark and restores focus on Escape', () => {
 
 test('does not render a disclosure without a stable panel ID', () => {
   expect(
-    render({ search__show_toggle: true }).querySelector('[data-search-toggle]'),
+    render({ search__show_toggle: true }).querySelector('.js-search__toggle'),
   ).toBeNull();
 });

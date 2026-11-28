@@ -21,7 +21,6 @@
   id: menu__attributes.id|default(nav_id),
   class: bem(menu__base_class, menu__modifiers|default([]), menu__blockname|default(''), extra_classes),
   'aria-label': nav_label,
-  'data-menu': 'true',
 }) %}
 {% set options = {
   class: menu__base_class,
@@ -57,7 +56,6 @@
     {% set menu__root_panel_attributes = {
       id: panel_id,
       class: bem('menu-list-wrapper', ['level-0'], menu__base_class, ['base-menu__panel', 'js-menu__root-panel']),
-      'data-menu-root-panel': 'true',
     } %}
     <div {{ add_attributes(menu__root_panel_attributes) }}>{{ list }}</div>
     {% block menu_suffix %}{% endblock %}

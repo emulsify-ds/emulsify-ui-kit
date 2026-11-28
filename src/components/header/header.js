@@ -1,5 +1,5 @@
 Drupal.behaviors.emulsifyHeader = (() => {
-  const selector = '[data-header]';
+  const selector = '.js-header';
   const behaviorId = 'emulsify-header';
   const cleanups = new WeakMap();
 
@@ -10,20 +10,30 @@ Drupal.behaviors.emulsifyHeader = (() => {
   }
 
   function enhance(header) {
-    const bar = header.querySelector('[data-header-bar]');
-    const home = bar?.querySelector('[data-header-nav-home]');
-    const menu = home?.querySelector('[data-header-menu]');
-    const drawer = bar?.querySelector('[data-header-drawer]');
-    const target = drawer?.querySelector('[data-header-nav-drawer]');
-    const dialog = drawer?.querySelector('dialog');
-    const trigger = drawer?.querySelector('[data-offcanvas-trigger]');
+    const bar = header.querySelector('.js-header__bar');
+    const home = bar?.querySelector('.js-header__nav-home');
+    const menu = home?.querySelector('.js-header__menu');
+    const drawer = bar?.querySelector('.js-header__drawer');
+    const target = drawer?.querySelector('.js-header__nav-drawer');
+    const dialog = drawer?.querySelector('.js-offcanvas__dialog');
+    const trigger = drawer?.querySelector('.js-offcanvas__trigger');
     if (!menu || !target || !dialog || !trigger || !window.ResizeObserver)
       return;
 
-    const primary = menu.querySelector('[data-menu-collapse-on-overflow]');
-    const panel = primary?.querySelector(':scope > [data-menu-root-panel]');
-    const toggle = primary?.querySelector(':scope > [data-menu-toggle="root"]');
-    const focusable = 'a[href], button:not([disabled]), [tabindex="0"]';
+    const primary = menu.querySelector('.js-main-nav');
+    const panel = primary?.querySelector(':scope > .js-menu__root-panel');
+    const toggle = primary?.querySelector(':scope > .js-menu__toggle');
+    const canFocus = (element) =>
+      (element.localName === 'a' && element.hasAttribute('href')) ||
+      (element.localName === 'button' && !element.disabled) ||
+      element.getAttribute('tabindex') === '0';
+
+    function isHidden(element) {
+      for (let current = element; current; current = current.parentElement) {
+        if (current.hidden) return true;
+      }
+      return false;
+    }
 
     function moveToDrawer() {
       if (primary && panel && toggle) {
@@ -69,10 +79,10 @@ Drupal.behaviors.emulsifyHeader = (() => {
         moveHome();
         if (returnFocus) {
           const replacement =
-            menu.contains(focused) && !focused.closest('[hidden]')
+            menu.contains(focused) && !isHidden(focused)
               ? focused
-              : [...menu.querySelectorAll(focusable)].find(
-                  (element) => !element.closest('[hidden]'),
+              : [...menu.getElementsByTagName('*')].find(
+                  (element) => canFocus(element) && !isHidden(element),
                 );
           replacement?.focus();
         }

@@ -10,13 +10,13 @@
 {% set level = accordion__item__heading_level in [2, 3, 4, 5, 6] ? accordion__item__heading_level : 2 %}
 {% set item_id = accordion__id|default('') matches id_pattern and accordion__item__id|default('') matches id_pattern ? 'accordion-' ~ accordion__id ~ '--' ~ accordion__item__id : null %}
 {% set panel_id = item_id ? item_id ~ '--panel' : null %}
-{% set accordion__item_attributes = { class: bem('item', [], accordion__base_class, ['js-accordion__item']), 'data-accordion-item': 'true' } %}
+{% set accordion__item_attributes = { class: bem('item', [], accordion__base_class, ['js-accordion__item']) } %}
 {% if item_id %}
   {% set accordion__item_attributes = accordion__item_attributes|merge({ id: item_id }) %}
 {% endif %}
 
 <div {{ add_attributes(accordion__item_attributes) }}>
-  {% set accordion__static_heading_attributes = { class: bem('heading', [], accordion__base_class, ['js-accordion__static-heading']), 'data-accordion-static-heading': 'true' } %}
+  {% set accordion__static_heading_attributes = { class: bem('heading', [], accordion__base_class, ['js-accordion__static-heading']) } %}
   <h{{ level }} {{ add_attributes(accordion__static_heading_attributes) }}>{{ accordion__item__heading|e('html', null, true) }}</h{{ level }}>
   {% if panel_id %}
     {% set accordion__heading_attributes = { class: bem('heading', [], accordion__base_class) } %}
@@ -32,7 +32,6 @@
         cta__attributes: {
           'aria-controls': panel_id,
           'aria-expanded': 'true',
-          'data-accordion-toggle': 'true',
           hidden: 'hidden',
         },
       }, with_context: false) }}

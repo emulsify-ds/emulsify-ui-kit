@@ -63,7 +63,7 @@
   display: none;
 }
 
-.header__search [data-search-toggle]:not([hidden]) + [data-search-panel] {
+.header__search .js-search__toggle:not([hidden]) + .js-search__panel {
   position: absolute;
   z-index: 2;
   inset-block-start: 100%;

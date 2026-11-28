@@ -73,12 +73,13 @@ function render(itemsOverride = items, id = 'library-menu') {
     main__id: id,
     main__items: itemsOverride,
   });
-  return document.querySelector('[data-menu]');
+  return document.querySelector('.js-menu');
 }
 
-const toggles = (menu) => [
-  ...menu.querySelectorAll('[data-menu-toggle="submenu"]'),
-];
+const toggles = (menu) =>
+  [...menu.querySelectorAll('.js-menu__toggle')].filter(
+    (toggle) => toggle.dataset.menuToggle === 'submenu',
+  );
 const panelFor = (toggle) =>
   document.getElementById(toggle.getAttribute('aria-controls'));
 
@@ -156,9 +157,9 @@ test('uses independent native buttons and returns focus from the nearest submenu
 
 test('compacts only when inline links exceed available width and preserves operable focus across changes', () => {
   const menu = render();
-  const list = menu.querySelector('[data-menu-root-panel] > ul');
+  const list = menu.querySelector('.js-menu__root-panel > .js-menu__list');
   const panel = list.parentElement;
-  const toggle = menu.querySelector('[data-menu-toggle="root"]');
+  const toggle = menu.querySelector(':scope > .js-menu__toggle');
   const oldResizeObserver = globalThis.ResizeObserver;
   let available = 1200;
   let resize;

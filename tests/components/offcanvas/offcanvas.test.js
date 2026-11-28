@@ -49,9 +49,9 @@ function render(props = {}) {
   const wrapper = document.body.firstElementChild;
   return {
     wrapper,
-    dialog: wrapper.querySelector('dialog'),
-    trigger: wrapper.querySelector('[data-offcanvas-trigger]'),
-    close: wrapper.querySelector('[data-offcanvas-close]'),
+    dialog: wrapper.querySelector('.js-offcanvas__dialog'),
+    trigger: wrapper.querySelector('.js-offcanvas__trigger'),
+    close: wrapper.querySelector('.js-offcanvas__close'),
   };
 }
 
@@ -146,9 +146,10 @@ test('renders custom trigger, body and footer slots', () => {
   );
 });
 
-test('once enhances a modal, wraps Tab, and restores the trigger after native dismissal', () => {
+test('once enhances a modal with a custom base class, wraps Tab, and restores trigger focus', () => {
   const { wrapper, dialog, trigger, close } = render({
     offcanvas__type: 'modal',
+    offcanvas__base_class: 'custom-drawer',
   });
   mockNativeDialog(dialog);
 
