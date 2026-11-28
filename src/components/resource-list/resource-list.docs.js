@@ -1,0 +1,56 @@
+export default {
+  description: {
+    component: `
+## Overview
+
+Resource List groups links to reports, guides, downloads, or other related materials in a section.
+
+## Anatomy & composition
+
+The container holds an optional heading and one list. Each item has a plain link and can show its resource type and publication date above the link. File details appear with the title inside the link.
+
+## Variants
+
+Omit metadata for a compact list of links. Use the shared container width, spacing, and theme props to fit the surrounding layout.
+
+## Accessibility
+
+Choose a heading level that fits the page outline. Give the section a page-unique \`resource_list__id\` to associate it with its heading. Link text includes any supplied file format and size, such as “Annual report (PDF, 2 MB)”.
+
+Pair a localized date label with an ISO date in \`datetime\`. An ISO date supplied as the label also provides a machine-readable date. A localized date label alone appears as plain text.
+
+### Testing checklist
+
+- Tab through each link and verify that focus is visible in light and dark themes.
+- Confirm a screen reader announces one list and reads the title and file details together.
+- Check that long titles and metadata wrap at 400% zoom.
+
+## Content guidelines
+
+Give each resource a descriptive title. Add file format and size when they help people decide whether to open a download. Keep category labels short and use a consistent date format.
+
+## Drupal usage
+
+Map resource fields to plain values. Each item needs a title and destination URL. Pass the caller's attributes to the outer container through \`resource_list__attributes\`.
+
+\`\`\`twig
+{{ include('@components/resource-list/resource-list.twig', {
+  resource_list__heading: 'Community reports'|t,
+  resource_list__id: 'community-reports',
+  resource_list__items: resources,
+  resource_list__attributes: attributes.toArray(),
+}, with_context: false) }}
+\`\`\`
+
+Use the same prefixed prop when calling the SDC by ID. For a PHP component render array, pass \`$attributes->toArray()\` under \`#props\`.
+
+## Theming
+
+The section inherits its surrounding theme by default. Supply the shared theme props to preview the default light or dark variation. The Base stylesheet provides link underline and focus styles.
+
+## Changes from 1.x
+
+Resource List is new in 2.0.
+`,
+  },
+};

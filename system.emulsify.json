@@ -241,6 +241,11 @@
           "dependency": ["cta", "icon", "heading"]
         },
         {
+          "name": "aside",
+          "structure": "components",
+          "dependency": ["cta", "detail-list"]
+        },
+        {
           "name": "audio-player",
           "structure": "components",
           "dependency": []
@@ -267,6 +272,11 @@
         },
         {
           "name": "cta",
+          "structure": "components",
+          "dependency": ["icon"]
+        },
+        {
+          "name": "detail-list",
           "structure": "components",
           "dependency": ["icon"]
         },
@@ -369,6 +379,11 @@
           "name": "page-title",
           "structure": "components",
           "dependency": ["cta", "heading", "image", "navigation/breadcrumbs"]
+        },
+        {
+          "name": "resource-list",
+          "structure": "components",
+          "dependency": ["heading"]
         },
         {
           "name": "search",

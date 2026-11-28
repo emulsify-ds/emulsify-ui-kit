@@ -1,0 +1,112 @@
+$schema: https://git.drupalcode.org/project/drupal/-/raw/HEAD/core/assets/schemas/v1/metadata.schema.json
+name: Aside
+description: Supporting details and optional calls to action for a sidebar.
+group: Components
+status: stable
+props:
+  type: object
+  properties:
+    aside__element:
+      type: [string, 'null']
+      title: Element
+      description: Use aside for a complementary landmark or div for a group within existing content.
+      enum: [aside, div, null]
+      default: aside
+    aside__label:
+      type: [string, 'null']
+      title: Accessible name
+      description: A specific name for the panel, especially when multiple complementary landmarks appear together.
+      default: null
+      examples: ['Visit details']
+    aside__items:
+      type: [array, 'null']
+      title: Details
+      description: Labels with one or more text or numeric values, which may be links.
+      default: []
+      items:
+        type: object
+        required: [label, values]
+        properties:
+          label:
+            type: string
+            minLength: 1
+          values:
+            type: array
+            minItems: 1
+            items:
+              oneOf:
+                - type: [string, number]
+                - type: object
+                  required: [content]
+                  properties:
+                    content:
+                      type: [string, number]
+                    url:
+                      type: [string, 'null']
+      examples:
+        - - label: Admission
+            values: ['Free with registration']
+          - label: Entry
+            values: ['West entrance', 'Level 2']
+    aside__ctas:
+      type: [array, 'null']
+      title: Calls to action
+      description: Up to two links, in priority order.
+      default: []
+      maxItems: 2
+      items:
+        type: object
+        required: [content, url]
+        properties:
+          content:
+            type: string
+            minLength: 1
+          url:
+            type: string
+            minLength: 1
+          icon:
+            type: [string, 'null']
+          icon_position:
+            type: [string, 'null']
+            enum: [left, right, null]
+      examples:
+        - - content: 'Book a visit'
+            url: '/visits/book'
+            icon: arrow-right
+          - content: 'Plan your route'
+            url: '/visits/directions'
+    aside__ctas_placement:
+      type: [string, 'null']
+      title: Action placement
+      description: Place both actions before or after the list, or split them around it.
+      enum: [bottom, top, split, null]
+      default: bottom
+    aside__base_class:
+      type: [string, 'null']
+      title: Base class
+      description: BEM base class for the panel.
+      default: aside
+    aside__blockname:
+      type: [string, 'null']
+      title: Parent block
+      description: Optional parent BEM block name.
+    aside__modifiers:
+      type: [array, 'null']
+      title: Modifiers
+      description: Additional BEM modifiers for the panel.
+      items:
+        type: string
+    aside__additional_classes:
+      type: [array, 'null']
+      title: Additional classes
+      description: Extra class names for the panel.
+      items:
+        type: string
+    aside__attributes:
+      type: [object, 'null']
+      title: Attributes
+      description: Caller attributes for the outermost element.
+slots:
+  aside__list_content:
+    title: List content
+    description: Replace the generated list with rendered content. The calls to action stay outside this slot.

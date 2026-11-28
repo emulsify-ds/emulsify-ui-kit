@@ -1,0 +1,155 @@
+$schema: https://git.drupalcode.org/project/drupal/-/raw/HEAD/core/assets/schemas/v1/metadata.schema.json
+name: Resource List
+description: Lists links to related resources with optional publication dates and file details.
+group: Components
+status: stable
+props:
+  type: object
+  properties:
+    resource_list__heading:
+      type: [string, 'null']
+      title: Heading
+      description: Optional heading above the resources.
+      examples: ['Community reports']
+    resource_list__heading_level:
+      type: [integer, 'null']
+      title: Heading level
+      description: Select the heading level that fits the page outline.
+      enum: [2, 3, 4, 5, 6, null]
+      default: 2
+    resource_list__items:
+      type: [array, 'null']
+      title: Resources
+      description: Links in reading order with optional type, date, file format, and size.
+      default: []
+      items:
+        type: object
+        required: [title, url]
+        properties:
+          title:
+            type: string
+            title: Resource title
+            description: Visible text that identifies the resource.
+          url:
+            type: string
+            title: Destination URL
+            description: Path or URL for the resource.
+          type:
+            type: [string, 'null']
+            title: Resource type
+            description: Short category label for the resource.
+          date:
+            type: [string, 'null']
+            title: Visible date
+            description: Localized publication date.
+          datetime:
+            type: [string, 'null']
+            title: Machine-readable date
+            description: ISO date for the time element, in YYYY-MM-DD format.
+          file_type:
+            type: [string, 'null']
+            title: File format
+            description: File format announced with the resource title.
+          file_size:
+            type: [string, 'null']
+            title: File size
+            description: Human-readable size announced with the resource title.
+      examples:
+        - - title: Annual report
+            url: /files/annual-report.pdf
+            type: Report
+            date: April 15, 2025
+            datetime: '2025-04-15'
+            file_type: PDF
+            file_size: 2 MB
+          - title: Program handbook
+            url: /programs/handbook
+            type: Guide
+          - title: Meeting schedule
+            url: /meetings/schedule
+    resource_list__base_class:
+      type: [string, 'null']
+      title: Base class
+      description: BEM base class for the component.
+      default: resource-list
+    resource_list__blockname:
+      type: [string, 'null']
+      title: Parent block
+      description: Optional parent BEM block name.
+    resource_list__modifiers:
+      type: [array, 'null']
+      title: Modifiers
+      description: BEM modifiers for the component.
+      items:
+        type: string
+    resource_list__additional_classes:
+      type: [array, 'null']
+      title: Additional classes
+      description: Extra class names for the component.
+      items:
+        type: string
+    resource_list__attributes:
+      type: [object, 'null']
+      title: Attributes
+      description: Caller attributes for the outermost element.
+    resource_list__width:
+      type: [string, 'null']
+      title: Width
+      description: Maximum inline size of the inner wrapper.
+      enum: [narrow, content, wide, full, null]
+      default: content
+    resource_list__theme:
+      type: [string, 'null']
+      title: Theme
+      description: Theme name. Leaving both theme props unset inherits the surrounding theme.
+      default: null
+    resource_list__theme__variation:
+      type: [string, 'null']
+      title: Theme variation
+      description: Color variation for the chosen theme.
+      enum: [light, dark, null]
+      default: null
+    resource_list__bg_color:
+      type: [boolean, 'null']
+      title: Background
+      description: Paint the active theme background on the outer wrapper.
+      default: false
+    resource_list__spacing:
+      type: [string, 'null']
+      title: Spacing
+      description: Section padding multiplier. Edge variants apply that multiplier to the named edge.
+      default: one
+      enum:
+        - none
+        - quarter
+        - half
+        - one
+        - two
+        - three
+        - four
+        - none-top
+        - quarter-top
+        - half-top
+        - one-top
+        - two-top
+        - three-top
+        - four-top
+        - none-bottom
+        - quarter-bottom
+        - half-bottom
+        - one-bottom
+        - two-bottom
+        - three-bottom
+        - four-bottom
+        - null
+    resource_list__id:
+      type: [string, integer, 'null']
+      title: Anchor suffix
+      description: Stable page-unique suffix for the section anchor and heading ID.
+      default: null
+    resource_list__container__modifiers:
+      type: [array, 'null']
+      title: Wrapper modifiers
+      description: BEM modifier names for the container.
+      items:
+        type: string

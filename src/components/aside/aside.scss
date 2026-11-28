@@ -1,0 +1,25 @@
+@use '../../base' as *;
+@use '../detail-list/detail-list-list' as *;
+
+.aside {
+  display: grid;
+  gap: var(--aside-gap, #{space(24)});
+  min-inline-size: 0;
+  padding: var(--aside-padding, #{space(24)});
+  border: var(--bw-sm) solid var(--aside-border-color, var(--clr-border));
+  border-radius: var(--r-md);
+  background-color: var(
+    --aside-background,
+    color-mix(in srgb, var(--clr-link) 5%, var(--clr-background))
+  );
+  color: var(--clr-body);
+  overflow-wrap: anywhere;
+
+  @include detail-list-list;
+}
+
+.aside__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: space(12);
+}

@@ -46,7 +46,7 @@ Coordinate the 19 refinement steps for the single Emulsify UI Kit 2.0.0 release.
 - [x] 15 Cleanup
 - [x] 16 Component npm packages (Emulsify CLI 2.5)
 - [x] 17 Twig attribute convention
-- [ ] 18 Content components: detail list, resource list, aside
+- [x] 18 Content components: detail list, resource list, aside
 - [ ] 19 Docs, accessibility gate, ready for review
 
 ## Notes for later steps
@@ -196,3 +196,9 @@ The report also found 30 global violations. The `blockquote.component.yml` basen
 - Preserve data attributes that carry values, state, or variants. Use static `js-` classes in behaviors, including when a caller overrides the BEM base class.
 - The markup suite verifies the caller’s attributes appear together on the outermost element. Use Drupal to check caller classes containing punctuation because Storybook cleans those class names.
 - Step 18 should use the scaffold for Detail List, Resource List, and Aside. Step 19 owns the documentation and accessibility gate and the Emulsify CLI pin follow-up.
+
+### Step 18 Content components
+
+- Use Detail List for labelled facts with one or more values per term. Resource List groups document links, optional dates, and file details. Both forward the shared section props and caller attributes to Container.
+- Aside inherits its surrounding theme and reuses Detail List's description-list markup without a nested container. Name complementary panels with `aside__label` and keep actions outside `aside__list_content`.
+- Include the three new [components](../migration-2.0.md#new-components) in the release documentation. All three Docs tabs and eight stories passed browser checks at narrow and wide widths. Step 19 covers the full release accessibility gate.

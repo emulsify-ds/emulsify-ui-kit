@@ -1,0 +1,9 @@
+@use '../../base' as *;
+@use 'detail-list-list' as *;
+
+@include detail-list-list;
+
+.detail-list__suffix {
+  margin-block-start: space(24);
+  color: var(--clr-body);
+}
