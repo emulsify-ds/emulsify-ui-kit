@@ -1,0 +1,399 @@
+import {
+  existsSync,
+  globSync,
+  mkdirSync,
+  readFileSync,
+  renameSync,
+  rmSync,
+  writeFileSync,
+} from 'node:fs';
+import { basename, join, resolve } from 'node:path';
+import { parseArgs } from 'node:util';
+
+import { dump, load } from 'js-yaml';
+
+const schemaUrl =
+  'https://git.drupalcode.org/project/drupal/-/raw/HEAD/core/assets/schemas/v1/metadata.schema.json';
+const sectionPropNames = [
+  'width',
+  'theme',
+  'theme__variation',
+  'bg_color',
+  'spacing',
+  'id',
+  'container__modifiers',
+];
+
+function scaffold(name, section) {
+  const block = name.replaceAll('-', '_');
+  const title = name
+    .split('-')
+    .map((part) => part[0].toUpperCase() + part.slice(1))
+    .join(' ');
+  const prop = (key) => `${block}__${key}`;
+  const description = `Renders ${title.toLowerCase()} content.`;
+  const attributes = prop('attributes');
+  const innerAttributes = prop('inner_attributes');
+  const classes = prop('classes');
+  const baseClass = prop('base_class');
+  const additionalClasses = prop('additional_classes');
+  const bem = (extraClasses) =>
+    `bem(${baseClass}, ${prop('modifiers')}, ${prop('blockname')}, ${extraClasses})`;
+  const slot = prop('body_content');
+  const properties = {
+    [prop('text')]: {
+      type: ['string', 'object', 'array', 'null'],
+      title: 'Text',
+      description: 'Text to display when the body slot is empty.',
+      examples: [`Example ${title.toLowerCase()} content.`],
+    },
+    [baseClass]: {
+      type: ['string', 'null'],
+      title: 'Base class',
+      description: 'BEM base class for the component.',
+      default: name,
+    },
+    [prop('blockname')]: {
+      type: ['string', 'null'],
+      title: 'Parent block',
+      description: 'Optional parent BEM block name.',
+    },
+    [prop('modifiers')]: {
+      type: ['array', 'null'],
+      title: 'Modifiers',
+      description: 'BEM modifiers for the component.',
+      items: { type: 'string' },
+    },
+    [additionalClasses]: {
+      type: ['array', 'null'],
+      title: 'Additional classes',
+      description: 'Extra class names for the component.',
+      items: { type: 'string' },
+    },
+    [attributes]: {
+      type: ['object', 'null'],
+      title: 'Attributes',
+      description: 'Caller attributes for the outermost element.',
+    },
+  };
+  const containerKey = (key) =>
+    `container__${key === 'container__modifiers' ? 'modifiers' : key}`;
+  if (section) {
+    const container = load(
+      readFileSync('src/layout/container/container.yml', 'utf8'),
+    );
+    for (const key of sectionPropNames) {
+      properties[prop(key)] = container.props.properties[containerKey(key)];
+    }
+  }
+  const metadata = dump(
+    {
+      $schema: schemaUrl,
+      name: title,
+      description,
+      group: 'Components',
+      status: 'experimental',
+      props: { type: 'object', properties },
+      slots: {
+        [slot]: {
+          title: 'Body content',
+          description: 'Content to display in place of the text prop.',
+        },
+      },
+    },
+    { noRefs: true },
+  );
+  const body = `
+<div {{ add_attributes(${section ? innerAttributes : attributes}) }}>
+  {% block ${slot} %}{{ ${prop('text')} }}{% endblock %}
+</div>
+`;
+  const rootMarkup = `
+{% set ${classes} = ${attributes}.class|default([]) %}
+{% if ${classes} is not iterable %}
+  {% set ${classes} = [${classes}] %}
+{% endif %}
+{% set ${classes} = ${additionalClasses}|default([])|merge(${classes}) %}
+{% set ${attributes} = ${attributes}|merge({
+  class: ${bem(classes)},
+}) %}
+${body}`;
+  const sectionMarkup = `
+{% set ${prop('body_markup')} %}
+  {% set ${innerAttributes} = {
+    class: ${bem(`${additionalClasses}|default([])`)},
+  } %}
+${body
+  .trim()
+  .split('\n')
+  .map((line) => `  ${line}`)
+  .join('\n')}
+{% endset %}
+
+{% embed '@layout/container/container.twig' with {
+  container__element: 'section',
+  container__attributes: ${attributes},
+${sectionPropNames.map((key) => `  ${containerKey(key)}: ${prop(key)},`).join('\n')}
+  ${prop('body_markup')}: ${prop('body_markup')},
+} only %}
+  {% block container__content %}{{ ${prop('body_markup')} }}{% endblock %}
+{% endembed %}
+`;
+  const template = `{#
+ # ${description}
+ # Props:
+${Object.entries(properties)
+  .map(([key, definition]) => ` # - ${key}: ${definition.description}`)
+  .join('\n')}
+ # Slot:
+ # - ${slot}: Custom body markup.
+ #}
+
+{% set ${baseClass} = ${baseClass}|default('${name}') %}
+{% set ${attributes} = ${attributes}|default([]) %}
+{% if ${attributes}.toArray is defined %}
+  {% set ${attributes} = ${attributes}.toArray() %}
+{% endif %}
+${section ? sectionMarkup : rootMarkup}`;
+  const docsText = `## Overview
+
+${description}
+
+## Anatomy & composition
+
+Pass text through \`${prop('text')}\` or render body markup in \`${slot}\`.
+
+## Variants
+
+${section ? 'Use the container width, theme, and spacing props to adapt the section.' : 'The component has a single presentation.'}
+
+## Accessibility
+
+### Testing checklist
+
+- Check reading and focus order with keyboard and assistive technology.
+- Check content at 400% zoom and in light and dark themes.
+
+## Content guidelines
+
+Use concise text and choose semantic markup for composed content.
+
+## Drupal usage
+
+Pass caller attributes into \`${attributes}\` after converting them to an array.
+
+\`\`\`twig
+{{ include('@components/${name}/${name}.twig', {
+  ${attributes}: attributes.toArray(),
+  ${prop('text')}: content.field_text,
+}, with_context: false) }}
+\`\`\`
+
+For an SDC render array, pass \`$attributes->toArray()\` in \`#props['${attributes}']\`.
+
+## Theming
+
+The component inherits the surrounding color roles. Use the Base Sass API for local styles.
+
+## Changes from 1.x
+
+This component is new in 2.0.`;
+  const docs = `export default {
+  description: {
+    component: \`
+${docsText.replaceAll('`', '\\`')}
+\`,
+  },
+};
+`;
+  const controls = [
+    ['width', 'width', 'width'],
+    ['theme', 'theme', 'theme'],
+    ['theme__variation', 'theme', 'themeVariation'],
+  ];
+  const storyControls = (field) =>
+    section
+      ? controls
+          .map(
+            ([key, source, property]) =>
+              `    ${prop(key)}: ${source}.${field}.${property},`,
+          )
+          .join('\n')
+      : `    ...width.${field},\n    ...theme.${field},`;
+  const story = `import { renderTwig } from '@emulsify/core/storybook';
+
+import { argsFromSchema } from '../../util/argsFromSchema.js';
+${
+  section
+    ? ''
+    : `import { withStorybookContainer } from '../../util/storybookContainer.js';
+`
+}import {
+  createContainerThemeControls,
+  createContainerWidthControls,
+} from '../../util/storybookContainerControls.js';
+import schema from './${name}.component.yml';
+import docs from './${name}.docs.js';
+import template from './${name}.twig';
+
+const width = createContainerWidthControls();
+const theme = createContainerThemeControls();
+
+export default {
+  title: 'Components/${title}',
+  tags: ['autodocs'],
+  parameters: { docs },
+  render: renderTwig(${section ? 'template' : 'withStorybookContainer(template)'}),
+  args: {
+    ...argsFromSchema(schema.props),
+${storyControls('args')}
+  },
+  argTypes: {
+${storyControls('argTypes')}
+  },
+};
+
+export const Default = {};
+`;
+  const sectionSetup = `
+twig.extendFilter('t', (value) => value);
+twig.extendFunction(
+  'include',
+  createTwigIncludeFunction(
+    (path) => (props) => twig.twig({ ref: path }).render(props),
+  ),
+);
+for (const layout of ['container', 'placeholder']) {
+  const path = layout + '/' + layout + '.twig';
+  loadTemplate('src/layout/' + path, '@layout/' + path);
+}
+`;
+  const test = `import { readFileSync } from 'node:fs';
+import { createRequire } from 'node:module';
+import { URL } from 'node:url';
+
+import { registerTwigExtensions } from '@emulsify/core/extensions/twig';
+${
+  section
+    ? `import { createTwigIncludeFunction } from '@emulsify/core/storybook/twig/include-function';
+`
+    : ''
+}
+const require = createRequire(import.meta.url);
+const requireCore = createRequire(
+  require.resolve('@emulsify/core/package.json'),
+);
+const twig = registerTwigExtensions(requireCore('twig').factory());
+const root = new URL('../../../', import.meta.url);
+const loadTemplate = (path${section ? ', id' : ''}) =>
+  twig.twig({
+${section ? '    id,\n' : ''}    data: readFileSync(new URL(path, root), 'utf8'),
+${section ? '    allowInlineIncludes: true,\n' : ''}    rethrow: true,
+  });
+${section ? sectionSetup : ''}const name = '${name}';
+const template = loadTemplate('src/components/' + name + '/' + name + '.twig');
+
+test('renders content and keeps caller attributes on the outermost element', () => {
+  document.body.innerHTML = template.render({
+    ${prop('text')}: 'Example content',
+    ${attributes}: {
+      id: 'example-component',
+      class: 'contextual-region',
+      'data-example': 'value',
+    },
+  });
+
+  const element = document.body.firstElementChild;
+  expect(element.id).toBe('example-component');
+  expect(element.dataset.example).toBe('value');
+  expect(element.classList.contains('contextual-region')).toBe(true);
+${
+  section
+    ? `  const content = element.querySelector('.' + name);
+`
+    : ''
+}  expect(${section ? 'content' : 'element'}.textContent.trim()).toBe('Example content');
+});
+`;
+  return {
+    files: {
+      [`${name}.component.yml`]: metadata,
+      [`${name}.twig`]: template,
+      [`${name}.scss`]: `@use '../../base' as *;
+`,
+      [`${name}.docs.js`]: docs,
+      [`${name}.stories.js`]: story,
+    },
+    test,
+  };
+}
+
+function writeScaffold(name, section) {
+  const manifestPath = resolve('system.emulsify.json');
+  const componentRoot = resolve('src/components');
+  const componentDirectory = join(componentRoot, name);
+  const testDirectory = resolve('tests/components', name);
+  const lock = resolve('.new-component.lock');
+  const created = [];
+
+  // Serialize manifest updates and replace the manifest only after writing the scaffold.
+  mkdirSync(lock);
+  try {
+    const manifest = JSON.parse(readFileSync(manifestPath, 'utf8'));
+    const { components } = manifest.variants.find(
+      ({ platform }) => platform === 'drupal',
+    );
+    if (
+      components.some((entry) => entry.name === name) ||
+      existsSync(componentDirectory) ||
+      existsSync(testDirectory) ||
+      globSync('**/*.component.yml', { cwd: componentRoot }).some(
+        (file) => basename(file) === `${name}.component.yml`,
+      )
+    ) {
+      throw new Error(`A component or test named "${name}" already exists.`);
+    }
+
+    const { files, test } = scaffold(name, section);
+    for (const directory of [componentDirectory, testDirectory]) {
+      mkdirSync(directory);
+      created.push(directory);
+    }
+    for (const [filename, source] of Object.entries(files)) {
+      writeFileSync(join(componentDirectory, filename), source);
+    }
+    writeFileSync(join(testDirectory, `${name}.test.js`), test);
+
+    components.push({ name, structure: 'components', dependency: [] });
+    components.sort((a, b) => a.name.localeCompare(b.name));
+    const pendingManifest = join(lock, 'system.emulsify.json');
+    writeFileSync(pendingManifest, `${JSON.stringify(manifest, null, 2)}\n`);
+    renameSync(pendingManifest, manifestPath);
+  } catch (error) {
+    for (const directory of created) rmSync(directory, { recursive: true });
+    throw error;
+  } finally {
+    rmSync(lock, { recursive: true });
+  }
+}
+
+try {
+  const { positionals, values } = parseArgs({
+    allowPositionals: true,
+    options: { section: { type: 'boolean' } },
+  });
+  const [name] = positionals;
+  if (
+    positionals.length !== 1 ||
+    !/^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$/.test(name)
+  ) {
+    throw new Error(
+      'Usage: npm run new:component -- <lowercase-kebab-case-name> [--section]',
+    );
+  }
+  writeScaffold(name, values.section);
+  console.log(`Created src/components/${name} and tests/components/${name}.`);
+} catch (error) {
+  console.error(error.message);
+  process.exitCode = 1;
+}
