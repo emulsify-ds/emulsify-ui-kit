@@ -18,6 +18,7 @@ import { dump, load } from 'js-yaml';
 
 const schemaUrl =
   'https://git.drupalcode.org/project/drupal/-/raw/HEAD/core/assets/schemas/v1/metadata.schema.json';
+const placeholder = (text) => `TODO(scaffold): ${text}`;
 const sectionPropNames = [
   'width',
   'theme',
@@ -37,7 +38,7 @@ function scaffold(name, section, behavior) {
   const behaviorName = `emulsify${title.replaceAll(' ', '')}`;
   const onceKey = `emulsify-${name}`;
   const prop = (key) => `${block}__${key}`;
-  const description = `Renders ${title.toLowerCase()} content.`;
+  const description = placeholder(`Renders ${title.toLowerCase()} content.`);
   const attributes = prop('attributes');
   const innerAttributes = prop('inner_attributes');
   const classes = prop('classes');
@@ -172,15 +173,15 @@ ${description}
 
 ## Anatomy & composition
 
-Pass text through \`${prop('text')}\` or render body markup in \`${slot}\`.
+${placeholder(`Pass text through \`${prop('text')}\` or render body markup in \`${slot}\`.`)}
 
 ## Variants
 
-${section ? 'Use the container width, theme, and spacing props to adapt the section.' : 'The component has a single presentation.'}
+${placeholder(section ? 'Use the container width, theme, and spacing props to adapt the section.' : 'The component has a single presentation.')}
 
 ## Accessibility
 
-Describe the component's semantics, keyboard behavior, and content requirements. Explain the experience without JavaScript and note any limitations the integrator should test.
+${placeholder('Describe the semantics, keyboard behavior, content requirements, and limits with and without JavaScript.')}
 
 ### Testing checklist
 
@@ -191,7 +192,7 @@ Describe the component's semantics, keyboard behavior, and content requirements.
 
 ## Content guidelines
 
-Use concise text and choose semantic markup for composed content.
+${placeholder('Use concise text and choose semantic markup for composed content.')}
 
 ## Integration
 
@@ -223,11 +224,11 @@ Pass a plain map for HTML attributes. Translate fixed text with the theme's text
 
 ## Theming
 
-The component inherits the surrounding color roles. Use the Base Sass API for local styles.
+${placeholder('Describe the surrounding color roles and local style hooks the component uses.')}
 
 ## Changes from 1.x
 
-This component is new in 2.0.`;
+${placeholder('This component is new in 2.0.')}`;
   const docs = `/**
  * @file Documents ${title} in Storybook.
  */
@@ -241,16 +242,16 @@ ${docsText.replaceAll('`', '\\`')}
 };
 `;
   const controls = [
-    ['width', 'width', 'width'],
-    ['theme', 'theme', 'theme'],
-    ['theme__variation', 'theme', 'themeVariation'],
+    [prop('width'), 'width', 'width'],
+    [prop('theme'), 'theme', 'theme'],
+    ['themeVariation', 'theme', 'themeVariation'],
   ];
   const storyControls = (field) =>
     section
       ? controls
           .map(
             ([key, source, property]) =>
-              `    ${prop(key)}: ${source}.${field}.${property},`,
+              `    ${key}: ${source}.${field}.${property},`,
           )
           .join('\n')
       : `    ...width.${field},\n    ...theme.${field},`;
@@ -281,7 +282,12 @@ export default {
   title: 'Components/${title}',
   tags: ['autodocs'],
   parameters: { docs },
-  render: renderTwig(${section ? 'template' : 'withStorybookContainer(template)'}),
+  render: renderTwig(${
+    section
+      ? `({ themeVariation, ...args }) =>
+    template({ ...args, ${prop('theme__variation')}: themeVariation })`
+      : 'withStorybookContainer(template)'
+  }),
   args: {
     ...argsFromSchema(schema.props),
 ${storyControls('args')}
@@ -349,7 +355,7 @@ Drupal.behaviors.${behaviorName} = {
    * @param {Document|DocumentFragment|Element} context - Root of the attachment.
    */
   attach(context) {
-    // Add initialization for the roots returned by once() here.
+    // ${placeholder('Add initialization for the roots returned by once() here.')}
     once('${onceKey}', rootsIn(context));
   },
 

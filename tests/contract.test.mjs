@@ -3,7 +3,7 @@
  */
 
 import assert from 'node:assert/strict';
-import { globSync, readFileSync } from 'node:fs';
+import { globSync, readdirSync, readFileSync } from 'node:fs';
 import { basename, dirname, join, relative, resolve, sep } from 'node:path';
 import test from 'node:test';
 import { load as parseYaml } from 'js-yaml';
@@ -470,9 +470,9 @@ function checkComponent(path, schemas, expectedSchema, componentDirectories) {
   const issues = [];
   const record = (file) => (message) =>
     issues.push(`${posixPath(file)}: ${message}`);
-  const files = globSync(['**/*.{js,jsx,mjs,cjs,ts,tsx,mts,cts,twig,scss}'], {
-    cwd: path,
-  })
+  const files = readdirSync(path, { recursive: true, withFileTypes: true })
+    .filter((entry) => entry.isFile())
+    .map((entry) => relative(path, join(entry.parentPath, entry.name)))
     .filter((file) => {
       let parent = dirname(file);
       while (parent !== '.') {
@@ -520,6 +520,9 @@ function checkComponent(path, schemas, expectedSchema, componentDirectories) {
   for (const file of files) {
     const issue = record(file);
     const source = read(join(path, file));
+    if (source.includes('TODO(scaffold)')) {
+      issue('replace TODO(scaffold) placeholder text');
+    }
     if (file.endsWith('.twig')) {
       checkTwig(source, file === expectedTwig ? names : null, issue);
       if (file === expectedTwig) checkTwigInputs(source, names, issue, slots);
