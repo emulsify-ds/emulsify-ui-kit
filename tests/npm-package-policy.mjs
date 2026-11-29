@@ -102,7 +102,7 @@ function checkDeclarations(
       }
       const docsFile = join(directory, `${basename(directory)}.docs.js`);
       if (!mentionsPackage(docsUsage.get(docsFile) ?? '', name)) {
-        issues.push(`${docsFile}: name ${name} in the Drupal usage section`);
+        issues.push(`${docsFile}: name ${name} in the Integration section`);
       }
     }
   }

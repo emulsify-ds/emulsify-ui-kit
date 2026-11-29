@@ -67,12 +67,12 @@ A \`form-element.html.twig\` override can pass the field markup and normalize th
 {{ include('@components/forms/_form-element.twig', {
   form_element__attributes: attributes.toArray(),
   children: children,
-  label: label,
+  label: label|render,
   label_display: label_display,
   prefix: prefix,
   suffix: suffix,
   description: description ? {
-    content: description.content,
+    content: description.content|render,
     'attributes': description.attributes ? description.attributes.toArray() : {},
   } : null,
   description_display: description_display,

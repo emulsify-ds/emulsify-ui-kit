@@ -61,6 +61,97 @@
       "props": ["example__link_attributes"]
     }
   ],
+  "portability": [
+    {
+      "name": "core tags, filters, functions, macros, and plain maps",
+      "source": "{% import 'list.twig' as lists %}{% from 'icon.twig' import icon as render_icon %}{% if entries is not same as(null) %}{% apply upper %}{{ lists.render(entries) }}{{ render_icon('arrow') }}{{ include('item.twig', { data: { link: ['#main'] } }, with_context: false) }}{% endapply %}{% endif %}{{ bem('example') }}{{ add_attributes(example__attributes) }}"
+    },
+    {
+      "name": "ignore literal Twig syntax in text, quoted strings, and comments",
+      "source": "An optional filter looks like |render. {# {{ link('ignored') }} #} {% verbatim %}{{ path('ignored') }}{% endverbatim %}{{ '%} |t link() toArray()' }}"
+    },
+    {
+      "name": "translation filter",
+      "source": "{{- 'Open drawer'|t -}}",
+      "issue": "use a Twig core filter instead of t"
+    },
+    {
+      "name": "non-core filter in an apply tag",
+      "source": "{% apply render|upper %}Text{% endapply %}",
+      "issue": "use a Twig core filter instead of render"
+    },
+    {
+      "name": "non-core function",
+      "source": "{{ link('Home', url) }}",
+      "issue": "use a Twig core function instead of link()"
+    },
+    {
+      "name": "non-core function in Twig string interpolation",
+      "source": "{{ \"Link #{path(\"example\")}\" }}",
+      "issue": "use a Twig core function instead of path()"
+    },
+    {
+      "name": "non-core tag",
+      "source": "{% trans %}",
+      "issue": "use a Twig core tag instead of trans"
+    },
+    {
+      "name": "non-core test",
+      "source": "{% if item is selectedchoice(choice) %}Selected{% endif %}",
+      "issue": "use a Twig core test instead of selectedchoice"
+    },
+    {
+      "name": "attribute object method",
+      "source": "{% set attrs = example__attributes.toArray() %}",
+      "issue": "pass plain data instead of object method toArray"
+    },
+    {
+      "name": "URL object's implicit getter",
+      "source": "{% if item.url.isRouted %}Route{% endif %}",
+      "issue": "pass plain data instead of object method isRouted"
+    },
+    {
+      "name": "render-array key lookup",
+      "source": "{{ item['#url'] }}",
+      "issue": "pass plain data instead of render-array key '#url'"
+    },
+    {
+      "name": "render-array key lookup with the attribute function",
+      "source": "{{ attribute(data|merge({ name: 'example' }), '#url') }}",
+      "issue": "pass plain data instead of render-array key '#url'"
+    },
+    {
+      "name": "render-array key declaration in nested maps",
+      "source": "{{ { render_object: {'#type': 'link'}} }}",
+      "issue": "pass plain data instead of render-array key '#type'"
+    },
+    {
+      "name": "platform wording in a comment",
+      "source": "{# Drupal contextual links. #}<p>Text</p>",
+      "issue": "keep Drupal wording out of Twig templates"
+    }
+  ],
+  "integration": [
+    {
+      "name": "both platforms under Integration",
+      "source": "## Integration\n\n### Drupal\n\nPass the plain map.\n\n### WordPress\n\nUse the Timber context."
+    },
+    {
+      "name": "stale Drupal usage heading",
+      "source": "## Drupal usage\n\n### Drupal\n\n### WordPress",
+      "issue": "include ## Integration"
+    },
+    {
+      "name": "Drupal heading outside Integration",
+      "source": "## Integration\n\n### WordPress\n\n## Theming\n\n### Drupal",
+      "issue": "include ### Drupal under ## Integration"
+    },
+    {
+      "name": "WordPress heading only in a code sample",
+      "source": "## Integration\n\n### Drupal\n\n```md\n### WordPress\n```",
+      "issue": "include ### WordPress under ## Integration"
+    }
+  ],
   "behavior": [
     {
       "name": "hook selectors and once on elements",

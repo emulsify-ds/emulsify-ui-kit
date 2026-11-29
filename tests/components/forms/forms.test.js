@@ -3,6 +3,7 @@ import { createRequire } from 'node:module';
 import { fileURLToPath, URL } from 'node:url';
 import { registerTwigExtensions } from '@emulsify/core/extensions/twig';
 import { createTwigIncludeFunction } from '@emulsify/core/storybook/twig/include-function';
+import { load } from 'js-yaml';
 
 const sourceDirectory = new URL(
   '../../../src/components/forms/',
@@ -68,6 +69,10 @@ for (const path of [
     }),
   );
 }
+jest.unstable_mockModule(
+  fileURLToPath(new URL('./forms.component.yml', sourceDirectory)),
+  () => ({ default: load(read('./forms.component.yml')) }),
+);
 const { TextfieldsExamples, default: formStories } =
   await import('../../../src/components/forms/forms.stories.js');
 

@@ -297,7 +297,7 @@ Pass plain attribute maps in the component's own `<block>__attributes` prop, inc
 ```twig
 {{ include('@components/offcanvas/offcanvas.twig', {
   offcanvas__attributes: attributes.toArray(),
-  offcanvas__heading: content.field_heading,
+  offcanvas__heading: node.field_heading.value,
 }, with_context: false) }}
 ```
 

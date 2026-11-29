@@ -116,7 +116,7 @@ In a Drupal template, convert the caller's Attribute to a plain map and translat
 ```twig
 {{ include('@components/offcanvas/offcanvas.twig', {
   offcanvas__attributes: attributes.toArray(),
-  offcanvas__heading: content.field_heading,
+  offcanvas__heading: node.field_heading.value,
   offcanvas__close_label: 'Close'|t,
 }, with_context: false) }}
 ```
