@@ -37,6 +37,8 @@ Use a short label that names the action or destination, such as “View event de
 
 ## Integration
 
+Pass slot variables by name when including this component (\`cta__content\`). Drupal themes with \`enforce_prop_schemas: true\` can use these slots.
+
 ### Drupal
 
 Convert the link field's title, Url, and link attributes in the theme. Pass the title as \`cta__text\`, the URL string as \`cta__url\`, and an attribute map as \`cta__attributes\`. Keep interactive elements outside the label slot.

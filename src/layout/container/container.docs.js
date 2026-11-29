@@ -36,6 +36,8 @@ Use a short overline, a descriptive heading, and supporting text where needed. G
 
 ## Integration
 
+Pass slot variables by name when including this layout (\`container__prefix\`, \`container__content\`, \`container__suffix\`, \`container__intro__link\`).
+
 ### Drupal
 
 In a Drupal template, pass the CMS attributes as \`container__attributes: attributes.toArray()\` and isolate the component's context.

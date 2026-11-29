@@ -20,6 +20,15 @@ test('escapes HTML and preserves indentation and line breaks', () => {
   expect(panel.querySelector('section')).toBeNull();
 });
 
+test('uses formatted slot content in place of the plain snippet', () => {
+  const panel = render({
+    code__content: 'npm ci',
+    code__snippet_content: '<mark>npm install</mark>',
+  });
+
+  expect(panel.querySelector('code > mark').textContent).toBe('npm install');
+});
+
 test('exposes a keyboard-scrollable labelled region with BEM attributes', () => {
   const panel = render({
     code__content: 'npm ci',

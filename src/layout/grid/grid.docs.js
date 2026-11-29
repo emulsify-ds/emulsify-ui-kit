@@ -47,6 +47,8 @@ Base placement mixins when arranging parts of one component.
 
 ## Integration
 
+Pass slot variables by name when including this layout (\`grid__heading\`, \`grid__prefix\`, \`grid__content\`, \`grid__suffix\`).
+
 ### Drupal
 
 In a Drupal template, pass the CMS attributes as \`grid__attributes: attributes.toArray()\` and isolate the component's context.

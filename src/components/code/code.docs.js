@@ -42,6 +42,8 @@ the source text.
 
 ## Integration
 
+Pass slot variables by name when including this component (\`code__snippet_content\`). Drupal themes with \`enforce_prop_schemas: true\` can use these slots.
+
 ### Drupal
 
 In a Drupal template, pass the CMS attributes as \`code__attributes: attributes.toArray()\` and isolate the component's context.

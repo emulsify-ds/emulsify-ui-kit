@@ -20,5 +20,9 @@
 }) %}
 
 <pre {{ add_attributes(code__attributes) }}><code>{%- block code__snippet_content -%}
-  {{- code__content|default('')|e -}}
+  {%- if code__snippet_content is not empty -%}
+    {{- code__snippet_content -}}
+  {%- else -%}
+    {{- code__content|default('')|e -}}
+  {%- endif -%}
 {%- endblock -%}</code></pre>

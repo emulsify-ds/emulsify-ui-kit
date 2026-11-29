@@ -99,7 +99,9 @@
 
 {% set intro_link %}
   {% block container__intro__link %}
-    {% if container__link__url and container__link__content %}
+    {% if container__intro__link is not empty %}
+      {{ container__intro__link }}
+    {% elseif container__link__url and container__link__content %}
       {% set container__link_attributes = {'class': bem('link', [], container__base_class), 'href': container__link__url} %}
       <a {{ add_attributes(container__link_attributes) }}>{{ container__link__content }}</a>
     {% endif %}
@@ -132,7 +134,7 @@
 {% endset %}
 
 <{{ container__element }} {{ add_attributes(container__attributes) }}>
-  {% block container__prefix %}{% endblock %}
+  {% block container__prefix %}{{ container__prefix }}{% endblock %}
   {% set container__inner__attributes = container__inner__attributes|default([]) %}
   {% set container__inner_classes = container__inner__attributes.class|default([]) %}
   {% if container__inner_classes is not iterable %}
@@ -148,12 +150,16 @@
     {% endif %}
 
     {% block container__content %}
-      {{ include('@layout/placeholder/placeholder.twig', { placeholder__text: container__placeholder_text|default('Placeholder content') }, with_context: false) }}
+      {% if container__content is not empty %}
+        {{ container__content }}
+      {% else %}
+        {{ include('@layout/placeholder/placeholder.twig', { placeholder__text: container__placeholder_text|default('Placeholder content') }, with_context: false) }}
+      {% endif %}
     {% endblock %}
 
     {% if container__intro__after %}
       {{ intro }}
     {% endif %}
   </div>
-  {% block container__suffix %}{% endblock %}
+  {% block container__suffix %}{{ container__suffix }}{% endblock %}
 </{{ container__element }}>
