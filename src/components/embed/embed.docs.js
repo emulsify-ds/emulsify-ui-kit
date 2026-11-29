@@ -36,6 +36,8 @@ Use the introduction to explain why the embed is useful. Use captions for contex
 
 ## Integration
 
+Pass slot variables by name when including this component (\`embed__content\`). Drupal themes with \`enforce_prop_schemas: true\` can use these slots.
+
 ### Drupal
 
 In a Drupal template, pass the CMS attributes as \`embed__attributes: attributes.toArray()\` and isolate the component's context.

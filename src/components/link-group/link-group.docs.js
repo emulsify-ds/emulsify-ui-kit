@@ -36,6 +36,8 @@ Use short labels that describe where each link goes. Group links that help reade
 
 ## Integration
 
+Pass slot variables by name when including this component (\`link_group__items_content\`). Drupal themes with \`enforce_prop_schemas: true\` can use these slots.
+
 ### Drupal
 
 In a Drupal template, pass the CMS attributes as \`link_group__attributes: attributes.toArray()\` and isolate the component's context.

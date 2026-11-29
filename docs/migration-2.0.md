@@ -135,7 +135,7 @@ Use the named breakpoint API in place of the old Sass width variables. `_legacy-
 
 ## Layout
 
-Embed `@layout/container/container.twig` and `@layout/grid/grid.twig` by path. Include `@layout/placeholder/placeholder.twig` by path as well. The CLI installs all three with the `layout` directory.
+Include `@layout/container/container.twig`, `@layout/grid/grid.twig`, and `@layout/placeholder/placeholder.twig` by path. Pass captured markup as `container__content` or `grid__content`. The CLI installs all three with the `layout` directory.
 
 ### Width and alignment
 
@@ -202,9 +202,13 @@ Replace includes and embeds of component main templates with quoted IDs. In the 
 
 Keep paths for layout primitives, partials such as `@components/navigation/base/menu.twig`, and Storybook-only templates. Keep the context isolated with `with_context: false` or `only`. Drupal now validates props on nested component IDs. Supply each required prop with the type declared in the schema.
 
+With the Emulsify WordPress 2.0.0 parent theme, register `src/components/navigation` as a component root so short IDs such as `'my_theme:main'` resolve. [WordPress setup](../README.md#use-the-emulsify-cli)
+
 ### Template inputs
 
 Main templates read their declared props and slots. Map variables from the integrating template explicitly.
+
+Every declared slot also accepts a variable with the slot's name. Pass custom markup in that variable when including a component. In a Drupal component render array, supply the slot in `#slots`. Drupal themes with `enforce_prop_schemas: true` can render the kit's components. Components composing other components should pass slot variables through `include()`, since Drupal treats blocks inside an `embed` as blocks on the outer component. Theme templates can still override slot blocks.
 
 | Component | Removed fallback input | Pass instead |
 | --- | --- | --- |

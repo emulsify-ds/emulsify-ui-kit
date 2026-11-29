@@ -36,6 +36,8 @@ Break longer content into short sections with descriptive headings. Use a divide
 
 ## Integration
 
+Pass slot variables by name when including this component (\`text__formatted_content\`). Drupal themes with \`enforce_prop_schemas: true\` can use these slots.
+
 ### Drupal
 
 In a Drupal template, pass the CMS attributes as \`text__attributes: attributes.toArray()\` and isolate the component's context.

@@ -41,3 +41,19 @@ test('keeps outer and inner attributes on their own elements', () => {
   expect(grid.id).toBe('outer');
   expect(grid.querySelector('.grid__inner').id).toBe('inner');
 });
+
+test('renders all four slot variables and prefers the content slot over inner content', () => {
+  const grid = renderGrid({
+    grid__heading: '<h2>Workshops</h2>',
+    grid__prefix: '<p id="prefix">Upcoming dates</p>',
+    grid__content: '<p id="body">Workshop schedule</p>',
+    grid__suffix: '<p id="suffix">End of schedule</p>',
+    grid__inner__content: '<p id="fallback">Fallback content</p>',
+  });
+
+  expect(grid.firstElementChild.tagName).toBe('H2');
+  expect(grid.children[1].id).toBe('prefix');
+  expect(grid.querySelector('.grid__inner #body')).not.toBeNull();
+  expect(grid.lastElementChild.id).toBe('suffix');
+  expect(grid.querySelector('#fallback')).toBeNull();
+});

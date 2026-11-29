@@ -36,6 +36,8 @@ Name the destination in the heading and use the summary to explain what someone 
 
 ## Integration
 
+Pass slot variables by name when including this component (\`teaser__media_content\`, \`teaser__summary_content\`). Drupal themes with \`enforce_prop_schemas: true\` can use these slots.
+
 ### Drupal
 
 In a Drupal template, pass the CMS attributes as \`teaser__attributes: attributes.toArray()\` and isolate the component's context.

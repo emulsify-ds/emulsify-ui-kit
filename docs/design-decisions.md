@@ -10,7 +10,7 @@ Use the Grid layout primitive for a collection of items that share a layout, suc
 
 ## Give sections a container
 
-Every section embeds `@layout/container/container.twig` and fills `container__content`. Container defines the width, alignment, vertical rhythm, theme scope, and section anchor. These controls behave consistently whether a section contains a heading, media, or a collection. Forward the shared props and the caller attributes through the embed.
+Every section includes `@layout/container/container.twig` and passes its captured markup as `container__content`. Container defines the width, alignment, vertical rhythm, theme scope, and section anchor. These controls behave consistently whether a section contains a heading, media, or a collection. Forward the shared props and caller attributes through the include.
 
 Column content such as Teaser and Aside inherits the surrounding theme and placement. A nested Container would add another layer of spacing and width constraints. Container, Grid, and Placeholder are layout primitives included by path. The CLI installs them as a directory.
 

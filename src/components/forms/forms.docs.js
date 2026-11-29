@@ -37,6 +37,8 @@ Use specific labels and concise help. Tell people which values are expected befo
 
 ## Integration
 
+Pass slot variables by name when including this component (\`forms__fields_content\`). Drupal themes with \`enforce_prop_schemas: true\` can use these slots.
+
 ### Drupal
 
 Pass the CMS attribute map with \`forms__attributes: attributes.toArray()\` and isolate the component's context with \`with_context: false\`.

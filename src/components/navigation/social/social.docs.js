@@ -36,6 +36,8 @@ Name links for the profiles they open. Use a short, specific name for the group.
 
 ## Integration
 
+Pass slot variables by name when including this component (\`social__items_content\`). Drupal themes with \`enforce_prop_schemas: true\` can use these slots.
+
 ### Drupal
 
 Pass the CMS attribute map with \`social__attributes: attributes.toArray()\` and isolate the component's context with \`with_context: false\`.

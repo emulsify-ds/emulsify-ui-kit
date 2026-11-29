@@ -105,7 +105,7 @@
   </div>
 {% endset %}
 
-{% embed '@layout/container/container.twig' with {
+{{ include('@layout/container/container.twig', {
   container__attributes: page_title__attributes,
   container__width: page_title__width|default('wide'),
   container__alignment: page_title__alignment,
@@ -115,8 +115,5 @@
   container__spacing: page_title__spacing|default('two'),
   container__id: page_title__id,
   container__modifiers: page_title__container__modifiers,
-  page_title__heading: page_title__heading,
-  content: content,
-} only %}
-  {% block container__content %}{{ content }}{% endblock %}
-{% endembed %}
+  container__content: content,
+}, with_context: false) }}

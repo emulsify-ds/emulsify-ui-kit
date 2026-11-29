@@ -114,6 +114,17 @@ test('leaves the new-tab attributes off native buttons', () => {
   expect(action.textContent.trim()).toBe('Apply');
 });
 
+test('uses the content slot variable in place of the action label', () => {
+  const action = renderCTA({
+    cta__text: 'Fallback label',
+    cta__content: '<strong>Apply now</strong>',
+  });
+
+  expect(action.querySelector('.cta__label strong').textContent).toBe(
+    'Apply now',
+  );
+});
+
 test('escapes label text and omits unsafe destinations', () => {
   const action = renderCTA({
     cta__url: 'javascript:alert(1)',

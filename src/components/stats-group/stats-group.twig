@@ -50,7 +50,7 @@
   </div>
 {% endset %}
 
-{% embed '@layout/container/container.twig' with {
+{{ include('@layout/container/container.twig', {
   container__attributes: stats_group__attributes,
   container__element: 'section',
   container__heading: stats_group__heading,
@@ -64,7 +64,5 @@
   container__spacing: stats_group__spacing|default('two'),
   container__id: stats_group__id,
   container__modifiers: stats_group__container__modifiers,
-  stats_group_markup: stats_group_markup,
-} only %}
-  {% block container__content %}{{ stats_group_markup }}{% endblock %}
-{% endembed %}
+  container__content: stats_group_markup,
+}, with_context: false) }}

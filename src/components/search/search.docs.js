@@ -37,6 +37,8 @@ Use a label that describes the scope of the search. Give search landmarks distin
 
 ## Integration
 
+Pass slot variables by name when including this component (\`search__form_content\`). Drupal themes with \`enforce_prop_schemas: true\` can use these slots.
+
 ### Drupal
 
 Pass the CMS attribute map with \`search__attributes: attributes.toArray()\` and isolate the component's context with \`with_context: false\`.

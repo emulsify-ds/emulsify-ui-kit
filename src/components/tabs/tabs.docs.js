@@ -37,6 +37,8 @@ Use concise, distinct labels. Keep all panel content local so keyboard selection
 
 ## Integration
 
+Pass slot variables by name when including this component (\`tabs__panels_content\`). Drupal themes with \`enforce_prop_schemas: true\` can use these slots.
+
 ### Drupal
 
 In a Drupal template, pass the CMS attributes as \`tabs__attributes: attributes.toArray()\` and isolate the component's context.

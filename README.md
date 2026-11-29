@@ -47,6 +47,15 @@ npm run build
 
 Activate the generated child theme. The system manifest supplies the Twig namespaces for components, layout, Base, and assets such as inline SVG icons.
 
+With the Emulsify WordPress 2.0.0 parent theme, register the Navigation directory as a component root in the child theme's `functions.php`. Its loader resolves short IDs such as `my_theme:main` against the registered roots.
+
+```php
+add_filter('emulsify_theme_project_component_roots', static function (array $roots): array {
+    $roots[] = get_stylesheet_directory() . '/src/components/navigation';
+    return $roots;
+});
+```
+
 For a standalone project, initialize with `--platform none` and run the same system install command in that project. Point your Twig loader's `components`, `layout`, `base`, and `assets` namespaces to `src/components`, `src/layout`, `src/base`, and `assets`. Resolve `<project-machine-name>:<component>` to the main template in the directory containing that component's schema. Register Emulsify-compatible `bem()` and `add_attributes()` helpers.
 
 The installer rewrites a source ID such as `'emulsify-ui-kit:cta'` to the project's machine name, such as `'my_theme:cta'`. Use the installed ID in your own templates.

@@ -93,6 +93,25 @@ test('renders introductory content and a native link', () => {
   expect(link.getAttribute('href')).toBe('/workshops');
 });
 
+test('renders slot variables in their layout regions ahead of fallback content', () => {
+  const container = renderContainer({
+    container__prefix: '<p id="prefix">Before the inner wrapper</p>',
+    container__suffix: '<p id="suffix">After the inner wrapper</p>',
+    container__content: '<p id="body">Workshop schedule</p>',
+    container__intro__link: '<a href="/details">Workshop details</a>',
+    container__link__url: '/fallback',
+    container__link__content: 'Fallback link',
+  });
+
+  expect(container.firstElementChild.id).toBe('prefix');
+  expect(container.lastElementChild.id).toBe('suffix');
+  expect(container.querySelector('.container__inner #body')).not.toBeNull();
+  expect(
+    container.querySelector('.container__intro a').getAttribute('href'),
+  ).toBe('/details');
+  expect(container.querySelector('.placeholder')).toBeNull();
+});
+
 test('tracks viewport state once and detaches removed containers', async () => {
   const container = renderContainer({});
   const observe = jest.fn();

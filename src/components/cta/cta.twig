@@ -82,7 +82,11 @@
   {%- set cta__label_attributes = { class: bem('label', [], cta__base_class) } -%}
   <span {{ add_attributes(cta__label_attributes) }}>
     {%- block cta__content -%}
-      {{- cta__text|default('')|e('html', null, true) -}}
+      {%- if cta__content is not empty -%}
+        {{- cta__content -}}
+      {%- else -%}
+        {{- cta__text|default('')|e('html', null, true) -}}
+      {%- endif -%}
     {%- endblock -%}
   </span>
   {%- if cta__icon_position == 'right' -%}{{- cta__rendered_icon -}}{%- endif -%}

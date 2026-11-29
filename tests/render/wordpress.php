@@ -1,0 +1,89 @@
+<?php
+
+declare(strict_types=1);
+
+use Emulsify\Theme\Runtime\Twig as EmulsifyTwig;
+use Emulsify\Theme\Support\ProjectConfig;
+use Emulsify\Theme\Twig\ProjectComponentLoader;
+use Twig\Environment;
+use Twig\Loader\FilesystemLoader;
+use Twig\TwigFunction;
+
+if ($argc !== 6) {
+    fwrite(STDERR, "Usage: php wordpress.php <parent-theme> <wordpress-source> <project> <cases.json> <results.json>\n");
+    exit(2);
+}
+
+[, $parent, $wordpress, $project, $casesPath, $resultsPath] = $argv;
+
+function get_stylesheet_directory(): string
+{
+    return $GLOBALS['project'];
+}
+
+function get_template_directory(): string
+{
+    return $GLOBALS['parent'];
+}
+
+require $parent . '/vendor/autoload.php';
+
+// Load the real hook and URL-filtering functions without bootstrapping a site.
+define('ABSPATH', rtrim($wordpress, '/') . '/');
+define('WPINC', 'wp-includes');
+require ABSPATH . WPINC . '/plugin.php';
+require ABSPATH . WPINC . '/functions.php';
+require ABSPATH . WPINC . '/kses.php';
+
+$runtime = new EmulsifyTwig();
+$runtime->register();
+// The 2.0.0 loader resolves short IDs against registered roots. Navigation
+// templates share a subdirectory of the component root.
+add_filter('emulsify_theme_project_component_roots', static function (array $roots) use ($project): array {
+    $roots[] = $project . '/src/components/navigation';
+    return $roots;
+});
+$filesystem = new FilesystemLoader();
+// CLI installations register this namespace from the system manifest. The
+// source checkout also needs it when used directly as the test project.
+$filesystem->addPath($project . '/assets', 'assets');
+$loader = apply_filters('timber/loader/loader', $filesystem);
+if (!$loader instanceof ProjectComponentLoader) {
+    throw new RuntimeException('Expected the Emulsify project component loader.');
+}
+$twig = new Environment($loader, apply_filters('timber/twig/environment/options', []));
+foreach (apply_filters('timber/twig/functions', []) as $name => $settings) {
+    $callback = $settings['callable'];
+    unset($settings['callable']);
+    $twig->addFunction(new TwigFunction($name, $callback, $settings));
+}
+$twig = apply_filters('timber/twig', $twig);
+
+$cases = json_decode(file_get_contents($casesPath), true, 512, JSON_THROW_ON_ERROR);
+if (!$cases || !array_is_list($cases)) {
+    throw new RuntimeException('Expected a nonempty array of render cases.');
+}
+
+$prefix = ProjectConfig::machine_name() . ':';
+$results = [];
+$failures = 0;
+foreach ($cases as $case) {
+    $component = $case['component'];
+    $label = $case['label'];
+    try {
+        $html = $twig->render($prefix . $component, $case['props']);
+        $results[] = ['component' => $component, 'label' => $label, 'html' => $html];
+    } catch (Throwable $error) {
+        fwrite(STDERR, "{$component} [{$label}]: {$error->getMessage()}\n");
+        $failures++;
+    }
+}
+
+printf("Twig PHP %s with Emulsify WordPress rendered %d/%d cases.\n", Environment::VERSION, count($results), count($cases));
+if ($failures) {
+    exit(1);
+}
+$json = json_encode($results, JSON_THROW_ON_ERROR | JSON_UNESCAPED_UNICODE);
+if (file_put_contents($resultsPath, $json . "\n") === false) {
+    throw new RuntimeException('Could not write the WordPress render results.');
+}

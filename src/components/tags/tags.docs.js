@@ -36,6 +36,8 @@ Use short, specific topic names. Make the label describe the destination when th
 
 ## Integration
 
+Pass slot variables by name when including this component (\`tags__items_content\`). Drupal themes with \`enforce_prop_schemas: true\` can use these slots.
+
 ### Drupal
 
 In a Drupal template, pass the CMS attributes as \`tags__attributes: attributes.toArray()\` and isolate the component's context.

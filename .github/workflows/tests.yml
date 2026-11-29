@@ -153,3 +153,140 @@ jobs:
             throw new Error(`Starter package.json is missing declared packages: ${missing.join(', ')}`);
           }
           NODE
+      - name: Build installed starter
+        working-directory: ${{ matrix.directory }}
+        run: |
+          if [ ! -d node_modules ]; then
+            if [ -f package-lock.json ]; then
+              npm ci
+            else
+              npm install
+            fi
+          fi
+          npm run build
+          npm run storybook-build --if-present
+      - name: Package built Drupal starter
+        if: matrix.platform == 'drupal'
+        run: |
+          tar -czf "$RUNNER_TEMP/drupal-starter.tgz" \
+            --exclude=node_modules --exclude=.out --exclude=.git \
+            -C emulsify_drupal_starter .
+      - name: Share built Drupal starter
+        if: matrix.platform == 'drupal'
+        uses: actions/upload-artifact@v4
+        with:
+          name: drupal-render-starter
+          path: ${{ runner.temp }}/drupal-starter.tgz
+          if-no-files-found: error
+          retention-days: 1
+  drupal-render:
+    needs: cli-verification
+    # The independent WordPress starter can require separate GitHub access.
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      COMPOSER_CACHE_DIR: ${{ github.workspace }}/.composer-cache
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7.0.1
+      - name: Setup PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.4'
+          extensions: pdo_sqlite, gd, mbstring, dom
+          tools: composer:v2
+          coverage: none
+      - name: Cache Composer downloads
+        uses: actions/cache@v4
+        with:
+          path: ${{ env.COMPOSER_CACHE_DIR }}
+          key: ${{ runner.os }}-drupal-render-${{ hashFiles('tests/render/setup-drupal.sh') }}
+      - name: Setup Node
+        uses: actions/setup-node@v7.1.0
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - name: Download built Drupal starter
+        uses: actions/download-artifact@v4
+        with:
+          name: drupal-render-starter
+          path: ${{ runner.temp }}
+      - name: Install Drupal and enable strict SDC schemas
+        run: |
+          mkdir "$RUNNER_TEMP/drupal-starter"
+          tar -xzf "$RUNNER_TEMP/drupal-starter.tgz" -C "$RUNNER_TEMP/drupal-starter"
+          bash tests/render/setup-drupal.sh "$RUNNER_TEMP/drupal-site" "$RUNNER_TEMP/drupal-starter"
+      - name: Export Twig.js cases
+        run: |
+          npm ci
+          npm run test:render-cases -- "$RUNNER_TEMP/render-cases.json"
+      - name: Render components with schema validation
+        run: |
+          export DRUPAL_RENDER_CASES="$RUNNER_TEMP/render-cases.json"
+          export DRUPAL_RENDER_OUTPUT="$RUNNER_TEMP/drupal-render.json"
+          php -d zend.assertions=1 -d memory_limit=512M \
+            "$RUNNER_TEMP/drupal-site/vendor/drush/drush/drush.php" \
+            --root="$RUNNER_TEMP/drupal-site/web" \
+            php:script --script-path="$GITHUB_WORKSPACE/tests/render" drupal
+      - name: Compare with Twig.js
+        run: npm run test:compare-render -- "$RUNNER_TEMP/render-cases.json" "$RUNNER_TEMP/drupal-render.json"
+  wordpress-render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      COMPOSER_CACHE_DIR: ${{ github.workspace }}/.composer-cache
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7.0.1
+      - name: Checkout the starter's parent theme release
+        uses: actions/checkout@v7.0.1
+        with:
+          repository: emulsify-ds/emulsify-wordpress
+          ref: '2.0.0'
+          path: .render-runtime/emulsify-wordpress
+          persist-credentials: false
+      - name: Checkout WordPress URL and hook functions
+        uses: actions/checkout@v7.0.1
+        with:
+          repository: WordPress/WordPress
+          ref: '6.9'
+          path: .render-runtime/wordpress
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            wp-includes/class-wp-hook.php
+            wp-includes/functions.php
+            wp-includes/kses.php
+            wp-includes/option.php
+            wp-includes/plugin.php
+      - name: Setup PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.4'
+          tools: composer:v2
+          coverage: none
+      - name: Cache Composer downloads
+        uses: actions/cache@v4
+        with:
+          path: ${{ env.COMPOSER_CACHE_DIR }}
+          key: ${{ runner.os }}-wordpress-render-${{ hashFiles('.render-runtime/emulsify-wordpress/composer.lock') }}
+      - name: Install the parent theme runtime
+        working-directory: .render-runtime/emulsify-wordpress
+        run: composer install --no-dev --no-interaction --no-progress --prefer-dist
+      - name: Setup Node
+        uses: actions/setup-node@v7.1.0
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - name: Export Twig.js cases
+        run: |
+          npm ci
+          npm run test:render-cases -- "$RUNNER_TEMP/render-cases.json"
+      - name: Render with Emulsify WordPress
+        run: |
+          php tests/render/wordpress.php \
+            "$PWD/.render-runtime/emulsify-wordpress" "$PWD/.render-runtime/wordpress" "$PWD" \
+            "$RUNNER_TEMP/render-cases.json" "$RUNNER_TEMP/wordpress-render.json"
+      - name: Compare with Twig.js
+        run: npm run test:compare-render -- "$RUNNER_TEMP/render-cases.json" "$RUNNER_TEMP/wordpress-render.json"

@@ -38,8 +38,8 @@
 }) %}
 
 <div {{ add_attributes(grid__attributes) }}>
-  {% block grid__heading %}{% endblock %}
-  {% block grid__prefix %}{% endblock %}
+  {% block grid__heading %}{{ grid__heading }}{% endblock %}
+  {% block grid__prefix %}{{ grid__prefix }}{% endblock %}
   {% set grid__inner__attributes = grid__inner__attributes|default([]) %}
   {% set grid__inner_classes = grid__inner__attributes.class|default([]) %}
   {% if grid__inner_classes is not iterable %}
@@ -51,7 +51,9 @@
   }) %}
   <div {{ add_attributes(grid__inner_attributes) }}>
     {% block grid__content %}
-      {% if grid__inner__content is not empty %}
+      {% if grid__content is not empty %}
+        {{ grid__content }}
+      {% elseif grid__inner__content is not empty %}
         {{ grid__inner__content }}
       {% else %}
         {% for item in grid__items|default([]) %}
@@ -60,5 +62,5 @@
       {% endif %}
     {% endblock %}
   </div>
-  {% block grid__suffix %}{% endblock %}
+  {% block grid__suffix %}{{ grid__suffix }}{% endblock %}
 </div>

@@ -100,7 +100,7 @@
   </div>
 {% endset %}
 
-{% embed '@layout/container/container.twig' with {
+{{ include('@layout/container/container.twig', {
   container__attributes: text_with_image__attributes,
   container__width: text_with_image__width,
   container__theme: text_with_image__theme,
@@ -109,9 +109,5 @@
   container__spacing: text_with_image__spacing,
   container__id: text_with_image__id,
   container__modifiers: text_with_image__container__modifiers,
-  text_with_image__heading: text_with_image__heading,
-  text_with_image__text: text_with_image__text,
-  content: content,
-} only %}
-  {% block container__content %}{{ content }}{% endblock %}
-{% endembed %}
+  container__content: content,
+}, with_context: false) }}
