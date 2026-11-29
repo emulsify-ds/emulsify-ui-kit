@@ -173,6 +173,25 @@ npm install -D 'style-dictionary@^5.8.0' '@tokens-studio/sd-transforms@^2.0.3'
 
 Add `"tokens:build": "node ./src/tokens/build-tokens.mjs"` to `scripts` in the theme's `package.json`. Update `src/tokens/figma.tokens.json` and run `npm run tokens:build` to regenerate the Base token files.
 
+### Use a licensed secondary font
+
+Source Serif 4 is the default secondary font. To use a font licensed for your site, serve its files from your theme, declare the available weights with `@font-face`, and set `--ff-secondary` after the Base stylesheet. This example uses a variable font that covers weights 500 and 700.
+
+```css
+@font-face {
+  font-family: 'Theme Serif';
+  font-weight: 500 700;
+  font-display: swap;
+  src: url('/assets/fonts/theme-serif.woff2') format('woff2');
+}
+
+:root {
+  --ff-secondary: 'Theme Serif', Georgia, serif;
+}
+```
+
+To change the generated default, set the secondary family in `src/tokens/figma.tokens.json` and run `npm run tokens:build`. Keep your licensed font files and `@font-face` rules in your theme.
+
 ## Creating a component
 
 Run `npm run new:component -- <name>` to create the source, schema, docs, story, test, and system manifest entry. Add `--section` for a component that uses Container for width, spacing, and theme. Add `--behavior` to scaffold a documented JavaScript behavior. Replace each `TODO(scaffold)` line with component-specific content before committing. The component contract rejects any remaining markers.
@@ -274,7 +293,7 @@ Emulsify UI Kit is licensed under GPL-3.0-or-later. [License text](LICENSE)
 
 Inter is distributed under the SIL Open Font License 1.1. [Inter license](assets/fonts/inter/OFL.txt)
 
-The Sentinel font license permits redistribution in this repository, confirmed on 28 November 2026.
+Source Serif 4 is distributed under the SIL Open Font License 1.1. [Source Serif 4 license](assets/fonts/source-serif-4/OFL.txt)
 
 ### Contributors
 
