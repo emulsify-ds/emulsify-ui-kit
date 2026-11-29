@@ -2,7 +2,7 @@
  * @file Snapshots normalized Twig markup for components, layout, and Storybook examples.
  */
 
-import { globSync, readFileSync } from 'node:fs';
+import { globSync, readFileSync, writeFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { basename, dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -12,6 +12,8 @@ import { load } from 'js-yaml';
 
 import { argsFromSchema } from '../../src/util/argsFromSchema.js';
 import { createTwigTestRenderer } from '../helpers/twig.js';
+import { createPropChecks } from './props.js';
+import { compareRenderResults, serializeMarkup } from './render-results.js';
 
 const { jest } = import.meta;
 const root = fileURLToPath(new URL('../../', import.meta.url));
@@ -24,7 +26,12 @@ const glob = (patterns) => globSync(patterns, { cwd: root }).sort();
 const read = (file) => readFileSync(resolve(root, file), 'utf8');
 const readYaml = (file) => load(read(file));
 
-const { templates, loadTemplate } = createTwigTestRenderer();
+let activeIncludes;
+const { templates, loadTemplate, compileTemplate } = createTwigTestRenderer({
+  onComponentInclude(include) {
+    activeIncludes?.push(include);
+  },
+});
 
 // These snapshots capture Storybook's Twig.js markup, including Core's
 // cleaning of class names. Verify caller classes such as Tailwind utilities
@@ -72,15 +79,22 @@ const componentSchemas = [
     (file) => basename(file, '.yml') === basename(dirname(file)),
   ),
 ];
+const schemas = new Map(
+  componentSchemas.map((file) => [file, readYaml(file).props]),
+);
+const checkProps = createPropChecks(schemas);
+const casesFile = process.env.EMULSIFY_RENDER_CASES_FILE;
+const resultsFile = process.env.EMULSIFY_RENDER_RESULTS_FILE;
+const renderCases = casesFile && !resultsFile ? [] : null;
+const includePairs = new Set();
+let includeCount = 0;
 
-for (const schemaFile of componentSchemas) {
+for (const [schemaFile, props] of schemas) {
   const name = basename(dirname(schemaFile));
-  const { props } = readYaml(schemaFile);
   const args = argsFromSchema(props);
+  const isLayout = schemaFile.startsWith('src/layout/');
   const template = loadTemplate(
-    schemaFile.startsWith('src/layout/')
-      ? `@layout/${name}/${name}.twig`
-      : `emulsify-ui-kit:${name}`,
+    isLayout ? `@layout/${name}/${name}.twig` : `emulsify-ui-kit:${name}`,
   );
   const propsMap = props.properties ?? {};
   const block = name.replaceAll('-', '_');
@@ -95,9 +109,35 @@ for (const schemaFile of componentSchemas) {
         }
       : {};
 
+  function renderCase(label, props, validateIncludes = false) {
+    const includes = [];
+    if (!isLayout && validateIncludes) activeIncludes = includes;
+    let markup;
+    try {
+      markup = normalize(template(fresh(props)));
+    } finally {
+      activeIncludes = undefined;
+    }
+    for (const { component } of includes) {
+      includePairs.add(`${name} → ${component}`);
+    }
+    includeCount += includes.length;
+    if (includes.length)
+      expect(includes.map(checkProps.include).filter(Boolean)).toEqual([]);
+    if (!isLayout && renderCases) {
+      renderCases.push({
+        component: name,
+        label,
+        props,
+        html: serializeMarkup(markup),
+      });
+    }
+    return markup;
+  }
+
   describe(schemaFile, () => {
     test('schema args', () => {
-      expect(normalize(template(fresh(args)))).toMatchSnapshot();
+      expect(renderCase('schema args', args, true)).toMatchSnapshot();
     });
 
     test.each([
@@ -109,7 +149,7 @@ for (const schemaFile of componentSchemas) {
         ...videoSources,
         [`${block}__${prop}`]: value,
       });
-      const markup = normalize(template(context));
+      const markup = renderCase(`${prop} = ${value}`, context);
       // Sections and media can wrap the BEM root in a structural element.
       const defaults = normalize(template(fresh({ ...args, ...videoSources })));
       const defaultElements = [...defaults.querySelectorAll('*')];
@@ -149,10 +189,13 @@ for (const schemaFile of componentSchemas) {
 
     for (const [prop, { enum: values = [] }] of Object.entries(propsMap)) {
       for (const value of values) {
-        test(`${prop} = ${JSON.stringify(value)}`, () => {
+        const label = `${prop} = ${JSON.stringify(value)}`;
+        test(label, () => {
           expect(
-            normalize(
-              template(fresh({ ...args, ...videoSources, [prop]: value })),
+            renderCase(
+              label,
+              { ...args, ...videoSources, [prop]: value },
+              true,
             ),
           ).toMatchSnapshot();
         });
@@ -170,7 +213,7 @@ for (const schemaFile of componentSchemas) {
         ...videoSources,
         [attributesProp]: attributes,
       });
-      const markup = normalize(template(context));
+      const markup = renderCase('CMS attributes', context);
       const outer = markup.firstElementChild;
       expect(outer?.id).toBe('cms-region');
       expect(outer?.classList.contains('contextual-region')).toBe(true);
@@ -180,6 +223,56 @@ for (const schemaFile of componentSchemas) {
     });
   });
 }
+
+test('prop defaults and examples match their schemas', () => {
+  const { count, issues } = checkProps.samples();
+  expect(issues).toEqual([]);
+  console.info(`Validated ${count} schema prop defaults and examples.`);
+});
+
+test('rejects a wrong type for a required prop passed by include', () => {
+  const includes = [];
+  activeIncludes = includes;
+  try {
+    compileTemplate(read('tests/fixtures/invalid-include.twig')).render({});
+  } finally {
+    activeIncludes = undefined;
+  }
+  expect(includes).toHaveLength(1);
+  expect(checkProps.include(includes[0])).toMatch(
+    /heading__content.*must be string,object/,
+  );
+});
+
+test('accepts a Drupal empty object prop and ignores undeclared inputs', () => {
+  const props = {
+    type: 'object',
+    required: ['example__attributes'],
+    additionalProperties: false,
+    properties: { example__attributes: { type: ['object', 'null'] } },
+  };
+  const checks = createPropChecks([['example.component.yml', props]]);
+  expect(
+    checks.include({
+      parent: 'fixture',
+      component: 'example',
+      context: { example__attributes: [], undeclared: 'ignored' },
+    }),
+  ).toBeNull();
+});
+
+afterAll(() => {
+  if (includeCount) {
+    console.info(
+      `Validated ${includeCount} nested props across ${includePairs.size} root-component/child pairs.`,
+    );
+  }
+  if (renderCases) {
+    writeFileSync(casesFile, JSON.stringify(renderCases) + '\n');
+    console.info(`Exported ${renderCases.length} component render cases.`);
+  }
+  if (resultsFile) compareRenderResults(casesFile, resultsFile, normalize);
+});
 
 // Jest supplies the same text modules that Vite provides to the stories.
 for (const [path, render] of templates) {

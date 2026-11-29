@@ -4,7 +4,7 @@
 
 import { globSync, readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
-import { dirname, resolve } from 'node:path';
+import { basename, dirname, relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 import { registerTwigExtensions } from '@emulsify/core/extensions/twig';
@@ -52,7 +52,10 @@ export function readTwigAsset(path) {
   }
 }
 
-export function createTwigTestRenderer({ source = readTwigAsset } = {}) {
+export function createTwigTestRenderer({
+  source = readTwigAsset,
+  onComponentInclude,
+} = {}) {
   const twig = registerTwigExtensions(requireCore('twig').factory());
   let loadCached;
   const templates = new Map();
@@ -95,6 +98,40 @@ export function createTwigTestRenderer({ source = readTwigAsset } = {}) {
     const parsePath = Twig.path.parsePath;
     Twig.path.parsePath = (template, reference) =>
       resolveTemplate(reference)?.path ?? parsePath(template, reference);
+
+    if (onComponentInclude) {
+      const schemaPaths = globSync('src/components/**/*.component.yml', {
+        cwd: root,
+      });
+      const components = new Map(
+        schemaPaths.map((file) => [
+          resolve(root, file.replace(/\.component\.yml$/u, '.twig')),
+          basename(file, '.component.yml'),
+        ]),
+      );
+      let parent;
+      const render = Twig.Template.prototype.render;
+      // Observe nested component renders through both include() and the include
+      // tag. Keep the immediate caller to identify includes in partials.
+      Twig.Template.prototype.render = function (context, ...args) {
+        const caller = parent;
+        const component = components.get(this.path);
+        if (caller && component) {
+          onComponentInclude({
+            parent: caller,
+            component,
+            context: { ...context },
+          });
+        }
+        parent =
+          component ?? (this.path ? relative(root, this.path) : 'inline');
+        try {
+          return render.call(this, context, ...args);
+        } finally {
+          parent = caller;
+        }
+      };
+    }
   });
 
   return {
