@@ -1,3 +1,7 @@
+/**
+ * @file Coordinates the initial 2.0 version with semantic-release.
+ */
+
 // ponytail: retire this bootstrap after 2.0.0; later releases use conventional commits.
 const needsV2Release = ({ version }) =>
   !version || Number.parseInt(version, 10) < 2;

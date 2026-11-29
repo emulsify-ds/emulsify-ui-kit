@@ -1,3 +1,7 @@
+/**
+ * @file Documents Tabs in Storybook.
+ */
+
 export default {
   description: {
     component: `

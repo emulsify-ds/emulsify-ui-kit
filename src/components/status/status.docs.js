@@ -1,3 +1,7 @@
+/**
+ * @file Documents Status in Storybook.
+ */
+
 export default {
   description: {
     component: `

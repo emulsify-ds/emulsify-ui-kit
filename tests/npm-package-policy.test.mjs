@@ -1,3 +1,7 @@
+/**
+ * @file Tests the rules for declaring and sharing component npm dependencies.
+ */
+
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { basename } from 'node:path/posix';

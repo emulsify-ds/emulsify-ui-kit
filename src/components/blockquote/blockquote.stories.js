@@ -1,3 +1,7 @@
+/**
+ * @file Presents Components/Blockquote examples in Storybook.
+ */
+
 import { renderTwig } from '@emulsify/core/storybook';
 import { argsFromSchema } from '../../util/argsFromSchema.js';
 import { withStorybookContainer } from '../../util/storybookContainer.js';

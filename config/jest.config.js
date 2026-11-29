@@ -1,3 +1,7 @@
+/**
+ * @file Configures Jest for component, layout, utility, and markup tests.
+ */
+
 export default {
   rootDir: '..',
   testEnvironment: 'jsdom',

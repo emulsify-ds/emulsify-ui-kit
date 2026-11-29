@@ -1,3 +1,7 @@
+/**
+ * @file Configures Storybook story discovery and documentation.
+ */
+
 import { fileURLToPath } from 'node:url';
 
 export default {

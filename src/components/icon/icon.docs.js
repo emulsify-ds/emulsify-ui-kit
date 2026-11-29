@@ -1,3 +1,7 @@
+/**
+ * @file Documents Icon in Storybook.
+ */
+
 export default {
   description: {
     component: `

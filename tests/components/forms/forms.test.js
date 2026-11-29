@@ -1,3 +1,7 @@
+/**
+ * @file Verifies Forms rendering and supported inputs.
+ */
+
 import { readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { fileURLToPath, URL } from 'node:url';

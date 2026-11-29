@@ -1,3 +1,7 @@
+/**
+ * @file Documents Blockquote in Storybook.
+ */
+
 export default {
   description: {
     component: `

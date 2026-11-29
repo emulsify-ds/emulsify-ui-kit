@@ -1,3 +1,7 @@
+/**
+ * @file Documents Audio Player in Storybook.
+ */
+
 export default {
   description: {
     component: `

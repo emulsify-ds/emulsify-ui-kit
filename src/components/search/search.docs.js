@@ -1,3 +1,7 @@
+/**
+ * @file Documents Search in Storybook.
+ */
+
 export default {
   description: {
     component: `

@@ -1,3 +1,7 @@
+/**
+ * @file Documents Page Title in Storybook.
+ */
+
 export default {
   description: {
     component: `

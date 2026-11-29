@@ -1,3 +1,7 @@
+/**
+ * @file Presents Base/Motion examples in Storybook.
+ */
+
 import { renderTwig } from '@emulsify/core/storybook';
 import { tokenRows } from '../../util/token-story.js';
 import template from '../../util/_token-story.twig';

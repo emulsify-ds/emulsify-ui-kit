@@ -1,3 +1,7 @@
+/**
+ * @file Documents Breadcrumbs in Storybook.
+ */
+
 export default {
   description: {
     component: `

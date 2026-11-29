@@ -1,3 +1,7 @@
+/**
+ * @file Verifies Copy Usage rendering and supported inputs.
+ */
+
 import './copy-usage.js';
 
 const { jest } = import.meta;

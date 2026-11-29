@@ -1,3 +1,7 @@
+/**
+ * @file Adapts Vite glob imports for the Jest markup tests.
+ */
+
 const { globSync } = require('node:fs');
 
 // Resolve the root-relative icon glob used by the Base/Icons story.

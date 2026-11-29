@@ -1,3 +1,7 @@
+/**
+ * @file Snapshots normalized Twig markup for components, layout, and Storybook examples.
+ */
+
 import { globSync, readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { basename, dirname, resolve } from 'node:path';

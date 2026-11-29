@@ -1,3 +1,7 @@
+/**
+ * @file Presents Examples/Home examples in Storybook.
+ */
+
 import { renderTwig } from '@emulsify/core/storybook';
 import template from './home.twig';
 import data from './home.yml';

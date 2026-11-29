@@ -1,3 +1,7 @@
+/**
+ * @file Verifies Grid rendering and supported inputs.
+ */
+
 import { readFileSync } from 'node:fs';
 import { URL } from 'node:url';
 import { registerTwigExtensions } from '@emulsify/core/extensions/twig';

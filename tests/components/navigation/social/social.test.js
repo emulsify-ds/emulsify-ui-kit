@@ -1,3 +1,7 @@
+/**
+ * @file Verifies Social rendering and supported inputs.
+ */
+
 import { existsSync, readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { URL } from 'node:url';

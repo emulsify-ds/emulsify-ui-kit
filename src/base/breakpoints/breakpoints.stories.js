@@ -1,3 +1,7 @@
+/**
+ * @file Presents Base/Breakpoints examples in Storybook.
+ */
+
 import { renderTwig } from '@emulsify/core/storybook';
 import figma from '../../../config/configma.json';
 import template from '../../util/_token-story.twig';

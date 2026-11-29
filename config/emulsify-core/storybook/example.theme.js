@@ -1,3 +1,7 @@
+/**
+ * @file Defines the UI Kit theme for the Storybook manager.
+ */
+
 // Documentation on theming Storybook: https://storybook.js.org/docs/configurations/theming/
 import { create } from '@storybook/theming';
 

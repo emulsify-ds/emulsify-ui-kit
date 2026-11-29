@@ -1,3 +1,7 @@
+/**
+ * @file Documents Pager in Storybook.
+ */
+
 export default {
   description: {
     component: `

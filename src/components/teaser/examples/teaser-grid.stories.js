@@ -1,3 +1,7 @@
+/**
+ * @file Presents Examples/Teaser grid examples in Storybook.
+ */
+
 import { renderTwig } from '@emulsify/core/storybook';
 
 import {

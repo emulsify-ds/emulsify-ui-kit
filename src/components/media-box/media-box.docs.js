@@ -1,3 +1,7 @@
+/**
+ * @file Documents Media Box in Storybook.
+ */
+
 export default {
   description: {
     component: `

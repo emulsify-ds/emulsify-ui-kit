@@ -1,3 +1,7 @@
+/**
+ * @file Presents Base/Radius examples in Storybook.
+ */
+
 import { renderTwig } from '@emulsify/core/storybook';
 import figma from '../../../config/configma.json';
 import { tokenRows } from '../../util/token-story.js';

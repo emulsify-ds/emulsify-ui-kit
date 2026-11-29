@@ -1,3 +1,7 @@
+/**
+ * @file Presents Components/Detail List examples in Storybook.
+ */
+
 import { renderTwig } from '@emulsify/core/storybook';
 
 import { argsFromSchema } from '../../util/argsFromSchema.js';

@@ -1,3 +1,7 @@
+/**
+ * @file Validates component package usage against the system and package manifests.
+ */
+
 import { basename, join } from 'node:path/posix';
 import semver from 'semver';
 

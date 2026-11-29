@@ -1,3 +1,7 @@
+/**
+ * @file Documents Logo in Storybook.
+ */
+
 export default {
   description: {
     component: `

@@ -1,3 +1,7 @@
+/**
+ * @file Documents Announcement in Storybook.
+ */
+
 export default {
   description: {
     component: `

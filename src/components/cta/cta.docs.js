@@ -1,3 +1,7 @@
+/**
+ * @file Documents CTA in Storybook.
+ */
+
 export default {
   description: {
     component: `

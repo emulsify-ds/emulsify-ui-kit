@@ -1,3 +1,7 @@
+/**
+ * @file Checks how Twig builds attributes and behavior scripts select markup.
+ */
+
 import { walkJavaScript } from './npm-package-imports.mjs';
 
 const twigTag =

@@ -1,3 +1,14 @@
+/**
+ * @file Supplies shared Storybook appearance controls for Container previews.
+ */
+
+/**
+ * Build a select control under the shared Appearance category.
+ *
+ * @param {string} name - Human-readable name displayed in the Controls panel.
+ * @param {string[]} options - Supported values for this appearance setting.
+ * @returns {object} A Storybook arg type for a select control.
+ */
 function appearanceSelect(name, options) {
   return {
     name,
@@ -7,6 +18,11 @@ function appearanceSelect(name, options) {
   };
 }
 
+/**
+ * Expose the Container widths that preview markup accepts.
+ *
+ * @returns {object} The width control and its content-width default.
+ */
 export function createContainerWidthControls() {
   return {
     argTypes: {
@@ -21,6 +37,11 @@ export function createContainerWidthControls() {
   };
 }
 
+/**
+ * Expose both theme and variation so dark previews can use the same story.
+ *
+ * @returns {object} The theme controls and their default light args.
+ */
 export function createContainerThemeControls() {
   return {
     argTypes: {

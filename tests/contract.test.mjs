@@ -1,3 +1,7 @@
+/**
+ * @file Checks component and layout source against the kit contract.
+ */
+
 import assert from 'node:assert/strict';
 import { globSync, readFileSync } from 'node:fs';
 import { basename, dirname, join, relative, resolve, sep } from 'node:path';

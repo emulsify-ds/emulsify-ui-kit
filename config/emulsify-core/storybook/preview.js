@@ -1,3 +1,7 @@
+/**
+ * @file Sets up the Storybook preview, Drupal behavior shim support, and preview landmark.
+ */
+
 import { createElement } from 'react';
 
 // The package export omits the leading `./` required by Vite.

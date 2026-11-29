@@ -1,3 +1,7 @@
+/**
+ * @file Documents Main in Storybook.
+ */
+
 export default {
   description: {
     component: `

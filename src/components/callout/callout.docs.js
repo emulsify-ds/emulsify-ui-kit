@@ -1,3 +1,7 @@
+/**
+ * @file Documents Callout in Storybook.
+ */
+
 export default {
   description: {
     component: `
