@@ -2,13 +2,13 @@
 
 ## What this is
 
-Emulsify UI Kit is a public library of Drupal Single Directory Components with Storybook. Emulsify Core 4.5 builds it, and the Emulsify CLI installs it into Drupal themes using [the system manifest](system.emulsify.json).
+Emulsify UI Kit is a public library of Twig components with Storybook and Drupal Single Directory Component metadata. Emulsify Core 4.5 builds it. The Emulsify CLI uses [the system manifest](system.emulsify.json) to install it into Drupal, WordPress, and standalone projects.
 
 ## Setup and commands
 
 Run commands from the repository root. `nvm use` selects Node 24 LTS from `.nvmrc`. The minimum version is 24.13.0. Run `npm ci` to install the locked dependencies.
 
-Install the kit into Drupal with Emulsify CLI 2.5.0 or later. [Installation commands](README.md#use-the-emulsify-cli)
+Install the kit with Emulsify CLI 2.5.0 or later. [Installation commands](README.md#use-the-emulsify-cli)
 
 | Command | Use |
 | --- | --- |
@@ -26,7 +26,7 @@ Install the kit into Drupal with Emulsify CLI 2.5.0 or later. [Installation comm
 | `npm run tokens:build` | Transform Figma tokens and rebuild the generated token files. |
 | `npm run new:component -- <name>` | Scaffold a component, its render test, and its manifest entry. Add `--section` for a Container wrapper. |
 
-The Tests workflow runs validation, the WCAG 2.2 accessibility audit, and a CLI install check on pull requests. It builds Storybook for Percy when the workflow detects relevant changes. GitHub Pages runs `npm run storybook-build`. Create tokens runs `npm run tokens:build`, and Release runs `npm run test:release`.
+The Tests workflow runs validation, the WCAG 2.2 accessibility audit, and CLI install checks for Drupal and WordPress on pull requests. It builds Storybook for Percy when the workflow detects relevant changes. GitHub Pages runs `npm run storybook-build`. Create tokens runs `npm run tokens:build`, and Release runs `npm run test:release`.
 
 ## Directory map
 
@@ -52,9 +52,9 @@ Edit source files and regenerate output with the appropriate build. Leave `compo
 | --- | --- |
 | Files | A directory under `src/components/` with a `*.component.yml` is a component. Name `<name>.component.yml`, `<name>.twig`, `<name>.docs.js`, and `<name>.stories.js` after that directory. The layout primitives follow the same contract with `<name>.yml` in `src/layout/<name>/`. `<name>.scss`, `<name>.js`, `<name>.test.js`, and `_partials` are optional. |
 | Schema | Set `$schema` to `https://git.drupalcode.org/project/drupal/-/raw/HEAD/core/assets/schemas/v1/metadata.schema.json`. Set `name`, `description`, `group`, and `status`. Give every prop `type`, `title`, and `description`. Provide `examples`, `default`, or `enum` for each prop except `*__base_class`, `*__blockname`, `*__modifiers`, `*__additional_classes`, and `*__attributes`. Omit `data:` keys. Use distinct prop and slot names and declare a prop for each entry in `required`. |
-| Twig | Start with a `{# … #}` doc comment that names every prop and slot. Use stable IDs and follow the attribute conventions below. |
+| Twig | Start with a `{# … #}` doc comment that names every prop and slot. Use stable IDs, plain data, Twig 3 core syntax, `bem()`, and `add_attributes()`. Keep CMS references in integration docs. |
 | Stories | Include the `autodocs` tag and set `parameters.docs` from the sibling `.docs.js` module. Write stories without JSX. |
-| Docs | Use this heading order. `## Overview`, `## Anatomy & composition`, `## Variants`, `## Accessibility`, `## Content guidelines`, `## Drupal usage`, `## Theming`, `## Changes from 1.x`. Include `### Testing checklist` under Accessibility. Keep Twig imports out of `.docs.js`. |
+| Docs | Use this heading order. `## Overview`, `## Anatomy & composition`, `## Variants`, `## Accessibility`, `## Content guidelines`, `## Integration`, `## Theming`, `## Changes from 1.x`. Include `### Testing checklist` under Accessibility and `### Drupal` and `### WordPress` under Integration. Keep Twig imports out of `.docs.js`. |
 | Behavior JS | Call `once()` for JavaScript outside stories, docs, and tests. Select component elements by static `js-` classes. Declare each npm import in `npmDependencies` on every manifest entry whose install directory contains the file. |
 | SCSS | Use color roles and omit hex colors and 1.x token custom properties. Declare package imports using the same rules as behavior JavaScript. |
 | Global | Each `*.component.yml` has a unique basename. `system.emulsify.json` lists exactly the component directories and names only dependencies that exist. |
@@ -74,7 +74,7 @@ Edit source files and regenerate output with the appropriate build. Leave `compo
 
 ## Components with npm packages
 
-- Declare packages on component entries and match the effective range in the root `package.json` dependencies. Name each package in the component's Drupal usage documentation. The contract limits a runtime package to one importing component directory.
+- Declare packages on component entries and match the effective range in the root `package.json` dependencies. Name each package in the component's Integration section. The contract limits a runtime package to one importing component directory.
 - When install directories nest, declare the package on each applicable component entry. The CLI follows component dependencies. The 2.0 kit ships without any component npm declarations.
 - Installed stories, docs, and tests can import local files, Emulsify Core, and packages their component declares. Tests can also import Node built-ins. Keep Base and Layout runtime imports local. Shared helpers can import Emulsify Core.
 - Follow the installation, review, and build instructions in the [component npm package guide](docs/component-npm-packages.md).
@@ -100,7 +100,9 @@ render: renderTwig(
 
 ## Twig conventions
 
-- Pass CMS attributes through the component’s `<block>__attributes` prop. Use the same wiring for includes by path and by SDC ID.
+- Use Twig 3 core filters, functions, and tags, plus `bem()` and `add_attributes()`. Keep CMS filters, functions, object methods, render-array keys, and CMS terminology out of component Twig, including comments.
+- Pass plain maps, lists, and scalar values from the integration. Convert CMS attributes to a plain map for `<block>__attributes`. Use the same data for includes by path and by SDC ID. Pass links as URL strings and text. An empty item URL renders unlinked text.
+- Give translatable UI strings `<block>__<thing>_label` props or `<block>__<thing>_text` for visible copy. Repeat the English default in the schema and in Twig's `default` filter. Forward labels into partials from their parent. Translate labels before passing them to the component.
 - Prefix props with the block name in `snake_case`.
 - Express variants with data attributes and keep the markup structure consistent across variants.
 - Derive IDs from a stable prop. Avoid `random()`.
@@ -109,25 +111,35 @@ render: renderTwig(
 
 ### Wiring
 
+In a Drupal template, convert the caller's Attribute to a plain map and translate any UI labels you pass.
+
 ```twig
 {{ include('@components/offcanvas/offcanvas.twig', {
   offcanvas__attributes: attributes.toArray(),
   offcanvas__heading: content.field_heading,
+  offcanvas__close_label: 'Close'|t,
 }, with_context: false) }}
 ```
 
 For an SDC include, use the same prop map with the theme's SDC ID. For a PHP component render array (`#type` set to `component`), pass a plain array in the prefixed prop under `#props`, using `$attributes->toArray()`. Empty maps pass SDC prop validation. Verify the actual attachment, contextual links, and Layout Builder markup in Drupal.
 
+In WordPress, prepare plain data in PHP and pass it to Timber. For example, set `$context['close_label'] = __( 'Close', 'my-theme' );` and use the generated project's machine name in the include.
+
+```twig
+{% include 'my_project:offcanvas' with {
+  offcanvas__attributes: { id: 'filters-drawer-wrapper' },
+  offcanvas__heading: drawer_heading,
+  offcanvas__close_label: close_label,
+} only %}
+```
+
 ### Root
 
-Build the root attribute map in the component's own `<block>__attributes` prop. Normalize it first and feed existing caller classes into `bem()` before merging. Default `<block>__base_class` to the component's stock block class. Add a static `js-<block>` extra class when the root has a behavior.
+Default the component's `<block>__attributes` prop to `[]`. Feed existing caller classes into `bem()` before merging. Default `<block>__base_class` to the component's stock block class. Add a static `js-<block>` extra class when the root has a behavior.
 
 ```twig
 {% set offcanvas__base_class = offcanvas__base_class|default('offcanvas') %}
 {% set offcanvas__attributes = offcanvas__attributes|default([]) %}
-{% if offcanvas__attributes.toArray is defined %}
-  {% set offcanvas__attributes = offcanvas__attributes.toArray() %}
-{% endif %}
 {% set offcanvas__classes = offcanvas__attributes.class|default([]) %}
 {% if offcanvas__classes is not iterable %}
   {% set offcanvas__classes = [offcanvas__classes] %}
@@ -141,14 +153,11 @@ Build the root attribute map in the component's own `<block>__attributes` prop. 
 
 ### Sections
 
-Normalize and merge section-level attributes into `<block>__attributes` before forwarding it as `container__attributes`. The Container emits the CMS ID, classes, data, and contextual-link attributes on the section's outermost element. Keep the component's BEM classes and its behavior hook on an inner element.
+Default `<block>__attributes` to `[]` and merge any section-level attributes before forwarding the map as `container__attributes`. The Container emits the caller's ID, classes, data, and contextual-link attributes on the section's outermost element. Keep the component's BEM classes and its behavior hook on an inner element.
 
 ```twig
 {% set banner__base_class = banner__base_class|default('banner') %}
 {% set banner__attributes = banner__attributes|default([]) %}
-{% if banner__attributes.toArray is defined %}
-  {% set banner__attributes = banner__attributes.toArray() %}
-{% endif %}
 {% set banner_heading_id = banner__heading and banner__id is not empty ? 'banner-heading-' ~ banner__id : null %}
 {% if banner_heading_id %}
   {% set banner__attributes = banner__attributes|merge({ 'aria-labelledby': banner_heading_id }) %}
@@ -275,8 +284,8 @@ The generated token maps supply spacing, breakpoints, and typography. The global
 - Use `*.stories.js`, `*.docs.js`, `*.component.js`, `*.min.js`, or `*.test.js` for component files that stay out of the Vite JavaScript build. Treat other component `.js` files as Drupal assets. A leading underscore excludes SCSS partials only.
 - The first `bem()` or `add_attributes()` call consumes any generic `attributes` in its context. When that call builds a `class: bem()` entry, only the classes survive. Generic classes can also leak into isolated Twig.js includes, as the original Header did. Pass CMS attributes through `<block>__attributes`.
 - With SDC validation on, Drupal JSON-encodes props. A raw `Attribute` becomes a string and fails `type: object`. A class type rejects plain maps. Pass `attributes.toArray()` in Twig and `$attributes->toArray()` in PHP.
-- Normalize `<block>__attributes` with `toArray()` when it receives a Drupal `Attribute` object. Use `|default([])` before merging because Drupal passes `NULL` for empty props. The merge replaces the whole class key, so fold caller classes into `bem()` first.
-- Both renderers omit `null` attributes. Drupal also omits `''` and `[]`, which Storybook prints.
+- Convert Drupal Attribute and Url objects at the integration boundary, including inside nested data. Use `|default([])` before merging attributes because Drupal passes `NULL` for empty props. The merge replaces the whole class key, so fold caller classes into `bem()` first.
+- The renderers omit `null` attributes. Drupal also omits `''` and `[]`, which Storybook prints.
 - Twig.js writes `{% set %}` values into the render context. Give each test render a fresh context. Nested List previews can reuse the outer List context despite an isolated include. Pass `list__attributes: null` explicitly when rendering a nested List without caller attributes.
 - Storybook and Jest replace characters outside `[A-Za-z0-9_-]` in class names with hyphens, trim edge hyphens, and prefix a leading digit with an underscore. Drupal keeps class names as supplied. Start component class names with a lowercase letter and use lowercase letters, digits, hyphens, and underscores. Verify caller classes such as Tailwind utilities in Drupal.
 - Drupal validates props, applies component YAML defaults, and passes `NULL` for empty fields. Storybook skips validation and default application. Type optional props as nullable and normalize them before passing them to strictly typed children.
