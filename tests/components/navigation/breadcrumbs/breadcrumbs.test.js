@@ -47,3 +47,24 @@ test('renders mapped Drupal breadcrumbs and omits an empty trail', () => {
   expect(nav.querySelector('a').textContent).toBe('Home');
   expect(nav.querySelector('[aria-current]').textContent).toBe('Library');
 });
+
+test('keeps ancestor text when its destination is rejected', () => {
+  const trail = renderBreadcrumbs({
+    breadcrumbs__items: [
+      { text: 'Home', url: '/' },
+      { text: 'Events', url: 'JaVaScRiPt:alert(1)' },
+      { text: 'Workshops', href: '../workshops?type=wood&level=beginner' },
+      { text: 'Schedule' },
+    ],
+  });
+
+  expect(
+    [...trail.querySelectorAll('a')].map((link) => link.textContent),
+  ).toEqual(['Home', 'Workshops']);
+  expect(
+    trail.querySelector('li:nth-child(2) span:last-child').textContent,
+  ).toBe('Events');
+  expect(trail.innerHTML).toContain(
+    'href="../workshops?type=wood&amp;level=beginner"',
+  );
+});

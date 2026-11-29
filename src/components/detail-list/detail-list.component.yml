@@ -2,7 +2,7 @@ $schema: https://git.drupalcode.org/project/drupal/-/raw/HEAD/core/assets/schema
 name: Detail List
 description: Presents related facts in a ruled description list.
 group: Components
-status: experimental
+status: stable
 props:
   type: object
   properties:

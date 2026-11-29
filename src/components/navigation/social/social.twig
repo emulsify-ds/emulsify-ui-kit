@@ -1,10 +1,17 @@
 {#
- # - social__base_class: BEM base class. Defaults to social-nav.
- # Social media navigation with named links and decorative icons.
+ # A named list of links to social media profiles.
  #
- # Props: social__items, social__label, social__blockname, social__modifiers,
- # social__additional_classes, social__attributes.
- # Slots: social__items_content.
+ # Props:
+ # - social__items: Social media links with a title, a URL, and an optional icon name.
+ # - social__label: Accessible name for this navigation landmark.
+ # - social__blockname: Parent block name used to compose the navigation class.
+ # - social__modifiers: BEM modifiers applied to the navigation wrapper.
+ # - social__additional_classes: Additional CSS classes applied to the navigation wrapper.
+ # - social__base_class: Optional BEM base class for the component.
+ # - social__attributes: HTML attributes applied to the navigation wrapper.
+ #
+ # Slots:
+ # - social__items_content: Replace the rendered list items with accessible list items.
  #}
 {% set social__base_class = social__base_class|default('social-nav') %}
 {% set social__attributes = social__attributes|default([]) %}

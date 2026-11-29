@@ -1,4 +1,20 @@
+{% import '@base/_url.twig' as urls %}
 {% set example__base_class = example__base_class|default('example') %}
+{% set example__quick_links = {
+  '/accessibility': 'Accessibility Statement',
+  '/advising': 'Advising',
+  '/career-development': 'Career Development',
+  '/consumer-information': 'Consumer Info/Achievement',
+  '/contact': 'Contact Us',
+  '/covid-19': 'COVID-19 Response',
+  '/departments': 'Departments A-Z',
+  '/directory': 'Directory',
+  '/student-life/organizations': 'Find People',
+  '/technology': 'Information Technology',
+  '/student-life/lgbtq': 'LGBTQ+',
+  '/policies/non-discrimination': 'Non-Discrimination and Anti-Harassment Policy',
+  '/privacy': 'Privacy Policy',
+} %}
 {% set example__footer_attributes = {
   class: bem('footer', [], example__base_class),
   'data-component-theme': 'default dark',
@@ -25,19 +41,12 @@
         role: 'list',
       } %}
       <ul {{ add_attributes(example__quick_links_attributes) }}>
-        <li><a href="/accessibility">Accessibility Statement</a></li>
-        <li><a href="/advising">Advising</a></li>
-        <li><a href="/career-development">Career Development</a></li>
-        <li><a href="/consumer-information">Consumer Info/Achievement</a></li>
-        <li><a href="/contact">Contact Us</a></li>
-        <li><a href="/covid-19">COVID-19 Response</a></li>
-        <li><a href="/departments">Departments A-Z</a></li>
-        <li><a href="/directory">Directory</a></li>
-        <li><a href="/student-life/organizations">Find People</a></li>
-        <li><a href="/technology">Information Technology</a></li>
-        <li><a href="/student-life/lgbtq">LGBTQ+</a></li>
-        <li><a href="/policies/non-discrimination">Non-Discrimination and Anti-Harassment Policy</a></li>
-        <li><a href="/privacy">Privacy Policy</a></li>
+        {% for url, label in example__quick_links %}
+          {% set example__quick_link_attributes = {
+            href: urls.is_safe(url, ['http', 'https', 'mailto', 'tel']) == 'safe' ? url : null,
+          } %}
+          <li><a {{ add_attributes(example__quick_link_attributes) }}>{{ label }}</a></li>
+        {% endfor %}
       </ul>
     </nav>
   </div>

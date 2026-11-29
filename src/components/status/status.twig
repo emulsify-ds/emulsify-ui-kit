@@ -1,13 +1,21 @@
 {#
- # - status__base_class: BEM base class. Defaults to status.
- # Feedback messages grouped by urgency.
+ # Feedback messages with visible type labels and live-region roles.
  #
- # Props: status__messages (messages keyed by type), status__labels (label
- # overrides by type), status__dismissible (optional dismiss buttons),
- # status__info_label, status__success_label, status__warning_label,
- # status__error_label, status__dismiss_label, status__landmark_label,
- # status__blockname, status__modifiers, status__additional_classes,
- # status__attributes.
+ # Props:
+ # - status__messages: Messages by type. Each group contains text or rendered content.
+ # - status__labels: Optional translated labels keyed by message type.
+ # - status__dismissible: Show a separate dismiss button for each message group when JavaScript is active.
+ # - status__info_label: Label for informational messages.
+ # - status__success_label: Label for success messages.
+ # - status__warning_label: Label for warnings.
+ # - status__error_label: Label for errors.
+ # - status__dismiss_label: Text on the message dismissal button.
+ # - status__landmark_label: Accessible name for the group of status messages.
+ # - status__blockname: Optional parent BEM block name.
+ # - status__modifiers: BEM modifiers for the message wrapper.
+ # - status__additional_classes: Additional classes for the message wrapper.
+ # - status__base_class: Optional BEM base class for the component.
+ # - status__attributes: Attributes for the message wrapper.
  #}
 {% set status__base_class = status__base_class|default('status') %}
 {% set type_labels = {

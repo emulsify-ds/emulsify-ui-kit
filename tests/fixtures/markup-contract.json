@@ -1,4 +1,106 @@
 {
+  "openingComments": [
+    {
+      "name": "documents props and slots on separate lines",
+      "source": "{#\n # Renders an example.\n #\n # Props:\n # - example__title: Title text.\n #\n # Slots:\n # - example__body: Body content.\n #}",
+      "names": ["example__title", "example__body"]
+    },
+    {
+      "name": "rejects props listed together",
+      "source": "{#\n # Renders an example.\n # Props:\n # - example__title: Title text, example__other: Secondary text.\n #}",
+      "names": ["example__title", "example__other"],
+      "issue": "document example__other on its own line in the opening comment"
+    },
+    {
+      "name": "requires slot entries in the opening comment",
+      "source": "{#\n # Renders an example.\n #}\n{#\n # Slots:\n # - example__body: Body content.\n #}",
+      "names": ["example__body"],
+      "issue": "document example__body on its own line in the opening comment"
+    }
+  ],
+  "schemaMetadata": [
+    {
+      "name": "accepts a lowercase connective in a title case name",
+      "schema": {
+        "name": "Call to Action",
+        "group": "Components",
+        "status": "stable"
+      }
+    },
+    {
+      "name": "accepts experimental layout metadata",
+      "file": "src/layout/container/container.yml",
+      "schema": {
+        "name": "Container",
+        "group": "Layout",
+        "status": "experimental"
+      }
+    },
+    {
+      "name": "rejects an unknown SDC status",
+      "schema": { "name": "Example", "group": "Components", "status": "ready" },
+      "issue": "use an SDC status"
+    },
+    {
+      "name": "requires the navigation group for nested navigation components",
+      "file": "src/components/navigation/pager/pager.component.yml",
+      "schema": { "name": "Pager", "group": "Components", "status": "stable" },
+      "issue": "set group to Components/Navigation"
+    },
+    {
+      "name": "requires the layout group for primitives",
+      "file": "src/layout/grid/grid.yml",
+      "schema": { "name": "Grid", "group": "Components", "status": "stable" },
+      "issue": "set group to Layout"
+    },
+    {
+      "name": "requires the components group outside navigation and layout",
+      "schema": { "name": "Example", "group": "Layout", "status": "stable" },
+      "issue": "set group to Components"
+    },
+    {
+      "name": "rejects sentence case names",
+      "schema": {
+        "name": "Call to action",
+        "group": "Components",
+        "status": "stable"
+      },
+      "issue": "use title case for the schema name"
+    },
+    {
+      "name": "rejects Drupal in a component description",
+      "schema": {
+        "name": "Example",
+        "group": "Components",
+        "status": "stable",
+        "description": "Displays Drupal content."
+      },
+      "issue": "keep description platform-neutral"
+    },
+    {
+      "name": "rejects Drupal in a nested title",
+      "schema": {
+        "name": "Example",
+        "group": "Components",
+        "status": "stable",
+        "props": {
+          "properties": { "example": { "items": { "title": "Drupal item" } } }
+        }
+      },
+      "issue": "keep props.properties.example.items.title platform-neutral"
+    },
+    {
+      "name": "permits Drupal as example content",
+      "schema": {
+        "name": "Example",
+        "group": "Components",
+        "status": "stable",
+        "props": {
+          "properties": { "example": { "examples": [{ "title": "Drupal" }] } }
+        }
+      }
+    }
+  ],
   "inputs": [
     {
       "name": "declared props and slots",

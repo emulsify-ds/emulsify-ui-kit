@@ -1,20 +1,20 @@
 {#
- # - blockquote__base_class: BEM base class. Defaults to blockquote.
- # Quotation with an optional attribution caption.
+ # Presents a quotation and optional attribution as one figure.
  #
  # Props:
- # - blockquote__quote: Quoted text or rendered formatted content.
- # - blockquote__attribution: Optional primary attribution.
- # - blockquote__attribution_secondary: Optional secondary attribution.
- # - blockquote__style: bar-left, bar-right, or quote-left.
- # - blockquote__blockname: Optional parent BEM block.
+ # - blockquote__quote: The quoted text or a rendered formatted quotation.
+ # - blockquote__attribution: The speaker or author of the quotation.
+ # - blockquote__attribution_secondary: Optional source or context shown after the attribution.
+ # - blockquote__style: Shows a start bar, end bar, or decorative quotation mark.
+ # - blockquote__blockname: Optional parent BEM block for the figure.
  # - blockquote__modifiers: BEM modifiers for the figure.
- # - blockquote__additional_classes: Additional classes for the figure.
+ # - blockquote__additional_classes: Extra classes for the figure.
+ # - blockquote__base_class: Optional BEM base class for the component.
  # - blockquote__attributes: Additional attributes for the figure.
  #
  # Slots:
- # - blockquote__quote_content: Replaces the quote prop.
- # - blockquote__attribution_content: Replaces the attribution props.
+ # - blockquote__quote_content: Replaces the default quote with rendered markup.
+ # - blockquote__attribution_content: Replaces the text attribution with rendered markup.
  #}
 {% set blockquote__base_class = blockquote__base_class|default('blockquote') %}
 {% set blockquote__style = blockquote__style in ['bar-left', 'bar-right', 'quote-left'] ? blockquote__style : 'bar-left' %}

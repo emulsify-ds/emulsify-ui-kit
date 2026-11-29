@@ -25,7 +25,7 @@ props:
     callout__text:
       type: [string, object, array, 'null']
       title: Text
-      description: Supporting copy or processed Drupal content.
+      description: Supporting copy or processed rich text.
       examples: ['Join a free workshop and learn a skill from a local maker.']
     callout__ctas:
       type: [array, 'null']

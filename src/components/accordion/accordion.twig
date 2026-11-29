@@ -1,15 +1,32 @@
 {#
- # - accordion__base_class: BEM base class. Defaults to accordion.
- # Section props: accordion__id, accordion__heading, accordion__heading_level,
- # accordion__text, accordion__width, accordion__alignment, accordion__theme,
- # accordion__theme__variation, accordion__bg_color, accordion__spacing,
- # accordion__container__modifiers.
- # Disclosure props: accordion__items, accordion__item__heading_level.
- # Bulk controls: accordion__show_controls, accordion__controls_label,
- # accordion__expand_all_label, accordion__collapse_all_label.
- # Wrapper props: accordion__blockname, accordion__modifiers,
- # accordion__additional_classes, accordion__attributes.
- # Slot: accordion__items_content overrides the generated items.
+ # A group of independently expandable panels with optional bulk controls.
+ #
+ # Props:
+ # - accordion__id: Unique instance ID formed from letters and digits separated by single hyphens or underscores.
+ # - accordion__heading: Optional heading above the accordion.
+ # - accordion__heading_level: Level for the introductory heading in the page outline.
+ # - accordion__text: Optional introductory content above the panels.
+ # - accordion__items: Labels and panel content, each with an ID unique within the accordion.
+ # - accordion__item__heading_level: Heading level for each disclosure. Defaults to one below the section heading, or level 2 without a section heading.
+ # - accordion__show_controls: Enable the optional controls for expanding or collapsing every panel.
+ # - accordion__controls_label: Accessible name for the group of bulk controls.
+ # - accordion__expand_all_label: Visible label for the button that opens all panels.
+ # - accordion__collapse_all_label: Visible label for the button that closes all panels.
+ # - accordion__width: Width of the shared layout container.
+ # - accordion__alignment: Horizontal alignment of the layout container.
+ # - accordion__theme: Theme for the section. Omit to inherit.
+ # - accordion__theme__variation: Light or dark variation of the theme.
+ # - accordion__bg_color: Paint the shared container's theme background.
+ # - accordion__spacing: Vertical spacing around the section.
+ # - accordion__container__modifiers: BEM modifiers applied to the container.
+ # - accordion__blockname: Optional parent BEM block name.
+ # - accordion__modifiers: BEM modifiers applied to the accordion wrapper.
+ # - accordion__additional_classes: Extra CSS classes for the accordion wrapper.
+ # - accordion__base_class: Optional BEM base class for the component.
+ # - accordion__attributes: Additional HTML attributes for the accordion wrapper.
+ #
+ # Slots:
+ # - accordion__items_content: Composed disclosures, typically rendered through the Accordion item partial.
  #}
 
 {% set accordion__base_class = accordion__base_class|default('accordion') %}

@@ -1,7 +1,7 @@
 $schema: https://git.drupalcode.org/project/drupal/-/raw/HEAD/core/assets/schemas/v1/metadata.schema.json
 name: Breadcrumbs
 description: An ordered trail of links that ends at the current page.
-group: Components
+group: Components/Navigation
 status: stable
 props:
   type: object
@@ -9,7 +9,7 @@ props:
     breadcrumbs__items:
       type: [array, 'null']
       title: Breadcrumb items
-      description: Drupal breadcrumb items in ancestor-to-current-page order, with text and an optional URL.
+      description: Breadcrumb items in ancestor-to-current-page order, with text and an optional URL.
       items:
         type: object
         properties:

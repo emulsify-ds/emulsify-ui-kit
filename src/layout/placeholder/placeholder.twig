@@ -1,12 +1,14 @@
 {#
- # - placeholder__base_class: BEM base class. Defaults to placeholder.
-  Placeholder
-  - placeholder__text: Visible text for the sample area.
-  - placeholder__blockname: Optional parent BEM block.
-  - placeholder__modifiers: BEM modifiers for the root.
-  - placeholder__additional_classes: Additional classes for the root.
-  - placeholder__attributes: Attributes for the root.
-#}
+ # A labeled sample area for demonstrating a layout.
+ #
+ # Props:
+ # - placeholder__text: Visible label for the sample area.
+ # - placeholder__modifiers: BEM modifiers for the placeholder.
+ # - placeholder__additional_classes: CSS classes to add to the outer element.
+ # - placeholder__base_class: Optional BEM base class for the component.
+ # - placeholder__blockname: Parent BEM block to nest the placeholder under.
+ # - placeholder__attributes: HTML attributes to add to the outer element.
+ #}
 {% set placeholder__base_class = placeholder__base_class|default('placeholder') %}
 {% set placeholder__attributes = placeholder__attributes|default([]) %}
 {% set placeholder__classes = placeholder__attributes.class|default([]) %}

@@ -1,8 +1,17 @@
 {#
- # - code__base_class: BEM base class. Defaults to code.
- # Props: code__content, code__label, code__blockname, code__modifiers,
- # code__additional_classes, code__attributes.
- # Slot: code__snippet_content.
+ # Displays a literal code sample with its original whitespace.
+ #
+ # Props:
+ # - code__content: Literal source to display in the code block.
+ # - code__label: Accessible name for the scrollable code sample region.
+ # - code__blockname: Optional BEM block name for the code panel.
+ # - code__modifiers: Additional BEM variants for the code panel.
+ # - code__additional_classes: CSS classes appended to the panel.
+ # - code__base_class: Optional BEM base class for the component.
+ # - code__attributes: Attributes for the preformatted panel, including an optional accessible label.
+ #
+ # Slots:
+ # - code__snippet_content: Author-controlled markup for the sample, such as syntax highlighting spans.
  #}
 {% set code__base_class = code__base_class|default('code') %}
 {% set code__attributes = code__attributes|default([]) %}

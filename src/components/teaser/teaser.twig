@@ -1,20 +1,43 @@
 {#
- # - teaser__base_class: BEM base class. Defaults to teaser.
- # A standalone preview of one destination.
+ # A compact summary that links to one destination from its heading.
  #
- # Content props: teaser__heading, teaser__heading_level, teaser__url,
- # teaser__overline, teaser__subheading, teaser__content, teaser__meta,
- # teaser__ctas.
- # Media props: teaser__show_media, teaser__media__shape,
- # teaser__media__alignment, teaser__image__src, teaser__image__alt,
- # teaser__image__decorative, teaser__image__srcset, teaser__image__sizes,
- # teaser__image__sources, teaser__image__width, teaser__image__height,
- # teaser__image__loading, teaser__image__title, teaser__image__caption,
- # teaser__image__credit.
- # Wrapper props: teaser__element, teaser__id, teaser__layout, teaser__style,
- # teaser__blockname, teaser__modifiers, teaser__additional_classes,
- # teaser__attributes.
- # Slots: teaser__media_content, teaser__summary_content.
+ # Props:
+ # - teaser__heading: Short, descriptive heading and link label.
+ # - teaser__heading_level: Heading level that fits the surrounding content.
+ # - teaser__url: Location linked from the heading. The first CTA URL can supply this when it is omitted.
+ # - teaser__overline: Short category or label above the heading.
+ # - teaser__subheading: Supporting text immediately below the heading.
+ # - teaser__content: Plain-text summary of the destination.
+ # - teaser__meta: Pairs of descriptive labels and values.
+ # - teaser__ctas: Up to two optional visual labels for the heading destination.
+ # - teaser__element: Use an article for a standalone summary or a div for generic grouping.
+ # - teaser__id: Unique suffix used for the teaser wrapper ID.
+ # - teaser__layout: Arrange media and text vertically or alongside one another when space permits.
+ # - teaser__style: Visual treatment for the teaser and its media.
+ # - teaser__show_media: Render the image or media slot when available.
+ # - teaser__media__shape: Crop applied to the image.
+ # - teaser__media__alignment: Side occupied by media in the inline layout.
+ # - teaser__image__src: URL of the fallback image.
+ # - teaser__image__alt: Description of meaningful media. Use an empty string for a decorative image.
+ # - teaser__image__decorative: Use empty alternative text for an image that adds no information.
+ # - teaser__image__srcset: Comma-separated image candidates and their widths or pixel densities.
+ # - teaser__image__sizes: Browser slot sizes for width-based responsive images.
+ # - teaser__image__sources: Ordered art direction or format alternatives for the main image.
+ # - teaser__image__width: Intrinsic width of the fallback image in pixels.
+ # - teaser__image__height: Intrinsic height of the fallback image in pixels.
+ # - teaser__image__loading: Use eager loading for an image above the fold.
+ # - teaser__image__title: Optional supplementary title for the image.
+ # - teaser__image__caption: Visible caption below the image.
+ # - teaser__image__credit: Visible attribution below the image.
+ # - teaser__blockname: Parent block for the teaser BEM class.
+ # - teaser__modifiers: Optional modifier classes for the wrapper.
+ # - teaser__additional_classes: Extra classes for the wrapper.
+ # - teaser__base_class: Optional BEM base class for the component.
+ # - teaser__attributes: Additional wrapper attributes.
+ #
+ # Slots:
+ # - teaser__media_content: Unlinked media that replaces the default image.
+ # - teaser__summary_content: Formatted content without additional links that replaces the default summary.
  #}
 {% set teaser__base_class = teaser__base_class|default('teaser') %}
 {% set element = teaser__element == 'div' ? 'div' : 'article' %}

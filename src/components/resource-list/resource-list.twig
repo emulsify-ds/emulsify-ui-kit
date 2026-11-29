@@ -1,16 +1,24 @@
 {#
- # A section of resource links with an optional heading and metadata.
+ # Lists links to related resources with optional publication dates and file details.
  #
  # Props:
- # - resource_list__heading, resource_list__heading_level: Optional section heading and its level.
- # - resource_list__items: Resource title, URL, and optional type, date, datetime, file_type, and file_size.
- # - resource_list__base_class, resource_list__blockname, resource_list__modifiers,
- #   resource_list__additional_classes: BEM classes for the component inside the container.
- # - resource_list__attributes: Caller attributes for the outer container.
- # - resource_list__width, resource_list__theme, resource_list__theme__variation,
- #   resource_list__bg_color, resource_list__spacing, resource_list__id,
- #   resource_list__container__modifiers: Shared container controls.
+ # - resource_list__heading: Optional heading above the resources.
+ # - resource_list__heading_level: Select the heading level that fits the page outline.
+ # - resource_list__items: Links in reading order with optional type, date, file format, and size.
+ # - resource_list__base_class: BEM base class for the component.
+ # - resource_list__blockname: Optional parent BEM block name.
+ # - resource_list__modifiers: BEM modifiers for the component.
+ # - resource_list__additional_classes: Extra class names for the component.
+ # - resource_list__attributes: Caller attributes for the outermost element.
+ # - resource_list__width: Maximum inline size of the inner wrapper.
+ # - resource_list__theme: Theme name. Leaving both theme props unset inherits the surrounding theme.
+ # - resource_list__theme__variation: Color variation for the chosen theme.
+ # - resource_list__bg_color: Paint the active theme background on the outer wrapper.
+ # - resource_list__spacing: Section padding multiplier. Edge variants apply that multiplier to the named edge.
+ # - resource_list__id: Stable page-unique suffix for the section anchor and heading ID.
+ # - resource_list__container__modifiers: BEM modifier names for the container.
  #}
+{% import '@base/_url.twig' as urls %}
 {% set resource_list__base_class = resource_list__base_class|default('resource-list') %}
 {% set resource_list_heading = resource_list__heading|default('')|trim %}
 {% set resource_list_heading_level = resource_list__heading_level in [2, 3, 4, 5, 6] ? resource_list__heading_level : 2 %}
@@ -24,9 +32,8 @@
   {% for item in resource_list__items|default([]) %}
     {% set title = item.title|default('')|trim %}
     {% set url = item.url|default('')|trim %}
-    {% set url_prefix = url|split(':')|first %}
-    {% if ':' in url and '/' not in url_prefix and '?' not in url_prefix and '#' not in url_prefix and url_prefix|lower not in ['http', 'https', 'mailto', 'tel'] %}
-      {% set url = '' %}
+    {% if urls.is_safe(url, ['http', 'https', 'mailto', 'tel']) != 'safe' %}
+      {% set url = null %}
     {% endif %}
     {% if title and url %}
       {% set type = item.type|default('')|trim %}

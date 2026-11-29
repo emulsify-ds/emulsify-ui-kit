@@ -34,6 +34,7 @@ import {
   checkTwigIncludes,
   checkTwigPortability,
 } from './twig-portability.mjs';
+import { checkTwigUrls } from './twig-urls.mjs';
 
 const root = resolve(import.meta.dirname, '..');
 const componentRoot = join(root, 'src/components');
@@ -56,6 +57,11 @@ const readJson = (path) => JSON.parse(read(path));
 const legacyProperties = new Set(
   readJson(join(import.meta.dirname, 'fixtures/1x-token-names.json')),
 );
+// Values defined by the SDC metadata schema.
+const componentStatuses = ['experimental', 'stable', 'deprecated', 'obsolete'];
+const minorTitleWords = new Set(
+  'a an and as at but by for in of on or so the to with'.split(' '),
+);
 
 const isMapping = (value) =>
   value !== null && typeof value === 'object' && !Array.isArray(value);
@@ -74,10 +80,47 @@ function* yamlEntries(mapping, path = '', ancestors = new Set()) {
   ancestors.add(mapping);
   for (const [key, value] of Object.entries(mapping)) {
     const entryPath = path ? `${path}.${key}` : key;
-    yield { key, path: entryPath };
+    yield { key, path: entryPath, value };
     yield* yamlEntries(value, entryPath, ancestors);
   }
   ancestors.delete(mapping);
+}
+
+function checkSchemaMetadata(schema, file, issue) {
+  if (isText(schema.status) && !componentStatuses.includes(schema.status)) {
+    issue(`use an SDC status: ${componentStatuses.join(', ')}`);
+  }
+
+  const group = file.startsWith('src/layout/')
+    ? 'Layout'
+    : file.startsWith('src/components/navigation/')
+      ? 'Components/Navigation'
+      : 'Components';
+  if (isText(schema.group) && schema.group !== group)
+    issue(`set group to ${group}`);
+
+  if (isText(schema.name)) {
+    const words = schema.name.trim().split(/[\s-]+/);
+    const hasLowercaseWord = words.some(
+      (word, index) =>
+        !/^[\p{Lu}\p{N}]/u.test(word) &&
+        !(index > 0 && index < words.length - 1 && minorTitleWords.has(word)),
+    );
+    if (hasLowercaseWord) issue('use title case for the schema name');
+  }
+
+  for (const { key, path, value } of yamlEntries(schema)) {
+    if (
+      (key === 'title' || key === 'description' || path === 'name') &&
+      !/(?:^|\.)(?:examples|default|enum|const)(?:\.|$)/.test(path) &&
+      typeof value === 'string' &&
+      /\bdrupal\b/i.test(value)
+    ) {
+      issue(
+        `keep ${path} platform-neutral and move Drupal details into the Integration docs`,
+      );
+    }
+  }
 }
 
 function checkBehaviorLibraries(schema, issue) {
@@ -93,7 +136,7 @@ function checkBehaviorLibraries(schema, issue) {
   }
 }
 
-function checkSchema(source, block, issue, needsBehaviorLibraries) {
+function checkSchema(source, block, file, issue, needsBehaviorLibraries) {
   let schema;
   const empty = { props: [], slots: [] };
   try {
@@ -110,6 +153,7 @@ function checkSchema(source, block, issue, needsBehaviorLibraries) {
   for (const field of ['name', 'description', 'group', 'status']) {
     if (!isText(schema[field])) issue(`set ${field}`);
   }
+  checkSchemaMetadata(schema, file, issue);
 
   const props = schema.props?.properties ?? {};
   const slots = schema.slots ?? {};
@@ -169,10 +213,12 @@ function checkTwig(source, names, issue) {
     if (!comment) {
       issue('start with a Twig doc comment');
     } else {
-      const documented = new Set(comment.match(/[\w-]+/g));
+      const documented = new Set(
+        [...comment.matchAll(/^ # - ([^\s:]+):/gm)].map(([, name]) => name),
+      );
       for (const name of new Set(names)) {
         if (!documented.has(name))
-          issue(`document ${name} in the opening comment`);
+          issue(`document ${name} on its own line in the opening comment`);
       }
     }
   }
@@ -424,6 +470,7 @@ function checkComponent(path, schemas, expectedSchema, componentDirectories) {
     const declared = checkSchema(
       read(join(path, schema)),
       name.replaceAll('-', '_'),
+      posixPath(relative(root, join(path, schema))),
       record(schema),
       schema === expectedSchema && schema.endsWith(schemaSuffix) && hasBehavior,
     );
@@ -707,6 +754,7 @@ test('templates and component integration docs follow the portability contract',
     if (file.endsWith('.twig')) {
       checkTwigPortability(source, issue);
       checkTwigIncludes(source, join(root, file), twigIncludes, issue);
+      checkTwigUrls(source, posixPath(file), issue);
     } else {
       const program = parseProgram(source, file, issue);
       if (program) checkIntegration(docMarkdown(program), issue);
@@ -720,6 +768,8 @@ test('markup contract fixtures', async (context) => {
     join(import.meta.dirname, 'fixtures/markup-contract.json'),
   );
   const checks = {
+    openingComments: ({ source, names }, record) =>
+      checkTwig(source, names, record),
     twig: ({ source, props }, record) =>
       checkTwigAttributes(source, new Set(props), record),
     inputs: ({ source, names = [] }, record) =>
@@ -741,6 +791,10 @@ test('markup contract fixtures', async (context) => {
         record,
       ),
     baseClass: ({ props }, record) => checkBaseClass(props, 'example', record),
+    schemaMetadata: (
+      { schema, file = 'src/components/example/example.component.yml' },
+      record,
+    ) => checkSchemaMetadata(schema, file, record),
     behaviorLibraries: ({ schema }, record) =>
       checkBehaviorLibraries(schema, record),
   };

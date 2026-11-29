@@ -1,28 +1,36 @@
 {#
- # - audio_player__base_class: BEM base class. Defaults to audio-player.
- # Native audio with user-controlled playback and an optional transcript link.
+ # Native audio playback with an optional link to a transcript.
  #
- # Props: audio_player__sources, audio_player__label, audio_player__preload,
- # audio_player__loop, audio_player__muted, audio_player__no_download,
- # audio_player__transcript_url, audio_player__transcript_label,
- # audio_player__unsupported_text, audio_player__fallback_link_text,
- # audio_player__blockname, audio_player__modifiers,
- # audio_player__additional_classes, audio_player__attributes.
+ # Props:
+ # - audio_player__sources: Ordered audio URLs or source objects for different formats.
+ # - audio_player__label: Accessible name distinguishing this audio player.
+ # - audio_player__preload: Browser loading hint for the audio file.
+ # - audio_player__loop: Repeat playback after a listener starts it.
+ # - audio_player__muted: Start with the audio muted.
+ # - audio_player__no_download: Hide the download option where the browser supports it and omit the fallback file link.
+ # - audio_player__transcript_url: Link to an equivalent written description or transcript.
+ # - audio_player__transcript_label: Optional specific label for the transcript link.
+ # - audio_player__unsupported_text: Text for browsers without the audio player when downloads are disabled.
+ # - audio_player__fallback_link_text: Text of the source link in browsers without the audio player.
+ # - audio_player__blockname: Optional parent BEM block name.
+ # - audio_player__modifiers: BEM modifiers for the player wrapper.
+ # - audio_player__additional_classes: Additional classes for the player wrapper.
+ # - audio_player__base_class: Optional BEM base class for the component.
+ # - audio_player__attributes: Attributes for the player wrapper.
  #}
+{% import '@base/_url.twig' as urls %}
 {% set audio_player__base_class = audio_player__base_class|default('audio-player') %}
 {% set sources = [] %}
 {% for source in audio_player__sources|default([]) %}
   {% set source_url = (source is iterable ? source.src : source)|default('')|trim %}
-  {% set source_prefix = source_url|split(':')|first %}
-  {% if source_url and (':' not in source_url or '/' in source_prefix or '?' in source_prefix or '#' in source_prefix or source_prefix|lower in ['http', 'https']) %}
+  {% if urls.is_safe(source_url, ['http', 'https']) == 'safe' %}
     {% set sources = sources|merge([{src: source_url, type: source.type|default(null)}]) %}
   {% endif %}
 {% endfor %}
 
 {% set transcript_url = audio_player__transcript_url|default('')|trim %}
-{% set transcript_prefix = transcript_url|split(':')|first %}
-{% if ':' in transcript_url and '/' not in transcript_prefix and '?' not in transcript_prefix and '#' not in transcript_prefix and transcript_prefix|lower not in ['http', 'https'] %}
-  {% set transcript_url = '' %}
+{% if urls.is_safe(transcript_url, ['http', 'https']) != 'safe' %}
+  {% set transcript_url = null %}
 {% endif %}
 
 {% if sources or transcript_url %}

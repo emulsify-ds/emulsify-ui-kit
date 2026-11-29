@@ -16,9 +16,6 @@ import template from './banner.twig';
 
 const widthControls = createContainerWidthControls();
 const themeControls = createContainerThemeControls();
-const captions = encodeURIComponent(
-  'WEBVTT\n\n00:00:00.000 --> 00:00:05.000\nA bee moves across a flower.\n',
-);
 
 export default {
   title: 'Components/Banner',
@@ -60,7 +57,7 @@ export const Video = {
     ],
     banner__video__tracks: [
       {
-        src: `data:text/vtt,${captions}`,
+        src: 'assets/video/flower.en.vtt',
         kind: 'captions',
         srclang: 'en',
         label: 'English',

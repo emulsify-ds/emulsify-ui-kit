@@ -1,7 +1,7 @@
 $schema: https://git.drupalcode.org/project/drupal/-/raw/HEAD/core/assets/schemas/v1/metadata.schema.json
 name: Pager
 description: An accessible full or mini pager with numbered pages and optional edge controls.
-group: Components
+group: Components/Navigation
 status: stable
 props:
   type: object
@@ -9,7 +9,7 @@ props:
     pager__items:
       type: [object, 'null']
       title: Page items
-      description: Drupal pager links keyed by first, previous, next, last, or page number under pages. A mini pager can supply a nested current number.
+      description: Pager links keyed by first, previous, next, last, or page number under pages. A mini pager can supply a nested current number.
       default: null
       examples:
         - pages: &first_pages

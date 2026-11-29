@@ -1,19 +1,31 @@
 {#
- # - search__base_class: BEM base class. Defaults to search.
- # Search form with an optional disclosure.
+ # A labelled search form with a submit button and an optional disclosure.
  #
- # Props: search__id, search__label, search__placeholder, search__show_label,
- # search__action, search__input_name, search__submit_label,
- # search__show_toggle, search__toggle_label, search__landmark_label,
- # search__blockname, search__modifiers, search__additional_classes,
- # search__attributes.
- # Slots: search__form_content.
+ # Props:
+ # - search__id: Stable, unique ID for the landmark controlled by the optional disclosure.
+ # - search__label: Accessible name of the search input.
+ # - search__placeholder: Optional example query for the search input.
+ # - search__show_label: Display the field label visually.
+ # - search__action: Destination that receives the GET query.
+ # - search__input_name: Query parameter used for the search term.
+ # - search__submit_label: Label shown on the submit button.
+ # - search__show_toggle: Add a disclosure button for the form when a panel ID is set.
+ # - search__toggle_label: Label shown on the disclosure button.
+ # - search__landmark_label: Name that distinguishes the search landmark.
+ # - search__blockname: Parent block name used to compose the search class.
+ # - search__modifiers: BEM modifiers applied to the wrapper.
+ # - search__additional_classes: Additional CSS classes applied to the wrapper.
+ # - search__base_class: Optional BEM base class for the component.
+ # - search__attributes: HTML attributes applied to the wrapper.
+ #
+ # Slots:
+ # - search__form_content: Replace the default form with a labelled search form.
  #}
+{% import '@base/_url.twig' as urls %}
 {% set search__id = search__id|default('')|trim %}
 {% set search__show_toggle = search__show_toggle is same as(true) and search__id %}
 {% set search__action = search__action|default('/search')|trim %}
-{% set action_prefix = search__action|split(':')|first %}
-{% if ':' in search__action and '/' not in action_prefix and '?' not in action_prefix and '#' not in action_prefix and action_prefix|lower not in ['http', 'https'] %}
+{% if urls.is_safe(search__action, ['http', 'https']) != 'safe' %}
   {% set search__action = '/search' %}
 {% endif %}
 

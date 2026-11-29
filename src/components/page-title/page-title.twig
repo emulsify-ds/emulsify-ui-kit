@@ -1,24 +1,32 @@
 {#
- # - page_title__base_class: BEM base class. Defaults to page-title.
- # Page introduction with the page's h1 and optional supporting material.
+ # The page heading with optional breadcrumbs, supporting content, actions, and media.
  #
  # Props:
- # - page_title__heading: Required page heading.
- # - page_title__overline, page_title__overline__url: Short label and optional link.
- # - page_title__subheading: Supporting text.
- # - page_title__ctas: Up to two actions with content, url, icon, and icon_position.
- # - page_title__layout: Inline or stacked media layout.
- # - page_title__media_alignment: Left or right media placement in the inline layout.
- # - page_title__width, page_title__alignment, page_title__theme,
- #   page_title__theme__variation, page_title__bg_color, page_title__spacing,
- #   page_title__id, page_title__container__modifiers: Shared Container controls.
- # - page_title__blockname, page_title__modifiers, page_title__additional_classes,
- #   page_title__attributes: Wrapper classes and attributes.
+ # - page_title__heading: The primary heading for the page. Rendered as an h1.
+ # - page_title__overline: A short category or context label above the heading.
+ # - page_title__overline__url: Optional destination for the overline label.
+ # - page_title__subheading: Short supporting text beneath the page heading.
+ # - page_title__ctas: Up to two links to the main tasks on the page.
+ # - page_title__layout: Position the media beside the heading on wide layouts or stack it below.
+ # - page_title__media_alignment: Place the media to the left or right of the copy in the inline layout.
+ # - page_title__width: Width of the page title container.
+ # - page_title__alignment: Alignment of the container's inner wrapper.
+ # - page_title__theme: Container theme name. Inherits the surrounding theme when omitted.
+ # - page_title__theme__variation: Light or dark color roles.
+ # - page_title__bg_color: Paint the section with the active theme's background color.
+ # - page_title__spacing: Container spacing preset for the page title.
+ # - page_title__id: Stable anchor suffix for the surrounding container.
+ # - page_title__container__modifiers: BEM modifiers applied to the container.
+ # - page_title__blockname: Parent block used for the Page Title BEM class.
+ # - page_title__modifiers: Optional BEM modifiers for the Page Title wrapper.
+ # - page_title__additional_classes: Additional classes for the Page Title wrapper.
+ # - page_title__base_class: Optional BEM base class for the component.
+ # - page_title__attributes: Additional HTML attributes for the Page Title wrapper.
  #
  # Slots:
- # - page_title__breadcrumbs_content: Optional navigation trail.
- # - page_title__description_content: Formatted content below the subheading.
- # - page_title__media_content: Composed image or video.
+ # - page_title__breadcrumbs_content: An optional navigation trail before the heading.
+ # - page_title__description_content: Optional formatted text below the subheading.
+ # - page_title__media_content: Optional composed image or video. Supply an alternative for meaningful media.
  #}
 
 {% set page_title__base_class = page_title__base_class|default('page-title') %}

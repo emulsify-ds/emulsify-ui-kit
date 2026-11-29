@@ -48,6 +48,7 @@ function scaffold(name, section, behavior) {
   const bem = (extraClasses) =>
     `bem(${baseClass}, ${prop('modifiers')}, ${prop('blockname')}, ${extraClasses})`;
   const slot = prop('body_content');
+  const slotDescription = 'Content to display in place of the text prop.';
   const properties = {
     [prop('text')]: {
       type: ['string', 'object', 'array', 'null'],
@@ -110,7 +111,7 @@ function scaffold(name, section, behavior) {
       slots: {
         [slot]: {
           title: 'Body content',
-          description: 'Content to display in place of the text prop.',
+          description: slotDescription,
         },
       },
     },
@@ -152,12 +153,14 @@ ${sectionPropNames.map((key) => `  ${containerKey(key)}: ${prop(key)},`).join('\
 `;
   const template = `{#
  # ${description}
+ #
  # Props:
 ${Object.entries(properties)
   .map(([key, definition]) => ` # - ${key}: ${definition.description}`)
   .join('\n')}
- # Slot:
- # - ${slot}: Custom body markup.
+ #
+ # Slots:
+ # - ${slot}: ${slotDescription}
  #}
 
 {% set ${baseClass} = ${baseClass}|default('${name}') %}

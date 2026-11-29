@@ -1,15 +1,18 @@
 {#
- # - icon__name: SVG filename without the extension in assets/icons.
- # - icon__id: Instance ID prefix for the accessible title and description.
- # - icon__title: Accessible name for a meaningful icon.
- # - icon__desc: Optional description for a meaningful icon.
- # - icon__decorative: Explicitly hide the SVG from assistive technologies.
- # - icon__role: Accessible role for a meaningful icon. Defaults to img.
- # - icon__base_class: Base class for the BEM name. Defaults to icon.
- # - icon__blockname: Parent block for a BEM element.
- # - icon__modifiers: Additional BEM modifiers.
- # - icon__additional_classes: Additional CSS classes.
- # - icon__attributes: Additional SVG attributes.
+ # Inline SVG drawn from the icon assets.
+ #
+ # Props:
+ # - icon__name: SVG filename in the icon assets, without the extension.
+ # - icon__id: Unique prefix for this instance's title and description IDs.
+ # - icon__title: Accessible name for a meaningful icon. Icons without a name are decorative.
+ # - icon__desc: Additional information about a meaningful icon.
+ # - icon__decorative: Hide the icon from assistive technologies even when a title is provided.
+ # - icon__role: Role for a meaningfully named SVG.
+ # - icon__base_class: Element or block name passed to BEM.
+ # - icon__blockname: Parent block to use for a BEM element.
+ # - icon__modifiers: BEM modifiers on the SVG.
+ # - icon__additional_classes: Additional CSS classes on the SVG.
+ # - icon__attributes: Extra SVG attributes such as data attributes.
  #}
 {% set icon__name = icon__name|default('') %}
 {% if icon__name matches '/^[a-z0-9][a-z0-9_-]*$/' %}

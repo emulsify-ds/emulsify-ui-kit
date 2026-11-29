@@ -1,42 +1,45 @@
 {#
- # - container__base_class: BEM base class. Defaults to container.
- # Section layout wrapper.
+ # Constrains section content and applies a theme and vertical spacing.
  #
  # Props:
- # - container__element: Wrapper element. Defaults to div.
- # - container__id: Anchor suffix rendered as section-{id}.
- # - container__width: narrow, content, wide, or full.
- # - container__alignment: left, center, or right.
- # - container__theme: Theme name, inherited when omitted.
- # - container__theme__variation: light or dark.
- # - container__bg_color: Paint the active theme background.
- # - container__spacing: none, quarter, half, one to four, and edge variants.
- # - container__layout: stacked or inline.
- # - container__style: none or contained.
- # - container__align_intro: Alignment of text within the introduction.
- # - container__overline: Short text above the heading.
- # - container__heading: Heading content.
- # - container__heading_level: Heading level from 2 to 6.
- # - container__subheading: Supporting text below the heading.
- # - container__text: Introduction body text or rendered rich text.
- # - container__link__url: Destination for the introduction link.
- # - container__link__content: Label for the introduction link.
- # - container__intro__after: Place the introduction after the content.
- # - container__placeholder_text: Fallback text when the content slot is empty.
- # - container__blockname: Optional parent block name for the wrapper class.
- # - container__modifiers / container__additional_classes / container__attributes:
- #   Wrapper class and attribute overrides.
- # - container__inner_modifiers / container__inner__additional_classes /
- #   container__inner__attributes: Inner wrapper class and attribute overrides.
- # - container__heading__modifiers / container__heading__additional_classes:
- #   Heading class overrides.
+ # - container__element: Semantic HTML element for the outer wrapper.
+ # - container__id: Stable page-unique suffix for the section anchor.
+ # - container__width: Maximum inline size of the inner wrapper.
+ # - container__alignment: Horizontal placement of the inner wrapper.
+ # - container__theme: Theme name. Leaving both theme props unset inherits the surrounding theme.
+ # - container__theme__variation: Color variation for the chosen theme. Defaults to light when a theme is set.
+ # - container__bg_color: Paint the active theme background on the outer wrapper.
+ # - container__spacing: Section padding multiplier. An edge variant applies that multiplier to the named edge, with normal padding on the opposite edge.
+ # - container__layout: Stack the introduction and content or lay them out side by side at the medium container breakpoint.
+ # - container__style: The contained style gives the inner wrapper a themed background and inset padding.
+ # - container__align_intro: Text alignment inside the introduction.
+ # - container__overline: Short lead-in above the heading.
+ # - container__heading: Heading text or a render array.
+ # - container__heading_level: Level of the heading in the page outline.
+ # - container__subheading: Supporting text or a render array placed below the heading.
+ # - container__text: Trusted rich text or a render array for the introduction.
+ # - container__link__url: Destination for the optional introduction link.
+ # - container__link__content: Descriptive label for the optional introduction link.
+ # - container__intro__after: Place the introduction after the main content in reading order.
+ # - container__placeholder_text: Text displayed when the main content slot is empty.
+ # - container__blockname: Parent BEM block name for the wrapper class.
+ # - container__modifiers: BEM modifier names for the container.
+ # - container__additional_classes: Extra class names on the wrapper.
+ # - container__base_class: Optional BEM base class for the component.
+ # - container__attributes: Additional HTML attributes on the outer wrapper.
+ # - container__inner_modifiers: BEM modifier names for the inner wrapper.
+ # - container__inner__additional_classes: Extra class names on the inner wrapper.
+ # - container__inner__attributes: Additional HTML attributes on the inner wrapper.
+ # - container__heading__modifiers: BEM modifier names for the intro heading.
+ # - container__heading__additional_classes: Extra class names on the intro heading.
  #
- # Blocks:
- # - container__prefix: Content above the inner wrapper.
+ # Slots:
+ # - container__prefix: Content before the inner wrapper.
  # - container__content: Main content inside the inner wrapper.
- # - container__suffix: Content below the inner wrapper.
- # - container__intro__link: Override the introduction link.
+ # - container__suffix: Content after the inner wrapper.
+ # - container__intro__link: Custom link markup inside the introduction.
  #}
+{% import '@base/_url.twig' as urls %}
 
 {% set container__base_class = container__base_class|default('container') %}
 {% set wrapper_elements = ['div', 'section', 'article', 'aside', 'header', 'footer', 'main', 'nav'] %}
@@ -97,12 +100,13 @@
   'data-component-spacing': container__spacing|default('one'),
 }) %}
 
+{% set intro_link_url = container__link__url|default('')|trim %}
 {% set intro_link %}
   {% block container__intro__link %}
     {% if container__intro__link is not empty %}
       {{ container__intro__link }}
-    {% elseif container__link__url and container__link__content %}
-      {% set container__link_attributes = {'class': bem('link', [], container__base_class), 'href': container__link__url} %}
+    {% elseif container__link__content and urls.is_safe(intro_link_url, ['http', 'https', 'mailto', 'tel']) == 'safe' %}
+      {% set container__link_attributes = {'class': bem('link', [], container__base_class), 'href': intro_link_url} %}
       <a {{ add_attributes(container__link_attributes) }}>{{ container__link__content }}</a>
     {% endif %}
   {% endblock %}

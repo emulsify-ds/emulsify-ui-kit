@@ -1,30 +1,38 @@
 {#
- # - text_with_image__base_class: BEM base class. Defaults to text-with-image.
- # Section pairing formatted copy with an image or composed media.
+ # Pairs a section heading and formatted copy with an image or composed media.
  #
  # Props:
- # - text_with_image__overline: Short label above the heading.
- # - text_with_image__heading, text_with_image__heading_level: Title and level.
- # - text_with_image__text: Formatted body copy.
- # - text_with_image__ctas: Up to two linked actions.
- # - text_with_image__media_alignment, text_with_image__focus: Grid placement.
- # - text_with_image__image__src, text_with_image__image__alt,
- #   text_with_image__image__decorative: Image source and accessible name.
- # - text_with_image__image__srcset, text_with_image__image__sizes,
- #   text_with_image__image__width, text_with_image__image__height:
- #   Responsive image sources, sizes and intrinsic dimensions.
- # - text_with_image__image__caption, text_with_image__image__credit:
- #   Optional notes below the image.
- # - text_with_image__width, text_with_image__theme,
- #   text_with_image__theme__variation, text_with_image__bg_color,
- #   text_with_image__spacing, text_with_image__id,
- #   text_with_image__container__modifiers: Shared container settings.
- # - text_with_image__blockname, text_with_image__modifiers,
- #   text_with_image__additional_classes, text_with_image__attributes:
- #   BEM classes and attributes for the component wrapper.
+ # - text_with_image__overline: Short label displayed above the heading.
+ # - text_with_image__heading: Text or rendered phrasing content for the section heading.
+ # - text_with_image__heading_level: Semantic heading level within the page outline.
+ # - text_with_image__text: Formatted text or a render array for the main copy.
+ # - text_with_image__ctas: Up to two links with labels and optional decorative icons.
+ # - text_with_image__media_alignment: Side of the media in the two-column layout.
+ # - text_with_image__focus: Use equal columns or give the image or text a wider column.
+ # - text_with_image__image__src: Source of the image used when the media slot is empty.
+ # - text_with_image__image__alt: Equivalent text for an informative image. Required to render an image unless it is explicitly decorative.
+ # - text_with_image__image__decorative: Use empty alternative text for a purely decorative image.
+ # - text_with_image__image__srcset: Responsive image sources with width or density descriptors.
+ # - text_with_image__image__sizes: Expected rendered widths for responsive image sources.
+ # - text_with_image__image__width: Intrinsic width used to reserve space before the image loads.
+ # - text_with_image__image__height: Intrinsic height used to reserve space before the image loads.
+ # - text_with_image__image__caption: Optional caption below the image.
+ # - text_with_image__image__credit: Optional visible attribution below the image.
+ # - text_with_image__width: Width of the section container.
+ # - text_with_image__theme: Theme name. Leaving both theme props unset inherits the surrounding theme.
+ # - text_with_image__theme__variation: Color variation for the section theme.
+ # - text_with_image__bg_color: Paint the active theme background on the section container.
+ # - text_with_image__spacing: Vertical padding option from the shared container.
+ # - text_with_image__id: Stable page-unique suffix for the section anchor.
+ # - text_with_image__container__modifiers: BEM modifiers applied to the shared container.
+ # - text_with_image__blockname: Parent BEM block name for the component wrapper.
+ # - text_with_image__modifiers: BEM modifiers for the component wrapper.
+ # - text_with_image__additional_classes: Extra class names for the component wrapper.
+ # - text_with_image__base_class: Optional BEM base class for the component.
+ # - text_with_image__attributes: Additional HTML attributes for the outer container.
  #
  # Slots:
- # - text_with_image__media_content: Replaces the image with composed media.
+ # - text_with_image__media_content: Replaces the default image with rendered media.
  #}
 {% set text_with_image__base_class = text_with_image__base_class|default('text-with-image') %}
 {% set text_with_image__attributes = text_with_image__attributes|default([]) %}

@@ -1,9 +1,23 @@
 {#
- # - base__base_class: BEM base class. Defaults to menu.
- # Props: base__id, base__label, base__items, base__toggle,
- # base__toggle_label, base__submenu_label, base__disclosures, base__list_type, base__blockname,
- # base__modifiers, base__additional_classes, and base__attributes.
- # Slot: base__items_content supplies the top-level list items.
+ # A named navigation list with optional parent and submenu disclosure controls.
+ #
+ # Props:
+ # - base__id: Stable and unique identifier for the menu instance.
+ # - base__label: Name distinguishing the navigation landmark.
+ # - base__items: The navigation tree with title, a URL string or an empty URL, and optional child items in below.
+ # - base__toggle: Collapse the whole menu behind a disclosure button after attachment.
+ # - base__toggle_label: Visible text for the overall menu disclosure button.
+ # - base__submenu_label: Text after an item title in its submenu disclosure label. Override the complete label with an item's submenu_label.
+ # - base__disclosures: Collapse submenus behind their own disclosure buttons after attachment.
+ # - base__list_type: Element used for the top-level list.
+ # - base__blockname: Optional parent block for the navigation landmark.
+ # - base__modifiers: Optional BEM modifiers for the navigation landmark.
+ # - base__additional_classes: Extra classes for the navigation landmark.
+ # - base__base_class: Optional BEM base class for the component.
+ # - base__attributes: Additional attributes for the navigation landmark.
+ #
+ # Slots:
+ # - base__items_content: Supply complete list items instead of rendering the menu item tree.
  #}
 {% set base__attributes = base__attributes|default([]) %}
 {% set items_content %}

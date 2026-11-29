@@ -16,9 +16,6 @@ import mediaBoxTwig from './media-box.twig';
 
 const widthControls = createContainerWidthControls();
 const themeControls = createContainerThemeControls();
-const captions = encodeURIComponent(
-  'WEBVTT\n\n00:00:00.000 --> 00:00:05.000\nA bee moves over a flower.\n',
-);
 
 export default {
   title: 'Components/Media Box',
@@ -59,7 +56,7 @@ export const Video = {
     ],
     media_box__video__tracks: [
       {
-        src: `data:text/vtt,${captions}`,
+        src: 'assets/video/flower.en.vtt',
         kind: 'captions',
         srclang: 'en',
         label: 'English',

@@ -1,22 +1,25 @@
 {#
- # - cta__base_class: BEM base class. Defaults to cta.
+ # Presents a navigation link or an action with an optional decorative icon.
+ #
  # Props:
- # - cta__text: Action label.
- # - cta__url: Destination for an anchor.
- # - cta__element: 'a', 'button', or presentational 'span'.
- # - cta__button_type: 'button', 'submit', or 'reset'.
- # - cta__modifiers: The first recognized style selects the visual variant.
- # - cta__icon: Decorative icon name.
- # - cta__icon_position: 'left' or 'right'.
- # - cta__new_tab: Open the destination in a new tab with an announcement.
- # - cta__new_tab_label: Accessible notice that the link opens in a new tab.
- # - cta__blockname: Optional parent BEM block name.
- # - cta__additional_classes: Additional classes for the root element.
- # - cta__attributes: Additional attributes for the root element.
+ # - cta__text: Descriptive action text.
+ # - cta__url: URL string for an anchor.
+ # - cta__element: Use an anchor for navigation, a button for an action, or a span for presentational content.
+ # - cta__button_type: Native type attribute for buttons. Defaults to button to prevent accidental form submission.
+ # - cta__modifiers: BEM modifiers. The first primary, secondary, link, or clean modifier selects the visual style.
+ # - cta__icon: Name of a decorative icon from the sprite.
+ # - cta__icon_position: Position of the icon relative to the label.
+ # - cta__new_tab: Opens the anchor destination in a new tab and adds an accessible announcement.
+ # - cta__new_tab_label: Accessible notice appended to a link that opens in a new tab.
+ # - cta__blockname: Optional BEM block name for the root element.
+ # - cta__additional_classes: Extra classes for the root element.
+ # - cta__base_class: Optional BEM base class for the component.
+ # - cta__attributes: Additional HTML attributes for the root element.
  #
  # Slots:
- # - cta__content: Replace the default action label.
+ # - cta__content: Custom phrasing content for the label. Keep interactive elements outside this slot.
  #}
+{% import '@base/_url.twig' as urls %}
 
 {% set cta__base_class = cta__base_class|default('cta') %}
 {% set cta__element = cta__element in ['a', 'button', 'span'] ? cta__element : 'a' %}
@@ -37,9 +40,7 @@
 {% set cta__href = null %}
 {% if cta__element == 'a' %}
   {% set cta__href = cta__url|default(cta__attributes.href)|default('')|trim %}
-  {% set url_prefix = cta__href|split(':')|first %}
-  {# Accept relative URLs and common safe schemes. #}
-  {% if ':' in cta__href and '/' not in url_prefix and '?' not in url_prefix and '#' not in url_prefix and url_prefix|lower not in ['http', 'https', 'mailto', 'tel'] %}
+  {% if urls.is_safe(cta__href, ['http', 'https', 'mailto', 'tel']) != 'safe' %}
     {% set cta__href = null %}
   {% endif %}
 {% endif %}

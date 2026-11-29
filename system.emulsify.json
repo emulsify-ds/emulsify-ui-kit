@@ -99,6 +99,12 @@
           "description": "Ogg source for the Audio Player example."
         },
         {
+          "name": "example-flower-captions",
+          "path": "./assets/video/flower.en.vtt",
+          "destinationPath": "./assets/video/flower.en.vtt",
+          "description": "English WebVTT captions for the flower video examples."
+        },
+        {
           "name": "example-camera-image",
           "path": "./assets/images/example/basic-camera-image.png",
           "destinationPath": "./assets/images/example/basic-camera-image.png",

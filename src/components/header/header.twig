@@ -1,16 +1,41 @@
 {#
- # - header__base_class: BEM base class. Defaults to header.
- # Props: header__id, header__items, header__nav_label, header__menu_label,
- # header__submenu_label, header__close_label,
- # header__logo__src, header__logo__alt, header__logo__url, header__logo__width,
- # header__logo__height, header__skip_target, header__skip_label,
- # header__show_search, header__search__placeholder, header__search__label,
- # header__search__submit_label, header__search__toggle_label, header__search__landmark_label,
- # header__search__action, header__search__input_name, header__theme,
- # header__theme__variation, header__blockname, header__modifiers,
- # header__additional_classes, header__attributes.
- # Slots: header__branding_content, header__navigation_content,
- # header__search_content, header__search_form_content.
+ # A page banner with branding, primary navigation, and optional search.
+ #
+ # Props:
+ # - header__id: Stable page-unique ID and prefix for the navigation and dialog.
+ # - header__items: Nested navigation items accepted by Main Navigation.
+ # - header__nav_label: Accessible name for the primary navigation landmark.
+ # - header__menu_label: Visible label for the compact menu and its dialog.
+ # - header__logo__src: Image URL for the default branding.
+ # - header__logo__alt: Text alternative identifying the organization and destination.
+ # - header__logo__url: Optional URL for the logo link.
+ # - header__logo__width: Intrinsic width in pixels.
+ # - header__logo__height: Intrinsic height in pixels.
+ # - header__skip_target: ID of the main content landmark without the leading hash.
+ # - header__skip_label: Visible label on keyboard focus.
+ # - header__show_search: Render the site's search disclosure.
+ # - header__search__placeholder: Optional input hint for the built-in Search form.
+ # - header__search__label: Accessible name for the Search input.
+ # - header__search__action: Destination for the built-in GET form.
+ # - header__search__input_name: Query parameter submitted by the built-in form.
+ # - header__theme: Optional theme name for the header and dialog.
+ # - header__theme__variation: Inherit the surrounding theme or set a light or dark appearance.
+ # - header__submenu_label: Text following an item title in its submenu disclosure label.
+ # - header__close_label: Text on the compact menu close button.
+ # - header__search__submit_label: Text on the search submit button.
+ # - header__search__toggle_label: Text on the search disclosure button.
+ # - header__search__landmark_label: Accessible name for the search region.
+ # - header__blockname: Optional parent block for the header.
+ # - header__modifiers: Optional BEM modifiers for the header.
+ # - header__additional_classes: Extra classes for the header.
+ # - header__base_class: Optional BEM base class for the component.
+ # - header__attributes: Additional attributes for the header landmark.
+ #
+ # Slots:
+ # - header__branding_content: Supply custom branding markup in place of Logo.
+ # - header__navigation_content: Supply a complete navigation landmark to be moved into the compact dialog.
+ # - header__search_content: Replace the whole search region, including its toggle.
+ # - header__search_form_content: Replace the built-in GET form while retaining the Search disclosure.
  #}
 {% set header__base_class = header__base_class|default('header') %}
 {% set header_id = header__id|default('site-header')|trim ?: 'site-header' %}

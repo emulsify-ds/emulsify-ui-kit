@@ -1,7 +1,8 @@
 {#
  # Presents related facts in a ruled description list.
+ #
  # Props:
- # - detail_list__items: Items with an optional icon, a label, and values.
+ # - detail_list__items: Labels with one or more values and an optional decorative icon.
  # - detail_list__base_class: BEM base class for the component.
  # - detail_list__blockname: Optional parent BEM block name.
  # - detail_list__modifiers: BEM modifiers for the component.
@@ -14,8 +15,9 @@
  # - detail_list__spacing: Section padding multiplier. An edge variant applies that multiplier to the named edge, with normal padding on the opposite edge.
  # - detail_list__id: Stable page-unique suffix for the section anchor.
  # - detail_list__container__modifiers: BEM modifier names for the container.
- # Slot:
- # - detail_list__suffix_content: Optional rendered content after the list.
+ #
+ # Slots:
+ # - detail_list__suffix_content: Optional rendered content after the list inside the container.
  #}
 
 {% set detail_list__base_class = detail_list__base_class|default('detail-list') %}

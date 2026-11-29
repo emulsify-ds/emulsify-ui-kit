@@ -137,6 +137,8 @@ Use the named breakpoint API in place of the old Sass width variables. `_legacy-
 
 Include `@layout/container/container.twig`, `@layout/grid/grid.twig`, and `@layout/placeholder/placeholder.twig` by path. Pass captured markup as `container__content` or `grid__content`. The CLI installs all three with the `layout` directory.
 
+Container intro links drop URLs with unsupported schemes. Pass a relative link or use `http`, `https`, `mailto`, or `tel`.
+
 ### Width and alignment
 
 Rename `container__component_width` to `container__width` and `container__component_alignment` to `container__alignment`. The inner container uses these named widths, subject to the available width of its parent. The width hooks can be set on an ancestor to change its local limits.
@@ -385,6 +387,8 @@ Announcement, Header, Offcanvas, Status, Table, and Video keep their behavior na
 
 ### Button and Link → CTA
 
+The `cta` schema name is **Call to Action**.
+
 Use the CTA component ID for calls to action. Use a plain anchor for in-text links and let the Base stylesheet supply the themed underline, hover, and focus styles. Update Storybook links to Components → CTA.
 
 | Button or Link input | CTA input |
@@ -429,6 +433,8 @@ Use `heading__level` for the document outline and a modifier such as `h3` or `di
 - Pass list entries as `{ content, children? }` objects. A nested list goes in `children` with its own `type`, `items`, and optional `modifiers`. Standalone lists show native markers by default. Scoped navigation lists retain their marker-free treatment.
 
 ### Image and Video
+
+Image and Logo sources and Video sources, caption tracks, and posters now accept relative URLs or `http` and `https`. Replace values with other schemes with a supported URL.
 
 | 1.x input | 2.0 replacement |
 | --- | --- |
@@ -589,11 +595,13 @@ Media stacks below the copy on narrow sections and sits beside it at wider width
 ### Breadcrumbs
 
 - Pass items as `breadcrumbs__items`. Set `breadcrumbs__label` to customize the navigation landmark name.
+- Breadcrumbs is in the `Components/Navigation` schema group. Item URLs with unsupported schemes are dropped. Pass relative links or use `http`, `https`, `mailto`, or `tel`.
 - The breadcrumb trail wraps and the last item is current-page text. Remove the old scroll behavior and custom styles tied to its scroll controls. Wrap the trail in Container at the call site when it needs a section width or theme.
 
 ### Pager
 
 - Pass Drupal pager data as `pager__items`, `pager__current`, and `pager__ellipses`. Set `pager__label` to distinguish multiple pagination landmarks on a page.
+- Pager is in the `Components/Navigation` schema group. Pass relative links or use `http`, `https`, `mailto`, or `tel`. Page numbers with rejected URLs render as text, and directional controls with rejected URLs are omitted.
 - The current page renders as text with `aria-current="page"`. The directional controls have visually hidden names, which can be customized via the item's `label`. Import the Storybook examples from `pager.component.yml` in place of the four `pager-*.yml` files.
 
 ### Social Navigation
