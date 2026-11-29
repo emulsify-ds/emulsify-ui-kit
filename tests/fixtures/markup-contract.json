@@ -1,4 +1,64 @@
 {
+  "inputs": [
+    {
+      "name": "declared props and slots",
+      "source": "{{ example__title }}{% block example__body %}{{ example__body }}{% endblock %}",
+      "names": ["example__title", "example__body"]
+    },
+    {
+      "name": "local assignments and captured markup",
+      "source": "{% set label = example__title %}{% set content %}{{ label }}{% endset %}{{ content }}",
+      "names": ["example__title"]
+    },
+    {
+      "name": "loop and macro arguments and Twig special variables",
+      "source": "{% macro label(value) %}{{ value }}{{ _context }}{% endmacro %}{% for key, entry in example__items %}{{ loop.index }}{{ key }}{{ _self.label(entry.text) }}{% endfor %}",
+      "names": ["example__items"]
+    },
+    {
+      "name": "object keys, strings, function and filter names, tests, and named arguments",
+      "source": "{# {{ missing }} #}{{ include('emulsify-ui-kit:cta', {cta__text: example__title|default('missing')}, with_context: example__inherit is same as(true)) }}",
+      "names": ["example__title", "example__inherit"]
+    },
+    {
+      "name": "explicit embed context binds a local variable",
+      "source": "{% embed '@layout/container/container.twig' with {content: example__title} only %}{% block container__content %}{{ content }}{% endblock %}{% endembed %}",
+      "names": ["example__title"]
+    },
+    {
+      "name": "fallback to an undeclared input",
+      "source": "{{ example__title ?? title }}",
+      "names": ["example__title"],
+      "issue": "read undeclared Twig input title"
+    },
+    {
+      "name": "undeclared input in a nested expression",
+      "source": "{{ include('emulsify-ui-kit:cta', {cta__text: example__title|default(example__items[missing_key])}, with_context: false) }}",
+      "names": ["example__title", "example__items"],
+      "issue": "read undeclared Twig input missing_key"
+    },
+    {
+      "name": "undeclared argument value",
+      "source": "{{ include('emulsify-ui-kit:cta', {}, with_context: inherited) }}",
+      "issue": "read undeclared Twig input inherited"
+    },
+    {
+      "name": "loop bindings cannot be read after the loop",
+      "source": "{% for row in example__items %}{{ row.label }}{% endfor %}{{ row }}",
+      "names": ["example__items"],
+      "issue": "read undeclared Twig input row"
+    },
+    {
+      "name": "macro arguments cannot be read outside their macro",
+      "source": "{% macro part(label) %}{{ label }}{% endmacro %}{{ label }}",
+      "issue": "read undeclared Twig input label"
+    },
+    {
+      "name": "setting a name does not declare its earlier input",
+      "source": "{% set heading = heading|default('Example') %}{{ heading }}",
+      "issue": "read undeclared Twig input heading"
+    }
+  ],
   "twig": [
     {
       "name": "defined element map and root variable",
@@ -223,6 +283,62 @@
       "issue": "include ### WordPress under ## Integration"
     }
   ],
+  "behaviorIdentity": [
+    {
+      "name": "names the root block and uses namespaced keys",
+      "block": "main-nav",
+      "source": "const root = '.js-main-nav'; const key = 'emulsify-main-nav'; Drupal.behaviors.emulsifyMainNav = {}; once(key, root); once.remove(key, root); window.once.filter(key, root); globalThis.once.find(key); once.find(); Drupal.behaviors.emulsifyOther?.attach(document);"
+    },
+    {
+      "name": "allows static element hooks in the root block",
+      "source": "Drupal['behaviors']['emulsifyExample'] = {}; once('emulsify-example-part', '.js-example__part');"
+    },
+    {
+      "name": "missing registration",
+      "source": "once('emulsify-example', '.js-example');",
+      "issue": "register exactly one Drupal.behaviors.emulsifyExample"
+    },
+    {
+      "name": "behavior name differs from its root block",
+      "source": "Drupal.behaviors.emulsifyOther = {}; once('emulsify-example', '.js-example');",
+      "issue": "register exactly one Drupal.behaviors.emulsifyExample"
+    },
+    {
+      "name": "duplicate registrations",
+      "source": "Drupal.behaviors.emulsifyExample = {}; Drupal.behaviors.emulsifyExample = {}; once('emulsify-example', '.js-example');",
+      "issue": "register exactly one Drupal.behaviors.emulsifyExample"
+    },
+    {
+      "name": "behavior selects hooks only from an unrelated block",
+      "source": "Drupal.behaviors.emulsifyExample = {}; once('emulsify-example', '.js-example-other');",
+      "issue": "select a hook in the js-example block"
+    },
+    {
+      "name": "unnamespaced once key",
+      "source": "Drupal.behaviors.emulsifyExample = {}; once('example-init', '.js-example');",
+      "issue": "use a statically checkable emulsify- key in once()"
+    },
+    {
+      "name": "unnamespaced once.remove key through a constant",
+      "source": "const key = 'example-cleanup'; Drupal.behaviors.emulsifyExample = {}; once.remove(key, '.js-example');",
+      "issue": "use a statically checkable emulsify- key in once.remove()"
+    },
+    {
+      "name": "unnamespaced once.filter key via window",
+      "source": "Drupal.behaviors.emulsifyExample = {}; window.once.filter('example-filter', '.js-example');",
+      "issue": "use a statically checkable emulsify- key in once.filter()"
+    },
+    {
+      "name": "unnamespaced once.find key",
+      "source": "Drupal.behaviors.emulsifyExample = {}; document.querySelector('.js-example'); once.find('example-lookup');",
+      "issue": "use a statically checkable emulsify- key in once.find()"
+    },
+    {
+      "name": "uncheckable once key",
+      "source": "Drupal.behaviors.emulsifyExample = {}; once(callerKey, '.js-example');",
+      "issue": "use a statically checkable emulsify- key in once()"
+    }
+  ],
   "behavior": [
     {
       "name": "hook selectors and once on elements",
@@ -257,6 +373,31 @@
       "name": "once remove by role",
       "source": "once.remove('example', '[role=menu]');",
       "issue": "js- class selectors in once(): [role=menu]"
+    }
+  ],
+  "behaviorLibraries": [
+    {
+      "name": "Drupal behavior dependencies with another library",
+      "schema": {
+        "libraryOverrides": {
+          "dependencies": ["core/drupal", "core/once", "example/other"]
+        }
+      }
+    },
+    {
+      "name": "behavior with no library overrides",
+      "schema": {},
+      "issue": "libraryOverrides.dependencies: core/drupal, core/once"
+    },
+    {
+      "name": "behavior missing Drupal once",
+      "schema": { "libraryOverrides": { "dependencies": ["core/drupal"] } },
+      "issue": "libraryOverrides.dependencies: core/once"
+    },
+    {
+      "name": "behavior missing the Drupal registry",
+      "schema": { "libraryOverrides": { "dependencies": ["core/once"] } },
+      "issue": "libraryOverrides.dependencies: core/drupal"
     }
   ],
   "baseClass": [

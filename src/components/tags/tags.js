@@ -1,11 +1,11 @@
 /**
  * @file Applies validated custom accents to .js-tags__link anchors and labels.
- * Drupal.behaviors reads data-tag-custom-color and uses the emulsify-tag-color
- * once key to apply the accent during attachment. Links use native keyboard
+ * Drupal.behaviors.emulsifyTags reads data-tag-custom-color and uses the
+ * emulsify-tags-color once key during attachment. Links use native keyboard
  * activation and labels retain their list semantics.
  */
 
-Drupal.behaviors.tags = {
+Drupal.behaviors.emulsifyTags = {
   /**
    * Enhance custom-color tags in the current Drupal attachment.
    *
@@ -18,7 +18,7 @@ Drupal.behaviors.tags = {
     if (context.matches?.(selector)) tags.unshift(context);
 
     once(
-      'emulsify-tag-color',
+      'emulsify-tags-color',
       tags.filter(
         /**
          * Leave palette-only tags to their stylesheet rules.

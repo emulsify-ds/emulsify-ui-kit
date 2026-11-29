@@ -49,6 +49,7 @@ Supply a page-unique \`header__id\` to prefix the navigation, dialog, and search
   header__attributes: attributes.toArray(),
   header__id: 'site-header',
   header__items: kit_menu_items,
+  header__search_form_content: search_form|default(null) ? search_form|render : null,
   header__menu_label: 'Menu'|t,
   header__skip_label: 'Skip to main content'|t,
 }, with_context: false) }}

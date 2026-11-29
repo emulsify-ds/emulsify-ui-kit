@@ -81,13 +81,19 @@ const selectorMethods = new Set([
   'closest',
   'matches',
 ]);
-const onceMethods = new Set(['filter', 'remove']);
+const onceMethods = new Set(['filter', 'remove', 'find']);
 const memberName = (node) =>
   node?.computed ? node.property?.value : node?.property?.name;
 const isOnce = (node) =>
   node?.name === 'once' ||
   (['window', 'globalThis'].includes(node?.object?.name) &&
     memberName(node) === 'once');
+const onceMethod = (callee) => {
+  if (isOnce(callee)) return 'once';
+  const method = memberName(callee);
+  if (onceMethods.has(method) && isOnce(callee.object)) return method;
+  return null;
+};
 
 function selectorCalls(program) {
   const bindings = new Map();
@@ -178,8 +184,9 @@ export function checkBehaviorSelectors(program, issue) {
   );
   for (const { callee, arguments: args, loc } of calls) {
     const method = memberName(callee);
-    const usesOnce =
-      isOnce(callee) || (onceMethods.has(method) && isOnce(callee.object));
+    const usesOnce = onceMethod(callee);
+    // once.find() takes a key and context, with no selector argument.
+    if (usesOnce === 'find') continue;
     if (!usesOnce && !selectorMethods.has(method)) continue;
     const selectors = resolve(args[usesOnce ? 1 : 0]);
     // Drupal once can receive an element or a collection instead of a selector.
@@ -196,6 +203,65 @@ export function checkBehaviorSelectors(program, issue) {
           `line ${loc.start.line}: use only js- class selectors in ${usesOnce ? 'once' : method}(): ${selector}`,
         );
       }
+    }
+  }
+}
+
+export function checkBehaviorIdentity(program, block, issue) {
+  const { calls, resolve } = selectorCalls(program);
+  if (typeof block === 'string' && block) {
+    const name =
+      'emulsify' +
+      block
+        .split('-')
+        .map((part) => part.charAt(0).toUpperCase() + part.slice(1))
+        .join('');
+    const registrations = [];
+    for (const [node] of walkJavaScript(program)) {
+      if (node.type !== 'AssignmentExpression') continue;
+      const registry = node.left.object;
+      const drupal = registry?.object;
+      if (
+        memberName(registry) === 'behaviors' &&
+        (drupal?.name === 'Drupal' ||
+          (['window', 'globalThis'].includes(drupal?.object?.name) &&
+            memberName(drupal) === 'Drupal'))
+      ) {
+        registrations.push(memberName(node.left));
+      }
+    }
+    if (registrations.length !== 1 || registrations[0] !== name) {
+      issue(`register exactly one Drupal.behaviors.${name}`);
+    }
+
+    const selectsBlock = calls.some(({ callee, arguments: args }) => {
+      const once = onceMethod(callee);
+      if (
+        once === 'find' ||
+        (!once && !selectorMethods.has(memberName(callee)))
+      )
+        return false;
+      return resolve(args[once ? 1 : 0]).some((selector) =>
+        [...(selector ?? '').matchAll(/\.js-([a-z0-9_-]+)/g)].some(
+          ([, hook]) => hook.split('__')[0] === block,
+        ),
+      );
+    });
+    if (!selectsBlock) issue(`select a hook in the js-${block} block`);
+  }
+
+  for (const { callee, arguments: args, loc } of calls) {
+    const method = onceMethod(callee);
+    if (!method || (method === 'find' && !args.length)) continue;
+    if (
+      resolve(args[0]).some(
+        (key) => !key?.startsWith('emulsify-') || key === 'emulsify-',
+      )
+    ) {
+      const call = method === 'once' ? 'once' : `once.${method}`;
+      issue(
+        `line ${loc.start.line}: use a statically checkable emulsify- key in ${call}()`,
+      );
     }
   }
 }

@@ -75,7 +75,7 @@
 {% set media_box__markup %}
   {% if media_box__content|trim %}
     {% set media_box__inner_attributes = {
-      class: bem(media_box__base_class, media_box__modifiers, media_box__blockname, media_box__additional_classes|default([])),
+      class: bem(media_box__base_class, media_box__modifiers, media_box__blockname, media_box__additional_classes|default([])|merge(media_box__blockname ? [media_box__base_class] : [])),
       'data-media-type': media_box__type,
     } %}
     <div {{ add_attributes(media_box__inner_attributes) }}>

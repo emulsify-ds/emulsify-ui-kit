@@ -83,7 +83,9 @@ for (const schemaFile of componentSchemas) {
       : `emulsify-ui-kit:${name}`,
   );
   const propsMap = props.properties ?? {};
-  const attributesProp = name.replaceAll('-', '_') + '__attributes';
+  const block = name.replaceAll('-', '_');
+  const attributesProp = `${block}__attributes`;
+  const baseClass = propsMap[`${block}__base_class`].default;
   // The video template requires a playable source before it emits a wrapper.
   const videoSources =
     name === 'video'
@@ -96,6 +98,53 @@ for (const schemaFile of componentSchemas) {
   describe(schemaFile, () => {
     test('schema args', () => {
       expect(normalize(template(fresh(args)))).toMatchSnapshot();
+    });
+
+    test.each([
+      ['blockname', 'parent'],
+      ['base_class', 'renamed'],
+    ])('%s = %s', (prop, value) => {
+      const context = fresh({
+        ...args,
+        ...videoSources,
+        [`${block}__${prop}`]: value,
+      });
+      const markup = normalize(template(context));
+      // Sections and media can wrap the BEM root in a structural element.
+      const defaults = normalize(template(fresh({ ...args, ...videoSources })));
+      const defaultElements = [...defaults.querySelectorAll('*')];
+      const rootIndex = defaultElements.findIndex((element) =>
+        element.classList.contains(baseClass),
+      );
+      const rootElement = markup.querySelectorAll('*')[rootIndex];
+      expect(rootElement).toBeDefined();
+      if (prop === 'blockname') {
+        expect(rootElement.classList.contains(`${value}__${baseClass}`)).toBe(
+          true,
+        );
+        expect(rootElement.classList.contains(baseClass)).toBe(true);
+      } else {
+        expect(rootElement.classList.contains(value)).toBe(true);
+        const nested = normalize(
+          template(fresh({ ...context, [`${block}__blockname`]: 'parent' })),
+        );
+        const nestedRoot = nested.querySelectorAll('*')[rootIndex];
+        expect(nestedRoot.classList.contains(`parent__${value}`)).toBe(true);
+        expect(nestedRoot.classList.contains(value)).toBe(true);
+        for (const render of [markup, nested]) {
+          const stockClasses = [...render.querySelectorAll('[class]')].flatMap(
+            (element) =>
+              [...element.classList].filter(
+                (part) =>
+                  part === baseClass ||
+                  part.startsWith(`${baseClass}__`) ||
+                  part.startsWith(`${baseClass}--`),
+              ),
+          );
+          expect(stockClasses).toEqual([]);
+        }
+      }
+      expect(markup).toMatchSnapshot();
     });
 
     for (const [prop, { enum: values = [] }] of Object.entries(propsMap)) {

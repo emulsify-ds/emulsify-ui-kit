@@ -5,6 +5,7 @@
  # - list__item__modifiers: BEM modifiers.
  # - list__item__additional_classes: Additional CSS classes.
  # - list__item__attributes: Additional attributes on the list item.
+ # - list__base_class: Base class inherited by nested lists.
  # - list__type: List element inherited by nested lists unless overridden.
  # - list__item__content: Block for rendered item content.
  #}
@@ -28,6 +29,7 @@
     {{ include('emulsify-ui-kit:list', {
       list__items: list__item_children.items,
       list__attributes: null,
+      list__base_class: list__base_class|default('list'),
       list__type: list__item_children.type|default(list__type),
       list__modifiers: list__item_children.modifiers|default([]),
     }, with_context: false) }}

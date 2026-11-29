@@ -61,7 +61,9 @@ test('falls back to an unordered list and renders slot content without item data
   expect(list.tagName).toBe('UL');
   expect(list.querySelector('li').textContent).toBe('Composed item');
   expect(list.classList.contains('preview__list')).toBe(true);
+  expect(list.classList.contains('list')).toBe(true);
   expect(list.classList.contains('example')).toBe(true);
+  expect(list.dataset.listStyle).toBe('plain');
   expect(list.getAttribute('aria-label')).toBe('Items');
 });
 

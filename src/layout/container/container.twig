@@ -85,7 +85,7 @@
 {% if container__classes is not iterable %}
   {% set container__classes = [container__classes] %}
 {% endif %}
-{% set container__classes = container__additional_classes|default([])|merge(container__classes)|merge(container__blockname ? ['container'] : [])|merge(['js-container']) %}
+{% set container__classes = container__additional_classes|default([])|merge(container__classes)|merge(container__blockname ? [container__base_class] : [])|merge(['js-container']) %}
 
 {% set container__attributes = container__attributes|merge({
   'class': bem(container__base_class, container__modifiers, container__blockname, container__classes),

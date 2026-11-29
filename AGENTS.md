@@ -55,7 +55,7 @@ Edit source files and regenerate output with the appropriate build. Leave `compo
 | Twig | Start with a `{# … #}` doc comment that names every prop and slot. Use stable IDs, plain data, Twig 3 core syntax, `bem()`, and `add_attributes()`. Keep CMS references in integration docs. |
 | Stories | Include the `autodocs` tag and set `parameters.docs` from the sibling `.docs.js` module. Write stories without JSX. |
 | Docs | Use this heading order. `## Overview`, `## Anatomy & composition`, `## Variants`, `## Accessibility`, `## Content guidelines`, `## Integration`, `## Theming`, `## Changes from 1.x`. Include `### Testing checklist` under Accessibility and `### Drupal` and `### WordPress` under Integration. Keep Twig imports out of `.docs.js`. |
-| Behavior JS | Call `once()` for JavaScript outside stories, docs, and tests. Select component elements by static `js-` classes. Declare each npm import in `npmDependencies` on every manifest entry whose install directory contains the file. |
+| Behavior JS | Register a single `Drupal.behaviors.emulsify<Name>` per behavior file. Use `emulsify-` once keys and select elements by static `js-` classes. Declare each npm import in `npmDependencies` on every manifest entry whose install directory contains the file. |
 | SCSS | Use color roles and omit hex colors and 1.x token custom properties. Declare package imports using the same rules as behavior JavaScript. |
 | Global | Each `*.component.yml` has a unique basename. `system.emulsify.json` lists exactly the component directories and names only dependencies that exist. |
 
@@ -104,6 +104,7 @@ render: renderTwig(
 - Pass plain maps, lists, and scalar values from the integration. Convert CMS attributes to a plain map for `<block>__attributes`. Pass links as URL strings and text. An empty item URL renders unlinked text.
 - Give translatable UI strings `<block>__<thing>_label` props or `<block>__<thing>_text` for visible copy. Repeat the English default in the schema and in Twig's `default` filter. Forward labels into partials from their parent. Translate labels before passing them to the component.
 - Prefix props with the block name in `snake_case`.
+- A main template reads its declared props and slots, local variables, macro arguments, and Twig's special variables `loop`, `_self`, and `_context`. Map CMS variables to the declared inputs in the integrating template.
 - Express variants with data attributes and keep the markup structure consistent across variants.
 - Derive IDs from a stable prop. Avoid `random()`.
 - Include or embed a component's main template as `'emulsify-ui-kit:<name>'`. Take the name from the component's schema basename, for example `'emulsify-ui-kit:main'` for `navigation/main`. Emulsify CLI 2.5.1 or later rewrites quoted IDs to the installed project's machine name.
@@ -136,8 +137,9 @@ In WordPress, prepare plain data in PHP and pass it to Timber. For example, set 
 
 ### Root
 
-Default the component's `<block>__attributes` prop to `[]`. Feed existing caller classes into `bem()` before merging. Default `<block>__base_class` to the component's stock block class. Add a static `js-<block>` extra class when the root has a behavior.
+Default the component's `<block>__attributes` prop to `[]`. Feed existing caller classes into `bem()` before merging. Default `<block>__base_class` to the component's stock block class. When `<block>__blockname` is set, keep the effective base class alongside the nested BEM name. Add a static `js-<block>` extra class when the root has a behavior.
 
+<!-- root-pattern -->
 ```twig
 {% set offcanvas__base_class = offcanvas__base_class|default('offcanvas') %}
 {% set offcanvas__attributes = offcanvas__attributes|default([]) %}
@@ -145,7 +147,7 @@ Default the component's `<block>__attributes` prop to `[]`. Feed existing caller
 {% if offcanvas__classes is not iterable %}
   {% set offcanvas__classes = [offcanvas__classes] %}
 {% endif %}
-{% set offcanvas__classes = offcanvas__additional_classes|default([])|merge(offcanvas__classes)|merge(['js-offcanvas']) %}
+{% set offcanvas__classes = offcanvas__additional_classes|default([])|merge(offcanvas__classes)|merge(offcanvas__blockname ? [offcanvas__base_class] : [])|merge(['js-offcanvas']) %}
 {% set offcanvas__attributes = offcanvas__attributes|merge({
   class: bem(offcanvas__base_class, offcanvas__modifiers, offcanvas__blockname, offcanvas__classes),
 }) %}
@@ -156,6 +158,7 @@ Default the component's `<block>__attributes` prop to `[]`. Feed existing caller
 
 Default `<block>__attributes` to `[]` and merge any section-level attributes before forwarding the map as `container__attributes`. The Container emits the caller's ID, classes, data, and contextual-link attributes on the section's outermost element. Keep the component's BEM classes and its behavior hook on an inner element.
 
+<!-- section-pattern -->
 ```twig
 {% set banner__base_class = banner__base_class|default('banner') %}
 {% set banner__attributes = banner__attributes|default([]) %}
@@ -165,13 +168,14 @@ Default `<block>__attributes` to `[]` and merge any section-level attributes bef
 {% endif %}
 {% set banner_panel %}
   {% set banner__inner_attributes = {
-    class: bem(banner__base_class, banner__modifiers, banner__blockname, banner__additional_classes|default([])),
+    class: bem(banner__base_class, banner__modifiers, banner__blockname, banner__additional_classes|default([])|merge(banner__blockname ? [banner__base_class] : [])),
   } %}
   <div {{ add_attributes(banner__inner_attributes) }}>
     {# Render the section heading with banner_heading_id and add the content. #}
   </div>
 {% endset %}
 {% embed '@layout/container/container.twig' with {
+  container__element: 'section',
   container__attributes: banner__attributes,
   container__id: banner__id,
   banner_panel: banner_panel,
@@ -207,17 +211,25 @@ Define one map per element directly above its tag, including inside loops. Set `
 | `<block>__image__*` | Forward these props to `image`. |
 | `<block>__media_content` | Provide this slot for composed media. |
 | `__width`, `__theme`, `__theme__variation`, `__bg_color`, `__spacing`, `__id`, `__container__modifiers` | Prefix each with the block name and forward through the shared container contract. |
-| `__base_class` | Override the default BEM block class. Behavior hooks keep the stock block name. |
-| `__blockname`, `__modifiers`, `__additional_classes`, `__attributes` | Prefix each with the block name for class and attribute customization. |
+| `__base_class` | Replace the component's root and element BEM classes with names the theme styles. Static `js-` hooks keep the stock block name. |
+| `__blockname` | Nest the root under a parent BEM block. The root carries `<parent>__<base>` and any nested modifier classes alongside `<base>`. |
+| `__additional_classes` | Add classes to the component's BEM root while keeping its existing names. |
+| `__modifiers`, `__attributes` | Supply BEM modifiers or a plain map of caller attributes. |
 | `__heading`, `__heading_level` | Prefix each with the block name. Support heading levels 2–6. |
 
 Embed `@layout/container/container.twig` for sections and forward the shared props to the corresponding `container__*` keys. `__container__modifiers` maps to `container__modifiers`. Use `narrow`, `content`, `wide`, or `full` for width. Set vertical spacing through `container__spacing` and keep modifiers for component-specific classes. Put the composed markup in `container__content`. For repeated items with equal or focused columns, embed `@layout/grid/grid.twig` and render the direct grid items in `grid__content`.
 
 Include `'emulsify-ui-kit:cta'` for calls to action. Use an anchor for navigation, a button for actions, and a span for a presentational label inside a linked composite. Use a plain anchor for text links. The Base stylesheet provides their color, underline, and focus styles.
 
+Base and Main Navigation share `base-menu` and `base-menu__*` classes for the menu stylesheet. Those shared classes stay fixed when either component changes its own base class.
+
 ## JavaScript documentation
 
 Begin each JavaScript file with a JSDoc `@file` block. In behavior files, name the static `js-` hooks, the data attributes read, and how the behavior handles keyboard input, focus, and ARIA state. Describe its `Drupal.behaviors` registration, `once()` keys, and cleanup.
+
+Register one `Drupal.behaviors.emulsify<Name>` per behavior file. Derive `<Name>` in PascalCase from the root `js-` block. For example, `js-main-nav` registers `emulsifyMainNav`. Use `emulsify-<block>` or `emulsify-<block>-<purpose>` keys in `once()` and its helper methods. Keep the root `js-` block and behavior name stable when a caller overrides `__base_class`.
+
+In SDC metadata for a component with behavior scripts, list `core/drupal` and `core/once` in `libraryOverrides.dependencies` so Drupal loads both before the script.
 
 Document every function in behavior and helper files, including inner callbacks and lifecycle methods. Describe its purpose, add a typed and described `@param` for each input, and add `@returns` for functions that produce a value. Use inline comments for reasons such as sharing a delegated listener or keeping a disclosure's focus target available. Stories, docs, and tests use a short file overview.
 

@@ -3,11 +3,11 @@
  *
  * .js-accordion__toggle buttons use aria-controls to find their panels and
  * aria-expanded to expose state. .js-accordion__bulk reads data-accordion-bulk
- * to choose an action. Drupal.behaviors and once() keep document and root
+ * to choose an action. Drupal.behaviors.emulsifyAccordion uses once() to keep
  * listeners unique while allowing new triggers to attach after AJAX updates.
  */
 
-Drupal.behaviors.accordion = (
+Drupal.behaviors.emulsifyAccordion = (
   /**
    * Creates the accordion behavior with shared selectors and handlers.
    *
@@ -212,7 +212,7 @@ Drupal.behaviors.accordion = (
         if (!roots.size) return;
 
         // A single document listener can reveal fragments in any instance.
-        once('accordion-fragment', [doc.documentElement]).forEach(
+        once('emulsify-accordion-fragment', [doc.documentElement]).forEach(
           /**
            * Registers the fragment listener on the first attachment only.
            */
@@ -236,7 +236,7 @@ Drupal.behaviors.accordion = (
            * @param {Element} root - The affected accordion instance.
            */
           (root) => {
-            once('accordion', [root]).forEach(
+            once('emulsify-accordion', [root]).forEach(
               /**
                * Installs a delegated listener that also covers future controls.
                *
@@ -248,7 +248,7 @@ Drupal.behaviors.accordion = (
             );
             const toggles = owned(root, toggleSelector).filter(panelFor);
             // The per-toggle key allows new items without collapsing open ones.
-            once('accordion-toggle', toggles).forEach(
+            once('emulsify-accordion-toggle', toggles).forEach(
               /**
                * Exchanges the static heading for its interactive counterpart.
                *

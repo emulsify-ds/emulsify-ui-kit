@@ -23,7 +23,7 @@
 {% if blockquote__classes is not iterable %}
   {% set blockquote__classes = [blockquote__classes] %}
 {% endif %}
-{% set blockquote__classes = blockquote__additional_classes|default([])|merge(blockquote__classes)|merge(blockquote__blockname ? ['blockquote'] : []) %}
+{% set blockquote__classes = blockquote__additional_classes|default([])|merge(blockquote__classes)|merge(blockquote__blockname ? [blockquote__base_class] : []) %}
 {% set blockquote__attributes = blockquote__attributes|merge({
   class: bem(blockquote__base_class, blockquote__modifiers, blockquote__blockname, blockquote__classes),
   'data-blockquote-style': blockquote__style,

@@ -54,12 +54,13 @@ test('renders the current page and named controls in navigation order', () => {
 test('renders a Drupal mini pager and omits an empty pager', () => {
   expect(renderPager({ pager__items: {} })).toBeNull();
   const nav = renderPager({
-    items: {
+    pager__items: {
       current: 2,
       previous: { href: '?page=0' },
       next: { href: '?page=2' },
     },
-    pager__label: 'Search results',
+    pager__fallback_label: 'Search results',
+    pagination_id: 'pager-1',
   });
   expect(nav.getAttribute('aria-label')).toBe('Search results');
   expect(nav.querySelector('[aria-current="page"]').textContent).toBe('Page 2');

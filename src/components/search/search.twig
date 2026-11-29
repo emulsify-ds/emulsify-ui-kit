@@ -74,7 +74,7 @@
   } %}
   <search {{ add_attributes(search__panel_attributes) }}>
     {% block search__form_content %}
-      {{ search__form_content ?? search_form ?? default_form }}
+      {{ search__form_content ?? default_form }}
     {% endblock %}
   </search>
 </div>

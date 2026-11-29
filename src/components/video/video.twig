@@ -26,7 +26,7 @@
   {% set video__attributes = video__attributes|default([]) %}
   {% set video__classes = video__attributes.class|default([]) %}
   {% set video__classes = video__classes is iterable ? video__classes : [video__classes] %}
-  {% set video__classes = ['video']|merge(video__classes)|merge(video__additional_classes|default([]))|merge(['js-video']) %}
+  {% set video__classes = video__additional_classes|default([])|merge(video__classes)|merge(video__blockname ? [video__base_class] : [])|merge(['js-video']) %}
   {% set video__attributes = video__attributes|merge({
     class: bem(video__base_class, video__modifiers, video__blockname, video__classes),
     'data-video-autoplay': video__autoplay and video__type == 'html5' ? 'true' : null,

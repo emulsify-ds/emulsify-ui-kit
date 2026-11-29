@@ -3,11 +3,11 @@
  * matching .js-search__panel. Uses aria-controls to verify the relationship
  * and aria-expanded to expose the open state. Opening focuses
  * .js-search__input or a native field in a supplied form. Escape closes the
- * panel and returns focus to the toggle. Drupal.behaviors and once() scope
- * listeners and unload cleanup to each search instance.
+ * panel and returns focus to the toggle. Drupal.behaviors.emulsifySearch and
+ * once() scope listeners and unload cleanup to each search instance.
  */
 
-Drupal.behaviors.headerSearch =
+Drupal.behaviors.emulsifySearch =
   /**
    * Creates the behavior and shares search cleanup across appends and removals.
    *

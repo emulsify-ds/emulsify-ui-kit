@@ -8,9 +8,9 @@
  # pager__more_previous_label, pager__more_next_label,
  # pager__blockname, pager__modifiers, pager__additional_classes, pager__attributes.
  #}
-{% set pager_items = pager__items ?? items ?? {} %}
-{% set pager_current = (pager__current ?? current ?? pager_items.current ?? '') ~ '' %}
-{% set pager_ellipses = pager__ellipses ?? ellipses ?? {} %}
+{% set pager_items = pager__items ?? {} %}
+{% set pager_current = (pager__current ?? pager_items.current ?? '') ~ '' %}
+{% set pager_ellipses = pager__ellipses ?? {} %}
 {% set pages = pager_items.pages|default({}) %}
 {% set page_numbers = pages|keys %}
 {% if page_numbers is empty and pager_current != '' %}
@@ -31,7 +31,7 @@
   {% set classes = pager__additional_classes|default([])|merge(classes)|merge(pager__blockname ? [pager__base_class] : []) %}
   {% set pager__attributes = pager__attributes|merge({
     class: bem(pager__base_class, pager__modifiers, pager__blockname, classes),
-    'aria-label': pager__label|default(pagination_id|default(pager__fallback_label|default('Pagination'))),
+    'aria-label': pager__label|default(pager__fallback_label|default('Pagination')),
   }) %}
   <nav {{ add_attributes(pager__attributes) }}>
     {% set pager__list_attributes = {class: bem('items', [], pager__base_class), role: 'list'} %}

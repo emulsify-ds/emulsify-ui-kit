@@ -5,10 +5,10 @@
  * Escape closes the nearest open disclosure and returns focus to its button.
  * data-menu-toggle distinguishes root and submenu actions, while
  * data-menu-collapse-on-overflow hands the root control to Main Navigation.
- * Drupal.behaviors uses separate once() keys for menus and newly added toggles.
+ * Drupal.behaviors.emulsifyMenu uses separate once() keys for menus and toggles.
  */
 
-Drupal.behaviors.menuToggle = (
+Drupal.behaviors.emulsifyMenu = (
   /**
    * Creates the menu disclosure behavior and its listener registry.
    *

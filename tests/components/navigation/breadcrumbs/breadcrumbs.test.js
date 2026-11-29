@@ -34,10 +34,10 @@ test('renders an ordered, labelled trail with one current page', () => {
   ).toBe('true');
 });
 
-test('supports Drupal breadcrumb input and omits an empty trail', () => {
+test('renders mapped Drupal breadcrumbs and omits an empty trail', () => {
   expect(renderBreadcrumbs({ breadcrumbs__items: [] })).toBeNull();
   const nav = renderBreadcrumbs({
-    breadcrumb: [{ title: 'Home', href: '/' }, { text: 'Library' }],
+    breadcrumbs__items: [{ text: 'Home', url: '/' }, { text: 'Library' }],
     breadcrumbs__label: 'Site breadcrumb',
     breadcrumbs__attributes: { class: ['example'], id: 'trail' },
   });

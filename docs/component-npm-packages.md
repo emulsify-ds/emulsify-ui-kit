@@ -49,9 +49,9 @@ Import Swiper in `slider.js`.
 ```js
 import Swiper from 'swiper';
 
-Drupal.behaviors.exampleSlider = {
+Drupal.behaviors.emulsifySlider = {
   attach(context) {
-    once('example-slider', '.js-slider', context).forEach((element) => {
+    once('emulsify-slider', '.js-slider', context).forEach((element) => {
       new Swiper(element);
     });
   },

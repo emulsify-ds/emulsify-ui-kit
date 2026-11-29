@@ -35,7 +35,7 @@
 {% if offcanvas__classes is not iterable %}
   {% set offcanvas__classes = [offcanvas__classes] %}
 {% endif %}
-{% set offcanvas__classes = offcanvas__additional_classes|default([])|merge(offcanvas__classes)|merge(offcanvas__blockname ? ['offcanvas'] : [])|merge(['js-offcanvas']) %}
+{% set offcanvas__classes = offcanvas__additional_classes|default([])|merge(offcanvas__classes)|merge(offcanvas__blockname ? [offcanvas__base_class] : [])|merge(['js-offcanvas']) %}
 {% set offcanvas__attributes = offcanvas__attributes|merge({
   class: bem(offcanvas__base_class, offcanvas__modifiers, offcanvas__blockname, offcanvas__classes),
 }) %}

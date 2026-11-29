@@ -20,7 +20,7 @@
 {% if header__classes is not iterable %}
   {% set header__classes = [header__classes] %}
 {% endif %}
-{% set header__classes = header__additional_classes|default([])|merge(header__classes)|merge(header__blockname ? ['header'] : [])|merge(['js-header']) %}
+{% set header__classes = header__additional_classes|default([])|merge(header__classes)|merge(header__blockname ? [header__base_class] : [])|merge(['js-header']) %}
 {% set header__attributes = header__attributes|merge({
   class: bem(header__base_class, header__modifiers, header__blockname, header__classes),
   id: header__attributes.id|default(header_id),
@@ -47,7 +47,7 @@
 {% set main_navigation %}
   {{ include('emulsify-ui-kit:main', {
     main__id: header_id ~ '-navigation',
-    main__items: header__items ?? header__menu ?? [],
+    main__items: header__items ?? [],
     main__label: header__nav_label|default('Main navigation'),
     main__toggle_label: menu_label,
     main__submenu_label: header__submenu_label|default('submenu'),
@@ -58,7 +58,7 @@
 {% endset %}
 
 {% set search_form_content %}
-  {% block header__search_form_content %}{{ header__search_form_content ?? search_form }}{% endblock %}
+  {% block header__search_form_content %}{{ header__search_form_content }}{% endblock %}
 {% endset %}
 {% set site_search %}
   {% if header__show_search is same as(true) %}

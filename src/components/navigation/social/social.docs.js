@@ -40,12 +40,12 @@ Name links for the profiles they open. Use a short, specific name for the group.
 
 Pass the CMS attribute map with \`social__attributes: attributes.toArray()\` and isolate the component's context with \`with_context: false\`.
 
-Map each item to a text title and URL string, using the Navigation Base preprocess example for a Drupal menu. An empty URL renders the title as plain text. Pass the records as \`social__items\`. Supply an icon name when one is available. Use \`social__items_content\` for custom list items.
+Normalize core's \`items\` to records with a text title and URL string using the Navigation Base preprocess example. Pass the records as \`social__items\`. An empty URL renders the title as plain text. Supply an icon name when one is available. Use \`social__items_content\` for custom list items.
 
 \`\`\`twig
 {{ include('emulsify-ui-kit:social', {
   social__attributes: attributes.toArray(),
-  social__items: social_items,
+  social__items: kit_menu_items,
   social__label: 'Social media'|t,
 }, with_context: false) }}
 \`\`\`

@@ -11,6 +11,7 @@ import scss from 'postcss-scss';
 import parseValue from 'postcss-value-parser';
 import {
   checkBaseClass,
+  checkBehaviorIdentity,
   checkBehaviorSelectors,
   checkTwigAttributes,
 } from './markup-contract.mjs';
@@ -28,6 +29,7 @@ import {
   checkNpmPackagePolicy,
   getComponentEntries,
 } from './npm-package-policy.mjs';
+import { checkTwigInputs } from './twig-inputs.mjs';
 import {
   checkTwigIncludes,
   checkTwigPortability,
@@ -78,7 +80,20 @@ function* yamlEntries(mapping, path = '', ancestors = new Set()) {
   ancestors.delete(mapping);
 }
 
-function checkSchema(source, block, issue) {
+function checkBehaviorLibraries(schema, issue) {
+  const dependencies = schema?.libraryOverrides?.dependencies;
+  const missing = ['core/drupal', 'core/once'].filter(
+    (library) =>
+      !Array.isArray(dependencies) || !dependencies.includes(library),
+  );
+  if (missing.length) {
+    issue(
+      `declare behavior libraries in libraryOverrides.dependencies: ${missing.join(', ')}`,
+    );
+  }
+}
+
+function checkSchema(source, block, issue, needsBehaviorLibraries) {
   let schema;
   const empty = { props: [], slots: [] };
   try {
@@ -140,9 +155,11 @@ function checkSchema(source, block, issue) {
   for (const entry of yamlEntries(schema)) {
     if (entry.key === 'data') issue(`remove the data key at ${entry.path}`);
   }
+  if (needsBehaviorLibraries) checkBehaviorLibraries(schema, issue);
   return {
     props: Object.keys(isMapping(props) ? props : {}),
     slots: Object.keys(isMapping(slots) ? slots : {}),
+    baseClass: props[`${block}__base_class`]?.default,
   };
 }
 
@@ -320,7 +337,7 @@ function checkDocs(program, issue) {
   }
 }
 
-function checkBehavior(program, issue) {
+function checkBehavior(program, baseClass, issue) {
   const callsOnce = [...walkJavaScript(program)].some(([node]) => {
     if (node.type !== 'CallExpression') return false;
     const { callee } = node;
@@ -332,6 +349,7 @@ function checkBehavior(program, issue) {
   });
   if (!callsOnce) issue('use once() to initialize behaviors');
   checkBehaviorSelectors(program, issue);
+  checkBehaviorIdentity(program, baseClass, issue);
 }
 
 function checkScss(source, file, issue) {
@@ -387,6 +405,10 @@ function checkComponent(path, schemas, expectedSchema, componentDirectories) {
   const expectedTwig = `${name}.twig`;
   const docs = `${name}.docs.js`;
   const stories = `${name}.stories.js`;
+  const isBehaviorScript = (file) =>
+    javascriptPattern.test(file) &&
+    !/\.(?:stories|docs|test|spec)\.[^.]+$/.test(file);
+  const hasBehavior = files.some(isBehaviorScript);
   for (const file of [expectedSchema, expectedTwig, docs, stories]) {
     if (!files.includes(file) && !schemas.includes(file))
       record(file)('missing required file');
@@ -394,6 +416,7 @@ function checkComponent(path, schemas, expectedSchema, componentDirectories) {
 
   const names = [];
   const props = new Set();
+  let baseClass;
   for (const schema of schemas) {
     if (schema !== expectedSchema)
       record(schema)(`metadata must be named ${expectedSchema}`);
@@ -401,10 +424,12 @@ function checkComponent(path, schemas, expectedSchema, componentDirectories) {
       read(join(path, schema)),
       name.replaceAll('-', '_'),
       record(schema),
+      schema === expectedSchema && schema.endsWith(schemaSuffix) && hasBehavior,
     );
     if (schema === expectedSchema) {
       names.push(...declared.props, ...declared.slots);
       for (const prop of declared.props) props.add(prop);
+      baseClass = declared.baseClass;
     }
   }
 
@@ -413,19 +438,16 @@ function checkComponent(path, schemas, expectedSchema, componentDirectories) {
     const source = read(join(path, file));
     if (file.endsWith('.twig')) {
       checkTwig(source, file === expectedTwig ? names : null, issue);
+      if (file === expectedTwig) checkTwigInputs(source, names, issue);
       checkTwigAttributes(source, props, issue);
     } else if (file.endsWith('.scss')) {
       checkScss(source, join(path, file), issue);
-    } else if (
-      file === stories ||
-      file === docs ||
-      !/\.(?:stories|docs|test|spec)\.[^.]+$/.test(file)
-    ) {
+    } else if (file === stories || file === docs || isBehaviorScript(file)) {
       const program = parseProgram(source, file, issue);
       if (!program) continue;
       if (file === stories) checkStories(program, docs, issue);
       else if (file === docs) checkDocs(program, issue);
-      else checkBehavior(program, issue);
+      else checkBehavior(program, baseClass, issue);
     }
   }
   return issues;
@@ -698,6 +720,8 @@ test('markup contract fixtures', async (context) => {
   const checks = {
     twig: ({ source, props }, record) =>
       checkTwigAttributes(source, new Set(props), record),
+    inputs: ({ source, names = [] }, record) =>
+      checkTwigInputs(source, names, record),
     portability: ({ source }, record) => checkTwigPortability(source, record),
     includeReferences: (
       { source, file = 'src/components/cta/cta.twig' },
@@ -706,7 +730,15 @@ test('markup contract fixtures', async (context) => {
     integration: ({ source }, record) => checkIntegration(source, record),
     behavior: ({ source }, record) =>
       checkBehaviorSelectors(parseJavaScript(source, 'fixture.js'), record),
+    behaviorIdentity: ({ source, block = 'example' }, record) =>
+      checkBehaviorIdentity(
+        parseJavaScript(source, 'fixture.js'),
+        block,
+        record,
+      ),
     baseClass: ({ props }, record) => checkBaseClass(props, 'example', record),
+    behaviorLibraries: ({ schema }, record) =>
+      checkBehaviorLibraries(schema, record),
   };
   for (const [group, cases] of Object.entries(fixtures)) {
     for (const fixture of cases) {

@@ -83,7 +83,7 @@ Drupal.behaviors.emulsifyHeader =
       function moveToDrawer() {
         if (primary && panel && toggle) {
           // The dialog supplies its own Menu button. Keep child disclosures.
-          Drupal.behaviors.mainNav?.detach(primary, {}, 'unload');
+          Drupal.behaviors.emulsifyMainNav?.detach(primary, {}, 'unload');
           delete primary.dataset.menuCollapseOnOverflow;
           delete primary.dataset.menuMode;
           panel.hidden = false;
@@ -109,7 +109,7 @@ Drupal.behaviors.emulsifyHeader =
         drawer.hidden = true;
         if (primary) {
           primary.dataset.menuCollapseOnOverflow = 'true';
-          if (reactivate) Drupal.behaviors.mainNav?.attach(primary);
+          if (reactivate) Drupal.behaviors.emulsifyMainNav?.attach(primary);
         }
       }
 

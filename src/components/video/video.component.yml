@@ -3,6 +3,8 @@ name: Video
 description: Renders native HTML video with tracks or a titled and responsive embed.
 group: Components
 status: stable
+libraryOverrides:
+  dependencies: [core/drupal, core/once]
 props:
   type: object
   required: [video__title]

@@ -107,7 +107,7 @@
 {% endset %}
 
 {% set markup %}
-  {% set tabs__inner_classes = tabs__additional_classes|default([])|merge(tabs__blockname ? ['tabs'] : [])|merge(['js-tabs']) %}
+  {% set tabs__inner_classes = tabs__additional_classes|default([])|merge(tabs__blockname ? [tabs__base_class] : [])|merge(['js-tabs']) %}
   {% set tabs__inner_attributes = {
     class: bem(tabs__base_class, tabs__modifiers, tabs__blockname, tabs__inner_classes),
     id: valid_instance ? widget_id : null,

@@ -41,12 +41,13 @@ Use a label that describes the scope of the search. Give search landmarks distin
 
 Pass the CMS attribute map with \`search__attributes: attributes.toArray()\` and isolate the component's context with \`with_context: false\`.
 
-Set \`search__action\` and \`search__input_name\` to match the search route. Pass a Drupal search block in \`search__form_content\` to replace the built-in GET form. The supplied form should have its own accessible input label and a submit control.
+Set \`search__action\` and \`search__input_name\` to match the search route. When the theme supplies a Form API render array as \`search_form\`, render it into \`search__form_content\` to replace the built-in GET form. The supplied form should have its own accessible input label and a submit control.
 
 \`\`\`twig
 {{ include('emulsify-ui-kit:search', {
   search__attributes: attributes.toArray(),
   search__action: search_url,
+  search__form_content: search_form|default(null) ? search_form|render : null,
   search__label: 'Search this site'|t,
   search__submit_label: 'Search'|t,
 }, with_context: false) }}

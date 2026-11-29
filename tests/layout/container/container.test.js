@@ -115,11 +115,11 @@ test('tracks viewport state once and detaches removed containers', async () => {
 
   try {
     await import('../../../src/layout/container/container.js');
-    const behavior = globalThis.Drupal.behaviors.containerViewportState;
+    const behavior = globalThis.Drupal.behaviors.emulsifyContainer;
 
     behavior.attach(container);
     behavior.attach(document);
-    expect(once).toHaveBeenCalledWith('container-viewport-state', [container]);
+    expect(once).toHaveBeenCalledWith('emulsify-container', [container]);
     expect(observe).toHaveBeenCalledTimes(1);
     expect(observe).toHaveBeenCalledWith(container);
 

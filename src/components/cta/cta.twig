@@ -32,7 +32,7 @@
 {% set cta__attributes = cta__attributes|default([]) %}
 {% set cta__classes = cta__attributes.class|default([]) %}
 {% set cta__classes = cta__classes is iterable ? cta__classes : [cta__classes] %}
-{% set cta__extra_classes = cta__additional_classes|default([])|merge(cta__blockname ? ['cta'] : [])|merge(cta__classes) %}
+{% set cta__extra_classes = cta__additional_classes|default([])|merge(cta__blockname ? [cta__base_class] : [])|merge(cta__classes) %}
 
 {% set cta__href = null %}
 {% if cta__element == 'a' %}

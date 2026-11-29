@@ -28,6 +28,10 @@ props:
       title: Base class
       description: Optional BEM base class for the component.
       default: placeholder
+    placeholder__blockname:
+      type: [string, 'null']
+      title: Parent block
+      description: Parent BEM block to nest the placeholder under.
     placeholder__attributes:
       title: Attributes
       description: HTML attributes to add to the outer element.

@@ -20,7 +20,7 @@ beforeAll(async () => {
   globalThis.Drupal = { behaviors: {} };
   globalThis.once = once;
   await import('../../../src/components/search/search.js');
-  behavior = globalThis.Drupal.behaviors.headerSearch;
+  behavior = globalThis.Drupal.behaviors.emulsifySearch;
 });
 
 afterAll(() => {

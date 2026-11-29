@@ -69,7 +69,7 @@
 
 {% if group_markup|trim or link_group__heading or link_group__text %}
   {% embed '@layout/container/container.twig' with {
-    container__modifiers: link_group__container__modifiers|default([])|merge(['link-group']),
+    container__modifiers: link_group__container__modifiers|default([])|merge([link_group__base_class]),
     container__attributes: link_group__attributes,
     container__heading: link_group__heading,
     container__heading_level: link_group__heading_level,

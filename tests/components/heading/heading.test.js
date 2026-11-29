@@ -53,7 +53,7 @@ test('renders the plain anchor and preserves composed heading classes', () => {
   });
   const link = heading.querySelector('a');
 
-  expect([...heading.classList]).toEqual(['card__title', 'heading']);
+  expect([...heading.classList]).toEqual(['card__title', 'title']);
   expect(heading.id).toBe('workshops');
   expect([...link.classList]).toEqual(['card__heading-link', 'js-track']);
   expect(link.getAttribute('href')).toBe('/workshops');

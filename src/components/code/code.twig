@@ -10,7 +10,7 @@
 {% if code__classes is not iterable %}
   {% set code__classes = [code__classes] %}
 {% endif %}
-{% set code__classes = code__additional_classes|default([])|merge(code__classes)|merge(code__blockname ? ['code'] : []) %}
+{% set code__classes = code__additional_classes|default([])|merge(code__classes)|merge(code__blockname ? [code__base_class] : []) %}
 {% set code__attributes = {
   tabindex: '0',
   role: 'region',

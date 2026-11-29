@@ -61,8 +61,8 @@ beforeAll(async () => {
 });
 
 afterEach(() => {
-  Drupal.behaviors.mainNav.detach(document, {}, 'unload');
-  Drupal.behaviors.menuToggle.detach(document, {}, 'unload');
+  Drupal.behaviors.emulsifyMainNav.detach(document, {}, 'unload');
+  Drupal.behaviors.emulsifyMenu.detach(document, {}, 'unload');
   document.body.replaceChildren();
 });
 
@@ -92,8 +92,8 @@ test('exposes links before behavior attachment and generates stable submenu IDs 
 test('uses independent native buttons and returns focus from the nearest submenu on Escape', () => {
   const menu = render();
   const [toggle, nested] = toggles(menu);
-  Drupal.behaviors.menuToggle.attach(menu);
-  Drupal.behaviors.menuToggle.attach(menu);
+  Drupal.behaviors.emulsifyMenu.attach(menu);
+  Drupal.behaviors.emulsifyMenu.attach(menu);
 
   expect(toggle.hidden).toBe(false);
   expect(toggle.getAttribute('aria-expanded')).toBe('false');
@@ -140,9 +140,9 @@ test('compacts only when inline links exceed available width and preserves opera
   });
 
   try {
-    Drupal.behaviors.menuToggle.attach(menu);
-    Drupal.behaviors.mainNav.attach(menu);
-    Drupal.behaviors.mainNav.attach(menu);
+    Drupal.behaviors.emulsifyMenu.attach(menu);
+    Drupal.behaviors.emulsifyMainNav.attach(menu);
+    Drupal.behaviors.emulsifyMainNav.attach(menu);
     expect(started).toEqual([menu]);
     expect(menu.dataset.menuMode).toBe('inline');
     expect(toggle.hidden).toBe(true);
