@@ -175,7 +175,7 @@ Add `"tokens:build": "node ./src/tokens/build-tokens.mjs"` to `scripts` in the t
 
 ## Creating a component
 
-Run `npm run new:component -- <name>` to create the source, schema, docs, story, test, and system manifest entry. Add `--section` for a component that uses Container for width, spacing, and theme.
+Run `npm run new:component -- <name>` to create the source, schema, docs, story, test, and system manifest entry. Add `--section` for a component that uses Container for width, spacing, and theme. Add `--behavior` to scaffold a documented JavaScript behavior. Replace each `TODO(scaffold)` line with component-specific content before committing. The component contract rejects any remaining markers.
 
 Use Base design tokens and expose component custom properties for local overrides. When a Figma frame is available, link it in the story through `config/configma.json`. Follow the component contract and WCAG 2.2 AA baseline. [Contributor guide](AGENTS.md#component-contract)
 
@@ -192,9 +192,9 @@ CTA inherits the active theme. Set its local properties on an ancestor to custom
 }
 ```
 
-### Naming tokens
+### Use design tokens
 
-See [this whiteboard](https://www.figma.com/file/l6MIPQCewbIJoKvZpxhAwr/Token-Naming?node-id=0%3A1&t=5IaZF2ZNEoruxEld-1) that outlines the preferred naming convention for design tokens.
+Use the 2.0 token tables to look up current names and map 1.x tokens. Browse the Base stories in Storybook to preview token values and copy their CSS custom properties. [Token tables](docs/migration-2.0.md#tokens) · [Base stories](https://emulsify-ds.github.io/emulsify-ui-kit/?path=/story/base-colors--palettes)
 
 ### Connecting a component's story to the corresponding Figma frame
 
