@@ -5,7 +5,7 @@
 import { renderTwig } from '@emulsify/core/storybook';
 import { tokenRows } from '../../util/token-story.js';
 import template from '../../util/_token-story.twig';
-import tokens from '../tokens/tokens.json';
+import tokens from '../tokens/tokens.json' with { type: 'json' };
 
 export default {
   title: 'Base/Motion',

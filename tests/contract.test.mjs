@@ -69,6 +69,15 @@ const isText = (value) => typeof value === 'string' && value.trim() !== '';
 const nonemptyArray = (value) => Array.isArray(value) && value.length > 0;
 const posixPath = (path) => path.split(sep).join('/');
 
+function isTitleCase(text) {
+  const words = text.trim().split(/[\s-]+/);
+  return words.every(
+    (word, index) =>
+      /^[\p{Lu}\p{N}]/u.test(word) ||
+      (index > 0 && index < words.length - 1 && minorTitleWords.has(word)),
+  );
+}
+
 function* yamlEntries(mapping, path = '', ancestors = new Set()) {
   if (
     mapping === null ||
@@ -99,15 +108,8 @@ function checkSchemaMetadata(schema, file, issue) {
   if (isText(schema.group) && schema.group !== group)
     issue(`set group to ${group}`);
 
-  if (isText(schema.name)) {
-    const words = schema.name.trim().split(/[\s-]+/);
-    const hasLowercaseWord = words.some(
-      (word, index) =>
-        !/^[\p{Lu}\p{N}]/u.test(word) &&
-        !(index > 0 && index < words.length - 1 && minorTitleWords.has(word)),
-    );
-    if (hasLowercaseWord) issue('use title case for the schema name');
-  }
+  if (isText(schema.name) && !isTitleCase(schema.name))
+    issue('use title case for the schema name');
 
   for (const { key, path, value } of yamlEntries(schema)) {
     if (
@@ -351,6 +353,31 @@ function checkStoryMain(program, issue) {
         'set parameters.hasPageMain: true when the story renders a main wrapper',
       );
     }
+  }
+}
+
+function checkStoryTitleCase(title, issue) {
+  for (const segment of title.split('/')) {
+    if (!isTitleCase(segment))
+      issue(`use title case for the story title segment "${segment}"`);
+  }
+}
+
+function checkStoryTitle(program, issue) {
+  const meta = program.body.find(
+    ({ type }) => type === 'ExportDefaultDeclaration',
+  )?.declaration;
+  const title = meta?.properties?.find(
+    ({ key, computed }) => !computed && (key?.name ?? key?.value) === 'title',
+  )?.value;
+  if (title?.type === 'StringLiteral') checkStoryTitleCase(title.value, issue);
+}
+
+function checkMdxTitle(source, issue) {
+  for (const [, , title] of source.matchAll(
+    /<Meta\s[^>]*?\btitle\s*=\s*(?:\{\s*)?(['"])([^'"]+)\1/g,
+  )) {
+    checkStoryTitleCase(title, issue);
   }
 }
 
@@ -820,12 +847,20 @@ test('component Overviews name alternatives from the reuse index', () => {
   assertNoIssues([...issues]);
 });
 
-test('Storybook main wrappers declare that they supply the page landmark', () => {
+test('Storybook titles and main wrappers follow the story contract', () => {
   const issues = [];
   for (const file of globSync('src/**/*.stories.js', { cwd: root }).sort()) {
     const issue = (message) => issues.push(`${posixPath(file)}: ${message}`);
     const program = parseProgram(read(join(root, file)), file, issue);
-    if (program) checkStoryMain(program, issue);
+    if (program) {
+      checkStoryMain(program, issue);
+      checkStoryTitle(program, issue);
+    }
+  }
+  for (const file of globSync('src/**/*.mdx', { cwd: root }).sort()) {
+    checkMdxTitle(read(join(root, file)), (message) =>
+      issues.push(`${posixPath(file)}: ${message}`),
+    );
   }
   assertNoIssues(issues);
 });
@@ -881,6 +916,13 @@ test('markup contract fixtures', async (context) => {
       record,
     ) => checkTwigIncludes(source, join(root, file), twigIncludes, record),
     integration: ({ source }, record) => checkIntegration(source, record),
+    storyTitle: ({ source, mdx }, record) =>
+      mdx
+        ? checkMdxTitle(source, record)
+        : checkStoryTitle(
+            parseJavaScript(source, 'fixture.stories.js'),
+            record,
+          ),
     storyMain: ({ source }, record) =>
       checkStoryMain(parseJavaScript(source, 'fixture.stories.js'), record),
     behavior: ({ source }, record) =>

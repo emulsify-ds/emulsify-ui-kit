@@ -1,4 +1,26 @@
 {
+  "storyTitle": [
+    {
+      "name": "checks each Storybook title segment",
+      "source": "export default { title: 'Examples/Teaser grid' };",
+      "issue": "use title case for the story title segment"
+    },
+    {
+      "name": "allows minor words and ignores content titles",
+      "source": "export default { title: 'Components/Text with Image', args: { title: 'Ordinary sentence case' } };"
+    },
+    {
+      "name": "checks the MDX Meta title",
+      "source": "<Meta title=\"Guides/Getting started\" />",
+      "mdx": true,
+      "issue": "use title case for the story title segment"
+    },
+    {
+      "name": "allows numbers in guide titles",
+      "source": "<Meta title=\"Guides/Migrating to 2.0\" />",
+      "mdx": true
+    }
+  ],
   "overview": [
     {
       "name": "rejects an alternative named only under another heading",

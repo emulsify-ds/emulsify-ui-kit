@@ -1,5 +1,5 @@
 /**
- * @file Presents Examples/Teaser grid examples in Storybook.
+ * @file Presents Examples/Teaser Grid examples in Storybook.
  */
 
 import { renderTwig } from '@emulsify/core/storybook';
@@ -14,7 +14,7 @@ const themeControls = createContainerThemeControls();
 const widthControls = createContainerWidthControls();
 
 export default {
-  title: 'Examples/Teaser grid',
+  title: 'Examples/Teaser Grid',
   parameters: { layout: 'fullscreen' },
   render: renderTwig(teaserGridTwig),
   args: {
@@ -30,6 +30,8 @@ export default {
 };
 
 export const Workshops = {
+  // Keep the existing Percy baselines for the renamed sidebar group.
+  parameters: { percy: { name: 'Examples/Teaser grid: Workshops' } },
   args: {
     heading: 'Upcoming workshops',
     teasers: [
@@ -74,6 +76,7 @@ export const Workshops = {
 };
 
 export const Resources = {
+  parameters: { percy: { name: 'Examples/Teaser grid: Resources' } },
   args: {
     heading: 'Resources for new volunteers',
     themeVariation: 'dark',

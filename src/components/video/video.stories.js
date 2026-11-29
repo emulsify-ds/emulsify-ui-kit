@@ -37,6 +37,9 @@ export default {
 };
 
 export const VideoHtml5 = {
+  name: 'HTML5 Video',
+  // Keep the existing Percy baseline under its original snapshot name.
+  parameters: { percy: { name: 'Components/Video: Video Html 5' } },
   args: {
     video__title: 'Bee on a flower',
     video__sources: html5Sources,

@@ -7765,7 +7765,7 @@ exports[`Examples/Home home 1`] = `
 </DocumentFragment>
 `;
 
-exports[`Examples/Teaser grid Resources 1`] = `
+exports[`Examples/Teaser Grid Resources 1`] = `
 <DocumentFragment>
   <div
     data-emulsify-twig-story=""
@@ -7886,7 +7886,7 @@ exports[`Examples/Teaser grid Resources 1`] = `
 </DocumentFragment>
 `;
 
-exports[`Examples/Teaser grid Workshops 1`] = `
+exports[`Examples/Teaser Grid Workshops 1`] = `
 <DocumentFragment>
   <div
     data-emulsify-twig-story=""
