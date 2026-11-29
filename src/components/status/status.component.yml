@@ -11,7 +11,7 @@ props:
     status__messages:
       type: [object, 'null']
       title: Messages
-      description: Messages by type. Each group contains text or rendered Drupal content.
+      description: Messages by type. Each group contains text or rendered content.
       default: {}
       additionalProperties:
         type: array

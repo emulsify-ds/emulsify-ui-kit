@@ -9,7 +9,7 @@ props:
     link_group__heading:
       type: [string, object, 'null']
       title: Heading
-      description: Optional section heading text or Drupal render array.
+      description: Optional section heading text or rendered content.
       examples: ['Plan your library visit']
     link_group__heading_level:
       type: [integer, 'null']
@@ -20,7 +20,7 @@ props:
     link_group__text:
       type: [string, object, 'null']
       title: Intro text
-      description: Trusted rich text or Drupal render array for the introduction.
+      description: Trusted rich text or rendered content for the introduction.
       examples:
         ['Check opening hours, find a room, or browse upcoming workshops.']
     link_group__items:

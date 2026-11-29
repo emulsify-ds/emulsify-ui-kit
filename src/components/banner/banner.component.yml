@@ -25,7 +25,7 @@ props:
     banner__text:
       type: [string, object, array, 'null']
       title: Text
-      description: Supporting copy or processed Drupal content.
+      description: Supporting copy or processed rich text.
       examples:
         [
           'Try a hands-on activity and learn to use equipment in the library workshop.',

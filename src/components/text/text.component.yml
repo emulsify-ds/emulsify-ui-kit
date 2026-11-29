@@ -9,7 +9,7 @@ props:
     text__content:
       type: [string, object, 'null']
       title: Formatted text
-      description: Processed text markup or a rendered Drupal text field.
+      description: Processed text markup or a rendered text field.
       examples:
         - |
           <h2>Plan your visit</h2>

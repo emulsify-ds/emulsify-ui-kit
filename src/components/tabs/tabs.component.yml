@@ -34,7 +34,7 @@ props:
             pattern: '\S'
           content:
             type: [string, object, array]
-            description: Text, trusted markup, or a Drupal render array for the panel.
+            description: Text, trusted markup, or rendered content for the panel.
           icon:
             type: [string, 'null']
             description: Optional decorative UI Kit icon.
