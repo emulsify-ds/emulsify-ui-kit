@@ -28,10 +28,10 @@ emulsify init "Emulsify Drupal Starter" . --platform drupal --yes
 cd emulsify_drupal_starter
 emulsify system install \
   --repository https://github.com/emulsify-ds/emulsify-ui-kit.git \
-  --checkout release-2.x --all --yes
+  --checkout 2.0.0 --all --yes
 ```
 
-Replace `release-2.x` with the tag or branch you want to install.
+Pin a release tag to install the same version of the kit across environments.
 
 For WordPress, install the Emulsify parent theme and initialize a child theme under `wp-content/themes/`. [Emulsify WordPress](https://github.com/emulsify-ds/emulsify-wordpress)
 
@@ -41,7 +41,7 @@ emulsify init "Emulsify WordPress Starter" . --platform wordpress --yes
 cd emulsify-wordpress-starter
 emulsify system install \
   --repository https://github.com/emulsify-ds/emulsify-ui-kit.git \
-  --checkout release-2.x --all --yes
+  --checkout 2.0.0 --all --yes
 npm run build
 ```
 
