@@ -46,7 +46,7 @@ Include \`'emulsify-ui-kit:tags'\` with an isolated context and pass \`tags__ite
 
 ### WordPress
 
-Map term names and links to title and URL pairs. Pass a rendered custom list through the items slot.
+Map term names and links to title and URL pairs. Pass a rendered custom list through the items slot. [Load component behaviors in WordPress](https://github.com/emulsify-ds/emulsify-ui-kit#load-component-behaviors-outside-drupal)
 
 \`\`\`twig
 {{ include('emulsify-ui-kit:tags', {

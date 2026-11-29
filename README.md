@@ -2,7 +2,7 @@
 
 # Emulsify UI Kit 2.0
 
-Build Drupal themes with Single Directory Components, a shared token system, and Storybook. The same Twig templates work in WordPress with Timber and in standalone Twig projects. The kit includes layout primitives, light and dark themes, and accessible components for content, navigation, and forms.
+Build Drupal themes with Single Directory Components, a shared token system, and Storybook. The same Twig templates work in WordPress with Timber. Standalone Twig support is experimental in 2.0. The kit includes layout primitives, light and dark themes, and accessible components for content, navigation, and forms.
 
 - [Storybook](https://emulsify-ds.github.io/emulsify-ui-kit/)
 - [Figma UI Kit](https://www.figma.com/community/file/1141071510618977331)
@@ -56,8 +56,6 @@ add_filter('emulsify_theme_project_component_roots', static function (array $roo
 });
 ```
 
-For a standalone project, initialize with `--platform none` and run the same system install command in that project. Point your Twig loader's `components`, `layout`, `base`, and `assets` namespaces to `src/components`, `src/layout`, `src/base`, and `assets`. Resolve `<project-machine-name>:<component>` to the main template in the directory containing that component's schema. Register Emulsify-compatible `bem()` and `add_attributes()` helpers.
-
 The installer rewrites a source ID such as `'emulsify-ui-kit:cta'` to the project's machine name, such as `'my_theme:cta'`. Use the installed ID in your own templates.
 
 ```twig
@@ -71,7 +69,85 @@ In an installed theme, read `src/components/components.json` to find components 
 
 Emulsify CLI installs the npm packages a component declares. The 2.0 kit installs without component package declarations. [Component npm package guide](docs/component-npm-packages.md)
 
-Interactive components still register through `Drupal.behaviors` and `once()`. WordPress and standalone Twig projects need compatible shims to attach those behaviors. The templates render on their own.
+### Standalone Twig
+
+Standalone Twig support is experimental in 2.0. Initialize the project with `emulsify init` and `--platform none`, then run the same system install command from the new project's directory. A reference loader is planned for 2.1. For 2.0, your project supplies the following.
+
+- Twig 3 and a loader with the `components`, `layout`, `base`, and `assets` namespaces pointing to `src/components`, `src/layout`, `src/base`, and `assets`, respectively.
+- Resolution of `<machine-name>:<name>` to `<name>.twig` beside `<name>.component.yml`, including nested component directories. For example, `my_theme:main` resolves to `src/components/navigation/main/main.twig`.
+- An Emulsify Core-compatible `bem()` that builds the base class or `block__element`, appends `--modifier` classes and caller-supplied extras, and returns attributes that can be passed as the `class` value to `add_attributes()`. Core normalizes and deduplicates the resulting class tokens. [Core's BEM helper](https://github.com/emulsify-ds/emulsify-core/blob/v4.5.2/src/extensions/twig/functions/bem.js)
+- An Emulsify Core-compatible `add_attributes()` that merges class values and serializes validated attribute names with escaped values. Core omits `null` attributes and empty class lists. For other attributes, `''` and `[]` serialize as empty quoted values. Return the resulting attribute markup as safe HTML so Twig does not escape it a second time. [Core's attribute helper](https://github.com/emulsify-ds/emulsify-core/blob/v4.5.2/src/extensions/twig/functions/add-attributes.js) · [Attribute serialization](https://github.com/emulsify-ds/emulsify-core/blob/v4.5.2/src/extensions/shared/attributes.js)
+- The kit's behavior shim in the head before any built component or layout scripts. [Loading component behaviors](#load-component-behaviors-outside-drupal)
+
+### Load component behaviors outside Drupal
+
+Interactive components register through `Drupal.behaviors` and `once()`. In WordPress and standalone Twig projects, load the kit's `src/util/behaviors.js` script before loading the component scripts.
+
+#### WordPress
+
+Enqueue the shim in the head from the child theme's `functions.php`. Emulsify WordPress loads the built component scripts from `dist/components`.
+
+```php
+add_action( 'wp_enqueue_scripts', static function (): void {
+  wp_enqueue_script(
+    'emulsify-ui-kit-behaviors',
+    get_stylesheet_directory_uri() . '/src/util/behaviors.js',
+    array(),
+    null,
+    array( 'in_footer' => false )
+  );
+}, 5 );
+```
+
+Emulsify Core's WordPress build can write assets to `dist/css` and `dist/js`. If your starter uses those directories, add this filter in the same file so the parent theme loads the built styles and scripts. [Emulsify WordPress asset loading](https://github.com/emulsify-ds/emulsify-wordpress/blob/2.0.0/docs/asset-loading.md)
+
+```php
+add_filter(
+  'emulsify_theme_asset_directories',
+  static function ( array $directories, string $directory ): array {
+    if ( 'dist/components' !== $directory ) {
+      return $directories;
+    }
+
+    foreach ( array( '/dist/css', '/dist/js' ) as $path ) {
+      $directories[] = array(
+        'path' => get_stylesheet_directory() . $path,
+        'uri' => get_stylesheet_directory_uri() . $path,
+        'source' => 'child',
+        'priority' => 0,
+      );
+    }
+
+    return $directories;
+  },
+  10,
+  2
+);
+```
+
+With the Emulsify WordPress 2.0.0 parent and Timber 2.x, add this filter so Timber reads the helpers' Twig options. This preserves Twig autoescaping and lets the helpers emit their already escaped attribute markup. [Parent theme's Twig registration](https://github.com/emulsify-ds/emulsify-wordpress/blob/2.0.0/includes/Runtime/Twig.php)
+
+```php
+add_filter( 'timber/twig/functions', static function ( array $functions ): array {
+  foreach ( array( 'bem', 'add_attributes' ) as $name ) {
+    foreach ( array( 'needs_context', 'is_safe' ) as $option ) {
+      if ( isset( $functions[ $name ][ $option ] ) ) {
+        $functions[ $name ]['options'][ $option ] ??= $functions[ $name ][ $option ];
+      }
+    }
+  }
+
+  return $functions;
+}, 20 );
+```
+
+#### On a standalone page
+
+Serve the shim and place its script tag in the head before any component script tags. Use the URL where your project serves the file.
+
+```html
+<script src="/src/util/behaviors.js"></script>
+```
 
 ### Deploy to Netlify
 

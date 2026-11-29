@@ -56,7 +56,7 @@ Provide a page-unique \`tabs__id\` and stable, unique \`id\` values for items. T
 
 ### WordPress
 
-Prepare the panels as items with stable IDs, labels, and rendered content, or fill the panels slot with composed panels.
+Prepare the panels as items with stable IDs, labels, and rendered content, or fill the panels slot with composed panels. [Load component behaviors in WordPress](https://github.com/emulsify-ds/emulsify-ui-kit#load-component-behaviors-outside-drupal)
 
 \`\`\`twig
 {{ include('emulsify-ui-kit:tabs', {

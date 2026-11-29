@@ -54,7 +54,7 @@ Map each message to plain text or rendered markup and pass the list as \`status_
 
 ### WordPress
 
-Organize outcome messages by type in PHP and pass localized labels from your theme.
+Organize outcome messages by type in PHP and pass localized labels from your theme. [Load component behaviors in WordPress](https://github.com/emulsify-ds/emulsify-ui-kit#load-component-behaviors-outside-drupal)
 
 \`\`\`twig
 {{ include('emulsify-ui-kit:status', {

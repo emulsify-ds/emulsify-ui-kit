@@ -46,7 +46,7 @@ Embed \`@layout/container/container.twig\` by path and fill \`container__content
 
 ### WordPress
 
-Register the layout directory as a Twig namespace using the project configuration. Embed the primitive by path and supply the section body as a block.
+Register the layout directory as a Twig namespace using the project configuration. Embed the primitive by path and supply the section body as a block. [Load component behaviors in WordPress](https://github.com/emulsify-ds/emulsify-ui-kit#load-component-behaviors-outside-drupal)
 
 \`\`\`twig
 {% embed '@layout/container/container.twig' with {

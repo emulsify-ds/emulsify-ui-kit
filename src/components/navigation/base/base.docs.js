@@ -89,7 +89,7 @@ function my_theme_preprocess_menu(array &$variables): void {
 
 ### WordPress
 
-Map Timber menu items recursively in PHP before rendering. Read each item's title, link, and children as title, url, and below. Supply an empty URL for a menu grouping without a destination.
+Map Timber menu items recursively in PHP before rendering. Read each item's title, link, and children as title, url, and below. Supply an empty URL for a menu grouping without a destination. [Load component behaviors in WordPress](https://github.com/emulsify-ds/emulsify-ui-kit#load-component-behaviors-outside-drupal)
 
 \`\`\`twig
 {{ include('emulsify-ui-kit:base', {

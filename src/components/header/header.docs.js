@@ -59,7 +59,7 @@ Supply a page-unique \`header__id\` to prefix the navigation, dialog, and search
 
 ### WordPress
 
-Map the site logo URL and alt text and a plain nested menu tree in the Timber context. For interactive menus and the search drawer, load the behavior shims described in the install instructions.
+Map the site logo URL and alt text and a plain nested menu tree in the Timber context. [Load component behaviors in WordPress](https://github.com/emulsify-ds/emulsify-ui-kit#load-component-behaviors-outside-drupal)
 
 \`\`\`twig
 {{ include('emulsify-ui-kit:header', {

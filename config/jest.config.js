@@ -7,7 +7,7 @@ export default {
   testEnvironment: 'jsdom',
   testMatch: [
     '<rootDir>/{components,src}/**/*.{test,spec}.{js,mjs,cjs}',
-    '<rootDir>/tests/{components,layout,markup}/**/*.test.js',
+    '<rootDir>/tests/{components,layout,markup,util}/**/*.test.js',
   ],
   transform: {
     'src/base/icons/icons\\.stories\\.js$':

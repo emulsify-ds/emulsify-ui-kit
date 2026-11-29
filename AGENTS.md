@@ -2,7 +2,7 @@
 
 ## What this is
 
-Emulsify UI Kit is a public library of Twig components with Storybook and Drupal Single Directory Component metadata. Emulsify Core 4.5 builds it. The Emulsify CLI uses [the system manifest](system.emulsify.json) to install it into Drupal, WordPress, and standalone projects.
+Emulsify UI Kit is a public library of Twig components with Storybook and Drupal Single Directory Component metadata. Emulsify Core 4.5 builds it. The Emulsify CLI installs it into Drupal, WordPress, and standalone projects. Standalone Twig support is experimental in 2.0. [System manifest](system.emulsify.json) · [Standalone Twig requirements](README.md#standalone-twig)
 
 ## Setup and commands
 
@@ -27,7 +27,7 @@ Install the kit with Emulsify CLI 2.5.1 or later. [Installation commands](README
 | `npm run tokens:build` | Transform Figma tokens and rebuild the generated token files. |
 | `npm run new:component -- <name>` | Scaffold a component, its render test, and its manifest entry. Add `--section` for a Container wrapper or `--behavior` for a documented behavior stub. |
 
-The Tests workflow runs validation, the WCAG 2.2 accessibility audit, and CLI install and build checks for Drupal and WordPress on pull requests. It also renders the same component cases with Drupal's strict schema validation and with the Emulsify WordPress Twig runtime. It builds Storybook for Percy when the workflow detects relevant changes. GitHub Pages runs `npm run storybook-build`. Create tokens runs `npm run tokens:build`, and Release runs `npm run test:release`.
+The Tests workflow runs validation, the WCAG 2.2 accessibility audit, and CLI install checks for Drupal, WordPress, and standalone projects on pull requests. It builds starters with asset build scripts and renders the same component cases with Drupal's strict schema validation and with the Emulsify WordPress Twig runtime. It builds Storybook for Percy when the workflow detects relevant changes. GitHub Pages runs `npm run storybook-build`. Create tokens runs `npm run tokens:build`, and Release runs `npm run test:release`.
 
 ## Directory map
 
@@ -37,7 +37,7 @@ The Tests workflow runs validation, the WCAG 2.2 accessibility audit, and CLI in
 | `src/base/` | Shared styles, Sass utilities, generated tokens, and Base stories. The Twig namespace is `@base`. |
 | `src/layout/` | The container, grid, and placeholder layout primitives. Include these by path. |
 | `src/tokens/` | Tokens Studio source and token build script. |
-| `src/util/` | Storybook helpers. Keep these outside the Drupal asset build. |
+| `src/util/` | Storybook helpers and the behavior shim for projects without Drupal. This directory sits outside the Drupal asset build. |
 | `src/storybook/` | Welcome, guides, and examples. The `examples` implementation provides the `@examples` Twig namespace. |
 | `assets/` | Fonts, icons, images, audio, and video. |
 | `config/` | Emulsify Core, Figma, Jest, and token build configuration. |
@@ -234,6 +234,8 @@ Begin each JavaScript file with a JSDoc `@file` block. In behavior files, name t
 Register one `Drupal.behaviors.emulsify<Name>` per behavior file. Derive `<Name>` in PascalCase from the root `js-` block. For example, `js-main-nav` registers `emulsifyMainNav`. Use `emulsify-<block>` or `emulsify-<block>-<purpose>` keys in `once()` and its helper methods. Keep the root `js-` block and behavior name stable when a caller overrides `__base_class`.
 
 In SDC metadata for a component with behavior scripts, list `core/drupal` and `core/once` in `libraryOverrides.dependencies` so Drupal loads both before the script.
+
+For WordPress and standalone Twig, load `src/util/behaviors.js` before the component scripts. [Loading component behaviors](README.md#load-component-behaviors-outside-drupal)
 
 Document every function in behavior and helper files, including inner callbacks and lifecycle methods. Describe its purpose, add a typed and described `@param` for each input, and add `@returns` for functions that produce a value. Use inline comments for reasons such as sharing a delegated listener or keeping a disclosure's focus target available. Stories, docs, and tests use a short file overview.
 

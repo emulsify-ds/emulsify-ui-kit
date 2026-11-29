@@ -57,7 +57,7 @@ Supply a heading and body content. Set a unique \`offcanvas__id\` for each insta
 
 ### WordPress
 
-Use a stable ID, localized trigger text and close label, and rendered content. Load the behavior shims before using the dialog controls.
+Use a stable ID, localized trigger text and close label, and rendered content. [Load component behaviors in WordPress](https://github.com/emulsify-ds/emulsify-ui-kit#load-component-behaviors-outside-drupal)
 
 \`\`\`twig
 {{ include('emulsify-ui-kit:offcanvas', {
