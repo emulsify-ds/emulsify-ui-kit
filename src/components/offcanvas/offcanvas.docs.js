@@ -31,11 +31,37 @@ Native dialog semantics expose the heading referenced by \`aria-labelledby\`. Th
 
 Give the dialog a heading that identifies its purpose. Use a trigger label that tells users what they will open. Keep the footer short so the body has room to scroll.
 
-## Drupal usage
+## Integration
+
+### Drupal
 
 In a Drupal template, pass the CMS attributes as \`offcanvas__attributes: attributes.toArray()\` and isolate the component's context.
 
 Supply a heading and body content. Set a unique \`offcanvas__id\` for each instance when headings repeat. Use \`offcanvas__body_content\` and \`offcanvas__footer_content\` to override the body and footer. Inline trigger content can use \`offcanvas__trigger_content\`. Attach Drupal behaviors to enable the dialog controls.
+
+\`\`\`twig
+{{ include('@components/offcanvas/offcanvas.twig', {
+  offcanvas__attributes: attributes.toArray(),
+  offcanvas__id: 'event-details',
+  offcanvas__heading: 'Event details'|t,
+  offcanvas__close_label: 'Close'|t,
+  offcanvas__body_content: rendered_details,
+}, with_context: false) }}
+\`\`\`
+
+### WordPress
+
+Use a stable ID, localized trigger text and close label, and rendered content. Load the behavior shims before using the dialog controls.
+
+\`\`\`twig
+{{ include('project_machine_name:offcanvas', {
+  offcanvas__id: 'event-details',
+  offcanvas__heading: __('Event details', 'textdomain'),
+  offcanvas__trigger__text: __('Show event details', 'textdomain'),
+  offcanvas__close_label: __('Close', 'textdomain'),
+  offcanvas__body_content: rendered_details,
+}, with_context: false) }}
+\`\`\`
 
 ## Theming
 

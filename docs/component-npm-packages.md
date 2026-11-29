@@ -13,7 +13,7 @@ If install directories nest, every entry whose directory contains the importing 
 1. Run `npm install '<package>@<range>'`. Use a caret range on the version you tested and save it under `dependencies`.
 2. Import ESM from the component behavior, and use a bare Sass `@use` for package CSS. See the build limits below.
 3. Add the same range to `npmDependencies` on the component's entry. If other entries declare a compatible range for the same package, the CLI selects the narrower range. The root `package.json` uses that exact range string.
-4. Name the package in the `## Drupal usage` section of the component's `.docs.js`.
+4. Name the package in the `## Integration` section of the component's `.docs.js`. Explain how it is used in the supported CMS integrations.
 5. Run `npm run validate` and `npm run storybook-build`. Check the emitted assets and verify the component with keyboard input and with JavaScript disabled.
 6. In a Drupal starter with Emulsify CLI 2.5.0 or later, install the system from your branch without `--all`. Preview the optional component with `emulsify component install <name> --dry-run`.
 7. Name the package in the PR so consumers can review what the installer will add.
@@ -64,7 +64,7 @@ Load its CSS in `slider.scss`.
 @use 'swiper/css';
 ```
 
-Add the static `js-slider` hook through `bem()`'s extra classes. Keep the slides readable in the server markup. Document Swiper in the Drupal usage section and implement the keyboard, focus, and motion behavior before offering a carousel to consumers.
+Add the static `js-slider` hook through `bem()`'s extra classes. Keep the slides readable in the server markup. Document Swiper in the Integration section and implement the keyboard, focus, and motion behavior before offering a carousel to consumers.
 
 ## Build limits in Emulsify Core 4.5.2
 

@@ -31,11 +31,36 @@ Each disclosure button uses \`aria-expanded\` and references its panel through \
 
 Write headings that help readers predict the panel contents. Set the item heading level to fit the surrounding document outline.
 
-## Drupal usage
+## Integration
+
+### Drupal
 
 In a Drupal template, pass the CMS attributes as \`accordion__attributes: attributes.toArray()\` and isolate the component's context.
 
 Pass a unique \`accordion__id\` for each instance. Pass \`id\`, \`heading\`, and \`content\` for each item. Use identifiers with letters and digits separated by single hyphens or underscores. Link to an item using \`#accordion-{accordion__id}--{item.id}\`. To compose disclosures in a slot, use \`accordion__items_content\` and include \`@components/accordion/_accordion-item.twig\` with the accordion ID and a distinct item ID.
+
+\`\`\`twig
+{{ include('@components/accordion/accordion.twig', {
+  accordion__attributes: attributes.toArray(),
+  accordion__id: 'event-faq',
+  accordion__items: faq_items,
+  accordion__expand_all_label: 'Expand all'|t,
+  accordion__collapse_all_label: 'Collapse all'|t,
+}, with_context: false) }}
+\`\`\`
+
+### WordPress
+
+Map editor fields to a list of stable IDs, headings, and rendered panel content.
+
+\`\`\`twig
+{{ include('project_machine_name:accordion', {
+  accordion__id: 'event-faq',
+  accordion__items: faq_items,
+  accordion__expand_all_label: __('Expand all', 'textdomain'),
+  accordion__collapse_all_label: __('Collapse all', 'textdomain'),
+}, with_context: false) }}
+\`\`\`
 
 ## Theming
 

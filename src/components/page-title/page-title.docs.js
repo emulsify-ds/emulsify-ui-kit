@@ -30,11 +30,25 @@ The heading, supporting copy, and links render without JavaScript. Keep navigati
 
 Name the page directly. Use the subheading for short supporting text and the description slot for formatted content. Keep actions focused on the main tasks and use distinct link labels.
 
-## Drupal usage
+## Integration
+
+### Drupal
 
 In a Drupal template, pass the CMS attributes as \`page_title__attributes: attributes.toArray()\` and isolate the component's context.
 
-Pass the page heading as \`page_title__heading\`. Place the Drupal breadcrumbs render array or Breadcrumbs component in \`page_title__breadcrumbs_content\`. Pass rendered copy and media using \`page_title__description_content\` and \`page_title__media_content\`. Pass up to two actions as \`page_title__ctas\` with content, url, and optional icon and icon_position fields.
+Pass the page heading as \`page_title__heading\`. Place the rendered Drupal breadcrumb or Breadcrumbs component in \`page_title__breadcrumbs_content\`. Pass rendered copy and media using \`page_title__description_content\` and \`page_title__media_content\`. Pass up to two actions as \`page_title__ctas\` with content, url, and optional icon and icon_position fields.
+
+### WordPress
+
+Use the queried post title and optional rendered breadcrumb and description slots.
+
+\`\`\`twig
+{{ include('project_machine_name:page-title', {
+  page_title__heading: post.title,
+  page_title__breadcrumbs_content: rendered_breadcrumbs,
+  page_title__description_content: post.excerpt|striptags,
+}, with_context: false) }}
+\`\`\`
 
 ## Theming
 

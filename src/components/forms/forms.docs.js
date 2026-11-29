@@ -31,7 +31,9 @@ Keep DOM order aligned with the visual layout. Tab moves between controls and th
 
 Use specific labels and concise help. Tell people which values are expected before submission and explain how to fix each validation error.
 
-## Drupal usage
+## Integration
+
+### Drupal
 
 Pass the CMS attribute map with \`forms__attributes: attributes.toArray()\` and isolate the component's context with \`with_context: false\`.
 
@@ -57,7 +59,51 @@ Apply the same wiring when including the other partials.
 | \`_textarea.twig\` | \`textarea__attributes: attributes.toArray()\` and \`textarea__wrapper_attributes: wrapper_attributes.toArray()\` |
 | \`_multi-value.twig\` | \`multi_value__attributes: attributes.toArray()\` when you have wrapper attributes |
 
-Forward the other variables the partial uses, such as \`label\`, \`description\`, and \`errors\`, as data. Drupal's \`#description\` associates the input with its description. For a custom inline error ID, pass it in \`error_attributes\` and append it to the input's \`aria-describedby\`.
+Forward the other variables the partial uses, such as \`label\`, \`description\`, and \`errors\`, as data. Convert nested attribute objects on descriptions and legends to plain maps too. Drupal's \`#description\` associates the input with its description. For a custom inline error ID, pass a plain map in \`error_attributes\` and append its ID to the input's \`aria-describedby\`.
+
+A \`form-element.html.twig\` override can pass the field markup and normalize the nested description attributes before including the partial.
+
+\`\`\`twig
+{{ include('@components/forms/_form-element.twig', {
+  form_element__attributes: attributes.toArray(),
+  children: children,
+  label: label,
+  label_display: label_display,
+  prefix: prefix,
+  suffix: suffix,
+  description: description ? {
+    content: description.content,
+    'attributes': description.attributes ? description.attributes.toArray() : {},
+  } : null,
+  description_display: description_display,
+  errors: errors,
+}, with_context: false) }}
+\`\`\`
+
+For a \`form-element-label.html.twig\` override, pass the translated required notice along with the label's own attributes.
+
+\`\`\`twig
+{{ include('@components/forms/_form-label.twig', {
+  title: title,
+  title_display: title_display,
+  required: required,
+  form_label__attributes: attributes.toArray(),
+  forms__required_label: '(required)'|t,
+}, with_context: false) }}
+\`\`\`
+
+### WordPress
+
+Prepare named controls, matching descriptions, and the submit action in a Timber block. Pass the rendered fields into the slot, along with a plain attribute map. Add server-side validation and any required hidden fields or nonce in the consuming theme.
+
+\`\`\`twig
+{{ include('project_machine_name:forms', {
+  forms__attributes: { method: 'post', action: form_action },
+  forms__fields_content: rendered_fields,
+}, with_context: false) }}
+\`\`\`
+
+When rendering field partials directly, give each one a plain attribute map. For the label and fieldset partials, pass \`forms__required_label\` as \`__('(required)', 'textdomain')\`.
 
 ## Theming
 

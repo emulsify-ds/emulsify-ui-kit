@@ -31,11 +31,34 @@ Native cells and headers keep their relationships without JavaScript. The focusa
 
 Use short labels and put units in headers when they apply to an entire column. Use the caption to identify the table's subject.
 
-## Drupal usage
+## Integration
+
+### Drupal
 
 In a Drupal template, pass the CMS attributes as \`table__attributes: attributes.toArray()\` and isolate the component's context.
 
-Pass Drupal's header, rows, footer, and caption variables as \`table__header\`, \`table__rows\`, \`table__footer\`, and \`table__caption\`. Rows keep their \`cells\` arrays. The scroll wrapper receives \`table__attributes\`. Add \`table__scroll_label\` when a caption does not identify the scroll region.
+Pass Drupal's header, rows, footer, and caption variables as \`table__header\`, \`table__rows\`, \`table__footer\`, and \`table__caption\`. Rows keep their \`cells\` arrays. The scroll wrapper receives \`table__attributes\`. Add \`table__scroll_label\` when a caption does not identify the scroll region. Convert attribute objects on rows, cells, and column groups to plain arrays in preprocess, and render CMS content before assigning it to a cell.
+
+\`\`\`twig
+{{ include('@components/table/table.twig', {
+  table__attributes: attributes.toArray(),
+  table__header: table_headers,
+  table__rows: table_rows,
+  table__caption: 'Opening hours'|t,
+}, with_context: false) }}
+\`\`\`
+
+### WordPress
+
+Map table field data to columns and rows. Supply a descriptive caption and use a list of cells for each row.
+
+\`\`\`twig
+{{ include('project_machine_name:table', {
+  table__caption: __('Opening hours', 'textdomain'),
+  table__header: [__('Room', 'textdomain'), __('Weekdays', 'textdomain')],
+  table__rows: [{ cells: [room, weekday_hours] }],
+}, with_context: false) }}
+\`\`\`
 
 ## Theming
 

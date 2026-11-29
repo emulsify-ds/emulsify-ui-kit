@@ -32,7 +32,9 @@ Resources use native links in list order, with file information in the same link
 
 Give each resource a descriptive title. Add file format and size when they help people decide whether to open a download. Keep category labels short and use a consistent date format.
 
-## Drupal usage
+## Integration
+
+### Drupal
 
 Map resource fields to plain values. Each item needs a title and destination URL. Pass the caller's attributes to the outer container through \`resource_list__attributes\`.
 
@@ -46,6 +48,17 @@ Map resource fields to plain values. Each item needs a title and destination URL
 \`\`\`
 
 Use the same prefixed prop when calling the SDC by ID. For a PHP component render array, pass \`$attributes->toArray()\` under \`#props\`.
+
+### WordPress
+
+Map each media or link field to a resource record with at least title and URL.
+
+\`\`\`twig
+{{ include('project_machine_name:resource-list', {
+  resource_list__heading: __('Community reports', 'textdomain'),
+  resource_list__items: resources,
+}, with_context: false) }}
+\`\`\`
 
 ## Theming
 

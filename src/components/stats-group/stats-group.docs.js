@@ -31,11 +31,32 @@ Use a concise text label that conveys the meaning and units of each value. The s
 
 Use concise labels that tell readers what is measured. Include units and provide dates or context in the introduction when they affect interpretation.
 
-## Drupal usage
+## Integration
+
+### Drupal
 
 In a Drupal template, pass the CMS attributes as \`stats_group__attributes: attributes.toArray()\` and isolate the component's context.
 
 Supply \`stats_group__items\` as a list of objects with \`metric\` and \`description\`. Use the \`stats_group__items_content\` slot for complete custom statistic items, preserving the label and value relationship.
+
+\`\`\`twig
+{{ include('@components/stats-group/stats-group.twig', {
+  stats_group__attributes: attributes.toArray(),
+  stats_group__heading: 'Program in numbers'|t,
+  stats_group__items: stats_items,
+}, with_context: false) }}
+\`\`\`
+
+### WordPress
+
+Map the metric and its description from a repeater field or pass rendered list items in the items slot.
+
+\`\`\`twig
+{{ include('project_machine_name:stats-group', {
+  stats_group__heading: __('Program in numbers', 'textdomain'),
+  stats_group__items: [{ metric: '25', description: __('Workshops', 'textdomain') }],
+}, with_context: false) }}
+\`\`\`
 
 ## Theming
 

@@ -30,13 +30,29 @@ The heading link uses Enter and is available without JavaScript. Visible CTA cue
 
 Name the destination in the heading and use the summary to explain what someone will find there. Supply metadata as label and value pairs. Up to two optional CTA labels can reinforce the heading destination visually.
 
-## Drupal usage
+## Integration
+
+### Drupal
 
 In a Drupal template, pass the CMS attributes as \`teaser__attributes: attributes.toArray()\` and isolate the component's context.
 
 Include \`@components/teaser/teaser.twig\` by path with an isolated Twig context. Pass the heading and destination as \`teaser__heading\` and \`teaser__url\`. The first CTA item's URL can supply the destination when the prop is empty. Each label inherits that destination when its URL is omitted. Labels with a different URL are omitted. Rendered CTA labels are presentational and stay out of the tab order.
 
 Set \`teaser__image__src\` and \`teaser__image__alt\` for an image, or populate \`teaser__media_content\` with unlinked media. Populate \`teaser__summary_content\` with formatted text Drupal has processed through a text format. Set \`teaser__id\` to a unique, stable value if the wrapper needs an anchor.
+
+### WordPress
+
+Map a queried post to its title, permalink, featured image, and processed summary.
+
+\`\`\`twig
+{{ include('project_machine_name:teaser', {
+  teaser__heading: post.title,
+  teaser__url: post.link,
+  teaser__image__src: post.thumbnail.src,
+  teaser__image__alt: post.thumbnail.alt,
+  teaser__summary_content: post.excerpt|striptags,
+}, with_context: false) }}
+\`\`\`
 
 ## Theming
 

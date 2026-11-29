@@ -208,6 +208,8 @@ The updated Emulsify system installs and registers `./src/base/` and `./src/layo
 
 Set the label or text props in the integration when a page uses a different language. Translate in Drupal with `|t` or in WordPress with `__()` and the theme's text domain. The shared templates supply the English defaults below.
 
+The component Docs tab now calls this section **Integration**. The **Drupal** and **WordPress** subsections cover data mapping, attributes, slots, and translated labels.
+
 #### New props
 
 | Prop | English default |
@@ -566,7 +568,7 @@ Media stacks below the copy on narrow sections and sits beside it at wider width
 ### Forms
 
 - `forms.component.yml` defines the Forms SDC. The former `forms.yml` demo data now lives in the stories. Pass fields and actions through the `forms__fields_content` slot when using the native wrapper. Keep the wrapper supplied by Drupal for Form API forms.
-- The installed Forms templates no longer include `forms/textfields/textfields.twig`. Its Storybook demo composes the same partials as the real field overrides. Forward each template’s attributes as a plain array in its prefixed prop, such as `input__attributes: attributes.toArray()` for `_input.twig`. The Forms Drupal usage docs list the partials and their props.
+- The installed Forms templates no longer include `forms/textfields/textfields.twig`. Its Storybook demo composes the same partials as the real field overrides. Forward each template’s attributes as a plain array in its prefixed prop, such as `input__attributes: attributes.toArray()` for `_input.twig`. The Forms Integration section lists the partials and their props.
 - Compile `forms.scss` to include the five field style groups. Form API and the field partials use native labels, descriptions, required states, and errors. Keep each field's existing `aria-describedby` IDs and append the error ID when adding an inline error. Style theme variations through the inherited color roles.
 
 ### Hero

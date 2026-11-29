@@ -31,11 +31,36 @@ Use a concise summary and descriptive action labels. Dismissal hides the notice 
 
 Explain what changed and when. Use descriptive action labels. Offer dismissal for notices that users can safely hide for the current page visit.
 
-## Drupal usage
+## Integration
+
+### Drupal
 
 In a Drupal template, pass the CMS attributes as \`announcement__attributes: attributes.toArray()\` and isolate the component's context.
 
 Render \`announcement\` with the consuming theme's SDC prefix. Pass one or two \`{ content, url, icon?, icon_position? }\` objects in \`announcement__ctas\` and set \`announcement__dismissible\` when appropriate.
+
+\`\`\`twig
+{{ include('@components/announcement/announcement.twig', {
+  announcement__attributes: attributes.toArray(),
+  announcement__heading: notice_title,
+  announcement__content: notice_text,
+  announcement__dismissible: true,
+  announcement__dismiss_label: 'Dismiss announcement'|t,
+}, with_context: false) }}
+\`\`\`
+
+### WordPress
+
+Supply the notice title and message from the editor and translate the dismiss action in the theme.
+
+\`\`\`twig
+{{ include('project_machine_name:announcement', {
+  announcement__heading: notice.title,
+  announcement__content: notice.message,
+  announcement__dismissible: true,
+  announcement__dismiss_label: __('Dismiss announcement', 'textdomain'),
+}, with_context: false) }}
+\`\`\`
 
 ## Theming
 

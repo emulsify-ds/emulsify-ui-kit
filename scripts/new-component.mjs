@@ -179,18 +179,31 @@ Describe the component's semantics, keyboard behavior, and content requirements.
 
 Use concise text and choose semantic markup for composed content.
 
-## Drupal usage
+## Integration
 
-Pass caller attributes into \`${attributes}\` after converting them to an array.
+### Drupal
+
+Convert caller attributes to a plain map and translate fixed text in the theme.
 
 \`\`\`twig
 {{ include('@components/${name}/${name}.twig', {
   ${attributes}: attributes.toArray(),
-  ${prop('text')}: content.field_text,
+  ${prop('text')}: 'Example ${title.toLowerCase()} content.'|t,
 }, with_context: false) }}
 \`\`\`
 
 For an SDC render array, pass \`$attributes->toArray()\` in \`#props['${attributes}']\`.
+
+### WordPress
+
+Pass a plain map for HTML attributes. Translate fixed text with the theme's text domain.
+
+\`\`\`twig
+{% include 'project_machine_name:${name}' with {
+  ${attributes}: { id: 'example-${name}' },
+  ${prop('text')}: __('Example ${title.toLowerCase()} content.', 'textdomain'),
+} only %}
+\`\`\`
 
 ## Theming
 

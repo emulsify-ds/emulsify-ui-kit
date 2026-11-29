@@ -30,11 +30,25 @@ The selected HTML level conveys the heading hierarchy with or without JavaScript
 
 Use a concise, descriptive title. Use rendered phrasing content for emphasis inside the heading.
 
-## Drupal usage
+## Integration
+
+### Drupal
 
 In a Drupal template, pass the CMS attributes as \`heading__attributes: attributes.toArray()\` and isolate the component's context.
 
 Include \`@components/heading/heading.twig\` by path and pass \`heading__content\` with the appropriate level. A link can receive additional anchor attributes through \`heading__link_attributes\`.
+
+### WordPress
+
+Use the content title and the heading level appropriate for the template. To link it, pass a URL string and optional anchor attribute map separately.
+
+\`\`\`twig
+{{ include('project_machine_name:heading', {
+  heading__content: post.title,
+  heading__level: 2,
+  heading__url: post.link,
+}, with_context: false) }}
+\`\`\`
 
 ## Theming
 

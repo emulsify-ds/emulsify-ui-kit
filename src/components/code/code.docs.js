@@ -36,12 +36,33 @@ The labelled code region provides a keyboard target even without JavaScript. Pre
 Use short, readable examples. Include significant spaces and line breaks in
 the source text.
 
-## Drupal usage
+## Integration
+
+### Drupal
 
 In a Drupal template, pass the CMS attributes as \`code__attributes: attributes.toArray()\` and isolate the component's context.
 
 Include \`@components/code/code.twig\` with an isolated context and pass
 \`code__content\`. The component escapes literal code, including HTML tags.
+
+\`\`\`twig
+{{ include('@components/code/code.twig', {
+  code__attributes: attributes.toArray(),
+  code__content: snippet,
+  code__label: 'Code sample'|t,
+}, with_context: false) }}
+\`\`\`
+
+### WordPress
+
+Pass the source as plain text. The component escapes it for display.
+
+\`\`\`twig
+{{ include('project_machine_name:code', {
+  code__content: snippet,
+  code__label: __('Code sample', 'textdomain'),
+}, with_context: false) }}
+\`\`\`
 
 ## Theming
 

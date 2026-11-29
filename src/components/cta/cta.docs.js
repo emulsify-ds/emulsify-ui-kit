@@ -31,17 +31,35 @@ Use a native anchor with an actual destination for navigation. Enter follows a l
 
 Use a short label that names the action or destination, such as “View event details”. Use a primary CTA for the main next step and secondary CTAs for supporting actions. Use regular anchors in body copy.
 
-## Drupal usage
+## Integration
 
-In a Drupal template, pass the CMS attributes as \`cta__attributes: attributes.toArray()\` and isolate the component's context.
+### Drupal
 
-Include the template by path with an isolated context. Pass \`cta__text\` and \`cta__url\`, or pass a Drupal link render array as \`cta__link\`. Keep interactive elements outside the label slot.
+Convert the link field's title, Url, and link attributes in the theme. Pass the title as \`cta__text\`, the URL string as \`cta__url\`, and an attribute map as \`cta__attributes\`. Keep interactive elements outside the label slot.
 
 \`\`\`twig
 {{ include('@components/cta/cta.twig', {
+  cta__attributes: attributes.toArray(),
   cta__text: 'View event details'|t,
-  cta__url: event_url,
+  cta__url: link_item.url.toString(),
   cta__modifiers: ['primary'],
+  cta__new_tab: true,
+  cta__new_tab_label: '(opens in a new tab)'|t,
+}, with_context: false) }}
+\`\`\`
+
+For an editor-authored action, pass the field's title as \`cta__text\` and merge any desired link field attributes into the plain map before including CTA.
+
+### WordPress
+
+Pass the link field's URL string and text. Translate a fixed action or new-tab notice in the theme.
+
+\`\`\`twig
+{{ include('project_machine_name:cta', {
+  cta__text: __('View event details', 'textdomain'),
+  cta__url: post.link,
+  cta__new_tab: true,
+  cta__new_tab_label: __('(opens in a new tab)', 'textdomain'),
 }, with_context: false) }}
 \`\`\`
 

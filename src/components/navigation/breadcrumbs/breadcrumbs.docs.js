@@ -30,11 +30,35 @@ The trail is a native navigation list and the current location is plain text. Gi
 
 Use short page titles and preserve the site's ancestor order.
 
-## Drupal usage
+## Integration
+
+### Drupal
 
 Pass the CMS attribute map with \`breadcrumbs__attributes: attributes.toArray()\` and isolate the component's context with \`with_context: false\`.
 
-Pass the Drupal breadcrumb array as \`breadcrumbs__items\`, with \`text\` and an optional \`url\` on each item. Include the current page as the last item.
+Pass the Drupal breadcrumb array as \`breadcrumbs__items\`, with text and an optional URL string on each item. Convert Url objects in preprocess. Include the current page as the last item.
+
+\`\`\`twig
+{{ include('@components/navigation/breadcrumbs/breadcrumbs.twig', {
+  breadcrumbs__attributes: attributes.toArray(),
+  breadcrumbs__items: breadcrumb_items,
+  breadcrumbs__label: 'Breadcrumb'|t,
+}, with_context: false) }}
+\`\`\`
+
+### WordPress
+
+Build a plain list of ancestors with text and optional URL strings. Include the current page last.
+
+\`\`\`twig
+{{ include('project_machine_name:breadcrumbs', {
+  breadcrumbs__label: __('Breadcrumb', 'textdomain'),
+  breadcrumbs__items: [
+    { text: __('Home', 'textdomain'), url: site.url },
+    { text: post.title },
+  ],
+}, with_context: false) }}
+\`\`\`
 
 ## Theming
 

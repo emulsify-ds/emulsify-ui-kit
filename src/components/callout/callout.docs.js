@@ -30,11 +30,32 @@ The rendered heading and links are available without JavaScript. Use meaningful 
 
 Use a short heading and descriptive action labels. Give the two actions distinct destinations.
 
-## Drupal usage
+## Integration
+
+### Drupal
 
 In a Drupal template, pass the CMS attributes as \`callout__attributes: attributes.toArray()\` and isolate the component's context.
 
 Render \`callout\` with the consuming theme's SDC prefix. Supply \`callout__ctas\` as a list of items with \`content\` and \`url\`. Set \`callout__id\` to add a section anchor.
+
+\`\`\`twig
+{{ include('@components/callout/callout.twig', {
+  callout__attributes: attributes.toArray(),
+  callout__heading: invitation_title,
+  callout__ctas: [{ content: 'Register'|t, url: registration_url }],
+}, with_context: false) }}
+\`\`\`
+
+### WordPress
+
+Map an editor's heading, copy, and CTA destination. The section's attributes apply to its Container.
+
+\`\`\`twig
+{{ include('project_machine_name:callout', {
+  callout__heading: invitation_title,
+  callout__ctas: [{ content: __('Register', 'textdomain'), url: registration_url }],
+}, with_context: false) }}
+\`\`\`
 
 ## Theming
 

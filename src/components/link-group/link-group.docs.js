@@ -30,11 +30,30 @@ All destinations remain available without JavaScript. Use each link for navigati
 
 Use short labels that describe where each link goes. Group links that help readers accomplish a shared task.
 
-## Drupal usage
+## Integration
+
+### Drupal
 
 In a Drupal template, pass the CMS attributes as \`link_group__attributes: attributes.toArray()\` and isolate the component's context.
 
 Pass \`link_group__items\` as an array with a \`label\` and \`url\` per item. The button display accepts an optional \`icon\` and \`icon_label\`. For composed content, pass complete list items in the \`link_group__items_content\` slot.
+
+\`\`\`twig
+{{ include('@components/link-group/link-group.twig', {
+  link_group__attributes: attributes.toArray(),
+  link_group__items: [{ label: 'View event details'|t, url: event_url }],
+}, with_context: false) }}
+\`\`\`
+
+### WordPress
+
+Map a link field or menu selection to label and URL pairs. The slot accepts composed list items.
+
+\`\`\`twig
+{{ include('project_machine_name:link-group', {
+  link_group__items: [{ label: __('View event details', 'textdomain'), url: post.link }],
+}, with_context: false) }}
+\`\`\`
 
 ## Theming
 

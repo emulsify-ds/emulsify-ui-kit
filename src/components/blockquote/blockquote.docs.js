@@ -30,11 +30,24 @@ The native quotation and caption remain available without JavaScript. A plain qu
 
 Preserve the wording of the original quotation. Name the speaker or source when known.
 
-## Drupal usage
+## Integration
+
+### Drupal
 
 In a Drupal template, pass the CMS attributes as \`blockquote__attributes: attributes.toArray()\` and isolate the component's context.
 
 Include \`@components/blockquote/blockquote.twig\` by path. Pass rendered rich text as \`blockquote__quote\` or populate \`blockquote__quote_content\`.
+
+### WordPress
+
+Map the quotation and attribution from custom fields. Use the quote slot for composed markup.
+
+\`\`\`twig
+{{ include('project_machine_name:blockquote', {
+  blockquote__quote: quote,
+  blockquote__attribution: speaker,
+}, with_context: false) }}
+\`\`\`
 
 ## Theming
 
