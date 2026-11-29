@@ -9,18 +9,13 @@ props:
     cta__text:
       type: [string, 'null']
       title: Label
-      description: Descriptive action text. When omitted, use the Drupal link title.
+      description: Descriptive action text.
       examples: ['View event details']
     cta__url:
       type: [string, 'null']
       title: Destination
-      description: Destination for an anchor. A supplied Drupal link takes precedence.
+      description: URL string for an anchor.
       examples: ['/events']
-    cta__link:
-      type: [object, 'null']
-      title: Drupal link
-      description: Drupal link render array containing a URL object and title. Applies to anchors.
-      default: null
     cta__element:
       type: [string, 'null']
       title: Element

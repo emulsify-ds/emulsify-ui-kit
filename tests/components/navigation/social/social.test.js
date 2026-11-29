@@ -74,6 +74,15 @@ test('keeps the name visible when an icon is unavailable and accepts legacy item
   expect(nav.querySelector('a .visually-hidden')).toBeNull();
 });
 
+test('renders an item with an empty URL as visible text', () => {
+  const nav = render({
+    social__items: [{ title: 'Photo gallery', icon: 'instagram', url: '' }],
+  });
+
+  expect(nav.querySelector('li a')).toBeNull();
+  expect(nav.querySelector('li').textContent.trim()).toBe('Photo gallery');
+});
+
 test('omits unnamed links and an empty navigation landmark', () => {
   expect(
     render({ social__items: [{ url: '/photos', icon: 'instagram' }] }),

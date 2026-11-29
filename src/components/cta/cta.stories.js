@@ -17,7 +17,6 @@ export default {
   args: {
     ...argsFromSchema(schema.props),
     ...themeControls.args,
-    cta__link: null,
     cta__icon: null,
   },
   argTypes: {
@@ -89,14 +88,10 @@ export const NewTab = {
   },
 };
 
-export const RenderArray = {
+export const CallerAttributes = {
   args: {
-    cta__text: null,
-    cta__url: null,
-    cta__link: {
-      '#type': 'link',
-      '#title': 'View event details',
-      '#url': '/events',
-    },
+    cta__text: 'View event details',
+    cta__url: '/events',
+    cta__attributes: { 'data-track': 'event-details' },
   },
 };

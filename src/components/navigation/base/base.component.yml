@@ -22,7 +22,7 @@ props:
     base__items:
       type: [array, object, 'null']
       title: Menu items
-      description: The navigation tree with labels, destinations, and optional child items.
+      description: The navigation tree with title, a URL string or an empty URL, and optional child items in below.
       examples:
         - - id: catalog
             title: Catalog

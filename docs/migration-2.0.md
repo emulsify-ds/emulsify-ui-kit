@@ -347,7 +347,7 @@ Use `@components/cta/cta.twig` for calls to action. Use a plain anchor for in-te
 | Button or Link input | CTA input |
 | --- | --- |
 | `button__content`, `link__content` | `cta__text` for a text label. Override the `cta__content` block for a custom label. |
-| `button__href`, `button__attributes.href`, `link__url` | `cta__url`. Pass a Drupal link render array as `cta__link`. |
+| `button__href`, `button__attributes.href`, `link__url` | `cta__url` as a URL string. |
 | `button__element` | `cta__element` accepts `a`, `button`, or `span`. CTA defaults to `a`, so specify `button` for in-page actions. |
 | `button__type` | `cta__button_type` sets the native `type` attribute in place of `button-action`. Use `button`, `submit`, or `reset`. The default `button` does not submit the enclosing form. |
 | `button__style`, `button__modifiers`, `link__modifiers`, `link__style` | `cta__modifiers` accepts `primary`, `secondary`, `link`, and `clean` as appearance choices. Use `primary` for a filled button and `link` for a text-style CTA. |
@@ -359,7 +359,7 @@ Use `@components/cta/cta.twig` for calls to action. Use a plain anchor for in-te
 
 Keep old style-only values such as `filled` out of `cta__button_type`. Set a CTA appearance modifier instead. Use `cta__attributes` for native and ARIA state and the `cta__content` slot for custom label markup. CTA uses the inherited light or dark color roles. Remove inverse or dark appearance modifiers when migrating.
 
-Pass relative URLs or HTTP, HTTPS, email, and telephone URLs in `cta__url`. Use `cta__link` to preserve routed URLs and Drupal link options. Include the new-tab notice in any accessible name you supply through `aria-label` or `aria-labelledby`.
+Pass relative URLs or HTTP, HTTPS, email, and telephone URLs in `cta__url`. The `cta__link` render-array prop is removed. Resolve the route, query, and fragment before passing `cta__url`. Pass the link title in `cta__text` and HTML options in the plain `cta__attributes` map. Apply access checks and preserve cache metadata in the Drupal integration. Include the new-tab notice in any accessible name you supply through `aria-label` or `aria-labelledby`. The CTA story that used a render array is now Caller Attributes.
 
 ### Heading, Text, Blockquote, and Code
 
@@ -535,6 +535,7 @@ Media stacks below the copy on narrow sections and sits beside it at wider width
 - The Emulsify CLI lists `navigation/base`, `navigation/breadcrumbs`, `navigation/main`, `navigation/pager`, and `navigation/social` as separate entries. The default install includes all five.
 - For the Base Menu SDC, pass `base__items` and a page-unique `base__id`. Set `base__label` to name the landmark. Use `base__toggle` for the outer disclosure, `base__disclosures` for submenus, and `base__items_content` to supply complete list items. The shared `menu.twig` partial accepts `menu__items` or the legacy `items` variable, and `menu__id` for the stable menu ID.
 - Supply stable menu item keys or `id` values when possible. The menu derives disclosure IDs from the menu ID and item path. Use `menu_toggle__label` and `menu_toggle__controls` for direct uses of the toggle partial. Update scripts and styles that rely on the old wrapper expansion classes to use the button's `aria-expanded` and the panel's `hidden` state.
+- Pass each item as a plain map with `title`, a string `url`, and any children in `below`. Convert URLs and nested attribute objects in preprocess. Map `<nolink>` and `<button>` route items to an empty URL to keep their text without an anchor. Keep attributes, active states, and other item values in the map.
 
 ### Main Navigation
 
@@ -554,7 +555,7 @@ Media stacks below the copy on narrow sections and sits beside it at wider width
 
 ### Social Navigation
 
-- Pass `social__items` with a title and URL per link. The Twig include still accepts `items`. Pass modifiers with `social__modifiers`. Override `social__items_content` with complete list items in place of extending `_social-list.twig` or overriding `menu_list__content`.
+- Pass `social__items` with a title and a URL string per link. Resolve any URL object to a string in the integration. An empty URL displays the item's title without a link. The Twig include still accepts `items`. Pass modifiers with `social__modifiers`. Override `social__items_content` with complete list items in place of extending `_social-list.twig` or overriding `menu_list__content`.
 - Icons are decorative. The item title names the link and remains visible when no icon is available. Set `social__label` to distinguish separate landmarks and scope the surrounding theme for contrast.
 
 ### Search

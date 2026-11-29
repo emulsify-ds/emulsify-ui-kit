@@ -54,6 +54,7 @@ const items = [
   {
     id: 'visit',
     title: 'Plan a visit',
+    url: '',
     children: [{ id: 'hours', title: 'Opening hours', url: '/hours' }],
   },
 ];
@@ -104,6 +105,10 @@ test('renders a named native list with stable disclosure relationships before en
   expect(submenu.id).toBe('information--key-visit--submenu');
   expect(submenu.tagName).toBe('UL');
   expect(submenu.querySelector('a').getAttribute('href')).toBe('/hours');
+  expect(
+    submenuToggle.closest('li').querySelector('.js-menu__fallback-label')
+      .textContent,
+  ).toBe('Plan a visit');
   expect(rootToggle.hidden).toBe(true);
   expect(submenuToggle.hidden).toBe(true);
   expect(rootPanel.hidden).toBe(false);

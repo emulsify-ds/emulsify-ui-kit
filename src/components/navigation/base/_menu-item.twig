@@ -1,6 +1,6 @@
 {# One menu item and the nested list prepared by its parent. Pass menu__submenu_label for the disclosure label suffix. #}
 {% set item_label = menu_item.title|default(menu_item.text|default('')) %}
-{% set item_url = menu_item.url|default(menu_item.href|default('')) %}
+{% set item_url = menu_item.url|default(menu_item.href|default(''))|trim %}
 {% set menu_item__attributes = menu_item['attributes']|default([]) %}
 {% if menu_item__attributes.toArray is defined %}
   {% set menu_item__attributes = menu_item__attributes.toArray() %}
@@ -10,16 +10,10 @@
   {% set menu_item__link_attributes = menu_item__link_attributes.toArray() %}
 {% endif %}
 {% set is_current = menu_item.current|default(menu_item.is_active|default(false)) %}
-{% set drupal_url = item_url.isRouted is defined %}
 {% set has_destination = item_url and (item_url != '#' or not menu_item__submenu_id) %}
-{% if drupal_url %}
-  {% set has_destination = not (item_url.isRouted() and item_url.getRouteName() in ['<nolink>', '<button>']) %}
-{% else %}
-  {% set item_url = item_url|trim %}
-  {% set scheme = item_url|split(':')|first %}
-  {% if ':' in item_url and '/' not in scheme and '?' not in scheme and '#' not in scheme and scheme|lower not in ['https', 'http', 'mailto', 'tel'] %}
-    {% set has_destination = false %}
-  {% endif %}
+{% set scheme = item_url|split(':')|first %}
+{% if ':' in item_url and '/' not in scheme and '?' not in scheme and '#' not in scheme and scheme|lower not in ['https', 'http', 'mailto', 'tel'] %}
+  {% set has_destination = false %}
 {% endif %}
 {% set item_classes = menu_item__attributes.class|default([]) %}
 {% set item_classes = item_classes is iterable ? item_classes : [item_classes] %}
@@ -45,12 +39,8 @@
   {% set menu_item__label_attributes = {class: bem('item-label', [], menu__base_class, ['base-menu__item-label'])} %}
   <div {{ add_attributes(menu_item__label_attributes) }}>
     {% if has_destination %}
-      {% if drupal_url %}
-        {{ link(item_label, item_url, menu_item__link_attributes) }}
-      {% else %}
-        {% set menu_item__link_attributes = menu_item__link_attributes|merge({href: item_url}) %}
-        <a {{ add_attributes(menu_item__link_attributes) }}>{{ item_label|e }}</a>
-      {% endif %}
+      {% set menu_item__link_attributes = menu_item__link_attributes|merge({href: item_url}) %}
+      <a {{ add_attributes(menu_item__link_attributes) }}>{{ item_label|e }}</a>
     {% else %}
       {% set menu_item__placeholder_attributes = {
         class: bem('placeholder', [], menu__base_class, ['base-menu__label', 'js-menu__fallback-label']),
