@@ -29,7 +29,7 @@
 - [ ] Checked layout and operation at 400% zoom.
 - [ ] Checked contrast in light and dark themes.
 
-See the [accessibility best practices](https://www.notion.so/fourkitchens/ENG-Best-Practice-Accessibility-Policy-9576a65b905243a1acbc4bd8ac989794?source=copy_link).
+See the [Storybook accessibility guide](https://emulsify-ds.github.io/emulsify-ui-kit/?path=/docs/guides-accessibility--docs).
 
 **Closes issues**
 <!-- Put "closes #XXXX" in your comment to auto-close the issue that your PR fixes (if there is one). -->
