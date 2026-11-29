@@ -22,19 +22,16 @@ import ctaTwig from '../cta/cta.twig';
 
 const themeControls = createContainerThemeControls();
 
-const renderForm =
-  (fields) =>
-  (args, { viewMode } = {}) =>
-    renderTwig(
-      withStorybookContainer((formArgs) =>
-        formsTwig({
-          ...formArgs,
-          forms__attributes: { method: 'post' },
-          forms__fields_content: fields(formArgs),
-        }),
-      ),
-      { wrapper: viewMode === 'docs' ? 'div' : 'main' },
-    )(args);
+const renderForm = (fields) =>
+  renderTwig(
+    withStorybookContainer((formArgs) =>
+      formsTwig({
+        ...formArgs,
+        forms__attributes: { method: 'post' },
+        forms__fields_content: fields(formArgs),
+      }),
+    ),
+  );
 
 export default {
   title: 'Components/Forms',

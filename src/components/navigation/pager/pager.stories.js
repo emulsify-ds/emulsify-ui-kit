@@ -27,10 +27,7 @@ export default {
   title: 'Components/Navigation/Pager',
   tags: ['autodocs'],
   parameters: { docs },
-  render: (args, { viewMode } = {}) =>
-    renderTwig(preview, { wrapper: viewMode === 'docs' ? 'div' : 'main' })(
-      args,
-    ),
+  render: renderTwig(preview),
   args: { ...argsFromSchema(schema.props), ...themeControls.args },
   argTypes: themeControls.argTypes,
 };

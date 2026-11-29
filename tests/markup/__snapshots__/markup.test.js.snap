@@ -4953,7 +4953,7 @@ exports[`Base/Typography Typography 1`] = `
 
 exports[`Components/Forms Checkboxes 1`] = `
 <DocumentFragment>
-  <main
+  <div
     data-emulsify-twig-story=""
   >
     <div
@@ -5033,13 +5033,13 @@ exports[`Components/Forms Checkboxes 1`] = `
         </form>
       </div>
     </div>
-  </main>
+  </div>
 </DocumentFragment>
 `;
 
 exports[`Components/Forms RadioButtons 1`] = `
 <DocumentFragment>
-  <main
+  <div
     data-emulsify-twig-story=""
   >
     <div
@@ -5122,13 +5122,13 @@ exports[`Components/Forms RadioButtons 1`] = `
         </form>
       </div>
     </div>
-  </main>
+  </div>
 </DocumentFragment>
 `;
 
 exports[`Components/Forms SelectDropdowns 1`] = `
 <DocumentFragment>
-  <main
+  <div
     data-emulsify-twig-story=""
   >
     <div
@@ -5191,13 +5191,13 @@ exports[`Components/Forms SelectDropdowns 1`] = `
         </form>
       </div>
     </div>
-  </main>
+  </div>
 </DocumentFragment>
 `;
 
 exports[`Components/Forms TextfieldsExamples 1`] = `
 <DocumentFragment>
-  <main
+  <div
     data-emulsify-twig-story=""
   >
     <div
@@ -5350,7 +5350,7 @@ exports[`Components/Forms TextfieldsExamples 1`] = `
         </form>
       </div>
     </div>
-  </main>
+  </div>
 </DocumentFragment>
 `;
 

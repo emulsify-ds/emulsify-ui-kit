@@ -30,10 +30,7 @@ export default {
     width: 'wide',
   },
   argTypes: { ...theme.argTypes, ...width.argTypes },
-  render: (args, { viewMode } = {}) =>
-    renderTwig(renderMenu, { wrapper: viewMode === 'docs' ? 'div' : 'main' })(
-      args,
-    ),
+  render: renderTwig(renderMenu),
 };
 
 export const Main = {};

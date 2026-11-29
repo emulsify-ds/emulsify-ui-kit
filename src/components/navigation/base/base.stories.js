@@ -20,10 +20,7 @@ export default {
   parameters: { docs },
   args: { ...argsFromSchema(schema.props), ...theme.args },
   argTypes: theme.argTypes,
-  render: (args, { viewMode } = {}) =>
-    renderTwig(renderMenu, { wrapper: viewMode === 'docs' ? 'div' : 'main' })(
-      args,
-    ),
+  render: renderTwig(renderMenu),
 };
 
 export const Menu = {

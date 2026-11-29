@@ -18,10 +18,7 @@ export default {
   title: 'Components/Search',
   tags: ['autodocs'],
   parameters: { docs },
-  render: (args, { viewMode } = {}) =>
-    renderTwig(withStorybookContainer(template), {
-      wrapper: viewMode === 'docs' ? 'div' : 'main',
-    })(args),
+  render: renderTwig(withStorybookContainer(template)),
   args: {
     ...argsFromSchema(schema.props),
     ...themeControls.args,

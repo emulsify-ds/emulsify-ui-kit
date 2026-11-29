@@ -64,10 +64,7 @@ export default {
     breadcrumbsItems: { control: false },
     mediaImage: { control: false },
   },
-  render: (args, { viewMode } = {}) =>
-    renderTwig(preview, { wrapper: viewMode === 'docs' ? 'div' : 'main' })(
-      args,
-    ),
+  render: renderTwig(preview),
 };
 
 export const PageTitle = {

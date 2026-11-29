@@ -319,6 +319,41 @@ function checkStories(program, docsFile, issue) {
   }
 }
 
+function checkStoryMain(program, issue) {
+  const property = (object, name) =>
+    object?.properties?.find(
+      ({ key, computed }) => !computed && (key?.name ?? key?.value) === name,
+    )?.value;
+  const ownsMain = (story) =>
+    property(property(story, 'parameters'), 'hasPageMain')?.value === true;
+  const meta = program.body.find(
+    ({ type }) => type === 'ExportDefaultDeclaration',
+  )?.declaration;
+  if (ownsMain(meta)) return;
+
+  for (const statement of program.body) {
+    const storyDeclarations = statement.declaration?.declarations ?? [];
+    const wrappers = [...walkJavaScript(statement)].filter(
+      ([node]) =>
+        node.type === 'CallExpression' &&
+        ['renderTwig', 'renderTwigHtml'].includes(node.callee.name) &&
+        [...walkJavaScript(property(node.arguments[1], 'wrapper'))].some(
+          ([value]) => value.type === 'StringLiteral' && value.value === 'main',
+        ),
+    );
+    for (const [wrapper] of wrappers) {
+      const story = storyDeclarations.find(
+        ({ start, end }) => start <= wrapper.start && wrapper.end <= end,
+      )?.init;
+      if (statement.type === 'ExportNamedDeclaration' && ownsMain(story))
+        continue;
+      issue(
+        'set parameters.hasPageMain: true when the story renders a main wrapper',
+      );
+    }
+  }
+}
+
 function docMarkdown(program) {
   return docStrings(program)
     .sort((a, b) => a.start - b.start)
@@ -734,6 +769,16 @@ test('global component contract', () => {
   assertNoIssues(checkGlobals(schemas, componentDirectories));
 });
 
+test('Storybook main wrappers declare that they supply the page landmark', () => {
+  const issues = [];
+  for (const file of globSync('src/**/*.stories.js', { cwd: root }).sort()) {
+    const issue = (message) => issues.push(`${posixPath(file)}: ${message}`);
+    const program = parseProgram(read(join(root, file)), file, issue);
+    if (program) checkStoryMain(program, issue);
+  }
+  assertNoIssues(issues);
+});
+
 test('Storybook templates follow the Twig attributes contract', () => {
   const issues = [];
   const files = globSync('src/{base,storybook,util}/**/*.twig', { cwd: root });
@@ -782,6 +827,8 @@ test('markup contract fixtures', async (context) => {
       record,
     ) => checkTwigIncludes(source, join(root, file), twigIncludes, record),
     integration: ({ source }, record) => checkIntegration(source, record),
+    storyMain: ({ source }, record) =>
+      checkStoryMain(parseJavaScript(source, 'fixture.stories.js'), record),
     behavior: ({ source }, record) =>
       checkBehaviorSelectors(parseJavaScript(source, 'fixture.js'), record),
     behaviorIdentity: ({ source, block = 'example' }, record) =>
