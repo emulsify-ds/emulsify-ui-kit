@@ -11,6 +11,7 @@
  #   resource_list__bg_color, resource_list__spacing, resource_list__id,
  #   resource_list__container__modifiers: Shared container controls.
  #}
+{% import '@base/_url.twig' as urls %}
 {% set resource_list__base_class = resource_list__base_class|default('resource-list') %}
 {% set resource_list_heading = resource_list__heading|default('')|trim %}
 {% set resource_list_heading_level = resource_list__heading_level in [2, 3, 4, 5, 6] ? resource_list__heading_level : 2 %}
@@ -24,9 +25,8 @@
   {% for item in resource_list__items|default([]) %}
     {% set title = item.title|default('')|trim %}
     {% set url = item.url|default('')|trim %}
-    {% set url_prefix = url|split(':')|first %}
-    {% if ':' in url and '/' not in url_prefix and '?' not in url_prefix and '#' not in url_prefix and url_prefix|lower not in ['http', 'https', 'mailto', 'tel'] %}
-      {% set url = '' %}
+    {% if urls.is_safe(url, ['http', 'https', 'mailto', 'tel']) != 'safe' %}
+      {% set url = null %}
     {% endif %}
     {% if title and url %}
       {% set type = item.type|default('')|trim %}

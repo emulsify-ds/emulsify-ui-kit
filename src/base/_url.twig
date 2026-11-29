@@ -1,0 +1,8 @@
+{# A path, query, or fragment delimiter before a colon identifies a relative URL. #}
+{%- macro is_safe(value, schemes) -%}
+  {%- set url = value|default('')|trim -%}
+  {%- set prefix = url|split(':')|first -%}
+  {%- if url is not empty and (':' not in url or '/' in prefix or '?' in prefix or '#' in prefix or prefix|lower in schemes) -%}
+    safe
+  {%- endif -%}
+{%- endmacro -%}

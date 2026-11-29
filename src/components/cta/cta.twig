@@ -17,6 +17,7 @@
  # Slots:
  # - cta__content: Replace the default action label.
  #}
+{% import '@base/_url.twig' as urls %}
 
 {% set cta__base_class = cta__base_class|default('cta') %}
 {% set cta__element = cta__element in ['a', 'button', 'span'] ? cta__element : 'a' %}
@@ -37,9 +38,7 @@
 {% set cta__href = null %}
 {% if cta__element == 'a' %}
   {% set cta__href = cta__url|default(cta__attributes.href)|default('')|trim %}
-  {% set url_prefix = cta__href|split(':')|first %}
-  {# Accept relative URLs and common safe schemes. #}
-  {% if ':' in cta__href and '/' not in url_prefix and '?' not in url_prefix and '#' not in url_prefix and url_prefix|lower not in ['http', 'https', 'mailto', 'tel'] %}
+  {% if urls.is_safe(cta__href, ['http', 'https', 'mailto', 'tel']) != 'safe' %}
     {% set cta__href = null %}
   {% endif %}
 {% endif %}

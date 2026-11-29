@@ -39,7 +39,7 @@ const objectMember =
 const renderKey = /^["']#[a-z_]\w*["']$/i;
 
 // Delimiters in quoted literals and nested maps do not end a Twig expression.
-function* twigExpressions(source) {
+export function* twigExpressions(source) {
   const opening = /\{([#{%])[-~]?/g;
   const word = /(?:b-(?:and|or|xor)\b|[a-z_]\w*)/iy;
 

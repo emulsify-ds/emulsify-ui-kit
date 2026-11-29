@@ -1,11 +1,11 @@
 {#
  # Render one social item. Prefer title and url. Legacy text and href also work.
  #}
+{% import '@base/_url.twig' as urls %}
 {% set label = item.title|default(item.text)|default('')|trim %}
 {% set destination = item.href|default(item.url)|default('')|trim %}
-{% set url_prefix = destination|split(':')|first %}
-{% if ':' in destination and '/' not in url_prefix and '?' not in url_prefix and '#' not in url_prefix and url_prefix|lower not in ['http', 'https', 'mailto', 'tel'] %}
-  {% set destination = '' %}
+{% if urls.is_safe(destination, ['http', 'https', 'mailto', 'tel']) != 'safe' %}
+  {% set destination = null %}
 {% endif %}
 
 {% if label %}

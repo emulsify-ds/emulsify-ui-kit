@@ -9,20 +9,19 @@
  # audio_player__blockname, audio_player__modifiers,
  # audio_player__additional_classes, audio_player__attributes.
  #}
+{% import '@base/_url.twig' as urls %}
 {% set audio_player__base_class = audio_player__base_class|default('audio-player') %}
 {% set sources = [] %}
 {% for source in audio_player__sources|default([]) %}
   {% set source_url = (source is iterable ? source.src : source)|default('')|trim %}
-  {% set source_prefix = source_url|split(':')|first %}
-  {% if source_url and (':' not in source_url or '/' in source_prefix or '?' in source_prefix or '#' in source_prefix or source_prefix|lower in ['http', 'https']) %}
+  {% if urls.is_safe(source_url, ['http', 'https']) == 'safe' %}
     {% set sources = sources|merge([{src: source_url, type: source.type|default(null)}]) %}
   {% endif %}
 {% endfor %}
 
 {% set transcript_url = audio_player__transcript_url|default('')|trim %}
-{% set transcript_prefix = transcript_url|split(':')|first %}
-{% if ':' in transcript_url and '/' not in transcript_prefix and '?' not in transcript_prefix and '#' not in transcript_prefix and transcript_prefix|lower not in ['http', 'https'] %}
-  {% set transcript_url = '' %}
+{% if urls.is_safe(transcript_url, ['http', 'https']) != 'safe' %}
+  {% set transcript_url = null %}
 {% endif %}
 
 {% if sources or transcript_url %}

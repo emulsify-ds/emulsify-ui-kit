@@ -6,15 +6,16 @@
  # image__title, image__url, image__caption, image__credit, image__blockname,
  # image__modifiers, image__additional_classes, image__attributes.
  #}
+{% import '@base/_url.twig' as urls %}
 
 {% set image__base_class = image__base_class|default('image') %}
 {% set image__decorative = image__decorative is same as(true) %}
 {% set image__alt = image__decorative ? '' : image__alt|default('') %}
-{% if image__src and (image__decorative or image__alt|trim is not empty) %}
+{% set image_src = image__src|default('')|trim %}
+{% if urls.is_safe(image_src, ['http', 'https']) == 'safe' and (image__decorative or image__alt|trim is not empty) %}
   {% set image__url = image__url|default('')|trim %}
-  {% set image__scheme = image__url|split(':')|first %}
-  {% if ':' in image__url and '/' not in image__scheme and '?' not in image__scheme and '#' not in image__scheme and image__scheme|lower not in ['http', 'https'] %}
-    {% set image__url = '' %}
+  {% if urls.is_safe(image__url, ['http', 'https']) != 'safe' %}
+    {% set image__url = null %}
   {% endif %}
   {% set image__has_figure = image__caption|default('')|trim or image__credit|default('')|trim %}
   {% set image__has_link = image__url and not image__decorative %}
@@ -32,7 +33,7 @@
   {% endif %}
   {% set image__img_attributes = (image__root == 'img' ? image__attributes : [])|merge({
     class: bem(image__base_class, image__modifiers, image__blockname, image__img_classes),
-    src: image__src,
+    src: image_src,
     alt: null,
     srcset: image__srcset|default(null),
     sizes: image__sizes|default(null),

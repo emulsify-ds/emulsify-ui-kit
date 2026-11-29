@@ -15,6 +15,7 @@
  # - heading__link_blockname: Parent BEM block for the link.
  # - heading__link_modifiers: BEM modifiers for the link.
  #}
+{% import '@base/_url.twig' as urls %}
 {% set heading__requested_level = heading__level|default(1) ~ '' %}
 {% set heading__level = 1 %}
 {% for level in [1, 2, 3, 4, 5, 6] %}
@@ -42,9 +43,8 @@
 }) %}
 
 {% set heading__href = heading__url|default('')|trim %}
-{% set heading__url_prefix = heading__href|split(':')|first %}
-{% if ':' in heading__href and '/' not in heading__url_prefix and '?' not in heading__url_prefix and '#' not in heading__url_prefix and heading__url_prefix|lower not in ['http', 'https', 'mailto', 'tel'] %}
-  {% set heading__href = '' %}
+{% if urls.is_safe(heading__href, ['http', 'https', 'mailto', 'tel']) != 'safe' %}
+  {% set heading__href = null %}
 {% endif %}
 {% set heading__link_blockname = heading__link_blockname|default(heading__blockname ? heading__blockname ~ '__' ~ heading__base_class : heading__base_class) %}
 

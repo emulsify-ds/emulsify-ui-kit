@@ -10,6 +10,7 @@
  # Slots:
  # - tags__items_content: Replace the generated list-item markup.
  #}
+{% import '@base/_url.twig' as urls %}
 {% set tags__base_class = tags__base_class|default('tags') %}
 {% set tags_rendered_items %}
   {% block tags__items_content %}
@@ -20,9 +21,8 @@
         {% set tag_label = item.title|default('')|trim %}
         {% if tag_label %}
           {% set tag_url = item.url|default('')|trim %}
-          {% set url_prefix = tag_url|split(':')|first %}
-          {% if ':' in tag_url and '/' not in url_prefix and '?' not in url_prefix and '#' not in url_prefix and url_prefix|lower not in ['http', 'https', 'mailto', 'tel'] %}
-            {% set tag_url = '' %}
+          {% if urls.is_safe(tag_url, ['http', 'https', 'mailto', 'tel']) != 'safe' %}
+            {% set tag_url = null %}
           {% endif %}
           {% set tag_color = item.color|default('')|trim %}
           {% set is_palette_color = tag_color in ['primary', 'dark', 'yellow', 'green'] %}

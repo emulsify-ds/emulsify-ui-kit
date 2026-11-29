@@ -4,6 +4,7 @@
  # - detail_list__base_class: Default block for BEM element classes.
  # - detail_list__compact: Stack and tighten the rows inside a sidebar.
  #}
+{% import '@base/_url.twig' as urls %}
 {% set detail_list__base_class = detail_list__base_class|default('detail-list') %}
 
 {% set detail_list__rows %}
@@ -15,9 +16,8 @@
           {% set content = value is iterable ? value.content|default(null) : value %}
           {% if content is not null and content|trim is not empty %}
             {% set href = value.url|default('')|trim %}
-            {% set url_prefix = href|split(':')|first %}
-            {% if ':' in href and '/' not in url_prefix and '?' not in url_prefix and '#' not in url_prefix and url_prefix|lower not in ['http', 'https', 'mailto', 'tel'] %}
-              {% set href = '' %}
+            {% if urls.is_safe(href, ['http', 'https', 'mailto', 'tel']) != 'safe' %}
+              {% set href = null %}
             {% endif %}
             {% set detail_list__value_attributes = { class: bem('value', [], detail_list__base_class) } %}
             <dd {{ add_attributes(detail_list__value_attributes) }}>

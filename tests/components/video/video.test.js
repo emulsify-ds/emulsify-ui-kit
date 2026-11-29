@@ -54,6 +54,32 @@ it('renders a named embed with the selected aspect ratio', () => {
   expect(element.querySelector('.video__wrap').dataset.videoRatio).toBe('4:3');
 });
 
+it('omits rejected video sources, tracks, and poster images', () => {
+  expect(
+    render({ video__sources: [{ src: 'ftp://example.org/film.mp4' }] }),
+  ).toBeNull();
+
+  const element = render({
+    video__sources: [
+      { src: 'ftp://example.org/film.mp4' },
+      { src: '/film.mp4' },
+    ],
+    video__tracks: [
+      { src: 'data:text/plain,Caption' },
+      { src: '/captions.vtt' },
+    ],
+    video__poster: 'ftp://example.org/poster.png',
+  });
+  const media = element.querySelector('video');
+  expect(media.querySelectorAll('source')).toHaveLength(1);
+  expect(media.querySelector('source').getAttribute('src')).toBe('/film.mp4');
+  expect(media.querySelectorAll('track')).toHaveLength(1);
+  expect(media.querySelector('track').getAttribute('src')).toBe(
+    '/captions.vtt',
+  );
+  expect(media.hasAttribute('poster')).toBe(false);
+});
+
 describe('video playback', () => {
   const bound = new WeakSet();
   const once = (id, nodes) =>

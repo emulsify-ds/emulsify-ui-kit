@@ -10,13 +10,13 @@
  # embed__additional_classes, embed__attributes, embed__media_modifiers.
  # Slot: embed__content, for trusted composed markup with a title on every iframe.
  #}
+{% import '@base/_url.twig' as urls %}
 
 {% set embed__base_class = embed__base_class|default('embed') %}
 {% set src = embed__src|default('')|trim %}
 {% set title = embed__title|default('')|trim %}
-{% set scheme = src|split(':')|first %}
-{% if ':' in src and '/' not in scheme and '?' not in scheme and '#' not in scheme and scheme|lower not in ['http', 'https'] %}
-  {% set src = '' %}
+{% if urls.is_safe(src, ['http', 'https']) != 'safe' %}
+  {% set src = null %}
 {% endif %}
 
 {% set media %}

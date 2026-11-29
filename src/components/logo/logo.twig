@@ -6,14 +6,14 @@
  # logo__blockname, logo__modifiers, logo__additional_classes,
  # logo__attributes.
  #}
+{% import '@base/_url.twig' as urls %}
 {% set logo__base_class = logo__base_class|default('logo') %}
 {% set logo_src = logo__src|default('')|trim %}
 {% set logo_alt = logo__alt|default('')|trim %}
-{% if logo_src and logo_alt %}
+{% if urls.is_safe(logo_src, ['http', 'https']) == 'safe' and logo_alt %}
   {% set logo_url = logo__url|default('')|trim %}
-  {% set url_prefix = logo_url|split(':')|first %}
-  {% if ':' in logo_url and '/' not in url_prefix and '?' not in url_prefix and '#' not in url_prefix and url_prefix|lower not in ['http', 'https'] %}
-    {% set logo_url = '' %}
+  {% if urls.is_safe(logo_url, ['http', 'https']) != 'safe' %}
+    {% set logo_url = null %}
   {% endif %}
 
   {% set logo__attributes = logo__attributes|default([]) %}

@@ -34,6 +34,7 @@ import {
   checkTwigIncludes,
   checkTwigPortability,
 } from './twig-portability.mjs';
+import { checkTwigUrls } from './twig-urls.mjs';
 
 const root = resolve(import.meta.dirname, '..');
 const componentRoot = join(root, 'src/components');
@@ -707,6 +708,7 @@ test('templates and component integration docs follow the portability contract',
     if (file.endsWith('.twig')) {
       checkTwigPortability(source, issue);
       checkTwigIncludes(source, join(root, file), twigIncludes, issue);
+      checkTwigUrls(source, posixPath(file), issue);
     } else {
       const program = parseProgram(source, file, issue);
       if (program) checkIntegration(docMarkdown(program), issue);

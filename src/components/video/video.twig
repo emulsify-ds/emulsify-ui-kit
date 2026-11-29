@@ -7,14 +7,27 @@
  # video__unsupported_text, video__play_label, video__pause_label,
  # video__modifiers, video__additional_classes, video__attributes.
  #}
+{% import '@base/_url.twig' as urls %}
 
 {% set video__base_class = video__base_class|default('video') %}
 {% set video__type = video__type == 'embed' ? 'embed' : 'html5' %}
 {% set video__title = video__title|default('')|trim|default('Video player') %}
 {% set video__embed_url = video__embed_url|default('')|trim %}
-{% set video__scheme = video__embed_url|split(':')|first %}
-{% if ':' in video__embed_url and '/' not in video__scheme and '?' not in video__scheme and '#' not in video__scheme and video__scheme|lower not in ['http', 'https'] %}
-  {% set video__embed_url = '' %}
+{% if urls.is_safe(video__embed_url, ['http', 'https']) != 'safe' %}
+  {% set video__embed_url = null %}
+{% endif %}
+{% set sources = [] %}
+{% if video__type == 'html5' %}
+  {% for source in video__sources|default([]) %}
+    {% set source_url = source.src|default('')|trim %}
+    {% if urls.is_safe(source_url, ['http', 'https']) == 'safe' %}
+      {% set sources = sources|merge([{src: source_url, type: source.type|default(null)}]) %}
+    {% endif %}
+  {% endfor %}
+{% endif %}
+{% set poster = video__poster|default('')|trim %}
+{% if urls.is_safe(poster, ['http', 'https']) != 'safe' %}
+  {% set poster = null %}
 {% endif %}
 {% set video__aspect_ratio = video__aspect_ratio in ['4:3', '1:1'] ? video__aspect_ratio : '16:9' %}
 {% set video__autoplay = video__autoplay is same as(true) %}
@@ -22,7 +35,7 @@
 {% set video__show_caption = video__caption|default('')|trim or video__credit|default('')|trim %}
 {% set video__tag = video__show_caption ? 'figure' : 'div' %}
 
-{% if (video__type == 'embed' and video__embed_url) or (video__type == 'html5' and video__sources is not empty) %}
+{% if (video__type == 'embed' and video__embed_url) or sources is not empty %}
   {% set video__attributes = video__attributes|default([]) %}
   {% set video__classes = video__attributes.class|default([]) %}
   {% set video__classes = video__classes is iterable ? video__classes : [video__classes] %}
@@ -50,31 +63,34 @@
         {% set video__media_attributes = {
           class: bem('media', [], video__base_class, ['js-video__media']),
           'aria-label': video__title,
-          poster: video__poster|default(null),
+          poster: poster,
           preload: 'metadata',
         } %}
         <video {{ add_attributes(video__media_attributes) }} controls playsinline{% if video__autoplay %} muted{% endif %}{% if video__loop %} loop{% endif %}>
-          {% for source in video__sources %}
+          {% for source in sources %}
             {% set video__source_attributes = {
               class: bem('', [], video__base_class),
               src: source.src,
-              type: source.type|default(null),
+              type: source.type,
             } %}
             <source {{ add_attributes(video__source_attributes) }}>
           {% endfor %}
           {% for track in video__tracks|default([]) %}
-            {% set video__track_attributes = {
-              class: bem('', [], video__base_class),
-              src: track.src,
-              kind: track.kind|default('captions'),
-              srclang: track.srclang|default(null),
-              label: track.label|default(null),
-            } %}
-            <track {{ add_attributes(video__track_attributes) }}{% if track.default is same as(true) %} default{% endif %}>
+            {% set track_url = track.src|default('')|trim %}
+            {% if urls.is_safe(track_url, ['http', 'https']) == 'safe' %}
+              {% set video__track_attributes = {
+                class: bem('', [], video__base_class),
+                src: track_url,
+                kind: track.kind|default('captions'),
+                srclang: track.srclang|default(null),
+                label: track.label|default(null),
+              } %}
+              <track {{ add_attributes(video__track_attributes) }}{% if track.default is same as(true) %} default{% endif %}>
+            {% endif %}
           {% endfor %}
           {{ video__unsupported_text|default('Your browser does not support HTML video.') }}
         </video>
-        {% if video__poster or video__autoplay %}
+        {% if poster or video__autoplay %}
           {% set play_label = video__play_label|default('Play video') %}
           {% set video__placeholder_attributes = { class: bem('placeholder', [], video__base_class) } %}
           <div {{ add_attributes(video__placeholder_attributes) }}>

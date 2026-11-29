@@ -9,11 +9,11 @@
  # search__attributes.
  # Slots: search__form_content.
  #}
+{% import '@base/_url.twig' as urls %}
 {% set search__id = search__id|default('')|trim %}
 {% set search__show_toggle = search__show_toggle is same as(true) and search__id %}
 {% set search__action = search__action|default('/search')|trim %}
-{% set action_prefix = search__action|split(':')|first %}
-{% if ':' in search__action and '/' not in action_prefix and '?' not in action_prefix and '#' not in action_prefix and action_prefix|lower not in ['http', 'https'] %}
+{% if urls.is_safe(search__action, ['http', 'https']) != 'safe' %}
   {% set search__action = '/search' %}
 {% endif %}
 

@@ -19,9 +19,6 @@ const html5Sources = [
     type: 'video/mp4',
   },
 ];
-const captions = encodeURIComponent(
-  'WEBVTT\n\n00:00:00.000 --> 00:00:05.000\nA bee moves over a flower.\n',
-);
 
 export default {
   title: 'Components/Video',
@@ -45,7 +42,7 @@ export const VideoHtml5 = {
     video__sources: html5Sources,
     video__tracks: [
       {
-        src: `data:text/vtt,${captions}`,
+        src: 'assets/video/flower.en.vtt',
         kind: 'captions',
         srclang: 'en',
         label: 'English',
