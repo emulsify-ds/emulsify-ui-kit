@@ -38,11 +38,27 @@ Use the introduction to explain why the embed is useful. Use captions for contex
 
 Pass slot variables by name when including this component (\`embed__content\`). Drupal themes with \`enforce_prop_schemas: true\` can use these slots.
 
+Pass \`embed__src\` and a descriptive \`embed__title\` to generate a lazy-loaded iframe. Container supplies the section width, spacing, and theme. The media box sets the responsive aspect ratio.
+
+Compose trusted provider markup in the \`embed__content\` slot. For CMS-managed widgets, sanitize the fragment before passing it as \`embed__iframe\`. The caller controls iframe permissions and supplies a descriptive, nonempty title on every iframe. Embed uses the slot first, then the iframe prop, then the generated iframe.
+
+\`\`\`twig
+{% set library_map %}
+  <iframe title="Map of the library neighborhood"
+    src="https://www.openstreetmap.org/export/embed.html?bbox=-0.133%2C51.517%2C-0.121%2C51.524&amp;layer=mapnik"
+    loading="lazy"></iframe>
+{% endset %}
+
+{{ include('emulsify-ui-kit:embed', {
+  embed__heading: 'Find the library',
+  embed__ratio: '4-3',
+  embed__content: library_map,
+}, with_context: false) }}
+\`\`\`
+
 ### Drupal
 
 In a Drupal template, pass the CMS attributes as \`embed__attributes: attributes.toArray()\` and isolate the component's context.
-
-Pass \`embed__src\` with \`embed__title\` to generate a lazy-loaded iframe. For widgets that need provider markup, pass trusted or sanitized markup in \`embed__iframe\` or supply template-authored markup in the \`embed__content\` slot. The title check verifies the attribute. Sanitize CMS input before passing it to Embed. The slot takes priority, followed by markup from the prop and then the generated iframe.
 
 \`\`\`twig
 {{ include('emulsify-ui-kit:embed', {

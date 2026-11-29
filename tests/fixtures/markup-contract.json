@@ -1,4 +1,15 @@
 {
+  "componentFiles": [
+    {
+      "name": "rejects Markdown in a nested component directory",
+      "file": "examples/README.md",
+      "issue": "put documentation in the component docs.js"
+    },
+    {
+      "name": "allows the Storybook component docs module",
+      "file": "example.docs.js"
+    }
+  ],
   "storyMain": [
     {
       "name": "rejects a canvas-only main wrapper without the landmark flag",

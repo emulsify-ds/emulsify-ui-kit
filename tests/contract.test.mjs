@@ -465,6 +465,14 @@ function checkScss(source, file, issue) {
     issue(`replace 1.x token properties: ${[...tokens].join(', ')}`);
 }
 
+function checkComponentFile(file, issue) {
+  if (/\.(?:md|markdown|mdx)$/i.test(file)) {
+    issue(
+      'put documentation in the component docs.js or the repository docs directory',
+    );
+  }
+}
+
 function checkComponent(path, schemas, expectedSchema, componentDirectories) {
   const name = basename(path);
   const issues = [];
@@ -519,6 +527,7 @@ function checkComponent(path, schemas, expectedSchema, componentDirectories) {
 
   for (const file of files) {
     const issue = record(file);
+    checkComponentFile(file, issue);
     const source = read(join(path, file));
     if (source.includes('TODO(scaffold)')) {
       issue('replace TODO(scaffold) placeholder text');
@@ -816,6 +825,7 @@ test('markup contract fixtures', async (context) => {
     join(import.meta.dirname, 'fixtures/markup-contract.json'),
   );
   const checks = {
+    componentFiles: ({ file }, record) => checkComponentFile(file, record),
     openingComments: ({ source, names }, record) =>
       checkTwig(source, names, record),
     twig: ({ source, props }, record) =>
