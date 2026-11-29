@@ -32,7 +32,7 @@
 {% endif %}
 
 {% set logo %}
-  {{ include('@components/logo/logo.twig', {
+  {{ include('emulsify-ui-kit:logo', {
     logo__src: header__logo__src,
     logo__alt: header__logo__alt,
     logo__url: header__logo__url,
@@ -45,7 +45,7 @@
 {% endset %}
 
 {% set main_navigation %}
-  {{ include('@components/navigation/main/main.twig', {
+  {{ include('emulsify-ui-kit:main', {
     main__id: header_id ~ '-navigation',
     main__items: header__items ?? header__menu ?? [],
     main__label: header__nav_label|default('Main navigation'),
@@ -62,7 +62,7 @@
 {% endset %}
 {% set site_search %}
   {% if header__show_search is same as(true) %}
-    {{ include('@components/search/search.twig', {
+    {{ include('emulsify-ui-kit:search', {
       search__id: header_id ~ '-search',
       search__show_toggle: true,
       search__show_label: false,
@@ -90,7 +90,7 @@
 {% endset %}
 <header {{ add_attributes(header__attributes) }}>
   {% if skip_target %}
-    {{ include('@components/cta/cta.twig', {
+    {{ include('emulsify-ui-kit:cta', {
       cta__text: header__skip_label|default('Skip to main content'),
       cta__url: '#' ~ skip_target|url_encode,
       cta__modifiers: ['primary'],
@@ -121,7 +121,7 @@
       <div {{ add_attributes(header__search_attributes) }}>{{ search }}</div>
     {% endif %}
     {% if navigation|trim %}
-      {{ include('@components/offcanvas/offcanvas.twig', {
+      {{ include('emulsify-ui-kit:offcanvas', {
         offcanvas__id: header_id ~ '-dialog',
         offcanvas__heading: menu_label,
         offcanvas__close_label: header__close_label|default('Close'),

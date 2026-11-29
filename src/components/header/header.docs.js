@@ -45,7 +45,7 @@ In a Drupal template, pass the CMS attributes as \`header__attributes: attribute
 Supply a page-unique \`header__id\` to prefix the navigation, dialog, and search IDs. Pass a plain menu tree as \`header__items\` using the preprocess example in Navigation Base and a rendered Form API form through \`header__search_form_content\` when needed. Load the Main Navigation and shared menu toggle, Offcanvas, Search, and Header behaviors through the theme.
 
 \`\`\`twig
-{{ include('@components/header/header.twig', {
+{{ include('emulsify-ui-kit:header', {
   header__attributes: attributes.toArray(),
   header__id: 'site-header',
   header__items: kit_menu_items,
@@ -59,7 +59,7 @@ Supply a page-unique \`header__id\` to prefix the navigation, dialog, and search
 Map the site logo URL and alt text and a plain nested menu tree in the Timber context. For interactive menus and the search drawer, load the behavior shims described in the install instructions.
 
 \`\`\`twig
-{{ include('project_machine_name:header', {
+{{ include('emulsify-ui-kit:header', {
   header__id: 'site-header',
   header__items: primary_items,
   header__logo__src: site_logo_url,

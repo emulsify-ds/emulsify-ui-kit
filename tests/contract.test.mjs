@@ -28,7 +28,10 @@ import {
   checkNpmPackagePolicy,
   getComponentEntries,
 } from './npm-package-policy.mjs';
-import { checkTwigPortability } from './twig-portability.mjs';
+import {
+  checkTwigIncludes,
+  checkTwigPortability,
+} from './twig-portability.mjs';
 
 const root = resolve(import.meta.dirname, '..');
 const componentRoot = join(root, 'src/components');
@@ -599,6 +602,35 @@ const contractDirectories = new Set([
   ...layoutDirectories.map((directory) => join(layoutRoot, directory)),
 ]);
 const layoutName = (directory) => `layout/${posixPath(directory)}`;
+const componentTemplates = new Map(
+  schemas.map((schema) => [
+    join(componentRoot, schema.replace(/\.component\.yml$/, '.twig')),
+    `emulsify-ui-kit:${basename(schema, schemaSuffix)}`,
+  ]),
+);
+const twigIncludes = {
+  componentTemplates,
+  componentIds: new Set(componentTemplates.values()),
+  layoutTemplates: new Map(
+    layoutDirectories.map((name) => [
+      join(layoutRoot, name, `${name}.twig`),
+      `@layout/${name}/${name}.twig`,
+    ]),
+  ),
+  namespaces: new Map(
+    readJson(
+      join(root, 'project.emulsify.json'),
+    ).variant.structureImplementations.map(({ name, directory }) => [
+      name,
+      resolve(root, directory),
+    ]),
+  ),
+  templates: new Set(
+    globSync('src/{base,components,layout,storybook,util}/**/*.twig', {
+      cwd: root,
+    }).map((file) => join(root, file)),
+  ),
+};
 
 for (const [directory, files] of components) {
   const name = posixPath(directory);
@@ -650,6 +682,7 @@ test('templates and component integration docs follow the portability contract',
     const source = read(join(root, file));
     if (file.endsWith('.twig')) {
       checkTwigPortability(source, issue);
+      checkTwigIncludes(source, join(root, file), twigIncludes, issue);
     } else {
       const program = parseProgram(source, file, issue);
       if (program) checkIntegration(docMarkdown(program), issue);
@@ -666,6 +699,10 @@ test('markup contract fixtures', async (context) => {
     twig: ({ source, props }, record) =>
       checkTwigAttributes(source, new Set(props), record),
     portability: ({ source }, record) => checkTwigPortability(source, record),
+    includeReferences: (
+      { source, file = 'src/components/cta/cta.twig' },
+      record,
+    ) => checkTwigIncludes(source, join(root, file), twigIncludes, record),
     integration: ({ source }, record) => checkIntegration(source, record),
     behavior: ({ source }, record) =>
       checkBehaviorSelectors(parseJavaScript(source, 'fixture.js'), record),

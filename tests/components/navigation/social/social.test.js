@@ -2,46 +2,10 @@
  * @file Verifies Social rendering and supported inputs.
  */
 
-import { existsSync, readFileSync } from 'node:fs';
-import { createRequire } from 'node:module';
-import { URL } from 'node:url';
+import { createTwigTestRenderer } from '../../../helpers/twig.js';
 
-import { registerTwigExtensions } from '@emulsify/core/extensions/twig';
-import { createTwigIncludeFunction } from '@emulsify/core/storybook/twig/include-function';
-
-const sourceDirectory = new URL(
-  '../../../../src/components/navigation/social/',
-  import.meta.url,
-);
-
-const require = createRequire(import.meta.url);
-const requireCore = createRequire(
-  require.resolve('@emulsify/core/package.json'),
-);
-const twig = registerTwigExtensions(requireCore('twig').factory());
-const read = (path) => readFileSync(new URL(path, sourceDirectory), 'utf8');
-const parse = (path) => twig.twig({ data: read(path), rethrow: true });
-
-twig.extendFunction('source', (path) => {
-  const file = new URL(
-    '../../../../' + path.replace('@assets/', 'assets/'),
-    sourceDirectory,
-  );
-  return existsSync(file) ? readFileSync(file, 'utf8') : '';
-});
-const components = {
-  '@components/navigation/social/_social-item.twig': parse(
-    './_social-item.twig',
-  ),
-  '@components/icon/icon.twig': parse('../../icon/icon.twig'),
-};
-twig.extendFunction(
-  'include',
-  createTwigIncludeFunction((path) =>
-    components[path] ? (props) => components[path].render(props) : undefined,
-  ),
-);
-const template = parse('./social.twig');
+const { loadTemplate } = createTwigTestRenderer();
+const template = loadTemplate('emulsify-ui-kit:social');
 
 function render(props) {
   document.body.innerHTML = template.render(props);

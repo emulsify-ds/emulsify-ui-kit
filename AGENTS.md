@@ -8,7 +8,7 @@ Emulsify UI Kit is a public library of Twig components with Storybook and Drupal
 
 Run commands from the repository root. `nvm use` selects Node 24 LTS from `.nvmrc`. The minimum version is 24.13.0. Run `npm ci` to install the locked dependencies.
 
-Install the kit with Emulsify CLI 2.5.0 or later. [Installation commands](README.md#use-the-emulsify-cli)
+Install the kit with Emulsify CLI 2.5.1 or later. [Installation commands](README.md#use-the-emulsify-cli)
 
 | Command | Use |
 | --- | --- |
@@ -101,12 +101,13 @@ render: renderTwig(
 ## Twig conventions
 
 - Use Twig 3 core filters, functions, and tags, plus `bem()` and `add_attributes()`. Keep CMS filters, functions, object methods, render-array keys, and CMS terminology out of component Twig, including comments.
-- Pass plain maps, lists, and scalar values from the integration. Convert CMS attributes to a plain map for `<block>__attributes`. Use the same data for includes by path and by SDC ID. Pass links as URL strings and text. An empty item URL renders unlinked text.
+- Pass plain maps, lists, and scalar values from the integration. Convert CMS attributes to a plain map for `<block>__attributes`. Pass links as URL strings and text. An empty item URL renders unlinked text.
 - Give translatable UI strings `<block>__<thing>_label` props or `<block>__<thing>_text` for visible copy. Repeat the English default in the schema and in Twig's `default` filter. Forward labels into partials from their parent. Translate labels before passing them to the component.
 - Prefix props with the block name in `snake_case`.
 - Express variants with data attributes and keep the markup structure consistent across variants.
 - Derive IDs from a stable prop. Avoid `random()`.
-- Include siblings by path as `@components/<name>/<name>.twig` with `with_context: false`. The SDC ID prefix is the consuming theme's machine name.
+- Include or embed a component's main template as `'emulsify-ui-kit:<name>'`. Take the name from the component's schema basename, for example `'emulsify-ui-kit:main'` for `navigation/main`. Emulsify CLI 2.5.1 or later rewrites quoted IDs to the installed project's machine name.
+- Keep `@layout/…` paths for layout primitives, `@components/…` paths for partials, and their existing paths for Storybook-only templates. Keep `with_context: false` on include calls and `only` on include and embed tags.
 - Name slots `<block>__<thing>_content` and keep their names distinct from props.
 
 ### Wiring
@@ -114,19 +115,19 @@ render: renderTwig(
 In a Drupal template, convert the caller's Attribute to a plain map and translate any UI labels you pass.
 
 ```twig
-{{ include('@components/offcanvas/offcanvas.twig', {
+{{ include('emulsify-ui-kit:offcanvas', {
   offcanvas__attributes: attributes.toArray(),
   offcanvas__heading: node.field_heading.value,
   offcanvas__close_label: 'Close'|t,
 }, with_context: false) }}
 ```
 
-For an SDC include, use the same prop map with the theme's SDC ID. For a PHP component render array (`#type` set to `component`), pass a plain array in the prefixed prop under `#props`, using `$attributes->toArray()`. Empty maps pass SDC prop validation. Verify the actual attachment, contextual links, and Layout Builder markup in Drupal.
+The example shows a source ID. In a theme that the CLI has installed, use its component ID, such as `'my_theme:offcanvas'`. For a PHP component render array (`#type` set to `component`), pass a plain array in the prefixed prop under `#props`, using `$attributes->toArray()`. Empty maps pass SDC prop validation. Verify the actual attachment, contextual links, and Layout Builder markup in Drupal.
 
-In WordPress, prepare plain data in PHP and pass it to Timber. For example, set `$context['close_label'] = __( 'Close', 'my-theme' );` and use the generated project's machine name in the include.
+In WordPress, prepare plain data in PHP and pass it to Timber. For example, set `$context['close_label'] = __( 'Close', 'my-theme' );`. Use the installed project's machine name when wiring the source ID example in your theme.
 
 ```twig
-{% include 'my_project:offcanvas' with {
+{% include 'emulsify-ui-kit:offcanvas' with {
   offcanvas__attributes: { id: 'filters-drawer-wrapper' },
   offcanvas__heading: drawer_heading,
   offcanvas__close_label: close_label,
@@ -212,7 +213,7 @@ Define one map per element directly above its tag, including inside loops. Set `
 
 Embed `@layout/container/container.twig` for sections and forward the shared props to the corresponding `container__*` keys. `__container__modifiers` maps to `container__modifiers`. Use `narrow`, `content`, `wide`, or `full` for width. Set vertical spacing through `container__spacing` and keep modifiers for component-specific classes. Put the composed markup in `container__content`. For repeated items with equal or focused columns, embed `@layout/grid/grid.twig` and render the direct grid items in `grid__content`.
 
-Include `@components/cta/cta.twig` for calls to action. Use an anchor for navigation, a button for actions, and a span for a presentational label inside a linked composite. Use a plain anchor for text links. The Base stylesheet provides their color, underline, and focus styles.
+Include `'emulsify-ui-kit:cta'` for calls to action. Use an anchor for navigation, a button for actions, and a span for a presentational label inside a linked composite. Use a plain anchor for text links. The Base stylesheet provides their color, underline, and focus styles.
 
 ## JavaScript documentation
 
@@ -320,7 +321,7 @@ The generated token maps supply spacing, breakpoints, and typography. The global
 
 ## Traps
 
-- An embed with `only` or `with_context: false` triggers Drupal to revalidate the outer component. Forward every required outer prop into the embed, even if the child ignores it.
+- Drupal validates every nested include by SDC ID. Forward each required child prop with a valid type, including where the child could supply a Twig default. An isolated embed also revalidates the outer component. Forward its required props into the embed.
 - The Twig `default` filter replaces `false`. For booleans that default to `true`, use `x is defined and x is not same as(null) ? x : true`.
 - Storybook's Twig.js drops a block declared inside another template's block. Render the child into a variable first.
 - Use `*.stories.js`, `*.docs.js`, `*.component.js`, `*.min.js`, or `*.test.js` for component files that stay out of the Vite JavaScript build. Treat other component `.js` files as Drupal assets. A leading underscore excludes SCSS partials only.

@@ -43,7 +43,7 @@ Give each resource a descriptive title. Add file format and size when they help 
 Map resource fields to plain values. Each item needs a title and destination URL. Pass the caller's attributes to the outer container through \`resource_list__attributes\`.
 
 \`\`\`twig
-{{ include('@components/resource-list/resource-list.twig', {
+{{ include('emulsify-ui-kit:resource-list', {
   resource_list__heading: 'Community reports'|t,
   resource_list__id: 'community-reports',
   resource_list__items: resources,
@@ -58,7 +58,7 @@ Use the same prefixed prop when calling the SDC by ID. For a PHP component rende
 Map each media or link field to a resource record with at least title and URL.
 
 \`\`\`twig
-{{ include('project_machine_name:resource-list', {
+{{ include('emulsify-ui-kit:resource-list', {
   resource_list__heading: __('Community reports', 'textdomain'),
   resource_list__items: resources,
 }, with_context: false) }}

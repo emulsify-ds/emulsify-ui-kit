@@ -47,7 +47,7 @@
       {%- if teaser__media_content is not empty -%}
         {{- teaser__media_content -}}
       {%- elseif teaser__image__src -%}
-        {{- include('@components/image/image.twig', {
+        {{- include('emulsify-ui-kit:image', {
           image__src: teaser__image__src,
           image__alt: teaser__image__alt|default(''),
           image__decorative: teaser__image__decorative is same as(true),
@@ -84,7 +84,7 @@
   {%- if heading_url -%}
     {%- for cta in ctas -%}
       {%- if cta.content and cta.url|default('')|trim|default(heading_url) == heading_url -%}
-        {{- include('@components/cta/cta.twig', {
+        {{- include('emulsify-ui-kit:cta', {
           cta__element: 'span',
           cta__blockname: teaser__base_class,
           cta__modifiers: ['clean'],
@@ -111,7 +111,7 @@
         {% set teaser__overline_attributes = { class: bem('overline', [], teaser__base_class) } %}
         <p {{ add_attributes(teaser__overline_attributes) }}>{{ teaser__overline|e('html', null, true) }}</p>
       {% endif %}
-      {{ include('@components/heading/heading.twig', {
+      {{ include('emulsify-ui-kit:heading', {
         heading__level: heading_level,
         heading__content: teaser__heading|e('html', null, true),
         heading__url: heading_url,

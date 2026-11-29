@@ -31,7 +31,7 @@
   {% set action_count = 0 %}
   {% for action in announcement__ctas|default([])|slice(0, 2) %}
     {% if action.content|default('')|trim and action.url|default('')|trim %}
-      {{ include('@components/cta/cta.twig', {
+      {{ include('emulsify-ui-kit:cta', {
         cta__text: action.content,
         cta__url: action.url,
         cta__icon: action.icon|default(null),
@@ -43,7 +43,7 @@
   {% endfor %}
 
   {% if announcement__dismissible is same as(true) %}
-    {{ include('@components/cta/cta.twig', {
+    {{ include('emulsify-ui-kit:cta', {
       cta__element: 'button',
       cta__text: announcement__dismiss_label|default('Dismiss announcement'),
       cta__modifiers: ['clean'],
@@ -57,7 +57,7 @@
   {% set announcement__body_attributes = { class: bem('body', [], announcement__base_class) } %}
   <div {{ add_attributes(announcement__body_attributes) }}>
     {% if announcement__icon %}
-      {{ include('@components/icon/icon.twig', {
+      {{ include('emulsify-ui-kit:icon', {
         icon__name: announcement__icon,
         icon__blockname: announcement__base_class,
         icon__decorative: true,
@@ -65,7 +65,7 @@
     {% endif %}
     {% set announcement__text_attributes = { class: bem('text', [], announcement__base_class) } %}
     <div {{ add_attributes(announcement__text_attributes) }}>
-      {{ include('@components/heading/heading.twig', {
+      {{ include('emulsify-ui-kit:heading', {
         heading__level: heading_level,
         heading__content: announcement__heading|e('html', null, true),
         heading__blockname: announcement__base_class,

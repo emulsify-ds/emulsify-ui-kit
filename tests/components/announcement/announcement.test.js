@@ -2,44 +2,11 @@
  * @file Verifies Announcement rendering and supported inputs.
  */
 
-import { readFileSync } from 'node:fs';
-import { createRequire } from 'node:module';
-import { URL } from 'node:url';
-
-import { registerTwigExtensions } from '@emulsify/core/extensions/twig';
-import { createTwigIncludeFunction } from '@emulsify/core/storybook/twig/include-function';
-
-const sourceDirectory = new URL(
-  '../../../src/components/announcement/',
-  import.meta.url,
-);
+import { createTwigTestRenderer } from '../../helpers/twig.js';
 
 const { jest } = import.meta;
-const require = createRequire(import.meta.url);
-const requireCore = createRequire(
-  require.resolve('@emulsify/core/package.json'),
-);
-const twig = registerTwigExtensions(requireCore('twig').factory());
-const readTemplate = (path) =>
-  readFileSync(new URL(path, sourceDirectory), 'utf8');
-const parseTemplate = (path) =>
-  twig.twig({ data: readTemplate(path), rethrow: true });
-
-twig.extendFunction('source', (path) =>
-  readTemplate('../../../' + path.replace('@assets/', 'assets/')),
-);
-const components = Object.fromEntries(
-  ['cta', 'heading', 'icon'].map((name) => {
-    const path = `${name}/${name}.twig`;
-    const component = parseTemplate('../' + path);
-    return [`@components/${path}`, (props) => component.render(props)];
-  }),
-);
-twig.extendFunction(
-  'include',
-  createTwigIncludeFunction((path) => components[path]),
-);
-const template = parseTemplate('./announcement.twig');
+const { loadTemplate } = createTwigTestRenderer();
+const template = loadTemplate('emulsify-ui-kit:announcement');
 
 function renderAnnouncement(props) {
   document.body.insertAdjacentHTML(

@@ -37,7 +37,7 @@
           {% set detail_list__label_attributes = { class: bem('label', [], detail_list__base_class) } %}
           <dt {{ add_attributes(detail_list__label_attributes) }}>
             {% if item.icon is not empty %}
-              {{ include('@components/icon/icon.twig', {
+              {{ include('emulsify-ui-kit:icon', {
                 icon__base_class: 'icon',
                 icon__name: item.icon,
                 icon__blockname: detail_list__base_class,

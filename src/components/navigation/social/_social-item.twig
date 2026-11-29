@@ -13,7 +13,7 @@
   <li {{ add_attributes(social__item_attributes) }}>
     {% if destination %}
       {% set social_icon %}
-        {{ include('@components/icon/icon.twig', {
+        {{ include('emulsify-ui-kit:icon', {
           icon__name: item.icon|default(label|lower),
           icon__blockname: social__base_class,
           icon__decorative: true,

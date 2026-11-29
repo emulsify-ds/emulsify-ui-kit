@@ -35,7 +35,7 @@
     {% if text_with_image__media_content is not empty %}
       {{ text_with_image__media_content }}
     {% else %}
-      {{ include('@components/image/image.twig', {
+      {{ include('emulsify-ui-kit:image', {
         image__src: text_with_image__image__src,
         image__alt: text_with_image__image__alt,
         image__decorative: text_with_image__image__decorative,
@@ -53,7 +53,7 @@
 {% set actions %}
   {% for action in text_with_image__ctas|default([])|slice(0, 2) %}
     {% if action.content|default('')|trim and action.url|default('')|trim %}
-      {{ include('@components/cta/cta.twig', {
+      {{ include('emulsify-ui-kit:cta', {
         cta__text: action.content,
         cta__url: action.url,
         cta__icon: action.icon,
@@ -77,7 +77,7 @@
         {% set text_with_image__overline_attributes = { class: bem('overline', [], text_with_image__base_class) } %}
         <div {{ add_attributes(text_with_image__overline_attributes) }}>{{ text_with_image__overline }}</div>
       {% endif %}
-      {{ include('@components/heading/heading.twig', {
+      {{ include('emulsify-ui-kit:heading', {
         heading__content: text_with_image__heading,
         heading__level: text_with_image__heading_level,
         heading__blockname: text_with_image__base_class,

@@ -101,7 +101,7 @@ For a \`form-element-label.html.twig\` override, pass the translated required no
 Prepare named controls, matching descriptions, and the submit action in a Timber block. Pass the rendered fields into the slot, along with a plain attribute map. Add server-side validation and any required hidden fields or nonce in the consuming theme.
 
 \`\`\`twig
-{{ include('project_machine_name:forms', {
+{{ include('emulsify-ui-kit:forms', {
   forms__attributes: { method: 'post', action: form_action },
   forms__fields_content: rendered_fields,
 }, with_context: false) }}

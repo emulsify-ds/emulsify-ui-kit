@@ -2,44 +2,10 @@
  * @file Verifies Link Group rendering and supported inputs.
  */
 
-import { readFileSync } from 'node:fs';
-import { createRequire } from 'node:module';
-import { URL } from 'node:url';
-import { registerTwigExtensions } from '@emulsify/core/extensions/twig';
-import { createTwigIncludeFunction } from '@emulsify/core/storybook/twig/include-function';
+import { createTwigTestRenderer } from '../../helpers/twig.js';
 
-const sourceDirectory = new URL(
-  '../../../src/components/link-group/',
-  import.meta.url,
-);
-
-const require = createRequire(import.meta.url);
-const requireCore = createRequire(
-  require.resolve('@emulsify/core/package.json'),
-);
-const twig = registerTwigExtensions(requireCore('twig').factory());
-const read = (path) => readFileSync(new URL(path, sourceDirectory), 'utf8');
-const parse = (path, id) =>
-  twig.twig({ id, data: read(path), allowInlineIncludes: true, rethrow: true });
-
-twig.extendFunction('source', (path) =>
-  read('../../../' + path.replace('@assets/', 'assets/')),
-);
-parse(
-  '../../layout/container/container.twig',
-  '@layout/container/container.twig',
-);
-const components = {
-  '@components/cta/cta.twig': parse('../cta/cta.twig'),
-  '@components/icon/icon.twig': parse('../icon/icon.twig'),
-};
-twig.extendFunction(
-  'include',
-  createTwigIncludeFunction((path) =>
-    components[path] ? (props) => components[path].render(props) : undefined,
-  ),
-);
-const template = parse('./link-group.twig');
+const { loadTemplate } = createTwigTestRenderer();
+const template = loadTemplate('emulsify-ui-kit:link-group');
 
 function render(props) {
   document.body.innerHTML = template.render(props);

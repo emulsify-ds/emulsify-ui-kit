@@ -2,41 +2,13 @@
  * @file Verifies Search rendering and supported inputs.
  */
 
-import { readFileSync } from 'node:fs';
-import { createRequire } from 'node:module';
-import { URL } from 'node:url';
-
-import { registerTwigExtensions } from '@emulsify/core/extensions/twig';
-import { createTwigIncludeFunction } from '@emulsify/core/storybook/twig/include-function';
 import once from '../../../node_modules/@drupal/once/src/once.js';
 
-const sourceDirectory = new URL(
-  '../../../src/components/search/',
-  import.meta.url,
-);
+import { createTwigTestRenderer } from '../../helpers/twig.js';
 
-const require = createRequire(import.meta.url);
-const requireCore = createRequire(
-  require.resolve('@emulsify/core/package.json'),
-);
-const twig = registerTwigExtensions(requireCore('twig').factory());
-const read = (path) => readFileSync(new URL(path, sourceDirectory), 'utf8');
-const parse = (path) => twig.twig({ data: read(path), rethrow: true });
+const { loadTemplate } = createTwigTestRenderer();
+const template = loadTemplate('emulsify-ui-kit:search');
 
-twig.extendFunction('source', (path) =>
-  read('../../../' + path.replace('@assets/', 'assets/')),
-);
-const components = {
-  '@components/cta/cta.twig': parse('../cta/cta.twig'),
-  '@components/icon/icon.twig': parse('../icon/icon.twig'),
-};
-twig.extendFunction(
-  'include',
-  createTwigIncludeFunction((path) =>
-    components[path] ? (props) => components[path].render(props) : undefined,
-  ),
-);
-const template = parse('./search.twig');
 let behavior;
 
 function render(props = {}) {

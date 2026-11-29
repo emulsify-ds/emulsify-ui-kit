@@ -2,35 +2,11 @@
  * @file Verifies Text rendering and supported inputs.
  */
 
-import { readFileSync } from 'node:fs';
-import { createRequire } from 'node:module';
-import { URL } from 'node:url';
-import { registerTwigExtensions } from '@emulsify/core/extensions/twig';
+import { createTwigTestRenderer } from '../../helpers/twig.js';
 
-const sourceDirectory = new URL(
-  '../../../src/components/text/',
-  import.meta.url,
-);
-
-const require = createRequire(import.meta.url);
-const requireCore = createRequire(
-  require.resolve('@emulsify/core/package.json'),
-);
-const twig = registerTwigExtensions(requireCore('twig').factory());
-const parseTemplate = (file, id) =>
-  twig.twig({
-    id,
-    data: readFileSync(new URL(file, sourceDirectory), 'utf8'),
-    allowInlineIncludes: true,
-    rethrow: true,
-  });
-
-parseTemplate(
-  '../../layout/container/container.twig',
-  '@layout/container/container.twig',
-);
-const wholeTemplate = parseTemplate('./text.twig');
-const elementTemplate = parseTemplate('./_text.twig');
+const { loadTemplate } = createTwigTestRenderer();
+const wholeTemplate = loadTemplate('emulsify-ui-kit:text');
+const elementTemplate = loadTemplate('@components/text/_text.twig');
 
 function renderText(template, props) {
   document.body.innerHTML = template.render(props);

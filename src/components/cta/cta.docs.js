@@ -42,7 +42,7 @@ Use a short label that names the action or destination, such as “View event de
 Convert the link field's title, Url, and link attributes in the theme. Pass the title as \`cta__text\`, the URL string as \`cta__url\`, and an attribute map as \`cta__attributes\`. Keep interactive elements outside the label slot.
 
 \`\`\`twig
-{{ include('@components/cta/cta.twig', {
+{{ include('emulsify-ui-kit:cta', {
   cta__attributes: attributes.toArray(),
   cta__text: 'View event details'|t,
   cta__url: link_item.url.toString(),
@@ -59,7 +59,7 @@ For an editor-authored action, pass the field's title as \`cta__text\` and merge
 Pass the link field's URL string and text. Translate a fixed action or new-tab notice in the theme.
 
 \`\`\`twig
-{{ include('project_machine_name:cta', {
+{{ include('emulsify-ui-kit:cta', {
   cta__text: __('View event details', 'textdomain'),
   cta__url: post.link,
   cta__new_tab: true,

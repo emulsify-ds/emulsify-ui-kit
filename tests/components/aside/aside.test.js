@@ -2,49 +2,11 @@
  * @file Verifies Aside rendering and supported inputs.
  */
 
-import { readFileSync } from 'node:fs';
-import { createRequire } from 'node:module';
-import { URL } from 'node:url';
+import { createTwigTestRenderer } from '../../helpers/twig.js';
 
-import { registerTwigExtensions } from '@emulsify/core/extensions/twig';
-import { createTwigIncludeFunction } from '@emulsify/core/storybook/twig/include-function';
+const { compileTemplate, loadTemplate } = createTwigTestRenderer();
+const template = loadTemplate('emulsify-ui-kit:aside');
 
-const root = new URL('../../../', import.meta.url);
-const require = createRequire(import.meta.url);
-const requireCore = createRequire(
-  require.resolve('@emulsify/core/package.json'),
-);
-const twig = registerTwigExtensions(requireCore('twig').factory());
-const read = (path) => readFileSync(new URL(path, root), 'utf8');
-const parse = (path, id) =>
-  twig.twig({
-    id,
-    data: read(path),
-    allowInlineIncludes: true,
-    rethrow: true,
-  });
-
-twig.extendFunction('source', (path) =>
-  read(path.replace(/^@assets\//, 'assets/')),
-);
-const components = Object.fromEntries(
-  ['aside/aside', 'cta/cta', 'detail-list/_detail-list', 'icon/icon'].map(
-    (path) => {
-      const id = `@components/${path}.twig`;
-      const template = parse(`src/components/${path}.twig`, id);
-      return [id, template];
-    },
-  ),
-);
-twig.extendFunction(
-  'include',
-  createTwigIncludeFunction((path) => {
-    const template = components[path];
-    return template && ((props) => template.render(props));
-  }),
-);
-
-const template = components['@components/aside/aside.twig'];
 const ctas = [
   { content: 'Book a visit', url: '/book' },
   { content: 'Find the entrance', url: '/directions' },
@@ -158,19 +120,15 @@ test.each([
 );
 
 test('replaces the list slot and leaves both actions outside it', () => {
-  const composed = twig.twig({
-    allowInlineIncludes: true,
-    rethrow: true,
-    data: `
-      {% embed '@components/aside/aside.twig' with {
+  const composed = compileTemplate(`
+      {% embed 'emulsify-ui-kit:aside' with {
         aside__items: [{ label: 'Admission', values: ['Free'] }],
         aside__ctas_placement: 'split',
         aside__ctas: actions,
       } only %}
         {% block aside__list_content %}<p>Contact our team for details.</p>{% endblock %}
       {% endembed %}
-    `,
-  });
+    `);
   document.body.innerHTML = composed.render({ actions: ctas });
   const aside = document.body.firstElementChild;
 

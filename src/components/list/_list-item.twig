@@ -25,7 +25,7 @@
 <li {{ add_attributes(list__item_attributes) }}>
   {% block list__item__content %}{{ list__item_value }}{% endblock %}
   {% if list__item_children.items|default([])|length %}
-    {{ include('@components/list/list.twig', {
+    {{ include('emulsify-ui-kit:list', {
       list__items: list__item_children.items,
       list__attributes: null,
       list__type: list__item_children.type|default(list__type),

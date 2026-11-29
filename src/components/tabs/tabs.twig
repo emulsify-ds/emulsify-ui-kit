@@ -59,7 +59,7 @@
           role: 'presentation',
         } %}
         <li {{ add_attributes(tabs__item_attributes) }}>
-          {{ include('@components/cta/cta.twig', {
+          {{ include('emulsify-ui-kit:cta', {
             cta__element: 'button',
             cta__button_type: 'button',
             cta__text: item.label,
@@ -115,7 +115,7 @@
   } %}
   <div {{ add_attributes(tabs__inner_attributes) }}>
     {% if heading %}
-      {{ include('@components/heading/heading.twig', {
+      {{ include('emulsify-ui-kit:heading', {
         heading__content: heading,
         heading__level: heading_level,
         heading__blockname: tabs__base_class,

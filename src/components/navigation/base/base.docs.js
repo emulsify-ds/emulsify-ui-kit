@@ -76,7 +76,7 @@ function my_theme_preprocess_menu(array &$variables): void {
 \`\`\`
 
 \`\`\`twig
-{{ include('@components/navigation/base/base.twig', {
+{{ include('emulsify-ui-kit:base', {
   base__attributes: attributes.toArray(),
   base__id: 'footer-nav',
   base__items: kit_menu_items,
@@ -90,7 +90,7 @@ function my_theme_preprocess_menu(array &$variables): void {
 Map Timber menu items recursively in PHP before rendering. Read each item's title, link, and children as title, url, and below. Supply an empty URL for a menu grouping without a destination.
 
 \`\`\`twig
-{{ include('project_machine_name:base', {
+{{ include('emulsify-ui-kit:base', {
   base__id: 'footer-nav',
   base__label: __('Footer navigation', 'textdomain'),
   base__items: footer_items,

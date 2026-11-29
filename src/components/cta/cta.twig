@@ -69,7 +69,7 @@
 
 {% set cta__rendered_icon %}
   {%- if cta__icon -%}
-    {{- include('@components/icon/icon.twig', {
+    {{- include('emulsify-ui-kit:icon', {
       icon__name: cta__icon,
       icon__blockname: cta__base_class,
       icon__decorative: true,

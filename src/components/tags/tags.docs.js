@@ -40,14 +40,14 @@ Use short, specific topic names. Make the label describe the destination when th
 
 In a Drupal template, pass the CMS attributes as \`tags__attributes: attributes.toArray()\` and isolate the component's context.
 
-Include \`@components/tags/tags.twig\` with an isolated context and pass \`tags__items\`. Set \`title\` for each item and include \`url\` for linked topics. Load the component's behavior and Drupal once for custom tints.
+Include \`'emulsify-ui-kit:tags'\` with an isolated context and pass \`tags__items\`. Set \`title\` for each item and include \`url\` for linked topics. Load the component's behavior and Drupal once for custom tints.
 
 ### WordPress
 
 Map term names and links to title and URL pairs. Pass a rendered custom list through the items slot.
 
 \`\`\`twig
-{{ include('project_machine_name:tags', {
+{{ include('emulsify-ui-kit:tags', {
   tags__items: term_links,
 }, with_context: false) }}
 \`\`\`

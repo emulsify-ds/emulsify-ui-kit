@@ -2,46 +2,10 @@
  * @file Verifies Detail List rendering and supported inputs.
  */
 
-import { readFileSync } from 'node:fs';
-import { createRequire } from 'node:module';
-import { URL } from 'node:url';
+import { createTwigTestRenderer } from '../../helpers/twig.js';
 
-import { registerTwigExtensions } from '@emulsify/core/extensions/twig';
-import { createTwigIncludeFunction } from '@emulsify/core/storybook/twig/include-function';
-
-const require = createRequire(import.meta.url);
-const requireCore = createRequire(
-  require.resolve('@emulsify/core/package.json'),
-);
-const twig = registerTwigExtensions(requireCore('twig').factory());
-const root = new URL('../../../', import.meta.url);
-const loadTemplate = (path, id) =>
-  twig.twig({
-    id,
-    data: readFileSync(new URL(path, root), 'utf8'),
-    allowInlineIncludes: true,
-    rethrow: true,
-  });
-
-twig.extendFunction('source', (path) =>
-  readFileSync(new URL(path.replace(/^@assets\//, 'assets/'), root), 'utf8'),
-);
-twig.extendFunction(
-  'include',
-  createTwigIncludeFunction(
-    (path) => (props) => twig.twig({ ref: path }).render(props),
-  ),
-);
-for (const path of [
-  'container/container.twig',
-  'placeholder/placeholder.twig',
-]) {
-  loadTemplate('src/layout/' + path, '@layout/' + path);
-}
-for (const path of ['detail-list/_detail-list.twig', 'icon/icon.twig']) {
-  loadTemplate('src/components/' + path, '@components/' + path);
-}
-const template = loadTemplate('src/components/detail-list/detail-list.twig');
+const { loadTemplate } = createTwigTestRenderer();
+const template = loadTemplate('emulsify-ui-kit:detail-list');
 
 function renderDetailList(props) {
   document.body.innerHTML = template.render(props);

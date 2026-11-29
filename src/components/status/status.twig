@@ -35,7 +35,7 @@
         <div {{ add_attributes(status__content_attributes) }}>
           {% set status__label_attributes = { class: bem('label', [], status__base_class) } %}
           <p {{ add_attributes(status__label_attributes) }}>
-            {{ include('@components/icon/icon.twig', {
+            {{ include('emulsify-ui-kit:icon', {
               icon__name: urgent ? 'triangle-exclamation' : 'circle-info',
               icon__decorative: true,
               icon__blockname: status__base_class,
@@ -54,7 +54,7 @@
           {% endif %}
         </div>
         {% if status__dismissible is same as(true) %}
-          {{ include('@components/cta/cta.twig', {
+          {{ include('emulsify-ui-kit:cta', {
             cta__element: 'button',
             cta__button_type: 'button',
             cta__text: status__dismiss_label|default('Dismiss'),

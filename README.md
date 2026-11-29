@@ -14,7 +14,7 @@ Build Drupal themes with Single Directory Components, a shared token system, and
 ## Requirements
 
 - Node.js 24.13.0 or later. The repository selects Node 24 LTS in `.nvmrc`.
-- Emulsify CLI 2.5.0 or later to install this system.
+- Emulsify CLI 2.5.1 or later to install this system and rewrite component IDs.
 
 ## Get started
 
@@ -23,7 +23,7 @@ Build Drupal themes with Single Directory Components, a shared token system, and
 Run these commands from the directory where you want to create a starter project. For Drupal:
 
 ```sh
-npm install -g @emulsify/cli@2.5.0
+npm install -g @emulsify/cli@2.5.1
 emulsify init "Emulsify Drupal Starter" . --platform drupal --yes
 cd emulsify_drupal_starter
 emulsify system install \
@@ -36,7 +36,7 @@ Replace `release-2.x` with the tag or branch you want to install.
 For WordPress, install the Emulsify parent theme and initialize a child theme under `wp-content/themes/`. [Emulsify WordPress](https://github.com/emulsify-ds/emulsify-wordpress)
 
 ```sh
-npm install -g @emulsify/cli@2.5.0
+npm install -g @emulsify/cli@2.5.1
 emulsify init "Emulsify WordPress Starter" . --platform wordpress --yes
 cd emulsify-wordpress-starter
 emulsify system install \
@@ -47,9 +47,18 @@ npm run build
 
 Activate the generated child theme. The system manifest supplies the Twig namespaces for components, layout, Base, and assets such as inline SVG icons.
 
-For a standalone project, initialize with `--platform none` and run the same system install command in that project. Point your Twig loader's `components`, `layout`, `base`, and `assets` namespaces to `src/components`, `src/layout`, `src/base`, and `assets`. Register Emulsify-compatible `bem()` and `add_attributes()` helpers.
+For a standalone project, initialize with `--platform none` and run the same system install command in that project. Point your Twig loader's `components`, `layout`, `base`, and `assets` namespaces to `src/components`, `src/layout`, `src/base`, and `assets`. Resolve `<project-machine-name>:<component>` to the main template in the directory containing that component's schema. Register Emulsify-compatible `bem()` and `add_attributes()` helpers.
 
-Emulsify CLI 2.5.0 or later installs the npm packages a component declares. The 2.0 kit installs without component package declarations. [Component npm package guide](docs/component-npm-packages.md)
+The installer rewrites a source ID such as `'emulsify-ui-kit:cta'` to the project's machine name, such as `'my_theme:cta'`. Use the installed ID in your own templates.
+
+```twig
+{{ include('my_theme:cta', {
+  cta__text: 'View events',
+  cta__url: '/events',
+}, with_context: false) }}
+```
+
+Emulsify CLI installs the npm packages a component declares. The 2.0 kit installs without component package declarations. [Component npm package guide](docs/component-npm-packages.md)
 
 Interactive components still register through `Drupal.behaviors` and `once()`. WordPress and standalone Twig projects need compatible shims to attach those behaviors. The templates render on their own.
 

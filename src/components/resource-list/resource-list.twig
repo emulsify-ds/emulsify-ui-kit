@@ -75,7 +75,7 @@
     <div {{ add_attributes(resource_list__inner_attributes) }}>
       {% if resource_list_heading %}
         {% set heading_content %}{{ resource_list_heading|e('html', null, true) }}{% endset %}
-        {{ include('@components/heading/heading.twig', {
+        {{ include('emulsify-ui-kit:heading', {
           heading__content: heading_content,
           heading__level: resource_list_heading_level,
           heading__blockname: resource_list__base_class,

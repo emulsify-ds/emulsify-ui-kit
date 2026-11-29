@@ -2,43 +2,13 @@
  * @file Verifies Tabs rendering and supported inputs.
  */
 
-import { readFileSync } from 'node:fs';
-import { createRequire } from 'node:module';
-import { URL } from 'node:url';
-import { registerTwigExtensions } from '@emulsify/core/extensions/twig';
-import { createTwigIncludeFunction } from '@emulsify/core/storybook/twig/include-function';
 import { userEvent } from 'storybook/test';
 import once from '../../../node_modules/@drupal/once/src/once.js';
 
-const sourceDirectory = new URL(
-  '../../../src/components/tabs/',
-  import.meta.url,
-);
+import { createTwigTestRenderer } from '../../helpers/twig.js';
 
-const require = createRequire(import.meta.url);
-const requireCore = createRequire(
-  require.resolve('@emulsify/core/package.json'),
-);
-const twig = registerTwigExtensions(requireCore('twig').factory());
-const read = (path) => readFileSync(new URL(path, sourceDirectory), 'utf8');
-const parse = (path, id) =>
-  twig.twig({ id, data: read(path), allowInlineIncludes: true, rethrow: true });
-
-parse(
-  '../../layout/container/container.twig',
-  '@layout/container/container.twig',
-);
-const components = {
-  '@components/cta/cta.twig': parse('../cta/cta.twig'),
-  '@components/heading/heading.twig': parse('../heading/heading.twig'),
-};
-twig.extendFunction(
-  'include',
-  createTwigIncludeFunction((path) =>
-    components[path] ? (props) => components[path].render(props) : undefined,
-  ),
-);
-const template = parse('./tabs.twig');
+const { loadTemplate } = createTwigTestRenderer();
+const template = loadTemplate('emulsify-ui-kit:tabs');
 
 const items = [
   { id: 'hours', label: 'Opening hours', content: 'Open weekdays.' },

@@ -44,7 +44,7 @@ In a Drupal template, pass the CMS attributes as \`announcement__attributes: att
 Render \`announcement\` with the consuming theme's SDC prefix. Pass one or two \`{ content, url, icon?, icon_position? }\` objects in \`announcement__ctas\` and set \`announcement__dismissible\` when appropriate.
 
 \`\`\`twig
-{{ include('@components/announcement/announcement.twig', {
+{{ include('emulsify-ui-kit:announcement', {
   announcement__attributes: attributes.toArray(),
   announcement__heading: notice_title,
   announcement__content: notice_text,
@@ -58,7 +58,7 @@ Render \`announcement\` with the consuming theme's SDC prefix. Pass one or two \
 Supply the notice title and message from the editor and translate the dismiss action in the theme.
 
 \`\`\`twig
-{{ include('project_machine_name:announcement', {
+{{ include('emulsify-ui-kit:announcement', {
   announcement__heading: notice.title,
   announcement__content: notice.message,
   announcement__dismissible: true,

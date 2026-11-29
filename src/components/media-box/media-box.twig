@@ -32,7 +32,7 @@
     {% if media_box__media_content is defined and media_box__media_content is not null %}
       {{ media_box__media_content }}
     {% elseif media_box__type == 'video' %}
-      {{ include('@components/video/video.twig', {
+      {{ include('emulsify-ui-kit:video', {
         video__type: media_box__video__type|default('html5'),
         video__title: media_box__video__title|default('Video player'),
         video__unsupported_text: media_box__video__unsupported_text|default('Your browser does not support HTML video.'),
@@ -51,7 +51,7 @@
     {% else %}
       {% set media_box__image__src = media_box__image__src|default(media_box__media)|default('') %}
       {% if media_box__image__src %}
-        {{ include('@components/image/image.twig', {
+        {{ include('emulsify-ui-kit:image', {
           image__src: media_box__image__src,
           image__alt: media_box__image__alt|default(''),
           image__decorative: media_box__image__decorative is same as(true),

@@ -44,7 +44,7 @@ In a Drupal template, pass the CMS attributes as \`status__attributes: attribute
 Map each message to plain text or rendered markup and pass the list as \`status__messages\` and translated status headings as \`status__labels\` when needed. Set \`status__dismissible\` for feedback people can dismiss.
 
 \`\`\`twig
-{{ include('@components/status/status.twig', {
+{{ include('emulsify-ui-kit:status', {
   status__attributes: attributes.toArray(),
   status__messages: messages,
   status__success_label: 'Success'|t,
@@ -57,7 +57,7 @@ Map each message to plain text or rendered markup and pass the list as \`status_
 Organize outcome messages by type in PHP and pass localized labels from your theme.
 
 \`\`\`twig
-{{ include('project_machine_name:status', {
+{{ include('emulsify-ui-kit:status', {
   status__messages: { success: [__('Reservation saved.', 'textdomain')] },
   status__success_label: __('Success', 'textdomain'),
   status__dismiss_label: __('Dismiss', 'textdomain'),

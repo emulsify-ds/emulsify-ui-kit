@@ -37,7 +37,7 @@
   {% set action_count = 0 %}
   {% for action in page_title__ctas|default([])|slice(0, 2) %}
     {% if action.content|default('')|trim and action.url|default('')|trim %}
-      {{ include('@components/cta/cta.twig', {
+      {{ include('emulsify-ui-kit:cta', {
         cta__text: action.content,
         cta__url: action.url,
         cta__icon: action.icon,
@@ -69,7 +69,7 @@
           {% set page_title__overline_attributes = { class: bem('overline', [], page_title__base_class) } %}
           <p {{ add_attributes(page_title__overline_attributes) }}>
             {% if page_title__overline__url %}
-              {{ include('@components/cta/cta.twig', {
+              {{ include('emulsify-ui-kit:cta', {
                 cta__text: page_title__overline,
                 cta__url: page_title__overline__url,
                 cta__modifiers: ['link'],
@@ -79,7 +79,7 @@
             {% endif %}
           </p>
         {% endif %}
-        {{ include('@components/heading/heading.twig', {
+        {{ include('emulsify-ui-kit:heading', {
           heading__content: page_title__heading|e,
           heading__level: 1,
           heading__blockname: page_title__base_class,

@@ -44,7 +44,7 @@ In a Drupal template, pass the CMS attributes as \`accordion__attributes: attrib
 Pass a unique \`accordion__id\` for each instance. Pass \`id\`, \`heading\`, and \`content\` for each item. Use identifiers with letters and digits separated by single hyphens or underscores. Link to an item using \`#accordion-{accordion__id}--{item.id}\`. To compose disclosures in a slot, use \`accordion__items_content\` and include \`@components/accordion/_accordion-item.twig\` with the accordion ID and a distinct item ID.
 
 \`\`\`twig
-{{ include('@components/accordion/accordion.twig', {
+{{ include('emulsify-ui-kit:accordion', {
   accordion__attributes: attributes.toArray(),
   accordion__id: 'event-faq',
   accordion__items: faq_items,
@@ -58,7 +58,7 @@ Pass a unique \`accordion__id\` for each instance. Pass \`id\`, \`heading\`, and
 Map editor fields to a list of stable IDs, headings, and rendered panel content.
 
 \`\`\`twig
-{{ include('project_machine_name:accordion', {
+{{ include('emulsify-ui-kit:accordion', {
   accordion__id: 'event-faq',
   accordion__items: faq_items,
   accordion__expand_all_label: __('Expand all', 'textdomain'),

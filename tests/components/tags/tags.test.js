@@ -2,27 +2,13 @@
  * @file Verifies Tags rendering and supported inputs.
  */
 
-import { readFileSync } from 'node:fs';
-import { createRequire } from 'node:module';
-import { URL } from 'node:url';
-import { registerTwigExtensions } from '@emulsify/core/extensions/twig';
 import once from '../../../node_modules/@drupal/once/src/once.js';
 
-const sourceDirectory = new URL(
-  '../../../src/components/tags/',
-  import.meta.url,
-);
+import { createTwigTestRenderer } from '../../helpers/twig.js';
 
 const { jest } = import.meta;
-const require = createRequire(import.meta.url);
-const requireCore = createRequire(
-  require.resolve('@emulsify/core/package.json'),
-);
-const twig = registerTwigExtensions(requireCore('twig').factory());
-const template = twig.twig({
-  data: readFileSync(new URL('./tags.twig', sourceDirectory), 'utf8'),
-  rethrow: true,
-});
+const { loadTemplate } = createTwigTestRenderer();
+const template = loadTemplate('emulsify-ui-kit:tags');
 
 function render(props) {
   document.body.innerHTML = template.render(props);

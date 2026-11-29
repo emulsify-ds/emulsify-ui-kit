@@ -7,12 +7,11 @@ import { createRequire } from 'node:module';
 import { basename, dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-import { registerTwigExtensions } from '@emulsify/core/extensions/twig';
 import { renderTwig } from '@emulsify/core/storybook';
-import { createTwigIncludeFunction } from '@emulsify/core/storybook/twig/include-function';
 import { load } from 'js-yaml';
 
 import { argsFromSchema } from '../../src/util/argsFromSchema.js';
+import { createTwigTestRenderer } from '../helpers/twig.js';
 
 const { jest } = import.meta;
 const root = fileURLToPath(new URL('../../', import.meta.url));
@@ -25,47 +24,7 @@ const glob = (patterns) => globSync(patterns, { cwd: root }).sort();
 const read = (file) => readFileSync(resolve(root, file), 'utf8');
 const readYaml = (file) => load(read(file));
 
-const twig = registerTwigExtensions(requireCore('twig').factory());
-const namespaces = {
-  assets: resolve(root, 'assets'),
-  base: resolve(root, 'src/base'),
-  components: resolve(root, 'src/components'),
-  examples: resolve(root, 'src/storybook'),
-  layout: resolve(root, 'src/layout'),
-  util: resolve(root, 'src/util'),
-};
-
-twig.extendFunction('source', (path) => {
-  try {
-    return read(path.replace(/^@assets\//, 'assets/'));
-  } catch (error) {
-    if (error.code !== 'ENOENT') throw error;
-    return '';
-  }
-});
-
-const templates = new Map(
-  glob('src/**/*.twig').map((file) => {
-    const path = resolve(root, file);
-    const template = twig.twig({
-      id: path,
-      path,
-      data: read(file),
-      namespaces,
-      allowInlineIncludes: true,
-      rethrow: true,
-    });
-    return [path, (args) => template.render(args)];
-  }),
-);
-
-twig.extendFunction(
-  'include',
-  createTwigIncludeFunction((file) => {
-    const [, namespace, path] = /^@(\w+)\/(.+)$/.exec(file) ?? [];
-    return namespace && templates.get(resolve(namespaces[namespace], path));
-  }),
-);
+const { templates, loadTemplate } = createTwigTestRenderer();
 
 // These snapshots capture Storybook's Twig.js markup, including Core's
 // cleaning of class names. Verify caller classes such as Tailwind utilities
@@ -118,8 +77,10 @@ for (const schemaFile of componentSchemas) {
   const name = basename(dirname(schemaFile));
   const { props } = readYaml(schemaFile);
   const args = argsFromSchema(props);
-  const template = templates.get(
-    resolve(root, dirname(schemaFile), name + '.twig'),
+  const template = loadTemplate(
+    schemaFile.startsWith('src/layout/')
+      ? `@layout/${name}/${name}.twig`
+      : `emulsify-ui-kit:${name}`,
   );
   const propsMap = props.properties ?? {};
   const attributesProp = name.replaceAll('-', '_') + '__attributes';

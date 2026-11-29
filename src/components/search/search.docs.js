@@ -44,7 +44,7 @@ Pass the CMS attribute map with \`search__attributes: attributes.toArray()\` and
 Set \`search__action\` and \`search__input_name\` to match the search route. Pass a Drupal search block in \`search__form_content\` to replace the built-in GET form. The supplied form should have its own accessible input label and a submit control.
 
 \`\`\`twig
-{{ include('@components/search/search.twig', {
+{{ include('emulsify-ui-kit:search', {
   search__attributes: attributes.toArray(),
   search__action: search_url,
   search__label: 'Search this site'|t,
@@ -57,7 +57,7 @@ Set \`search__action\` and \`search__input_name\` to match the search route. Pas
 Use the WordPress home URL as the action and set the query parameter to s. Translate the built-in field and submit labels in the theme.
 
 \`\`\`twig
-{{ include('project_machine_name:search', {
+{{ include('emulsify-ui-kit:search', {
   search__action: site.url,
   search__input_name: 's',
   search__label: __('Search this site', 'textdomain'),

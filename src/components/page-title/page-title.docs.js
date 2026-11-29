@@ -47,7 +47,7 @@ Pass the page heading as \`page_title__heading\`. Place the rendered Drupal brea
 Use the queried post title and optional rendered breadcrumb and description slots.
 
 \`\`\`twig
-{{ include('project_machine_name:page-title', {
+{{ include('emulsify-ui-kit:page-title', {
   page_title__heading: post.title,
   page_title__breadcrumbs_content: rendered_breadcrumbs,
   page_title__description_content: post.excerpt|striptags,

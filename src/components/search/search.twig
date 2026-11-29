@@ -41,7 +41,7 @@
       } %}
       <input {{ add_attributes(search__input_attributes) }}>
     </label>
-    {{ include('@components/cta/cta.twig', {
+    {{ include('emulsify-ui-kit:cta', {
       cta__element: 'button',
       cta__button_type: 'submit',
       cta__text: search__submit_label|default('Search'),
@@ -53,7 +53,7 @@
 
 <div {{ add_attributes(search__attributes) }}>
   {% if search__show_toggle %}
-    {{ include('@components/cta/cta.twig', {
+    {{ include('emulsify-ui-kit:cta', {
       cta__element: 'button',
       cta__button_type: 'button',
       cta__text: search__toggle_label|default('Search'),

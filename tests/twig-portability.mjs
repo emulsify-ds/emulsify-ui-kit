@@ -1,6 +1,8 @@
 /**
- * @file Identifies CMS-specific syntax in shared Twig templates.
+ * @file Checks portable syntax and include references in shared Twig templates.
  */
+
+import { dirname, resolve } from 'node:path';
 
 // Built-ins from https://twig.symfony.com/doc/3.x/ and the twig/twig core and
 // escaper extensions. The reference also lists optional Twig Extra extensions.
@@ -116,6 +118,82 @@ function attributeKey(tokens, firstArgument) {
     if ([')', ']', '}'].includes(token)) depth -= 1;
   }
   return undefined;
+}
+
+function* includeTargets(source) {
+  for (const { tag, tokens } of twigExpressions(source)) {
+    if (tag === 'include' || tag === 'embed') {
+      const [target, next] = tokens;
+      const end = tokens.length === 2 && ['-', '~'].includes(next);
+      yield {
+        kind: tag,
+        target:
+          !next || end || ['with', 'only', 'ignore'].includes(next)
+            ? target
+            : undefined,
+      };
+    }
+    for (const [index, token] of tokens.entries()) {
+      if (
+        token === 'include' &&
+        tokens[index + 1] === '(' &&
+        tokens[index - 1] !== '.' &&
+        !(tag === 'macro' && index === 0)
+      ) {
+        yield {
+          kind: 'include()',
+          target: [',', ')'].includes(tokens[index + 3])
+            ? tokens[index + 2]
+            : undefined,
+        };
+      }
+    }
+  }
+}
+
+export function checkTwigIncludes(source, file, options, issue) {
+  const {
+    componentIds,
+    componentTemplates,
+    layoutTemplates,
+    namespaces,
+    templates,
+  } = options;
+  const issues = new Set();
+  for (const { kind, target } of includeTargets(source)) {
+    const [, quote, reference] =
+      /^(['"])([^'"\\]+)\1$/.exec(target ?? '') ?? [];
+    if (!reference || (quote === '"' && reference.includes('#{'))) {
+      issues.add(`use a literal template reference in ${kind}`);
+      continue;
+    }
+    if (componentIds.has(reference)) continue;
+
+    const [, prefix, name] = /^([^@/:]+):([^/:]+)$/.exec(reference) ?? [];
+    if (prefix) {
+      const canonical = `emulsify-ui-kit:${name}`;
+      issues.add(
+        componentIds.has(canonical)
+          ? `use component ID ${canonical} instead of ${reference}`
+          : `unknown component ID ${reference}`,
+      );
+      continue;
+    }
+
+    const [, namespace, path] = /^@([^/]+)\/(.+)$/.exec(reference) ?? [];
+    const directory = namespace ? namespaces.get(namespace) : dirname(file);
+    const template = directory && resolve(directory, path ?? reference);
+    const id = componentTemplates.get(template);
+    const layout = layoutTemplates.get(template);
+    if (id) {
+      issues.add(`use component ID ${id} instead of ${reference}`);
+    } else if (layout && reference !== layout) {
+      issues.add(`keep the layout path ${layout} instead of ${reference}`);
+    } else if (!templates.has(template)) {
+      issues.add(`unknown Twig template path ${reference}`);
+    }
+  }
+  for (const message of issues) issue(message);
 }
 
 export function checkTwigPortability(source, issue) {

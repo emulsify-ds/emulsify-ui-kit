@@ -2,50 +2,10 @@
  * @file Verifies Callout rendering and supported inputs.
  */
 
-import { readFileSync } from 'node:fs';
-import { createRequire } from 'node:module';
-import { URL } from 'node:url';
-import { registerTwigExtensions } from '@emulsify/core/extensions/twig';
-import { createTwigIncludeFunction } from '@emulsify/core/storybook/twig/include-function';
+import { createTwigTestRenderer } from '../../helpers/twig.js';
 
-const sourceDirectory = new URL(
-  '../../../src/components/callout/',
-  import.meta.url,
-);
-
-const require = createRequire(import.meta.url);
-const requireCore = createRequire(
-  require.resolve('@emulsify/core/package.json'),
-);
-const twig = registerTwigExtensions(requireCore('twig').factory());
-const readTemplate = (path) =>
-  readFileSync(new URL(path, sourceDirectory), 'utf8');
-const parseTemplate = (path, id) =>
-  twig.twig({
-    id,
-    data: readTemplate(path),
-    allowInlineIncludes: true,
-    rethrow: true,
-  });
-
-twig.extendFunction('source', (path) =>
-  readTemplate('../../../' + path.replace('@assets/', 'assets/')),
-);
-parseTemplate(
-  '../../layout/container/container.twig',
-  '@layout/container/container.twig',
-);
-const components = Object.fromEntries(
-  ['cta/cta', 'heading/heading', 'icon/icon', 'text/_text'].map((path) => {
-    const template = parseTemplate(`../${path}.twig`);
-    return [`@components/${path}.twig`, (props) => template.render(props)];
-  }),
-);
-twig.extendFunction(
-  'include',
-  createTwigIncludeFunction((path) => components[path]),
-);
-const template = parseTemplate('./callout.twig');
+const { loadTemplate } = createTwigTestRenderer();
+const template = loadTemplate('emulsify-ui-kit:callout');
 
 function renderCallout(props) {
   document.body.innerHTML = template.render(props);

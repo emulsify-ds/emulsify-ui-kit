@@ -2,56 +2,13 @@
  * @file Verifies Main rendering and supported inputs.
  */
 
-import { readFileSync } from 'node:fs';
-import { createRequire } from 'node:module';
-import { URL } from 'node:url';
-
-import { registerTwigExtensions } from '@emulsify/core/extensions/twig';
-import { createTwigIncludeFunction } from '@emulsify/core/storybook/twig/include-function';
 import once from '../../../../node_modules/@drupal/once/src/once.js';
 
-const sourceDirectory = new URL(
-  '../../../../src/components/navigation/main/',
-  import.meta.url,
-);
+import { createTwigTestRenderer } from '../../../helpers/twig.js';
 
-const require = createRequire(import.meta.url);
-const requireCore = createRequire(
-  require.resolve('@emulsify/core/package.json'),
-);
-const twig = registerTwigExtensions(requireCore('twig').factory());
-const read = (path) => readFileSync(new URL(path, sourceDirectory), 'utf8');
-const parse = (path, id) =>
-  twig.twig({ id, data: read(path), allowInlineIncludes: true, rethrow: true });
+const { loadTemplate } = createTwigTestRenderer();
+const main = loadTemplate('emulsify-ui-kit:main');
 
-twig.extendFunction('source', (path) =>
-  read('../../../../' + path.replace('@assets/', 'assets/')),
-);
-const templates = new Map(
-  [
-    ['navigation/base/_menu-list.twig', '../base/_menu-list.twig'],
-    ['navigation/base/_menu-item.twig', '../base/_menu-item.twig'],
-    [
-      'navigation/base/menu-toggle/menu-toggle.twig',
-      '../base/menu-toggle/menu-toggle.twig',
-    ],
-    ['navigation/base/menu.twig', '../base/menu.twig'],
-    ['cta/cta.twig', '../../cta/cta.twig'],
-    ['icon/icon.twig', '../../icon/icon.twig'],
-  ].map(([name, path]) => {
-    const id = '@components/' + name;
-    return [id, parse(path, id)];
-  }),
-);
-twig.extendFunction(
-  'include',
-  createTwigIncludeFunction((name) =>
-    templates.has(name)
-      ? (props) => templates.get(name).render(props)
-      : undefined,
-  ),
-);
-const main = parse('./main.twig');
 const items = [
   {
     id: 'visit',

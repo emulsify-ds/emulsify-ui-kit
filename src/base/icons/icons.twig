@@ -4,7 +4,7 @@
   {% for name in icons %}
     {% set icons_demo__item_attributes = { class: bem('item', [], icons_demo__base_class) } %}
     <li {{ add_attributes(icons_demo__item_attributes) }}>
-      {{ include('@components/icon/icon.twig', {
+      {{ include('emulsify-ui-kit:icon', {
         icon__name: name,
         icon__decorative: true,
       }, with_context: false) }}

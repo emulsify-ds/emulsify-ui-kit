@@ -1,6 +1,6 @@
 {% set example__base_class = example__base_class|default('example') %}
 {% set breadcrumb_trail %}
-  {{ include('@components/navigation/breadcrumbs/breadcrumbs.twig', {
+  {{ include('emulsify-ui-kit:breadcrumbs', {
     breadcrumbs__items: breadcrumb,
   }, with_context: false) }}
 {% endset %}
@@ -33,7 +33,7 @@
     } %}
     <input {{ add_attributes(example__input_attributes) }}>
   </div>
-  {{ include('@components/cta/cta.twig', {
+  {{ include('emulsify-ui-kit:cta', {
     cta__text: 'Apply today',
     cta__element: 'button',
     cta__button_type: 'submit',
@@ -50,7 +50,7 @@
     tabindex: '-1',
   } %}
   <main {{ add_attributes(example__main_attributes) }}>
-    {{ include('@components/page-title/page-title.twig', {
+    {{ include('emulsify-ui-kit:page-title', {
       page_title__heading: 'Undergraduate Courses',
       page_title__breadcrumbs_content: breadcrumb_trail,
       page_title__width: 'content',
@@ -66,22 +66,22 @@
       {% block container__content %}
         {% set example__prose_attributes = { class: bem('prose', [], example__base_class) } %}
         <div {{ add_attributes(example__prose_attributes) }}>
-          {{ include('@components/heading/heading.twig', {
+          {{ include('emulsify-ui-kit:heading', {
             heading__content: 'Unveiling the Rich Tapestry of Film History',
             heading__level: 2,
           }, with_context: false) }}
           <p>In the first semester, students embark on a captivating journey through time, exploring the evolution of cinema from its early beginnings to the present day. They delve into the works of influential filmmakers, iconic films, and significant movements, cultivating a deep appreciation for the artistic, cultural, and social impact of cinema.</p>
-          {{ include('@components/image/image.twig', {
+          {{ include('emulsify-ui-kit:image', {
             image__src: 'assets/images/example/basic-camera-image.png',
             image__alt: '',
             image__decorative: true,
           }, with_context: false) }}
-          {{ include('@components/heading/heading.twig', {
+          {{ include('emulsify-ui-kit:heading', {
             heading__content: 'Analyzing Films: Unraveling the Layers of Meaning',
             heading__level: 2,
           }, with_context: false) }}
           <p>Diving into the realm of film theory, aesthetics, and analysis, students develop the skills to interpret films through multiple lenses. They delve into narrative structures, visual storytelling techniques, and the nuanced role of cinematography, sound, and editing. Through rigorous analysis and thought-provoking discussions, students gain a profound understanding of the intricate layers of meaning embedded within films.</p>
-          {{ include('@components/heading/heading.twig', {
+          {{ include('emulsify-ui-kit:heading', {
             heading__content: 'Hands-On Filmmaking Experience: From Vision to Creation',
             heading__level: 2,
           }, with_context: false) }}
@@ -101,7 +101,7 @@
       application_fields: application_fields,
     } only %}
       {% block container__content %}
-        {{ include('@components/forms/forms.twig', {
+        {{ include('emulsify-ui-kit:forms', {
           forms__additional_classes: ['example__application'],
           forms__attributes: { method: 'post' },
           forms__fields_content: application_fields,
@@ -109,7 +109,7 @@
       {% endblock %}
     {% endembed %}
 
-    {{ include('@components/callout/callout.twig', {
+    {{ include('emulsify-ui-kit:callout', {
       callout__width: 'content',
       callout__heading: 'Explore more student stories',
       callout__text: 'Hear how students put their learning into practice.',

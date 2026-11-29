@@ -7,7 +7,7 @@
   } only %}
     {% block grid__content %}
       {% for teaser in teasers %}
-        {{ include('@components/teaser/teaser.twig', teaser, with_context: false) }}
+        {{ include('emulsify-ui-kit:teaser', teaser, with_context: false) }}
       {% endfor %}
     {% endblock %}
   {% endembed %}

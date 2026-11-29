@@ -40,14 +40,14 @@ Use a concise heading, a short block of formatted copy, and media that supports 
 
 In a Drupal template, pass the CMS attributes as \`text_with_image__attributes: attributes.toArray()\` and isolate the component's context.
 
-Include \`@components/text-with-image/text-with-image.twig\` by path and pass the heading and processed text field. Use the shared container props for width, theme, vertical spacing, and a section anchor. Pass action items as objects with \`content\`, \`url\`, and optional \`icon\` and \`icon_position\` keys.
+Include \`'emulsify-ui-kit:text-with-image'\` and pass the heading and processed text field. Use the shared container props for width, theme, vertical spacing, and a section anchor. Pass action items as objects with \`content\`, \`url\`, and optional \`icon\` and \`icon_position\` keys.
 
 ### WordPress
 
 Map a block's heading, processed copy, and attachment metadata. Use the media slot for custom markup.
 
 \`\`\`twig
-{{ include('project_machine_name:text-with-image', {
+{{ include('emulsify-ui-kit:text-with-image', {
   text_with_image__heading: block_title,
   text_with_image__text: block_copy,
   text_with_image__image__src: image_url,

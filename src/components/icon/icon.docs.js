@@ -40,10 +40,10 @@ Use familiar symbols and add visible text when a symbol may have more than one m
 
 In a Drupal template, pass the CMS attributes as \`icon__attributes: attributes.toArray()\` and isolate the component's context.
 
-Include \`@components/icon/icon.twig\` with an isolated context. Register \`assets: assets\` under \`components.namespaces\` in the theme's \`.info.yml\` so Twig can load the inline artwork.
+Include \`'emulsify-ui-kit:icon'\` with an isolated context. Register \`assets: assets\` under \`components.namespaces\` in the theme's \`.info.yml\` so Twig can load the inline artwork.
 
 \`\`\`twig
-{{ include('@components/icon/icon.twig', {
+{{ include('emulsify-ui-kit:icon', {
   icon__attributes: attributes.toArray(),
   icon__name: 'circle-info',
   icon__decorative: false,
@@ -57,7 +57,7 @@ Include \`@components/icon/icon.twig\` with an isolated context. Register \`asse
 Expose the kit artwork as Twig's assets namespace in the child theme. Pass the icon name and, for an informative icon, its title and a unique ID.
 
 \`\`\`twig
-{{ include('project_machine_name:icon', {
+{{ include('emulsify-ui-kit:icon', {
   icon__name: 'circle-info',
   icon__decorative: false,
   icon__id: 'information-icon',
