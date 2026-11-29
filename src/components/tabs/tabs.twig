@@ -132,7 +132,7 @@
   </div>
 {% endset %}
 
-{% embed '@layout/container/container.twig' with {
+{{ include('@layout/container/container.twig', {
   container__attributes: tabs__attributes,
   container__width: tabs__width|default('wide'),
   container__alignment: tabs__alignment|default('center'),
@@ -142,8 +142,5 @@
   container__spacing: tabs__spacing,
   container__id: valid_instance ? tabs_id : null,
   container__modifiers: tabs__container__modifiers,
-  tabs__id: tabs__id,
-  markup: markup,
-} only %}
-  {% block container__content %}{{ markup }}{% endblock %}
-{% endembed %}
+  container__content: markup,
+}, with_context: false) }}

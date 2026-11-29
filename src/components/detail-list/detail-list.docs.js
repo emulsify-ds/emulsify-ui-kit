@@ -36,6 +36,8 @@ Keep labels brief and specific. Add repeated values separately so they appear on
 
 ## Integration
 
+Pass slot variables by name when including this component (\`detail_list__suffix_content\`). Drupal themes with \`enforce_prop_schemas: true\` can use these slots.
+
 ### Drupal
 
 Pass the caller attributes as a plain array through \`detail_list__attributes\`. Supply a page-unique \`detail_list__id\` when the section needs an anchor.

@@ -26,7 +26,7 @@ Install the kit with Emulsify CLI 2.5.1 or later. [Installation commands](README
 | `npm run tokens:build` | Transform Figma tokens and rebuild the generated token files. |
 | `npm run new:component -- <name>` | Scaffold a component, its render test, and its manifest entry. Add `--section` for a Container wrapper or `--behavior` for a documented behavior stub. |
 
-The Tests workflow runs validation, the WCAG 2.2 accessibility audit, and CLI install checks for Drupal and WordPress on pull requests. It builds Storybook for Percy when the workflow detects relevant changes. GitHub Pages runs `npm run storybook-build`. Create tokens runs `npm run tokens:build`, and Release runs `npm run test:release`.
+The Tests workflow runs validation, the WCAG 2.2 accessibility audit, and CLI install and build checks for Drupal and WordPress on pull requests. It also renders the same component cases with Drupal's strict schema validation and with the Emulsify WordPress Twig runtime. It builds Storybook for Percy when the workflow detects relevant changes. GitHub Pages runs `npm run storybook-build`. Create tokens runs `npm run tokens:build`, and Release runs `npm run test:release`.
 
 ## Directory map
 
@@ -107,9 +107,9 @@ render: renderTwig(
 - A main template reads its declared props and slots, local variables, macro arguments, and Twig's special variables `loop`, `_self`, and `_context`. Map CMS variables to the declared inputs in the integrating template.
 - Express variants with data attributes and keep the markup structure consistent across variants.
 - Derive IDs from a stable prop. Avoid `random()`.
-- Include or embed a component's main template as `'emulsify-ui-kit:<name>'`. Take the name from the component's schema basename, for example `'emulsify-ui-kit:main'` for `navigation/main`. Emulsify CLI 2.5.1 or later rewrites quoted IDs to the installed project's machine name.
-- Keep `@layout/…` paths for layout primitives, `@components/…` paths for partials, and their existing paths for Storybook-only templates. Keep `with_context: false` on include calls and `only` on include and embed tags.
-- Name slots `<block>__<thing>_content` and keep their names distinct from props.
+- Include a component's main template as `'emulsify-ui-kit:<name>'`. Take the name from the component's schema basename, for example `'emulsify-ui-kit:main'` for `navigation/main`. Emulsify CLI 2.5.1 or later rewrites quoted IDs to the installed project's machine name.
+- Keep `@layout/…` paths for layout primitives, `@components/…` paths for partials, and their existing paths for Storybook-only templates. Keep `with_context: false` on include calls and `only` on include tags.
+- Name slots `<block>__<thing>_content` and keep their names distinct from props. A component's main template defines blocks for its declared slots. Each slot block prints its own slot variable and can supply fallback markup. Capture child content with `set` and pass it to `include()` as a named slot variable. Integrators and Storybook templates can also override a slot block with `embed`.
 
 ### Wiring
 
@@ -174,14 +174,12 @@ Default `<block>__attributes` to `[]` and merge any section-level attributes bef
     {# Render the section heading with banner_heading_id and add the content. #}
   </div>
 {% endset %}
-{% embed '@layout/container/container.twig' with {
+{{ include('@layout/container/container.twig', {
   container__element: 'section',
   container__attributes: banner__attributes,
   container__id: banner__id,
-  banner_panel: banner_panel,
-} only %}
-  {% block container__content %}{{ banner_panel }}{% endblock %}
-{% endembed %}
+  container__content: banner_panel,
+}, with_context: false) }}
 ```
 
 ### Elements
@@ -217,7 +215,7 @@ Define one map per element directly above its tag, including inside loops. Set `
 | `__modifiers`, `__attributes` | Supply BEM modifiers or a plain map of caller attributes. |
 | `__heading`, `__heading_level` | Prefix each with the block name. Support heading levels 2–6. |
 
-Embed `@layout/container/container.twig` for sections and forward the shared props to the corresponding `container__*` keys. `__container__modifiers` maps to `container__modifiers`. Use `narrow`, `content`, `wide`, or `full` for width. Set vertical spacing through `container__spacing` and keep modifiers for component-specific classes. Put the composed markup in `container__content`. For repeated items with equal or focused columns, embed `@layout/grid/grid.twig` and render the direct grid items in `grid__content`.
+Include `@layout/container/container.twig` for sections and forward the shared props to the corresponding `container__*` keys. `__container__modifiers` maps to `container__modifiers`. Use `narrow`, `content`, `wide`, or `full` for width. Set vertical spacing through `container__spacing` and keep modifiers for component-specific classes. Capture the composed markup and pass it as `container__content`. For repeated items with equal or focused columns, include `@layout/grid/grid.twig` and pass the direct grid items as `grid__content`.
 
 Include `'emulsify-ui-kit:cta'` for calls to action. Use an anchor for navigation, a button for actions, and a span for a presentational label inside a linked composite. Use a plain anchor for text links. The Base stylesheet provides their color, underline, and focus styles.
 
@@ -333,12 +331,13 @@ The generated token maps supply spacing, breakpoints, and typography. The global
 
 ## Traps
 
-- Drupal validates every nested include by SDC ID. Forward each required child prop with a valid type, including where the child could supply a Twig default. An isolated embed also revalidates the outer component. Forward its required props into the embed.
+- Drupal validates every nested include by SDC ID. Forward each required child prop with a valid type, including where the child could supply a Twig default. A theme that sets `enforce_prop_schemas: true` rejects any component template that defines a block its schema doesn't declare as a slot, including blocks inside an embed.
 - The Twig `default` filter replaces `false`. For booleans that default to `true`, use `x is defined and x is not same as(null) ? x : true`.
 - Storybook's Twig.js drops a block declared inside another template's block. Render the child into a variable first.
 - Use `*.stories.js`, `*.docs.js`, `*.component.js`, `*.min.js`, or `*.test.js` for component files that stay out of the Vite JavaScript build. Treat other component `.js` files as Drupal assets. A leading underscore excludes SCSS partials only.
 - The first `bem()` or `add_attributes()` call consumes any generic `attributes` in its context. When that call builds a `class: bem()` entry, only the classes survive. Generic classes can also leak into isolated Twig.js includes, as the original Header did. Pass CMS attributes through `<block>__attributes`.
 - With SDC validation on, Drupal JSON-encodes props. A raw `Attribute` becomes a string and fails `type: object`. A class type rejects plain maps. Pass `attributes.toArray()` in Twig and `$attributes->toArray()` in PHP.
+- Drupal and WordPress can escape markup supplied as a plain string. Pass captured Twig markup or trusted CMS render output to slots that accept rich content.
 - Convert Drupal Attribute and Url objects at the integration boundary, including inside nested data. Use `|default([])` before merging attributes because Drupal passes `NULL` for empty props. The merge replaces the whole class key, so fold caller classes into `bem()` first.
 - The renderers omit `null` attributes. Drupal also omits `''` and `[]`, which Storybook prints.
 - Twig.js writes `{% set %}` values into the render context. Give each test render a fresh context. Nested List previews can reuse the outer List context despite an isolated include. Pass `list__attributes: null` explicitly when rendering a nested List without caller attributes.

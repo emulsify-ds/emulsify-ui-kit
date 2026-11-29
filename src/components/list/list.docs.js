@@ -36,6 +36,8 @@ Keep items parallel in tone and structure. Use nested lists when child items dep
 
 ## Integration
 
+Pass slot variables by name when including this component (\`list__content\`). Drupal themes with \`enforce_prop_schemas: true\` can use these slots.
+
 ### Drupal
 
 In a Drupal template, pass the CMS attributes as \`list__attributes: attributes.toArray()\` and isolate the component's context.

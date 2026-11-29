@@ -93,7 +93,7 @@
 {% endset %}
 
 {% if resource_list_markup|trim %}
-  {% embed '@layout/container/container.twig' with {
+  {{ include('@layout/container/container.twig', {
     container__element: 'section',
     container__attributes: resource_list__attributes,
     container__width: resource_list__width,
@@ -103,8 +103,6 @@
     container__spacing: resource_list__spacing,
     container__id: resource_list__id,
     container__modifiers: resource_list__container__modifiers,
-    resource_list_markup: resource_list_markup,
-  } only %}
-    {% block container__content %}{{ resource_list_markup }}{% endblock %}
-  {% endembed %}
+    container__content: resource_list_markup,
+  }, with_context: false) }}
 {% endif %}

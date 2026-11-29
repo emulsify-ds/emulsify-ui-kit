@@ -36,6 +36,8 @@ Write short labels and descriptive link text. Reserve the primary action for the
 
 ## Integration
 
+Pass slot variables by name when including this component (\`aside__list_content\`). Drupal themes with \`enforce_prop_schemas: true\` can use these slots.
+
 ### Drupal
 
 Include \`'emulsify-ui-kit:aside'\` with an isolated context and pass caller attributes as \`aside__attributes: attributes.toArray()\`. Pass values as text, numbers, or objects with \`content\` and an optional \`url\`. Supply up to two \`aside__ctas\` entries with \`content\`, \`url\`, and optional \`icon\` and \`icon_position\`. Render the Drupal content before passing it to the list slot.

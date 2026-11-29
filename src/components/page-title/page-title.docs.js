@@ -36,6 +36,8 @@ Name the page directly. Use the subheading for short supporting text and the des
 
 ## Integration
 
+Pass slot variables by name when including this component (\`page_title__breadcrumbs_content\`, \`page_title__description_content\`, \`page_title__media_content\`). Drupal themes with \`enforce_prop_schemas: true\` can use these slots.
+
 ### Drupal
 
 In a Drupal template, pass the CMS attributes as \`page_title__attributes: attributes.toArray()\` and isolate the component's context.

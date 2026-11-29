@@ -37,6 +37,8 @@ Give the dialog a heading that identifies its purpose. Use a trigger label that 
 
 ## Integration
 
+Pass slot variables by name when including this component (\`offcanvas__trigger_content\`, \`offcanvas__body_content\`, \`offcanvas__footer_content\`). Drupal themes with \`enforce_prop_schemas: true\` can use these slots.
+
 ### Drupal
 
 In a Drupal template, pass the CMS attributes as \`offcanvas__attributes: attributes.toArray()\` and isolate the component's context.

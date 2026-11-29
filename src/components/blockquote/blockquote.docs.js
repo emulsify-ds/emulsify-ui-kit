@@ -36,6 +36,8 @@ Preserve the wording of the original quotation. Name the speaker or source when 
 
 ## Integration
 
+Pass slot variables by name when including this component (\`blockquote__quote_content\`, \`blockquote__attribution_content\`). Drupal themes with \`enforce_prop_schemas: true\` can use these slots.
+
 ### Drupal
 
 In a Drupal template, pass the CMS attributes as \`blockquote__attributes: attributes.toArray()\` and isolate the component's context.

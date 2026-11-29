@@ -68,7 +68,7 @@
 {% endset %}
 
 {% if group_markup|trim or link_group__heading or link_group__text %}
-  {% embed '@layout/container/container.twig' with {
+  {{ include('@layout/container/container.twig', {
     container__modifiers: link_group__container__modifiers|default([])|merge([link_group__base_class]),
     container__attributes: link_group__attributes,
     container__heading: link_group__heading,
@@ -82,8 +82,6 @@
     container__style: link_group__bg_color is same as(true) and display == 'button' ? 'contained' : 'none',
     container__spacing: link_group__spacing,
     container__id: link_group__id,
-    group_markup: group_markup,
-  } only %}
-    {% block container__content %}{{ group_markup }}{% endblock %}
-  {% endembed %}
+    container__content: group_markup,
+  }, with_context: false) }}
 {% endif %}

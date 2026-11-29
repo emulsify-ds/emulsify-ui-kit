@@ -125,7 +125,7 @@
   </div>
 {% endset %}
 
-{% embed '@layout/container/container.twig' with {
+{{ include('@layout/container/container.twig', {
   container__element: 'section',
   container__width: hero__width|default('wide'),
   container__theme: hero__theme,
@@ -135,8 +135,5 @@
   container__id: hero__id,
   container__modifiers: hero__container__modifiers,
   container__attributes: hero__attributes,
-  hero__heading: hero__heading,
-  content: content,
-} only %}
-  {% block container__content %}{{ content }}{% endblock %}
-{% endembed %}
+  container__content: content,
+}, with_context: false) }}

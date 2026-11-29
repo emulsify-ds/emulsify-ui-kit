@@ -37,6 +37,8 @@ Choose a list name that helps users distinguish it from the other navigation lan
 
 ## Integration
 
+Pass slot variables by name when including this component (\`base__items_content\`). Drupal themes with \`enforce_prop_schemas: true\` can use these slots.
+
 ### Drupal
 
 Supply a stable, page-unique ID for each menu. An item's id or key stabilizes its submenu ID when its position changes.

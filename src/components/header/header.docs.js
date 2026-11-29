@@ -38,6 +38,8 @@ Give the logo descriptive alternative text and use concise navigation labels. Tr
 
 ## Integration
 
+Pass slot variables by name when including this component (\`header__branding_content\`, \`header__navigation_content\`, \`header__search_content\`, \`header__search_form_content\`). Drupal themes with \`enforce_prop_schemas: true\` can use these slots.
+
 ### Drupal
 
 In a Drupal template, pass the CMS attributes as \`header__attributes: attributes.toArray()\` and isolate the component's context.

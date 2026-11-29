@@ -100,10 +100,10 @@ function sectionPattern(source, block, body) {
       ...setup,
       /\{% set probe__inner_attributes = \{\s+class: bem\([^\n]*,/,
       /<div \{\{ add_attributes\(probe__inner_attributes\) \}\}>/,
-      /\{% embed '[^']+' with \{/,
+      /\{\{ include\('@layout\/container\/container\.twig', \{/,
       /container__element: .*?,/,
       /container__attributes: .*?,/,
-      /section_markup: section_markup,\s*\} only %\}[\s\S]+?\{% endembed %\}/,
+      /container__content: section_markup,\s*\}, with_context: false\) \}\}/,
     ],
   );
 }

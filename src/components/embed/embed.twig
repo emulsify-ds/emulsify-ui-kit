@@ -81,7 +81,7 @@
     {% endif %}
   {% endset %}
 
-  {% embed '@layout/container/container.twig' with {
+  {{ include('@layout/container/container.twig', {
     container__attributes: embed__attributes,
     container__element: 'section',
     container__heading: embed__heading,
@@ -95,8 +95,6 @@
     container__spacing: embed__spacing,
     container__id: embed__id,
     container__modifiers: embed__container__modifiers,
-    embed_markup: embed_markup,
-  } only %}
-    {% block container__content %}{{ embed_markup }}{% endblock %}
-  {% endembed %}
+    container__content: embed_markup,
+  }, with_context: false) }}
 {% endif %}

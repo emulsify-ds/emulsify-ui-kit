@@ -36,6 +36,8 @@ Keep the introduction short. Use captions to explain how the media relates to th
 
 ## Integration
 
+Pass slot variables by name when including this component (\`media_box__media_content\`). Drupal themes with \`enforce_prop_schemas: true\` can use these slots.
+
 ### Drupal
 
 In a Drupal template, pass the CMS attributes as \`media_box__attributes: attributes.toArray()\` and isolate the component's context.

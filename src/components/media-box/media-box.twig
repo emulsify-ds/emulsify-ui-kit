@@ -84,7 +84,7 @@
   {% endif %}
 {% endset %}
 
-{% embed '@layout/container/container.twig' with {
+{{ include('@layout/container/container.twig', {
   container__attributes: media_box__attributes,
   container__id: media_box__id|default(null),
   container__width: media_box__width|default('content'),
@@ -97,7 +97,5 @@
   container__heading_level: media_box__heading_level|default(2),
   container__subheading: media_box__subheading|default(null),
   container__text: media_box__text|default(null),
-  media_box__markup: media_box__markup,
-} only %}
-  {% block container__content %}{{ media_box__markup }}{% endblock %}
-{% endembed %}
+  container__content: media_box__markup,
+}, with_context: false) }}

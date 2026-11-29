@@ -36,6 +36,8 @@ Keep the heading short. Use the supporting copy to explain why readers should fo
 
 ## Integration
 
+Pass slot variables by name when including this component (\`banner__media_content\`, \`banner__media_caption_content\`). Drupal themes with \`enforce_prop_schemas: true\` can use these slots.
+
 ### Drupal
 
 In a Drupal template, pass the CMS attributes as \`banner__attributes: attributes.toArray()\` and isolate the component's context.

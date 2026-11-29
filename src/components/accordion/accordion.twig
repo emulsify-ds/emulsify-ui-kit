@@ -58,7 +58,7 @@
   </div>
 {% endset %}
 
-{% embed '@layout/container/container.twig' with {
+{{ include('@layout/container/container.twig', {
   container__attributes: accordion__attributes,
   container__element: 'section',
   container__id: accordion__id,
@@ -72,8 +72,5 @@
   container__theme__variation: accordion__theme__variation,
   container__bg_color: accordion__bg_color,
   container__spacing: accordion__spacing,
-  accordion__id: accordion__id,
-  accordion_markup: accordion_markup,
-} only %}
-  {% block container__content %}{{ accordion_markup }}{% endblock %}
-{% endembed %}
+  container__content: accordion_markup,
+}, with_context: false) }}

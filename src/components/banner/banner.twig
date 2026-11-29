@@ -123,7 +123,7 @@
   </div>
 {% endset %}
 
-{% embed '@layout/container/container.twig' with {
+{{ include('@layout/container/container.twig', {
   container__element: 'section',
   container__width: banner__width|default('wide'),
   container__theme: banner__theme,
@@ -133,7 +133,5 @@
   container__id: banner__id,
   container__modifiers: banner__container__modifiers,
   container__attributes: banner__attributes,
-  banner_panel: banner_panel,
-} only %}
-  {% block container__content %}{{ banner_panel }}{% endblock %}
-{% endembed %}
+  container__content: banner_panel,
+}, with_context: false) }}

@@ -30,7 +30,7 @@
   </div>
 {% endset %}
 
-{% embed '@layout/container/container.twig' with {
+{{ include('@layout/container/container.twig', {
   container__attributes: text__attributes,
   container__width: text__width|default('narrow'),
   container__alignment: text__alignment,
@@ -42,7 +42,5 @@
   container__modifiers: text__container__modifiers,
   container__heading: text__heading,
   container__heading_level: text__heading_level,
-  text__rendered: text__rendered,
-} only %}
-  {% block container__content %}{{ text__rendered }}{% endblock %}
-{% endembed %}
+  container__content: text__rendered,
+}, with_context: false) }}

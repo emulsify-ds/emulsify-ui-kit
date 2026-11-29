@@ -37,6 +37,8 @@ Write headings that help readers predict the panel contents. Set the item headin
 
 ## Integration
 
+Pass slot variables by name when including this component (\`accordion__items_content\`). Drupal themes with \`enforce_prop_schemas: true\` can use these slots.
+
 ### Drupal
 
 In a Drupal template, pass the CMS attributes as \`accordion__attributes: attributes.toArray()\` and isolate the component's context.

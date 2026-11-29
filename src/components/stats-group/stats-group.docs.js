@@ -37,6 +37,8 @@ Use concise labels that tell readers what is measured. Include units and provide
 
 ## Integration
 
+Pass slot variables by name when including this component (\`stats_group__items_content\`). Drupal themes with \`enforce_prop_schemas: true\` can use these slots.
+
 ### Drupal
 
 In a Drupal template, pass the CMS attributes as \`stats_group__attributes: attributes.toArray()\` and isolate the component's context.

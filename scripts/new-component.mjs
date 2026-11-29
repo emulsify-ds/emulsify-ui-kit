@@ -118,7 +118,7 @@ function scaffold(name, section, behavior) {
   );
   const body = `
 <div {{ add_attributes(${section ? innerAttributes : attributes}) }}>
-  {% block ${slot} %}{{ ${prop('text')} }}{% endblock %}
+  {% block ${slot} %}{{ ${slot}|default(${prop('text')}) }}{% endblock %}
 </div>
 `;
   const rootMarkup = `
@@ -143,14 +143,12 @@ ${body
   .join('\n')}
 {% endset %}
 
-{% embed '@layout/container/container.twig' with {
+{{ include('@layout/container/container.twig', {
   container__element: 'section',
   container__attributes: ${attributes},
 ${sectionPropNames.map((key) => `  ${containerKey(key)}: ${prop(key)},`).join('\n')}
-  ${prop('body_markup')}: ${prop('body_markup')},
-} only %}
-  {% block container__content %}{{ ${prop('body_markup')} }}{% endblock %}
-{% endembed %}
+  container__content: ${prop('body_markup')},
+}, with_context: false) }}
 `;
   const template = `{#
  # ${description}
@@ -194,9 +192,11 @@ Use concise text and choose semantic markup for composed content.
 
 ## Integration
 
+Pass composed markup as the \`${slot}\` variable, or override the declared slot block in an integrating template.
+
 ### Drupal
 
-Convert caller attributes to a plain map and translate fixed text in the theme.
+Convert caller attributes to a plain map and translate fixed text in the theme. This component supports themes with \`enforce_prop_schemas: true\`.
 
 \`\`\`twig
 {{ include('emulsify-ui-kit:${name}', {

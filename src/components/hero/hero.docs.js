@@ -37,6 +37,8 @@ Introduce the page in the heading and keep supporting text brief. Put the most i
 
 ## Integration
 
+Pass slot variables by name when including this component (\`hero__media_content\`). Drupal themes with \`enforce_prop_schemas: true\` can use these slots.
+
 ### Drupal
 
 In a Drupal template, pass the CMS attributes as \`hero__attributes: attributes.toArray()\` and isolate the component's context.
