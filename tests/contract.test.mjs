@@ -80,7 +80,20 @@ function* yamlEntries(mapping, path = '', ancestors = new Set()) {
   ancestors.delete(mapping);
 }
 
-function checkSchema(source, block, issue) {
+function checkBehaviorLibraries(schema, issue) {
+  const dependencies = schema?.libraryOverrides?.dependencies;
+  const missing = ['core/drupal', 'core/once'].filter(
+    (library) =>
+      !Array.isArray(dependencies) || !dependencies.includes(library),
+  );
+  if (missing.length) {
+    issue(
+      `declare behavior libraries in libraryOverrides.dependencies: ${missing.join(', ')}`,
+    );
+  }
+}
+
+function checkSchema(source, block, issue, needsBehaviorLibraries) {
   let schema;
   const empty = { props: [], slots: [] };
   try {
@@ -142,6 +155,7 @@ function checkSchema(source, block, issue) {
   for (const entry of yamlEntries(schema)) {
     if (entry.key === 'data') issue(`remove the data key at ${entry.path}`);
   }
+  if (needsBehaviorLibraries) checkBehaviorLibraries(schema, issue);
   return {
     props: Object.keys(isMapping(props) ? props : {}),
     slots: Object.keys(isMapping(slots) ? slots : {}),
@@ -391,6 +405,10 @@ function checkComponent(path, schemas, expectedSchema, componentDirectories) {
   const expectedTwig = `${name}.twig`;
   const docs = `${name}.docs.js`;
   const stories = `${name}.stories.js`;
+  const isBehaviorScript = (file) =>
+    javascriptPattern.test(file) &&
+    !/\.(?:stories|docs|test|spec)\.[^.]+$/.test(file);
+  const hasBehavior = files.some(isBehaviorScript);
   for (const file of [expectedSchema, expectedTwig, docs, stories]) {
     if (!files.includes(file) && !schemas.includes(file))
       record(file)('missing required file');
@@ -406,6 +424,7 @@ function checkComponent(path, schemas, expectedSchema, componentDirectories) {
       read(join(path, schema)),
       name.replaceAll('-', '_'),
       record(schema),
+      schema === expectedSchema && schema.endsWith(schemaSuffix) && hasBehavior,
     );
     if (schema === expectedSchema) {
       names.push(...declared.props, ...declared.slots);
@@ -423,11 +442,7 @@ function checkComponent(path, schemas, expectedSchema, componentDirectories) {
       checkTwigAttributes(source, props, issue);
     } else if (file.endsWith('.scss')) {
       checkScss(source, join(path, file), issue);
-    } else if (
-      file === stories ||
-      file === docs ||
-      !/\.(?:stories|docs|test|spec)\.[^.]+$/.test(file)
-    ) {
+    } else if (file === stories || file === docs || isBehaviorScript(file)) {
       const program = parseProgram(source, file, issue);
       if (!program) continue;
       if (file === stories) checkStories(program, docs, issue);
@@ -722,6 +737,8 @@ test('markup contract fixtures', async (context) => {
         record,
       ),
     baseClass: ({ props }, record) => checkBaseClass(props, 'example', record),
+    behaviorLibraries: ({ schema }, record) =>
+      checkBehaviorLibraries(schema, record),
   };
   for (const [group, cases] of Object.entries(fixtures)) {
     for (const fixture of cases) {

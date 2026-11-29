@@ -375,6 +375,31 @@
       "issue": "js- class selectors in once(): [role=menu]"
     }
   ],
+  "behaviorLibraries": [
+    {
+      "name": "Drupal behavior dependencies with another library",
+      "schema": {
+        "libraryOverrides": {
+          "dependencies": ["core/drupal", "core/once", "example/other"]
+        }
+      }
+    },
+    {
+      "name": "behavior with no library overrides",
+      "schema": {},
+      "issue": "libraryOverrides.dependencies: core/drupal, core/once"
+    },
+    {
+      "name": "behavior missing Drupal once",
+      "schema": { "libraryOverrides": { "dependencies": ["core/drupal"] } },
+      "issue": "libraryOverrides.dependencies: core/once"
+    },
+    {
+      "name": "behavior missing the Drupal registry",
+      "schema": { "libraryOverrides": { "dependencies": ["core/once"] } },
+      "issue": "libraryOverrides.dependencies: core/drupal"
+    }
+  ],
   "baseClass": [
     {
       "name": "nullable string with a default",
