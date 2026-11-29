@@ -207,6 +207,22 @@ export function checkBehaviorSelectors(program, issue) {
   }
 }
 
+export function* behaviorRegistrations(program) {
+  for (const [node] of walkJavaScript(program)) {
+    if (node.type !== 'AssignmentExpression') continue;
+    const registry = node.left.object;
+    const drupal = registry?.object;
+    if (
+      memberName(registry) === 'behaviors' &&
+      (drupal?.name === 'Drupal' ||
+        (['window', 'globalThis'].includes(drupal?.object?.name) &&
+          memberName(drupal) === 'Drupal'))
+    ) {
+      yield memberName(node.left);
+    }
+  }
+}
+
 export function checkBehaviorIdentity(program, block, issue) {
   const { calls, resolve } = selectorCalls(program);
   if (typeof block === 'string' && block) {
@@ -216,20 +232,7 @@ export function checkBehaviorIdentity(program, block, issue) {
         .split('-')
         .map((part) => part.charAt(0).toUpperCase() + part.slice(1))
         .join('');
-    const registrations = [];
-    for (const [node] of walkJavaScript(program)) {
-      if (node.type !== 'AssignmentExpression') continue;
-      const registry = node.left.object;
-      const drupal = registry?.object;
-      if (
-        memberName(registry) === 'behaviors' &&
-        (drupal?.name === 'Drupal' ||
-          (['window', 'globalThis'].includes(drupal?.object?.name) &&
-            memberName(drupal) === 'Drupal'))
-      ) {
-        registrations.push(memberName(node.left));
-      }
-    }
+    const registrations = [...behaviorRegistrations(program)];
     if (registrations.length !== 1 || registrations[0] !== name) {
       issue(`register exactly one Drupal.behaviors.${name}`);
     }

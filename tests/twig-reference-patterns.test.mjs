@@ -50,6 +50,10 @@ function generate(t, flags) {
     join(cwd, 'system.emulsify.json'),
     JSON.stringify({ variants: [{ platform: 'drupal', components: [] }] }),
   );
+  writeFileSync(
+    join(cwd, 'package.json'),
+    JSON.stringify({ version: '0.0.0' }),
+  );
   const script = fileURLToPath(
     new URL('../scripts/new-component.mjs', import.meta.url),
   );

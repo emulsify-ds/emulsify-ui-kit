@@ -3,6 +3,7 @@
  */
 
 import {
+  copyFileSync,
   existsSync,
   globSync,
   mkdirSync,
@@ -15,6 +16,11 @@ import { basename, join, resolve } from 'node:path';
 import { parseArgs } from 'node:util';
 
 import { dump, load } from 'js-yaml';
+
+import {
+  componentIndexPath,
+  generateComponentIndex,
+} from './components-index.mjs';
 
 const schemaUrl =
   'https://git.drupalcode.org/project/drupal/-/raw/HEAD/core/assets/schemas/v1/metadata.schema.json';
@@ -395,7 +401,7 @@ function writeScaffold(name, section, behavior) {
   const lock = resolve('.new-component.lock');
   const created = [];
 
-  // Serialize manifest updates and replace the manifest only after writing the scaffold.
+  // Serialize scaffold, manifest, and index updates.
   mkdirSync(lock);
   try {
     const manifest = JSON.parse(readFileSync(manifestPath, 'utf8'));
@@ -427,7 +433,19 @@ function writeScaffold(name, section, behavior) {
     components.sort((a, b) => a.name.localeCompare(b.name));
     const pendingManifest = join(lock, 'system.emulsify.json');
     writeFileSync(pendingManifest, `${JSON.stringify(manifest, null, 2)}\n`);
-    renameSync(pendingManifest, manifestPath);
+    const pendingIndex = join(lock, 'components.json');
+    writeFileSync(pendingIndex, generateComponentIndex());
+    const previousIndex = join(lock, 'previous-components.json');
+    const hadIndex = existsSync(componentIndexPath);
+    if (hadIndex) copyFileSync(componentIndexPath, previousIndex);
+    renameSync(pendingIndex, componentIndexPath);
+    try {
+      renameSync(pendingManifest, manifestPath);
+    } catch (error) {
+      if (hadIndex) renameSync(previousIndex, componentIndexPath);
+      else rmSync(componentIndexPath);
+      throw error;
+    }
   } catch (error) {
     for (const directory of created) rmSync(directory, { recursive: true });
     throw error;

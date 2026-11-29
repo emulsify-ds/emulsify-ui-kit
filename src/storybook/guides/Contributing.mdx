@@ -8,7 +8,7 @@ Start at the repository root with Node.js 24.13.0 or later. Run `nvm use` and `n
 
 ## Add or refine a component
 
-Use `npm run new:component -- <name>` to scaffold a component. Add `--section` if it should wrap its content in Container. The scaffold creates the component files, a render test, and the system entry. Replace each line marked `TODO(scaffold)` with component-specific content. The contract rejects any remaining markers. Reuse the shared prop shapes, render Twig with isolated contexts, and assemble attributes through the prefixed prop and named element maps. Add component dependencies to the manifest.
+Use `npm run new:component -- <name>` to scaffold a component. Add `--section` if it should wrap its content in Container. The scaffold creates the component files, a render test, and the system entry. Replace each line marked `TODO(scaffold)` with component-specific content. The contract rejects any remaining markers. Reuse the shared prop shapes, render Twig with isolated contexts, and assemble attributes through the prefixed prop and named element maps. Add component dependencies to the manifest. Run `npm run components:index` after changing a component’s metadata, includes, or behavior name.
 
 Write the component's stories with `autodocs` and keep the Testing checklist under Accessibility in its docs. Refresh the markup snapshots after changing rendered output and review the diff. [Component contract](https://github.com/emulsify-ds/emulsify-ui-kit/blob/main/AGENTS.md#component-contract) · [Design decisions](https://github.com/emulsify-ds/emulsify-ui-kit/blob/main/docs/design-decisions.md)
 

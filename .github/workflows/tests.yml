@@ -96,7 +96,7 @@ jobs:
           emulsify system install --repository "$GITHUB_WORKSPACE" --checkout emulsify-ci-system --all --yes
         env:
           STARTER_DIRECTORY: ${{ matrix.directory }}
-      - name: Verify installed component IDs and packages
+      - name: Verify installed component index, IDs and packages
         working-directory: ${{ matrix.directory }}
         env:
           STARTER_PLATFORM: ${{ matrix.platform }}
@@ -106,6 +106,12 @@ jobs:
           import { join } from 'node:path';
 
           const readJson = (path) => JSON.parse(readFileSync(path, 'utf8'));
+          const indexPath = 'src/components/components.json';
+          const sourceIndex = readFileSync(join(process.env.GITHUB_WORKSPACE, indexPath));
+          if (!readFileSync(indexPath).equals(sourceIndex)) {
+            throw new Error('Installed component index differs from ' + indexPath);
+          }
+          console.log('Verified installed component index at ' + indexPath);
           const system = readJson(join(process.env.GITHUB_WORKSPACE, 'system.emulsify.json'));
           const variant = system.variants.find(({ platform }) =>
             platform.split('||').some((name) => name.trim() === process.env.STARTER_PLATFORM),

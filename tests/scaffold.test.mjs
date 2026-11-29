@@ -49,7 +49,12 @@ test('new components meet the contract after replacing scaffold placeholders', a
   }
   symlinkSync(join(root, 'node_modules'), join(cwd, 'node_modules'), 'dir');
 
-  const contract = ['--test', '--test-reporter=tap', 'tests/contract.test.mjs'];
+  const contract = [
+    '--test',
+    '--test-reporter=tap',
+    'tests/contract.test.mjs',
+    'tests/components-index.test.mjs',
+  ];
   for (const flag of ['', '--section', '--behavior']) {
     const variant = flag.slice(2) || 'plain';
     await t.test(variant, () => {
@@ -95,6 +100,7 @@ test('new components meet the contract after replacing scaffold placeholders', a
         const text = readFileSync(path, 'utf8').replaceAll(marker, '');
         writeFileSync(path, text);
       }
+      runNode(cwd, ['scripts/components-index.mjs']);
       runNode(cwd, contract);
     });
   }

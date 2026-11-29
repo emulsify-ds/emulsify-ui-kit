@@ -75,6 +75,12 @@
       ],
       "files": [
         {
+          "name": "components-index",
+          "path": "./src/components/components.json",
+          "destinationPath": "./src/components/components.json",
+          "description": "Component index for integrators and coding agents."
+        },
+        {
           "name": "configma",
           "path": "./config/configma.json",
           "destinationPath": "./config/configma.json",
