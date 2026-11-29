@@ -1,40 +1,116 @@
+/**
+ * @file Enhances .js-tabs sets with roving focus and automatic selection.
+ *
+ * .js-tabs__nav delegates focus, click, and Left, Right, Home, and End keys
+ * for .js-tabs__tab buttons. aria-controls and aria-labelledby identify each
+ * .js-tabs__panel under .js-tabs__panels. Selection updates aria-selected
+ * and panel visibility, and data-tabs-enhanced identifies initialized markup.
+ * Drupal.behaviors uses once() to attach each widget and remove its listeners
+ * and markers on unload.
+ */
+
+/**
+ * Records both sides of a tab relationship while validating the markup.
+ *
+ * @typedef {object} TabPair
+ * @property {HTMLElement} tab - The button controlling a panel.
+ * @property {HTMLElement|undefined} panel - The panel referred to by aria-controls.
+ */
+
+/**
+ * Registers the tabs behavior with an independent cleanup map.
+ */
 (() => {
   const selector = '.js-tabs';
   const behaviorId = 'emulsify-tabs';
   const cleanups = new WeakMap();
 
+  /**
+   * Includes the context itself when Drupal updates a single tabs widget.
+   *
+   * @param {Document|DocumentFragment|Element} context - The affected subtree.
+   * @returns {Element[]} The widgets within the lifecycle context.
+   */
   function widgetsIn(context) {
     const widgets = [...context.querySelectorAll(selector)];
     if (context.matches?.(selector)) widgets.unshift(context);
     return widgets;
   }
 
+  /**
+   * Enables a valid tab set while preserving the static panels as a fallback.
+   *
+   * @param {HTMLElement} widget - The tabs instance being initialized.
+   */
   function enhance(widget) {
     const list = widget.querySelector(':scope > .js-tabs__nav');
     if (!list) return;
 
     const tabs = [...list.children]
-      .map((item) => item.querySelector(':scope > .js-tabs__tab'))
+      .map(
+        /**
+         * Resolves each direct navigation item to its own tab button.
+         *
+         * @param {Element} item - An item in the tablist.
+         * @returns {Element|null} The item's tab button when present.
+         */
+        (item) => item.querySelector(':scope > .js-tabs__tab'),
+      )
       .filter(Boolean);
     const panels = new Map(
       [
         ...widget.querySelectorAll(
           ':scope > .js-tabs__panels > .js-tabs__panel',
         ),
-      ].map((panel) => [panel.id, panel]),
+      ].map(
+        /**
+         * Indexes a panel by the ID its tab references.
+         *
+         * @param {HTMLElement} panel - A panel within this widget.
+         * @returns {Array<string|HTMLElement>} The panel ID and element for the map.
+         */
+        (panel) => [panel.id, panel],
+      ),
     );
-    const pairs = tabs.map((tab) => ({
-      tab,
-      panel: panels.get(tab.getAttribute('aria-controls')),
-    }));
+    const pairs = tabs.map(
+      /**
+       * Associates a tab with the panel it declares as its target.
+       *
+       * @param {HTMLElement} tab - The tab to pair.
+       * @returns {TabPair} The tab and its possible panel.
+       */
+      (tab) => ({
+        tab,
+        panel: panels.get(tab.getAttribute('aria-controls')),
+      }),
+    );
     // Keep all panels readable when a composed override cannot form a tab set.
     if (
       !tabs.length ||
       panels.size !== tabs.length ||
       pairs.some(
+        /**
+         * Requires the panel to identify its tab as its accessible label.
+         *
+         * @param {TabPair} pair - The candidate relationship.
+         * @param {HTMLElement} pair.tab - The controlling tab.
+         * @param {HTMLElement|undefined} pair.panel - The panel to verify.
+         * @returns {boolean} Whether the relationship is incomplete or reversed.
+         */
         ({ tab, panel }) => panel?.getAttribute('aria-labelledby') !== tab.id,
       ) ||
-      new Set(pairs.map(({ panel }) => panel)).size !== tabs.length
+      new Set(
+        pairs.map(
+          /**
+           * Collects targets so a panel shared by multiple tabs can be detected.
+           *
+           * @param {TabPair} pair - A candidate tab relationship.
+           * @param {HTMLElement|undefined} pair.panel - The target within the pair.
+           * @returns {HTMLElement|undefined} The panel referenced by this tab.
+           */
+          ({ panel }) => panel,
+        ),
+      ).size !== tabs.length
     ) {
       return;
     }
@@ -43,18 +119,44 @@
     const options = { signal: controller.signal };
     const defaultIndex = Math.max(
       0,
-      tabs.findIndex((tab) => tab.getAttribute('aria-selected') === 'true'),
+      tabs.findIndex(
+        /**
+         * Looks for the selected tab declared in the initial markup.
+         *
+         * @param {HTMLElement} tab - A tab from the validated set.
+         * @returns {boolean} Whether the tab is marked as selected.
+         */
+        (tab) => tab.getAttribute('aria-selected') === 'true',
+      ),
     );
 
+    /**
+     * Keeps one visible panel and one tab in the sequential focus order.
+     *
+     * @param {number} index - The position of the active tab.
+     */
     function select(index) {
-      pairs.forEach(({ tab, panel }, position) => {
-        const selected = position === index;
-        tab.setAttribute('aria-selected', String(selected));
-        tab.tabIndex = selected ? 0 : -1;
-        panel.hidden = !selected;
-      });
+      pairs.forEach(
+        /**
+         * Applies the selection to both sides of the tab relationship.
+         *
+         * @param {TabPair} pair - A validated tab and panel relationship.
+         * @param {HTMLElement} pair.tab - The control whose state is announced.
+         * @param {HTMLElement} pair.panel - The associated content.
+         * @param {number} position - The tab's index within this widget.
+         */
+        ({ tab, panel }, position) => {
+          const selected = position === index;
+          tab.setAttribute('aria-selected', String(selected));
+          tab.tabIndex = selected ? 0 : -1;
+          panel.hidden = !selected;
+        },
+      );
     }
 
+    /**
+     * Selects the tab named by a valid tab or panel fragment.
+     */
     function selectFragment() {
       let fragment;
       try {
@@ -62,8 +164,16 @@
       } catch {
         return;
       }
-      const index = pairs.findIndex(({ tab, panel }) =>
-        [tab.id, panel.id].includes(fragment),
+      const index = pairs.findIndex(
+        /**
+         * Allows deep links to use the ID of either side of a tab pair.
+         *
+         * @param {TabPair} pair - A validated tab relationship.
+         * @param {HTMLElement} pair.tab - The paired tab.
+         * @param {HTMLElement} pair.panel - The paired panel.
+         * @returns {boolean} Whether either ID matches the fragment.
+         */
+        ({ tab, panel }) => [tab.id, panel.id].includes(fragment),
       );
       if (index !== -1) select(index);
     }
@@ -74,6 +184,11 @@
 
     list.addEventListener(
       'focusin',
+      /**
+       * Activates tabs automatically when focus moves to them.
+       *
+       * @param {FocusEvent} event - The focus event delegated by the tablist.
+       */
       (event) => {
         const index = tabs.indexOf(event.target);
         if (index !== -1) select(index);
@@ -83,11 +198,17 @@
 
     list.addEventListener(
       'click',
+      /**
+       * Selects a clicked tab and exposes its panel as a shareable fragment.
+       *
+       * @param {MouseEvent} event - The click delegated by the tablist.
+       */
       (event) => {
         const index = tabs.indexOf(event.target.closest?.('.js-tabs__tab'));
         if (index === -1) return;
 
         select(index);
+        // Preserve the current history entry while recording the new selection.
         window.history.replaceState(
           window.history.state,
           '',
@@ -99,11 +220,17 @@
 
     list.addEventListener(
       'keydown',
+      /**
+       * Moves roving focus with directional and boundary keys.
+       *
+       * @param {KeyboardEvent} event - The keystroke delegated by the tablist.
+       */
       (event) => {
         if (event.altKey || event.ctrlKey || event.metaKey) return;
         const index = tabs.indexOf(event.target);
         if (index === -1) return;
 
+        // Match visual direction while wrapping across the first and last tabs.
         const rtl = getComputedStyle(list).direction === 'rtl';
         const destinations = {
           ArrowLeft: (index + (rtl ? 1 : -1) + tabs.length) % tabs.length,
@@ -114,6 +241,7 @@
         if (!Object.hasOwn(destinations, event.key)) return;
 
         event.preventDefault();
+        // The delegated focus handler selects the newly focused tab.
         tabs[destinations[event.key]].focus();
       },
       options,
@@ -122,28 +250,61 @@
     widget.setAttribute('data-tabs-enhanced', '');
     list.hidden = false;
 
-    cleanups.set(widget, () => {
-      controller.abort();
-      list.hidden = true;
-      widget.removeAttribute('data-tabs-enhanced');
-      select(defaultIndex);
-      pairs.forEach(({ panel }) => {
-        panel.hidden = false;
-      });
-    });
+    cleanups.set(
+      widget,
+      /**
+       * Releases listeners and restores the readable static widget.
+       */
+      () => {
+        controller.abort();
+        list.hidden = true;
+        widget.removeAttribute('data-tabs-enhanced');
+        select(defaultIndex);
+        pairs.forEach(
+          /**
+           * Makes every panel available after the tab controls are removed from view.
+           *
+           * @param {TabPair} pair - A validated tab relationship.
+           * @param {HTMLElement} pair.panel - The panel to restore.
+           */
+          ({ panel }) => {
+            panel.hidden = false;
+          },
+        );
+      },
+    );
   }
 
   Drupal.behaviors.tabs = {
+    /**
+     * Initializes listeners and focus state once per widget.
+     *
+     * @param {Document|DocumentFragment|Element} context - The Drupal attachment subtree.
+     */
     attach(context) {
       once(behaviorId, widgetsIn(context)).forEach(enhance);
     },
+    /**
+     * Restores unenhanced markup and clears once() markers on unload.
+     *
+     * @param {Document|DocumentFragment|Element} context - The subtree being detached.
+     * @param {object} settings - The Drupal settings supplied with detach.
+     * @param {string} trigger - The Drupal lifecycle reason for detachment.
+     */
     detach(context, settings, trigger) {
       if (trigger !== 'unload') return;
 
-      once.remove(behaviorId, widgetsIn(context)).forEach((widget) => {
-        cleanups.get(widget)?.();
-        cleanups.delete(widget);
-      });
+      once.remove(behaviorId, widgetsIn(context)).forEach(
+        /**
+         * Disposes one enhanced widget and forgets its cleanup.
+         *
+         * @param {HTMLElement} widget - The widget being unloaded.
+         */
+        (widget) => {
+          cleanups.get(widget)?.();
+          cleanups.delete(widget);
+        },
+      );
     },
   };
 })();
