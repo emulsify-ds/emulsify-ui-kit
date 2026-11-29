@@ -9,6 +9,9 @@ export default {
 
 Use Accordion for related content that readers can expand independently.
 
+Use Tabs when a tablist should select one panel at a time within the same content region.
+Use Offcanvas when a button should open a named dialog as a pane or modal.
+
 ## Anatomy & composition
 
 Each item is a heading followed by its panel. After Drupal attaches the behavior, the heading contains a CTA button that controls the panel through \`aria-expanded\` and \`aria-controls\`.

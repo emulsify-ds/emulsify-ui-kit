@@ -9,6 +9,8 @@ export default {
 
 A CTA presents a named action or destination with an optional decorative icon.
 
+Use a plain link for a text reference that leads to a destination from within a sentence.
+
 ## Anatomy & composition
 
 Use \`cta__text\` for the label or fill the \`cta__content\` slot with custom label markup. Pass an icon name in \`cta__icon\` and set \`cta__icon_position\` to \`left\` or \`right\`.

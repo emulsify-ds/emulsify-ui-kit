@@ -9,6 +9,9 @@ export default {
 
 Use Stats Group to present a small set of related measurements.
 
+Use Table when readers compare data across rows and columns with headers.
+Use Detail List when facts belong in a main content section as a description list with one or more values per label.
+
 ## Anatomy & composition
 
 The section has an optional heading and introduction. Each grid item is a description list with the label as its term and the metric as its value.

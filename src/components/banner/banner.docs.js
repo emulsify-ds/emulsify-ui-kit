@@ -9,6 +9,9 @@ export default {
 
 Use a banner to introduce a section and point readers to an action.
 
+Use Page Title when the page needs its primary \`h1\` with a place for optional breadcrumbs above it.
+Use Hero when the introduction needs a display heading with a configurable level and a tall layout option.
+
 ## Anatomy & composition
 
 The section has an optional overline, heading, supporting copy, up to two CTAs, and media. Supply a responsive image, a video, or composed media in the media slot. The caption slot adds a figure caption when media is present.

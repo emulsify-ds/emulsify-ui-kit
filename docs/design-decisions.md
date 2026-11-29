@@ -20,24 +20,27 @@ A component renders the heading that names its content and exposes its semantic 
 
 ## Reuse index
 
-| Need | Component or primitive |
-| --- | --- |
-| Width, theme, spacing, and section boundaries | Container |
-| Repeated items in responsive columns | Grid |
-| Temporary layout content during development | Placeholder |
-| A page title or an introduction with prominent media | Page Title, Hero, or Banner |
-| Site branding and navigation that can move into a drawer | Header and Logo |
-| Site links, orientation, paging, and social destinations | Main Navigation, Breadcrumbs, Pager, and Social Navigation. Use Navigation Base for shared menu and toggle markup. |
-| Search and form fields | Search and Forms |
-| A heading, formatted text, quote, code sample, icon, or data structure | Heading, Text, Blockquote, Code, Icon, List, or Table |
-| A link in flowing text or an action control | A plain link styled by Base, or CTA for a call to action |
-| A preview of linked content or a group of related links | Teaser or Link Group |
-| A stand-alone picture, video, audio player, external embed, or media with context | Image, Video, Audio Player, Embed, or Media Box |
-| Copy paired with an image, or a distinct invitation to act | Text with Image or Callout |
-| Facts with labels and values, resources, or supporting facts in a sidebar | Detail List, Resource List, or Aside |
-| Metrics and content labels | Stats Group and Tags |
-| A site notice or a response to an operation | Announcement or Status |
-| Expandable content, in-place panels, or a dialog | Accordion, Tabs, or Offcanvas |
+| Need | Component or primitive | How to choose |
+| --- | --- | --- |
+| Width, theme, spacing, and section boundaries | Container | Use it to give one section a shared width, theme, and outer spacing. |
+| Responsive columns | [Grid](../src/layout/grid/grid.docs.js), [placement mixins](#choose-a-layout) | Grid lays out repeated items with the same column rules. Use the placement mixins to assign spans and starting tracks to different parts of a component. |
+| Temporary layout content during development | Placeholder | Reserve a visible area for content while building a layout. |
+| A page heading or a section introduction | [Page Title](../src/components/page-title/page-title.docs.js), [Hero](../src/components/hero/hero.docs.js), [Banner](../src/components/banner/banner.docs.js) | Page Title renders the page’s `h1` and can show breadcrumbs. Hero provides a display heading and an optional tall layout. Banner lets you align the copy and caption its media. |
+| Site branding and navigation that can move into a drawer | Header and Logo | Header wraps the site navigation and its drawer. Logo renders the branding image and optional home link. |
+| Menu composition, page location, and paging | Navigation Base, Breadcrumbs, and Pager | Navigation Base supplies shared menu and toggle markup. Breadcrumbs render the current page’s ancestors. Pager links to other pages of results. |
+| Navigation links | [Main Navigation](../src/components/navigation/main/main.docs.js), [Link Group](../src/components/link-group/link-group.docs.js), [Social Navigation](../src/components/navigation/social/social.docs.js) | Main Navigation supports submenus and a compact toggle for primary site links. Link Group presents a flat list of CTA links. Social Navigation labels and lists social profiles. |
+| Search and form fields | Search and Forms | Search supplies a search field and submit control. Forms wraps other fields as a form with shared styles. |
+| Individual editorial content | Heading, Text, Blockquote, Code, Icon, and List | Heading sets a level and type style. Text holds formatted copy. Blockquote gives a quotation its own author credit. Code renders source. Icon provides a symbol. List groups ordered or unordered items. |
+| A single link or action | [CTA](../src/components/cta/cta.docs.js), [plain link](../src/base/typography/_links.scss) | Use a plain link inside a sentence. CTA renders a prominent standalone link or an action button. |
+| A preview, destinations, or media | [Teaser](../src/components/teaser/teaser.docs.js), [Link Group](../src/components/link-group/link-group.docs.js), [Media Box](../src/components/media-box/media-box.docs.js) | Teaser previews one linked destination with a heading and summary. Link Group lists several destinations as CTA links. Media Box puts titled or introduced media below the copy. |
+| A responsive image with alternative text | Image | Use it when the only media needed is an image that can include a caption or credit. |
+| A section with copy and media or actions | [Text with Image](../src/components/text-with-image/text-with-image.docs.js), [Media Box](../src/components/media-box/media-box.docs.js), [Callout](../src/components/callout/callout.docs.js) | Text with Image places copy beside an image on wider containers. Media Box puts the media below the introduction. Callout gives one or two CTAs a dedicated section. |
+| Video, a widget, or a recording | [Video](../src/components/video/video.docs.js), [Embed](../src/components/embed/embed.docs.js), [Audio Player](../src/components/audio-player/audio-player.docs.js) | Video supports native playback with caption tracks or an embedded video player. Embed accepts a titled iframe or a trusted widget. Audio Player uses native audio controls and can link to a transcript. |
+| Labeled facts, resources, or supporting information | [Detail List](../src/components/detail-list/detail-list.docs.js), [Resource List](../src/components/resource-list/resource-list.docs.js), [Aside](../src/components/aside/aside.docs.js) | Detail List groups facts and their values in the main content. Resource List links to materials and displays optional date and file metadata. Aside groups supporting facts in a complementary landmark with optional actions. |
+| Data, facts, or metrics | [Table](../src/components/table/table.docs.js), [Detail List](../src/components/detail-list/detail-list.docs.js), [Stats Group](../src/components/stats-group/stats-group.docs.js) | Table compares data cells using row and column headers. Detail List associates values with labels. Stats Group arranges prominent labeled metrics in a responsive grid. |
+| Labels or topics attached to content | Tags | Group topic labels with optional links to related content. |
+| A notice or operation feedback | [Announcement](../src/components/announcement/announcement.docs.js), [Status](../src/components/status/status.docs.js) | Announcement presents an editorial message with optional CTA links and dismissal. Status announces feedback through a `status` or `alert` live region. |
+| Content controllable by the reader | [Accordion](../src/components/accordion/accordion.docs.js), [Tabs](../src/components/tabs/tabs.docs.js), [Offcanvas](../src/components/offcanvas/offcanvas.docs.js) | Accordion toggles panels independently. Tabs selects one panel at a time. Offcanvas opens a named dialog as a pane or modal. |
 
 For content previews that used Card in 1.x, choose Teaser's `card` style. [Migration guide](migration-2.0.md#card--teaser)
 

@@ -9,6 +9,8 @@ export default {
 
 Status displays feedback such as confirmations, warnings, and errors.
 
+Use Announcement when an editorial notice needs a heading, optional dismissal, and up to two CTA links.
+
 ## Anatomy & composition
 
 Each group contains a visible type label, a decorative icon, and one or more messages. An optional dismiss action sits outside the live region.

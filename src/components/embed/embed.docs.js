@@ -9,6 +9,9 @@ export default {
 
 Display a responsive iframe or a composed widget within a section.
 
+Use Video when viewers need native video controls and optional caption tracks or a dedicated embedded video player.
+Use Audio Player when the content is a recording with native audio controls and an optional transcript link.
+
 ## Anatomy & composition
 
 Container supplies an optional heading and introduction. The media box sizes the iframe, and an optional caption appears below it.

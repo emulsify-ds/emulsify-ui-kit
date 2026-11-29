@@ -9,6 +9,9 @@ export default {
 
 Main Menu presents the primary destinations in a named navigation landmark.
 
+Use Link Group when you need a flat list of CTA links with an optional navigation landmark.
+Use Social Navigation when the navigation landmark lists social profiles with text labels and decorative icons.
+
 ## Anatomy & composition
 
 The navigation is a list of links. A parent with a destination keeps its link and has a separate submenu button. A parent without a destination displays its label in the submenu button.

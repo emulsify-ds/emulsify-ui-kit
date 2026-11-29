@@ -64,6 +64,8 @@ In an installed theme, read `src/components/components.json` to choose a compone
 
 `npm run test:contract` enforces every component and layout contract, including global metadata and manifest checks. The fixture at `tests/fixtures/1x-token-names.json` preserves the removed property names for the SCSS check.
 
+Link each alternative in the [reuse index](docs/design-decisions.md#reuse-index). In each linked component's Overview, name an alternative and explain when its markup or interaction fits better.
+
 ## Refining a component
 
 1. Bring its component YAML, Twig, SCSS, JavaScript, docs, and stories up to the contract.

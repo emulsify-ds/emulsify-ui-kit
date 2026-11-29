@@ -1,4 +1,17 @@
 {
+  "overview": [
+    {
+      "name": "rejects an alternative named only under another heading",
+      "source": "## Overview\nUse this component for recordings.\n\n## Variants\nUse Video for a clip.",
+      "alternatives": ["Video", "Embed"],
+      "issue": "name an alternative in Overview"
+    },
+    {
+      "name": "accepts a named alternative in the Overview",
+      "source": "## Overview\nUse a plain link for navigation in a sentence.",
+      "alternatives": ["plain link"]
+    }
+  ],
   "componentFiles": [
     {
       "name": "rejects Markdown in a nested component directory",

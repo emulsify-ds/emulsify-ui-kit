@@ -9,6 +9,9 @@ export default {
 
 Use Audio Player for a recording that listeners can play on demand.
 
+Use Video when viewers need native video controls and optional caption tracks or a dedicated embedded video player.
+Use Embed when a third-party widget needs a responsive titled iframe or trusted composed markup with an optional caption.
+
 ## Anatomy & composition
 
 The browser renders the audio controls. The transcript link appears beneath the player and remains available if the browser cannot play the file.

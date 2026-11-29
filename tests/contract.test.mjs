@@ -371,6 +371,17 @@ function docSection(docs, heading) {
   return docs.slice(start + line.length, headings[index + 1]?.index);
 }
 
+function checkOverviewAlternatives(docs, alternatives, issue) {
+  const overview = docSection(docs, 'Overview') ?? '';
+  if (
+    !alternatives.some((name) =>
+      new RegExp(`\\b${RegExp.escape(name)}\\b`, 'i').test(overview),
+    )
+  ) {
+    issue(`name an alternative in Overview (${alternatives.join(', ')})`);
+  }
+}
+
 function checkIntegration(docs, issue) {
   const headings = docs.replace(
     /^[ \t]*(`{3,}|~{3,})[^\n]*\n[\s\S]*?^[ \t]*\1[ \t]*\r?$/gm,
@@ -781,6 +792,34 @@ test('global component contract', () => {
   assertNoIssues(checkGlobals(schemas, componentDirectories));
 });
 
+test('component Overviews name alternatives from the reuse index', () => {
+  const reuseIndex = join(root, 'docs/design-decisions.md');
+  const table = docSection(read(reuseIndex), 'Reuse index');
+  assert.ok(table, 'include ## Reuse index in docs/design-decisions.md');
+  const issues = new Set();
+  for (const row of table.split('\n')) {
+    const [, , choices] = row.split('|');
+    if (!choices) continue;
+    const links = [...choices.matchAll(/\[([^\]]+)\]\(([^)]+)\)/g)];
+    if (links.length < 2) continue;
+    for (const link of links) {
+      const [, , target] = link;
+      if (!target.endsWith('.docs.js')) continue;
+      const file = resolve(dirname(reuseIndex), target);
+      const issue = (message) =>
+        issues.add(`${posixPath(relative(root, file))}: ${message}`);
+      const program = parseProgram(read(file), file, issue);
+      if (program) {
+        const neighbors = links
+          .filter((other) => other !== link)
+          .map(([, name]) => name);
+        checkOverviewAlternatives(docMarkdown(program), neighbors, issue);
+      }
+    }
+  }
+  assertNoIssues([...issues]);
+});
+
 test('Storybook main wrappers declare that they supply the page landmark', () => {
   const issues = [];
   for (const file of globSync('src/**/*.stories.js', { cwd: root }).sort()) {
@@ -826,6 +865,8 @@ test('markup contract fixtures', async (context) => {
   );
   const checks = {
     componentFiles: ({ file }, record) => checkComponentFile(file, record),
+    overview: ({ source, alternatives }, record) =>
+      checkOverviewAlternatives(source, alternatives, record),
     openingComments: ({ source, names }, record) =>
       checkTwig(source, names, record),
     twig: ({ source, props }, record) =>

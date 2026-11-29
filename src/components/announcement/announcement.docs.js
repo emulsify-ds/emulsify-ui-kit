@@ -9,6 +9,8 @@ export default {
 
 Use Announcement for a short notice such as a schedule change or temporary service update.
 
+Use Status when feedback from an operation belongs in a \`status\` or \`alert\` live region.
+
 ## Anatomy & composition
 
 The notice has a heading and message. It can include a decorative icon, up to two CTA links, and a dismissal button.

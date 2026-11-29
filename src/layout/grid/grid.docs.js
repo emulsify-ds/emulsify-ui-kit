@@ -7,6 +7,8 @@ const description = `
 
 Grid arranges related items such as teasers or cards in responsive rows.
 
+Use the placement mixins \`grid-tracks()\` and \`grid-column()\` when distinct parts of one component need explicit spans or start tracks.
+
 ## Anatomy & composition
 
 The wrapper establishes a query container. The inner grid contains one item

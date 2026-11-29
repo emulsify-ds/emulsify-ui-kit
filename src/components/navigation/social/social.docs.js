@@ -9,6 +9,9 @@ export default {
 
 Social Navigation links to an organization's social media profiles.
 
+Use Main Navigation when the primary navigation landmark needs nested links and a compact menu when the links run out of space.
+Use Link Group when you need a flat list of CTA links with an optional navigation landmark.
+
 ## Anatomy & composition
 
 A named navigation landmark contains a list of links. Each link combines a decorative icon with its text label.
