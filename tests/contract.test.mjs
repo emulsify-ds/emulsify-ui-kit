@@ -28,6 +28,7 @@ import {
   checkNpmPackagePolicy,
   getComponentEntries,
 } from './npm-package-policy.mjs';
+import { checkTwigInputs } from './twig-inputs.mjs';
 import {
   checkTwigIncludes,
   checkTwigPortability,
@@ -413,6 +414,7 @@ function checkComponent(path, schemas, expectedSchema, componentDirectories) {
     const source = read(join(path, file));
     if (file.endsWith('.twig')) {
       checkTwig(source, file === expectedTwig ? names : null, issue);
+      if (file === expectedTwig) checkTwigInputs(source, names, issue);
       checkTwigAttributes(source, props, issue);
     } else if (file.endsWith('.scss')) {
       checkScss(source, join(path, file), issue);
@@ -698,6 +700,8 @@ test('markup contract fixtures', async (context) => {
   const checks = {
     twig: ({ source, props }, record) =>
       checkTwigAttributes(source, new Set(props), record),
+    inputs: ({ source, names = [] }, record) =>
+      checkTwigInputs(source, names, record),
     portability: ({ source }, record) => checkTwigPortability(source, record),
     includeReferences: (
       { source, file = 'src/components/cta/cta.twig' },

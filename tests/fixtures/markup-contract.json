@@ -1,4 +1,64 @@
 {
+  "inputs": [
+    {
+      "name": "declared props and slots",
+      "source": "{{ example__title }}{% block example__body %}{{ example__body }}{% endblock %}",
+      "names": ["example__title", "example__body"]
+    },
+    {
+      "name": "local assignments and captured markup",
+      "source": "{% set label = example__title %}{% set content %}{{ label }}{% endset %}{{ content }}",
+      "names": ["example__title"]
+    },
+    {
+      "name": "loop and macro arguments and Twig special variables",
+      "source": "{% macro label(value) %}{{ value }}{{ _context }}{% endmacro %}{% for key, entry in example__items %}{{ loop.index }}{{ key }}{{ _self.label(entry.text) }}{% endfor %}",
+      "names": ["example__items"]
+    },
+    {
+      "name": "object keys, strings, function and filter names, tests, and named arguments",
+      "source": "{# {{ missing }} #}{{ include('emulsify-ui-kit:cta', {cta__text: example__title|default('missing')}, with_context: example__inherit is same as(true)) }}",
+      "names": ["example__title", "example__inherit"]
+    },
+    {
+      "name": "explicit embed context binds a local variable",
+      "source": "{% embed '@layout/container/container.twig' with {content: example__title} only %}{% block container__content %}{{ content }}{% endblock %}{% endembed %}",
+      "names": ["example__title"]
+    },
+    {
+      "name": "fallback to an undeclared input",
+      "source": "{{ example__title ?? title }}",
+      "names": ["example__title"],
+      "issue": "read undeclared Twig input title"
+    },
+    {
+      "name": "undeclared input in a nested expression",
+      "source": "{{ include('emulsify-ui-kit:cta', {cta__text: example__title|default(example__items[missing_key])}, with_context: false) }}",
+      "names": ["example__title", "example__items"],
+      "issue": "read undeclared Twig input missing_key"
+    },
+    {
+      "name": "undeclared argument value",
+      "source": "{{ include('emulsify-ui-kit:cta', {}, with_context: inherited) }}",
+      "issue": "read undeclared Twig input inherited"
+    },
+    {
+      "name": "loop bindings cannot be read after the loop",
+      "source": "{% for row in example__items %}{{ row.label }}{% endfor %}{{ row }}",
+      "names": ["example__items"],
+      "issue": "read undeclared Twig input row"
+    },
+    {
+      "name": "macro arguments cannot be read outside their macro",
+      "source": "{% macro part(label) %}{{ label }}{% endmacro %}{{ label }}",
+      "issue": "read undeclared Twig input label"
+    },
+    {
+      "name": "setting a name does not declare its earlier input",
+      "source": "{% set heading = heading|default('Example') %}{{ heading }}",
+      "issue": "read undeclared Twig input heading"
+    }
+  ],
   "twig": [
     {
       "name": "defined element map and root variable",
