@@ -83,7 +83,8 @@ for (const schemaFile of componentSchemas) {
       : `emulsify-ui-kit:${name}`,
   );
   const propsMap = props.properties ?? {};
-  const attributesProp = name.replaceAll('-', '_') + '__attributes';
+  const block = name.replaceAll('-', '_');
+  const attributesProp = `${block}__attributes`;
   // The video template requires a playable source before it emits a wrapper.
   const videoSources =
     name === 'video'
@@ -96,6 +97,18 @@ for (const schemaFile of componentSchemas) {
   describe(schemaFile, () => {
     test('schema args', () => {
       expect(normalize(template(fresh(args)))).toMatchSnapshot();
+    });
+
+    test.each([
+      ['blockname', 'parent'],
+      ['base_class', 'renamed'],
+    ])('%s = %s', (prop, value) => {
+      const context = fresh({
+        ...args,
+        ...videoSources,
+        [`${block}__${prop}`]: value,
+      });
+      expect(normalize(template(context))).toMatchSnapshot();
     });
 
     for (const [prop, { enum: values = [] }] of Object.entries(propsMap)) {
