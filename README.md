@@ -2,7 +2,7 @@
 
 # Emulsify UI Kit 2.0
 
-Build Drupal themes with Single Directory Components, a shared token system, and Storybook. The same Twig templates work in WordPress with Timber and in standalone Twig projects. The kit includes layout primitives, light and dark themes, and accessible components for content, navigation, and forms.
+Build Drupal themes with Single Directory Components, a shared token system, and Storybook. The same Twig templates work in WordPress with Timber. Standalone Twig support is experimental in 2.0. The kit includes layout primitives, light and dark themes, and accessible components for content, navigation, and forms.
 
 - [Storybook](https://emulsify-ds.github.io/emulsify-ui-kit/)
 - [Figma UI Kit](https://www.figma.com/community/file/1141071510618977331)
@@ -56,8 +56,6 @@ add_filter('emulsify_theme_project_component_roots', static function (array $roo
 });
 ```
 
-For a standalone project, initialize with `--platform none` and run the same system install command in that project. Point your Twig loader's `components`, `layout`, `base`, and `assets` namespaces to `src/components`, `src/layout`, `src/base`, and `assets`. Resolve `<project-machine-name>:<component>` to the main template in the directory containing that component's schema. Register Emulsify-compatible `bem()` and `add_attributes()` helpers.
-
 The installer rewrites a source ID such as `'emulsify-ui-kit:cta'` to the project's machine name, such as `'my_theme:cta'`. Use the installed ID in your own templates.
 
 ```twig
@@ -70,6 +68,16 @@ The installer rewrites a source ID such as `'emulsify-ui-kit:cta'` to the projec
 In an installed theme, read `src/components/components.json` to find components and their props, slots, and docs. The index lists the full kit. Check the theme's source to see which components it has installed. [Published component index](https://emulsify-ds.github.io/emulsify-ui-kit/components.json)
 
 Emulsify CLI installs the npm packages a component declares. The 2.0 kit installs without component package declarations. [Component npm package guide](docs/component-npm-packages.md)
+
+### Standalone Twig
+
+Standalone Twig support is experimental in 2.0. Initialize the project with `emulsify init` and `--platform none`, then run the same system install command from the new project's directory. A reference loader is planned for 2.1. For 2.0, your project supplies the following.
+
+- Twig 3 and a loader with the `components`, `layout`, `base`, and `assets` namespaces pointing to `src/components`, `src/layout`, `src/base`, and `assets`, respectively.
+- Resolution of `<machine-name>:<name>` to `<name>.twig` beside `<name>.component.yml`, including nested component directories. For example, `my_theme:main` resolves to `src/components/navigation/main/main.twig`.
+- An Emulsify Core-compatible `bem()` that builds the base class or `block__element`, appends `--modifier` classes and caller-supplied extras, and returns attributes that can be passed as the `class` value to `add_attributes()`. Core normalizes and deduplicates the resulting class tokens. [Core's BEM helper](https://github.com/emulsify-ds/emulsify-core/blob/v4.5.2/src/extensions/twig/functions/bem.js)
+- An Emulsify Core-compatible `add_attributes()` that merges class values and serializes validated attribute names with escaped values. Core omits `null` attributes and empty class lists. For other attributes, `''` and `[]` serialize as empty quoted values. Return the resulting attribute markup as safe HTML so Twig does not escape it a second time. [Core's attribute helper](https://github.com/emulsify-ds/emulsify-core/blob/v4.5.2/src/extensions/twig/functions/add-attributes.js) · [Attribute serialization](https://github.com/emulsify-ds/emulsify-core/blob/v4.5.2/src/extensions/shared/attributes.js)
+- The kit's behavior shim in the head before any built component or layout scripts. [Loading component behaviors](#load-component-behaviors-outside-drupal)
 
 ### Load component behaviors outside Drupal
 

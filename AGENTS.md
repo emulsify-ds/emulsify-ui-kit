@@ -2,7 +2,7 @@
 
 ## What this is
 
-Emulsify UI Kit is a public library of Twig components with Storybook and Drupal Single Directory Component metadata. Emulsify Core 4.5 builds it. The Emulsify CLI uses [the system manifest](system.emulsify.json) to install it into Drupal, WordPress, and standalone projects.
+Emulsify UI Kit is a public library of Twig components with Storybook and Drupal Single Directory Component metadata. Emulsify Core 4.5 builds it. The Emulsify CLI installs it into Drupal, WordPress, and standalone projects. Standalone Twig support is experimental in 2.0. [System manifest](system.emulsify.json) · [Standalone Twig requirements](README.md#standalone-twig)
 
 ## Setup and commands
 
@@ -27,7 +27,7 @@ Install the kit with Emulsify CLI 2.5.1 or later. [Installation commands](README
 | `npm run tokens:build` | Transform Figma tokens and rebuild the generated token files. |
 | `npm run new:component -- <name>` | Scaffold a component, its render test, and its manifest entry. Add `--section` for a Container wrapper or `--behavior` for a documented behavior stub. |
 
-The Tests workflow runs validation, the WCAG 2.2 accessibility audit, and CLI install and build checks for Drupal and WordPress on pull requests. It also renders the same component cases with Drupal's strict schema validation and with the Emulsify WordPress Twig runtime. It builds Storybook for Percy when the workflow detects relevant changes. GitHub Pages runs `npm run storybook-build`. Create tokens runs `npm run tokens:build`, and Release runs `npm run test:release`.
+The Tests workflow runs validation, the WCAG 2.2 accessibility audit, and CLI install checks for Drupal, WordPress, and standalone projects on pull requests. It builds starters with asset build scripts and renders the same component cases with Drupal's strict schema validation and with the Emulsify WordPress Twig runtime. It builds Storybook for Percy when the workflow detects relevant changes. GitHub Pages runs `npm run storybook-build`. Create tokens runs `npm run tokens:build`, and Release runs `npm run test:release`.
 
 ## Directory map
 
