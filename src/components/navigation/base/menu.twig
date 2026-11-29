@@ -13,7 +13,7 @@
 {% set nav_items = menu__items|default(items|default([])) %}
 {% set extra_classes = menu__attributes.class|default([]) %}
 {% set extra_classes = extra_classes is iterable ? extra_classes : [extra_classes] %}
-{% set extra_classes = menu__additional_classes|default([])|merge(extra_classes)|merge(['base-menu', 'js-menu']) %}
+{% set extra_classes = menu__additional_classes|default([])|merge(extra_classes)|merge(menu__blockname ? [menu__base_class] : [])|merge(['base-menu', 'js-menu']) %}
 {% set menu__attributes = menu__attributes|merge({
   id: menu__attributes.id|default(nav_id),
   class: bem(menu__base_class, menu__modifiers|default([]), menu__blockname|default(''), extra_classes),

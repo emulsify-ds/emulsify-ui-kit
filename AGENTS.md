@@ -136,8 +136,9 @@ In WordPress, prepare plain data in PHP and pass it to Timber. For example, set 
 
 ### Root
 
-Default the component's `<block>__attributes` prop to `[]`. Feed existing caller classes into `bem()` before merging. Default `<block>__base_class` to the component's stock block class. Add a static `js-<block>` extra class when the root has a behavior.
+Default the component's `<block>__attributes` prop to `[]`. Feed existing caller classes into `bem()` before merging. Default `<block>__base_class` to the component's stock block class. When `<block>__blockname` is set, keep the effective base class alongside the nested BEM name. Add a static `js-<block>` extra class when the root has a behavior.
 
+<!-- root-pattern -->
 ```twig
 {% set offcanvas__base_class = offcanvas__base_class|default('offcanvas') %}
 {% set offcanvas__attributes = offcanvas__attributes|default([]) %}
@@ -145,7 +146,7 @@ Default the component's `<block>__attributes` prop to `[]`. Feed existing caller
 {% if offcanvas__classes is not iterable %}
   {% set offcanvas__classes = [offcanvas__classes] %}
 {% endif %}
-{% set offcanvas__classes = offcanvas__additional_classes|default([])|merge(offcanvas__classes)|merge(['js-offcanvas']) %}
+{% set offcanvas__classes = offcanvas__additional_classes|default([])|merge(offcanvas__classes)|merge(offcanvas__blockname ? [offcanvas__base_class] : [])|merge(['js-offcanvas']) %}
 {% set offcanvas__attributes = offcanvas__attributes|merge({
   class: bem(offcanvas__base_class, offcanvas__modifiers, offcanvas__blockname, offcanvas__classes),
 }) %}
@@ -156,6 +157,7 @@ Default the component's `<block>__attributes` prop to `[]`. Feed existing caller
 
 Default `<block>__attributes` to `[]` and merge any section-level attributes before forwarding the map as `container__attributes`. The Container emits the caller's ID, classes, data, and contextual-link attributes on the section's outermost element. Keep the component's BEM classes and its behavior hook on an inner element.
 
+<!-- section-pattern -->
 ```twig
 {% set banner__base_class = banner__base_class|default('banner') %}
 {% set banner__attributes = banner__attributes|default([]) %}
@@ -165,13 +167,14 @@ Default `<block>__attributes` to `[]` and merge any section-level attributes bef
 {% endif %}
 {% set banner_panel %}
   {% set banner__inner_attributes = {
-    class: bem(banner__base_class, banner__modifiers, banner__blockname, banner__additional_classes|default([])),
+    class: bem(banner__base_class, banner__modifiers, banner__blockname, banner__additional_classes|default([])|merge(banner__blockname ? [banner__base_class] : [])),
   } %}
   <div {{ add_attributes(banner__inner_attributes) }}>
     {# Render the section heading with banner_heading_id and add the content. #}
   </div>
 {% endset %}
 {% embed '@layout/container/container.twig' with {
+  container__element: 'section',
   container__attributes: banner__attributes,
   container__id: banner__id,
   banner_panel: banner_panel,
@@ -207,13 +210,17 @@ Define one map per element directly above its tag, including inside loops. Set `
 | `<block>__image__*` | Forward these props to `image`. |
 | `<block>__media_content` | Provide this slot for composed media. |
 | `__width`, `__theme`, `__theme__variation`, `__bg_color`, `__spacing`, `__id`, `__container__modifiers` | Prefix each with the block name and forward through the shared container contract. |
-| `__base_class` | Override the default BEM block class. Behavior hooks keep the stock block name. |
-| `__blockname`, `__modifiers`, `__additional_classes`, `__attributes` | Prefix each with the block name for class and attribute customization. |
+| `__base_class` | Replace the component's root and element BEM classes with names the theme styles. Static `js-` hooks keep the stock block name. |
+| `__blockname` | Nest the root under a parent BEM block. The root carries `<parent>__<base>` and any nested modifier classes alongside `<base>`. |
+| `__additional_classes` | Add classes to the component's BEM root while keeping its existing names. |
+| `__modifiers`, `__attributes` | Supply BEM modifiers or a plain map of caller attributes. |
 | `__heading`, `__heading_level` | Prefix each with the block name. Support heading levels 2–6. |
 
 Embed `@layout/container/container.twig` for sections and forward the shared props to the corresponding `container__*` keys. `__container__modifiers` maps to `container__modifiers`. Use `narrow`, `content`, `wide`, or `full` for width. Set vertical spacing through `container__spacing` and keep modifiers for component-specific classes. Put the composed markup in `container__content`. For repeated items with equal or focused columns, embed `@layout/grid/grid.twig` and render the direct grid items in `grid__content`.
 
 Include `'emulsify-ui-kit:cta'` for calls to action. Use an anchor for navigation, a button for actions, and a span for a presentational label inside a linked composite. Use a plain anchor for text links. The Base stylesheet provides their color, underline, and focus styles.
+
+Base and Main Navigation share `base-menu` and `base-menu__*` classes for the menu stylesheet. Those shared classes stay fixed when either component changes its own base class.
 
 ## JavaScript documentation
 

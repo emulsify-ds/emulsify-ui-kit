@@ -322,7 +322,9 @@ $build = [
 
 Container-based sections put these attributes on the container's outer element. Table puts them on its scroll wrapper. Image and Logo put them on whichever element is outermost in that variant. Update selectors that relied on caller attributes landing on an inner element. A caller-supplied outer ID takes precedence over the generated root ID. Keep component instance ID props unique when they key internal controls or labels.
 
-Each component and layout primitive now accepts an optional `<block>__base_class` prop to customize its BEM block. Its behavior hooks keep the default block name.
+Set `<block>__blockname` to nest a component or layout primitive under a parent block. For example, `cta__blockname: 'card'` produces `card__cta` and keeps `cta` for the component's own styles. Use `<block>__additional_classes` to append classes without renaming the block.
+
+Set `<block>__base_class` to replace the component's root and element BEM names. Style the new names in the theme. Static `js-` hooks continue to work. Base and Main Navigation also keep the shared `base-menu` and `base-menu__*` classes for their common menu styles.
 
 #### JavaScript hooks
 

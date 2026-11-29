@@ -89,7 +89,7 @@
 {% endset %}
 
 {% set content %}
-  {% set hero__inner_classes = hero__additional_classes|default([])|merge(hero__blockname ? ['hero'] : []) %}
+  {% set hero__inner_classes = hero__additional_classes|default([])|merge(hero__blockname ? [hero__base_class] : []) %}
   {% set hero__inner_attributes = {
     class: bem(hero__base_class, hero__modifiers, hero__blockname, hero__inner_classes),
     'data-hero-height': hero__height == 'tall' ? 'tall' : 'auto',

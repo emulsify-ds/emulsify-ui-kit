@@ -20,7 +20,7 @@
 {% if header__classes is not iterable %}
   {% set header__classes = [header__classes] %}
 {% endif %}
-{% set header__classes = header__additional_classes|default([])|merge(header__classes)|merge(header__blockname ? ['header'] : [])|merge(['js-header']) %}
+{% set header__classes = header__additional_classes|default([])|merge(header__classes)|merge(header__blockname ? [header__base_class] : [])|merge(['js-header']) %}
 {% set header__attributes = header__attributes|merge({
   class: bem(header__base_class, header__modifiers, header__blockname, header__classes),
   id: header__attributes.id|default(header_id),

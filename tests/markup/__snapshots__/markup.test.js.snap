@@ -30292,7 +30292,7 @@ exports[`src/components/heading/heading.component.yml CMS attributes 1`] = `
 exports[`src/components/heading/heading.component.yml base_class = renamed 1`] = `
 <DocumentFragment>
   <h1
-    class="heading renamed"
+    class="renamed"
     data-heading-style="h1"
   >
      
@@ -33405,7 +33405,7 @@ exports[`src/components/icon/icon.component.yml base_class = renamed 1`] = `
 <DocumentFragment>
   <svg
     aria-labelledby="upload-status-title"
-    class="icon renamed"
+    class="renamed"
     focusable="false"
     role="img"
     viewBox="0 0 48 48"
@@ -33481,7 +33481,7 @@ exports[`src/components/image/image.component.yml base_class = renamed 1`] = `
 <DocumentFragment>
   <img
     alt="A film camera on a tripod"
-    class="image renamed"
+    class="renamed"
     loading="lazy"
     src="assets/images/example/basic-camera-image.png"
   />
@@ -33657,7 +33657,7 @@ exports[`src/components/link-group/link-group.component.yml CMS attributes 1`] =
 exports[`src/components/link-group/link-group.component.yml base_class = renamed 1`] = `
 <DocumentFragment>
   <div
-    class="container container--link-group js-container"
+    class="container container--renamed js-container"
     data-align-container-intro="left"
     data-component-alignment="left"
     data-component-layout="stacked"
@@ -36547,8 +36547,7 @@ exports[`src/components/list/list.component.yml base_class = renamed 1`] = `
 <DocumentFragment>
   <ul
     class="renamed"
-    data-list-style="plain"
-    role="list"
+    data-list-style="default"
   >
     <li
       class="renamed__item"
@@ -36561,8 +36560,7 @@ exports[`src/components/list/list.component.yml base_class = renamed 1`] = `
        Prepare the presentation 
       <ul
         class="renamed"
-        data-list-style="plain"
-        role="list"
+        data-list-style="default"
       >
         <li
           class="renamed__item"
@@ -36588,7 +36586,7 @@ exports[`src/components/list/list.component.yml base_class = renamed 1`] = `
 exports[`src/components/list/list.component.yml blockname = parent 1`] = `
 <DocumentFragment>
   <ul
-    class="parent__list"
+    class="list parent__list"
     data-list-style="plain"
     role="list"
   >
@@ -36602,7 +36600,7 @@ exports[`src/components/list/list.component.yml blockname = parent 1`] = `
     >
        Prepare the presentation 
       <ul
-        class="parent__list"
+        class="list parent__list"
         data-list-style="plain"
         role="list"
       >
@@ -36968,7 +36966,7 @@ exports[`src/components/media-box/media-box.component.yml blockname = parent 1`]
         </div>
       </div>
       <div
-        class="parent__media-box"
+        class="media-box parent__media-box"
         data-media-type="image"
       >
         <img
@@ -39579,7 +39577,7 @@ exports[`src/components/navigation/base/base.component.yml blockname = parent 1`
 <DocumentFragment>
   <nav
     aria-label="Library resources"
-    class="base-menu js-menu parent__menu"
+    class="base-menu js-menu menu parent__menu"
     id="library-resources"
   >
     <div
@@ -40558,7 +40556,7 @@ exports[`src/components/navigation/main/main.component.yml blockname = parent 1`
 <DocumentFragment>
   <nav
     aria-label="Main navigation"
-    class="base-menu js-main-nav js-menu parent__main-nav"
+    class="base-menu js-main-nav js-menu main-nav parent__main-nav"
     data-menu-collapse-on-overflow="true"
     id="main-nav"
   >
@@ -56276,7 +56274,7 @@ exports[`src/components/teaser/teaser.component.yml base_class = renamed 1`] = `
         >
            
           <a
-            class="teaser__heading-link"
+            class="renamed__heading-link"
             href="#workshops"
           >
             Explore the workshop program
@@ -64673,7 +64671,7 @@ exports[`src/components/video/video.component.yml CMS attributes 1`] = `
 exports[`src/components/video/video.component.yml base_class = renamed 1`] = `
 <DocumentFragment>
   <div
-    class="js-video renamed video"
+    class="js-video renamed"
   >
     <div
       class="renamed__wrap"
@@ -70962,7 +70960,7 @@ exports[`src/layout/placeholder/placeholder.yml base_class = renamed 1`] = `
 exports[`src/layout/placeholder/placeholder.yml blockname = parent 1`] = `
 <DocumentFragment>
   <div
-    class="placeholder"
+    class="parent__placeholder placeholder"
   >
     <span
       class="placeholder__content"

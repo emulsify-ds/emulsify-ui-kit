@@ -50,7 +50,7 @@
 {% endset %}
 
 {% set content %}
-  {% set page_title__inner_classes = page_title__additional_classes|default([])|merge(page_title__blockname ? ['page-title'] : []) %}
+  {% set page_title__inner_classes = page_title__additional_classes|default([])|merge(page_title__blockname ? [page_title__base_class] : []) %}
   {% set page_title__inner_attributes = {
     class: bem(page_title__base_class, page_title__modifiers, page_title__blockname, page_title__inner_classes),
     'data-page-title-layout': page_title__layout == 'stacked' ? 'stacked' : 'inline',

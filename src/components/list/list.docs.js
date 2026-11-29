@@ -54,7 +54,7 @@ Pass a plain list or render the items separately into the content slot.
 
 ## Theming
 
-Default lists use the body color role and the shared spacing scale. Provide a block name or base class for a marker-free list with component-specific styling.
+Default lists use the body color role and shared spacing scale. Set \`list__blockname\` to nest a marker-free list within a parent block. Set \`list__base_class\` to rename the list and its nested items and style them in your theme.
 
 ## Changes from 1.x
 

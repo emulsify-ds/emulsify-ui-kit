@@ -26,7 +26,7 @@
   {% if image__classes is not iterable %}
     {% set image__classes = [image__classes] %}
   {% endif %}
-  {% set image__img_classes = ['image']|merge(image__additional_classes|default([])) %}
+  {% set image__img_classes = image__additional_classes|default([])|merge(image__blockname ? [image__base_class] : []) %}
   {% if image__root == 'img' %}
     {% set image__img_classes = image__img_classes|merge(image__classes) %}
   {% endif %}

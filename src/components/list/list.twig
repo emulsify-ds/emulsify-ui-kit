@@ -15,7 +15,7 @@
 {% set list__style = 'default' %}
 {% if 'inline' in list__modifiers %}
   {% set list__style = 'inline' %}
-{% elseif 'plain' in list__modifiers or list__base_class != 'list' or list__blockname %}
+{% elseif 'plain' in list__modifiers or list__blockname %}
   {% set list__style = 'plain' %}
 {% endif %}
 
@@ -29,6 +29,7 @@
           list__item: item,
           list__item__attributes: item['attributes']|default(null),
           list__item__blockname: list__base_class,
+          list__base_class: list__base_class,
           list__type: list__type,
         }, with_context: false) }}
       {% endfor %}
@@ -41,7 +42,7 @@
   {% if list__classes is not iterable %}
     {% set list__classes = [list__classes] %}
   {% endif %}
-  {% set list__classes = list__additional_classes|default([])|merge(list__classes) %}
+  {% set list__classes = list__additional_classes|default([])|merge(list__classes)|merge(list__blockname ? [list__base_class] : []) %}
   {% set list__attributes = list__attributes|merge({
     class: bem(list__base_class, list__modifiers, list__blockname, list__classes),
     'data-list-style': list__style,

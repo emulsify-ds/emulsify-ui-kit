@@ -117,7 +117,7 @@ $context['footer_items'] = $menu ? $mapMenu($menu->items) : [];
 
 ## Theming
 
-Links and controls inherit the active theme. Set the local \`--base-menu-toggle-background\` to customize the toggle surface.
+Links and controls inherit the active theme. Set the local \`--base-menu-toggle-background\` to customize the toggle surface. Base Menu and Main Menu keep the shared \`base-menu\` and \`base-menu__*\` classes when you change the component's base class.
 
 ## Changes from 1.x
 

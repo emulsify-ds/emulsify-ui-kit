@@ -41,6 +41,7 @@ function scaffold(name, section, behavior) {
   const classes = prop('classes');
   const baseClass = prop('base_class');
   const additionalClasses = prop('additional_classes');
+  const nestedClass = `|merge(${prop('blockname')} ? [${baseClass}] : [])`;
   const behaviorClass = behavior ? `|merge(['js-${name}'])` : '';
   const bem = (extraClasses) =>
     `bem(${baseClass}, ${prop('modifiers')}, ${prop('blockname')}, ${extraClasses})`;
@@ -55,13 +56,15 @@ function scaffold(name, section, behavior) {
     [baseClass]: {
       type: ['string', 'null'],
       title: 'Base class',
-      description: 'BEM base class for the component.',
+      description:
+        'Replaces the component’s own BEM classes for theme styling.',
       default: name,
     },
     [prop('blockname')]: {
       type: ['string', 'null'],
       title: 'Parent block',
-      description: 'Optional parent BEM block name.',
+      description:
+        'Nests the component under a parent BEM block and retains its base class.',
     },
     [prop('modifiers')]: {
       type: ['array', 'null'],
@@ -121,7 +124,7 @@ function scaffold(name, section, behavior) {
 {% if ${classes} is not iterable %}
   {% set ${classes} = [${classes}] %}
 {% endif %}
-{% set ${classes} = ${additionalClasses}|default([])|merge(${classes})${behaviorClass} %}
+{% set ${classes} = ${additionalClasses}|default([])|merge(${classes})${nestedClass}${behaviorClass} %}
 {% set ${attributes} = ${attributes}|merge({
   class: ${bem(classes)},
 }) %}
@@ -129,7 +132,7 @@ ${body}`;
   const sectionMarkup = `
 {% set ${prop('body_markup')} %}
   {% set ${innerAttributes} = {
-    class: ${bem(`${additionalClasses}|default([])${behaviorClass}`)},
+    class: ${bem(`${additionalClasses}|default([])${nestedClass}${behaviorClass}`)},
   } %}
 ${body
   .trim()

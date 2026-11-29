@@ -28,10 +28,7 @@
     {% if icon__classes is not iterable %}
       {% set icon__classes = [icon__classes] %}
     {% endif %}
-    {% set icon__classes = icon__additional_classes|default([])|merge(icon__classes) %}
-    {% if icon__blockname or icon__base_class != 'icon' %}
-      {% set icon__classes = icon__classes|merge(['icon']) %}
-    {% endif %}
+    {% set icon__classes = icon__additional_classes|default([])|merge(icon__classes)|merge(icon__blockname ? [icon__base_class] : []) %}
     {% set icon__attributes = icon__attributes|merge({
       class: bem(icon__base_class, icon__modifiers, icon__blockname, icon__classes),
       viewBox: icon__view_box,
