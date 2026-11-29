@@ -16,14 +16,14 @@
 }
 
 .accordion__item {
-  border-block-end: var(--bw-sm) solid var(--clr-border);
   scroll-margin-block-start: space(24);
+  border-block-end: var(--bw-sm) solid var(--clr-border);
 }
 
 .accordion__heading {
   margin: 0;
-  color: var(--clr-heading);
   font-size: font-size('h4');
+  color: var(--clr-heading);
 
   &.js-accordion__static-heading {
     padding-block: space(12);

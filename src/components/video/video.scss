@@ -49,14 +49,14 @@
 .video__play {
   @include focus;
 
+  cursor: pointer;
   min-inline-size: space(24);
   min-block-size: space(24);
   padding: space(8) space(12);
   border: 1px solid currentcolor;
   border-radius: var(--r-sm);
-  background: var(--clr-background);
   color: var(--clr-body);
-  cursor: pointer;
+  background: var(--clr-background);
 
   &:hover {
     color: var(--clr-link);

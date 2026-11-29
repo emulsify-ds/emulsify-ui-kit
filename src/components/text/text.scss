@@ -3,8 +3,8 @@
 .text,
 .text-long,
 .ck-content {
-  color: var(--formatted-text-color, var(--clr-body));
   line-height: line-height('normal');
+  color: var(--formatted-text-color, var(--clr-body));
   overflow-wrap: anywhere;
 
   > * + * {
@@ -48,8 +48,8 @@
   }
 
   :where(blockquote:not(.blockquote__quote)) {
-    border-inline-start: space(4) solid var(--clr-border);
     padding-inline-start: space(16);
+    border-inline-start: space(4) solid var(--clr-border);
   }
 
   :where(hr) {
@@ -58,13 +58,13 @@
   }
 
   :where(pre:not(.code)) {
-    max-inline-size: 100%;
     overflow: auto;
+    max-inline-size: 100%;
+    padding: space(12);
     background-color: color-mix(
       in srgb,
       var(--clr-background) 94%,
       var(--clr-body)
     );
-    padding: space(12);
   }
 }

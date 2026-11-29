@@ -1,9 +1,9 @@
 @use '../../../base' as *;
 
 :where(ul.form-item--radios) {
-  list-style: none;
   margin: 0;
   padding: 0;
+  list-style: none;
 }
 
 :where(.form-item--radios, .form-radios) {
@@ -14,8 +14,8 @@
 :where(.form-item--radio__item, .form-type-radio, .js-form-type-radio) {
   display: flex;
   flex-wrap: wrap;
-  align-items: center;
   gap: space(8);
+  align-items: center;
 }
 
 :where(.form-item, .form-item--radio__item) input[type='radio'] {

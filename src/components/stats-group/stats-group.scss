@@ -9,13 +9,13 @@
   padding: space(24);
   border-block-start: var(--bw-lg) solid
     var(--stats-group-accent, var(--clr-link));
+  color: var(--clr-body);
+  text-align: center;
+  overflow-wrap: anywhere;
   background: var(
     --stats-group-background,
     color-mix(in srgb, var(--clr-link) 6%, var(--clr-background))
   );
-  color: var(--clr-body);
-  overflow-wrap: anywhere;
-  text-align: center;
 
   @include motion-safe {
     .stats-group[data-stats-group-animate='true'] & {

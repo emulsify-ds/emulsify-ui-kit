@@ -95,10 +95,10 @@ $grid-row-items: ':not(:empty, [hidden], :nth-last-child(1 of #{$grid-items}))';
 }
 
 .grid {
-  inline-size: 100%;
-  container-type: inline-size;
-
   --grid-gap: var(--grid-spacing, #{space(40)});
+
+  container-type: inline-size;
+  inline-size: 100%;
 
   @each $spacing, $gap in $grid-spacings {
     &[data-grid-spacing='#{$spacing}'] {
@@ -116,15 +116,15 @@ $grid-row-items: ':not(:empty, [hidden], :nth-last-child(1 of #{$grid-items}))';
 }
 
 .grid__inner {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  inline-size: 100%;
-  gap: var(--grid-gap);
-  container-type: inline-size;
-  overflow-wrap: anywhere;
-
   --grid-focus: 7;
   --grid-focus-weight: 0;
+
+  container-type: inline-size;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--grid-gap);
+  inline-size: 100%;
+  overflow-wrap: anywhere;
 
   > * {
     min-inline-size: 0;

@@ -5,8 +5,8 @@
 }
 
 .embed__media {
-  inline-size: 100%;
   aspect-ratio: 16 / 9;
+  inline-size: 100%;
 
   &[data-embed-ratio='4-3'] {
     aspect-ratio: 4 / 3;

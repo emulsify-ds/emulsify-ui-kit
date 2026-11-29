@@ -2,8 +2,8 @@
 
 .hero {
   display: grid;
-  align-items: center;
   gap: space(32);
+  align-items: center;
   color: var(--clr-body);
 
   @include breakpoint('md') {
@@ -30,8 +30,8 @@
 
 .hero__content {
   display: grid;
-  justify-items: start;
   gap: space(20);
+  justify-items: start;
   overflow-wrap: anywhere;
 
   .hero__text > :first-child {

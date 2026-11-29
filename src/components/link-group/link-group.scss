@@ -34,8 +34,8 @@
     border: var(--bw-sm) solid var(--clr-border);
     border-inline-start: space(4) solid var(--clr-link);
     border-radius: var(--r-sm);
-    background-color: var(--link-group-box-background, var(--clr-background));
     font-weight: font-weight('primary-bold');
+    background-color: var(--link-group-box-background, var(--clr-background));
 
     &:where(a[href]):is(:hover, :focus-visible) {
       background-color: color-mix(

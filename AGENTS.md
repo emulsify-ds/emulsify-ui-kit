@@ -220,6 +220,22 @@ Include `@components/cta/cta.twig` for calls to action. Use an anchor for naviga
 - Set colors with `var(--clr-*)` and use `color-mix()` for alpha. Avoid hex and 1.x token names.
 - Use `space()` for spacing with pixel keys from its scale. Avoid off-scale pixel values.
 - Use `breakpoint()` for responsive rules.
+- Put Sass variables, custom properties, and blockless includes before CSS declarations. Group declarations by positioning, layout and box model, typography, visual properties, and animation. Put nested selectors and includes with blocks after declarations. Run `npm run lint-styles -- --fix` to apply the order.
+- Keep fallbacks, shorthand overrides, and mixins that emit nested CSS in cascade order. If sorting would change the output, use a scoped Stylelint exception that explains the dependency.
+
+```scss
+.example {
+  position: relative;
+  display: grid;
+  padding: space(16);
+  color: var(--clr-body);
+  background-color: var(--clr-background);
+
+  @include breakpoint('md') {
+    padding: space(24);
+  }
+}
+```
 
 ### Base API
 

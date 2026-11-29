@@ -24,6 +24,8 @@
   padding: space(4) space(12);
   border: var(--bw-sm) solid var(--tags-border-color, var(--clr-link));
   border-radius: space(24);
+  color: var(--tags-foreground, var(--clr-body));
+  overflow-wrap: anywhere;
   background-color: var(
     --tags-background,
     color-mix(
@@ -32,8 +34,6 @@
       var(--clr-background)
     )
   );
-  color: var(--tags-foreground, var(--clr-body));
-  overflow-wrap: anywhere;
 
   &[data-tag-color='primary'] {
     --tags-accent: var(--clr-primary);
