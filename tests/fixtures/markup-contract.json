@@ -61,6 +61,77 @@
       "props": ["example__link_attributes"]
     }
   ],
+  "includeReferences": [
+    {
+      "name": "main component through canonical ID",
+      "source": "{{ include('emulsify-ui-kit:cta', {}, with_context: false) }}"
+    },
+    {
+      "name": "nested component through schema basename",
+      "source": "{%- include 'emulsify-ui-kit:main' with {} only -%}"
+    },
+    {
+      "name": "component embed through canonical ID",
+      "source": "{% embed 'emulsify-ui-kit:cta' with {} only %}{% endembed %}"
+    },
+    {
+      "name": "layout primitive keeps its layout path",
+      "source": "{% embed '@layout/grid/grid.twig' with {} only %}{% endembed %}"
+    },
+    {
+      "name": "partials keep paths, including non-underscore templates",
+      "source": "{{ include('@components/navigation/base/menu.twig', {}, with_context: false) }}{{ include('@components/navigation/base/_menu-item.twig', {}, with_context: false) }}"
+    },
+    {
+      "name": "Storybook templates keep namespace and relative paths",
+      "source": "{{ include('@examples/examples/assets/_header.twig', {}, with_context: false) }}{% include '../../util/_token-groups.twig' with {} only %}",
+      "file": "src/base/typography/typography.twig"
+    },
+    {
+      "name": "ignore references in Twig comments, strings, and verbatim",
+      "source": "{# {{ include('@components/cta/cta.twig') }} #}{{ \"include('@components/cta/cta.twig')\" }}{% verbatim %}{% include '@components/cta/cta.twig' %}{% endverbatim %}"
+    },
+    {
+      "name": "component include function rejects legacy path",
+      "source": "{{ include('@components/cta/cta.twig', {}, with_context: false) }}",
+      "issue": "use component ID emulsify-ui-kit:cta"
+    },
+    {
+      "name": "component include tag rejects relative path",
+      "source": "{% include '../cta/cta.twig' with {} only %}",
+      "issue": "use component ID emulsify-ui-kit:cta"
+    },
+    {
+      "name": "nested component embed rejects legacy path",
+      "source": "{% embed '@components/navigation/main/main.twig' with {} only %}{% endembed %}",
+      "issue": "use component ID emulsify-ui-kit:main"
+    },
+    {
+      "name": "installed prefix is disallowed in source",
+      "source": "{{ include('my_theme:cta', {}, with_context: false) }}",
+      "issue": "use component ID emulsify-ui-kit:cta"
+    },
+    {
+      "name": "layout primitive is not a component ID",
+      "source": "{% embed 'emulsify-ui-kit:grid' with {} only %}{% endembed %}",
+      "issue": "unknown component ID emulsify-ui-kit:grid"
+    },
+    {
+      "name": "layout primitive requires the layout namespace",
+      "source": "{% include '../../layout/grid/grid.twig' with {} only %}",
+      "issue": "keep the layout path @layout/grid/grid.twig"
+    },
+    {
+      "name": "unknown partial path",
+      "source": "{{ include('@components/cta/_missing.twig', {}, with_context: false) }}",
+      "issue": "unknown Twig template path @components/cta/_missing.twig"
+    },
+    {
+      "name": "computed include target cannot be checked or rewritten",
+      "source": "{{ include('emulsify-ui-kit:' ~ name, {}, with_context: false) }}",
+      "issue": "use a literal template reference in include()"
+    }
+  ],
   "portability": [
     {
       "name": "core tags, filters, functions, macros, and plain maps",
