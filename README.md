@@ -67,6 +67,8 @@ The installer rewrites a source ID such as `'emulsify-ui-kit:cta'` to the projec
 }, with_context: false) }}
 ```
 
+In an installed theme, read `src/components/components.json` to find components and their props, slots, and docs. The index lists the full kit. Check the theme's source to see which components it has installed. [Published component index](https://emulsify-ds.github.io/emulsify-ui-kit/components.json)
+
 Emulsify CLI installs the npm packages a component declares. The 2.0 kit installs without component package declarations. [Component npm package guide](docs/component-npm-packages.md)
 
 Interactive components still register through `Drupal.behaviors` and `once()`. WordPress and standalone Twig projects need compatible shims to attach those behaviors. The templates render on their own.
@@ -155,7 +157,8 @@ npm run develop
 | `npm run storybook` | Start Storybook locally. |
 | `npm run storybook-build` | Build Drupal assets and export static Storybook. |
 | `npm run validate` | Run lint, contract, release, Sass, and Jest checks. |
-| `npm run a11y` | Build Storybook and run the WCAG accessibility gate. |
+| `npm run a11y` | Build Storybook and audit default stories, dark variants, and interactive states in both themes. |
+| `npm run components:index` | Regenerate the installed and published component index after changing component metadata or includes. |
 | `npm run tokens:build` | Regenerate Base tokens from Tokens Studio source. |
 
 Before opening a pull request, run `npm run validate`, `npm run storybook-build`, and `npm run a11y`.

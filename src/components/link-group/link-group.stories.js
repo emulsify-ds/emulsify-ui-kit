@@ -19,18 +19,20 @@ export default {
   title: 'Components/Link Group',
   tags: ['autodocs'],
   parameters: { docs },
-  render: renderTwig(template),
+  render: renderTwig(({ themeVariation, ...args }) =>
+    template({ ...args, link_group__theme__variation: themeVariation }),
+  ),
   args: {
     ...argsFromSchema(schema.props),
     link_group__width: widthControls.args.width,
     link_group__theme: themeControls.args.theme,
-    link_group__theme__variation: themeControls.args.themeVariation,
+    themeVariation: themeControls.args.themeVariation,
     link_group__bg_color: true,
   },
   argTypes: {
     link_group__width: widthControls.argTypes.width,
     link_group__theme: themeControls.argTypes.theme,
-    link_group__theme__variation: themeControls.argTypes.themeVariation,
+    themeVariation: themeControls.argTypes.themeVariation,
     link_group__display: {
       control: 'select',
       options: ['button', 'boxes'],

@@ -22,7 +22,8 @@ Install the kit with Emulsify CLI 2.5.1 or later. [Installation commands](README
 | `npm run test:sass` | Run Sass True assertions and check Sass compilation errors. |
 | `npm run validate` | Run lint, component contract checks, release tests, Sass tests, and Jest. |
 | `npm run inspect:components` | Inspect components with Emulsify Core. |
-| `npm run a11y` | Build Storybook and run its accessibility audit. |
+| `npm run components:index` | Regenerate the installed component index. |
+| `npm run a11y` | Build Storybook and audit default stories, dark variants, and interactive states in both themes. |
 | `npm run tokens:build` | Transform Figma tokens and rebuild the generated token files. |
 | `npm run new:component -- <name>` | Scaffold a component, its render test, and its manifest entry. Add `--section` for a Container wrapper or `--behavior` for a documented behavior stub. |
 
@@ -32,7 +33,7 @@ The Tests workflow runs validation, the WCAG 2.2 accessibility audit, and CLI in
 
 | Path | Purpose |
 | --- | --- |
-| `src/components/` | Component source, metadata, templates, styles, scripts, docs, and stories. |
+| `src/components/` | Component source, metadata, templates, styles, scripts, docs, stories, and the generated `components.json` index. |
 | `src/base/` | Shared styles, Sass utilities, generated tokens, and Base stories. The Twig namespace is `@base`. |
 | `src/layout/` | The container, grid, and placeholder layout primitives. Include these by path. |
 | `src/tokens/` | Tokens Studio source and token build script. |
@@ -46,6 +47,8 @@ The Tests workflow runs validation, the WCAG 2.2 accessibility audit, and CLI in
 
 Edit source files and regenerate output with the appropriate build. Leave `components/` and the generated `dist/` and `.out/` directories untouched by hand. Edit `src/tokens/figma.tokens.json` and run `npm run tokens:build` to update `_maps.scss`, `_custom-properties.scss`, and `tokens.json` in `src/base/tokens/`.
 
+In an installed theme, read `src/components/components.json` to choose a component and look up its props, slots, and docs. Check that the component is installed locally. Form its ID as `<theme machine name>:<name>`.
+
 ## Component contract
 
 | Area | Rule |
@@ -53,11 +56,11 @@ Edit source files and regenerate output with the appropriate build. Leave `compo
 | Files | A directory under `src/components/` with a `*.component.yml` is a component. Name `<name>.component.yml`, `<name>.twig`, `<name>.docs.js`, and `<name>.stories.js` after that directory. The layout primitives follow the same contract with `<name>.yml` in `src/layout/<name>/`. `<name>.scss`, `<name>.js`, `<name>.test.js`, and `_partials` are optional. |
 | Schema | Set `$schema` to `https://git.drupalcode.org/project/drupal/-/raw/HEAD/core/assets/schemas/v1/metadata.schema.json`. Set a title-case `name`, a platform-neutral `description`, and the `group` for the directory. Use `Components/Navigation` for Navigation, `Components` for other components, and `Layout` for layout primitives. Released 2.0 components are `stable`. The scaffold starts new components at `experimental`. Give every prop `type`, `title`, and `description`. Provide `examples`, `default`, or `enum` for each prop except `*__base_class`, `*__blockname`, `*__modifiers`, `*__additional_classes`, and `*__attributes`. Omit `data:` keys. Use distinct prop and slot names and declare a prop for each entry in `required`. |
 | Twig | Start with a `{# … #}` comment containing a one-line summary and a `Props:` section. Add `Slots:` when the schema declares slots. Give each prop and slot its own ` # - <name>: <description>` line using the schema description. Use stable IDs, plain data, Twig 3 core syntax, `bem()`, and `add_attributes()`. Keep CMS references in integration docs. |
-| Stories | Include the `autodocs` tag and set `parameters.docs` from the sibling `.docs.js` module. Write stories without JSX. |
+| Stories | Include the `autodocs` tag and set `parameters.docs` from the sibling `.docs.js` module. Write stories without JSX. Set `parameters.hasPageMain: true` if a story supplies its own main landmark. |
 | Docs | Use this heading order. `## Overview`, `## Anatomy & composition`, `## Variants`, `## Accessibility`, `## Content guidelines`, `## Integration`, `## Theming`, `## Changes from 1.x`. Include `### Testing checklist` under Accessibility and `### Drupal` and `### WordPress` under Integration. Keep Twig imports out of `.docs.js`. |
 | Behavior JS | Register a single `Drupal.behaviors.emulsify<Name>` per behavior file. Use `emulsify-` once keys and select elements by static `js-` classes. Declare each npm import in `npmDependencies` on every manifest entry whose install directory contains the file. |
 | SCSS | Use color roles and omit hex colors and 1.x token custom properties. Declare package imports using the same rules as behavior JavaScript. |
-| Global | Each `*.component.yml` has a unique basename. `system.emulsify.json` lists exactly the component directories and names only dependencies that exist. |
+| Global | Each `*.component.yml` has a unique basename. `system.emulsify.json` lists exactly the component directories and their actual include dependencies. Keep `src/components/components.json` in sync with the source. |
 
 `npm run test:contract` enforces every component and layout contract, including global metadata and manifest checks. The fixture at `tests/fixtures/1x-token-names.json` preserves the removed property names for the SCSS check.
 
@@ -70,7 +73,9 @@ Edit source files and regenerate output with the appropriate build. Leave `compo
 5. If it is a section, forward the container props using the shared contract below.
 6. If it needs an npm package, follow [the component npm package guide](docs/component-npm-packages.md).
 7. Update `system.emulsify.json` and [the migration guide](docs/migration-2.0.md) for the change.
-8. Run `npm run test:contract` and make one commit per component.
+8. Run `npm run components:index` and `npm run test:contract`. Include any index changes in the component's commit.
+
+Start new components with `npm run new:component -- <name>`. Replace each `TODO(scaffold)` line with component-specific text before committing. The contract rejects this marker in any component file.
 
 ## Components with npm packages
 
@@ -357,7 +362,7 @@ Meet WCAG 2.2 AA and follow the WAI-ARIA Authoring Practices for interactive pat
 - Size interactive targets to at least 24 × 24 CSS pixels.
 - Keep content readable without JavaScript.
 - Use the Testing checklist under Accessibility in each component's Docs tab. Check keyboard operation, screen-reader names and states, reflow at 400% zoom, and contrast in the default light and dark variations.
-- Run `npm run a11y` to check the Storybook stories. Exercise interactive states and Drupal integrations with manual tests as well.
+- Run `npm run a11y` to check the Storybook stories. The variants audit checks the dark variation of Components, Layout, and Examples stories and exercises selected interactive states in both themes. Set the rendered theme from the `themeVariation` story arg. Exercise interactive states and Drupal integrations with manual tests as well.
 
 ## Git
 

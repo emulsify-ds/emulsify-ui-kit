@@ -24,6 +24,13 @@ function storyRootOrder(glob) {
 export function extendConfig(config) {
   return {
     ...config,
+    staticDirs: [
+      ...(config.staticDirs ?? []),
+      {
+        from: `${sourcePath}components/components.json`,
+        to: '/components.json',
+      },
+    ],
     previewAnnotations: [
       ...(config.previewAnnotations ?? []),
       fileURLToPath(new URL('./preview.js', import.meta.url)),

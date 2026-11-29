@@ -37,8 +37,8 @@ export default {
     hero__media_alignment: { control: 'radio', options: ['left', 'right'] },
     hero__height: { control: 'radio', options: ['auto', 'tall'] },
   },
-  render: ({ width, theme, themeVariation, ...args }, { viewMode } = {}) =>
-    renderTwig(template, { wrapper: viewMode === 'docs' ? 'div' : 'main' })({
+  render: ({ width, theme, themeVariation, ...args }) =>
+    renderTwig(template)({
       ...args,
       hero__width: width,
       hero__theme: theme,

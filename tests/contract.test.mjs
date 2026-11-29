@@ -3,7 +3,7 @@
  */
 
 import assert from 'node:assert/strict';
-import { globSync, readFileSync } from 'node:fs';
+import { globSync, readdirSync, readFileSync } from 'node:fs';
 import { basename, dirname, join, relative, resolve, sep } from 'node:path';
 import test from 'node:test';
 import { load as parseYaml } from 'js-yaml';
@@ -319,6 +319,41 @@ function checkStories(program, docsFile, issue) {
   }
 }
 
+function checkStoryMain(program, issue) {
+  const property = (object, name) =>
+    object?.properties?.find(
+      ({ key, computed }) => !computed && (key?.name ?? key?.value) === name,
+    )?.value;
+  const ownsMain = (story) =>
+    property(property(story, 'parameters'), 'hasPageMain')?.value === true;
+  const meta = program.body.find(
+    ({ type }) => type === 'ExportDefaultDeclaration',
+  )?.declaration;
+  if (ownsMain(meta)) return;
+
+  for (const statement of program.body) {
+    const storyDeclarations = statement.declaration?.declarations ?? [];
+    const wrappers = [...walkJavaScript(statement)].filter(
+      ([node]) =>
+        node.type === 'CallExpression' &&
+        ['renderTwig', 'renderTwigHtml'].includes(node.callee.name) &&
+        [...walkJavaScript(property(node.arguments[1], 'wrapper'))].some(
+          ([value]) => value.type === 'StringLiteral' && value.value === 'main',
+        ),
+    );
+    for (const [wrapper] of wrappers) {
+      const story = storyDeclarations.find(
+        ({ start, end }) => start <= wrapper.start && wrapper.end <= end,
+      )?.init;
+      if (statement.type === 'ExportNamedDeclaration' && ownsMain(story))
+        continue;
+      issue(
+        'set parameters.hasPageMain: true when the story renders a main wrapper',
+      );
+    }
+  }
+}
+
 function docMarkdown(program) {
   return docStrings(program)
     .sort((a, b) => a.start - b.start)
@@ -435,9 +470,9 @@ function checkComponent(path, schemas, expectedSchema, componentDirectories) {
   const issues = [];
   const record = (file) => (message) =>
     issues.push(`${posixPath(file)}: ${message}`);
-  const files = globSync(['**/*.{js,jsx,mjs,cjs,ts,tsx,mts,cts,twig,scss}'], {
-    cwd: path,
-  })
+  const files = readdirSync(path, { recursive: true, withFileTypes: true })
+    .filter((entry) => entry.isFile())
+    .map((entry) => relative(path, join(entry.parentPath, entry.name)))
     .filter((file) => {
       let parent = dirname(file);
       while (parent !== '.') {
@@ -485,6 +520,9 @@ function checkComponent(path, schemas, expectedSchema, componentDirectories) {
   for (const file of files) {
     const issue = record(file);
     const source = read(join(path, file));
+    if (source.includes('TODO(scaffold)')) {
+      issue('replace TODO(scaffold) placeholder text');
+    }
     if (file.endsWith('.twig')) {
       checkTwig(source, file === expectedTwig ? names : null, issue);
       if (file === expectedTwig) checkTwigInputs(source, names, issue, slots);
@@ -734,6 +772,16 @@ test('global component contract', () => {
   assertNoIssues(checkGlobals(schemas, componentDirectories));
 });
 
+test('Storybook main wrappers declare that they supply the page landmark', () => {
+  const issues = [];
+  for (const file of globSync('src/**/*.stories.js', { cwd: root }).sort()) {
+    const issue = (message) => issues.push(`${posixPath(file)}: ${message}`);
+    const program = parseProgram(read(join(root, file)), file, issue);
+    if (program) checkStoryMain(program, issue);
+  }
+  assertNoIssues(issues);
+});
+
 test('Storybook templates follow the Twig attributes contract', () => {
   const issues = [];
   const files = globSync('src/{base,storybook,util}/**/*.twig', { cwd: root });
@@ -782,6 +830,8 @@ test('markup contract fixtures', async (context) => {
       record,
     ) => checkTwigIncludes(source, join(root, file), twigIncludes, record),
     integration: ({ source }, record) => checkIntegration(source, record),
+    storyMain: ({ source }, record) =>
+      checkStoryMain(parseJavaScript(source, 'fixture.stories.js'), record),
     behavior: ({ source }, record) =>
       checkBehaviorSelectors(parseJavaScript(source, 'fixture.js'), record),
     behaviorIdentity: ({ source, block = 'example' }, record) =>

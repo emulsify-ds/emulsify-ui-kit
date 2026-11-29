@@ -20,11 +20,16 @@ export default {
   title: 'Components/Text with Image',
   tags: ['autodocs'],
   parameters: { docs },
-  render: renderTwig(textWithImageTwig),
+  render: renderTwig(({ themeVariation, ...args }) =>
+    textWithImageTwig({
+      ...args,
+      text_with_image__theme__variation: themeVariation,
+    }),
+  ),
   args: {
     ...argsFromSchema(schema.props),
     text_with_image__theme: themeControls.args.theme,
-    text_with_image__theme__variation: themeControls.args.themeVariation,
+    themeVariation: themeControls.args.themeVariation,
     text_with_image__bg_color: true,
     text_with_image__ctas: [
       { content: 'View workshop dates', url: '/workshops/dates' },
@@ -35,7 +40,7 @@ export default {
     text_with_image__text: { control: 'text' },
     text_with_image__width: widthControls.argTypes.width,
     text_with_image__theme: themeControls.argTypes.theme,
-    text_with_image__theme__variation: themeControls.argTypes.themeVariation,
+    themeVariation: themeControls.argTypes.themeVariation,
     text_with_image__media_alignment: {
       control: 'select',
       options: ['left', 'right'],
@@ -56,6 +61,6 @@ export const ImageRight = {
     text_with_image__media_alignment: 'right',
     text_with_image__focus: 'image',
     text_with_image__image__caption: 'A camera set up for a location shoot.',
-    text_with_image__theme__variation: 'dark',
+    themeVariation: 'dark',
   },
 };

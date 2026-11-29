@@ -1,4 +1,23 @@
 {
+  "storyMain": [
+    {
+      "name": "rejects a canvas-only main wrapper without the landmark flag",
+      "source": "export default { render: renderTwig(template, { wrapper: viewMode === 'docs' ? 'div' : 'main' }) };",
+      "issue": "set parameters.hasPageMain: true"
+    },
+    {
+      "name": "allows a story to declare its own main wrapper",
+      "source": "export default { render: renderTwig(template, { wrapper: 'main' }), parameters: { hasPageMain: true } };"
+    },
+    {
+      "name": "allows a named story to supply its own main wrapper",
+      "source": "export default {}; export const Page = { parameters: { hasPageMain: true }, render: renderTwig(template, { wrapper: 'main' }) };"
+    },
+    {
+      "name": "allows a wrapper without a landmark",
+      "source": "export default { render: renderTwig(template, { wrapper: 'div' }) };"
+    }
+  ],
   "openingComments": [
     {
       "name": "documents props and slots on separate lines",

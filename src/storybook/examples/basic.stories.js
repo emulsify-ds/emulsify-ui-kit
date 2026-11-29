@@ -3,6 +3,7 @@
  */
 
 import { renderTwig } from '@emulsify/core/storybook';
+import { createContainerThemeControls } from '../../util/storybookContainerControls.js';
 import docs from './basic.docs.js';
 import template from './basic.twig';
 import data from './basic.yml';
@@ -17,6 +18,9 @@ export default {
   title: 'Examples/Basic',
   tags: ['autodocs'],
   parameters: { docs, layout: 'fullscreen', hasPageMain: true },
+  argTypes: {
+    themeVariation: createContainerThemeControls().argTypes.themeVariation,
+  },
   render: renderTwig(template),
 };
 

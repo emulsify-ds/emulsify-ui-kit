@@ -151,6 +151,18 @@ function* includeTargets(source) {
   }
 }
 
+function literalReference(target) {
+  const [, quote, reference] = /^(['"])([^'"\\]+)\1$/.exec(target ?? '') ?? [];
+  return quote === '"' && reference.includes('#{') ? undefined : reference;
+}
+
+export function* twigIncludeReferences(source) {
+  for (const { target } of includeTargets(source)) {
+    const reference = literalReference(target);
+    if (reference) yield reference;
+  }
+}
+
 export function checkTwigIncludes(source, file, options, issue) {
   const {
     componentIds,
@@ -161,9 +173,8 @@ export function checkTwigIncludes(source, file, options, issue) {
   } = options;
   const issues = new Set();
   for (const { kind, target } of includeTargets(source)) {
-    const [, quote, reference] =
-      /^(['"])([^'"\\]+)\1$/.exec(target ?? '') ?? [];
-    if (!reference || (quote === '"' && reference.includes('#{'))) {
+    const reference = literalReference(target);
+    if (!reference) {
       issues.add(`use a literal template reference in ${kind}`);
       continue;
     }
