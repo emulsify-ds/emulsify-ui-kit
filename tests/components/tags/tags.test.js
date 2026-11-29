@@ -85,7 +85,7 @@ test('applies valid custom color accents once, including in an attached element 
     });
     const [custom, invalid, named] = list.querySelectorAll('.tags__link');
 
-    const behavior = globalThis.Drupal.behaviors.tags;
+    const behavior = globalThis.Drupal.behaviors.emulsifyTags;
     behavior.attach(custom);
     behavior.attach(document);
     behavior.attach(list);

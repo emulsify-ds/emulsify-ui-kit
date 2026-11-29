@@ -1,13 +1,13 @@
 /**
  * @file Tracks when .js-container sections enter the viewport.
  *
- * Drupal.behaviors.containerViewportState uses the container-viewport-state
+ * Drupal.behaviors.emulsifyContainer uses the emulsify-container
  * once key and shares an IntersectionObserver across sections. The active
  * class follows current visibility and scrolled records the first entry.
  */
 
 const selector = '.js-container';
-const onceId = 'container-viewport-state';
+const onceId = 'emulsify-container';
 let observer;
 
 /**
@@ -22,7 +22,7 @@ function containersIn(context) {
   return context.matches?.(selector) ? [context, ...descendants] : descendants;
 }
 
-Drupal.behaviors.containerViewportState = {
+Drupal.behaviors.emulsifyContainer = {
   /**
    * Starts viewport observation for newly available containers.
    *

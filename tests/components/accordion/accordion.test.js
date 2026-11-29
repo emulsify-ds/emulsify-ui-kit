@@ -43,7 +43,7 @@ beforeAll(async () => {
   globalThis.Drupal = { behaviors: {} };
   globalThis.once = once;
   await import('../../../src/components/accordion/accordion.js');
-  behavior = Drupal.behaviors.accordion;
+  behavior = Drupal.behaviors.emulsifyAccordion;
 });
 
 afterAll(() => {

@@ -283,6 +283,62 @@
       "issue": "include ### WordPress under ## Integration"
     }
   ],
+  "behaviorIdentity": [
+    {
+      "name": "names the root block and uses namespaced keys",
+      "block": "main-nav",
+      "source": "const root = '.js-main-nav'; const key = 'emulsify-main-nav'; Drupal.behaviors.emulsifyMainNav = {}; once(key, root); once.remove(key, root); window.once.filter(key, root); globalThis.once.find(key); once.find(); Drupal.behaviors.emulsifyOther?.attach(document);"
+    },
+    {
+      "name": "allows static element hooks in the root block",
+      "source": "Drupal['behaviors']['emulsifyExample'] = {}; once('emulsify-example-part', '.js-example__part');"
+    },
+    {
+      "name": "missing registration",
+      "source": "once('emulsify-example', '.js-example');",
+      "issue": "register exactly one Drupal.behaviors.emulsifyExample"
+    },
+    {
+      "name": "behavior name differs from its root block",
+      "source": "Drupal.behaviors.emulsifyOther = {}; once('emulsify-example', '.js-example');",
+      "issue": "register exactly one Drupal.behaviors.emulsifyExample"
+    },
+    {
+      "name": "duplicate registrations",
+      "source": "Drupal.behaviors.emulsifyExample = {}; Drupal.behaviors.emulsifyExample = {}; once('emulsify-example', '.js-example');",
+      "issue": "register exactly one Drupal.behaviors.emulsifyExample"
+    },
+    {
+      "name": "behavior selects hooks only from an unrelated block",
+      "source": "Drupal.behaviors.emulsifyExample = {}; once('emulsify-example', '.js-example-other');",
+      "issue": "select a hook in the js-example block"
+    },
+    {
+      "name": "unnamespaced once key",
+      "source": "Drupal.behaviors.emulsifyExample = {}; once('example-init', '.js-example');",
+      "issue": "use a statically checkable emulsify- key in once()"
+    },
+    {
+      "name": "unnamespaced once.remove key through a constant",
+      "source": "const key = 'example-cleanup'; Drupal.behaviors.emulsifyExample = {}; once.remove(key, '.js-example');",
+      "issue": "use a statically checkable emulsify- key in once.remove()"
+    },
+    {
+      "name": "unnamespaced once.filter key via window",
+      "source": "Drupal.behaviors.emulsifyExample = {}; window.once.filter('example-filter', '.js-example');",
+      "issue": "use a statically checkable emulsify- key in once.filter()"
+    },
+    {
+      "name": "unnamespaced once.find key",
+      "source": "Drupal.behaviors.emulsifyExample = {}; document.querySelector('.js-example'); once.find('example-lookup');",
+      "issue": "use a statically checkable emulsify- key in once.find()"
+    },
+    {
+      "name": "uncheckable once key",
+      "source": "Drupal.behaviors.emulsifyExample = {}; once(callerKey, '.js-example');",
+      "issue": "use a statically checkable emulsify- key in once()"
+    }
+  ],
   "behavior": [
     {
       "name": "hook selectors and once on elements",

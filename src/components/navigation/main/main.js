@@ -6,10 +6,10 @@
  * It writes data-menu-measuring during measurement and data-menu-mode on
  * a layout change. It updates aria-expanded and keeps keyboard focus on a
  * visible control while Menu Toggle handles disclosure events.
- * Drupal.behaviors uses once() to own one observer per menu.
+ * Drupal.behaviors.emulsifyMainNav uses once() to own one observer per menu.
  */
 
-Drupal.behaviors.mainNav = (
+Drupal.behaviors.emulsifyMainNav = (
   /**
    * Creates the overflow behavior and keeps per-menu cleanup callbacks private.
    *
@@ -17,7 +17,7 @@ Drupal.behaviors.mainNav = (
    */
   () => {
     const selector = '.js-main-nav';
-    const behaviorId = 'emulsify-main-navigation';
+    const behaviorId = 'emulsify-main-nav';
     const cleanups = new WeakMap();
 
     /**

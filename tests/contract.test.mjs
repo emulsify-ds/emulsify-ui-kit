@@ -11,6 +11,7 @@ import scss from 'postcss-scss';
 import parseValue from 'postcss-value-parser';
 import {
   checkBaseClass,
+  checkBehaviorIdentity,
   checkBehaviorSelectors,
   checkTwigAttributes,
 } from './markup-contract.mjs';
@@ -144,6 +145,7 @@ function checkSchema(source, block, issue) {
   return {
     props: Object.keys(isMapping(props) ? props : {}),
     slots: Object.keys(isMapping(slots) ? slots : {}),
+    baseClass: props[`${block}__base_class`]?.default,
   };
 }
 
@@ -321,7 +323,7 @@ function checkDocs(program, issue) {
   }
 }
 
-function checkBehavior(program, issue) {
+function checkBehavior(program, baseClass, issue) {
   const callsOnce = [...walkJavaScript(program)].some(([node]) => {
     if (node.type !== 'CallExpression') return false;
     const { callee } = node;
@@ -333,6 +335,7 @@ function checkBehavior(program, issue) {
   });
   if (!callsOnce) issue('use once() to initialize behaviors');
   checkBehaviorSelectors(program, issue);
+  checkBehaviorIdentity(program, baseClass, issue);
 }
 
 function checkScss(source, file, issue) {
@@ -395,6 +398,7 @@ function checkComponent(path, schemas, expectedSchema, componentDirectories) {
 
   const names = [];
   const props = new Set();
+  let baseClass;
   for (const schema of schemas) {
     if (schema !== expectedSchema)
       record(schema)(`metadata must be named ${expectedSchema}`);
@@ -406,6 +410,7 @@ function checkComponent(path, schemas, expectedSchema, componentDirectories) {
     if (schema === expectedSchema) {
       names.push(...declared.props, ...declared.slots);
       for (const prop of declared.props) props.add(prop);
+      baseClass = declared.baseClass;
     }
   }
 
@@ -427,7 +432,7 @@ function checkComponent(path, schemas, expectedSchema, componentDirectories) {
       if (!program) continue;
       if (file === stories) checkStories(program, docs, issue);
       else if (file === docs) checkDocs(program, issue);
-      else checkBehavior(program, issue);
+      else checkBehavior(program, baseClass, issue);
     }
   }
   return issues;
@@ -710,6 +715,12 @@ test('markup contract fixtures', async (context) => {
     integration: ({ source }, record) => checkIntegration(source, record),
     behavior: ({ source }, record) =>
       checkBehaviorSelectors(parseJavaScript(source, 'fixture.js'), record),
+    behaviorIdentity: ({ source, block = 'example' }, record) =>
+      checkBehaviorIdentity(
+        parseJavaScript(source, 'fixture.js'),
+        block,
+        record,
+      ),
     baseClass: ({ props }, record) => checkBaseClass(props, 'example', record),
   };
   for (const [group, cases] of Object.entries(fixtures)) {

@@ -34,6 +34,8 @@ function scaffold(name, section, behavior) {
     .split('-')
     .map((part) => part[0].toUpperCase() + part.slice(1))
     .join(' ');
+  const behaviorName = `emulsify${title.replaceAll(' ', '')}`;
+  const onceKey = `emulsify-${name}`;
   const prop = (key) => `${block}__${key}`;
   const description = `Renders ${title.toLowerCase()} content.`;
   const attributes = prop('attributes');
@@ -320,7 +322,7 @@ ${
 });
 `;
   const behaviorSource = `/**
- * @file Reserves a once key for .js-${name} in Drupal's behavior lifecycle.
+ * @file Drupal.behaviors.${behaviorName} reserves ${onceKey} for .js-${name}.
  */
 
 const selector = '.js-${name}';
@@ -337,7 +339,7 @@ function rootsIn(context) {
   return context.matches?.(selector) ? [context, ...descendants] : descendants;
 }
 
-Drupal.behaviors.${block} = {
+Drupal.behaviors.${behaviorName} = {
   /**
    * Marks new component roots once across Drupal attach calls.
    *
@@ -345,7 +347,7 @@ Drupal.behaviors.${block} = {
    */
   attach(context) {
     // Add initialization for the roots returned by once() here.
-    once('${name}', rootsIn(context));
+    once('${onceKey}', rootsIn(context));
   },
 
   /**
@@ -358,7 +360,7 @@ Drupal.behaviors.${block} = {
   detach(context, settings, trigger) {
     // A move keeps the existing attachment.
     if (trigger !== 'unload') return;
-    once.remove('${name}', rootsIn(context));
+    once.remove('${onceKey}', rootsIn(context));
   },
 };
 `;

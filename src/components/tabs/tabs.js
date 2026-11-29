@@ -5,8 +5,8 @@
  * for .js-tabs__tab buttons. aria-controls and aria-labelledby identify each
  * .js-tabs__panel under .js-tabs__panels. Selection updates aria-selected
  * and panel visibility, and data-tabs-enhanced identifies initialized markup.
- * Drupal.behaviors uses once() to attach each widget and remove its listeners
- * and markers on unload.
+ * Drupal.behaviors.emulsifyTabs uses once() to attach widgets and clears their
+ * listeners and markers on unload.
  */
 
 /**
@@ -275,7 +275,7 @@
     );
   }
 
-  Drupal.behaviors.tabs = {
+  Drupal.behaviors.emulsifyTabs = {
     /**
      * Initializes listeners and focus state once per widget.
      *

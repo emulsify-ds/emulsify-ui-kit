@@ -363,6 +363,21 @@ Use the new hooks in behaviors and in custom markup that replaces part of a comp
 
 BEM styling classes remain available. Keep the data attributes that supply behavior values or state, including `data-accordion-bulk`, `data-menu-toggle`, `data-menu-collapse-on-overflow`, `data-table-scroll-label`, `data-tabs-display`, and `data-tag-custom-color`. Where a data attribute served only to locate an element, use the corresponding class in the table.
 
+#### Behavior names and once keys
+
+Update references on `Drupal.behaviors` and calls such as `once.remove()` in themes that override or detach behaviors. The names below use the component's stock `js-` block, including when a theme sets `__base_class`.
+
+| Component | Previous behavior | 2.0 behavior | Previous once key | 2.0 once key |
+| --- | --- | --- | --- | --- |
+| Accordion | `accordion` | `emulsifyAccordion` | `accordion`, `accordion-fragment`, `accordion-toggle` | `emulsify-accordion`, `emulsify-accordion-fragment`, `emulsify-accordion-toggle` |
+| Base Menu | `menuToggle` | `emulsifyMenu` | `emulsify-menu`, `emulsify-menu-toggle` | `emulsify-menu`, `emulsify-menu-toggle` |
+| Main Navigation | `mainNav` | `emulsifyMainNav` | `emulsify-main-navigation` | `emulsify-main-nav` |
+| Search | `headerSearch` | `emulsifySearch` | `emulsify-search` | `emulsify-search` |
+| Tabs | `tabs` | `emulsifyTabs` | `emulsify-tabs` | `emulsify-tabs` |
+| Tags | `tags` | `emulsifyTags` | `emulsify-tag-color` | `emulsify-tags-color` |
+| Container | `containerViewportState` | `emulsifyContainer` | `container-viewport-state` | `emulsify-container` |
+
+Announcement, Header, Offcanvas, Status, Table, and Video keep their behavior names and once keys.
 
 ### Button and Link → CTA
 

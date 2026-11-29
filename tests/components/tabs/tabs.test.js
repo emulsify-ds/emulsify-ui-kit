@@ -66,7 +66,7 @@ beforeAll(async () => {
 });
 
 afterEach(() => {
-  Drupal.behaviors.tabs.detach(document, {}, 'unload');
+  Drupal.behaviors.emulsifyTabs.detach(document, {}, 'unload');
   document.body.replaceChildren();
   window.history.replaceState(null, '', window.location.pathname);
 });
@@ -131,8 +131,8 @@ test('moves focus and selection with arrows, Home, and End, and then tabs to the
   const container = render({ tabs__label: 'Library services' });
   const view = parts(container);
   const widget = container.querySelector('.tabs');
-  Drupal.behaviors.tabs.attach(widget);
-  Drupal.behaviors.tabs.attach(document);
+  Drupal.behaviors.emulsifyTabs.attach(widget);
+  Drupal.behaviors.emulsifyTabs.attach(document);
   expect(view.list.hidden).toBe(false);
   expect(view.list.getAttribute('aria-label')).toBe('Library services');
   expectSelection(view, 0);
@@ -168,7 +168,7 @@ test('starts at a matching fragment and keeps separate instances isolated', () =
   const first = parts(render({ tabs__active: 'services' }));
   const second = parts(render({ tabs__id: 'second-visit' }));
   window.history.replaceState(null, '', '#tabs-second-visit%3Apanel%3Aaccess');
-  Drupal.behaviors.tabs.attach(document);
+  Drupal.behaviors.emulsifyTabs.attach(document);
   expectSelection(first, 1);
   expectSelection(second, 2);
 
@@ -187,7 +187,7 @@ test.each(['', 'hours', 'invalid item id'])(
   'keeps panels visible without emitting tab relationships for item id %p',
   (id) => {
     const container = render({ tabs__items: [items[0], { ...items[1], id }] });
-    Drupal.behaviors.tabs.attach(container);
+    Drupal.behaviors.emulsifyTabs.attach(container);
     expect(
       container.querySelector('[role="tablist"], [role="tabpanel"]'),
     ).toBeNull();
@@ -204,7 +204,7 @@ test('keeps composed content readable when the slot has no matching panel IDs', 
   const container = render({
     tabs__panels_content: '<p>Independent library information.</p>',
   });
-  Drupal.behaviors.tabs.attach(container);
+  Drupal.behaviors.emulsifyTabs.attach(container);
   expect(parts(container).list.hidden).toBe(true);
   expect(container.querySelector('.tabs__panels').textContent.trim()).toBe(
     'Independent library information.',
@@ -215,14 +215,14 @@ test('restores the unenhanced layout on unload', () => {
   const container = render();
   const widget = container.querySelector('.tabs');
   const { list, tabs, panels } = parts(container);
-  Drupal.behaviors.tabs.attach(widget);
+  Drupal.behaviors.emulsifyTabs.attach(widget);
   press(tabs[0], 'End');
-  Drupal.behaviors.tabs.detach(widget, {}, 'unload');
+  Drupal.behaviors.emulsifyTabs.detach(widget, {}, 'unload');
 
   expect(list.hidden).toBe(true);
   expect(widget.hasAttribute('data-tabs-enhanced')).toBe(false);
   expect(panels.every((panel) => !panel.hidden)).toBe(true);
   expect(press(tabs[0], 'End')).toBe(false);
-  Drupal.behaviors.tabs.attach(widget);
+  Drupal.behaviors.emulsifyTabs.attach(widget);
   expectSelection({ tabs, panels }, 0);
 });

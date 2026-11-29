@@ -43,7 +43,7 @@ beforeAll(async () => {
 });
 
 afterEach(() => {
-  Drupal.behaviors.menuToggle.detach(document, {}, 'unload');
+  Drupal.behaviors.emulsifyMenu.detach(document, {}, 'unload');
   document.body.replaceChildren();
 });
 
@@ -82,7 +82,7 @@ test('isolates root and submenu state and restores the readable fallback on unlo
   const rootPanel = panelFor(rootToggle);
   const submenu = panelFor(submenuToggle);
   const fallbackLabel = menu.querySelector('.js-menu__fallback-label');
-  const behavior = Drupal.behaviors.menuToggle;
+  const behavior = Drupal.behaviors.emulsifyMenu;
 
   behavior.attach(menu);
   behavior.attach(menu);
