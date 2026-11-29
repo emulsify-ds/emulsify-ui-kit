@@ -1,3 +1,7 @@
+/**
+ * @file Scaffolds kit components, their tests, and their system manifest entries.
+ */
+
 import {
   existsSync,
   globSync,
@@ -24,7 +28,7 @@ const sectionPropNames = [
   'container__modifiers',
 ];
 
-function scaffold(name, section) {
+function scaffold(name, section, behavior) {
   const block = name.replaceAll('-', '_');
   const title = name
     .split('-')
@@ -37,6 +41,7 @@ function scaffold(name, section) {
   const classes = prop('classes');
   const baseClass = prop('base_class');
   const additionalClasses = prop('additional_classes');
+  const behaviorClass = behavior ? `|merge(['js-${name}'])` : '';
   const bem = (extraClasses) =>
     `bem(${baseClass}, ${prop('modifiers')}, ${prop('blockname')}, ${extraClasses})`;
   const slot = prop('body_content');
@@ -93,6 +98,9 @@ function scaffold(name, section) {
       description,
       group: 'Components',
       status: 'experimental',
+      ...(behavior && {
+        libraryOverrides: { dependencies: ['core/drupal', 'core/once'] },
+      }),
       props: { type: 'object', properties },
       slots: {
         [slot]: {
@@ -113,7 +121,7 @@ function scaffold(name, section) {
 {% if ${classes} is not iterable %}
   {% set ${classes} = [${classes}] %}
 {% endif %}
-{% set ${classes} = ${additionalClasses}|default([])|merge(${classes}) %}
+{% set ${classes} = ${additionalClasses}|default([])|merge(${classes})${behaviorClass} %}
 {% set ${attributes} = ${attributes}|merge({
   class: ${bem(classes)},
 }) %}
@@ -121,7 +129,7 @@ ${body}`;
   const sectionMarkup = `
 {% set ${prop('body_markup')} %}
   {% set ${innerAttributes} = {
-    class: ${bem(`${additionalClasses}|default([])`)},
+    class: ${bem(`${additionalClasses}|default([])${behaviorClass}`)},
   } %}
 ${body
   .trim()
@@ -212,7 +220,11 @@ The component inherits the surrounding color roles. Use the Base Sass API for lo
 ## Changes from 1.x
 
 This component is new in 2.0.`;
-  const docs = `export default {
+  const docs = `/**
+ * @file Documents ${title} in Storybook.
+ */
+
+export default {
   description: {
     component: \`
 ${docsText.replaceAll('`', '\\`')}
@@ -234,7 +246,11 @@ ${docsText.replaceAll('`', '\\`')}
           )
           .join('\n')
       : `    ...width.${field},\n    ...theme.${field},`;
-  const story = `import { renderTwig } from '@emulsify/core/storybook';
+  const story = `/**
+ * @file Presents ${title} examples in Storybook.
+ */
+
+import { renderTwig } from '@emulsify/core/storybook';
 
 import { argsFromSchema } from '../../util/argsFromSchema.js';
 ${
@@ -281,7 +297,11 @@ for (const layout of ['container', 'placeholder']) {
   loadTemplate('src/layout/' + path, '@layout/' + path);
 }
 `;
-  const test = `import { readFileSync } from 'node:fs';
+  const test = `/**
+ * @file Verifies ${title} rendering and caller attributes.
+ */
+
+import { readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { URL } from 'node:url';
 
@@ -328,6 +348,49 @@ ${
 }  expect(${section ? 'content' : 'element'}.textContent.trim()).toBe('Example content');
 });
 `;
+  const behaviorSource = `/**
+ * @file Reserves a once key for .js-${name} in Drupal's behavior lifecycle.
+ */
+
+const selector = '.js-${name}';
+
+/**
+ * Finds component roots within a lifecycle update.
+ *
+ * @param {Document|DocumentFragment|Element} context - Root of the Drupal update.
+ * @returns {Element[]|NodeListOf<Element>} Matching roots in the context.
+ */
+function rootsIn(context) {
+  const descendants = context.querySelectorAll(selector);
+  // An Ajax fragment can be a component root itself.
+  return context.matches?.(selector) ? [context, ...descendants] : descendants;
+}
+
+Drupal.behaviors.${block} = {
+  /**
+   * Marks new component roots once across Drupal attach calls.
+   *
+   * @param {Document|DocumentFragment|Element} context - Root of the attachment.
+   */
+  attach(context) {
+    // Add initialization for the roots returned by once() here.
+    once('${name}', rootsIn(context));
+  },
+
+  /**
+   * Releases the once key when Drupal unloads component markup.
+   *
+   * @param {Document|DocumentFragment|Element} context - Root being detached.
+   * @param {object} settings - Settings supplied by Drupal.
+   * @param {string} trigger - Reason for the detach call.
+   */
+  detach(context, settings, trigger) {
+    // A move keeps the existing attachment.
+    if (trigger !== 'unload') return;
+    once.remove('${name}', rootsIn(context));
+  },
+};
+`;
   return {
     files: {
       [`${name}.component.yml`]: metadata,
@@ -336,12 +399,13 @@ ${
 `,
       [`${name}.docs.js`]: docs,
       [`${name}.stories.js`]: story,
+      ...(behavior && { [`${name}.js`]: behaviorSource }),
     },
     test,
   };
 }
 
-function writeScaffold(name, section) {
+function writeScaffold(name, section, behavior) {
   const manifestPath = resolve('system.emulsify.json');
   const componentRoot = resolve('src/components');
   const componentDirectory = join(componentRoot, name);
@@ -353,9 +417,8 @@ function writeScaffold(name, section) {
   mkdirSync(lock);
   try {
     const manifest = JSON.parse(readFileSync(manifestPath, 'utf8'));
-    const { components } = manifest.variants.find(
-      ({ platform }) =>
-        platform.split('||').some((name) => name.trim() === 'drupal'),
+    const { components } = manifest.variants.find(({ platform }) =>
+      platform.split('||').some((name) => name.trim() === 'drupal'),
     );
     if (
       components.some((entry) => entry.name === name) ||
@@ -368,7 +431,7 @@ function writeScaffold(name, section) {
       throw new Error(`A component or test named "${name}" already exists.`);
     }
 
-    const { files, test } = scaffold(name, section);
+    const { files, test } = scaffold(name, section, behavior);
     for (const directory of [componentDirectory, testDirectory]) {
       mkdirSync(directory);
       created.push(directory);
@@ -394,7 +457,10 @@ function writeScaffold(name, section) {
 try {
   const { positionals, values } = parseArgs({
     allowPositionals: true,
-    options: { section: { type: 'boolean' } },
+    options: {
+      section: { type: 'boolean' },
+      behavior: { type: 'boolean' },
+    },
   });
   const [name] = positionals;
   if (
@@ -402,10 +468,10 @@ try {
     !/^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$/.test(name)
   ) {
     throw new Error(
-      'Usage: npm run new:component -- <lowercase-kebab-case-name> [--section]',
+      'Usage: npm run new:component -- <lowercase-kebab-case-name> [--section] [--behavior]',
     );
   }
-  writeScaffold(name, values.section);
+  writeScaffold(name, values.section, values.behavior);
   console.log(`Created src/components/${name} and tests/components/${name}.`);
 } catch (error) {
   console.error(error.message);
