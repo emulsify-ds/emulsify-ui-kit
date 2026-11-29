@@ -17,7 +17,7 @@
 }) %}
 
 {% set default_items %}
-  {% for social_item in social__items ?? items ?? [] %}
+  {% for social_item in social__items ?? [] %}
     {{ include('@components/navigation/social/_social-item.twig', {
       item: social_item,
       social__base_class: social__base_class,

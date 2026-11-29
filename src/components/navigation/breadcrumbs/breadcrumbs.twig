@@ -5,7 +5,7 @@
  # Props: breadcrumbs__items, breadcrumbs__label, breadcrumbs__blockname,
  # breadcrumbs__modifiers, breadcrumbs__additional_classes, breadcrumbs__attributes.
  #}
-{% set trail = breadcrumbs__items ?? breadcrumbs_items ?? breadcrumb ?? [] %}
+{% set trail = breadcrumbs__items ?? [] %}
 {% if trail %}
   {% set breadcrumbs__base_class = breadcrumbs__base_class|default('breadcrumbs') %}
   {% set breadcrumbs__attributes = breadcrumbs__attributes|default([]) %}

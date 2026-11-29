@@ -40,7 +40,7 @@ Keep the same order and number range across the results pages. Give multiple pag
 
 Pass the CMS attribute map with \`pager__attributes: attributes.toArray()\` and isolate the component's context with \`with_context: false\`.
 
-Convert nested link attributes to plain maps in preprocess and pass the pager data as \`pager__items\`, \`pager__current\`, and \`pager__ellipses\`. Views can supply its current page in \`pager__items.current\` when it omits the numbered page array. Set \`pager__label\` for a distinct navigation label.
+Convert the nested link attributes in core's \`items\` to plain maps in preprocess and pass that result as \`pager__items\`. Map \`current\` to \`pager__current\` and \`ellipses\` to \`pager__ellipses\`. Views can supply its current page in \`pager__items.current\` when it omits the numbered page array. Set \`pager__label\` for a distinct navigation label.
 
 \`\`\`twig
 {{ include('emulsify-ui-kit:pager', {

@@ -33,9 +33,11 @@ test('renders native links with visually hidden names and decorative icons', () 
   expect(link.querySelector('svg').getAttribute('focusable')).toBe('false');
 });
 
-test('keeps the name visible when an icon is unavailable and accepts legacy items', () => {
+test('keeps the name visible when an icon is unavailable', () => {
   const nav = render({
-    items: [{ text: 'Community forum', href: '/forum', icon: 'not-found' }],
+    social__items: [
+      { text: 'Community forum', href: '/forum', icon: 'not-found' },
+    ],
   });
 
   expect(nav.querySelector('a').textContent.trim()).toBe('Community forum');

@@ -202,6 +202,20 @@ Replace includes and embeds of component main templates with quoted IDs. In the 
 
 Keep paths for layout primitives, partials such as `@components/navigation/base/menu.twig`, and Storybook-only templates. Keep the context isolated with `with_context: false` or `only`. Drupal now validates props on nested component IDs. Supply each required prop with the type declared in the schema.
 
+### Template inputs
+
+Main templates read their declared props and slots. Map variables from the integrating template explicitly.
+
+| Component | Removed fallback input | Pass instead |
+| --- | --- | --- |
+| Header | `header__menu` | `header__items` |
+| Header | `search_form` | `header__search_form_content` |
+| Breadcrumbs | `breadcrumbs_items` or `breadcrumb` | `breadcrumbs__items` |
+| Pager | `items`, `current`, `ellipses` | `pager__items`, `pager__current`, `pager__ellipses` |
+| Pager | `pagination_id` as a landmark name | `pager__label` or `pager__fallback_label`. The English default is `Pagination`. |
+| Social Navigation | `items` | `social__items` |
+| Search | `search_form` | `search__form_content` |
+
 ### New components
 
 - **Hero** presents a page introduction with optional media and up to two calls to action. [Hero props](#hero)
@@ -555,23 +569,23 @@ Media stacks below the copy on narrow sections and sits beside it at wider width
 
 ### Breadcrumbs
 
-- Pass items as `breadcrumbs__items`. The Twig include also accepts `breadcrumbs_items` and Drupal's `breadcrumb` variable. Set `breadcrumbs__label` to customize the navigation landmark name.
+- Pass items as `breadcrumbs__items`. Set `breadcrumbs__label` to customize the navigation landmark name.
 - The breadcrumb trail wraps and the last item is current-page text. Remove the old scroll behavior and custom styles tied to its scroll controls. Wrap the trail in Container at the call site when it needs a section width or theme.
 
 ### Pager
 
-- Pass Drupal pager data as `pager__items`, `pager__current`, and `pager__ellipses`. The Twig include still accepts `items`, `current`, and `ellipses`. Set `pager__label` to distinguish multiple pagination landmarks on a page.
+- Pass Drupal pager data as `pager__items`, `pager__current`, and `pager__ellipses`. Set `pager__label` to distinguish multiple pagination landmarks on a page.
 - The current page renders as text with `aria-current="page"`. The directional controls have visually hidden names, which can be customized via the item's `label`. Import the Storybook examples from `pager.component.yml` in place of the four `pager-*.yml` files.
 
 ### Social Navigation
 
-- Pass `social__items` with a title and a URL string per link. Resolve any URL object to a string in the integration. An empty URL displays the item's title without a link. The Twig include still accepts `items`. Pass modifiers with `social__modifiers`. Override `social__items_content` with complete list items in place of extending `_social-list.twig` or overriding `menu_list__content`.
+- Pass `social__items` with a title and a URL string per link. Resolve any URL object to a string in the integration. An empty URL displays the item's title without a link. Pass modifiers with `social__modifiers`. Override `social__items_content` with complete list items in place of extending `_social-list.twig` or overriding `menu_list__content`.
 - Icons are decorative. The item title names the link and remains visible when no icon is available. Set `social__label` to distinguish separate landmarks and scope the surrounding theme for contrast.
 
 ### Search
 
 - Use `search__label` for the input label and `search__toggle_label` for the optional disclosure. The form is visible by default. Set `search__show_toggle: true` and a page-unique `search__id` to enable the disclosure, and use `search__show_label: false` for a visually hidden input label.
-- Set `search__action` and `search__input_name` to the route and query parameter used by your site. Pass a rendered Drupal form to `search__form_content` in place of overriding the old `header__search` block inside Search. The `search_form` Twig variable remains a fallback. Search keeps the form within its landmark at all widths.
+- Set `search__action` and `search__input_name` to the route and query parameter used by your site. Pass a rendered Drupal form to `search__form_content` in place of overriding the old `header__search` block inside Search. Search keeps the form within its landmark at all widths.
 
 ### Forms
 
@@ -590,8 +604,8 @@ Media stacks below the copy on narrow sections and sits beside it at wider width
 | Earlier input | 2.0 input |
 | --- | --- |
 | `header__branding` slot | `header__branding_content` or the `header__logo__*` props. Supply an image source and a text alternative for the default Logo composition. |
-| `header__menu` slot | `header__navigation_content`. Pass the menu tree in `header__items`. Twig still accepts the `header__menu` data alias. |
-| `header__search` slot | `header__search_content` for the entire search region, or `header__search_form_content` for a rendered form inside Search. Twig still accepts the `search_form` variable. |
+| `header__menu` slot | `header__navigation_content`. Pass the menu tree in `header__items`. |
+| `header__search` slot | `header__search_content` for the entire search region, or `header__search_form_content` for a rendered form inside Search. |
 | `additional_attributes` fallback | Pass `header__attributes: attributes.toArray()` explicitly. Use `header__id` for the instance ID. |
 | Custom selectors on `.header__menu` | Use `.header__navigation` for the inline placement. Offcanvas contains the same navigation at smaller container widths. |
 

@@ -40,12 +40,12 @@ Use short page titles and preserve the site's ancestor order.
 
 Pass the CMS attribute map with \`breadcrumbs__attributes: attributes.toArray()\` and isolate the component's context with \`with_context: false\`.
 
-Pass the Drupal breadcrumb array as \`breadcrumbs__items\`, with text and an optional URL string on each item. Convert Url objects in preprocess. Include the current page as the last item.
+Pass core's \`breadcrumb\` array as \`breadcrumbs__items\`, with text and an optional URL string on each item. When adding items in preprocess, convert Url objects to strings. Include the current page as the last item.
 
 \`\`\`twig
 {{ include('emulsify-ui-kit:breadcrumbs', {
   breadcrumbs__attributes: attributes.toArray(),
-  breadcrumbs__items: breadcrumb_items,
+  breadcrumbs__items: breadcrumb,
   breadcrumbs__label: 'Breadcrumb'|t,
 }, with_context: false) }}
 \`\`\`
