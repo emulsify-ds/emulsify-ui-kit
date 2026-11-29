@@ -66,3 +66,22 @@ test('renders a Drupal mini pager and omits an empty pager', () => {
   expect(nav.querySelector('[aria-current="page"]').textContent).toBe('Page 2');
   expect(nav.querySelectorAll('a')).toHaveLength(2);
 });
+
+test('drops rejected controls and displays rejected page links as text', () => {
+  const rejected = { href: 'javascript:alert(1)' };
+  expect(renderPager({ pager__items: { first: rejected } })).toBeNull();
+
+  const nav = renderPager({
+    pager__current: 3,
+    pager__items: {
+      previous: rejected,
+      pages: { 1: rejected, 2: { href: '?page=1' }, 3: { href: '?page=2' } },
+      next: { href: '?page=3' },
+    },
+  });
+  expect(nav.querySelector('.pager__item--previous')).toBeNull();
+  expect(nav.querySelector('li:first-child > span').textContent).toBe('Page 1');
+  expect(
+    [...nav.querySelectorAll('a')].map((link) => link.getAttribute('href')),
+  ).toEqual(['?page=1', '?page=3']);
+});

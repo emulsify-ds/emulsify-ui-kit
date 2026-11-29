@@ -93,6 +93,18 @@ test('renders introductory content and a native link', () => {
   expect(link.getAttribute('href')).toBe('/workshops');
 });
 
+test('omits the introduction link when its URL scheme is rejected', () => {
+  const container = renderContainer({
+    container__heading: 'Workshops',
+    container__link__url: 'data:text/html,example',
+    container__link__content: 'Find a workshop',
+  });
+  expect(container.querySelector('.container__intro a')).toBeNull();
+  expect(container.querySelector('.container__intro h2').textContent).toBe(
+    'Workshops',
+  );
+});
+
 test('renders slot variables in their layout regions ahead of fallback content', () => {
   const container = renderContainer({
     container__prefix: '<p id="prefix">Before the inner wrapper</p>',

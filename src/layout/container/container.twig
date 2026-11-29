@@ -37,6 +37,7 @@
  # - container__suffix: Content below the inner wrapper.
  # - container__intro__link: Override the introduction link.
  #}
+{% import '@base/_url.twig' as urls %}
 
 {% set container__base_class = container__base_class|default('container') %}
 {% set wrapper_elements = ['div', 'section', 'article', 'aside', 'header', 'footer', 'main', 'nav'] %}
@@ -97,12 +98,13 @@
   'data-component-spacing': container__spacing|default('one'),
 }) %}
 
+{% set intro_link_url = container__link__url|default('')|trim %}
 {% set intro_link %}
   {% block container__intro__link %}
     {% if container__intro__link is not empty %}
       {{ container__intro__link }}
-    {% elseif container__link__url and container__link__content %}
-      {% set container__link_attributes = {'class': bem('link', [], container__base_class), 'href': container__link__url} %}
+    {% elseif container__link__content and urls.is_safe(intro_link_url, ['http', 'https', 'mailto', 'tel']) == 'safe' %}
+      {% set container__link_attributes = {'class': bem('link', [], container__base_class), 'href': intro_link_url} %}
       <a {{ add_attributes(container__link_attributes) }}>{{ container__link__content }}</a>
     {% endif %}
   {% endblock %}

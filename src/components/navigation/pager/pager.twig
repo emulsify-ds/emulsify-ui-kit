@@ -8,6 +8,7 @@
  # pager__more_previous_label, pager__more_next_label,
  # pager__blockname, pager__modifiers, pager__additional_classes, pager__attributes.
  #}
+{% import '@base/_url.twig' as urls %}
 {% set pager_items = pager__items ?? {} %}
 {% set pager_current = (pager__current ?? pager_items.current ?? '') ~ '' %}
 {% set pager_ellipses = pager__ellipses ?? {} %}
@@ -22,8 +23,15 @@
   next: {glyph: '›', label: pager__next_label|default('Next page'), rel: 'next'},
   last: {glyph: '»', label: pager__last_label|default('Last page')},
 } %}
+{% set control_urls = {} %}
+{% for position in controls|keys %}
+  {% set control_url = pager_items[position].href|default('')|trim %}
+  {% if urls.is_safe(control_url, ['http', 'https', 'mailto', 'tel']) == 'safe' %}
+    {% set control_urls = control_urls|merge({(position): control_url}) %}
+  {% endif %}
+{% endfor %}
 
-{% if page_numbers is not empty or pager_items.first.href or pager_items.previous.href or pager_items.next.href or pager_items.last.href %}
+{% if page_numbers is not empty or control_urls is not empty %}
   {% set pager__base_class = pager__base_class|default('pager') %}
   {% set pager__attributes = pager__attributes|default([]) %}
   {% set classes = pager__attributes.class|default([]) %}
@@ -50,15 +58,17 @@
           {% for number in page_numbers %}
             {% set page = pages[number]|default({}) %}
             {% set is_current = pager_current != '' and pager_current == number ~ '' %}
+            {% set page_url = page.href|default('')|trim %}
+            {% set page_url = not is_current and urls.is_safe(page_url, ['http', 'https', 'mailto', 'tel']) == 'safe' ? page_url : null %}
             {% set pager__link_attributes = page['attributes']|default([]) %}
             {% set item_classes = pager__link_attributes.class|default([]) %}
             {% set item_classes = item_classes is iterable ? item_classes : [item_classes] %}
             {% set pager__link_attributes = pager__link_attributes|merge({
               class: bem('link', is_current ? ['current'] : [], pager__base_class, item_classes),
-              href: not is_current ? page.href|default(null) : null,
+              href: page_url,
               'aria-current': is_current ? 'page' : null,
             }) %}
-            {% set tag = not is_current and page.href ? 'a' : 'span' %}
+            {% set tag = page_url ? 'a' : 'span' %}
             {% set pager__item_attributes = {class: bem('item', [], pager__base_class)} %}
             <li {{ add_attributes(pager__item_attributes) }}>
               <{{ tag }} {{ add_attributes(pager__link_attributes) }}>{% set pager__sr_attributes = {class: bem(null, [], pager__base_class, ['visually-hidden'])} %}<span {{ add_attributes(pager__sr_attributes) }}>{{ pager__page_label|default('Page') }} </span>{{ number }}</{{ tag }}>
@@ -73,7 +83,7 @@
               <span {{ add_attributes(pager__sr_attributes) }}>{{ pager__more_next_label|default('More next pages') }}</span>
             </li>
           {% endif %}
-        {% elseif pager_items[position].href %}
+        {% elseif control_urls[position] %}
           {% set item = pager_items[position] %}
           {% set control = controls[position] %}
           {% set pager__link_attributes = item['attributes']|default([]) %}
@@ -81,7 +91,7 @@
           {% set item_classes = item_classes is iterable ? item_classes : [item_classes] %}
           {% set pager__link_attributes = pager__link_attributes|merge({
             class: bem('link', [position], pager__base_class, item_classes),
-            href: item.href,
+            href: control_urls[position],
             rel: control.rel|default(pager__link_attributes.rel|default(null)),
             'aria-current': null,
           }) %}

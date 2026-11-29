@@ -5,6 +5,7 @@
  # Props: breadcrumbs__items, breadcrumbs__label, breadcrumbs__blockname,
  # breadcrumbs__modifiers, breadcrumbs__additional_classes, breadcrumbs__attributes.
  #}
+{% import '@base/_url.twig' as urls %}
 {% set trail = breadcrumbs__items ?? [] %}
 {% if trail %}
   {% set breadcrumbs__base_class = breadcrumbs__base_class|default('breadcrumbs') %}
@@ -21,7 +22,10 @@
     <ol {{ add_attributes(breadcrumbs__list_attributes) }}>
       {% for item in trail %}
         {% set text = item.text|default(item.title) %}
-        {% set href = item.url|default(item.href) %}
+        {% set href = item.url|default(item.href)|default('')|trim %}
+        {% if urls.is_safe(href, ['http', 'https', 'mailto', 'tel']) != 'safe' %}
+          {% set href = null %}
+        {% endif %}
         {% set breadcrumbs__item_attributes = {class: bem('item', [], breadcrumbs__base_class)} %}
         <li {{ add_attributes(breadcrumbs__item_attributes) }}>
           {% if not loop.first %}
