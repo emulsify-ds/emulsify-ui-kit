@@ -21,12 +21,14 @@ export default {
   title: 'Components/Media Box',
   tags: ['autodocs'],
   parameters: { docs },
-  render: renderTwig(mediaBoxTwig),
+  render: renderTwig(({ themeVariation, ...args }) =>
+    mediaBoxTwig({ ...args, media_box__theme__variation: themeVariation }),
+  ),
   args: {
     ...argsFromSchema(schema.props),
     media_box__width: 'narrow',
     media_box__theme: themeControls.args.theme,
-    media_box__theme__variation: themeControls.args.themeVariation,
+    themeVariation: themeControls.args.themeVariation,
     media_box__bg_color: true,
     media_box__image__width: 847,
     media_box__image__height: 451,
@@ -36,7 +38,7 @@ export default {
     media_box__type: { control: 'select', options: ['image', 'video'] },
     media_box__width: widthControls.argTypes.width,
     media_box__theme: themeControls.argTypes.theme,
-    media_box__theme__variation: themeControls.argTypes.themeVariation,
+    themeVariation: themeControls.argTypes.themeVariation,
   },
 };
 
@@ -63,6 +65,6 @@ export const Video = {
         default: true,
       },
     ],
-    media_box__theme__variation: 'dark',
+    themeVariation: 'dark',
   },
 };

@@ -21,17 +21,19 @@ export default {
   title: 'Components/Text',
   tags: ['autodocs'],
   parameters: { docs },
-  render: renderTwig(textTwig),
+  render: renderTwig(({ themeVariation, ...args }) =>
+    textTwig({ ...args, text__theme__variation: themeVariation }),
+  ),
   args: {
     ...argsFromSchema(schema.props),
     text__theme: themeControls.args.theme,
-    text__theme__variation: themeControls.args.themeVariation,
+    themeVariation: themeControls.args.themeVariation,
     text__bg_color: true,
   },
   argTypes: {
     text__content: { control: 'text' },
     text__theme: themeControls.argTypes.theme,
-    text__theme__variation: themeControls.argTypes.themeVariation,
+    themeVariation: themeControls.argTypes.themeVariation,
     text__width: widthControls.argTypes.width,
   },
 };
@@ -55,7 +57,6 @@ export const SingleElement = {
     withStorybookContainer(elementTwig)({
       ...args,
       theme: args.text__theme,
-      themeVariation: args.text__theme__variation,
       width: args.text__width,
     }),
   ),

@@ -20,19 +20,18 @@ export default {
   title: 'Components/Tabs',
   tags: ['autodocs'],
   parameters: { docs },
-  render: (args, { viewMode } = {}) =>
-    renderTwig(tabsTwig, {
-      wrapper: viewMode === 'docs' ? 'div' : 'main',
-    })(args),
+  render: renderTwig(({ themeVariation, ...args }) =>
+    tabsTwig({ ...args, tabs__theme__variation: themeVariation }),
+  ),
   args: {
     ...argsFromSchema(schema.props),
     tabs__theme: themeControls.args.theme,
-    tabs__theme__variation: themeControls.args.themeVariation,
+    themeVariation: themeControls.args.themeVariation,
     tabs__bg_color: true,
   },
   argTypes: {
     tabs__theme: themeControls.argTypes.theme,
-    tabs__theme__variation: themeControls.argTypes.themeVariation,
+    themeVariation: themeControls.argTypes.themeVariation,
     tabs__width: widthControls.argTypes.width,
   },
 };

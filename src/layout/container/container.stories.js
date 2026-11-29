@@ -21,11 +21,13 @@ export default {
   title: 'Layout/Container',
   tags: ['autodocs'],
   parameters: { docs },
-  render: renderTwig(containerTwig),
+  render: renderTwig(({ themeVariation, ...args }) =>
+    containerTwig({ ...args, container__theme__variation: themeVariation }),
+  ),
   argTypes: {
     container__width: widthOptions.width,
     container__theme: themeOptions.theme,
-    container__theme__variation: themeOptions.themeVariation,
+    themeVariation: themeOptions.themeVariation,
     container__spacing: {
       control: 'select',
       options: schema.props.properties.container__spacing.enum.filter(Boolean),
@@ -52,7 +54,7 @@ export default {
     ...argsFromSchema(schema.props),
     container__width: widthDefaults.width,
     container__theme: themeDefaults.theme,
-    container__theme__variation: themeDefaults.themeVariation,
+    themeVariation: themeDefaults.themeVariation,
     container__bg_color: true,
   },
 };
@@ -63,7 +65,7 @@ export const Contained = {
   args: {
     container__layout: 'inline',
     container__style: 'contained',
-    container__theme__variation: 'dark',
+    themeVariation: 'dark',
     container__width: 'wide',
   },
 };

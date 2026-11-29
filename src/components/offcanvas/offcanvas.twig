@@ -64,7 +64,7 @@
   cta__additional_classes: [offcanvas__base_class ~ '__trigger', 'js-offcanvas__trigger'],
   cta__attributes: {
     hidden: true,
-    'aria-haspopup': 'dialog',
+    'aria-haspopup': type == 'modal' ? 'dialog' : null,
     'aria-expanded': 'false',
     'aria-controls': dialog_id,
   },

@@ -21,11 +21,13 @@ export default {
   title: 'Components/Banner',
   tags: ['autodocs'],
   parameters: { docs },
-  render: renderTwig(template),
+  render: renderTwig(({ themeVariation, ...args }) =>
+    template({ ...args, banner__theme__variation: themeVariation }),
+  ),
   args: {
     ...argsFromSchema(schema.props),
     banner__theme: themeControls.args.theme,
-    banner__theme__variation: themeControls.args.themeVariation,
+    themeVariation: themeControls.args.themeVariation,
     banner__image__src: 'assets/images/example/basic-camera-image.png',
     banner__image__alt: 'A film camera on a tripod',
     banner__image__width: 847,
@@ -34,7 +36,7 @@ export default {
   argTypes: {
     banner__width: widthControls.argTypes.width,
     banner__theme: themeControls.argTypes.theme,
-    banner__theme__variation: themeControls.argTypes.themeVariation,
+    themeVariation: themeControls.argTypes.themeVariation,
   },
 };
 
@@ -45,7 +47,7 @@ export const Video = {
     banner__overline: 'From the garden',
     banner__heading: 'Watch pollinators up close',
     banner__text: 'See how a bee moves across a flower.',
-    banner__theme__variation: 'dark',
+    themeVariation: 'dark',
     banner__media_alignment: 'left',
     banner__image__src: null,
     banner__video__title: 'A bee on a flower',

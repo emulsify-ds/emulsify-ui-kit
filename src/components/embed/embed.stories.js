@@ -20,16 +20,19 @@ export default {
   title: 'Components/Embed',
   tags: ['autodocs'],
   parameters: { docs },
-  render: renderTwig(template),
+  render: renderTwig(({ themeVariation, ...args }) =>
+    template({ ...args, embed__theme__variation: themeVariation }),
+  ),
   args: {
     ...argsFromSchema(schema.props),
     embed__theme: themeControls.args.theme,
-    embed__theme__variation: themeControls.args.themeVariation,
+    themeVariation: themeControls.args.themeVariation,
+    embed__bg_color: true,
   },
   argTypes: {
     embed__width: widthControls.argTypes.width,
     embed__theme: themeControls.argTypes.theme,
-    embed__theme__variation: themeControls.argTypes.themeVariation,
+    themeVariation: themeControls.argTypes.themeVariation,
     embed__ratio: {
       control: 'select',
       options: ['16-9', '4-3', '1-1', 'custom'],

@@ -20,19 +20,21 @@ export default {
   title: 'Components/Resource List',
   tags: ['autodocs'],
   parameters: { docs },
-  render: renderTwig(template),
+  render: renderTwig(({ themeVariation, ...args }) =>
+    template({ ...args, resource_list__theme__variation: themeVariation }),
+  ),
   args: {
     ...argsFromSchema(schema.props),
     resource_list__width: width.args.width,
     resource_list__theme: theme.args.theme,
-    resource_list__theme__variation: theme.args.themeVariation,
+    themeVariation: theme.args.themeVariation,
     resource_list__bg_color: true,
     resource_list__id: 'community-reports',
   },
   argTypes: {
     resource_list__width: width.argTypes.width,
     resource_list__theme: theme.argTypes.theme,
-    resource_list__theme__variation: theme.argTypes.themeVariation,
+    themeVariation: theme.argTypes.themeVariation,
   },
 };
 
@@ -51,7 +53,7 @@ export const LinksOnly = {
 
 export const Dark = {
   args: {
-    resource_list__theme__variation: 'dark',
+    themeVariation: 'dark',
     resource_list__id: 'community-reports-dark',
   },
 };

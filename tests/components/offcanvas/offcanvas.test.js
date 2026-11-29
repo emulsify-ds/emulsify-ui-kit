@@ -93,6 +93,7 @@ test('serves a labelled inline dialog and hides both CTA controls before enhance
   expect(trigger.type).toBe('button');
   expect(trigger.hidden).toBe(true);
   expect(trigger.getAttribute('aria-controls')).toBe('workshop-15');
+  expect(trigger.hasAttribute('aria-haspopup')).toBe(false);
   expect(close.type).toBe('button');
   expect(close.hidden).toBe(true);
 });
@@ -125,6 +126,7 @@ test('once enhances a modal with a custom base class, wraps Tab, and restores tr
 
   behavior.attach(wrapper);
   behavior.attach(document);
+  expect(trigger.getAttribute('aria-haspopup')).toBe('dialog');
   expect(trigger.hidden).toBe(false);
   expect(dialog.open).toBe(false);
   expect(close.hidden).toBe(false);

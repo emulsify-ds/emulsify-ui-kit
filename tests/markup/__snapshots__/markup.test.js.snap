@@ -41718,7 +41718,6 @@ exports[`src/components/offcanvas/offcanvas.component.yml CMS attributes 1`] = `
     <button
       aria-controls="offcanvas-workshop-details"
       aria-expanded="false"
-      aria-haspopup="dialog"
       class="cta cta--primary js-offcanvas__trigger offcanvas__trigger"
       data-cta-variant="primary"
       hidden=""
@@ -41798,7 +41797,6 @@ exports[`src/components/offcanvas/offcanvas.component.yml base_class = renamed 1
     <button
       aria-controls="offcanvas-workshop-details"
       aria-expanded="false"
-      aria-haspopup="dialog"
       class="cta cta--primary js-offcanvas__trigger renamed__trigger"
       data-cta-variant="primary"
       hidden=""
@@ -41878,7 +41876,6 @@ exports[`src/components/offcanvas/offcanvas.component.yml blockname = parent 1`]
     <button
       aria-controls="offcanvas-workshop-details"
       aria-expanded="false"
-      aria-haspopup="dialog"
       class="cta cta--primary js-offcanvas__trigger offcanvas__trigger"
       data-cta-variant="primary"
       hidden=""
@@ -41958,7 +41955,6 @@ exports[`src/components/offcanvas/offcanvas.component.yml offcanvas__direction =
     <button
       aria-controls="offcanvas-workshop-details"
       aria-expanded="false"
-      aria-haspopup="dialog"
       class="cta cta--primary js-offcanvas__trigger offcanvas__trigger"
       data-cta-variant="primary"
       hidden=""
@@ -42038,7 +42034,6 @@ exports[`src/components/offcanvas/offcanvas.component.yml offcanvas__direction =
     <button
       aria-controls="offcanvas-workshop-details"
       aria-expanded="false"
-      aria-haspopup="dialog"
       class="cta cta--primary js-offcanvas__trigger offcanvas__trigger"
       data-cta-variant="primary"
       hidden=""
@@ -42118,7 +42113,6 @@ exports[`src/components/offcanvas/offcanvas.component.yml offcanvas__direction =
     <button
       aria-controls="offcanvas-workshop-details"
       aria-expanded="false"
-      aria-haspopup="dialog"
       class="cta cta--primary js-offcanvas__trigger offcanvas__trigger"
       data-cta-variant="primary"
       hidden=""
@@ -42198,7 +42192,6 @@ exports[`src/components/offcanvas/offcanvas.component.yml offcanvas__direction =
     <button
       aria-controls="offcanvas-workshop-details"
       aria-expanded="false"
-      aria-haspopup="dialog"
       class="cta cta--primary js-offcanvas__trigger offcanvas__trigger"
       data-cta-variant="primary"
       hidden=""
@@ -42278,7 +42271,6 @@ exports[`src/components/offcanvas/offcanvas.component.yml offcanvas__direction =
     <button
       aria-controls="offcanvas-workshop-details"
       aria-expanded="false"
-      aria-haspopup="dialog"
       class="cta cta--primary js-offcanvas__trigger offcanvas__trigger"
       data-cta-variant="primary"
       hidden=""
@@ -42358,7 +42350,6 @@ exports[`src/components/offcanvas/offcanvas.component.yml offcanvas__heading_lev
     <button
       aria-controls="offcanvas-workshop-details"
       aria-expanded="false"
-      aria-haspopup="dialog"
       class="cta cta--primary js-offcanvas__trigger offcanvas__trigger"
       data-cta-variant="primary"
       hidden=""
@@ -42438,7 +42429,6 @@ exports[`src/components/offcanvas/offcanvas.component.yml offcanvas__heading_lev
     <button
       aria-controls="offcanvas-workshop-details"
       aria-expanded="false"
-      aria-haspopup="dialog"
       class="cta cta--primary js-offcanvas__trigger offcanvas__trigger"
       data-cta-variant="primary"
       hidden=""
@@ -42518,7 +42508,6 @@ exports[`src/components/offcanvas/offcanvas.component.yml offcanvas__heading_lev
     <button
       aria-controls="offcanvas-workshop-details"
       aria-expanded="false"
-      aria-haspopup="dialog"
       class="cta cta--primary js-offcanvas__trigger offcanvas__trigger"
       data-cta-variant="primary"
       hidden=""
@@ -42598,7 +42587,6 @@ exports[`src/components/offcanvas/offcanvas.component.yml offcanvas__heading_lev
     <button
       aria-controls="offcanvas-workshop-details"
       aria-expanded="false"
-      aria-haspopup="dialog"
       class="cta cta--primary js-offcanvas__trigger offcanvas__trigger"
       data-cta-variant="primary"
       hidden=""
@@ -42678,7 +42666,6 @@ exports[`src/components/offcanvas/offcanvas.component.yml offcanvas__heading_lev
     <button
       aria-controls="offcanvas-workshop-details"
       aria-expanded="false"
-      aria-haspopup="dialog"
       class="cta cta--primary js-offcanvas__trigger offcanvas__trigger"
       data-cta-variant="primary"
       hidden=""
@@ -42758,7 +42745,6 @@ exports[`src/components/offcanvas/offcanvas.component.yml offcanvas__heading_lev
     <button
       aria-controls="offcanvas-workshop-details"
       aria-expanded="false"
-      aria-haspopup="dialog"
       class="cta cta--primary js-offcanvas__trigger offcanvas__trigger"
       data-cta-variant="primary"
       hidden=""
@@ -42839,7 +42825,6 @@ exports[`src/components/offcanvas/offcanvas.component.yml offcanvas__theme = "da
     <button
       aria-controls="offcanvas-workshop-details"
       aria-expanded="false"
-      aria-haspopup="dialog"
       class="cta cta--primary js-offcanvas__trigger offcanvas__trigger"
       data-cta-variant="primary"
       hidden=""
@@ -42920,7 +42905,6 @@ exports[`src/components/offcanvas/offcanvas.component.yml offcanvas__theme = "de
     <button
       aria-controls="offcanvas-workshop-details"
       aria-expanded="false"
-      aria-haspopup="dialog"
       class="cta cta--primary js-offcanvas__trigger offcanvas__trigger"
       data-cta-variant="primary"
       hidden=""
@@ -43001,7 +42985,6 @@ exports[`src/components/offcanvas/offcanvas.component.yml offcanvas__theme = "li
     <button
       aria-controls="offcanvas-workshop-details"
       aria-expanded="false"
-      aria-haspopup="dialog"
       class="cta cta--primary js-offcanvas__trigger offcanvas__trigger"
       data-cta-variant="primary"
       hidden=""
@@ -43081,7 +43064,6 @@ exports[`src/components/offcanvas/offcanvas.component.yml offcanvas__theme = nul
     <button
       aria-controls="offcanvas-workshop-details"
       aria-expanded="false"
-      aria-haspopup="dialog"
       class="cta cta--primary js-offcanvas__trigger offcanvas__trigger"
       data-cta-variant="primary"
       hidden=""
@@ -43162,7 +43144,6 @@ exports[`src/components/offcanvas/offcanvas.component.yml offcanvas__theme__vari
     <button
       aria-controls="offcanvas-workshop-details"
       aria-expanded="false"
-      aria-haspopup="dialog"
       class="cta cta--primary js-offcanvas__trigger offcanvas__trigger"
       data-cta-variant="primary"
       hidden=""
@@ -43243,7 +43224,6 @@ exports[`src/components/offcanvas/offcanvas.component.yml offcanvas__theme__vari
     <button
       aria-controls="offcanvas-workshop-details"
       aria-expanded="false"
-      aria-haspopup="dialog"
       class="cta cta--primary js-offcanvas__trigger offcanvas__trigger"
       data-cta-variant="primary"
       hidden=""
@@ -43323,7 +43303,6 @@ exports[`src/components/offcanvas/offcanvas.component.yml offcanvas__theme__vari
     <button
       aria-controls="offcanvas-workshop-details"
       aria-expanded="false"
-      aria-haspopup="dialog"
       class="cta cta--primary js-offcanvas__trigger offcanvas__trigger"
       data-cta-variant="primary"
       hidden=""
@@ -43482,7 +43461,6 @@ exports[`src/components/offcanvas/offcanvas.component.yml offcanvas__type = "pan
     <button
       aria-controls="offcanvas-workshop-details"
       aria-expanded="false"
-      aria-haspopup="dialog"
       class="cta cta--primary js-offcanvas__trigger offcanvas__trigger"
       data-cta-variant="primary"
       hidden=""
@@ -43562,7 +43540,6 @@ exports[`src/components/offcanvas/offcanvas.component.yml offcanvas__type = null
     <button
       aria-controls="offcanvas-workshop-details"
       aria-expanded="false"
-      aria-haspopup="dialog"
       class="cta cta--primary js-offcanvas__trigger offcanvas__trigger"
       data-cta-variant="primary"
       hidden=""
@@ -43642,7 +43619,6 @@ exports[`src/components/offcanvas/offcanvas.component.yml schema args 1`] = `
     <button
       aria-controls="offcanvas-workshop-details"
       aria-expanded="false"
-      aria-haspopup="dialog"
       class="cta cta--primary js-offcanvas__trigger offcanvas__trigger"
       data-cta-variant="primary"
       hidden=""
