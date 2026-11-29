@@ -16,9 +16,6 @@
 {% set accordion_level = accordion__heading_level in [2, 3, 4, 5, 6] ? accordion__heading_level : 2 %}
 {% set item_level = accordion__item__heading_level in [2, 3, 4, 5, 6] ? accordion__item__heading_level : (accordion__heading ? min(accordion_level + 1, 6) : 2) %}
 {% set accordion__attributes = accordion__attributes|default([]) %}
-{% if accordion__attributes.toArray is defined %}
-  {% set accordion__attributes = accordion__attributes.toArray() %}
-{% endif %}
 
 {# Prepare Twig component output before entering the slot blocks. #}
 {% set controls_markup %}

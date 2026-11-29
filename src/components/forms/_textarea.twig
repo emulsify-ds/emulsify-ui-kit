@@ -14,9 +14,6 @@
  */
 #}
 {% set textarea__wrapper_attributes = textarea__wrapper_attributes|default([]) %}
-{% if textarea__wrapper_attributes.toArray is defined %}
-  {% set textarea__wrapper_attributes = textarea__wrapper_attributes.toArray() %}
-{% endif %}
 {% set textarea__wrapper_classes = textarea__wrapper_attributes.class|default([]) %}
 {% if textarea__wrapper_classes is not iterable %}
   {% set textarea__wrapper_classes = [textarea__wrapper_classes] %}
@@ -24,9 +21,6 @@
 {% set textarea__wrapper_attributes = textarea__wrapper_attributes|merge({class: bem(null, [], null, textarea__wrapper_classes)}) %}
 <div {{ add_attributes(textarea__wrapper_attributes) }}>
   {% set textarea__attributes = textarea__attributes|default([]) %}
-  {% if textarea__attributes.toArray is defined %}
-    {% set textarea__attributes = textarea__attributes.toArray() %}
-  {% endif %}
   {% set textarea__classes = textarea__attributes.class|default([]) %}
   {% if textarea__classes is not iterable %}
     {% set textarea__classes = [textarea__classes] %}

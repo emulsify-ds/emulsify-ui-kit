@@ -13,9 +13,6 @@
 {% set select__dropdown_attributes = {class: bem('form-item__dropdown')} %}
 <div {{ add_attributes(select__dropdown_attributes) }}>
   {% set select__attributes = select__attributes|default([]) %}
-  {% if select__attributes.toArray is defined %}
-    {% set select__attributes = select__attributes.toArray() %}
-  {% endif %}
   {% set select__classes = select__attributes.class|default([]) %}
   {% if select__classes is not iterable %}
     {% set select__classes = [select__classes] %}

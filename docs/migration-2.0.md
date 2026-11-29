@@ -290,7 +290,7 @@ Set the label or text props in the integration when a page uses a different lang
 
 ### Twig attributes and classes
 
-Pass Drupal's attributes as a plain map in the component's own `<block>__attributes` prop. Use the same wiring for a path include and an SDC ID, with an isolated context.
+Pass plain attribute maps in the component's own `<block>__attributes` prop, including for nested items and form partials. An integration that passes a Drupal Attribute object directly must convert it first. Use the same wiring for a path include and an SDC ID, with an isolated context. WordPress and standalone Twig callers can supply ordinary arrays or maps.
 
 ```twig
 {{ include('@components/offcanvas/offcanvas.twig', {

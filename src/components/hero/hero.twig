@@ -23,9 +23,6 @@
 {% set media_type = hero__media_type in ['video', 'none'] ? hero__media_type : 'image' %}
 {% set hero_heading_id = hero__id ? 'hero-heading-' ~ hero__id : null %}
 {% set hero__attributes = hero__attributes|default([]) %}
-{% if hero__attributes.toArray is defined %}
-  {% set hero__attributes = hero__attributes.toArray() %}
-{% endif %}
 {% set hero__attributes = hero__attributes|merge({
   'aria-labelledby': hero_heading_id ?: hero__attributes['aria-labelledby']|default(null),
 }) %}

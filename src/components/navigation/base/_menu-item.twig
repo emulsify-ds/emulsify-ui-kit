@@ -2,13 +2,7 @@
 {% set item_label = menu_item.title|default(menu_item.text|default('')) %}
 {% set item_url = menu_item.url|default(menu_item.href|default(''))|trim %}
 {% set menu_item__attributes = menu_item['attributes']|default([]) %}
-{% if menu_item__attributes.toArray is defined %}
-  {% set menu_item__attributes = menu_item__attributes.toArray() %}
-{% endif %}
 {% set menu_item__link_attributes = menu_item.link_attributes|default([]) %}
-{% if menu_item__link_attributes.toArray is defined %}
-  {% set menu_item__link_attributes = menu_item__link_attributes.toArray() %}
-{% endif %}
 {% set is_current = menu_item.current|default(menu_item.is_active|default(false)) %}
 {% set has_destination = item_url and (item_url != '#' or not menu_item__submenu_id) %}
 {% set scheme = item_url|split(':')|first %}

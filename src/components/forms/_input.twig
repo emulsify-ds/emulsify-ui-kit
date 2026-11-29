@@ -11,9 +11,6 @@
  */
 #}
 {% set input__attributes = input__attributes|default([]) %}
-{% if input__attributes.toArray is defined %}
-  {% set input__attributes = input__attributes.toArray() %}
-{% endif %}
 {% set input__classes = input__attributes.class|default([]) %}
 {% if input__classes is not iterable %}
   {% set input__classes = [input__classes] %}

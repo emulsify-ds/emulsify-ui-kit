@@ -4,9 +4,6 @@
  # main__blockname, main__modifiers, main__additional_classes, main__attributes.
  #}
 {% set main__attributes = main__attributes|default([]) %}
-{% if main__attributes.toArray is defined %}
-  {% set main__attributes = main__attributes.toArray() %}
-{% endif %}
 {% set main__attributes = main__attributes|merge({'data-menu-collapse-on-overflow': 'true'}) %}
 {{ include('@components/navigation/base/menu.twig', {
   menu__id: main__id|default('main-nav'),

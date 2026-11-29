@@ -21,9 +21,6 @@
 {% set banner_heading_level = banner__heading_level in [2, 3, 4, 5, 6] ? banner__heading_level : 2 %}
 {% set banner_heading_id = banner__id is not empty and banner__heading ? 'banner-heading-' ~ banner__id : null %}
 {% set banner__attributes = banner__attributes|default([]) %}
-{% if banner__attributes.toArray is defined %}
-  {% set banner__attributes = banner__attributes.toArray() %}
-{% endif %}
 {% if banner_heading_id %}
   {% set banner__attributes = banner__attributes|merge({ 'aria-labelledby': banner_heading_id }) %}
 {% endif %}

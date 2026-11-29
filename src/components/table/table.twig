@@ -8,9 +8,6 @@
  #}
 {% set table__base_class = table__base_class|default('table') %}
 {% set table__attributes = table__attributes|default([]) %}
-{% if table__attributes.toArray is defined %}
-  {% set table__attributes = table__attributes.toArray() %}
-{% endif %}
 {% set table__classes = table__attributes.class|default([]) %}
 {% if table__classes is not iterable %}
   {% set table__classes = [table__classes] %}
@@ -53,18 +50,12 @@
     {% endif %}
     {% for group in table__colgroups|default([]) %}
       {% set table__colgroup_attributes = group['attributes']|default([]) %}
-      {% if table__colgroup_attributes.toArray is defined %}
-        {% set table__colgroup_attributes = table__colgroup_attributes.toArray() %}
-      {% endif %}
       {% set table__colgroup_attributes = table__colgroup_attributes|merge({
         class: bem('', [], table__base_class, table__colgroup_attributes.class|default([])),
       }) %}
       <colgroup {{ add_attributes(table__colgroup_attributes) }}>
         {% for column in group.cols|default([]) %}
           {% set table__column_attributes = column['attributes']|default([]) %}
-          {% if table__column_attributes.toArray is defined %}
-            {% set table__column_attributes = table__column_attributes.toArray() %}
-          {% endif %}
           {% set table__column_attributes = table__column_attributes|merge({
             class: bem('', [], table__base_class, table__column_attributes.class|default([])),
           }) %}
@@ -77,9 +68,6 @@
         <{{ section }}>
           {% for row in rows %}
             {% set table__row_attributes = row['attributes']|default([]) %}
-            {% if table__row_attributes.toArray is defined %}
-              {% set table__row_attributes = table__row_attributes.toArray() %}
-            {% endif %}
             {% set table__row_attributes = table__row_attributes|merge({
               class: bem('', [], table__base_class, table__row_attributes.class|default([])),
             }) %}

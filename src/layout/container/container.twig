@@ -67,9 +67,6 @@
 
 {% set container__modifiers = container__modifiers|default([]) %}
 {% set container__attributes = container__attributes|default([]) %}
-{% if container__attributes.toArray is defined %}
-  {% set container__attributes = container__attributes.toArray() %}
-{% endif %}
 {% if container__bg_color is same as(true) or container__bg_color is same as('true') %}
   {% set container__modifiers = container__modifiers|merge(['with-bg']) %}
   {% set container__attributes = container__attributes|merge({'data-component-bg': 'true'}) %}
@@ -137,9 +134,6 @@
 <{{ container__element }} {{ add_attributes(container__attributes) }}>
   {% block container__prefix %}{% endblock %}
   {% set container__inner__attributes = container__inner__attributes|default([]) %}
-  {% if container__inner__attributes.toArray is defined %}
-    {% set container__inner__attributes = container__inner__attributes.toArray() %}
-  {% endif %}
   {% set container__inner_classes = container__inner__attributes.class|default([]) %}
   {% if container__inner_classes is not iterable %}
     {% set container__inner_classes = [container__inner_classes] %}

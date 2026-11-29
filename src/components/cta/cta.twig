@@ -30,9 +30,6 @@
 {% endfor %}
 {% set cta__icon_position = cta__icon_position == 'left' ? 'left' : 'right' %}
 {% set cta__attributes = cta__attributes|default([]) %}
-{% if cta__attributes.toArray is defined %}
-  {% set cta__attributes = cta__attributes.toArray() %}
-{% endif %}
 {% set cta__classes = cta__attributes.class|default([]) %}
 {% set cta__classes = cta__classes is iterable ? cta__classes : [cta__classes] %}
 {% set cta__extra_classes = cta__additional_classes|default([])|merge(cta__blockname ? ['cta'] : [])|merge(cta__classes) %}

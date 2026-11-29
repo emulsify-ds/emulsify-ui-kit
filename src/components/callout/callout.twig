@@ -24,9 +24,6 @@
 
 {% set callout__base_class = callout__base_class|default('callout') %}
 {% set callout__attributes = callout__attributes|default([]) %}
-{% if callout__attributes.toArray is defined %}
-  {% set callout__attributes = callout__attributes.toArray() %}
-{% endif %}
 
 {% set actions %}
   {% set action_count = 0 %}

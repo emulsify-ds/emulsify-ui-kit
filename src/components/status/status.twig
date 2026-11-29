@@ -70,9 +70,6 @@
 
 {% if groups|trim %}
   {% set status__attributes = status__attributes|default([]) %}
-  {% if status__attributes.toArray is defined %}
-    {% set status__attributes = status__attributes.toArray() %}
-  {% endif %}
   {% set status__classes = status__attributes.class|default([]) %}
   {% if status__classes is not iterable %}
     {% set status__classes = [status__classes] %}

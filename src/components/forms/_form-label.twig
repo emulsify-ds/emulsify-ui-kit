@@ -16,9 +16,6 @@
 
 {% if title is not empty or required -%}
   {% set form_label__attributes = form_label__attributes|default([]) %}
-  {% if form_label__attributes.toArray is defined %}
-    {% set form_label__attributes = form_label__attributes.toArray() %}
-  {% endif %}
   {% set form_label__classes = form_label__attributes.class|default([]) %}
   {% if form_label__classes is not iterable %}
     {% set form_label__classes = [form_label__classes] %}

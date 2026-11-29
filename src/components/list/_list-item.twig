@@ -14,9 +14,6 @@
 {% set list__item_modifiers = list__item__modifiers|default(list__item_object ? list__item.modifiers|default([]) : []) %}
 {% set list__item_classes = list__item__additional_classes|default(list__item_object ? list__item.additional_classes|default([]) : []) %}
 {% set list__item__attributes = (list__item__attributes ?? (list__item_object ? list__item['attributes']|default([]) : []))|default([]) %}
-{% if list__item__attributes.toArray is defined %}
-  {% set list__item__attributes = list__item__attributes.toArray() %}
-{% endif %}
 {% set list__item_caller_classes = list__item__attributes.class|default([]) %}
 {% if list__item_caller_classes is not iterable %}
   {% set list__item_caller_classes = [list__item_caller_classes] %}

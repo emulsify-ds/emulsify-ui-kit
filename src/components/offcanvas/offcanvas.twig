@@ -31,9 +31,6 @@
 {% set theme = offcanvas__theme|default('') %}
 {% set variation = offcanvas__theme__variation|default(theme in ['light', 'dark'] ? theme : 'light') %}
 {% set offcanvas__attributes = offcanvas__attributes|default([]) %}
-{% if offcanvas__attributes.toArray is defined %}
-  {% set offcanvas__attributes = offcanvas__attributes.toArray() %}
-{% endif %}
 {% set offcanvas__classes = offcanvas__attributes.class|default([]) %}
 {% if offcanvas__classes is not iterable %}
   {% set offcanvas__classes = [offcanvas__classes] %}

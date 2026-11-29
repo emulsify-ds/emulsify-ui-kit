@@ -73,7 +73,7 @@ function scaffold(name, section) {
     [attributes]: {
       type: ['object', 'null'],
       title: 'Attributes',
-      description: 'Caller attributes for the outermost element.',
+      description: 'Plain map of caller attributes for the outermost element.',
     },
   };
   const containerKey = (key) =>
@@ -151,9 +151,6 @@ ${Object.entries(properties)
 
 {% set ${baseClass} = ${baseClass}|default('${name}') %}
 {% set ${attributes} = ${attributes}|default([]) %}
-{% if ${attributes}.toArray is defined %}
-  {% set ${attributes} = ${attributes}.toArray() %}
-{% endif %}
 ${section ? sectionMarkup : rootMarkup}`;
   const docsText = `## Overview
 

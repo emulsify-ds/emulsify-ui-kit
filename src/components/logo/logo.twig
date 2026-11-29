@@ -17,9 +17,6 @@
   {% endif %}
 
   {% set logo__attributes = logo__attributes|default([]) %}
-  {% if logo__attributes.toArray is defined %}
-    {% set logo__attributes = logo__attributes.toArray() %}
-  {% endif %}
   {% set logo__classes = logo__attributes.class|default([]) %}
   {% if logo__classes is not iterable %}
     {% set logo__classes = [logo__classes] %}

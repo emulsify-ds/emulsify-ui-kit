@@ -27,9 +27,6 @@
 
 {% if sources or transcript_url %}
   {% set audio_player__attributes = audio_player__attributes|default([]) %}
-  {% if audio_player__attributes.toArray is defined %}
-    {% set audio_player__attributes = audio_player__attributes.toArray() %}
-  {% endif %}
   {% set audio_player__classes = audio_player__attributes.class|default([]) %}
   {% if audio_player__classes is not iterable %}
     {% set audio_player__classes = [audio_player__classes] %}

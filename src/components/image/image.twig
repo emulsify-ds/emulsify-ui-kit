@@ -22,9 +22,6 @@
   {% set image__root = image__has_figure ? 'figure' : (image__has_link ? 'link' : (image__has_picture ? 'picture' : 'img')) %}
 
   {% set image__attributes = image__attributes|default([]) %}
-  {% if image__attributes.toArray is defined %}
-    {% set image__attributes = image__attributes.toArray() %}
-  {% endif %}
   {% set image__classes = image__attributes.class|default([]) %}
   {% if image__classes is not iterable %}
     {% set image__classes = [image__classes] %}

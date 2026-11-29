@@ -8,9 +8,6 @@
 #}
 {% set placeholder__base_class = placeholder__base_class|default('placeholder') %}
 {% set placeholder__attributes = placeholder__attributes|default([]) %}
-{% if placeholder__attributes.toArray is defined %}
-  {% set placeholder__attributes = placeholder__attributes.toArray() %}
-{% endif %}
 {% set placeholder__classes = placeholder__attributes.class|default([]) %}
 {% if placeholder__classes is not iterable %}
   {% set placeholder__classes = [placeholder__classes] %}

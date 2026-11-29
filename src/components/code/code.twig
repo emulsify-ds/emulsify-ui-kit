@@ -6,9 +6,6 @@
  #}
 {% set code__base_class = code__base_class|default('code') %}
 {% set code__attributes = code__attributes|default([]) %}
-{% if code__attributes.toArray is defined %}
-  {% set code__attributes = code__attributes.toArray() %}
-{% endif %}
 {% set code__classes = code__attributes.class|default([]) %}
 {% if code__classes is not iterable %}
   {% set code__classes = [code__classes] %}

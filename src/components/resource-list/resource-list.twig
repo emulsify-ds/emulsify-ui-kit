@@ -16,9 +16,6 @@
 {% set resource_list_heading_level = resource_list__heading_level in [2, 3, 4, 5, 6] ? resource_list__heading_level : 2 %}
 {% set resource_list_heading_id = resource_list_heading and resource_list__id is not empty ? 'resource-list-heading-' ~ resource_list__id : null %}
 {% set resource_list__attributes = resource_list__attributes|default([]) %}
-{% if resource_list__attributes.toArray is defined %}
-  {% set resource_list__attributes = resource_list__attributes.toArray() %}
-{% endif %}
 {% if resource_list_heading_id %}
   {% set resource_list__attributes = resource_list__attributes|merge({ 'aria-labelledby': resource_list_heading_id }) %}
 {% endif %}

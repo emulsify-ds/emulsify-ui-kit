@@ -24,9 +24,6 @@
 
 {% if (video__type == 'embed' and video__embed_url) or (video__type == 'html5' and video__sources is not empty) %}
   {% set video__attributes = video__attributes|default([]) %}
-  {% if video__attributes.toArray is defined %}
-    {% set video__attributes = video__attributes.toArray() %}
-  {% endif %}
   {% set video__classes = video__attributes.class|default([]) %}
   {% set video__classes = video__classes is iterable ? video__classes : [video__classes] %}
   {% set video__classes = ['video']|merge(video__classes)|merge(video__additional_classes|default([]))|merge(['js-video']) %}

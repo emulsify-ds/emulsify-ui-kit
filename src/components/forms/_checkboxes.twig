@@ -13,9 +13,6 @@
  This is identical to core/modules/system/templates/container.html.twig
 #}
 {% set checkboxes__attributes = checkboxes__attributes|default([]) %}
-{% if checkboxes__attributes.toArray is defined %}
-  {% set checkboxes__attributes = checkboxes__attributes.toArray() %}
-{% endif %}
 {% set checkboxes__classes = checkboxes__attributes.class|default([]) %}
 {% if checkboxes__classes is not iterable %}
   {% set checkboxes__classes = [checkboxes__classes] %}

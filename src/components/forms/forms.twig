@@ -8,9 +8,6 @@
  #}
 {% set forms__base_class = forms__base_class|default('forms') %}
 {% set forms__attributes = forms__attributes|default([]) %}
-{% if forms__attributes.toArray is defined %}
-  {% set forms__attributes = forms__attributes.toArray() %}
-{% endif %}
 {% set forms__classes = forms__attributes.class|default([]) %}
 {% if forms__classes is not iterable %}
   {% set forms__classes = [forms__classes] %}

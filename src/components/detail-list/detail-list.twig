@@ -20,9 +20,6 @@
 
 {% set detail_list__base_class = detail_list__base_class|default('detail-list') %}
 {% set detail_list__attributes = detail_list__attributes|default([]) %}
-{% if detail_list__attributes.toArray is defined %}
-  {% set detail_list__attributes = detail_list__attributes.toArray() %}
-{% endif %}
 
 {% set detail_list__suffix_markup %}
   {% block detail_list__suffix_content %}{{ detail_list__suffix_content }}{% endblock %}

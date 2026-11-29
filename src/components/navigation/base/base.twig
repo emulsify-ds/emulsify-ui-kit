@@ -6,9 +6,6 @@
  # Slot: base__items_content supplies the top-level list items.
  #}
 {% set base__attributes = base__attributes|default([]) %}
-{% if base__attributes.toArray is defined %}
-  {% set base__attributes = base__attributes.toArray() %}
-{% endif %}
 {% set items_content %}
   {% block base__items_content %}{{ base__items_content }}{% endblock %}
 {% endset %}

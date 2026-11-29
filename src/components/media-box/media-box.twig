@@ -71,9 +71,6 @@
 {% endset %}
 
 {% set media_box__attributes = media_box__attributes|default([]) %}
-{% if media_box__attributes.toArray is defined %}
-  {% set media_box__attributes = media_box__attributes.toArray() %}
-{% endif %}
 
 {% set media_box__markup %}
   {% if media_box__content|trim %}

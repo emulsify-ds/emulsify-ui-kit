@@ -16,9 +16,6 @@
 {% set header_id = header__id|default('site-header')|trim ?: 'site-header' %}
 {% set menu_label = header__menu_label|default('Menu') %}
 {% set header__attributes = header__attributes|default([]) %}
-{% if header__attributes.toArray is defined %}
-  {% set header__attributes = header__attributes.toArray() %}
-{% endif %}
 {% set header__classes = header__attributes.class|default([]) %}
 {% if header__classes is not iterable %}
   {% set header__classes = [header__classes] %}

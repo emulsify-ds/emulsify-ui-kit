@@ -3,9 +3,6 @@
  #}
 {% set cell = table_cell.content is defined ? table_cell : { content: table_cell } %}
 {% set table__cell_attributes = cell['attributes']|default([]) %}
-{% if table__cell_attributes.toArray is defined %}
-  {% set table__cell_attributes = table__cell_attributes.toArray() %}
-{% endif %}
 {% set table__cell_classes = table__cell_attributes.class|default([]) %}
 {% if table__cell_classes is not iterable %}
   {% set table__cell_classes = [table__cell_classes] %}

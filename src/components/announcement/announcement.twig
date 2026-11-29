@@ -16,9 +16,6 @@
 
 {% set announcement__base_class = announcement__base_class|default('announcement') %}
 {% set announcement__attributes = announcement__attributes|default([]) %}
-{% if announcement__attributes.toArray is defined %}
-  {% set announcement__attributes = announcement__attributes.toArray() %}
-{% endif %}
 {% set announcement__classes = announcement__attributes.class|default([]) %}
 {% if announcement__classes is not iterable %}
   {% set announcement__classes = [announcement__classes] %}

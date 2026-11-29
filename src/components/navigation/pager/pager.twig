@@ -26,9 +26,6 @@
 {% if page_numbers is not empty or pager_items.first.href or pager_items.previous.href or pager_items.next.href or pager_items.last.href %}
   {% set pager__base_class = pager__base_class|default('pager') %}
   {% set pager__attributes = pager__attributes|default([]) %}
-  {% if pager__attributes.toArray is defined %}
-    {% set pager__attributes = pager__attributes.toArray() %}
-  {% endif %}
   {% set classes = pager__attributes.class|default([]) %}
   {% set classes = classes is iterable ? classes : [classes] %}
   {% set classes = pager__additional_classes|default([])|merge(classes)|merge(pager__blockname ? [pager__base_class] : []) %}
@@ -54,9 +51,6 @@
             {% set page = pages[number]|default({}) %}
             {% set is_current = pager_current != '' and pager_current == number ~ '' %}
             {% set pager__link_attributes = page['attributes']|default([]) %}
-            {% if pager__link_attributes.toArray is defined %}
-              {% set pager__link_attributes = pager__link_attributes.toArray() %}
-            {% endif %}
             {% set item_classes = pager__link_attributes.class|default([]) %}
             {% set item_classes = item_classes is iterable ? item_classes : [item_classes] %}
             {% set pager__link_attributes = pager__link_attributes|merge({
@@ -83,9 +77,6 @@
           {% set item = pager_items[position] %}
           {% set control = controls[position] %}
           {% set pager__link_attributes = item['attributes']|default([]) %}
-          {% if pager__link_attributes.toArray is defined %}
-            {% set pager__link_attributes = pager__link_attributes.toArray() %}
-          {% endif %}
           {% set item_classes = pager__link_attributes.class|default([]) %}
           {% set item_classes = item_classes is iterable ? item_classes : [item_classes] %}
           {% set pager__link_attributes = pager__link_attributes|merge({

@@ -19,9 +19,6 @@
 
 {% set search__base_class = search__base_class|default('search') %}
 {% set search__attributes = search__attributes|default([]) %}
-{% if search__attributes.toArray is defined %}
-  {% set search__attributes = search__attributes.toArray() %}
-{% endif %}
 {% set search__classes = search__attributes.class|default([]) %}
 {% set search__classes = search__classes is iterable ? search__classes : [search__classes] %}
 {% set search__classes = search__additional_classes|default([])|merge(search__classes)|merge(search__blockname ? [search__base_class] : [])|merge(['js-search']) %}

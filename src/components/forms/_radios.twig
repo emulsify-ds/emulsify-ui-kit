@@ -11,9 +11,6 @@
  */
 #}
 {% set radios__attributes = radios__attributes|default([]) %}
-{% if radios__attributes.toArray is defined %}
-  {% set radios__attributes = radios__attributes.toArray() %}
-{% endif %}
 {% set radios__classes = radios__attributes.class|default([]) %}
 {% if radios__classes is not iterable %}
   {% set radios__classes = [radios__classes] %}

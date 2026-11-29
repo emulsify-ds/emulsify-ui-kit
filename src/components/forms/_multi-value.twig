@@ -22,9 +22,6 @@
 #}
 {% if multiple %}
   {% set multi_value__attributes = multi_value__attributes|default([]) %}
-  {% if multi_value__attributes.toArray is defined %}
-    {% set multi_value__attributes = multi_value__attributes.toArray() %}
-  {% endif %}
   {% set multi_value__classes = multi_value__attributes.class|default([]) %}
   {% if multi_value__classes is not iterable %}
     {% set multi_value__classes = [multi_value__classes] %}
@@ -34,9 +31,6 @@
     {{ table }}
     {% if description.content %}
       {% set multi_value__description_attributes = description['attributes']|default([]) %}
-      {% if multi_value__description_attributes.toArray is defined %}
-        {% set multi_value__description_attributes = multi_value__description_attributes.toArray() %}
-      {% endif %}
       {% set multi_value__description_classes = multi_value__description_attributes.class|default([]) %}
       {% if multi_value__description_classes is not iterable %}
         {% set multi_value__description_classes = [multi_value__description_classes] %}

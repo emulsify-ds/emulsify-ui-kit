@@ -23,9 +23,6 @@
 
 {% set page_title__base_class = page_title__base_class|default('page-title') %}
 {% set page_title__attributes = page_title__attributes|default([]) %}
-{% if page_title__attributes.toArray is defined %}
-  {% set page_title__attributes = page_title__attributes.toArray() %}
-{% endif %}
 
 {% set breadcrumbs %}
   {% block page_title__breadcrumbs_content %}{{ page_title__breadcrumbs_content }}{% endblock %}

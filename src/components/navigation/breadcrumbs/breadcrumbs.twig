@@ -9,9 +9,6 @@
 {% if trail %}
   {% set breadcrumbs__base_class = breadcrumbs__base_class|default('breadcrumbs') %}
   {% set breadcrumbs__attributes = breadcrumbs__attributes|default([]) %}
-  {% if breadcrumbs__attributes.toArray is defined %}
-    {% set breadcrumbs__attributes = breadcrumbs__attributes.toArray() %}
-  {% endif %}
   {% set classes = breadcrumbs__attributes.class|default([]) %}
   {% set classes = classes is iterable ? classes : [classes] %}
   {% set classes = breadcrumbs__additional_classes|default([])|merge(classes)|merge(breadcrumbs__blockname ? [breadcrumbs__base_class] : []) %}

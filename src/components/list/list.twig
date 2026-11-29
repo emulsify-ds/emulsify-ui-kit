@@ -12,9 +12,6 @@
 {% set list__base_class = list__base_class|default('list') %}
 {% set list__modifiers = list__modifiers|default([]) %}
 {% set list__attributes = list__attributes|default([]) %}
-{% if list__attributes.toArray is defined %}
-  {% set list__attributes = list__attributes.toArray() %}
-{% endif %}
 {% set list__style = 'default' %}
 {% if 'inline' in list__modifiers %}
   {% set list__style = 'inline' %}

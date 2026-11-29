@@ -7,9 +7,6 @@
 {% import '@components/navigation/base/_menu-list.twig' as menu_list %}
 {% set menu__base_class = menu__base_class|default('menu') %}
 {% set menu__attributes = menu__attributes|default([]) %}
-{% if menu__attributes.toArray is defined %}
-  {% set menu__attributes = menu__attributes.toArray() %}
-{% endif %}
 {% set nav_id = menu__id|default(menu__attributes.id|default(menu__base_class)) %}
 {% set nav_label = menu__name|default('Navigation') %}
 {% set panel_id = nav_id ~ '--panel' %}

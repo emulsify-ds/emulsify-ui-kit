@@ -45,9 +45,6 @@
 
 {% if tags_rendered_items|trim %}
   {% set tags__attributes = tags__attributes|default([]) %}
-  {% if tags__attributes.toArray is defined %}
-    {% set tags__attributes = tags__attributes.toArray() %}
-  {% endif %}
   {% set tags__classes = tags__attributes.class|default([]) %}
   {% if tags__classes is not iterable %}
     {% set tags__classes = [tags__classes] %}

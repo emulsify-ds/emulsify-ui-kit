@@ -14,9 +14,6 @@
  #}
 {% set stats_group__base_class = stats_group__base_class|default('stats-group') %}
 {% set stats_group__attributes = stats_group__attributes|default([]) %}
-{% if stats_group__attributes.toArray is defined %}
-  {% set stats_group__attributes = stats_group__attributes.toArray() %}
-{% endif %}
 
 {% set statistics %}
   {% block stats_group__items_content %}
