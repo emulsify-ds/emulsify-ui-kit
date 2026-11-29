@@ -15,8 +15,8 @@
 .search__form {
   display: flex;
   flex-wrap: wrap;
-  align-items: flex-end;
   gap: space(8);
+  align-items: flex-end;
 }
 
 .search__field {
@@ -39,9 +39,9 @@
   padding: space(8) space(12);
   border: space(2) solid var(--clr-body);
   border-radius: var(--r-sm);
+  font: inherit;
   color: var(--clr-body);
   background: var(--clr-background);
-  font: inherit;
 
   &::placeholder {
     color: var(--clr-body);

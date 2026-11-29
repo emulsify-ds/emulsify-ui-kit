@@ -8,13 +8,14 @@
   padding: var(--aside-padding, #{space(24)});
   border: var(--bw-sm) solid var(--aside-border-color, var(--clr-border));
   border-radius: var(--r-md);
+  color: var(--clr-body);
+  overflow-wrap: anywhere;
   background-color: var(
     --aside-background,
     color-mix(in srgb, var(--clr-link) 5%, var(--clr-background))
   );
-  color: var(--clr-body);
-  overflow-wrap: anywhere;
 
+  // stylelint-disable-next-line order/order -- Keep generated descendant rules after the aside declarations.
   @include detail-list-list;
 }
 

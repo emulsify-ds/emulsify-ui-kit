@@ -55,9 +55,9 @@
       color-mix(in srgb, var(--clr-body) 60%, var(--clr-background))
     );
   border-radius: var(--r-sm);
+  font: inherit;
   color: var(--clr-body);
   background-color: var(--clr-background);
-  font: inherit;
 
   &::placeholder {
     color: color-mix(in srgb, var(--clr-body) 75%, var(--clr-background));

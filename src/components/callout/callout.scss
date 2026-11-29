@@ -6,11 +6,11 @@
   gap: space(24);
   padding: space(24);
   border-radius: var(--callout-radius, var(--r-md));
+  color: var(--clr-body);
   background: var(
     --callout-background,
     color-mix(in srgb, var(--clr-link) 5%, var(--clr-background))
   );
-  color: var(--clr-body);
 
   @include breakpoint('md') {
     flex-flow: row wrap;

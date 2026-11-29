@@ -22,11 +22,12 @@ $container-spacings: (
 );
 
 .container {
-  inline-size: 100%;
   position: relative;
   container-type: inline-size;
+  inline-size: 100%;
   color: var(--clr-body);
 
+  // stylelint-disable-next-line order/order -- Keep the container declarations before the mixin's breakpoint rules.
   @include section-padding;
 
   @each $spacing, $multiplier in $container-spacings {
@@ -49,12 +50,12 @@ $container-spacings: (
 }
 
 .container__inner {
+  container-type: inline-size;
   box-sizing: border-box;
   inline-size: min(92%, var(--content-width));
   min-inline-size: 0;
   max-inline-size: 100%;
   margin-inline: auto;
-  container-type: inline-size;
 
   .container[data-component-width='narrow'] > & {
     inline-size: min(92%, var(--content-width-narrow));
@@ -154,9 +155,9 @@ $container-spacings: (
 }
 
 .container__link {
-  justify-self: start;
   display: inline-grid;
   align-items: center;
+  justify-self: start;
   min-block-size: space(24);
   color: var(--clr-link);
   text-decoration: underline;

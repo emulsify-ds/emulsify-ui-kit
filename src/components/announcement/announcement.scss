@@ -3,14 +3,14 @@
 .announcement {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  align-items: center;
   gap: space(16);
+  align-items: center;
   padding: space(24);
   border-inline-start: var(--bw-lg) solid
     var(--announcement-accent, var(--clr-link));
-  background-color: var(--announcement-background, var(--clr-background));
   color: var(--clr-body);
   overflow-wrap: anywhere;
+  background-color: var(--announcement-background, var(--clr-background));
 
   &[data-announcement-variant='tint'] {
     background-color: var(
@@ -32,8 +32,8 @@
 
 .announcement__body {
   display: flex;
-  align-items: flex-start;
   gap: space(16);
+  align-items: flex-start;
 }
 
 .announcement__text {
@@ -58,8 +58,8 @@
 .announcement__actions {
   display: flex;
   flex-wrap: wrap;
-  align-items: center;
   gap: space(12);
+  align-items: center;
 
   &:not(:has(> :not([hidden]))),
   > [hidden] {

@@ -18,6 +18,7 @@
   color: var(--clr-link);
   overflow-wrap: anywhere;
 
+  // stylelint-disable-next-line order/order -- Keep the base link declarations before the mixin's nested rules.
   @include link-underline;
 
   &:where(:hover, :focus-visible) {

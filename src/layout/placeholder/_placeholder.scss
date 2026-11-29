@@ -1,9 +1,9 @@
 @use '../../base' as *;
 
 .placeholder {
-  color: var(--clr-body);
-  border: var(--bw-md) dashed currentColor;
   padding: clamp(#{space(16)}, 5cqi, #{space(48)});
+  border: var(--bw-md) dashed currentColor;
+  color: var(--clr-body);
   text-align: center;
 
   &__content {

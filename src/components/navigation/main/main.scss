@@ -38,8 +38,8 @@
     padding: space(8);
     border: var(--bw-sm) solid var(--clr-border);
     border-radius: var(--r-sm);
-    background: var(--main-nav-panel-background, var(--clr-background));
     white-space: normal;
+    background: var(--main-nav-panel-background, var(--clr-background));
   }
 
   &[data-menu-measuring='true'] > .main-nav__menu-list-wrapper {

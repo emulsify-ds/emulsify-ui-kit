@@ -3,9 +3,9 @@
 .header {
   position: relative;
   container-type: inline-size;
+  border-block-end: var(--bw-sm) solid var(--header-border, var(--clr-border));
   color: var(--clr-body);
   background-color: var(--header-background, var(--clr-background));
-  border-block-end: var(--bw-sm) solid var(--header-border, var(--clr-border));
 }
 
 .header__bar {
@@ -13,8 +13,8 @@
 
   display: flex;
   flex-wrap: wrap;
-  align-items: center;
   gap: space(12);
+  align-items: center;
   padding: space(12) space(16);
 
   @include breakpoint('lg') {

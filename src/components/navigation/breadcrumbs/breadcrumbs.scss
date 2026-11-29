@@ -3,18 +3,18 @@
 .breadcrumbs__list {
   display: flex;
   flex-wrap: wrap;
-  align-items: center;
   gap: space(4) space(8);
+  align-items: center;
   margin: 0;
   padding: 0;
-  list-style: none;
   color: var(--clr-body);
+  list-style: none;
 }
 
 .breadcrumbs__item {
   display: flex;
-  align-items: center;
   gap: space(8);
+  align-items: center;
   min-inline-size: 0;
   overflow-wrap: anywhere;
 

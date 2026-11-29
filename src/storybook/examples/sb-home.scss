@@ -1,24 +1,24 @@
 @use '../../base' as *;
 
 .example {
-  background-color: var(--clr-background);
   color: var(--clr-body);
+  background-color: var(--clr-background);
 }
 
 .example__footer {
-  background-color: var(--clr-background);
   color: var(--clr-body);
+  background-color: var(--clr-background);
 }
 
 .example__footer-inner {
+  display: flex;
+  flex-wrap: wrap;
+  gap: space(24);
+  align-items: center;
   box-sizing: border-box;
   max-inline-size: var(--content-width-wide, 80rem);
   margin-inline: auto;
   padding: space(32);
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: space(24);
 }
 
 .example__footer .social-nav__menu-list,

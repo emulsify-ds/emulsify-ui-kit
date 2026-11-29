@@ -15,8 +15,8 @@
     .page-title[data-page-title-layout='inline'] &:has(.page-title__media) {
       grid-template-areas: 'copy media';
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      align-items: center;
       gap: space(48);
+      align-items: center;
 
       .page-title__copy {
         grid-area: copy;

@@ -18,8 +18,8 @@
 
 .resource-list__item {
   display: grid;
-  justify-items: start;
   gap: space(4);
+  justify-items: start;
   min-inline-size: 0;
   overflow-wrap: anywhere;
 }
@@ -27,8 +27,8 @@
 .resource-list__meta {
   display: flex;
   flex-wrap: wrap;
-  align-items: baseline;
   gap: space(4) space(12);
+  align-items: baseline;
   color: var(--clr-body);
 }
 
@@ -41,7 +41,7 @@
 .resource-list__link {
   display: inline-block;
   align-content: center;
-  min-block-size: space(24);
   min-inline-size: space(24);
   max-inline-size: 100%;
+  min-block-size: space(24);
 }

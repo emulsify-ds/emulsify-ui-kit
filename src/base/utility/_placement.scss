@@ -3,8 +3,8 @@
 
 @mixin grid-tracks($tracks: 12) {
   display: grid;
-  gap: var(--grid-spacing, #{space(40)});
   grid-template-columns: 1fr;
+  gap: var(--grid-spacing, #{space(40)});
 
   @include breakpoint('md') {
     grid-template-columns: repeat($tracks, 1fr);

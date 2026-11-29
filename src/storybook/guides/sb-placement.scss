@@ -10,10 +10,10 @@
   &__description,
   &__illustration {
     padding: space(16);
-    color: var(--clr-body);
-    background-color: var(--clr-background);
     border: var(--bw-sm) solid var(--clr-border);
+    color: var(--clr-body);
     overflow-wrap: anywhere;
+    background-color: var(--clr-background);
   }
 
   &__description {

@@ -1,9 +1,9 @@
 @use '../../../base' as *;
 
 :where(ul.form-item--checkboxes) {
-  list-style: none;
   margin: 0;
   padding: 0;
+  list-style: none;
 }
 
 :where(.form-item--checkboxes, .form-checkboxes) {
@@ -18,8 +18,8 @@
 ) {
   display: flex;
   flex-wrap: wrap;
-  align-items: center;
   gap: space(8);
+  align-items: center;
 }
 
 :where(.form-item, .form-item--checkbox__item) input[type='checkbox'] {

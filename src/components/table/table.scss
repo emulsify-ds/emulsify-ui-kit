@@ -3,16 +3,16 @@
 .table__scroll {
   @include focus;
 
-  max-inline-size: 100%;
-  min-inline-size: 0;
-  overflow-x: auto;
   scroll-padding-inline: space(8);
+  overflow-x: auto;
+  min-inline-size: 0;
+  max-inline-size: 100%;
 }
 
 .table,
 .text-field table {
-  inline-size: 100%;
   border-collapse: collapse;
+  inline-size: 100%;
   color: var(--clr-body);
   text-align: start;
 
@@ -25,8 +25,8 @@
   :is(td, th) {
     padding: space(12);
     border: var(--bw-sm) solid var(--clr-border);
-    vertical-align: top;
     text-align: start;
+    vertical-align: top;
   }
 
   th {
