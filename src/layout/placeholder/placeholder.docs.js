@@ -1,3 +1,7 @@
+/**
+ * @file Documents Placeholder in Storybook.
+ */
+
 export default {
   description: {
     component: `

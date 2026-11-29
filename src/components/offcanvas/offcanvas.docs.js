@@ -1,3 +1,7 @@
+/**
+ * @file Documents Offcanvas in Storybook.
+ */
+
 export default {
   description: {
     component: `

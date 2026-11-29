@@ -1,3 +1,7 @@
+/**
+ * @file Documents Social in Storybook.
+ */
+
 export default {
   description: {
     component: `

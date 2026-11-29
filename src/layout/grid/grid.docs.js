@@ -1,3 +1,7 @@
+/**
+ * @file Documents Grid in Storybook.
+ */
+
 const description = `
 ## Overview
 

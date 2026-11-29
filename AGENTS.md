@@ -24,7 +24,7 @@ Install the kit with Emulsify CLI 2.5.0 or later. [Installation commands](README
 | `npm run inspect:components` | Inspect components with Emulsify Core. |
 | `npm run a11y` | Build Storybook and run its accessibility audit. |
 | `npm run tokens:build` | Transform Figma tokens and rebuild the generated token files. |
-| `npm run new:component -- <name>` | Scaffold a component, its render test, and its manifest entry. Add `--section` for a Container wrapper. |
+| `npm run new:component -- <name>` | Scaffold a component, its render test, and its manifest entry. Add `--section` for a Container wrapper or `--behavior` for a documented behavior stub. |
 
 The Tests workflow runs validation, the WCAG 2.2 accessibility audit, and CLI install checks for Drupal and WordPress on pull requests. It builds Storybook for Percy when the workflow detects relevant changes. GitHub Pages runs `npm run storybook-build`. Create tokens runs `npm run tokens:build`, and Release runs `npm run test:release`.
 
@@ -213,6 +213,32 @@ Define one map per element directly above its tag, including inside loops. Set `
 Embed `@layout/container/container.twig` for sections and forward the shared props to the corresponding `container__*` keys. `__container__modifiers` maps to `container__modifiers`. Use `narrow`, `content`, `wide`, or `full` for width. Set vertical spacing through `container__spacing` and keep modifiers for component-specific classes. Put the composed markup in `container__content`. For repeated items with equal or focused columns, embed `@layout/grid/grid.twig` and render the direct grid items in `grid__content`.
 
 Include `@components/cta/cta.twig` for calls to action. Use an anchor for navigation, a button for actions, and a span for a presentational label inside a linked composite. Use a plain anchor for text links. The Base stylesheet provides their color, underline, and focus styles.
+
+## JavaScript documentation
+
+Begin each JavaScript file with a JSDoc `@file` block. In behavior files, name the static `js-` hooks, the data attributes read, and how the behavior handles keyboard input, focus, and ARIA state. Describe its `Drupal.behaviors` registration, `once()` keys, and cleanup.
+
+Document every function in behavior and helper files, including inner callbacks and lifecycle methods. Describe its purpose, add a typed and described `@param` for each input, and add `@returns` for functions that produce a value. Use inline comments for reasons such as sharing a delegated listener or keeping a disclosure's focus target available. Stories, docs, and tests use a short file overview.
+
+```js
+/**
+ * @file Resolves the panel named by a disclosure button.
+ */
+
+/**
+ * Finds the panel associated with a disclosure control.
+ *
+ * @param {HTMLButtonElement} button - Control that names its panel.
+ * @returns {HTMLElement|null} Panel in the same document, if present.
+ */
+function panelFor(button) {
+  // Follow the ARIA relationship so multiple disclosures can share a wrapper.
+  const id = button.getAttribute('aria-controls');
+  return id ? button.ownerDocument.getElementById(id) : null;
+}
+```
+
+Run `npm run lint` to check documentation. Use `npm run new:component -- <name> --behavior` to scaffold the file overview, lifecycle JSDoc, and static behavior hook.
 
 ## Styling
 

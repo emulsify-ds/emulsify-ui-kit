@@ -1,3 +1,7 @@
+/**
+ * @file Presents Examples/Basic examples in Storybook.
+ */
+
 import { renderTwig } from '@emulsify/core/storybook';
 import docs from './basic.docs.js';
 import template from './basic.twig';

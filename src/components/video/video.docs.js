@@ -1,3 +1,7 @@
+/**
+ * @file Documents Video in Storybook.
+ */
+
 export default {
   description: {
     component: `

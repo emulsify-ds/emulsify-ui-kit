@@ -1,3 +1,7 @@
+/**
+ * @file Documents Header in Storybook.
+ */
+
 export default {
   story: { inline: false, iframeHeight: '400px' },
   description: {

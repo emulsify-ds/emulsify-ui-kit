@@ -1,3 +1,7 @@
+/**
+ * @file Documents Link Group in Storybook.
+ */
+
 export default {
   description: {
     component: `

@@ -1,3 +1,7 @@
+/**
+ * @file Builds the kit token maps, CSS custom properties, and Storybook data.
+ */
+
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 
 import { expandTypesMap, register } from '@tokens-studio/sd-transforms';

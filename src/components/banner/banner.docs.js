@@ -1,3 +1,7 @@
+/**
+ * @file Documents Banner in Storybook.
+ */
+
 export default {
   description: {
     component: `

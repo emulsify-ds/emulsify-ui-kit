@@ -1,3 +1,7 @@
+/**
+ * @file Documents Basic in Storybook.
+ */
+
 export default {
   story: { inline: false, iframeHeight: '600px' },
   description: {

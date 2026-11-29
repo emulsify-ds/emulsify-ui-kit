@@ -1,3 +1,7 @@
+/**
+ * @file Presents Base/Icons examples in Storybook.
+ */
+
 import { renderTwig } from '@emulsify/core/storybook';
 import { withStorybookContainer } from '../../util/storybookContainer.js';
 import { createContainerThemeControls } from '../../util/storybookContainerControls.js';

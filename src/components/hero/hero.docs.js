@@ -1,3 +1,7 @@
+/**
+ * @file Documents Hero in Storybook.
+ */
+
 export default {
   description: {
     component: `

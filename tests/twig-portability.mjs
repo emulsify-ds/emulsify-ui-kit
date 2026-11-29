@@ -1,3 +1,7 @@
+/**
+ * @file Identifies CMS-specific syntax in shared Twig templates.
+ */
+
 // Built-ins from https://twig.symfony.com/doc/3.x/ and the twig/twig core and
 // escaper extensions. The reference also lists optional Twig Extra extensions.
 const names = (list) => new Set(list.trim().split(/\s+/));

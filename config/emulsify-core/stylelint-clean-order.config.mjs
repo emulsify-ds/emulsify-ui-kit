@@ -1,3 +1,7 @@
+/**
+ * @file Adapts clean-order property groups to Emulsify Core Stylelint formatting.
+ */
+
 import cleanOrder, { propertyGroups } from 'stylelint-config-clean-order/error';
 
 const [, { severity, unspecified }] =

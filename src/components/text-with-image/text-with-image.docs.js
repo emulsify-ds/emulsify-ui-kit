@@ -1,3 +1,7 @@
+/**
+ * @file Documents Text With Image in Storybook.
+ */
+
 export default {
   description: {
     component: `

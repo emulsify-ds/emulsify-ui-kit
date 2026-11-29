@@ -1,3 +1,7 @@
+/**
+ * @file Verifies Token Story rendering and supported inputs.
+ */
+
 import { contrastRatio, tokenRows } from './token-story.js';
 
 test('labels token rows with their copyable custom properties', () => {

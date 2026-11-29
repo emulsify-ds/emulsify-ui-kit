@@ -1,3 +1,7 @@
+/**
+ * @file Documents Accordion in Storybook.
+ */
+
 export default {
   description: {
     component: `

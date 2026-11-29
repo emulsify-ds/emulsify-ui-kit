@@ -1,3 +1,7 @@
+/**
+ * @file Verifies Image rendering and supported inputs.
+ */
+
 import { readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { URL } from 'node:url';

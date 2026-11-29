@@ -1,3 +1,7 @@
+/**
+ * @file Finds JavaScript and Sass package imports in installed component source.
+ */
+
 import { statSync } from 'node:fs';
 import { isBuiltin } from 'node:module';
 import { basename, dirname, extname, join, resolve } from 'node:path';

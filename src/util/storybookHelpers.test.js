@@ -1,3 +1,7 @@
+/**
+ * @file Verifies StorybookHelpers rendering and supported inputs.
+ */
+
 import { argsFromSchema } from './argsFromSchema.js';
 import { withStorybookContainer } from './storybookContainer.js';
 import {

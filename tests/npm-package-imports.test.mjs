@@ -1,3 +1,7 @@
+/**
+ * @file Checks how component package imports are identified.
+ */
+
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';

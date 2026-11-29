@@ -1,3 +1,7 @@
+/**
+ * @file Documents Tags in Storybook.
+ */
+
 export default {
   description: {
     component: `

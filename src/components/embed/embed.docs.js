@@ -1,3 +1,7 @@
+/**
+ * @file Documents Embed in Storybook.
+ */
+
 export default {
   description: {
     component: `

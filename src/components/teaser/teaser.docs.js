@@ -1,3 +1,7 @@
+/**
+ * @file Documents Teaser in Storybook.
+ */
+
 export default {
   description: {
     component: `
