@@ -75,6 +75,9 @@ jobs:
           - platform: wordpress
             name: Emulsify WordPress Starter
             directory: emulsify-wordpress-starter
+          - platform: none
+            name: Emulsify Standalone Starter
+            directory: emulsify-standalone-starter
     steps:
       - name: Checkout
         uses: actions/checkout@v7.0.1
@@ -161,6 +164,8 @@ jobs:
           NODE
       - name: Build installed starter
         working-directory: ${{ matrix.directory }}
+        env:
+          STARTER_PLATFORM: ${{ matrix.platform }}
         run: |
           if [ ! -d node_modules ]; then
             if [ -f package-lock.json ]; then
@@ -169,7 +174,11 @@ jobs:
               npm install
             fi
           fi
-          npm run build
+          if [ "$STARTER_PLATFORM" = none ]; then
+            npm run build --if-present
+          else
+            npm run build
+          fi
           npm run storybook-build --if-present
       - name: Package built Drupal starter
         if: matrix.platform == 'drupal'
