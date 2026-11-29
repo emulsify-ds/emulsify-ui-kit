@@ -272,6 +272,8 @@ for checkout, the version commit, tags, and the GitHub release; it falls back to
 
 Emulsify UI Kit is licensed under GPL-3.0-or-later. [License text](LICENSE)
 
+Inter is distributed under the SIL Open Font License 1.1. [Inter license](assets/fonts/inter/OFL.txt)
+
 The Sentinel font license permits redistribution in this repository, confirmed on 28 November 2026.
 
 ### Contributors
