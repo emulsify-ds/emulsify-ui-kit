@@ -38,10 +38,10 @@ Write short labels and descriptive link text. Reserve the primary action for the
 
 ### Drupal
 
-Include \`@components/aside/aside.twig\` with an isolated context and pass caller attributes as \`aside__attributes: attributes.toArray()\`. Pass values as text, numbers, or objects with \`content\` and an optional \`url\`. Supply up to two \`aside__ctas\` entries with \`content\`, \`url\`, and optional \`icon\` and \`icon_position\`. Render the Drupal content before passing it to the list slot.
+Include \`'emulsify-ui-kit:aside'\` with an isolated context and pass caller attributes as \`aside__attributes: attributes.toArray()\`. Pass values as text, numbers, or objects with \`content\` and an optional \`url\`. Supply up to two \`aside__ctas\` entries with \`content\`, \`url\`, and optional \`icon\` and \`icon_position\`. Render the Drupal content before passing it to the list slot.
 
 \`\`\`twig
-{{ include('@components/aside/aside.twig', {
+{{ include('emulsify-ui-kit:aside', {
   aside__attributes: attributes.toArray(),
   aside__label: 'Related information'|t,
   aside__items: [{ label: 'Location'|t, values: [venue] }],
@@ -53,7 +53,7 @@ Include \`@components/aside/aside.twig\` with an isolated context and pass calle
 Map a custom fields group to plain items with a label and a list of values. Use rendered markup for the list slot when the layout is custom.
 
 \`\`\`twig
-{{ include('project_machine_name:aside', {
+{{ include('emulsify-ui-kit:aside', {
   aside__label: __('Related information', 'textdomain'),
   aside__items: [{ label: __('Location', 'textdomain'), values: [venue] }],
   aside__ctas: [{ content: __('Get directions', 'textdomain'), url: directions_url }],

@@ -43,7 +43,7 @@ In a Drupal template, pass the CMS attributes as \`callout__attributes: attribut
 Render \`callout\` with the consuming theme's SDC prefix. Supply \`callout__ctas\` as a list of items with \`content\` and \`url\`. Set \`callout__id\` to add a section anchor.
 
 \`\`\`twig
-{{ include('@components/callout/callout.twig', {
+{{ include('emulsify-ui-kit:callout', {
   callout__attributes: attributes.toArray(),
   callout__heading: invitation_title,
   callout__ctas: [{ content: 'Register'|t, url: registration_url }],
@@ -55,7 +55,7 @@ Render \`callout\` with the consuming theme's SDC prefix. Supply \`callout__ctas
 Map an editor's heading, copy, and CTA destination. The section's attributes apply to its Container.
 
 \`\`\`twig
-{{ include('project_machine_name:callout', {
+{{ include('emulsify-ui-kit:callout', {
   callout__heading: invitation_title,
   callout__ctas: [{ content: __('Register', 'textdomain'), url: registration_url }],
 }, with_context: false) }}

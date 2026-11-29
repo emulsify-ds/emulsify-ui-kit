@@ -8,13 +8,13 @@
   <h1 {{ add_attributes(cover__title_attributes) }}>Emulsify UI Kit</h1>
   {% set cover__links_attributes = { class: bem('links', [], cover__base_class) } %}
   <div {{ add_attributes(cover__links_attributes) }}>
-    {{ include('@components/cta/cta.twig', {
+    {{ include('emulsify-ui-kit:cta', {
       cta__text: 'Figma UI Kit',
       cta__url: 'https://www.figma.com/community/file/1141071510618977331',
       cta__modifiers: ['primary'],
       cta__new_tab: true,
     }, with_context: false) }}
-    {{ include('@components/cta/cta.twig', {
+    {{ include('emulsify-ui-kit:cta', {
       cta__text: 'GitHub',
       cta__url: 'https://github.com/emulsify-ds/emulsify-ui-kit',
       cta__modifiers: ['primary'],

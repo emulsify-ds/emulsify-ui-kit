@@ -194,7 +194,7 @@ Use concise text and choose semantic markup for composed content.
 Convert caller attributes to a plain map and translate fixed text in the theme.
 
 \`\`\`twig
-{{ include('@components/${name}/${name}.twig', {
+{{ include('emulsify-ui-kit:${name}', {
   ${attributes}: attributes.toArray(),
   ${prop('text')}: 'Example ${title.toLowerCase()} content.'|t,
 }, with_context: false) }}
@@ -207,7 +207,7 @@ For an SDC render array, pass \`$attributes->toArray()\` in \`#props['${attribut
 Pass a plain map for HTML attributes. Translate fixed text with the theme's text domain.
 
 \`\`\`twig
-{% include 'project_machine_name:${name}' with {
+{% include 'emulsify-ui-kit:${name}' with {
   ${attributes}: { id: 'example-${name}' },
   ${prop('text')}: __('Example ${title.toLowerCase()} content.', 'textdomain'),
 } only %}
@@ -285,46 +285,14 @@ ${storyControls('argTypes')}
 
 export const Default = {};
 `;
-  const sectionSetup = `
-twig.extendFunction(
-  'include',
-  createTwigIncludeFunction(
-    (path) => (props) => twig.twig({ ref: path }).render(props),
-  ),
-);
-for (const layout of ['container', 'placeholder']) {
-  const path = layout + '/' + layout + '.twig';
-  loadTemplate('src/layout/' + path, '@layout/' + path);
-}
-`;
   const test = `/**
  * @file Verifies ${title} rendering and caller attributes.
  */
 
-import { readFileSync } from 'node:fs';
-import { createRequire } from 'node:module';
-import { URL } from 'node:url';
+import { createTwigTestRenderer } from '../../helpers/twig.js';
 
-import { registerTwigExtensions } from '@emulsify/core/extensions/twig';
-${
-  section
-    ? `import { createTwigIncludeFunction } from '@emulsify/core/storybook/twig/include-function';
-`
-    : ''
-}
-const require = createRequire(import.meta.url);
-const requireCore = createRequire(
-  require.resolve('@emulsify/core/package.json'),
-);
-const twig = registerTwigExtensions(requireCore('twig').factory());
-const root = new URL('../../../', import.meta.url);
-const loadTemplate = (path${section ? ', id' : ''}) =>
-  twig.twig({
-${section ? '    id,\n' : ''}    data: readFileSync(new URL(path, root), 'utf8'),
-${section ? '    allowInlineIncludes: true,\n' : ''}    rethrow: true,
-  });
-${section ? sectionSetup : ''}const name = '${name}';
-const template = loadTemplate('src/components/' + name + '/' + name + '.twig');
+const { loadTemplate } = createTwigTestRenderer();
+const template = loadTemplate('emulsify-ui-kit:${name}');
 
 test('renders content and keeps caller attributes on the outermost element', () => {
   document.body.innerHTML = template.render({
@@ -342,7 +310,7 @@ test('renders content and keeps caller attributes on the outermost element', () 
   expect(element.classList.contains('contextual-region')).toBe(true);
 ${
   section
-    ? `  const content = element.querySelector('.' + name);
+    ? `  const content = element.querySelector('.${name}');
 `
     : ''
 }  expect(${section ? 'content' : 'element'}.textContent.trim()).toBe('Example content');

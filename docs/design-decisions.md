@@ -75,6 +75,8 @@ Use Image's responsive sources and preserve the aspect ratio for informative med
 
 The integration owns the incoming data. A Drupal template converts its Attribute object with `attributes.toArray()` and passes the plain map as `<block>__attributes` with an isolated context. The same map works with SDC object-prop validation. A Timber template passes an ordinary PHP array or Twig map. Empty maps are supported.
 
+Include component main templates by ID so Drupal can validate their props and attach their libraries. Emulsify CLI rewrites the kit's source prefix to the project's machine name. The suffix identifies the component even when its directory is grouped under Navigation or another folder. Keep layout primitives and partials on their Twig paths.
+
 The component never reads the generic variable. Twig extensions consume those attributes on their first call and can otherwise place them on a child or keep only the classes. A section forwards its map to Container so CMS classes, IDs, contextual links, and Layout Builder data stay on the outermost element. Its component classes belong on the inner element.
 
 Build a named map immediately before the element it describes. Fold caller classes into `bem()` before merging, because merging replaces the entire class entry. Pass one named map to `add_attributes()` so each renderer can use the same inputs. Use `null` for absent attributes.
@@ -87,7 +89,7 @@ Use Twig core syntax, `bem()`, and `add_attributes()` in the shared templates. C
 
 ## Decide whether to use an npm package
 
-Start with native HTML and CSS, Drupal libraries, and small local behaviors. If a component needs a package, verify that it works with the build and accessibility requirements, declare it in the system manifest and `package.json`, and document it for consumers. Emulsify CLI 2.5.0 or later installs declared component dependencies. The 2.0 kit ships without any component npm declarations. [Component npm package guide](component-npm-packages.md)
+Start with native HTML and CSS, Drupal libraries, and small local behaviors. If a component needs a package, verify that it works with the build and accessibility requirements, declare it in the system manifest and `package.json`, and document it for consumers. The CLI installs declared packages when it installs the component. The 2.0 kit ships without any component npm declarations. [Component npm package guide](component-npm-packages.md)
 
 ## New component checklist
 

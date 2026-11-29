@@ -21,7 +21,7 @@
   {% if panel_id %}
     {% set accordion__heading_attributes = { class: bem('heading', [], accordion__base_class) } %}
     <h{{ level }} {{ add_attributes(accordion__heading_attributes) }} hidden>
-      {{ include('@components/cta/cta.twig', {
+      {{ include('emulsify-ui-kit:cta', {
         cta__element: 'button',
         cta__button_type: 'button',
         cta__text: accordion__item__heading,

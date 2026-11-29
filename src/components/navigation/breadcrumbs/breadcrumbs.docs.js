@@ -43,7 +43,7 @@ Pass the CMS attribute map with \`breadcrumbs__attributes: attributes.toArray()\
 Pass the Drupal breadcrumb array as \`breadcrumbs__items\`, with text and an optional URL string on each item. Convert Url objects in preprocess. Include the current page as the last item.
 
 \`\`\`twig
-{{ include('@components/navigation/breadcrumbs/breadcrumbs.twig', {
+{{ include('emulsify-ui-kit:breadcrumbs', {
   breadcrumbs__attributes: attributes.toArray(),
   breadcrumbs__items: breadcrumb_items,
   breadcrumbs__label: 'Breadcrumb'|t,
@@ -55,7 +55,7 @@ Pass the Drupal breadcrumb array as \`breadcrumbs__items\`, with text and an opt
 Build a plain list of ancestors with text and optional URL strings. Include the current page last.
 
 \`\`\`twig
-{{ include('project_machine_name:breadcrumbs', {
+{{ include('emulsify-ui-kit:breadcrumbs', {
   breadcrumbs__label: __('Breadcrumb', 'textdomain'),
   breadcrumbs__items: [
     { text: __('Home', 'textdomain'), url: site.url },

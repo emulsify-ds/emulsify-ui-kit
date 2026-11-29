@@ -65,11 +65,11 @@
 
 <div {{ add_attributes(offcanvas__attributes) }}>
   {% if trigger_content|trim %}
-    {% embed '@components/cta/cta.twig' with trigger_props|merge({ trigger_content: trigger_content, offcanvas__heading: offcanvas__heading }) only %}
+    {% embed 'emulsify-ui-kit:cta' with trigger_props|merge({ trigger_content: trigger_content, offcanvas__heading: offcanvas__heading }) only %}
       {% block cta__content %}{{ trigger_content }}{% endblock %}
     {% endembed %}
   {% else %}
-    {{ include('@components/cta/cta.twig', trigger_props, with_context: false) }}
+    {{ include('emulsify-ui-kit:cta', trigger_props, with_context: false) }}
   {% endif %}
 
   {% set offcanvas__dialog_attributes = {
@@ -87,7 +87,7 @@
         class: bem('heading', [], offcanvas__base_class, offcanvas__show_heading is same as(false) ? ['visually-hidden'] : []),
       } %}
       <h{{ level }} {{ add_attributes(offcanvas__heading_attributes) }}>{{ heading|e('html', null, true) }}</h{{ level }}>
-      {{ include('@components/cta/cta.twig', {
+      {{ include('emulsify-ui-kit:cta', {
         cta__text: offcanvas__close_label|default('Close'),
         cta__element: 'button',
         cta__button_type: 'button',

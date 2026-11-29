@@ -43,7 +43,7 @@ In a Drupal template, pass the CMS attributes as \`audio_player__attributes: att
 Pass \`audio_player__sources\` as source URLs or objects with \`src\` and an optional MIME \`type\`. Set \`audio_player__transcript_url\` to a page or an anchor containing the transcript.
 
 \`\`\`twig
-{{ include('@components/audio-player/audio-player.twig', {
+{{ include('emulsify-ui-kit:audio-player', {
   audio_player__attributes: attributes.toArray(),
   audio_player__sources: [{ src: recording_url, type: 'audio/mpeg' }],
   audio_player__transcript_url: transcript_url,
@@ -56,7 +56,7 @@ Pass \`audio_player__sources\` as source URLs or objects with \`src\` and an opt
 Pass a media-library URL and the URL of an accessible transcript.
 
 \`\`\`twig
-{{ include('project_machine_name:audio-player', {
+{{ include('emulsify-ui-kit:audio-player', {
   audio_player__sources: [{ src: recording_url, type: 'audio/mpeg' }],
   audio_player__label: post.title,
   audio_player__transcript_url: transcript_url,

@@ -32,9 +32,9 @@
     {% if media_type != 'none' %}
       {% if hero__media_content is not empty %}
         {{ hero__media_content }}
-      {% elseif media_type == 'image' %}
+      {% elseif media_type == 'image' and hero__image__src is not empty %}
         {% set decorative_image = hero__image__decorative is defined and hero__image__decorative is not same as(null) ? hero__image__decorative : hero__image__alt|default('')|trim is empty %}
-        {{ include('@components/image/image.twig', {
+        {{ include('emulsify-ui-kit:image', {
           image__src: hero__image__src,
           image__alt: hero__image__alt|default(''),
           image__decorative: decorative_image,
@@ -49,7 +49,7 @@
         }, with_context: false) }}
       {% elseif media_type == 'video' %}
         {% set background_video = hero__video__background is same as(true) and hero__video__type != 'embed' %}
-        {{ include('@components/video/video.twig', {
+        {{ include('emulsify-ui-kit:video', {
           video__type: hero__video__type,
           video__title: hero__video__title|default(background_video ? hero__background_video_label|default('Background video') : hero__video_label|default('Hero video')),
           video__unsupported_text: hero__video__unsupported_text|default('Your browser does not support HTML video.'),
@@ -76,7 +76,7 @@
   {% set action_count = 0 %}
   {% for action in hero__ctas|default([])|slice(0, 2) %}
     {% if action.content|default('')|trim and action.url|default('')|trim %}
-      {{ include('@components/cta/cta.twig', {
+      {{ include('emulsify-ui-kit:cta', {
         cta__text: action.content,
         cta__url: action.url,
         cta__icon: action.icon,
@@ -99,7 +99,7 @@
   <div {{ add_attributes(hero__inner_attributes) }}>
     {% set hero__content_attributes = { class: bem('content', [], hero__base_class) } %}
     <div {{ add_attributes(hero__content_attributes) }}>
-      {{ include('@components/heading/heading.twig', {
+      {{ include('emulsify-ui-kit:heading', {
         heading__content: hero__heading,
         heading__level: hero__heading_level,
         heading__blockname: hero__base_class,

@@ -44,7 +44,7 @@ Pass the CMS attribute map with \`main__attributes: attributes.toArray()\` and i
 Pass a unique \`main__id\` when rendering multiple instances and set \`main__items\` to the plain menu tree from the preprocess example in Navigation Base. Supply an id or key for each item to keep its submenu ID stable when items are reordered. Include the shared menu toggle and main menu behaviors.
 
 \`\`\`twig
-{{ include('@components/navigation/main/main.twig', {
+{{ include('emulsify-ui-kit:main', {
   main__attributes: attributes.toArray(),
   main__items: kit_menu_items,
   main__label: 'Main navigation'|t,
@@ -58,7 +58,7 @@ Pass a unique \`main__id\` when rendering multiple instances and set \`main__ite
 Prepare a nested menu tree using the same plain item shape as Navigation Base. Use a stable ID per submenu and load the behavior shims for the compact menu.
 
 \`\`\`twig
-{{ include('project_machine_name:main', {
+{{ include('emulsify-ui-kit:main', {
   main__id: 'main-nav',
   main__items: primary_items,
   main__label: __('Main navigation', 'textdomain'),

@@ -40,14 +40,14 @@ Use a concise, descriptive title. Use rendered phrasing content for emphasis ins
 
 In a Drupal template, pass the CMS attributes as \`heading__attributes: attributes.toArray()\` and isolate the component's context.
 
-Include \`@components/heading/heading.twig\` by path and pass \`heading__content\` with the appropriate level. A link can receive additional anchor attributes through \`heading__link_attributes\`.
+Include \`'emulsify-ui-kit:heading'\` and pass \`heading__content\` with the appropriate level. A link can receive additional anchor attributes through \`heading__link_attributes\`.
 
 ### WordPress
 
 Use the content title and the heading level appropriate for the template. To link it, pass a URL string and optional anchor attribute map separately.
 
 \`\`\`twig
-{{ include('project_machine_name:heading', {
+{{ include('emulsify-ui-kit:heading', {
   heading__content: post.title,
   heading__level: 2,
   heading__url: post.link,

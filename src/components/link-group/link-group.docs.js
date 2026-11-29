@@ -43,7 +43,7 @@ In a Drupal template, pass the CMS attributes as \`link_group__attributes: attri
 Pass \`link_group__items\` as an array with a \`label\` and \`url\` per item. The button display accepts an optional \`icon\` and \`icon_label\`. For composed content, pass complete list items in the \`link_group__items_content\` slot.
 
 \`\`\`twig
-{{ include('@components/link-group/link-group.twig', {
+{{ include('emulsify-ui-kit:link-group', {
   link_group__attributes: attributes.toArray(),
   link_group__items: [{ label: 'View event details'|t, url: event_url }],
 }, with_context: false) }}
@@ -54,7 +54,7 @@ Pass \`link_group__items\` as an array with a \`label\` and \`url\` per item. Th
 Map a link field or menu selection to label and URL pairs. The slot accepts composed list items.
 
 \`\`\`twig
-{{ include('project_machine_name:link-group', {
+{{ include('emulsify-ui-kit:link-group', {
   link_group__items: [{ label: __('View event details', 'textdomain'), url: post.link }],
 }, with_context: false) }}
 \`\`\`

@@ -8,7 +8,7 @@
     tabindex: '-1',
   } %}
   <main {{ add_attributes(example__main_attributes) }}>
-    {{ include('@components/hero/hero.twig', {
+    {{ include('emulsify-ui-kit:hero', {
       hero__heading: 'Future of Education',
       hero__heading_level: 1,
       hero__id: 'home-introduction',
@@ -41,7 +41,7 @@
       columns: 2,
       width: 'wide',
     }, with_context: false) }}
-    {{ include('@components/callout/callout.twig', {
+    {{ include('emulsify-ui-kit:callout', {
       callout__id: 'plan-a-visit',
       callout__width: 'wide',
       callout__heading: 'Plan a campus visit',

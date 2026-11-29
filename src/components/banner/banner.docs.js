@@ -43,7 +43,7 @@ In a Drupal template, pass the CMS attributes as \`banner__attributes: attribute
 Render \`banner\` with the consuming theme's SDC prefix. Supply \`banner__ctas\` as a list of items with \`content\` and \`url\`. Use an entity or field identifier as \`banner__id\` and link to \`#section-{id}\`. For custom media, fill \`banner__media_content\` and optionally \`banner__media_caption_content\`.
 
 \`\`\`twig
-{{ include('@components/banner/banner.twig', {
+{{ include('emulsify-ui-kit:banner', {
   banner__attributes: attributes.toArray(),
   banner__heading: banner_title,
   banner__ctas: [{ content: 'View event details'|t, url: event_url }],
@@ -55,7 +55,7 @@ Render \`banner\` with the consuming theme's SDC prefix. Supply \`banner__ctas\`
 Map a post title, image, and destination to props. Use the media slot for a separately rendered embed.
 
 \`\`\`twig
-{{ include('project_machine_name:banner', {
+{{ include('emulsify-ui-kit:banner', {
   banner__heading: post.title,
   banner__image__src: post.thumbnail.src,
   banner__image__alt: post.thumbnail.alt,

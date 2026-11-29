@@ -30,7 +30,7 @@
     {% if banner__media_content is not empty %}
       {{ banner__media_content }}
     {% elseif banner__video__sources is not empty %}
-      {{ include('@components/video/video.twig', {
+      {{ include('emulsify-ui-kit:video', {
         video__sources: banner__video__sources,
         video__title: banner__video__title|default('Banner video'),
         video__unsupported_text: banner__video__unsupported_text|default('Your browser does not support HTML video.'),
@@ -40,7 +40,7 @@
         video__poster: banner__video__poster|default(null),
       }, with_context: false) }}
     {% elseif banner__image__src %}
-      {{ include('@components/image/image.twig', {
+      {{ include('emulsify-ui-kit:image', {
         image__src: banner__image__src,
         image__alt: banner__image__alt|default(''),
         image__decorative: banner__image__decorative is same as(true),
@@ -63,7 +63,7 @@
   {% set action_count = 0 %}
   {% for action in banner__ctas|default([])|slice(0, 2) %}
     {% if action.content|default('')|trim and action.url|default('')|trim %}
-      {{ include('@components/cta/cta.twig', {
+      {{ include('emulsify-ui-kit:cta', {
         cta__text: action.content,
         cta__url: action.url,
         cta__icon: action.icon|default(null),
@@ -89,7 +89,7 @@
         <p {{ add_attributes(banner__overline_attributes) }}>{{ banner__overline }}</p>
       {% endif %}
       {% if banner__heading %}
-        {{ include('@components/heading/heading.twig', {
+        {{ include('emulsify-ui-kit:heading', {
           heading__content: banner__heading,
           heading__level: banner_heading_level,
           heading__blockname: banner__base_class,

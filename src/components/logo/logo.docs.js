@@ -47,7 +47,7 @@ Pass the image URL and text alternative as \`logo__src\` and \`logo__alt\`. Set 
 Prepare the custom logo URL and alternative text in the context. Use the site's home URL for a linked logo.
 
 \`\`\`twig
-{{ include('project_machine_name:logo', {
+{{ include('emulsify-ui-kit:logo', {
   logo__src: site_logo_url,
   logo__alt: site.name,
   logo__url: site.url,

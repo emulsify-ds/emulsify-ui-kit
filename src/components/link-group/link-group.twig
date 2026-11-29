@@ -31,7 +31,7 @@
       {% set icon_label = item.icon_label|default('')|trim %}
       {% set link_group__item_attributes = { class: bem('item', [], link_group__base_class) } %}
       <li {{ add_attributes(link_group__item_attributes) }}>
-        {{ include('@components/cta/cta.twig', {
+        {{ include('emulsify-ui-kit:cta', {
           cta__text: label,
           cta__url: url,
           cta__modifiers: [display == 'boxes' ? 'clean' : 'primary'],

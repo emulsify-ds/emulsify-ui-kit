@@ -41,7 +41,7 @@ Keep the introduction short. Use captions to explain how the media relates to th
 In a Drupal template, pass the CMS attributes as \`media_box__attributes: attributes.toArray()\` and isolate the component's context.
 
 \`\`\`twig
-{{ include('@components/media-box/media-box.twig', {
+{{ include('emulsify-ui-kit:media-box', {
   media_box__heading: heading,
   media_box__image__src: image_url,
   media_box__image__alt: image_alt,
@@ -54,7 +54,7 @@ In a Drupal template, pass the CMS attributes as \`media_box__attributes: attrib
 Use the featured image and its metadata or put markup from a provider in the media slot.
 
 \`\`\`twig
-{{ include('project_machine_name:media-box', {
+{{ include('emulsify-ui-kit:media-box', {
   media_box__heading: post.title,
   media_box__image__src: post.thumbnail.src,
   media_box__image__alt: post.thumbnail.alt,

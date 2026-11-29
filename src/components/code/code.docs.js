@@ -46,11 +46,11 @@ the source text.
 
 In a Drupal template, pass the CMS attributes as \`code__attributes: attributes.toArray()\` and isolate the component's context.
 
-Include \`@components/code/code.twig\` with an isolated context and pass
+Include \`'emulsify-ui-kit:code'\` with an isolated context and pass
 \`code__content\`. The component escapes literal code, including HTML tags.
 
 \`\`\`twig
-{{ include('@components/code/code.twig', {
+{{ include('emulsify-ui-kit:code', {
   code__attributes: attributes.toArray(),
   code__content: snippet,
   code__label: 'Code sample'|t,
@@ -62,7 +62,7 @@ Include \`@components/code/code.twig\` with an isolated context and pass
 Pass the source as plain text. The component escapes it for display.
 
 \`\`\`twig
-{{ include('project_machine_name:code', {
+{{ include('emulsify-ui-kit:code', {
   code__content: snippet,
   code__label: __('Code sample', 'textdomain'),
 }, with_context: false) }}
@@ -75,7 +75,7 @@ Pass an additional class when a particular panel needs local styling.
 
 ## Changes from 1.x
 
-Include \`@components/code/code.twig\`. Rename the \`code_content\` prop to
+Include \`'emulsify-ui-kit:code'\`. Rename the \`code_content\` prop to
 \`code__content\` and the block to \`code__snippet_content\`.
 `,
   },

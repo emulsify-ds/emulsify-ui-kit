@@ -44,7 +44,7 @@ In a Drupal template, pass the CMS attributes as \`hero__attributes: attributes.
 Pass a page-unique ID for the section anchor and the heading relationship. Map Image and Video props explicitly or pass rendered content through the media slot. Attach the Video behavior and Drupal once for enhanced background playback.
 
 \`\`\`twig
-{{ include('@components/hero/hero.twig', {
+{{ include('emulsify-ui-kit:hero', {
   hero__id: 'workshop-introduction',
   hero__heading: 'Find a workshop'|t,
   hero__heading_level: 1,
@@ -58,7 +58,7 @@ Pass a page-unique ID for the section anchor and the heading relationship. Map I
 Map the post title and featured image to props. Use the media slot when another template already renders the media.
 
 \`\`\`twig
-{{ include('project_machine_name:hero', {
+{{ include('emulsify-ui-kit:hero', {
   hero__heading: post.title,
   hero__heading_level: 1,
   hero__image__src: post.thumbnail.src,

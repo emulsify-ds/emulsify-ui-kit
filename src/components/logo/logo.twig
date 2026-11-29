@@ -27,7 +27,7 @@
   }) %}
 
   {% set logo_image %}
-    {{ include('@components/image/image.twig', {
+    {{ include('emulsify-ui-kit:image', {
       image__src: logo_src,
       image__alt: logo_alt,
       image__width: logo__width|default(null),

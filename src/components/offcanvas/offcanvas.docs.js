@@ -44,7 +44,7 @@ In a Drupal template, pass the CMS attributes as \`offcanvas__attributes: attrib
 Supply a heading and body content. Set a unique \`offcanvas__id\` for each instance when headings repeat. Use \`offcanvas__body_content\` and \`offcanvas__footer_content\` to override the body and footer. Inline trigger content can use \`offcanvas__trigger_content\`. Attach Drupal behaviors to enable the dialog controls.
 
 \`\`\`twig
-{{ include('@components/offcanvas/offcanvas.twig', {
+{{ include('emulsify-ui-kit:offcanvas', {
   offcanvas__attributes: attributes.toArray(),
   offcanvas__id: 'event-details',
   offcanvas__heading: 'Event details'|t,
@@ -58,7 +58,7 @@ Supply a heading and body content. Set a unique \`offcanvas__id\` for each insta
 Use a stable ID, localized trigger text and close label, and rendered content. Load the behavior shims before using the dialog controls.
 
 \`\`\`twig
-{{ include('project_machine_name:offcanvas', {
+{{ include('emulsify-ui-kit:offcanvas', {
   offcanvas__id: 'event-details',
   offcanvas__heading: __('Event details', 'textdomain'),
   offcanvas__trigger__text: __('Show event details', 'textdomain'),

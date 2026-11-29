@@ -44,7 +44,7 @@ In a Drupal template, pass the CMS attributes as \`stats_group__attributes: attr
 Supply \`stats_group__items\` as a list of objects with \`metric\` and \`description\`. Use the \`stats_group__items_content\` slot for complete custom statistic items, preserving the label and value relationship.
 
 \`\`\`twig
-{{ include('@components/stats-group/stats-group.twig', {
+{{ include('emulsify-ui-kit:stats-group', {
   stats_group__attributes: attributes.toArray(),
   stats_group__heading: 'Program in numbers'|t,
   stats_group__items: stats_items,
@@ -56,7 +56,7 @@ Supply \`stats_group__items\` as a list of objects with \`metric\` and \`descrip
 Map the metric and its description from a repeater field or pass rendered list items in the items slot.
 
 \`\`\`twig
-{{ include('project_machine_name:stats-group', {
+{{ include('emulsify-ui-kit:stats-group', {
   stats_group__heading: __('Program in numbers', 'textdomain'),
   stats_group__items: [{ metric: '25', description: __('Workshops', 'textdomain') }],
 }, with_context: false) }}

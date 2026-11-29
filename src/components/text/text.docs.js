@@ -48,7 +48,7 @@ Use the formatted content slot for processed post content. Mark the content safe
 
 \`\`\`twig
 {% set formatted_body %}{{ post.content|raw }}{% endset %}
-{{ include('project_machine_name:text', {
+{{ include('emulsify-ui-kit:text', {
   text__formatted_content: formatted_body,
 }, with_context: false) }}
 \`\`\`

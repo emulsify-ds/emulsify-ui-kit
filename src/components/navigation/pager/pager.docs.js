@@ -43,7 +43,7 @@ Pass the CMS attribute map with \`pager__attributes: attributes.toArray()\` and 
 Convert nested link attributes to plain maps in preprocess and pass the pager data as \`pager__items\`, \`pager__current\`, and \`pager__ellipses\`. Views can supply its current page in \`pager__items.current\` when it omits the numbered page array. Set \`pager__label\` for a distinct navigation label.
 
 \`\`\`twig
-{{ include('@components/navigation/pager/pager.twig', {
+{{ include('emulsify-ui-kit:pager', {
   pager__attributes: attributes.toArray(),
   pager__items: pager_items,
   pager__current: current,
@@ -58,7 +58,7 @@ Convert nested link attributes to plain maps in preprocess and pass the pager da
 Map your query's pagination to a current page and a page-number-to-link map. Map the earlier and later page links to the previous and next keys.
 
 \`\`\`twig
-{{ include('project_machine_name:pager', {
+{{ include('emulsify-ui-kit:pager', {
   pager__current: current_page,
   pager__items: { pages: page_links, next: { href: next_page_url } },
   pager__label: __('Pagination', 'textdomain'),

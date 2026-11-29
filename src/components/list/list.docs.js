@@ -40,14 +40,14 @@ Keep items parallel in tone and structure. Use nested lists when child items dep
 
 In a Drupal template, pass the CMS attributes as \`list__attributes: attributes.toArray()\` and isolate the component's context.
 
-Include \`@components/list/list.twig\` with an isolated context. Pass \`list__items\` or use the \`list__content\` slot with list items. Use \`@components/list/_list-item.twig\` for composed items.
+Include \`'emulsify-ui-kit:list'\` with an isolated context. Pass \`list__items\` or use the \`list__content\` slot with list items. Use \`@components/list/_list-item.twig\` for composed items.
 
 ### WordPress
 
 Pass a plain list or render the items separately into the content slot.
 
 \`\`\`twig
-{{ include('project_machine_name:list', {
+{{ include('emulsify-ui-kit:list', {
   list__items: ingredients,
 }, with_context: false) }}
 \`\`\`

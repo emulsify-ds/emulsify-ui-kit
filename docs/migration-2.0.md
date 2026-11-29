@@ -2,7 +2,7 @@
 
 ## Requirements
 
-Use Node.js 24.13.0 or later and install the system with Emulsify CLI 2.5.0 or later. The CLI supports component `npmDependencies`. The kit's 2.0 manifest has no package declarations. [Component npm package guide](component-npm-packages.md)
+Use Node.js 24.13.0 or later and install the system with Emulsify CLI 2.5.1 or later. That release rewrites component IDs to the project's machine name. The CLI also supports component `npmDependencies`. The kit's 2.0 manifest has no package declarations. [CLI 2.5.1 release notes](https://github.com/emulsify-ds/emulsify-cli/releases/tag/v2.5.1) · [Component npm package guide](component-npm-packages.md)
 
 To rebuild tokens in an installed theme, add `style-dictionary` and `@tokens-studio/sd-transforms` as development dependencies. [Theme token setup](../README.md#rebuild-tokens-in-an-installed-theme)
 
@@ -196,6 +196,12 @@ The updated Emulsify system installs and registers `./src/base/` and `./src/layo
 
 ## Components
 
+### Component IDs
+
+Replace includes and embeds of component main templates with quoted IDs. In the kit source, use `'emulsify-ui-kit:<name>'`, where `<name>` is the schema basename. For example, Navigation Main uses `'emulsify-ui-kit:main'`. The CLI rewrites these IDs on installation, so theme templates use IDs such as `'my_theme:main'`.
+
+Keep paths for layout primitives, partials such as `@components/navigation/base/menu.twig`, and Storybook-only templates. Keep the context isolated with `with_context: false` or `only`. Drupal now validates props on nested component IDs. Supply each required prop with the type declared in the schema.
+
 ### New components
 
 - **Hero** presents a page introduction with optional media and up to two calls to action. [Hero props](#hero)
@@ -292,10 +298,10 @@ The component Docs tab now calls this section **Integration**. The **Drupal** an
 
 ### Twig attributes and classes
 
-Pass plain attribute maps in the component's own `<block>__attributes` prop, including for nested items and form partials. An integration that passes a Drupal Attribute object directly must convert it first. Use the same wiring for a path include and an SDC ID, with an isolated context. WordPress and standalone Twig callers can supply ordinary arrays or maps.
+Pass plain attribute maps in the component's own `<block>__attributes` prop, including for nested items and form partials. A Drupal integration converts its Attribute object before including the component ID with an isolated context. WordPress and standalone Twig callers can supply ordinary arrays or maps.
 
 ```twig
-{{ include('@components/offcanvas/offcanvas.twig', {
+{{ include('my_theme:offcanvas', {
   offcanvas__attributes: attributes.toArray(),
   offcanvas__heading: node.field_heading.value,
 }, with_context: false) }}
@@ -344,7 +350,7 @@ BEM styling classes remain available. Keep the data attributes that supply behav
 
 ### Button and Link → CTA
 
-Use `@components/cta/cta.twig` for calls to action. Use a plain anchor for in-text links and let the Base stylesheet supply the themed underline, hover, and focus styles. Update Storybook links to Components → CTA.
+Use the CTA component ID for calls to action. Use a plain anchor for in-text links and let the Base stylesheet supply the themed underline, hover, and focus styles. Update Storybook links to Components → CTA.
 
 | Button or Link input | CTA input |
 | --- | --- |
@@ -367,31 +373,31 @@ Pass relative URLs or HTTP, HTTPS, email, and telephone URLs in `cta__url`. The 
 
 | 1.x template or prop | 2.0 replacement |
 | --- | --- |
-| `@components/typography/heading/heading.twig` | `@components/heading/heading.twig` |
+| `@components/typography/heading/heading.twig` | `'emulsify-ui-kit:heading'` |
 | `heading`, `heading_url`, `heading_link_*` | `heading__content`, `heading__url`, and `heading__link_*` |
 | `@components/typography/text/text.twig` and `paragraph.twig` | `@components/text/_text.twig`. Pass `text__element: 'div'` for block markup or `p` for a paragraph. Map `paragraph_*` to the corresponding `text__*` props. |
 | `@components/text/text.twig` block `text_content` | `text__formatted_content`. Use processed Drupal markup or a render array in `text__content` for a whole formatted value. |
 | `text_field__heading`, `text_field__container_modifiers` | `text__heading`, `text__container__modifiers` |
-| `@components/typography/text/blockquote.twig` | `@components/blockquote/blockquote.twig` |
+| `@components/typography/text/blockquote.twig` | `'emulsify-ui-kit:blockquote'` |
 | `blockquote__content` | `blockquote__quote` for the prop and `blockquote__quote_content` for the slot. Use `blockquote__attribution_content` for custom attribution markup. |
 | `blockquote__aria_label` | Pass `aria-label` through `blockquote__attributes` when the quotation needs one. |
-| `@components/typography/text/code.twig` | `@components/code/code.twig` |
+| `@components/typography/text/code.twig` | `'emulsify-ui-kit:code'` |
 | `code_content` | `code__content` for literal source and `code__snippet_content` for author-controlled markup. Pass raw source text so the escaping preserves HTML tags and indentation. |
 
 Use `heading__level` for the document outline and a modifier such as `h3` or `display` for visual size. Linked headings use the Base anchor treatment. The `typography` component directory and CLI group have been removed.
 
 ### Icon and List
 
-- Include `@components/icon/icon.twig` in place of the former `@components/icons/_icon.twig`. Icon inlines the SVG file from `assets/icons/`. Register `assets: assets` under `components.namespaces` in your theme's `.info.yml` if the namespace is missing.
+- Include the Icon component ID in place of the former `@components/icons/_icon.twig`. Icon inlines the SVG file from `assets/icons/`. Register `assets: assets` under `components.namespaces` in your theme's `.info.yml` if the namespace is missing.
 - For meaningful icons, set `icon__decorative: false` and supply a title. Set a distinct `icon__id` per rendered instance to derive stable title and description IDs. For decorative icons, use `icon__decorative: true`.
-- Change `@components/lists/list.twig` and `@components/lists/_list-item.twig` to `@components/list/list.twig` and `@components/list/_list-item.twig`. Rename `list__addition_classes` to `list__additional_classes`. `list__content` and `list__item__content` remain available for embeds.
+- Change `@components/lists/list.twig` to the List component ID. Change `@components/lists/_list-item.twig` to `@components/list/_list-item.twig`. Rename `list__addition_classes` to `list__additional_classes`. `list__content` and `list__item__content` remain available for embeds.
 - Pass list entries as `{ content, children? }` objects. A nested list goes in `children` with its own `type`, `items`, and optional `modifiers`. Standalone lists show native markers by default. Scoped navigation lists retain their marker-free treatment.
 
 ### Image and Video
 
 | 1.x input | 2.0 replacement |
 | --- | --- |
-| `responsive-image.twig`, `_responsive-image.twig`, `_image.twig`, `_picture.twig`, `_figure.twig` | Include `@components/image/image.twig`. Import Storybook examples from `image.component.yml`. |
+| `responsive-image.twig`, `_responsive-image.twig`, `_image.twig`, `_picture.twig`, `_figure.twig` | Include the Image component ID. Import Storybook examples from `image.component.yml`. |
 | `output_image_tag`, `card__image__output_image_tag` | Pass `image__sources` for picture candidates. The Image template picks the appropriate element. |
 | `responsive_image_blockname` | `image__blockname` |
 | `image__show_caption`, `image__show_copyright`, `image__copyright` | Pass `image__caption` or `image__credit` to render a figure. Omit each value to hide it. |
@@ -406,7 +412,7 @@ Supply `image__alt` for every image. An empty value requires `image__decorative:
 
 ### Card → Teaser
 
-Replace the `card` SDC or `@components/card/card.twig` include with `teaser` or `@components/teaser/teaser.twig`. Set `teaser__style: 'card'`.
+Replace the `card` SDC or `@components/card/card.twig` include with the Teaser component ID. Set `teaser__style: 'card'`.
 
 | Card input | Teaser input |
 | --- | --- |
@@ -439,7 +445,7 @@ Pass `text_with_image__heading_level` as an integer from 2 through 6 or null.
 
 | Call to Action input | Callout input |
 | --- | --- |
-| `call-to-action` SDC, `@components/call-to-action/call-to-action.twig` | `callout` SDC, `@components/callout/callout.twig` |
+| `call-to-action` SDC, `@components/call-to-action/call-to-action.twig` | `'emulsify-ui-kit:callout'` |
 | `call_to_action__heading`, `call_to_action__overline`, `call_to_action__text` | Match the suffix under the `callout__` prefix. Set `callout__heading_level` to match the page outline. |
 | `call_to_action__button__text`, `call_to_action__button__url` | `callout__ctas[0].content` and `callout__ctas[0].url` |
 | `call_to_action__theme: 'white-bg'` or `'light-blue-bg'` | Use `callout__theme: 'default'` and `callout__theme__variation`, with `--callout-background` scoped to the panel for a custom fill. |
@@ -486,7 +492,7 @@ Media stacks below the copy on narrow sections and sits beside it at wider width
 
 ### Table
 
-- Replace the `tables` SDC and `@components/tables/tables.twig` with `table` and `@components/table/table.twig`.
+- Replace the `tables` SDC and `@components/tables/tables.twig` with the Table component ID.
 - Prefix `caption`, `header`, `rows`, `footer`, `empty`, `header_columns`, and `colgroups` with `table__`. Pass HTML attributes as `table__attributes` on the scroll wrapper. Use `table__base_class` to override the BEM block.
 - Use `tag: 'th'` for row headings. The template sets column scope in the header and row scope for other heading cells. Set `scope` explicitly for grouped headers. Use `.table__cell` for cell styling.
 - Attach the Table behavior with Drupal once to enable named keyboard scrolling when the table overflows. Its label defaults to the caption. Set `table__scroll_label` for a distinct name when the table has no caption.
@@ -541,7 +547,7 @@ Media stacks below the copy on narrow sections and sits beside it at wider width
 
 ### Main Navigation
 
-- Pass `main__items` to `@components/navigation/main/main.twig`. The legacy `items` alias also works. Supply a different `main__id` for each instance on a page, and set `main__label` when the page has multiple navigation landmarks. The shared menu toggle behavior is part of `navigation/base`.
+- Pass `main__items` to the Navigation Main component ID. The legacy `items` alias also works. Supply a different `main__id` for each instance on a page, and set `main__label` when the page has multiple navigation landmarks. The shared menu toggle behavior is part of `navigation/base`.
 - Submenus open from separate disclosure buttons. Parent links keep their destinations, and the old repeated parent item is removed from the submenu. Escape closes the open submenu and returns focus to its button.
 - Main switches layouts when its links exceed the available width. Keep the menu in a shrinkable wrapper in a flex header. Use `data-menu-mode` to style the `inline` and `compact` states in place of fixed-breakpoint menu styles.
 
@@ -573,7 +579,7 @@ Media stacks below the copy on narrow sections and sits beside it at wider width
 
 ### Hero
 
-- Use `@components/hero/hero.twig` for a page introduction. Set `hero__heading_level: 1` when Hero owns the page title. Use levels 2–6 within a page that already has a title. Pass up to two `{ content, url, icon?, icon_position? }` items as `hero__ctas`.
+- Use the Hero component ID for a page introduction. Set `hero__heading_level: 1` when Hero owns the page title. Use levels 2–6 within a page that already has a title. Pass up to two `{ content, url, icon?, icon_position? }` items as `hero__ctas`.
 - Choose `hero__media_type: 'image'`, `'video'`, or `'none'`. Supply a text alternative for a meaningful image, or leave its alt text empty for decoration. Use `hero__media_content` for composed markup and the shared section props for width, spacing, and theme.
 - Use `hero__video__background: true` for decorative, muted looping video. Include the Video behavior to enable motion-aware playback and a visible pause button. Use a regular video with captions and a title for meaningful media.
 

@@ -41,7 +41,7 @@
   {% set action_url = action.url|default('')|trim %}
   {% if action_label is not empty and action_url is not empty %}
     {% set aside__action %}
-      {{ include('@components/cta/cta.twig', {
+      {{ include('emulsify-ui-kit:cta', {
         cta__blockname: aside__base_class,
         cta__text: action_label,
         cta__url: action_url,

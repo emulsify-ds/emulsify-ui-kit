@@ -10,7 +10,7 @@
   'aria-label': accordion__controls_label|default('Accordion controls'),
 } %}
 <div {{ add_attributes(accordion__controls_attributes) }} hidden>
-  {{ include('@components/cta/cta.twig', {
+  {{ include('emulsify-ui-kit:cta', {
     cta__element: 'button',
     cta__button_type: 'button',
     cta__text: accordion__expand_all_label|default('Expand all'),
@@ -18,7 +18,7 @@
     cta__additional_classes: ['js-accordion__bulk'],
     cta__attributes: { 'data-accordion-bulk': 'expand' },
   }, with_context: false) }}
-  {{ include('@components/cta/cta.twig', {
+  {{ include('emulsify-ui-kit:cta', {
     cta__element: 'button',
     cta__button_type: 'button',
     cta__text: accordion__collapse_all_label|default('Collapse all'),
