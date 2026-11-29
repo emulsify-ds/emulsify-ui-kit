@@ -1,8 +1,10 @@
 import { renderTwig } from '@emulsify/core/storybook';
+import { argsFromSchema } from '../../util/argsFromSchema.js';
 import { withStorybookContainer } from '../../util/storybookContainer.js';
 import { createContainerThemeControls } from '../../util/storybookContainerControls.js';
 
 import docs from './forms.docs.js';
+import component from './forms.component.yml';
 import formsTwig from './forms.twig';
 import checkboxTwig from './checkbox/checkbox.twig';
 import radioTwig from './radio/radio.twig';
@@ -34,7 +36,7 @@ export default {
   title: 'Components/Forms',
   tags: ['autodocs'],
   parameters: { docs },
-  args: themeControls.args,
+  args: { ...argsFromSchema(component.props), ...themeControls.args },
   argTypes: themeControls.argTypes,
 };
 
@@ -71,7 +73,10 @@ export const SelectDropdowns = {
   },
 };
 
-function renderTextfield({ title, help, error, multiline, ...field }) {
+function renderTextfield(
+  { title, help, error, multiline, ...field },
+  requiredLabel,
+) {
   const helpId = help ? `${field.id}--description` : null;
   const errorId = error ? `${field.id}--error` : null;
   const fieldAttributes = {
@@ -83,6 +88,7 @@ function renderTextfield({ title, help, error, multiline, ...field }) {
     form_label__attributes: { for: field.id },
     title,
     required: field.required,
+    forms__required_label: requiredLabel,
   });
   const children = multiline
     ? textareaTwig({ textarea__attributes: fieldAttributes })
@@ -100,10 +106,13 @@ function renderTextfield({ title, help, error, multiline, ...field }) {
 }
 
 export const TextfieldsExamples = {
-  render: renderForm(({ fields }) => {
+  render: renderForm(({ fields, forms__required_label: requiredLabel }) => {
     const group = fieldsetTwig({
       legend: { title: 'Workshop registration' },
-      children: fields.map(renderTextfield).join(''),
+      forms__required_label: requiredLabel,
+      children: fields
+        .map((field) => renderTextfield(field, requiredLabel))
+        .join(''),
     });
     const submit = ctaTwig({
       cta__element: 'button',

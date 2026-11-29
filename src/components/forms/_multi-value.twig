@@ -1,25 +1,12 @@
 {#
-/**
- * @file
- * Theme override for an individual form element.
- *
- * Available variables for all fields:
- * - multi_value__attributes: HTML attributes for the multiple-value wrapper.
- * - multiple: Whether there are multiple instances of the field.
- *
- * Available variables for single cardinality fields:
- * - elements: Form elements to be rendered.
- *
- * Available variables when there are multiple fields.
- * - table: Table of field items.
- * - description: The description element containing the following properties:
- *   - content: The description content of the form element.
- *   - attributes: HTML attributes to apply to the description container.
- * - button: "Add another item" button.
- *
- * @see template_preprocess_field_multiple_value_form()
- */
-#}
+ # Renders one or more values for a repeatable field.
+ # - multiple: Whether to render the grouped field wrapper.
+ # - multi_value__attributes: Plain attribute map for that wrapper.
+ # - elements: Rendered controls for a single-value field.
+ # - table: Rendered field table shown for multiple values.
+ # - description: Map with optional content and attributes for the description.
+ # - button: Rendered control for adding another field.
+ #}
 {% if multiple %}
   {% set multi_value__attributes = multi_value__attributes|default([]) %}
   {% set multi_value__classes = multi_value__attributes.class|default([]) %}

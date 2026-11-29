@@ -1,26 +1,15 @@
 {#
-/**
- * @file
- * Theme override for a fieldset element and its children.
- *
- * Available variables:
- * - fieldset__attributes: HTML attributes for the fieldset element.
- * - errors: (optional) Any errors for this fieldset element, may not be set.
- * - required: Boolean indicating whether the fieldset element is required.
- * - forms__required_label: Text that identifies a required field.
- * - legend: The legend element containing the following properties:
- *   - title: Title of the fieldset, intended for use as the text of the legend.
- *   - attributes: HTML attributes to apply to the legend.
- * - description: The description element containing the following properties:
- *   - content: The description content of the fieldset.
- *   - attributes: HTML attributes to apply to the description container.
- * - children: The rendered child elements of the fieldset.
- * - prefix: The content to add before the fieldset children.
- * - suffix: The content to add after the fieldset children.
- *
- * @see template_preprocess_fieldset()
- */
-#}
+ # Groups related form fields under a legend.
+ # - fieldset__attributes: Plain HTML attribute map for the fieldset.
+ # - legend: Map with title text and optional attributes for the legend.
+ # - legend_span: Map with optional attributes for the span inside the legend.
+ # - required: Whether the group is required.
+ # - forms__required_label: Text that identifies a required group.
+ # - errors: Optional error content.
+ # - description: Map with optional content and attributes for the description.
+ # - children: Rendered field controls.
+ # - prefix, suffix: Optional content before and after the fields.
+ #}
 {% set fieldset__attributes = fieldset__attributes|default([]) %}
 {% set fieldset__classes = fieldset__attributes.class|default([]) %}
 {% if fieldset__classes is not iterable %}

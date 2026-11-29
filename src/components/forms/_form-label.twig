@@ -1,18 +1,11 @@
 {#
-/**
- * @file
- * Theme override for a form element label.
- *
- * Available variables:
- * - title: The label's text.
- * - title_display: Elements title_display setting.
- * - required: An indicator for whether the associated form element is required.
- * - forms__required_label: Text that identifies a required field.
- * - form_label__attributes: A list of HTML attributes for the label.
- *
- * @see template_preprocess_form_element_label()
- */
-#}
+ # Labels a form control.
+ # - form_label__attributes: Plain attribute map with for set to the control ID.
+ # - title: Label text.
+ # - title_display: invisible hides the label visually. after uses option styling.
+ # - required: Whether the field is required.
+ # - forms__required_label: Text that identifies a required field.
+ #}
 
 {% if title is not empty or required -%}
   {% set form_label__attributes = form_label__attributes|default([]) %}
