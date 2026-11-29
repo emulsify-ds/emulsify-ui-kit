@@ -1,14 +1,33 @@
 {#
- # - embed__base_class: BEM base class. Defaults to embed.
- # Responsive iframe or trusted widget with an optional introduction and caption.
+ # A responsive iframe or composed widget with optional introduction and caption.
  #
- # Props: embed__src, embed__title, embed__iframe, embed__heading,
- # embed__heading_level, embed__text, embed__caption, embed__ratio,
- # embed__ratio_custom, embed__width, embed__alignment, embed__theme,
- # embed__theme__variation, embed__bg_color, embed__spacing, embed__id,
- # embed__container__modifiers, embed__blockname, embed__modifiers,
- # embed__additional_classes, embed__attributes, embed__media_modifiers.
- # Slot: embed__content, for trusted composed markup with a title on every iframe.
+ # Props:
+ # - embed__src: A web URL for a generated iframe. Supply a descriptive title alongside it.
+ # - embed__title: Required accessible title when generating an iframe from a URL.
+ # - embed__iframe: Trusted or pre-sanitized widget markup. Every iframe needs a nonempty title.
+ # - embed__heading: Optional section heading displayed above the media.
+ # - embed__heading_level: Semantic section heading level.
+ # - embed__text: Optional introductory copy or processed content.
+ # - embed__caption: Optional visible description displayed below the media.
+ # - embed__ratio: Responsive aspect ratio preset.
+ # - embed__ratio_custom: Positive number or ratio used with the custom preset.
+ # - embed__width: Maximum width of the layout container.
+ # - embed__alignment: Placement of the layout container.
+ # - embed__theme: Section theme name. Omit to inherit.
+ # - embed__theme__variation: Section theme variation. Omit to inherit.
+ # - embed__bg_color: Paint the section with the active theme background.
+ # - embed__spacing: Vertical space around the section using the Container spacing scale.
+ # - embed__id: Stable suffix for the section anchor.
+ # - embed__container__modifiers: BEM modifiers for the layout container.
+ # - embed__blockname: Optional parent BEM block name.
+ # - embed__modifiers: BEM modifiers for the media wrapper.
+ # - embed__additional_classes: Additional classes for the media wrapper.
+ # - embed__base_class: Optional BEM base class for the component.
+ # - embed__attributes: Additional HTML attributes for the outer container.
+ # - embed__media_modifiers: Additional BEM modifiers for the responsive media box.
+ #
+ # Slots:
+ # - embed__content: Trusted composed markup that takes precedence over the iframe props. Every iframe needs a nonempty title.
  #}
 {% import '@base/_url.twig' as urls %}
 

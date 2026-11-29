@@ -1,4 +1,23 @@
 {
+  "openingComments": [
+    {
+      "name": "documents props and slots on separate lines",
+      "source": "{#\n # Renders an example.\n #\n # Props:\n # - example__title: Title text.\n #\n # Slots:\n # - example__body: Body content.\n #}",
+      "names": ["example__title", "example__body"]
+    },
+    {
+      "name": "rejects props listed together",
+      "source": "{#\n # Renders an example.\n # Props:\n # - example__title: Title text, example__other: Secondary text.\n #}",
+      "names": ["example__title", "example__other"],
+      "issue": "document example__other on its own line in the opening comment"
+    },
+    {
+      "name": "requires slot entries in the opening comment",
+      "source": "{#\n # Renders an example.\n #}\n{#\n # Slots:\n # - example__body: Body content.\n #}",
+      "names": ["example__body"],
+      "issue": "document example__body on its own line in the opening comment"
+    }
+  ],
   "schemaMetadata": [
     {
       "name": "accepts a lowercase connective in a title case name",

@@ -1,22 +1,54 @@
 {#
- # - hero__base_class: BEM base class. Defaults to hero.
- # Page introduction with copy, up to two actions, and optional media.
- # Content: hero__heading, hero__heading_level, hero__text, hero__ctas,
- # hero__height, hero__media_type, hero__media_alignment.
- # Image: hero__image__src, hero__image__alt, hero__image__decorative,
- # hero__image__srcset, hero__image__sizes, hero__image__sources,
- # hero__image__width, hero__image__height, hero__image__caption, hero__image__credit.
- # Video: hero__video__type, hero__video__title, hero__video__sources,
- # hero__video_label, hero__background_video_label,
- # hero__video__unsupported_text, hero__video__play_label, hero__video__pause_label,
- # hero__video__tracks, hero__video__poster, hero__video__embed_url,
- # hero__video__aspect_ratio, hero__video__background, hero__video__caption,
- # hero__video__credit.
- # Section: hero__width, hero__theme, hero__theme__variation, hero__bg_color,
- # hero__spacing, hero__id, hero__container__modifiers.
- # Wrapper: hero__blockname, hero__modifiers, hero__additional_classes,
- # hero__attributes.
- # Slot: hero__media_content.
+ # A page introduction with a display heading, links, and optional image or video.
+ #
+ # Props:
+ # - hero__heading: The title of the page or section.
+ # - hero__heading_level: Semantic heading level, independent of the display size.
+ # - hero__text: A short introduction using text or formatted markup.
+ # - hero__ctas: Up to two links to the next steps, ordered by priority.
+ # - hero__height: Tall adds a minimum height when there is room for the full layout.
+ # - hero__media_type: Show an image, video, or no media.
+ # - hero__media_alignment: Side occupied by the media when placed beside the copy.
+ # - hero__image__src: URL of the main image.
+ # - hero__image__alt: Text describing what a meaningful image adds to the introduction.
+ # - hero__image__decorative: An unset value treats an image without alternative text as decorative.
+ # - hero__image__srcset: Image source candidates and descriptors for srcset.
+ # - hero__image__sizes: Expected image slot sizes for choosing responsive candidates.
+ # - hero__image__sources: Optional alternatives with srcset and optional media, sizes, or type.
+ # - hero__image__width: Intrinsic width in pixels.
+ # - hero__image__height: Intrinsic height in pixels.
+ # - hero__image__caption: Optional visible description under the image.
+ # - hero__image__credit: Optional attribution displayed under the image.
+ # - hero__video__type: Use HTML video sources or a trusted embedded player.
+ # - hero__video__title: Accessible name describing the video or embed.
+ # - hero__video__sources: Ordered URLs for native video and their optional media types.
+ # - hero__video__tracks: WebVTT captions, descriptions, or other tracks for informative video.
+ # - hero__video__poster: Still image shown before the native video plays.
+ # - hero__video__embed_url: A trusted video embed URL.
+ # - hero__video__aspect_ratio: Width-to-height ratio for the embedded player.
+ # - hero__video__background: Play decorative HTML video muted and looped when motion is allowed.
+ # - hero__video__caption: Optional visible description below the video.
+ # - hero__video__credit: Optional attribution displayed below the video.
+ # - hero__width: Maximum width of the section content.
+ # - hero__theme: Theme applied to the section. Omit it to inherit the surrounding theme.
+ # - hero__theme__variation: Light or dark variation for the section.
+ # - hero__bg_color: Paint the active theme background across the section.
+ # - hero__spacing: Vertical spacing from the shared Container scale.
+ # - hero__id: Page-unique suffix for the section anchor and heading ID.
+ # - hero__container__modifiers: BEM modifiers for the section container.
+ # - hero__video_label: Accessible name when an inline video has no title.
+ # - hero__background_video_label: Accessible name when a background video has no title.
+ # - hero__video__unsupported_text: Text for browsers without a video player.
+ # - hero__video__play_label: Text on the video play control.
+ # - hero__video__pause_label: Text on the video pause control.
+ # - hero__blockname: Parent block for the Hero BEM class.
+ # - hero__modifiers: BEM modifiers for the Hero wrapper.
+ # - hero__additional_classes: Extra classes for the Hero wrapper.
+ # - hero__base_class: Optional BEM base class for the component.
+ # - hero__attributes: Extra HTML attributes for the Hero wrapper.
+ #
+ # Slots:
+ # - hero__media_content: Composed media replacing the built-in image or video.
  #}
 
 {% set hero__base_class = hero__base_class|default('hero') %}

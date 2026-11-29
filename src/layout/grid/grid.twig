@@ -1,13 +1,28 @@
 {#
- # - grid__base_class: BEM base class. Defaults to grid.
- # Responsive item grid.
+ # A responsive layout for collections of related items.
  #
- # Layout props: grid__columns, grid__alignment, grid__last_item_alignment,
- # grid__type, grid__column_focus, grid__spacing.
- # Content props: grid__items, grid__inner__content.
- # Wrapper props: grid__blockname, grid__modifiers, grid__additional_classes,
- # grid__attributes, grid__inner__additional_classes, grid__inner__attributes.
- # Blocks: grid__heading, grid__prefix, grid__content, grid__suffix.
+ # Props:
+ # - grid__columns: Maximum number of columns as the available width increases.
+ # - grid__alignment: Horizontal alignment of items in the incomplete final row.
+ # - grid__last_item_alignment: Use a directional value to give the last item its own row.
+ # - grid__type: Equal tracks or a single wider track at the column ceiling.
+ # - grid__column_focus: One-based position of the wider track in a focus grid.
+ # - grid__spacing: Gap between grid items in both directions.
+ # - grid__items: Example labels for a grid preview.
+ # - grid__inner__content: Pre-rendered Twig markup for direct grid children.
+ # - grid__blockname: Optional parent block name for a BEM element class.
+ # - grid__modifiers: BEM modifiers for the outer grid.
+ # - grid__additional_classes: Optional classes applied to the outer grid.
+ # - grid__base_class: Optional BEM base class for the component.
+ # - grid__attributes: Additional HTML attributes on the outer grid.
+ # - grid__inner__additional_classes: Optional classes applied to the inner grid.
+ # - grid__inner__attributes: Additional HTML attributes on the inner grid.
+ #
+ # Slots:
+ # - grid__heading: Rendered heading for the grid.
+ # - grid__prefix: Markup above the item tracks.
+ # - grid__content: The collection of direct grid children.
+ # - grid__suffix: Markup below the item tracks.
  #}
 
 {% set grid__base_class = grid__base_class|default('grid') %}

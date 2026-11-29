@@ -1,16 +1,29 @@
 {#
- # - stats_group__base_class: BEM base class. Defaults to stats-group.
- # Group related statistics with an optional introduction.
+ # A responsive group of statistics with a label for each metric.
  #
- # Content props: stats_group__heading, stats_group__heading_level,
- # stats_group__content, stats_group__items (metric and description),
- # stats_group__grid_columns, stats_group__animate.
- # Section props: stats_group__width, stats_group__alignment,
- # stats_group__theme, stats_group__theme__variation, stats_group__bg_color,
- # stats_group__spacing, stats_group__id, stats_group__container__modifiers.
- # Wrapper props: stats_group__blockname, stats_group__modifiers,
- # stats_group__additional_classes, stats_group__attributes.
- # Slot: stats_group__items_content.
+ # Props:
+ # - stats_group__heading: Optional title above the statistics.
+ # - stats_group__heading_level: Semantic level of the group heading.
+ # - stats_group__content: Supporting text or processed content shown above the statistics.
+ # - stats_group__items: Metrics with concise labels that explain what each number measures.
+ # - stats_group__grid_columns: Maximum number of columns in the responsive grid.
+ # - stats_group__animate: Apply a short entrance motion when reduced motion is off.
+ # - stats_group__width: Maximum width of the layout container.
+ # - stats_group__alignment: Placement of the layout container.
+ # - stats_group__theme: Section theme name. Omit to inherit.
+ # - stats_group__theme__variation: Section theme variation. Omit to inherit.
+ # - stats_group__bg_color: Paint the section with the active theme background.
+ # - stats_group__spacing: Vertical space around the section, using the container spacing scale.
+ # - stats_group__id: Stable suffix for the section anchor.
+ # - stats_group__container__modifiers: BEM modifiers for the layout container.
+ # - stats_group__blockname: Optional parent BEM block name.
+ # - stats_group__modifiers: BEM modifiers for the statistics wrapper.
+ # - stats_group__additional_classes: Additional classes for the statistics wrapper.
+ # - stats_group__base_class: Optional BEM base class for the component.
+ # - stats_group__attributes: Additional HTML attributes for the outer container.
+ #
+ # Slots:
+ # - stats_group__items_content: Replace the generated items with complete statistic groups.
  #}
 {% set stats_group__base_class = stats_group__base_class|default('stats-group') %}
 {% set stats_group__attributes = stats_group__attributes|default([]) %}

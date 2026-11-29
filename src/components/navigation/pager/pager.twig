@@ -1,12 +1,24 @@
 {#
- # - pager__base_class: BEM base class. Defaults to pager.
- # A labelled pagination landmark for full and compact page navigation.
+ # An accessible full or mini pager with numbered pages and optional edge controls.
  #
- # Props: pager__items, pager__current, pager__ellipses, pager__label,
- # pager__fallback_label, pager__first_label, pager__previous_label,
- # pager__next_label, pager__last_label, pager__page_label,
- # pager__more_previous_label, pager__more_next_label,
- # pager__blockname, pager__modifiers, pager__additional_classes, pager__attributes.
+ # Props:
+ # - pager__items: Pager links keyed by first, previous, next, last, or page number under pages. A mini pager can supply a nested current number.
+ # - pager__current: Current page number. Defaults to the nested current number for a mini pager.
+ # - pager__ellipses: Whether to show omitted pages before or after the listed pages.
+ # - pager__label: Landmark name. Choose a distinct name when several pagers share a page.
+ # - pager__fallback_label: Accessible name when no pager landmark name is set.
+ # - pager__first_label: Accessible label for navigation to the first page.
+ # - pager__previous_label: Accessible label for navigation to the previous page.
+ # - pager__next_label: Accessible label for navigation to the next page.
+ # - pager__last_label: Accessible label for navigation to the last page.
+ # - pager__page_label: Accessible label before each page number.
+ # - pager__more_previous_label: Accessible label for omitted page numbers before the visible range.
+ # - pager__more_next_label: Accessible label for omitted page numbers after the visible range.
+ # - pager__blockname: Optional BEM parent block.
+ # - pager__modifiers: BEM modifiers for the pager wrapper.
+ # - pager__additional_classes: Additional classes for the pager wrapper.
+ # - pager__base_class: Optional BEM base class for the component.
+ # - pager__attributes: HTML attributes for the pager wrapper.
  #}
 {% import '@base/_url.twig' as urls %}
 {% set pager_items = pager__items ?? {} %}

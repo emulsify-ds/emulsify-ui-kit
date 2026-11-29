@@ -1,10 +1,17 @@
 {#
- # - logo__base_class: BEM base class. Defaults to logo.
- # A logo image with required alternative text and an optional link.
+ # A logo image with a text alternative and an optional destination.
  #
- # Props: logo__src, logo__alt, logo__url, logo__width, logo__height,
- # logo__blockname, logo__modifiers, logo__additional_classes,
- # logo__attributes.
+ # Props:
+ # - logo__src: Public image URL for the logo.
+ # - logo__alt: Brand name for a static logo or destination name for a linked logo.
+ # - logo__url: URL of the page the logo links to, when present.
+ # - logo__width: Intrinsic image width in pixels.
+ # - logo__height: Intrinsic image height in pixels.
+ # - logo__blockname: Optional parent BEM block name.
+ # - logo__modifiers: BEM modifiers for the logo wrapper.
+ # - logo__additional_classes: Additional classes for the logo wrapper.
+ # - logo__base_class: Optional BEM base class for the component.
+ # - logo__attributes: Attributes for the logo wrapper.
  #}
 {% import '@base/_url.twig' as urls %}
 {% set logo__base_class = logo__base_class|default('logo') %}

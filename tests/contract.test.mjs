@@ -213,10 +213,12 @@ function checkTwig(source, names, issue) {
     if (!comment) {
       issue('start with a Twig doc comment');
     } else {
-      const documented = new Set(comment.match(/[\w-]+/g));
+      const documented = new Set(
+        [...comment.matchAll(/^ # - ([^\s:]+):/gm)].map(([, name]) => name),
+      );
       for (const name of new Set(names)) {
         if (!documented.has(name))
-          issue(`document ${name} in the opening comment`);
+          issue(`document ${name} on its own line in the opening comment`);
       }
     }
   }
@@ -766,6 +768,8 @@ test('markup contract fixtures', async (context) => {
     join(import.meta.dirname, 'fixtures/markup-contract.json'),
   );
   const checks = {
+    openingComments: ({ source, names }, record) =>
+      checkTwig(source, names, record),
     twig: ({ source, props }, record) =>
       checkTwigAttributes(source, new Set(props), record),
     inputs: ({ source, names = [] }, record) =>

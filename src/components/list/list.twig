@@ -1,12 +1,17 @@
 {#
- # - list__items: Text or structured items with optional nested lists.
- # - list__type: 'ul' or 'ol'.
- # - list__base_class: Base class for the BEM name.
+ # A semantic list with optional nested items and marker-free variants.
+ #
+ # Props:
+ # - list__items: Text items or objects with content, attributes, classes, modifiers, and a nested list.
+ # - list__type: Use ol when sequence matters and ul for an unordered group.
+ # - list__base_class: Base class passed to BEM when composing a custom list.
  # - list__blockname: Parent block for a BEM element.
- # - list__modifiers: Modifiers such as 'plain' and 'inline'.
- # - list__additional_classes: Additional CSS classes.
- # - list__attributes: Additional attributes for the list.
- # - list__content: Slot for rendered list items.
+ # - list__modifiers: Use plain to hide markers or inline for an inline list that can wrap.
+ # - list__additional_classes: Additional CSS classes applied to the list.
+ # - list__attributes: Additional HTML attributes such as id or aria-label.
+ #
+ # Slots:
+ # - list__content: Rendered list items that replace the default loop.
  #}
 {% set list__type = list__type == 'ol' ? 'ol' : 'ul' %}
 {% set list__base_class = list__base_class|default('list') %}

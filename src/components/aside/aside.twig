@@ -1,16 +1,21 @@
 {#
- # A sidebar panel of supporting details and optional actions.
+ # Supporting details and optional calls to action for a sidebar.
  #
  # Props:
- # - aside__element, aside__label: Panel element and accessible name.
- # - aside__fallback_label: Accessible name for an otherwise unnamed aside.
- # - aside__items: Labels with one or more values.
- # - aside__ctas, aside__ctas_placement: Up to two links and their placement.
- # - aside__base_class, aside__blockname, aside__modifiers,
- #   aside__additional_classes, aside__attributes: Classes and caller attributes.
+ # - aside__element: Use aside for a complementary landmark or div for a group within existing content.
+ # - aside__label: A specific name for the panel, especially when multiple complementary landmarks appear together.
+ # - aside__items: Labels with one or more text or numeric values, which may be links.
+ # - aside__ctas: Up to two links, in priority order.
+ # - aside__ctas_placement: Place both actions before or after the list, or split them around it.
+ # - aside__fallback_label: Name of an aside without a specific accessible name.
+ # - aside__base_class: BEM base class for the panel.
+ # - aside__blockname: Optional parent BEM block name.
+ # - aside__modifiers: Additional BEM modifiers for the panel.
+ # - aside__additional_classes: Extra class names for the panel.
+ # - aside__attributes: Caller attributes for the outermost element.
  #
- # Slot:
- # - aside__list_content: Replaces the generated list between the actions.
+ # Slots:
+ # - aside__list_content: Replace the generated list with rendered content. The calls to action stay outside this slot.
  #}
 
 {% set aside__base_class = aside__base_class|default('aside') %}

@@ -1,19 +1,26 @@
 {#
- # - text__base_class: BEM base class. Defaults to text.
- # Whole formatted text value in a section container.
+ # Renders a complete formatted text field inside a themed section.
  #
  # Props:
- # - text__content: Processed formatted text or rendered text field.
- # - text__heading, text__heading_level: Optional container introduction heading.
- # - text__width, text__alignment, text__theme, text__theme__variation:
- #   Container width, alignment, and theme.
- # - text__bg_color, text__spacing, text__id, text__container__modifiers:
- #   Container background, spacing, ID suffix, and optional modifiers.
- # - text__blockname, text__modifiers, text__additional_classes, text__attributes:
- #   BEM and attributes for the formatted text wrapper.
+ # - text__content: Processed text markup or a rendered text field.
+ # - text__heading: Optional heading for the section introduction.
+ # - text__heading_level: Semantic rank for the optional introduction heading.
+ # - text__width: Maximum width of the section.
+ # - text__alignment: Alignment of the container within the available space.
+ # - text__theme: Optional container theme. Inherits its surroundings when omitted.
+ # - text__theme__variation: Optional light or dark container theme variation.
+ # - text__bg_color: Paint the container background using the active theme.
+ # - text__spacing: Container spacing around the formatted text.
+ # - text__id: Optional stable suffix for the container's section ID.
+ # - text__container__modifiers: BEM modifiers for the containing section.
+ # - text__blockname: Optional parent BEM block for the formatted text wrapper.
+ # - text__modifiers: BEM modifiers for the formatted text wrapper.
+ # - text__additional_classes: Extra classes for the formatted text wrapper.
+ # - text__base_class: Optional BEM base class for the component.
+ # - text__attributes: Additional attributes for the formatted text wrapper.
  #
  # Slots:
- # - text__formatted_content: Replaces the default formatted text.
+ # - text__formatted_content: Replaces the formatted text prop with rendered content.
  #}
 {% set text__base_class = text__base_class|default('text') %}
 {% set text__attributes = text__attributes|default([]) %}

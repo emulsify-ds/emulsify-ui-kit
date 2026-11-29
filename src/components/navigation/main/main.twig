@@ -1,7 +1,18 @@
 {#
- # - main__base_class: BEM base class. Defaults to main-nav.
- # Props: main__id, main__label, main__items, items (legacy), main__toggle_label, main__submenu_label,
- # main__blockname, main__modifiers, main__additional_classes, main__attributes.
+ # Primary navigation with keyboard-operated submenus and an overflow-driven compact mode.
+ #
+ # Props:
+ # - main__id: Stable identifier unique to the navigation instance.
+ # - main__label: Accessible name for the navigation landmark.
+ # - main__items: Primary links with title, a URL string or an empty URL, and optional child items in below.
+ # - items: Backward-compatible alias for the items array. Prefer main__items.
+ # - main__toggle_label: Visible text for the compact menu toggle.
+ # - main__submenu_label: Text after an item title in its submenu disclosure label. Override the complete label with an item's submenu_label.
+ # - main__blockname: Optional parent block for the navigation landmark.
+ # - main__modifiers: Optional BEM modifiers for the navigation landmark.
+ # - main__additional_classes: Extra classes for the navigation landmark.
+ # - main__base_class: Optional BEM base class for the component.
+ # - main__attributes: Additional attributes for the navigation landmark.
  #}
 {% set main__attributes = main__attributes|default([]) %}
 {% set main__attributes = main__attributes|merge({'data-menu-collapse-on-overflow': 'true'}) %}

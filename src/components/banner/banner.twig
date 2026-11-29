@@ -1,19 +1,44 @@
 {#
- # - banner__base_class: BEM base class. Defaults to banner.
- # Banner section with introductory copy, actions, and optional media.
+ # Introduces a section with copy, actions, and optional responsive media.
  #
- # Content: banner__overline, banner__heading, banner__heading_level,
- # banner__text, banner__ctas, banner__alignment.
- # Media: banner__media_alignment, banner__image__src, banner__image__alt,
- # banner__image__decorative, banner__image__srcset, banner__image__sizes,
- # banner__image__width, banner__image__height, banner__video__sources,
- # banner__video__title, banner__video__tracks, banner__video__poster.
- # banner__video__unsupported_text, banner__video__play_label, banner__video__pause_label.
- # Section: banner__id, banner__width, banner__theme, banner__theme__variation,
- # banner__bg_color, banner__spacing, banner__container__modifiers.
- # Wrapper: banner__blockname, banner__modifiers, banner__additional_classes,
- # banner__attributes.
- # Slots: banner__media_content, banner__media_caption_content.
+ # Props:
+ # - banner__overline: Short label above the heading.
+ # - banner__heading: Main heading for the section.
+ # - banner__heading_level: Semantic level of the heading in the page outline.
+ # - banner__text: Supporting copy or processed rich text.
+ # - banner__ctas: Up to two destinations in order of priority.
+ # - banner__alignment: Alignment of the copy and actions.
+ # - banner__media_alignment: Side of the copy on which the media is placed in the wider layout.
+ # - banner__image__src: Source of the image with an optional responsive source set.
+ # - banner__image__alt: Text alternative to a meaningful image.
+ # - banner__image__decorative: Use an empty alt attribute when the image adds no information.
+ # - banner__image__srcset: Responsive image candidates for the native srcset attribute.
+ # - banner__image__sizes: Slot widths for the responsive image candidates.
+ # - banner__image__width: Intrinsic image width in pixels.
+ # - banner__image__height: Intrinsic image height in pixels.
+ # - banner__video__sources: Ordered HTML video source URLs with optional media types.
+ # - banner__video__title: Accessible name of the video player.
+ # - banner__video__tracks: Captions, subtitles, or other WebVTT tracks for the video.
+ # - banner__video__poster: Native image shown before playback.
+ # - banner__id: Unique stable suffix for the section and heading IDs.
+ # - banner__width: Maximum width of the section content.
+ # - banner__theme: Theme for the section. Omit both theme fields to inherit.
+ # - banner__theme__variation: Light or dark color roles for the section.
+ # - banner__bg_color: Paint the section with the current theme background.
+ # - banner__spacing: Section spacing preset from Container.
+ # - banner__container__modifiers: BEM modifiers applied to the section.
+ # - banner__video__unsupported_text: Text for browsers without a video player.
+ # - banner__video__play_label: Text on the video play control.
+ # - banner__video__pause_label: Text on the video pause control.
+ # - banner__blockname: Optional parent BEM block name.
+ # - banner__modifiers: BEM modifiers applied to the banner.
+ # - banner__additional_classes: Additional classes for the banner wrapper.
+ # - banner__base_class: Optional BEM base class for the component.
+ # - banner__attributes: Additional HTML attributes for the outer container.
+ #
+ # Slots:
+ # - banner__media_content: Media markup that replaces the built-in image or video.
+ # - banner__media_caption_content: Optional visible caption related to the rendered media.
  #}
 
 {% set banner__base_class = banner__base_class|default('banner') %}

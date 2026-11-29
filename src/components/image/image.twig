@@ -1,10 +1,25 @@
 {#
- # - image__base_class: BEM base class. Defaults to image.
- # Responsive image with optional caption and credit.
- # Props: image__src, image__alt, image__decorative, image__srcset,
- # image__sizes, image__sources, image__width, image__height, image__loading,
- # image__title, image__url, image__caption, image__credit, image__blockname,
- # image__modifiers, image__additional_classes, image__attributes.
+ # Responsive image with optional art direction, caption, and credit.
+ #
+ # Props:
+ # - image__src: URL of the fallback image.
+ # - image__alt: Describe the meaningful content or link purpose. Use an empty string for a decorative image.
+ # - image__decorative: Use empty alternative text and render the image without a link.
+ # - image__srcset: Comma-separated candidates and their widths or pixel densities.
+ # - image__sizes: Browser slot sizes for width-based responsive candidates.
+ # - image__sources: Ordered art-direction or format alternatives for a picture element.
+ # - image__width: Intrinsic width of the fallback image in pixels.
+ # - image__height: Intrinsic height of the fallback image in pixels.
+ # - image__loading: Use eager for an image above the fold.
+ # - image__title: Optional supplementary title for the image.
+ # - image__url: Relative or HTTP destination for an image that serves as a link.
+ # - image__caption: Visible caption. A caption or credit creates a figure.
+ # - image__credit: Visible attribution or copyright notice.
+ # - image__blockname: Parent block for the BEM image class.
+ # - image__modifiers: BEM modifiers for the image.
+ # - image__additional_classes: Extra classes applied to the image element.
+ # - image__base_class: Optional BEM base class for the component.
+ # - image__attributes: Extra attributes applied to the image element.
  #}
 {% import '@base/_url.twig' as urls %}
 

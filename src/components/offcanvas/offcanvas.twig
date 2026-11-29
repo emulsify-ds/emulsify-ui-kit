@@ -1,24 +1,30 @@
 {#
- # - offcanvas__base_class: BEM base class. Defaults to offcanvas.
+ # A dismissible native dialog displayed as an edge pane or centered modal.
+ #
  # Props:
- # - offcanvas__id: Unique dialog ID. Defaults to a slug of the heading.
  # - offcanvas__heading: Dialog heading and accessible name.
- # - offcanvas__heading_fallback_text: Heading when one is not provided.
- # - offcanvas__heading_level: Heading level from 2 through 6.
- # - offcanvas__show_heading: Show the heading visually.
- # - offcanvas__type: Nonmodal edge pane or centered modal.
- # - offcanvas__direction: Edge for the pane.
- # - offcanvas__theme, offcanvas__theme__variation: Optional theme and variation.
- # - offcanvas__trigger__text: Trigger button text. Defaults to the heading.
- # - offcanvas__close_label: Label for the dialog close button.
- # - offcanvas__content, offcanvas__suffix: Default body and footer content.
- # - offcanvas__blockname, offcanvas__modifiers,
- #   offcanvas__additional_classes, offcanvas__attributes: Wrapper attributes.
+ # - offcanvas__id: Set a stable unique ID for each instance with a repeated heading.
+ # - offcanvas__heading_level: Heading level in the surrounding page structure.
+ # - offcanvas__show_heading: Show the heading visually. The heading always names the dialog.
+ # - offcanvas__type: Display the dialog as a pane or modal.
+ # - offcanvas__direction: Viewport edge where the pane opens.
+ # - offcanvas__theme: Optionally override the inherited theme. The light and dark values select the corresponding default variation.
+ # - offcanvas__theme__variation: Color variation for the dialog and trigger.
+ # - offcanvas__trigger__text: Label of the trigger button. Defaults to the heading.
+ # - offcanvas__content: Default text or renderable content in the dialog body.
+ # - offcanvas__suffix: Optional text or renderable content after the dialog body.
+ # - offcanvas__heading_fallback_text: Displayed heading when no dialog heading is supplied.
+ # - offcanvas__close_label: Text on the dialog close button.
+ # - offcanvas__blockname: Parent block name for the wrapper class.
+ # - offcanvas__modifiers: Additional BEM modifier suffixes.
+ # - offcanvas__additional_classes: Additional classes on the wrapper.
+ # - offcanvas__base_class: Optional BEM base class for the component.
+ # - offcanvas__attributes: HTML attributes applied to the wrapper.
  #
  # Slots:
- # - offcanvas__trigger_content: Inline content of the CTA trigger.
- # - offcanvas__body_content: Replace the default body.
- # - offcanvas__footer_content: Replace the default footer.
+ # - offcanvas__trigger_content: Inline content that names the CTA trigger.
+ # - offcanvas__body_content: Content that replaces the default dialog body.
+ # - offcanvas__footer_content: Content that replaces the default dialog footer.
  #}
 {% set offcanvas__base_class = offcanvas__base_class|default('offcanvas') %}
 {% set heading = offcanvas__heading|default('')|trim|default(offcanvas__heading_fallback_text|default('Details')) %}

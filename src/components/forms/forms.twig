@@ -1,10 +1,16 @@
 {#
- # - forms__base_class: BEM base class. Defaults to forms.
- # Native form wrapper.
+ # A native form with shared styles for fields and groups.
  #
- # Props: forms__blockname, forms__modifiers, forms__additional_classes,
- # forms__attributes. Pass forms__required_label to composed field partials.
- # Slot: forms__fields_content contains rendered fields and actions.
+ # Props:
+ # - forms__required_label: Text appended to the label or legend of a required field or group.
+ # - forms__blockname: An optional BEM parent block.
+ # - forms__modifiers: BEM modifiers applied to the form.
+ # - forms__additional_classes: Additional CSS classes applied to the form.
+ # - forms__base_class: Optional BEM base class for the component.
+ # - forms__attributes: Native form attributes such as action, method, id, and class.
+ #
+ # Slots:
+ # - forms__fields_content: Rendered form content, including labels, fields, and submit controls.
  #}
 {% set forms__base_class = forms__base_class|default('forms') %}
 {% set forms__attributes = forms__attributes|default([]) %}

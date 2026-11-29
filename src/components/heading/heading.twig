@@ -1,19 +1,19 @@
 {#
- # Semantic heading with optional linked content.
+ # Renders a semantic heading with an independently chosen display size and an optional link.
  #
  # Props:
- # - heading__level: Semantic level 1–6, default 1.
  # - heading__content: Heading text or rendered phrasing content.
- # - heading__url: Optional destination for a plain link.
- # - heading__base_class: BEM base class, default heading.
- # - heading__blockname: Optional parent BEM block.
- # - heading__modifiers: BEM modifiers. The first display modifier sets the visual size.
- # - heading__additional_classes: Extra classes for the heading.
- # - heading__attributes: Attributes for the heading.
- # - heading__link_attributes: Attributes for the link.
- # - heading__link_base_class: BEM base class for the link, default link.
- # - heading__link_blockname: Parent BEM block for the link.
- # - heading__link_modifiers: BEM modifiers for the link.
+ # - heading__level: Selects the semantic rank in the page outline.
+ # - heading__url: Optional URL to make the heading a plain link.
+ # - heading__base_class: Optional BEM base class for the heading element.
+ # - heading__modifiers: BEM modifiers. The first h1–h6 or display modifier sets the visual size.
+ # - heading__blockname: Optional parent BEM block for the heading.
+ # - heading__additional_classes: Extra classes for the heading element.
+ # - heading__attributes: Additional attributes for the heading element.
+ # - heading__link_attributes: Additional attributes for the optional anchor.
+ # - heading__link_base_class: Optional BEM base class for the anchor.
+ # - heading__link_blockname: Optional parent BEM block for the anchor.
+ # - heading__link_modifiers: BEM modifiers for the optional anchor.
  #}
 {% import '@base/_url.twig' as urls %}
 {% set heading__requested_level = heading__level|default(1) ~ '' %}

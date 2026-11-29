@@ -1,25 +1,25 @@
 {#
- # - callout__base_class: BEM base class. Defaults to callout.
- # A section that introduces a next step and offers up to two actions.
+ # A section for a prominent next step with up to two calls to action.
  #
  # Props:
- # - callout__overline: Short label above the heading.
- # - callout__heading: Section heading.
- # - callout__heading_level: Heading level from 2 to 6.
- # - callout__text: Supporting text or rendered content.
- # - callout__ctas: Up to two actions with content, url, icon, and icon_position.
- # - callout__width: Container width.
- # - callout__alignment: Container alignment.
- # - callout__theme: Container theme name.
- # - callout__theme__variation: Light or dark container theme variation.
- # - callout__bg_color: Paint the surrounding section with the theme background.
- # - callout__spacing: Container spacing.
- # - callout__id: Anchor suffix rendered as section-{id}.
- # - callout__container__modifiers: Modifiers for the container.
- # - callout__blockname: Optional parent BEM block.
- # - callout__modifiers: Modifiers for the callout panel.
- # - callout__additional_classes: Additional classes for the panel.
- # - callout__attributes: Additional attributes for the panel.
+ # - callout__overline: Short label that appears above the heading.
+ # - callout__heading: The title that introduces the actions.
+ # - callout__heading_level: Semantic heading level in the surrounding page.
+ # - callout__text: Supporting copy or processed rich text.
+ # - callout__ctas: Up to two destinations, ordered by priority.
+ # - callout__width: Maximum width of the layout container.
+ # - callout__alignment: Placement of the layout container.
+ # - callout__theme: Container theme name. Omit to inherit.
+ # - callout__theme__variation: Container variation. Omit to inherit.
+ # - callout__bg_color: Paint the surrounding section with the active theme background.
+ # - callout__spacing: Spacing token for the layout container.
+ # - callout__id: Stable suffix for the section anchor.
+ # - callout__container__modifiers: BEM modifiers for the container.
+ # - callout__blockname: Optional parent BEM block name.
+ # - callout__modifiers: BEM modifiers for the callout panel.
+ # - callout__additional_classes: Additional classes for the callout panel.
+ # - callout__base_class: Optional BEM base class for the component.
+ # - callout__attributes: Additional HTML attributes for the outer container.
  #}
 
 {% set callout__base_class = callout__base_class|default('callout') %}

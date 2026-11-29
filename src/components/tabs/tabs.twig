@@ -1,21 +1,30 @@
 {#
- # - tabs__base_class: BEM base class. Defaults to tabs.
- # A labelled tab list with readable panels before behavior attachment.
+ # A keyboard-operable tab list with panels readable before JavaScript runs.
  #
  # Props:
- # - tabs__id: Stable, unique suffix for the component and its IDs.
- # - tabs__items: Items with id, label, content, and optional icon.
- # - tabs__active: Item ID to select initially.
- # - tabs__label: Accessible list name when the heading is absent.
- # - tabs__heading, tabs__heading_level, tabs__text: Section introduction.
- # - tabs__display: Horizontal presentation.
- # - tabs__width, tabs__alignment, tabs__theme, tabs__theme__variation,
- #   tabs__bg_color, tabs__spacing, tabs__container__modifiers: Container props.
- # - tabs__blockname, tabs__modifiers, tabs__additional_classes,
- #   tabs__attributes: Wrapper classes and attributes.
+ # - tabs__id: Stable suffix unique to this tab set on the page.
+ # - tabs__items: Ordered set of tab labels and panel content.
+ # - tabs__active: ID of the initially selected item. A matching URL fragment has priority.
+ # - tabs__label: Name of the tab list when the visible heading is omitted.
+ # - tabs__heading: A visible heading that also names the tab list.
+ # - tabs__heading_level: Semantic level of the section heading.
+ # - tabs__text: Optional introductory text, trusted markup, or rendered content.
+ # - tabs__display: Horizontal layout with an underline marking the selected tab.
+ # - tabs__width: Maximum width of the layout container.
+ # - tabs__alignment: Horizontal placement of the inner container.
+ # - tabs__theme: Name of the theme supplied to the layout container.
+ # - tabs__theme__variation: Choose a light or dark variation for the container.
+ # - tabs__bg_color: Paint the container with the active theme background.
+ # - tabs__spacing: Vertical spacing preset from the container component.
+ # - tabs__container__modifiers: Additional BEM modifiers on the section container.
+ # - tabs__blockname: Optional parent BEM block name.
+ # - tabs__modifiers: BEM modifiers for the tabs wrapper.
+ # - tabs__additional_classes: Additional classes for the tabs wrapper.
+ # - tabs__base_class: Optional BEM base class for the component.
+ # - tabs__attributes: Attributes for the tabs wrapper.
  #
  # Slots:
- # - tabs__panels_content: Replace the generated tab panels.
+ # - tabs__panels_content: Replace the generated panels with complete tabpanel elements.
  #}
 
 {% set tabs__base_class = tabs__base_class|default('tabs') %}

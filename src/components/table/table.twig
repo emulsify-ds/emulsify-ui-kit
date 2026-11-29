@@ -1,10 +1,21 @@
 {#
- # - table__base_class: BEM base class. Defaults to table.
- # Data: table__caption, table__header, table__rows, table__footer,
- # table__colgroups, table__empty, table__header_columns.
- # Scroll region: table__scroll_label, table__scroll_fallback_label.
- # Table element: table__blockname, table__modifiers,
- # table__additional_classes, table__attributes.
+ # Native data table with header associations and keyboard scrolling when needed.
+ #
+ # Props:
+ # - table__caption: Brief description of the table.
+ # - table__header: A list of cells or of rows with cells. Cells in the head default to column headers.
+ # - table__rows: Rows with cells and optional attributes. A cell can be text or an object with content, tag, header, scope, colspan, and attributes.
+ # - table__footer: Footer cells or rows with cells. Cells default to data cells.
+ # - table__colgroups: Each group has optional attributes and a list of columns with attributes.
+ # - table__empty: Optional message when no rows are present.
+ # - table__header_columns: Optional column count for the empty row. Defaults to the total span of the first header row.
+ # - table__scroll_label: Accessible name for the scroll region. Defaults to the caption when present.
+ # - table__scroll_fallback_label: Accessible name when the scrollable table has no caption or specific region name.
+ # - table__blockname: Optional BEM block for the table.
+ # - table__modifiers: Additional BEM modifiers for the table.
+ # - table__additional_classes: Classes to add to the table.
+ # - table__base_class: Optional BEM base class for the component.
+ # - table__attributes: Attributes to add to the outer scroll wrapper.
  #}
 {% set table__base_class = table__base_class|default('table') %}
 {% set table__attributes = table__attributes|default([]) %}

@@ -1,9 +1,14 @@
 {#
- # - breadcrumbs__base_class: BEM base class. Defaults to breadcrumbs.
- # An ordered trail from ancestor pages to the current page.
+ # An ordered trail of links that ends at the current page.
  #
- # Props: breadcrumbs__items, breadcrumbs__label, breadcrumbs__blockname,
- # breadcrumbs__modifiers, breadcrumbs__additional_classes, breadcrumbs__attributes.
+ # Props:
+ # - breadcrumbs__items: Breadcrumb items in ancestor-to-current-page order, with text and an optional URL.
+ # - breadcrumbs__label: Accessible name for the breadcrumb landmark.
+ # - breadcrumbs__blockname: Optional parent BEM block.
+ # - breadcrumbs__modifiers: Additional BEM modifiers for the breadcrumb landmark.
+ # - breadcrumbs__additional_classes: Additional classes for the breadcrumb landmark.
+ # - breadcrumbs__base_class: Optional BEM base class for the component.
+ # - breadcrumbs__attributes: HTML attributes for the breadcrumb landmark.
  #}
 {% import '@base/_url.twig' as urls %}
 {% set trail = breadcrumbs__items ?? [] %}

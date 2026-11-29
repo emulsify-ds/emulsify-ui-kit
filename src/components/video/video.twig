@@ -1,11 +1,27 @@
 {#
- # - video__base_class: BEM base class. Defaults to video.
- # HTML video and titled embeds.
- # Props: video__type, video__title, video__sources, video__tracks,
- # video__poster, video__embed_url, video__aspect_ratio, video__autoplay,
- # video__loop, video__decorative, video__caption, video__credit, video__blockname,
- # video__unsupported_text, video__play_label, video__pause_label,
- # video__modifiers, video__additional_classes, video__attributes.
+ # Renders native HTML video with tracks or a titled and responsive embed.
+ #
+ # Props:
+ # - video__type: Select HTML video sources or an embedded player.
+ # - video__title: Accessible name describing the video.
+ # - video__sources: Ordered HTML video source URLs and optional media types.
+ # - video__tracks: WebVTT captions, subtitles, descriptions, chapters, or metadata.
+ # - video__poster: Native poster image to show before a video plays.
+ # - video__embed_url: Relative or HTTP URL for a trusted video player.
+ # - video__aspect_ratio: Ratio of the responsive embedded player.
+ # - video__autoplay: Play muted HTML video when the viewer allows automatic motion.
+ # - video__loop: Restart native playback at the end of the video.
+ # - video__decorative: Hide decorative HTML video from assistive technology while enhanced background playback controls are available.
+ # - video__caption: Visible caption below the player. A caption or credit creates a figure.
+ # - video__credit: Visible attribution or copyright notice.
+ # - video__unsupported_text: Text for browsers without a video player.
+ # - video__play_label: Text on the video play control.
+ # - video__pause_label: Text on the video pause control.
+ # - video__blockname: Parent block for the BEM video class.
+ # - video__modifiers: BEM modifiers for the video.
+ # - video__additional_classes: Extra classes applied to the video wrapper.
+ # - video__base_class: Optional BEM base class for the component.
+ # - video__attributes: Extra attributes applied to the video wrapper.
  #}
 {% import '@base/_url.twig' as urls %}
 

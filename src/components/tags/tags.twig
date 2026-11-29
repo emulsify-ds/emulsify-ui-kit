@@ -1,14 +1,16 @@
 {#
- # - tags__base_class: BEM base class. Defaults to tags.
+ # A short list of topic labels and links to related content.
+ #
  # Props:
- # - tags__items: Tags with title, optional url, and optional color.
+ # - tags__items: Tags in reading order, with optional destinations and color accents.
  # - tags__blockname: Optional parent BEM block name.
  # - tags__modifiers: BEM modifiers for the list.
- # - tags__additional_classes: Extra classes for the list.
- # - tags__attributes: Extra attributes for the list.
+ # - tags__additional_classes: Additional classes for the list.
+ # - tags__base_class: Optional BEM base class for the component.
+ # - tags__attributes: Additional attributes for the list.
  #
  # Slots:
- # - tags__items_content: Replace the generated list-item markup.
+ # - tags__items_content: Replace the generated items with list-item markup.
  #}
 {% import '@base/_url.twig' as urls %}
 {% set tags__base_class = tags__base_class|default('tags') %}
