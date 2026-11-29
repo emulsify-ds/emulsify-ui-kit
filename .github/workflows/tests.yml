@@ -83,7 +83,7 @@ jobs:
         with:
           node-version-file: .nvmrc
       - name: Install CLI
-        run: npm install -g @emulsify/cli@2.5.0
+        run: npm install -g @emulsify/cli@2.5.1
       - name: Install starter
         run: emulsify init "$STARTER_NAME" . --platform "$STARTER_PLATFORM" --yes
         env:
@@ -96,20 +96,51 @@ jobs:
           emulsify system install --repository "$GITHUB_WORKSPACE" --checkout emulsify-ci-system --all --yes
         env:
           STARTER_DIRECTORY: ${{ matrix.directory }}
-      - name: Verify declared component packages
+      - name: Verify installed component IDs and packages
         working-directory: ${{ matrix.directory }}
         env:
           STARTER_PLATFORM: ${{ matrix.platform }}
         run: |
           node --input-type=module <<'NODE'
-          import { readFileSync } from 'node:fs';
+          import { globSync, readFileSync, statSync } from 'node:fs';
           import { join } from 'node:path';
 
           const readJson = (path) => JSON.parse(readFileSync(path, 'utf8'));
           const system = readJson(join(process.env.GITHUB_WORKSPACE, 'system.emulsify.json'));
-          const { components } = system.variants.find(({ platform }) =>
+          const variant = system.variants.find(({ platform }) =>
             platform.split('||').some((name) => name.trim() === process.env.STARTER_PLATFORM),
           );
+          const { project, variant: installed } = readJson('project.emulsify.json');
+          const { machineName } = project;
+          const roots = [
+            ...installed.structureImplementations.map(({ directory }) => directory),
+            ...[...variant.directories, ...variant.files].map(({ destinationPath }) => destinationPath),
+          ];
+          const files = new Set(roots.flatMap((path) => {
+            if (statSync(path).isFile()) return [path];
+            return globSync('**/*', { cwd: path, withFileTypes: true })
+              .filter((entry) => entry.isFile())
+              .map(({ parentPath, name }) => join(parentPath, name));
+          }));
+          const include = /(?:\{%-?\s*(?:include|embed)\s+|\binclude\s*\(\s*)(['"])([\w-]+):([\w-]+)\1/g;
+          let rewritten = 0;
+          for (const path of files) {
+            const source = readFileSync(path);
+            if (source.includes(system.name + ':')) {
+              throw new Error('Source component ID left in installed file: ' + path);
+            }
+            if (!path.endsWith('.twig')) continue;
+            for (const [, , prefix, name] of source.toString('utf8').matchAll(include)) {
+              if (prefix !== machineName) {
+                throw new Error(path + ': expected ' + machineName + ':' + name + ', got ' + prefix + ':' + name);
+              }
+              rewritten += 1;
+            }
+          }
+          if (!rewritten) throw new Error('No installed component ID includes found');
+          console.log('Verified ' + rewritten + ' Twig component ID includes for ' + machineName);
+
+          const { components } = variant;
           const declared = new Set(
             components.flatMap(({ npmDependencies }) => Object.keys(npmDependencies ?? {})),
           );
