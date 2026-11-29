@@ -6352,93 +6352,51 @@ exports[`Examples/Basic basic 1`] = `
             >
               <li>
                 <a
-                  href="/accessibility"
+                  href="/about"
                 >
-                  Accessibility Statement
+                  About
                 </a>
               </li>
               <li>
                 <a
-                  href="/advising"
+                  href="/events"
                 >
-                  Advising
+                  Events
                 </a>
               </li>
               <li>
                 <a
-                  href="/career-development"
+                  href="/news"
                 >
-                  Career Development
-                </a>
-              </li>
-              <li>
-                <a
-                  href="/consumer-information"
-                >
-                  Consumer Info/Achievement
+                  News
                 </a>
               </li>
               <li>
                 <a
                   href="/contact"
                 >
-                  Contact Us
+                  Contact
                 </a>
               </li>
               <li>
                 <a
-                  href="/covid-19"
+                  href="/accessibility"
                 >
-                  COVID-19 Response
-                </a>
-              </li>
-              <li>
-                <a
-                  href="/departments"
-                >
-                  Departments A-Z
-                </a>
-              </li>
-              <li>
-                <a
-                  href="/directory"
-                >
-                  Directory
-                </a>
-              </li>
-              <li>
-                <a
-                  href="/student-life/organizations"
-                >
-                  Find People
-                </a>
-              </li>
-              <li>
-                <a
-                  href="/technology"
-                >
-                  Information Technology
-                </a>
-              </li>
-              <li>
-                <a
-                  href="/student-life/lgbtq"
-                >
-                  LGBTQ+
-                </a>
-              </li>
-              <li>
-                <a
-                  href="/policies/non-discrimination"
-                >
-                  Non-Discrimination and Anti-Harassment Policy
+                  Accessibility
                 </a>
               </li>
               <li>
                 <a
                   href="/privacy"
                 >
-                  Privacy Policy
+                  Privacy policy
+                </a>
+              </li>
+              <li>
+                <a
+                  href="/terms"
+                >
+                  Terms of use
                 </a>
               </li>
             </ul>
@@ -7751,93 +7709,51 @@ exports[`Examples/Home home 1`] = `
             >
               <li>
                 <a
-                  href="/accessibility"
+                  href="/about"
                 >
-                  Accessibility Statement
+                  About
                 </a>
               </li>
               <li>
                 <a
-                  href="/advising"
+                  href="/events"
                 >
-                  Advising
+                  Events
                 </a>
               </li>
               <li>
                 <a
-                  href="/career-development"
+                  href="/news"
                 >
-                  Career Development
-                </a>
-              </li>
-              <li>
-                <a
-                  href="/consumer-information"
-                >
-                  Consumer Info/Achievement
+                  News
                 </a>
               </li>
               <li>
                 <a
                   href="/contact"
                 >
-                  Contact Us
+                  Contact
                 </a>
               </li>
               <li>
                 <a
-                  href="/covid-19"
+                  href="/accessibility"
                 >
-                  COVID-19 Response
-                </a>
-              </li>
-              <li>
-                <a
-                  href="/departments"
-                >
-                  Departments A-Z
-                </a>
-              </li>
-              <li>
-                <a
-                  href="/directory"
-                >
-                  Directory
-                </a>
-              </li>
-              <li>
-                <a
-                  href="/student-life/organizations"
-                >
-                  Find People
-                </a>
-              </li>
-              <li>
-                <a
-                  href="/technology"
-                >
-                  Information Technology
-                </a>
-              </li>
-              <li>
-                <a
-                  href="/student-life/lgbtq"
-                >
-                  LGBTQ+
-                </a>
-              </li>
-              <li>
-                <a
-                  href="/policies/non-discrimination"
-                >
-                  Non-Discrimination and Anti-Harassment Policy
+                  Accessibility
                 </a>
               </li>
               <li>
                 <a
                   href="/privacy"
                 >
-                  Privacy Policy
+                  Privacy policy
+                </a>
+              </li>
+              <li>
+                <a
+                  href="/terms"
+                >
+                  Terms of use
                 </a>
               </li>
             </ul>
