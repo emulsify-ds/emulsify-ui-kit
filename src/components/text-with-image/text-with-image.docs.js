@@ -9,6 +9,9 @@ export default {
 
 Text with Image pairs a heading and formatted copy with a related image inside a section.
 
+Use Media Box when a heading and introduction should sit above an image, video, or composed media.
+Use Callout when supporting copy leads to one or two prominent CTA links in a dedicated section.
+
 ## Anatomy & composition
 
 The copy can include an overline and up to two actions. Supply image props for the built-in Image component or fill the \`text_with_image__media_content\` slot with composed media. Image captions and credits render in a figure.

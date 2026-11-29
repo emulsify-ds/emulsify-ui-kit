@@ -9,6 +9,9 @@ export default {
 
 Hero introduces a page or major section with a display heading, supporting copy, and up to two actions.
 
+Use Page Title when the page needs its primary \`h1\` with a place for optional breadcrumbs above it.
+Use Banner when a section introduction needs independent copy alignment and a slot for a caption below its media.
+
 ## Anatomy & composition
 
 A section Container wraps the copy and optional media. The copy stays first in the reading order. Use the media slot for composed markup or use the built-in Image and Video props.

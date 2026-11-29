@@ -109,6 +109,10 @@ Choose roles by purpose when replacing palette shades or variant colors. Use `co
 
 Use `--mo-duration` and `--mo-easing` for the shared motion defaults. The heading mixins use a CSS weight of `700`. The `h1` and `h2` styles use zero tracking, matching the earlier rendered result of their unitless tracking value.
 
+#### Secondary font
+
+Source Serif 4 replaces the bundled Sentinel fonts in 2.0. The secondary stack is `'Source Serif 4', Georgia, serif`. To use Sentinel under your own license, serve your font files and register their weights with `@font-face` in your theme. Override `--ff-secondary: 'Sentinel', Georgia, serif` after the Base stylesheet or change the secondary family token in `src/tokens/figma.tokens.json` and rebuild tokens.
+
 ### Component tokens
 
 The Tokens Studio `components/*` and `storybook` sets remain available for design work. The pipeline emits shared tokens from `global`, `semantic`, and the default theme sets. Migrate component-specific global properties such as `--status-color-warning-bg`, `--radius-fieldset`, and `--button-primary-*` to the relevant component's local custom-property hooks. Find available hooks in each component's Storybook Theming section.

@@ -9,6 +9,9 @@ export default {
 
 Tabs group related content and show one panel at a time when JavaScript is available.
 
+Use Accordion when several heading buttons should independently expand their panels.
+Use Offcanvas when a button should open a named dialog as a pane or modal.
+
 ## Anatomy & composition
 
 A named tab list contains native buttons. Each button controls one panel, and the panel takes its accessible name from that button. The server renders all panels with their headings and hides the tab list until the behavior attaches.

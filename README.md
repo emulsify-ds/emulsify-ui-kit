@@ -173,9 +173,28 @@ npm install -D 'style-dictionary@^5.8.0' '@tokens-studio/sd-transforms@^2.0.3'
 
 Add `"tokens:build": "node ./src/tokens/build-tokens.mjs"` to `scripts` in the theme's `package.json`. Update `src/tokens/figma.tokens.json` and run `npm run tokens:build` to regenerate the Base token files.
 
+### Use a licensed secondary font
+
+Source Serif 4 is the default secondary font. To use a font licensed for your site, serve its files from your theme, declare the available weights with `@font-face`, and set `--ff-secondary` after the Base stylesheet. This example uses a variable font that covers weights 500 and 700.
+
+```css
+@font-face {
+  font-family: 'Theme Serif';
+  font-weight: 500 700;
+  font-display: swap;
+  src: url('/assets/fonts/theme-serif.woff2') format('woff2');
+}
+
+:root {
+  --ff-secondary: 'Theme Serif', Georgia, serif;
+}
+```
+
+To change the generated default, set the secondary family in `src/tokens/figma.tokens.json` and run `npm run tokens:build`. Keep your licensed font files and `@font-face` rules in your theme.
+
 ## Creating a component
 
-Run `npm run new:component -- <name>` to create the source, schema, docs, story, test, and system manifest entry. Add `--section` for a component that uses Container for width, spacing, and theme.
+Run `npm run new:component -- <name>` to create the source, schema, docs, story, test, and system manifest entry. Add `--section` for a component that uses Container for width, spacing, and theme. Add `--behavior` to scaffold a documented JavaScript behavior. Replace each `TODO(scaffold)` line with component-specific content before committing. The component contract rejects any remaining markers.
 
 Use Base design tokens and expose component custom properties for local overrides. When a Figma frame is available, link it in the story through `config/configma.json`. Follow the component contract and WCAG 2.2 AA baseline. [Contributor guide](AGENTS.md#component-contract)
 
@@ -192,9 +211,9 @@ CTA inherits the active theme. Set its local properties on an ancestor to custom
 }
 ```
 
-### Naming tokens
+### Use design tokens
 
-See [this whiteboard](https://www.figma.com/file/l6MIPQCewbIJoKvZpxhAwr/Token-Naming?node-id=0%3A1&t=5IaZF2ZNEoruxEld-1) that outlines the preferred naming convention for design tokens.
+Use the 2.0 token tables to look up current names and map 1.x tokens. Browse the Base stories in Storybook to preview token values and copy their CSS custom properties. [Token tables](docs/migration-2.0.md#tokens) · [Base stories](https://emulsify-ds.github.io/emulsify-ui-kit/?path=/story/base-colors--palettes)
 
 ### Connecting a component's story to the corresponding Figma frame
 
@@ -272,7 +291,9 @@ for checkout, the version commit, tags, and the GitHub release; it falls back to
 
 Emulsify UI Kit is licensed under GPL-3.0-or-later. [License text](LICENSE)
 
-The Sentinel font license permits redistribution in this repository, confirmed on 28 November 2026.
+Inter is distributed under the SIL Open Font License 1.1. [Inter license](assets/fonts/inter/OFL.txt)
+
+Source Serif 4 is distributed under the SIL Open Font License 1.1. [Source Serif 4 license](assets/fonts/source-serif-4/OFL.txt)
 
 ### Contributors
 

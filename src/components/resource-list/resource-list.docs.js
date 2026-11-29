@@ -9,6 +9,9 @@ export default {
 
 Resource List groups links to reports, guides, downloads, or other related materials in a section.
 
+Use Detail List when facts belong in a main content section as a description list with one or more values per label.
+Use Aside when supporting facts belong in a labeled complementary landmark with optional actions around a compact description list.
+
 ## Anatomy & composition
 
 The container holds an optional heading and one list. Each item has a plain link and can show its resource type and publication date above the link. File details appear with the title inside the link.

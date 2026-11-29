@@ -9,6 +9,11 @@ export default {
 
 Media Box places media below an optional heading and introduction in the shared section container.
 
+Use Teaser when one destination needs a linked heading and a short preview with optional media or metadata.
+Use Link Group when you need a flat list of CTA links with an optional navigation landmark.
+Use Text with Image when copy and a related image should sit in adjacent columns on wider containers.
+Use Callout when supporting copy leads to one or two prominent CTA links in a dedicated section.
+
 ## Anatomy & composition
 
 Pass responsive image props, video props, or complete media markup in the \`media_box__media_content\` slot. Image and Video handle their own captions and credits. Include any caption or credit within composed slot markup.

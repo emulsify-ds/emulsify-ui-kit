@@ -9,6 +9,9 @@ export default {
 
 Use a Callout to highlight a useful next step in a page.
 
+Use Text with Image when copy and a related image should sit in adjacent columns on wider containers.
+Use Media Box when a heading and introduction should sit above an image, video, or composed media.
+
 ## Anatomy & composition
 
 The section places an optional overline, heading, and supporting text before up to two CTAs.

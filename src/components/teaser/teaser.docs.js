@@ -9,6 +9,9 @@ export default {
 
 Use a teaser to preview a single destination in a group of related items or on its own.
 
+Use Link Group when you need a flat list of CTA links with an optional navigation landmark.
+Use Media Box when a heading and introduction should sit above an image, video, or composed media.
+
 ## Anatomy & composition
 
 The teaser contains optional media, an overline, a heading, a subheading, a short summary, metadata, and optional CTA labels. Compose it inside a grid column or layout wrapper. Use the media slot for unlinked media and the summary slot for formatted text.

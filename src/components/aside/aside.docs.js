@@ -9,6 +9,9 @@ export default {
 
 Use an Aside for supporting information such as admission details, office hours, or contact options.
 
+Use Detail List when facts belong in a main content section as a description list with one or more values per label.
+Use Resource List when each entry links to a resource and can display a date or file details.
+
 ## Anatomy & composition
 
 The panel presents labels and values in a compact description list. Pass multiple values for a single label when each value belongs on its own line. The \`aside__list_content\` slot replaces the list while preserving the actions around it.

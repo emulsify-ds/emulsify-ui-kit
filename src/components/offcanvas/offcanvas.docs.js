@@ -9,6 +9,9 @@ export default {
 
 Use Offcanvas for supporting content that opens from a button. The body is available inline before JavaScript initializes.
 
+Use Accordion when several heading buttons should independently expand their panels.
+Use Tabs when a tablist should select one panel at a time within the same content region.
+
 ## Anatomy & composition
 
 The component contains a CTA trigger and a native dialog. The heading names the dialog. A close CTA stays at the top, followed by the body and an optional footer.

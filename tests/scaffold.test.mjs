@@ -41,6 +41,7 @@ test('new components meet the contract after replacing scaffold placeholders', a
     'src',
     'tests',
     'scripts',
+    'docs',
     'package.json',
     'project.emulsify.json',
     'system.emulsify.json',

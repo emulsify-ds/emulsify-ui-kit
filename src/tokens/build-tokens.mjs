@@ -90,6 +90,10 @@ const values = Object.fromEntries(
     groupValues(light, group.source, name !== 'borderWidths'),
   ]),
 );
+// Tokens Studio needs a single family name. Add CSS fallbacks at build time.
+const secondaryFonts = [values.fontFamilies.secondary, 'Georgia', 'serif'];
+const secondaryFontStack = secondaryFonts.join(', ');
+values.fontFamilies.secondary = secondaryFontStack;
 
 const colors = {
   light: groupValues(light, 'theme-color'),
@@ -136,7 +140,10 @@ for (const token of light) {
       .replace(/^(typography-|Font)/, '')
       .toLowerCase();
     typography[style] ??= {};
-    typography[style][property] = cssValue(token);
+    typography[style][property] =
+      token.original.value === '{font-family.secondary}'
+        ? `var(--ff-secondary, ${secondaryFontStack})`
+        : cssValue(token);
   }
 }
 
@@ -153,7 +160,13 @@ function sassMap(entries, indent = '', numericKeys = false) {
 const maps = [
   ['spacings', values.spacing, true],
   ['breakpoints', breakpoints],
-  ['font-families', values.fontFamilies],
+  [
+    'font-families',
+    {
+      ...values.fontFamilies,
+      secondary: `(\n    ${secondaryFonts.join(',\n    ')},\n  )`,
+    },
+  ],
   ['font-sizes', values.fontSizes],
   ['font-weights', values.fontWeights],
   ['line-heights', values.lineHeights],

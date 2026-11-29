@@ -69,6 +69,15 @@ const isText = (value) => typeof value === 'string' && value.trim() !== '';
 const nonemptyArray = (value) => Array.isArray(value) && value.length > 0;
 const posixPath = (path) => path.split(sep).join('/');
 
+function isTitleCase(text) {
+  const words = text.trim().split(/[\s-]+/);
+  return words.every(
+    (word, index) =>
+      /^[\p{Lu}\p{N}]/u.test(word) ||
+      (index > 0 && index < words.length - 1 && minorTitleWords.has(word)),
+  );
+}
+
 function* yamlEntries(mapping, path = '', ancestors = new Set()) {
   if (
     mapping === null ||
@@ -99,15 +108,8 @@ function checkSchemaMetadata(schema, file, issue) {
   if (isText(schema.group) && schema.group !== group)
     issue(`set group to ${group}`);
 
-  if (isText(schema.name)) {
-    const words = schema.name.trim().split(/[\s-]+/);
-    const hasLowercaseWord = words.some(
-      (word, index) =>
-        !/^[\p{Lu}\p{N}]/u.test(word) &&
-        !(index > 0 && index < words.length - 1 && minorTitleWords.has(word)),
-    );
-    if (hasLowercaseWord) issue('use title case for the schema name');
-  }
+  if (isText(schema.name) && !isTitleCase(schema.name))
+    issue('use title case for the schema name');
 
   for (const { key, path, value } of yamlEntries(schema)) {
     if (
@@ -354,6 +356,31 @@ function checkStoryMain(program, issue) {
   }
 }
 
+function checkStoryTitleCase(title, issue) {
+  for (const segment of title.split('/')) {
+    if (!isTitleCase(segment))
+      issue(`use title case for the story title segment "${segment}"`);
+  }
+}
+
+function checkStoryTitle(program, issue) {
+  const meta = program.body.find(
+    ({ type }) => type === 'ExportDefaultDeclaration',
+  )?.declaration;
+  const title = meta?.properties?.find(
+    ({ key, computed }) => !computed && (key?.name ?? key?.value) === 'title',
+  )?.value;
+  if (title?.type === 'StringLiteral') checkStoryTitleCase(title.value, issue);
+}
+
+function checkMdxTitle(source, issue) {
+  for (const [, , title] of source.matchAll(
+    /<Meta\s[^>]*?\btitle\s*=\s*(?:\{\s*)?(['"])([^'"]+)\1/g,
+  )) {
+    checkStoryTitleCase(title, issue);
+  }
+}
+
 function docMarkdown(program) {
   return docStrings(program)
     .sort((a, b) => a.start - b.start)
@@ -369,6 +396,17 @@ function docSection(docs, heading) {
   if (index < 0) return undefined;
   const { index: start, 0: line } = headings[index];
   return docs.slice(start + line.length, headings[index + 1]?.index);
+}
+
+function checkOverviewAlternatives(docs, alternatives, issue) {
+  const overview = docSection(docs, 'Overview') ?? '';
+  if (
+    !alternatives.some((name) =>
+      new RegExp(`\\b${RegExp.escape(name)}\\b`, 'i').test(overview),
+    )
+  ) {
+    issue(`name an alternative in Overview (${alternatives.join(', ')})`);
+  }
 }
 
 function checkIntegration(docs, issue) {
@@ -465,6 +503,14 @@ function checkScss(source, file, issue) {
     issue(`replace 1.x token properties: ${[...tokens].join(', ')}`);
 }
 
+function checkComponentFile(file, issue) {
+  if (/\.(?:md|markdown|mdx)$/i.test(file)) {
+    issue(
+      'put documentation in the component docs.js or the repository docs directory',
+    );
+  }
+}
+
 function checkComponent(path, schemas, expectedSchema, componentDirectories) {
   const name = basename(path);
   const issues = [];
@@ -519,6 +565,7 @@ function checkComponent(path, schemas, expectedSchema, componentDirectories) {
 
   for (const file of files) {
     const issue = record(file);
+    checkComponentFile(file, issue);
     const source = read(join(path, file));
     if (source.includes('TODO(scaffold)')) {
       issue('replace TODO(scaffold) placeholder text');
@@ -772,12 +819,48 @@ test('global component contract', () => {
   assertNoIssues(checkGlobals(schemas, componentDirectories));
 });
 
-test('Storybook main wrappers declare that they supply the page landmark', () => {
+test('component Overviews name alternatives from the reuse index', () => {
+  const reuseIndex = join(root, 'docs/design-decisions.md');
+  const table = docSection(read(reuseIndex), 'Reuse index');
+  assert.ok(table, 'include ## Reuse index in docs/design-decisions.md');
+  const issues = new Set();
+  for (const row of table.split('\n')) {
+    const [, , choices] = row.split('|');
+    if (!choices) continue;
+    const links = [...choices.matchAll(/\[([^\]]+)\]\(([^)]+)\)/g)];
+    if (links.length < 2) continue;
+    for (const link of links) {
+      const [, , target] = link;
+      if (!target.endsWith('.docs.js')) continue;
+      const file = resolve(dirname(reuseIndex), target);
+      const issue = (message) =>
+        issues.add(`${posixPath(relative(root, file))}: ${message}`);
+      const program = parseProgram(read(file), file, issue);
+      if (program) {
+        const neighbors = links
+          .filter((other) => other !== link)
+          .map(([, name]) => name);
+        checkOverviewAlternatives(docMarkdown(program), neighbors, issue);
+      }
+    }
+  }
+  assertNoIssues([...issues]);
+});
+
+test('Storybook titles and main wrappers follow the story contract', () => {
   const issues = [];
   for (const file of globSync('src/**/*.stories.js', { cwd: root }).sort()) {
     const issue = (message) => issues.push(`${posixPath(file)}: ${message}`);
     const program = parseProgram(read(join(root, file)), file, issue);
-    if (program) checkStoryMain(program, issue);
+    if (program) {
+      checkStoryMain(program, issue);
+      checkStoryTitle(program, issue);
+    }
+  }
+  for (const file of globSync('src/**/*.mdx', { cwd: root }).sort()) {
+    checkMdxTitle(read(join(root, file)), (message) =>
+      issues.push(`${posixPath(file)}: ${message}`),
+    );
   }
   assertNoIssues(issues);
 });
@@ -816,6 +899,9 @@ test('markup contract fixtures', async (context) => {
     join(import.meta.dirname, 'fixtures/markup-contract.json'),
   );
   const checks = {
+    componentFiles: ({ file }, record) => checkComponentFile(file, record),
+    overview: ({ source, alternatives }, record) =>
+      checkOverviewAlternatives(source, alternatives, record),
     openingComments: ({ source, names }, record) =>
       checkTwig(source, names, record),
     twig: ({ source, props }, record) =>
@@ -830,6 +916,13 @@ test('markup contract fixtures', async (context) => {
       record,
     ) => checkTwigIncludes(source, join(root, file), twigIncludes, record),
     integration: ({ source }, record) => checkIntegration(source, record),
+    storyTitle: ({ source, mdx }, record) =>
+      mdx
+        ? checkMdxTitle(source, record)
+        : checkStoryTitle(
+            parseJavaScript(source, 'fixture.stories.js'),
+            record,
+          ),
     storyMain: ({ source }, record) =>
       checkStoryMain(parseJavaScript(source, 'fixture.stories.js'), record),
     behavior: ({ source }, record) =>

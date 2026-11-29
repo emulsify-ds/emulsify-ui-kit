@@ -70,7 +70,7 @@
           "name": "fonts",
           "path": "./assets/fonts",
           "destinationPath": "./assets/fonts",
-          "description": "Local fonts referenced by the Base styles."
+          "description": "Inter and Source Serif 4 font files and their license notices."
         }
       ],
       "files": [

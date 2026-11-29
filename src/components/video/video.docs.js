@@ -9,6 +9,9 @@ export default {
 
 Video plays authored HTML video or displays an embedded video player.
 
+Use Embed when a third-party widget needs a responsive titled iframe or trusted composed markup with an optional caption.
+Use Audio Player when the content is a recording with native audio controls and an optional transcript link.
+
 ## Anatomy & composition
 
 HTML video has native controls, ordered sources, and optional WebVTT tracks. A native poster can show a starting image. Enhanced playback adds a labeled play or pause button. A visible caption or credit creates a figure.

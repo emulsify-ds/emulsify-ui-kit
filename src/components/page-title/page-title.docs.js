@@ -9,6 +9,9 @@ export default {
 
 Page Title introduces a page with its primary heading and optional supporting content.
 
+Use Hero when the introduction needs a display heading with a configurable level and a tall layout option.
+Use Banner when a section introduction needs independent copy alignment and a slot for a caption below its media.
+
 ## Anatomy & composition
 
 The optional breadcrumb trail appears above the heading. Add an overline before the heading and a subheading, formatted description, or up to two CTA links after it. A media slot accepts a composed image or video.

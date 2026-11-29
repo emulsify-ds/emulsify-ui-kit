@@ -9,6 +9,11 @@ export default {
 
 Use Link Group to present a short list of related destinations.
 
+Use Teaser when one destination needs a linked heading and a short preview with optional media or metadata.
+Use Media Box when a heading and introduction should sit above an image, video, or composed media.
+Use Main Navigation when the primary navigation landmark needs nested links and a compact menu when the links run out of space.
+Use Social Navigation when the navigation landmark lists social profiles with text labels and decorative icons.
+
 ## Anatomy & composition
 
 An optional heading and introduction precede an unordered list of CTA links. Supply the list data or replace the generated list items with a slot.
