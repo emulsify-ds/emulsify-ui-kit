@@ -22,6 +22,7 @@
  # - container__link__url: Destination for the introduction link.
  # - container__link__content: Label for the introduction link.
  # - container__intro__after: Place the introduction after the content.
+ # - container__placeholder_text: Fallback text when the content slot is empty.
  # - container__blockname: Optional parent block name for the wrapper class.
  # - container__modifiers / container__additional_classes / container__attributes:
  #   Wrapper class and attribute overrides.
@@ -66,9 +67,6 @@
 
 {% set container__modifiers = container__modifiers|default([]) %}
 {% set container__attributes = container__attributes|default([]) %}
-{% if container__attributes.toArray is defined %}
-  {% set container__attributes = container__attributes.toArray() %}
-{% endif %}
 {% if container__bg_color is same as(true) or container__bg_color is same as('true') %}
   {% set container__modifiers = container__modifiers|merge(['with-bg']) %}
   {% set container__attributes = container__attributes|merge({'data-component-bg': 'true'}) %}
@@ -136,9 +134,6 @@
 <{{ container__element }} {{ add_attributes(container__attributes) }}>
   {% block container__prefix %}{% endblock %}
   {% set container__inner__attributes = container__inner__attributes|default([]) %}
-  {% if container__inner__attributes.toArray is defined %}
-    {% set container__inner__attributes = container__inner__attributes.toArray() %}
-  {% endif %}
   {% set container__inner_classes = container__inner__attributes.class|default([]) %}
   {% if container__inner_classes is not iterable %}
     {% set container__inner_classes = [container__inner_classes] %}
@@ -153,7 +148,7 @@
     {% endif %}
 
     {% block container__content %}
-      {{ include('@layout/placeholder/placeholder.twig', { placeholder__text: 'Placeholder content'|t }, with_context: false) }}
+      {{ include('@layout/placeholder/placeholder.twig', { placeholder__text: container__placeholder_text|default('Placeholder content') }, with_context: false) }}
     {% endblock %}
 
     {% if container__intro__after %}

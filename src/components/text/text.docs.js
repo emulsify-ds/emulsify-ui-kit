@@ -30,11 +30,24 @@ Submitted text renders as HTML without JavaScript. Use native links and controls
 
 Break longer content into short sections with descriptive headings. Use a divider between related groups where the transition is meaningful.
 
-## Drupal usage
+## Integration
+
+### Drupal
 
 In a Drupal template, pass the CMS attributes as \`text__attributes: attributes.toArray()\` and isolate the component's context.
 
 Pass a rendered text field or a value Drupal has processed through a text format. For a single composed element, pass \`text__element\` and the element's content to the partial with an isolated Twig context.
+
+### WordPress
+
+Use the formatted content slot for processed post content. Mark the content safe in the integrating template once the site has rendered and sanitized it.
+
+\`\`\`twig
+{% set formatted_body %}{{ post.content|raw }}{% endset %}
+{{ include('project_machine_name:text', {
+  text__formatted_content: formatted_body,
+}, with_context: false) }}
+\`\`\`
 
 ## Theming
 

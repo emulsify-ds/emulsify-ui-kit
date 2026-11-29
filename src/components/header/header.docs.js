@@ -32,11 +32,38 @@ Place a clear label on each navigation landmark. Native links remain in the tab 
 
 Give the logo descriptive alternative text and use concise navigation labels. Translate the skip, menu, and search labels for the site language.
 
-## Drupal usage
+## Integration
+
+### Drupal
 
 In a Drupal template, pass the CMS attributes as \`header__attributes: attributes.toArray()\` and isolate the component's context.
 
-Supply a page-unique \`header__id\` to prefix the navigation, dialog, and search IDs. Pass Drupal's menu tree as \`header__items\` and a rendered Form API form through \`header__search_form_content\` when needed. Load the Main Navigation and shared menu toggle, Offcanvas, Search, and Header behaviors through the theme.
+Supply a page-unique \`header__id\` to prefix the navigation, dialog, and search IDs. Pass a plain menu tree as \`header__items\` using the preprocess example in Navigation Base and a rendered Form API form through \`header__search_form_content\` when needed. Load the Main Navigation and shared menu toggle, Offcanvas, Search, and Header behaviors through the theme.
+
+\`\`\`twig
+{{ include('@components/header/header.twig', {
+  header__attributes: attributes.toArray(),
+  header__id: 'site-header',
+  header__items: kit_menu_items,
+  header__menu_label: 'Menu'|t,
+  header__skip_label: 'Skip to main content'|t,
+}, with_context: false) }}
+\`\`\`
+
+### WordPress
+
+Map the site logo URL and alt text and a plain nested menu tree in the Timber context. For interactive menus and the search drawer, load the behavior shims described in the install instructions.
+
+\`\`\`twig
+{{ include('project_machine_name:header', {
+  header__id: 'site-header',
+  header__items: primary_items,
+  header__logo__src: site_logo_url,
+  header__logo__alt: site.name,
+  header__menu_label: __('Menu', 'textdomain'),
+  header__skip_label: __('Skip to main content', 'textdomain'),
+}, with_context: false) }}
+\`\`\`
 
 ## Theming
 

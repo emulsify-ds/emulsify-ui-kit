@@ -58,9 +58,6 @@
     {% set media_style = '--embed-aspect-ratio: ' ~ custom_ratio ~ ';' %}
   {% endif %}
   {% set embed__attributes = embed__attributes|default([]) %}
-  {% if embed__attributes.toArray is defined %}
-    {% set embed__attributes = embed__attributes.toArray() %}
-  {% endif %}
   {% set embed_markup %}
     {% if has_media %}
       {% set media_tag = embed__caption ? 'figure' : 'div' %}

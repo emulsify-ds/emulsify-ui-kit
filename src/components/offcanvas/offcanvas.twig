@@ -3,12 +3,14 @@
  # Props:
  # - offcanvas__id: Unique dialog ID. Defaults to a slug of the heading.
  # - offcanvas__heading: Dialog heading and accessible name.
+ # - offcanvas__heading_fallback_text: Heading when one is not provided.
  # - offcanvas__heading_level: Heading level from 2 through 6.
  # - offcanvas__show_heading: Show the heading visually.
  # - offcanvas__type: Nonmodal edge pane or centered modal.
  # - offcanvas__direction: Edge for the pane.
  # - offcanvas__theme, offcanvas__theme__variation: Optional theme and variation.
  # - offcanvas__trigger__text: Trigger button text. Defaults to the heading.
+ # - offcanvas__close_label: Label for the dialog close button.
  # - offcanvas__content, offcanvas__suffix: Default body and footer content.
  # - offcanvas__blockname, offcanvas__modifiers,
  #   offcanvas__additional_classes, offcanvas__attributes: Wrapper attributes.
@@ -19,7 +21,7 @@
  # - offcanvas__footer_content: Replace the default footer.
  #}
 {% set offcanvas__base_class = offcanvas__base_class|default('offcanvas') %}
-{% set heading = offcanvas__heading|default('')|trim ?: 'Details'|t %}
+{% set heading = offcanvas__heading|default('')|trim|default(offcanvas__heading_fallback_text|default('Details')) %}
 {% set level = offcanvas__heading_level in [2, 3, 4, 5, 6] ? offcanvas__heading_level : 2 %}
 {% set dialog_id = offcanvas__id|default('offcanvas-' ~ heading|lower|replace({' ': '-', '_': '-'})|url_encode) %}
 {% set heading_id = dialog_id ~ '-heading' %}
@@ -29,9 +31,6 @@
 {% set theme = offcanvas__theme|default('') %}
 {% set variation = offcanvas__theme__variation|default(theme in ['light', 'dark'] ? theme : 'light') %}
 {% set offcanvas__attributes = offcanvas__attributes|default([]) %}
-{% if offcanvas__attributes.toArray is defined %}
-  {% set offcanvas__attributes = offcanvas__attributes.toArray() %}
-{% endif %}
 {% set offcanvas__classes = offcanvas__attributes.class|default([]) %}
 {% if offcanvas__classes is not iterable %}
   {% set offcanvas__classes = [offcanvas__classes] %}
@@ -89,7 +88,7 @@
       } %}
       <h{{ level }} {{ add_attributes(offcanvas__heading_attributes) }}>{{ heading|e('html', null, true) }}</h{{ level }}>
       {{ include('@components/cta/cta.twig', {
-        cta__text: 'Close'|t,
+        cta__text: offcanvas__close_label|default('Close'),
         cta__element: 'button',
         cta__button_type: 'button',
         cta__modifiers: ['clean'],

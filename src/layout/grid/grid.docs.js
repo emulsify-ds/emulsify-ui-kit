@@ -41,12 +41,28 @@ Group items with a shared purpose and similar amounts of content. Use a
 separate last row for an action that applies to the whole collection. Use the
 Base placement mixins when arranging parts of one component.
 
-## Drupal usage
+## Integration
+
+### Drupal
 
 In a Drupal template, pass the CMS attributes as \`grid__attributes: attributes.toArray()\` and isolate the component's context.
 
 Embed \`@layout/grid/grid.twig\` and fill \`grid__content\` with the rendered
 item templates. Each item should be a direct child of the inner grid.
+
+### WordPress
+
+Embed the layout by path and fill its content block. Each rendered item needs to be a direct child of the inner grid.
+
+\`\`\`twig
+{% embed '@layout/grid/grid.twig' with {
+  grid__columns: 3,
+  grid__spacing: 'one',
+  rendered_teasers: rendered_teasers,
+} only %}
+  {% block grid__content %}{{ rendered_teasers }}{% endblock %}
+{% endembed %}
+\`\`\`
 
 ## Theming
 

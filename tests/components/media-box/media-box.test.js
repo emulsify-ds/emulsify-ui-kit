@@ -35,7 +35,6 @@ const templates = new Map(
     }),
   ]),
 );
-twig.extendFilter('t', (value) => value);
 twig.extendFunction(
   'include',
   createTwigIncludeFunction((path) => {

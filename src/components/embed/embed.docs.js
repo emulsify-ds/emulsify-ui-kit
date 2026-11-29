@@ -30,11 +30,32 @@ The parent page can name the frame and position it in the normal tab sequence. T
 
 Use the introduction to explain why the embed is useful. Use captions for context such as the coverage area or recording date.
 
-## Drupal usage
+## Integration
+
+### Drupal
 
 In a Drupal template, pass the CMS attributes as \`embed__attributes: attributes.toArray()\` and isolate the component's context.
 
 Pass \`embed__src\` with \`embed__title\` to generate a lazy-loaded iframe. For widgets that need provider markup, pass trusted or sanitized markup in \`embed__iframe\` or supply template-authored markup in the \`embed__content\` slot. The title check verifies the attribute. Sanitize CMS input before passing it to Embed. The slot takes priority, followed by markup from the prop and then the generated iframe.
+
+\`\`\`twig
+{{ include('@components/embed/embed.twig', {
+  embed__attributes: attributes.toArray(),
+  embed__src: provider_url,
+  embed__title: 'Workshop recording'|t,
+}, with_context: false) }}
+\`\`\`
+
+### WordPress
+
+Pass a provider URL and a descriptive title. Use the content slot for trusted provider markup prepared by the theme.
+
+\`\`\`twig
+{{ include('project_machine_name:embed', {
+  embed__src: provider_url,
+  embed__title: __('Workshop recording', 'textdomain'),
+}, with_context: false) }}
+\`\`\`
 
 ## Theming
 

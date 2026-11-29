@@ -30,7 +30,9 @@ Linked values are native anchors and follow the description order. Plain labels 
 
 Keep labels brief and specific. Add repeated values separately so they appear on their own lines. A value can be a string, a number, or an object with \`content\` and an optional \`url\`. Give linked values text that describes their destination.
 
-## Drupal usage
+## Integration
+
+### Drupal
 
 Pass the caller attributes as a plain array through \`detail_list__attributes\`. Supply a page-unique \`detail_list__id\` when the section needs an anchor.
 
@@ -41,6 +43,17 @@ Pass the caller attributes as a plain array through \`detail_list__attributes\`.
   detail_list__items: [
     { label: 'Cost'|t, values: ['Free'|t] },
   ],
+}, with_context: false) }}
+\`\`\`
+
+### WordPress
+
+Map the event fields to list terms and values. Use the suffix slot for a rendered note.
+
+\`\`\`twig
+{{ include('project_machine_name:detail-list', {
+  detail_list__id: 'workshop-details',
+  detail_list__items: [{ label: __('Cost', 'textdomain'), values: [price] }],
 }, with_context: false) }}
 \`\`\`
 

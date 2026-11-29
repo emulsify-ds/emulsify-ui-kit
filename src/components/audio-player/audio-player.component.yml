@@ -31,6 +31,7 @@ props:
       title: Player label
       description: Accessible name distinguishing this audio player.
       examples: ['Bouncing ball sound']
+      default: 'Audio player'
     audio_player__preload:
       type: [string, 'null']
       title: Preload
@@ -62,7 +63,17 @@ props:
       type: [string, 'null']
       title: Transcript link text
       description: Optional specific label for the transcript link.
-      default: null
+      default: 'Read the transcript'
+    audio_player__unsupported_text:
+      type: [string, 'null']
+      title: Audio support message
+      description: Text for browsers without the audio player when downloads are disabled.
+      default: 'Your browser does not support audio playback.'
+    audio_player__fallback_link_text:
+      type: [string, 'null']
+      title: Fallback audio link text
+      description: Text of the source link in browsers without the audio player.
+      default: 'Your browser does not support audio playback. Open the audio file.'
     audio_player__blockname:
       type: [string, 'null']
       title: Parent block

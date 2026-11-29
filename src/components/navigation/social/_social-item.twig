@@ -2,15 +2,10 @@
  # Render one social item. Prefer title and url. Legacy text and href also work.
  #}
 {% set label = item.title|default(item.text)|default('')|trim %}
-{% set destination = item.href|default(item.url) %}
-{% set drupal_url = destination.options is defined %}
-
-{% if not drupal_url %}
-  {% set destination = destination|default('')|trim %}
-  {% set url_prefix = destination|split(':')|first %}
-  {% if ':' in destination and '/' not in url_prefix and '?' not in url_prefix and '#' not in url_prefix and url_prefix|lower not in ['http', 'https', 'mailto', 'tel'] %}
-    {% set destination = '' %}
-  {% endif %}
+{% set destination = item.href|default(item.url)|default('')|trim %}
+{% set url_prefix = destination|split(':')|first %}
+{% if ':' in destination and '/' not in url_prefix and '?' not in url_prefix and '#' not in url_prefix and url_prefix|lower not in ['http', 'https', 'mailto', 'tel'] %}
+  {% set destination = '' %}
 {% endif %}
 
 {% if label %}
@@ -29,13 +24,8 @@
         {% set social__text_attributes = {class: bem('text', [], social__base_class, social_icon|trim ? ['visually-hidden'] : [])} %}
         <span {{ add_attributes(social__text_attributes) }}>{{ label|e('html', null, true) }}</span>
       {% endset %}
-      {% if drupal_url %}
-        {% set social__link_attributes = bem('link', [], social__base_class) %}
-        {{ link(social_content, destination, social__link_attributes.toArray())|render }}
-      {% else %}
-        {% set social__link_attributes = {class: bem('link', [], social__base_class), href: destination} %}
-        <a {{ add_attributes(social__link_attributes) }}>{{ social_content }}</a>
-      {% endif %}
+      {% set social__link_attributes = {class: bem('link', [], social__base_class), href: destination} %}
+      <a {{ add_attributes(social__link_attributes) }}>{{ social_content }}</a>
     {% else %}
       {% set social__text_attributes = {class: bem('text', [], social__base_class)} %}
       <span {{ add_attributes(social__text_attributes) }}>{{ label|e('html', null, true) }}</span>

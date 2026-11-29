@@ -24,6 +24,7 @@ import {
   checkNpmPackagePolicy,
   getComponentEntries,
 } from './npm-package-policy.mjs';
+import { checkTwigPortability } from './twig-portability.mjs';
 
 const root = resolve(import.meta.dirname, '..');
 const componentRoot = join(root, 'src/components');
@@ -37,7 +38,7 @@ const docsHeadings = [
   'Variants',
   'Accessibility',
   'Content guidelines',
-  'Drupal usage',
+  'Integration',
   'Theming',
   'Changes from 1.x',
 ];
@@ -248,11 +249,46 @@ function checkStories(program, docsFile, issue) {
   }
 }
 
-function checkDocs(program, issue) {
-  const docs = docStrings(program)
+function docMarkdown(program) {
+  return docStrings(program)
     .sort((a, b) => a.start - b.start)
     .map(({ text }) => text)
     .join('\n');
+}
+
+function docSection(docs, heading) {
+  const headings = [...docs.matchAll(/^[ \t]*(#{1,2})[ \t]+(.+?)[ \t]*\r?$/gm)];
+  const index = headings.findIndex(
+    ([, level, name]) => level === '##' && name === heading,
+  );
+  if (index < 0) return undefined;
+  const { index: start, 0: line } = headings[index];
+  return docs.slice(start + line.length, headings[index + 1]?.index);
+}
+
+function checkIntegration(docs, issue) {
+  const headings = docs.replace(
+    /^[ \t]*(`{3,}|~{3,})[^\n]*\n[\s\S]*?^[ \t]*\1[ \t]*\r?$/gm,
+    '',
+  );
+  const integration = docSection(headings, 'Integration');
+  if (integration === undefined) {
+    issue('include ## Integration in the component docs');
+    return;
+  }
+  for (const platform of ['Drupal', 'WordPress']) {
+    if (
+      !new RegExp(`^[ \\t]*###[ \\t]+${platform}[ \\t]*\\r?$`, 'm').test(
+        integration,
+      )
+    ) {
+      issue(`include ### ${platform} under ## Integration`);
+    }
+  }
+}
+
+function checkDocs(program, issue) {
+  const docs = docMarkdown(program);
   const headings = [...docs.matchAll(/^[ \t]*##[ \t]+(.+?)[ \t]*$/gm)].map(
     (match) => match[1],
   );
@@ -262,10 +298,10 @@ function checkDocs(program, issue) {
       `include these headings in order: ${docsHeadings.map((heading) => `## ${heading}`).join(', ')}`,
     );
   }
-  const accessibility = docs
-    .split(/^[ \t]*#{1,2}[ \t]+/m)
-    .find((section) => /^Accessibility[ \t]*\r?\n/.test(section));
-  if (!/^[ \t]*###[ \t]+Testing checklist[ \t]*\r?$/m.test(accessibility ?? '')) {
+  const accessibility = docSection(docs, 'Accessibility');
+  if (
+    !/^[ \t]*###[ \t]+Testing checklist[ \t]*\r?$/m.test(accessibility ?? '')
+  ) {
     issue('include ### Testing checklist under ## Accessibility');
   }
   for (const source of moduleSources(program)) {
@@ -409,7 +445,11 @@ function checkGlobals(schemas, componentDirectories) {
     return issues;
   }
   const drupal = Array.isArray(manifest?.variants)
-    ? manifest.variants.find((variant) => variant?.platform === 'drupal')
+    ? manifest.variants.find(
+        (variant) =>
+          typeof variant?.platform === 'string' &&
+          variant.platform.split('||').some((name) => name.trim() === 'drupal'),
+      )
     : undefined;
   if (
     !Array.isArray(drupal?.components) ||
@@ -525,14 +565,8 @@ function checkInstalledImports(manifest, packageJson) {
       if (!program) continue;
       imports.push(...scanJavaScriptImports(program, file));
       if (file.endsWith('.docs.js')) {
-        const text = docStrings(program)
-          .sort((a, b) => a.start - b.start)
-          .map(({ text }) => text)
-          .join('\n');
-        const usage = text
-          .split(/^##[ \t]+/m)
-          .find((section) => /^Drupal usage[ \t]*\r?\n/.test(section));
-        if (usage) docsUsage.set(file, usage.slice(usage.indexOf('\n') + 1));
+        const integration = docSection(docMarkdown(program), 'Integration');
+        if (integration) docsUsage.set(file, integration);
       }
     } else if (stylesheetPattern.test(file)) {
       try {
@@ -604,6 +638,22 @@ test('Storybook templates follow the Twig attributes contract', () => {
   assertNoIssues(issues);
 });
 
+test('templates and component integration docs follow the portability contract', () => {
+  const issues = [];
+  const files = globSync('src/**/*.{twig,docs.js}', { cwd: root });
+  for (const file of files.sort()) {
+    const issue = (message) => issues.push(`${posixPath(file)}: ${message}`);
+    const source = read(join(root, file));
+    if (file.endsWith('.twig')) {
+      checkTwigPortability(source, issue);
+    } else {
+      const program = parseProgram(source, file, issue);
+      if (program) checkIntegration(docMarkdown(program), issue);
+    }
+  }
+  assertNoIssues(issues);
+});
+
 test('markup contract fixtures', async (context) => {
   const fixtures = readJson(
     join(import.meta.dirname, 'fixtures/markup-contract.json'),
@@ -611,6 +661,8 @@ test('markup contract fixtures', async (context) => {
   const checks = {
     twig: ({ source, props }, record) =>
       checkTwigAttributes(source, new Set(props), record),
+    portability: ({ source }, record) => checkTwigPortability(source, record),
+    integration: ({ source }, record) => checkIntegration(source, record),
     behavior: ({ source }, record) =>
       checkBehaviorSelectors(parseJavaScript(source, 'fixture.js'), record),
     baseClass: ({ props }, record) => checkBaseClass(props, 'example', record),

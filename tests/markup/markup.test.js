@@ -31,7 +31,6 @@ const namespaces = {
   util: resolve(root, 'src/util'),
 };
 
-twig.extendFilter('t', (value) => value);
 twig.extendFunction('source', (path) => {
   try {
     return read(path.replace(/^@assets\//, 'assets/'));

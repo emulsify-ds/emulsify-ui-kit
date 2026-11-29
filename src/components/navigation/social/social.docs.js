@@ -30,11 +30,32 @@ Each destination is a native link that works without JavaScript. Use clear servi
 
 Name links for the profiles they open. Use a short, specific name for the group.
 
-## Drupal usage
+## Integration
+
+### Drupal
 
 Pass the CMS attribute map with \`social__attributes: attributes.toArray()\` and isolate the component's context with \`with_context: false\`.
 
-Pass \`social__items\` with a title and URL for each link. Supply an icon name when one is available. Use \`social__items_content\` for custom list items.
+Map each item to a text title and URL string, using the Navigation Base preprocess example for a Drupal menu. An empty URL renders the title as plain text. Pass the records as \`social__items\`. Supply an icon name when one is available. Use \`social__items_content\` for custom list items.
+
+\`\`\`twig
+{{ include('@components/navigation/social/social.twig', {
+  social__attributes: attributes.toArray(),
+  social__items: social_items,
+  social__label: 'Social media'|t,
+}, with_context: false) }}
+\`\`\`
+
+### WordPress
+
+Create a plain list of profile titles and URL strings from theme options. Pass an icon name where available and an empty URL for a label without a destination.
+
+\`\`\`twig
+{{ include('project_machine_name:social', {
+  social__label: __('Social media', 'textdomain'),
+  social__items: [{ title: 'Instagram', url: instagram_url, icon: 'instagram' }],
+}, with_context: false) }}
+\`\`\`
 
 ## Theming
 

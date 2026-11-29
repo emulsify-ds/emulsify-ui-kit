@@ -8,15 +8,12 @@
  #}
 {% set social__base_class = social__base_class|default('social-nav') %}
 {% set social__attributes = social__attributes|default([]) %}
-{% if social__attributes.toArray is defined %}
-  {% set social__attributes = social__attributes.toArray() %}
-{% endif %}
 {% set social__classes = social__attributes.class|default([]) %}
 {% set social__classes = social__classes is iterable ? social__classes : [social__classes] %}
 {% set social__classes = social__additional_classes|default([])|merge(social__classes)|merge(social__blockname ? [social__base_class] : []) %}
 {% set social__attributes = social__attributes|merge({
   class: bem(social__base_class, social__modifiers|default([]), social__blockname, social__classes),
-  'aria-label': social__label|default('Social media'|t),
+  'aria-label': social__label|default('Social media'),
 }) %}
 
 {% set default_items %}

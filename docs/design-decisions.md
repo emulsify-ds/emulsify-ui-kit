@@ -1,6 +1,6 @@
 # Emulsify UI Kit design decisions
 
-The kit supplies Drupal components, layout primitives, and a shared styling API. Compose them in a theme and use Storybook to review each component in isolation and in page examples.
+The kit supplies Twig components, Drupal Single Directory Component metadata, layout primitives, and a shared styling API. Compose the templates in Drupal, WordPress with Timber, or another Twig project and use Storybook to review components in isolation and in page examples.
 
 ## Choose a layout
 
@@ -73,13 +73,17 @@ Use Image's responsive sources and preserve the aspect ratio for informative med
 
 ## Assemble attributes at each element
 
-Drupal owns the incoming generic `attributes` variable. Its template converts that object with `attributes.toArray()` and passes the plain map as `<block>__attributes` with an isolated context. A plain map can pass SDC object-prop validation. The component also normalizes Drupal Attribute objects passed through its prefixed prop, so the merge works when the caller uses a path include. Empty maps are supported.
+The integration owns the incoming data. A Drupal template converts its Attribute object with `attributes.toArray()` and passes the plain map as `<block>__attributes` with an isolated context. The same map works with SDC object-prop validation. A Timber template passes an ordinary PHP array or Twig map. Empty maps are supported.
 
 The component never reads the generic variable. Twig extensions consume those attributes on their first call and can otherwise place them on a child or keep only the classes. A section forwards its map to Container so CMS classes, IDs, contextual links, and Layout Builder data stay on the outermost element. Its component classes belong on the inner element.
 
-Build a named map immediately before the element it describes. Fold caller classes into `bem()` before merging, because merging replaces the entire class entry. Pass one named map to `add_attributes()` so Drupal and Storybook can render the same inputs. Use `null` for absent attributes.
+Build a named map immediately before the element it describes. Fold caller classes into `bem()` before merging, because merging replaces the entire class entry. Pass one named map to `add_attributes()` so each renderer can use the same inputs. Use `null` for absent attributes.
 
 Use static `js-` classes for selectors because a theme can override the BEM base class. Keep data attributes for values, states, and variants. Use `once()` for initialization on initial page loads and Drupal AJAX attachments. [Twig conventions](../AGENTS.md#twig-conventions) · [Drupal wiring migration](migration-2.0.md#twig-attributes-and-classes)
+
+## Translate and resolve data in the integration
+
+Use Twig core syntax, `bem()`, and `add_attributes()` in the shared templates. Convert link objects to URL strings and pass resolved labels, data, or rendered slot content from the caller. Supply English defaults for UI labels in both the schema and Twig. The integration chooses the locale and passes translated labels, using Drupal translation or the WordPress text domain as appropriate.
 
 ## Decide whether to use an npm package
 

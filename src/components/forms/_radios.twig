@@ -1,19 +1,9 @@
 {#
-/**
- * @file
- * Theme override for a 'radios' #type form element.
- *
- * Available variables
- * - radios__attributes: A list of HTML attributes for the wrapper element.
- * - children: The rendered radios.
- *
- * @see template_preprocess_radios()
- */
-#}
+ # Wraps a group of radio buttons.
+ # - radios__attributes: Plain HTML attribute map for the wrapper.
+ # - children: Rendered radio controls.
+ #}
 {% set radios__attributes = radios__attributes|default([]) %}
-{% if radios__attributes.toArray is defined %}
-  {% set radios__attributes = radios__attributes.toArray() %}
-{% endif %}
 {% set radios__classes = radios__attributes.class|default([]) %}
 {% if radios__classes is not iterable %}
   {% set radios__classes = [radios__classes] %}

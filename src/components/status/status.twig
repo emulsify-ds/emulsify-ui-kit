@@ -4,15 +4,17 @@
  #
  # Props: status__messages (messages keyed by type), status__labels (label
  # overrides by type), status__dismissible (optional dismiss buttons),
+ # status__info_label, status__success_label, status__warning_label,
+ # status__error_label, status__dismiss_label, status__landmark_label,
  # status__blockname, status__modifiers, status__additional_classes,
  # status__attributes.
  #}
 {% set status__base_class = status__base_class|default('status') %}
 {% set type_labels = {
-  info: 'Information'|t,
-  success: 'Success'|t,
-  warning: 'Warning'|t,
-  error: 'Error'|t,
+  info: status__info_label|default('Information'),
+  success: status__success_label|default('Success'),
+  warning: status__warning_label|default('Warning'),
+  error: status__error_label|default('Error'),
 } %}
 {% set type_aliases = { status: 'success', danger: 'error' } %}
 {% set groups %}
@@ -55,7 +57,7 @@
           {{ include('@components/cta/cta.twig', {
             cta__element: 'button',
             cta__button_type: 'button',
-            cta__text: 'Dismiss'|t,
+            cta__text: status__dismiss_label|default('Dismiss'),
             cta__modifiers: ['clean'],
             cta__additional_classes: [status__base_class ~ '__dismiss', 'js-status__dismiss'],
             cta__attributes: { hidden: 'hidden' },
@@ -68,9 +70,6 @@
 
 {% if groups|trim %}
   {% set status__attributes = status__attributes|default([]) %}
-  {% if status__attributes.toArray is defined %}
-    {% set status__attributes = status__attributes.toArray() %}
-  {% endif %}
   {% set status__classes = status__attributes.class|default([]) %}
   {% if status__classes is not iterable %}
     {% set status__classes = [status__classes] %}
@@ -79,7 +78,7 @@
   {% set status__attributes = status__attributes|merge({
     class: bem(status__base_class, status__modifiers, status__blockname, status__classes),
     role: 'group',
-    'aria-label': status__attributes['aria-label']|default('Status messages'|t),
+    'aria-label': status__attributes['aria-label']|default(status__landmark_label|default('Status messages')),
     tabindex: status__dismissible is same as(true) ? '-1' : status__attributes.tabindex|default(null),
   }) %}
   <div {{ add_attributes(status__attributes) }}>{{ groups }}</div>

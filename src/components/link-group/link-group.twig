@@ -19,9 +19,6 @@
 {% set nav_label = link_group__nav_label|default('')|trim %}
 {% set group_element = nav_label ? 'nav' : 'div' %}
 {% set link_group__attributes = link_group__attributes|default([]) %}
-{% if link_group__attributes.toArray is defined %}
-  {% set link_group__attributes = link_group__attributes.toArray() %}
-{% endif %}
 {% set link_group__attributes = link_group__attributes|merge({ 'data-link-group-display': display }) %}
 
 

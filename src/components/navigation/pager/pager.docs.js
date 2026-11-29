@@ -30,11 +30,37 @@ Use a distinct landmark label when the page includes more than one pager. Native
 
 Keep the same order and number range across the results pages. Give multiple pagers distinct landmark names.
 
-## Drupal usage
+## Integration
+
+### Drupal
 
 Pass the CMS attribute map with \`pager__attributes: attributes.toArray()\` and isolate the component's context with \`with_context: false\`.
 
-Pass Drupal's pager data as \`pager__items\`, \`pager__current\`, and \`pager__ellipses\`. Views can supply its current page in \`pager__items.current\` when it omits the numbered page array. Set \`pager__label\` for a distinct navigation label.
+Convert nested link attributes to plain maps in preprocess and pass the pager data as \`pager__items\`, \`pager__current\`, and \`pager__ellipses\`. Views can supply its current page in \`pager__items.current\` when it omits the numbered page array. Set \`pager__label\` for a distinct navigation label.
+
+\`\`\`twig
+{{ include('@components/navigation/pager/pager.twig', {
+  pager__attributes: attributes.toArray(),
+  pager__items: pager_items,
+  pager__current: current,
+  pager__ellipses: ellipses,
+  pager__label: 'Pagination'|t,
+  pager__next_label: 'Next page'|t,
+}, with_context: false) }}
+\`\`\`
+
+### WordPress
+
+Map your query's pagination to a current page and a page-number-to-link map. Map the earlier and later page links to the previous and next keys.
+
+\`\`\`twig
+{{ include('project_machine_name:pager', {
+  pager__current: current_page,
+  pager__items: { pages: page_links, next: { href: next_page_url } },
+  pager__label: __('Pagination', 'textdomain'),
+  pager__next_label: __('Next page', 'textdomain'),
+}, with_context: false) }}
+\`\`\`
 
 ## Theming
 

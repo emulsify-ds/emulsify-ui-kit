@@ -81,6 +81,11 @@ props:
       description: Place both actions before or after the list, or split them around it.
       enum: [bottom, top, split, null]
       default: bottom
+    aside__fallback_label:
+      type: [string, 'null']
+      title: Fallback landmark label
+      description: Name of an aside without a specific accessible name.
+      default: 'Related information'
     aside__base_class:
       type: [string, 'null']
       title: Base class

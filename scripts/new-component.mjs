@@ -73,7 +73,7 @@ function scaffold(name, section) {
     [attributes]: {
       type: ['object', 'null'],
       title: 'Attributes',
-      description: 'Caller attributes for the outermost element.',
+      description: 'Plain map of caller attributes for the outermost element.',
     },
   };
   const containerKey = (key) =>
@@ -151,9 +151,6 @@ ${Object.entries(properties)
 
 {% set ${baseClass} = ${baseClass}|default('${name}') %}
 {% set ${attributes} = ${attributes}|default([]) %}
-{% if ${attributes}.toArray is defined %}
-  {% set ${attributes} = ${attributes}.toArray() %}
-{% endif %}
 ${section ? sectionMarkup : rootMarkup}`;
   const docsText = `## Overview
 
@@ -182,18 +179,31 @@ Describe the component's semantics, keyboard behavior, and content requirements.
 
 Use concise text and choose semantic markup for composed content.
 
-## Drupal usage
+## Integration
 
-Pass caller attributes into \`${attributes}\` after converting them to an array.
+### Drupal
+
+Convert caller attributes to a plain map and translate fixed text in the theme.
 
 \`\`\`twig
 {{ include('@components/${name}/${name}.twig', {
   ${attributes}: attributes.toArray(),
-  ${prop('text')}: content.field_text,
+  ${prop('text')}: 'Example ${title.toLowerCase()} content.'|t,
 }, with_context: false) }}
 \`\`\`
 
 For an SDC render array, pass \`$attributes->toArray()\` in \`#props['${attributes}']\`.
+
+### WordPress
+
+Pass a plain map for HTML attributes. Translate fixed text with the theme's text domain.
+
+\`\`\`twig
+{% include 'project_machine_name:${name}' with {
+  ${attributes}: { id: 'example-${name}' },
+  ${prop('text')}: __('Example ${title.toLowerCase()} content.', 'textdomain'),
+} only %}
+\`\`\`
 
 ## Theming
 
@@ -260,7 +270,6 @@ ${storyControls('argTypes')}
 export const Default = {};
 `;
   const sectionSetup = `
-twig.extendFilter('t', (value) => value);
 twig.extendFunction(
   'include',
   createTwigIncludeFunction(
@@ -345,7 +354,8 @@ function writeScaffold(name, section) {
   try {
     const manifest = JSON.parse(readFileSync(manifestPath, 'utf8'));
     const { components } = manifest.variants.find(
-      ({ platform }) => platform === 'drupal',
+      ({ platform }) =>
+        platform.split('||').some((name) => name.trim() === 'drupal'),
     );
     if (
       components.some((entry) => entry.name === name) ||

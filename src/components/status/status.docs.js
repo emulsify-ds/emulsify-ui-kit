@@ -31,11 +31,34 @@ Use concise messages that describe what happened and give any next step. Dismiss
 
 Explain what happened and include a specific next step when a problem needs to be resolved. Keep messages brief and avoid relying on the color of the box.
 
-## Drupal usage
+## Integration
+
+### Drupal
 
 In a Drupal template, pass the CMS attributes as \`status__attributes: attributes.toArray()\` and isolate the component's context.
 
-Pass the Drupal message list as \`status__messages\` and translated status headings as \`status__labels\` when needed. Set \`status__dismissible\` for feedback people can dismiss.
+Map each message to plain text or rendered markup and pass the list as \`status__messages\` and translated status headings as \`status__labels\` when needed. Set \`status__dismissible\` for feedback people can dismiss.
+
+\`\`\`twig
+{{ include('@components/status/status.twig', {
+  status__attributes: attributes.toArray(),
+  status__messages: messages,
+  status__success_label: 'Success'|t,
+  status__dismiss_label: 'Dismiss'|t,
+}, with_context: false) }}
+\`\`\`
+
+### WordPress
+
+Organize outcome messages by type in PHP and pass localized labels from your theme.
+
+\`\`\`twig
+{{ include('project_machine_name:status', {
+  status__messages: { success: [__('Reservation saved.', 'textdomain')] },
+  status__success_label: __('Success', 'textdomain'),
+  status__dismiss_label: __('Dismiss', 'textdomain'),
+}, with_context: false) }}
+\`\`\`
 
 ## Theming
 

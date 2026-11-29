@@ -254,7 +254,7 @@ test('rejects package declarations on directories and files', () => {
   ]);
 });
 
-test('requires the actual package name in the Drupal usage section', () => {
+test('requires the actual package name in the Integration section', () => {
   const { declare, imports, docsUsage, check } = setup();
   declare('first');
   imports.push(componentImport('first'));
@@ -263,7 +263,7 @@ test('requires the actual package name in the Drupal usage section', () => {
     'Uses swiper-extra and @another/swiper.',
   );
   assert.deepEqual(check(), [
-    'src/components/first/first.docs.js: name swiper in the Drupal usage section',
+    'src/components/first/first.docs.js: name swiper in the Integration section',
   ]);
 });
 

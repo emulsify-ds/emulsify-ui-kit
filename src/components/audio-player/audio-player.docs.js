@@ -30,11 +30,35 @@ The browser renders the native audio controls and defines their keyboard shortcu
 
 Use a link label that identifies the transcript, especially when there are several recordings on the page.
 
-## Drupal usage
+## Integration
+
+### Drupal
 
 In a Drupal template, pass the CMS attributes as \`audio_player__attributes: attributes.toArray()\` and isolate the component's context.
 
 Pass \`audio_player__sources\` as source URLs or objects with \`src\` and an optional MIME \`type\`. Set \`audio_player__transcript_url\` to a page or an anchor containing the transcript.
+
+\`\`\`twig
+{{ include('@components/audio-player/audio-player.twig', {
+  audio_player__attributes: attributes.toArray(),
+  audio_player__sources: [{ src: recording_url, type: 'audio/mpeg' }],
+  audio_player__transcript_url: transcript_url,
+  audio_player__transcript_label: 'Read the transcript'|t,
+}, with_context: false) }}
+\`\`\`
+
+### WordPress
+
+Pass a media-library URL and the URL of an accessible transcript.
+
+\`\`\`twig
+{{ include('project_machine_name:audio-player', {
+  audio_player__sources: [{ src: recording_url, type: 'audio/mpeg' }],
+  audio_player__label: post.title,
+  audio_player__transcript_url: transcript_url,
+  audio_player__transcript_label: __('Read the transcript', 'textdomain'),
+}, with_context: false) }}
+\`\`\`
 
 ## Theming
 

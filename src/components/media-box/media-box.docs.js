@@ -30,7 +30,9 @@ The description and actions are available before any media behavior attaches. In
 
 Keep the introduction short. Use captions to explain how the media relates to the section and credits to identify the source.
 
-## Drupal usage
+## Integration
+
+### Drupal
 
 In a Drupal template, pass the CMS attributes as \`media_box__attributes: attributes.toArray()\` and isolate the component's context.
 
@@ -40,6 +42,19 @@ In a Drupal template, pass the CMS attributes as \`media_box__attributes: attrib
   media_box__image__src: image_url,
   media_box__image__alt: image_alt,
   media_box__image__caption: caption,
+}, with_context: false) }}
+\`\`\`
+
+### WordPress
+
+Use the featured image and its metadata or put markup from a provider in the media slot.
+
+\`\`\`twig
+{{ include('project_machine_name:media-box', {
+  media_box__heading: post.title,
+  media_box__image__src: post.thumbnail.src,
+  media_box__image__alt: post.thumbnail.alt,
+  media_box__image__caption: post.thumbnail.caption,
 }, with_context: false) }}
 \`\`\`
 

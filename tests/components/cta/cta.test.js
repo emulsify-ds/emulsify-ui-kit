@@ -2,10 +2,7 @@ import { readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { URL } from 'node:url';
 
-import {
-  addAttributesTwigFunction,
-  registerTwigExtensions,
-} from '@emulsify/core/extensions/twig';
+import { registerTwigExtensions } from '@emulsify/core/extensions/twig';
 import { createTwigIncludeFunction } from '@emulsify/core/storybook/twig/include-function';
 
 const sourceDirectory = new URL(
@@ -13,7 +10,6 @@ const sourceDirectory = new URL(
   import.meta.url,
 );
 
-const { jest } = import.meta;
 const require = createRequire(import.meta.url);
 const requireCore = createRequire(
   require.resolve('@emulsify/core/package.json'),
@@ -22,7 +18,6 @@ const twig = registerTwigExtensions(requireCore('twig').factory());
 const readTemplate = (path) =>
   readFileSync(new URL(path, sourceDirectory), 'utf8');
 
-twig.extendFilter('t', (value) => value);
 twig.extendFunction('source', (path) =>
   readTemplate('../../../' + path.replace('@assets/', 'assets/')),
 );
@@ -42,28 +37,6 @@ twig.extendFunction(
   }),
 );
 
-// Emulate Drupal's Attribute and link renderer with the Twig.js adapters.
-twig.extendFunction('add_attributes', function (values) {
-  const attributes = addAttributesTwigFunction.call(this, values);
-  attributes.toArray = () => attributes.toObject();
-  return attributes;
-});
-const buildLink = jest.fn((title, url) => ({
-  '#type': 'link',
-  '#title': title,
-  '#url': { ...url },
-}));
-const renderLink = jest.fn((link) => {
-  if (link['#access'] === false) return '';
-  const attributes = addAttributesTwigFunction({
-    ...link['#options'].attributes,
-    href: link['#url'].href,
-  });
-  return `<a ${attributes}>${link['#title']}</a>`;
-});
-twig.extendFunction('link', buildLink);
-twig.extendFilter('render', renderLink);
-
 const template = twig.twig({
   id: 'cta',
   data: readTemplate('./cta.twig'),
@@ -75,11 +48,6 @@ function renderCTA(props) {
   document.body.innerHTML = template.render(props);
   return document.body.firstElementChild;
 }
-
-beforeEach(() => {
-  buildLink.mockClear();
-  renderLink.mockClear();
-});
 
 test.each([
   [undefined, 'A', '/events'],
@@ -196,60 +164,39 @@ test('escapes label text and omits unsafe destinations', () => {
   expect(action.textContent.trim()).toBe('<b>Read the guide</b>');
 });
 
-test('preserves Drupal link metadata and merges the CTA attributes', () => {
-  const url = {
-    href: '/events?view=all',
-    options: { attributes: { rel: 'external' } },
-  };
-  const cache = { tags: ['node:1'] };
+test('preserves caller classes and attributes on an anchor', () => {
   const action = renderCTA({
-    cta__link: {
-      '#type': 'link',
-      '#url': url,
-      '#title': 'Browse events',
-      '#cache': cache,
-      '#attributes': { class: 'existing', 'data-track': 'events' },
-      '#options': {
-        query: { view: 'all' },
-        attributes: { class: ['option-class'], target: '_blank' },
-      },
+    cta__text: 'Browse events',
+    cta__url: '/events?view=all',
+    cta__attributes: {
+      class: 'existing',
+      'data-track': 'events',
+      target: '_blank',
+      rel: 'external',
     },
     cta__modifiers: ['link'],
   });
 
-  expect(buildLink).toHaveBeenCalledWith(
-    expect.stringContaining('Browse events'),
-    url,
-  );
-  expect(renderLink).toHaveBeenCalledWith(
-    expect.objectContaining({
-      '#type': 'link',
-      '#cache': cache,
-      '#options': expect.objectContaining({ query: { view: 'all' } }),
-    }),
-    expect.anything(),
-  );
   expect(action.getAttribute('href')).toBe('/events?view=all');
   expect([...action.classList]).toEqual(
-    expect.arrayContaining(['cta', 'existing', 'option-class']),
+    expect.arrayContaining(['cta', 'existing']),
   );
   expect(action.dataset.track).toBe('events');
   expect(action.target).toBe('_blank');
   expect(action.rel).toBe('external noopener noreferrer');
   expect(action.textContent.trim()).toBe('Browse events (opens in a new tab)');
-  expect(url.options.attributes).toEqual({ rel: 'external' });
 });
 
-test('renders an anchor when Storybook supplies a string in the link fixture', () => {
+test('accepts a translated new-tab label', () => {
   const action = renderCTA({
-    cta__link: {
-      '#type': 'link',
-      '#title': 'Browse events',
-      '#url': '#events',
-    },
+    cta__text: 'Consulter les événements',
+    cta__url: '#events',
+    cta__new_tab: true,
+    cta__new_tab_label: '(s’ouvre dans un nouvel onglet)',
   });
 
-  expect(buildLink).not.toHaveBeenCalled();
   expect(action.getAttribute('href')).toBe('#events');
-  expect(action.textContent.trim()).toBe('Browse events');
+  expect(action.textContent.trim()).toBe(
+    'Consulter les événements (s’ouvre dans un nouvel onglet)',
+  );
 });

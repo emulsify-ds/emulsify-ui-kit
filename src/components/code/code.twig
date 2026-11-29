@@ -1,14 +1,11 @@
 {#
  # - code__base_class: BEM base class. Defaults to code.
- # Props: code__content, code__blockname, code__modifiers,
+ # Props: code__content, code__label, code__blockname, code__modifiers,
  # code__additional_classes, code__attributes.
  # Slot: code__snippet_content.
  #}
 {% set code__base_class = code__base_class|default('code') %}
 {% set code__attributes = code__attributes|default([]) %}
-{% if code__attributes.toArray is defined %}
-  {% set code__attributes = code__attributes.toArray() %}
-{% endif %}
 {% set code__classes = code__attributes.class|default([]) %}
 {% if code__classes is not iterable %}
   {% set code__classes = [code__classes] %}
@@ -17,7 +14,7 @@
 {% set code__attributes = {
   tabindex: '0',
   role: 'region',
-  'aria-label': 'Code sample'|t,
+  'aria-label': code__label|default('Code sample'),
 }|merge(code__attributes)|merge({
   class: bem(code__base_class, code__modifiers, code__blockname, code__classes),
 }) %}

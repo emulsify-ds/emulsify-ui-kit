@@ -30,11 +30,27 @@ The container itself adds no keyboard stop. Choose landmark elements only when t
 
 Use a short overline, a descriptive heading, and supporting text where needed. Give the introduction link a label that describes its destination.
 
-## Drupal usage
+## Integration
+
+### Drupal
 
 In a Drupal template, pass the CMS attributes as \`container__attributes: attributes.toArray()\` and isolate the component's context.
 
 Embed \`@layout/container/container.twig\` by path and fill \`container__content\`. Forward layout props from the embedding component and preserve any required props when isolating the Twig context.
+
+### WordPress
+
+Register the layout directory as a Twig namespace using the project configuration. Embed the primitive by path and supply the section body as a block.
+
+\`\`\`twig
+{% embed '@layout/container/container.twig' with {
+  container__heading: __('Related events', 'textdomain'),
+  container__attributes: { id: 'related-events' },
+  rendered_events: rendered_events,
+} only %}
+  {% block container__content %}{{ rendered_events }}{% endblock %}
+{% endembed %}
+\`\`\`
 
 ## Theming
 

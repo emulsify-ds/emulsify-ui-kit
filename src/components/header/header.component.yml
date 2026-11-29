@@ -35,12 +35,12 @@ props:
       type: [string, 'null']
       title: Navigation name
       description: Accessible name for the primary navigation landmark.
-      default: null
+      default: 'Main navigation'
     header__menu_label:
       type: [string, 'null']
       title: Menu label
       description: Visible label for the compact menu and its dialog.
-      default: null
+      default: 'Menu'
     header__logo__src:
       type: [string, 'null']
       title: Logo source
@@ -75,7 +75,7 @@ props:
       type: [string, 'null']
       title: Skip link text
       description: Visible label on keyboard focus.
-      default: null
+      default: 'Skip to main content'
     header__show_search:
       type: [boolean, 'null']
       title: Show Search
@@ -91,7 +91,7 @@ props:
       type: [string, 'null']
       title: Search field label
       description: Accessible name for the Search input.
-      default: null
+      default: 'Search this site'
     header__search__action:
       type: [string, 'null']
       title: Search URL
@@ -114,6 +114,31 @@ props:
       description: Inherit the surrounding theme or set a light or dark appearance.
       enum: [light, dark, null]
       default: null
+    header__submenu_label:
+      type: [string, 'null']
+      title: Submenu label suffix
+      description: Text following an item title in its submenu disclosure label.
+      default: 'submenu'
+    header__close_label:
+      type: [string, 'null']
+      title: Close label
+      description: Text on the compact menu close button.
+      default: 'Close'
+    header__search__submit_label:
+      type: [string, 'null']
+      title: Search submit label
+      description: Text on the search submit button.
+      default: 'Search'
+    header__search__toggle_label:
+      type: [string, 'null']
+      title: Search disclosure label
+      description: Text on the search disclosure button.
+      default: 'Search'
+    header__search__landmark_label:
+      type: [string, 'null']
+      title: Search landmark label
+      description: Accessible name for the search region.
+      default: 'Site search'
     header__blockname:
       type: [string, 'null']
       title: BEM parent

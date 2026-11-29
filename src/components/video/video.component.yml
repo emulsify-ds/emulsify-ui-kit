@@ -19,6 +19,7 @@ props:
       description: Accessible name describing the video.
       minLength: 1
       examples: ['A sample video']
+      default: 'Video player'
     video__sources:
       type: [array, 'null']
       title: Video sources
@@ -92,6 +93,21 @@ props:
       title: Credit
       description: Visible attribution or copyright notice.
       default: null
+    video__unsupported_text:
+      type: [string, 'null']
+      title: Video support message
+      description: Text for browsers without a video player.
+      default: 'Your browser does not support HTML video.'
+    video__play_label:
+      type: [string, 'null']
+      title: Play label
+      description: Text on the video play control.
+      default: 'Play video'
+    video__pause_label:
+      type: [string, 'null']
+      title: Pause label
+      description: Text on the video pause control.
+      default: 'Pause video'
     video__blockname:
       type: [string, 'null']
       title: Parent block

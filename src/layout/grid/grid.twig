@@ -21,9 +21,6 @@
 
 {% set grid__blockname = grid__blockname|default('') %}
 {% set grid__attributes = grid__attributes|default([]) %}
-{% if grid__attributes.toArray is defined %}
-  {% set grid__attributes = grid__attributes.toArray() %}
-{% endif %}
 {% set grid__classes = grid__attributes.class|default([]) %}
 {% if grid__classes is not iterable %}
   {% set grid__classes = [grid__classes] %}
@@ -44,9 +41,6 @@
   {% block grid__heading %}{% endblock %}
   {% block grid__prefix %}{% endblock %}
   {% set grid__inner__attributes = grid__inner__attributes|default([]) %}
-  {% if grid__inner__attributes.toArray is defined %}
-    {% set grid__inner__attributes = grid__inner__attributes.toArray() %}
-  {% endif %}
   {% set grid__inner_classes = grid__inner__attributes.class|default([]) %}
   {% if grid__inner_classes is not iterable %}
     {% set grid__inner_classes = [grid__inner_classes] %}

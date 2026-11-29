@@ -19,9 +19,6 @@
 {% set blockquote__base_class = blockquote__base_class|default('blockquote') %}
 {% set blockquote__style = blockquote__style in ['bar-left', 'bar-right', 'quote-left'] ? blockquote__style : 'bar-left' %}
 {% set blockquote__attributes = blockquote__attributes|default([]) %}
-{% if blockquote__attributes.toArray is defined %}
-  {% set blockquote__attributes = blockquote__attributes.toArray() %}
-{% endif %}
 {% set blockquote__classes = blockquote__attributes.class|default([]) %}
 {% if blockquote__classes is not iterable %}
   {% set blockquote__classes = [blockquote__classes] %}

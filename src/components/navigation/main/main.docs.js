@@ -31,11 +31,37 @@ Assign a distinct navigation landmark name and unique IDs. \`aria-expanded\` rep
 
 Choose short names that describe the destinations. Give each top-level category a distinct label.
 
-## Drupal usage
+## Integration
+
+### Drupal
 
 Pass the CMS attribute map with \`main__attributes: attributes.toArray()\` and isolate the component's context with \`with_context: false\`.
 
-Pass a unique \`main__id\` when rendering multiple instances and set \`main__items\` to the Drupal menu tree or a list of plain items. Supply an id or key for each item to keep its submenu ID stable when items are reordered. Include the shared menu toggle and main menu behaviors.
+Pass a unique \`main__id\` when rendering multiple instances and set \`main__items\` to the plain menu tree from the preprocess example in Navigation Base. Supply an id or key for each item to keep its submenu ID stable when items are reordered. Include the shared menu toggle and main menu behaviors.
+
+\`\`\`twig
+{{ include('@components/navigation/main/main.twig', {
+  main__attributes: attributes.toArray(),
+  main__items: kit_menu_items,
+  main__label: 'Main navigation'|t,
+  main__toggle_label: 'Menu'|t,
+  main__submenu_label: 'submenu'|t,
+}, with_context: false) }}
+\`\`\`
+
+### WordPress
+
+Prepare a nested menu tree using the same plain item shape as Navigation Base. Use a stable ID per submenu and load the behavior shims for the compact menu.
+
+\`\`\`twig
+{{ include('project_machine_name:main', {
+  main__id: 'main-nav',
+  main__items: primary_items,
+  main__label: __('Main navigation', 'textdomain'),
+  main__toggle_label: __('Menu', 'textdomain'),
+  main__submenu_label: __('submenu', 'textdomain'),
+}, with_context: false) }}
+\`\`\`
 
 ## Theming
 

@@ -25,9 +25,6 @@
 {% set show_media = teaser__show_media is defined and teaser__show_media is not same as(null) ? teaser__show_media : true %}
 
 {% set teaser__attributes = teaser__attributes|default([]) %}
-{% if teaser__attributes.toArray is defined %}
-  {% set teaser__attributes = teaser__attributes.toArray() %}
-{% endif %}
 {% set teaser__classes = teaser__attributes.class|default([]) %}
 {% if teaser__classes is not iterable %}
   {% set teaser__classes = [teaser__classes] %}

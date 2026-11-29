@@ -31,11 +31,85 @@ The named navigation landmark contains native lists, links, and disclosure butto
 
 Choose a list name that helps users distinguish it from the other navigation landmarks. Use short labels and meaningful destinations.
 
-## Drupal usage
+## Integration
 
-Pass the CMS attribute map with \`base__attributes: attributes.toArray()\` and isolate the component's context with \`with_context: false\`.
+### Drupal
 
-Supply a stable, page-unique ID for each menu. Pass menu entries with title, url and below from Drupal, or use plain items with title, url and children. An item's id or key stabilizes its submenu ID when its position changes.
+Supply a stable, page-unique ID for each menu. An item's id or key stabilizes its submenu ID when its position changes.
+
+In the theme's menu preprocess hook, walk every level to convert Url objects and attributes. Treat non-link and button routes as empty destinations so the shared menu can still render the title and any submenu.
+
+\`\`\`php
+function my_theme_preprocess_menu(array &$variables): void {
+  $plainAttributes = static fn ($value): array =>
+    $value instanceof \\Drupal\\Core\\Template\\Attribute ? $value->toArray() : ($value ?? []);
+  $normalize = static function (array $items) use (&$normalize, $plainAttributes): array {
+    $result = [];
+    foreach ($items as $key => $item) {
+      $url = $item['url'] ?? '';
+      $linkAttributes = $plainAttributes($item['link_attributes'] ?? []);
+      if ($url instanceof \\Drupal\\Core\\Url) {
+        $linkAttributes += $plainAttributes($url->getOption('attributes'));
+        $url = $url->isRouted() && in_array($url->getRouteName(), ['<nolink>', '<button>'], true)
+          ? ''
+          : $url->toString();
+      }
+      $plain = array_intersect_key($item, array_flip([
+        'id', 'key', 'current', 'is_active', 'in_active_trail',
+        'aria_label', 'submenu_label', 'modifiers',
+      ]));
+      $plain['title'] = (string) ($item['title'] ?? $item['text'] ?? '');
+      $plain['url'] = (string) $url;
+      $plain['attributes'] = $plainAttributes($item['attributes'] ?? []);
+      $plain['link_attributes'] = $linkAttributes;
+      $plain['below'] = $normalize($item['below'] ?? $item['children'] ?? []);
+      $result[$key] = $plain;
+    }
+    return $result;
+  };
+  $variables['kit_menu_items'] = $normalize($variables['items']);
+}
+\`\`\`
+
+\`\`\`twig
+{{ include('@components/navigation/base/base.twig', {
+  base__attributes: attributes.toArray(),
+  base__id: 'footer-nav',
+  base__items: kit_menu_items,
+  base__label: 'Footer navigation'|t,
+  base__submenu_label: 'submenu'|t,
+}, with_context: false) }}
+\`\`\`
+
+### WordPress
+
+Map Timber menu items recursively in PHP before rendering. Read each item's title, link, and children as title, url, and below. Supply an empty URL for a menu grouping without a destination.
+
+\`\`\`twig
+{{ include('project_machine_name:base', {
+  base__id: 'footer-nav',
+  base__label: __('Footer navigation', 'textdomain'),
+  base__items: footer_items,
+}, with_context: false) }}
+\`\`\`
+
+\`\`\`php
+$mapMenu = static function ($items) use (&$mapMenu): array {
+  $result = [];
+  foreach ($items as $item) {
+    $result[] = [
+      'id' => (string) $item->id,
+      'title' => (string) $item->title(),
+      'url' => (string) $item->link(),
+      'current' => (bool) $item->current,
+      'below' => $mapMenu($item->children()),
+    ];
+  }
+  return $result;
+};
+$menu = \\Timber\\Timber::get_menu('footer');
+$context['footer_items'] = $menu ? $mapMenu($menu->items) : [];
+\`\`\`
 
 ## Theming
 

@@ -13,7 +13,6 @@ const requireCore = createRequire(
   require.resolve('@emulsify/core/package.json'),
 );
 const twig = registerTwigExtensions(requireCore('twig').factory());
-twig.extendFilter('t', (message) => message);
 
 const template = twig.twig({
   data: readFileSync(new URL('./pager.twig', sourceDirectory), 'utf8'),

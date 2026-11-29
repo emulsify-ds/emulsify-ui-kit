@@ -17,9 +17,6 @@
  #}
 {% set text__base_class = text__base_class|default('text') %}
 {% set text__attributes = text__attributes|default([]) %}
-{% if text__attributes.toArray is defined %}
-  {% set text__attributes = text__attributes.toArray() %}
-{% endif %}
 {% set text__classes = text__additional_classes|default([])|merge(text__blockname ? ['text'] : []) %}
 {% set text__inner_attributes = {
   class: bem(text__base_class, text__modifiers, text__blockname, text__classes),

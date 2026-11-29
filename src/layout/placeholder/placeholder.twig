@@ -8,9 +8,6 @@
 #}
 {% set placeholder__base_class = placeholder__base_class|default('placeholder') %}
 {% set placeholder__attributes = placeholder__attributes|default([]) %}
-{% if placeholder__attributes.toArray is defined %}
-  {% set placeholder__attributes = placeholder__attributes.toArray() %}
-{% endif %}
 {% set placeholder__classes = placeholder__attributes.class|default([]) %}
 {% if placeholder__classes is not iterable %}
   {% set placeholder__classes = [placeholder__classes] %}
@@ -23,6 +20,6 @@
 <div {{ add_attributes(placeholder__attributes) }}>
   {% set placeholder__content_attributes = { class: bem('content', [], placeholder__base_class) } %}
   <span {{ add_attributes(placeholder__content_attributes) }}>
-    {{ placeholder__text|default('Placeholder'|t)|escape }}
+    {{ placeholder__text|default('Placeholder')|escape }}
   </span>
 </div>

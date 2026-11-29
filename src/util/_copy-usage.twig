@@ -3,7 +3,7 @@
   type: 'button',
   class: bem(copy_usage__base_class, [], '', ['js-copy-trigger']),
   'data-usage': usage,
-  'aria-label': ('Copy'|t) ~ ' ' ~ usage,
+  'aria-label': 'Copy ' ~ usage,
 } %}
 <button {{ add_attributes(copy_usage__attributes) }}>
   {% set copy_usage__snippet_attributes = { class: bem('sb-custom-property-name') } %}

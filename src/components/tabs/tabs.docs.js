@@ -31,11 +31,34 @@ The selected tab uses \`aria-selected\` and references its panel with \`aria-con
 
 Use concise, distinct labels. Keep all panel content local so keyboard selection updates immediately. Provide a visible heading for the set or a specific \`tabs__label\`.
 
-## Drupal usage
+## Integration
+
+### Drupal
 
 In a Drupal template, pass the CMS attributes as \`tabs__attributes: attributes.toArray()\` and isolate the component's context.
 
 Provide a page-unique \`tabs__id\` and stable, unique \`id\` values for items. Tab IDs use \`tabs-{tabs__id}:tab:{id}\`. Panel IDs use \`tabs-{tabs__id}:panel:{id}\`. Link to a panel ID for a direct link. Use the \`tabs__panels_content\` slot for custom panels with matching IDs, \`role="tabpanel"\`, \`aria-labelledby\`, and \`tabindex="0"\`.
+
+\`\`\`twig
+{{ include('@components/tabs/tabs.twig', {
+  tabs__attributes: attributes.toArray(),
+  tabs__id: 'event-information',
+  tabs__items: tab_items,
+  tabs__label: 'Event information'|t,
+}, with_context: false) }}
+\`\`\`
+
+### WordPress
+
+Prepare the panels as items with stable IDs, labels, and rendered content, or fill the panels slot with composed panels.
+
+\`\`\`twig
+{{ include('project_machine_name:tabs', {
+  tabs__id: 'event-information',
+  tabs__label: __('Event information', 'textdomain'),
+  tabs__items: tab_items,
+}, with_context: false) }}
+\`\`\`
 
 ## Theming
 

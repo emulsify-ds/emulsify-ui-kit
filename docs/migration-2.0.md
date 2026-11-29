@@ -204,14 +204,100 @@ The updated Emulsify system installs and registers `./src/base/` and `./src/layo
 - **Resource List** groups plain resource links and optional dates under a section heading. Set the heading level with `resource_list__heading_level`. File type and size are part of each link’s name.
 - **Aside** adds a compact list of supporting facts and up to two CTAs inside an existing layout. Set `aside__label` to distinguish complementary landmarks. Use `aside__list_content` to replace the list while keeping the CTAs.
 
+### Translatable labels
+
+Set the label or text props in the integration when a page uses a different language. Translate in Drupal with `|t` or in WordPress with `__()` and the theme's text domain. The shared templates supply the English defaults below.
+
+The component Docs tab now calls this section **Integration**. The **Drupal** and **WordPress** subsections cover data mapping, attributes, slots, and translated labels.
+
+#### New props
+
+| Prop | English default |
+| --- | --- |
+| `announcement__dismiss_label` | Dismiss announcement |
+| `aside__fallback_label` | Related information |
+| `audio_player__fallback_link_text` | Your browser does not support audio playback. Open the audio file. |
+| `audio_player__unsupported_text` | Your browser does not support audio playback. |
+| `banner__video__pause_label` | Pause video |
+| `banner__video__play_label` | Play video |
+| `banner__video__unsupported_text` | Your browser does not support HTML video. |
+| `base__submenu_label` | submenu |
+| `code__label` | Code sample |
+| `container__placeholder_text` | Placeholder content |
+| `cta__new_tab_label` | (opens in a new tab) |
+| `forms__required_label` | (required) |
+| `header__close_label` | Close |
+| `header__search__landmark_label` | Site search |
+| `header__search__submit_label` | Search |
+| `header__search__toggle_label` | Search |
+| `header__submenu_label` | submenu |
+| `hero__background_video_label` | Background video |
+| `hero__video__pause_label` | Pause video |
+| `hero__video__play_label` | Play video |
+| `hero__video__unsupported_text` | Your browser does not support HTML video. |
+| `hero__video_label` | Hero video |
+| `main__submenu_label` | submenu |
+| `media_box__video__pause_label` | Pause video |
+| `media_box__video__play_label` | Play video |
+| `media_box__video__unsupported_text` | Your browser does not support HTML video. |
+| `offcanvas__close_label` | Close |
+| `offcanvas__heading_fallback_text` | Details |
+| `pager__fallback_label` | Pagination |
+| `pager__first_label` | First page |
+| `pager__last_label` | Last page |
+| `pager__more_next_label` | More next pages |
+| `pager__more_previous_label` | More previous pages |
+| `pager__next_label` | Next page |
+| `pager__page_label` | Page |
+| `pager__previous_label` | Previous page |
+| `status__dismiss_label` | Dismiss |
+| `status__error_label` | Error |
+| `status__info_label` | Information |
+| `status__landmark_label` | Status messages |
+| `status__success_label` | Success |
+| `status__warning_label` | Warning |
+| `table__scroll_fallback_label` | Scrollable table |
+| `video__pause_label` | Pause video |
+| `video__play_label` | Play video |
+| `video__unsupported_text` | Your browser does not support HTML video. |
+
+#### Existing props with English defaults
+
+| Prop | English default |
+| --- | --- |
+| `accordion__collapse_all_label` | Collapse all |
+| `accordion__controls_label` | Accordion controls |
+| `accordion__expand_all_label` | Expand all |
+| `audio_player__label` | Audio player |
+| `audio_player__transcript_label` | Read the transcript |
+| `banner__video__title` | Banner video |
+| `base__label` | Navigation |
+| `base__toggle_label` | Menu |
+| `breadcrumbs__label` | Breadcrumb |
+| `header__menu_label` | Menu |
+| `header__nav_label` | Main navigation |
+| `header__search__label` | Search this site |
+| `header__skip_label` | Skip to main content |
+| `main__label` | Main navigation |
+| `main__toggle_label` | Menu |
+| `media_box__video__title` | Video player |
+| `placeholder__text` | Placeholder |
+| `search__label` | Search this site |
+| `search__landmark_label` | Site search |
+| `search__submit_label` | Search |
+| `search__toggle_label` | Search |
+| `social__label` | Social media |
+| `tabs__label` | Tabbed content |
+| `video__title` | Video player |
+
 ### Twig attributes and classes
 
-Pass Drupal's attributes as a plain map in the component's own `<block>__attributes` prop. Use the same wiring for a path include and an SDC ID, with an isolated context.
+Pass plain attribute maps in the component's own `<block>__attributes` prop, including for nested items and form partials. An integration that passes a Drupal Attribute object directly must convert it first. Use the same wiring for a path include and an SDC ID, with an isolated context. WordPress and standalone Twig callers can supply ordinary arrays or maps.
 
 ```twig
 {{ include('@components/offcanvas/offcanvas.twig', {
   offcanvas__attributes: attributes.toArray(),
-  offcanvas__heading: content.field_heading,
+  offcanvas__heading: node.field_heading.value,
 }, with_context: false) }}
 ```
 
@@ -263,7 +349,7 @@ Use `@components/cta/cta.twig` for calls to action. Use a plain anchor for in-te
 | Button or Link input | CTA input |
 | --- | --- |
 | `button__content`, `link__content` | `cta__text` for a text label. Override the `cta__content` block for a custom label. |
-| `button__href`, `button__attributes.href`, `link__url` | `cta__url`. Pass a Drupal link render array as `cta__link`. |
+| `button__href`, `button__attributes.href`, `link__url` | `cta__url` as a URL string. |
 | `button__element` | `cta__element` accepts `a`, `button`, or `span`. CTA defaults to `a`, so specify `button` for in-page actions. |
 | `button__type` | `cta__button_type` sets the native `type` attribute in place of `button-action`. Use `button`, `submit`, or `reset`. The default `button` does not submit the enclosing form. |
 | `button__style`, `button__modifiers`, `link__modifiers`, `link__style` | `cta__modifiers` accepts `primary`, `secondary`, `link`, and `clean` as appearance choices. Use `primary` for a filled button and `link` for a text-style CTA. |
@@ -275,7 +361,7 @@ Use `@components/cta/cta.twig` for calls to action. Use a plain anchor for in-te
 
 Keep old style-only values such as `filled` out of `cta__button_type`. Set a CTA appearance modifier instead. Use `cta__attributes` for native and ARIA state and the `cta__content` slot for custom label markup. CTA uses the inherited light or dark color roles. Remove inverse or dark appearance modifiers when migrating.
 
-Pass relative URLs or HTTP, HTTPS, email, and telephone URLs in `cta__url`. Use `cta__link` to preserve routed URLs and Drupal link options. Include the new-tab notice in any accessible name you supply through `aria-label` or `aria-labelledby`.
+Pass relative URLs or HTTP, HTTPS, email, and telephone URLs in `cta__url`. The `cta__link` render-array prop is removed. Resolve the route, query, and fragment before passing `cta__url`. Pass the link title in `cta__text` and HTML options in the plain `cta__attributes` map. Apply access checks and preserve cache metadata in the Drupal integration. Include the new-tab notice in any accessible name you supply through `aria-label` or `aria-labelledby`. The CTA story that used a render array is now Caller Attributes.
 
 ### Heading, Text, Blockquote, and Code
 
@@ -451,6 +537,7 @@ Media stacks below the copy on narrow sections and sits beside it at wider width
 - The Emulsify CLI lists `navigation/base`, `navigation/breadcrumbs`, `navigation/main`, `navigation/pager`, and `navigation/social` as separate entries. The default install includes all five.
 - For the Base Menu SDC, pass `base__items` and a page-unique `base__id`. Set `base__label` to name the landmark. Use `base__toggle` for the outer disclosure, `base__disclosures` for submenus, and `base__items_content` to supply complete list items. The shared `menu.twig` partial accepts `menu__items` or the legacy `items` variable, and `menu__id` for the stable menu ID.
 - Supply stable menu item keys or `id` values when possible. The menu derives disclosure IDs from the menu ID and item path. Use `menu_toggle__label` and `menu_toggle__controls` for direct uses of the toggle partial. Update scripts and styles that rely on the old wrapper expansion classes to use the button's `aria-expanded` and the panel's `hidden` state.
+- Pass each item as a plain map with `title`, a string `url`, and any children in `below`. Convert URLs and nested attribute objects in preprocess. Map `<nolink>` and `<button>` route items to an empty URL to keep their text without an anchor. Keep attributes, active states, and other item values in the map.
 
 ### Main Navigation
 
@@ -470,7 +557,7 @@ Media stacks below the copy on narrow sections and sits beside it at wider width
 
 ### Social Navigation
 
-- Pass `social__items` with a title and URL per link. The Twig include still accepts `items`. Pass modifiers with `social__modifiers`. Override `social__items_content` with complete list items in place of extending `_social-list.twig` or overriding `menu_list__content`.
+- Pass `social__items` with a title and a URL string per link. Resolve any URL object to a string in the integration. An empty URL displays the item's title without a link. The Twig include still accepts `items`. Pass modifiers with `social__modifiers`. Override `social__items_content` with complete list items in place of extending `_social-list.twig` or overriding `menu_list__content`.
 - Icons are decorative. The item title names the link and remains visible when no icon is available. Set `social__label` to distinguish separate landmarks and scope the surrounding theme for contrast.
 
 ### Search
@@ -481,7 +568,7 @@ Media stacks below the copy on narrow sections and sits beside it at wider width
 ### Forms
 
 - `forms.component.yml` defines the Forms SDC. The former `forms.yml` demo data now lives in the stories. Pass fields and actions through the `forms__fields_content` slot when using the native wrapper. Keep the wrapper supplied by Drupal for Form API forms.
-- The installed Forms templates no longer include `forms/textfields/textfields.twig`. Its Storybook demo composes the same partials as the real field overrides. Forward each template’s attributes as a plain array in its prefixed prop, such as `input__attributes: attributes.toArray()` for `_input.twig`. The Forms Drupal usage docs list the partials and their props.
+- The installed Forms templates no longer include `forms/textfields/textfields.twig`. Its Storybook demo composes the same partials as the real field overrides. Forward each template’s attributes as a plain array in its prefixed prop, such as `input__attributes: attributes.toArray()` for `_input.twig`. The Forms Integration section lists the partials and their props.
 - Compile `forms.scss` to include the five field style groups. Form API and the field partials use native labels, descriptions, required states, and errors. Keep each field's existing `aria-describedby` IDs and append the error ID when adding an inline error. Style theme variations through the inherited color roles.
 
 ### Hero

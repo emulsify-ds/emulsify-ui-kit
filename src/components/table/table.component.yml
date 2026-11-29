@@ -62,6 +62,11 @@ props:
       title: Scroll region label
       description: Accessible name for the scroll region. Defaults to the caption when present.
       default: null
+    table__scroll_fallback_label:
+      type: [string, 'null']
+      title: Fallback scroll region label
+      description: Accessible name when the scrollable table has no caption or specific region name.
+      default: 'Scrollable table'
     table__blockname:
       type: [string, 'null']
       title: Parent block

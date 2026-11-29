@@ -70,6 +70,11 @@ props:
       title: Dismissible
       description: Offer a dismissal button when JavaScript is available.
       default: false
+    announcement__dismiss_label:
+      type: [string, 'null']
+      title: Dismiss label
+      description: Text on the notice dismissal button.
+      default: 'Dismiss announcement'
     announcement__blockname:
       type: [string, 'null']
       title: BEM block name

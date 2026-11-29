@@ -30,11 +30,25 @@ An unlinked logo is a static image. A linked logo uses the normal tab order and 
 
 Use the brand name in the text alternative. Choose an image asset that remains legible on the surrounding surface.
 
-## Drupal usage
+## Integration
+
+### Drupal
 
 In a Drupal template, pass the CMS attributes as \`logo__attributes: attributes.toArray()\` and isolate the component's context.
 
 Pass the image URL and text alternative as \`logo__src\` and \`logo__alt\`. Set \`logo__url\` when the logo should navigate. Intrinsic dimensions reserve the space before the image loads.
+
+### WordPress
+
+Prepare the custom logo URL and alternative text in the context. Use the site's home URL for a linked logo.
+
+\`\`\`twig
+{{ include('project_machine_name:logo', {
+  logo__src: site_logo_url,
+  logo__alt: site.name,
+  logo__url: site.url,
+}, with_context: false) }}
+\`\`\`
 
 ## Theming
 

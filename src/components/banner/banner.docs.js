@@ -30,11 +30,34 @@ CTA actions follow source order and use their native keyboard behavior. Static t
 
 Keep the heading short. Use the supporting copy to explain why readers should follow the action. Give each action a distinct destination and descriptive label.
 
-## Drupal usage
+## Integration
+
+### Drupal
 
 In a Drupal template, pass the CMS attributes as \`banner__attributes: attributes.toArray()\` and isolate the component's context.
 
 Render \`banner\` with the consuming theme's SDC prefix. Supply \`banner__ctas\` as a list of items with \`content\` and \`url\`. Use an entity or field identifier as \`banner__id\` and link to \`#section-{id}\`. For custom media, fill \`banner__media_content\` and optionally \`banner__media_caption_content\`.
+
+\`\`\`twig
+{{ include('@components/banner/banner.twig', {
+  banner__attributes: attributes.toArray(),
+  banner__heading: banner_title,
+  banner__ctas: [{ content: 'View event details'|t, url: event_url }],
+}, with_context: false) }}
+\`\`\`
+
+### WordPress
+
+Map a post title, image, and destination to props. Use the media slot for a separately rendered embed.
+
+\`\`\`twig
+{{ include('project_machine_name:banner', {
+  banner__heading: post.title,
+  banner__image__src: post.thumbnail.src,
+  banner__image__alt: post.thumbnail.alt,
+  banner__ctas: [{ content: __('View event details', 'textdomain'), url: post.link }],
+}, with_context: false) }}
+\`\`\`
 
 ## Theming
 

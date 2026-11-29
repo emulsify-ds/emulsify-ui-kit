@@ -34,7 +34,9 @@ The placeholder renders static text without JavaScript and adds no tab stop. Giv
 Keep labels short and name what the finished layout would contain, such as
 "Main content" or "Related links". Use actual content for published pages.
 
-## Drupal usage
+## Integration
+
+### Drupal
 
 In a Drupal template, pass the CMS attributes as \`placeholder__attributes: attributes.toArray()\` and isolate the component's context.
 
@@ -42,6 +44,16 @@ In a Drupal template, pass the CMS attributes as \`placeholder__attributes: attr
 {% include '@layout/placeholder/placeholder.twig' with {
   placeholder__text: 'Main content'|t,
 } only %}
+\`\`\`
+
+### WordPress
+
+Include the layout primitive by path and translate the placeholder copy in the theme.
+
+\`\`\`twig
+{{ include('@layout/placeholder/placeholder.twig', {
+  placeholder__text: __('Main content', 'textdomain'),
+}, with_context: false) }}
 \`\`\`
 
 ## Theming

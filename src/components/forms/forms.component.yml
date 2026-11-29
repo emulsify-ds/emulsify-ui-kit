@@ -6,6 +6,11 @@ status: stable
 props:
   type: object
   properties:
+    forms__required_label:
+      type: [string, 'null']
+      title: Required field label
+      description: Text appended to the label or legend of a required field or group.
+      default: '(required)'
     forms__blockname:
       type: [string, 'null']
       title: Parent block

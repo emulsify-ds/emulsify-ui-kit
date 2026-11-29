@@ -31,11 +31,35 @@ Give each search landmark a distinct name when using several on one page. When p
 
 Use a label that describes the scope of the search. Give search landmarks distinct names when several searches share a page.
 
-## Drupal usage
+## Integration
+
+### Drupal
 
 Pass the CMS attribute map with \`search__attributes: attributes.toArray()\` and isolate the component's context with \`with_context: false\`.
 
 Set \`search__action\` and \`search__input_name\` to match the search route. Pass a Drupal search block in \`search__form_content\` to replace the built-in GET form. The supplied form should have its own accessible input label and a submit control.
+
+\`\`\`twig
+{{ include('@components/search/search.twig', {
+  search__attributes: attributes.toArray(),
+  search__action: search_url,
+  search__label: 'Search this site'|t,
+  search__submit_label: 'Search'|t,
+}, with_context: false) }}
+\`\`\`
+
+### WordPress
+
+Use the WordPress home URL as the action and set the query parameter to s. Translate the built-in field and submit labels in the theme.
+
+\`\`\`twig
+{{ include('project_machine_name:search', {
+  search__action: site.url,
+  search__input_name: 's',
+  search__label: __('Search this site', 'textdomain'),
+  search__submit_label: __('Search', 'textdomain'),
+}, with_context: false) }}
+\`\`\`
 
 ## Theming
 

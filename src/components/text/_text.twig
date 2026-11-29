@@ -16,9 +16,6 @@
 {% set text__base_class = text__base_class|default('text') %}
 {% set text__element = text__element in ['p', 'div', 'span'] ? text__element : 'p' %}
 {% set text__attributes = text__attributes|default([]) %}
-{% if text__attributes.toArray is defined %}
-  {% set text__attributes = text__attributes.toArray() %}
-{% endif %}
 {% set text__classes = text__attributes.class|default([]) %}
 {% if text__classes is not iterable %}
   {% set text__classes = [text__classes] %}

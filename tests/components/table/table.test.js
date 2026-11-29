@@ -22,7 +22,6 @@ const parse = (name) =>
     rethrow: true,
   });
 const cell = parse('./_table-cell.twig');
-twig.extendFilter('t', (text) => text);
 twig.extendFunction(
   'include',
   createTwigIncludeFunction((name) =>

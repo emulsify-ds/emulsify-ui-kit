@@ -1,22 +1,10 @@
 {#
-/**
- * @file
- * Theme override for a 'textarea' #type form element.
- *
- * Available variables
- * - textarea__wrapper_attributes: A list of HTML attributes for the wrapper element.
- * - textarea__attributes: A list of HTML attributes for the textarea element.
- * - resizable: An indicator for whether the textarea is resizable.
- * - required: An indicator for whether the textarea is required.
- * - value: The textarea content.
- *
- * @see template_preprocess_textarea()
- */
-#}
+ # Renders a native multiline input.
+ # - textarea__wrapper_attributes: Plain HTML attribute map for the wrapper.
+ # - textarea__attributes: Plain HTML attribute map for the textarea.
+ # - value: Text in the textarea.
+ #}
 {% set textarea__wrapper_attributes = textarea__wrapper_attributes|default([]) %}
-{% if textarea__wrapper_attributes.toArray is defined %}
-  {% set textarea__wrapper_attributes = textarea__wrapper_attributes.toArray() %}
-{% endif %}
 {% set textarea__wrapper_classes = textarea__wrapper_attributes.class|default([]) %}
 {% if textarea__wrapper_classes is not iterable %}
   {% set textarea__wrapper_classes = [textarea__wrapper_classes] %}
@@ -24,9 +12,6 @@
 {% set textarea__wrapper_attributes = textarea__wrapper_attributes|merge({class: bem(null, [], null, textarea__wrapper_classes)}) %}
 <div {{ add_attributes(textarea__wrapper_attributes) }}>
   {% set textarea__attributes = textarea__attributes|default([]) %}
-  {% if textarea__attributes.toArray is defined %}
-    {% set textarea__attributes = textarea__attributes.toArray() %}
-  {% endif %}
   {% set textarea__classes = textarea__attributes.class|default([]) %}
   {% if textarea__classes is not iterable %}
     {% set textarea__classes = [textarea__classes] %}

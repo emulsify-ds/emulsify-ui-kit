@@ -65,6 +65,16 @@ jobs:
           PUPPETEER_EXECUTABLE_PATH: /usr/bin/google-chrome
   cli-verification:
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - platform: drupal
+            name: Emulsify Drupal Starter
+            directory: emulsify_drupal_starter
+          - platform: wordpress
+            name: Emulsify WordPress Starter
+            directory: emulsify-wordpress-starter
     steps:
       - name: Checkout
         uses: actions/checkout@v7.0.1
@@ -75,14 +85,21 @@ jobs:
       - name: Install CLI
         run: npm install -g @emulsify/cli@2.5.0
       - name: Install starter
-        run: emulsify init "Emulsify Drupal Starter" . --platform drupal --yes
+        run: emulsify init "$STARTER_NAME" . --platform "$STARTER_PLATFORM" --yes
+        env:
+          STARTER_NAME: ${{ matrix.name }}
+          STARTER_PLATFORM: ${{ matrix.platform }}
       - name: Install system and all components
         run: |
           git branch emulsify-ci-system "$GITHUB_SHA"
-          cd emulsify_drupal_starter
+          cd "$STARTER_DIRECTORY"
           emulsify system install --repository "$GITHUB_WORKSPACE" --checkout emulsify-ci-system --all --yes
+        env:
+          STARTER_DIRECTORY: ${{ matrix.directory }}
       - name: Verify declared component packages
-        working-directory: emulsify_drupal_starter
+        working-directory: ${{ matrix.directory }}
+        env:
+          STARTER_PLATFORM: ${{ matrix.platform }}
         run: |
           node --input-type=module <<'NODE'
           import { readFileSync } from 'node:fs';
@@ -90,7 +107,9 @@ jobs:
 
           const readJson = (path) => JSON.parse(readFileSync(path, 'utf8'));
           const system = readJson(join(process.env.GITHUB_WORKSPACE, 'system.emulsify.json'));
-          const { components } = system.variants.find(({ platform }) => platform === 'drupal');
+          const { components } = system.variants.find(({ platform }) =>
+            platform.split('||').some((name) => name.trim() === process.env.STARTER_PLATFORM),
+          );
           const declared = new Set(
             components.flatMap(({ npmDependencies }) => Object.keys(npmDependencies ?? {})),
           );

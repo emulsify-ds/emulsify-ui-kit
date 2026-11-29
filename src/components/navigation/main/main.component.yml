@@ -17,11 +17,11 @@ props:
       type: [string, 'null']
       title: Landmark name
       description: Accessible name for the navigation landmark.
-      default: null
+      default: Main navigation
     main__items:
       type: [array, object, 'null']
       title: Menu items
-      description: Primary links and their submenus. Drupal menu items can use title, url and below.
+      description: Primary links with title, a URL string or an empty URL, and optional child items in below.
       examples:
         - - id: visit
             title: Plan a visit
@@ -55,13 +55,18 @@ props:
     items:
       type: [array, object, 'null']
       title: Legacy menu items
-      description: Backward-compatible alias for the Drupal items array. Prefer main__items.
+      description: Backward-compatible alias for the items array. Prefer main__items.
       default: null
     main__toggle_label:
       type: [string, 'null']
       title: Compact menu label
       description: Visible text for the compact menu toggle.
-      default: null
+      default: Menu
+    main__submenu_label:
+      type: [string, 'null']
+      title: Submenu label suffix
+      description: Text after an item title in its submenu disclosure label. Override the complete label with an item's submenu_label.
+      default: submenu
     main__blockname:
       type: [string, 'null']
       title: BEM parent

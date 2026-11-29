@@ -6,9 +6,9 @@ import { Meta } from '@storybook/addon-docs/blocks';
 
 Browse a component's stories for examples and its Docs tab for props, slots, and integration details. The Examples group shows components on complete pages.
 
-## Install in Drupal
+## Install the system
 
-Use Node.js 24.13.0 or later and Emulsify CLI 2.5.0 or later. Follow the README to initialize a Drupal starter and install the kit. The CLI copies the component templates, their dependencies, and the shared Base and Layout code into the theme. Build the theme's assets after installing. [Installation commands](https://github.com/emulsify-ds/emulsify-ui-kit#use-the-emulsify-cli)
+Use Node.js 24.13.0 or later and Emulsify CLI 2.5.0 or later. Follow the README to initialize a Drupal, WordPress, or standalone starter and install the kit. The CLI copies the component templates, their dependencies, and the shared Base and Layout code into the project. Build the project's assets after installing. [Installation commands](https://github.com/emulsify-ds/emulsify-ui-kit#use-the-emulsify-cli)
 
 To run the kit's Storybook locally, start in the kit repository.
 
@@ -28,13 +28,27 @@ Convert Drupal's Attribute object to a plain map with `attributes.toArray()`. Pa
   callout__id: 'library-visit',
   callout__heading: 'Visit the library'|t,
   callout__heading_level: 2,
-  callout__text: content.field_summary,
+  callout__text: content.field_summary|render,
 }, with_context: false) }}
 ```
 
 Use the same prop map for an SDC include. Replace the path with the theme's SDC ID, such as `my_theme:callout`. In a PHP SDC render array, put `$attributes->toArray()` in the prefixed prop under `#props`.
 
 Use a stable, page-unique ID when a component needs an anchor or label relationship. Callout passes the attributes to Container so the CMS ID, data, and classes are on the outermost element. Verify contextual links and Layout Builder in the installed theme.
+
+## Wire a component from Timber
+
+Use your theme's project machine name to include a component. Pass plain data and translate fixed labels using your theme's text domain.
+
+```twig
+{% include 'my_project:cta' with {
+  cta__text: __('Visit the library', 'textdomain'),
+  cta__url: post.link,
+  cta__attributes: { id: 'library-visit' },
+} only %}
+```
+
+For standalone Twig, register the namespaces and the `bem()` and `add_attributes()` helpers before rendering. For WordPress and standalone Twig, supply compatible `Drupal.behaviors` and `once()` shims to attach interactive behaviors.
 
 ## Check the result
 

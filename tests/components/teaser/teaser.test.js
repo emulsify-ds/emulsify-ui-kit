@@ -20,7 +20,6 @@ const read = (path) => readFileSync(new URL(path, sourceDirectory), 'utf8');
 twig.extendFunction('source', (path) =>
   read('../../../' + path.replace('@assets/', 'assets/')),
 );
-twig.extendFilter('t', (value) => value);
 twig.extendFunction(
   'include',
   createTwigIncludeFunction((path) => {

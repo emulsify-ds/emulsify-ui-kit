@@ -3,6 +3,7 @@
  #
  # Props:
  # - aside__element, aside__label: Panel element and accessible name.
+ # - aside__fallback_label: Accessible name for an otherwise unnamed aside.
  # - aside__items: Labels with one or more values.
  # - aside__ctas, aside__ctas_placement: Up to two links and their placement.
  # - aside__base_class, aside__blockname, aside__modifiers,
@@ -16,9 +17,6 @@
 {% set aside__element = aside__element == 'div' ? 'div' : 'aside' %}
 {% set aside__ctas_placement = aside__ctas_placement in ['top', 'split'] ? aside__ctas_placement : 'bottom' %}
 {% set aside__attributes = aside__attributes|default([]) %}
-{% if aside__attributes.toArray is defined %}
-  {% set aside__attributes = aside__attributes.toArray() %}
-{% endif %}
 {% set aside__classes = aside__attributes.class|default([]) %}
 {% if aside__classes is not iterable %}
   {% set aside__classes = [aside__classes] %}
@@ -27,7 +25,7 @@
 {% set aside__name = (aside__label|default('')|trim)|default(aside__attributes['aria-label']|default(null)) %}
 {% set aside__labelledby = aside__attributes['aria-labelledby']|default(null) %}
 {% if aside__element == 'aside' and aside__name is empty and aside__labelledby is empty %}
-  {% set aside__name = 'Related information'|t %}
+  {% set aside__name = aside__fallback_label|default('Related information') %}
 {% endif %}
 {% set aside__role = aside__element == 'div' and (aside__name is not empty or aside__labelledby is not empty) ? 'group' : null %}
 {% set aside__attributes = aside__attributes|merge({

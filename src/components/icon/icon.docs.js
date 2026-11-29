@@ -30,11 +30,36 @@ SVG accessibility names are rendered in HTML and require no behavior attachment.
 
 Use familiar symbols and add visible text when a symbol may have more than one meaning.
 
-## Drupal usage
+## Integration
+
+### Drupal
 
 In a Drupal template, pass the CMS attributes as \`icon__attributes: attributes.toArray()\` and isolate the component's context.
 
 Include \`@components/icon/icon.twig\` with an isolated context. Register \`assets: assets\` under \`components.namespaces\` in the theme's \`.info.yml\` so Twig can load the inline artwork.
+
+\`\`\`twig
+{{ include('@components/icon/icon.twig', {
+  icon__attributes: attributes.toArray(),
+  icon__name: 'circle-info',
+  icon__decorative: false,
+  icon__id: 'information-icon',
+  icon__title: 'Information'|t,
+}, with_context: false) }}
+\`\`\`
+
+### WordPress
+
+Expose the kit artwork as Twig's assets namespace in the child theme. Pass the icon name and, for an informative icon, its title and a unique ID.
+
+\`\`\`twig
+{{ include('project_machine_name:icon', {
+  icon__name: 'circle-info',
+  icon__decorative: false,
+  icon__id: 'information-icon',
+  icon__title: __('Information', 'textdomain'),
+}, with_context: false) }}
+\`\`\`
 
 ## Theming
 

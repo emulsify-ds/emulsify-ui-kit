@@ -14,6 +14,15 @@ The skip link moves focus to the main landmark. The header provides inline navig
 - With a screen reader, verify landmarks, heading order, breadcrumbs, and form labels.
 - At 400% zoom, confirm the navigation, article, and form fit the viewport and remain usable.
 - Check text, control, and focus contrast in light and dark themes.
+## Integration
+
+### Drupal
+
+Use the Basic Page example as a composition reference. Map the page title, formatted body, Form API output, and breadcrumb items to the Header, Page Title, Text, Forms, and Callout components. Pass plain HTML attribute maps and translate labels at the theme boundary, such as \`header__skip_label: 'Skip to main content'|t\`.
+
+### WordPress
+
+Compose the page in the child theme with the project machine-name aliases. Map \`post.title\` and processed \`post.content\` to Page Title and Text. Pass the rendered form fields and an explicit form action to Forms, and translate the skip-link label with \`__('Skip to main content', 'textdomain')\`.
 `,
   },
 };

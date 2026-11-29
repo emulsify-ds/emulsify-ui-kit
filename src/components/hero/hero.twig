@@ -7,6 +7,8 @@
  # hero__image__srcset, hero__image__sizes, hero__image__sources,
  # hero__image__width, hero__image__height, hero__image__caption, hero__image__credit.
  # Video: hero__video__type, hero__video__title, hero__video__sources,
+ # hero__video_label, hero__background_video_label,
+ # hero__video__unsupported_text, hero__video__play_label, hero__video__pause_label,
  # hero__video__tracks, hero__video__poster, hero__video__embed_url,
  # hero__video__aspect_ratio, hero__video__background, hero__video__caption,
  # hero__video__credit.
@@ -21,9 +23,6 @@
 {% set media_type = hero__media_type in ['video', 'none'] ? hero__media_type : 'image' %}
 {% set hero_heading_id = hero__id ? 'hero-heading-' ~ hero__id : null %}
 {% set hero__attributes = hero__attributes|default([]) %}
-{% if hero__attributes.toArray is defined %}
-  {% set hero__attributes = hero__attributes.toArray() %}
-{% endif %}
 {% set hero__attributes = hero__attributes|merge({
   'aria-labelledby': hero_heading_id ?: hero__attributes['aria-labelledby']|default(null),
 }) %}
@@ -52,7 +51,10 @@
         {% set background_video = hero__video__background is same as(true) and hero__video__type != 'embed' %}
         {{ include('@components/video/video.twig', {
           video__type: hero__video__type,
-          video__title: hero__video__title|default(background_video ? ('Background video'|t) : ('Hero video'|t)),
+          video__title: hero__video__title|default(background_video ? hero__background_video_label|default('Background video') : hero__video_label|default('Hero video')),
+          video__unsupported_text: hero__video__unsupported_text|default('Your browser does not support HTML video.'),
+          video__play_label: hero__video__play_label|default('Play video'),
+          video__pause_label: hero__video__pause_label|default('Pause video'),
           video__sources: hero__video__sources,
           video__tracks: background_video ? [] : hero__video__tracks,
           video__poster: hero__video__poster,
