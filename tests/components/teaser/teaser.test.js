@@ -65,6 +65,17 @@ test('uses the first CTA destination as a fallback and limits the labels to two'
   expect(teaser.querySelectorAll('.teaser__labels > span')).toHaveLength(2);
 });
 
+test('uses the configured base class for the heading link', () => {
+  const teaser = renderTeaser({
+    teaser__base_class: 'workshop-card',
+    teaser__url: '/workshops',
+  });
+
+  expect(teaser.querySelector('h3 a').className).toBe(
+    'workshop-card__heading-link',
+  );
+});
+
 test('renders a heading without a link or labels when no URL is supplied', () => {
   const teaser = renderTeaser({
     teaser__ctas: [{ content: 'See workshops' }],
