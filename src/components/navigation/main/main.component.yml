@@ -17,7 +17,7 @@ props:
       type: [string, 'null']
       title: Landmark name
       description: Accessible name for the navigation landmark.
-      default: null
+      default: Main navigation
     main__items:
       type: [array, object, 'null']
       title: Menu items
@@ -61,7 +61,12 @@ props:
       type: [string, 'null']
       title: Compact menu label
       description: Visible text for the compact menu toggle.
-      default: null
+      default: Menu
+    main__submenu_label:
+      type: [string, 'null']
+      title: Submenu label suffix
+      description: Text after an item title in its submenu disclosure label. Override the complete label with an item's submenu_label.
+      default: submenu
     main__blockname:
       type: [string, 'null']
       title: BEM parent

@@ -22,7 +22,6 @@ const parseTemplate = (path, id) =>
     rethrow: true,
   });
 
-twig.extendFilter('t', (message) => message);
 parseTemplate(
   '../../layout/container/container.twig',
   '@layout/container/container.twig',

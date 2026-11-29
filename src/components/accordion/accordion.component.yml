@@ -75,17 +75,17 @@ props:
       type: [string, 'null']
       title: Bulk controls group label
       description: Accessible name for the group of bulk controls.
-      default: null
+      default: 'Accordion controls'
     accordion__expand_all_label:
       type: [string, 'null']
       title: Expand all label
       description: Visible label for the button that opens all panels.
-      default: null
+      default: 'Expand all'
     accordion__collapse_all_label:
       type: [string, 'null']
       title: Collapse all label
       description: Visible label for the button that closes all panels.
-      default: null
+      default: 'Collapse all'
     accordion__width:
       type: [string, 'null']
       title: Width

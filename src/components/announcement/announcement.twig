@@ -9,6 +9,7 @@
  # - announcement__variant: Default or tinted surface.
  # - announcement__ctas: Up to two links with content, url, icon, and icon_position.
  # - announcement__dismissible: Offer dismissal when behaviors attach.
+ # - announcement__dismiss_label: Text of the dismissal control.
  # - announcement__blockname, announcement__modifiers,
  #   announcement__additional_classes, announcement__attributes: Wrapper overrides.
  #}
@@ -47,7 +48,7 @@
   {% if announcement__dismissible is same as(true) %}
     {{ include('@components/cta/cta.twig', {
       cta__element: 'button',
-      cta__text: 'Dismiss announcement'|t,
+      cta__text: announcement__dismiss_label|default('Dismiss announcement'),
       cta__modifiers: ['clean'],
       cta__additional_classes: ['js-announcement__dismiss'],
       cta__attributes: { hidden: 'hidden' },

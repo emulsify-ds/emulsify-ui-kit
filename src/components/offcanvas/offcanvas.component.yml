@@ -72,6 +72,16 @@ props:
       title: Footer
       description: Optional text or renderable content after the dialog body.
       default: null
+    offcanvas__heading_fallback_text:
+      type: [string, 'null']
+      title: Fallback heading
+      description: Displayed heading when no dialog heading is supplied.
+      default: 'Details'
+    offcanvas__close_label:
+      type: [string, 'null']
+      title: Close label
+      description: Text on the dialog close button.
+      default: 'Close'
     offcanvas__blockname:
       type: [string, 'null']
       title: Block name

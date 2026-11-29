@@ -135,6 +135,11 @@ props:
       title: Intro follows content
       description: Place the introduction after the main content in reading order.
       default: false
+    container__placeholder_text:
+      type: [string, 'null']
+      title: Placeholder text
+      description: Text displayed when the main content slot is empty.
+      default: 'Placeholder content'
     container__blockname:
       type: [string, 'null']
       title: Parent block

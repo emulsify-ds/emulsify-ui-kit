@@ -260,7 +260,6 @@ ${storyControls('argTypes')}
 export const Default = {};
 `;
   const sectionSetup = `
-twig.extendFilter('t', (value) => value);
 twig.extendFunction(
   'include',
   createTwigIncludeFunction(

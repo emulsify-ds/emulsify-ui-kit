@@ -2,7 +2,7 @@
  # Shared menu partial. Pass menu__id, menu__name, menu__items, and the
  # optional menu__base_class, menu__blockname, menu__modifiers,
  # menu__additional_classes, menu__attributes, menu__list__type, menu__toggle,
- # menu__level_toggle, menu__toggle_label, or menu__items_content.
+ # menu__level_toggle, menu__toggle_label, menu__submenu_label, or menu__items_content.
  #}
 {% import '@components/navigation/base/_menu-list.twig' as menu_list %}
 {% set menu__base_class = menu__base_class|default('menu') %}
@@ -11,7 +11,7 @@
   {% set menu__attributes = menu__attributes.toArray() %}
 {% endif %}
 {% set nav_id = menu__id|default(menu__attributes.id|default(menu__base_class)) %}
-{% set nav_label = menu__name|default('Navigation'|t) %}
+{% set nav_label = menu__name|default('Navigation') %}
 {% set panel_id = nav_id ~ '--panel' %}
 {% set nav_items = menu__items|default(items|default([])) %}
 {% set extra_classes = menu__attributes.class|default([]) %}
@@ -26,6 +26,7 @@
   class: menu__base_class,
   element: menu__list__type == 'ol' ? 'ol' : 'ul',
   disclosures: menu__level_toggle is same as(true),
+  submenu_label: menu__submenu_label,
 } %}
 
 {% set list %}
@@ -45,7 +46,7 @@
     {% if menu__toggle is same as(true) %}
       {% block menu_toggle__toggle %}
         {{ include('@components/navigation/base/menu-toggle/menu-toggle.twig', {
-          menu_toggle__label: menu__toggle_label|default('Menu'|t),
+          menu_toggle__label: menu__toggle_label|default('Menu'),
           menu_toggle__controls: panel_id,
           menu_toggle__is_root: true,
           menu_toggle__icon: 'menu',

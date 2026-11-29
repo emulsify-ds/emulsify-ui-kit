@@ -11,6 +11,7 @@
  # media_box__image__width, media_box__image__height, media_box__image__loading,
  # media_box__image__url, media_box__image__caption, media_box__image__credit,
  # media_box__video__type, media_box__video__title, media_box__video__sources,
+ # media_box__video__unsupported_text, media_box__video__play_label, media_box__video__pause_label,
  # media_box__video__tracks, media_box__video__poster, media_box__video__embed_url,
  # media_box__video__aspect_ratio, media_box__video__autoplay, media_box__video__loop,
  # media_box__video__caption, media_box__video__credit, media_box__caption,
@@ -33,7 +34,10 @@
     {% elseif media_box__type == 'video' %}
       {{ include('@components/video/video.twig', {
         video__type: media_box__video__type|default('html5'),
-        video__title: media_box__video__title|default('Video player'|t),
+        video__title: media_box__video__title|default('Video player'),
+        video__unsupported_text: media_box__video__unsupported_text|default('Your browser does not support HTML video.'),
+        video__play_label: media_box__video__play_label|default('Play video'),
+        video__pause_label: media_box__video__pause_label|default('Pause video'),
         video__sources: media_box__video__sources|default([]),
         video__tracks: media_box__video__tracks|default([]),
         video__poster: media_box__video__poster|default(null),

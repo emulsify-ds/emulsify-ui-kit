@@ -7,6 +7,7 @@
  * - fieldset__attributes: HTML attributes for the fieldset element.
  * - errors: (optional) Any errors for this fieldset element, may not be set.
  * - required: Boolean indicating whether the fieldset element is required.
+ * - forms__required_label: Text that identifies a required field.
  * - legend: The legend element containing the following properties:
  *   - title: Title of the fieldset, intended for use as the text of the legend.
  *   - attributes: HTML attributes to apply to the legend.
@@ -49,7 +50,7 @@
       {% set fieldset__legend_span_classes = [fieldset__legend_span_classes] -%}
     {% endif -%}
     {% set fieldset__legend_span_attributes = fieldset__legend_span_attributes|merge({class: bem(null, [], null, fieldset__legend_span_classes)}) -%}
-    <span {{ add_attributes(fieldset__legend_span_attributes) }}>{{ legend.title }}{% if required %} {% set fieldset__required_attributes = {class: bem('forms__required')} %}<span {{ add_attributes(fieldset__required_attributes) }}>{{ '(required)'|t }}</span>{% endif %}</span></legend>
+    <span {{ add_attributes(fieldset__legend_span_attributes) }}>{{ legend.title }}{% if required %} {% set fieldset__required_attributes = {class: bem('forms__required')} %}<span {{ add_attributes(fieldset__required_attributes) }}>{{ forms__required_label|default('(required)') }}</span>{% endif %}</span></legend>
   {% if errors %}
     {% set fieldset__error_attributes = {class: bem('form-item--error-message')} %}
     <div {{ add_attributes(fieldset__error_attributes) }}>

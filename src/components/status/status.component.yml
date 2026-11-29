@@ -34,6 +34,36 @@ props:
       title: Dismissible
       description: Show a separate dismiss button for each message group when JavaScript is active.
       default: false
+    status__info_label:
+      type: [string, 'null']
+      title: Information label
+      description: Label for informational messages.
+      default: 'Information'
+    status__success_label:
+      type: [string, 'null']
+      title: Success label
+      description: Label for success messages.
+      default: 'Success'
+    status__warning_label:
+      type: [string, 'null']
+      title: Warning label
+      description: Label for warnings.
+      default: 'Warning'
+    status__error_label:
+      type: [string, 'null']
+      title: Error label
+      description: Label for errors.
+      default: 'Error'
+    status__dismiss_label:
+      type: [string, 'null']
+      title: Dismiss label
+      description: Text on the message dismissal button.
+      default: 'Dismiss'
+    status__landmark_label:
+      type: [string, 'null']
+      title: Status group label
+      description: Accessible name for the group of status messages.
+      default: 'Status messages'
     status__blockname:
       type: [string, 'null']
       title: Parent block

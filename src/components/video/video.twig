@@ -4,12 +4,13 @@
  # Props: video__type, video__title, video__sources, video__tracks,
  # video__poster, video__embed_url, video__aspect_ratio, video__autoplay,
  # video__loop, video__decorative, video__caption, video__credit, video__blockname,
+ # video__unsupported_text, video__play_label, video__pause_label,
  # video__modifiers, video__additional_classes, video__attributes.
  #}
 
 {% set video__base_class = video__base_class|default('video') %}
 {% set video__type = video__type == 'embed' ? 'embed' : 'html5' %}
-{% set video__title = video__title|default('')|trim|default('Video player'|t) %}
+{% set video__title = video__title|default('')|trim|default('Video player') %}
 {% set video__embed_url = video__embed_url|default('')|trim %}
 {% set video__scheme = video__embed_url|split(':')|first %}
 {% if ':' in video__embed_url and '/' not in video__scheme and '?' not in video__scheme and '#' not in video__scheme and video__scheme|lower not in ['http', 'https'] %}
@@ -74,18 +75,19 @@
             } %}
             <track {{ add_attributes(video__track_attributes) }}{% if track.default is same as(true) %} default{% endif %}>
           {% endfor %}
-          {{ 'Your browser does not support HTML video.'|t }}
+          {{ video__unsupported_text|default('Your browser does not support HTML video.') }}
         </video>
         {% if video__poster or video__autoplay %}
+          {% set play_label = video__play_label|default('Play video') %}
           {% set video__placeholder_attributes = { class: bem('placeholder', [], video__base_class) } %}
           <div {{ add_attributes(video__placeholder_attributes) }}>
             {% set video__play_attributes = {
               class: bem('play', [], video__base_class, ['js-video__play']),
               type: 'button',
-              'data-video-play-label': 'Play video'|t,
-              'data-video-pause-label': 'Pause video'|t,
+              'data-video-play-label': play_label,
+              'data-video-pause-label': video__pause_label|default('Pause video'),
             } %}
-            <button {{ add_attributes(video__play_attributes) }} hidden>{{ 'Play video'|t }}</button>
+            <button {{ add_attributes(video__play_attributes) }} hidden>{{ play_label }}</button>
           </div>
         {% endif %}
       {% endif %}

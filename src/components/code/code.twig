@@ -1,6 +1,6 @@
 {#
  # - code__base_class: BEM base class. Defaults to code.
- # Props: code__content, code__blockname, code__modifiers,
+ # Props: code__content, code__label, code__blockname, code__modifiers,
  # code__additional_classes, code__attributes.
  # Slot: code__snippet_content.
  #}
@@ -17,7 +17,7 @@
 {% set code__attributes = {
   tabindex: '0',
   role: 'region',
-  'aria-label': 'Code sample'|t,
+  'aria-label': code__label|default('Code sample'),
 }|merge(code__attributes)|merge({
   class: bem(code__base_class, code__modifiers, code__blockname, code__classes),
 }) %}

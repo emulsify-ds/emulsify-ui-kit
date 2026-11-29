@@ -1,9 +1,11 @@
 {#
  # - header__base_class: BEM base class. Defaults to header.
  # Props: header__id, header__items, header__nav_label, header__menu_label,
+ # header__submenu_label, header__close_label,
  # header__logo__src, header__logo__alt, header__logo__url, header__logo__width,
  # header__logo__height, header__skip_target, header__skip_label,
  # header__show_search, header__search__placeholder, header__search__label,
+ # header__search__submit_label, header__search__toggle_label, header__search__landmark_label,
  # header__search__action, header__search__input_name, header__theme,
  # header__theme__variation, header__blockname, header__modifiers,
  # header__additional_classes, header__attributes.
@@ -12,7 +14,7 @@
  #}
 {% set header__base_class = header__base_class|default('header') %}
 {% set header_id = header__id|default('site-header')|trim ?: 'site-header' %}
-{% set menu_label = header__menu_label|default('Menu'|t) %}
+{% set menu_label = header__menu_label|default('Menu') %}
 {% set header__attributes = header__attributes|default([]) %}
 {% if header__attributes.toArray is defined %}
   {% set header__attributes = header__attributes.toArray() %}
@@ -49,8 +51,9 @@
   {{ include('@components/navigation/main/main.twig', {
     main__id: header_id ~ '-navigation',
     main__items: header__items ?? header__menu ?? [],
-    main__label: header__nav_label,
+    main__label: header__nav_label|default('Main navigation'),
     main__toggle_label: menu_label,
+    main__submenu_label: header__submenu_label|default('submenu'),
   }, with_context: false) }}
 {% endset %}
 {% set navigation %}
@@ -67,7 +70,10 @@
       search__show_toggle: true,
       search__show_label: false,
       search__placeholder: header__search__placeholder,
-      search__label: header__search__label,
+      search__label: header__search__label|default('Search this site'),
+      search__submit_label: header__search__submit_label|default('Search'),
+      search__toggle_label: header__search__toggle_label|default('Search'),
+      search__landmark_label: header__search__landmark_label|default('Site search'),
       search__action: header__search__action,
       search__input_name: header__search__input_name,
       search__form_content: search_form_content|trim ? search_form_content : null,
@@ -88,7 +94,7 @@
 <header {{ add_attributes(header__attributes) }}>
   {% if skip_target %}
     {{ include('@components/cta/cta.twig', {
-      cta__text: header__skip_label|default('Skip to main content'|t),
+      cta__text: header__skip_label|default('Skip to main content'),
       cta__url: '#' ~ skip_target|url_encode,
       cta__modifiers: ['primary'],
       cta__additional_classes: [header__base_class ~ '__skip-link'],
@@ -121,6 +127,7 @@
       {{ include('@components/offcanvas/offcanvas.twig', {
         offcanvas__id: header_id ~ '-dialog',
         offcanvas__heading: menu_label,
+        offcanvas__close_label: header__close_label|default('Close'),
         offcanvas__type: 'modal',
         offcanvas__content: drawer_content,
         offcanvas__additional_classes: [header__base_class ~ '__drawer', 'js-header__drawer'],

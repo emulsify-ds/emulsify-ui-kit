@@ -22,6 +22,7 @@
  # - container__link__url: Destination for the introduction link.
  # - container__link__content: Label for the introduction link.
  # - container__intro__after: Place the introduction after the content.
+ # - container__placeholder_text: Fallback text when the content slot is empty.
  # - container__blockname: Optional parent block name for the wrapper class.
  # - container__modifiers / container__additional_classes / container__attributes:
  #   Wrapper class and attribute overrides.
@@ -153,7 +154,7 @@
     {% endif %}
 
     {% block container__content %}
-      {{ include('@layout/placeholder/placeholder.twig', { placeholder__text: 'Placeholder content'|t }, with_context: false) }}
+      {{ include('@layout/placeholder/placeholder.twig', { placeholder__text: container__placeholder_text|default('Placeholder content') }, with_context: false) }}
     {% endblock %}
 
     {% if container__intro__after %}

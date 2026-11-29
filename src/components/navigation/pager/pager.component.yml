@@ -62,6 +62,46 @@ props:
       title: Pager label
       description: Landmark name. Choose a distinct name when several pagers share a page.
       examples: [Pagination]
+    pager__fallback_label:
+      type: [string, 'null']
+      title: Fallback pagination label
+      description: Accessible name when no pager landmark name is set.
+      default: 'Pagination'
+    pager__first_label:
+      type: [string, 'null']
+      title: First page label
+      description: Accessible label for navigation to the first page.
+      default: 'First page'
+    pager__previous_label:
+      type: [string, 'null']
+      title: Previous page label
+      description: Accessible label for navigation to the previous page.
+      default: 'Previous page'
+    pager__next_label:
+      type: [string, 'null']
+      title: Next page label
+      description: Accessible label for navigation to the next page.
+      default: 'Next page'
+    pager__last_label:
+      type: [string, 'null']
+      title: Last page label
+      description: Accessible label for navigation to the last page.
+      default: 'Last page'
+    pager__page_label:
+      type: [string, 'null']
+      title: Page number prefix
+      description: Accessible label before each page number.
+      default: 'Page'
+    pager__more_previous_label:
+      type: [string, 'null']
+      title: More previous pages label
+      description: Accessible label for omitted page numbers before the visible range.
+      default: 'More previous pages'
+    pager__more_next_label:
+      type: [string, 'null']
+      title: More next pages label
+      description: Accessible label for omitted page numbers after the visible range.
+      default: 'More next pages'
     pager__blockname:
       type: [string, 'null']
       title: Parent block

@@ -18,6 +18,7 @@ props:
       title: Landmark label
       description: Name distinguishing the navigation landmark.
       examples: ['Library resources']
+      default: Navigation
     base__items:
       type: [array, object, 'null']
       title: Menu items
@@ -44,7 +45,12 @@ props:
       type: [string, 'null']
       title: Toggle label
       description: Visible text for the overall menu disclosure button.
-      default: null
+      default: Menu
+    base__submenu_label:
+      type: [string, 'null']
+      title: Submenu label suffix
+      description: Text after an item title in its submenu disclosure label. Override the complete label with an item's submenu_label.
+      default: submenu
     base__disclosures:
       type: [boolean, 'null']
       title: Submenu disclosures

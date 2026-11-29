@@ -185,7 +185,7 @@ props:
       type: [string, 'null']
       title: Video title
       description: Accessible name describing the video.
-      default: null
+      default: 'Video player'
     media_box__video__sources:
       type: [array, 'null']
       title: Video sources
@@ -274,6 +274,21 @@ props:
       title: Show the credit
       description: Set false to suppress the generated media credit.
       default: true
+    media_box__video__unsupported_text:
+      type: [string, 'null']
+      title: Video support message
+      description: Text for browsers without a video player.
+      default: 'Your browser does not support HTML video.'
+    media_box__video__play_label:
+      type: [string, 'null']
+      title: Play label
+      description: Text on the video play control.
+      default: 'Play video'
+    media_box__video__pause_label:
+      type: [string, 'null']
+      title: Pause label
+      description: Text on the video pause control.
+      default: 'Pause video'
     media_box__blockname:
       type: [string, 'null']
       title: Parent block

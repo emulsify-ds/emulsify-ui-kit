@@ -56,6 +56,11 @@ props:
       title: Open in a new tab
       description: Opens the anchor destination in a new tab and adds an accessible announcement.
       default: false
+    cta__new_tab_label:
+      type: [string, 'null']
+      title: New tab label
+      description: Accessible notice appended to a link that opens in a new tab.
+      default: '(opens in a new tab)'
     cta__blockname:
       type: [string, 'null']
       title: Parent block

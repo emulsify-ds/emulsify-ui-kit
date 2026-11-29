@@ -59,6 +59,7 @@ props:
       description: Name of the tab list when the visible heading is omitted.
       pattern: '\S'
       examples: ['Library visitor information']
+      default: 'Tabbed content'
     tabs__heading:
       type: [string, 'null']
       title: Heading

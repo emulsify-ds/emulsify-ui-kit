@@ -19,7 +19,7 @@ props:
       title: Field label
       description: Accessible name of the search input.
       examples: ['Search this site']
-      default: null
+      default: 'Search this site'
     search__placeholder:
       type: [string, 'null']
       title: Placeholder
@@ -45,7 +45,7 @@ props:
       type: [string, 'null']
       title: Submit label
       description: Label shown on the submit button.
-      default: null
+      default: 'Search'
     search__show_toggle:
       type: [boolean, 'null']
       title: Collapsible search
@@ -55,12 +55,12 @@ props:
       type: [string, 'null']
       title: Disclosure label
       description: Label shown on the disclosure button.
-      default: null
+      default: 'Search'
     search__landmark_label:
       type: [string, 'null']
       title: Landmark label
       description: Name that distinguishes the search landmark.
-      default: null
+      default: 'Site search'
     search__blockname:
       type: [string, 'null']
       title: BEM block name

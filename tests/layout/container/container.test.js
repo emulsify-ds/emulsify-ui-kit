@@ -17,7 +17,6 @@ const requireCore = createRequire(
   require.resolve('@emulsify/core/package.json'),
 );
 const twig = registerTwigExtensions(requireCore('twig').factory());
-twig.extendFilter('t', (value) => value);
 twig.extendFunction(
   'include',
   createTwigIncludeFunction(

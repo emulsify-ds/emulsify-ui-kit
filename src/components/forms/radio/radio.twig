@@ -1,7 +1,7 @@
 {# Storybook example of a group of native radio controls. #}
 {% set radio__fieldset_attributes = {class: bem('form-fieldset', [], null, ['form-item--radio'])} %}
 <fieldset {{ add_attributes(radio__fieldset_attributes) }}>
-  <legend>{{ 'Preferred session'|t }}</legend>
+  <legend>Preferred session</legend>
   {% set radio__list_attributes = {class: bem('form-item--radios'), role: 'list'} %}
   <ul {{ add_attributes(radio__list_attributes) }}>
     {% for key, item in radios %}

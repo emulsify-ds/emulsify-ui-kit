@@ -51,7 +51,7 @@
     {% set tabs__nav_attributes = tabs__nav_attributes|merge(heading ? {
       'aria-labelledby': heading_id,
     } : {
-      'aria-label': tabs__label|default('')|trim|default('Tabbed content'|t),
+      'aria-label': tabs__label|default('')|trim|default('Tabbed content'),
     }) %}
     <ul {{ add_attributes(tabs__nav_attributes) }} hidden>
       {% for item in items %}

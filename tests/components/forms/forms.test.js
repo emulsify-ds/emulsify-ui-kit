@@ -18,7 +18,6 @@ const twig = registerTwigExtensions(requireCore('twig').factory());
 const read = (path) => readFileSync(new URL(path, sourceDirectory), 'utf8');
 const parse = (path) => twig.twig({ data: read(path), rethrow: true });
 
-twig.extendFilter('t', (value) => value);
 const components = new Map(
   [
     '@components/forms/_form-element.twig',

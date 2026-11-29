@@ -20,7 +20,6 @@ const readTemplate = (path) =>
 const parseTemplate = (path) =>
   twig.twig({ data: readTemplate(path), rethrow: true });
 
-twig.extendFilter('t', (message) => message);
 twig.extendFunction('source', (path) =>
   readTemplate('../../../' + path.replace('@assets/', 'assets/')),
 );

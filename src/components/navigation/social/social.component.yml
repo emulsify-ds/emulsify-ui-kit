@@ -37,7 +37,7 @@ props:
       type: [string, 'null']
       title: Landmark label
       description: Accessible name for this navigation landmark.
-      default: null
+      default: Social media
     social__blockname:
       type: [string, 'null']
       title: BEM block name

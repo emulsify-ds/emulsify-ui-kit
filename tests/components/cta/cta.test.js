@@ -22,7 +22,6 @@ const twig = registerTwigExtensions(requireCore('twig').factory());
 const readTemplate = (path) =>
   readFileSync(new URL(path, sourceDirectory), 'utf8');
 
-twig.extendFilter('t', (value) => value);
 twig.extendFunction('source', (path) =>
   readTemplate('../../../' + path.replace('@assets/', 'assets/')),
 );

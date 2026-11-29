@@ -17,7 +17,7 @@
   {% set classes = breadcrumbs__additional_classes|default([])|merge(classes)|merge(breadcrumbs__blockname ? [breadcrumbs__base_class] : []) %}
   {% set breadcrumbs__attributes = breadcrumbs__attributes|merge({
     class: bem(breadcrumbs__base_class, breadcrumbs__modifiers, breadcrumbs__blockname, classes),
-    'aria-label': breadcrumbs__label|default('Breadcrumb'|t),
+    'aria-label': breadcrumbs__label|default('Breadcrumb'),
   }) %}
   <nav {{ add_attributes(breadcrumbs__attributes) }}>
     {% set breadcrumbs__list_attributes = {class: bem('list', [], breadcrumbs__base_class), role: 'list'} %}

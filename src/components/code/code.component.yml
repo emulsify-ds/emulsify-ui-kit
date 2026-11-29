@@ -15,6 +15,11 @@ props:
           <section aria-labelledby="example-heading">
             <h2 id="example-heading">Example</h2>
           </section>
+    code__label:
+      type: [string, 'null']
+      title: Code sample label
+      description: Accessible name for the scrollable code sample region.
+      default: 'Code sample'
     code__blockname:
       type: [string, 'null']
       title: Parent block

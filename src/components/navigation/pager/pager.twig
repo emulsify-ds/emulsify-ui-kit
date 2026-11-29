@@ -3,6 +3,9 @@
  # A labelled pagination landmark for full and mini Drupal pagers.
  #
  # Props: pager__items, pager__current, pager__ellipses, pager__label,
+ # pager__fallback_label, pager__first_label, pager__previous_label,
+ # pager__next_label, pager__last_label, pager__page_label,
+ # pager__more_previous_label, pager__more_next_label,
  # pager__blockname, pager__modifiers, pager__additional_classes, pager__attributes.
  #}
 {% set pager_items = pager__items ?? items ?? {} %}
@@ -14,10 +17,10 @@
   {% set page_numbers = [pager_current] %}
 {% endif %}
 {% set controls = {
-  first: {glyph: '«', label: 'First page'|t},
-  previous: {glyph: '‹', label: 'Previous page'|t, rel: 'prev'},
-  next: {glyph: '›', label: 'Next page'|t, rel: 'next'},
-  last: {glyph: '»', label: 'Last page'|t},
+  first: {glyph: '«', label: pager__first_label|default('First page')},
+  previous: {glyph: '‹', label: pager__previous_label|default('Previous page'), rel: 'prev'},
+  next: {glyph: '›', label: pager__next_label|default('Next page'), rel: 'next'},
+  last: {glyph: '»', label: pager__last_label|default('Last page')},
 } %}
 
 {% if page_numbers is not empty or pager_items.first.href or pager_items.previous.href or pager_items.next.href or pager_items.last.href %}
@@ -31,7 +34,7 @@
   {% set classes = pager__additional_classes|default([])|merge(classes)|merge(pager__blockname ? [pager__base_class] : []) %}
   {% set pager__attributes = pager__attributes|merge({
     class: bem(pager__base_class, pager__modifiers, pager__blockname, classes),
-    'aria-label': pager__label|default(pagination_id|default('Pagination'|t)),
+    'aria-label': pager__label|default(pagination_id|default(pager__fallback_label|default('Pagination'))),
   }) %}
   <nav {{ add_attributes(pager__attributes) }}>
     {% set pager__list_attributes = {class: bem('items', [], pager__base_class), role: 'list'} %}
@@ -44,7 +47,7 @@
               {% set pager__ellipsis_attributes = {class: bem(null, [], pager__base_class), 'aria-hidden': 'true'} %}
               <span {{ add_attributes(pager__ellipsis_attributes) }}>…</span>
               {% set pager__sr_attributes = {class: bem(null, [], pager__base_class, ['visually-hidden'])} %}
-              <span {{ add_attributes(pager__sr_attributes) }}>{{ 'More previous pages'|t }}</span>
+              <span {{ add_attributes(pager__sr_attributes) }}>{{ pager__more_previous_label|default('More previous pages') }}</span>
             </li>
           {% endif %}
           {% for number in page_numbers %}
@@ -64,7 +67,7 @@
             {% set tag = not is_current and page.href ? 'a' : 'span' %}
             {% set pager__item_attributes = {class: bem('item', [], pager__base_class)} %}
             <li {{ add_attributes(pager__item_attributes) }}>
-              <{{ tag }} {{ add_attributes(pager__link_attributes) }}>{% set pager__sr_attributes = {class: bem(null, [], pager__base_class, ['visually-hidden'])} %}<span {{ add_attributes(pager__sr_attributes) }}>{{ 'Page'|t }} </span>{{ number }}</{{ tag }}>
+              <{{ tag }} {{ add_attributes(pager__link_attributes) }}>{% set pager__sr_attributes = {class: bem(null, [], pager__base_class, ['visually-hidden'])} %}<span {{ add_attributes(pager__sr_attributes) }}>{{ pager__page_label|default('Page') }} </span>{{ number }}</{{ tag }}>
             </li>
           {% endfor %}
           {% if pager_ellipses.next %}
@@ -73,7 +76,7 @@
               {% set pager__ellipsis_attributes = {class: bem(null, [], pager__base_class), 'aria-hidden': 'true'} %}
               <span {{ add_attributes(pager__ellipsis_attributes) }}>…</span>
               {% set pager__sr_attributes = {class: bem(null, [], pager__base_class, ['visually-hidden'])} %}
-              <span {{ add_attributes(pager__sr_attributes) }}>{{ 'More next pages'|t }}</span>
+              <span {{ add_attributes(pager__sr_attributes) }}>{{ pager__more_next_label|default('More next pages') }}</span>
             </li>
           {% endif %}
         {% elseif pager_items[position].href %}

@@ -10,6 +10,7 @@
  # - cta__icon: Decorative icon name.
  # - cta__icon_position: 'left' or 'right'.
  # - cta__new_tab: Open the destination in a new tab with an announcement.
+ # - cta__new_tab_label: Accessible notice that the link opens in a new tab.
  # - cta__blockname: Optional parent BEM block name.
  # - cta__additional_classes: Additional classes for the root element.
  # - cta__attributes: Additional attributes for the root element.
@@ -107,7 +108,7 @@
   {%- if cta__icon_position == 'right' -%}{{- cta__rendered_icon -}}{%- endif -%}
   {%- if cta__opens_new_tab -%}
     {%- set cta__new_tab_label_attributes = { class: bem('', [], cta__base_class, ['visually-hidden']) } -%}
-    <span {{ add_attributes(cta__new_tab_label_attributes) }}> {{ '(opens in a new tab)'|t }}</span>
+    <span {{ add_attributes(cta__new_tab_label_attributes) }}> {{ cta__new_tab_label|default('(opens in a new tab)') }}</span>
   {%- endif -%}
 {% endset %}
 

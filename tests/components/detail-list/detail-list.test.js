@@ -19,7 +19,6 @@ const loadTemplate = (path, id) =>
     rethrow: true,
   });
 
-twig.extendFilter('t', (value) => value);
 twig.extendFunction('source', (path) =>
   readFileSync(new URL(path.replace(/^@assets\//, 'assets/'), root), 'utf8'),
 );

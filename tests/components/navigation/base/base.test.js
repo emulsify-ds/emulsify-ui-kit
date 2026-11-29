@@ -14,7 +14,6 @@ const requireCore = createRequire(
 const twig = registerTwigExtensions(requireCore('twig').factory());
 const read = (file) => readFileSync(new URL(file, root), 'utf8');
 
-twig.extendFilter('t', (value) => value);
 twig.extendFunction('source', (file) =>
   read(file.replace('@assets/', 'assets/')),
 );

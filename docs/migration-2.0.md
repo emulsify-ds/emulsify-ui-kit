@@ -204,6 +204,90 @@ The updated Emulsify system installs and registers `./src/base/` and `./src/layo
 - **Resource List** groups plain resource links and optional dates under a section heading. Set the heading level with `resource_list__heading_level`. File type and size are part of each link’s name.
 - **Aside** adds a compact list of supporting facts and up to two CTAs inside an existing layout. Set `aside__label` to distinguish complementary landmarks. Use `aside__list_content` to replace the list while keeping the CTAs.
 
+### Translatable labels
+
+Set the label or text props in the integration when a page uses a different language. Translate in Drupal with `|t` or in WordPress with `__()` and the theme's text domain. The shared templates supply the English defaults below.
+
+#### New props
+
+| Prop | English default |
+| --- | --- |
+| `announcement__dismiss_label` | Dismiss announcement |
+| `aside__fallback_label` | Related information |
+| `audio_player__fallback_link_text` | Your browser does not support audio playback. Open the audio file. |
+| `audio_player__unsupported_text` | Your browser does not support audio playback. |
+| `banner__video__pause_label` | Pause video |
+| `banner__video__play_label` | Play video |
+| `banner__video__unsupported_text` | Your browser does not support HTML video. |
+| `base__submenu_label` | submenu |
+| `code__label` | Code sample |
+| `container__placeholder_text` | Placeholder content |
+| `cta__new_tab_label` | (opens in a new tab) |
+| `forms__required_label` | (required) |
+| `header__close_label` | Close |
+| `header__search__landmark_label` | Site search |
+| `header__search__submit_label` | Search |
+| `header__search__toggle_label` | Search |
+| `header__submenu_label` | submenu |
+| `hero__background_video_label` | Background video |
+| `hero__video__pause_label` | Pause video |
+| `hero__video__play_label` | Play video |
+| `hero__video__unsupported_text` | Your browser does not support HTML video. |
+| `hero__video_label` | Hero video |
+| `main__submenu_label` | submenu |
+| `media_box__video__pause_label` | Pause video |
+| `media_box__video__play_label` | Play video |
+| `media_box__video__unsupported_text` | Your browser does not support HTML video. |
+| `offcanvas__close_label` | Close |
+| `offcanvas__heading_fallback_text` | Details |
+| `pager__fallback_label` | Pagination |
+| `pager__first_label` | First page |
+| `pager__last_label` | Last page |
+| `pager__more_next_label` | More next pages |
+| `pager__more_previous_label` | More previous pages |
+| `pager__next_label` | Next page |
+| `pager__page_label` | Page |
+| `pager__previous_label` | Previous page |
+| `status__dismiss_label` | Dismiss |
+| `status__error_label` | Error |
+| `status__info_label` | Information |
+| `status__landmark_label` | Status messages |
+| `status__success_label` | Success |
+| `status__warning_label` | Warning |
+| `table__scroll_fallback_label` | Scrollable table |
+| `video__pause_label` | Pause video |
+| `video__play_label` | Play video |
+| `video__unsupported_text` | Your browser does not support HTML video. |
+
+#### Existing props with English defaults
+
+| Prop | English default |
+| --- | --- |
+| `accordion__collapse_all_label` | Collapse all |
+| `accordion__controls_label` | Accordion controls |
+| `accordion__expand_all_label` | Expand all |
+| `audio_player__label` | Audio player |
+| `audio_player__transcript_label` | Read the transcript |
+| `banner__video__title` | Banner video |
+| `base__label` | Navigation |
+| `base__toggle_label` | Menu |
+| `breadcrumbs__label` | Breadcrumb |
+| `header__menu_label` | Menu |
+| `header__nav_label` | Main navigation |
+| `header__search__label` | Search this site |
+| `header__skip_label` | Skip to main content |
+| `main__label` | Main navigation |
+| `main__toggle_label` | Menu |
+| `media_box__video__title` | Video player |
+| `placeholder__text` | Placeholder |
+| `search__label` | Search this site |
+| `search__landmark_label` | Site search |
+| `search__submit_label` | Search |
+| `search__toggle_label` | Search |
+| `social__label` | Social media |
+| `tabs__label` | Tabbed content |
+| `video__title` | Video player |
+
 ### Twig attributes and classes
 
 Pass Drupal's attributes as a plain map in the component's own `<block>__attributes` prop. Use the same wiring for a path include and an SDC ID, with an isolated context.

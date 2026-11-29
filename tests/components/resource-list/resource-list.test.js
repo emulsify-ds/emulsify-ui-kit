@@ -19,7 +19,6 @@ const loadTemplate = (path, id) =>
     rethrow: true,
   });
 
-twig.extendFilter('t', (value) => value);
 twig.extendFunction(
   'include',
   createTwigIncludeFunction(

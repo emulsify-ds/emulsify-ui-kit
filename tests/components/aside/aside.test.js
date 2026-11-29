@@ -20,7 +20,6 @@ const parse = (path, id) =>
     rethrow: true,
   });
 
-twig.extendFilter('t', (value) => value);
 twig.extendFunction('source', (path) =>
   read(path.replace(/^@assets\//, 'assets/')),
 );

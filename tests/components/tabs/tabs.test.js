@@ -20,7 +20,6 @@ const read = (path) => readFileSync(new URL(path, sourceDirectory), 'utf8');
 const parse = (path, id) =>
   twig.twig({ id, data: read(path), allowInlineIncludes: true, rethrow: true });
 
-twig.extendFilter('t', (value) => value);
 parse(
   '../../layout/container/container.twig',
   '@layout/container/container.twig',

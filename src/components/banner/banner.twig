@@ -8,6 +8,7 @@
  # banner__image__decorative, banner__image__srcset, banner__image__sizes,
  # banner__image__width, banner__image__height, banner__video__sources,
  # banner__video__title, banner__video__tracks, banner__video__poster.
+ # banner__video__unsupported_text, banner__video__play_label, banner__video__pause_label.
  # Section: banner__id, banner__width, banner__theme, banner__theme__variation,
  # banner__bg_color, banner__spacing, banner__container__modifiers.
  # Wrapper: banner__blockname, banner__modifiers, banner__additional_classes,
@@ -34,7 +35,10 @@
     {% elseif banner__video__sources is not empty %}
       {{ include('@components/video/video.twig', {
         video__sources: banner__video__sources,
-        video__title: banner__video__title|default('Banner video'|t),
+        video__title: banner__video__title|default('Banner video'),
+        video__unsupported_text: banner__video__unsupported_text|default('Your browser does not support HTML video.'),
+        video__play_label: banner__video__play_label|default('Play video'),
+        video__pause_label: banner__video__pause_label|default('Pause video'),
         video__tracks: banner__video__tracks|default([]),
         video__poster: banner__video__poster|default(null),
       }, with_context: false) }}

@@ -1,6 +1,6 @@
 {#
  # - main__base_class: BEM base class. Defaults to main-nav.
- # Props: main__id, main__label, main__items, items (legacy), main__toggle_label,
+ # Props: main__id, main__label, main__items, items (legacy), main__toggle_label, main__submenu_label,
  # main__blockname, main__modifiers, main__additional_classes, main__attributes.
  #}
 {% set main__attributes = main__attributes|default([]) %}
@@ -11,11 +11,12 @@
 {{ include('@components/navigation/base/menu.twig', {
   menu__id: main__id|default('main-nav'),
   menu__base_class: main__base_class|default('main-nav'),
-  menu__name: main__label|default('Main navigation'|t),
+  menu__name: main__label|default('Main navigation'),
   menu__items: main__items|default(items|default([])),
   menu__toggle: true,
   menu__level_toggle: true,
   menu__toggle_label: main__toggle_label,
+  menu__submenu_label: main__submenu_label,
   menu__blockname: main__blockname,
   menu__modifiers: main__modifiers,
   menu__additional_classes: main__additional_classes|default([])|merge(['js-main-nav']),

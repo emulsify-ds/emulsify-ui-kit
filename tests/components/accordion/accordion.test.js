@@ -20,7 +20,6 @@ const read = (path) => readFileSync(new URL(path, sourceDirectory), 'utf8');
 const loadTemplate = (path, id) =>
   twig.twig({ id, data: read(path), allowInlineIncludes: true, rethrow: true });
 
-twig.extendFilter('t', (value) => value);
 twig.extendFunction('source', (path) =>
   read('../../../' + path.replace('@assets/', 'assets/')),
 );

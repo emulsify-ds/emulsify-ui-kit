@@ -15,7 +15,6 @@ const requireCore = createRequire(
   require.resolve('@emulsify/core/package.json'),
 );
 const twig = registerTwigExtensions(requireCore('twig').factory());
-twig.extendFilter('t', (text) => text);
 const template = twig.twig({
   data: readFileSync(new URL('./video.twig', sourceDirectory), 'utf8'),
   rethrow: true,
