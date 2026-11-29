@@ -153,3 +153,15 @@ jobs:
             throw new Error(`Starter package.json is missing declared packages: ${missing.join(', ')}`);
           }
           NODE
+      - name: Build installed starter
+        working-directory: ${{ matrix.directory }}
+        run: |
+          if [ ! -d node_modules ]; then
+            if [ -f package-lock.json ]; then
+              npm ci
+            else
+              npm install
+            fi
+          fi
+          npm run build
+          npm run storybook-build --if-present
