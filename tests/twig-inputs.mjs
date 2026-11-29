@@ -1,5 +1,5 @@
 /**
- * @file Finds undeclared variables in main templates with Twig.js's parser.
+ * @file Checks inputs and slot blocks in main templates with Twig.js's parser.
  */
 
 import { createRequire } from 'node:module';
@@ -10,19 +10,35 @@ const requireCore = createRequire(
 );
 const twig = requireCore('twig').factory();
 const specialVariables = ['loop', '_self', '_context'];
+const block = 'Twig.logic.type.block';
+const shortBlock = 'Twig.logic.type.shortblock';
+const outputTypes = new Set([
+  'output',
+  'output_whitespace_pre',
+  'output_whitespace_post',
+  'output_whitespace_both',
+]);
+const separateOutput = new Set([
+  block,
+  shortBlock,
+  'Twig.logic.type.macro',
+  'Twig.logic.type.setcapture',
+]);
 
-function checkExpression(expression, allowed, undeclared) {
+function* expressionVariables(expression) {
   if (expression === null || typeof expression !== 'object') return;
-  if (
-    expression.type === 'Twig.expression.type.variable' &&
-    !allowed.has(expression.value)
-  ) {
-    undeclared.add(expression.value);
-  }
+  if (expression.type === 'Twig.expression.type.variable')
+    yield expression.value;
   // The parser gives strings, property names, static map keys, and named
   // arguments distinct token types. Nested expressions can still read inputs.
   for (const child of Object.values(expression)) {
-    checkExpression(child, allowed, undeclared);
+    yield* expressionVariables(child);
+  }
+}
+
+function checkExpression(expression, allowed, undeclared) {
+  for (const name of expressionVariables(expression)) {
+    if (!allowed.has(name)) undeclared.add(name);
   }
 }
 
@@ -53,7 +69,7 @@ function blockScope(allowed, logic) {
     case 'Twig.logic.type.embed':
     case 'Twig.logic.type.with':
       return new Set([...allowed, ...contextKeys(logic.withStack)]);
-    case 'Twig.logic.type.block':
+    case block:
       return new Set(allowed);
     default:
       return allowed;
@@ -62,7 +78,7 @@ function blockScope(allowed, logic) {
 
 function checkTokens(tokens, allowed, undeclared) {
   for (const node of tokens) {
-    if (node.type === 'output')
+    if (outputTypes.has(node.type))
       checkExpression(node.stack, allowed, undeclared);
     if (node.type !== 'logic') continue;
 
@@ -70,7 +86,8 @@ function checkTokens(tokens, allowed, undeclared) {
     checkExpression(logic, allowed, undeclared);
     const scope = blockScope(allowed, logic);
     checkExpression(conditional, scope, undeclared);
-    checkTokens(output, scope, undeclared);
+    if (logic.type === shortBlock) checkExpression(output, scope, undeclared);
+    else checkTokens(output, scope, undeclared);
 
     if (
       ['Twig.logic.type.set', 'Twig.logic.type.setcapture'].includes(logic.type)
@@ -83,7 +100,39 @@ function checkTokens(tokens, allowed, undeclared) {
   }
 }
 
-export function checkTwigInputs(source, names, issue) {
+function printsSlot(tokens, name) {
+  return tokens.some(({ type, stack, token }) => {
+    if (outputTypes.has(type))
+      return [...expressionVariables(stack)].includes(name);
+    return (
+      token?.output &&
+      !separateOutput.has(token.type) &&
+      printsSlot(token.output, name)
+    );
+  });
+}
+
+function checkBlocks(tokens, slots, issue) {
+  for (const { token } of tokens) {
+    if (!token?.output) continue;
+    const { blockName, output, type } = token;
+    if (type === block || type === shortBlock) {
+      if (!slots.has(blockName)) {
+        issue(`block ${blockName} is not a declared slot`);
+      } else {
+        const prints =
+          type === shortBlock
+            ? [...expressionVariables(output)].includes(blockName)
+            : printsSlot(output, blockName);
+        if (!prints)
+          issue(`slot block ${blockName} must print its own variable`);
+      }
+    }
+    checkBlocks(output, slots, issue);
+  }
+}
+
+export function checkTwigInputs(source, names, issue, slots) {
   let tokens;
   try {
     ({ tokens } = twig.twig({ data: source, rethrow: true }));
@@ -95,4 +144,5 @@ export function checkTwigInputs(source, names, issue) {
   const undeclared = new Set();
   checkTokens(tokens, new Set([...names, ...specialVariables]), undeclared);
   for (const name of undeclared) issue(`read undeclared Twig input ${name}`);
+  if (slots) checkBlocks(tokens, new Set(slots), issue);
 }

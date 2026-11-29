@@ -59,6 +59,42 @@
       "issue": "read undeclared Twig input heading"
     }
   ],
+  "slots": [
+    {
+      "name": "declared block prints its variable with a fallback",
+      "source": "{% set captured %}{% block example__body %}{{- example__body|default('Fallback') -}}{% endblock %}{% endset %}{{ captured }}",
+      "slots": ["example__body"]
+    },
+    {
+      "name": "shorthand block prints its variable",
+      "source": "{% block example__body example__body %}",
+      "slots": ["example__body"]
+    },
+    {
+      "name": "child block inside an embed is undeclared",
+      "source": "{% embed '@layout/container/container.twig' with { example__body: example__body } only %}{% block container__content %}{{ example__body }}{% endblock %}{% endembed %}",
+      "slots": ["example__body"],
+      "issue": "block container__content is not a declared slot"
+    },
+    {
+      "name": "shorthand block must be declared",
+      "source": "{% block title 'Example' %}",
+      "issue": "block title is not a declared slot"
+    },
+    {
+      "name": "checking a variable does not print it",
+      "source": "{% block example__body %}{% if example__body %}Override{% endif %}{% endblock %}",
+      "slots": ["example__body"],
+      "issue": "slot block example__body must print its own variable"
+    },
+    {
+      "name": "the variable must be printed inside its own block",
+      "source": "{{ example__body }}{% block example__body %}{# {{ example__body }} #}{{ other }}{% endblock %}",
+      "slots": ["example__body"],
+      "names": ["other"],
+      "issue": "slot block example__body must print its own variable"
+    }
+  ],
   "twig": [
     {
       "name": "defined element map and root variable",

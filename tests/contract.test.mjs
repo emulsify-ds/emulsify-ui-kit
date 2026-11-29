@@ -415,6 +415,7 @@ function checkComponent(path, schemas, expectedSchema, componentDirectories) {
   }
 
   const names = [];
+  const slots = [];
   const props = new Set();
   let baseClass;
   for (const schema of schemas) {
@@ -429,6 +430,7 @@ function checkComponent(path, schemas, expectedSchema, componentDirectories) {
     if (schema === expectedSchema) {
       names.push(...declared.props, ...declared.slots);
       for (const prop of declared.props) props.add(prop);
+      slots.push(...declared.slots);
       baseClass = declared.baseClass;
     }
   }
@@ -438,7 +440,7 @@ function checkComponent(path, schemas, expectedSchema, componentDirectories) {
     const source = read(join(path, file));
     if (file.endsWith('.twig')) {
       checkTwig(source, file === expectedTwig ? names : null, issue);
-      if (file === expectedTwig) checkTwigInputs(source, names, issue);
+      if (file === expectedTwig) checkTwigInputs(source, names, issue, slots);
       checkTwigAttributes(source, props, issue);
     } else if (file.endsWith('.scss')) {
       checkScss(source, join(path, file), issue);
@@ -722,6 +724,8 @@ test('markup contract fixtures', async (context) => {
       checkTwigAttributes(source, new Set(props), record),
     inputs: ({ source, names = [] }, record) =>
       checkTwigInputs(source, names, record),
+    slots: ({ source, slots = [], names = [] }, record) =>
+      checkTwigInputs(source, [...names, ...slots], record, slots),
     portability: ({ source }, record) => checkTwigPortability(source, record),
     includeReferences: (
       { source, file = 'src/components/cta/cta.twig' },
