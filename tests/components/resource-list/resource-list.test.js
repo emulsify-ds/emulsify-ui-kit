@@ -2,44 +2,10 @@
  * @file Verifies Resource List rendering and supported inputs.
  */
 
-import { readFileSync } from 'node:fs';
-import { createRequire } from 'node:module';
-import { URL } from 'node:url';
+import { createTwigTestRenderer } from '../../helpers/twig.js';
 
-import { registerTwigExtensions } from '@emulsify/core/extensions/twig';
-import { createTwigIncludeFunction } from '@emulsify/core/storybook/twig/include-function';
-
-const require = createRequire(import.meta.url);
-const requireCore = createRequire(
-  require.resolve('@emulsify/core/package.json'),
-);
-const twig = registerTwigExtensions(requireCore('twig').factory());
-const root = new URL('../../../', import.meta.url);
-const loadTemplate = (path, id) =>
-  twig.twig({
-    id,
-    data: readFileSync(new URL(path, root), 'utf8'),
-    allowInlineIncludes: true,
-    rethrow: true,
-  });
-
-twig.extendFunction(
-  'include',
-  createTwigIncludeFunction(
-    (path) => (props) => twig.twig({ ref: path }).render(props),
-  ),
-);
-for (const layout of ['container', 'placeholder']) {
-  const path = layout + '/' + layout + '.twig';
-  loadTemplate('src/layout/' + path, '@layout/' + path);
-}
-loadTemplate(
-  'src/components/heading/heading.twig',
-  '@components/heading/heading.twig',
-);
-const template = loadTemplate(
-  'src/components/resource-list/resource-list.twig',
-);
+const { loadTemplate } = createTwigTestRenderer();
+const template = loadTemplate('emulsify-ui-kit:resource-list');
 
 function render(props) {
   document.body.innerHTML = template.render(props);

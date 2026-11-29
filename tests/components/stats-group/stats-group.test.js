@@ -2,44 +2,10 @@
  * @file Verifies Stats Group rendering and supported inputs.
  */
 
-import { readFileSync } from 'node:fs';
-import { createRequire } from 'node:module';
-import { URL } from 'node:url';
-import { registerTwigExtensions } from '@emulsify/core/extensions/twig';
-import { createTwigIncludeFunction } from '@emulsify/core/storybook/twig/include-function';
+import { createTwigTestRenderer } from '../../helpers/twig.js';
 
-const sourceDirectory = new URL(
-  '../../../src/components/stats-group/',
-  import.meta.url,
-);
-
-const require = createRequire(import.meta.url);
-const requireCore = createRequire(
-  require.resolve('@emulsify/core/package.json'),
-);
-const twig = registerTwigExtensions(requireCore('twig').factory());
-const parseTemplate = (path, id) =>
-  twig.twig({
-    id,
-    data: readFileSync(new URL(path, sourceDirectory), 'utf8'),
-    allowInlineIncludes: true,
-    rethrow: true,
-  });
-
-parseTemplate(
-  '../../layout/container/container.twig',
-  '@layout/container/container.twig',
-);
-const grid = parseTemplate('../../layout/grid/grid.twig');
-twig.extendFunction(
-  'include',
-  createTwigIncludeFunction((path) =>
-    path === '@layout/grid/grid.twig'
-      ? (props) => grid.render(props)
-      : undefined,
-  ),
-);
-const template = parseTemplate('./stats-group.twig');
+const { loadTemplate } = createTwigTestRenderer();
+const template = loadTemplate('emulsify-ui-kit:stats-group');
 
 function renderGroup(props) {
   document.body.innerHTML = template.render(props);

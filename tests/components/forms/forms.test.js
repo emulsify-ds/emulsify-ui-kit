@@ -5,9 +5,9 @@
 import { readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { fileURLToPath, URL } from 'node:url';
-import { registerTwigExtensions } from '@emulsify/core/extensions/twig';
-import { createTwigIncludeFunction } from '@emulsify/core/storybook/twig/include-function';
 import { load } from 'js-yaml';
+
+import { createTwigTestRenderer } from '../../helpers/twig.js';
 
 const sourceDirectory = new URL(
   '../../../src/components/forms/',
@@ -19,39 +19,12 @@ const requireCore = createRequire(
   require.resolve('@emulsify/core/package.json'),
 );
 const { renderToStaticMarkup } = requireCore('react-dom/server');
-const twig = registerTwigExtensions(requireCore('twig').factory());
+const { loadTemplate, templates } = createTwigTestRenderer();
 const read = (path) => readFileSync(new URL(path, sourceDirectory), 'utf8');
-const parse = (path) => twig.twig({ data: read(path), rethrow: true });
-
-const components = new Map(
-  [
-    '@components/forms/_form-element.twig',
-    '@components/forms/_form-label.twig',
-    '@components/forms/_input.twig',
-    '@components/forms/checkbox/_checkbox-item.twig',
-    '@components/forms/radio/_radio-item.twig',
-    '@components/forms/select/_select-item.twig',
-    '@components/cta/cta.twig',
-  ].map((path) => [
-    path,
-    parse(
-      path.replace('@components/forms/', './').replace('@components/', '../'),
-    ),
-  ]),
-);
-twig.extendFunction(
-  'include',
-  createTwigIncludeFunction((path) =>
-    components.has(path)
-      ? (props) => components.get(path).render(props)
-      : undefined,
-  ),
-);
-
-const forms = parse('./forms.twig');
-const select = parse('./select/select.twig');
-const checkboxes = parse('./checkbox/checkbox.twig');
-const radios = parse('./radio/radio.twig');
+const forms = loadTemplate('emulsify-ui-kit:forms');
+const select = loadTemplate('@components/forms/select/select.twig');
+const checkboxes = loadTemplate('@components/forms/checkbox/checkbox.twig');
+const radios = loadTemplate('@components/forms/radio/radio.twig');
 const { jest } = import.meta;
 for (const path of [
   './forms.twig',
@@ -65,13 +38,8 @@ for (const path of [
   './_textarea.twig',
   '../cta/cta.twig',
 ]) {
-  const template = parse(path);
-  jest.unstable_mockModule(
-    fileURLToPath(new URL(path, sourceDirectory)),
-    () => ({
-      default: (props) => template.render(props),
-    }),
-  );
+  const file = fileURLToPath(new URL(path, sourceDirectory));
+  jest.unstable_mockModule(file, () => ({ default: templates.get(file) }));
 }
 jest.unstable_mockModule(
   fileURLToPath(new URL('./forms.component.yml', sourceDirectory)),

@@ -2,53 +2,13 @@
  * @file Verifies Media Box rendering and supported inputs.
  */
 
-import { readFileSync } from 'node:fs';
-import { createRequire } from 'node:module';
-import { URL } from 'node:url';
+import { createTwigTestRenderer } from '../../helpers/twig.js';
 
-import { registerTwigExtensions } from '@emulsify/core/extensions/twig';
-import { createTwigIncludeFunction } from '@emulsify/core/storybook/twig/include-function';
-
-const sourceDirectory = new URL(
-  '../../../src/components/media-box/',
-  import.meta.url,
-);
-
-const require = createRequire(import.meta.url);
-const requireCore = createRequire(
-  require.resolve('@emulsify/core/package.json'),
-);
-const twig = registerTwigExtensions(requireCore('twig').factory());
-const mediaBoxPath = '@components/media-box/media-box.twig';
-const templates = new Map(
-  [
-    mediaBoxPath,
-    '@components/image/image.twig',
-    '@components/video/video.twig',
-    '@layout/container/container.twig',
-  ].map((path) => [
-    path,
-    twig.twig({
-      id: path,
-      data: readFileSync(
-        new URL(`../../${path.slice(1)}`, sourceDirectory),
-        'utf8',
-      ),
-      allowInlineIncludes: true,
-      rethrow: true,
-    }),
-  ]),
-);
-twig.extendFunction(
-  'include',
-  createTwigIncludeFunction((path) => {
-    const template = templates.get(path);
-    return template && ((props) => template.render(props));
-  }),
-);
+const { compileTemplate, loadTemplate } = createTwigTestRenderer();
+const template = loadTemplate('emulsify-ui-kit:media-box');
 
 function render(props) {
-  document.body.innerHTML = templates.get(mediaBoxPath).render(props);
+  document.body.innerHTML = template.render(props);
   return document.body.firstElementChild;
 }
 
@@ -135,13 +95,10 @@ test('renders titled native video and forwards its captions track', () => {
 });
 
 test('renders an embedded media content block in place of generated media', () => {
-  const template = twig.twig({
-    data: `{% embed '${mediaBoxPath}' with { media_box__image__src: '/camera.png' } %}
+  const template =
+    compileTemplate(`{% embed 'emulsify-ui-kit:media-box' with { media_box__image__src: '/camera.png' } %}
       {% block media_box__media_content %}<audio controls src="/clip.mp3"></audio>{% endblock %}
-    {% endembed %}`,
-    allowInlineIncludes: true,
-    rethrow: true,
-  });
+    {% endembed %}`);
   document.body.innerHTML = template.render({});
 
   expect(document.querySelector('.media-box audio[controls]')).not.toBeNull();

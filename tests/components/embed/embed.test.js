@@ -2,35 +2,10 @@
  * @file Verifies Embed rendering and supported inputs.
  */
 
-import { readFileSync } from 'node:fs';
-import { createRequire } from 'node:module';
-import { URL } from 'node:url';
+import { createTwigTestRenderer } from '../../helpers/twig.js';
 
-import { registerTwigExtensions } from '@emulsify/core/extensions/twig';
-
-const sourceDirectory = new URL(
-  '../../../src/components/embed/',
-  import.meta.url,
-);
-
-const require = createRequire(import.meta.url);
-const requireCore = createRequire(
-  require.resolve('@emulsify/core/package.json'),
-);
-const twig = registerTwigExtensions(requireCore('twig').factory());
-const loadTemplate = (file, id) =>
-  twig.twig({
-    id,
-    data: readFileSync(new URL(file, sourceDirectory), 'utf8'),
-    allowInlineIncludes: true,
-    rethrow: true,
-  });
-
-loadTemplate(
-  '../../layout/container/container.twig',
-  '@layout/container/container.twig',
-);
-const template = loadTemplate('./embed.twig', '@components/embed/embed.twig');
+const { compileTemplate, loadTemplate } = createTwigTestRenderer();
+const template = loadTemplate('emulsify-ui-kit:embed');
 
 function renderEmbed(props) {
   document.body.innerHTML = template.render(props);
@@ -88,18 +63,14 @@ test('accepts composed markup with titled frames and gives the slot priority', (
   expect(section.querySelector('iframe').title).toBe('Map');
   expect(section.querySelector('figure, .container__intro')).toBeNull();
 
-  const composed = twig.twig({
-    data: `{% embed '@components/embed/embed.twig' with {
+  const composed = compileTemplate(`{% embed 'emulsify-ui-kit:embed' with {
       embed__src: '/tour',
       embed__title: 'Tour',
     } only %}
       {% block embed__content %}
         <iframe src="/map" title='Map > Library'></iframe>
       {% endblock %}
-    {% endembed %}`,
-    allowInlineIncludes: true,
-    rethrow: true,
-  });
+    {% endembed %}`);
   document.body.innerHTML = composed.render({});
   expect(document.querySelector('iframe').title).toBe('Map > Library');
   expect(document.querySelector('iframe').getAttribute('src')).toBe('/map');

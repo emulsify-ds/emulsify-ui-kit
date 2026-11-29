@@ -2,26 +2,11 @@
  * @file Verifies Image rendering and supported inputs.
  */
 
-import { readFileSync } from 'node:fs';
-import { createRequire } from 'node:module';
-import { URL } from 'node:url';
+import { createTwigTestRenderer } from '../../helpers/twig.js';
 
-import { registerTwigExtensions } from '@emulsify/core/extensions/twig';
+const { loadTemplate } = createTwigTestRenderer();
+const image = loadTemplate('emulsify-ui-kit:image');
 
-const sourceDirectory = new URL(
-  '../../../src/components/image/',
-  import.meta.url,
-);
-
-const require = createRequire(import.meta.url);
-const requireCore = createRequire(
-  require.resolve('@emulsify/core/package.json'),
-);
-const twig = registerTwigExtensions(requireCore('twig').factory());
-const image = twig.twig({
-  data: readFileSync(new URL('./image.twig', sourceDirectory), 'utf8'),
-  rethrow: true,
-});
 const args = {
   image__src: '/camera.png',
   image__alt: 'Camera on a tripod',

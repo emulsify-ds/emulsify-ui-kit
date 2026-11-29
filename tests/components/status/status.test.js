@@ -2,43 +2,12 @@
  * @file Verifies Status rendering and supported inputs.
  */
 
-import { readFileSync } from 'node:fs';
-import { createRequire } from 'node:module';
-import { URL } from 'node:url';
-import { registerTwigExtensions } from '@emulsify/core/extensions/twig';
-import { createTwigIncludeFunction } from '@emulsify/core/storybook/twig/include-function';
 import once from '../../../node_modules/@drupal/once/src/once.js';
 
-const sourceDirectory = new URL(
-  '../../../src/components/status/',
-  import.meta.url,
-);
+import { createTwigTestRenderer } from '../../helpers/twig.js';
 
-const require = createRequire(import.meta.url);
-const requireCore = createRequire(
-  require.resolve('@emulsify/core/package.json'),
-);
-const twig = registerTwigExtensions(requireCore('twig').factory());
-const readTemplate = (path) =>
-  readFileSync(new URL(path, sourceDirectory), 'utf8');
-const parseTemplate = (path) =>
-  twig.twig({ data: readTemplate(path), rethrow: true });
-
-twig.extendFunction('source', (path) =>
-  readTemplate('../../../' + path.replace('@assets/', 'assets/')),
-);
-const components = Object.fromEntries(
-  ['cta', 'icon'].map((name) => {
-    const file = `${name}/${name}.twig`;
-    const component = parseTemplate('../' + file);
-    return ['@components/' + file, (props) => component.render(props)];
-  }),
-);
-twig.extendFunction(
-  'include',
-  createTwigIncludeFunction((name) => components[name]),
-);
-const template = parseTemplate('./status.twig');
+const { loadTemplate } = createTwigTestRenderer();
+const template = loadTemplate('emulsify-ui-kit:status');
 
 function renderStatus(props) {
   document.body.innerHTML = template.render(props);

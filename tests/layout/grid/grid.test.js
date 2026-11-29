@@ -2,18 +2,10 @@
  * @file Verifies Grid rendering and supported inputs.
  */
 
-import { readFileSync } from 'node:fs';
-import { URL } from 'node:url';
-import { registerTwigExtensions } from '@emulsify/core/extensions/twig';
-import Twig from '../../../node_modules/twig/twig.js';
+import { createTwigTestRenderer } from '../../helpers/twig.js';
 
-const sourceDirectory = new URL('../../../src/layout/grid/', import.meta.url);
-
-const twig = registerTwigExtensions(Twig.factory());
-const template = twig.twig({
-  data: readFileSync(new URL('./grid.twig', sourceDirectory), 'utf8'),
-  rethrow: true,
-});
+const { loadTemplate } = createTwigTestRenderer();
+const template = loadTemplate('@layout/grid/grid.twig');
 
 function renderGrid(props) {
   document.body.innerHTML = template.render(props);

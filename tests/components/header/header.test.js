@@ -2,58 +2,13 @@
  * @file Verifies Header rendering and supported inputs.
  */
 
-import { readFileSync } from 'node:fs';
-import { createRequire } from 'node:module';
-import { URL } from 'node:url';
-import { registerTwigExtensions } from '@emulsify/core/extensions/twig';
-import { createTwigIncludeFunction } from '@emulsify/core/storybook/twig/include-function';
 import once from '../../../node_modules/@drupal/once/src/once.js';
 
-const sourceDirectory = new URL(
-  '../../../src/components/header/',
-  import.meta.url,
-);
+import { createTwigTestRenderer } from '../../helpers/twig.js';
 
-const require = createRequire(import.meta.url);
-const requireCore = createRequire(
-  require.resolve('@emulsify/core/package.json'),
-);
-const twig = registerTwigExtensions(requireCore('twig').factory());
-const read = (path) => readFileSync(new URL(path, sourceDirectory), 'utf8');
-const parse = (path, id) =>
-  twig.twig({ id, data: read(path), allowInlineIncludes: true, rethrow: true });
+const { loadTemplate } = createTwigTestRenderer();
+const template = loadTemplate('emulsify-ui-kit:header');
 
-twig.extendFunction('source', (path) =>
-  read('../../../' + path.replace('@assets/', 'assets/')),
-);
-const components = new Map(
-  [
-    'cta/cta',
-    'icon/icon',
-    'image/image',
-    'logo/logo',
-    'navigation/base/_menu-list',
-    'navigation/base/_menu-item',
-    'navigation/base/menu-toggle/menu-toggle',
-    'navigation/base/menu',
-    'navigation/main/main',
-    'offcanvas/offcanvas',
-    'search/search',
-  ].map((name) => {
-    const id = `@components/${name}.twig`;
-    return [id, parse(`../${name}.twig`, id)];
-  }),
-);
-twig.extendFunction(
-  'include',
-  createTwigIncludeFunction((name) =>
-    components.has(name)
-      ? (props) => components.get(name).render(props)
-      : undefined,
-  ),
-);
-
-const template = parse('./header.twig');
 const items = [
   {
     id: 'collection',

@@ -2,25 +2,10 @@
  * @file Verifies Audio Player rendering and supported inputs.
  */
 
-import { readFileSync } from 'node:fs';
-import { createRequire } from 'node:module';
-import { URL } from 'node:url';
-import { registerTwigExtensions } from '@emulsify/core/extensions/twig';
+import { createTwigTestRenderer } from '../../helpers/twig.js';
 
-const sourceDirectory = new URL(
-  '../../../src/components/audio-player/',
-  import.meta.url,
-);
-
-const require = createRequire(import.meta.url);
-const requireCore = createRequire(
-  require.resolve('@emulsify/core/package.json'),
-);
-const twig = registerTwigExtensions(requireCore('twig').factory());
-const template = twig.twig({
-  data: readFileSync(new URL('./audio-player.twig', sourceDirectory), 'utf8'),
-  rethrow: true,
-});
+const { loadTemplate } = createTwigTestRenderer();
+const template = loadTemplate('emulsify-ui-kit:audio-player');
 
 function renderPlayer(props) {
   document.body.innerHTML = template.render(props);

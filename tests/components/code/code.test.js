@@ -2,26 +2,10 @@
  * @file Verifies Code rendering and supported inputs.
  */
 
-import { readFileSync } from 'node:fs';
-import { createRequire } from 'node:module';
-import { URL } from 'node:url';
+import { createTwigTestRenderer } from '../../helpers/twig.js';
 
-import { registerTwigExtensions } from '@emulsify/core/extensions/twig';
-
-const sourceDirectory = new URL(
-  '../../../src/components/code/',
-  import.meta.url,
-);
-
-const require = createRequire(import.meta.url);
-const coreRequire = createRequire(
-  require.resolve('@emulsify/core/package.json'),
-);
-const twig = registerTwigExtensions(coreRequire('twig').factory());
-const template = twig.twig({
-  data: readFileSync(new URL('./code.twig', sourceDirectory), 'utf8'),
-  rethrow: true,
-});
+const { loadTemplate } = createTwigTestRenderer();
+const template = loadTemplate('emulsify-ui-kit:code');
 
 function render(props) {
   document.body.innerHTML = template.render(props);

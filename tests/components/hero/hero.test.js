@@ -2,52 +2,10 @@
  * @file Verifies Hero rendering and supported inputs.
  */
 
-import { readFileSync } from 'node:fs';
-import { createRequire } from 'node:module';
-import { URL } from 'node:url';
+import { createTwigTestRenderer } from '../../helpers/twig.js';
 
-import { registerTwigExtensions } from '@emulsify/core/extensions/twig';
-import { createTwigIncludeFunction } from '@emulsify/core/storybook/twig/include-function';
-
-const sourceDirectory = new URL(
-  '../../../src/components/hero/',
-  import.meta.url,
-);
-
-const require = createRequire(import.meta.url);
-const requireCore = createRequire(
-  require.resolve('@emulsify/core/package.json'),
-);
-const twig = registerTwigExtensions(requireCore('twig').factory());
-const read = (path) => readFileSync(new URL(path, sourceDirectory), 'utf8');
-const parse = (path, id) =>
-  twig.twig({ id, data: read(path), allowInlineIncludes: true, rethrow: true });
-
-twig.extendFunction('source', (path) =>
-  read('../../../' + path.replace('@assets/', 'assets/')),
-);
-parse(
-  '../../layout/container/container.twig',
-  '@layout/container/container.twig',
-);
-const includes = Object.fromEntries(
-  [
-    'cta/cta',
-    'heading/heading',
-    'icon/icon',
-    'image/image',
-    'text/_text',
-    'video/video',
-  ].map((path) => {
-    const template = parse(`../${path}.twig`);
-    return [`@components/${path}.twig`, (props) => template.render(props)];
-  }),
-);
-twig.extendFunction(
-  'include',
-  createTwigIncludeFunction((path) => includes[path]),
-);
-const template = parse('./hero.twig');
+const { loadTemplate } = createTwigTestRenderer();
+const template = loadTemplate('emulsify-ui-kit:hero');
 
 function render(props) {
   document.body.innerHTML = template.render({

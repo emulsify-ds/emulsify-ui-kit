@@ -2,51 +2,10 @@
  * @file Verifies CTA rendering and supported inputs.
  */
 
-import { readFileSync } from 'node:fs';
-import { createRequire } from 'node:module';
-import { URL } from 'node:url';
+import { createTwigTestRenderer, readTwigAsset } from '../../helpers/twig.js';
 
-import { registerTwigExtensions } from '@emulsify/core/extensions/twig';
-import { createTwigIncludeFunction } from '@emulsify/core/storybook/twig/include-function';
-
-const sourceDirectory = new URL(
-  '../../../src/components/cta/',
-  import.meta.url,
-);
-
-const require = createRequire(import.meta.url);
-const requireCore = createRequire(
-  require.resolve('@emulsify/core/package.json'),
-);
-const twig = registerTwigExtensions(requireCore('twig').factory());
-const readTemplate = (path) =>
-  readFileSync(new URL(path, sourceDirectory), 'utf8');
-
-twig.extendFunction('source', (path) =>
-  readTemplate('../../../' + path.replace('@assets/', 'assets/')),
-);
-
-const icon = twig.twig({
-  data: readTemplate('../icon/icon.twig'),
-  rethrow: true,
-});
-
-twig.extendFunction(
-  'include',
-  createTwigIncludeFunction((path) => {
-    if (path === '@components/icon/icon.twig') {
-      return (props) => icon.render(props);
-    }
-    return undefined;
-  }),
-);
-
-const template = twig.twig({
-  id: 'cta',
-  data: readTemplate('./cta.twig'),
-  allowInlineIncludes: true,
-  rethrow: true,
-});
+const { loadTemplate } = createTwigTestRenderer();
+const template = loadTemplate('emulsify-ui-kit:cta');
 
 function renderCTA(props) {
   document.body.innerHTML = template.render(props);
@@ -118,7 +77,7 @@ test.each([
   expect(iconElement.matches('.cta__icon')).toBe(true);
   expect(iconElement.getAttribute('aria-hidden')).toBe('true');
   const artwork = new DOMParser().parseFromString(
-    readTemplate('../../../assets/icons/arrow-right.svg'),
+    readTwigAsset('@assets/icons/arrow-right.svg'),
     'image/svg+xml',
   );
   expect(iconElement.getAttribute('viewBox')).toBe(

@@ -2,53 +2,15 @@
  * @file Verifies Accordion rendering and supported inputs.
  */
 
-import { readFileSync } from 'node:fs';
-import { createRequire } from 'node:module';
-import { URL } from 'node:url';
-import { registerTwigExtensions } from '@emulsify/core/extensions/twig';
-import { createTwigIncludeFunction } from '@emulsify/core/storybook/twig/include-function';
 import { userEvent } from 'storybook/test';
 import once from '../../../node_modules/@drupal/once/src/once.js';
 
-const sourceDirectory = new URL(
-  '../../../src/components/accordion/',
-  import.meta.url,
-);
+import { createTwigTestRenderer } from '../../helpers/twig.js';
 
-const require = createRequire(import.meta.url);
-const requireCore = createRequire(
-  require.resolve('@emulsify/core/package.json'),
-);
-const twig = registerTwigExtensions(requireCore('twig').factory());
-const read = (path) => readFileSync(new URL(path, sourceDirectory), 'utf8');
-const loadTemplate = (path, id) =>
-  twig.twig({ id, data: read(path), allowInlineIncludes: true, rethrow: true });
+const { loadTemplate } = createTwigTestRenderer();
+const template = loadTemplate('emulsify-ui-kit:accordion');
+const itemTemplate = loadTemplate('@components/accordion/_accordion-item.twig');
 
-twig.extendFunction('source', (path) =>
-  read('../../../' + path.replace('@assets/', 'assets/')),
-);
-twig.extendFunction(
-  'include',
-  createTwigIncludeFunction(
-    (path) => (props) => twig.twig({ ref: path }).render(props),
-  ),
-);
-loadTemplate(
-  '../../layout/container/container.twig',
-  '@layout/container/container.twig',
-);
-for (const path of [
-  'cta/cta',
-  'icon/icon',
-  'accordion/_accordion-item',
-  'accordion/_accordion-controls',
-]) {
-  loadTemplate(`../${path}.twig`, `@components/${path}.twig`);
-}
-const template = loadTemplate('./accordion.twig');
-const itemTemplate = twig.twig({
-  ref: '@components/accordion/_accordion-item.twig',
-});
 const items = [
   {
     id: 'hours',

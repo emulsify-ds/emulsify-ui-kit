@@ -2,52 +2,10 @@
  * @file Verifies Text With Image rendering and supported inputs.
  */
 
-import { readFileSync } from 'node:fs';
-import { createRequire } from 'node:module';
-import { URL } from 'node:url';
+import { createTwigTestRenderer } from '../../helpers/twig.js';
 
-import { registerTwigExtensions } from '@emulsify/core/extensions/twig';
-import { createTwigIncludeFunction } from '@emulsify/core/storybook/twig/include-function';
-
-const sourceDirectory = new URL(
-  '../../../src/components/text-with-image/',
-  import.meta.url,
-);
-
-const require = createRequire(import.meta.url);
-const requireCore = createRequire(
-  require.resolve('@emulsify/core/package.json'),
-);
-const twig = registerTwigExtensions(requireCore('twig').factory());
-twig.extendFunction(
-  'include',
-  createTwigIncludeFunction(
-    (path) => (props) => twig.twig({ ref: path }).render(props),
-  ),
-);
-
-function loadTemplate(file, id) {
-  return twig.twig({
-    id,
-    data: readFileSync(new URL(file, sourceDirectory), 'utf8'),
-    allowInlineIncludes: true,
-    rethrow: true,
-  });
-}
-
-loadTemplate(
-  '../../layout/container/container.twig',
-  '@layout/container/container.twig',
-);
-for (const path of [
-  'heading/heading.twig',
-  'text/_text.twig',
-  'image/image.twig',
-  'cta/cta.twig',
-]) {
-  loadTemplate(`../${path}`, `@components/${path}`);
-}
-const template = loadTemplate('./text-with-image.twig');
+const { loadTemplate } = createTwigTestRenderer();
+const template = loadTemplate('emulsify-ui-kit:text-with-image');
 
 function render(props) {
   document.body.innerHTML = template.render({

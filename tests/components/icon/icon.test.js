@@ -2,42 +2,12 @@
  * @file Verifies Icon rendering and supported inputs.
  */
 
-import { readFileSync } from 'node:fs';
-import { createRequire } from 'node:module';
-import { URL } from 'node:url';
-
-import { registerTwigExtensions } from '@emulsify/core/extensions/twig';
-
-const sourceDirectory = new URL(
-  '../../../src/components/icon/',
-  import.meta.url,
-);
+import { createTwigTestRenderer, readTwigAsset } from '../../helpers/twig.js';
 
 const { jest } = import.meta;
-const require = createRequire(import.meta.url);
-const requireCore = createRequire(
-  require.resolve('@emulsify/core/package.json'),
-);
-const twig = registerTwigExtensions(requireCore('twig').factory());
-const source = jest.fn((path) => {
-  try {
-    return readFileSync(
-      new URL(
-        `../../../${path.replace('@assets/', 'assets/')}`,
-        sourceDirectory,
-      ),
-      'utf8',
-    );
-  } catch (error) {
-    if (error.code === 'ENOENT') return '';
-    throw error;
-  }
-});
-twig.extendFunction('source', source);
-const template = twig.twig({
-  data: readFileSync(new URL('./icon.twig', sourceDirectory), 'utf8'),
-  rethrow: true,
-});
+const source = jest.fn(readTwigAsset);
+const { loadTemplate } = createTwigTestRenderer({ source });
+const template = loadTemplate('emulsify-ui-kit:icon');
 
 function renderIcon(props) {
   document.body.innerHTML = template.render(props);

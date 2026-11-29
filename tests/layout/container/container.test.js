@@ -2,38 +2,11 @@
  * @file Verifies Container rendering and supported inputs.
  */
 
-import { readFileSync } from 'node:fs';
-import { createRequire } from 'node:module';
-import { URL } from 'node:url';
-
-import { registerTwigExtensions } from '@emulsify/core/extensions/twig';
-import { createTwigIncludeFunction } from '@emulsify/core/storybook/twig/include-function';
-
-const sourceDirectory = new URL(
-  '../../../src/layout/container/',
-  import.meta.url,
-);
+import { createTwigTestRenderer } from '../../helpers/twig.js';
 
 const { jest } = import.meta;
-
-const require = createRequire(import.meta.url);
-const requireCore = createRequire(
-  require.resolve('@emulsify/core/package.json'),
-);
-const twig = registerTwigExtensions(requireCore('twig').factory());
-twig.extendFunction(
-  'include',
-  createTwigIncludeFunction(
-    () =>
-      ({ placeholder__text }) =>
-        placeholder__text,
-  ),
-);
-
-const template = twig.twig({
-  data: readFileSync(new URL('./container.twig', sourceDirectory), 'utf8'),
-  rethrow: true,
-});
+const { loadTemplate } = createTwigTestRenderer();
+const template = loadTemplate('@layout/container/container.twig');
 
 function renderContainer(props) {
   document.body.innerHTML = template.render(props);

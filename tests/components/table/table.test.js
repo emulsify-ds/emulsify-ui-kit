@@ -2,39 +2,13 @@
  * @file Verifies Table rendering and supported inputs.
  */
 
-import { readFileSync } from 'node:fs';
-import { createRequire } from 'node:module';
-import { URL } from 'node:url';
-import { registerTwigExtensions } from '@emulsify/core/extensions/twig';
-import { createTwigIncludeFunction } from '@emulsify/core/storybook/twig/include-function';
 import once from '../../../node_modules/@drupal/once/src/once.js';
 
-const sourceDirectory = new URL(
-  '../../../src/components/table/',
-  import.meta.url,
-);
+import { createTwigTestRenderer } from '../../helpers/twig.js';
 
 const { jest } = import.meta;
-const require = createRequire(import.meta.url);
-const requireCore = createRequire(
-  require.resolve('@emulsify/core/package.json'),
-);
-const twig = registerTwigExtensions(requireCore('twig').factory());
-const parse = (name) =>
-  twig.twig({
-    data: readFileSync(new URL(name, sourceDirectory), 'utf8'),
-    rethrow: true,
-  });
-const cell = parse('./_table-cell.twig');
-twig.extendFunction(
-  'include',
-  createTwigIncludeFunction((name) =>
-    name === '@components/table/_table-cell.twig'
-      ? (props) => cell.render(props)
-      : undefined,
-  ),
-);
-const template = parse('./table.twig');
+const { loadTemplate } = createTwigTestRenderer();
+const template = loadTemplate('emulsify-ui-kit:table');
 
 function renderTable(props) {
   document.body.innerHTML = template.render(props);

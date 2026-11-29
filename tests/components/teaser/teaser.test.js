@@ -2,40 +2,10 @@
  * @file Verifies Teaser rendering and supported inputs.
  */
 
-import { readFileSync } from 'node:fs';
-import { createRequire } from 'node:module';
-import { URL } from 'node:url';
+import { createTwigTestRenderer } from '../../helpers/twig.js';
 
-import { registerTwigExtensions } from '@emulsify/core/extensions/twig';
-import { createTwigIncludeFunction } from '@emulsify/core/storybook/twig/include-function';
-
-const sourceDirectory = new URL(
-  '../../../src/components/teaser/',
-  import.meta.url,
-);
-
-const require = createRequire(import.meta.url);
-const requireCore = createRequire(
-  require.resolve('@emulsify/core/package.json'),
-);
-const twig = registerTwigExtensions(requireCore('twig').factory());
-const read = (path) => readFileSync(new URL(path, sourceDirectory), 'utf8');
-
-twig.extendFunction('source', (path) =>
-  read('../../../' + path.replace('@assets/', 'assets/')),
-);
-twig.extendFunction(
-  'include',
-  createTwigIncludeFunction((path) => {
-    const included = twig.twig({
-      data: read(path.replace('@components/', '../')),
-      rethrow: true,
-    });
-    return (props) => included.render(props);
-  }),
-);
-
-const template = twig.twig({ data: read('./teaser.twig'), rethrow: true });
+const { loadTemplate } = createTwigTestRenderer();
+const template = loadTemplate('emulsify-ui-kit:teaser');
 
 function renderTeaser(props) {
   document.body.innerHTML = template.render({

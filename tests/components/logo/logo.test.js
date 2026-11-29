@@ -2,37 +2,10 @@
  * @file Verifies Logo rendering and supported inputs.
  */
 
-import { readFileSync } from 'node:fs';
-import { createRequire } from 'node:module';
-import { URL } from 'node:url';
-import { registerTwigExtensions } from '@emulsify/core/extensions/twig';
-import { createTwigIncludeFunction } from '@emulsify/core/storybook/twig/include-function';
+import { createTwigTestRenderer } from '../../helpers/twig.js';
 
-const sourceDirectory = new URL(
-  '../../../src/components/logo/',
-  import.meta.url,
-);
-
-const require = createRequire(import.meta.url);
-const requireCore = createRequire(
-  require.resolve('@emulsify/core/package.json'),
-);
-const twig = registerTwigExtensions(requireCore('twig').factory());
-const parse = (path) =>
-  twig.twig({
-    data: readFileSync(new URL(path, sourceDirectory), 'utf8'),
-    rethrow: true,
-  });
-const image = parse('../image/image.twig');
-twig.extendFunction(
-  'include',
-  createTwigIncludeFunction((name) =>
-    name === '@components/image/image.twig'
-      ? (props) => image.render(props)
-      : undefined,
-  ),
-);
-const template = parse('./logo.twig');
+const { loadTemplate } = createTwigTestRenderer();
+const template = loadTemplate('emulsify-ui-kit:logo');
 
 function renderLogo(props) {
   document.body.innerHTML = template.render(props);
