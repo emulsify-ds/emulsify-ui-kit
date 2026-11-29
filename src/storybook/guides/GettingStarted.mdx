@@ -48,7 +48,7 @@ Pass plain data and translate fixed labels using your theme's text domain. Repla
 } only %}
 ```
 
-For standalone Twig, register a loader for the installed component IDs and the layout and partial namespaces. Register the `bem()` and `add_attributes()` helpers before rendering. For WordPress and standalone Twig, supply compatible `Drupal.behaviors` and `once()` shims to attach interactive behaviors.
+Load the kit's behavior shim in the head before the component scripts. [WordPress enqueue example](https://github.com/emulsify-ds/emulsify-ui-kit#load-component-behaviors-outside-drupal)
 
 ## Check the result
 

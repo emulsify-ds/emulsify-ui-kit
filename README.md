@@ -71,7 +71,75 @@ In an installed theme, read `src/components/components.json` to find components 
 
 Emulsify CLI installs the npm packages a component declares. The 2.0 kit installs without component package declarations. [Component npm package guide](docs/component-npm-packages.md)
 
-Interactive components still register through `Drupal.behaviors` and `once()`. WordPress and standalone Twig projects need compatible shims to attach those behaviors. The templates render on their own.
+### Load component behaviors outside Drupal
+
+Interactive components register through `Drupal.behaviors` and `once()`. In WordPress and standalone Twig projects, load the kit's `src/util/behaviors.js` script before loading the component scripts.
+
+#### WordPress
+
+Enqueue the shim in the head from the child theme's `functions.php`. Emulsify WordPress loads the built component scripts from `dist/components`.
+
+```php
+add_action( 'wp_enqueue_scripts', static function (): void {
+  wp_enqueue_script(
+    'emulsify-ui-kit-behaviors',
+    get_stylesheet_directory_uri() . '/src/util/behaviors.js',
+    array(),
+    null,
+    array( 'in_footer' => false )
+  );
+}, 5 );
+```
+
+Emulsify Core's WordPress build can write assets to `dist/css` and `dist/js`. If your starter uses those directories, add this filter in the same file so the parent theme loads the built styles and scripts. [Emulsify WordPress asset loading](https://github.com/emulsify-ds/emulsify-wordpress/blob/2.0.0/docs/asset-loading.md)
+
+```php
+add_filter(
+  'emulsify_theme_asset_directories',
+  static function ( array $directories, string $directory ): array {
+    if ( 'dist/components' !== $directory ) {
+      return $directories;
+    }
+
+    foreach ( array( '/dist/css', '/dist/js' ) as $path ) {
+      $directories[] = array(
+        'path' => get_stylesheet_directory() . $path,
+        'uri' => get_stylesheet_directory_uri() . $path,
+        'source' => 'child',
+        'priority' => 0,
+      );
+    }
+
+    return $directories;
+  },
+  10,
+  2
+);
+```
+
+With the Emulsify WordPress 2.0.0 parent and Timber 2.x, add this filter so Timber reads the helpers' Twig options. This preserves Twig autoescaping and lets the helpers emit their already escaped attribute markup. [Parent theme's Twig registration](https://github.com/emulsify-ds/emulsify-wordpress/blob/2.0.0/includes/Runtime/Twig.php)
+
+```php
+add_filter( 'timber/twig/functions', static function ( array $functions ): array {
+  foreach ( array( 'bem', 'add_attributes' ) as $name ) {
+    foreach ( array( 'needs_context', 'is_safe' ) as $option ) {
+      if ( isset( $functions[ $name ][ $option ] ) ) {
+        $functions[ $name ]['options'][ $option ] ??= $functions[ $name ][ $option ];
+      }
+    }
+  }
+
+  return $functions;
+}, 20 );
+```
+
+#### On a standalone page
+
+Serve the shim and place its script tag in the head before any component script tags. Use the URL where your project serves the file.
+
+```html
+<script src="/src/util/behaviors.js"></script>
+```
 
 ### Deploy to Netlify
 

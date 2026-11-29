@@ -37,7 +37,7 @@ The Tests workflow runs validation, the WCAG 2.2 accessibility audit, and CLI in
 | `src/base/` | Shared styles, Sass utilities, generated tokens, and Base stories. The Twig namespace is `@base`. |
 | `src/layout/` | The container, grid, and placeholder layout primitives. Include these by path. |
 | `src/tokens/` | Tokens Studio source and token build script. |
-| `src/util/` | Storybook helpers. Keep these outside the Drupal asset build. |
+| `src/util/` | Storybook helpers and the behavior shim for projects without Drupal. This directory sits outside the Drupal asset build. |
 | `src/storybook/` | Welcome, guides, and examples. The `examples` implementation provides the `@examples` Twig namespace. |
 | `assets/` | Fonts, icons, images, audio, and video. |
 | `config/` | Emulsify Core, Figma, Jest, and token build configuration. |
@@ -234,6 +234,8 @@ Begin each JavaScript file with a JSDoc `@file` block. In behavior files, name t
 Register one `Drupal.behaviors.emulsify<Name>` per behavior file. Derive `<Name>` in PascalCase from the root `js-` block. For example, `js-main-nav` registers `emulsifyMainNav`. Use `emulsify-<block>` or `emulsify-<block>-<purpose>` keys in `once()` and its helper methods. Keep the root `js-` block and behavior name stable when a caller overrides `__base_class`.
 
 In SDC metadata for a component with behavior scripts, list `core/drupal` and `core/once` in `libraryOverrides.dependencies` so Drupal loads both before the script.
+
+For WordPress and standalone Twig, load `src/util/behaviors.js` before the component scripts. [Loading component behaviors](README.md#load-component-behaviors-outside-drupal)
 
 Document every function in behavior and helper files, including inner callbacks and lifecycle methods. Describe its purpose, add a typed and described `@param` for each input, and add `@returns` for functions that produce a value. Use inline comments for reasons such as sharing a delegated listener or keeping a disclosure's focus target available. Stories, docs, and tests use a short file overview.
 

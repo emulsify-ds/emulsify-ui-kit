@@ -57,7 +57,7 @@ Set \`search__action\` and \`search__input_name\` to match the search route. Whe
 
 ### WordPress
 
-Use the WordPress home URL as the action and set the query parameter to s. Translate the built-in field and submit labels in the theme.
+Use the WordPress home URL as the action and set the query parameter to s. Translate the built-in field and submit labels in the theme. [Load component behaviors in WordPress](https://github.com/emulsify-ds/emulsify-ui-kit#load-component-behaviors-outside-drupal)
 
 \`\`\`twig
 {{ include('emulsify-ui-kit:search', {

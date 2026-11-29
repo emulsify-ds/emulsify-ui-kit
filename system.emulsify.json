@@ -64,7 +64,7 @@
           "name": "util",
           "path": "./src/util",
           "destinationPath": "./src/util",
-          "description": "Shared Storybook helpers."
+          "description": "Storybook helpers and the behavior shim for projects without Drupal. This directory stays outside the Drupal asset build."
         },
         {
           "name": "fonts",

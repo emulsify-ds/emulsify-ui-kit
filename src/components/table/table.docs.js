@@ -54,7 +54,7 @@ Pass Drupal's header, rows, footer, and caption variables as \`table__header\`, 
 
 ### WordPress
 
-Map table field data to columns and rows. Supply a descriptive caption and use a list of cells for each row.
+Map table field data to columns and rows. Supply a descriptive caption and use a list of cells for each row. [Load component behaviors in WordPress](https://github.com/emulsify-ds/emulsify-ui-kit#load-component-behaviors-outside-drupal)
 
 \`\`\`twig
 {{ include('emulsify-ui-kit:table', {

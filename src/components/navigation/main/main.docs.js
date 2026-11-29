@@ -55,7 +55,7 @@ Pass a unique \`main__id\` when rendering multiple instances and set \`main__ite
 
 ### WordPress
 
-Prepare a nested menu tree using the same plain item shape as Navigation Base. Use a stable ID per submenu and load the behavior shims for the compact menu.
+Prepare a nested menu tree using the same plain item shape as Navigation Base. Use a stable ID per submenu. [Load component behaviors in WordPress](https://github.com/emulsify-ds/emulsify-ui-kit#load-component-behaviors-outside-drupal)
 
 \`\`\`twig
 {{ include('emulsify-ui-kit:main', {

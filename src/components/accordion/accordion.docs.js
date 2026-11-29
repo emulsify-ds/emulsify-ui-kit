@@ -57,7 +57,7 @@ Pass a unique \`accordion__id\` for each instance. Pass \`id\`, \`heading\`, and
 
 ### WordPress
 
-Map editor fields to a list of stable IDs, headings, and rendered panel content.
+Map editor fields to a list of stable IDs, headings, and rendered panel content. [Load component behaviors in WordPress](https://github.com/emulsify-ds/emulsify-ui-kit#load-component-behaviors-outside-drupal)
 
 \`\`\`twig
 {{ include('emulsify-ui-kit:accordion', {

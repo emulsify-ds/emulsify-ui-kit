@@ -55,7 +55,7 @@ Render \`announcement\` with the consuming theme's SDC prefix. Pass one or two \
 
 ### WordPress
 
-Supply the notice title and message from the editor and translate the dismiss action in the theme.
+Supply the notice title and message from the editor and translate the dismiss action in the theme. [Load component behaviors in WordPress](https://github.com/emulsify-ds/emulsify-ui-kit#load-component-behaviors-outside-drupal)
 
 \`\`\`twig
 {{ include('emulsify-ui-kit:announcement', {
