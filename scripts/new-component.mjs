@@ -354,7 +354,8 @@ function writeScaffold(name, section) {
   try {
     const manifest = JSON.parse(readFileSync(manifestPath, 'utf8'));
     const { components } = manifest.variants.find(
-      ({ platform }) => platform === 'drupal',
+      ({ platform }) =>
+        platform.split('||').some((name) => name.trim() === 'drupal'),
     );
     if (
       components.some((entry) => entry.name === name) ||

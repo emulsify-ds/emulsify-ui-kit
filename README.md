@@ -2,7 +2,7 @@
 
 # Emulsify UI Kit 2.0
 
-Build Drupal themes with Single Directory Components, a shared token system, and Storybook. The kit includes layout primitives, light and dark themes, and accessible components for content, navigation, and forms.
+Build Drupal themes with Single Directory Components, a shared token system, and Storybook. The same Twig templates work in WordPress with Timber and in standalone Twig projects. The kit includes layout primitives, light and dark themes, and accessible components for content, navigation, and forms.
 
 - [Storybook](https://emulsify-ds.github.io/emulsify-ui-kit/)
 - [Figma UI Kit](https://www.figma.com/community/file/1141071510618977331)
@@ -20,7 +20,7 @@ Build Drupal themes with Single Directory Components, a shared token system, and
 
 ### Use the Emulsify CLI
 
-Run these commands from the directory where you want to create the Drupal starter.
+Run these commands from the directory where you want to create a starter project. For Drupal:
 
 ```sh
 npm install -g @emulsify/cli@2.5.0
@@ -33,7 +33,25 @@ emulsify system install \
 
 Replace `release-2.x` with the tag or branch you want to install.
 
+For WordPress, install the Emulsify parent theme and initialize a child theme under `wp-content/themes/`. [Emulsify WordPress](https://github.com/emulsify-ds/emulsify-wordpress)
+
+```sh
+npm install -g @emulsify/cli@2.5.0
+emulsify init "Emulsify WordPress Starter" . --platform wordpress --yes
+cd emulsify-wordpress-starter
+emulsify system install \
+  --repository https://github.com/emulsify-ds/emulsify-ui-kit.git \
+  --checkout release-2.x --all --yes
+npm run build
+```
+
+Activate the generated child theme. The system manifest supplies the Twig namespaces for components, layout, Base, and assets such as inline SVG icons.
+
+For a standalone project, initialize with `--platform none` and run the same system install command in that project. Point your Twig loader's `components`, `layout`, `base`, and `assets` namespaces to `src/components`, `src/layout`, `src/base`, and `assets`. Register Emulsify-compatible `bem()` and `add_attributes()` helpers.
+
 Emulsify CLI 2.5.0 or later installs the npm packages a component declares. The 2.0 kit installs without component package declarations. [Component npm package guide](docs/component-npm-packages.md)
+
+Interactive components still register through `Drupal.behaviors` and `once()`. WordPress and standalone Twig projects need compatible shims to attach those behaviors. The templates render on their own.
 
 ### Deploy to Netlify
 

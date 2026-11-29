@@ -14,11 +14,15 @@
     {
       "name": "layout",
       "description": "Container, grid, and placeholder layout primitives."
+    },
+    {
+      "name": "assets",
+      "description": "Twig namespace for bundled icons and other assets."
     }
   ],
   "variants": [
     {
-      "platform": "drupal",
+      "platform": "drupal || wordpress || none",
       "structureImplementations": [
         {
           "name": "components",
@@ -31,6 +35,10 @@
         {
           "name": "layout",
           "directory": "./src/layout/"
+        },
+        {
+          "name": "assets",
+          "directory": "./assets/"
         }
       ],
       "directories": [
