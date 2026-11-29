@@ -31,7 +31,7 @@
     "storybook-build": "npm run build && storybook build -c node_modules/@emulsify/core/.storybook -o .out",
     "storybook-deploy": "storybook-to-ghpages -o .out",
     "test": "node --experimental-vm-modules node_modules/jest/bin/jest.js --coverage --config ./config/jest.config.js",
-    "test:contract": "node --test tests/contract.test.mjs tests/npm-package-imports.test.mjs tests/npm-package-policy.test.mjs",
+    "test:contract": "node --test tests/contract.test.mjs tests/npm-package-imports.test.mjs tests/npm-package-policy.test.mjs tests/twig-reference-patterns.test.mjs",
     "test:release": "node --test tests/release.test.mjs",
     "test:sass": "node --test tests/sass.test.mjs",
     "tokens:build": "node ./src/tokens/build-tokens.mjs",
