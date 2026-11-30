@@ -15176,30 +15176,45 @@ exports[`src/components/aside/aside.component.yml schema args 1`] = `
 exports[`src/components/audio-player/audio-player.component.yml CMS attributes 1`] = `
 <DocumentFragment>
   <div
-    class="audio-player contextual-region"
+    class="audio-player contextual-region js-audio-player"
+    data-audio-player-artist="Emulsify UI Kit"
+    data-audio-player-error-text="Unable to load audio"
+    data-audio-player-mute-label="Mute"
+    data-audio-player-pause-label="Pause"
+    data-audio-player-play-label="Play"
+    data-audio-player-seek-label="Seek"
+    data-audio-player-seek-value-label="%1$s of %2$s"
+    data-audio-player-show-hover-time="true"
+    data-audio-player-show-info="true"
+    data-audio-player-show-play-button="true"
+    data-audio-player-show-time="true"
+    data-audio-player-title="Nine-second chime"
+    data-audio-player-volume-label="Volume"
+    data-audio-player-waveform-style="mirror"
     data-cms-region="provided"
     id="cms-region"
   >
-    <audio
-      aria-label="Bouncing ball sound"
-      class="audio-player__player"
-      controls=""
-      preload="none"
+    <div
+      class="audio-player__waveform js-audio-player__waveform"
     >
-      <source
-        src="assets/audio/ball.ogg"
-        type="audio/ogg"
-      />
-      <source
-        src="assets/audio/ball.mp3"
-        type="audio/mpeg"
-      />
-      <a
-        href="assets/audio/ball.ogg"
+      <audio
+        aria-label="Nine-second chime"
+        class="audio-player__player js-audio-player__audio"
+        controls=""
+        preload="none"
       >
-        Your browser does not support audio playback. Open the audio file.
-      </a>
-    </audio>
+        <source
+          class="js-audio-player__source"
+          src="assets/audio/waveform-demo.mp3"
+          type="audio/mpeg"
+        />
+        <a
+          href="assets/audio/waveform-demo.mp3"
+        >
+          Your browser does not support audio playback. Open the audio file.
+        </a>
+      </audio>
+    </div>
   </div>
 </DocumentFragment>
 `;
@@ -15207,28 +15222,43 @@ exports[`src/components/audio-player/audio-player.component.yml CMS attributes 1
 exports[`src/components/audio-player/audio-player.component.yml audio_player__preload = "auto" 1`] = `
 <DocumentFragment>
   <div
-    class="audio-player"
+    class="audio-player js-audio-player"
+    data-audio-player-artist="Emulsify UI Kit"
+    data-audio-player-error-text="Unable to load audio"
+    data-audio-player-mute-label="Mute"
+    data-audio-player-pause-label="Pause"
+    data-audio-player-play-label="Play"
+    data-audio-player-seek-label="Seek"
+    data-audio-player-seek-value-label="%1$s of %2$s"
+    data-audio-player-show-hover-time="true"
+    data-audio-player-show-info="true"
+    data-audio-player-show-play-button="true"
+    data-audio-player-show-time="true"
+    data-audio-player-title="Nine-second chime"
+    data-audio-player-volume-label="Volume"
+    data-audio-player-waveform-style="mirror"
   >
-    <audio
-      aria-label="Bouncing ball sound"
-      class="audio-player__player"
-      controls=""
-      preload="auto"
+    <div
+      class="audio-player__waveform js-audio-player__waveform"
     >
-      <source
-        src="assets/audio/ball.ogg"
-        type="audio/ogg"
-      />
-      <source
-        src="assets/audio/ball.mp3"
-        type="audio/mpeg"
-      />
-      <a
-        href="assets/audio/ball.ogg"
+      <audio
+        aria-label="Nine-second chime"
+        class="audio-player__player js-audio-player__audio"
+        controls=""
+        preload="auto"
       >
-        Your browser does not support audio playback. Open the audio file.
-      </a>
-    </audio>
+        <source
+          class="js-audio-player__source"
+          src="assets/audio/waveform-demo.mp3"
+          type="audio/mpeg"
+        />
+        <a
+          href="assets/audio/waveform-demo.mp3"
+        >
+          Your browser does not support audio playback. Open the audio file.
+        </a>
+      </audio>
+    </div>
   </div>
 </DocumentFragment>
 `;
@@ -15236,28 +15266,43 @@ exports[`src/components/audio-player/audio-player.component.yml audio_player__pr
 exports[`src/components/audio-player/audio-player.component.yml audio_player__preload = "metadata" 1`] = `
 <DocumentFragment>
   <div
-    class="audio-player"
+    class="audio-player js-audio-player"
+    data-audio-player-artist="Emulsify UI Kit"
+    data-audio-player-error-text="Unable to load audio"
+    data-audio-player-mute-label="Mute"
+    data-audio-player-pause-label="Pause"
+    data-audio-player-play-label="Play"
+    data-audio-player-seek-label="Seek"
+    data-audio-player-seek-value-label="%1$s of %2$s"
+    data-audio-player-show-hover-time="true"
+    data-audio-player-show-info="true"
+    data-audio-player-show-play-button="true"
+    data-audio-player-show-time="true"
+    data-audio-player-title="Nine-second chime"
+    data-audio-player-volume-label="Volume"
+    data-audio-player-waveform-style="mirror"
   >
-    <audio
-      aria-label="Bouncing ball sound"
-      class="audio-player__player"
-      controls=""
-      preload="metadata"
+    <div
+      class="audio-player__waveform js-audio-player__waveform"
     >
-      <source
-        src="assets/audio/ball.ogg"
-        type="audio/ogg"
-      />
-      <source
-        src="assets/audio/ball.mp3"
-        type="audio/mpeg"
-      />
-      <a
-        href="assets/audio/ball.ogg"
+      <audio
+        aria-label="Nine-second chime"
+        class="audio-player__player js-audio-player__audio"
+        controls=""
+        preload="metadata"
       >
-        Your browser does not support audio playback. Open the audio file.
-      </a>
-    </audio>
+        <source
+          class="js-audio-player__source"
+          src="assets/audio/waveform-demo.mp3"
+          type="audio/mpeg"
+        />
+        <a
+          href="assets/audio/waveform-demo.mp3"
+        >
+          Your browser does not support audio playback. Open the audio file.
+        </a>
+      </audio>
+    </div>
   </div>
 </DocumentFragment>
 `;
@@ -15265,28 +15310,43 @@ exports[`src/components/audio-player/audio-player.component.yml audio_player__pr
 exports[`src/components/audio-player/audio-player.component.yml audio_player__preload = "none" 1`] = `
 <DocumentFragment>
   <div
-    class="audio-player"
+    class="audio-player js-audio-player"
+    data-audio-player-artist="Emulsify UI Kit"
+    data-audio-player-error-text="Unable to load audio"
+    data-audio-player-mute-label="Mute"
+    data-audio-player-pause-label="Pause"
+    data-audio-player-play-label="Play"
+    data-audio-player-seek-label="Seek"
+    data-audio-player-seek-value-label="%1$s of %2$s"
+    data-audio-player-show-hover-time="true"
+    data-audio-player-show-info="true"
+    data-audio-player-show-play-button="true"
+    data-audio-player-show-time="true"
+    data-audio-player-title="Nine-second chime"
+    data-audio-player-volume-label="Volume"
+    data-audio-player-waveform-style="mirror"
   >
-    <audio
-      aria-label="Bouncing ball sound"
-      class="audio-player__player"
-      controls=""
-      preload="none"
+    <div
+      class="audio-player__waveform js-audio-player__waveform"
     >
-      <source
-        src="assets/audio/ball.ogg"
-        type="audio/ogg"
-      />
-      <source
-        src="assets/audio/ball.mp3"
-        type="audio/mpeg"
-      />
-      <a
-        href="assets/audio/ball.ogg"
+      <audio
+        aria-label="Nine-second chime"
+        class="audio-player__player js-audio-player__audio"
+        controls=""
+        preload="none"
       >
-        Your browser does not support audio playback. Open the audio file.
-      </a>
-    </audio>
+        <source
+          class="js-audio-player__source"
+          src="assets/audio/waveform-demo.mp3"
+          type="audio/mpeg"
+        />
+        <a
+          href="assets/audio/waveform-demo.mp3"
+        >
+          Your browser does not support audio playback. Open the audio file.
+        </a>
+      </audio>
+    </div>
   </div>
 </DocumentFragment>
 `;
@@ -15294,28 +15354,351 @@ exports[`src/components/audio-player/audio-player.component.yml audio_player__pr
 exports[`src/components/audio-player/audio-player.component.yml audio_player__preload = null 1`] = `
 <DocumentFragment>
   <div
-    class="audio-player"
+    class="audio-player js-audio-player"
+    data-audio-player-artist="Emulsify UI Kit"
+    data-audio-player-error-text="Unable to load audio"
+    data-audio-player-mute-label="Mute"
+    data-audio-player-pause-label="Pause"
+    data-audio-player-play-label="Play"
+    data-audio-player-seek-label="Seek"
+    data-audio-player-seek-value-label="%1$s of %2$s"
+    data-audio-player-show-hover-time="true"
+    data-audio-player-show-info="true"
+    data-audio-player-show-play-button="true"
+    data-audio-player-show-time="true"
+    data-audio-player-title="Nine-second chime"
+    data-audio-player-volume-label="Volume"
+    data-audio-player-waveform-style="mirror"
   >
-    <audio
-      aria-label="Bouncing ball sound"
-      class="audio-player__player"
-      controls=""
-      preload="none"
+    <div
+      class="audio-player__waveform js-audio-player__waveform"
     >
-      <source
-        src="assets/audio/ball.ogg"
-        type="audio/ogg"
-      />
-      <source
-        src="assets/audio/ball.mp3"
-        type="audio/mpeg"
-      />
-      <a
-        href="assets/audio/ball.ogg"
+      <audio
+        aria-label="Nine-second chime"
+        class="audio-player__player js-audio-player__audio"
+        controls=""
+        preload="none"
       >
-        Your browser does not support audio playback. Open the audio file.
-      </a>
-    </audio>
+        <source
+          class="js-audio-player__source"
+          src="assets/audio/waveform-demo.mp3"
+          type="audio/mpeg"
+        />
+        <a
+          href="assets/audio/waveform-demo.mp3"
+        >
+          Your browser does not support audio playback. Open the audio file.
+        </a>
+      </audio>
+    </div>
+  </div>
+</DocumentFragment>
+`;
+
+exports[`src/components/audio-player/audio-player.component.yml audio_player__waveform_style = "bars" 1`] = `
+<DocumentFragment>
+  <div
+    class="audio-player js-audio-player"
+    data-audio-player-artist="Emulsify UI Kit"
+    data-audio-player-error-text="Unable to load audio"
+    data-audio-player-mute-label="Mute"
+    data-audio-player-pause-label="Pause"
+    data-audio-player-play-label="Play"
+    data-audio-player-seek-label="Seek"
+    data-audio-player-seek-value-label="%1$s of %2$s"
+    data-audio-player-show-hover-time="true"
+    data-audio-player-show-info="true"
+    data-audio-player-show-play-button="true"
+    data-audio-player-show-time="true"
+    data-audio-player-title="Nine-second chime"
+    data-audio-player-volume-label="Volume"
+    data-audio-player-waveform-style="bars"
+  >
+    <div
+      class="audio-player__waveform js-audio-player__waveform"
+    >
+      <audio
+        aria-label="Nine-second chime"
+        class="audio-player__player js-audio-player__audio"
+        controls=""
+        preload="none"
+      >
+        <source
+          class="js-audio-player__source"
+          src="assets/audio/waveform-demo.mp3"
+          type="audio/mpeg"
+        />
+        <a
+          href="assets/audio/waveform-demo.mp3"
+        >
+          Your browser does not support audio playback. Open the audio file.
+        </a>
+      </audio>
+    </div>
+  </div>
+</DocumentFragment>
+`;
+
+exports[`src/components/audio-player/audio-player.component.yml audio_player__waveform_style = "blocks" 1`] = `
+<DocumentFragment>
+  <div
+    class="audio-player js-audio-player"
+    data-audio-player-artist="Emulsify UI Kit"
+    data-audio-player-error-text="Unable to load audio"
+    data-audio-player-mute-label="Mute"
+    data-audio-player-pause-label="Pause"
+    data-audio-player-play-label="Play"
+    data-audio-player-seek-label="Seek"
+    data-audio-player-seek-value-label="%1$s of %2$s"
+    data-audio-player-show-hover-time="true"
+    data-audio-player-show-info="true"
+    data-audio-player-show-play-button="true"
+    data-audio-player-show-time="true"
+    data-audio-player-title="Nine-second chime"
+    data-audio-player-volume-label="Volume"
+    data-audio-player-waveform-style="blocks"
+  >
+    <div
+      class="audio-player__waveform js-audio-player__waveform"
+    >
+      <audio
+        aria-label="Nine-second chime"
+        class="audio-player__player js-audio-player__audio"
+        controls=""
+        preload="none"
+      >
+        <source
+          class="js-audio-player__source"
+          src="assets/audio/waveform-demo.mp3"
+          type="audio/mpeg"
+        />
+        <a
+          href="assets/audio/waveform-demo.mp3"
+        >
+          Your browser does not support audio playback. Open the audio file.
+        </a>
+      </audio>
+    </div>
+  </div>
+</DocumentFragment>
+`;
+
+exports[`src/components/audio-player/audio-player.component.yml audio_player__waveform_style = "dots" 1`] = `
+<DocumentFragment>
+  <div
+    class="audio-player js-audio-player"
+    data-audio-player-artist="Emulsify UI Kit"
+    data-audio-player-error-text="Unable to load audio"
+    data-audio-player-mute-label="Mute"
+    data-audio-player-pause-label="Pause"
+    data-audio-player-play-label="Play"
+    data-audio-player-seek-label="Seek"
+    data-audio-player-seek-value-label="%1$s of %2$s"
+    data-audio-player-show-hover-time="true"
+    data-audio-player-show-info="true"
+    data-audio-player-show-play-button="true"
+    data-audio-player-show-time="true"
+    data-audio-player-title="Nine-second chime"
+    data-audio-player-volume-label="Volume"
+    data-audio-player-waveform-style="dots"
+  >
+    <div
+      class="audio-player__waveform js-audio-player__waveform"
+    >
+      <audio
+        aria-label="Nine-second chime"
+        class="audio-player__player js-audio-player__audio"
+        controls=""
+        preload="none"
+      >
+        <source
+          class="js-audio-player__source"
+          src="assets/audio/waveform-demo.mp3"
+          type="audio/mpeg"
+        />
+        <a
+          href="assets/audio/waveform-demo.mp3"
+        >
+          Your browser does not support audio playback. Open the audio file.
+        </a>
+      </audio>
+    </div>
+  </div>
+</DocumentFragment>
+`;
+
+exports[`src/components/audio-player/audio-player.component.yml audio_player__waveform_style = "line" 1`] = `
+<DocumentFragment>
+  <div
+    class="audio-player js-audio-player"
+    data-audio-player-artist="Emulsify UI Kit"
+    data-audio-player-error-text="Unable to load audio"
+    data-audio-player-mute-label="Mute"
+    data-audio-player-pause-label="Pause"
+    data-audio-player-play-label="Play"
+    data-audio-player-seek-label="Seek"
+    data-audio-player-seek-value-label="%1$s of %2$s"
+    data-audio-player-show-hover-time="true"
+    data-audio-player-show-info="true"
+    data-audio-player-show-play-button="true"
+    data-audio-player-show-time="true"
+    data-audio-player-title="Nine-second chime"
+    data-audio-player-volume-label="Volume"
+    data-audio-player-waveform-style="line"
+  >
+    <div
+      class="audio-player__waveform js-audio-player__waveform"
+    >
+      <audio
+        aria-label="Nine-second chime"
+        class="audio-player__player js-audio-player__audio"
+        controls=""
+        preload="none"
+      >
+        <source
+          class="js-audio-player__source"
+          src="assets/audio/waveform-demo.mp3"
+          type="audio/mpeg"
+        />
+        <a
+          href="assets/audio/waveform-demo.mp3"
+        >
+          Your browser does not support audio playback. Open the audio file.
+        </a>
+      </audio>
+    </div>
+  </div>
+</DocumentFragment>
+`;
+
+exports[`src/components/audio-player/audio-player.component.yml audio_player__waveform_style = "mirror" 1`] = `
+<DocumentFragment>
+  <div
+    class="audio-player js-audio-player"
+    data-audio-player-artist="Emulsify UI Kit"
+    data-audio-player-error-text="Unable to load audio"
+    data-audio-player-mute-label="Mute"
+    data-audio-player-pause-label="Pause"
+    data-audio-player-play-label="Play"
+    data-audio-player-seek-label="Seek"
+    data-audio-player-seek-value-label="%1$s of %2$s"
+    data-audio-player-show-hover-time="true"
+    data-audio-player-show-info="true"
+    data-audio-player-show-play-button="true"
+    data-audio-player-show-time="true"
+    data-audio-player-title="Nine-second chime"
+    data-audio-player-volume-label="Volume"
+    data-audio-player-waveform-style="mirror"
+  >
+    <div
+      class="audio-player__waveform js-audio-player__waveform"
+    >
+      <audio
+        aria-label="Nine-second chime"
+        class="audio-player__player js-audio-player__audio"
+        controls=""
+        preload="none"
+      >
+        <source
+          class="js-audio-player__source"
+          src="assets/audio/waveform-demo.mp3"
+          type="audio/mpeg"
+        />
+        <a
+          href="assets/audio/waveform-demo.mp3"
+        >
+          Your browser does not support audio playback. Open the audio file.
+        </a>
+      </audio>
+    </div>
+  </div>
+</DocumentFragment>
+`;
+
+exports[`src/components/audio-player/audio-player.component.yml audio_player__waveform_style = "seekbar" 1`] = `
+<DocumentFragment>
+  <div
+    class="audio-player js-audio-player"
+    data-audio-player-artist="Emulsify UI Kit"
+    data-audio-player-error-text="Unable to load audio"
+    data-audio-player-mute-label="Mute"
+    data-audio-player-pause-label="Pause"
+    data-audio-player-play-label="Play"
+    data-audio-player-seek-label="Seek"
+    data-audio-player-seek-value-label="%1$s of %2$s"
+    data-audio-player-show-hover-time="true"
+    data-audio-player-show-info="true"
+    data-audio-player-show-play-button="true"
+    data-audio-player-show-time="true"
+    data-audio-player-title="Nine-second chime"
+    data-audio-player-volume-label="Volume"
+    data-audio-player-waveform-style="seekbar"
+  >
+    <div
+      class="audio-player__waveform js-audio-player__waveform"
+    >
+      <audio
+        aria-label="Nine-second chime"
+        class="audio-player__player js-audio-player__audio"
+        controls=""
+        preload="none"
+      >
+        <source
+          class="js-audio-player__source"
+          src="assets/audio/waveform-demo.mp3"
+          type="audio/mpeg"
+        />
+        <a
+          href="assets/audio/waveform-demo.mp3"
+        >
+          Your browser does not support audio playback. Open the audio file.
+        </a>
+      </audio>
+    </div>
+  </div>
+</DocumentFragment>
+`;
+
+exports[`src/components/audio-player/audio-player.component.yml audio_player__waveform_style = null 1`] = `
+<DocumentFragment>
+  <div
+    class="audio-player js-audio-player"
+    data-audio-player-artist="Emulsify UI Kit"
+    data-audio-player-error-text="Unable to load audio"
+    data-audio-player-mute-label="Mute"
+    data-audio-player-pause-label="Pause"
+    data-audio-player-play-label="Play"
+    data-audio-player-seek-label="Seek"
+    data-audio-player-seek-value-label="%1$s of %2$s"
+    data-audio-player-show-hover-time="true"
+    data-audio-player-show-info="true"
+    data-audio-player-show-play-button="true"
+    data-audio-player-show-time="true"
+    data-audio-player-title="Nine-second chime"
+    data-audio-player-volume-label="Volume"
+    data-audio-player-waveform-style="mirror"
+  >
+    <div
+      class="audio-player__waveform js-audio-player__waveform"
+    >
+      <audio
+        aria-label="Nine-second chime"
+        class="audio-player__player js-audio-player__audio"
+        controls=""
+        preload="none"
+      >
+        <source
+          class="js-audio-player__source"
+          src="assets/audio/waveform-demo.mp3"
+          type="audio/mpeg"
+        />
+        <a
+          href="assets/audio/waveform-demo.mp3"
+        >
+          Your browser does not support audio playback. Open the audio file.
+        </a>
+      </audio>
+    </div>
   </div>
 </DocumentFragment>
 `;
@@ -15323,28 +15706,43 @@ exports[`src/components/audio-player/audio-player.component.yml audio_player__pr
 exports[`src/components/audio-player/audio-player.component.yml base_class = renamed 1`] = `
 <DocumentFragment>
   <div
-    class="renamed"
+    class="js-audio-player renamed"
+    data-audio-player-artist="Emulsify UI Kit"
+    data-audio-player-error-text="Unable to load audio"
+    data-audio-player-mute-label="Mute"
+    data-audio-player-pause-label="Pause"
+    data-audio-player-play-label="Play"
+    data-audio-player-seek-label="Seek"
+    data-audio-player-seek-value-label="%1$s of %2$s"
+    data-audio-player-show-hover-time="true"
+    data-audio-player-show-info="true"
+    data-audio-player-show-play-button="true"
+    data-audio-player-show-time="true"
+    data-audio-player-title="Nine-second chime"
+    data-audio-player-volume-label="Volume"
+    data-audio-player-waveform-style="mirror"
   >
-    <audio
-      aria-label="Bouncing ball sound"
-      class="renamed__player"
-      controls=""
-      preload="none"
+    <div
+      class="js-audio-player__waveform renamed__waveform"
     >
-      <source
-        src="assets/audio/ball.ogg"
-        type="audio/ogg"
-      />
-      <source
-        src="assets/audio/ball.mp3"
-        type="audio/mpeg"
-      />
-      <a
-        href="assets/audio/ball.ogg"
+      <audio
+        aria-label="Nine-second chime"
+        class="js-audio-player__audio renamed__player"
+        controls=""
+        preload="none"
       >
-        Your browser does not support audio playback. Open the audio file.
-      </a>
-    </audio>
+        <source
+          class="js-audio-player__source"
+          src="assets/audio/waveform-demo.mp3"
+          type="audio/mpeg"
+        />
+        <a
+          href="assets/audio/waveform-demo.mp3"
+        >
+          Your browser does not support audio playback. Open the audio file.
+        </a>
+      </audio>
+    </div>
   </div>
 </DocumentFragment>
 `;
@@ -15352,28 +15750,43 @@ exports[`src/components/audio-player/audio-player.component.yml base_class = ren
 exports[`src/components/audio-player/audio-player.component.yml blockname = parent 1`] = `
 <DocumentFragment>
   <div
-    class="audio-player parent__audio-player"
+    class="audio-player js-audio-player parent__audio-player"
+    data-audio-player-artist="Emulsify UI Kit"
+    data-audio-player-error-text="Unable to load audio"
+    data-audio-player-mute-label="Mute"
+    data-audio-player-pause-label="Pause"
+    data-audio-player-play-label="Play"
+    data-audio-player-seek-label="Seek"
+    data-audio-player-seek-value-label="%1$s of %2$s"
+    data-audio-player-show-hover-time="true"
+    data-audio-player-show-info="true"
+    data-audio-player-show-play-button="true"
+    data-audio-player-show-time="true"
+    data-audio-player-title="Nine-second chime"
+    data-audio-player-volume-label="Volume"
+    data-audio-player-waveform-style="mirror"
   >
-    <audio
-      aria-label="Bouncing ball sound"
-      class="audio-player__player"
-      controls=""
-      preload="none"
+    <div
+      class="audio-player__waveform js-audio-player__waveform"
     >
-      <source
-        src="assets/audio/ball.ogg"
-        type="audio/ogg"
-      />
-      <source
-        src="assets/audio/ball.mp3"
-        type="audio/mpeg"
-      />
-      <a
-        href="assets/audio/ball.ogg"
+      <audio
+        aria-label="Nine-second chime"
+        class="audio-player__player js-audio-player__audio"
+        controls=""
+        preload="none"
       >
-        Your browser does not support audio playback. Open the audio file.
-      </a>
-    </audio>
+        <source
+          class="js-audio-player__source"
+          src="assets/audio/waveform-demo.mp3"
+          type="audio/mpeg"
+        />
+        <a
+          href="assets/audio/waveform-demo.mp3"
+        >
+          Your browser does not support audio playback. Open the audio file.
+        </a>
+      </audio>
+    </div>
   </div>
 </DocumentFragment>
 `;
@@ -15381,28 +15794,43 @@ exports[`src/components/audio-player/audio-player.component.yml blockname = pare
 exports[`src/components/audio-player/audio-player.component.yml schema args 1`] = `
 <DocumentFragment>
   <div
-    class="audio-player"
+    class="audio-player js-audio-player"
+    data-audio-player-artist="Emulsify UI Kit"
+    data-audio-player-error-text="Unable to load audio"
+    data-audio-player-mute-label="Mute"
+    data-audio-player-pause-label="Pause"
+    data-audio-player-play-label="Play"
+    data-audio-player-seek-label="Seek"
+    data-audio-player-seek-value-label="%1$s of %2$s"
+    data-audio-player-show-hover-time="true"
+    data-audio-player-show-info="true"
+    data-audio-player-show-play-button="true"
+    data-audio-player-show-time="true"
+    data-audio-player-title="Nine-second chime"
+    data-audio-player-volume-label="Volume"
+    data-audio-player-waveform-style="mirror"
   >
-    <audio
-      aria-label="Bouncing ball sound"
-      class="audio-player__player"
-      controls=""
-      preload="none"
+    <div
+      class="audio-player__waveform js-audio-player__waveform"
     >
-      <source
-        src="assets/audio/ball.ogg"
-        type="audio/ogg"
-      />
-      <source
-        src="assets/audio/ball.mp3"
-        type="audio/mpeg"
-      />
-      <a
-        href="assets/audio/ball.ogg"
+      <audio
+        aria-label="Nine-second chime"
+        class="audio-player__player js-audio-player__audio"
+        controls=""
+        preload="none"
       >
-        Your browser does not support audio playback. Open the audio file.
-      </a>
-    </audio>
+        <source
+          class="js-audio-player__source"
+          src="assets/audio/waveform-demo.mp3"
+          type="audio/mpeg"
+        />
+        <a
+          href="assets/audio/waveform-demo.mp3"
+        >
+          Your browser does not support audio playback. Open the audio file.
+        </a>
+      </audio>
+    </div>
   </div>
 </DocumentFragment>
 `;

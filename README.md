@@ -67,7 +67,7 @@ The installer rewrites a source ID such as `'emulsify-ui-kit:cta'` to the projec
 
 In an installed theme, read `src/components/components.json` to find components and their props, slots, and docs. The index lists the full kit. Check the theme's source to see which components it has installed. [Published component index](https://emulsify-ds.github.io/emulsify-ui-kit/components.json)
 
-Emulsify CLI installs the npm packages a component declares. The 2.0 kit installs without component package declarations. [Component npm package guide](docs/component-npm-packages.md)
+Emulsify CLI installs the npm packages a component declares. Audio Player uses `@arraypress/waveform-player` for its waveform and keeps native audio controls available without JavaScript. [Component npm package guide](docs/component-npm-packages.md)
 
 ### Standalone Twig
 
@@ -294,6 +294,8 @@ Emulsify UI Kit is licensed under GPL-3.0-or-later. [License text](LICENSE)
 Inter is distributed under the SIL Open Font License 1.1. [Inter license](assets/fonts/inter/OFL.txt)
 
 Source Serif 4 is distributed under the SIL Open Font License 1.1. [Source Serif 4 license](assets/fonts/source-serif-4/OFL.txt)
+
+WaveformPlayer is distributed under the MIT License. Audio Player's built stylesheet includes its copyright and license notice. [WaveformPlayer license](https://github.com/WaveformPlayer/waveform-player/blob/main/LICENSE)
 
 ### Contributors
 

@@ -22,17 +22,16 @@ Installed stories, docs, and tests can use relative imports, `@emulsify/core` an
 
 Keep Base and Layout runtime imports local, including Sass built-ins. The `src/util/` helpers can also import Emulsify Core. The token build is a Node script with its own development dependency setup. [Rebuild tokens in an installed theme](../README.md#rebuild-tokens-in-an-installed-theme)
 
-## Hypothetical example
+## Worked example
 
-The kit ships without a slider. This example shows how a future component could use Swiper.
-
-Add this entry to the Drupal variant's `components` in `system.emulsify.json`.
+Audio Player uses [`@arraypress/waveform-player`](https://docs.waveformplayer.com/) to enhance its native audio controls. Its entry in `system.emulsify.json` declares the package.
 
 ```json
 {
-  "name": "slider",
+  "name": "audio-player",
   "structure": "components",
-  "npmDependencies": { "swiper": "^11.2.0" }
+  "dependency": [],
+  "npmDependencies": { "@arraypress/waveform-player": "^2.1.0" }
 }
 ```
 
@@ -40,31 +39,23 @@ Use the same range in the root `package.json`.
 
 ```json
 {
-  "dependencies": { "swiper": "^11.2.0" }
+  "dependencies": { "@arraypress/waveform-player": "^2.1.0" }
 }
 ```
 
-Import Swiper in `slider.js`.
+`audio-player.js` imports the constructor from the entry that leaves initialization to the component behavior.
 
 ```js
-import Swiper from 'swiper';
-
-Drupal.behaviors.emulsifySlider = {
-  attach(context) {
-    once('emulsify-slider', '.js-slider', context).forEach((element) => {
-      new Swiper(element);
-    });
-  },
-};
+import WaveformPlayer from '@arraypress/waveform-player/no-autoinit';
 ```
 
-Load its CSS in `slider.scss`.
+`audio-player.scss` includes the package stylesheet in the component's CSS.
 
 ```scss
-@use 'swiper/css';
+@use '@arraypress/waveform-player/styles.css';
 ```
 
-Add the static `js-slider` hook through `bem()`'s extra classes. Keep the slides readable in the server markup. Document Swiper in the Integration section and implement the keyboard, focus, and motion behavior before offering a carousel to consumers.
+The behavior initializes through the static `js-audio-player` hook and restores the native player on unload or if initialization throws. The component's Integration section explains the dependency, asset build, and platform behavior. [Audio Player documentation](../src/components/audio-player/audio-player.docs.js)
 
 ## Build limits in Emulsify Core 4.5.2
 

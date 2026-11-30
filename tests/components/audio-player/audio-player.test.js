@@ -22,17 +22,19 @@ test('uses native controls with ordered sources and user-initiated playback', ()
     autoplay: true,
     audio_player__autoplay: true,
   });
-  const audio = player.querySelector('audio');
+  const mount = player.querySelector('.js-audio-player__waveform');
+  const audio = mount.querySelector('audio.js-audio-player__audio');
 
+  expect(audio.parentElement).toBe(mount);
+  expect({ ...mount.dataset }).toEqual({});
   expect(audio.controls).toBe(true);
   expect(audio.hasAttribute('autoplay')).toBe(false);
   expect(audio.getAttribute('aria-label')).toBe('Oral history interview');
   expect(audio.getAttribute('preload')).toBe('none');
   expect(
-    [...audio.querySelectorAll('source')].map((source) => [
-      source.getAttribute('src'),
-      source.getAttribute('type'),
-    ]),
+    [...audio.querySelectorAll('source.js-audio-player__source')].map(
+      (source) => [source.getAttribute('src'), source.getAttribute('type')],
+    ),
   ).toEqual([
     ['/audio/recording.ogg', 'audio/ogg'],
     ['/audio/recording.mp3', null],
@@ -42,6 +44,52 @@ test('uses native controls with ordered sources and user-initiated playback', ()
   expect(fallback.textContent).toBe(
     'Your browser does not support audio playback. Open the audio file.',
   );
+});
+
+test('exposes the default waveform settings and labels on the behavior root', () => {
+  const player = renderPlayer({
+    audio_player__sources: ['/audio/recording.mp3'],
+    audio_player__show_info: null,
+  });
+
+  expect(player.classList.contains('js-audio-player')).toBe(true);
+  expect({ ...player.dataset }).toEqual({
+    audioPlayerWaveformStyle: 'mirror',
+    audioPlayerShowPlayButton: 'true',
+    audioPlayerShowInfo: 'true',
+    audioPlayerShowTime: 'true',
+    audioPlayerShowHoverTime: 'true',
+    audioPlayerPlayLabel: 'Play',
+    audioPlayerPauseLabel: 'Pause',
+    audioPlayerSeekLabel: 'Seek',
+    audioPlayerSeekValueLabel: '%1$s of %2$s',
+    audioPlayerMuteLabel: 'Mute',
+    audioPlayerVolumeLabel: 'Volume',
+    audioPlayerErrorText: 'Unable to load audio',
+  });
+});
+
+test('preserves false waveform flags and forwards recording metadata', () => {
+  const player = renderPlayer({
+    audio_player__sources: ['/audio/recording.mp3'],
+    audio_player__waveform_style: 'bars',
+    audio_player__show_play_button: false,
+    audio_player__show_info: false,
+    audio_player__show_time: false,
+    audio_player__show_hover_time: false,
+    audio_player__title: 'Stories & songs',
+    audio_player__artist: 'City archives',
+  });
+
+  expect({ ...player.dataset }).toMatchObject({
+    audioPlayerWaveformStyle: 'bars',
+    audioPlayerShowPlayButton: 'false',
+    audioPlayerShowInfo: 'false',
+    audioPlayerShowTime: 'false',
+    audioPlayerShowHoverTime: 'false',
+    audioPlayerTitle: 'Stories & songs',
+    audioPlayerArtist: 'City archives',
+  });
 });
 
 test('forwards playback preferences without hiding the transcript', () => {
@@ -65,6 +113,7 @@ test('forwards playback preferences without hiding the transcript', () => {
     'Your browser does not support audio playback.',
   );
   const transcript = player.querySelector('.audio-player__transcript');
+  expect(transcript.parentElement).toBe(player);
   expect(transcript.getAttribute('href')).toBe('/transcripts/interview');
   expect(transcript.textContent).toBe('Read the interview transcript');
 });
