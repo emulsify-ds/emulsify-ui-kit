@@ -8256,15 +8256,15 @@
       "docs": "src/components/text/text.docs.js"
     },
     {
-      "name": "text-with-image",
-      "title": "Text with Image",
+      "name": "text-with-media",
+      "title": "Text with Media",
       "description": "Pairs a section heading and formatted copy with an image or composed media.",
       "group": "Components",
       "status": "stable",
-      "path": "src/components/text-with-image",
+      "path": "src/components/text-with-media",
       "props": [
         {
-          "name": "text_with_image__additional_classes",
+          "name": "text_with_media__additional_classes",
           "type": [
             "array",
             "null"
@@ -8274,7 +8274,7 @@
           "required": false
         },
         {
-          "name": "text_with_image__attributes",
+          "name": "text_with_media__attributes",
           "type": [
             "object",
             "null"
@@ -8284,7 +8284,7 @@
           "required": false
         },
         {
-          "name": "text_with_image__base_class",
+          "name": "text_with_media__base_class",
           "type": [
             "string",
             "null"
@@ -8292,10 +8292,10 @@
           "title": "Base class",
           "description": "Optional BEM base class for the component.",
           "required": false,
-          "default": "text-with-image"
+          "default": "text-with-media"
         },
         {
-          "name": "text_with_image__bg_color",
+          "name": "text_with_media__bg_color",
           "type": [
             "boolean",
             "null"
@@ -8306,7 +8306,7 @@
           "default": false
         },
         {
-          "name": "text_with_image__blockname",
+          "name": "text_with_media__blockname",
           "type": [
             "string",
             "null"
@@ -8316,7 +8316,7 @@
           "required": false
         },
         {
-          "name": "text_with_image__container__modifiers",
+          "name": "text_with_media__container__modifiers",
           "type": [
             "array",
             "null"
@@ -8326,7 +8326,7 @@
           "required": false
         },
         {
-          "name": "text_with_image__ctas",
+          "name": "text_with_media__ctas",
           "type": [
             "array",
             "null"
@@ -8337,7 +8337,7 @@
           "default": []
         },
         {
-          "name": "text_with_image__focus",
+          "name": "text_with_media__focus",
           "type": [
             "string",
             "null"
@@ -8347,14 +8347,14 @@
           "required": false,
           "enum": [
             "equal",
-            "image",
+            "media",
             "text",
             null
           ],
           "default": "equal"
         },
         {
-          "name": "text_with_image__heading",
+          "name": "text_with_media__heading",
           "type": [
             "string",
             "object"
@@ -8364,7 +8364,7 @@
           "required": true
         },
         {
-          "name": "text_with_image__heading_level",
+          "name": "text_with_media__heading_level",
           "type": [
             "integer",
             "null"
@@ -8383,7 +8383,7 @@
           "default": 2
         },
         {
-          "name": "text_with_image__id",
+          "name": "text_with_media__id",
           "type": [
             "string",
             "integer",
@@ -8395,7 +8395,7 @@
           "default": null
         },
         {
-          "name": "text_with_image__image__alt",
+          "name": "text_with_media__image__alt",
           "type": [
             "string",
             "null"
@@ -8405,7 +8405,7 @@
           "required": false
         },
         {
-          "name": "text_with_image__image__caption",
+          "name": "text_with_media__image__caption",
           "type": [
             "string",
             "null"
@@ -8416,7 +8416,7 @@
           "default": null
         },
         {
-          "name": "text_with_image__image__credit",
+          "name": "text_with_media__image__credit",
           "type": [
             "string",
             "null"
@@ -8427,7 +8427,7 @@
           "default": null
         },
         {
-          "name": "text_with_image__image__decorative",
+          "name": "text_with_media__image__decorative",
           "type": [
             "boolean",
             "null"
@@ -8438,7 +8438,7 @@
           "default": false
         },
         {
-          "name": "text_with_image__image__height",
+          "name": "text_with_media__image__height",
           "type": [
             "integer",
             "null"
@@ -8448,7 +8448,7 @@
           "required": false
         },
         {
-          "name": "text_with_image__image__sizes",
+          "name": "text_with_media__image__sizes",
           "type": [
             "string",
             "null"
@@ -8459,7 +8459,7 @@
           "default": null
         },
         {
-          "name": "text_with_image__image__src",
+          "name": "text_with_media__image__src",
           "type": [
             "string",
             "null"
@@ -8469,7 +8469,7 @@
           "required": false
         },
         {
-          "name": "text_with_image__image__srcset",
+          "name": "text_with_media__image__srcset",
           "type": [
             "string",
             "null"
@@ -8480,7 +8480,7 @@
           "default": null
         },
         {
-          "name": "text_with_image__image__width",
+          "name": "text_with_media__image__width",
           "type": [
             "integer",
             "null"
@@ -8490,7 +8490,7 @@
           "required": false
         },
         {
-          "name": "text_with_image__media_alignment",
+          "name": "text_with_media__media_alignment",
           "type": [
             "string",
             "null"
@@ -8506,7 +8506,7 @@
           "default": "left"
         },
         {
-          "name": "text_with_image__modifiers",
+          "name": "text_with_media__modifiers",
           "type": [
             "array",
             "null"
@@ -8516,7 +8516,7 @@
           "required": false
         },
         {
-          "name": "text_with_image__overline",
+          "name": "text_with_media__overline",
           "type": [
             "string",
             "null"
@@ -8526,7 +8526,7 @@
           "required": false
         },
         {
-          "name": "text_with_image__spacing",
+          "name": "text_with_media__spacing",
           "type": [
             "string",
             "null"
@@ -8561,7 +8561,7 @@
           "default": "one"
         },
         {
-          "name": "text_with_image__text",
+          "name": "text_with_media__text",
           "type": [
             "string",
             "object"
@@ -8571,7 +8571,7 @@
           "required": true
         },
         {
-          "name": "text_with_image__theme",
+          "name": "text_with_media__theme",
           "type": [
             "string",
             "null"
@@ -8582,7 +8582,7 @@
           "default": null
         },
         {
-          "name": "text_with_image__theme__variation",
+          "name": "text_with_media__theme__variation",
           "type": [
             "string",
             "null"
@@ -8598,7 +8598,7 @@
           "default": null
         },
         {
-          "name": "text_with_image__width",
+          "name": "text_with_media__width",
           "type": [
             "string",
             "null"
@@ -8618,7 +8618,7 @@
       ],
       "slots": [
         {
-          "name": "text_with_image__media_content",
+          "name": "text_with_media__media_content",
           "title": "Media content",
           "description": "Replaces the default image with rendered media."
         }
@@ -8629,7 +8629,7 @@
         "image",
         "text"
       ],
-      "docs": "src/components/text-with-image/text-with-image.docs.js"
+      "docs": "src/components/text-with-media/text-with-media.docs.js"
     },
     {
       "name": "video",

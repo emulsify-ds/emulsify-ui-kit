@@ -1,6 +1,6 @@
 @use '../../base' as *;
 
-.text-with-image {
+.text-with-media {
   @include grid-tracks;
 
   align-items: center;
@@ -18,31 +18,31 @@
 }
 
 // Media alignment changes the grid starts without changing the source order.
-@each $focus, $media-span, $content-span in (equal, 6, 6), (image, 7, 5),
+@each $focus, $media-span, $content-span in (equal, 6, 6), (media, 7, 5),
   (text, 5, 7)
 {
-  .text-with-image[data-component-focus='#{$focus}'] {
-    > .text-with-image__media {
+  .text-with-media[data-component-focus='#{$focus}'] {
+    > .text-with-media__media {
       @include grid-column($media-span, 1);
     }
 
-    > .text-with-image__content:not(:only-child) {
+    > .text-with-media__content:not(:only-child) {
       @include grid-column($content-span, $media-span + 1);
     }
 
     &[data-media-alignment='right'] {
-      > .text-with-image__media {
+      > .text-with-media__media {
         @include grid-column($media-span, $content-span + 1);
       }
 
-      > .text-with-image__content:not(:only-child) {
+      > .text-with-media__content:not(:only-child) {
         @include grid-column($content-span, 1);
       }
     }
   }
 }
 
-.text-with-image > .text-with-image__content {
+.text-with-media > .text-with-media__content {
   display: grid;
   gap: space(16);
 
@@ -51,15 +51,15 @@
   }
 }
 
-.text-with-image__overline {
+.text-with-media__overline {
   @include typography('overline');
 }
 
-.text-with-image__heading {
+.text-with-media__heading {
   margin: 0;
 }
 
-.text-with-image__text {
+.text-with-media__text {
   > :first-child {
     margin-block-start: 0;
   }
@@ -69,7 +69,7 @@
   }
 }
 
-.text-with-image__actions {
+.text-with-media__actions {
   display: flex;
   flex-wrap: wrap;
   gap: space(16);

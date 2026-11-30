@@ -457,7 +457,7 @@
           "dependency": []
         },
         {
-          "name": "text-with-image",
+          "name": "text-with-media",
           "structure": "components",
           "dependency": ["cta", "heading", "image", "text"]
         },
