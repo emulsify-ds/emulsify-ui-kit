@@ -9,7 +9,7 @@ export default {
 
 Use a Callout to highlight a useful next step in a page.
 
-Use Text with Media when copy and a related image should sit in adjacent columns on wider containers.
+Use Text with Media when copy should sit alongside or wrap around a related image or video on wider containers.
 Use Media Box when a heading and introduction should sit above an image, video, or composed media.
 
 ## Anatomy & composition

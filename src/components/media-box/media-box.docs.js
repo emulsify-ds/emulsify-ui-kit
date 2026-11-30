@@ -11,7 +11,7 @@ Media Box places media below an optional heading and introduction in the shared 
 
 Use Teaser when one destination needs a linked heading and a short preview with optional media or metadata.
 Use Link Group when you need a flat list of CTA links with an optional navigation landmark.
-Use Text with Media when copy and a related image should sit in adjacent columns on wider containers.
+Use Text with Media when copy should sit alongside or wrap around a related image or video on wider containers.
 Use Callout when supporting copy leads to one or two prominent CTA links in a dedicated section.
 
 ## Anatomy & composition

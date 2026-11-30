@@ -492,12 +492,18 @@ Pass `media_box__heading_level` as an integer from 2 through 6 or null.
 | `text-with-image` ID or `@components/text-with-image/text-with-image.twig` | `'emulsify-ui-kit:text-with-media'` |
 | `text_with_image__*` props | Use the same suffix with `text_with_media__`. Pass `text_with_media__heading_level` as an integer from 2 through 6 or null. |
 | `text_with_image__image` slot | `text_with_media__media_content`, or supply `text_with_media__image__*` props. |
-| Image caption and copyright | `text_with_media__image__caption` and `text_with_media__image__credit`. |
-| `text_with_image__position` | `text_with_media__media_alignment` with `left` or `right`. |
+| `text_with_image__caption` and `text_with_image__copyright` | `text_with_media__image__caption` and `text_with_media__image__credit`. Omit either value to hide it. |
+| `text_with_image__show_captions` | Pass only the caption and credit values you want to display. |
+| `text_with_image__position` | `text_with_media__media_alignment` with `left` or `right`. Update selectors to `data-media-alignment`. |
 | `text_with_image__focus: 'image'` | `text_with_media__focus: 'media'`. Values `equal` and `text` keep their meaning. |
+| `text_with_image__width` | Choose `narrow`, `content`, `wide`, or `full` with `text_with_media__width`. |
 | `text_with_image__link__content` and `text_with_image__link__url` | An item in `text_with_media__ctas` with `content` and `url`. |
 
-The `data-media-alignment` attribute controls wide-container placement. The copy comes first in source and stacked order. Choose a standard container width and use `text_with_media__focus` to set relative column widths.
+The component's default class is `text-with-media`. Update your block and element selectors. The `__header` and `__body` elements replace the former `__content` wrapper. Use the shared container props for width, theme, spacing, and the section anchor.
+
+The heading and overline come first, followed by the media, then body copy and actions. Review integrations that assumed body copy and action links would precede media in reading order and narrow layouts.
+
+Use `text_with_media__display` to choose `side-by-side` (the default), `text-wrap`, or `spotlight`. Use `text_with_media__media_type: 'video'` with `text_with_media__video__*` for a native or embedded video. Image remains the default media type. The `text_with_media__media_content` slot replaces either built-in media type.
 
 ### Call to Action → Callout
 
