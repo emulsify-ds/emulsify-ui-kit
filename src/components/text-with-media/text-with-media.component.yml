@@ -1,6 +1,6 @@
 $schema: https://git.drupalcode.org/project/drupal/-/raw/HEAD/core/assets/schemas/v1/metadata.schema.json
 name: Text with Media
-description: Pairs a section heading and formatted copy with an image or composed media.
+description: Pairs a section heading and formatted copy with an image, video, or composed media.
 group: Components
 status: stable
 props:
@@ -59,15 +59,27 @@ props:
     text_with_media__media_alignment:
       type: [string, 'null']
       title: Media alignment
-      description: Side of the media in the two-column layout.
+      description: Side of the media on wider containers.
       enum: [left, right, null]
       default: left
     text_with_media__focus:
       type: [string, 'null']
       title: Column emphasis
-      description: Use equal columns or give the image or text a wider column.
+      description: Use equal proportions or give the media or text more width.
       enum: [equal, media, text, null]
       default: equal
+    text_with_media__display:
+      type: [string, 'null']
+      title: Display
+      description: Arrange the copy beside the media, wrap the copy around it, or give the copy a spotlight panel.
+      enum: [side-by-side, text-wrap, spotlight, null]
+      default: side-by-side
+    text_with_media__media_type:
+      type: [string, 'null']
+      title: Media type
+      description: Select an image or a video when the media slot is empty.
+      enum: [image, video, null]
+      default: image
     text_with_media__image__src:
       type: [string, 'null']
       title: Image source
@@ -113,6 +125,110 @@ props:
       title: Image credit
       description: Optional visible attribution below the image.
       default: null
+    text_with_media__video__type:
+      type: [string, 'null']
+      title: Player
+      description: Select HTML video sources or an embedded player.
+      enum: [html5, embed, null]
+      default: html5
+    text_with_media__video__title:
+      type: [string, 'null']
+      title: Video title
+      description: Accessible name describing the video.
+      default: 'Video player'
+      examples: ['A bee on a flower']
+    text_with_media__video__sources:
+      type: [array, 'null']
+      title: Video sources
+      description: Ordered HTML video source URLs and optional media types.
+      default: []
+      examples:
+        - - src: https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4
+            type: video/mp4
+      items:
+        type: object
+        required: [src]
+        properties:
+          src:
+            type: string
+          type:
+            type: [string, 'null']
+    text_with_media__video__tracks:
+      type: [array, 'null']
+      title: Text tracks
+      description: WebVTT captions, subtitles, descriptions, chapters, or metadata.
+      default: []
+      examples:
+        - - src: assets/video/flower.en.vtt
+            kind: captions
+            srclang: en
+            label: English
+            default: true
+      items:
+        type: object
+        required: [src]
+        properties:
+          src:
+            type: string
+          kind:
+            enum: [captions, subtitles, descriptions, chapters, metadata, null]
+          srclang:
+            type: [string, 'null']
+          label:
+            type: [string, 'null']
+          default:
+            type: [boolean, 'null']
+    text_with_media__video__poster:
+      type: [string, 'null']
+      title: Poster URL
+      description: Native poster image to show before a video plays.
+      default: null
+    text_with_media__video__embed_url:
+      type: [string, 'null']
+      title: Embed URL
+      description: Relative or HTTP URL for a trusted video player.
+      default: null
+    text_with_media__video__aspect_ratio:
+      type: [string, 'null']
+      title: Embed aspect ratio
+      description: Ratio of the responsive embedded player.
+      enum: ['16:9', '4:3', '1:1', null]
+      default: '16:9'
+    text_with_media__video__autoplay:
+      type: [boolean, 'null']
+      title: Background playback
+      description: Play muted HTML video when the viewer allows automatic motion.
+      default: false
+    text_with_media__video__loop:
+      type: [boolean, 'null']
+      title: Loop
+      description: Restart native playback at the end of the video.
+      default: false
+    text_with_media__video__caption:
+      type: [string, 'null']
+      title: Caption
+      description: Visible caption below the player. A caption or credit creates a figure.
+      default: null
+    text_with_media__video__credit:
+      type: [string, 'null']
+      title: Credit
+      description: Visible attribution or copyright notice.
+      default: null
+    text_with_media__video__unsupported_text:
+      type: [string, 'null']
+      title: Video support message
+      description: Text for browsers without a video player.
+      default: 'Your browser does not support HTML video.'
+    text_with_media__video__play_label:
+      type: [string, 'null']
+      title: Play label
+      description: Text on the video play control.
+      default: 'Play video'
+    text_with_media__video__pause_label:
+      type: [string, 'null']
+      title: Pause label
+      description: Text on the video pause control.
+      default: 'Pause video'
     text_with_media__width:
       type: [string, 'null']
       title: Container width
@@ -202,4 +318,4 @@ props:
 slots:
   text_with_media__media_content:
     title: Media content
-    description: Replaces the default image with rendered media.
+    description: Rendered media to use in place of the generated image or video.

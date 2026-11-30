@@ -459,7 +459,7 @@
         {
           "name": "text-with-media",
           "structure": "components",
-          "dependency": ["cta", "heading", "image", "text"]
+          "dependency": ["cta", "heading", "image", "text", "video"]
         },
         {
           "name": "video",

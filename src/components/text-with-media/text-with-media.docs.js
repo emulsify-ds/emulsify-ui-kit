@@ -7,49 +7,67 @@ export default {
     component: `
 ## Overview
 
-Text with Media pairs a heading and formatted copy with a related image inside a section.
+Use Text with Media for a section where an image or video belongs alongside formatted copy. Choose Side by Side for distinct columns, Text Wrap for copy that flows around media, or Spotlight for an overlapping copy panel.
 
 Use Media Box when a heading and introduction should sit above an image, video, or composed media.
 Use Callout when supporting copy leads to one or two prominent CTA links in a dedicated section.
+Use Hero to introduce the page with its primary heading and optional media.
 
 ## Anatomy & composition
 
-The copy can include an overline and up to two actions. Supply image props for the built-in Image component or fill the \`text_with_media__media_content\` slot with composed media. Image captions and credits render in a figure.
+The header contains the optional overline and heading. The media follows, and the body contains the formatted copy and up to two actions. This source order is the same for every display. Select Image or Video with \`text_with_media__media_type\`, or pass composed media through \`text_with_media__media_content\` to replace the built-in media. Captions and credits render with their media in a figure.
 
 ## Variants
 
-Set \`text_with_media__media_alignment\` to \`left\` or \`right\`. At the medium container breakpoint, \`text_with_media__focus\` assigns equal columns or gives the image or text more width. Below that breakpoint, the copy stacks above the media.
+Choose a display with \`text_with_media__display\`.
+
+- **Side by Side** centers the header and body beside the media at the medium container breakpoint. This is the default.
+- **Text Wrap** floats the media ahead of the body so paragraphs flow alongside and beneath it.
+- **Spotlight** gives the media a wider column and frames the copy in a panel with an overlapping edge.
+
+Set \`text_with_media__media_alignment\` to \`left\` or \`right\` and use \`text_with_media__focus\` to adjust the width balance with \`equal\`, \`media\`, or \`text\`. These choices take effect at the medium container breakpoint. Below it, the header, full-width media, and body stack in order. The media type defaults to \`image\`. With \`video\`, pass native sources and tracks or an embed URL and player title.
 
 ## Accessibility
 
-Choose the heading level from the page outline. Provide descriptive alternative text for an informative image. Set \`text_with_media__image__decorative\` only for an image whose removal leaves the meaning unchanged. The copy comes first in reading and focus order for either alignment. Keep any controls in composed media operable by keyboard.
+Choose the heading level from the page outline. The heading comes first in every display, followed by the media and body. Provide descriptive alternative text for an informative image. Set \`text_with_media__image__decorative\` only for an image whose removal leaves the meaning unchanged.
 
-The source preserves the reading order regardless of the visual placement. Text and native links render without JavaScript. Add any meaningful media alternatives in the component or the supplied media slot.
+Give every native or embedded player a descriptive title. Supply WebVTT caption tracks for native video and choose an embedded player with accessible captions and keyboard controls. Spotlight keeps captions, credits, and player controls visible. Text Wrap stacks the media at full width as zoom reduces the available space. Keep any controls in composed media operable by keyboard.
 
 ### Testing checklist
 
-- Use the keyboard to tab through copy links and any media controls for each alignment and verify focus order.
-- With a screen reader, check the heading, body order, and media text alternatives.
-- At 400% zoom, make sure text and media stack in a readable order without horizontal scrolling.
-- Check contrast for text, links, and focus indicators against the enclosing surface in light and dark themes.
+- Switch among all three displays and both media alignments. With a screen reader, check that the heading precedes the media and body.
+- Tab through native and embedded players and the action links. Check the video name, keyboard playback, caption track, and visible focus.
+- Check that Spotlight leaves captions, credits, and controls clear at every size.
+- At 400% zoom, verify that the displays stack in a readable order without horizontal scrolling. Check that Text Wrap gives the media the full width.
+- Check text, link, and focus contrast in both themes, including text against the Spotlight panel.
 
 ## Content guidelines
 
-Use a concise heading, a short block of formatted copy, and media that supports the topic. Give each action a distinct label that describes its destination.
+Use a concise heading and media that supports the topic. Give Text Wrap enough copy to flow past the media, and keep Spotlight copy short enough to scan in a panel. Add any needed caption and credit. Give each action a distinct label that describes its destination.
 
 ## Integration
 
-Pass slot variables by name when including this component (\`text_with_media__media_content\`). Drupal themes with \`enforce_prop_schemas: true\` can use these slots.
+Include \`'emulsify-ui-kit:text-with-media'\` with an isolated context. The Emulsify CLI rewrites the component ID prefix to the receiving project's machine name. Pass \`text_with_media__media_content\` by name to supply complete media markup. Use the shared Container props for width, theme, spacing, and a section anchor. Pass action items as objects with \`content\`, \`url\`, and optional \`icon\` and \`icon_position\` keys.
 
 ### Drupal
 
-In a Drupal template, pass the CMS attributes as \`text_with_media__attributes: attributes.toArray()\` and isolate the component's context.
+Pass the CMS attributes as \`text_with_media__attributes: attributes.toArray()\` and supply processed body content. For images, map the media file URL and alternative text to \`text_with_media__image__src\` and \`text_with_media__image__alt\`. For video, map the file URL and MIME type to a sources list and the caption file to a tracks list. Drupal themes can enforce prop schemas with \`enforce_prop_schemas: true\`.
 
-Include \`'emulsify-ui-kit:text-with-media'\` and pass the heading and processed text field. Use the shared container props for width, theme, vertical spacing, and a section anchor. Pass action items as objects with \`content\`, \`url\`, and optional \`icon\` and \`icon_position\` keys.
+\`\`\`twig
+{{ include('emulsify-ui-kit:text-with-media', {
+  text_with_media__attributes: attributes.toArray(),
+  text_with_media__heading: section_heading,
+  text_with_media__text: section_copy,
+  text_with_media__media_type: 'video',
+  text_with_media__video__title: video_title,
+  text_with_media__video__sources: [{ src: video_url, type: video_mime_type }],
+  text_with_media__video__tracks: caption_tracks,
+}, with_context: false) }}
+\`\`\`
 
 ### WordPress
 
-Map a block's heading, processed copy, and attachment metadata. Use the media slot for custom markup.
+Map a block's heading, processed copy, and image attachment URL, alternative text, and caption. For a video attachment, pass \`text_with_media__media_type: 'video'\`, the title, and the source and caption track lists. For a trusted embedded player, set \`text_with_media__video__type: 'embed'\` and map its URL to \`text_with_media__video__embed_url\`.
 
 \`\`\`twig
 {{ include('emulsify-ui-kit:text-with-media', {
@@ -57,16 +75,23 @@ Map a block's heading, processed copy, and attachment metadata. Use the media sl
   text_with_media__text: block_copy,
   text_with_media__image__src: image_url,
   text_with_media__image__alt: image_alt,
+  text_with_media__image__caption: image_caption,
 }, with_context: false) }}
 \`\`\`
 
 ## Theming
 
-The shared container applies the theme and inherited color roles. Set \`--grid-spacing\` to customize the space between the columns.
+The shared Container applies inherited color roles. Set \`--grid-spacing\` to customize the Side by Side gutter. Spotlight exposes these hooks on the wrapper or an ancestor.
+
+- \`--text-with-media-spotlight-overlap\` sets the shared width of the media and panel. It defaults to spacing steps 32, 48, and 64 at the medium, large, and extra-large container breakpoints and is capped at 12% of the content width.
+- \`--text-with-media-spotlight-background\` defaults to the theme's \`--clr-background\`.
+- \`--text-with-media-spotlight-shadow\` defaults to a shadow mixed from the theme's \`--clr-body\`.
+
+Check the contrast of panel content after overriding the background.
 
 ## Changes from 1.x
 
-Use \`text_with_media__media_alignment\` for the old position prop and \`text_with_media__media_content\` for the old image slot. Pass multiple actions through \`text_with_media__ctas\`. Captions and credits use the image props and appear when supplied. Provide a source and alternative text or fill the media slot to render media.
+The image-only section is now Text with Media. Use \`text-with-media\` as the component ID suffix and \`text_with_media__\` as the prop prefix. Map the old position prop to \`text_with_media__media_alignment\` and the old image slot to \`text_with_media__media_content\`. Replace the focus value \`image\` with \`media\`, and pass actions through \`text_with_media__ctas\`. On narrow containers, the media now sits between the heading and body. Use \`text_with_media__display\` to choose a layout and \`text_with_media__media_type\` to select built-in video.
 `,
   },
 };
