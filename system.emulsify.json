@@ -93,16 +93,22 @@
           "description": "Style Dictionary settings for generating the Base tokens."
         },
         {
+          "name": "example-audio-chime",
+          "path": "./assets/audio/waveform-demo.mp3",
+          "destinationPath": "./assets/audio/waveform-demo.mp3",
+          "description": "Nine-second chime for the Audio Player stories."
+        },
+        {
           "name": "example-audio-mp3",
           "path": "./assets/audio/ball.mp3",
           "destinationPath": "./assets/audio/ball.mp3",
-          "description": "MP3 source for the Audio Player example."
+          "description": "Bouncing-ball audio sample in MP3 format."
         },
         {
           "name": "example-audio-ogg",
           "path": "./assets/audio/ball.ogg",
           "destinationPath": "./assets/audio/ball.ogg",
-          "description": "Ogg source for the Audio Player example."
+          "description": "Bouncing-ball audio sample in Ogg format."
         },
         {
           "name": "example-flower-captions",
@@ -268,7 +274,8 @@
         {
           "name": "audio-player",
           "structure": "components",
-          "dependency": []
+          "dependency": [],
+          "npmDependencies": { "@arraypress/waveform-player": "^2.1.0" }
         },
         {
           "name": "banner",

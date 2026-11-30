@@ -66,6 +66,7 @@
     ]
   },
   "dependencies": {
+    "@arraypress/waveform-player": "^2.1.0",
     "@emulsify/core": "^4.5.2"
   },
   "devDependencies": {

@@ -609,7 +609,7 @@
     {
       "name": "audio-player",
       "title": "Audio Player",
-      "description": "Native audio playback with an optional link to a transcript.",
+      "description": "Interactive audio waveform with native playback as a fallback and an optional transcript link.",
       "group": "Components",
       "status": "stable",
       "path": "src/components/audio-player",
@@ -623,6 +623,17 @@
           "title": "Classes",
           "description": "Additional classes for the player wrapper.",
           "required": false
+        },
+        {
+          "name": "audio_player__artist",
+          "type": [
+            "string",
+            "null"
+          ],
+          "title": "Artist",
+          "description": "Creator or performer credited in the info row.",
+          "required": false,
+          "default": null
         },
         {
           "name": "audio_player__attributes",
@@ -654,6 +665,17 @@
           "title": "Parent block",
           "description": "Optional parent BEM block name.",
           "required": false
+        },
+        {
+          "name": "audio_player__error_text",
+          "type": [
+            "string",
+            "null"
+          ],
+          "title": "Audio error message",
+          "description": "Message announced and shown if the recording cannot load.",
+          "required": false,
+          "default": "Unable to load audio"
         },
         {
           "name": "audio_player__fallback_link_text",
@@ -699,6 +721,17 @@
           "required": false
         },
         {
+          "name": "audio_player__mute_label",
+          "type": [
+            "string",
+            "null"
+          ],
+          "title": "Mute label",
+          "description": "Accessible name of the mute toggle when a recording starts muted.",
+          "required": false,
+          "default": "Mute"
+        },
+        {
           "name": "audio_player__muted",
           "type": [
             "boolean",
@@ -721,6 +754,28 @@
           "default": false
         },
         {
+          "name": "audio_player__pause_label",
+          "type": [
+            "string",
+            "null"
+          ],
+          "title": "Pause label",
+          "description": "Accessible name of the play control while audio is playing.",
+          "required": false,
+          "default": "Pause"
+        },
+        {
+          "name": "audio_player__play_label",
+          "type": [
+            "string",
+            "null"
+          ],
+          "title": "Play label",
+          "description": "Accessible name of the play control while playback is paused.",
+          "required": false,
+          "default": "Play"
+        },
+        {
           "name": "audio_player__preload",
           "type": [
             "string",
@@ -738,6 +793,72 @@
           "default": "none"
         },
         {
+          "name": "audio_player__seek_label",
+          "type": [
+            "string",
+            "null"
+          ],
+          "title": "Seek label",
+          "description": "Accessible name of the waveform seek slider.",
+          "required": false,
+          "default": "Seek"
+        },
+        {
+          "name": "audio_player__seek_value_label",
+          "type": [
+            "string",
+            "null"
+          ],
+          "title": "Seek value label",
+          "description": "Spoken time format with %1$s for the current time and %2$s for the total time.",
+          "required": false,
+          "default": "%1$s of %2$s"
+        },
+        {
+          "name": "audio_player__show_hover_time",
+          "type": [
+            "boolean",
+            "null"
+          ],
+          "title": "Hover time",
+          "description": "Show a time preview when a pointer hovers over the waveform.",
+          "required": false,
+          "default": true
+        },
+        {
+          "name": "audio_player__show_info",
+          "type": [
+            "boolean",
+            "null"
+          ],
+          "title": "Info row",
+          "description": "Show the recording information and any time or volume controls beneath the waveform.",
+          "required": false,
+          "default": true
+        },
+        {
+          "name": "audio_player__show_play_button",
+          "type": [
+            "boolean",
+            "null"
+          ],
+          "title": "Play button",
+          "description": "Show the separate play and pause button beside the waveform.",
+          "required": false,
+          "default": true
+        },
+        {
+          "name": "audio_player__show_time",
+          "type": [
+            "boolean",
+            "null"
+          ],
+          "title": "Time",
+          "description": "Show current and total time when the info row is visible.",
+          "required": false,
+          "default": true
+        },
+        {
           "name": "audio_player__sources",
           "type": [
             "array",
@@ -747,6 +868,17 @@
           "description": "Ordered audio URLs or source objects for different formats.",
           "required": false,
           "default": []
+        },
+        {
+          "name": "audio_player__title",
+          "type": [
+            "string",
+            "null"
+          ],
+          "title": "Recording title",
+          "description": "Recording title in the info row. Defaults to the player label when omitted.",
+          "required": false,
+          "default": null
         },
         {
           "name": "audio_player__transcript_label",
@@ -780,10 +912,42 @@
           "description": "Text for browsers without the audio player when downloads are disabled.",
           "required": false,
           "default": "Your browser does not support audio playback."
+        },
+        {
+          "name": "audio_player__volume_label",
+          "type": [
+            "string",
+            "null"
+          ],
+          "title": "Volume label",
+          "description": "Accessible name of the volume slider when a recording starts muted.",
+          "required": false,
+          "default": "Volume"
+        },
+        {
+          "name": "audio_player__waveform_style",
+          "type": [
+            "string",
+            "null"
+          ],
+          "title": "Waveform style",
+          "description": "Visual style of the waveform.",
+          "required": false,
+          "enum": [
+            "mirror",
+            "bars",
+            "line",
+            "blocks",
+            "dots",
+            "seekbar",
+            null
+          ],
+          "default": "mirror"
         }
       ],
       "slots": [],
       "includes": [],
+      "behavior": "emulsifyAudioPlayer",
       "docs": "src/components/audio-player/audio-player.docs.js"
     },
     {
