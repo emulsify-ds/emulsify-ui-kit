@@ -82,7 +82,7 @@ Start new components with `npm run new:component -- <name>`. Replace each `TODO(
 ## Components with npm packages
 
 - Declare packages on component entries and match the effective range in the root `package.json` dependencies. Name each package in the component's Integration section. The contract limits a runtime package to one importing component directory.
-- When install directories nest, declare the package on each applicable component entry. The CLI follows component dependencies. The 2.0 kit ships without any component npm declarations.
+- When install directories nest, declare the package on each applicable component entry. The CLI follows component dependencies. Audio Player declares `@arraypress/waveform-player` and demonstrates the package contract.
 - Installed stories, docs, and tests can import local files, Emulsify Core, and packages their component declares. Tests can also import Node built-ins. Keep Base and Layout runtime imports local. Shared helpers can import Emulsify Core.
 - Follow the installation, review, and build instructions in the [component npm package guide](docs/component-npm-packages.md).
 
@@ -356,7 +356,7 @@ The generated token maps supply spacing, breakpoints, and typography. The global
 - Drupal validates props, applies component YAML defaults, and passes `NULL` for empty fields. Storybook skips validation and default application. Type optional props as nullable and normalize them before passing them to strictly typed children.
 - Restart Storybook after adding a component because it discovers CSS at startup.
 - `breakpoint()` emits `@container` queries. Give the component an ancestor with `container-type` because queries never match the element that establishes the container. Pass `$media: true` for viewport rules.
-- The first `npmDependencies` entry requires Emulsify CLI 2.5.0 or later everywhere this system is installed.
+- Audio Player's `npmDependencies` entry requires a CLI that understands package declarations even if you install other components only. Use Emulsify CLI 2.5.1 or later to install this system and rewrite its component IDs.
 
 ## Accessibility baseline
 

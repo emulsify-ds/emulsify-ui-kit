@@ -58,6 +58,8 @@ Emulsify CLI 2.5.1 or later installs \`@arraypress/waveform-player\` with this c
 
 In a Drupal template, pass the CMS attributes as \`audio_player__attributes: attributes.toArray()\` and isolate the component's context.
 
+Drupal discovers component assets beside the component metadata. If the theme emits assets separately under \`dist/js\` and \`dist/css\`, attach Audio Player's built script and stylesheet through a theme library. Give that library the \`core/drupal\` and \`core/once\` dependencies.
+
 Pass \`audio_player__sources\` as source URLs or objects with \`src\` and an optional MIME \`type\`. Set \`audio_player__transcript_url\` to a page or an anchor containing the transcript.
 
 \`\`\`twig

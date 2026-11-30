@@ -2,7 +2,7 @@
 
 ## Requirements
 
-Use Node.js 24.13.0 or later and install the system with Emulsify CLI 2.5.1 or later. That release rewrites component IDs to the project's machine name. The CLI also supports component `npmDependencies`. The kit's 2.0 manifest has no package declarations. [CLI 2.5.1 release notes](https://github.com/emulsify-ds/emulsify-cli/releases/tag/v2.5.1) · [Component npm package guide](component-npm-packages.md)
+Use Node.js 24.13.0 or later and install the system with Emulsify CLI 2.5.1 or later. That release rewrites component IDs to the project's machine name. The CLI installs `@arraypress/waveform-player` when it installs Audio Player. If you copy source by hand, install `@arraypress/waveform-player@^2.1.0` in your theme before building. [CLI 2.5.1 release notes](https://github.com/emulsify-ds/emulsify-cli/releases/tag/v2.5.1) · [Component npm package guide](component-npm-packages.md)
 
 To rebuild tokens in an installed theme, add `style-dictionary` and `@tokens-studio/sd-transforms` as development dependencies. [Theme token setup](../README.md#rebuild-tokens-in-an-installed-theme)
 
@@ -246,8 +246,15 @@ The component Docs tab now calls this section **Integration**. The **Drupal** an
 | --- | --- |
 | `announcement__dismiss_label` | Dismiss announcement |
 | `aside__fallback_label` | Related information |
+| `audio_player__error_text` | Unable to load audio |
 | `audio_player__fallback_link_text` | Your browser does not support audio playback. Open the audio file. |
+| `audio_player__mute_label` | Mute |
+| `audio_player__pause_label` | Pause |
+| `audio_player__play_label` | Play |
+| `audio_player__seek_label` | Seek |
+| `audio_player__seek_value_label` | `%1$s of %2$s` |
 | `audio_player__unsupported_text` | Your browser does not support audio playback. |
+| `audio_player__volume_label` | Volume |
 | `banner__video__pause_label` | Pause video |
 | `banner__video__play_label` | Play video |
 | `banner__video__unsupported_text` | Your browser does not support HTML video. |
@@ -553,6 +560,7 @@ Media stacks below the copy on narrow sections and sits beside it at wider width
 - Rename `audio_content` to `audio_player__sources`. Pass media URLs or `{ src, type? }` objects in playback preference order.
 - Replace `preload`, `loop`, `muted`, and `no_download` with their `audio_player__` equivalents. Pass `additional_attributes` as `audio_player__attributes`. Remove `autoplay`; playback starts with the listener.
 - Add `audio_player__transcript_url` and an optional `audio_player__transcript_label` to point to the transcript.
+- Build the theme with Audio Player's npm dependency to enable the waveform controls. The component still renders a native `<audio controls>` player on the server. Use `audio_player__waveform_style` for its appearance and the `audio_player__show_*` props to control which parts are visible. Pass the title and credited artist for the info row and translate the new labels at the integration boundary.
 
 ### Logo
 
