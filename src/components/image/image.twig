@@ -13,8 +13,10 @@
  # - image__loading: Use eager for an image above the fold.
  # - image__title: Optional supplementary title for the image.
  # - image__url: Relative or HTTP destination for an image that serves as a link.
- # - image__caption: Visible caption. A caption or credit creates a figure.
- # - image__credit: Visible attribution or copyright notice.
+ # - image__show_caption: Display the caption when caption text is available.
+ # - image__caption: Visible caption. A shown caption or credit creates a figure.
+ # - image__show_credit: Display the credit when credit text is available.
+ # - image__credit: Visible attribution or copyright notice. A shown caption or credit creates a figure.
  # - image__blockname: Parent block for the BEM image class.
  # - image__modifiers: BEM modifiers for the image.
  # - image__additional_classes: Extra classes applied to the image element.
@@ -32,7 +34,9 @@
   {% if urls.is_safe(image__url, ['http', 'https']) != 'safe' %}
     {% set image__url = null %}
   {% endif %}
-  {% set image__has_figure = image__caption|default('')|trim or image__credit|default('')|trim %}
+  {% set image__has_caption = image__show_caption is not same as(false) and image__caption|default('')|trim is not empty %}
+  {% set image__has_credit = image__show_credit is not same as(false) and image__credit|default('')|trim is not empty %}
+  {% set image__has_figure = image__has_caption or image__has_credit %}
   {% set image__has_link = image__url and not image__decorative %}
   {% set image__has_picture = image__sources is not empty %}
   {% set image__root = image__has_figure ? 'figure' : (image__has_link ? 'link' : (image__has_picture ? 'picture' : 'img')) %}
@@ -101,10 +105,11 @@
       {{ image__media }}
       {% set image__caption_attributes = { class: bem('caption', [], image__base_class) } %}
       <figcaption {{ add_attributes(image__caption_attributes) }}>
-        {% if image__caption|default('')|trim %}
-          <span>{{ image__caption|e('html', null, true) }}</span>
+        {% if image__has_caption %}
+          {% set image__caption_text_attributes = { class: bem('caption-text', [], image__base_class) } %}
+          <span {{ add_attributes(image__caption_text_attributes) }}>{{ image__caption|e('html', null, true) }}</span>
         {% endif %}
-        {% if image__credit|default('')|trim %}
+        {% if image__has_credit %}
           {% set image__credit_attributes = { class: bem('credit', [], image__base_class) } %}
           <span {{ add_attributes(image__credit_attributes) }}>{{ image__credit|e('html', null, true) }}</span>
         {% endif %}

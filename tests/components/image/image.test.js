@@ -57,16 +57,59 @@ it('provides one picture fallback for art direction', () => {
   expect(element.querySelector('img').getAttribute('src')).toBe('/camera.png');
 });
 
-it.each(['image__caption', 'image__credit'])(
-  'creates a figure when %s is given',
-  (field) => {
-    const element = render({ [field]: 'A visible note' });
+it.each([
+  ['image__caption', '.image__caption-text'],
+  ['image__credit', '.image__credit'],
+])('creates a figure by default when %s has text', (field, selector) => {
+  const element = render({ [field]: 'A visible note' });
+  expect(element.tagName).toBe('FIGURE');
+  expect(
+    element.querySelector(`figcaption > span${selector}`).textContent,
+  ).toBe('A visible note');
+});
+
+it.each([
+  ['image__show_caption', 'Photo caption', 'Photo credit'],
+  ['image__show_credit', 'Photo credit', 'Photo caption'],
+])(
+  'keeps a figure for the visible note when %s is false',
+  (flag, hiddenNote, visibleNote) => {
+    const element = render({
+      image__caption: 'Photo caption',
+      image__credit: 'Photo credit',
+      [flag]: false,
+    });
+
     expect(element.tagName).toBe('FIGURE');
-    expect(element.querySelector('figcaption').textContent.trim()).toBe(
-      'A visible note',
-    );
+    const figcaption = element.querySelector('figcaption');
+    expect(figcaption.textContent).not.toContain(hiddenNote);
+    expect(figcaption.textContent.trim()).toBe(visibleNote);
   },
 );
+
+it('renders an image with its attributes when both notes are hidden', () => {
+  const element = render({
+    image__show_caption: false,
+    image__caption: 'Photo caption',
+    image__show_credit: false,
+    image__credit: 'Photo credit',
+    image__attributes: { id: 'camera' },
+  });
+
+  expect(element.tagName).toBe('IMG');
+  expect(element.id).toBe('camera');
+});
+
+it('renders an image alone when enabled notes are blank', () => {
+  const element = render({
+    image__show_caption: true,
+    image__caption: '  ',
+    image__show_credit: true,
+    image__credit: '',
+  });
+
+  expect(element.tagName).toBe('IMG');
+});
 
 it('renders a linked image without a figure when there is no visible note', () => {
   expect(render({ image__url: '/events' }).tagName).toBe('A');

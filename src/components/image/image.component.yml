@@ -88,16 +88,30 @@ props:
       title: Destination URL
       description: Relative or HTTP destination for an image that serves as a link.
       default: null
+    image__show_caption:
+      type: [boolean, 'null']
+      title: Show caption
+      description: Display the caption when caption text is available.
+      default: true
+      examples: [true]
     image__caption:
       type: [string, 'null']
       title: Caption
-      description: Visible caption. A caption or credit creates a figure.
+      description: Visible caption. A shown caption or credit creates a figure.
       default: null
+      examples: ['A camera set up for a location shoot.']
+    image__show_credit:
+      type: [boolean, 'null']
+      title: Show credit
+      description: Display the credit when credit text is available.
+      default: true
+      examples: [true]
     image__credit:
       type: [string, 'null']
       title: Credit
-      description: Visible attribution or copyright notice.
+      description: Visible attribution or copyright notice. A shown caption or credit creates a figure.
       default: null
+      examples: ['UI Kit example image']
     image__blockname:
       type: [string, 'null']
       title: Parent block

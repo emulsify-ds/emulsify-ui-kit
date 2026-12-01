@@ -97,6 +97,7 @@ export const WithMedia = {
     mediaImage: {
       ...argsFromSchema(imageSchema.props),
       image__caption: 'A camera from the collection.',
+      image__credit: null,
     },
     themeVariation: 'dark',
   },

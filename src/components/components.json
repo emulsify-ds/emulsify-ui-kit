@@ -4083,7 +4083,7 @@
             "null"
           ],
           "title": "Caption",
-          "description": "Visible caption. A caption or credit creates a figure.",
+          "description": "Visible caption. A shown caption or credit creates a figure.",
           "required": false,
           "default": null
         },
@@ -4094,7 +4094,7 @@
             "null"
           ],
           "title": "Credit",
-          "description": "Visible attribution or copyright notice.",
+          "description": "Visible attribution or copyright notice. A shown caption or credit creates a figure.",
           "required": false,
           "default": null
         },
@@ -4145,6 +4145,28 @@
           "title": "Modifiers",
           "description": "BEM modifiers for the image.",
           "required": false
+        },
+        {
+          "name": "image__show_caption",
+          "type": [
+            "boolean",
+            "null"
+          ],
+          "title": "Show caption",
+          "description": "Display the caption when caption text is available.",
+          "required": false,
+          "default": true
+        },
+        {
+          "name": "image__show_credit",
+          "type": [
+            "boolean",
+            "null"
+          ],
+          "title": "Show credit",
+          "description": "Display the credit when credit text is available.",
+          "required": false,
+          "default": true
         },
         {
           "name": "image__sizes",
