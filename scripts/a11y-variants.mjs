@@ -75,6 +75,10 @@ const openedStates = {
     trigger: '.js-tabs__tab[aria-selected="false"]',
     updated: '[aria-selected="true"]',
   },
+  'components-video--video': {
+    trigger: '.js-video__play',
+    target: '.js-video__placeholder[data-video-dismissed]',
+  },
   'components-status--dismissible': {
     trigger: '.js-status__dismiss',
     target: '.js-status__message[hidden]',
