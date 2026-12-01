@@ -7,16 +7,22 @@
  # - video__sources: Ordered HTML video source URLs and optional media types.
  # - video__tracks: WebVTT captions, subtitles, descriptions, chapters, or metadata.
  # - video__poster: Native poster image to show before a video plays.
+ # - video__preload: How much of the native video should be fetched before playback.
  # - video__embed_url: Relative or HTTP URL for a trusted video player.
- # - video__aspect_ratio: Ratio of the responsive embedded player.
+ # - video__aspect_ratio: Width-to-height ratio of the native or embedded player.
  # - video__autoplay: Play muted HTML video when the viewer allows automatic motion.
  # - video__loop: Restart native playback at the end of the video.
  # - video__decorative: Hide decorative HTML video from assistive technology while enhanced background playback controls are available.
- # - video__caption: Visible caption below the player. A caption or credit creates a figure.
- # - video__credit: Visible attribution or copyright notice.
+ # - video__show_placeholder: Offer a play overlay before foreground video playback when JavaScript is available.
+ # - video__placeholder_src: Image URL for the play overlay. Falls back to the poster URL.
+ # - video__placeholder_alt: Alternative text for the play overlay image. Leave empty for a decorative image.
+ # - video__show_caption: Display the caption when caption text is available.
+ # - video__caption: Visible caption below the player. A shown caption or credit creates a figure.
+ # - video__show_credit: Display the credit when credit text is available.
+ # - video__credit: Visible attribution or copyright notice. A shown caption or credit creates a figure.
  # - video__unsupported_text: Text for browsers without a video player.
- # - video__play_label: Text on the video play control.
- # - video__pause_label: Text on the video pause control.
+ # - video__play_label: Accessible name of the placeholder play button and paused background toggle.
+ # - video__pause_label: Accessible name of the playing background toggle.
  # - video__blockname: Parent block for the BEM video class.
  # - video__modifiers: BEM modifiers for the video.
  # - video__additional_classes: Extra classes applied to the video wrapper.
@@ -45,11 +51,20 @@
 {% if urls.is_safe(poster, ['http', 'https']) != 'safe' %}
   {% set poster = null %}
 {% endif %}
-{% set video__aspect_ratio = video__aspect_ratio in ['4:3', '1:1'] ? video__aspect_ratio : '16:9' %}
-{% set video__autoplay = video__autoplay is same as(true) %}
+{% set placeholder_src = video__placeholder_src|default('')|trim %}
+{% if urls.is_safe(placeholder_src, ['http', 'https']) != 'safe' %}
+  {% set placeholder_src = poster %}
+{% endif %}
+{% set placeholder_alt = video__placeholder_alt|default('')|trim %}
+{% set video__aspect_ratio = video__aspect_ratio in ['4:3', '1:1', '9:16'] ? video__aspect_ratio : '16:9' %}
+{% set video__preload = video__preload in ['none', 'auto'] ? video__preload : 'metadata' %}
+{% set video__background = video__autoplay is same as(true) and video__type == 'html5' %}
 {% set video__loop = video__loop is same as(true) %}
-{% set video__show_caption = video__caption|default('')|trim or video__credit|default('')|trim %}
-{% set video__tag = video__show_caption ? 'figure' : 'div' %}
+{% set video__has_caption = video__show_caption is not same as(false) and video__caption|default('')|trim is not empty %}
+{% set video__has_credit = video__show_credit is not same as(false) and video__credit|default('')|trim is not empty %}
+{% set video__has_figcaption = video__has_caption or video__has_credit %}
+{% set video__tag = video__has_figcaption ? 'figure' : 'div' %}
+{% set play_label = video__play_label|default('Play video') %}
 
 {% if (video__type == 'embed' and video__embed_url) or sources is not empty %}
   {% set video__attributes = video__attributes|default([]) %}
@@ -58,18 +73,21 @@
   {% set video__classes = video__additional_classes|default([])|merge(video__classes)|merge(video__blockname ? [video__base_class] : [])|merge(['js-video']) %}
   {% set video__attributes = video__attributes|merge({
     class: bem(video__base_class, video__modifiers, video__blockname, video__classes),
-    'data-video-autoplay': video__autoplay and video__type == 'html5' ? 'true' : null,
-    'data-video-decorative': video__decorative is same as(true) and video__autoplay and video__type == 'html5' ? 'true' : null,
+    'data-video-autoplay': video__background ? 'true' : null,
+    'data-video-decorative': video__decorative is same as(true) and video__background ? 'true' : null,
   }) %}
   <{{ video__tag }} {{ add_attributes(video__attributes) }}>
-    {% set video__wrap_attributes = {
-      class: bem('wrap', [], video__base_class),
-      'data-video-ratio': video__type == 'embed' ? video__aspect_ratio : null,
+    {% set video__player_attributes = {
+      class: bem('player', [], video__base_class, ['js-video__player']),
+      'data-video-ratio': video__aspect_ratio,
+      role: 'group',
+      'aria-label': video__title,
+      tabindex: '-1',
     } %}
-    <div {{ add_attributes(video__wrap_attributes) }}>
+    <div {{ add_attributes(video__player_attributes) }}>
       {% if video__type == 'embed' %}
         {% set video__embed_attributes = {
-          class: bem('', [], video__base_class),
+          class: bem('media', [], video__base_class, ['js-video__media']),
           src: video__embed_url,
           title: video__title,
           loading: 'lazy',
@@ -80,9 +98,9 @@
           class: bem('media', [], video__base_class, ['js-video__media']),
           'aria-label': video__title,
           poster: poster,
-          preload: 'metadata',
+          preload: video__preload,
         } %}
-        <video {{ add_attributes(video__media_attributes) }} controls playsinline{% if video__autoplay %} muted{% endif %}{% if video__loop %} loop{% endif %}>
+        <video {{ add_attributes(video__media_attributes) }} controls playsinline{% if video__background %} muted{% endif %}{% if video__loop %} loop{% endif %}>
           {% for source in sources %}
             {% set video__source_attributes = {
               class: bem('', [], video__base_class),
@@ -104,32 +122,65 @@
               <track {{ add_attributes(video__track_attributes) }}{% if track.default is same as(true) %} default{% endif %}>
             {% endif %}
           {% endfor %}
-          {{ video__unsupported_text|default('Your browser does not support HTML video.') }}
+          {{- video__unsupported_text|default('Your browser does not support HTML video.') -}}
         </video>
-        {% if poster or video__autoplay %}
-          {% set play_label = video__play_label|default('Play video') %}
-          {% set video__placeholder_attributes = { class: bem('placeholder', [], video__base_class) } %}
-          <div {{ add_attributes(video__placeholder_attributes) }}>
-            {% set video__play_attributes = {
-              class: bem('play', [], video__base_class, ['js-video__play']),
-              type: 'button',
-              'data-video-play-label': play_label,
-              'data-video-pause-label': video__pause_label|default('Pause video'),
+      {% endif %}
+      {% if video__show_placeholder is same as(true) and not video__background %}
+        {% set video__placeholder_attributes = {
+          class: bem('placeholder', [], video__base_class, ['js-video__placeholder']),
+          hidden: true,
+        } %}
+        <div {{ add_attributes(video__placeholder_attributes) }}>
+          {% if placeholder_src %}
+            {{ include('emulsify-ui-kit:image', {
+              image__src: placeholder_src,
+              image__alt: placeholder_alt,
+              image__decorative: placeholder_alt is empty,
+            }, with_context: false) }}
+          {% endif %}
+          {% set video__play_attributes = {
+            class: bem('play', [], video__base_class, ['js-video__play']),
+            type: 'button',
+          } %}
+          <button {{ add_attributes(video__play_attributes) }}>
+            {% set video__play_label_attributes = {
+              class: bem('play-label', [], video__base_class, ['visually-hidden']),
             } %}
-            <button {{ add_attributes(video__play_attributes) }} hidden>{{ play_label }}</button>
-          </div>
-        {% endif %}
+            <span {{ add_attributes(video__play_label_attributes) }}>{{ play_label|e('html', null, true) }}</span>
+            {% set video__play_icon_attributes = {
+              class: bem('play-icon', [], video__base_class),
+              'aria-hidden': 'true',
+            } %}
+            <span {{ add_attributes(video__play_icon_attributes) }}>
+              {{ include('emulsify-ui-kit:icon', { icon__name: 'play', icon__decorative: true }, with_context: false) }}
+            </span>
+          </button>
+        </div>
+      {% endif %}
+      {% if video__background %}
+        {% set video__controls_attributes = { class: bem('controls', [], video__base_class) } %}
+        <div {{ add_attributes(video__controls_attributes) }}>
+          {% set video__toggle_attributes = {
+            class: bem('toggle', [], video__base_class, ['js-video__toggle']),
+            type: 'button',
+            hidden: true,
+            'data-video-play-label': play_label,
+            'data-video-pause-label': video__pause_label|default('Pause video'),
+          } %}
+          <button {{ add_attributes(video__toggle_attributes) }}>{{ play_label|e('html', null, true) }}</button>
+        </div>
       {% endif %}
     </div>
-    {% if video__show_caption %}
-      {% set video__caption_attributes = { class: bem('caption', [], video__base_class) } %}
-      <figcaption {{ add_attributes(video__caption_attributes) }}>
-        {% if video__caption|default('')|trim %}
-          <span>{{ video__caption|e('html', null, true) }}</span>
+    {% if video__has_figcaption %}
+      {% set video__figcaption_attributes = { class: bem('figcaption', [], video__base_class) } %}
+      <figcaption {{ add_attributes(video__figcaption_attributes) }}>
+        {% if video__has_caption %}
+          {% set video__caption_attributes = { class: bem('caption', [], video__base_class) } %}
+          <span {{ add_attributes(video__caption_attributes) }}>{{ video__caption|e('html', null, true) }}</span>
         {% endif %}
-        {% if video__credit|default('')|trim %}
+        {% if video__has_credit %}
           {% set video__credit_attributes = { class: bem('credit', [], video__base_class) } %}
-          <span {{ add_attributes(video__credit_attributes) }}>{{ video__credit|e('html', null, true) }}</span>
+          <small {{ add_attributes(video__credit_attributes) }}>{{ video__credit|e('html', null, true) }}</small>
         {% endif %}
       </figcaption>
     {% endif %}

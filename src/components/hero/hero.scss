@@ -60,11 +60,10 @@
 
   [data-hero-background-video] {
     .video__media {
-      aspect-ratio: 16 / 9;
       object-fit: cover;
     }
 
-    .video__placeholder {
+    .video__controls {
       inset-block: auto space(12);
       inset-inline: auto space(12);
       transform: none;

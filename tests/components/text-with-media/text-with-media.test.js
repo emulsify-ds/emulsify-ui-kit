@@ -174,7 +174,7 @@ test('forwards the native video source, text track, poster, labels, and credits'
   expect(media.querySelector('.video__credit').textContent).toBe(
     'Workshop team',
   );
-  expect(media.querySelector('button').dataset).toMatchObject({
+  expect(media.querySelector('.js-video__toggle').dataset).toMatchObject({
     videoPlayLabel: 'Play interview',
     videoPauseLabel: 'Pause interview',
   });

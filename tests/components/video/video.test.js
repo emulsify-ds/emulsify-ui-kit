@@ -3,6 +3,7 @@
  */
 
 import { createTwigTestRenderer } from '../../helpers/twig.js';
+import once from '../../../node_modules/@drupal/once/src/once.js';
 
 const { jest } = import.meta;
 const { loadTemplate } = createTwigTestRenderer();
@@ -39,7 +40,7 @@ it('renders native controls, poster, typed sources, and captions', () => {
   expect(english.kind).toBe('captions');
   expect(english.default).toBe(true);
   expect(french.default).toBe(false);
-  expect(figure.querySelector('button').hidden).toBe(true);
+  expect(figure.querySelector('.js-video__play')).toBeNull();
 });
 
 it('renders a named embed with the selected aspect ratio', () => {
@@ -51,7 +52,9 @@ it('renders a named embed with the selected aspect ratio', () => {
 
   expect(element.querySelector('iframe').title).toBe('How to use the camera');
   expect(element.querySelector('iframe').getAttribute('src')).toBe('/film');
-  expect(element.querySelector('.video__wrap').dataset.videoRatio).toBe('4:3');
+  expect(element.querySelector('.js-video__player').dataset.videoRatio).toBe(
+    '4:3',
+  );
 });
 
 it('omits rejected video sources, tracks, and poster images', () => {
@@ -81,17 +84,9 @@ it('omits rejected video sources, tracks, and poster images', () => {
 });
 
 describe('video playback', () => {
-  const bound = new WeakSet();
-  const once = (id, nodes) =>
-    nodes.filter((node) => {
-      if (bound.has(node)) return false;
-      bound.add(node);
-      return true;
-    });
-  once.remove = (id, nodes) => nodes.filter((node) => bound.delete(node));
-
-  let reduceMotion = false;
+  let reduceMotion;
   let motion;
+  let behavior;
 
   beforeAll(async () => {
     globalThis.Drupal = { behaviors: {} };
@@ -102,6 +97,16 @@ describe('video playback', () => {
       return motion;
     });
     await import('../../../src/components/video/video.js');
+    behavior = globalThis.Drupal.behaviors.emulsifyVideo;
+  });
+
+  beforeEach(() => {
+    reduceMotion = false;
+  });
+
+  afterEach(() => {
+    behavior.detach(document, {}, 'unload');
+    document.body.replaceChildren();
   });
 
   afterAll(() => {
@@ -111,57 +116,187 @@ describe('video playback', () => {
   });
 
   function setup(props) {
-    const element = render({ video__poster: '/camera.jpg', ...props });
-    const media = element.querySelector('video');
-    let paused = true;
-    Object.defineProperty(media, 'paused', { get: () => paused });
-    media.play = jest.fn(async () => {
-      paused = false;
-      media.dispatchEvent(new Event('play'));
+    const element = render({
+      video__poster: '/camera.jpg',
+      video__show_placeholder: true,
+      ...props,
     });
-    media.pause = jest.fn(() => {
-      paused = true;
-      media.dispatchEvent(new Event('pause'));
-    });
+    const media = element.querySelector('.js-video__media');
+    if (media instanceof HTMLVideoElement) {
+      let paused = true;
+      Object.defineProperty(media, 'paused', { get: () => paused });
+      media.play = jest.fn(async () => {
+        paused = false;
+        media.dispatchEvent(new Event('play'));
+      });
+      media.pause = jest.fn(() => {
+        paused = true;
+        media.dispatchEvent(new Event('pause'));
+      });
+    }
     return {
       element,
       media,
-      button: element.querySelector('button'),
-      behavior: globalThis.Drupal.behaviors.emulsifyVideo,
+      placeholder: element.querySelector('.js-video__placeholder'),
+      play: element.querySelector('.js-video__play'),
+      toggle: element.querySelector('.js-video__toggle'),
     };
   }
 
-  it('binds once and keeps the play or pause label in sync', () => {
-    const { element, media, button, behavior } = setup();
+  it('attaches one placeholder and transfers focus to the native player on activation', () => {
+    const { element, media, placeholder, play } = setup();
+    // JSDOM lacks native media controls. Supply their focusability in this test.
+    media.tabIndex = 0;
+
+    expect(placeholder.hidden).toBe(true);
+    expect(media.hasAttribute('inert')).toBe(false);
     behavior.attach(element);
     behavior.attach(document);
-    expect(button.hidden).toBe(false);
-    expect(button.textContent).toBe('Play video');
-    button.click();
+
+    expect(once.filter('emulsify-video', element)).toEqual([element]);
+    expect(placeholder.hidden).toBe(false);
+    expect(media.hasAttribute('inert')).toBe(true);
+    play.focus();
+
+    const disabledAtFocus = jest.fn(() => play.disabled);
+    media.addEventListener('focus', disabledAtFocus, { once: true });
+    play.click();
+
+    expect(once.filter('emulsify-video', element)).toEqual([element]);
     expect(media.play).toHaveBeenCalledTimes(1);
-    expect(button.textContent).toBe('Pause video');
-    button.click();
+    expect(disabledAtFocus).toHaveReturnedWith(false);
+    expect(document.activeElement).toBe(media);
+    expect(media.hasAttribute('inert')).toBe(false);
+    expect(placeholder.hasAttribute('data-video-dismissed')).toBe(true);
+    expect(play.disabled).toBe(true);
+    expect(media.controls).toBe(true);
+  });
+
+  it('keeps native controls and focuses the wrapper if playback and native focus are unavailable', async () => {
+    const { element, media, play } = setup();
+    jest.spyOn(media, 'focus').mockImplementation(() => {});
+    media.play.mockRejectedValue(new DOMException('', 'NotAllowedError'));
+    behavior.attach(element);
+    play.focus();
+
+    play.click();
+    await Promise.resolve();
+
+    expect(media.controls).toBe(true);
+    expect(media.hasAttribute('inert')).toBe(false);
+    expect(document.activeElement).toBe(
+      element.querySelector('.js-video__player'),
+    );
+  });
+
+  it('restores the unenhanced state and releases the once key on unload', () => {
+    const { element, media, placeholder, play } = setup();
+    behavior.attach(element);
+    play.click();
+
+    behavior.detach(element, {}, 'move');
+    expect(placeholder.hasAttribute('data-video-dismissed')).toBe(true);
+    behavior.detach(element, {}, 'unload');
+
+    expect(placeholder.hidden).toBe(true);
+    expect(media.hasAttribute('inert')).toBe(false);
+    expect(play.disabled).toBe(false);
+    expect(placeholder.hasAttribute('data-video-dismissed')).toBe(false);
+    expect(once.filter('emulsify-video', element)).toEqual([]);
+    behavior.attach(element);
+    play.click();
+    expect(media.play).toHaveBeenCalledTimes(2);
+  });
+
+  it('enables autoplay and focuses a provider even when its document is inaccessible', () => {
+    const { element, media, play } = setup({
+      video__type: 'embed',
+      video__embed_url: 'https://example.com/film?captions=1#chapter',
+    });
+    jest.spyOn(media, 'contentDocument', 'get').mockImplementation(() => {
+      throw new DOMException('', 'SecurityError');
+    });
+    media.setAttribute('allow', 'fullscreen');
+    behavior.attach(element);
+    play.focus();
+
+    play.click();
+
+    expect(media.getAttribute('allow')).toBe('fullscreen; autoplay');
+    expect(media.src).toBe(
+      'https://example.com/film?captions=1&autoplay=1#chapter',
+    );
+    expect(document.activeElement).toBe(media);
+    expect(play.disabled).toBe(true);
+    behavior.detach(element, {}, 'unload');
+    expect(media.getAttribute('allow')).toBe('fullscreen');
+    expect(media.src).toBe('https://example.com/film?captions=1#chapter');
+  });
+
+  it('restarts and focuses the provider inside a same-origin wrapper', () => {
+    const { element, media, play } = setup({
+      video__type: 'embed',
+      video__embed_url: '/embeds/preview',
+    });
+    const wrapperDocument = media.contentDocument;
+    wrapperDocument.open();
+    wrapperDocument.write(
+      '<iframe src="/provider?quality=hd" allow="fullscreen"></iframe>',
+    );
+    wrapperDocument.close();
+    const provider = wrapperDocument.querySelector('iframe');
+    const focus = jest.spyOn(provider, 'focus');
+    behavior.attach(element);
+    play.focus();
+
+    play.click();
+
+    expect(media.getAttribute('src')).toBe('/embeds/preview');
+    expect(media.getAttribute('allow')).toBe('autoplay');
+    expect(provider.getAttribute('allow')).toBe('fullscreen; autoplay');
+    expect(new URL(provider.src).searchParams.get('quality')).toBe('hd');
+    expect(new URL(provider.src).searchParams.get('autoplay')).toBe('1');
+    expect(focus).toHaveBeenCalledWith({ preventScroll: true });
+    expect(document.activeElement).toBe(media);
+
+    behavior.detach(element, {}, 'unload');
+    expect(media.hasAttribute('allow')).toBe(false);
+    expect(provider.getAttribute('src')).toBe('/provider?quality=hd');
+    expect(provider.getAttribute('allow')).toBe('fullscreen');
+  });
+
+  it('binds the background toggle once and keeps the play or pause label in sync', () => {
+    reduceMotion = true;
+    const { element, media, toggle } = setup({ video__autoplay: true });
+    behavior.attach(element);
+    behavior.attach(document);
+    expect(toggle.hidden).toBe(false);
+    expect(toggle.textContent).toBe('Play video');
+    toggle.click();
+    expect(media.play).toHaveBeenCalledTimes(1);
+    expect(toggle.textContent).toBe('Pause video');
+    toggle.click();
     expect(media.pause).toHaveBeenCalledTimes(1);
-    expect(button.textContent).toBe('Play video');
+    expect(toggle.textContent).toBe('Play video');
   });
 
   it('starts muted background playback only when motion is allowed', () => {
     reduceMotion = true;
     const reduced = setup({ video__autoplay: true });
-    reduced.behavior.attach(document);
+    behavior.attach(document);
     expect(reduced.media.play).not.toHaveBeenCalled();
+    behavior.detach(reduced.element, {}, 'unload');
 
     reduceMotion = false;
     const enabled = setup({ video__autoplay: true });
-    enabled.behavior.attach(document);
+    behavior.attach(document);
     expect(enabled.media.hasAttribute('muted')).toBe(true);
     expect(enabled.media.hasAttribute('autoplay')).toBe(false);
     expect(enabled.media.play).toHaveBeenCalledTimes(1);
   });
 
   it('pauses decorative playback when the motion preference changes', () => {
-    reduceMotion = false;
-    const { element, media, button, behavior } = setup({
+    const { element, media, toggle } = setup({
       video__autoplay: true,
       video__decorative: true,
     });
@@ -170,14 +305,14 @@ describe('video playback', () => {
     behavior.attach(element);
     expect(media.controls).toBe(false);
     expect(media.getAttribute('aria-hidden')).toBe('true');
-    expect(button.hidden).toBe(false);
-    expect(button.textContent).toBe('Pause video');
+    expect(toggle.hidden).toBe(false);
+    expect(toggle.textContent).toBe('Pause video');
 
     const change = new Event('change');
     change.matches = true;
     motion.dispatchEvent(change);
     expect(media.pause).toHaveBeenCalledTimes(1);
-    expect(button.textContent).toBe('Play video');
+    expect(toggle.textContent).toBe('Play video');
 
     behavior.detach(element, {}, 'unload');
     expect(media.controls).toBe(true);
@@ -185,7 +320,7 @@ describe('video playback', () => {
   });
 
   it('exposes the native playback controls when decorative autoplay is blocked', async () => {
-    const { element, media, button, behavior } = setup({
+    const { element, media, toggle } = setup({
       video__autoplay: true,
       video__decorative: true,
     });
@@ -195,6 +330,6 @@ describe('video playback', () => {
 
     expect(media.controls).toBe(true);
     expect(media.hasAttribute('aria-hidden')).toBe(false);
-    expect(button.textContent).toBe('Play video');
+    expect(toggle.textContent).toBe('Play video');
   });
 });

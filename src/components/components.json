@@ -3698,13 +3698,14 @@
             "string",
             "null"
           ],
-          "title": "Embed aspect ratio",
-          "description": "Width-to-height ratio for the embedded player.",
+          "title": "Video aspect ratio",
+          "description": "Width-to-height ratio for the native or embedded player.",
           "required": false,
           "enum": [
             "16:9",
             "4:3",
             "1:1",
+            "9:16",
             null
           ],
           "default": "16:9"
@@ -5290,13 +5291,14 @@
             "string",
             "null"
           ],
-          "title": "Embed aspect ratio",
-          "description": "Ratio of the responsive embedded player.",
+          "title": "Video aspect ratio",
+          "description": "Width-to-height ratio for the native or embedded player.",
           "required": false,
           "enum": [
             "16:9",
             "4:3",
             "1:1",
+            "9:16",
             null
           ],
           "default": "16:9"
@@ -8674,13 +8676,14 @@
             "string",
             "null"
           ],
-          "title": "Embed aspect ratio",
-          "description": "Ratio of the responsive embedded player.",
+          "title": "Video aspect ratio",
+          "description": "Width-to-height ratio for the native or embedded player.",
           "required": false,
           "enum": [
             "16:9",
             "4:3",
             "1:1",
+            "9:16",
             null
           ],
           "default": "16:9"
@@ -8892,13 +8895,14 @@
             "string",
             "null"
           ],
-          "title": "Embed aspect ratio",
-          "description": "Ratio of the responsive embedded player.",
+          "title": "Aspect ratio",
+          "description": "Width-to-height ratio of the native or embedded player.",
           "required": false,
           "enum": [
             "16:9",
             "4:3",
             "1:1",
+            "9:16",
             null
           ],
           "default": "16:9"
@@ -8952,7 +8956,7 @@
             "null"
           ],
           "title": "Caption",
-          "description": "Visible caption below the player. A caption or credit creates a figure.",
+          "description": "Visible caption below the player. A shown caption or credit creates a figure.",
           "required": false,
           "default": null
         },
@@ -8963,7 +8967,7 @@
             "null"
           ],
           "title": "Credit",
-          "description": "Visible attribution or copyright notice.",
+          "description": "Visible attribution or copyright notice. A shown caption or credit creates a figure.",
           "required": false,
           "default": null
         },
@@ -9017,9 +9021,31 @@
             "null"
           ],
           "title": "Pause label",
-          "description": "Text on the video pause control.",
+          "description": "Accessible name of the playing background toggle.",
           "required": false,
           "default": "Pause video"
+        },
+        {
+          "name": "video__placeholder_alt",
+          "type": [
+            "string",
+            "null"
+          ],
+          "title": "Placeholder alternative text",
+          "description": "Alternative text for the play overlay image. Leave empty for a decorative image.",
+          "required": false,
+          "default": ""
+        },
+        {
+          "name": "video__placeholder_src",
+          "type": [
+            "string",
+            "null"
+          ],
+          "title": "Placeholder image URL",
+          "description": "Image URL for the play overlay. Falls back to the poster URL.",
+          "required": false,
+          "default": null
         },
         {
           "name": "video__play_label",
@@ -9028,7 +9054,7 @@
             "null"
           ],
           "title": "Play label",
-          "description": "Text on the video play control.",
+          "description": "Accessible name of the placeholder play button and paused background toggle.",
           "required": false,
           "default": "Play video"
         },
@@ -9042,6 +9068,56 @@
           "description": "Native poster image to show before a video plays.",
           "required": false,
           "default": null
+        },
+        {
+          "name": "video__preload",
+          "type": [
+            "string",
+            "null"
+          ],
+          "title": "Preload",
+          "description": "How much of the native video should be fetched before playback.",
+          "required": false,
+          "enum": [
+            "none",
+            "metadata",
+            "auto",
+            null
+          ],
+          "default": "metadata"
+        },
+        {
+          "name": "video__show_caption",
+          "type": [
+            "boolean",
+            "null"
+          ],
+          "title": "Show caption",
+          "description": "Display the caption when caption text is available.",
+          "required": false,
+          "default": true
+        },
+        {
+          "name": "video__show_credit",
+          "type": [
+            "boolean",
+            "null"
+          ],
+          "title": "Show credit",
+          "description": "Display the credit when credit text is available.",
+          "required": false,
+          "default": true
+        },
+        {
+          "name": "video__show_placeholder",
+          "type": [
+            "boolean",
+            "null"
+          ],
+          "title": "Show placeholder",
+          "description": "Offer a play overlay before foreground video playback when JavaScript is available.",
+          "required": false,
+          "default": false
         },
         {
           "name": "video__sources",
@@ -9083,8 +9159,8 @@
           "description": "Select HTML video sources or an embedded player.",
           "required": false,
           "enum": [
-            "html5",
             "embed",
+            "html5",
             null
           ],
           "default": "html5"
@@ -9102,7 +9178,10 @@
         }
       ],
       "slots": [],
-      "includes": [],
+      "includes": [
+        "icon",
+        "image"
+      ],
       "behavior": "emulsifyVideo",
       "docs": "src/components/video/video.docs.js"
     }

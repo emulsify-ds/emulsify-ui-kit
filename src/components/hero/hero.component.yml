@@ -185,9 +185,9 @@ props:
       default: null
     hero__video__aspect_ratio:
       type: [string, 'null']
-      title: Embed aspect ratio
-      description: Width-to-height ratio for the embedded player.
-      enum: ['16:9', '4:3', '1:1', null]
+      title: Video aspect ratio
+      description: Width-to-height ratio for the native or embedded player.
+      enum: ['16:9', '4:3', '1:1', '9:16', null]
       default: '16:9'
     hero__video__background:
       type: [boolean, 'null']

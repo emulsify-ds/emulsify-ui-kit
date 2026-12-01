@@ -465,7 +465,7 @@
           "name": "video",
           "structure": "components",
           "required": true,
-          "dependency": []
+          "dependency": ["icon", "image"]
         }
       ]
     }
