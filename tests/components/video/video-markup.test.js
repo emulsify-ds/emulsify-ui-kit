@@ -4,7 +4,7 @@
 
 import { createTwigTestRenderer } from '../../helpers/twig.js';
 
-const { loadTemplate } = createTwigTestRenderer();
+const { compileTemplate, loadTemplate } = createTwigTestRenderer();
 const template = loadTemplate('emulsify-ui-kit:video');
 
 function render(props = {}) {
@@ -97,6 +97,60 @@ it('omits unsafe images while keeping the play control', () => {
     root.querySelector('.js-video__play .video__play-label').textContent,
   ).toBe('Play video');
   expect(root.querySelector('video').hasAttribute('poster')).toBe(false);
+});
+
+it('accepts rendered native media in place of the source props', () => {
+  const root = render({
+    video__sources: [],
+    video__embed_url: null,
+    video__media_content:
+      '<div><video controls src="/formatter.mp4"></video></div>',
+  });
+  const media = root.querySelector('.video__media--slotted.js-video__media');
+  const video = media.querySelector('video');
+
+  expect(video.controls).toBe(true);
+  expect(video.getAttribute('src')).toBe('/formatter.mp4');
+  expect(media.hasAttribute('inert')).toBe(false);
+});
+
+it('accepts isolated media and artwork block overrides', () => {
+  const embedded = compileTemplate(`
+    {% embed 'emulsify-ui-kit:video' with {
+      video__type: 'embed',
+      video__title: 'Camera tutorial',
+      video__attributes: { id: 'media-video' },
+      video__show_placeholder: true,
+      video__placeholder_src: '/fallback.png'
+    } only %}
+      {% block video__media_content %}
+        <div><iframe title="Formatter player" src="/provider"></iframe></div>
+      {% endblock %}
+      {% block video__placeholder_content %}
+        <picture><img src="/formatter.jpg" alt=""></picture>
+      {% endblock %}
+    {% endembed %}
+  `);
+  document.body.innerHTML = embedded.render({});
+  const root = document.body.firstElementChild;
+  const placeholder = root.querySelector('.js-video__placeholder');
+
+  expect(root.id).toBe('media-video');
+  expect(root.querySelector('.video__media--slotted iframe').title).toBe(
+    'Formatter player',
+  );
+  expect(placeholder.hidden).toBe(true);
+  expect(
+    placeholder.querySelector('[inert] picture img').getAttribute('src'),
+  ).toBe('/formatter.jpg');
+  expect(placeholder.querySelector('.js-video__play').textContent.trim()).toBe(
+    'Play video',
+  );
+});
+
+it('falls back to generated markup for an empty slot', () => {
+  const root = render({ video__media_content: '  ' });
+  expect(root.querySelector('.js-video__media').tagName).toBe('VIDEO');
 });
 
 it.each([undefined, false])(

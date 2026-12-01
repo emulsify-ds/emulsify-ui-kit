@@ -9177,7 +9177,18 @@
           "default": "Your browser does not support HTML video."
         }
       ],
-      "slots": [],
+      "slots": [
+        {
+          "name": "video__media_content",
+          "title": "Rendered video",
+          "description": "Trusted rendered video or iframe that replaces the generated player."
+        },
+        {
+          "name": "video__placeholder_content",
+          "title": "Rendered placeholder",
+          "description": "Trusted rendered artwork that replaces the generated placeholder image when the overlay is enabled."
+        }
+      ],
       "includes": [
         "icon",
         "image"

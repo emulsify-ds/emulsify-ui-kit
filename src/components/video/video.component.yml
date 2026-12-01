@@ -184,3 +184,10 @@ props:
       type: [object, 'null']
       title: Attributes
       description: Extra attributes applied to the video wrapper.
+slots:
+  video__media_content:
+    title: Rendered video
+    description: Trusted rendered video or iframe that replaces the generated player.
+  video__placeholder_content:
+    title: Rendered placeholder
+    description: Trusted rendered artwork that replaces the generated placeholder image when the overlay is enabled.

@@ -4,6 +4,7 @@
  * Drupal.behaviors.emulsifyVideo uses the emulsify-video once key. Activation
  * of .js-video__play reveals .js-video__media, dismisses .js-video__placeholder
  * via data-video-dismissed, and moves focus to the media or .js-video__player.
+ * A slotted media region may wrap the CMS's video or iframe.
  * .js-video__toggle controls playback according to data-video-autoplay and
  * data-video-decorative, reading data-video-play-label and data-video-pause-label
  * for its name. data-video-playing reflects background playback for styling.
@@ -25,6 +26,27 @@ function videosIn(context) {
   // An Ajax fragment may be the video wrapper itself.
   if (context.matches?.(videoSelector)) videos.unshift(context);
   return videos;
+}
+
+/**
+ * Gets the first video or iframe in a generated or slotted media region.
+ *
+ * @param {Element} region - The media hook or its slotted wrapper.
+ * @returns {HTMLVideoElement|HTMLIFrameElement|undefined} The playback target.
+ */
+function playableMedia(region) {
+  if (region instanceof HTMLVideoElement || region instanceof HTMLIFrameElement)
+    return region;
+
+  // CMS formatters can nest their media without adding kit hooks.
+  for (const element of region.getElementsByTagName('*')) {
+    if (
+      element instanceof HTMLVideoElement ||
+      element instanceof HTMLIFrameElement
+    ) {
+      return element;
+    }
+  }
 }
 
 /**
@@ -166,18 +188,20 @@ async function playNative(media, signal) {
  * Shows the optional placeholder and wires its activation to the player.
  *
  * @param {Element} wrapper - The video component root.
+ * @param {Element} region - The whole media region behind the overlay.
  * @param {HTMLVideoElement|HTMLIFrameElement} media - The underlying media.
  * @param {AbortSignal} signal - Attachment lifetime.
  * @returns {Function|undefined} Restores the unenhanced placeholder.
  */
-function enhancePlaceholder(wrapper, media, signal) {
+function enhancePlaceholder(wrapper, region, media, signal) {
   const player = wrapper.querySelector('.js-video__player');
   const placeholder = wrapper.querySelector('.js-video__placeholder');
   const button = placeholder?.querySelector('.js-video__play');
   if (!player || !button) return;
 
-  // Keep the covered player out of the tab order while its overlay is visible.
-  media.setAttribute('inert', '');
+  // Keep the player and any slotted links out of the tab order while covered.
+  const originalInert = region.getAttribute('inert');
+  region.setAttribute('inert', '');
   placeholder.hidden = false;
   let restoreEmbed;
 
@@ -187,7 +211,7 @@ function enhancePlaceholder(wrapper, media, signal) {
      * Reveals and focuses the player within this user activation.
      */
     () => {
-      media.removeAttribute('inert');
+      region.removeAttribute('inert');
       if (media instanceof HTMLVideoElement) {
         playNative(media, signal);
         focusMedia(media, player);
@@ -210,7 +234,8 @@ function enhancePlaceholder(wrapper, media, signal) {
     placeholder.hidden = true;
     button.disabled = false;
     placeholder.removeAttribute('data-video-dismissed');
-    media.removeAttribute('inert');
+    if (originalInert === null) region.removeAttribute('inert');
+    else region.setAttribute('inert', originalInert);
     restoreEmbed?.();
   };
 }
@@ -226,6 +251,9 @@ function enhancePlaceholder(wrapper, media, signal) {
 function enhanceBackground(wrapper, media, signal) {
   const button = wrapper.querySelector('.js-video__toggle');
   if (!button) return;
+  const originalMuted = media.muted;
+  const originalControls = media.controls;
+  const originalAriaHidden = media.getAttribute('aria-hidden');
 
   /**
    * Keeps the toggle name and styling in sync with actual playback.
@@ -256,6 +284,8 @@ function enhanceBackground(wrapper, media, signal) {
   update();
 
   if (wrapper.dataset.videoAutoplay === 'true') {
+    // CMS-rendered video may not already have the native muted attribute.
+    media.muted = true;
     media.controls = false;
     if (wrapper.dataset.videoDecorative === 'true') {
       media.setAttribute('aria-hidden', 'true');
@@ -277,11 +307,16 @@ function enhanceBackground(wrapper, media, signal) {
   }
 
   /**
-   * Hides the extra toggle and returns control to the native player.
+   * Hides the toggle and restores the caller's native player settings.
    */
   return () => {
     button.hidden = true;
-    showNativeControls(media);
+    // Don't make an automatically started slotted video audible on unload.
+    if (!originalMuted && media.muted && !media.paused) media.pause();
+    media.muted = originalMuted;
+    media.controls = originalControls;
+    if (originalAriaHidden === null) media.removeAttribute('aria-hidden');
+    else media.setAttribute('aria-hidden', originalAriaHidden);
     wrapper.removeAttribute('data-video-playing');
   };
 }
@@ -300,17 +335,20 @@ Drupal.behaviors.emulsifyVideo = {
        * @param {Element} wrapper - Video wrapper marked by once().
        */
       (wrapper) => {
-        const media = wrapper.querySelector('.js-video__media');
-        if (
-          !(media instanceof HTMLVideoElement) &&
-          !(media instanceof HTMLIFrameElement)
-        ) {
-          return;
-        }
+        const region = wrapper.querySelector('.js-video__media');
+        if (!region) return;
+        const media = playableMedia(region);
+        // Let a consent widget or other slot without media manage itself.
+        if (!media) return;
 
         const controller = new AbortController();
         const { signal } = controller;
-        const restorePlaceholder = enhancePlaceholder(wrapper, media, signal);
+        const restorePlaceholder = enhancePlaceholder(
+          wrapper,
+          region,
+          media,
+          signal,
+        );
         const restoreBackground =
           media instanceof HTMLVideoElement
             ? enhanceBackground(wrapper, media, signal)

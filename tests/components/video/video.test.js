@@ -6,15 +6,22 @@ import { createTwigTestRenderer } from '../../helpers/twig.js';
 import once from '../../../node_modules/@drupal/once/src/once.js';
 
 const { jest } = import.meta;
-const { loadTemplate } = createTwigTestRenderer();
+const { compileTemplate, loadTemplate } = createTwigTestRenderer();
 const template = loadTemplate('emulsify-ui-kit:video');
 
-function render(props) {
-  document.body.innerHTML = template.render({
+function render(props, mediaMarkup) {
+  const context = {
     video__title: 'How to use the camera',
     video__sources: [{ src: '/demo.webm', type: 'video/webm' }],
     ...props,
-  });
+  };
+  document.body.innerHTML =
+    mediaMarkup === undefined
+      ? template.render(context)
+      : compileTemplate(
+          `{% set media %}${mediaMarkup}{% endset %}
+          {{ include('emulsify-ui-kit:video', props|merge({ video__media_content: media }), with_context: false) }}`,
+        ).render({ props: context });
   return document.body.firstElementChild;
 }
 
@@ -115,13 +122,20 @@ describe('video playback', () => {
     delete window.matchMedia;
   });
 
-  function setup(props) {
-    const element = render({
-      video__poster: '/camera.jpg',
-      video__show_placeholder: true,
-      ...props,
-    });
-    const media = element.querySelector('.js-video__media');
+  function setup(props, mediaMarkup) {
+    const element = render(
+      {
+        video__poster: '/camera.jpg',
+        video__show_placeholder: true,
+        ...props,
+      },
+      mediaMarkup,
+    );
+    const region = element.querySelector('.js-video__media');
+    const media =
+      mediaMarkup === undefined
+        ? region
+        : region.querySelector('video, iframe');
     if (media instanceof HTMLVideoElement) {
       let paused = true;
       Object.defineProperty(media, 'paused', { get: () => paused });
@@ -136,6 +150,7 @@ describe('video playback', () => {
     }
     return {
       element,
+      region,
       media,
       placeholder: element.querySelector('.js-video__placeholder'),
       play: element.querySelector('.js-video__play'),
@@ -206,6 +221,65 @@ describe('video playback', () => {
     behavior.attach(element);
     play.click();
     expect(media.play).toHaveBeenCalledTimes(2);
+  });
+
+  it('covers the entire slotted region and focuses its nested native video', () => {
+    const { element, region, media, play, placeholder } = setup(
+      { video__sources: [] },
+      '<div><a href="/transcript">Transcript</a><div><video controls></video></div></div>',
+    );
+    // Inspect focus in JSDOM, which does not implement native player controls.
+    media.tabIndex = 0;
+    region.setAttribute('inert', '');
+    behavior.attach(element);
+
+    expect(placeholder.hidden).toBe(false);
+    expect(region.hasAttribute('inert')).toBe(true);
+    expect(media.hasAttribute('inert')).toBe(false);
+    play.focus();
+    play.click();
+
+    expect(region.hasAttribute('inert')).toBe(false);
+    expect(media.play).toHaveBeenCalledTimes(1);
+    expect(document.activeElement).toBe(media);
+    behavior.detach(element, {}, 'unload');
+    expect(region.hasAttribute('inert')).toBe(true);
+    expect(placeholder.hidden).toBe(true);
+  });
+
+  it('activates the first slotted player in document order', () => {
+    const { element, region, media, play } = setup(
+      { video__type: 'embed', video__sources: [] },
+      '<div><iframe src="/provider?captions=1" title="Film"></iframe><video controls></video></div>',
+    );
+    behavior.attach(element);
+    play.focus();
+    play.click();
+
+    expect(region.hasAttribute('inert')).toBe(false);
+    expect(media.getAttribute('allow')).toBe('autoplay');
+    expect(new URL(media.src).searchParams.get('autoplay')).toBe('1');
+    expect(document.activeElement).toBe(media);
+    behavior.detach(element, {}, 'unload');
+    expect(media.getAttribute('src')).toBe('/provider?captions=1');
+    expect(media.hasAttribute('allow')).toBe(false);
+  });
+
+  it('leaves a consent widget without a player available', () => {
+    const { element, region, media, placeholder } = setup(
+      { video__type: 'embed', video__sources: [] },
+      '<button type="button">Allow video provider</button>',
+    );
+    behavior.attach(element);
+
+    expect(media).toBeNull();
+    expect(placeholder.hidden).toBe(true);
+    expect(region.hasAttribute('inert')).toBe(false);
+    const consent = region.querySelector('button');
+    consent.focus();
+    expect(document.activeElement).toBe(consent);
+    behavior.detach(element, {}, 'unload');
+    expect(once.filter('emulsify-video', element)).toEqual([]);
   });
 
   it('enables autoplay and focuses a provider even when its document is inaccessible', () => {
@@ -293,6 +367,29 @@ describe('video playback', () => {
     expect(enabled.media.hasAttribute('muted')).toBe(true);
     expect(enabled.media.hasAttribute('autoplay')).toBe(false);
     expect(enabled.media.play).toHaveBeenCalledTimes(1);
+  });
+
+  it('mutes slotted background video before playback and restores its settings on unload', () => {
+    const { element, media, toggle } = setup(
+      { video__autoplay: true, video__decorative: true, video__sources: [] },
+      '<video aria-hidden="false" controls></video>',
+    );
+    expect(media.muted).toBe(false);
+    const mutedAtPlay = jest.fn(() => media.muted);
+    media.addEventListener('play', mutedAtPlay);
+
+    behavior.attach(element);
+
+    expect(media.play).toHaveBeenCalledTimes(1);
+    expect(mutedAtPlay).toHaveReturnedWith(true);
+    expect(media.controls).toBe(false);
+    expect(media.getAttribute('aria-hidden')).toBe('true');
+    behavior.detach(element, {}, 'unload');
+    expect(toggle.hidden).toBe(true);
+    expect(media.pause).toHaveBeenCalledTimes(1);
+    expect(media.muted).toBe(false);
+    expect(media.controls).toBe(true);
+    expect(media.getAttribute('aria-hidden')).toBe('false');
   });
 
   it('pauses decorative playback when the motion preference changes', () => {

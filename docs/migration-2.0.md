@@ -457,8 +457,9 @@ Image and Logo sources and Video sources, caption tracks, and posters now accept
 | `image__show_caption` | `image__show_caption` controls whether the caption is shown. |
 | `image__show_copyright`, `image__copyright` | `image__show_credit`, `image__credit` |
 | `video__urls` | `video__sources`, an array of `{ src, type? }` objects. |
-| `video_content` HTML or slot | `video__embed_url` with a `video__title`. Use Embed for an existing trusted iframe fragment. |
+| `video_content` HTML or slot, `video_embed` block | Pass a rendered player to `video__media_content`. Use `video__embed_url` and `video__title` to let Video generate the iframe instead. |
 | `video__show_placeholder`, `playback-button.twig` | Set `video__show_placeholder: true` for the built-in play overlay. Pass `video__placeholder_src` for its image or use `video__poster` as the fallback. |
+| `video__placeholder` block | Move rendered artwork to `video__placeholder_content`. Set `video__show_placeholder: true` and keep Video's built-in play control. |
 | `video_object__attributes` for autoplay and loop | Use the dedicated video props. Use `video__attributes` for the outer element. |
 | `video__show_caption`, `video__show_copyright`, `video__copyright` | Keep `video__show_caption`, rename `video__show_copyright` to `video__show_credit`, and pass `video__copyright` as `video__credit`. A show flag defaults to true. |
 | `video-html5.yml`, `video-embed.yml`, `playback.js`, `video-embed.js` | Use `video.component.yml` and `video.js`. |
@@ -472,6 +473,8 @@ Use `image__media_content` for a trusted, rendered `<img>` or `<picture>` from t
 The Image story now demonstrates caption and credit through its controls. Update links to the former Figure and Decorative stories to the Image story. The `image__decorative` option remains available in templates.
 
 `video__aspect_ratio` now sizes both HTML5 and embedded players and accepts `9:16` along with `16:9`, `4:3`, and `1:1`. Use `video__preload` to set the native player's preload hint and `video__tracks` for timed captions, subtitles, or descriptions. A shown caption or credit with text creates a figure. Update style overrides from `.video__wrap` to `.video__player` and use `.video__figcaption` for the caption and credit group.
+
+Use `video__media_content` for trusted markup from a CMS field formatter or template. Supply one playable `<video>` or `<iframe>` and include its accessible name and any controls or captions in the supplied markup. The slot replaces `video__sources` and `video__embed_url`. Use `video__placeholder_content` for rendered artwork when the foreground overlay is enabled. It replaces the generated preview image, while Video supplies the play button. Pass slot variables by name or override the two blocks with an isolated Twig `embed`. See [Video integration examples](../src/components/video/video.docs.js).
 
 Foreground video uses the player's own controls after the optional overlay is dismissed. Move any selectors for the old play and pause toggle to `.js-video__toggle` for background playback. The overlay now uses `.js-video__play` for one-time activation. The single Video story covers both player types through its Controls panel.
 
