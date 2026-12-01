@@ -1,10 +1,12 @@
 /**
- * @file Enhances .js-accordion items and bulk controls with native button activation.
+ * @file Enhances static Accordion headings with native button activation.
  *
- * .js-accordion__toggle buttons use aria-controls to find their panels and
- * aria-expanded to expose state. .js-accordion__bulk reads data-accordion-bulk
- * to choose an action. Drupal.behaviors.emulsifyAccordion uses once() to keep
- * listeners unique while allowing new triggers to attach after AJAX updates.
+ * In each .js-accordion__item with a valid panel, attachment swaps the visible
+ * .js-accordion__static-heading for the heading containing .js-accordion__toggle.
+ * The toggle uses aria-controls to find its panel and aria-expanded to expose
+ * state. .js-accordion__bulk reads data-accordion-bulk to choose an action and
+ * remains focusable when aria-disabled. Drupal.behaviors.emulsifyAccordion
+ * uses once() to keep listeners unique and to enhance items added after AJAX.
  */
 
 Drupal.behaviors.emulsifyAccordion = (
@@ -255,10 +257,11 @@ Drupal.behaviors.emulsifyAccordion = (
                * @param {HTMLElement} toggle - The newly processed button.
                */
               (toggle) => {
+                const heading = toggle.parentElement;
+                const fallback = heading.previousElementSibling;
                 enhanced = true;
                 toggle.hidden = false;
-                toggle.parentElement.hidden = false;
-                const fallback = toggle.parentElement.previousElementSibling;
+                heading.hidden = false;
                 if (fallback?.matches('.js-accordion__static-heading'))
                   fallback.hidden = true;
                 setExpanded(toggle, false);

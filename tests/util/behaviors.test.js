@@ -236,10 +236,14 @@ test('enhances rendered Accordion, Tabs, and Base Menu using only the shim', () 
   ].join('');
 
   const accordionToggle = document.querySelector('.js-accordion__toggle');
+  const accordionHeading = accordionToggle.parentElement;
+  const staticHeading = document.querySelector('.js-accordion__static-heading');
   const tabList = document.querySelector('.js-tabs__nav');
   const secondTab = tabList.querySelectorAll('.js-tabs__tab')[1];
   const menuToggle = document.querySelector('.js-menu__toggle');
   expect(accordionToggle.hidden).toBe(true);
+  expect(accordionHeading.hidden).toBe(true);
+  expect(staticHeading.hidden).toBe(false);
   expect(tabList.hidden).toBe(true);
   expect(menuToggle.hidden).toBe(true);
 
@@ -251,6 +255,8 @@ test('enhances rendered Accordion, Tabs, and Base Menu using only the shim', () 
   finishLoading();
 
   expect(accordionToggle.hidden).toBe(false);
+  expect(accordionHeading.hidden).toBe(false);
+  expect(staticHeading.hidden).toBe(true);
   expect(tabList.hidden).toBe(false);
   expect(menuToggle.hidden).toBe(false);
   for (const control of [accordionToggle, secondTab, menuToggle]) {

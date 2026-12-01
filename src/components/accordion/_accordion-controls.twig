@@ -1,6 +1,10 @@
 {#
- # Props: accordion__controls_label, accordion__expand_all_label,
- # accordion__collapse_all_label.
+ # Renders the paired bulk actions, hidden until the behavior attaches.
+ # Props:
+ # - accordion__base_class: Base class for the controls group and its CTAs.
+ # - accordion__controls_label: Accessible name for the group.
+ # - accordion__expand_all_label: Label for the button that opens every panel.
+ # - accordion__collapse_all_label: Label for the button that closes every panel.
  #}
 
 {% set accordion__base_class = accordion__base_class|default('accordion') %}
@@ -14,6 +18,7 @@
     cta__element: 'button',
     cta__button_type: 'button',
     cta__text: accordion__expand_all_label|default('Expand all'),
+    cta__blockname: accordion__base_class ~ '__controls',
     cta__modifiers: ['clean'],
     cta__additional_classes: ['js-accordion__bulk'],
     cta__attributes: { 'data-accordion-bulk': 'expand' },
@@ -22,6 +27,7 @@
     cta__element: 'button',
     cta__button_type: 'button',
     cta__text: accordion__collapse_all_label|default('Collapse all'),
+    cta__blockname: accordion__base_class ~ '__controls',
     cta__modifiers: ['clean'],
     cta__additional_classes: ['js-accordion__bulk'],
     cta__attributes: { 'data-accordion-bulk': 'collapse' },

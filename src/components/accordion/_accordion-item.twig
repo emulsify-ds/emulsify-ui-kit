@@ -1,11 +1,19 @@
 {#
- # accordion__id and accordion__item__id form the stable item link.
- # accordion__item__heading and accordion__item__heading_level set the label.
- # accordion__item__content is the panel content.
- # Block: accordion__item__body_content overrides the panel content.
+ # Renders a static heading, an optional disclosure button, and a readable panel.
+ # Props:
+ # - accordion__base_class: Base class for the item and its nested elements.
+ # - accordion__id: Stable ID of the parent accordion.
+ # - accordion__item__id: ID unique among items in the accordion.
+ # - accordion__item__heading: Plain text used for both headings.
+ # - accordion__item__heading_level: Semantic heading level. The visual size is h5.
+ # - accordion__item__content: Default panel content.
+ # Slots:
+ # - accordion__item__body_content: Rendered content that replaces the default panel content.
  #}
 
 {% set accordion__base_class = accordion__base_class|default('accordion') %}
+{% set item_block = accordion__base_class ~ '__item' %}
+{% set panel_block = item_block ~ '__panel' %}
 {% set id_pattern = '/^[A-Za-z0-9]+(?:[-_][A-Za-z0-9]+)*$/' %}
 {% set level = accordion__item__heading_level in [2, 3, 4, 5, 6] ? accordion__item__heading_level : 2 %}
 {% set item_id = accordion__id|default('') matches id_pattern and accordion__item__id|default('') matches id_pattern ? 'accordion-' ~ accordion__id ~ '--' ~ accordion__item__id : null %}
@@ -16,32 +24,59 @@
 {% endif %}
 
 <div {{ add_attributes(accordion__item_attributes) }}>
-  {% set accordion__static_heading_attributes = { class: bem('heading', [], accordion__base_class, ['js-accordion__static-heading']) } %}
-  <h{{ level }} {{ add_attributes(accordion__static_heading_attributes) }}>{{ accordion__item__heading|e('html', null, true) }}</h{{ level }}>
+  {% set static_heading_markup %}
+    {{- accordion__item__heading|default('')|e('html', null, true) -}}
+  {% endset %}
+  {{ include('emulsify-ui-kit:heading', {
+    heading__level: level,
+    heading__content: static_heading_markup,
+    heading__blockname: item_block,
+    heading__modifiers: ['h5', 'static'],
+    heading__additional_classes: ['js-accordion__static-heading'],
+  }, with_context: false) }}
   {% if panel_id %}
-    {% set accordion__heading_attributes = { class: bem('heading', [], accordion__base_class) } %}
-    <h{{ level }} {{ add_attributes(accordion__heading_attributes) }} hidden>
+    {% set toggle_markup %}
       {{ include('emulsify-ui-kit:cta', {
         cta__element: 'button',
         cta__button_type: 'button',
-        cta__text: accordion__item__heading,
+        cta__text: accordion__item__heading|default(''),
+        cta__blockname: item_block,
         cta__modifiers: ['clean'],
-        cta__icon: 'angle-down',
+        cta__icon: 'chevron-down',
         cta__icon_position: 'right',
-        cta__additional_classes: [accordion__base_class ~ '__toggle', 'js-accordion__toggle'],
+        cta__additional_classes: ['js-accordion__toggle'],
         cta__attributes: {
           'aria-controls': panel_id,
           'aria-expanded': 'true',
           hidden: 'hidden',
         },
       }, with_context: false) }}
-    </h{{ level }}>
+    {% endset %}
+    {{ include('emulsify-ui-kit:heading', {
+      heading__level: level,
+      heading__content: toggle_markup,
+      heading__blockname: item_block,
+      heading__modifiers: ['h5'],
+      heading__attributes: { hidden: 'hidden' },
+    }, with_context: false) }}
   {% endif %}
-  {% set accordion__panel_attributes = { class: bem('panel', [], accordion__base_class) } %}
+  {% set accordion__panel_attributes = { class: bem('panel', [], item_block) } %}
   {% if panel_id %}
     {% set accordion__panel_attributes = accordion__panel_attributes|merge({ id: panel_id }) %}
   {% endif %}
   <div {{ add_attributes(accordion__panel_attributes) }}>
-    {% block accordion__item__body_content %}{{ accordion__item__content }}{% endblock %}
+    {% set accordion__panel_inner_attributes = { class: bem('inner', [], panel_block) } %}
+    <div {{ add_attributes(accordion__panel_inner_attributes) }}>
+      {% set body_markup %}
+        {%- block accordion__item__body_content -%}
+          {{- accordion__item__body_content|default(accordion__item__content) -}}
+        {%- endblock -%}
+      {% endset %}
+      {{ include('@components/text/_text.twig', {
+        text__element: 'div',
+        text__content: body_markup,
+        text__blockname: panel_block,
+      }, with_context: false) }}
+    </div>
   </div>
 </div>

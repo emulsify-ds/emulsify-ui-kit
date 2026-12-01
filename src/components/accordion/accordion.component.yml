@@ -53,13 +53,28 @@ props:
       examples:
         - - id: library-card
             heading: How do I get a library card?
-            content: Bring your identification and proof of address to the front desk.
+            content: |
+              <p>Bring your identification and proof of address to the front desk.</p>
+              <p><a href="/library/card-requirements">Check the library card requirements</a></p>
           - id: meeting-rooms
             heading: Can I reserve a meeting room?
-            content: You can reserve a room for up to two hours at a time.
+            content: |
+              <p>You can reserve a room for up to two hours at a time.</p>
+              <ol>
+                <li>Ask the front desk for available times.</li>
+                <li>Choose a room and confirm your reservation.</li>
+              </ol>
           - id: returns
             heading: Where can I return books?
-            content: Use the returns desk or the book drop by the entrance.
+            content: |
+              <p>Choose the return location for your items:</p>
+              <ul>
+                <li>Use the returns desk during opening hours.</li>
+                <li>Use the book drop by the entrance when the library is closed.</li>
+              </ul>
+          - id: renewals
+            heading: Can I renew something I have borrowed?
+            content: <p>You can renew most items at the front desk before their due date.</p>
     accordion__item__heading_level:
       type: [integer, 'null']
       title: Item heading level
@@ -91,7 +106,7 @@ props:
       title: Width
       description: Width of the shared layout container.
       enum: [narrow, content, wide, full, null]
-      default: narrow
+      default: content
     accordion__alignment:
       type: [string, 'null']
       title: Section alignment
@@ -117,7 +132,7 @@ props:
       type: [string, 'null']
       title: Section spacing
       description: Vertical spacing around the section.
-      default: one
+      default: two
     accordion__container__modifiers:
       type: [array, 'null']
       title: Container modifiers

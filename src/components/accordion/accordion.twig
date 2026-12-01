@@ -69,9 +69,12 @@
   } %}
   <div {{ add_attributes(accordion__inner_attributes) }}>
     {{ controls_markup }}
-    {% block accordion__items_content %}
-      {{ accordion__items_content|default(items_markup) }}
-    {% endblock %}
+    {% set accordion__items_attributes = { class: bem('items', [], accordion__base_class) } %}
+    <div {{ add_attributes(accordion__items_attributes) }}>
+      {% block accordion__items_content %}
+        {{ accordion__items_content|default(items_markup) }}
+      {% endblock %}
+    </div>
   </div>
 {% endset %}
 
@@ -83,11 +86,11 @@
   container__heading: accordion__heading,
   container__heading_level: accordion_level,
   container__text: accordion__text,
-  container__width: accordion__width|default('narrow'),
+  container__width: accordion__width|default('content'),
   container__alignment: accordion__alignment|default('center'),
   container__theme: accordion__theme,
   container__theme__variation: accordion__theme__variation,
   container__bg_color: accordion__bg_color,
-  container__spacing: accordion__spacing,
+  container__spacing: accordion__spacing|default('two'),
   container__content: accordion_markup,
 }, with_context: false) }}
