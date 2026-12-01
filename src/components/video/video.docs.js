@@ -22,7 +22,7 @@ Use \`video__type: 'html5'\` with \`video__sources\` or \`video__type: 'embed'\`
 
 For a foreground preview, set \`video__show_placeholder: true\`. The preview uses \`video__placeholder_src\`, falls back to the native \`video__poster\` when available, and can show the play button on a solid backdrop. The native poster remains a separate setting. Use \`video__autoplay: true\` for muted background playback on native video. Background playback uses its own play and pause toggle.
 
-\`video__show_caption\` and \`video__show_credit\` default to true. Set either flag to false to hide its matching text. Storybook's single Video story lets you control the width, aspect ratio, player type, foreground preview, caption, and credit. Native sources, tracks, and poster controls are available with the HTML5 player.
+\`video__show_caption\` and \`video__show_credit\` default to true. Set either flag to false to hide its matching text. Storybook's single Video story lets you control the width, aspect ratio, player type, foreground preview, caption, and credit. The native player uses the schema's fixture for sources, tracks, and poster settings.
 
 ## Accessibility
 
