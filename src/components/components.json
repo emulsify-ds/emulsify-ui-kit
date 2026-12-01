@@ -4043,7 +4043,7 @@
           "type": "string",
           "title": "Alternative text",
           "description": "Describe the meaningful content or link purpose. Use an empty string for a decorative image.",
-          "required": true
+          "required": false
         },
         {
           "name": "image__attributes",
@@ -4195,7 +4195,7 @@
           "type": "string",
           "title": "Image source",
           "description": "URL of the fallback image.",
-          "required": true
+          "required": false
         },
         {
           "name": "image__srcset",
@@ -4242,7 +4242,23 @@
           "default": null
         }
       ],
-      "slots": [],
+      "slots": [
+        {
+          "name": "image__caption_content",
+          "title": "Caption content",
+          "description": "Trusted rendered caption that replaces the default caption span when caption display is enabled."
+        },
+        {
+          "name": "image__credit_content",
+          "title": "Credit content",
+          "description": "Trusted rendered credit that replaces the default credit span when credit display is enabled."
+        },
+        {
+          "name": "image__media_content",
+          "title": "Rendered media",
+          "description": "Trusted rendered image or picture that replaces generated media."
+        }
+      ],
       "includes": [],
       "docs": "src/components/image/image.docs.js"
     },

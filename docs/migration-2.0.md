@@ -461,9 +461,11 @@ Image and Logo sources and Video sources, caption tracks, and posters now accept
 | `video__show_caption`, `video__show_copyright`, `video__copyright` | Pass `video__caption` and `video__credit` for visible attribution. Pass `video__tracks` for timed captions, subtitles, or descriptions. |
 | `video-html5.yml`, `video-embed.yml`, `playback.js`, `video-embed.js` | Use `video.component.yml` and `video.js`. |
 
-Supply `image__alt` for every image. An empty value requires `image__decorative: true`. Image fills its container and preserves its aspect ratio. Use `image__srcset` and `image__sizes` to supply candidates sized for the widest display. Give videos a descriptive title and supply caption tracks for meaningful audio.
+Supply `image__src` and `image__alt` when the component generates the image. An empty alternative requires `image__decorative: true`. Image fills its container and preserves its aspect ratio. Use `image__srcset` and `image__sizes` to supply candidates sized for the widest display. Give videos a descriptive title and supply caption tracks for meaningful audio.
 
-In 1.x, omitted image show flags hid caption and copyright text. In 2.0, both flags default to true. Set a flag to false to keep supplied text hidden. A shown caption or credit with text creates the figure.
+In 1.x, omitted image show flags hid caption and copyright text. In 2.0, both flags default to true. Set a flag to false to keep supplied text or slot content hidden. A shown caption or credit with content creates the figure.
+
+Use `image__media_content` for a trusted, rendered `<img>` or `<picture>` from the integration. The slot replaces the raw media props and may be used without `image__src` or `image__alt`. Image wraps the supplied markup in `image__media` and applies `image__attributes` to the outermost element. The integration owns the safe URLs and alternative text within the rendered markup. Use `image__caption_content` and `image__credit_content` to supply rendered markup in place of the default caption and credit spans. The corresponding show flags apply to both forms. Pass the slot values by name or override their blocks with Twig `embed`.
 
 The Image story now demonstrates caption and credit through its controls. Update links to the former Figure and Decorative stories to the Image story. The `image__decorative` option remains available in templates.
 

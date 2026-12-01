@@ -2,9 +2,14 @@
  * @file Verifies Image rendering and supported inputs.
  */
 
-import { createTwigTestRenderer } from '../../helpers/twig.js';
+import { readFileSync } from 'node:fs';
 
-const { loadTemplate } = createTwigTestRenderer();
+import { load } from 'js-yaml';
+
+import { createTwigTestRenderer } from '../../helpers/twig.js';
+import { createPropChecks } from '../../markup/props.js';
+
+const { compileTemplate, loadTemplate } = createTwigTestRenderer();
 const image = loadTemplate('emulsify-ui-kit:image');
 
 const args = {
@@ -113,4 +118,118 @@ it('renders an image alone when enabled notes are blank', () => {
 
 it('renders a linked image without a figure when there is no visible note', () => {
   expect(render({ image__url: '/events' }).tagName).toBe('A');
+});
+
+it.each([
+  ['DIV', {}],
+  ['A', { image__url: '/events' }],
+  ['FIGURE', { image__caption: 'Photo caption' }],
+])('uses rendered media with a %s root', (tag, props) => {
+  document.body.innerHTML = image.render({
+    ...props,
+    image__attributes: { id: 'camera' },
+    image__media_content:
+      '<picture><source srcset="/crop.png"><img src="/cms-camera.png" alt="Camera"></picture>',
+  });
+  const element = document.body.firstElementChild;
+
+  expect(element.tagName).toBe(tag);
+  expect(element.id).toBe('camera');
+  expect(element.querySelectorAll('img')).toHaveLength(1);
+  expect(element.querySelector('picture > img').getAttribute('src')).toBe(
+    '/cms-camera.png',
+  );
+  if (tag === 'DIV')
+    expect(element.classList.contains('image__media')).toBe(true);
+});
+
+it.each([
+  ['image__caption', 'image__caption_content', 'image__show_caption'],
+  ['image__credit', 'image__credit_content', 'image__show_credit'],
+])('uses rendered %s in place of the default span', (field, slot, flag) => {
+  const content = { [slot]: '<em>Rendered note</em>' };
+  const fallback = { [field]: 'Plain note' };
+
+  expect(render(content).querySelector('figcaption > em').textContent).toBe(
+    'Rendered note',
+  );
+  const figure = render({ ...content, ...fallback });
+  expect(figure.querySelector('figcaption > em').textContent).toBe(
+    'Rendered note',
+  );
+  expect(figure.querySelector('figcaption').textContent).not.toContain(
+    'Plain note',
+  );
+  expect(render({ ...content, ...fallback, [flag]: false }).tagName).toBe(
+    'IMG',
+  );
+});
+
+it('filters invalid raw image and link URLs in the generated markup', () => {
+  expect(render({ image__src: 'ftp://example.test/image.png' })).toBeNull();
+  const element = render({ image__url: 'ftp://example.test/image.png' });
+  expect(element.tagName).toBe('IMG');
+  expect(element.getAttribute('src')).toBe(args.image__src);
+});
+
+it('uses blocks from an isolated Image embed', () => {
+  const template = compileTemplate(`
+    {% embed 'emulsify-ui-kit:image' with { image__show_credit: false } only %}
+      {% block image__media_content %}<img alt="Camera" src="/custom.png">{% endblock %}
+      {% block image__caption_content %}<strong>Camera caption</strong>{% endblock %}
+      {% block image__credit_content %}<em>Hidden credit</em>{% endblock %}
+    {% endembed %}
+  `);
+  document.body.innerHTML = template.render({});
+
+  const figure = document.body.firstElementChild;
+  expect(figure.tagName).toBe('FIGURE');
+  expect(figure.querySelector('img').getAttribute('src')).toBe('/custom.png');
+  expect(figure.querySelector('figcaption > strong').textContent).toBe(
+    'Camera caption',
+  );
+  expect(figure.querySelector('figcaption > em')).toBeNull();
+});
+
+it('escapes plain caption and credit text', () => {
+  const element = render({
+    image__caption: '<em>Caption</em>',
+    image__credit: '<strong>Credit</strong>',
+  });
+
+  expect(element.querySelector('figcaption em, figcaption strong')).toBeNull();
+  expect(element.querySelector('.image__caption-text').textContent).toBe(
+    '<em>Caption</em>',
+  );
+  expect(element.querySelector('.image__credit').textContent).toBe(
+    '<strong>Credit</strong>',
+  );
+});
+
+it('allows slot-only input and requires alt for a raw image source', () => {
+  const path = 'src/components/image/image.component.yml';
+  const schema = load(
+    readFileSync(new URL(`../../../${path}`, import.meta.url), 'utf8'),
+  );
+  const { include } = createPropChecks([[path, schema.props]]);
+  const check = (context) =>
+    include({ parent: 'test', component: 'image', context });
+
+  expect(
+    check({ image__media_content: '<img src="/camera.png" alt="Camera">' }),
+  ).toBeNull();
+  expect(check(args)).toBeNull();
+  expect(
+    check({
+      image__src: '/camera.png',
+      image__alt: '',
+      image__decorative: true,
+    }),
+  ).toBeNull();
+  expect(check({ image__src: '/camera.png' })).toMatch(
+    /must have property image__alt/,
+  );
+  expect(check({ image__src: '/camera.png', image__alt: ' ' })).toMatch(
+    /must match pattern/,
+  );
 });

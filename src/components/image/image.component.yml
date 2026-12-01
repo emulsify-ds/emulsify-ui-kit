@@ -5,7 +5,8 @@ group: Components
 status: stable
 props:
   type: object
-  required: [image__src, image__alt]
+  dependencies:
+    image__src: [image__alt]
   oneOf:
     - properties:
         image__alt:
@@ -137,3 +138,13 @@ props:
       type: [object, 'null']
       title: Attributes
       description: Extra attributes applied to the image element.
+slots:
+  image__media_content:
+    title: Rendered media
+    description: Trusted rendered image or picture that replaces generated media.
+  image__caption_content:
+    title: Caption content
+    description: Trusted rendered caption that replaces the default caption span when caption display is enabled.
+  image__credit_content:
+    title: Credit content
+    description: Trusted rendered credit that replaces the default credit span when credit display is enabled.

@@ -1,0 +1,20 @@
+{# Render a fallback image from plain values. #}
+{% import '@base/_url.twig' as urls %}
+
+{% set image__src = image__src|default('')|trim %}
+{% set image__alt = image__decorative ? '' : image__alt|default('') %}
+{% if urls.is_safe(image__src, ['http', 'https']) == 'safe' and (image__decorative or image__alt|trim is not empty) %}
+  {% set image__classes = image__additional_classes|default([])|merge(image__blockname ? [image__base_class] : [])|merge(image__classes) %}
+  {% set image__attributes = image__attributes|merge({
+    class: bem(image__base_class, image__modifiers, image__blockname, image__classes),
+    src: image__src,
+    alt: null,
+    srcset: image__srcset|default(null),
+    sizes: image__sizes|default(null),
+    width: image__width|default(null),
+    height: image__height|default(null),
+    loading: image__loading|default('lazy'),
+    title: image__title|default(null),
+  }) %}
+  <img {{ add_attributes(image__attributes) }} alt="{{ image__alt|e('html_attr') }}">
+{% endif %}
