@@ -19,7 +19,7 @@ Use \`image__srcset\` and \`image__sizes\` for browser-selected sizes. Use \`ima
 
 \`image__show_caption\` and \`image__show_credit\` default to true. Set a flag to false to hide its text. Only a shown caption or credit with text creates a figure, so a linked image without visible attribution renders as a standalone link.
 
-In the Image story, **Image Width** changes the preview container. **Show Caption** and **Show Copyright** reveal their matching text controls. Copyright edits \`image__credit\`.
+In the Image story, **Image Width** changes the preview container. The image fills that width and keeps its aspect ratio. **Show Caption** and **Show Copyright** reveal their matching text controls. Copyright edits \`image__credit\`.
 
 ## Accessibility
 
@@ -36,7 +36,7 @@ The browser displays the image and its native text alternative without JavaScrip
 
 ## Content guidelines
 
-Use captions for context and credits for attribution. Pass intrinsic dimensions to reserve the image's space. Use eager loading for an image above the fold.
+Use captions for context and credits for attribution. Pass intrinsic dimensions to reserve the image's space. Supply responsive sources sized for the widest display to avoid visible upscaling. Use eager loading for an image above the fold.
 
 ## Integration
 

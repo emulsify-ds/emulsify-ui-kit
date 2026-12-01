@@ -23,7 +23,10 @@
   min-block-size: space(24);
 }
 
-.logo__image {
+.logo .logo__image {
+  // Use the logo's supplied width and intrinsic size inside its own wrapper.
+  inline-size: revert-layer;
+  max-inline-size: 100%;
   max-block-size: 100%;
   object-fit: contain;
 }

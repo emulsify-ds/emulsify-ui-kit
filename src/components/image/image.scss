@@ -1,9 +1,11 @@
 @use '../../base' as *;
 
 .image,
-.image__picture {
+.image__picture,
+.image__figure,
+.image__link {
   display: block;
-  max-inline-size: 100%;
+  inline-size: 100%;
 }
 
 .image {
@@ -22,9 +24,4 @@
 
 .image__credit {
   display: block;
-}
-
-.image__link {
-  display: inline-block;
-  max-inline-size: 100%;
 }
