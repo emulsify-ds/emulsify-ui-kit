@@ -13,103 +13,81 @@
  # - image__loading: Use eager for an image above the fold.
  # - image__title: Optional supplementary title for the image.
  # - image__url: Relative or HTTP destination for an image that serves as a link.
- # - image__caption: Visible caption. A caption or credit creates a figure.
- # - image__credit: Visible attribution or copyright notice.
+ # - image__show_caption: Display the caption when caption text is available.
+ # - image__caption: Visible caption. A shown caption or credit creates a figure.
+ # - image__show_credit: Display the credit when credit text is available.
+ # - image__credit: Visible attribution or copyright notice. A shown caption or credit creates a figure.
  # - image__blockname: Parent block for the BEM image class.
  # - image__modifiers: BEM modifiers for the image.
  # - image__additional_classes: Extra classes applied to the image element.
  # - image__base_class: Optional BEM base class for the component.
  # - image__attributes: Extra attributes applied to the image element.
+ #
+ # Slots:
+ # - image__media_content: Trusted rendered image or picture that replaces generated media.
+ # - image__caption_content: Trusted rendered caption that replaces the default caption span when caption display is enabled.
+ # - image__credit_content: Trusted rendered credit that replaces the default credit span when credit display is enabled.
  #}
-{% import '@base/_url.twig' as urls %}
+{% set image__media_markup %}
+  {% block image__media_content %}{{ image__media_content }}{% endblock %}
+{% endset %}
+{% set image__caption_markup %}
+  {% block image__caption_content %}{{ image__caption_content }}{% endblock %}
+{% endset %}
+{% set image__credit_markup %}
+  {% block image__credit_content %}{{ image__credit_content }}{% endblock %}
+{% endset %}
 
 {% set image__base_class = image__base_class|default('image') %}
-{% set image__decorative = image__decorative is same as(true) %}
-{% set image__alt = image__decorative ? '' : image__alt|default('') %}
-{% set image_src = image__src|default('')|trim %}
-{% if urls.is_safe(image_src, ['http', 'https']) == 'safe' and (image__decorative or image__alt|trim is not empty) %}
-  {% set image__url = image__url|default('')|trim %}
-  {% if urls.is_safe(image__url, ['http', 'https']) != 'safe' %}
-    {% set image__url = null %}
-  {% endif %}
-  {% set image__has_figure = image__caption|default('')|trim or image__credit|default('')|trim %}
-  {% set image__has_link = image__url and not image__decorative %}
-  {% set image__has_picture = image__sources is not empty %}
-  {% set image__root = image__has_figure ? 'figure' : (image__has_link ? 'link' : (image__has_picture ? 'picture' : 'img')) %}
+{% set image__attributes = image__attributes|default([]) %}
+{% set image__classes = image__attributes.class|default([]) %}
+{% if image__classes is not iterable %}
+  {% set image__classes = [image__classes] %}
+{% endif %}
+{% set image__has_caption = image__show_caption is not same as(false) and (image__caption_markup|trim is not empty or image__caption|default('')|trim is not empty) %}
+{% set image__has_credit = image__show_credit is not same as(false) and (image__credit_markup|trim is not empty or image__credit|default('')|trim is not empty) %}
+{% set image__has_figure = image__has_caption or image__has_credit %}
 
-  {% set image__attributes = image__attributes|default([]) %}
-  {% set image__classes = image__attributes.class|default([]) %}
-  {% if image__classes is not iterable %}
-    {% set image__classes = [image__classes] %}
-  {% endif %}
-  {% set image__img_classes = image__additional_classes|default([])|merge(image__blockname ? [image__base_class] : []) %}
-  {% if image__root == 'img' %}
-    {% set image__img_classes = image__img_classes|merge(image__classes) %}
-  {% endif %}
-  {% set image__img_attributes = (image__root == 'img' ? image__attributes : [])|merge({
-    class: bem(image__base_class, image__modifiers, image__blockname, image__img_classes),
-    src: image_src,
-    alt: null,
-    srcset: image__srcset|default(null),
-    sizes: image__sizes|default(null),
-    width: image__width|default(null),
-    height: image__height|default(null),
-    loading: image__loading|default('lazy'),
-    title: image__title|default(null),
-  }) %}
+{# Capture the include as output so the preview compiler discovers the partial. #}
+{% set image__media %}
+  {{ include('@components/image/_media.twig', {
+    image__base_class: image__base_class,
+    image__attributes: image__has_figure ? [] : image__attributes,
+    image__classes: image__has_figure ? [] : image__classes,
+    image__media_markup: image__media_markup,
+    image__decorative: image__decorative is same as(true),
+    image__url: image__url,
+    image__sources: image__sources,
+    image__fallback: {
+      image__blockname: image__blockname,
+      image__modifiers: image__modifiers,
+      image__additional_classes: image__additional_classes,
+      image__src: image__src,
+      image__alt: image__alt,
+      image__srcset: image__srcset,
+      image__sizes: image__sizes,
+      image__width: image__width,
+      image__height: image__height,
+      image__loading: image__loading,
+      image__title: image__title,
+    },
+  }, with_context: false) }}
+{% endset %}
 
-  {% set image %}
-    {% if image__sources is not empty %}
-      {% set image__picture_attributes = (image__root == 'picture' ? image__attributes : [])|merge({
-        class: bem('picture', [], image__base_class, image__root == 'picture' ? image__classes : []),
-      }) %}
-      <picture {{ add_attributes(image__picture_attributes) }}>
-        {% for source in image__sources %}
-          {% set image__source_attributes = {
-            class: bem('', [], image__base_class),
-            srcset: source.srcset,
-            sizes: source.sizes|default(null),
-            media: source.media|default(null),
-            type: source.type|default(null),
-          } %}
-          <source {{ add_attributes(image__source_attributes) }}>
-        {% endfor %}
-    {% endif %}
-      <img {{ add_attributes(image__img_attributes) }} alt="{{ image__alt|e('html_attr') }}">
-    {% if image__sources is not empty %}
-      </picture>
-    {% endif %}
-  {% endset %}
-
-  {% set image__media %}
-    {% if image__url and not image__decorative %}
-      {% set image__link_attributes = (image__root == 'link' ? image__attributes : [])|merge({
-        class: bem('link', [], image__base_class, image__root == 'link' ? image__classes : []),
-        href: image__url,
-      }) %}
-      <a {{ add_attributes(image__link_attributes) }}>{{ image }}</a>
-    {% else %}
-      {{ image }}
-    {% endif %}
-  {% endset %}
-
+{% if image__media|trim is not empty %}
   {% if image__has_figure %}
-    {% set image__attributes = image__attributes|merge({
-      class: bem('figure', [], image__base_class, image__classes),
-    }) %}
-    <figure {{ add_attributes(image__attributes) }}>
-      {{ image__media }}
-      {% set image__caption_attributes = { class: bem('caption', [], image__base_class) } %}
-      <figcaption {{ add_attributes(image__caption_attributes) }}>
-        {% if image__caption|default('')|trim %}
-          <span>{{ image__caption|e('html', null, true) }}</span>
-        {% endif %}
-        {% if image__credit|default('')|trim %}
-          {% set image__credit_attributes = { class: bem('credit', [], image__base_class) } %}
-          <span {{ add_attributes(image__credit_attributes) }}>{{ image__credit|e('html', null, true) }}</span>
-        {% endif %}
-      </figcaption>
-    </figure>
+    {{ include('@components/image/_figure.twig', {
+      image__base_class: image__base_class,
+      image__attributes: image__attributes,
+      image__classes: image__classes,
+      image__media: image__media,
+      image__has_caption: image__has_caption,
+      image__caption_markup: image__caption_markup,
+      image__caption: image__caption,
+      image__has_credit: image__has_credit,
+      image__credit_markup: image__credit_markup,
+      image__credit: image__credit,
+    }, with_context: false) }}
   {% else %}
     {{ image__media }}
   {% endif %}

@@ -1,12 +1,17 @@
 @use '../../base' as *;
 
 .image,
-.image__picture {
+.image__picture,
+.image__figure,
+.image__link,
+.image__media,
+:where(.image__media :is(img, picture)) {
   display: block;
-  max-inline-size: 100%;
+  inline-size: 100%;
 }
 
-.image {
+.image,
+:where(.image__media img) {
   block-size: auto;
 }
 
@@ -22,9 +27,4 @@
 
 .image__credit {
   display: block;
-}
-
-.image__link {
-  display: inline-block;
-  max-inline-size: 100%;
 }

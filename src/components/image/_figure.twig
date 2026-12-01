@@ -1,0 +1,26 @@
+{# Wrap rendered media with its visible caption and credit. #}
+{% set image__attributes = image__attributes|merge({
+  class: bem('figure', [], image__base_class, image__classes),
+}) %}
+<figure {{ add_attributes(image__attributes) }}>
+  {{ image__media }}
+  {% set image__caption_attributes = { class: bem('caption', [], image__base_class) } %}
+  <figcaption {{ add_attributes(image__caption_attributes) }}>
+    {% if image__has_caption %}
+      {% if image__caption_markup|trim is not empty %}
+        {{ image__caption_markup }}
+      {% else %}
+        {% set image__caption_text_attributes = { class: bem('caption-text', [], image__base_class) } %}
+        <span {{ add_attributes(image__caption_text_attributes) }}>{{ image__caption|e('html', null, true) }}</span>
+      {% endif %}
+    {% endif %}
+    {% if image__has_credit %}
+      {% if image__credit_markup|trim is not empty %}
+        {{ image__credit_markup }}
+      {% else %}
+        {% set image__credit_attributes = { class: bem('credit', [], image__base_class) } %}
+        <span {{ add_attributes(image__credit_attributes) }}>{{ image__credit|e('html', null, true) }}</span>
+      {% endif %}
+    {% endif %}
+  </figcaption>
+</figure>

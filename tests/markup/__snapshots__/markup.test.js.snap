@@ -33810,80 +33810,206 @@ exports[`src/components/icon/icon.component.yml schema args 1`] = `
 
 exports[`src/components/image/image.component.yml CMS attributes 1`] = `
 <DocumentFragment>
-  <img
-    alt="A film camera on a tripod"
-    class="contextual-region image"
+  <figure
+    class="contextual-region image__figure"
     data-cms-region="provided"
     id="cms-region"
-    loading="lazy"
-    src="assets/images/example/basic-camera-image.png"
-  />
+  >
+    <img
+      alt="A film camera on a tripod"
+      class="image"
+      loading="lazy"
+      src="assets/images/example/basic-camera-image.png"
+    />
+    <figcaption
+      class="image__caption"
+    >
+      <span
+        class="image__caption-text"
+      >
+        A camera set up for a location shoot.
+      </span>
+      <span
+        class="image__credit"
+      >
+        UI Kit example image
+      </span>
+    </figcaption>
+  </figure>
 </DocumentFragment>
 `;
 
 exports[`src/components/image/image.component.yml base_class = renamed 1`] = `
 <DocumentFragment>
-  <img
-    alt="A film camera on a tripod"
-    class="renamed"
-    loading="lazy"
-    src="assets/images/example/basic-camera-image.png"
-  />
+  <figure
+    class="renamed__figure"
+  >
+    <img
+      alt="A film camera on a tripod"
+      class="renamed"
+      loading="lazy"
+      src="assets/images/example/basic-camera-image.png"
+    />
+    <figcaption
+      class="renamed__caption"
+    >
+      <span
+        class="renamed__caption-text"
+      >
+        A camera set up for a location shoot.
+      </span>
+      <span
+        class="renamed__credit"
+      >
+        UI Kit example image
+      </span>
+    </figcaption>
+  </figure>
 </DocumentFragment>
 `;
 
 exports[`src/components/image/image.component.yml blockname = parent 1`] = `
 <DocumentFragment>
-  <img
-    alt="A film camera on a tripod"
-    class="image parent__image"
-    loading="lazy"
-    src="assets/images/example/basic-camera-image.png"
-  />
+  <figure
+    class="image__figure"
+  >
+    <img
+      alt="A film camera on a tripod"
+      class="image parent__image"
+      loading="lazy"
+      src="assets/images/example/basic-camera-image.png"
+    />
+    <figcaption
+      class="image__caption"
+    >
+      <span
+        class="image__caption-text"
+      >
+        A camera set up for a location shoot.
+      </span>
+      <span
+        class="image__credit"
+      >
+        UI Kit example image
+      </span>
+    </figcaption>
+  </figure>
 </DocumentFragment>
 `;
 
 exports[`src/components/image/image.component.yml image__loading = "eager" 1`] = `
 <DocumentFragment>
-  <img
-    alt="A film camera on a tripod"
-    class="image"
-    loading="eager"
-    src="assets/images/example/basic-camera-image.png"
-  />
+  <figure
+    class="image__figure"
+  >
+    <img
+      alt="A film camera on a tripod"
+      class="image"
+      loading="eager"
+      src="assets/images/example/basic-camera-image.png"
+    />
+    <figcaption
+      class="image__caption"
+    >
+      <span
+        class="image__caption-text"
+      >
+        A camera set up for a location shoot.
+      </span>
+      <span
+        class="image__credit"
+      >
+        UI Kit example image
+      </span>
+    </figcaption>
+  </figure>
 </DocumentFragment>
 `;
 
 exports[`src/components/image/image.component.yml image__loading = "lazy" 1`] = `
 <DocumentFragment>
-  <img
-    alt="A film camera on a tripod"
-    class="image"
-    loading="lazy"
-    src="assets/images/example/basic-camera-image.png"
-  />
+  <figure
+    class="image__figure"
+  >
+    <img
+      alt="A film camera on a tripod"
+      class="image"
+      loading="lazy"
+      src="assets/images/example/basic-camera-image.png"
+    />
+    <figcaption
+      class="image__caption"
+    >
+      <span
+        class="image__caption-text"
+      >
+        A camera set up for a location shoot.
+      </span>
+      <span
+        class="image__credit"
+      >
+        UI Kit example image
+      </span>
+    </figcaption>
+  </figure>
 </DocumentFragment>
 `;
 
 exports[`src/components/image/image.component.yml image__loading = null 1`] = `
 <DocumentFragment>
-  <img
-    alt="A film camera on a tripod"
-    class="image"
-    loading="lazy"
-    src="assets/images/example/basic-camera-image.png"
-  />
+  <figure
+    class="image__figure"
+  >
+    <img
+      alt="A film camera on a tripod"
+      class="image"
+      loading="lazy"
+      src="assets/images/example/basic-camera-image.png"
+    />
+    <figcaption
+      class="image__caption"
+    >
+      <span
+        class="image__caption-text"
+      >
+        A camera set up for a location shoot.
+      </span>
+      <span
+        class="image__credit"
+      >
+        UI Kit example image
+      </span>
+    </figcaption>
+  </figure>
 </DocumentFragment>
 `;
 
 exports[`src/components/image/image.component.yml schema args 1`] = `
 <DocumentFragment>
-  <img
-    alt="A film camera on a tripod"
-    class="image"
-    loading="lazy"
-    src="assets/images/example/basic-camera-image.png"
-  />
+  <figure
+    class="image__figure"
+  >
+    <img
+      alt="A film camera on a tripod"
+      class="image"
+      loading="lazy"
+      src="assets/images/example/basic-camera-image.png"
+    />
+    <figcaption
+      class="image__caption"
+    >
+      <span
+        class="image__caption-text"
+      >
+        A camera set up for a location shoot.
+      </span>
+      <span
+        class="image__credit"
+      >
+        UI Kit example image
+      </span>
+    </figcaption>
+  </figure>
 </DocumentFragment>
 `;
 

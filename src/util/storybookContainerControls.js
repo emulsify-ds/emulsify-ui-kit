@@ -7,13 +7,16 @@
  *
  * @param {string} name - Human-readable name displayed in the Controls panel.
  * @param {string[]} options - Supported values for this appearance setting.
+ * @param {object} [labels] - Display names keyed by option value.
+ * @param {object} [condition] - Storybook condition controlling visibility.
  * @returns {object} A Storybook arg type for a select control.
  */
-function appearanceSelect(name, options) {
+function appearanceSelect(name, options, labels, condition) {
   return {
     name,
-    control: 'select',
+    control: labels ? { type: 'select', labels } : 'select',
     options,
+    ...(condition ? { if: { ...condition } } : {}),
     table: { category: 'Appearance' },
   };
 }
@@ -21,33 +24,70 @@ function appearanceSelect(name, options) {
 /**
  * Expose the Container widths that preview markup accepts.
  *
- * @returns {object} The width control and its content-width default.
+ * @param {object} [options] - Control configuration.
+ * @param {string} [options.widthArg='width'] - Storybook arg holding the width.
+ * @param {string} [options.componentName] - Component name for the control label.
+ * @param {string} [options.defaultWidth='content'] - Initially selected width.
+ * @param {object} [options.condition] - Storybook condition controlling visibility.
+ * @returns {object} The width control and its default arg.
  */
-export function createContainerWidthControls() {
+export function createContainerWidthControls({
+  widthArg = 'width',
+  componentName,
+  defaultWidth = 'content',
+  condition,
+} = {}) {
+  const labels = componentName && {
+    narrow: 'Narrow',
+    content: 'Standard',
+    wide: 'Wide',
+    full: 'Full',
+  };
+
   return {
     argTypes: {
-      width: appearanceSelect('Container width', [
-        'narrow',
-        'content',
-        'wide',
-        'full',
-      ]),
+      [widthArg]: appearanceSelect(
+        componentName ? `${componentName} Width` : 'Container width',
+        ['narrow', 'content', 'wide', 'full'],
+        labels,
+        condition,
+      ),
     },
-    args: { width: 'content' },
+    args: { [widthArg]: defaultWidth },
   };
 }
 
 /**
  * Expose both theme and variation so dark previews can use the same story.
  *
+ * @param {object} [options] - Control configuration.
+ * @param {string} [options.themeArg='theme'] - Storybook arg holding the theme.
+ * @param {string} [options.themeVariationArg='themeVariation'] - Storybook arg holding the variation.
+ * @param {string} [options.componentName] - Component name for the control labels.
+ * @param {object} [options.condition] - Storybook condition controlling visibility of both controls.
  * @returns {object} The theme controls and their default light args.
  */
-export function createContainerThemeControls() {
+export function createContainerThemeControls({
+  themeArg = 'theme',
+  themeVariationArg = 'themeVariation',
+  componentName,
+  condition,
+} = {}) {
   return {
     argTypes: {
-      theme: appearanceSelect('Container theme', ['default']),
-      themeVariation: appearanceSelect('Theme variation', ['light', 'dark']),
+      [themeArg]: appearanceSelect(
+        componentName ? `${componentName} Theme` : 'Container theme',
+        ['default'],
+        componentName && { default: 'Default' },
+        condition,
+      ),
+      [themeVariationArg]: appearanceSelect(
+        componentName ? `${componentName} Theme Variation` : 'Theme variation',
+        ['light', 'dark'],
+        componentName && { light: 'Light', dark: 'Dark' },
+        condition,
+      ),
     },
-    args: { theme: 'default', themeVariation: 'light' },
+    args: { [themeArg]: 'default', [themeVariationArg]: 'light' },
   };
 }
