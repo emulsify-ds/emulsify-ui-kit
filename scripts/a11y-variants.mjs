@@ -45,14 +45,20 @@ const expanded = '[aria-expanded="true"]';
 const openedStates = {
   'components-offcanvas--offcanvas': dialog,
   'components-offcanvas--modal': dialog,
-  'components-accordion--accordion': {
-    trigger: '.js-accordion__toggle[aria-expanded="false"]',
-    updated: expanded,
-  },
-  'components-accordion--bulk-controls': {
-    trigger: '.js-accordion__bulk',
-    target: `.js-accordion__toggle${expanded}`,
-  },
+  'components-accordion--accordion': [
+    {
+      label: 'item opened',
+      trigger: '.js-accordion__toggle[aria-expanded="false"]',
+      updated: expanded,
+    },
+    {
+      label: 'bulk expanded',
+      args: 'accordion__show_controls:!true',
+      trigger: '.js-accordion__bulk[data-accordion-bulk="expand"]',
+      updated: '[aria-disabled="true"]',
+      target: `.js-accordion__toggle${expanded}`,
+    },
+  ],
   'components-search--disclosure': {
     trigger: '.js-search__toggle[aria-expanded="false"]',
     updated: expanded,
@@ -106,8 +112,12 @@ for (const id of Object.keys(openedStates)) {
 
 const scans = [
   ...storyIds.map((id) => ({ id, theme: 'dark' })),
-  ...Object.entries(openedStates).flatMap(([id, state]) =>
-    ['light', 'dark'].map((theme) => ({ id, theme, state })),
+  ...Object.entries(openedStates).flatMap(([id, states]) =>
+    [states]
+      .flat()
+      .flatMap((state) =>
+        ['light', 'dark'].map((theme) => ({ id, theme, state })),
+      ),
   ),
 ];
 
@@ -116,7 +126,7 @@ async function audit(browser, page, baseUrl, { id, theme, state }, signal) {
   url.search = new URLSearchParams({
     id,
     viewMode: 'story',
-    args: `themeVariation:${theme}`,
+    args: [`themeVariation:${theme}`, state?.args].filter(Boolean).join(';'),
   });
   const viewport =
     state?.viewport ?? options.viewport ?? pa11y.defaults.viewport;
@@ -201,7 +211,8 @@ try {
       const index = nextScan;
       nextScan += 1;
       const scan = scans[index];
-      const label = `${scan.id} (${scan.theme}${scan.state ? ', opened state' : ''})`;
+      const stateLabel = scan.state?.label ?? 'opened state';
+      const label = `${scan.id} (${scan.theme}${scan.state ? `, ${stateLabel}` : ''})`;
       let page;
       try {
         // Background tabs can give axe incomplete contrast results for clipped text.
