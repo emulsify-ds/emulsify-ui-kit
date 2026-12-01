@@ -17,6 +17,10 @@ Pass a fallback source and alternative text. A visible caption or credit wraps t
 
 Use \`image__srcset\` and \`image__sizes\` for browser-selected sizes. Use \`image__sources\` for art direction or different image formats.
 
+\`image__show_caption\` and \`image__show_credit\` default to true. Set a flag to false to hide its text. Only a shown caption or credit with text creates a figure, so a linked image without visible attribution renders as a standalone link.
+
+In the Image story, **Image Width** changes the preview container. **Show Caption** and **Show Copyright** reveal their matching text controls. Copyright edits \`image__credit\`.
+
 ## Accessibility
 
 Describe what the image contributes to the page. Set \`image__decorative: true\` and \`image__alt: ''\` for decoration. Supply alternative text that names the destination for linked images.
@@ -65,11 +69,11 @@ Read the image URL and alternative text from the Timber image. Supply an empty a
 
 ## Theming
 
-Use the parent block and additional classes for placement. Caption text inherits the theme's body color.
+Use the parent block and additional classes for placement. The \`image__caption-text\` and \`image__credit\` spans inherit the theme's body color.
 
 ## Changes from 1.x
 
-Use \`image.twig\` in place of the old responsive image include. Pass visible caption and credit text directly and use the component schema for Storybook examples.
+Use \`image.twig\` in place of the old responsive image include. Keep \`image__show_caption\`, rename \`image__show_copyright\` to \`image__show_credit\`, and pass \`image__copyright\` as \`image__credit\`. In 1.x, omitting a flag hid its text. Both flags now default to true. Set a flag to false to keep supplied text hidden.
 `,
   },
 };

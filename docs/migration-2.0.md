@@ -452,7 +452,8 @@ Image and Logo sources and Video sources, caption tracks, and posters now accept
 | `responsive-image.twig`, `_responsive-image.twig`, `_image.twig`, `_picture.twig`, `_figure.twig` | Include the Image component ID. Import Storybook examples from `image.component.yml`. |
 | `output_image_tag`, `card__image__output_image_tag` | Pass `image__sources` for picture candidates. The Image template picks the appropriate element. |
 | `responsive_image_blockname` | `image__blockname` |
-| `image__show_caption`, `image__show_copyright`, `image__copyright` | Pass `image__caption` or `image__credit` to render a figure. Omit each value to hide it. |
+| `image__show_caption` | `image__show_caption` controls whether the caption is shown. |
+| `image__show_copyright`, `image__copyright` | `image__show_credit`, `image__credit` |
 | `video__urls` | `video__sources`, an array of `{ src, type? }` objects. |
 | `video_content` HTML or slot | `video__embed_url` with a `video__title`. Use Embed for an existing trusted iframe fragment. |
 | `video__show_placeholder`, `playback-button.twig` | `video__poster` for the play-button preview. Opt into `video__autoplay` and `video__loop` for muted background playback. |
@@ -461,6 +462,10 @@ Image and Logo sources and Video sources, caption tracks, and posters now accept
 | `video-html5.yml`, `video-embed.yml`, `playback.js`, `video-embed.js` | Use `video.component.yml` and `video.js`. |
 
 Supply `image__alt` for every image. An empty value requires `image__decorative: true`. Use `image__srcset` and `image__sizes` for responsive candidates. Give videos a descriptive title and supply caption tracks for meaningful audio.
+
+In 1.x, omitted image show flags hid caption and copyright text. In 2.0, both flags default to true. Set a flag to false to keep supplied text hidden. A shown caption or credit with text creates the figure.
+
+The Image story now demonstrates caption and credit through its controls. Update links to the former Figure and Decorative stories to the Image story. The `image__decorative` option remains available in templates.
 
 ### Card → Teaser
 
