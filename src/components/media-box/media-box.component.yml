@@ -230,9 +230,9 @@ props:
       default: null
     media_box__video__aspect_ratio:
       type: [string, 'null']
-      title: Embed aspect ratio
-      description: Ratio of the responsive embedded player.
-      enum: ['16:9', '4:3', '1:1', null]
+      title: Video aspect ratio
+      description: Width-to-height ratio for the native or embedded player.
+      enum: ['16:9', '4:3', '1:1', '9:16', null]
       default: '16:9'
     media_box__video__autoplay:
       type: [boolean, 'null']

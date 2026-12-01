@@ -1,0 +1,12 @@
+{# Render the caption and credit selected by the player. #}
+{% set video__figcaption_attributes = { class: bem('figcaption', [], video__base_class) } %}
+<figcaption {{ add_attributes(video__figcaption_attributes) }}>
+  {% if video__has_caption %}
+    {% set video__caption_attributes = { class: bem('caption', [], video__base_class) } %}
+    <span {{ add_attributes(video__caption_attributes) }}>{{ video__caption|e('html', null, true) }}</span>
+  {% endif %}
+  {% if video__has_credit %}
+    {% set video__credit_attributes = { class: bem('credit', [], video__base_class) } %}
+    <small {{ add_attributes(video__credit_attributes) }}>{{ video__credit|e('html', null, true) }}</small>
+  {% endif %}
+</figcaption>

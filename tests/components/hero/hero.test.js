@@ -133,9 +133,9 @@ test('allows enhanced background playback without a native autoplay attribute', 
   expect(video.loop).toBe(true);
   expect(video.controls).toBe(true);
   expect(video.poster).toMatch(/\/ambient\.jpg$/);
-  expect(player.querySelector('button').dataset.videoPauseLabel).toBe(
-    'Pause video',
-  );
+  expect(
+    player.querySelector('.js-video__toggle').dataset.videoPauseLabel,
+  ).toBe('Pause video');
 });
 
 test('keeps informative video paused with native controls and forwards text tracks', () => {

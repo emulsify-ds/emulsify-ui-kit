@@ -32831,6 +32831,87 @@ exports[`src/components/hero/hero.component.yml hero__video__aspect_ratio = "4:3
 </DocumentFragment>
 `;
 
+exports[`src/components/hero/hero.component.yml hero__video__aspect_ratio = "9:16" 1`] = `
+<DocumentFragment>
+  <section
+    aria-labelledby="hero-heading-introducing-the-studio"
+    class="container container--with-bg js-container"
+    data-align-container-intro="left"
+    data-component-alignment="center"
+    data-component-bg="true"
+    data-component-layout="stacked"
+    data-component-spacing="two"
+    data-component-style="none"
+    data-component-width="wide"
+    id="section-introducing-the-studio"
+  >
+    <div
+      class="container__inner"
+    >
+      <div
+        class="hero"
+        data-hero-height="auto"
+        data-hero-media-alignment="right"
+        data-hero-media-type="none"
+      >
+        <div
+          class="hero__content"
+        >
+          <h1
+            class="heading hero__heading hero__heading--display"
+            data-heading-style="display"
+            id="hero-heading-introducing-the-studio"
+          >
+            Make something new
+          </h1>
+          <div
+            class="hero__text"
+          >
+            Discover tools, classes, and open studio time for every skill level.
+          </div>
+          <div
+            class="hero__actions"
+          >
+            <a
+              class="cta cta--primary"
+              data-cta-variant="primary"
+              href="/workshops"
+            >
+              <span
+                class="cta__label"
+              >
+                Explore workshops
+              </span>
+              <svg
+                aria-hidden="true"
+                class="cta__icon icon"
+                focusable="false"
+                viewBox="0 0 48 48"
+              >
+                <path
+                  d="M22.95 38.9q-.4-.4-.4-1.05t.4-1.05l11.3-11.3H9.5q-.65 0-1.075-.425Q8 24.65 8 24q0-.65.425-1.075Q8.85 22.5 9.5 22.5h24.75l-11.3-11.3q-.4-.4-.4-1.075 0-.675.4-1.075.4-.4 1.05-.4t1.05.4l13.9 13.9q.25.25.35.5.1.25.1.55 0 .25-.1.525t-.35.525l-13.9 13.9q-.4.4-1.05.375-.65-.025-1.05-.425Z"
+                />
+              </svg>
+            </a>
+            <a
+              class="cta cta--secondary"
+              data-cta-variant="secondary"
+              href="/visit"
+            >
+              <span
+                class="cta__label"
+              >
+                Plan a visit
+              </span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</DocumentFragment>
+`;
+
 exports[`src/components/hero/hero.component.yml hero__video__aspect_ratio = "16:9" 1`] = `
 <DocumentFragment>
   <section
@@ -39115,6 +39196,50 @@ exports[`src/components/media-box/media-box.component.yml media_box__video__aspe
 `;
 
 exports[`src/components/media-box/media-box.component.yml media_box__video__aspect_ratio = "4:3" 1`] = `
+<DocumentFragment>
+  <div
+    class="container js-container"
+    data-align-container-intro="left"
+    data-component-alignment="center"
+    data-component-layout="stacked"
+    data-component-spacing="one"
+    data-component-style="none"
+    data-component-width="content"
+  >
+    <div
+      class="container__inner"
+    >
+      <div
+        class="container__intro"
+      >
+        <h2
+          class="container__heading"
+        >
+          Behind the lens
+        </h2>
+        <div
+          class="container__text"
+        >
+          See the equipment used to make this photograph.
+        </div>
+      </div>
+      <div
+        class="media-box"
+        data-media-type="image"
+      >
+        <img
+          alt="A film camera on a tripod"
+          class="image"
+          loading="lazy"
+          src="assets/images/example/basic-camera-image.png"
+        />
+      </div>
+    </div>
+  </div>
+</DocumentFragment>
+`;
+
+exports[`src/components/media-box/media-box.component.yml media_box__video__aspect_ratio = "9:16" 1`] = `
 <DocumentFragment>
   <div
     class="container js-container"
@@ -63784,7 +63909,11 @@ exports[`src/components/text-with-media/text-with-media.component.yml text_with_
             class="js-video video"
           >
             <div
-              class="video__wrap"
+              aria-label="A bee on a flower"
+              class="js-video__player video__player"
+              data-video-ratio="16:9"
+              role="group"
+              tabindex="-1"
             >
               <video
                 aria-label="A bee on a flower"
@@ -63804,7 +63933,7 @@ exports[`src/components/text-with-media/text-with-media.component.yml text_with_
                   src="assets/video/flower.en.vtt"
                   srclang="en"
                 />
-                 Your browser does not support HTML video. 
+                 Your browser does not support HTML video.
               </video>
             </div>
           </div>
@@ -65648,6 +65777,71 @@ exports[`src/components/text-with-media/text-with-media.component.yml text_with_
 </DocumentFragment>
 `;
 
+exports[`src/components/text-with-media/text-with-media.component.yml text_with_media__video__aspect_ratio = "9:16" 1`] = `
+<DocumentFragment>
+  <div
+    class="container js-container"
+    data-align-container-intro="left"
+    data-component-alignment="center"
+    data-component-layout="stacked"
+    data-component-spacing="one"
+    data-component-style="none"
+    data-component-width="content"
+  >
+    <div
+      class="container__inner"
+    >
+      <div
+        class="text-with-media"
+        data-component-display="side-by-side"
+        data-component-focus="equal"
+        data-media-alignment="left"
+        data-media-type="image"
+      >
+        <div
+          class="text-with-media__header"
+        >
+          <div
+            class="text-with-media__overline"
+          >
+            Workshop series
+          </div>
+          <h2
+            class="heading text-with-media__heading text-with-media__heading--h2"
+            data-heading-style="h2"
+          >
+            Learn to film an interview
+          </h2>
+        </div>
+        <div
+          class="text-with-media__media"
+        >
+          <img
+            alt="Video camera mounted on a tripod"
+            class="image"
+            height="451"
+            loading="lazy"
+            src="assets/images/example/basic-camera-image.png"
+            width="847"
+          />
+        </div>
+        <div
+          class="text-with-media__body"
+        >
+          <div
+            class="text-with-media__text"
+          >
+            <p>
+              Practice framing an interview and recording clear audio in a hands-on workshop.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</DocumentFragment>
+`;
+
 exports[`src/components/text-with-media/text-with-media.component.yml text_with_media__video__aspect_ratio = "16:9" 1`] = `
 <DocumentFragment>
   <div
@@ -66300,13 +66494,17 @@ exports[`src/components/text-with-media/text-with-media.component.yml text_with_
 
 exports[`src/components/video/video.component.yml CMS attributes 1`] = `
 <DocumentFragment>
-  <div
+  <figure
     class="contextual-region js-video video"
     data-cms-region="provided"
     id="cms-region"
   >
     <div
-      class="video__wrap"
+      aria-label="A sample video"
+      class="js-video__player video__player"
+      data-video-ratio="16:9"
+      role="group"
+      tabindex="-1"
     >
       <video
         aria-label="A sample video"
@@ -66319,20 +66517,81 @@ exports[`src/components/video/video.component.yml CMS attributes 1`] = `
           src="/media/example.mp4"
           type="video/mp4"
         />
-         Your browser does not support HTML video. 
+        <track
+          default=""
+          kind="captions"
+          label="English"
+          src="assets/video/flower.en.vtt"
+          srclang="en"
+        />
+         Your browser does not support HTML video.
       </video>
+      <div
+        class="js-video__placeholder video__placeholder"
+        hidden=""
+      >
+        <img
+          alt=""
+          class="image"
+          loading="lazy"
+          src="assets/images/example/basic-camera-image.png"
+        />
+        <button
+          class="js-video__play video__play"
+          type="button"
+        >
+          <span
+            class="video__play-label visually-hidden"
+          >
+            Play video
+          </span>
+          <span
+            aria-hidden="true"
+            class="video__play-icon"
+          >
+            <svg
+              aria-hidden="true"
+              class="icon"
+              focusable="false"
+              viewBox="0 0 512 512"
+            >
+              <path
+                d="M405.2,232.9L126.8,67.2c-3.4-2-6.9-3.2-10.9-3.2c-10.9,0-19.8,9-19.8,20H96v344h0.1c0,11,8.9,20,19.8,20  c4.1,0,7.5-1.4,11.2-3.4l278.1-165.5c6.6-5.5,10.8-13.8,10.8-23.1C416,246.7,411.8,238.5,405.2,232.9z"
+              />
+            </svg>
+          </span>
+        </button>
+      </div>
     </div>
-  </div>
+    <figcaption
+      class="video__figcaption"
+    >
+      <span
+        class="video__caption"
+      >
+        A sample clip for the Video component.
+      </span>
+      <small
+        class="video__credit"
+      >
+        UI Kit video example
+      </small>
+    </figcaption>
+  </figure>
 </DocumentFragment>
 `;
 
 exports[`src/components/video/video.component.yml base_class = renamed 1`] = `
 <DocumentFragment>
-  <div
+  <figure
     class="js-video renamed"
   >
     <div
-      class="renamed__wrap"
+      aria-label="A sample video"
+      class="js-video__player renamed__player"
+      data-video-ratio="16:9"
+      role="group"
+      tabindex="-1"
     >
       <video
         aria-label="A sample video"
@@ -66345,20 +66604,81 @@ exports[`src/components/video/video.component.yml base_class = renamed 1`] = `
           src="/media/example.mp4"
           type="video/mp4"
         />
-         Your browser does not support HTML video. 
+        <track
+          default=""
+          kind="captions"
+          label="English"
+          src="assets/video/flower.en.vtt"
+          srclang="en"
+        />
+         Your browser does not support HTML video.
       </video>
+      <div
+        class="js-video__placeholder renamed__placeholder"
+        hidden=""
+      >
+        <img
+          alt=""
+          class="image"
+          loading="lazy"
+          src="assets/images/example/basic-camera-image.png"
+        />
+        <button
+          class="js-video__play renamed__play"
+          type="button"
+        >
+          <span
+            class="renamed__play-label visually-hidden"
+          >
+            Play video
+          </span>
+          <span
+            aria-hidden="true"
+            class="renamed__play-icon"
+          >
+            <svg
+              aria-hidden="true"
+              class="icon"
+              focusable="false"
+              viewBox="0 0 512 512"
+            >
+              <path
+                d="M405.2,232.9L126.8,67.2c-3.4-2-6.9-3.2-10.9-3.2c-10.9,0-19.8,9-19.8,20H96v344h0.1c0,11,8.9,20,19.8,20  c4.1,0,7.5-1.4,11.2-3.4l278.1-165.5c6.6-5.5,10.8-13.8,10.8-23.1C416,246.7,411.8,238.5,405.2,232.9z"
+              />
+            </svg>
+          </span>
+        </button>
+      </div>
     </div>
-  </div>
+    <figcaption
+      class="renamed__figcaption"
+    >
+      <span
+        class="renamed__caption"
+      >
+        A sample clip for the Video component.
+      </span>
+      <small
+        class="renamed__credit"
+      >
+        UI Kit video example
+      </small>
+    </figcaption>
+  </figure>
 </DocumentFragment>
 `;
 
 exports[`src/components/video/video.component.yml blockname = parent 1`] = `
 <DocumentFragment>
-  <div
+  <figure
     class="js-video parent__video video"
   >
     <div
-      class="video__wrap"
+      aria-label="A sample video"
+      class="js-video__player video__player"
+      data-video-ratio="16:9"
+      role="group"
+      tabindex="-1"
     >
       <video
         aria-label="A sample video"
@@ -66371,22 +66691,172 @@ exports[`src/components/video/video.component.yml blockname = parent 1`] = `
           src="/media/example.mp4"
           type="video/mp4"
         />
-         Your browser does not support HTML video. 
+        <track
+          default=""
+          kind="captions"
+          label="English"
+          src="assets/video/flower.en.vtt"
+          srclang="en"
+        />
+         Your browser does not support HTML video.
       </video>
+      <div
+        class="js-video__placeholder video__placeholder"
+        hidden=""
+      >
+        <img
+          alt=""
+          class="image"
+          loading="lazy"
+          src="assets/images/example/basic-camera-image.png"
+        />
+        <button
+          class="js-video__play video__play"
+          type="button"
+        >
+          <span
+            class="video__play-label visually-hidden"
+          >
+            Play video
+          </span>
+          <span
+            aria-hidden="true"
+            class="video__play-icon"
+          >
+            <svg
+              aria-hidden="true"
+              class="icon"
+              focusable="false"
+              viewBox="0 0 512 512"
+            >
+              <path
+                d="M405.2,232.9L126.8,67.2c-3.4-2-6.9-3.2-10.9-3.2c-10.9,0-19.8,9-19.8,20H96v344h0.1c0,11,8.9,20,19.8,20  c4.1,0,7.5-1.4,11.2-3.4l278.1-165.5c6.6-5.5,10.8-13.8,10.8-23.1C416,246.7,411.8,238.5,405.2,232.9z"
+              />
+            </svg>
+          </span>
+        </button>
+      </div>
     </div>
-  </div>
+    <figcaption
+      class="video__figcaption"
+    >
+      <span
+        class="video__caption"
+      >
+        A sample clip for the Video component.
+      </span>
+      <small
+        class="video__credit"
+      >
+        UI Kit video example
+      </small>
+    </figcaption>
+  </figure>
 </DocumentFragment>
 `;
 
-exports[`src/components/video/video.component.yml schema args 1`] = `<DocumentFragment />`;
-
-exports[`src/components/video/video.component.yml video__aspect_ratio = "1:1" 1`] = `
+exports[`src/components/video/video.component.yml schema args 1`] = `
 <DocumentFragment>
-  <div
+  <figure
     class="js-video video"
   >
     <div
-      class="video__wrap"
+      aria-label="A sample video"
+      class="js-video__player video__player"
+      data-video-ratio="16:9"
+      role="group"
+      tabindex="-1"
+    >
+      <video
+        aria-label="A sample video"
+        class="js-video__media video__media"
+        controls=""
+        playsinline=""
+        preload="metadata"
+      >
+        <source
+          src="https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4"
+          type="video/mp4"
+        />
+        <source
+          src="https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.webm"
+          type="video/webm"
+        />
+        <track
+          default=""
+          kind="captions"
+          label="English"
+          src="assets/video/flower.en.vtt"
+          srclang="en"
+        />
+         Your browser does not support HTML video.
+      </video>
+      <div
+        class="js-video__placeholder video__placeholder"
+        hidden=""
+      >
+        <img
+          alt=""
+          class="image"
+          loading="lazy"
+          src="assets/images/example/basic-camera-image.png"
+        />
+        <button
+          class="js-video__play video__play"
+          type="button"
+        >
+          <span
+            class="video__play-label visually-hidden"
+          >
+            Play video
+          </span>
+          <span
+            aria-hidden="true"
+            class="video__play-icon"
+          >
+            <svg
+              aria-hidden="true"
+              class="icon"
+              focusable="false"
+              viewBox="0 0 512 512"
+            >
+              <path
+                d="M405.2,232.9L126.8,67.2c-3.4-2-6.9-3.2-10.9-3.2c-10.9,0-19.8,9-19.8,20H96v344h0.1c0,11,8.9,20,19.8,20  c4.1,0,7.5-1.4,11.2-3.4l278.1-165.5c6.6-5.5,10.8-13.8,10.8-23.1C416,246.7,411.8,238.5,405.2,232.9z"
+              />
+            </svg>
+          </span>
+        </button>
+      </div>
+    </div>
+    <figcaption
+      class="video__figcaption"
+    >
+      <span
+        class="video__caption"
+      >
+        A sample clip for the Video component.
+      </span>
+      <small
+        class="video__credit"
+      >
+        UI Kit video example
+      </small>
+    </figcaption>
+  </figure>
+</DocumentFragment>
+`;
+
+exports[`src/components/video/video.component.yml video__aspect_ratio = "1:1" 1`] = `
+<DocumentFragment>
+  <figure
+    class="js-video video"
+  >
+    <div
+      aria-label="A sample video"
+      class="js-video__player video__player"
+      data-video-ratio="1:1"
+      role="group"
+      tabindex="-1"
     >
       <video
         aria-label="A sample video"
@@ -66399,20 +66869,81 @@ exports[`src/components/video/video.component.yml video__aspect_ratio = "1:1" 1`
           src="/media/example.mp4"
           type="video/mp4"
         />
-         Your browser does not support HTML video. 
+        <track
+          default=""
+          kind="captions"
+          label="English"
+          src="assets/video/flower.en.vtt"
+          srclang="en"
+        />
+         Your browser does not support HTML video.
       </video>
+      <div
+        class="js-video__placeholder video__placeholder"
+        hidden=""
+      >
+        <img
+          alt=""
+          class="image"
+          loading="lazy"
+          src="assets/images/example/basic-camera-image.png"
+        />
+        <button
+          class="js-video__play video__play"
+          type="button"
+        >
+          <span
+            class="video__play-label visually-hidden"
+          >
+            Play video
+          </span>
+          <span
+            aria-hidden="true"
+            class="video__play-icon"
+          >
+            <svg
+              aria-hidden="true"
+              class="icon"
+              focusable="false"
+              viewBox="0 0 512 512"
+            >
+              <path
+                d="M405.2,232.9L126.8,67.2c-3.4-2-6.9-3.2-10.9-3.2c-10.9,0-19.8,9-19.8,20H96v344h0.1c0,11,8.9,20,19.8,20  c4.1,0,7.5-1.4,11.2-3.4l278.1-165.5c6.6-5.5,10.8-13.8,10.8-23.1C416,246.7,411.8,238.5,405.2,232.9z"
+              />
+            </svg>
+          </span>
+        </button>
+      </div>
     </div>
-  </div>
+    <figcaption
+      class="video__figcaption"
+    >
+      <span
+        class="video__caption"
+      >
+        A sample clip for the Video component.
+      </span>
+      <small
+        class="video__credit"
+      >
+        UI Kit video example
+      </small>
+    </figcaption>
+  </figure>
 </DocumentFragment>
 `;
 
 exports[`src/components/video/video.component.yml video__aspect_ratio = "4:3" 1`] = `
 <DocumentFragment>
-  <div
+  <figure
     class="js-video video"
   >
     <div
-      class="video__wrap"
+      aria-label="A sample video"
+      class="js-video__player video__player"
+      data-video-ratio="4:3"
+      role="group"
+      tabindex="-1"
     >
       <video
         aria-label="A sample video"
@@ -66425,20 +66956,168 @@ exports[`src/components/video/video.component.yml video__aspect_ratio = "4:3" 1`
           src="/media/example.mp4"
           type="video/mp4"
         />
-         Your browser does not support HTML video. 
+        <track
+          default=""
+          kind="captions"
+          label="English"
+          src="assets/video/flower.en.vtt"
+          srclang="en"
+        />
+         Your browser does not support HTML video.
       </video>
+      <div
+        class="js-video__placeholder video__placeholder"
+        hidden=""
+      >
+        <img
+          alt=""
+          class="image"
+          loading="lazy"
+          src="assets/images/example/basic-camera-image.png"
+        />
+        <button
+          class="js-video__play video__play"
+          type="button"
+        >
+          <span
+            class="video__play-label visually-hidden"
+          >
+            Play video
+          </span>
+          <span
+            aria-hidden="true"
+            class="video__play-icon"
+          >
+            <svg
+              aria-hidden="true"
+              class="icon"
+              focusable="false"
+              viewBox="0 0 512 512"
+            >
+              <path
+                d="M405.2,232.9L126.8,67.2c-3.4-2-6.9-3.2-10.9-3.2c-10.9,0-19.8,9-19.8,20H96v344h0.1c0,11,8.9,20,19.8,20  c4.1,0,7.5-1.4,11.2-3.4l278.1-165.5c6.6-5.5,10.8-13.8,10.8-23.1C416,246.7,411.8,238.5,405.2,232.9z"
+              />
+            </svg>
+          </span>
+        </button>
+      </div>
     </div>
-  </div>
+    <figcaption
+      class="video__figcaption"
+    >
+      <span
+        class="video__caption"
+      >
+        A sample clip for the Video component.
+      </span>
+      <small
+        class="video__credit"
+      >
+        UI Kit video example
+      </small>
+    </figcaption>
+  </figure>
+</DocumentFragment>
+`;
+
+exports[`src/components/video/video.component.yml video__aspect_ratio = "9:16" 1`] = `
+<DocumentFragment>
+  <figure
+    class="js-video video"
+  >
+    <div
+      aria-label="A sample video"
+      class="js-video__player video__player"
+      data-video-ratio="9:16"
+      role="group"
+      tabindex="-1"
+    >
+      <video
+        aria-label="A sample video"
+        class="js-video__media video__media"
+        controls=""
+        playsinline=""
+        preload="metadata"
+      >
+        <source
+          src="/media/example.mp4"
+          type="video/mp4"
+        />
+        <track
+          default=""
+          kind="captions"
+          label="English"
+          src="assets/video/flower.en.vtt"
+          srclang="en"
+        />
+         Your browser does not support HTML video.
+      </video>
+      <div
+        class="js-video__placeholder video__placeholder"
+        hidden=""
+      >
+        <img
+          alt=""
+          class="image"
+          loading="lazy"
+          src="assets/images/example/basic-camera-image.png"
+        />
+        <button
+          class="js-video__play video__play"
+          type="button"
+        >
+          <span
+            class="video__play-label visually-hidden"
+          >
+            Play video
+          </span>
+          <span
+            aria-hidden="true"
+            class="video__play-icon"
+          >
+            <svg
+              aria-hidden="true"
+              class="icon"
+              focusable="false"
+              viewBox="0 0 512 512"
+            >
+              <path
+                d="M405.2,232.9L126.8,67.2c-3.4-2-6.9-3.2-10.9-3.2c-10.9,0-19.8,9-19.8,20H96v344h0.1c0,11,8.9,20,19.8,20  c4.1,0,7.5-1.4,11.2-3.4l278.1-165.5c6.6-5.5,10.8-13.8,10.8-23.1C416,246.7,411.8,238.5,405.2,232.9z"
+              />
+            </svg>
+          </span>
+        </button>
+      </div>
+    </div>
+    <figcaption
+      class="video__figcaption"
+    >
+      <span
+        class="video__caption"
+      >
+        A sample clip for the Video component.
+      </span>
+      <small
+        class="video__credit"
+      >
+        UI Kit video example
+      </small>
+    </figcaption>
+  </figure>
 </DocumentFragment>
 `;
 
 exports[`src/components/video/video.component.yml video__aspect_ratio = "16:9" 1`] = `
 <DocumentFragment>
-  <div
+  <figure
     class="js-video video"
   >
     <div
-      class="video__wrap"
+      aria-label="A sample video"
+      class="js-video__player video__player"
+      data-video-ratio="16:9"
+      role="group"
+      tabindex="-1"
     >
       <video
         aria-label="A sample video"
@@ -66451,20 +67130,81 @@ exports[`src/components/video/video.component.yml video__aspect_ratio = "16:9" 1
           src="/media/example.mp4"
           type="video/mp4"
         />
-         Your browser does not support HTML video. 
+        <track
+          default=""
+          kind="captions"
+          label="English"
+          src="assets/video/flower.en.vtt"
+          srclang="en"
+        />
+         Your browser does not support HTML video.
       </video>
+      <div
+        class="js-video__placeholder video__placeholder"
+        hidden=""
+      >
+        <img
+          alt=""
+          class="image"
+          loading="lazy"
+          src="assets/images/example/basic-camera-image.png"
+        />
+        <button
+          class="js-video__play video__play"
+          type="button"
+        >
+          <span
+            class="video__play-label visually-hidden"
+          >
+            Play video
+          </span>
+          <span
+            aria-hidden="true"
+            class="video__play-icon"
+          >
+            <svg
+              aria-hidden="true"
+              class="icon"
+              focusable="false"
+              viewBox="0 0 512 512"
+            >
+              <path
+                d="M405.2,232.9L126.8,67.2c-3.4-2-6.9-3.2-10.9-3.2c-10.9,0-19.8,9-19.8,20H96v344h0.1c0,11,8.9,20,19.8,20  c4.1,0,7.5-1.4,11.2-3.4l278.1-165.5c6.6-5.5,10.8-13.8,10.8-23.1C416,246.7,411.8,238.5,405.2,232.9z"
+              />
+            </svg>
+          </span>
+        </button>
+      </div>
     </div>
-  </div>
+    <figcaption
+      class="video__figcaption"
+    >
+      <span
+        class="video__caption"
+      >
+        A sample clip for the Video component.
+      </span>
+      <small
+        class="video__credit"
+      >
+        UI Kit video example
+      </small>
+    </figcaption>
+  </figure>
 </DocumentFragment>
 `;
 
 exports[`src/components/video/video.component.yml video__aspect_ratio = null 1`] = `
 <DocumentFragment>
-  <div
+  <figure
     class="js-video video"
   >
     <div
-      class="video__wrap"
+      aria-label="A sample video"
+      class="js-video__player video__player"
+      data-video-ratio="16:9"
+      role="group"
+      tabindex="-1"
     >
       <video
         aria-label="A sample video"
@@ -66477,40 +67217,503 @@ exports[`src/components/video/video.component.yml video__aspect_ratio = null 1`]
           src="/media/example.mp4"
           type="video/mp4"
         />
-         Your browser does not support HTML video. 
+        <track
+          default=""
+          kind="captions"
+          label="English"
+          src="assets/video/flower.en.vtt"
+          srclang="en"
+        />
+         Your browser does not support HTML video.
       </video>
+      <div
+        class="js-video__placeholder video__placeholder"
+        hidden=""
+      >
+        <img
+          alt=""
+          class="image"
+          loading="lazy"
+          src="assets/images/example/basic-camera-image.png"
+        />
+        <button
+          class="js-video__play video__play"
+          type="button"
+        >
+          <span
+            class="video__play-label visually-hidden"
+          >
+            Play video
+          </span>
+          <span
+            aria-hidden="true"
+            class="video__play-icon"
+          >
+            <svg
+              aria-hidden="true"
+              class="icon"
+              focusable="false"
+              viewBox="0 0 512 512"
+            >
+              <path
+                d="M405.2,232.9L126.8,67.2c-3.4-2-6.9-3.2-10.9-3.2c-10.9,0-19.8,9-19.8,20H96v344h0.1c0,11,8.9,20,19.8,20  c4.1,0,7.5-1.4,11.2-3.4l278.1-165.5c6.6-5.5,10.8-13.8,10.8-23.1C416,246.7,411.8,238.5,405.2,232.9z"
+              />
+            </svg>
+          </span>
+        </button>
+      </div>
     </div>
-  </div>
+    <figcaption
+      class="video__figcaption"
+    >
+      <span
+        class="video__caption"
+      >
+        A sample clip for the Video component.
+      </span>
+      <small
+        class="video__credit"
+      >
+        UI Kit video example
+      </small>
+    </figcaption>
+  </figure>
+</DocumentFragment>
+`;
+
+exports[`src/components/video/video.component.yml video__preload = "auto" 1`] = `
+<DocumentFragment>
+  <figure
+    class="js-video video"
+  >
+    <div
+      aria-label="A sample video"
+      class="js-video__player video__player"
+      data-video-ratio="16:9"
+      role="group"
+      tabindex="-1"
+    >
+      <video
+        aria-label="A sample video"
+        class="js-video__media video__media"
+        controls=""
+        playsinline=""
+        preload="auto"
+      >
+        <source
+          src="/media/example.mp4"
+          type="video/mp4"
+        />
+        <track
+          default=""
+          kind="captions"
+          label="English"
+          src="assets/video/flower.en.vtt"
+          srclang="en"
+        />
+         Your browser does not support HTML video.
+      </video>
+      <div
+        class="js-video__placeholder video__placeholder"
+        hidden=""
+      >
+        <img
+          alt=""
+          class="image"
+          loading="lazy"
+          src="assets/images/example/basic-camera-image.png"
+        />
+        <button
+          class="js-video__play video__play"
+          type="button"
+        >
+          <span
+            class="video__play-label visually-hidden"
+          >
+            Play video
+          </span>
+          <span
+            aria-hidden="true"
+            class="video__play-icon"
+          >
+            <svg
+              aria-hidden="true"
+              class="icon"
+              focusable="false"
+              viewBox="0 0 512 512"
+            >
+              <path
+                d="M405.2,232.9L126.8,67.2c-3.4-2-6.9-3.2-10.9-3.2c-10.9,0-19.8,9-19.8,20H96v344h0.1c0,11,8.9,20,19.8,20  c4.1,0,7.5-1.4,11.2-3.4l278.1-165.5c6.6-5.5,10.8-13.8,10.8-23.1C416,246.7,411.8,238.5,405.2,232.9z"
+              />
+            </svg>
+          </span>
+        </button>
+      </div>
+    </div>
+    <figcaption
+      class="video__figcaption"
+    >
+      <span
+        class="video__caption"
+      >
+        A sample clip for the Video component.
+      </span>
+      <small
+        class="video__credit"
+      >
+        UI Kit video example
+      </small>
+    </figcaption>
+  </figure>
+</DocumentFragment>
+`;
+
+exports[`src/components/video/video.component.yml video__preload = "metadata" 1`] = `
+<DocumentFragment>
+  <figure
+    class="js-video video"
+  >
+    <div
+      aria-label="A sample video"
+      class="js-video__player video__player"
+      data-video-ratio="16:9"
+      role="group"
+      tabindex="-1"
+    >
+      <video
+        aria-label="A sample video"
+        class="js-video__media video__media"
+        controls=""
+        playsinline=""
+        preload="metadata"
+      >
+        <source
+          src="/media/example.mp4"
+          type="video/mp4"
+        />
+        <track
+          default=""
+          kind="captions"
+          label="English"
+          src="assets/video/flower.en.vtt"
+          srclang="en"
+        />
+         Your browser does not support HTML video.
+      </video>
+      <div
+        class="js-video__placeholder video__placeholder"
+        hidden=""
+      >
+        <img
+          alt=""
+          class="image"
+          loading="lazy"
+          src="assets/images/example/basic-camera-image.png"
+        />
+        <button
+          class="js-video__play video__play"
+          type="button"
+        >
+          <span
+            class="video__play-label visually-hidden"
+          >
+            Play video
+          </span>
+          <span
+            aria-hidden="true"
+            class="video__play-icon"
+          >
+            <svg
+              aria-hidden="true"
+              class="icon"
+              focusable="false"
+              viewBox="0 0 512 512"
+            >
+              <path
+                d="M405.2,232.9L126.8,67.2c-3.4-2-6.9-3.2-10.9-3.2c-10.9,0-19.8,9-19.8,20H96v344h0.1c0,11,8.9,20,19.8,20  c4.1,0,7.5-1.4,11.2-3.4l278.1-165.5c6.6-5.5,10.8-13.8,10.8-23.1C416,246.7,411.8,238.5,405.2,232.9z"
+              />
+            </svg>
+          </span>
+        </button>
+      </div>
+    </div>
+    <figcaption
+      class="video__figcaption"
+    >
+      <span
+        class="video__caption"
+      >
+        A sample clip for the Video component.
+      </span>
+      <small
+        class="video__credit"
+      >
+        UI Kit video example
+      </small>
+    </figcaption>
+  </figure>
+</DocumentFragment>
+`;
+
+exports[`src/components/video/video.component.yml video__preload = "none" 1`] = `
+<DocumentFragment>
+  <figure
+    class="js-video video"
+  >
+    <div
+      aria-label="A sample video"
+      class="js-video__player video__player"
+      data-video-ratio="16:9"
+      role="group"
+      tabindex="-1"
+    >
+      <video
+        aria-label="A sample video"
+        class="js-video__media video__media"
+        controls=""
+        playsinline=""
+        preload="none"
+      >
+        <source
+          src="/media/example.mp4"
+          type="video/mp4"
+        />
+        <track
+          default=""
+          kind="captions"
+          label="English"
+          src="assets/video/flower.en.vtt"
+          srclang="en"
+        />
+         Your browser does not support HTML video.
+      </video>
+      <div
+        class="js-video__placeholder video__placeholder"
+        hidden=""
+      >
+        <img
+          alt=""
+          class="image"
+          loading="lazy"
+          src="assets/images/example/basic-camera-image.png"
+        />
+        <button
+          class="js-video__play video__play"
+          type="button"
+        >
+          <span
+            class="video__play-label visually-hidden"
+          >
+            Play video
+          </span>
+          <span
+            aria-hidden="true"
+            class="video__play-icon"
+          >
+            <svg
+              aria-hidden="true"
+              class="icon"
+              focusable="false"
+              viewBox="0 0 512 512"
+            >
+              <path
+                d="M405.2,232.9L126.8,67.2c-3.4-2-6.9-3.2-10.9-3.2c-10.9,0-19.8,9-19.8,20H96v344h0.1c0,11,8.9,20,19.8,20  c4.1,0,7.5-1.4,11.2-3.4l278.1-165.5c6.6-5.5,10.8-13.8,10.8-23.1C416,246.7,411.8,238.5,405.2,232.9z"
+              />
+            </svg>
+          </span>
+        </button>
+      </div>
+    </div>
+    <figcaption
+      class="video__figcaption"
+    >
+      <span
+        class="video__caption"
+      >
+        A sample clip for the Video component.
+      </span>
+      <small
+        class="video__credit"
+      >
+        UI Kit video example
+      </small>
+    </figcaption>
+  </figure>
+</DocumentFragment>
+`;
+
+exports[`src/components/video/video.component.yml video__preload = null 1`] = `
+<DocumentFragment>
+  <figure
+    class="js-video video"
+  >
+    <div
+      aria-label="A sample video"
+      class="js-video__player video__player"
+      data-video-ratio="16:9"
+      role="group"
+      tabindex="-1"
+    >
+      <video
+        aria-label="A sample video"
+        class="js-video__media video__media"
+        controls=""
+        playsinline=""
+        preload="metadata"
+      >
+        <source
+          src="/media/example.mp4"
+          type="video/mp4"
+        />
+        <track
+          default=""
+          kind="captions"
+          label="English"
+          src="assets/video/flower.en.vtt"
+          srclang="en"
+        />
+         Your browser does not support HTML video.
+      </video>
+      <div
+        class="js-video__placeholder video__placeholder"
+        hidden=""
+      >
+        <img
+          alt=""
+          class="image"
+          loading="lazy"
+          src="assets/images/example/basic-camera-image.png"
+        />
+        <button
+          class="js-video__play video__play"
+          type="button"
+        >
+          <span
+            class="video__play-label visually-hidden"
+          >
+            Play video
+          </span>
+          <span
+            aria-hidden="true"
+            class="video__play-icon"
+          >
+            <svg
+              aria-hidden="true"
+              class="icon"
+              focusable="false"
+              viewBox="0 0 512 512"
+            >
+              <path
+                d="M405.2,232.9L126.8,67.2c-3.4-2-6.9-3.2-10.9-3.2c-10.9,0-19.8,9-19.8,20H96v344h0.1c0,11,8.9,20,19.8,20  c4.1,0,7.5-1.4,11.2-3.4l278.1-165.5c6.6-5.5,10.8-13.8,10.8-23.1C416,246.7,411.8,238.5,405.2,232.9z"
+              />
+            </svg>
+          </span>
+        </button>
+      </div>
+    </div>
+    <figcaption
+      class="video__figcaption"
+    >
+      <span
+        class="video__caption"
+      >
+        A sample clip for the Video component.
+      </span>
+      <small
+        class="video__credit"
+      >
+        UI Kit video example
+      </small>
+    </figcaption>
+  </figure>
 </DocumentFragment>
 `;
 
 exports[`src/components/video/video.component.yml video__type = "embed" 1`] = `
 <DocumentFragment>
-  <div
+  <figure
     class="js-video video"
   >
     <div
-      class="video__wrap"
+      aria-label="A sample video"
+      class="js-video__player video__player"
       data-video-ratio="16:9"
+      role="group"
+      tabindex="-1"
     >
       <iframe
         allowfullscreen=""
+        class="js-video__media video__media"
         loading="lazy"
         src="https://example.com/video"
         title="A sample video"
       />
+      <div
+        class="js-video__placeholder video__placeholder"
+        hidden=""
+      >
+        <img
+          alt=""
+          class="image"
+          loading="lazy"
+          src="assets/images/example/basic-camera-image.png"
+        />
+        <button
+          class="js-video__play video__play"
+          type="button"
+        >
+          <span
+            class="video__play-label visually-hidden"
+          >
+            Play video
+          </span>
+          <span
+            aria-hidden="true"
+            class="video__play-icon"
+          >
+            <svg
+              aria-hidden="true"
+              class="icon"
+              focusable="false"
+              viewBox="0 0 512 512"
+            >
+              <path
+                d="M405.2,232.9L126.8,67.2c-3.4-2-6.9-3.2-10.9-3.2c-10.9,0-19.8,9-19.8,20H96v344h0.1c0,11,8.9,20,19.8,20  c4.1,0,7.5-1.4,11.2-3.4l278.1-165.5c6.6-5.5,10.8-13.8,10.8-23.1C416,246.7,411.8,238.5,405.2,232.9z"
+              />
+            </svg>
+          </span>
+        </button>
+      </div>
     </div>
-  </div>
+    <figcaption
+      class="video__figcaption"
+    >
+      <span
+        class="video__caption"
+      >
+        A sample clip for the Video component.
+      </span>
+      <small
+        class="video__credit"
+      >
+        UI Kit video example
+      </small>
+    </figcaption>
+  </figure>
 </DocumentFragment>
 `;
 
 exports[`src/components/video/video.component.yml video__type = "html5" 1`] = `
 <DocumentFragment>
-  <div
+  <figure
     class="js-video video"
   >
     <div
-      class="video__wrap"
+      aria-label="A sample video"
+      class="js-video__player video__player"
+      data-video-ratio="16:9"
+      role="group"
+      tabindex="-1"
     >
       <video
         aria-label="A sample video"
@@ -66523,20 +67726,81 @@ exports[`src/components/video/video.component.yml video__type = "html5" 1`] = `
           src="/media/example.mp4"
           type="video/mp4"
         />
-         Your browser does not support HTML video. 
+        <track
+          default=""
+          kind="captions"
+          label="English"
+          src="assets/video/flower.en.vtt"
+          srclang="en"
+        />
+         Your browser does not support HTML video.
       </video>
+      <div
+        class="js-video__placeholder video__placeholder"
+        hidden=""
+      >
+        <img
+          alt=""
+          class="image"
+          loading="lazy"
+          src="assets/images/example/basic-camera-image.png"
+        />
+        <button
+          class="js-video__play video__play"
+          type="button"
+        >
+          <span
+            class="video__play-label visually-hidden"
+          >
+            Play video
+          </span>
+          <span
+            aria-hidden="true"
+            class="video__play-icon"
+          >
+            <svg
+              aria-hidden="true"
+              class="icon"
+              focusable="false"
+              viewBox="0 0 512 512"
+            >
+              <path
+                d="M405.2,232.9L126.8,67.2c-3.4-2-6.9-3.2-10.9-3.2c-10.9,0-19.8,9-19.8,20H96v344h0.1c0,11,8.9,20,19.8,20  c4.1,0,7.5-1.4,11.2-3.4l278.1-165.5c6.6-5.5,10.8-13.8,10.8-23.1C416,246.7,411.8,238.5,405.2,232.9z"
+              />
+            </svg>
+          </span>
+        </button>
+      </div>
     </div>
-  </div>
+    <figcaption
+      class="video__figcaption"
+    >
+      <span
+        class="video__caption"
+      >
+        A sample clip for the Video component.
+      </span>
+      <small
+        class="video__credit"
+      >
+        UI Kit video example
+      </small>
+    </figcaption>
+  </figure>
 </DocumentFragment>
 `;
 
 exports[`src/components/video/video.component.yml video__type = null 1`] = `
 <DocumentFragment>
-  <div
+  <figure
     class="js-video video"
   >
     <div
-      class="video__wrap"
+      aria-label="A sample video"
+      class="js-video__player video__player"
+      data-video-ratio="16:9"
+      role="group"
+      tabindex="-1"
     >
       <video
         aria-label="A sample video"
@@ -66549,10 +67813,67 @@ exports[`src/components/video/video.component.yml video__type = null 1`] = `
           src="/media/example.mp4"
           type="video/mp4"
         />
-         Your browser does not support HTML video. 
+        <track
+          default=""
+          kind="captions"
+          label="English"
+          src="assets/video/flower.en.vtt"
+          srclang="en"
+        />
+         Your browser does not support HTML video.
       </video>
+      <div
+        class="js-video__placeholder video__placeholder"
+        hidden=""
+      >
+        <img
+          alt=""
+          class="image"
+          loading="lazy"
+          src="assets/images/example/basic-camera-image.png"
+        />
+        <button
+          class="js-video__play video__play"
+          type="button"
+        >
+          <span
+            class="video__play-label visually-hidden"
+          >
+            Play video
+          </span>
+          <span
+            aria-hidden="true"
+            class="video__play-icon"
+          >
+            <svg
+              aria-hidden="true"
+              class="icon"
+              focusable="false"
+              viewBox="0 0 512 512"
+            >
+              <path
+                d="M405.2,232.9L126.8,67.2c-3.4-2-6.9-3.2-10.9-3.2c-10.9,0-19.8,9-19.8,20H96v344h0.1c0,11,8.9,20,19.8,20  c4.1,0,7.5-1.4,11.2-3.4l278.1-165.5c6.6-5.5,10.8-13.8,10.8-23.1C416,246.7,411.8,238.5,405.2,232.9z"
+              />
+            </svg>
+          </span>
+        </button>
+      </div>
     </div>
-  </div>
+    <figcaption
+      class="video__figcaption"
+    >
+      <span
+        class="video__caption"
+      >
+        A sample clip for the Video component.
+      </span>
+      <small
+        class="video__credit"
+      >
+        UI Kit video example
+      </small>
+    </figcaption>
+  </figure>
 </DocumentFragment>
 `;
 

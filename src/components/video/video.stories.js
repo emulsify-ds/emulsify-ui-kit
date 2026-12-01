@@ -1,66 +1,101 @@
 /**
- * @file Presents Components/Video examples in Storybook.
+ * @file Presents the Video story and its player controls in Storybook.
  */
 
 import { renderTwig } from '@emulsify/core/storybook';
 
 import { argsFromSchema } from '../../util/argsFromSchema.js';
 import { withStorybookContainer } from '../../util/storybookContainer.js';
-import { createContainerThemeControls } from '../../util/storybookContainerControls.js';
+import { createContainerWidthControls } from '../../util/storybookContainerControls.js';
 import schema from './video.component.yml';
 import docs from './video.docs.js';
 import './video.js';
 import videoTwig from './video.twig';
 
-const themeControls = createContainerThemeControls();
-const html5Sources = [
-  {
-    src: 'https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4',
-    type: 'video/mp4',
-  },
-];
+const widthControls = createContainerWidthControls({ componentName: 'Video' });
+const {
+  video__aspect_ratio,
+  video__type,
+  video__show_placeholder,
+  video__show_caption,
+  video__caption,
+  video__show_credit,
+  video__credit,
+  ...videoFixture
+} = argsFromSchema(schema.props);
 
 export default {
   title: 'Components/Video',
   tags: ['autodocs'],
   parameters: { docs },
-  render: renderTwig(withStorybookContainer(videoTwig)),
+  render: renderTwig(
+    withStorybookContainer((args) =>
+      videoTwig({
+        ...videoFixture,
+        ...args,
+        video__title:
+          args.video__type === 'embed'
+            ? 'Component-Based Theming in Drupal'
+            : 'Bee on a flower',
+      }),
+    ),
+  ),
   args: {
-    ...argsFromSchema(schema.props),
-    ...themeControls.args,
+    video__aspect_ratio,
+    ...widthControls.args,
+    theme: 'default',
+    themeVariation: 'light',
+    video__type,
+    video__show_placeholder,
+    video__show_caption,
+    video__caption,
+    video__show_credit,
+    video__credit,
   },
   argTypes: {
-    ...themeControls.argTypes,
-    video__type: { control: 'select', options: ['html5', 'embed'] },
-    video__aspect_ratio: { control: 'select', options: ['16:9', '4:3', '1:1'] },
+    video__aspect_ratio: {
+      name: 'Aspect ratio',
+      control: 'select',
+      options: schema.props.properties.video__aspect_ratio.enum.filter(Boolean),
+      table: { category: 'Appearance' },
+    },
+    ...widthControls.argTypes,
+    video__type: {
+      name: 'Video type',
+      control: 'select',
+      options: schema.props.properties.video__type.enum.filter(Boolean),
+      table: { category: 'Content' },
+    },
+    video__show_placeholder: {
+      name: 'Show placeholder',
+      control: 'boolean',
+      table: { category: 'Content' },
+    },
+    video__show_caption: {
+      name: 'Show caption',
+      control: 'boolean',
+      table: { category: 'Content' },
+    },
+    video__caption: {
+      name: 'Caption',
+      control: 'text',
+      if: { arg: 'video__show_caption', truthy: true },
+      table: { category: 'Content' },
+    },
+    video__show_credit: {
+      name: 'Show credit',
+      control: 'boolean',
+      table: { category: 'Content' },
+    },
+    video__credit: {
+      name: 'Credit',
+      control: 'text',
+      if: { arg: 'video__show_credit', truthy: true },
+      table: { category: 'Content' },
+    },
+    theme: { table: { disable: true } },
+    themeVariation: { table: { disable: true } },
   },
 };
 
-export const VideoHtml5 = {
-  name: 'HTML5 Video',
-  // Keep the existing Percy baseline under its original snapshot name.
-  parameters: { percy: { name: 'Components/Video: Video Html 5' } },
-  args: {
-    video__title: 'Bee on a flower',
-    video__sources: html5Sources,
-    video__tracks: [
-      {
-        src: 'assets/video/flower.en.vtt',
-        kind: 'captions',
-        srclang: 'en',
-        label: 'English',
-        default: true,
-      },
-    ],
-    video__poster: 'assets/images/example/basic-camera-image.png',
-    video__caption: 'A short video of a bee on a flower.',
-  },
-};
-
-export const VideoEmbed = {
-  args: {
-    video__type: 'embed',
-    video__title: 'Component-Based Theming in Drupal',
-    video__embed_url: 'https://www.youtube-nocookie.com/embed/YRnVnlhjOBs',
-  },
-};
+export const Video = {};
