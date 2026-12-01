@@ -7,52 +7,57 @@ export default {
     component: `
 ## Overview
 
-Use Accordion for related content that readers can expand independently.
+Use Accordion for related content that readers can expand independently, such as questions and answers. The introductory heading and text are optional.
 
 Use Tabs when a tablist should select one panel at a time within the same content region.
 Use Offcanvas when a button should open a named dialog as a pane or modal.
 
 ## Anatomy & composition
 
-Each item is a heading followed by its panel. After Drupal attaches the behavior, the heading contains a CTA button that controls the panel through \`aria-expanded\` and \`aria-controls\`.
+The Container supplies the section heading, introduction, width, and theme. In the Accordion, an optional group of bulk actions sits above the ruled item list. Each item contains a static heading, a heading with its CTA toggle, and a panel. Server output shows the static heading and panel. JavaScript hides the static heading and reveals the interactive heading and its button.
 
 ## Variants
 
-Set \`accordion__show_controls: true\` to offer Expand all and Collapse all buttons.
+Set \`accordion__heading_level\` for the optional section heading and \`accordion__item__heading_level\` for the disclosure headings. The section defaults to level 2. Item headings default to one level below it, up to level 6, or to level 2 when there is no section heading. The item headings use the H5 type size at every semantic level.
+
+Set \`accordion__show_controls: true\` to offer Expand all and Collapse all buttons. Supply a name for their group with \`accordion__controls_label\` and use \`accordion__expand_all_label\` and \`accordion__collapse_all_label\` to name the buttons. Storybook exposes the labels when the controls are enabled and lets you preview one to four items.
 
 ## Accessibility
 
-Enter and Space toggle the focused disclosure. Tab and Shift+Tab follow the document order. Collapsed panels use the native \`hidden\` attribute. Server markup exposes the headings and panels while the buttons are hidden. A matching URL fragment opens its item and any containing accordion items. [WAI-ARIA Accordion pattern](https://www.w3.org/WAI/ARIA/apg/patterns/accordion/)
+Enter and Space toggle the focused disclosure or activate a bulk action. Tab and Shift+Tab follow the document order. Each toggle announces its current \`aria-expanded\` state and references the panel via \`aria-controls\`. Collapsed panels use the native \`hidden\` attribute.
 
-Each disclosure button uses \`aria-expanded\` and references its panel through \`aria-controls\`. Supply unique panel IDs and use a concise heading that describes the content. The URL fragment enhancement requires JavaScript.
+When every disclosure already matches a bulk action, its button uses \`aria-disabled\` and remains focusable. Activating that action leaves the panels unchanged. Without JavaScript, the static headings and expanded panels are visible. The behavior collapses the panels on attachment and opens the item matched by the URL fragment, including any containing accordion items. [WAI-ARIA Accordion pattern](https://www.w3.org/WAI/ARIA/apg/patterns/accordion/)
 
 ### Testing checklist
 
-- Use the keyboard to tab through the controls, then open and close panels with Enter and Space. Check the optional expand-all and collapse-all actions.
-- With a screen reader, verify each button’s label, expanded state, and associated content.
+- Use Tab and Shift+Tab to move through the toggles and any links in open panels. Use Enter and Space to open and close panels. Check that each bulk button keeps focus after activation and that repeating an unavailable action leaves the panels unchanged.
+- With a screen reader, verify the heading levels, each button's label and expanded state, and the bulk group's accessible name. Check that an unavailable action is announced and that each item has only one exposed heading.
 - At 400% zoom, verify long headings wrap and expanded content stays readable.
 - Check contrast for text, toggle icons, and visible focus against their backgrounds in light and dark themes.
-- Disable JavaScript and verify every panel is still readable. Re-enable it and open a deep link to a nested panel.
+- Disable JavaScript and verify that the static headings and all panels are readable. Re-enable it and open a deep link to a nested panel.
 
 ## Content guidelines
 
-Write headings that help readers predict the panel contents. Set the item heading level to fit the surrounding document outline.
+Write a concise question or topic for each item heading. Add an introduction when readers need context for the whole group. Choose semantic heading levels that fit the page outline.
 
 ## Integration
 
-Pass slot variables by name when including this component (\`accordion__items_content\`). Drupal themes with \`enforce_prop_schemas: true\` can use these slots.
+Pass a page-unique \`accordion__id\` and supply \`id\`, \`heading\`, and \`content\` for each item. Use identifiers with letters and digits separated by single hyphens or underscores. Link to an item using \`#accordion-{accordion__id}--{item.id}\`.
+
+To compose the items, pass rendered content in \`accordion__items_content\`. The slot can include \`@components/accordion/_accordion-item.twig\` with the accordion ID, a distinct item ID, and the intended level. Supply structured panel markup through that partial's \`accordion__item__body_content\` slot. Drupal themes with \`enforce_prop_schemas: true\` can use these slots.
 
 ### Drupal
 
-In a Drupal template, pass the CMS attributes as \`accordion__attributes: attributes.toArray()\` and isolate the component's context.
-
-Pass a unique \`accordion__id\` for each instance. Pass \`id\`, \`heading\`, and \`content\` for each item. Use identifiers with letters and digits separated by single hyphens or underscores. Link to an item using \`#accordion-{accordion__id}--{item.id}\`. To compose disclosures in a slot, use \`accordion__items_content\` and include \`@components/accordion/_accordion-item.twig\` with the accordion ID and a distinct item ID.
+In a Drupal template, pass the CMS attributes as \`accordion__attributes: attributes.toArray()\` and isolate the component's context. Translate any supplied control labels in the integration.
 
 \`\`\`twig
 {{ include('emulsify-ui-kit:accordion', {
   accordion__attributes: attributes.toArray(),
   accordion__id: 'event-faq',
+  accordion__heading: 'Event questions'|t,
   accordion__items: faq_items,
+  accordion__show_controls: true,
+  accordion__controls_label: 'Event questions controls'|t,
   accordion__expand_all_label: 'Expand all'|t,
   accordion__collapse_all_label: 'Collapse all'|t,
 }, with_context: false) }}
@@ -65,7 +70,10 @@ Map editor fields to a list of stable IDs, headings, and rendered panel content.
 \`\`\`twig
 {{ include('emulsify-ui-kit:accordion', {
   accordion__id: 'event-faq',
+  accordion__heading: __('Event questions', 'textdomain'),
   accordion__items: faq_items,
+  accordion__show_controls: true,
+  accordion__controls_label: __('Event questions controls', 'textdomain'),
   accordion__expand_all_label: __('Expand all', 'textdomain'),
   accordion__collapse_all_label: __('Collapse all', 'textdomain'),
 }, with_context: false) }}
@@ -73,11 +81,13 @@ Map editor fields to a list of stable IDs, headings, and rendered panel content.
 
 ## Theming
 
-Set the shared container width, spacing, and theme props. The buttons and dividers inherit the active theme's color roles.
+Use the shared Container props to set width, spacing, and theme. Accordion defaults to \`content\` width and \`two\` spacing. Override \`--accordion-rule-color\` on \`.accordion\` to customize the rules above and between items. It defaults to the primary theme color mixed with transparency.
+
+Target \`.accordion__items\` for the item group, \`.accordion__item__heading\` for both heading states, and \`.accordion__item__heading--static\` for the heading shown without JavaScript. Disclosure buttons use \`.accordion__item__cta\`. Use \`.accordion__item__panel\` for the collapsible panel, \`.accordion__item__panel__inner\` for its layout wrapper, and \`.accordion__item__panel__text\` for its formatted content. Bulk buttons use \`.accordion__controls__cta\`.
 
 ## Changes from 1.x
 
-Use \`heading\` and \`content\` in each item in place of \`accordion__item__heading\` and \`accordion__item__content\`. Rename the \`accordion__items\` slot to \`accordion__items_content\`. If you override the item partial's body block, use \`accordion__item__body_content\`. Set \`accordion__show_controls\` explicitly for bulk controls. Item links use stable, caller-supplied IDs.
+Use \`heading\` and \`content\` in each item in place of \`accordion__item__heading\` and \`accordion__item__content\`. Rename the \`accordion__items\` slot to \`accordion__items_content\` and use \`accordion__item__body_content\` to override the item partial's body. Use stable, caller-supplied IDs for item links. Set \`accordion__show_controls: true\` explicitly for bulk controls. To retain the narrower width and single spacing used before this redesign, pass \`accordion__width: 'narrow'\` and \`accordion__spacing: 'one'\`. [Accordion migration guide](https://github.com/emulsify-ds/emulsify-ui-kit/blob/main/docs/migration-2.0.md#accordion)
 `,
   },
 };

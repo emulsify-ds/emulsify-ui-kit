@@ -604,8 +604,21 @@ Media stacks below the copy on narrow sections and sits beside it at wider width
 ### Accordion
 
 - Supply a unique `accordion__id` and an `id` for each entry. Replace the item keys `accordion__item__heading` and `accordion__item__content` with `heading` and `content`. Existing generated IDs change to `accordion-{accordion__id}--{item.id}`; use these IDs for item fragments.
-- Rename the `accordion__items` slot to `accordion__items_content`. For a custom item partial, pass both IDs and use its `accordion__item__body_content` slot. Replace `accordion__block_name` with `accordion__blockname` and use `.accordion__heading` and `.accordion__panel` for styling.
-- Set `accordion__show_controls: true` to offer expand-all and collapse-all controls. Items start expanded in server output and collapse when the Drupal behavior attaches, except for the item referenced by the URL fragment.
+- Rename the `accordion__items` slot to `accordion__items_content`. For a custom item partial, pass both IDs and use its `accordion__item__body_content` slot. Replace `accordion__block_name` with `accordion__blockname`.
+- Set `accordion__show_controls: true` to retain the expand-all and collapse-all controls that 1.x enabled automatically for two or more items. Each bulk button stays focusable when its action is unavailable and signals that state with `aria-disabled`. Items start expanded in server output and collapse when the behavior attaches, except for the item referenced by the URL fragment and any panels containing it.
+- The default width is `content` and spacing is `two`. Pass `accordion__width: 'narrow'` and `accordion__spacing: 'one'` to retain the 1.x compact width and normal section spacing, which were also the defaults before the 2.0 redesign. Section and item heading levels are independent of the item headings' H5 visual size. To retain the 1.x heading hierarchy, select section level 2 and item level 3, or use the automatic item level 2 when there is no section heading.
+- Both preview modes now use the single Accordion story. Enable Show Expand/Collapse Controls to replace the former Bulk Controls preview.
+
+| Previous selector | 2.0 selector |
+| --- | --- |
+| `.accordion-item` | `.accordion__item` inside the ruled `.accordion__items` list |
+| `.accordion-item__heading`, `.accordion__heading` | `.accordion__item__heading`, with `.accordion__item__heading--static` for the server-visible heading |
+| `.accordion-item__toggle`, `.accordion__toggle` | `.accordion__item__cta` |
+| `.accordion-item__icon` | `.accordion__item__cta .cta__icon` |
+| `.accordion-item__content`, `.accordion__panel` | `.accordion__item__panel`, with `.accordion__item__panel__inner` around `.accordion__item__panel__text` |
+| `.accordion__controls__item`, `.accordion__toggle-all` | `.accordion__controls__cta` within `.accordion__controls` |
+
+Override `--accordion-rule-color` on the Accordion to customize its item rules. Behavior hooks continue to use `.js-accordion__*`.
 
 ### Tabs
 
