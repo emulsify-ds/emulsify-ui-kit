@@ -1,0 +1,273 @@
+@use '../../base' as *;
+
+.text-with-media {
+  overflow-wrap: anywhere;
+
+  > * {
+    min-inline-size: 0;
+  }
+
+  &[data-component-display='side-by-side'] {
+    @include grid-tracks;
+
+    row-gap: space(16);
+
+    &:has(> .text-with-media__media:not(:only-child)) {
+      @include breakpoint('md') {
+        // The outer rows center the copy as a group beside taller media.
+        grid-template-rows: 1fr auto auto 1fr;
+        row-gap: 0;
+
+        > .text-with-media__header {
+          grid-row: 2;
+        }
+
+        > .text-with-media__media {
+          grid-row: 1 / -1;
+          align-self: center;
+        }
+
+        > .text-with-media__body {
+          grid-row: 3;
+        }
+
+        > .text-with-media__header ~ .text-with-media__body {
+          margin-block-start: space(16);
+        }
+
+        @each $focus, $media-span, $copy-span in (equal, 6, 6), (media, 7, 5),
+          (text, 5, 7)
+        {
+          &[data-component-focus='#{$focus}'] {
+            > .text-with-media__media {
+              @include grid-column($media-span, 1, none);
+            }
+
+            > :is(.text-with-media__header, .text-with-media__body) {
+              @include grid-column($copy-span, $media-span + 1, none);
+            }
+
+            &[data-media-alignment='right'] {
+              > .text-with-media__media {
+                @include grid-column($media-span, $copy-span + 1, none);
+              }
+
+              > :is(.text-with-media__header, .text-with-media__body) {
+                @include grid-column($copy-span, 1, none);
+              }
+            }
+          }
+        }
+      }
+    }
+
+    @include breakpoint('md') {
+      > * {
+        @include grid-column(12, 1, none);
+      }
+    }
+  }
+
+  &[data-component-display='text-wrap'] {
+    display: flow-root;
+
+    > :is(.text-with-media__header, .text-with-media__media):not(:last-child) {
+      margin-block-end: space(16);
+    }
+
+    @include breakpoint('md') {
+      > .text-with-media__media:not(:only-child) {
+        float: inline-start;
+        inline-size: 50%;
+        margin-inline-end: space(16);
+      }
+
+      &[data-media-alignment='right']
+        > .text-with-media__media:not(:only-child) {
+        float: inline-end;
+        margin-inline: space(16) 0;
+      }
+
+      &[data-component-focus='media']
+        > .text-with-media__media:not(:only-child) {
+        inline-size: 64%;
+      }
+
+      &[data-component-focus='text']
+        > .text-with-media__media:not(:only-child) {
+        inline-size: 42%;
+      }
+    }
+  }
+
+  &[data-component-display='spotlight'] {
+    --text-with-media-panel-size: #{space(16)};
+    --text-with-media-panel-background: var(
+      --text-with-media-spotlight-background,
+      var(--clr-background)
+    );
+    --text-with-media-panel-shadow: var(
+      --text-with-media-spotlight-shadow,
+      0 #{space(8)} #{space(24)}
+        color-mix(in srgb, var(--clr-body) 20%, transparent)
+    );
+
+    isolation: isolate;
+    display: grid;
+    row-gap: space(16);
+
+    > .text-with-media__body {
+      padding: var(--text-with-media-panel-size);
+      background-color: var(--text-with-media-panel-background);
+      box-shadow: var(--text-with-media-panel-shadow);
+    }
+
+    &:has(> .text-with-media__media:not(:only-child)) {
+      @include breakpoint('md') {
+        --text-with-media-panel-size: #{space(32)};
+        --text-with-media-overlap: min(
+          var(
+            --text-with-media-spotlight-overlap,
+            var(--text-with-media-panel-size)
+          ),
+          12%
+        );
+        --text-with-media-media-span: 7fr;
+        --text-with-media-copy-span: 5fr;
+
+        // The middle track belongs to both the media and the panel. The copy
+        // occupies its own track, beyond the media's edge.
+        grid-template-columns:
+          minmax(0, var(--text-with-media-media-span))
+          var(--text-with-media-overlap)
+          minmax(0, var(--text-with-media-copy-span));
+        grid-template-rows: var(--text-with-media-panel-size) auto auto 1fr;
+        row-gap: 0;
+
+        &[data-component-focus='media'] {
+          --text-with-media-media-span: 8fr;
+          --text-with-media-copy-span: 4fr;
+        }
+
+        &[data-component-focus='text'] {
+          --text-with-media-media-span: 6fr;
+          --text-with-media-copy-span: 6fr;
+        }
+
+        &::before {
+          @include grid-column(2, 2, none);
+
+          pointer-events: none;
+          content: '';
+          z-index: 1;
+          grid-row: 2 / 4;
+          background-color: var(--text-with-media-panel-background);
+          box-shadow: var(--text-with-media-panel-shadow);
+        }
+
+        > :is(.text-with-media__header, .text-with-media__body) {
+          @include grid-column(1, 3, none);
+
+          z-index: 2;
+          padding-inline: var(--text-with-media-panel-size);
+        }
+
+        > .text-with-media__header {
+          grid-row: 2;
+          padding-block-start: var(--text-with-media-panel-size);
+        }
+
+        > .text-with-media__body {
+          grid-row: 3;
+          padding-block: space(16) var(--text-with-media-panel-size);
+          background-color: transparent;
+          box-shadow: none;
+
+          .text-with-media__media:first-child + & {
+            padding-block-start: var(--text-with-media-panel-size);
+          }
+        }
+
+        &:not(:has(> .text-with-media__body)) > .text-with-media__header {
+          padding-block-end: var(--text-with-media-panel-size);
+        }
+
+        > .text-with-media__media {
+          @include grid-column(2, 1, none);
+
+          grid-row: 1 / -1;
+          align-self: start;
+
+          // The photo alone can sit behind the decorative panel. Preserve
+          // captions and credits, linked images, and all other media in front.
+          &:not(
+            :has(> img.image:only-child, > figure.image__figure:only-child)
+          ),
+          &:has(.image__link),
+          > .image__figure > .image__caption {
+            position: relative;
+            z-index: 3;
+          }
+        }
+
+        &[data-media-alignment='right'] {
+          grid-template-columns:
+            minmax(0, var(--text-with-media-copy-span))
+            var(--text-with-media-overlap)
+            minmax(0, var(--text-with-media-media-span));
+
+          &::before,
+          > :is(.text-with-media__header, .text-with-media__body) {
+            grid-column-start: 1;
+          }
+
+          > .text-with-media__media {
+            grid-column-start: 2;
+          }
+        }
+      }
+
+      @include breakpoint('lg') {
+        --text-with-media-panel-size: #{space(48)};
+      }
+
+      @include breakpoint('xl') {
+        --text-with-media-panel-size: #{space(64)};
+      }
+    }
+  }
+}
+
+.text-with-media__header {
+  display: grid;
+  gap: space(16);
+}
+
+.text-with-media__overline {
+  @include typography('overline');
+}
+
+.text-with-media__heading {
+  margin: 0;
+}
+
+.text-with-media__text {
+  > :first-child {
+    margin-block-start: 0;
+  }
+
+  > :last-child {
+    margin-block-end: 0;
+  }
+}
+
+.text-with-media__actions {
+  clear: both;
+  display: flex;
+  flex-wrap: wrap;
+  gap: space(16);
+
+  .text-with-media__text + & {
+    margin-block-start: space(16);
+  }
+}

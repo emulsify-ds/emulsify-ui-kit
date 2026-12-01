@@ -485,13 +485,25 @@ Pass `media_box__heading_level` as an integer from 2 through 6 or null.
 
 - Rename the `media_box__media` slot to `media_box__media_content`. Use `media_box__image__src` and `media_box__image__alt` for images, or `media_box__video__sources` or `media_box__video__embed_url` with `media_box__video__title` for video. Supply real sources in place of the old demo placeholders. For built-in media, prefer `media_box__image__caption` and `media_box__image__credit` or the corresponding `__video__*` fields. Include attribution in custom slot markup when overriding the media.
 
-### Text with Image
+### Text with Image → Text with Media
 
-Pass `text_with_image__heading_level` as an integer from 2 through 6 or null.
+| 1.x input | 2.0 replacement |
+| --- | --- |
+| `text-with-image` ID or `@components/text-with-image/text-with-image.twig` | `'emulsify-ui-kit:text-with-media'` |
+| `text_with_image__*` props | Use the same suffix with `text_with_media__`. Pass `text_with_media__heading_level` as an integer from 2 through 6 or null. |
+| `text_with_image__image` slot | `text_with_media__media_content`, or supply `text_with_media__image__*` props. |
+| `text_with_image__caption` and `text_with_image__copyright` | `text_with_media__image__caption` and `text_with_media__image__credit`. Omit either value to hide it. |
+| `text_with_image__show_captions` | Pass only the caption and credit values you want to display. |
+| `text_with_image__position` | `text_with_media__media_alignment` with `left` or `right`. Update selectors to `data-media-alignment`. |
+| `text_with_image__focus: 'image'` | `text_with_media__focus: 'media'`. Values `equal` and `text` keep their meaning. |
+| `text_with_image__width` | Choose `narrow`, `content`, `wide`, or `full` with `text_with_media__width`. |
+| `text_with_image__link__content` and `text_with_image__link__url` | An item in `text_with_media__ctas` with `content` and `url`. |
 
-- Rename the `text_with_image__image` slot to `text_with_image__media_content`, or use the `text_with_image__image__*` props. Move image caption and copyright to `text_with_image__image__caption` and `text_with_image__image__credit`. Omit these values to hide them.
-- Replace `text_with_image__position` with `text_with_image__media_alignment: 'left'` or `'right'`. The `data-media-alignment` attribute controls desktop placement and the copy comes first in source and stacked order. Choose a standard container width. Use `text_with_image__focus` to set the relative column widths.
-- Replace `text_with_image__link__content` and `text_with_image__link__url` with an item in `text_with_image__ctas`, using the keys `content` and `url`.
+The component's default class is `text-with-media`. Update your block and element selectors. The `__header` and `__body` elements replace the former `__content` wrapper. Use the shared container props for width, theme, spacing, and the section anchor.
+
+The heading and overline come first, followed by the media, then body copy and actions. Review integrations that assumed body copy and action links would precede media in reading order and narrow layouts.
+
+Use `text_with_media__display` to choose `side-by-side` (the default), `text-wrap`, or `spotlight`. Use `text_with_media__media_type: 'video'` with `text_with_media__video__*` for a native or embedded video. Image remains the default media type. The `text_with_media__media_content` slot replaces either built-in media type.
 
 ### Call to Action → Callout
 

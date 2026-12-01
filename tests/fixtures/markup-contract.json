@@ -7,7 +7,7 @@
     },
     {
       "name": "allows minor words and ignores content titles",
-      "source": "export default { title: 'Components/Text with Image', args: { title: 'Ordinary sentence case' } };"
+      "source": "export default { title: 'Components/Text with Media', args: { title: 'Ordinary sentence case' } };"
     },
     {
       "name": "checks the MDX Meta title",

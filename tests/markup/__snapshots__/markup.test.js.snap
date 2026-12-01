@@ -62183,7 +62183,7 @@ exports[`src/components/text/text.component.yml text__width = null 1`] = `
 </DocumentFragment>
 `;
 
-exports[`src/components/text-with-image/text-with-image.component.yml CMS attributes 1`] = `
+exports[`src/components/text-with-media/text-with-media.component.yml CMS attributes 1`] = `
 <DocumentFragment>
   <div
     class="container contextual-region js-container"
@@ -62200,34 +62200,29 @@ exports[`src/components/text-with-image/text-with-image.component.yml CMS attrib
       class="container__inner"
     >
       <div
-        class="text-with-image"
+        class="text-with-media"
+        data-component-display="side-by-side"
         data-component-focus="equal"
         data-media-alignment="left"
+        data-media-type="image"
       >
         <div
-          class="text-with-image__content"
+          class="text-with-media__header"
         >
           <div
-            class="text-with-image__overline"
+            class="text-with-media__overline"
           >
             Workshop series
           </div>
           <h2
-            class="heading text-with-image__heading text-with-image__heading--h2"
+            class="heading text-with-media__heading text-with-media__heading--h2"
             data-heading-style="h2"
           >
             Learn to film an interview
           </h2>
-          <div
-            class="text-with-image__text"
-          >
-            <p>
-              Practice framing an interview and recording clear audio in a hands-on workshop.
-            </p>
-          </div>
         </div>
         <div
-          class="text-with-image__media"
+          class="text-with-media__media"
         >
           <img
             alt="Video camera mounted on a tripod"
@@ -62238,13 +62233,24 @@ exports[`src/components/text-with-image/text-with-image.component.yml CMS attrib
             width="847"
           />
         </div>
+        <div
+          class="text-with-media__body"
+        >
+          <div
+            class="text-with-media__text"
+          >
+            <p>
+              Practice framing an interview and recording clear audio in a hands-on workshop.
+            </p>
+          </div>
+        </div>
       </div>
     </div>
   </div>
 </DocumentFragment>
 `;
 
-exports[`src/components/text-with-image/text-with-image.component.yml base_class = renamed 1`] = `
+exports[`src/components/text-with-media/text-with-media.component.yml base_class = renamed 1`] = `
 <DocumentFragment>
   <div
     class="container js-container"
@@ -62260,11 +62266,13 @@ exports[`src/components/text-with-image/text-with-image.component.yml base_class
     >
       <div
         class="renamed"
+        data-component-display="side-by-side"
         data-component-focus="equal"
         data-media-alignment="left"
+        data-media-type="image"
       >
         <div
-          class="renamed__content"
+          class="renamed__header"
         >
           <div
             class="renamed__overline"
@@ -62277,13 +62285,6 @@ exports[`src/components/text-with-image/text-with-image.component.yml base_class
           >
             Learn to film an interview
           </h2>
-          <div
-            class="renamed__text"
-          >
-            <p>
-              Practice framing an interview and recording clear audio in a hands-on workshop.
-            </p>
-          </div>
         </div>
         <div
           class="renamed__media"
@@ -62297,13 +62298,24 @@ exports[`src/components/text-with-image/text-with-image.component.yml base_class
             width="847"
           />
         </div>
+        <div
+          class="renamed__body"
+        >
+          <div
+            class="renamed__text"
+          >
+            <p>
+              Practice framing an interview and recording clear audio in a hands-on workshop.
+            </p>
+          </div>
+        </div>
       </div>
     </div>
   </div>
 </DocumentFragment>
 `;
 
-exports[`src/components/text-with-image/text-with-image.component.yml blockname = parent 1`] = `
+exports[`src/components/text-with-media/text-with-media.component.yml blockname = parent 1`] = `
 <DocumentFragment>
   <div
     class="container js-container"
@@ -62318,34 +62330,29 @@ exports[`src/components/text-with-image/text-with-image.component.yml blockname 
       class="container__inner"
     >
       <div
-        class="parent__text-with-image text-with-image"
+        class="parent__text-with-media text-with-media"
+        data-component-display="side-by-side"
         data-component-focus="equal"
         data-media-alignment="left"
+        data-media-type="image"
       >
         <div
-          class="text-with-image__content"
+          class="text-with-media__header"
         >
           <div
-            class="text-with-image__overline"
+            class="text-with-media__overline"
           >
             Workshop series
           </div>
           <h2
-            class="heading text-with-image__heading text-with-image__heading--h2"
+            class="heading text-with-media__heading text-with-media__heading--h2"
             data-heading-style="h2"
           >
             Learn to film an interview
           </h2>
-          <div
-            class="text-with-image__text"
-          >
-            <p>
-              Practice framing an interview and recording clear audio in a hands-on workshop.
-            </p>
-          </div>
         </div>
         <div
-          class="text-with-image__media"
+          class="text-with-media__media"
         >
           <img
             alt="Video camera mounted on a tripod"
@@ -62356,13 +62363,24 @@ exports[`src/components/text-with-image/text-with-image.component.yml blockname 
             width="847"
           />
         </div>
+        <div
+          class="text-with-media__body"
+        >
+          <div
+            class="text-with-media__text"
+          >
+            <p>
+              Practice framing an interview and recording clear audio in a hands-on workshop.
+            </p>
+          </div>
+        </div>
       </div>
     </div>
   </div>
 </DocumentFragment>
 `;
 
-exports[`src/components/text-with-image/text-with-image.component.yml schema args 1`] = `
+exports[`src/components/text-with-media/text-with-media.component.yml schema args 1`] = `
 <DocumentFragment>
   <div
     class="container js-container"
@@ -62377,34 +62395,29 @@ exports[`src/components/text-with-image/text-with-image.component.yml schema arg
       class="container__inner"
     >
       <div
-        class="text-with-image"
+        class="text-with-media"
+        data-component-display="side-by-side"
         data-component-focus="equal"
         data-media-alignment="left"
+        data-media-type="image"
       >
         <div
-          class="text-with-image__content"
+          class="text-with-media__header"
         >
           <div
-            class="text-with-image__overline"
+            class="text-with-media__overline"
           >
             Workshop series
           </div>
           <h2
-            class="heading text-with-image__heading text-with-image__heading--h2"
+            class="heading text-with-media__heading text-with-media__heading--h2"
             data-heading-style="h2"
           >
             Learn to film an interview
           </h2>
-          <div
-            class="text-with-image__text"
-          >
-            <p>
-              Practice framing an interview and recording clear audio in a hands-on workshop.
-            </p>
-          </div>
         </div>
         <div
-          class="text-with-image__media"
+          class="text-with-media__media"
         >
           <img
             alt="Video camera mounted on a tripod"
@@ -62415,13 +62428,24 @@ exports[`src/components/text-with-image/text-with-image.component.yml schema arg
             width="847"
           />
         </div>
+        <div
+          class="text-with-media__body"
+        >
+          <div
+            class="text-with-media__text"
+          >
+            <p>
+              Practice framing an interview and recording clear audio in a hands-on workshop.
+            </p>
+          </div>
+        </div>
       </div>
     </div>
   </div>
 </DocumentFragment>
 `;
 
-exports[`src/components/text-with-image/text-with-image.component.yml text_with_image__focus = "equal" 1`] = `
+exports[`src/components/text-with-media/text-with-media.component.yml text_with_media__display = "side-by-side" 1`] = `
 <DocumentFragment>
   <div
     class="container js-container"
@@ -62436,34 +62460,29 @@ exports[`src/components/text-with-image/text-with-image.component.yml text_with_
       class="container__inner"
     >
       <div
-        class="text-with-image"
+        class="text-with-media"
+        data-component-display="side-by-side"
         data-component-focus="equal"
         data-media-alignment="left"
+        data-media-type="image"
       >
         <div
-          class="text-with-image__content"
+          class="text-with-media__header"
         >
           <div
-            class="text-with-image__overline"
+            class="text-with-media__overline"
           >
             Workshop series
           </div>
           <h2
-            class="heading text-with-image__heading text-with-image__heading--h2"
+            class="heading text-with-media__heading text-with-media__heading--h2"
             data-heading-style="h2"
           >
             Learn to film an interview
           </h2>
-          <div
-            class="text-with-image__text"
-          >
-            <p>
-              Practice framing an interview and recording clear audio in a hands-on workshop.
-            </p>
-          </div>
         </div>
         <div
-          class="text-with-image__media"
+          class="text-with-media__media"
         >
           <img
             alt="Video camera mounted on a tripod"
@@ -62474,13 +62493,24 @@ exports[`src/components/text-with-image/text-with-image.component.yml text_with_
             width="847"
           />
         </div>
+        <div
+          class="text-with-media__body"
+        >
+          <div
+            class="text-with-media__text"
+          >
+            <p>
+              Practice framing an interview and recording clear audio in a hands-on workshop.
+            </p>
+          </div>
+        </div>
       </div>
     </div>
   </div>
 </DocumentFragment>
 `;
 
-exports[`src/components/text-with-image/text-with-image.component.yml text_with_image__focus = "image" 1`] = `
+exports[`src/components/text-with-media/text-with-media.component.yml text_with_media__display = "spotlight" 1`] = `
 <DocumentFragment>
   <div
     class="container js-container"
@@ -62495,34 +62525,29 @@ exports[`src/components/text-with-image/text-with-image.component.yml text_with_
       class="container__inner"
     >
       <div
-        class="text-with-image"
-        data-component-focus="image"
+        class="text-with-media"
+        data-component-display="spotlight"
+        data-component-focus="equal"
         data-media-alignment="left"
+        data-media-type="image"
       >
         <div
-          class="text-with-image__content"
+          class="text-with-media__header"
         >
           <div
-            class="text-with-image__overline"
+            class="text-with-media__overline"
           >
             Workshop series
           </div>
           <h2
-            class="heading text-with-image__heading text-with-image__heading--h2"
+            class="heading text-with-media__heading text-with-media__heading--h2"
             data-heading-style="h2"
           >
             Learn to film an interview
           </h2>
-          <div
-            class="text-with-image__text"
-          >
-            <p>
-              Practice framing an interview and recording clear audio in a hands-on workshop.
-            </p>
-          </div>
         </div>
         <div
-          class="text-with-image__media"
+          class="text-with-media__media"
         >
           <img
             alt="Video camera mounted on a tripod"
@@ -62533,13 +62558,24 @@ exports[`src/components/text-with-image/text-with-image.component.yml text_with_
             width="847"
           />
         </div>
+        <div
+          class="text-with-media__body"
+        >
+          <div
+            class="text-with-media__text"
+          >
+            <p>
+              Practice framing an interview and recording clear audio in a hands-on workshop.
+            </p>
+          </div>
+        </div>
       </div>
     </div>
   </div>
 </DocumentFragment>
 `;
 
-exports[`src/components/text-with-image/text-with-image.component.yml text_with_image__focus = "text" 1`] = `
+exports[`src/components/text-with-media/text-with-media.component.yml text_with_media__display = "text-wrap" 1`] = `
 <DocumentFragment>
   <div
     class="container js-container"
@@ -62554,34 +62590,289 @@ exports[`src/components/text-with-image/text-with-image.component.yml text_with_
       class="container__inner"
     >
       <div
-        class="text-with-image"
+        class="text-with-media"
+        data-component-display="text-wrap"
+        data-component-focus="equal"
+        data-media-alignment="left"
+        data-media-type="image"
+      >
+        <div
+          class="text-with-media__header"
+        >
+          <div
+            class="text-with-media__overline"
+          >
+            Workshop series
+          </div>
+          <h2
+            class="heading text-with-media__heading text-with-media__heading--h2"
+            data-heading-style="h2"
+          >
+            Learn to film an interview
+          </h2>
+        </div>
+        <div
+          class="text-with-media__media"
+        >
+          <img
+            alt="Video camera mounted on a tripod"
+            class="image"
+            height="451"
+            loading="lazy"
+            src="assets/images/example/basic-camera-image.png"
+            width="847"
+          />
+        </div>
+        <div
+          class="text-with-media__body"
+        >
+          <div
+            class="text-with-media__text"
+          >
+            <p>
+              Practice framing an interview and recording clear audio in a hands-on workshop.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</DocumentFragment>
+`;
+
+exports[`src/components/text-with-media/text-with-media.component.yml text_with_media__display = null 1`] = `
+<DocumentFragment>
+  <div
+    class="container js-container"
+    data-align-container-intro="left"
+    data-component-alignment="center"
+    data-component-layout="stacked"
+    data-component-spacing="one"
+    data-component-style="none"
+    data-component-width="content"
+  >
+    <div
+      class="container__inner"
+    >
+      <div
+        class="text-with-media"
+        data-component-display="side-by-side"
+        data-component-focus="equal"
+        data-media-alignment="left"
+        data-media-type="image"
+      >
+        <div
+          class="text-with-media__header"
+        >
+          <div
+            class="text-with-media__overline"
+          >
+            Workshop series
+          </div>
+          <h2
+            class="heading text-with-media__heading text-with-media__heading--h2"
+            data-heading-style="h2"
+          >
+            Learn to film an interview
+          </h2>
+        </div>
+        <div
+          class="text-with-media__media"
+        >
+          <img
+            alt="Video camera mounted on a tripod"
+            class="image"
+            height="451"
+            loading="lazy"
+            src="assets/images/example/basic-camera-image.png"
+            width="847"
+          />
+        </div>
+        <div
+          class="text-with-media__body"
+        >
+          <div
+            class="text-with-media__text"
+          >
+            <p>
+              Practice framing an interview and recording clear audio in a hands-on workshop.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</DocumentFragment>
+`;
+
+exports[`src/components/text-with-media/text-with-media.component.yml text_with_media__focus = "equal" 1`] = `
+<DocumentFragment>
+  <div
+    class="container js-container"
+    data-align-container-intro="left"
+    data-component-alignment="center"
+    data-component-layout="stacked"
+    data-component-spacing="one"
+    data-component-style="none"
+    data-component-width="content"
+  >
+    <div
+      class="container__inner"
+    >
+      <div
+        class="text-with-media"
+        data-component-display="side-by-side"
+        data-component-focus="equal"
+        data-media-alignment="left"
+        data-media-type="image"
+      >
+        <div
+          class="text-with-media__header"
+        >
+          <div
+            class="text-with-media__overline"
+          >
+            Workshop series
+          </div>
+          <h2
+            class="heading text-with-media__heading text-with-media__heading--h2"
+            data-heading-style="h2"
+          >
+            Learn to film an interview
+          </h2>
+        </div>
+        <div
+          class="text-with-media__media"
+        >
+          <img
+            alt="Video camera mounted on a tripod"
+            class="image"
+            height="451"
+            loading="lazy"
+            src="assets/images/example/basic-camera-image.png"
+            width="847"
+          />
+        </div>
+        <div
+          class="text-with-media__body"
+        >
+          <div
+            class="text-with-media__text"
+          >
+            <p>
+              Practice framing an interview and recording clear audio in a hands-on workshop.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</DocumentFragment>
+`;
+
+exports[`src/components/text-with-media/text-with-media.component.yml text_with_media__focus = "media" 1`] = `
+<DocumentFragment>
+  <div
+    class="container js-container"
+    data-align-container-intro="left"
+    data-component-alignment="center"
+    data-component-layout="stacked"
+    data-component-spacing="one"
+    data-component-style="none"
+    data-component-width="content"
+  >
+    <div
+      class="container__inner"
+    >
+      <div
+        class="text-with-media"
+        data-component-display="side-by-side"
+        data-component-focus="media"
+        data-media-alignment="left"
+        data-media-type="image"
+      >
+        <div
+          class="text-with-media__header"
+        >
+          <div
+            class="text-with-media__overline"
+          >
+            Workshop series
+          </div>
+          <h2
+            class="heading text-with-media__heading text-with-media__heading--h2"
+            data-heading-style="h2"
+          >
+            Learn to film an interview
+          </h2>
+        </div>
+        <div
+          class="text-with-media__media"
+        >
+          <img
+            alt="Video camera mounted on a tripod"
+            class="image"
+            height="451"
+            loading="lazy"
+            src="assets/images/example/basic-camera-image.png"
+            width="847"
+          />
+        </div>
+        <div
+          class="text-with-media__body"
+        >
+          <div
+            class="text-with-media__text"
+          >
+            <p>
+              Practice framing an interview and recording clear audio in a hands-on workshop.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</DocumentFragment>
+`;
+
+exports[`src/components/text-with-media/text-with-media.component.yml text_with_media__focus = "text" 1`] = `
+<DocumentFragment>
+  <div
+    class="container js-container"
+    data-align-container-intro="left"
+    data-component-alignment="center"
+    data-component-layout="stacked"
+    data-component-spacing="one"
+    data-component-style="none"
+    data-component-width="content"
+  >
+    <div
+      class="container__inner"
+    >
+      <div
+        class="text-with-media"
+        data-component-display="side-by-side"
         data-component-focus="text"
         data-media-alignment="left"
+        data-media-type="image"
       >
         <div
-          class="text-with-image__content"
+          class="text-with-media__header"
         >
           <div
-            class="text-with-image__overline"
+            class="text-with-media__overline"
           >
             Workshop series
           </div>
           <h2
-            class="heading text-with-image__heading text-with-image__heading--h2"
+            class="heading text-with-media__heading text-with-media__heading--h2"
             data-heading-style="h2"
           >
             Learn to film an interview
           </h2>
-          <div
-            class="text-with-image__text"
-          >
-            <p>
-              Practice framing an interview and recording clear audio in a hands-on workshop.
-            </p>
-          </div>
         </div>
         <div
-          class="text-with-image__media"
+          class="text-with-media__media"
         >
           <img
             alt="Video camera mounted on a tripod"
@@ -62592,13 +62883,24 @@ exports[`src/components/text-with-image/text-with-image.component.yml text_with_
             width="847"
           />
         </div>
+        <div
+          class="text-with-media__body"
+        >
+          <div
+            class="text-with-media__text"
+          >
+            <p>
+              Practice framing an interview and recording clear audio in a hands-on workshop.
+            </p>
+          </div>
+        </div>
       </div>
     </div>
   </div>
 </DocumentFragment>
 `;
 
-exports[`src/components/text-with-image/text-with-image.component.yml text_with_image__focus = null 1`] = `
+exports[`src/components/text-with-media/text-with-media.component.yml text_with_media__focus = null 1`] = `
 <DocumentFragment>
   <div
     class="container js-container"
@@ -62613,34 +62915,29 @@ exports[`src/components/text-with-image/text-with-image.component.yml text_with_
       class="container__inner"
     >
       <div
-        class="text-with-image"
+        class="text-with-media"
+        data-component-display="side-by-side"
         data-component-focus="equal"
         data-media-alignment="left"
+        data-media-type="image"
       >
         <div
-          class="text-with-image__content"
+          class="text-with-media__header"
         >
           <div
-            class="text-with-image__overline"
+            class="text-with-media__overline"
           >
             Workshop series
           </div>
           <h2
-            class="heading text-with-image__heading text-with-image__heading--h2"
+            class="heading text-with-media__heading text-with-media__heading--h2"
             data-heading-style="h2"
           >
             Learn to film an interview
           </h2>
-          <div
-            class="text-with-image__text"
-          >
-            <p>
-              Practice framing an interview and recording clear audio in a hands-on workshop.
-            </p>
-          </div>
         </div>
         <div
-          class="text-with-image__media"
+          class="text-with-media__media"
         >
           <img
             alt="Video camera mounted on a tripod"
@@ -62651,13 +62948,24 @@ exports[`src/components/text-with-image/text-with-image.component.yml text_with_
             width="847"
           />
         </div>
+        <div
+          class="text-with-media__body"
+        >
+          <div
+            class="text-with-media__text"
+          >
+            <p>
+              Practice framing an interview and recording clear audio in a hands-on workshop.
+            </p>
+          </div>
+        </div>
       </div>
     </div>
   </div>
 </DocumentFragment>
 `;
 
-exports[`src/components/text-with-image/text-with-image.component.yml text_with_image__heading_level = 2 1`] = `
+exports[`src/components/text-with-media/text-with-media.component.yml text_with_media__heading_level = 2 1`] = `
 <DocumentFragment>
   <div
     class="container js-container"
@@ -62672,34 +62980,29 @@ exports[`src/components/text-with-image/text-with-image.component.yml text_with_
       class="container__inner"
     >
       <div
-        class="text-with-image"
+        class="text-with-media"
+        data-component-display="side-by-side"
         data-component-focus="equal"
         data-media-alignment="left"
+        data-media-type="image"
       >
         <div
-          class="text-with-image__content"
+          class="text-with-media__header"
         >
           <div
-            class="text-with-image__overline"
+            class="text-with-media__overline"
           >
             Workshop series
           </div>
           <h2
-            class="heading text-with-image__heading text-with-image__heading--h2"
+            class="heading text-with-media__heading text-with-media__heading--h2"
             data-heading-style="h2"
           >
             Learn to film an interview
           </h2>
-          <div
-            class="text-with-image__text"
-          >
-            <p>
-              Practice framing an interview and recording clear audio in a hands-on workshop.
-            </p>
-          </div>
         </div>
         <div
-          class="text-with-image__media"
+          class="text-with-media__media"
         >
           <img
             alt="Video camera mounted on a tripod"
@@ -62710,13 +63013,24 @@ exports[`src/components/text-with-image/text-with-image.component.yml text_with_
             width="847"
           />
         </div>
+        <div
+          class="text-with-media__body"
+        >
+          <div
+            class="text-with-media__text"
+          >
+            <p>
+              Practice framing an interview and recording clear audio in a hands-on workshop.
+            </p>
+          </div>
+        </div>
       </div>
     </div>
   </div>
 </DocumentFragment>
 `;
 
-exports[`src/components/text-with-image/text-with-image.component.yml text_with_image__heading_level = 3 1`] = `
+exports[`src/components/text-with-media/text-with-media.component.yml text_with_media__heading_level = 3 1`] = `
 <DocumentFragment>
   <div
     class="container js-container"
@@ -62731,34 +63045,29 @@ exports[`src/components/text-with-image/text-with-image.component.yml text_with_
       class="container__inner"
     >
       <div
-        class="text-with-image"
+        class="text-with-media"
+        data-component-display="side-by-side"
         data-component-focus="equal"
         data-media-alignment="left"
+        data-media-type="image"
       >
         <div
-          class="text-with-image__content"
+          class="text-with-media__header"
         >
           <div
-            class="text-with-image__overline"
+            class="text-with-media__overline"
           >
             Workshop series
           </div>
           <h3
-            class="heading text-with-image__heading text-with-image__heading--h2"
+            class="heading text-with-media__heading text-with-media__heading--h2"
             data-heading-style="h2"
           >
             Learn to film an interview
           </h3>
-          <div
-            class="text-with-image__text"
-          >
-            <p>
-              Practice framing an interview and recording clear audio in a hands-on workshop.
-            </p>
-          </div>
         </div>
         <div
-          class="text-with-image__media"
+          class="text-with-media__media"
         >
           <img
             alt="Video camera mounted on a tripod"
@@ -62769,13 +63078,24 @@ exports[`src/components/text-with-image/text-with-image.component.yml text_with_
             width="847"
           />
         </div>
+        <div
+          class="text-with-media__body"
+        >
+          <div
+            class="text-with-media__text"
+          >
+            <p>
+              Practice framing an interview and recording clear audio in a hands-on workshop.
+            </p>
+          </div>
+        </div>
       </div>
     </div>
   </div>
 </DocumentFragment>
 `;
 
-exports[`src/components/text-with-image/text-with-image.component.yml text_with_image__heading_level = 4 1`] = `
+exports[`src/components/text-with-media/text-with-media.component.yml text_with_media__heading_level = 4 1`] = `
 <DocumentFragment>
   <div
     class="container js-container"
@@ -62790,34 +63110,29 @@ exports[`src/components/text-with-image/text-with-image.component.yml text_with_
       class="container__inner"
     >
       <div
-        class="text-with-image"
+        class="text-with-media"
+        data-component-display="side-by-side"
         data-component-focus="equal"
         data-media-alignment="left"
+        data-media-type="image"
       >
         <div
-          class="text-with-image__content"
+          class="text-with-media__header"
         >
           <div
-            class="text-with-image__overline"
+            class="text-with-media__overline"
           >
             Workshop series
           </div>
           <h4
-            class="heading text-with-image__heading text-with-image__heading--h2"
+            class="heading text-with-media__heading text-with-media__heading--h2"
             data-heading-style="h2"
           >
             Learn to film an interview
           </h4>
-          <div
-            class="text-with-image__text"
-          >
-            <p>
-              Practice framing an interview and recording clear audio in a hands-on workshop.
-            </p>
-          </div>
         </div>
         <div
-          class="text-with-image__media"
+          class="text-with-media__media"
         >
           <img
             alt="Video camera mounted on a tripod"
@@ -62828,13 +63143,24 @@ exports[`src/components/text-with-image/text-with-image.component.yml text_with_
             width="847"
           />
         </div>
+        <div
+          class="text-with-media__body"
+        >
+          <div
+            class="text-with-media__text"
+          >
+            <p>
+              Practice framing an interview and recording clear audio in a hands-on workshop.
+            </p>
+          </div>
+        </div>
       </div>
     </div>
   </div>
 </DocumentFragment>
 `;
 
-exports[`src/components/text-with-image/text-with-image.component.yml text_with_image__heading_level = 5 1`] = `
+exports[`src/components/text-with-media/text-with-media.component.yml text_with_media__heading_level = 5 1`] = `
 <DocumentFragment>
   <div
     class="container js-container"
@@ -62849,34 +63175,29 @@ exports[`src/components/text-with-image/text-with-image.component.yml text_with_
       class="container__inner"
     >
       <div
-        class="text-with-image"
+        class="text-with-media"
+        data-component-display="side-by-side"
         data-component-focus="equal"
         data-media-alignment="left"
+        data-media-type="image"
       >
         <div
-          class="text-with-image__content"
+          class="text-with-media__header"
         >
           <div
-            class="text-with-image__overline"
+            class="text-with-media__overline"
           >
             Workshop series
           </div>
           <h5
-            class="heading text-with-image__heading text-with-image__heading--h2"
+            class="heading text-with-media__heading text-with-media__heading--h2"
             data-heading-style="h2"
           >
             Learn to film an interview
           </h5>
-          <div
-            class="text-with-image__text"
-          >
-            <p>
-              Practice framing an interview and recording clear audio in a hands-on workshop.
-            </p>
-          </div>
         </div>
         <div
-          class="text-with-image__media"
+          class="text-with-media__media"
         >
           <img
             alt="Video camera mounted on a tripod"
@@ -62887,13 +63208,24 @@ exports[`src/components/text-with-image/text-with-image.component.yml text_with_
             width="847"
           />
         </div>
+        <div
+          class="text-with-media__body"
+        >
+          <div
+            class="text-with-media__text"
+          >
+            <p>
+              Practice framing an interview and recording clear audio in a hands-on workshop.
+            </p>
+          </div>
+        </div>
       </div>
     </div>
   </div>
 </DocumentFragment>
 `;
 
-exports[`src/components/text-with-image/text-with-image.component.yml text_with_image__heading_level = 6 1`] = `
+exports[`src/components/text-with-media/text-with-media.component.yml text_with_media__heading_level = 6 1`] = `
 <DocumentFragment>
   <div
     class="container js-container"
@@ -62908,34 +63240,29 @@ exports[`src/components/text-with-image/text-with-image.component.yml text_with_
       class="container__inner"
     >
       <div
-        class="text-with-image"
+        class="text-with-media"
+        data-component-display="side-by-side"
         data-component-focus="equal"
         data-media-alignment="left"
+        data-media-type="image"
       >
         <div
-          class="text-with-image__content"
+          class="text-with-media__header"
         >
           <div
-            class="text-with-image__overline"
+            class="text-with-media__overline"
           >
             Workshop series
           </div>
           <h6
-            class="heading text-with-image__heading text-with-image__heading--h2"
+            class="heading text-with-media__heading text-with-media__heading--h2"
             data-heading-style="h2"
           >
             Learn to film an interview
           </h6>
-          <div
-            class="text-with-image__text"
-          >
-            <p>
-              Practice framing an interview and recording clear audio in a hands-on workshop.
-            </p>
-          </div>
         </div>
         <div
-          class="text-with-image__media"
+          class="text-with-media__media"
         >
           <img
             alt="Video camera mounted on a tripod"
@@ -62946,13 +63273,24 @@ exports[`src/components/text-with-image/text-with-image.component.yml text_with_
             width="847"
           />
         </div>
+        <div
+          class="text-with-media__body"
+        >
+          <div
+            class="text-with-media__text"
+          >
+            <p>
+              Practice framing an interview and recording clear audio in a hands-on workshop.
+            </p>
+          </div>
+        </div>
       </div>
     </div>
   </div>
 </DocumentFragment>
 `;
 
-exports[`src/components/text-with-image/text-with-image.component.yml text_with_image__heading_level = null 1`] = `
+exports[`src/components/text-with-media/text-with-media.component.yml text_with_media__heading_level = null 1`] = `
 <DocumentFragment>
   <div
     class="container js-container"
@@ -62967,34 +63305,29 @@ exports[`src/components/text-with-image/text-with-image.component.yml text_with_
       class="container__inner"
     >
       <div
-        class="text-with-image"
+        class="text-with-media"
+        data-component-display="side-by-side"
         data-component-focus="equal"
         data-media-alignment="left"
+        data-media-type="image"
       >
         <div
-          class="text-with-image__content"
+          class="text-with-media__header"
         >
           <div
-            class="text-with-image__overline"
+            class="text-with-media__overline"
           >
             Workshop series
           </div>
           <h2
-            class="heading text-with-image__heading text-with-image__heading--h2"
+            class="heading text-with-media__heading text-with-media__heading--h2"
             data-heading-style="h2"
           >
             Learn to film an interview
           </h2>
-          <div
-            class="text-with-image__text"
-          >
-            <p>
-              Practice framing an interview and recording clear audio in a hands-on workshop.
-            </p>
-          </div>
         </div>
         <div
-          class="text-with-image__media"
+          class="text-with-media__media"
         >
           <img
             alt="Video camera mounted on a tripod"
@@ -63005,13 +63338,24 @@ exports[`src/components/text-with-image/text-with-image.component.yml text_with_
             width="847"
           />
         </div>
+        <div
+          class="text-with-media__body"
+        >
+          <div
+            class="text-with-media__text"
+          >
+            <p>
+              Practice framing an interview and recording clear audio in a hands-on workshop.
+            </p>
+          </div>
+        </div>
       </div>
     </div>
   </div>
 </DocumentFragment>
 `;
 
-exports[`src/components/text-with-image/text-with-image.component.yml text_with_image__media_alignment = "left" 1`] = `
+exports[`src/components/text-with-media/text-with-media.component.yml text_with_media__media_alignment = "left" 1`] = `
 <DocumentFragment>
   <div
     class="container js-container"
@@ -63026,34 +63370,29 @@ exports[`src/components/text-with-image/text-with-image.component.yml text_with_
       class="container__inner"
     >
       <div
-        class="text-with-image"
+        class="text-with-media"
+        data-component-display="side-by-side"
         data-component-focus="equal"
         data-media-alignment="left"
+        data-media-type="image"
       >
         <div
-          class="text-with-image__content"
+          class="text-with-media__header"
         >
           <div
-            class="text-with-image__overline"
+            class="text-with-media__overline"
           >
             Workshop series
           </div>
           <h2
-            class="heading text-with-image__heading text-with-image__heading--h2"
+            class="heading text-with-media__heading text-with-media__heading--h2"
             data-heading-style="h2"
           >
             Learn to film an interview
           </h2>
-          <div
-            class="text-with-image__text"
-          >
-            <p>
-              Practice framing an interview and recording clear audio in a hands-on workshop.
-            </p>
-          </div>
         </div>
         <div
-          class="text-with-image__media"
+          class="text-with-media__media"
         >
           <img
             alt="Video camera mounted on a tripod"
@@ -63064,13 +63403,24 @@ exports[`src/components/text-with-image/text-with-image.component.yml text_with_
             width="847"
           />
         </div>
+        <div
+          class="text-with-media__body"
+        >
+          <div
+            class="text-with-media__text"
+          >
+            <p>
+              Practice framing an interview and recording clear audio in a hands-on workshop.
+            </p>
+          </div>
+        </div>
       </div>
     </div>
   </div>
 </DocumentFragment>
 `;
 
-exports[`src/components/text-with-image/text-with-image.component.yml text_with_image__media_alignment = "right" 1`] = `
+exports[`src/components/text-with-media/text-with-media.component.yml text_with_media__media_alignment = "right" 1`] = `
 <DocumentFragment>
   <div
     class="container js-container"
@@ -63085,34 +63435,29 @@ exports[`src/components/text-with-image/text-with-image.component.yml text_with_
       class="container__inner"
     >
       <div
-        class="text-with-image"
+        class="text-with-media"
+        data-component-display="side-by-side"
         data-component-focus="equal"
         data-media-alignment="right"
+        data-media-type="image"
       >
         <div
-          class="text-with-image__content"
+          class="text-with-media__header"
         >
           <div
-            class="text-with-image__overline"
+            class="text-with-media__overline"
           >
             Workshop series
           </div>
           <h2
-            class="heading text-with-image__heading text-with-image__heading--h2"
+            class="heading text-with-media__heading text-with-media__heading--h2"
             data-heading-style="h2"
           >
             Learn to film an interview
           </h2>
-          <div
-            class="text-with-image__text"
-          >
-            <p>
-              Practice framing an interview and recording clear audio in a hands-on workshop.
-            </p>
-          </div>
         </div>
         <div
-          class="text-with-image__media"
+          class="text-with-media__media"
         >
           <img
             alt="Video camera mounted on a tripod"
@@ -63123,13 +63468,24 @@ exports[`src/components/text-with-image/text-with-image.component.yml text_with_
             width="847"
           />
         </div>
+        <div
+          class="text-with-media__body"
+        >
+          <div
+            class="text-with-media__text"
+          >
+            <p>
+              Practice framing an interview and recording clear audio in a hands-on workshop.
+            </p>
+          </div>
+        </div>
       </div>
     </div>
   </div>
 </DocumentFragment>
 `;
 
-exports[`src/components/text-with-image/text-with-image.component.yml text_with_image__media_alignment = null 1`] = `
+exports[`src/components/text-with-media/text-with-media.component.yml text_with_media__media_alignment = null 1`] = `
 <DocumentFragment>
   <div
     class="container js-container"
@@ -63144,34 +63500,29 @@ exports[`src/components/text-with-image/text-with-image.component.yml text_with_
       class="container__inner"
     >
       <div
-        class="text-with-image"
+        class="text-with-media"
+        data-component-display="side-by-side"
         data-component-focus="equal"
         data-media-alignment="left"
+        data-media-type="image"
       >
         <div
-          class="text-with-image__content"
+          class="text-with-media__header"
         >
           <div
-            class="text-with-image__overline"
+            class="text-with-media__overline"
           >
             Workshop series
           </div>
           <h2
-            class="heading text-with-image__heading text-with-image__heading--h2"
+            class="heading text-with-media__heading text-with-media__heading--h2"
             data-heading-style="h2"
           >
             Learn to film an interview
           </h2>
-          <div
-            class="text-with-image__text"
-          >
-            <p>
-              Practice framing an interview and recording clear audio in a hands-on workshop.
-            </p>
-          </div>
         </div>
         <div
-          class="text-with-image__media"
+          class="text-with-media__media"
         >
           <img
             alt="Video camera mounted on a tripod"
@@ -63182,13 +63533,239 @@ exports[`src/components/text-with-image/text-with-image.component.yml text_with_
             width="847"
           />
         </div>
+        <div
+          class="text-with-media__body"
+        >
+          <div
+            class="text-with-media__text"
+          >
+            <p>
+              Practice framing an interview and recording clear audio in a hands-on workshop.
+            </p>
+          </div>
+        </div>
       </div>
     </div>
   </div>
 </DocumentFragment>
 `;
 
-exports[`src/components/text-with-image/text-with-image.component.yml text_with_image__spacing = "four" 1`] = `
+exports[`src/components/text-with-media/text-with-media.component.yml text_with_media__media_type = "image" 1`] = `
+<DocumentFragment>
+  <div
+    class="container js-container"
+    data-align-container-intro="left"
+    data-component-alignment="center"
+    data-component-layout="stacked"
+    data-component-spacing="one"
+    data-component-style="none"
+    data-component-width="content"
+  >
+    <div
+      class="container__inner"
+    >
+      <div
+        class="text-with-media"
+        data-component-display="side-by-side"
+        data-component-focus="equal"
+        data-media-alignment="left"
+        data-media-type="image"
+      >
+        <div
+          class="text-with-media__header"
+        >
+          <div
+            class="text-with-media__overline"
+          >
+            Workshop series
+          </div>
+          <h2
+            class="heading text-with-media__heading text-with-media__heading--h2"
+            data-heading-style="h2"
+          >
+            Learn to film an interview
+          </h2>
+        </div>
+        <div
+          class="text-with-media__media"
+        >
+          <img
+            alt="Video camera mounted on a tripod"
+            class="image"
+            height="451"
+            loading="lazy"
+            src="assets/images/example/basic-camera-image.png"
+            width="847"
+          />
+        </div>
+        <div
+          class="text-with-media__body"
+        >
+          <div
+            class="text-with-media__text"
+          >
+            <p>
+              Practice framing an interview and recording clear audio in a hands-on workshop.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</DocumentFragment>
+`;
+
+exports[`src/components/text-with-media/text-with-media.component.yml text_with_media__media_type = "video" 1`] = `
+<DocumentFragment>
+  <div
+    class="container js-container"
+    data-align-container-intro="left"
+    data-component-alignment="center"
+    data-component-layout="stacked"
+    data-component-spacing="one"
+    data-component-style="none"
+    data-component-width="content"
+  >
+    <div
+      class="container__inner"
+    >
+      <div
+        class="text-with-media"
+        data-component-display="side-by-side"
+        data-component-focus="equal"
+        data-media-alignment="left"
+        data-media-type="video"
+      >
+        <div
+          class="text-with-media__header"
+        >
+          <div
+            class="text-with-media__overline"
+          >
+            Workshop series
+          </div>
+          <h2
+            class="heading text-with-media__heading text-with-media__heading--h2"
+            data-heading-style="h2"
+          >
+            Learn to film an interview
+          </h2>
+        </div>
+        <div
+          class="text-with-media__media"
+        >
+          <div
+            class="js-video video"
+          >
+            <div
+              class="video__wrap"
+            >
+              <video
+                aria-label="A bee on a flower"
+                class="js-video__media video__media"
+                controls=""
+                playsinline=""
+                preload="metadata"
+              >
+                <source
+                  src="https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4"
+                  type="video/mp4"
+                />
+                <track
+                  default=""
+                  kind="captions"
+                  label="English"
+                  src="assets/video/flower.en.vtt"
+                  srclang="en"
+                />
+                 Your browser does not support HTML video. 
+              </video>
+            </div>
+          </div>
+        </div>
+        <div
+          class="text-with-media__body"
+        >
+          <div
+            class="text-with-media__text"
+          >
+            <p>
+              Practice framing an interview and recording clear audio in a hands-on workshop.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</DocumentFragment>
+`;
+
+exports[`src/components/text-with-media/text-with-media.component.yml text_with_media__media_type = null 1`] = `
+<DocumentFragment>
+  <div
+    class="container js-container"
+    data-align-container-intro="left"
+    data-component-alignment="center"
+    data-component-layout="stacked"
+    data-component-spacing="one"
+    data-component-style="none"
+    data-component-width="content"
+  >
+    <div
+      class="container__inner"
+    >
+      <div
+        class="text-with-media"
+        data-component-display="side-by-side"
+        data-component-focus="equal"
+        data-media-alignment="left"
+        data-media-type="image"
+      >
+        <div
+          class="text-with-media__header"
+        >
+          <div
+            class="text-with-media__overline"
+          >
+            Workshop series
+          </div>
+          <h2
+            class="heading text-with-media__heading text-with-media__heading--h2"
+            data-heading-style="h2"
+          >
+            Learn to film an interview
+          </h2>
+        </div>
+        <div
+          class="text-with-media__media"
+        >
+          <img
+            alt="Video camera mounted on a tripod"
+            class="image"
+            height="451"
+            loading="lazy"
+            src="assets/images/example/basic-camera-image.png"
+            width="847"
+          />
+        </div>
+        <div
+          class="text-with-media__body"
+        >
+          <div
+            class="text-with-media__text"
+          >
+            <p>
+              Practice framing an interview and recording clear audio in a hands-on workshop.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</DocumentFragment>
+`;
+
+exports[`src/components/text-with-media/text-with-media.component.yml text_with_media__spacing = "four" 1`] = `
 <DocumentFragment>
   <div
     class="container js-container"
@@ -63203,34 +63780,29 @@ exports[`src/components/text-with-image/text-with-image.component.yml text_with_
       class="container__inner"
     >
       <div
-        class="text-with-image"
+        class="text-with-media"
+        data-component-display="side-by-side"
         data-component-focus="equal"
         data-media-alignment="left"
+        data-media-type="image"
       >
         <div
-          class="text-with-image__content"
+          class="text-with-media__header"
         >
           <div
-            class="text-with-image__overline"
+            class="text-with-media__overline"
           >
             Workshop series
           </div>
           <h2
-            class="heading text-with-image__heading text-with-image__heading--h2"
+            class="heading text-with-media__heading text-with-media__heading--h2"
             data-heading-style="h2"
           >
             Learn to film an interview
           </h2>
-          <div
-            class="text-with-image__text"
-          >
-            <p>
-              Practice framing an interview and recording clear audio in a hands-on workshop.
-            </p>
-          </div>
         </div>
         <div
-          class="text-with-image__media"
+          class="text-with-media__media"
         >
           <img
             alt="Video camera mounted on a tripod"
@@ -63241,13 +63813,24 @@ exports[`src/components/text-with-image/text-with-image.component.yml text_with_
             width="847"
           />
         </div>
+        <div
+          class="text-with-media__body"
+        >
+          <div
+            class="text-with-media__text"
+          >
+            <p>
+              Practice framing an interview and recording clear audio in a hands-on workshop.
+            </p>
+          </div>
+        </div>
       </div>
     </div>
   </div>
 </DocumentFragment>
 `;
 
-exports[`src/components/text-with-image/text-with-image.component.yml text_with_image__spacing = "four-bottom" 1`] = `
+exports[`src/components/text-with-media/text-with-media.component.yml text_with_media__spacing = "four-bottom" 1`] = `
 <DocumentFragment>
   <div
     class="container js-container"
@@ -63262,34 +63845,29 @@ exports[`src/components/text-with-image/text-with-image.component.yml text_with_
       class="container__inner"
     >
       <div
-        class="text-with-image"
+        class="text-with-media"
+        data-component-display="side-by-side"
         data-component-focus="equal"
         data-media-alignment="left"
+        data-media-type="image"
       >
         <div
-          class="text-with-image__content"
+          class="text-with-media__header"
         >
           <div
-            class="text-with-image__overline"
+            class="text-with-media__overline"
           >
             Workshop series
           </div>
           <h2
-            class="heading text-with-image__heading text-with-image__heading--h2"
+            class="heading text-with-media__heading text-with-media__heading--h2"
             data-heading-style="h2"
           >
             Learn to film an interview
           </h2>
-          <div
-            class="text-with-image__text"
-          >
-            <p>
-              Practice framing an interview and recording clear audio in a hands-on workshop.
-            </p>
-          </div>
         </div>
         <div
-          class="text-with-image__media"
+          class="text-with-media__media"
         >
           <img
             alt="Video camera mounted on a tripod"
@@ -63300,13 +63878,24 @@ exports[`src/components/text-with-image/text-with-image.component.yml text_with_
             width="847"
           />
         </div>
+        <div
+          class="text-with-media__body"
+        >
+          <div
+            class="text-with-media__text"
+          >
+            <p>
+              Practice framing an interview and recording clear audio in a hands-on workshop.
+            </p>
+          </div>
+        </div>
       </div>
     </div>
   </div>
 </DocumentFragment>
 `;
 
-exports[`src/components/text-with-image/text-with-image.component.yml text_with_image__spacing = "four-top" 1`] = `
+exports[`src/components/text-with-media/text-with-media.component.yml text_with_media__spacing = "four-top" 1`] = `
 <DocumentFragment>
   <div
     class="container js-container"
@@ -63321,34 +63910,29 @@ exports[`src/components/text-with-image/text-with-image.component.yml text_with_
       class="container__inner"
     >
       <div
-        class="text-with-image"
+        class="text-with-media"
+        data-component-display="side-by-side"
         data-component-focus="equal"
         data-media-alignment="left"
+        data-media-type="image"
       >
         <div
-          class="text-with-image__content"
+          class="text-with-media__header"
         >
           <div
-            class="text-with-image__overline"
+            class="text-with-media__overline"
           >
             Workshop series
           </div>
           <h2
-            class="heading text-with-image__heading text-with-image__heading--h2"
+            class="heading text-with-media__heading text-with-media__heading--h2"
             data-heading-style="h2"
           >
             Learn to film an interview
           </h2>
-          <div
-            class="text-with-image__text"
-          >
-            <p>
-              Practice framing an interview and recording clear audio in a hands-on workshop.
-            </p>
-          </div>
         </div>
         <div
-          class="text-with-image__media"
+          class="text-with-media__media"
         >
           <img
             alt="Video camera mounted on a tripod"
@@ -63359,13 +63943,24 @@ exports[`src/components/text-with-image/text-with-image.component.yml text_with_
             width="847"
           />
         </div>
+        <div
+          class="text-with-media__body"
+        >
+          <div
+            class="text-with-media__text"
+          >
+            <p>
+              Practice framing an interview and recording clear audio in a hands-on workshop.
+            </p>
+          </div>
+        </div>
       </div>
     </div>
   </div>
 </DocumentFragment>
 `;
 
-exports[`src/components/text-with-image/text-with-image.component.yml text_with_image__spacing = "half" 1`] = `
+exports[`src/components/text-with-media/text-with-media.component.yml text_with_media__spacing = "half" 1`] = `
 <DocumentFragment>
   <div
     class="container js-container"
@@ -63380,34 +63975,29 @@ exports[`src/components/text-with-image/text-with-image.component.yml text_with_
       class="container__inner"
     >
       <div
-        class="text-with-image"
+        class="text-with-media"
+        data-component-display="side-by-side"
         data-component-focus="equal"
         data-media-alignment="left"
+        data-media-type="image"
       >
         <div
-          class="text-with-image__content"
+          class="text-with-media__header"
         >
           <div
-            class="text-with-image__overline"
+            class="text-with-media__overline"
           >
             Workshop series
           </div>
           <h2
-            class="heading text-with-image__heading text-with-image__heading--h2"
+            class="heading text-with-media__heading text-with-media__heading--h2"
             data-heading-style="h2"
           >
             Learn to film an interview
           </h2>
-          <div
-            class="text-with-image__text"
-          >
-            <p>
-              Practice framing an interview and recording clear audio in a hands-on workshop.
-            </p>
-          </div>
         </div>
         <div
-          class="text-with-image__media"
+          class="text-with-media__media"
         >
           <img
             alt="Video camera mounted on a tripod"
@@ -63418,13 +64008,24 @@ exports[`src/components/text-with-image/text-with-image.component.yml text_with_
             width="847"
           />
         </div>
+        <div
+          class="text-with-media__body"
+        >
+          <div
+            class="text-with-media__text"
+          >
+            <p>
+              Practice framing an interview and recording clear audio in a hands-on workshop.
+            </p>
+          </div>
+        </div>
       </div>
     </div>
   </div>
 </DocumentFragment>
 `;
 
-exports[`src/components/text-with-image/text-with-image.component.yml text_with_image__spacing = "half-bottom" 1`] = `
+exports[`src/components/text-with-media/text-with-media.component.yml text_with_media__spacing = "half-bottom" 1`] = `
 <DocumentFragment>
   <div
     class="container js-container"
@@ -63439,34 +64040,29 @@ exports[`src/components/text-with-image/text-with-image.component.yml text_with_
       class="container__inner"
     >
       <div
-        class="text-with-image"
+        class="text-with-media"
+        data-component-display="side-by-side"
         data-component-focus="equal"
         data-media-alignment="left"
+        data-media-type="image"
       >
         <div
-          class="text-with-image__content"
+          class="text-with-media__header"
         >
           <div
-            class="text-with-image__overline"
+            class="text-with-media__overline"
           >
             Workshop series
           </div>
           <h2
-            class="heading text-with-image__heading text-with-image__heading--h2"
+            class="heading text-with-media__heading text-with-media__heading--h2"
             data-heading-style="h2"
           >
             Learn to film an interview
           </h2>
-          <div
-            class="text-with-image__text"
-          >
-            <p>
-              Practice framing an interview and recording clear audio in a hands-on workshop.
-            </p>
-          </div>
         </div>
         <div
-          class="text-with-image__media"
+          class="text-with-media__media"
         >
           <img
             alt="Video camera mounted on a tripod"
@@ -63477,13 +64073,24 @@ exports[`src/components/text-with-image/text-with-image.component.yml text_with_
             width="847"
           />
         </div>
+        <div
+          class="text-with-media__body"
+        >
+          <div
+            class="text-with-media__text"
+          >
+            <p>
+              Practice framing an interview and recording clear audio in a hands-on workshop.
+            </p>
+          </div>
+        </div>
       </div>
     </div>
   </div>
 </DocumentFragment>
 `;
 
-exports[`src/components/text-with-image/text-with-image.component.yml text_with_image__spacing = "half-top" 1`] = `
+exports[`src/components/text-with-media/text-with-media.component.yml text_with_media__spacing = "half-top" 1`] = `
 <DocumentFragment>
   <div
     class="container js-container"
@@ -63498,34 +64105,29 @@ exports[`src/components/text-with-image/text-with-image.component.yml text_with_
       class="container__inner"
     >
       <div
-        class="text-with-image"
+        class="text-with-media"
+        data-component-display="side-by-side"
         data-component-focus="equal"
         data-media-alignment="left"
+        data-media-type="image"
       >
         <div
-          class="text-with-image__content"
+          class="text-with-media__header"
         >
           <div
-            class="text-with-image__overline"
+            class="text-with-media__overline"
           >
             Workshop series
           </div>
           <h2
-            class="heading text-with-image__heading text-with-image__heading--h2"
+            class="heading text-with-media__heading text-with-media__heading--h2"
             data-heading-style="h2"
           >
             Learn to film an interview
           </h2>
-          <div
-            class="text-with-image__text"
-          >
-            <p>
-              Practice framing an interview and recording clear audio in a hands-on workshop.
-            </p>
-          </div>
         </div>
         <div
-          class="text-with-image__media"
+          class="text-with-media__media"
         >
           <img
             alt="Video camera mounted on a tripod"
@@ -63536,13 +64138,24 @@ exports[`src/components/text-with-image/text-with-image.component.yml text_with_
             width="847"
           />
         </div>
+        <div
+          class="text-with-media__body"
+        >
+          <div
+            class="text-with-media__text"
+          >
+            <p>
+              Practice framing an interview and recording clear audio in a hands-on workshop.
+            </p>
+          </div>
+        </div>
       </div>
     </div>
   </div>
 </DocumentFragment>
 `;
 
-exports[`src/components/text-with-image/text-with-image.component.yml text_with_image__spacing = "none" 1`] = `
+exports[`src/components/text-with-media/text-with-media.component.yml text_with_media__spacing = "none" 1`] = `
 <DocumentFragment>
   <div
     class="container js-container"
@@ -63557,34 +64170,29 @@ exports[`src/components/text-with-image/text-with-image.component.yml text_with_
       class="container__inner"
     >
       <div
-        class="text-with-image"
+        class="text-with-media"
+        data-component-display="side-by-side"
         data-component-focus="equal"
         data-media-alignment="left"
+        data-media-type="image"
       >
         <div
-          class="text-with-image__content"
+          class="text-with-media__header"
         >
           <div
-            class="text-with-image__overline"
+            class="text-with-media__overline"
           >
             Workshop series
           </div>
           <h2
-            class="heading text-with-image__heading text-with-image__heading--h2"
+            class="heading text-with-media__heading text-with-media__heading--h2"
             data-heading-style="h2"
           >
             Learn to film an interview
           </h2>
-          <div
-            class="text-with-image__text"
-          >
-            <p>
-              Practice framing an interview and recording clear audio in a hands-on workshop.
-            </p>
-          </div>
         </div>
         <div
-          class="text-with-image__media"
+          class="text-with-media__media"
         >
           <img
             alt="Video camera mounted on a tripod"
@@ -63595,13 +64203,24 @@ exports[`src/components/text-with-image/text-with-image.component.yml text_with_
             width="847"
           />
         </div>
+        <div
+          class="text-with-media__body"
+        >
+          <div
+            class="text-with-media__text"
+          >
+            <p>
+              Practice framing an interview and recording clear audio in a hands-on workshop.
+            </p>
+          </div>
+        </div>
       </div>
     </div>
   </div>
 </DocumentFragment>
 `;
 
-exports[`src/components/text-with-image/text-with-image.component.yml text_with_image__spacing = "none-bottom" 1`] = `
+exports[`src/components/text-with-media/text-with-media.component.yml text_with_media__spacing = "none-bottom" 1`] = `
 <DocumentFragment>
   <div
     class="container js-container"
@@ -63616,34 +64235,29 @@ exports[`src/components/text-with-image/text-with-image.component.yml text_with_
       class="container__inner"
     >
       <div
-        class="text-with-image"
+        class="text-with-media"
+        data-component-display="side-by-side"
         data-component-focus="equal"
         data-media-alignment="left"
+        data-media-type="image"
       >
         <div
-          class="text-with-image__content"
+          class="text-with-media__header"
         >
           <div
-            class="text-with-image__overline"
+            class="text-with-media__overline"
           >
             Workshop series
           </div>
           <h2
-            class="heading text-with-image__heading text-with-image__heading--h2"
+            class="heading text-with-media__heading text-with-media__heading--h2"
             data-heading-style="h2"
           >
             Learn to film an interview
           </h2>
-          <div
-            class="text-with-image__text"
-          >
-            <p>
-              Practice framing an interview and recording clear audio in a hands-on workshop.
-            </p>
-          </div>
         </div>
         <div
-          class="text-with-image__media"
+          class="text-with-media__media"
         >
           <img
             alt="Video camera mounted on a tripod"
@@ -63654,13 +64268,24 @@ exports[`src/components/text-with-image/text-with-image.component.yml text_with_
             width="847"
           />
         </div>
+        <div
+          class="text-with-media__body"
+        >
+          <div
+            class="text-with-media__text"
+          >
+            <p>
+              Practice framing an interview and recording clear audio in a hands-on workshop.
+            </p>
+          </div>
+        </div>
       </div>
     </div>
   </div>
 </DocumentFragment>
 `;
 
-exports[`src/components/text-with-image/text-with-image.component.yml text_with_image__spacing = "none-top" 1`] = `
+exports[`src/components/text-with-media/text-with-media.component.yml text_with_media__spacing = "none-top" 1`] = `
 <DocumentFragment>
   <div
     class="container js-container"
@@ -63675,34 +64300,29 @@ exports[`src/components/text-with-image/text-with-image.component.yml text_with_
       class="container__inner"
     >
       <div
-        class="text-with-image"
+        class="text-with-media"
+        data-component-display="side-by-side"
         data-component-focus="equal"
         data-media-alignment="left"
+        data-media-type="image"
       >
         <div
-          class="text-with-image__content"
+          class="text-with-media__header"
         >
           <div
-            class="text-with-image__overline"
+            class="text-with-media__overline"
           >
             Workshop series
           </div>
           <h2
-            class="heading text-with-image__heading text-with-image__heading--h2"
+            class="heading text-with-media__heading text-with-media__heading--h2"
             data-heading-style="h2"
           >
             Learn to film an interview
           </h2>
-          <div
-            class="text-with-image__text"
-          >
-            <p>
-              Practice framing an interview and recording clear audio in a hands-on workshop.
-            </p>
-          </div>
         </div>
         <div
-          class="text-with-image__media"
+          class="text-with-media__media"
         >
           <img
             alt="Video camera mounted on a tripod"
@@ -63713,13 +64333,24 @@ exports[`src/components/text-with-image/text-with-image.component.yml text_with_
             width="847"
           />
         </div>
+        <div
+          class="text-with-media__body"
+        >
+          <div
+            class="text-with-media__text"
+          >
+            <p>
+              Practice framing an interview and recording clear audio in a hands-on workshop.
+            </p>
+          </div>
+        </div>
       </div>
     </div>
   </div>
 </DocumentFragment>
 `;
 
-exports[`src/components/text-with-image/text-with-image.component.yml text_with_image__spacing = "one" 1`] = `
+exports[`src/components/text-with-media/text-with-media.component.yml text_with_media__spacing = "one" 1`] = `
 <DocumentFragment>
   <div
     class="container js-container"
@@ -63734,34 +64365,29 @@ exports[`src/components/text-with-image/text-with-image.component.yml text_with_
       class="container__inner"
     >
       <div
-        class="text-with-image"
+        class="text-with-media"
+        data-component-display="side-by-side"
         data-component-focus="equal"
         data-media-alignment="left"
+        data-media-type="image"
       >
         <div
-          class="text-with-image__content"
+          class="text-with-media__header"
         >
           <div
-            class="text-with-image__overline"
+            class="text-with-media__overline"
           >
             Workshop series
           </div>
           <h2
-            class="heading text-with-image__heading text-with-image__heading--h2"
+            class="heading text-with-media__heading text-with-media__heading--h2"
             data-heading-style="h2"
           >
             Learn to film an interview
           </h2>
-          <div
-            class="text-with-image__text"
-          >
-            <p>
-              Practice framing an interview and recording clear audio in a hands-on workshop.
-            </p>
-          </div>
         </div>
         <div
-          class="text-with-image__media"
+          class="text-with-media__media"
         >
           <img
             alt="Video camera mounted on a tripod"
@@ -63772,13 +64398,24 @@ exports[`src/components/text-with-image/text-with-image.component.yml text_with_
             width="847"
           />
         </div>
+        <div
+          class="text-with-media__body"
+        >
+          <div
+            class="text-with-media__text"
+          >
+            <p>
+              Practice framing an interview and recording clear audio in a hands-on workshop.
+            </p>
+          </div>
+        </div>
       </div>
     </div>
   </div>
 </DocumentFragment>
 `;
 
-exports[`src/components/text-with-image/text-with-image.component.yml text_with_image__spacing = "one-bottom" 1`] = `
+exports[`src/components/text-with-media/text-with-media.component.yml text_with_media__spacing = "one-bottom" 1`] = `
 <DocumentFragment>
   <div
     class="container js-container"
@@ -63793,34 +64430,29 @@ exports[`src/components/text-with-image/text-with-image.component.yml text_with_
       class="container__inner"
     >
       <div
-        class="text-with-image"
+        class="text-with-media"
+        data-component-display="side-by-side"
         data-component-focus="equal"
         data-media-alignment="left"
+        data-media-type="image"
       >
         <div
-          class="text-with-image__content"
+          class="text-with-media__header"
         >
           <div
-            class="text-with-image__overline"
+            class="text-with-media__overline"
           >
             Workshop series
           </div>
           <h2
-            class="heading text-with-image__heading text-with-image__heading--h2"
+            class="heading text-with-media__heading text-with-media__heading--h2"
             data-heading-style="h2"
           >
             Learn to film an interview
           </h2>
-          <div
-            class="text-with-image__text"
-          >
-            <p>
-              Practice framing an interview and recording clear audio in a hands-on workshop.
-            </p>
-          </div>
         </div>
         <div
-          class="text-with-image__media"
+          class="text-with-media__media"
         >
           <img
             alt="Video camera mounted on a tripod"
@@ -63831,13 +64463,24 @@ exports[`src/components/text-with-image/text-with-image.component.yml text_with_
             width="847"
           />
         </div>
+        <div
+          class="text-with-media__body"
+        >
+          <div
+            class="text-with-media__text"
+          >
+            <p>
+              Practice framing an interview and recording clear audio in a hands-on workshop.
+            </p>
+          </div>
+        </div>
       </div>
     </div>
   </div>
 </DocumentFragment>
 `;
 
-exports[`src/components/text-with-image/text-with-image.component.yml text_with_image__spacing = "one-top" 1`] = `
+exports[`src/components/text-with-media/text-with-media.component.yml text_with_media__spacing = "one-top" 1`] = `
 <DocumentFragment>
   <div
     class="container js-container"
@@ -63852,34 +64495,29 @@ exports[`src/components/text-with-image/text-with-image.component.yml text_with_
       class="container__inner"
     >
       <div
-        class="text-with-image"
+        class="text-with-media"
+        data-component-display="side-by-side"
         data-component-focus="equal"
         data-media-alignment="left"
+        data-media-type="image"
       >
         <div
-          class="text-with-image__content"
+          class="text-with-media__header"
         >
           <div
-            class="text-with-image__overline"
+            class="text-with-media__overline"
           >
             Workshop series
           </div>
           <h2
-            class="heading text-with-image__heading text-with-image__heading--h2"
+            class="heading text-with-media__heading text-with-media__heading--h2"
             data-heading-style="h2"
           >
             Learn to film an interview
           </h2>
-          <div
-            class="text-with-image__text"
-          >
-            <p>
-              Practice framing an interview and recording clear audio in a hands-on workshop.
-            </p>
-          </div>
         </div>
         <div
-          class="text-with-image__media"
+          class="text-with-media__media"
         >
           <img
             alt="Video camera mounted on a tripod"
@@ -63890,13 +64528,24 @@ exports[`src/components/text-with-image/text-with-image.component.yml text_with_
             width="847"
           />
         </div>
+        <div
+          class="text-with-media__body"
+        >
+          <div
+            class="text-with-media__text"
+          >
+            <p>
+              Practice framing an interview and recording clear audio in a hands-on workshop.
+            </p>
+          </div>
+        </div>
       </div>
     </div>
   </div>
 </DocumentFragment>
 `;
 
-exports[`src/components/text-with-image/text-with-image.component.yml text_with_image__spacing = "quarter" 1`] = `
+exports[`src/components/text-with-media/text-with-media.component.yml text_with_media__spacing = "quarter" 1`] = `
 <DocumentFragment>
   <div
     class="container js-container"
@@ -63911,34 +64560,29 @@ exports[`src/components/text-with-image/text-with-image.component.yml text_with_
       class="container__inner"
     >
       <div
-        class="text-with-image"
+        class="text-with-media"
+        data-component-display="side-by-side"
         data-component-focus="equal"
         data-media-alignment="left"
+        data-media-type="image"
       >
         <div
-          class="text-with-image__content"
+          class="text-with-media__header"
         >
           <div
-            class="text-with-image__overline"
+            class="text-with-media__overline"
           >
             Workshop series
           </div>
           <h2
-            class="heading text-with-image__heading text-with-image__heading--h2"
+            class="heading text-with-media__heading text-with-media__heading--h2"
             data-heading-style="h2"
           >
             Learn to film an interview
           </h2>
-          <div
-            class="text-with-image__text"
-          >
-            <p>
-              Practice framing an interview and recording clear audio in a hands-on workshop.
-            </p>
-          </div>
         </div>
         <div
-          class="text-with-image__media"
+          class="text-with-media__media"
         >
           <img
             alt="Video camera mounted on a tripod"
@@ -63949,13 +64593,24 @@ exports[`src/components/text-with-image/text-with-image.component.yml text_with_
             width="847"
           />
         </div>
+        <div
+          class="text-with-media__body"
+        >
+          <div
+            class="text-with-media__text"
+          >
+            <p>
+              Practice framing an interview and recording clear audio in a hands-on workshop.
+            </p>
+          </div>
+        </div>
       </div>
     </div>
   </div>
 </DocumentFragment>
 `;
 
-exports[`src/components/text-with-image/text-with-image.component.yml text_with_image__spacing = "quarter-bottom" 1`] = `
+exports[`src/components/text-with-media/text-with-media.component.yml text_with_media__spacing = "quarter-bottom" 1`] = `
 <DocumentFragment>
   <div
     class="container js-container"
@@ -63970,34 +64625,29 @@ exports[`src/components/text-with-image/text-with-image.component.yml text_with_
       class="container__inner"
     >
       <div
-        class="text-with-image"
+        class="text-with-media"
+        data-component-display="side-by-side"
         data-component-focus="equal"
         data-media-alignment="left"
+        data-media-type="image"
       >
         <div
-          class="text-with-image__content"
+          class="text-with-media__header"
         >
           <div
-            class="text-with-image__overline"
+            class="text-with-media__overline"
           >
             Workshop series
           </div>
           <h2
-            class="heading text-with-image__heading text-with-image__heading--h2"
+            class="heading text-with-media__heading text-with-media__heading--h2"
             data-heading-style="h2"
           >
             Learn to film an interview
           </h2>
-          <div
-            class="text-with-image__text"
-          >
-            <p>
-              Practice framing an interview and recording clear audio in a hands-on workshop.
-            </p>
-          </div>
         </div>
         <div
-          class="text-with-image__media"
+          class="text-with-media__media"
         >
           <img
             alt="Video camera mounted on a tripod"
@@ -64008,13 +64658,24 @@ exports[`src/components/text-with-image/text-with-image.component.yml text_with_
             width="847"
           />
         </div>
+        <div
+          class="text-with-media__body"
+        >
+          <div
+            class="text-with-media__text"
+          >
+            <p>
+              Practice framing an interview and recording clear audio in a hands-on workshop.
+            </p>
+          </div>
+        </div>
       </div>
     </div>
   </div>
 </DocumentFragment>
 `;
 
-exports[`src/components/text-with-image/text-with-image.component.yml text_with_image__spacing = "quarter-top" 1`] = `
+exports[`src/components/text-with-media/text-with-media.component.yml text_with_media__spacing = "quarter-top" 1`] = `
 <DocumentFragment>
   <div
     class="container js-container"
@@ -64029,34 +64690,29 @@ exports[`src/components/text-with-image/text-with-image.component.yml text_with_
       class="container__inner"
     >
       <div
-        class="text-with-image"
+        class="text-with-media"
+        data-component-display="side-by-side"
         data-component-focus="equal"
         data-media-alignment="left"
+        data-media-type="image"
       >
         <div
-          class="text-with-image__content"
+          class="text-with-media__header"
         >
           <div
-            class="text-with-image__overline"
+            class="text-with-media__overline"
           >
             Workshop series
           </div>
           <h2
-            class="heading text-with-image__heading text-with-image__heading--h2"
+            class="heading text-with-media__heading text-with-media__heading--h2"
             data-heading-style="h2"
           >
             Learn to film an interview
           </h2>
-          <div
-            class="text-with-image__text"
-          >
-            <p>
-              Practice framing an interview and recording clear audio in a hands-on workshop.
-            </p>
-          </div>
         </div>
         <div
-          class="text-with-image__media"
+          class="text-with-media__media"
         >
           <img
             alt="Video camera mounted on a tripod"
@@ -64067,13 +64723,24 @@ exports[`src/components/text-with-image/text-with-image.component.yml text_with_
             width="847"
           />
         </div>
+        <div
+          class="text-with-media__body"
+        >
+          <div
+            class="text-with-media__text"
+          >
+            <p>
+              Practice framing an interview and recording clear audio in a hands-on workshop.
+            </p>
+          </div>
+        </div>
       </div>
     </div>
   </div>
 </DocumentFragment>
 `;
 
-exports[`src/components/text-with-image/text-with-image.component.yml text_with_image__spacing = "three" 1`] = `
+exports[`src/components/text-with-media/text-with-media.component.yml text_with_media__spacing = "three" 1`] = `
 <DocumentFragment>
   <div
     class="container js-container"
@@ -64088,34 +64755,29 @@ exports[`src/components/text-with-image/text-with-image.component.yml text_with_
       class="container__inner"
     >
       <div
-        class="text-with-image"
+        class="text-with-media"
+        data-component-display="side-by-side"
         data-component-focus="equal"
         data-media-alignment="left"
+        data-media-type="image"
       >
         <div
-          class="text-with-image__content"
+          class="text-with-media__header"
         >
           <div
-            class="text-with-image__overline"
+            class="text-with-media__overline"
           >
             Workshop series
           </div>
           <h2
-            class="heading text-with-image__heading text-with-image__heading--h2"
+            class="heading text-with-media__heading text-with-media__heading--h2"
             data-heading-style="h2"
           >
             Learn to film an interview
           </h2>
-          <div
-            class="text-with-image__text"
-          >
-            <p>
-              Practice framing an interview and recording clear audio in a hands-on workshop.
-            </p>
-          </div>
         </div>
         <div
-          class="text-with-image__media"
+          class="text-with-media__media"
         >
           <img
             alt="Video camera mounted on a tripod"
@@ -64126,13 +64788,24 @@ exports[`src/components/text-with-image/text-with-image.component.yml text_with_
             width="847"
           />
         </div>
+        <div
+          class="text-with-media__body"
+        >
+          <div
+            class="text-with-media__text"
+          >
+            <p>
+              Practice framing an interview and recording clear audio in a hands-on workshop.
+            </p>
+          </div>
+        </div>
       </div>
     </div>
   </div>
 </DocumentFragment>
 `;
 
-exports[`src/components/text-with-image/text-with-image.component.yml text_with_image__spacing = "three-bottom" 1`] = `
+exports[`src/components/text-with-media/text-with-media.component.yml text_with_media__spacing = "three-bottom" 1`] = `
 <DocumentFragment>
   <div
     class="container js-container"
@@ -64147,34 +64820,29 @@ exports[`src/components/text-with-image/text-with-image.component.yml text_with_
       class="container__inner"
     >
       <div
-        class="text-with-image"
+        class="text-with-media"
+        data-component-display="side-by-side"
         data-component-focus="equal"
         data-media-alignment="left"
+        data-media-type="image"
       >
         <div
-          class="text-with-image__content"
+          class="text-with-media__header"
         >
           <div
-            class="text-with-image__overline"
+            class="text-with-media__overline"
           >
             Workshop series
           </div>
           <h2
-            class="heading text-with-image__heading text-with-image__heading--h2"
+            class="heading text-with-media__heading text-with-media__heading--h2"
             data-heading-style="h2"
           >
             Learn to film an interview
           </h2>
-          <div
-            class="text-with-image__text"
-          >
-            <p>
-              Practice framing an interview and recording clear audio in a hands-on workshop.
-            </p>
-          </div>
         </div>
         <div
-          class="text-with-image__media"
+          class="text-with-media__media"
         >
           <img
             alt="Video camera mounted on a tripod"
@@ -64185,13 +64853,24 @@ exports[`src/components/text-with-image/text-with-image.component.yml text_with_
             width="847"
           />
         </div>
+        <div
+          class="text-with-media__body"
+        >
+          <div
+            class="text-with-media__text"
+          >
+            <p>
+              Practice framing an interview and recording clear audio in a hands-on workshop.
+            </p>
+          </div>
+        </div>
       </div>
     </div>
   </div>
 </DocumentFragment>
 `;
 
-exports[`src/components/text-with-image/text-with-image.component.yml text_with_image__spacing = "three-top" 1`] = `
+exports[`src/components/text-with-media/text-with-media.component.yml text_with_media__spacing = "three-top" 1`] = `
 <DocumentFragment>
   <div
     class="container js-container"
@@ -64206,34 +64885,29 @@ exports[`src/components/text-with-image/text-with-image.component.yml text_with_
       class="container__inner"
     >
       <div
-        class="text-with-image"
+        class="text-with-media"
+        data-component-display="side-by-side"
         data-component-focus="equal"
         data-media-alignment="left"
+        data-media-type="image"
       >
         <div
-          class="text-with-image__content"
+          class="text-with-media__header"
         >
           <div
-            class="text-with-image__overline"
+            class="text-with-media__overline"
           >
             Workshop series
           </div>
           <h2
-            class="heading text-with-image__heading text-with-image__heading--h2"
+            class="heading text-with-media__heading text-with-media__heading--h2"
             data-heading-style="h2"
           >
             Learn to film an interview
           </h2>
-          <div
-            class="text-with-image__text"
-          >
-            <p>
-              Practice framing an interview and recording clear audio in a hands-on workshop.
-            </p>
-          </div>
         </div>
         <div
-          class="text-with-image__media"
+          class="text-with-media__media"
         >
           <img
             alt="Video camera mounted on a tripod"
@@ -64244,13 +64918,24 @@ exports[`src/components/text-with-image/text-with-image.component.yml text_with_
             width="847"
           />
         </div>
+        <div
+          class="text-with-media__body"
+        >
+          <div
+            class="text-with-media__text"
+          >
+            <p>
+              Practice framing an interview and recording clear audio in a hands-on workshop.
+            </p>
+          </div>
+        </div>
       </div>
     </div>
   </div>
 </DocumentFragment>
 `;
 
-exports[`src/components/text-with-image/text-with-image.component.yml text_with_image__spacing = "two" 1`] = `
+exports[`src/components/text-with-media/text-with-media.component.yml text_with_media__spacing = "two" 1`] = `
 <DocumentFragment>
   <div
     class="container js-container"
@@ -64265,34 +64950,29 @@ exports[`src/components/text-with-image/text-with-image.component.yml text_with_
       class="container__inner"
     >
       <div
-        class="text-with-image"
+        class="text-with-media"
+        data-component-display="side-by-side"
         data-component-focus="equal"
         data-media-alignment="left"
+        data-media-type="image"
       >
         <div
-          class="text-with-image__content"
+          class="text-with-media__header"
         >
           <div
-            class="text-with-image__overline"
+            class="text-with-media__overline"
           >
             Workshop series
           </div>
           <h2
-            class="heading text-with-image__heading text-with-image__heading--h2"
+            class="heading text-with-media__heading text-with-media__heading--h2"
             data-heading-style="h2"
           >
             Learn to film an interview
           </h2>
-          <div
-            class="text-with-image__text"
-          >
-            <p>
-              Practice framing an interview and recording clear audio in a hands-on workshop.
-            </p>
-          </div>
         </div>
         <div
-          class="text-with-image__media"
+          class="text-with-media__media"
         >
           <img
             alt="Video camera mounted on a tripod"
@@ -64303,13 +64983,24 @@ exports[`src/components/text-with-image/text-with-image.component.yml text_with_
             width="847"
           />
         </div>
+        <div
+          class="text-with-media__body"
+        >
+          <div
+            class="text-with-media__text"
+          >
+            <p>
+              Practice framing an interview and recording clear audio in a hands-on workshop.
+            </p>
+          </div>
+        </div>
       </div>
     </div>
   </div>
 </DocumentFragment>
 `;
 
-exports[`src/components/text-with-image/text-with-image.component.yml text_with_image__spacing = "two-bottom" 1`] = `
+exports[`src/components/text-with-media/text-with-media.component.yml text_with_media__spacing = "two-bottom" 1`] = `
 <DocumentFragment>
   <div
     class="container js-container"
@@ -64324,34 +65015,29 @@ exports[`src/components/text-with-image/text-with-image.component.yml text_with_
       class="container__inner"
     >
       <div
-        class="text-with-image"
+        class="text-with-media"
+        data-component-display="side-by-side"
         data-component-focus="equal"
         data-media-alignment="left"
+        data-media-type="image"
       >
         <div
-          class="text-with-image__content"
+          class="text-with-media__header"
         >
           <div
-            class="text-with-image__overline"
+            class="text-with-media__overline"
           >
             Workshop series
           </div>
           <h2
-            class="heading text-with-image__heading text-with-image__heading--h2"
+            class="heading text-with-media__heading text-with-media__heading--h2"
             data-heading-style="h2"
           >
             Learn to film an interview
           </h2>
-          <div
-            class="text-with-image__text"
-          >
-            <p>
-              Practice framing an interview and recording clear audio in a hands-on workshop.
-            </p>
-          </div>
         </div>
         <div
-          class="text-with-image__media"
+          class="text-with-media__media"
         >
           <img
             alt="Video camera mounted on a tripod"
@@ -64362,13 +65048,24 @@ exports[`src/components/text-with-image/text-with-image.component.yml text_with_
             width="847"
           />
         </div>
+        <div
+          class="text-with-media__body"
+        >
+          <div
+            class="text-with-media__text"
+          >
+            <p>
+              Practice framing an interview and recording clear audio in a hands-on workshop.
+            </p>
+          </div>
+        </div>
       </div>
     </div>
   </div>
 </DocumentFragment>
 `;
 
-exports[`src/components/text-with-image/text-with-image.component.yml text_with_image__spacing = "two-top" 1`] = `
+exports[`src/components/text-with-media/text-with-media.component.yml text_with_media__spacing = "two-top" 1`] = `
 <DocumentFragment>
   <div
     class="container js-container"
@@ -64383,34 +65080,29 @@ exports[`src/components/text-with-image/text-with-image.component.yml text_with_
       class="container__inner"
     >
       <div
-        class="text-with-image"
+        class="text-with-media"
+        data-component-display="side-by-side"
         data-component-focus="equal"
         data-media-alignment="left"
+        data-media-type="image"
       >
         <div
-          class="text-with-image__content"
+          class="text-with-media__header"
         >
           <div
-            class="text-with-image__overline"
+            class="text-with-media__overline"
           >
             Workshop series
           </div>
           <h2
-            class="heading text-with-image__heading text-with-image__heading--h2"
+            class="heading text-with-media__heading text-with-media__heading--h2"
             data-heading-style="h2"
           >
             Learn to film an interview
           </h2>
-          <div
-            class="text-with-image__text"
-          >
-            <p>
-              Practice framing an interview and recording clear audio in a hands-on workshop.
-            </p>
-          </div>
         </div>
         <div
-          class="text-with-image__media"
+          class="text-with-media__media"
         >
           <img
             alt="Video camera mounted on a tripod"
@@ -64421,13 +65113,24 @@ exports[`src/components/text-with-image/text-with-image.component.yml text_with_
             width="847"
           />
         </div>
+        <div
+          class="text-with-media__body"
+        >
+          <div
+            class="text-with-media__text"
+          >
+            <p>
+              Practice framing an interview and recording clear audio in a hands-on workshop.
+            </p>
+          </div>
+        </div>
       </div>
     </div>
   </div>
 </DocumentFragment>
 `;
 
-exports[`src/components/text-with-image/text-with-image.component.yml text_with_image__spacing = null 1`] = `
+exports[`src/components/text-with-media/text-with-media.component.yml text_with_media__spacing = null 1`] = `
 <DocumentFragment>
   <div
     class="container js-container"
@@ -64442,34 +65145,29 @@ exports[`src/components/text-with-image/text-with-image.component.yml text_with_
       class="container__inner"
     >
       <div
-        class="text-with-image"
+        class="text-with-media"
+        data-component-display="side-by-side"
         data-component-focus="equal"
         data-media-alignment="left"
+        data-media-type="image"
       >
         <div
-          class="text-with-image__content"
+          class="text-with-media__header"
         >
           <div
-            class="text-with-image__overline"
+            class="text-with-media__overline"
           >
             Workshop series
           </div>
           <h2
-            class="heading text-with-image__heading text-with-image__heading--h2"
+            class="heading text-with-media__heading text-with-media__heading--h2"
             data-heading-style="h2"
           >
             Learn to film an interview
           </h2>
-          <div
-            class="text-with-image__text"
-          >
-            <p>
-              Practice framing an interview and recording clear audio in a hands-on workshop.
-            </p>
-          </div>
         </div>
         <div
-          class="text-with-image__media"
+          class="text-with-media__media"
         >
           <img
             alt="Video camera mounted on a tripod"
@@ -64480,13 +65178,24 @@ exports[`src/components/text-with-image/text-with-image.component.yml text_with_
             width="847"
           />
         </div>
+        <div
+          class="text-with-media__body"
+        >
+          <div
+            class="text-with-media__text"
+          >
+            <p>
+              Practice framing an interview and recording clear audio in a hands-on workshop.
+            </p>
+          </div>
+        </div>
       </div>
     </div>
   </div>
 </DocumentFragment>
 `;
 
-exports[`src/components/text-with-image/text-with-image.component.yml text_with_image__theme__variation = "dark" 1`] = `
+exports[`src/components/text-with-media/text-with-media.component.yml text_with_media__theme__variation = "dark" 1`] = `
 <DocumentFragment>
   <div
     class="container js-container"
@@ -64502,34 +65211,29 @@ exports[`src/components/text-with-image/text-with-image.component.yml text_with_
       class="container__inner"
     >
       <div
-        class="text-with-image"
+        class="text-with-media"
+        data-component-display="side-by-side"
         data-component-focus="equal"
         data-media-alignment="left"
+        data-media-type="image"
       >
         <div
-          class="text-with-image__content"
+          class="text-with-media__header"
         >
           <div
-            class="text-with-image__overline"
+            class="text-with-media__overline"
           >
             Workshop series
           </div>
           <h2
-            class="heading text-with-image__heading text-with-image__heading--h2"
+            class="heading text-with-media__heading text-with-media__heading--h2"
             data-heading-style="h2"
           >
             Learn to film an interview
           </h2>
-          <div
-            class="text-with-image__text"
-          >
-            <p>
-              Practice framing an interview and recording clear audio in a hands-on workshop.
-            </p>
-          </div>
         </div>
         <div
-          class="text-with-image__media"
+          class="text-with-media__media"
         >
           <img
             alt="Video camera mounted on a tripod"
@@ -64540,13 +65244,24 @@ exports[`src/components/text-with-image/text-with-image.component.yml text_with_
             width="847"
           />
         </div>
+        <div
+          class="text-with-media__body"
+        >
+          <div
+            class="text-with-media__text"
+          >
+            <p>
+              Practice framing an interview and recording clear audio in a hands-on workshop.
+            </p>
+          </div>
+        </div>
       </div>
     </div>
   </div>
 </DocumentFragment>
 `;
 
-exports[`src/components/text-with-image/text-with-image.component.yml text_with_image__theme__variation = "light" 1`] = `
+exports[`src/components/text-with-media/text-with-media.component.yml text_with_media__theme__variation = "light" 1`] = `
 <DocumentFragment>
   <div
     class="container js-container"
@@ -64562,34 +65277,29 @@ exports[`src/components/text-with-image/text-with-image.component.yml text_with_
       class="container__inner"
     >
       <div
-        class="text-with-image"
+        class="text-with-media"
+        data-component-display="side-by-side"
         data-component-focus="equal"
         data-media-alignment="left"
+        data-media-type="image"
       >
         <div
-          class="text-with-image__content"
+          class="text-with-media__header"
         >
           <div
-            class="text-with-image__overline"
+            class="text-with-media__overline"
           >
             Workshop series
           </div>
           <h2
-            class="heading text-with-image__heading text-with-image__heading--h2"
+            class="heading text-with-media__heading text-with-media__heading--h2"
             data-heading-style="h2"
           >
             Learn to film an interview
           </h2>
-          <div
-            class="text-with-image__text"
-          >
-            <p>
-              Practice framing an interview and recording clear audio in a hands-on workshop.
-            </p>
-          </div>
         </div>
         <div
-          class="text-with-image__media"
+          class="text-with-media__media"
         >
           <img
             alt="Video camera mounted on a tripod"
@@ -64600,13 +65310,24 @@ exports[`src/components/text-with-image/text-with-image.component.yml text_with_
             width="847"
           />
         </div>
+        <div
+          class="text-with-media__body"
+        >
+          <div
+            class="text-with-media__text"
+          >
+            <p>
+              Practice framing an interview and recording clear audio in a hands-on workshop.
+            </p>
+          </div>
+        </div>
       </div>
     </div>
   </div>
 </DocumentFragment>
 `;
 
-exports[`src/components/text-with-image/text-with-image.component.yml text_with_image__theme__variation = null 1`] = `
+exports[`src/components/text-with-media/text-with-media.component.yml text_with_media__theme__variation = null 1`] = `
 <DocumentFragment>
   <div
     class="container js-container"
@@ -64621,34 +65342,29 @@ exports[`src/components/text-with-image/text-with-image.component.yml text_with_
       class="container__inner"
     >
       <div
-        class="text-with-image"
+        class="text-with-media"
+        data-component-display="side-by-side"
         data-component-focus="equal"
         data-media-alignment="left"
+        data-media-type="image"
       >
         <div
-          class="text-with-image__content"
+          class="text-with-media__header"
         >
           <div
-            class="text-with-image__overline"
+            class="text-with-media__overline"
           >
             Workshop series
           </div>
           <h2
-            class="heading text-with-image__heading text-with-image__heading--h2"
+            class="heading text-with-media__heading text-with-media__heading--h2"
             data-heading-style="h2"
           >
             Learn to film an interview
           </h2>
-          <div
-            class="text-with-image__text"
-          >
-            <p>
-              Practice framing an interview and recording clear audio in a hands-on workshop.
-            </p>
-          </div>
         </div>
         <div
-          class="text-with-image__media"
+          class="text-with-media__media"
         >
           <img
             alt="Video camera mounted on a tripod"
@@ -64659,13 +65375,24 @@ exports[`src/components/text-with-image/text-with-image.component.yml text_with_
             width="847"
           />
         </div>
+        <div
+          class="text-with-media__body"
+        >
+          <div
+            class="text-with-media__text"
+          >
+            <p>
+              Practice framing an interview and recording clear audio in a hands-on workshop.
+            </p>
+          </div>
+        </div>
       </div>
     </div>
   </div>
 </DocumentFragment>
 `;
 
-exports[`src/components/text-with-image/text-with-image.component.yml text_with_image__width = "content" 1`] = `
+exports[`src/components/text-with-media/text-with-media.component.yml text_with_media__video__aspect_ratio = "1:1" 1`] = `
 <DocumentFragment>
   <div
     class="container js-container"
@@ -64680,34 +65407,29 @@ exports[`src/components/text-with-image/text-with-image.component.yml text_with_
       class="container__inner"
     >
       <div
-        class="text-with-image"
+        class="text-with-media"
+        data-component-display="side-by-side"
         data-component-focus="equal"
         data-media-alignment="left"
+        data-media-type="image"
       >
         <div
-          class="text-with-image__content"
+          class="text-with-media__header"
         >
           <div
-            class="text-with-image__overline"
+            class="text-with-media__overline"
           >
             Workshop series
           </div>
           <h2
-            class="heading text-with-image__heading text-with-image__heading--h2"
+            class="heading text-with-media__heading text-with-media__heading--h2"
             data-heading-style="h2"
           >
             Learn to film an interview
           </h2>
-          <div
-            class="text-with-image__text"
-          >
-            <p>
-              Practice framing an interview and recording clear audio in a hands-on workshop.
-            </p>
-          </div>
         </div>
         <div
-          class="text-with-image__media"
+          class="text-with-media__media"
         >
           <img
             alt="Video camera mounted on a tripod"
@@ -64718,13 +65440,479 @@ exports[`src/components/text-with-image/text-with-image.component.yml text_with_
             width="847"
           />
         </div>
+        <div
+          class="text-with-media__body"
+        >
+          <div
+            class="text-with-media__text"
+          >
+            <p>
+              Practice framing an interview and recording clear audio in a hands-on workshop.
+            </p>
+          </div>
+        </div>
       </div>
     </div>
   </div>
 </DocumentFragment>
 `;
 
-exports[`src/components/text-with-image/text-with-image.component.yml text_with_image__width = "full" 1`] = `
+exports[`src/components/text-with-media/text-with-media.component.yml text_with_media__video__aspect_ratio = "4:3" 1`] = `
+<DocumentFragment>
+  <div
+    class="container js-container"
+    data-align-container-intro="left"
+    data-component-alignment="center"
+    data-component-layout="stacked"
+    data-component-spacing="one"
+    data-component-style="none"
+    data-component-width="content"
+  >
+    <div
+      class="container__inner"
+    >
+      <div
+        class="text-with-media"
+        data-component-display="side-by-side"
+        data-component-focus="equal"
+        data-media-alignment="left"
+        data-media-type="image"
+      >
+        <div
+          class="text-with-media__header"
+        >
+          <div
+            class="text-with-media__overline"
+          >
+            Workshop series
+          </div>
+          <h2
+            class="heading text-with-media__heading text-with-media__heading--h2"
+            data-heading-style="h2"
+          >
+            Learn to film an interview
+          </h2>
+        </div>
+        <div
+          class="text-with-media__media"
+        >
+          <img
+            alt="Video camera mounted on a tripod"
+            class="image"
+            height="451"
+            loading="lazy"
+            src="assets/images/example/basic-camera-image.png"
+            width="847"
+          />
+        </div>
+        <div
+          class="text-with-media__body"
+        >
+          <div
+            class="text-with-media__text"
+          >
+            <p>
+              Practice framing an interview and recording clear audio in a hands-on workshop.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</DocumentFragment>
+`;
+
+exports[`src/components/text-with-media/text-with-media.component.yml text_with_media__video__aspect_ratio = "16:9" 1`] = `
+<DocumentFragment>
+  <div
+    class="container js-container"
+    data-align-container-intro="left"
+    data-component-alignment="center"
+    data-component-layout="stacked"
+    data-component-spacing="one"
+    data-component-style="none"
+    data-component-width="content"
+  >
+    <div
+      class="container__inner"
+    >
+      <div
+        class="text-with-media"
+        data-component-display="side-by-side"
+        data-component-focus="equal"
+        data-media-alignment="left"
+        data-media-type="image"
+      >
+        <div
+          class="text-with-media__header"
+        >
+          <div
+            class="text-with-media__overline"
+          >
+            Workshop series
+          </div>
+          <h2
+            class="heading text-with-media__heading text-with-media__heading--h2"
+            data-heading-style="h2"
+          >
+            Learn to film an interview
+          </h2>
+        </div>
+        <div
+          class="text-with-media__media"
+        >
+          <img
+            alt="Video camera mounted on a tripod"
+            class="image"
+            height="451"
+            loading="lazy"
+            src="assets/images/example/basic-camera-image.png"
+            width="847"
+          />
+        </div>
+        <div
+          class="text-with-media__body"
+        >
+          <div
+            class="text-with-media__text"
+          >
+            <p>
+              Practice framing an interview and recording clear audio in a hands-on workshop.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</DocumentFragment>
+`;
+
+exports[`src/components/text-with-media/text-with-media.component.yml text_with_media__video__aspect_ratio = null 1`] = `
+<DocumentFragment>
+  <div
+    class="container js-container"
+    data-align-container-intro="left"
+    data-component-alignment="center"
+    data-component-layout="stacked"
+    data-component-spacing="one"
+    data-component-style="none"
+    data-component-width="content"
+  >
+    <div
+      class="container__inner"
+    >
+      <div
+        class="text-with-media"
+        data-component-display="side-by-side"
+        data-component-focus="equal"
+        data-media-alignment="left"
+        data-media-type="image"
+      >
+        <div
+          class="text-with-media__header"
+        >
+          <div
+            class="text-with-media__overline"
+          >
+            Workshop series
+          </div>
+          <h2
+            class="heading text-with-media__heading text-with-media__heading--h2"
+            data-heading-style="h2"
+          >
+            Learn to film an interview
+          </h2>
+        </div>
+        <div
+          class="text-with-media__media"
+        >
+          <img
+            alt="Video camera mounted on a tripod"
+            class="image"
+            height="451"
+            loading="lazy"
+            src="assets/images/example/basic-camera-image.png"
+            width="847"
+          />
+        </div>
+        <div
+          class="text-with-media__body"
+        >
+          <div
+            class="text-with-media__text"
+          >
+            <p>
+              Practice framing an interview and recording clear audio in a hands-on workshop.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</DocumentFragment>
+`;
+
+exports[`src/components/text-with-media/text-with-media.component.yml text_with_media__video__type = "embed" 1`] = `
+<DocumentFragment>
+  <div
+    class="container js-container"
+    data-align-container-intro="left"
+    data-component-alignment="center"
+    data-component-layout="stacked"
+    data-component-spacing="one"
+    data-component-style="none"
+    data-component-width="content"
+  >
+    <div
+      class="container__inner"
+    >
+      <div
+        class="text-with-media"
+        data-component-display="side-by-side"
+        data-component-focus="equal"
+        data-media-alignment="left"
+        data-media-type="image"
+      >
+        <div
+          class="text-with-media__header"
+        >
+          <div
+            class="text-with-media__overline"
+          >
+            Workshop series
+          </div>
+          <h2
+            class="heading text-with-media__heading text-with-media__heading--h2"
+            data-heading-style="h2"
+          >
+            Learn to film an interview
+          </h2>
+        </div>
+        <div
+          class="text-with-media__media"
+        >
+          <img
+            alt="Video camera mounted on a tripod"
+            class="image"
+            height="451"
+            loading="lazy"
+            src="assets/images/example/basic-camera-image.png"
+            width="847"
+          />
+        </div>
+        <div
+          class="text-with-media__body"
+        >
+          <div
+            class="text-with-media__text"
+          >
+            <p>
+              Practice framing an interview and recording clear audio in a hands-on workshop.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</DocumentFragment>
+`;
+
+exports[`src/components/text-with-media/text-with-media.component.yml text_with_media__video__type = "html5" 1`] = `
+<DocumentFragment>
+  <div
+    class="container js-container"
+    data-align-container-intro="left"
+    data-component-alignment="center"
+    data-component-layout="stacked"
+    data-component-spacing="one"
+    data-component-style="none"
+    data-component-width="content"
+  >
+    <div
+      class="container__inner"
+    >
+      <div
+        class="text-with-media"
+        data-component-display="side-by-side"
+        data-component-focus="equal"
+        data-media-alignment="left"
+        data-media-type="image"
+      >
+        <div
+          class="text-with-media__header"
+        >
+          <div
+            class="text-with-media__overline"
+          >
+            Workshop series
+          </div>
+          <h2
+            class="heading text-with-media__heading text-with-media__heading--h2"
+            data-heading-style="h2"
+          >
+            Learn to film an interview
+          </h2>
+        </div>
+        <div
+          class="text-with-media__media"
+        >
+          <img
+            alt="Video camera mounted on a tripod"
+            class="image"
+            height="451"
+            loading="lazy"
+            src="assets/images/example/basic-camera-image.png"
+            width="847"
+          />
+        </div>
+        <div
+          class="text-with-media__body"
+        >
+          <div
+            class="text-with-media__text"
+          >
+            <p>
+              Practice framing an interview and recording clear audio in a hands-on workshop.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</DocumentFragment>
+`;
+
+exports[`src/components/text-with-media/text-with-media.component.yml text_with_media__video__type = null 1`] = `
+<DocumentFragment>
+  <div
+    class="container js-container"
+    data-align-container-intro="left"
+    data-component-alignment="center"
+    data-component-layout="stacked"
+    data-component-spacing="one"
+    data-component-style="none"
+    data-component-width="content"
+  >
+    <div
+      class="container__inner"
+    >
+      <div
+        class="text-with-media"
+        data-component-display="side-by-side"
+        data-component-focus="equal"
+        data-media-alignment="left"
+        data-media-type="image"
+      >
+        <div
+          class="text-with-media__header"
+        >
+          <div
+            class="text-with-media__overline"
+          >
+            Workshop series
+          </div>
+          <h2
+            class="heading text-with-media__heading text-with-media__heading--h2"
+            data-heading-style="h2"
+          >
+            Learn to film an interview
+          </h2>
+        </div>
+        <div
+          class="text-with-media__media"
+        >
+          <img
+            alt="Video camera mounted on a tripod"
+            class="image"
+            height="451"
+            loading="lazy"
+            src="assets/images/example/basic-camera-image.png"
+            width="847"
+          />
+        </div>
+        <div
+          class="text-with-media__body"
+        >
+          <div
+            class="text-with-media__text"
+          >
+            <p>
+              Practice framing an interview and recording clear audio in a hands-on workshop.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</DocumentFragment>
+`;
+
+exports[`src/components/text-with-media/text-with-media.component.yml text_with_media__width = "content" 1`] = `
+<DocumentFragment>
+  <div
+    class="container js-container"
+    data-align-container-intro="left"
+    data-component-alignment="center"
+    data-component-layout="stacked"
+    data-component-spacing="one"
+    data-component-style="none"
+    data-component-width="content"
+  >
+    <div
+      class="container__inner"
+    >
+      <div
+        class="text-with-media"
+        data-component-display="side-by-side"
+        data-component-focus="equal"
+        data-media-alignment="left"
+        data-media-type="image"
+      >
+        <div
+          class="text-with-media__header"
+        >
+          <div
+            class="text-with-media__overline"
+          >
+            Workshop series
+          </div>
+          <h2
+            class="heading text-with-media__heading text-with-media__heading--h2"
+            data-heading-style="h2"
+          >
+            Learn to film an interview
+          </h2>
+        </div>
+        <div
+          class="text-with-media__media"
+        >
+          <img
+            alt="Video camera mounted on a tripod"
+            class="image"
+            height="451"
+            loading="lazy"
+            src="assets/images/example/basic-camera-image.png"
+            width="847"
+          />
+        </div>
+        <div
+          class="text-with-media__body"
+        >
+          <div
+            class="text-with-media__text"
+          >
+            <p>
+              Practice framing an interview and recording clear audio in a hands-on workshop.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</DocumentFragment>
+`;
+
+exports[`src/components/text-with-media/text-with-media.component.yml text_with_media__width = "full" 1`] = `
 <DocumentFragment>
   <div
     class="container js-container"
@@ -64739,34 +65927,29 @@ exports[`src/components/text-with-image/text-with-image.component.yml text_with_
       class="container__inner"
     >
       <div
-        class="text-with-image"
+        class="text-with-media"
+        data-component-display="side-by-side"
         data-component-focus="equal"
         data-media-alignment="left"
+        data-media-type="image"
       >
         <div
-          class="text-with-image__content"
+          class="text-with-media__header"
         >
           <div
-            class="text-with-image__overline"
+            class="text-with-media__overline"
           >
             Workshop series
           </div>
           <h2
-            class="heading text-with-image__heading text-with-image__heading--h2"
+            class="heading text-with-media__heading text-with-media__heading--h2"
             data-heading-style="h2"
           >
             Learn to film an interview
           </h2>
-          <div
-            class="text-with-image__text"
-          >
-            <p>
-              Practice framing an interview and recording clear audio in a hands-on workshop.
-            </p>
-          </div>
         </div>
         <div
-          class="text-with-image__media"
+          class="text-with-media__media"
         >
           <img
             alt="Video camera mounted on a tripod"
@@ -64777,13 +65960,24 @@ exports[`src/components/text-with-image/text-with-image.component.yml text_with_
             width="847"
           />
         </div>
+        <div
+          class="text-with-media__body"
+        >
+          <div
+            class="text-with-media__text"
+          >
+            <p>
+              Practice framing an interview and recording clear audio in a hands-on workshop.
+            </p>
+          </div>
+        </div>
       </div>
     </div>
   </div>
 </DocumentFragment>
 `;
 
-exports[`src/components/text-with-image/text-with-image.component.yml text_with_image__width = "narrow" 1`] = `
+exports[`src/components/text-with-media/text-with-media.component.yml text_with_media__width = "narrow" 1`] = `
 <DocumentFragment>
   <div
     class="container js-container"
@@ -64798,34 +65992,29 @@ exports[`src/components/text-with-image/text-with-image.component.yml text_with_
       class="container__inner"
     >
       <div
-        class="text-with-image"
+        class="text-with-media"
+        data-component-display="side-by-side"
         data-component-focus="equal"
         data-media-alignment="left"
+        data-media-type="image"
       >
         <div
-          class="text-with-image__content"
+          class="text-with-media__header"
         >
           <div
-            class="text-with-image__overline"
+            class="text-with-media__overline"
           >
             Workshop series
           </div>
           <h2
-            class="heading text-with-image__heading text-with-image__heading--h2"
+            class="heading text-with-media__heading text-with-media__heading--h2"
             data-heading-style="h2"
           >
             Learn to film an interview
           </h2>
-          <div
-            class="text-with-image__text"
-          >
-            <p>
-              Practice framing an interview and recording clear audio in a hands-on workshop.
-            </p>
-          </div>
         </div>
         <div
-          class="text-with-image__media"
+          class="text-with-media__media"
         >
           <img
             alt="Video camera mounted on a tripod"
@@ -64836,13 +66025,24 @@ exports[`src/components/text-with-image/text-with-image.component.yml text_with_
             width="847"
           />
         </div>
+        <div
+          class="text-with-media__body"
+        >
+          <div
+            class="text-with-media__text"
+          >
+            <p>
+              Practice framing an interview and recording clear audio in a hands-on workshop.
+            </p>
+          </div>
+        </div>
       </div>
     </div>
   </div>
 </DocumentFragment>
 `;
 
-exports[`src/components/text-with-image/text-with-image.component.yml text_with_image__width = "wide" 1`] = `
+exports[`src/components/text-with-media/text-with-media.component.yml text_with_media__width = "wide" 1`] = `
 <DocumentFragment>
   <div
     class="container js-container"
@@ -64857,34 +66057,29 @@ exports[`src/components/text-with-image/text-with-image.component.yml text_with_
       class="container__inner"
     >
       <div
-        class="text-with-image"
+        class="text-with-media"
+        data-component-display="side-by-side"
         data-component-focus="equal"
         data-media-alignment="left"
+        data-media-type="image"
       >
         <div
-          class="text-with-image__content"
+          class="text-with-media__header"
         >
           <div
-            class="text-with-image__overline"
+            class="text-with-media__overline"
           >
             Workshop series
           </div>
           <h2
-            class="heading text-with-image__heading text-with-image__heading--h2"
+            class="heading text-with-media__heading text-with-media__heading--h2"
             data-heading-style="h2"
           >
             Learn to film an interview
           </h2>
-          <div
-            class="text-with-image__text"
-          >
-            <p>
-              Practice framing an interview and recording clear audio in a hands-on workshop.
-            </p>
-          </div>
         </div>
         <div
-          class="text-with-image__media"
+          class="text-with-media__media"
         >
           <img
             alt="Video camera mounted on a tripod"
@@ -64895,13 +66090,24 @@ exports[`src/components/text-with-image/text-with-image.component.yml text_with_
             width="847"
           />
         </div>
+        <div
+          class="text-with-media__body"
+        >
+          <div
+            class="text-with-media__text"
+          >
+            <p>
+              Practice framing an interview and recording clear audio in a hands-on workshop.
+            </p>
+          </div>
+        </div>
       </div>
     </div>
   </div>
 </DocumentFragment>
 `;
 
-exports[`src/components/text-with-image/text-with-image.component.yml text_with_image__width = null 1`] = `
+exports[`src/components/text-with-media/text-with-media.component.yml text_with_media__width = null 1`] = `
 <DocumentFragment>
   <div
     class="container js-container"
@@ -64916,34 +66122,29 @@ exports[`src/components/text-with-image/text-with-image.component.yml text_with_
       class="container__inner"
     >
       <div
-        class="text-with-image"
+        class="text-with-media"
+        data-component-display="side-by-side"
         data-component-focus="equal"
         data-media-alignment="left"
+        data-media-type="image"
       >
         <div
-          class="text-with-image__content"
+          class="text-with-media__header"
         >
           <div
-            class="text-with-image__overline"
+            class="text-with-media__overline"
           >
             Workshop series
           </div>
           <h2
-            class="heading text-with-image__heading text-with-image__heading--h2"
+            class="heading text-with-media__heading text-with-media__heading--h2"
             data-heading-style="h2"
           >
             Learn to film an interview
           </h2>
-          <div
-            class="text-with-image__text"
-          >
-            <p>
-              Practice framing an interview and recording clear audio in a hands-on workshop.
-            </p>
-          </div>
         </div>
         <div
-          class="text-with-image__media"
+          class="text-with-media__media"
         >
           <img
             alt="Video camera mounted on a tripod"
@@ -64953,6 +66154,17 @@ exports[`src/components/text-with-image/text-with-image.component.yml text_with_
             src="assets/images/example/basic-camera-image.png"
             width="847"
           />
+        </div>
+        <div
+          class="text-with-media__body"
+        >
+          <div
+            class="text-with-media__text"
+          >
+            <p>
+              Practice framing an interview and recording clear audio in a hands-on workshop.
+            </p>
+          </div>
         </div>
       </div>
     </div>

@@ -8256,15 +8256,15 @@
       "docs": "src/components/text/text.docs.js"
     },
     {
-      "name": "text-with-image",
-      "title": "Text with Image",
-      "description": "Pairs a section heading and formatted copy with an image or composed media.",
+      "name": "text-with-media",
+      "title": "Text with Media",
+      "description": "Pairs a section heading and formatted copy with an image, video, or composed media.",
       "group": "Components",
       "status": "stable",
-      "path": "src/components/text-with-image",
+      "path": "src/components/text-with-media",
       "props": [
         {
-          "name": "text_with_image__additional_classes",
+          "name": "text_with_media__additional_classes",
           "type": [
             "array",
             "null"
@@ -8274,7 +8274,7 @@
           "required": false
         },
         {
-          "name": "text_with_image__attributes",
+          "name": "text_with_media__attributes",
           "type": [
             "object",
             "null"
@@ -8284,7 +8284,7 @@
           "required": false
         },
         {
-          "name": "text_with_image__base_class",
+          "name": "text_with_media__base_class",
           "type": [
             "string",
             "null"
@@ -8292,10 +8292,10 @@
           "title": "Base class",
           "description": "Optional BEM base class for the component.",
           "required": false,
-          "default": "text-with-image"
+          "default": "text-with-media"
         },
         {
-          "name": "text_with_image__bg_color",
+          "name": "text_with_media__bg_color",
           "type": [
             "boolean",
             "null"
@@ -8306,7 +8306,7 @@
           "default": false
         },
         {
-          "name": "text_with_image__blockname",
+          "name": "text_with_media__blockname",
           "type": [
             "string",
             "null"
@@ -8316,7 +8316,7 @@
           "required": false
         },
         {
-          "name": "text_with_image__container__modifiers",
+          "name": "text_with_media__container__modifiers",
           "type": [
             "array",
             "null"
@@ -8326,7 +8326,7 @@
           "required": false
         },
         {
-          "name": "text_with_image__ctas",
+          "name": "text_with_media__ctas",
           "type": [
             "array",
             "null"
@@ -8337,24 +8337,41 @@
           "default": []
         },
         {
-          "name": "text_with_image__focus",
+          "name": "text_with_media__display",
+          "type": [
+            "string",
+            "null"
+          ],
+          "title": "Display",
+          "description": "Arrange the copy beside the media, wrap the copy around it, or give the copy a spotlight panel.",
+          "required": false,
+          "enum": [
+            "side-by-side",
+            "text-wrap",
+            "spotlight",
+            null
+          ],
+          "default": "side-by-side"
+        },
+        {
+          "name": "text_with_media__focus",
           "type": [
             "string",
             "null"
           ],
           "title": "Column emphasis",
-          "description": "Use equal columns or give the image or text a wider column.",
+          "description": "Use equal proportions or give the media or text more width.",
           "required": false,
           "enum": [
             "equal",
-            "image",
+            "media",
             "text",
             null
           ],
           "default": "equal"
         },
         {
-          "name": "text_with_image__heading",
+          "name": "text_with_media__heading",
           "type": [
             "string",
             "object"
@@ -8364,7 +8381,7 @@
           "required": true
         },
         {
-          "name": "text_with_image__heading_level",
+          "name": "text_with_media__heading_level",
           "type": [
             "integer",
             "null"
@@ -8383,7 +8400,7 @@
           "default": 2
         },
         {
-          "name": "text_with_image__id",
+          "name": "text_with_media__id",
           "type": [
             "string",
             "integer",
@@ -8395,7 +8412,7 @@
           "default": null
         },
         {
-          "name": "text_with_image__image__alt",
+          "name": "text_with_media__image__alt",
           "type": [
             "string",
             "null"
@@ -8405,7 +8422,7 @@
           "required": false
         },
         {
-          "name": "text_with_image__image__caption",
+          "name": "text_with_media__image__caption",
           "type": [
             "string",
             "null"
@@ -8416,7 +8433,7 @@
           "default": null
         },
         {
-          "name": "text_with_image__image__credit",
+          "name": "text_with_media__image__credit",
           "type": [
             "string",
             "null"
@@ -8427,7 +8444,7 @@
           "default": null
         },
         {
-          "name": "text_with_image__image__decorative",
+          "name": "text_with_media__image__decorative",
           "type": [
             "boolean",
             "null"
@@ -8438,7 +8455,7 @@
           "default": false
         },
         {
-          "name": "text_with_image__image__height",
+          "name": "text_with_media__image__height",
           "type": [
             "integer",
             "null"
@@ -8448,7 +8465,7 @@
           "required": false
         },
         {
-          "name": "text_with_image__image__sizes",
+          "name": "text_with_media__image__sizes",
           "type": [
             "string",
             "null"
@@ -8459,7 +8476,7 @@
           "default": null
         },
         {
-          "name": "text_with_image__image__src",
+          "name": "text_with_media__image__src",
           "type": [
             "string",
             "null"
@@ -8469,7 +8486,7 @@
           "required": false
         },
         {
-          "name": "text_with_image__image__srcset",
+          "name": "text_with_media__image__srcset",
           "type": [
             "string",
             "null"
@@ -8480,7 +8497,7 @@
           "default": null
         },
         {
-          "name": "text_with_image__image__width",
+          "name": "text_with_media__image__width",
           "type": [
             "integer",
             "null"
@@ -8490,13 +8507,13 @@
           "required": false
         },
         {
-          "name": "text_with_image__media_alignment",
+          "name": "text_with_media__media_alignment",
           "type": [
             "string",
             "null"
           ],
           "title": "Media alignment",
-          "description": "Side of the media in the two-column layout.",
+          "description": "Side of the media on wider containers.",
           "required": false,
           "enum": [
             "left",
@@ -8506,7 +8523,23 @@
           "default": "left"
         },
         {
-          "name": "text_with_image__modifiers",
+          "name": "text_with_media__media_type",
+          "type": [
+            "string",
+            "null"
+          ],
+          "title": "Media type",
+          "description": "Select an image or a video when the media slot is empty.",
+          "required": false,
+          "enum": [
+            "image",
+            "video",
+            null
+          ],
+          "default": "image"
+        },
+        {
+          "name": "text_with_media__modifiers",
           "type": [
             "array",
             "null"
@@ -8516,7 +8549,7 @@
           "required": false
         },
         {
-          "name": "text_with_image__overline",
+          "name": "text_with_media__overline",
           "type": [
             "string",
             "null"
@@ -8526,7 +8559,7 @@
           "required": false
         },
         {
-          "name": "text_with_image__spacing",
+          "name": "text_with_media__spacing",
           "type": [
             "string",
             "null"
@@ -8561,7 +8594,7 @@
           "default": "one"
         },
         {
-          "name": "text_with_image__text",
+          "name": "text_with_media__text",
           "type": [
             "string",
             "object"
@@ -8571,7 +8604,7 @@
           "required": true
         },
         {
-          "name": "text_with_image__theme",
+          "name": "text_with_media__theme",
           "type": [
             "string",
             "null"
@@ -8582,7 +8615,7 @@
           "default": null
         },
         {
-          "name": "text_with_image__theme__variation",
+          "name": "text_with_media__theme__variation",
           "type": [
             "string",
             "null"
@@ -8598,7 +8631,172 @@
           "default": null
         },
         {
-          "name": "text_with_image__width",
+          "name": "text_with_media__video__aspect_ratio",
+          "type": [
+            "string",
+            "null"
+          ],
+          "title": "Embed aspect ratio",
+          "description": "Ratio of the responsive embedded player.",
+          "required": false,
+          "enum": [
+            "16:9",
+            "4:3",
+            "1:1",
+            null
+          ],
+          "default": "16:9"
+        },
+        {
+          "name": "text_with_media__video__autoplay",
+          "type": [
+            "boolean",
+            "null"
+          ],
+          "title": "Background playback",
+          "description": "Play muted HTML video when the viewer allows automatic motion.",
+          "required": false,
+          "default": false
+        },
+        {
+          "name": "text_with_media__video__caption",
+          "type": [
+            "string",
+            "null"
+          ],
+          "title": "Caption",
+          "description": "Visible caption below the player. A caption or credit creates a figure.",
+          "required": false,
+          "default": null
+        },
+        {
+          "name": "text_with_media__video__credit",
+          "type": [
+            "string",
+            "null"
+          ],
+          "title": "Credit",
+          "description": "Visible attribution or copyright notice.",
+          "required": false,
+          "default": null
+        },
+        {
+          "name": "text_with_media__video__embed_url",
+          "type": [
+            "string",
+            "null"
+          ],
+          "title": "Embed URL",
+          "description": "Relative or HTTP URL for a trusted video player.",
+          "required": false,
+          "default": null
+        },
+        {
+          "name": "text_with_media__video__loop",
+          "type": [
+            "boolean",
+            "null"
+          ],
+          "title": "Loop",
+          "description": "Restart native playback at the end of the video.",
+          "required": false,
+          "default": false
+        },
+        {
+          "name": "text_with_media__video__pause_label",
+          "type": [
+            "string",
+            "null"
+          ],
+          "title": "Pause label",
+          "description": "Text on the video pause control.",
+          "required": false,
+          "default": "Pause video"
+        },
+        {
+          "name": "text_with_media__video__play_label",
+          "type": [
+            "string",
+            "null"
+          ],
+          "title": "Play label",
+          "description": "Text on the video play control.",
+          "required": false,
+          "default": "Play video"
+        },
+        {
+          "name": "text_with_media__video__poster",
+          "type": [
+            "string",
+            "null"
+          ],
+          "title": "Poster URL",
+          "description": "Native poster image to show before a video plays.",
+          "required": false,
+          "default": null
+        },
+        {
+          "name": "text_with_media__video__sources",
+          "type": [
+            "array",
+            "null"
+          ],
+          "title": "Video sources",
+          "description": "Ordered HTML video source URLs and optional media types.",
+          "required": false,
+          "default": []
+        },
+        {
+          "name": "text_with_media__video__title",
+          "type": [
+            "string",
+            "null"
+          ],
+          "title": "Video title",
+          "description": "Accessible name describing the video.",
+          "required": false,
+          "default": "Video player"
+        },
+        {
+          "name": "text_with_media__video__tracks",
+          "type": [
+            "array",
+            "null"
+          ],
+          "title": "Text tracks",
+          "description": "WebVTT captions, subtitles, descriptions, chapters, or metadata.",
+          "required": false,
+          "default": []
+        },
+        {
+          "name": "text_with_media__video__type",
+          "type": [
+            "string",
+            "null"
+          ],
+          "title": "Player",
+          "description": "Select HTML video sources or an embedded player.",
+          "required": false,
+          "enum": [
+            "html5",
+            "embed",
+            null
+          ],
+          "default": "html5"
+        },
+        {
+          "name": "text_with_media__video__unsupported_text",
+          "type": [
+            "string",
+            "null"
+          ],
+          "title": "Video support message",
+          "description": "Text for browsers without a video player.",
+          "required": false,
+          "default": "Your browser does not support HTML video."
+        },
+        {
+          "name": "text_with_media__width",
           "type": [
             "string",
             "null"
@@ -8618,18 +8816,19 @@
       ],
       "slots": [
         {
-          "name": "text_with_image__media_content",
+          "name": "text_with_media__media_content",
           "title": "Media content",
-          "description": "Replaces the default image with rendered media."
+          "description": "Rendered media to use in place of the generated image or video."
         }
       ],
       "includes": [
         "cta",
         "heading",
         "image",
-        "text"
+        "text",
+        "video"
       ],
-      "docs": "src/components/text-with-image/text-with-image.docs.js"
+      "docs": "src/components/text-with-media/text-with-media.docs.js"
     },
     {
       "name": "video",
