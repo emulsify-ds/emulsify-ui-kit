@@ -18,6 +18,7 @@
  # - text_with_media__image__sizes: Expected rendered widths for responsive image sources.
  # - text_with_media__image__width: Intrinsic width used to reserve space before the image loads.
  # - text_with_media__image__height: Intrinsic height used to reserve space before the image loads.
+ # - text_with_media__image__fetchpriority: Optional browser fetch priority hint for the image.
  # - text_with_media__image__caption: Optional caption below the image.
  # - text_with_media__image__credit: Optional visible attribution below the image.
  # - text_with_media__video__type: Select HTML video sources or an embedded player.
@@ -88,6 +89,7 @@
         image__sizes: text_with_media__image__sizes,
         image__width: text_with_media__image__width,
         image__height: text_with_media__image__height,
+        image__fetchpriority: text_with_media__image__fetchpriority,
         image__caption: text_with_media__image__caption,
         image__credit: text_with_media__image__credit,
       }, with_context: false) }}

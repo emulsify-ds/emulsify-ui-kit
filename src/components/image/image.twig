@@ -11,6 +11,7 @@
  # - image__width: Intrinsic width of the fallback image in pixels.
  # - image__height: Intrinsic height of the fallback image in pixels.
  # - image__loading: Use eager for an image above the fold.
+ # - image__fetchpriority: Browser fetch priority hint. High forces eager loading, and auto uses the browser default.
  # - image__title: Optional supplementary title for the image.
  # - image__url: Relative or HTTP destination for an image that serves as a link.
  # - image__show_caption: Display the caption when caption text is available.
@@ -69,6 +70,7 @@
       image__width: image__width,
       image__height: image__height,
       image__loading: image__loading,
+      image__fetchpriority: image__fetchpriority,
       image__title: image__title,
     },
   }, with_context: false) }}

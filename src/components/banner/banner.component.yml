@@ -110,6 +110,11 @@ props:
       description: Intrinsic image height in pixels.
       default: null
       examples: [451]
+    banner__image__fetchpriority:
+      type: [string, 'null']
+      title: Image fetch priority
+      description: Optional browser fetch priority hint for the banner image.
+      enum: [high, low, auto, null]
     banner__video__sources:
       type: [array, 'null']
       title: Video sources

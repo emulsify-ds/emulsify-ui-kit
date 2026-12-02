@@ -26,6 +26,7 @@
  # - teaser__image__width: Intrinsic width of the fallback image in pixels.
  # - teaser__image__height: Intrinsic height of the fallback image in pixels.
  # - teaser__image__loading: Use eager loading for an image above the fold.
+ # - teaser__image__fetchpriority: Optional browser fetch priority hint for the teaser image.
  # - teaser__image__title: Optional supplementary title for the image.
  # - teaser__image__caption: Visible caption below the image.
  # - teaser__image__credit: Visible attribution below the image.
@@ -80,6 +81,7 @@
           image__width: teaser__image__width|default(null),
           image__height: teaser__image__height|default(null),
           image__loading: teaser__image__loading|default('lazy'),
+          image__fetchpriority: teaser__image__fetchpriority|default(null),
           image__title: teaser__image__title|default(null),
           image__caption: teaser__image__caption|default(null),
           image__credit: teaser__image__credit|default(null),

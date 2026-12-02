@@ -38,6 +38,8 @@ The browser displays the image and its native text alternative without JavaScrip
 
 Use captions for context and credits for attribution. Pass intrinsic dimensions to reserve the image's space. Supply responsive sources sized for the widest display to avoid visible upscaling. Use eager loading for an image above the fold.
 
+Set \`image__fetchpriority: 'high'\` for the image likely to determine Largest Contentful Paint (LCP). Reserve high priority for at most one or two critical images per page. High priority always loads eagerly. Use \`auto\` to let the browser choose the priority. For rendered media in a slot, apply the hint to the supplied \`<img>\`.
+
 ## Integration
 
 Pass a trusted, rendered \`<img>\` or \`<picture>\` as \`image__media_content\`. It replaces media generated from props, so you may omit \`image__src\` and \`image__alt\`. Image adds its \`image__media\` wrapper around the supplied markup and applies \`image__attributes\` to the outermost Image element. Pass trusted caption or credit markup as \`image__caption_content\` or \`image__credit_content\` to replace the corresponding default text span. The show flags still apply. Integrating templates can pass the slot variables by name or use \`embed\` with an isolated context to override their blocks.

@@ -24,6 +24,7 @@
  # - media_box__image__width: Intrinsic width of the fallback image in pixels.
  # - media_box__image__height: Intrinsic height of the fallback image in pixels.
  # - media_box__image__loading: Use eager for an image above the fold.
+ # - media_box__image__fetchpriority: Optional browser fetch priority hint for the media box image.
  # - media_box__image__url: Relative or HTTP destination for an image that serves as a link.
  # - media_box__image__caption: Visible caption. A caption or credit creates a figure.
  # - media_box__image__credit: Visible attribution or copyright notice.
@@ -94,6 +95,7 @@
           image__width: media_box__image__width|default(null),
           image__height: media_box__image__height|default(null),
           image__loading: media_box__image__loading|default('lazy'),
+          image__fetchpriority: media_box__image__fetchpriority|default(null),
           image__url: media_box__image__url|default(null),
           image__caption: media_box__show_caption ? media_box__image__caption|default(media_box__caption) : null,
           image__credit: media_box__show_copyright ? media_box__image__credit|default(media_box__copyright) : null,

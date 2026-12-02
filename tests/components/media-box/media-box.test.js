@@ -28,6 +28,7 @@ test('forwards section, image, and credit props', () => {
     media_box__image__alt: 'A film camera on a tripod',
     media_box__image__srcset: '/camera.png 847w',
     media_box__image__sizes: '100vw',
+    media_box__image__fetchpriority: 'high',
     media_box__image__caption: 'A camera set up for a location shoot.',
     media_box__image__credit: 'Photography team',
   });
@@ -48,6 +49,8 @@ test('forwards section, image, and credit props', () => {
   expect(image.getAttribute('alt')).toBe('A film camera on a tripod');
   expect(image.getAttribute('srcset')).toBe('/camera.png 847w');
   expect(image.getAttribute('sizes')).toBe('100vw');
+  expect(image.getAttribute('fetchpriority')).toBe('high');
+  expect(image.getAttribute('loading')).toBe('eager');
   expect(media.querySelector('figcaption').textContent).toContain(
     'A camera set up for a location shoot.',
   );

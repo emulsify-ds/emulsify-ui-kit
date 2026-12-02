@@ -115,6 +115,11 @@ props:
       title: Image height
       description: Intrinsic height used to reserve space before the image loads.
       examples: [451]
+    text_with_media__image__fetchpriority:
+      type: [string, 'null']
+      title: Image fetch priority
+      description: Optional browser fetch priority hint for the image.
+      enum: [high, low, auto, null]
     text_with_media__image__caption:
       type: [string, 'null']
       title: Image caption

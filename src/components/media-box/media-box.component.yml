@@ -160,6 +160,11 @@ props:
       description: Use eager for an image above the fold.
       enum: [lazy, eager, null]
       default: lazy
+    media_box__image__fetchpriority:
+      type: [string, 'null']
+      title: Image fetch priority
+      description: Optional browser fetch priority hint for the media box image.
+      enum: [high, low, auto, null]
     media_box__image__url:
       type: [string, 'null']
       title: Destination URL

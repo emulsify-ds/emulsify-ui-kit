@@ -183,6 +183,11 @@ props:
       description: Use eager loading for an image above the fold.
       enum: [lazy, eager, null]
       default: lazy
+    teaser__image__fetchpriority:
+      type: [string, 'null']
+      title: Image fetch priority
+      description: Optional browser fetch priority hint for the teaser image.
+      enum: [high, low, auto, null]
     teaser__image__title:
       type: [string, 'null']
       title: Image title

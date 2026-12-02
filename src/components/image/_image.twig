@@ -13,7 +13,8 @@
     sizes: image__sizes|default(null),
     width: image__width|default(null),
     height: image__height|default(null),
-    loading: image__loading|default('lazy'),
+    loading: image__fetchpriority == 'high' ? 'eager' : image__loading|default('lazy'),
+    fetchpriority: image__fetchpriority in ['high', 'low'] ? image__fetchpriority : null,
     title: image__title|default(null),
   }) %}
   <img {{ add_attributes(image__attributes) }} alt="{{ image__alt|e('html_attr') }}">

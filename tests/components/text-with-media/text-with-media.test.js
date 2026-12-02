@@ -86,6 +86,14 @@ test('uses the defaults for unknown layout and media values', () => {
   expect(section.querySelector('video')).toBeNull();
 });
 
+test('forwards image fetch priority', () => {
+  const section = render({ text_with_media__image__fetchpriority: 'high' });
+  const image = section.querySelector('.text-with-media__media img');
+
+  expect(image.getAttribute('fetchpriority')).toBe('high');
+  expect(image.getAttribute('loading')).toBe('eager');
+});
+
 test('forwards section settings and renders up to two links', () => {
   const section = render({
     text_with_media__width: 'wide',

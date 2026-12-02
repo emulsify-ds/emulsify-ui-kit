@@ -24,6 +24,7 @@ test('uses the heading as the only link, with an unlinked image and presentation
     teaser__image__src: '/camera.png',
     teaser__image__alt: 'A film camera',
     teaser__image__srcset: '/camera-small.png 320w, /camera.png 640w',
+    teaser__image__fetchpriority: 'low',
     teaser__ctas: [
       { content: 'See workshops', url: '/workshops', icon: 'arrow-right' },
       { content: 'Different destination', url: '/events' },
@@ -43,6 +44,9 @@ test('uses the heading as the only link, with an unlinked image and presentation
   expect(teaser.querySelector('h2 > a').textContent).toBe('Workshop programs');
   expect(teaser.querySelector('.teaser__media img').alt).toBe('A film camera');
   expect(teaser.querySelector('.teaser__media img').srcset).toContain('640w');
+  expect(
+    teaser.querySelector('.teaser__media img').getAttribute('fetchpriority'),
+  ).toBe('low');
   expect(teaser.querySelector('dl dt').textContent).toBe('Format');
   expect(teaser.querySelector('dl dd').textContent).toBe('In person');
   const labels = teaser.querySelectorAll('.teaser__labels > span');

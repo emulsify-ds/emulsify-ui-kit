@@ -38,6 +38,8 @@ Choose the heading level from the page outline and preserve the source order of 
 
 Introduce the page in the heading and keep supporting text brief. Put the most important action first. Choose a silent clip and a useful still image for a background video. Put any essential information in the copy.
 
+The built-in hero image defaults to high fetch priority and loads eagerly. Use high priority for the likely Largest Contentful Paint (LCP) image, limiting it to one or two critical images per page. Set \`hero__image__fetchpriority: 'auto'\` to let the browser choose the priority when another image is more likely to determine LCP.
+
 ## Integration
 
 Pass slot variables by name when including this component (\`hero__media_content\`). Drupal themes with \`enforce_prop_schemas: true\` can use these slots.

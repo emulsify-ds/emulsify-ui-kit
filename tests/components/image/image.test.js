@@ -51,15 +51,40 @@ it('requires meaningful alt text unless the image is decorative', () => {
   expect(element.getAttribute('alt')).toBe('');
 });
 
+it.each([
+  ['high', 'high', 'eager'],
+  ['low', 'low', 'lazy'],
+  ['auto', null, 'lazy'],
+  [null, null, 'lazy'],
+])(
+  'renders priority %s with the expected loading behavior',
+  (priority, attribute, loading) => {
+    const element = render({
+      image__fetchpriority: priority,
+      image__loading: 'lazy',
+    });
+
+    expect(element.getAttribute('fetchpriority')).toBe(attribute);
+    expect(element.getAttribute('loading')).toBe(loading);
+  },
+);
+
 it('provides one picture fallback for art direction', () => {
   const element = render({
     image__sources: [{ media: '(max-width: 40rem)', srcset: '/crop.png' }],
+    image__fetchpriority: 'high',
   });
   expect(element.tagName).toBe('PICTURE');
   expect(element.querySelector('source').getAttribute('srcset')).toBe(
     '/crop.png',
   );
   expect(element.querySelector('img').getAttribute('src')).toBe('/camera.png');
+  expect(element.querySelector('img').getAttribute('fetchpriority')).toBe(
+    'high',
+  );
+  expect(element.querySelector('source').hasAttribute('fetchpriority')).toBe(
+    false,
+  );
 });
 
 it.each([

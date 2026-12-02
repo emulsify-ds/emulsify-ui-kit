@@ -24132,6 +24132,428 @@ exports[`src/components/banner/banner.component.yml banner__heading_level = null
 </DocumentFragment>
 `;
 
+exports[`src/components/banner/banner.component.yml banner__image__fetchpriority = "auto" 1`] = `
+<DocumentFragment>
+  <section
+    class="container container--banner container--with-bg js-container"
+    data-align-container-intro="left"
+    data-component-alignment="center"
+    data-component-bg="true"
+    data-component-layout="stacked"
+    data-component-spacing="two"
+    data-component-style="none"
+    data-component-texture="dot-grid"
+    data-component-width="wide"
+  >
+    <div
+      class="container__inner"
+    >
+      <div
+        class="banner"
+        data-banner-alignment="left"
+        data-banner-style="color-block"
+      >
+        <div
+          class="banner__content"
+        >
+          <p
+            class="banner__overline"
+          >
+            Library programs
+          </p>
+          <h2
+            class="banner__heading banner__heading--h2 heading"
+            data-heading-style="h2"
+          >
+            Make room for creativity
+          </h2>
+          <div
+            class="banner__text"
+          >
+            Try a hands-on activity and learn to use equipment in the library workshop.
+          </div>
+          <div
+            class="banner__actions"
+          >
+            <a
+              class="cta cta--link"
+              data-cta-variant="link"
+              href="/workshops"
+            >
+              <span
+                class="cta__label"
+              >
+                Explore workshops
+              </span>
+              <svg
+                aria-hidden="true"
+                class="cta__icon icon"
+                focusable="false"
+                viewBox="0 0 48 48"
+              >
+                <path
+                  d="M22.95 38.9q-.4-.4-.4-1.05t.4-1.05l11.3-11.3H9.5q-.65 0-1.075-.425Q8 24.65 8 24q0-.65.425-1.075Q8.85 22.5 9.5 22.5h24.75l-11.3-11.3q-.4-.4-.4-1.075 0-.675.4-1.075.4-.4 1.05-.4t1.05.4l13.9 13.9q.25.25.35.5.1.25.1.55 0 .25-.1.525t-.35.525l-13.9 13.9q-.4.4-1.05.375-.65-.025-1.05-.425Z"
+                />
+              </svg>
+            </a>
+            <a
+              class="cta cta--link"
+              data-cta-variant="link"
+              href="/hours"
+            >
+              <span
+                class="cta__label"
+              >
+                See library hours
+              </span>
+              <svg
+                aria-hidden="true"
+                class="cta__icon icon"
+                focusable="false"
+                viewBox="0 0 48 48"
+              >
+                <path
+                  d="M22.95 38.9q-.4-.4-.4-1.05t.4-1.05l11.3-11.3H9.5q-.65 0-1.075-.425Q8 24.65 8 24q0-.65.425-1.075Q8.85 22.5 9.5 22.5h24.75l-11.3-11.3q-.4-.4-.4-1.075 0-.675.4-1.075.4-.4 1.05-.4t1.05.4l13.9 13.9q.25.25.35.5.1.25.1.55 0 .25-.1.525t-.35.525l-13.9 13.9q-.4.4-1.05.375-.65-.025-1.05-.425Z"
+                />
+              </svg>
+            </a>
+          </div>
+        </div>
+        <div
+          class="banner__media"
+        >
+          <img
+            alt="A film camera on a tripod"
+            class="image"
+            height="451"
+            loading="eager"
+            src="assets/images/example/basic-camera-image.png"
+            width="847"
+          />
+        </div>
+      </div>
+    </div>
+  </section>
+</DocumentFragment>
+`;
+
+exports[`src/components/banner/banner.component.yml banner__image__fetchpriority = "high" 1`] = `
+<DocumentFragment>
+  <section
+    class="container container--banner container--with-bg js-container"
+    data-align-container-intro="left"
+    data-component-alignment="center"
+    data-component-bg="true"
+    data-component-layout="stacked"
+    data-component-spacing="two"
+    data-component-style="none"
+    data-component-texture="dot-grid"
+    data-component-width="wide"
+  >
+    <div
+      class="container__inner"
+    >
+      <div
+        class="banner"
+        data-banner-alignment="left"
+        data-banner-style="color-block"
+      >
+        <div
+          class="banner__content"
+        >
+          <p
+            class="banner__overline"
+          >
+            Library programs
+          </p>
+          <h2
+            class="banner__heading banner__heading--h2 heading"
+            data-heading-style="h2"
+          >
+            Make room for creativity
+          </h2>
+          <div
+            class="banner__text"
+          >
+            Try a hands-on activity and learn to use equipment in the library workshop.
+          </div>
+          <div
+            class="banner__actions"
+          >
+            <a
+              class="cta cta--link"
+              data-cta-variant="link"
+              href="/workshops"
+            >
+              <span
+                class="cta__label"
+              >
+                Explore workshops
+              </span>
+              <svg
+                aria-hidden="true"
+                class="cta__icon icon"
+                focusable="false"
+                viewBox="0 0 48 48"
+              >
+                <path
+                  d="M22.95 38.9q-.4-.4-.4-1.05t.4-1.05l11.3-11.3H9.5q-.65 0-1.075-.425Q8 24.65 8 24q0-.65.425-1.075Q8.85 22.5 9.5 22.5h24.75l-11.3-11.3q-.4-.4-.4-1.075 0-.675.4-1.075.4-.4 1.05-.4t1.05.4l13.9 13.9q.25.25.35.5.1.25.1.55 0 .25-.1.525t-.35.525l-13.9 13.9q-.4.4-1.05.375-.65-.025-1.05-.425Z"
+                />
+              </svg>
+            </a>
+            <a
+              class="cta cta--link"
+              data-cta-variant="link"
+              href="/hours"
+            >
+              <span
+                class="cta__label"
+              >
+                See library hours
+              </span>
+              <svg
+                aria-hidden="true"
+                class="cta__icon icon"
+                focusable="false"
+                viewBox="0 0 48 48"
+              >
+                <path
+                  d="M22.95 38.9q-.4-.4-.4-1.05t.4-1.05l11.3-11.3H9.5q-.65 0-1.075-.425Q8 24.65 8 24q0-.65.425-1.075Q8.85 22.5 9.5 22.5h24.75l-11.3-11.3q-.4-.4-.4-1.075 0-.675.4-1.075.4-.4 1.05-.4t1.05.4l13.9 13.9q.25.25.35.5.1.25.1.55 0 .25-.1.525t-.35.525l-13.9 13.9q-.4.4-1.05.375-.65-.025-1.05-.425Z"
+                />
+              </svg>
+            </a>
+          </div>
+        </div>
+        <div
+          class="banner__media"
+        >
+          <img
+            alt="A film camera on a tripod"
+            class="image"
+            fetchpriority="high"
+            height="451"
+            loading="eager"
+            src="assets/images/example/basic-camera-image.png"
+            width="847"
+          />
+        </div>
+      </div>
+    </div>
+  </section>
+</DocumentFragment>
+`;
+
+exports[`src/components/banner/banner.component.yml banner__image__fetchpriority = "low" 1`] = `
+<DocumentFragment>
+  <section
+    class="container container--banner container--with-bg js-container"
+    data-align-container-intro="left"
+    data-component-alignment="center"
+    data-component-bg="true"
+    data-component-layout="stacked"
+    data-component-spacing="two"
+    data-component-style="none"
+    data-component-texture="dot-grid"
+    data-component-width="wide"
+  >
+    <div
+      class="container__inner"
+    >
+      <div
+        class="banner"
+        data-banner-alignment="left"
+        data-banner-style="color-block"
+      >
+        <div
+          class="banner__content"
+        >
+          <p
+            class="banner__overline"
+          >
+            Library programs
+          </p>
+          <h2
+            class="banner__heading banner__heading--h2 heading"
+            data-heading-style="h2"
+          >
+            Make room for creativity
+          </h2>
+          <div
+            class="banner__text"
+          >
+            Try a hands-on activity and learn to use equipment in the library workshop.
+          </div>
+          <div
+            class="banner__actions"
+          >
+            <a
+              class="cta cta--link"
+              data-cta-variant="link"
+              href="/workshops"
+            >
+              <span
+                class="cta__label"
+              >
+                Explore workshops
+              </span>
+              <svg
+                aria-hidden="true"
+                class="cta__icon icon"
+                focusable="false"
+                viewBox="0 0 48 48"
+              >
+                <path
+                  d="M22.95 38.9q-.4-.4-.4-1.05t.4-1.05l11.3-11.3H9.5q-.65 0-1.075-.425Q8 24.65 8 24q0-.65.425-1.075Q8.85 22.5 9.5 22.5h24.75l-11.3-11.3q-.4-.4-.4-1.075 0-.675.4-1.075.4-.4 1.05-.4t1.05.4l13.9 13.9q.25.25.35.5.1.25.1.55 0 .25-.1.525t-.35.525l-13.9 13.9q-.4.4-1.05.375-.65-.025-1.05-.425Z"
+                />
+              </svg>
+            </a>
+            <a
+              class="cta cta--link"
+              data-cta-variant="link"
+              href="/hours"
+            >
+              <span
+                class="cta__label"
+              >
+                See library hours
+              </span>
+              <svg
+                aria-hidden="true"
+                class="cta__icon icon"
+                focusable="false"
+                viewBox="0 0 48 48"
+              >
+                <path
+                  d="M22.95 38.9q-.4-.4-.4-1.05t.4-1.05l11.3-11.3H9.5q-.65 0-1.075-.425Q8 24.65 8 24q0-.65.425-1.075Q8.85 22.5 9.5 22.5h24.75l-11.3-11.3q-.4-.4-.4-1.075 0-.675.4-1.075.4-.4 1.05-.4t1.05.4l13.9 13.9q.25.25.35.5.1.25.1.55 0 .25-.1.525t-.35.525l-13.9 13.9q-.4.4-1.05.375-.65-.025-1.05-.425Z"
+                />
+              </svg>
+            </a>
+          </div>
+        </div>
+        <div
+          class="banner__media"
+        >
+          <img
+            alt="A film camera on a tripod"
+            class="image"
+            fetchpriority="low"
+            height="451"
+            loading="eager"
+            src="assets/images/example/basic-camera-image.png"
+            width="847"
+          />
+        </div>
+      </div>
+    </div>
+  </section>
+</DocumentFragment>
+`;
+
+exports[`src/components/banner/banner.component.yml banner__image__fetchpriority = null 1`] = `
+<DocumentFragment>
+  <section
+    class="container container--banner container--with-bg js-container"
+    data-align-container-intro="left"
+    data-component-alignment="center"
+    data-component-bg="true"
+    data-component-layout="stacked"
+    data-component-spacing="two"
+    data-component-style="none"
+    data-component-texture="dot-grid"
+    data-component-width="wide"
+  >
+    <div
+      class="container__inner"
+    >
+      <div
+        class="banner"
+        data-banner-alignment="left"
+        data-banner-style="color-block"
+      >
+        <div
+          class="banner__content"
+        >
+          <p
+            class="banner__overline"
+          >
+            Library programs
+          </p>
+          <h2
+            class="banner__heading banner__heading--h2 heading"
+            data-heading-style="h2"
+          >
+            Make room for creativity
+          </h2>
+          <div
+            class="banner__text"
+          >
+            Try a hands-on activity and learn to use equipment in the library workshop.
+          </div>
+          <div
+            class="banner__actions"
+          >
+            <a
+              class="cta cta--link"
+              data-cta-variant="link"
+              href="/workshops"
+            >
+              <span
+                class="cta__label"
+              >
+                Explore workshops
+              </span>
+              <svg
+                aria-hidden="true"
+                class="cta__icon icon"
+                focusable="false"
+                viewBox="0 0 48 48"
+              >
+                <path
+                  d="M22.95 38.9q-.4-.4-.4-1.05t.4-1.05l11.3-11.3H9.5q-.65 0-1.075-.425Q8 24.65 8 24q0-.65.425-1.075Q8.85 22.5 9.5 22.5h24.75l-11.3-11.3q-.4-.4-.4-1.075 0-.675.4-1.075.4-.4 1.05-.4t1.05.4l13.9 13.9q.25.25.35.5.1.25.1.55 0 .25-.1.525t-.35.525l-13.9 13.9q-.4.4-1.05.375-.65-.025-1.05-.425Z"
+                />
+              </svg>
+            </a>
+            <a
+              class="cta cta--link"
+              data-cta-variant="link"
+              href="/hours"
+            >
+              <span
+                class="cta__label"
+              >
+                See library hours
+              </span>
+              <svg
+                aria-hidden="true"
+                class="cta__icon icon"
+                focusable="false"
+                viewBox="0 0 48 48"
+              >
+                <path
+                  d="M22.95 38.9q-.4-.4-.4-1.05t.4-1.05l11.3-11.3H9.5q-.65 0-1.075-.425Q8 24.65 8 24q0-.65.425-1.075Q8.85 22.5 9.5 22.5h24.75l-11.3-11.3q-.4-.4-.4-1.075 0-.675.4-1.075.4-.4 1.05-.4t1.05.4l13.9 13.9q.25.25.35.5.1.25.1.55 0 .25-.1.525t-.35.525l-13.9 13.9q-.4.4-1.05.375-.65-.025-1.05-.425Z"
+                />
+              </svg>
+            </a>
+          </div>
+        </div>
+        <div
+          class="banner__media"
+        >
+          <img
+            alt="A film camera on a tripod"
+            class="image"
+            height="451"
+            loading="eager"
+            src="assets/images/example/basic-camera-image.png"
+            width="847"
+          />
+        </div>
+      </div>
+    </div>
+  </section>
+</DocumentFragment>
+`;
+
 exports[`src/components/banner/banner.component.yml banner__media_type = "image" 1`] = `
 <DocumentFragment>
   <section
@@ -42700,6 +43122,330 @@ exports[`src/components/hero/hero.component.yml hero__height = null 1`] = `
 </DocumentFragment>
 `;
 
+exports[`src/components/hero/hero.component.yml hero__image__fetchpriority = "auto" 1`] = `
+<DocumentFragment>
+  <section
+    aria-labelledby="hero-heading-introducing-the-studio"
+    class="container container--with-bg js-container"
+    data-align-container-intro="left"
+    data-component-alignment="center"
+    data-component-bg="true"
+    data-component-layout="stacked"
+    data-component-spacing="two"
+    data-component-style="none"
+    data-component-width="wide"
+    id="section-introducing-the-studio"
+  >
+    <div
+      class="container__inner"
+    >
+      <div
+        class="hero"
+        data-hero-height="auto"
+        data-hero-media-alignment="right"
+        data-hero-media-type="none"
+      >
+        <div
+          class="hero__content"
+        >
+          <h1
+            class="heading hero__heading hero__heading--display"
+            data-heading-style="display"
+            id="hero-heading-introducing-the-studio"
+          >
+            Make something new
+          </h1>
+          <div
+            class="hero__text"
+          >
+            Discover tools, classes, and open studio time for every skill level.
+          </div>
+          <div
+            class="hero__actions"
+          >
+            <a
+              class="cta cta--primary"
+              data-cta-variant="primary"
+              href="/workshops"
+            >
+              <span
+                class="cta__label"
+              >
+                Explore workshops
+              </span>
+              <svg
+                aria-hidden="true"
+                class="cta__icon icon"
+                focusable="false"
+                viewBox="0 0 48 48"
+              >
+                <path
+                  d="M22.95 38.9q-.4-.4-.4-1.05t.4-1.05l11.3-11.3H9.5q-.65 0-1.075-.425Q8 24.65 8 24q0-.65.425-1.075Q8.85 22.5 9.5 22.5h24.75l-11.3-11.3q-.4-.4-.4-1.075 0-.675.4-1.075.4-.4 1.05-.4t1.05.4l13.9 13.9q.25.25.35.5.1.25.1.55 0 .25-.1.525t-.35.525l-13.9 13.9q-.4.4-1.05.375-.65-.025-1.05-.425Z"
+                />
+              </svg>
+            </a>
+            <a
+              class="cta cta--secondary"
+              data-cta-variant="secondary"
+              href="/visit"
+            >
+              <span
+                class="cta__label"
+              >
+                Plan a visit
+              </span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</DocumentFragment>
+`;
+
+exports[`src/components/hero/hero.component.yml hero__image__fetchpriority = "high" 1`] = `
+<DocumentFragment>
+  <section
+    aria-labelledby="hero-heading-introducing-the-studio"
+    class="container container--with-bg js-container"
+    data-align-container-intro="left"
+    data-component-alignment="center"
+    data-component-bg="true"
+    data-component-layout="stacked"
+    data-component-spacing="two"
+    data-component-style="none"
+    data-component-width="wide"
+    id="section-introducing-the-studio"
+  >
+    <div
+      class="container__inner"
+    >
+      <div
+        class="hero"
+        data-hero-height="auto"
+        data-hero-media-alignment="right"
+        data-hero-media-type="none"
+      >
+        <div
+          class="hero__content"
+        >
+          <h1
+            class="heading hero__heading hero__heading--display"
+            data-heading-style="display"
+            id="hero-heading-introducing-the-studio"
+          >
+            Make something new
+          </h1>
+          <div
+            class="hero__text"
+          >
+            Discover tools, classes, and open studio time for every skill level.
+          </div>
+          <div
+            class="hero__actions"
+          >
+            <a
+              class="cta cta--primary"
+              data-cta-variant="primary"
+              href="/workshops"
+            >
+              <span
+                class="cta__label"
+              >
+                Explore workshops
+              </span>
+              <svg
+                aria-hidden="true"
+                class="cta__icon icon"
+                focusable="false"
+                viewBox="0 0 48 48"
+              >
+                <path
+                  d="M22.95 38.9q-.4-.4-.4-1.05t.4-1.05l11.3-11.3H9.5q-.65 0-1.075-.425Q8 24.65 8 24q0-.65.425-1.075Q8.85 22.5 9.5 22.5h24.75l-11.3-11.3q-.4-.4-.4-1.075 0-.675.4-1.075.4-.4 1.05-.4t1.05.4l13.9 13.9q.25.25.35.5.1.25.1.55 0 .25-.1.525t-.35.525l-13.9 13.9q-.4.4-1.05.375-.65-.025-1.05-.425Z"
+                />
+              </svg>
+            </a>
+            <a
+              class="cta cta--secondary"
+              data-cta-variant="secondary"
+              href="/visit"
+            >
+              <span
+                class="cta__label"
+              >
+                Plan a visit
+              </span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</DocumentFragment>
+`;
+
+exports[`src/components/hero/hero.component.yml hero__image__fetchpriority = "low" 1`] = `
+<DocumentFragment>
+  <section
+    aria-labelledby="hero-heading-introducing-the-studio"
+    class="container container--with-bg js-container"
+    data-align-container-intro="left"
+    data-component-alignment="center"
+    data-component-bg="true"
+    data-component-layout="stacked"
+    data-component-spacing="two"
+    data-component-style="none"
+    data-component-width="wide"
+    id="section-introducing-the-studio"
+  >
+    <div
+      class="container__inner"
+    >
+      <div
+        class="hero"
+        data-hero-height="auto"
+        data-hero-media-alignment="right"
+        data-hero-media-type="none"
+      >
+        <div
+          class="hero__content"
+        >
+          <h1
+            class="heading hero__heading hero__heading--display"
+            data-heading-style="display"
+            id="hero-heading-introducing-the-studio"
+          >
+            Make something new
+          </h1>
+          <div
+            class="hero__text"
+          >
+            Discover tools, classes, and open studio time for every skill level.
+          </div>
+          <div
+            class="hero__actions"
+          >
+            <a
+              class="cta cta--primary"
+              data-cta-variant="primary"
+              href="/workshops"
+            >
+              <span
+                class="cta__label"
+              >
+                Explore workshops
+              </span>
+              <svg
+                aria-hidden="true"
+                class="cta__icon icon"
+                focusable="false"
+                viewBox="0 0 48 48"
+              >
+                <path
+                  d="M22.95 38.9q-.4-.4-.4-1.05t.4-1.05l11.3-11.3H9.5q-.65 0-1.075-.425Q8 24.65 8 24q0-.65.425-1.075Q8.85 22.5 9.5 22.5h24.75l-11.3-11.3q-.4-.4-.4-1.075 0-.675.4-1.075.4-.4 1.05-.4t1.05.4l13.9 13.9q.25.25.35.5.1.25.1.55 0 .25-.1.525t-.35.525l-13.9 13.9q-.4.4-1.05.375-.65-.025-1.05-.425Z"
+                />
+              </svg>
+            </a>
+            <a
+              class="cta cta--secondary"
+              data-cta-variant="secondary"
+              href="/visit"
+            >
+              <span
+                class="cta__label"
+              >
+                Plan a visit
+              </span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</DocumentFragment>
+`;
+
+exports[`src/components/hero/hero.component.yml hero__image__fetchpriority = null 1`] = `
+<DocumentFragment>
+  <section
+    aria-labelledby="hero-heading-introducing-the-studio"
+    class="container container--with-bg js-container"
+    data-align-container-intro="left"
+    data-component-alignment="center"
+    data-component-bg="true"
+    data-component-layout="stacked"
+    data-component-spacing="two"
+    data-component-style="none"
+    data-component-width="wide"
+    id="section-introducing-the-studio"
+  >
+    <div
+      class="container__inner"
+    >
+      <div
+        class="hero"
+        data-hero-height="auto"
+        data-hero-media-alignment="right"
+        data-hero-media-type="none"
+      >
+        <div
+          class="hero__content"
+        >
+          <h1
+            class="heading hero__heading hero__heading--display"
+            data-heading-style="display"
+            id="hero-heading-introducing-the-studio"
+          >
+            Make something new
+          </h1>
+          <div
+            class="hero__text"
+          >
+            Discover tools, classes, and open studio time for every skill level.
+          </div>
+          <div
+            class="hero__actions"
+          >
+            <a
+              class="cta cta--primary"
+              data-cta-variant="primary"
+              href="/workshops"
+            >
+              <span
+                class="cta__label"
+              >
+                Explore workshops
+              </span>
+              <svg
+                aria-hidden="true"
+                class="cta__icon icon"
+                focusable="false"
+                viewBox="0 0 48 48"
+              >
+                <path
+                  d="M22.95 38.9q-.4-.4-.4-1.05t.4-1.05l11.3-11.3H9.5q-.65 0-1.075-.425Q8 24.65 8 24q0-.65.425-1.075Q8.85 22.5 9.5 22.5h24.75l-11.3-11.3q-.4-.4-.4-1.075 0-.675.4-1.075.4-.4 1.05-.4t1.05.4l13.9 13.9q.25.25.35.5.1.25.1.55 0 .25-.1.525t-.35.525l-13.9 13.9q-.4.4-1.05.375-.65-.025-1.05-.425Z"
+                />
+              </svg>
+            </a>
+            <a
+              class="cta cta--secondary"
+              data-cta-variant="secondary"
+              href="/visit"
+            >
+              <span
+                class="cta__label"
+              >
+                Plan a visit
+              </span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</DocumentFragment>
+`;
+
 exports[`src/components/hero/hero.component.yml hero__media_alignment = "left" 1`] = `
 <DocumentFragment>
   <section
@@ -44800,6 +45546,124 @@ exports[`src/components/image/image.component.yml blockname = parent 1`] = `
     <img
       alt="A film camera on a tripod"
       class="image parent__image"
+      loading="lazy"
+      src="assets/images/example/basic-camera-image.png"
+    />
+    <figcaption
+      class="image__caption"
+    >
+      <span
+        class="image__caption-text"
+      >
+        A camera set up for a location shoot.
+      </span>
+      <span
+        class="image__credit"
+      >
+        UI Kit example image
+      </span>
+    </figcaption>
+  </figure>
+</DocumentFragment>
+`;
+
+exports[`src/components/image/image.component.yml image__fetchpriority = "auto" 1`] = `
+<DocumentFragment>
+  <figure
+    class="image__figure"
+  >
+    <img
+      alt="A film camera on a tripod"
+      class="image"
+      loading="lazy"
+      src="assets/images/example/basic-camera-image.png"
+    />
+    <figcaption
+      class="image__caption"
+    >
+      <span
+        class="image__caption-text"
+      >
+        A camera set up for a location shoot.
+      </span>
+      <span
+        class="image__credit"
+      >
+        UI Kit example image
+      </span>
+    </figcaption>
+  </figure>
+</DocumentFragment>
+`;
+
+exports[`src/components/image/image.component.yml image__fetchpriority = "high" 1`] = `
+<DocumentFragment>
+  <figure
+    class="image__figure"
+  >
+    <img
+      alt="A film camera on a tripod"
+      class="image"
+      fetchpriority="high"
+      loading="eager"
+      src="assets/images/example/basic-camera-image.png"
+    />
+    <figcaption
+      class="image__caption"
+    >
+      <span
+        class="image__caption-text"
+      >
+        A camera set up for a location shoot.
+      </span>
+      <span
+        class="image__credit"
+      >
+        UI Kit example image
+      </span>
+    </figcaption>
+  </figure>
+</DocumentFragment>
+`;
+
+exports[`src/components/image/image.component.yml image__fetchpriority = "low" 1`] = `
+<DocumentFragment>
+  <figure
+    class="image__figure"
+  >
+    <img
+      alt="A film camera on a tripod"
+      class="image"
+      fetchpriority="low"
+      loading="lazy"
+      src="assets/images/example/basic-camera-image.png"
+    />
+    <figcaption
+      class="image__caption"
+    >
+      <span
+        class="image__caption-text"
+      >
+        A camera set up for a location shoot.
+      </span>
+      <span
+        class="image__credit"
+      >
+        UI Kit example image
+      </span>
+    </figcaption>
+  </figure>
+</DocumentFragment>
+`;
+
+exports[`src/components/image/image.component.yml image__fetchpriority = null 1`] = `
+<DocumentFragment>
+  <figure
+    class="image__figure"
+  >
+    <img
+      alt="A film camera on a tripod"
+      class="image"
       loading="lazy"
       src="assets/images/example/basic-camera-image.png"
     />
@@ -48926,6 +49790,184 @@ exports[`src/components/media-box/media-box.component.yml media_box__heading_lev
 `;
 
 exports[`src/components/media-box/media-box.component.yml media_box__heading_level = null 1`] = `
+<DocumentFragment>
+  <div
+    class="container js-container"
+    data-align-container-intro="left"
+    data-component-alignment="center"
+    data-component-layout="stacked"
+    data-component-spacing="one"
+    data-component-style="none"
+    data-component-width="content"
+  >
+    <div
+      class="container__inner"
+    >
+      <div
+        class="container__intro"
+      >
+        <h2
+          class="container__heading"
+        >
+          Behind the lens
+        </h2>
+        <div
+          class="container__text"
+        >
+          See the equipment used to make this photograph.
+        </div>
+      </div>
+      <div
+        class="media-box"
+        data-media-type="image"
+      >
+        <img
+          alt="A film camera on a tripod"
+          class="image"
+          loading="lazy"
+          src="assets/images/example/basic-camera-image.png"
+        />
+      </div>
+    </div>
+  </div>
+</DocumentFragment>
+`;
+
+exports[`src/components/media-box/media-box.component.yml media_box__image__fetchpriority = "auto" 1`] = `
+<DocumentFragment>
+  <div
+    class="container js-container"
+    data-align-container-intro="left"
+    data-component-alignment="center"
+    data-component-layout="stacked"
+    data-component-spacing="one"
+    data-component-style="none"
+    data-component-width="content"
+  >
+    <div
+      class="container__inner"
+    >
+      <div
+        class="container__intro"
+      >
+        <h2
+          class="container__heading"
+        >
+          Behind the lens
+        </h2>
+        <div
+          class="container__text"
+        >
+          See the equipment used to make this photograph.
+        </div>
+      </div>
+      <div
+        class="media-box"
+        data-media-type="image"
+      >
+        <img
+          alt="A film camera on a tripod"
+          class="image"
+          loading="lazy"
+          src="assets/images/example/basic-camera-image.png"
+        />
+      </div>
+    </div>
+  </div>
+</DocumentFragment>
+`;
+
+exports[`src/components/media-box/media-box.component.yml media_box__image__fetchpriority = "high" 1`] = `
+<DocumentFragment>
+  <div
+    class="container js-container"
+    data-align-container-intro="left"
+    data-component-alignment="center"
+    data-component-layout="stacked"
+    data-component-spacing="one"
+    data-component-style="none"
+    data-component-width="content"
+  >
+    <div
+      class="container__inner"
+    >
+      <div
+        class="container__intro"
+      >
+        <h2
+          class="container__heading"
+        >
+          Behind the lens
+        </h2>
+        <div
+          class="container__text"
+        >
+          See the equipment used to make this photograph.
+        </div>
+      </div>
+      <div
+        class="media-box"
+        data-media-type="image"
+      >
+        <img
+          alt="A film camera on a tripod"
+          class="image"
+          fetchpriority="high"
+          loading="eager"
+          src="assets/images/example/basic-camera-image.png"
+        />
+      </div>
+    </div>
+  </div>
+</DocumentFragment>
+`;
+
+exports[`src/components/media-box/media-box.component.yml media_box__image__fetchpriority = "low" 1`] = `
+<DocumentFragment>
+  <div
+    class="container js-container"
+    data-align-container-intro="left"
+    data-component-alignment="center"
+    data-component-layout="stacked"
+    data-component-spacing="one"
+    data-component-style="none"
+    data-component-width="content"
+  >
+    <div
+      class="container__inner"
+    >
+      <div
+        class="container__intro"
+      >
+        <h2
+          class="container__heading"
+        >
+          Behind the lens
+        </h2>
+        <div
+          class="container__text"
+        >
+          See the equipment used to make this photograph.
+        </div>
+      </div>
+      <div
+        class="media-box"
+        data-media-type="image"
+      >
+        <img
+          alt="A film camera on a tripod"
+          class="image"
+          fetchpriority="low"
+          loading="lazy"
+          src="assets/images/example/basic-camera-image.png"
+        />
+      </div>
+    </div>
+  </div>
+</DocumentFragment>
+`;
+
+exports[`src/components/media-box/media-box.component.yml media_box__image__fetchpriority = null 1`] = `
 <DocumentFragment>
   <div
     class="container js-container"
@@ -70109,6 +71151,392 @@ exports[`src/components/teaser/teaser.component.yml teaser__heading_level = null
 </DocumentFragment>
 `;
 
+exports[`src/components/teaser/teaser.component.yml teaser__image__fetchpriority = "auto" 1`] = `
+<DocumentFragment>
+  <article
+    class="teaser"
+    data-teaser-layout="stacked"
+    data-teaser-media-alignment="right"
+    data-teaser-media-shape="landscape"
+    data-teaser-style="minimal"
+  >
+    <div
+      class="teaser__inner"
+    >
+      <div
+        class="teaser__media"
+      >
+        <img
+          alt="A film camera on a tripod"
+          class="image teaser__image"
+          loading="lazy"
+          src="assets/images/example/basic-camera-image.png"
+        />
+      </div>
+      <div
+        class="teaser__content"
+      >
+        <p
+          class="teaser__overline"
+        >
+          Learning
+        </p>
+        <h3
+          class="heading teaser__heading teaser__heading--h4"
+          data-heading-style="h4"
+        >
+           
+          <a
+            class="teaser__heading-link"
+            href="#workshops"
+          >
+            Explore the workshop program
+          </a>
+        </h3>
+        <div
+          class="teaser__summary-wrapper"
+        >
+          <p
+            class="teaser__summary"
+          >
+            Find hands-on sessions for every experience level.
+          </p>
+        </div>
+        <dl
+          class="teaser__meta"
+        >
+          <div
+            class="teaser__meta-item"
+          >
+            <dt>
+              Format
+            </dt>
+            <dd>
+              In person
+            </dd>
+          </div>
+        </dl>
+        <div
+          class="teaser__labels"
+        >
+          <span
+            aria-hidden="true"
+            class="cta teaser__cta teaser__cta--clean"
+            data-cta-variant="clean"
+          >
+            <span
+              class="cta__label"
+            >
+              View workshops
+            </span>
+            <svg
+              aria-hidden="true"
+              class="cta__icon icon"
+              focusable="false"
+              viewBox="0 0 48 48"
+            >
+              <path
+                d="M22.95 38.9q-.4-.4-.4-1.05t.4-1.05l11.3-11.3H9.5q-.65 0-1.075-.425Q8 24.65 8 24q0-.65.425-1.075Q8.85 22.5 9.5 22.5h24.75l-11.3-11.3q-.4-.4-.4-1.075 0-.675.4-1.075.4-.4 1.05-.4t1.05.4l13.9 13.9q.25.25.35.5.1.25.1.55 0 .25-.1.525t-.35.525l-13.9 13.9q-.4.4-1.05.375-.65-.025-1.05-.425Z"
+              />
+            </svg>
+          </span>
+        </div>
+      </div>
+    </div>
+  </article>
+</DocumentFragment>
+`;
+
+exports[`src/components/teaser/teaser.component.yml teaser__image__fetchpriority = "high" 1`] = `
+<DocumentFragment>
+  <article
+    class="teaser"
+    data-teaser-layout="stacked"
+    data-teaser-media-alignment="right"
+    data-teaser-media-shape="landscape"
+    data-teaser-style="minimal"
+  >
+    <div
+      class="teaser__inner"
+    >
+      <div
+        class="teaser__media"
+      >
+        <img
+          alt="A film camera on a tripod"
+          class="image teaser__image"
+          fetchpriority="high"
+          loading="eager"
+          src="assets/images/example/basic-camera-image.png"
+        />
+      </div>
+      <div
+        class="teaser__content"
+      >
+        <p
+          class="teaser__overline"
+        >
+          Learning
+        </p>
+        <h3
+          class="heading teaser__heading teaser__heading--h4"
+          data-heading-style="h4"
+        >
+           
+          <a
+            class="teaser__heading-link"
+            href="#workshops"
+          >
+            Explore the workshop program
+          </a>
+        </h3>
+        <div
+          class="teaser__summary-wrapper"
+        >
+          <p
+            class="teaser__summary"
+          >
+            Find hands-on sessions for every experience level.
+          </p>
+        </div>
+        <dl
+          class="teaser__meta"
+        >
+          <div
+            class="teaser__meta-item"
+          >
+            <dt>
+              Format
+            </dt>
+            <dd>
+              In person
+            </dd>
+          </div>
+        </dl>
+        <div
+          class="teaser__labels"
+        >
+          <span
+            aria-hidden="true"
+            class="cta teaser__cta teaser__cta--clean"
+            data-cta-variant="clean"
+          >
+            <span
+              class="cta__label"
+            >
+              View workshops
+            </span>
+            <svg
+              aria-hidden="true"
+              class="cta__icon icon"
+              focusable="false"
+              viewBox="0 0 48 48"
+            >
+              <path
+                d="M22.95 38.9q-.4-.4-.4-1.05t.4-1.05l11.3-11.3H9.5q-.65 0-1.075-.425Q8 24.65 8 24q0-.65.425-1.075Q8.85 22.5 9.5 22.5h24.75l-11.3-11.3q-.4-.4-.4-1.075 0-.675.4-1.075.4-.4 1.05-.4t1.05.4l13.9 13.9q.25.25.35.5.1.25.1.55 0 .25-.1.525t-.35.525l-13.9 13.9q-.4.4-1.05.375-.65-.025-1.05-.425Z"
+              />
+            </svg>
+          </span>
+        </div>
+      </div>
+    </div>
+  </article>
+</DocumentFragment>
+`;
+
+exports[`src/components/teaser/teaser.component.yml teaser__image__fetchpriority = "low" 1`] = `
+<DocumentFragment>
+  <article
+    class="teaser"
+    data-teaser-layout="stacked"
+    data-teaser-media-alignment="right"
+    data-teaser-media-shape="landscape"
+    data-teaser-style="minimal"
+  >
+    <div
+      class="teaser__inner"
+    >
+      <div
+        class="teaser__media"
+      >
+        <img
+          alt="A film camera on a tripod"
+          class="image teaser__image"
+          fetchpriority="low"
+          loading="lazy"
+          src="assets/images/example/basic-camera-image.png"
+        />
+      </div>
+      <div
+        class="teaser__content"
+      >
+        <p
+          class="teaser__overline"
+        >
+          Learning
+        </p>
+        <h3
+          class="heading teaser__heading teaser__heading--h4"
+          data-heading-style="h4"
+        >
+           
+          <a
+            class="teaser__heading-link"
+            href="#workshops"
+          >
+            Explore the workshop program
+          </a>
+        </h3>
+        <div
+          class="teaser__summary-wrapper"
+        >
+          <p
+            class="teaser__summary"
+          >
+            Find hands-on sessions for every experience level.
+          </p>
+        </div>
+        <dl
+          class="teaser__meta"
+        >
+          <div
+            class="teaser__meta-item"
+          >
+            <dt>
+              Format
+            </dt>
+            <dd>
+              In person
+            </dd>
+          </div>
+        </dl>
+        <div
+          class="teaser__labels"
+        >
+          <span
+            aria-hidden="true"
+            class="cta teaser__cta teaser__cta--clean"
+            data-cta-variant="clean"
+          >
+            <span
+              class="cta__label"
+            >
+              View workshops
+            </span>
+            <svg
+              aria-hidden="true"
+              class="cta__icon icon"
+              focusable="false"
+              viewBox="0 0 48 48"
+            >
+              <path
+                d="M22.95 38.9q-.4-.4-.4-1.05t.4-1.05l11.3-11.3H9.5q-.65 0-1.075-.425Q8 24.65 8 24q0-.65.425-1.075Q8.85 22.5 9.5 22.5h24.75l-11.3-11.3q-.4-.4-.4-1.075 0-.675.4-1.075.4-.4 1.05-.4t1.05.4l13.9 13.9q.25.25.35.5.1.25.1.55 0 .25-.1.525t-.35.525l-13.9 13.9q-.4.4-1.05.375-.65-.025-1.05-.425Z"
+              />
+            </svg>
+          </span>
+        </div>
+      </div>
+    </div>
+  </article>
+</DocumentFragment>
+`;
+
+exports[`src/components/teaser/teaser.component.yml teaser__image__fetchpriority = null 1`] = `
+<DocumentFragment>
+  <article
+    class="teaser"
+    data-teaser-layout="stacked"
+    data-teaser-media-alignment="right"
+    data-teaser-media-shape="landscape"
+    data-teaser-style="minimal"
+  >
+    <div
+      class="teaser__inner"
+    >
+      <div
+        class="teaser__media"
+      >
+        <img
+          alt="A film camera on a tripod"
+          class="image teaser__image"
+          loading="lazy"
+          src="assets/images/example/basic-camera-image.png"
+        />
+      </div>
+      <div
+        class="teaser__content"
+      >
+        <p
+          class="teaser__overline"
+        >
+          Learning
+        </p>
+        <h3
+          class="heading teaser__heading teaser__heading--h4"
+          data-heading-style="h4"
+        >
+           
+          <a
+            class="teaser__heading-link"
+            href="#workshops"
+          >
+            Explore the workshop program
+          </a>
+        </h3>
+        <div
+          class="teaser__summary-wrapper"
+        >
+          <p
+            class="teaser__summary"
+          >
+            Find hands-on sessions for every experience level.
+          </p>
+        </div>
+        <dl
+          class="teaser__meta"
+        >
+          <div
+            class="teaser__meta-item"
+          >
+            <dt>
+              Format
+            </dt>
+            <dd>
+              In person
+            </dd>
+          </div>
+        </dl>
+        <div
+          class="teaser__labels"
+        >
+          <span
+            aria-hidden="true"
+            class="cta teaser__cta teaser__cta--clean"
+            data-cta-variant="clean"
+          >
+            <span
+              class="cta__label"
+            >
+              View workshops
+            </span>
+            <svg
+              aria-hidden="true"
+              class="cta__icon icon"
+              focusable="false"
+              viewBox="0 0 48 48"
+            >
+              <path
+                d="M22.95 38.9q-.4-.4-.4-1.05t.4-1.05l11.3-11.3H9.5q-.65 0-1.075-.425Q8 24.65 8 24q0-.65.425-1.075Q8.85 22.5 9.5 22.5h24.75l-11.3-11.3q-.4-.4-.4-1.075 0-.675.4-1.075.4-.4 1.05-.4t1.05.4l13.9 13.9q.25.25.35.5.1.25.1.55 0 .25-.1.525t-.35.525l-13.9 13.9q-.4.4-1.05.375-.65-.025-1.05-.425Z"
+              />
+            </svg>
+          </span>
+        </div>
+      </div>
+    </div>
+  </article>
+</DocumentFragment>
+`;
+
 exports[`src/components/teaser/teaser.component.yml teaser__image__loading = "eager" 1`] = `
 <DocumentFragment>
   <article
@@ -75690,6 +77118,268 @@ exports[`src/components/text-with-media/text-with-media.component.yml text_with_
 `;
 
 exports[`src/components/text-with-media/text-with-media.component.yml text_with_media__heading_level = null 1`] = `
+<DocumentFragment>
+  <div
+    class="container js-container"
+    data-align-container-intro="left"
+    data-component-alignment="center"
+    data-component-layout="stacked"
+    data-component-spacing="one"
+    data-component-style="none"
+    data-component-width="content"
+  >
+    <div
+      class="container__inner"
+    >
+      <div
+        class="text-with-media"
+        data-component-display="side-by-side"
+        data-component-focus="equal"
+        data-media-alignment="left"
+        data-media-type="image"
+      >
+        <div
+          class="text-with-media__header"
+        >
+          <div
+            class="text-with-media__overline"
+          >
+            Workshop series
+          </div>
+          <h2
+            class="heading text-with-media__heading text-with-media__heading--h2"
+            data-heading-style="h2"
+          >
+            Learn to film an interview
+          </h2>
+        </div>
+        <div
+          class="text-with-media__media"
+        >
+          <img
+            alt="Video camera mounted on a tripod"
+            class="image"
+            height="451"
+            loading="lazy"
+            src="assets/images/example/basic-camera-image.png"
+            width="847"
+          />
+        </div>
+        <div
+          class="text-with-media__body"
+        >
+          <div
+            class="text-with-media__text"
+          >
+            <p>
+              Practice framing an interview and recording clear audio in a hands-on workshop.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</DocumentFragment>
+`;
+
+exports[`src/components/text-with-media/text-with-media.component.yml text_with_media__image__fetchpriority = "auto" 1`] = `
+<DocumentFragment>
+  <div
+    class="container js-container"
+    data-align-container-intro="left"
+    data-component-alignment="center"
+    data-component-layout="stacked"
+    data-component-spacing="one"
+    data-component-style="none"
+    data-component-width="content"
+  >
+    <div
+      class="container__inner"
+    >
+      <div
+        class="text-with-media"
+        data-component-display="side-by-side"
+        data-component-focus="equal"
+        data-media-alignment="left"
+        data-media-type="image"
+      >
+        <div
+          class="text-with-media__header"
+        >
+          <div
+            class="text-with-media__overline"
+          >
+            Workshop series
+          </div>
+          <h2
+            class="heading text-with-media__heading text-with-media__heading--h2"
+            data-heading-style="h2"
+          >
+            Learn to film an interview
+          </h2>
+        </div>
+        <div
+          class="text-with-media__media"
+        >
+          <img
+            alt="Video camera mounted on a tripod"
+            class="image"
+            height="451"
+            loading="lazy"
+            src="assets/images/example/basic-camera-image.png"
+            width="847"
+          />
+        </div>
+        <div
+          class="text-with-media__body"
+        >
+          <div
+            class="text-with-media__text"
+          >
+            <p>
+              Practice framing an interview and recording clear audio in a hands-on workshop.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</DocumentFragment>
+`;
+
+exports[`src/components/text-with-media/text-with-media.component.yml text_with_media__image__fetchpriority = "high" 1`] = `
+<DocumentFragment>
+  <div
+    class="container js-container"
+    data-align-container-intro="left"
+    data-component-alignment="center"
+    data-component-layout="stacked"
+    data-component-spacing="one"
+    data-component-style="none"
+    data-component-width="content"
+  >
+    <div
+      class="container__inner"
+    >
+      <div
+        class="text-with-media"
+        data-component-display="side-by-side"
+        data-component-focus="equal"
+        data-media-alignment="left"
+        data-media-type="image"
+      >
+        <div
+          class="text-with-media__header"
+        >
+          <div
+            class="text-with-media__overline"
+          >
+            Workshop series
+          </div>
+          <h2
+            class="heading text-with-media__heading text-with-media__heading--h2"
+            data-heading-style="h2"
+          >
+            Learn to film an interview
+          </h2>
+        </div>
+        <div
+          class="text-with-media__media"
+        >
+          <img
+            alt="Video camera mounted on a tripod"
+            class="image"
+            fetchpriority="high"
+            height="451"
+            loading="eager"
+            src="assets/images/example/basic-camera-image.png"
+            width="847"
+          />
+        </div>
+        <div
+          class="text-with-media__body"
+        >
+          <div
+            class="text-with-media__text"
+          >
+            <p>
+              Practice framing an interview and recording clear audio in a hands-on workshop.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</DocumentFragment>
+`;
+
+exports[`src/components/text-with-media/text-with-media.component.yml text_with_media__image__fetchpriority = "low" 1`] = `
+<DocumentFragment>
+  <div
+    class="container js-container"
+    data-align-container-intro="left"
+    data-component-alignment="center"
+    data-component-layout="stacked"
+    data-component-spacing="one"
+    data-component-style="none"
+    data-component-width="content"
+  >
+    <div
+      class="container__inner"
+    >
+      <div
+        class="text-with-media"
+        data-component-display="side-by-side"
+        data-component-focus="equal"
+        data-media-alignment="left"
+        data-media-type="image"
+      >
+        <div
+          class="text-with-media__header"
+        >
+          <div
+            class="text-with-media__overline"
+          >
+            Workshop series
+          </div>
+          <h2
+            class="heading text-with-media__heading text-with-media__heading--h2"
+            data-heading-style="h2"
+          >
+            Learn to film an interview
+          </h2>
+        </div>
+        <div
+          class="text-with-media__media"
+        >
+          <img
+            alt="Video camera mounted on a tripod"
+            class="image"
+            fetchpriority="low"
+            height="451"
+            loading="lazy"
+            src="assets/images/example/basic-camera-image.png"
+            width="847"
+          />
+        </div>
+        <div
+          class="text-with-media__body"
+        >
+          <div
+            class="text-with-media__text"
+          >
+            <p>
+              Practice framing an interview and recording clear audio in a hands-on workshop.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</DocumentFragment>
+`;
+
+exports[`src/components/text-with-media/text-with-media.component.yml text_with_media__image__fetchpriority = null 1`] = `
 <DocumentFragment>
   <div
     class="container js-container"

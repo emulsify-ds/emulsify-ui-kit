@@ -17,6 +17,7 @@
  # - banner__image__sizes: Slot widths for responsive image candidates, with a default of 100vw when a source set is supplied.
  # - banner__image__width: Intrinsic image width in pixels.
  # - banner__image__height: Intrinsic image height in pixels.
+ # - banner__image__fetchpriority: Optional browser fetch priority hint for the banner image.
  # - banner__video__sources: Ordered source URLs with optional media types when Media Type is Video.
  # - banner__video__title: Accessible name of the video player.
  # - banner__video__tracks: Captions, subtitles, or other WebVTT tracks for Color Block video.
@@ -85,6 +86,7 @@
       image__width: banner__image__width|default(null),
       image__height: banner__image__height|default(null),
       image__loading: 'eager',
+      image__fetchpriority: banner__image__fetchpriority|default(null),
     }, with_context: false) }}
   {% endif %}
 {% endset %}
