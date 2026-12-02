@@ -26,6 +26,8 @@ Tab enters the list at the selected tab and then moves to the current panel. Lef
 
 The selected tab uses \`aria-selected\` and references its panel with \`aria-controls\`. Give each tab a short name and use stable IDs. Before behavior attachment, the tab list is hidden and the panel content stays in document order.
 
+Inactive panels use \`hidden="until-found"\` and leave the tab order. In supporting browsers, Find in page and text-fragment links select a matching panel without moving focus to its tab. Safari added support for findable panels in 26.2. In browsers without support, activate a tab or follow a link to the panel ID. [Safari 26.2 release notes](https://webkit.org/blog/17640/webkit-features-for-safari-26-2/)
+
 ### Testing checklist
 
 - Use the keyboard to use Tab to reach the selected tab, then check Left and Right Arrow wrapping and Home and End. Tab onwards into the current panel.
@@ -33,6 +35,7 @@ The selected tab uses \`aria-selected\` and references its panel with \`aria-con
 - At 400% zoom, check that tab labels wrap and focus remains visible as panels change.
 - Check contrast for labels, selected states, and focus indicators in light and dark themes.
 - Disable JavaScript and verify every panel remains available in reading order.
+- In a browser with findable panel support, search for text in an inactive panel and verify its tab becomes selected. Use Tab to check that only the selected panel is in the tab order.
 
 ## Content guidelines
 

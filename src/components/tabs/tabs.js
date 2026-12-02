@@ -3,8 +3,9 @@
  *
  * .js-tabs__nav delegates focus, click, and Left, Right, Home, and End keys
  * for .js-tabs__tab buttons. aria-controls and aria-labelledby identify each
- * .js-tabs__panel under .js-tabs__panels. Selection updates aria-selected
- * and panel visibility, and data-tabs-enhanced identifies initialized markup.
+ * .js-tabs__panel under .js-tabs__panels. Selection updates aria-selected,
+ * panel visibility and tab stops, and data-tabs-enhanced identifies initialized
+ * markup. beforematch selects a panel found by the browser without moving focus.
  * Drupal.behaviors.emulsifyTabs uses once() to attach widgets and clears their
  * listeners and markers on unload.
  */
@@ -117,6 +118,19 @@
 
     const controller = new AbortController();
     const options = { signal: controller.signal };
+    const panelAttributes = pairs.map(
+      /**
+       * Preserves the attributes selection changes for unload.
+       *
+       * @param {TabPair} pair - A validated tab relationship.
+       * @param {HTMLElement} pair.panel - The associated content.
+       * @returns {object} The panel's original hidden and tabindex attributes.
+       */
+      ({ panel }) => ({
+        hidden: panel.getAttribute('hidden'),
+        tabindex: panel.getAttribute('tabindex'),
+      }),
+    );
     const defaultIndex = Math.max(
       0,
       tabs.findIndex(
@@ -149,7 +163,9 @@
           const selected = position === index;
           tab.setAttribute('aria-selected', String(selected));
           tab.tabIndex = selected ? 0 : -1;
-          panel.hidden = !selected;
+          panel.hidden = selected ? false : 'until-found';
+          if (selected) panel.tabIndex = 0;
+          else panel.removeAttribute('tabindex');
         },
       );
     }
@@ -181,6 +197,29 @@
     select(defaultIndex);
     selectFragment();
     window.addEventListener('hashchange', selectFragment, options);
+
+    widget.addEventListener(
+      'beforematch',
+      /**
+       * Synchronizes selection before the browser reveals an owned panel.
+       *
+       * @param {Event} event - The browser's reveal event for the matching panel.
+       */
+      (event) => {
+        const index = pairs.findIndex(
+          /**
+           * Identifies a panel owned by this widget.
+           *
+           * @param {TabPair} pair - A validated tab relationship.
+           * @param {HTMLElement} pair.panel - The paired panel.
+           * @returns {boolean} Whether this panel is about to be revealed.
+           */
+          ({ panel }) => panel === event.target,
+        );
+        if (index !== -1) select(index);
+      },
+      options,
+    );
 
     list.addEventListener(
       'focusin',
@@ -262,13 +301,19 @@
         select(defaultIndex);
         pairs.forEach(
           /**
-           * Makes every panel available after the tab controls are removed from view.
+           * Restores the original panel visibility and tab stop.
            *
            * @param {TabPair} pair - A validated tab relationship.
            * @param {HTMLElement} pair.panel - The panel to restore.
+           * @param {number} position - The position in the saved panel attributes.
            */
-          ({ panel }) => {
-            panel.hidden = false;
+          ({ panel }, position) => {
+            for (const [name, value] of Object.entries(
+              panelAttributes[position],
+            )) {
+              if (value === null) panel.removeAttribute(name);
+              else panel.setAttribute(name, value);
+            }
           },
         );
       },

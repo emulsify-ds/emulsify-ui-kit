@@ -57,20 +57,32 @@
   display: grid;
   gap: space(16);
   min-inline-size: 0;
+
+  .tabs[data-tabs-enhanced] > & {
+    gap: 0;
+  }
 }
 
 .tabs__panel {
-  display: grid;
-  gap: space(8);
   min-inline-size: 0;
   overflow-wrap: anywhere;
 
   // stylelint-disable-next-line order/order -- Keep generated focus selectors after the base panel rule.
   @include focus;
+
+  &:not([hidden]) {
+    display: grid;
+    gap: space(8);
+  }
+
+  // Clip inactive content while leaving the panel available to find in page.
+  &[hidden='until-found' i] {
+    overflow: hidden;
+  }
 }
 
 .tabs__nav[hidden],
-.tabs__panel[hidden],
+.tabs__panel[hidden]:not(:where([hidden='until-found' i])),
 .tabs[data-tabs-enhanced]
   > .tabs__panels
   > .tabs__panel

@@ -342,8 +342,9 @@ template {
 
 /**
  * Add the correct display in IE 10.
+ * Leave until-found panels available to browser search.
  */
 
-[hidden] {
+[hidden]:not(:where([hidden='until-found' i])) {
   display: none;
 }

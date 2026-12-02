@@ -5,6 +5,7 @@
 import { userEvent } from 'storybook/test';
 import once from '../../../node_modules/@drupal/once/src/once.js';
 
+import { emulateHiddenUntilFound } from '../../helpers/hidden-until-found.js';
 import { createTwigTestRenderer } from '../../helpers/twig.js';
 
 const { loadTemplate } = createTwigTestRenderer();
@@ -42,6 +43,7 @@ const getStaticHeading = (toggle) =>
     .closest('.js-accordion__item')
     .querySelector('.js-accordion__static-heading');
 let behavior;
+let hiddenSetter;
 
 beforeAll(async () => {
   globalThis.Drupal = { behaviors: {} };
@@ -57,6 +59,12 @@ afterAll(() => {
 
 beforeEach(() => {
   window.history.replaceState(null, '', '/');
+  hiddenSetter = emulateHiddenUntilFound();
+});
+
+afterEach(() => {
+  behavior.detach(document, {}, 'unload');
+  hiddenSetter.mockRestore();
 });
 
 test('renders readable headings and panels with hidden controls before enhancement', () => {
@@ -106,7 +114,7 @@ test('opens and closes with Enter and Space and follows the native Tab sequence'
   expect(first.hidden).toBe(false);
   expect(first.parentElement.hidden).toBe(false);
   expect(getStaticHeading(first).hidden).toBe(true);
-  expect(panel.hidden).toBe(true);
+  expect(panel.getAttribute('hidden')).toBe('until-found');
   expect(first.getAttribute('aria-expanded')).toBe('false');
   await user.tab();
   expect(document.activeElement).toBe(first);
@@ -116,13 +124,13 @@ test('opens and closes with Enter and Space and follows the native Tab sequence'
   expect(document.activeElement).toBe(first);
   await user.keyboard('{Enter}');
   expect(first.getAttribute('aria-expanded')).toBe('true');
-  expect(panel.hidden).toBe(false);
+  expect(panel.hasAttribute('hidden')).toBe(false);
   await user.tab();
   expect(document.activeElement).toBe(link);
   await user.tab({ shift: true });
   await user.keyboard(' ');
   expect(first.getAttribute('aria-expanded')).toBe('false');
-  expect(panel.hidden).toBe(true);
+  expect(panel.getAttribute('hidden')).toBe('until-found');
   expect(document.activeElement).toBe(first);
 });
 
@@ -170,6 +178,46 @@ test('opens a matching fragment on attach and after hash changes', () => {
   window.dispatchEvent(new HashChangeEvent('hashchange'));
   expect(getPanel(getToggle('rooms')).hidden).toBe(false);
   expect(document.querySelector('.js-accordion__controls')).toBeNull();
+});
+
+test('opens matched panels and updates the bulk controls without moving focus', () => {
+  document.body.innerHTML = render({ accordion__show_controls: true });
+  const root = document.querySelector('.js-accordion');
+  const [expand, collapse] = root.querySelectorAll('.js-accordion__bulk');
+  const first = getToggle();
+  behavior.attach(root);
+
+  expand.focus();
+  expect(collapse.getAttribute('aria-disabled')).toBe('true');
+  for (const toggle of [first, getToggle('rooms')]) {
+    const panel = getPanel(toggle);
+    expect(panel.getAttribute('hidden')).toBe('until-found');
+    panel.dispatchEvent(new Event('beforematch', { bubbles: true }));
+    expect(panel.hasAttribute('hidden')).toBe(false);
+    expect(toggle.getAttribute('aria-expanded')).toBe('true');
+    expect(collapse.getAttribute('aria-disabled')).toBe('false');
+  }
+
+  expect(expand.getAttribute('aria-disabled')).toBe('true');
+  expect(document.activeElement).toBe(expand);
+});
+
+test('restores the server-rendered accordion when it unloads', () => {
+  document.body.innerHTML = render({ accordion__show_controls: true });
+  const root = document.querySelector('.js-accordion');
+  const initialMarkup = root.cloneNode(true);
+  behavior.attach(root);
+  getToggle().click();
+
+  behavior.detach(root, {}, 'unload');
+
+  expect(root.isEqualNode(initialMarkup)).toBe(true);
+  getPanel(getToggle()).dispatchEvent(
+    new Event('beforematch', { bubbles: true }),
+  );
+  expect(root.isEqualNode(initialMarkup)).toBe(true);
+  behavior.attach(root);
+  expect(getPanel(getToggle()).getAttribute('hidden')).toBe('until-found');
 });
 
 test('expands every ancestor when a fragment points inside a nested panel', () => {

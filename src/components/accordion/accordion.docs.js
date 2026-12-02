@@ -24,7 +24,7 @@ Set \`accordion__show_controls: true\` to offer Expand all and Collapse all butt
 
 ## Accessibility
 
-Enter and Space toggle the focused disclosure or activate a bulk action. Tab and Shift+Tab follow the document order. Each toggle announces its current \`aria-expanded\` state and references the panel via \`aria-controls\`. Collapsed panels use the native \`hidden\` attribute.
+Enter and Space toggle the focused disclosure or activate a bulk action. Tab and Shift+Tab follow the document order. Each toggle announces its current \`aria-expanded\` state and references the panel via \`aria-controls\`. Collapsed panels use \`hidden="until-found"\`. In supporting browsers, Find in page and text-fragment links can reveal a match and update the disclosure and bulk controls. Safari added support for findable panels in 26.2. In browsers without support, activate the disclosure or follow a link to the item ID. [Safari 26.2 release notes](https://webkit.org/blog/17640/webkit-features-for-safari-26-2/)
 
 When every disclosure already matches a bulk action, its button uses \`aria-disabled\` and remains focusable. Activating that action leaves the panels unchanged. Without JavaScript, the static headings and expanded panels are visible. The behavior collapses the panels on attachment and opens the item matched by the URL fragment, including any containing accordion items. [WAI-ARIA Accordion pattern](https://www.w3.org/WAI/ARIA/apg/patterns/accordion/)
 
@@ -35,6 +35,7 @@ When every disclosure already matches a bulk action, its button uses \`aria-disa
 - At 400% zoom, verify long headings wrap and expanded content stays readable.
 - Check contrast for text, toggle icons, and visible focus against their backgrounds in light and dark themes.
 - Disable JavaScript and verify that the static headings and all panels are readable. Re-enable it and open a deep link to a nested panel.
+- In a browser with findable panel support, search for text in a collapsed panel and verify that the panel and its disclosure state update together.
 
 ## Content guidelines
 
