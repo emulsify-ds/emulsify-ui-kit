@@ -1,6 +1,6 @@
 $schema: https://git.drupalcode.org/project/drupal/-/raw/HEAD/core/assets/schemas/v1/metadata.schema.json
 name: Pull Quote
-description: Presents a quotation and optional attribution as one figure.
+description: Highlights a short quotation in a section with optional attribution and an image.
 group: Components
 status: stable
 props:
@@ -11,22 +11,109 @@ props:
       title: Quotation
       description: The quoted text or a rendered formatted quotation.
       examples: ['Leave enough room for an idea to grow.']
-    pull_quote__attribution:
+    pull_quote__source_url:
       type: [string, 'null']
-      title: Attribution
+      title: Source URL
+      description: URL of the quotation's source, stored in the quote's cite attribute.
+      default: null
+      examples: [https://example.com/workshop-notes]
+    pull_quote__name:
+      type: [string, 'null']
+      title: Name
       description: The speaker or author of the quotation.
-      examples: [Workshop facilitator]
-    pull_quote__attribution_secondary:
+      examples: [Dana Whitfield]
+    pull_quote__subtitle:
       type: [string, 'null']
-      title: Secondary attribution
-      description: Optional source or context shown after the attribution.
-      examples: [Opening remarks]
+      title: Subtitle
+      description: Optional role, source, or context shown after the name.
+      examples: [Workshop facilitator]
     pull_quote__style:
       type: [string, 'null']
       title: Style
-      description: Shows a start bar, end bar, or decorative quotation mark.
-      enum: [bar-left, bar-right, quote-left, null]
-      default: bar-left
+      description: Show a decorative quotation mark or an inline-start bar.
+      enum: [quote-mark, bar, null]
+      default: quote-mark
+    pull_quote__image_layout:
+      type: [string, 'null']
+      title: Image layout
+      description: Show an avatar in the caption or a portrait beside the quote on wider sections.
+      enum: [avatar, portrait, null]
+      default: avatar
+    pull_quote__image__src:
+      type: [string, 'null']
+      title: Image URL
+      description: URL of the optional avatar or portrait.
+      default: null
+      examples: [assets/images/example/watch-Image.png]
+    pull_quote__image__alt:
+      type: [string, 'null']
+      title: Alternative text
+      description: Text alternative to a meaningful image. Leave empty for a decorative portrait or avatar.
+      default: ''
+    pull_quote__image__srcset:
+      type: [string, 'null']
+      title: Image source set
+      description: Comma-separated image candidates with widths or pixel densities.
+      default: null
+    pull_quote__image__sizes:
+      type: [string, 'null']
+      title: Image sizes
+      description: Browser slot widths for responsive candidates. Defaults to the avatar or portrait width when a source set is supplied.
+      default: null
+    pull_quote__image__width:
+      type: [integer, 'null']
+      title: Image width
+      description: Intrinsic image width in pixels.
+      minimum: 1
+      default: null
+      examples: [300]
+    pull_quote__image__height:
+      type: [integer, 'null']
+      title: Image height
+      description: Intrinsic image height in pixels.
+      minimum: 1
+      default: null
+      examples: [300]
+    pull_quote__width:
+      type: [string, 'null']
+      title: Width
+      description: Maximum inline size of the inner wrapper.
+      enum: [narrow, content, wide, full, null]
+      default: content
+    pull_quote__theme:
+      type: [string, 'null']
+      title: Theme
+      description: Named theme. Omit both theme props to inherit the surrounding theme.
+      enum: [cast-iron, sea-salt, blue-plate, pilot-light, null]
+      default: null
+    pull_quote__theme__variation:
+      type: [string, 'null']
+      title: Theme variation
+      description: Color variation for the chosen theme. A named theme defaults to light, and a variation alone uses Cast Iron.
+      enum: [light, dark, null]
+      default: null
+    pull_quote__bg_color:
+      type: [boolean, 'null']
+      title: Background
+      description: Paint the active theme background on the section.
+      default: false
+    pull_quote__spacing:
+      type: [string, 'null']
+      title: Spacing
+      description: Section spacing preset from Container.
+      default: one
+    pull_quote__id:
+      type: [string, integer, 'null']
+      title: Anchor suffix
+      description: Stable page-unique suffix for the section anchor.
+      default: null
+    pull_quote__container__modifiers:
+      type: [array, 'null']
+      title: Container modifiers
+      description: Additional BEM modifiers applied to the section alongside the pull-quote modifier.
+      items:
+        type: string
+      default: []
     pull_quote__blockname:
       type: [string, 'null']
       title: Parent block
@@ -51,11 +138,14 @@ props:
     pull_quote__attributes:
       type: [object, 'null']
       title: Attributes
-      description: Additional attributes for the figure.
+      description: Additional attributes for the outer section.
 slots:
   pull_quote__quote_content:
     title: Quote content
     description: Replaces the default quote with rendered markup.
   pull_quote__attribution_content:
     title: Attribution content
-    description: Replaces the text attribution with rendered markup.
+    description: Replaces the name and subtitle with rendered markup while keeping an avatar.
+  pull_quote__image_content:
+    title: Image content
+    description: Replaces the image props with rendered image markup.
