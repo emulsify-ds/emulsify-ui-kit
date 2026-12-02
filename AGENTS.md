@@ -168,6 +168,8 @@ Default the component's `<block>__attributes` prop to `[]`. Feed existing caller
 
 Default `<block>__attributes` to `[]` and merge any section-level attributes before forwarding the map as `container__attributes`. The Container emits the caller's ID, classes, data, and contextual-link attributes on the section's outermost element. Keep the component's BEM classes and its behavior hook on an inner element.
 
+Announcement places `js-announcement` on the outer section because its dismiss behavior hides the whole band. Its BEM block stays on the inner element.
+
 <!-- section-pattern -->
 ```twig
 {% set banner__base_class = banner__base_class|default('banner') %}
@@ -370,7 +372,7 @@ Meet WCAG 2.2 AA and follow the WAI-ARIA Authoring Practices for interactive pat
 - Size interactive targets to at least 24 × 24 CSS pixels.
 - Keep content readable without JavaScript.
 - Use the Testing checklist under Accessibility in each component's Docs tab. Check keyboard operation, screen-reader names and states, reflow at 400% zoom, and contrast in light and dark.
-- Run `npm run a11y` to check the Storybook stories. The variants audit checks the dark variation of Components, Layout, and Examples stories, selected interactive states in light and dark, and Container and Banner with a texture in both variations of every named theme. Set the rendered variation from the `themeVariation` story arg. Exercise interactive states and Drupal integrations with manual tests as well.
+- Run `npm run a11y` to check the Storybook stories. The variants audit checks the dark variation of Components, Layout, and Examples stories, selected interactive states in light and dark, and both variations of every named theme for textured Container and Banner and tinted Announcement. Set the rendered variation from the `themeVariation` story arg. Exercise interactive states and Drupal integrations with manual tests as well.
 
 ## Browser support
 
