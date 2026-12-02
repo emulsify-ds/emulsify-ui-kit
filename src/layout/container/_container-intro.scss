@@ -1,0 +1,85 @@
+@use '../../base' as *;
+
+@mixin styles {
+  .container[data-component-layout='inline']
+    > .container__inner
+    > .container__intro {
+    @include breakpoint('md') {
+      flex: 0 1 40%;
+      margin-block-end: 0;
+    }
+  }
+
+  .container__intro {
+    display: grid;
+    gap: space(8);
+    margin-block-end: space(24);
+    overflow-wrap: anywhere;
+
+    &:last-child {
+      margin-block: space(24) 0;
+    }
+
+    .container[data-align-container-intro='center'] > .container__inner > & {
+      text-align: center;
+    }
+
+    .container[data-align-container-intro='right'] > .container__inner > & {
+      text-align: right;
+    }
+  }
+
+  .container__overline {
+    @include overline;
+  }
+
+  .container__heading {
+    margin: 0;
+    color: var(--clr-heading);
+  }
+
+  @each $level, $style in (2: 'h2', 3: 'h3', 4: 'h4', 5: 'h5', 6: 'h5') {
+    h#{$level}.container__heading {
+      @include typography($style);
+    }
+  }
+
+  .container__subheading {
+    @include body;
+  }
+
+  .container__text > :first-child {
+    margin-block-start: 0;
+  }
+
+  .container__text > :last-child {
+    margin-block-end: 0;
+  }
+
+  .container__link {
+    display: inline-grid;
+    align-items: center;
+    justify-self: start;
+    min-block-size: space(24);
+    color: var(--clr-link);
+    text-decoration: underline;
+
+    &:hover {
+      color: var(--clr-link-hover);
+    }
+
+    .container[data-align-container-intro='center']
+      > .container__inner
+      > .container__intro
+      > & {
+      justify-self: center;
+    }
+
+    .container[data-align-container-intro='right']
+      > .container__inner
+      > .container__intro
+      > & {
+      justify-self: end;
+    }
+  }
+}

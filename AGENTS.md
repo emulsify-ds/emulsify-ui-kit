@@ -268,7 +268,7 @@ Run `npm run lint` to check documentation. Use `npm run new:component -- <name> 
 - For 2.0 component styles, load the shared Sass API with `@use '../../base' as *;`.
 - Set colors with `var(--clr-*)` and use `color-mix()` for alpha. Avoid hex and 1.x token names.
 - Use `space()` for spacing with pixel keys from its scale. Avoid off-scale pixel values.
-- Use `breakpoint()` for responsive rules.
+- Use `breakpoint()` inside the selector it styles. Prefer putting declarations directly inside the mixin call. Repeat the call inside each selector when several selectors need the same breakpoint.
 - Put Sass variables, custom properties, and blockless includes before CSS declarations. Group declarations by positioning, layout and box model, typography, visual properties, and animation. Put nested selectors and includes with blocks after declarations. Run `npm run lint-styles -- --fix` to apply the order.
 - Keep fallbacks, shorthand overrides, and mixins that emit nested CSS in cascade order. If sorting would change the output, use a scoped Stylelint exception that explains the dependency.
 
