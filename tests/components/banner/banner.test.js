@@ -55,6 +55,9 @@ test('uses the default section layout and inherits the theme when no theme is su
     componentTexture: 'dot-grid',
   });
   expect(section.dataset.componentTheme).toBeUndefined();
+  expect(section.querySelector('.banner').dataset.bannerStyle).toBe(
+    'color-block',
+  );
   expect(section.querySelector('.banner').dataset.bannerMediaAlignment).toBe(
     'left',
   );
@@ -164,6 +167,45 @@ test('defaults to the image even when video sources are present', () => {
 
   expect(section.querySelector('.banner__media img').sizes).toBe('100vw');
   expect(section.querySelector('video')).toBeNull();
+});
+
+test('uses the responsive image as a decorative Overlay backdrop', () => {
+  const section = renderBanner({
+    banner__style: 'overlay',
+    banner__image__src: '/workshop.jpg',
+    banner__image__alt: 'A camera on a tripod',
+    banner__image__srcset: '/workshop.jpg 847w',
+    banner__media_caption_content: 'Library workshop',
+  });
+
+  const banner = section.querySelector('.banner');
+  const image = banner.querySelector('.banner__media img');
+  expect(banner.dataset.bannerStyle).toBe('overlay');
+  expect(image.getAttribute('src')).toBe('/workshop.jpg');
+  expect(image.alt).toBe('');
+  expect(image.sizes).toBe('100vw');
+  expect(banner.querySelector('figcaption').textContent.trim()).toBe(
+    'Library workshop',
+  );
+});
+
+test.each([
+  ['missing image', {}],
+  ['invalid image URL', { banner__image__src: 'ftp://example.test/image.jpg' }],
+  ['no media', { banner__media_type: 'none' }],
+  [
+    'video',
+    {
+      banner__media_type: 'video',
+      banner__video__sources: [{ src: '/tour.mp4' }],
+    },
+  ],
+  ['media slot', { banner__media_content: '<span>Composed media</span>' }],
+])('falls back to Color Block when Overlay has %s', (_, props) => {
+  const section = renderBanner({ banner__style: 'overlay', ...props });
+  expect(section.querySelector('.banner').dataset.bannerStyle).toBe(
+    'color-block',
+  );
 });
 
 test('renders the selected video with captions and manual playback', () => {

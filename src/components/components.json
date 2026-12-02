@@ -958,7 +958,7 @@
     {
       "name": "banner",
       "title": "Banner",
-      "description": "Pairs copy and actions in a panel with optional media on a textured section.",
+      "description": "Pairs copy and actions with media beside a contrasting panel or behind it.",
       "group": "Components",
       "status": "stable",
       "path": "src/components/banner",
@@ -1235,6 +1235,22 @@
           "description": "Section spacing preset from Container.",
           "required": false,
           "default": "two"
+        },
+        {
+          "name": "banner__style",
+          "type": [
+            "string",
+            "null"
+          ],
+          "title": "Banner style",
+          "description": "Color Block places media beside the panel. Overlay puts a decorative image behind it.",
+          "required": false,
+          "enum": [
+            "color-block",
+            "overlay",
+            null
+          ],
+          "default": "color-block"
         },
         {
           "name": "banner__text",

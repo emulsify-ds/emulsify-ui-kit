@@ -26,6 +26,7 @@ const {
   banner__text,
   banner__media_alignment,
   banner__media_type,
+  banner__style,
   banner__texture,
   banner__video__show_placeholder,
   banner__ctas: actions,
@@ -63,6 +64,7 @@ export default {
     ...themeControls.args,
     theme: 'sea-salt',
     themeVariation: 'dark',
+    banner__style,
     banner__texture,
     banner__media_alignment,
     banner__overline,
@@ -76,6 +78,15 @@ export default {
   argTypes: {
     ...widthControls.argTypes,
     ...themeControls.argTypes,
+    banner__style: {
+      name: 'Banner Style',
+      control: {
+        type: 'select',
+        labels: { 'color-block': 'Color Block', overlay: 'Overlay' },
+      },
+      options: properties.banner__style.enum.filter(Boolean),
+      table: appearance,
+    },
     banner__texture: {
       name: 'Banner Texture',
       control: {

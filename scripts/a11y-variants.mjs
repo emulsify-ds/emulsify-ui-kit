@@ -71,12 +71,14 @@ const storyStates = {
     },
   ],
   [bannerStory]: [
-    ...themeNames.map((themeName) => ({
-      ...bannerPreview,
-      label: `${themeName} dot grid`,
-      args: `theme:${themeName};banner__texture:dot-grid`,
-      expected: `${bannerTexture}[data-component-theme~="${themeName}"]`,
-    })),
+    ...themeNames.flatMap((themeName) =>
+      ['color-block', 'overlay'].map((style) => ({
+        ...bannerPreview,
+        label: `${themeName} ${style}`,
+        args: `theme:${themeName};banner__texture:dot-grid;banner__style:${style}`,
+        expected: `${bannerTexture}[data-component-theme~="${themeName}"]:has(.banner[data-banner-style="${style}"])`,
+      })),
+    ),
     {
       ...bannerPreview,
       label: 'video placeholder activated',

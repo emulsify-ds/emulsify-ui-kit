@@ -11,27 +11,25 @@
 }
 
 .banner {
-  --heading-color: var(--clr-body);
-
   display: grid;
   grid-template-areas: 'content';
   gap: var(--banner-gap, 0);
   color: var(--clr-body);
   overflow-wrap: anywhere;
 
-  &:has(> .banner__media) {
+  &[data-banner-style='color-block']:has(> .banner__media) {
     grid-template-areas: 'media' 'content';
+
+    &[data-banner-media-alignment='right'] {
+      grid-template-areas: 'content' 'media';
+
+      @include breakpoint('md') {
+        grid-template: 'content media' auto / minmax(0, 1fr) minmax(0, 2fr);
+      }
+    }
 
     @include breakpoint('md') {
       grid-template: 'media content' auto / minmax(0, 2fr) minmax(0, 1fr);
-    }
-  }
-
-  &[data-banner-media-alignment='right']:has(> .banner__media) {
-    grid-template-areas: 'content' 'media';
-
-    @include breakpoint('md') {
-      grid-template: 'content media' auto / minmax(0, 1fr) minmax(0, 2fr);
     }
   }
 
@@ -42,19 +40,56 @@
   &[data-banner-alignment='right'] {
     text-align: right;
   }
+
+  &[data-banner-style='overlay'] {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: minmax(#{space(120)}, auto) auto;
+  }
 }
 
 .banner__content {
+  --clr-background: var(--clr-inverse-background);
+  --clr-body: var(--clr-inverse-body);
+  --clr-border: var(--clr-inverse-border);
+  --clr-error: var(--clr-inverse-error);
+  --clr-focus: var(--clr-inverse-focus);
+  --clr-heading: var(--clr-inverse-heading);
+  --clr-info: var(--clr-inverse-info);
+  --clr-link: var(--clr-inverse-link);
+  --clr-link-hover: var(--clr-inverse-link-hover);
+  --clr-primary: var(--clr-inverse-primary);
+  --clr-secondary: var(--clr-inverse-secondary);
+  --clr-success: var(--clr-inverse-success);
+  --clr-texture: var(--clr-inverse-texture);
+  --clr-warning: var(--clr-inverse-warning);
+  --heading-color: var(--clr-body);
+
   display: flex;
   grid-area: content;
   flex-direction: column;
   justify-content: center;
   min-inline-size: 0;
   padding: space(32) space(12);
-  background-color: var(
-    --banner-panel-background,
-    color-mix(in srgb, var(--clr-background) 80%, transparent)
-  );
+  color: var(--clr-body);
+  background-color: var(--banner-panel-background, var(--clr-background));
+
+  [data-banner-style='overlay'] > & {
+    z-index: 1;
+    align-self: center;
+    margin: space(80) space(12) space(12);
+
+    @include breakpoint('md') {
+      justify-self: end;
+      inline-size: 40%;
+      margin: space(32);
+    }
+  }
+
+  [data-banner-style='overlay'][data-banner-media-alignment='right'] > & {
+    @include breakpoint('md') {
+      justify-self: start;
+    }
+  }
 
   @include breakpoint('md') {
     padding-inline: space(40);
@@ -114,6 +149,14 @@
   &:has(> img.image, > .image__picture) {
     display: grid;
     grid-template-rows: minmax(#{space(120)}, 1fr) auto;
+  }
+
+  // Share the image row with the copy and leave the caption on its own row.
+  [data-banner-style='overlay'] > & {
+    display: grid;
+    grid-column: 1;
+    grid-row: 1 / -1;
+    grid-template-rows: subgrid;
   }
 
   > .image__picture {

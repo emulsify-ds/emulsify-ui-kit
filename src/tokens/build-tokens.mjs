@@ -231,6 +231,7 @@ function customProperties(prefix, entries) {
 }
 
 function colorBlock(theme, variation) {
+  const inverse = variation === 'light' ? 'dark' : 'light';
   const variationSelector = `[data-component-theme~='${variation}']`;
   const selector =
     theme === defaultTheme
@@ -242,6 +243,7 @@ function colorBlock(theme, variation) {
   return [
     `${root}${selector} {`,
     ...customProperties('clr', themes[theme][variation]),
+    ...customProperties('clr-inverse', themes[theme][inverse]),
     '}',
   ].join('\n');
 }

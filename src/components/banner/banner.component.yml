@@ -1,6 +1,6 @@
 $schema: https://git.drupalcode.org/project/drupal/-/raw/HEAD/core/assets/schemas/v1/metadata.schema.json
 name: Banner
-description: Pairs copy and actions in a panel with optional media on a textured section.
+description: Pairs copy and actions with media beside a contrasting panel or behind it.
 group: Components
 status: stable
 props:
@@ -59,6 +59,12 @@ props:
       description: Alignment of the copy and actions.
       enum: [left, center, right, null]
       default: left
+    banner__style:
+      type: [string, 'null']
+      title: Banner style
+      description: Color Block places media beside the panel. Overlay puts a decorative image behind it.
+      enum: [color-block, overlay, null]
+      default: color-block
     banner__media_alignment:
       type: [string, 'null']
       title: Media alignment
