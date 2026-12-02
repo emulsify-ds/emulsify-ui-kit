@@ -43,7 +43,7 @@
 
 {% set example__attributes = {
   class: bem(example__base_class),
-  'data-component-theme': themeVariation ? 'default ' ~ themeVariation : null,
+  'data-component-theme': themeVariation ? 'cast-iron ' ~ themeVariation : null,
 } %}
 <div {{ add_attributes(example__attributes) }}>
   {{ include('@examples/examples/assets/_header.twig', {menu_items: menu_items}, with_context: false) }}

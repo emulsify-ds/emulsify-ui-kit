@@ -98,7 +98,7 @@ test('forwards shared controls and keeps caller attributes on the outer wrapper'
   const section = render({
     resource_list__items: [{ title: 'Report', url: '/report' }],
     resource_list__width: 'wide',
-    resource_list__theme: 'default',
+    resource_list__theme: 'cast-iron',
     resource_list__theme__variation: 'dark',
     resource_list__bg_color: true,
     resource_list__spacing: 'half',
@@ -118,7 +118,7 @@ test('forwards shared controls and keeps caller attributes on the outer wrapper'
   expect(section.matches('.contextual-region.container--preview')).toBe(true);
   expect(section.dataset).toMatchObject({
     componentWidth: 'wide',
-    componentTheme: 'default dark',
+    componentTheme: 'cast-iron dark',
     componentBg: 'true',
     componentSpacing: 'half',
     example: 'value',

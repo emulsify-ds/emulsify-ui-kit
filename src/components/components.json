@@ -241,10 +241,13 @@
             "null"
           ],
           "title": "Theme",
-          "description": "Theme for the section. Omit to inherit.",
+          "description": "Named theme. Omit both theme props to inherit the surrounding theme.",
           "required": false,
           "enum": [
-            "default",
+            "cast-iron",
+            "sea-salt",
+            "blue-plate",
+            "pilot-light",
             null
           ]
         },
@@ -1235,10 +1238,13 @@
             "null"
           ],
           "title": "Theme",
-          "description": "Theme for the section. Omit both theme fields to inherit.",
+          "description": "Named theme. Omit both theme props to inherit the surrounding theme.",
           "required": false,
           "enum": [
-            "default",
+            "cast-iron",
+            "sea-salt",
+            "blue-plate",
+            "pilot-light",
             null
           ]
         },
@@ -1958,10 +1964,13 @@
             "null"
           ],
           "title": "Theme",
-          "description": "Container theme name. Omit to inherit.",
+          "description": "Named theme. Omit both theme props to inherit the surrounding theme.",
           "required": false,
           "enum": [
-            "default",
+            "cast-iron",
+            "sea-salt",
+            "blue-plate",
+            "pilot-light",
             null
           ]
         },
@@ -2420,7 +2429,7 @@
             "null"
           ],
           "title": "Theme",
-          "description": "Theme name. Leaving both theme props unset inherits the surrounding theme.",
+          "description": "Named theme such as cast-iron, sea-salt, blue-plate, or pilot-light. Omit both theme props to inherit the surrounding theme.",
           "required": false,
           "default": null
         },
@@ -2709,10 +2718,13 @@
             "null"
           ],
           "title": "Theme",
-          "description": "Section theme name. Omit to inherit.",
+          "description": "Named theme. Omit both theme props to inherit the surrounding theme.",
           "required": false,
           "enum": [
-            "default",
+            "cast-iron",
+            "sea-salt",
+            "blue-plate",
+            "pilot-light",
             null
           ]
         },
@@ -3142,10 +3154,13 @@
             "null"
           ],
           "title": "Theme",
-          "description": "Optional theme name for the header and dialog.",
+          "description": "Named theme. Omit both theme props to inherit the surrounding theme.",
           "required": false,
           "enum": [
-            "default",
+            "cast-iron",
+            "sea-salt",
+            "blue-plate",
+            "pilot-light",
             null
           ],
           "default": null
@@ -3674,7 +3689,7 @@
             "null"
           ],
           "title": "Container theme",
-          "description": "Theme applied to the section. Omit it to inherit the surrounding theme.",
+          "description": "Named theme such as cast-iron, sea-salt, blue-plate, or pilot-light. Omit both theme props to inherit the surrounding theme.",
           "required": false,
           "default": null
         },
@@ -4472,10 +4487,13 @@
             "null"
           ],
           "title": "Theme",
-          "description": "Theme name. Omit to inherit the surrounding theme.",
+          "description": "Named theme. Omit both theme props to inherit the surrounding theme.",
           "required": false,
           "enum": [
-            "default",
+            "cast-iron",
+            "sea-salt",
+            "blue-plate",
+            "pilot-light",
             null
           ],
           "default": null
@@ -5251,7 +5269,7 @@
             "null"
           ],
           "title": "Theme",
-          "description": "Theme name. Leaving both theme props unset inherits the surrounding theme.",
+          "description": "Named theme such as cast-iron, sea-salt, blue-plate, or pilot-light. Omit both theme props to inherit the surrounding theme.",
           "required": false,
           "default": null
         },
@@ -5664,10 +5682,13 @@
             "null"
           ],
           "title": "Theme",
-          "description": "Optionally override the inherited theme. The light and dark values select the corresponding default variation.",
+          "description": "Optional named theme. The light and dark values select the corresponding Cast Iron variation.",
           "required": false,
           "enum": [
-            "default",
+            "cast-iron",
+            "sea-salt",
+            "blue-plate",
+            "pilot-light",
             "light",
             "dark",
             null
@@ -5950,7 +5971,7 @@
             "null"
           ],
           "title": "Theme",
-          "description": "Container theme name. Inherits the surrounding theme when omitted.",
+          "description": "Named theme such as cast-iron, sea-salt, blue-plate, or pilot-light. Omit both theme props to inherit the surrounding theme.",
           "required": false,
           "default": null
         },
@@ -6381,7 +6402,7 @@
             "null"
           ],
           "title": "Theme",
-          "description": "Theme name. Leaving both theme props unset inherits the surrounding theme.",
+          "description": "Named theme such as cast-iron, sea-salt, blue-plate, or pilot-light. Omit both theme props to inherit the surrounding theme.",
           "required": false,
           "default": null
         },
@@ -6913,10 +6934,13 @@
             "null"
           ],
           "title": "Theme",
-          "description": "Section theme name. Omit to inherit.",
+          "description": "Named theme. Omit both theme props to inherit the surrounding theme.",
           "required": false,
           "enum": [
-            "default",
+            "cast-iron",
+            "sea-salt",
+            "blue-plate",
+            "pilot-light",
             null
           ]
         },
@@ -7504,10 +7528,13 @@
             "null"
           ],
           "title": "Theme",
-          "description": "Name of the theme supplied to the layout container.",
+          "description": "Named theme. Omit both theme props to inherit the surrounding theme.",
           "required": false,
           "enum": [
-            "default",
+            "cast-iron",
+            "sea-salt",
+            "blue-plate",
+            "pilot-light",
             null
           ],
           "default": null
@@ -8250,7 +8277,7 @@
             "null"
           ],
           "title": "Theme",
-          "description": "Optional container theme. Inherits its surroundings when omitted.",
+          "description": "Named theme such as cast-iron, sea-salt, blue-plate, or pilot-light. Omit both theme props to inherit the surrounding theme.",
           "required": false
         },
         {
@@ -8652,7 +8679,7 @@
             "null"
           ],
           "title": "Theme",
-          "description": "Theme name. Leaving both theme props unset inherits the surrounding theme.",
+          "description": "Named theme such as cast-iron, sea-salt, blue-plate, or pilot-light. Omit both theme props to inherit the surrounding theme.",
           "required": false,
           "default": null
         },

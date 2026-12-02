@@ -53,7 +53,7 @@ test('labels a navigation landmark and forwards the shared container and wrapper
     link_group__nav_label: ' Library resources ',
     link_group__width: 'wide',
     link_group__alignment: 'right',
-    link_group__theme: 'default',
+    link_group__theme: 'cast-iron',
     link_group__theme__variation: 'dark',
     link_group__bg_color: true,
     link_group__spacing: 'half',
@@ -74,7 +74,7 @@ test('labels a navigation landmark and forwards the shared container and wrapper
   expect(container.dataset).toMatchObject({
     componentWidth: 'wide',
     componentAlignment: 'right',
-    componentTheme: 'default dark',
+    componentTheme: 'cast-iron dark',
     componentBg: 'true',
     componentSpacing: 'half',
     linkGroupDisplay: 'boxes',

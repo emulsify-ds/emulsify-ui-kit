@@ -20,7 +20,7 @@ test('passes shared Container props and renders a labelled section', () => {
     hero__heading_level: 2,
     hero__id: 'studio',
     hero__width: 'narrow',
-    hero__theme: 'default',
+    hero__theme: 'cast-iron',
     hero__theme__variation: 'dark',
     hero__bg_color: false,
     hero__spacing: 'four',
@@ -35,7 +35,7 @@ test('passes shared Container props and renders a labelled section', () => {
   expect(section.classList.contains('container--feature')).toBe(true);
   expect(section.dataset).toMatchObject({
     componentWidth: 'narrow',
-    componentTheme: 'default dark',
+    componentTheme: 'cast-iron dark',
     componentSpacing: 'four',
   });
   expect(section.hasAttribute('data-component-bg')).toBe(false);

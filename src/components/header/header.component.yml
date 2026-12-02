@@ -105,8 +105,8 @@ props:
     header__theme:
       type: [string, 'null']
       title: Theme
-      description: Optional theme name for the header and dialog.
-      enum: [default, null]
+      description: Named theme. Omit both theme props to inherit the surrounding theme.
+      enum: [cast-iron, sea-salt, blue-plate, pilot-light, null]
       default: null
     header__theme__variation:
       type: [string, 'null']

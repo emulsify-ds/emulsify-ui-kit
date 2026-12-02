@@ -19,7 +19,7 @@ test('derives stable section and heading IDs from the section anchor suffix', ()
   const props = {
     banner__id: 'library-workshops',
     banner__heading_level: 3,
-    banner__theme: 'default',
+    banner__theme: 'cast-iron',
     banner__theme__variation: 'dark',
     banner__bg_color: false,
     banner__width: 'full',
@@ -35,7 +35,7 @@ test('derives stable section and heading IDs from the section anchor suffix', ()
   expect(section.classList.contains('container--programs')).toBe(true);
   expect(section.dataset).toMatchObject({
     componentWidth: 'full',
-    componentTheme: 'default dark',
+    componentTheme: 'cast-iron dark',
     componentSpacing: 'two',
   });
   expect(section.dataset.componentBg).toBeUndefined();

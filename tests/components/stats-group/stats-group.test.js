@@ -49,7 +49,7 @@ test('forwards all shared section props and leaves motion off by default', () =>
     stats_group__id: 'activity',
     stats_group__width: 'wide',
     stats_group__alignment: 'right',
-    stats_group__theme: 'default',
+    stats_group__theme: 'cast-iron',
     stats_group__theme__variation: 'dark',
     stats_group__bg_color: true,
     stats_group__spacing: 'four',
@@ -61,7 +61,7 @@ test('forwards all shared section props and leaves motion off by default', () =>
   expect(section.dataset).toMatchObject({
     componentWidth: 'wide',
     componentAlignment: 'right',
-    componentTheme: 'default dark',
+    componentTheme: 'cast-iron dark',
     componentBg: 'true',
     componentSpacing: 'four',
   });

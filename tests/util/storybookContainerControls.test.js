@@ -7,6 +7,14 @@ import {
   createContainerWidthControls,
 } from '../../src/util/storybookContainerControls.js';
 
+const themeOptions = ['cast-iron', 'sea-salt', 'blue-plate', 'pilot-light'];
+const themeLabels = {
+  'cast-iron': 'Cast Iron',
+  'sea-salt': 'Sea Salt',
+  'blue-plate': 'Blue Plate',
+  'pilot-light': 'Pilot Light',
+};
+
 test('preserves the width control and args for existing stories', () => {
   expect(createContainerWidthControls()).toStrictEqual({
     argTypes: {
@@ -53,23 +61,23 @@ test('accepts a labelled width control with its own arg, default, and condition'
   });
 });
 
-test('preserves theme controls and args for existing stories', () => {
+test('offers named palette options and labels to existing stories', () => {
   expect(createContainerThemeControls()).toStrictEqual({
     argTypes: {
       theme: {
         name: 'Container theme',
-        control: 'select',
-        options: ['default'],
+        control: { type: 'select', labels: themeLabels },
+        options: themeOptions,
         table: { category: 'Appearance' },
       },
       themeVariation: {
         name: 'Theme variation',
-        control: 'select',
+        control: { type: 'select', labels: { light: 'Light', dark: 'Dark' } },
         options: ['light', 'dark'],
         table: { category: 'Appearance' },
       },
     },
-    args: { theme: 'default', themeVariation: 'light' },
+    args: { theme: 'cast-iron', themeVariation: 'light' },
   });
 });
 
@@ -87,8 +95,8 @@ test('accepts labelled theme controls with their own args and a shared condition
     argTypes: {
       cardTheme: {
         name: 'Card Theme',
-        control: { type: 'select', labels: { default: 'Default' } },
-        options: ['default'],
+        control: { type: 'select', labels: themeLabels },
+        options: themeOptions,
         if: condition,
         table: { category: 'Appearance' },
       },
@@ -100,6 +108,6 @@ test('accepts labelled theme controls with their own args and a shared condition
         table: { category: 'Appearance' },
       },
     },
-    args: { cardTheme: 'default', cardThemeVariation: 'light' },
+    args: { cardTheme: 'cast-iron', cardThemeVariation: 'light' },
   });
 });

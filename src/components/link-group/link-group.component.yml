@@ -83,8 +83,8 @@ props:
     link_group__theme:
       type: [string, 'null']
       title: Theme
-      description: Theme name. Omit to inherit the surrounding theme.
-      enum: [default, null]
+      description: Named theme. Omit both theme props to inherit the surrounding theme.
+      enum: [cast-iron, sea-salt, blue-plate, pilot-light, null]
       default: null
     link_group__theme__variation:
       type: [string, 'null']

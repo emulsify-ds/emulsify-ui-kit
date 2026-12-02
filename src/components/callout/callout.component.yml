@@ -75,8 +75,8 @@ props:
     callout__theme:
       type: [string, 'null']
       title: Theme
-      description: Container theme name. Omit to inherit.
-      enum: [default, null]
+      description: Named theme. Omit both theme props to inherit the surrounding theme.
+      enum: [cast-iron, sea-salt, blue-plate, pilot-light, null]
     callout__theme__variation:
       type: [string, 'null']
       title: Theme variation

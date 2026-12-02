@@ -6,8 +6,8 @@
  # - container__id: Stable page-unique suffix for the section anchor.
  # - container__width: Maximum inline size of the inner wrapper.
  # - container__alignment: Horizontal placement of the inner wrapper.
- # - container__theme: Theme name. Leaving both theme props unset inherits the surrounding theme.
- # - container__theme__variation: Color variation for the chosen theme. Defaults to light when a theme is set.
+ # - container__theme: Named theme such as cast-iron, sea-salt, blue-plate, or pilot-light. Leaving both theme props unset inherits the surrounding theme.
+ # - container__theme__variation: Color variation for the chosen theme. A named theme defaults to light, and a variation alone uses Cast Iron.
  # - container__bg_color: Paint the active theme background on the outer wrapper.
  # - container__spacing: Section padding multiplier. An edge variant applies that multiplier to the named edge, with normal padding on the opposite edge.
  # - container__layout: Stack the introduction and content or lay them out side by side at the medium container breakpoint.
@@ -64,7 +64,9 @@
 {% set theme_variation = theme_tokens|last %}
 {% if theme_name in ['standard', 'inverse'] %}
   {% set theme_variation = theme_name == 'inverse' ? 'dark' : 'light' %}
-  {% set theme_name = 'default' %}
+  {% set theme_name = 'cast-iron' %}
+{% elseif theme_name == 'default' %}
+  {% set theme_name = 'cast-iron' %}
 {% endif %}
 {% set theme_variation = container__theme__variation|default(theme_variation) %}
 
@@ -77,7 +79,7 @@
 {% if theme_name or container__theme__variation %}
   {% set theme_variation = theme_variation == 'dark' ? 'dark' : 'light' %}
   {% set container__attributes = container__attributes|merge({
-    'data-component-theme': theme_name|default('default') ~ ' ' ~ theme_variation,
+    'data-component-theme': theme_name|default('cast-iron') ~ ' ' ~ theme_variation,
   }) %}
 {% endif %}
 {% if container__id is not empty and container__attributes.id is empty %}
