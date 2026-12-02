@@ -47,14 +47,14 @@ const storyStates = {
     ...['cast-iron', 'sea-salt', 'blue-plate', 'pilot-light'].map(
       (themeName) => ({
         label: `${themeName} blueprint`,
-        args: `theme:${themeName};container__bg_color:!true;container__show_texture:!true;container__texture:blueprint`,
-        expected: `[data-component-theme~="${themeName}"][data-component-texture="blueprint"]`,
+        args: `theme:${themeName};container__show_texture:!true;container__texture:blueprint`,
+        expected: `[data-component-theme~="${themeName}"][data-component-bg="true"][data-component-texture="blueprint"]`,
         texture: true,
       }),
     ),
     {
       label: 'contained layout',
-      args: 'container__style:contained;container__layout:inline;width:wide',
+      args: 'theme:cast-iron;container__style:contained;container__layout:inline;width:wide',
       expected:
         '[data-component-style="contained"][data-component-layout="inline"][data-component-width="wide"]',
       variations: ['dark'],

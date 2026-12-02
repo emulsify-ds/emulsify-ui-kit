@@ -45,17 +45,13 @@ export default {
         container__width: width,
         container__theme: theme,
         container__theme__variation: themeVariation,
+        container__bg_color: Boolean(theme),
         container__texture: container__show_texture
           ? args.container__texture
           : 'none',
       }),
   ),
   argTypes: {
-    container__bg_color: {
-      name: 'Show Background Color',
-      control: 'boolean',
-      table: appearance,
-    },
     ...themeControls,
     container__style: {
       name: 'Container Style',
@@ -130,8 +126,8 @@ export default {
     },
   },
   args: {
-    container__bg_color: true,
     ...themeDefaults,
+    theme: 'pilot-light',
     container__style: fixture.container__style,
     container__layout: fixture.container__layout,
     ...widthDefaults,
