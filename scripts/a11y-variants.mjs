@@ -135,6 +135,12 @@ const storyStates = {
     trigger: '.js-video__play',
     target: '.js-video__placeholder[data-video-dismissed]',
   },
+  'components-pull-quote--pull-quote': {
+    label: 'portrait',
+    args: 'pull_quote__image_layout:portrait',
+    expected:
+      '.container--pull-quote:has(.pull-quote[data-pull-quote-image="portrait"] img)',
+  },
   'components-status--dismissible': {
     trigger: '.js-status__dismiss',
     target: '.js-status__message[hidden]',
