@@ -1,0 +1,62 @@
+$texture-url: '/assets/textures';
+
+@mixin styles {
+  @supports (mask-composite: intersect) {
+    @media screen {
+      .container[data-component-texture] {
+        isolation: isolate;
+
+        &::before {
+          pointer-events: none;
+          content: '';
+          position: absolute;
+          z-index: -1;
+          inset: 0;
+          background-color: var(--container-texture-color, var(--clr-texture));
+        }
+      }
+
+      // Wave tile and blueprint grid from https://github.com/emulsify-ds/emulsify-website.
+      .container[data-component-texture='waves']::before {
+        mask-image:
+          url('#{$texture-url}/waves.png'),
+          linear-gradient(black, 45%, transparent);
+        mask-repeat: repeat, no-repeat;
+        mask-size:
+          300px auto,
+          100% 100%;
+        mask-composite: intersect;
+      }
+
+      .container[data-component-texture='blueprint']::before {
+        mask-image:
+          linear-gradient(black, transparent),
+          linear-gradient(to right, black 1px, transparent 1px),
+          linear-gradient(to bottom, black 1px, transparent 1px);
+        mask-repeat: no-repeat, repeat, repeat;
+        mask-size:
+          100% 100%,
+          20px 20px,
+          20px 20px;
+        mask-composite: intersect, add;
+      }
+
+      .container[data-component-texture='dot-grid']::before {
+        mask-image: url('#{$texture-url}/dot-grid.svg');
+      }
+
+      .container[data-component-texture='contour']::before {
+        mask-image: url('#{$texture-url}/contour.webp');
+        mask-repeat: no-repeat;
+        mask-position: center;
+        mask-size: cover;
+      }
+    }
+  }
+
+  @media (forced-colors: active) {
+    .container[data-component-texture]::before {
+      display: none;
+    }
+  }
+}
