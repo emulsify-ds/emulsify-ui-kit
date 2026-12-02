@@ -8564,6 +8564,7 @@ exports[`Examples/Basic basic 1`] = `
             <dialog
               aria-labelledby="example-header-dialog-heading"
               class="js-offcanvas__dialog offcanvas__dialog"
+              closedby="any"
               data-offcanvas-type="modal"
               id="example-header-dialog"
               open=""
@@ -9618,6 +9619,7 @@ exports[`Examples/Home home 1`] = `
             <dialog
               aria-labelledby="example-header-dialog-heading"
               class="js-offcanvas__dialog offcanvas__dialog"
+              closedby="any"
               data-offcanvas-type="modal"
               id="example-header-dialog"
               open=""
@@ -9739,6 +9741,7 @@ exports[`Examples/Home home 1`] = `
                 <img
                   alt=""
                   class="image"
+                  fetchpriority="high"
                   loading="eager"
                   src="assets/images/example/hero.jpg"
                 />
@@ -38182,6 +38185,7 @@ exports[`src/components/header/header.component.yml CMS attributes 1`] = `
         <dialog
           aria-labelledby="site-header-dialog-heading"
           class="js-offcanvas__dialog offcanvas__dialog"
+          closedby="any"
           data-offcanvas-type="modal"
           id="site-header-dialog"
           open=""
@@ -38513,6 +38517,7 @@ exports[`src/components/header/header.component.yml base_class = renamed 1`] = `
         <dialog
           aria-labelledby="site-header-dialog-heading"
           class="js-offcanvas__dialog offcanvas__dialog"
+          closedby="any"
           data-offcanvas-type="modal"
           id="site-header-dialog"
           open=""
@@ -38844,6 +38849,7 @@ exports[`src/components/header/header.component.yml blockname = parent 1`] = `
         <dialog
           aria-labelledby="site-header-dialog-heading"
           class="js-offcanvas__dialog offcanvas__dialog"
+          closedby="any"
           data-offcanvas-type="modal"
           id="site-header-dialog"
           open=""
@@ -39176,6 +39182,7 @@ exports[`src/components/header/header.component.yml header__theme = "blue-plate"
         <dialog
           aria-labelledby="site-header-dialog-heading"
           class="js-offcanvas__dialog offcanvas__dialog"
+          closedby="any"
           data-offcanvas-type="modal"
           id="site-header-dialog"
           open=""
@@ -39508,6 +39515,7 @@ exports[`src/components/header/header.component.yml header__theme = "cast-iron" 
         <dialog
           aria-labelledby="site-header-dialog-heading"
           class="js-offcanvas__dialog offcanvas__dialog"
+          closedby="any"
           data-offcanvas-type="modal"
           id="site-header-dialog"
           open=""
@@ -39840,6 +39848,7 @@ exports[`src/components/header/header.component.yml header__theme = "pilot-light
         <dialog
           aria-labelledby="site-header-dialog-heading"
           class="js-offcanvas__dialog offcanvas__dialog"
+          closedby="any"
           data-offcanvas-type="modal"
           id="site-header-dialog"
           open=""
@@ -40172,6 +40181,7 @@ exports[`src/components/header/header.component.yml header__theme = "sea-salt" 1
         <dialog
           aria-labelledby="site-header-dialog-heading"
           class="js-offcanvas__dialog offcanvas__dialog"
+          closedby="any"
           data-offcanvas-type="modal"
           id="site-header-dialog"
           open=""
@@ -40503,6 +40513,7 @@ exports[`src/components/header/header.component.yml header__theme = null 1`] = `
         <dialog
           aria-labelledby="site-header-dialog-heading"
           class="js-offcanvas__dialog offcanvas__dialog"
+          closedby="any"
           data-offcanvas-type="modal"
           id="site-header-dialog"
           open=""
@@ -40835,6 +40846,7 @@ exports[`src/components/header/header.component.yml header__theme__variation = "
         <dialog
           aria-labelledby="site-header-dialog-heading"
           class="js-offcanvas__dialog offcanvas__dialog"
+          closedby="any"
           data-offcanvas-type="modal"
           id="site-header-dialog"
           open=""
@@ -41167,6 +41179,7 @@ exports[`src/components/header/header.component.yml header__theme__variation = "
         <dialog
           aria-labelledby="site-header-dialog-heading"
           class="js-offcanvas__dialog offcanvas__dialog"
+          closedby="any"
           data-offcanvas-type="modal"
           id="site-header-dialog"
           open=""
@@ -41498,6 +41511,7 @@ exports[`src/components/header/header.component.yml header__theme__variation = n
         <dialog
           aria-labelledby="site-header-dialog-heading"
           class="js-offcanvas__dialog offcanvas__dialog"
+          closedby="any"
           data-offcanvas-type="modal"
           id="site-header-dialog"
           open=""
@@ -41829,6 +41843,7 @@ exports[`src/components/header/header.component.yml schema args 1`] = `
         <dialog
           aria-labelledby="site-header-dialog-heading"
           class="js-offcanvas__dialog offcanvas__dialog"
+          closedby="any"
           data-offcanvas-type="modal"
           id="site-header-dialog"
           open=""
@@ -56447,6 +56462,7 @@ exports[`src/components/offcanvas/offcanvas.component.yml offcanvas__type = "mod
     <dialog
       aria-labelledby="offcanvas-workshop-details-heading"
       class="js-offcanvas__dialog offcanvas__dialog"
+      closedby="any"
       data-offcanvas-type="modal"
       id="offcanvas-workshop-details"
       open=""

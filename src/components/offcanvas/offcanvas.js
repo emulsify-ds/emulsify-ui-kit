@@ -2,11 +2,11 @@
  * @file Enhances each .js-offcanvas with a .js-offcanvas__trigger, a
  * .js-offcanvas__dialog, and a .js-offcanvas__close control. Reads
  * data-offcanvas-type to choose a modal or pane and publishes
- * data-offcanvas-ready for the header. Moves focus into the dialog, wraps
- * modal Tab navigation, and restores the trigger on close. Coordinates
- * Escape with native dialog behavior and keeps the trigger's ARIA state
- * synchronized. Drupal.behaviors and once() scope enhancement and unload
- * cleanup to each instance.
+ * data-offcanvas-ready for the header. Moves focus into the dialog and lets
+ * the browser manage modal keyboard navigation and dismissal. Supplies pane
+ * Escape handling, a backdrop click fallback, and trigger focus when the
+ * browser leaves focus on the body or in the closed dialog. Drupal.behaviors
+ * and once() scope the trigger's ARIA state and cleanup to each instance.
  */
 
 Drupal.behaviors.emulsifyOffcanvas =
@@ -19,56 +19,6 @@ Drupal.behaviors.emulsifyOffcanvas =
     const selector = '.js-offcanvas';
     const behaviorId = 'emulsify-offcanvas';
     const cleanupByInstance = new WeakMap();
-    const formControls = new Set(['button', 'input', 'select', 'textarea']);
-    const defaultTabStops = new Set(['iframe', 'summary']);
-
-    /**
-     * Finds controls available to Tab navigation in the open dialog.
-     *
-     * @param {Element} element - Descendant being checked for keyboard focus.
-     * @returns {boolean} Whether the element can participate in the tab sequence.
-     */
-    function isTabStop(element) {
-      const { localName, tabIndex } = element;
-      if (tabIndex < 0 || element.disabled) return false;
-      if (
-        !element.hasAttribute('tabindex') &&
-        !element.hasAttribute('contenteditable') &&
-        !defaultTabStops.has(localName) &&
-        !formControls.has(localName) &&
-        !(['a', 'area'].includes(localName) && element.hasAttribute('href')) &&
-        !(['audio', 'video'].includes(localName) && element.controls)
-      )
-        return false;
-
-      for (let parent = element; parent; parent = parent.parentElement) {
-        // Hidden or inert regions keep all their descendants out of the tab order.
-        if (parent.hidden || parent.inert || parent.hasAttribute('inert'))
-          return false;
-        if (
-          formControls.has(localName) &&
-          parent.localName === 'fieldset' &&
-          parent.disabled
-        ) {
-          // A disabled fieldset leaves its first legend's controls available.
-          const legend = [...parent.children].find(
-            /**
-             * Identifies the legend that can exempt a control from group disabling.
-             *
-             * @param {Element} child - Direct child of the disabled fieldset.
-             * @returns {boolean} Whether the child is a legend.
-             */
-            (child) => child.localName === 'legend',
-          );
-          if (!legend?.contains(element)) return false;
-        }
-      }
-      // The layout check keeps the fallback available on older browsers.
-      return (
-        element.checkVisibility?.({ visibilityProperty: true }) ??
-        element.getClientRects().length > 0
-      );
-    }
 
     /**
      * Resolves the nearest dialog so nested dialogs handle their own keyboard input.
@@ -93,26 +43,6 @@ Drupal.behaviors.emulsifyOffcanvas =
       const wrappers = [...context.querySelectorAll(selector)];
       if (context.matches?.(selector)) wrappers.unshift(context);
       return wrappers;
-    }
-
-    /**
-     * Keeps Tab focus within the modal when it reaches either edge.
-     *
-     * @param {KeyboardEvent} event - Tab key event including its direction.
-     * @param {HTMLDialogElement} dialog - Open modal containing the tab sequence.
-     */
-    function wrapModalTab(event, dialog) {
-      // Native modality keeps page controls inert. Wrap the edges before
-      // Chrome moves focus from the dialog to its browser chrome.
-      const tabbable = [...dialog.getElementsByTagName('*')].filter(isTabStop);
-      const first = tabbable[0];
-      const last = tabbable.at(-1);
-      const from = event.shiftKey ? first : last;
-      const to = event.shiftKey ? last : first;
-      if (to && dialog.ownerDocument.activeElement === from) {
-        event.preventDefault();
-        to.focus();
-      }
     }
 
     /**
@@ -167,12 +97,8 @@ Drupal.behaviors.emulsifyOffcanvas =
             return;
           }
 
-          if (modal) {
-            dialog.showModal();
-            dialog.setAttribute('aria-modal', 'true');
-          } else {
-            dialog.show();
-          }
+          if (modal) dialog.showModal();
+          else dialog.show();
           setExpanded(true);
           // Honor the author's autofocus target before using the Close control.
           const initialFocus = [...dialog.getElementsByTagName('*')].find(
@@ -200,68 +126,63 @@ Drupal.behaviors.emulsifyOffcanvas =
         { signal },
       );
 
-      /**
-       * Closes a non-modal pane when focus is inside it or on its trigger.
-       *
-       * @param {KeyboardEvent} event - Key pressed in the pane or on its trigger.
-       */
-      const closePaneOnEscape = (event) => {
-        if (!modal && event.key === 'Escape' && dialog.open) {
+      if (!modal) {
+        /**
+         * Closes a non-modal pane when focus is inside it or on its trigger.
+         *
+         * @param {KeyboardEvent} event - Key pressed in the pane or on its trigger.
+         */
+        const closePaneOnEscape = (event) => {
+          if (event.defaultPrevented || event.key !== 'Escape' || !dialog.open)
+            return;
+          // A nested dialog handles its own Escape key.
+          if (
+            event.currentTarget === dialog &&
+            owningDialog(event.target) !== dialog
+          )
+            return;
           event.preventDefault();
           dialog.close();
-        }
-      };
-      trigger.addEventListener('keydown', closePaneOnEscape, { signal });
-      dialog.addEventListener(
-        'keydown',
-        /**
-         * Handles keyboard events that belong to this dialog.
-         *
-         * @param {KeyboardEvent} event - Key event bubbling through the dialog.
-         */
-        (event) => {
-          // Keep handled events and events from nested dialogs local to their source.
-          if (event.defaultPrevented || owningDialog(event.target) !== dialog)
-            return;
-          closePaneOnEscape(event);
-          if (modal && event.key === 'Tab' && dialog.open)
-            wrapModalTab(event, dialog);
-        },
-        { signal },
-      );
-
-      dialog.addEventListener(
-        'click',
-        /**
-         * Closes the modal when the click lands on its backdrop.
-         *
-         * @param {MouseEvent} event - Click whose coordinates distinguish the backdrop.
-         */
-        (event) => {
-          // A native backdrop click also targets the dialog element.
-          if (!modal || event.target !== dialog || !dialog.open) return;
-          const { left, right, top, bottom } = dialog.getBoundingClientRect();
-          const { clientX, clientY } = event;
-          if (
-            clientX < left ||
-            clientX > right ||
-            clientY < top ||
-            clientY > bottom
-          )
-            dialog.close();
-        },
-        { signal },
-      );
+        };
+        trigger.addEventListener('keydown', closePaneOnEscape, { signal });
+        dialog.addEventListener('keydown', closePaneOnEscape, { signal });
+      } else if (!('closedBy' in HTMLDialogElement.prototype)) {
+        dialog.addEventListener(
+          'click',
+          /**
+           * Supplies light dismiss where the browser lacks the closedby attribute.
+           *
+           * @param {MouseEvent} event - Click whose coordinates distinguish the backdrop.
+           */
+          (event) => {
+            // The backdrop and the dialog's own padding both target the dialog.
+            if (event.target !== dialog || !dialog.open) return;
+            const { left, right, top, bottom } = dialog.getBoundingClientRect();
+            const { clientX, clientY } = event;
+            if (
+              clientX < left ||
+              clientX > right ||
+              clientY < top ||
+              clientY > bottom
+            )
+              dialog.close();
+          },
+          { signal },
+        );
+      }
 
       dialog.addEventListener(
         'close',
-        /** Resets the closed dialog's ARIA state and returns focus to its trigger. */
+        /** Resets the trigger state and supplies a focus return fallback. */
         () => {
           // A queued close event can arrive after the user has reopened the dialog.
           if (dialog.open) return;
-          dialog.removeAttribute('aria-modal');
           setExpanded(false);
-          trigger.focus();
+          // A pointer click does not always focus the trigger before the dialog
+          // opens. Keep the browser's restored focus when it has found a target.
+          const { activeElement, body } = dialog.ownerDocument;
+          if (activeElement === body || dialog.contains(activeElement))
+            trigger.focus({ preventScroll: true });
         },
         { signal },
       );
@@ -274,7 +195,6 @@ Drupal.behaviors.emulsifyOffcanvas =
           controller.abort();
           if (dialog.open) dialog.close();
           dialog.open = true;
-          dialog.removeAttribute('aria-modal');
           close.hidden = true;
           trigger.hidden = true;
           trigger.setAttribute('aria-expanded', 'false');
