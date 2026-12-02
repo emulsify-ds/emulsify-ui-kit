@@ -30,7 +30,7 @@ $texture-url: '/assets/textures';
         &::before {
           mask-image:
             url('#{$texture-url}/waves.png'),
-            linear-gradient(black, 75%, transparent);
+            linear-gradient(black, 100%, transparent);
           mask-repeat: repeat, no-repeat;
           mask-size:
             400px,
