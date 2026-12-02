@@ -1,6 +1,6 @@
 $schema: https://git.drupalcode.org/project/drupal/-/raw/HEAD/core/assets/schemas/v1/metadata.schema.json
 name: Banner
-description: Introduces a section with copy, actions, and optional responsive media.
+description: Pairs copy and actions in a panel with optional media on a textured section.
 group: Components
 status: stable
 props:
@@ -33,13 +33,14 @@ props:
     banner__ctas:
       type: [array, 'null']
       title: Actions
-      description: Up to two destinations in order of priority.
+      description: Up to two destinations. One renders as a primary action. Two render as links, each with an icon on the right.
       default: []
       maxItems: 2
       examples:
         - - content: Explore workshops
             url: /workshops
-            icon: arrow-right
+          - content: See library hours
+            url: /hours
       items:
         type: object
         required: [content, url]
@@ -63,17 +64,25 @@ props:
       title: Media alignment
       description: Side of the copy on which the media is placed in the wider layout.
       enum: [left, right, null]
-      default: right
+      default: left
+    banner__media_type:
+      type: [string, 'null']
+      title: Media type
+      description: Show an image, video, or no media. A supplied media slot takes precedence.
+      enum: [image, video, none, null]
+      default: image
     banner__image__src:
       type: [string, 'null']
       title: Image URL
-      description: Source of the image with an optional responsive source set.
+      description: Image URL when Media Type is Image.
       default: null
+      examples: ['assets/images/example/basic-camera-image.png']
     banner__image__alt:
       type: [string, 'null']
       title: Alternative text
       description: Text alternative to a meaningful image.
       default: null
+      examples: ['A film camera on a tripod']
     banner__image__decorative:
       type: [boolean, 'null']
       title: Decorative image
@@ -87,23 +96,30 @@ props:
     banner__image__sizes:
       type: [string, 'null']
       title: Image sizes
-      description: Slot widths for the responsive image candidates.
+      description: Slot widths for responsive image candidates, with a default of 100vw when a source set is supplied.
       default: null
     banner__image__width:
       type: [integer, 'null']
       title: Image width
       description: Intrinsic image width in pixels.
       default: null
+      examples: [847]
     banner__image__height:
       type: [integer, 'null']
       title: Image height
       description: Intrinsic image height in pixels.
       default: null
+      examples: [451]
     banner__video__sources:
       type: [array, 'null']
       title: Video sources
-      description: Ordered HTML video source URLs with optional media types.
+      description: Ordered source URLs with optional media types when Media Type is Video.
       default: []
+      examples:
+        - - src: https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4
+            type: video/mp4
+          - src: https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.webm
+            type: video/webm
       items:
         type: object
         required: [src]
@@ -117,11 +133,18 @@ props:
       title: Video title
       description: Accessible name of the video player.
       default: 'Banner video'
+      examples: ['Bee on a flower']
     banner__video__tracks:
       type: [array, 'null']
       title: Video tracks
       description: Captions, subtitles, or other WebVTT tracks for the video.
       default: []
+      examples:
+        - - src: assets/video/flower.en.vtt
+            kind: captions
+            srclang: en
+            label: English
+            default: true
       items:
         type: object
         required: [src]
@@ -139,8 +162,14 @@ props:
     banner__video__poster:
       type: [string, 'null']
       title: Video poster
-      description: Native image shown before playback.
+      description: Native image shown before playback and used as artwork for the optional play overlay.
       default: null
+      examples: ['assets/images/example/basic-camera-image.png']
+    banner__video__show_placeholder:
+      type: [boolean, 'null']
+      title: Show video placeholder
+      description: Offer a play overlay before video playback when JavaScript is available.
+      default: false
     banner__id:
       type: [string, integer, 'null']
       title: Anchor suffix
@@ -155,7 +184,7 @@ props:
     banner__theme:
       type: [string, 'null']
       title: Theme
-      description: Named theme. Omit both theme props to inherit the surrounding theme.
+      description: Cast Iron, Sea Salt, Blue Plate, or Pilot Light. Omit both theme props to inherit the surrounding theme.
       enum: [cast-iron, sea-salt, blue-plate, pilot-light, null]
     banner__theme__variation:
       type: [string, 'null']
@@ -167,15 +196,21 @@ props:
       title: Section background
       description: Paint the section with the current theme background.
       default: true
+    banner__texture:
+      type: [string, 'null']
+      title: Texture
+      description: Decorative pattern on the section background. Use none for a plain background.
+      enum: [none, waves, blueprint, dot-grid, contour, null]
+      default: dot-grid
     banner__spacing:
       type: [string, 'null']
       title: Spacing
       description: Section spacing preset from Container.
-      default: one
+      default: two
     banner__container__modifiers:
       type: [array, 'null']
       title: Container modifiers
-      description: BEM modifiers applied to the section.
+      description: Additional BEM modifiers applied to the section alongside the banner modifier.
       items:
         type: string
       default: []
@@ -222,7 +257,7 @@ props:
 slots:
   banner__media_content:
     title: Media content
-    description: Media markup that replaces the built-in image or video.
+    description: Media markup that replaces the built-in media regardless of the selected type.
   banner__media_caption_content:
     title: Media caption
     description: Optional visible caption related to the rendered media.
