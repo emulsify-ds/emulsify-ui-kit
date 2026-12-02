@@ -79,6 +79,12 @@ const storyStates = {
         expected: `${bannerTexture}[data-component-theme~="${themeName}"]:has(.banner[data-banner-style="${style}"])`,
       })),
     ),
+    ...themeNames.map((themeName) => ({
+      ...bannerPreview,
+      label: `${themeName} overlay video`,
+      args: `theme:${themeName};banner__style:overlay;banner__media_type:video`,
+      expected: `${bannerTexture}[data-component-theme~="${themeName}"]:has(> .banner__background .js-video__toggle:not([hidden]))`,
+    })),
     {
       ...bannerPreview,
       label: 'video placeholder activated',

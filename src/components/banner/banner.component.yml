@@ -55,22 +55,16 @@ props:
             enum: [left, right, null]
     banner__alignment:
       type: [string, 'null']
-      title: Copy alignment
-      description: Alignment of the copy and actions.
+      title: Banner alignment
+      description: Alignment of the copy and actions. Also positions the Overlay panel at wider widths.
       enum: [left, center, right, null]
       default: left
     banner__style:
       type: [string, 'null']
       title: Banner style
-      description: Color Block places media beside the panel. Overlay fills the section background with a decorative image.
+      description: Color Block places media beside the panel. Overlay fills the section background with a decorative image or muted, looping video.
       enum: [color-block, overlay, null]
       default: color-block
-    banner__media_alignment:
-      type: [string, 'null']
-      title: Media alignment
-      description: Side of the copy on which the media is placed in the wider layout.
-      enum: [left, right, null]
-      default: left
     banner__media_type:
       type: [string, 'null']
       title: Media type
@@ -143,7 +137,7 @@ props:
     banner__video__tracks:
       type: [array, 'null']
       title: Video tracks
-      description: Captions, subtitles, or other WebVTT tracks for the video.
+      description: Captions, subtitles, or other WebVTT tracks for Color Block video.
       default: []
       examples:
         - - src: assets/video/flower.en.vtt

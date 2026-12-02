@@ -22996,7 +22996,6 @@ exports[`src/components/banner/banner.component.yml CMS attributes 1`] = `
       <div
         class="banner"
         data-banner-alignment="left"
-        data-banner-media-alignment="left"
         data-banner-style="color-block"
       >
         <div
@@ -23102,7 +23101,6 @@ exports[`src/components/banner/banner.component.yml banner__alignment = "center"
       <div
         class="banner"
         data-banner-alignment="center"
-        data-banner-media-alignment="left"
         data-banner-style="color-block"
       >
         <div
@@ -23208,7 +23206,6 @@ exports[`src/components/banner/banner.component.yml banner__alignment = "left" 1
       <div
         class="banner"
         data-banner-alignment="left"
-        data-banner-media-alignment="left"
         data-banner-style="color-block"
       >
         <div
@@ -23314,7 +23311,6 @@ exports[`src/components/banner/banner.component.yml banner__alignment = "right" 
       <div
         class="banner"
         data-banner-alignment="right"
-        data-banner-media-alignment="left"
         data-banner-style="color-block"
       >
         <div
@@ -23420,7 +23416,6 @@ exports[`src/components/banner/banner.component.yml banner__alignment = null 1`]
       <div
         class="banner"
         data-banner-alignment="left"
-        data-banner-media-alignment="left"
         data-banner-style="color-block"
       >
         <div
@@ -23526,7 +23521,6 @@ exports[`src/components/banner/banner.component.yml banner__heading_level = 2 1`
       <div
         class="banner"
         data-banner-alignment="left"
-        data-banner-media-alignment="left"
         data-banner-style="color-block"
       >
         <div
@@ -23632,7 +23626,6 @@ exports[`src/components/banner/banner.component.yml banner__heading_level = 3 1`
       <div
         class="banner"
         data-banner-alignment="left"
-        data-banner-media-alignment="left"
         data-banner-style="color-block"
       >
         <div
@@ -23738,7 +23731,6 @@ exports[`src/components/banner/banner.component.yml banner__heading_level = 4 1`
       <div
         class="banner"
         data-banner-alignment="left"
-        data-banner-media-alignment="left"
         data-banner-style="color-block"
       >
         <div
@@ -23844,7 +23836,6 @@ exports[`src/components/banner/banner.component.yml banner__heading_level = 5 1`
       <div
         class="banner"
         data-banner-alignment="left"
-        data-banner-media-alignment="left"
         data-banner-style="color-block"
       >
         <div
@@ -23950,7 +23941,6 @@ exports[`src/components/banner/banner.component.yml banner__heading_level = 6 1`
       <div
         class="banner"
         data-banner-alignment="left"
-        data-banner-media-alignment="left"
         data-banner-style="color-block"
       >
         <div
@@ -24056,325 +24046,6 @@ exports[`src/components/banner/banner.component.yml banner__heading_level = null
       <div
         class="banner"
         data-banner-alignment="left"
-        data-banner-media-alignment="left"
-        data-banner-style="color-block"
-      >
-        <div
-          class="banner__content"
-        >
-          <p
-            class="banner__overline"
-          >
-            Library programs
-          </p>
-          <h2
-            class="banner__heading banner__heading--h2 heading"
-            data-heading-style="h2"
-          >
-            Make room for creativity
-          </h2>
-          <div
-            class="banner__text"
-          >
-            Try a hands-on activity and learn to use equipment in the library workshop.
-          </div>
-          <div
-            class="banner__actions"
-          >
-            <a
-              class="cta cta--link"
-              data-cta-variant="link"
-              href="/workshops"
-            >
-              <span
-                class="cta__label"
-              >
-                Explore workshops
-              </span>
-              <svg
-                aria-hidden="true"
-                class="cta__icon icon"
-                focusable="false"
-                viewBox="0 0 48 48"
-              >
-                <path
-                  d="M22.95 38.9q-.4-.4-.4-1.05t.4-1.05l11.3-11.3H9.5q-.65 0-1.075-.425Q8 24.65 8 24q0-.65.425-1.075Q8.85 22.5 9.5 22.5h24.75l-11.3-11.3q-.4-.4-.4-1.075 0-.675.4-1.075.4-.4 1.05-.4t1.05.4l13.9 13.9q.25.25.35.5.1.25.1.55 0 .25-.1.525t-.35.525l-13.9 13.9q-.4.4-1.05.375-.65-.025-1.05-.425Z"
-                />
-              </svg>
-            </a>
-            <a
-              class="cta cta--link"
-              data-cta-variant="link"
-              href="/hours"
-            >
-              <span
-                class="cta__label"
-              >
-                See library hours
-              </span>
-              <svg
-                aria-hidden="true"
-                class="cta__icon icon"
-                focusable="false"
-                viewBox="0 0 48 48"
-              >
-                <path
-                  d="M22.95 38.9q-.4-.4-.4-1.05t.4-1.05l11.3-11.3H9.5q-.65 0-1.075-.425Q8 24.65 8 24q0-.65.425-1.075Q8.85 22.5 9.5 22.5h24.75l-11.3-11.3q-.4-.4-.4-1.075 0-.675.4-1.075.4-.4 1.05-.4t1.05.4l13.9 13.9q.25.25.35.5.1.25.1.55 0 .25-.1.525t-.35.525l-13.9 13.9q-.4.4-1.05.375-.65-.025-1.05-.425Z"
-                />
-              </svg>
-            </a>
-          </div>
-        </div>
-        <div
-          class="banner__media"
-        >
-          <img
-            alt="A film camera on a tripod"
-            class="image"
-            height="451"
-            loading="eager"
-            src="assets/images/example/basic-camera-image.png"
-            width="847"
-          />
-        </div>
-      </div>
-    </div>
-  </section>
-</DocumentFragment>
-`;
-
-exports[`src/components/banner/banner.component.yml banner__media_alignment = "left" 1`] = `
-<DocumentFragment>
-  <section
-    class="container container--banner container--with-bg js-container"
-    data-align-container-intro="left"
-    data-component-alignment="center"
-    data-component-bg="true"
-    data-component-layout="stacked"
-    data-component-spacing="two"
-    data-component-style="none"
-    data-component-texture="dot-grid"
-    data-component-width="wide"
-  >
-    <div
-      class="container__inner"
-    >
-      <div
-        class="banner"
-        data-banner-alignment="left"
-        data-banner-media-alignment="left"
-        data-banner-style="color-block"
-      >
-        <div
-          class="banner__content"
-        >
-          <p
-            class="banner__overline"
-          >
-            Library programs
-          </p>
-          <h2
-            class="banner__heading banner__heading--h2 heading"
-            data-heading-style="h2"
-          >
-            Make room for creativity
-          </h2>
-          <div
-            class="banner__text"
-          >
-            Try a hands-on activity and learn to use equipment in the library workshop.
-          </div>
-          <div
-            class="banner__actions"
-          >
-            <a
-              class="cta cta--link"
-              data-cta-variant="link"
-              href="/workshops"
-            >
-              <span
-                class="cta__label"
-              >
-                Explore workshops
-              </span>
-              <svg
-                aria-hidden="true"
-                class="cta__icon icon"
-                focusable="false"
-                viewBox="0 0 48 48"
-              >
-                <path
-                  d="M22.95 38.9q-.4-.4-.4-1.05t.4-1.05l11.3-11.3H9.5q-.65 0-1.075-.425Q8 24.65 8 24q0-.65.425-1.075Q8.85 22.5 9.5 22.5h24.75l-11.3-11.3q-.4-.4-.4-1.075 0-.675.4-1.075.4-.4 1.05-.4t1.05.4l13.9 13.9q.25.25.35.5.1.25.1.55 0 .25-.1.525t-.35.525l-13.9 13.9q-.4.4-1.05.375-.65-.025-1.05-.425Z"
-                />
-              </svg>
-            </a>
-            <a
-              class="cta cta--link"
-              data-cta-variant="link"
-              href="/hours"
-            >
-              <span
-                class="cta__label"
-              >
-                See library hours
-              </span>
-              <svg
-                aria-hidden="true"
-                class="cta__icon icon"
-                focusable="false"
-                viewBox="0 0 48 48"
-              >
-                <path
-                  d="M22.95 38.9q-.4-.4-.4-1.05t.4-1.05l11.3-11.3H9.5q-.65 0-1.075-.425Q8 24.65 8 24q0-.65.425-1.075Q8.85 22.5 9.5 22.5h24.75l-11.3-11.3q-.4-.4-.4-1.075 0-.675.4-1.075.4-.4 1.05-.4t1.05.4l13.9 13.9q.25.25.35.5.1.25.1.55 0 .25-.1.525t-.35.525l-13.9 13.9q-.4.4-1.05.375-.65-.025-1.05-.425Z"
-                />
-              </svg>
-            </a>
-          </div>
-        </div>
-        <div
-          class="banner__media"
-        >
-          <img
-            alt="A film camera on a tripod"
-            class="image"
-            height="451"
-            loading="eager"
-            src="assets/images/example/basic-camera-image.png"
-            width="847"
-          />
-        </div>
-      </div>
-    </div>
-  </section>
-</DocumentFragment>
-`;
-
-exports[`src/components/banner/banner.component.yml banner__media_alignment = "right" 1`] = `
-<DocumentFragment>
-  <section
-    class="container container--banner container--with-bg js-container"
-    data-align-container-intro="left"
-    data-component-alignment="center"
-    data-component-bg="true"
-    data-component-layout="stacked"
-    data-component-spacing="two"
-    data-component-style="none"
-    data-component-texture="dot-grid"
-    data-component-width="wide"
-  >
-    <div
-      class="container__inner"
-    >
-      <div
-        class="banner"
-        data-banner-alignment="left"
-        data-banner-media-alignment="right"
-        data-banner-style="color-block"
-      >
-        <div
-          class="banner__content"
-        >
-          <p
-            class="banner__overline"
-          >
-            Library programs
-          </p>
-          <h2
-            class="banner__heading banner__heading--h2 heading"
-            data-heading-style="h2"
-          >
-            Make room for creativity
-          </h2>
-          <div
-            class="banner__text"
-          >
-            Try a hands-on activity and learn to use equipment in the library workshop.
-          </div>
-          <div
-            class="banner__actions"
-          >
-            <a
-              class="cta cta--link"
-              data-cta-variant="link"
-              href="/workshops"
-            >
-              <span
-                class="cta__label"
-              >
-                Explore workshops
-              </span>
-              <svg
-                aria-hidden="true"
-                class="cta__icon icon"
-                focusable="false"
-                viewBox="0 0 48 48"
-              >
-                <path
-                  d="M22.95 38.9q-.4-.4-.4-1.05t.4-1.05l11.3-11.3H9.5q-.65 0-1.075-.425Q8 24.65 8 24q0-.65.425-1.075Q8.85 22.5 9.5 22.5h24.75l-11.3-11.3q-.4-.4-.4-1.075 0-.675.4-1.075.4-.4 1.05-.4t1.05.4l13.9 13.9q.25.25.35.5.1.25.1.55 0 .25-.1.525t-.35.525l-13.9 13.9q-.4.4-1.05.375-.65-.025-1.05-.425Z"
-                />
-              </svg>
-            </a>
-            <a
-              class="cta cta--link"
-              data-cta-variant="link"
-              href="/hours"
-            >
-              <span
-                class="cta__label"
-              >
-                See library hours
-              </span>
-              <svg
-                aria-hidden="true"
-                class="cta__icon icon"
-                focusable="false"
-                viewBox="0 0 48 48"
-              >
-                <path
-                  d="M22.95 38.9q-.4-.4-.4-1.05t.4-1.05l11.3-11.3H9.5q-.65 0-1.075-.425Q8 24.65 8 24q0-.65.425-1.075Q8.85 22.5 9.5 22.5h24.75l-11.3-11.3q-.4-.4-.4-1.075 0-.675.4-1.075.4-.4 1.05-.4t1.05.4l13.9 13.9q.25.25.35.5.1.25.1.55 0 .25-.1.525t-.35.525l-13.9 13.9q-.4.4-1.05.375-.65-.025-1.05-.425Z"
-                />
-              </svg>
-            </a>
-          </div>
-        </div>
-        <div
-          class="banner__media"
-        >
-          <img
-            alt="A film camera on a tripod"
-            class="image"
-            height="451"
-            loading="eager"
-            src="assets/images/example/basic-camera-image.png"
-            width="847"
-          />
-        </div>
-      </div>
-    </div>
-  </section>
-</DocumentFragment>
-`;
-
-exports[`src/components/banner/banner.component.yml banner__media_alignment = null 1`] = `
-<DocumentFragment>
-  <section
-    class="container container--banner container--with-bg js-container"
-    data-align-container-intro="left"
-    data-component-alignment="center"
-    data-component-bg="true"
-    data-component-layout="stacked"
-    data-component-spacing="two"
-    data-component-style="none"
-    data-component-texture="dot-grid"
-    data-component-width="wide"
-  >
-    <div
-      class="container__inner"
-    >
-      <div
-        class="banner"
-        data-banner-alignment="left"
-        data-banner-media-alignment="left"
         data-banner-style="color-block"
       >
         <div
@@ -24480,7 +24151,6 @@ exports[`src/components/banner/banner.component.yml banner__media_type = "image"
       <div
         class="banner"
         data-banner-alignment="left"
-        data-banner-media-alignment="left"
         data-banner-style="color-block"
       >
         <div
@@ -24586,7 +24256,6 @@ exports[`src/components/banner/banner.component.yml banner__media_type = "none" 
       <div
         class="banner"
         data-banner-alignment="left"
-        data-banner-media-alignment="left"
         data-banner-style="color-block"
       >
         <div
@@ -24680,7 +24349,6 @@ exports[`src/components/banner/banner.component.yml banner__media_type = "video"
       <div
         class="banner"
         data-banner-alignment="left"
-        data-banner-media-alignment="left"
         data-banner-style="color-block"
       >
         <div
@@ -24815,7 +24483,6 @@ exports[`src/components/banner/banner.component.yml banner__media_type = null 1`
       <div
         class="banner"
         data-banner-alignment="left"
-        data-banner-media-alignment="left"
         data-banner-style="color-block"
       >
         <div
@@ -24921,7 +24588,6 @@ exports[`src/components/banner/banner.component.yml banner__style = "color-block
       <div
         class="banner"
         data-banner-alignment="left"
-        data-banner-media-alignment="left"
         data-banner-style="color-block"
       >
         <div
@@ -25039,7 +24705,6 @@ exports[`src/components/banner/banner.component.yml banner__style = "overlay" 1`
       <div
         class="banner"
         data-banner-alignment="left"
-        data-banner-media-alignment="left"
         data-banner-style="overlay"
       >
         <div
@@ -25133,7 +24798,6 @@ exports[`src/components/banner/banner.component.yml banner__style = null 1`] = `
       <div
         class="banner"
         data-banner-alignment="left"
-        data-banner-media-alignment="left"
         data-banner-style="color-block"
       >
         <div
@@ -25239,7 +24903,6 @@ exports[`src/components/banner/banner.component.yml banner__texture = "blueprint
       <div
         class="banner"
         data-banner-alignment="left"
-        data-banner-media-alignment="left"
         data-banner-style="color-block"
       >
         <div
@@ -25345,7 +25008,6 @@ exports[`src/components/banner/banner.component.yml banner__texture = "contour" 
       <div
         class="banner"
         data-banner-alignment="left"
-        data-banner-media-alignment="left"
         data-banner-style="color-block"
       >
         <div
@@ -25451,7 +25113,6 @@ exports[`src/components/banner/banner.component.yml banner__texture = "dot-grid"
       <div
         class="banner"
         data-banner-alignment="left"
-        data-banner-media-alignment="left"
         data-banner-style="color-block"
       >
         <div
@@ -25556,7 +25217,6 @@ exports[`src/components/banner/banner.component.yml banner__texture = "none" 1`]
       <div
         class="banner"
         data-banner-alignment="left"
-        data-banner-media-alignment="left"
         data-banner-style="color-block"
       >
         <div
@@ -25662,7 +25322,6 @@ exports[`src/components/banner/banner.component.yml banner__texture = "waves" 1`
       <div
         class="banner"
         data-banner-alignment="left"
-        data-banner-media-alignment="left"
         data-banner-style="color-block"
       >
         <div
@@ -25768,7 +25427,6 @@ exports[`src/components/banner/banner.component.yml banner__texture = null 1`] =
       <div
         class="banner"
         data-banner-alignment="left"
-        data-banner-media-alignment="left"
         data-banner-style="color-block"
       >
         <div
@@ -25875,7 +25533,6 @@ exports[`src/components/banner/banner.component.yml banner__theme = "blue-plate"
       <div
         class="banner"
         data-banner-alignment="left"
-        data-banner-media-alignment="left"
         data-banner-style="color-block"
       >
         <div
@@ -25982,7 +25639,6 @@ exports[`src/components/banner/banner.component.yml banner__theme = "cast-iron" 
       <div
         class="banner"
         data-banner-alignment="left"
-        data-banner-media-alignment="left"
         data-banner-style="color-block"
       >
         <div
@@ -26089,7 +25745,6 @@ exports[`src/components/banner/banner.component.yml banner__theme = "pilot-light
       <div
         class="banner"
         data-banner-alignment="left"
-        data-banner-media-alignment="left"
         data-banner-style="color-block"
       >
         <div
@@ -26196,7 +25851,6 @@ exports[`src/components/banner/banner.component.yml banner__theme = "sea-salt" 1
       <div
         class="banner"
         data-banner-alignment="left"
-        data-banner-media-alignment="left"
         data-banner-style="color-block"
       >
         <div
@@ -26302,7 +25956,6 @@ exports[`src/components/banner/banner.component.yml banner__theme = null 1`] = `
       <div
         class="banner"
         data-banner-alignment="left"
-        data-banner-media-alignment="left"
         data-banner-style="color-block"
       >
         <div
@@ -26409,7 +26062,6 @@ exports[`src/components/banner/banner.component.yml banner__theme__variation = "
       <div
         class="banner"
         data-banner-alignment="left"
-        data-banner-media-alignment="left"
         data-banner-style="color-block"
       >
         <div
@@ -26516,7 +26168,6 @@ exports[`src/components/banner/banner.component.yml banner__theme__variation = "
       <div
         class="banner"
         data-banner-alignment="left"
-        data-banner-media-alignment="left"
         data-banner-style="color-block"
       >
         <div
@@ -26622,7 +26273,6 @@ exports[`src/components/banner/banner.component.yml banner__theme__variation = n
       <div
         class="banner"
         data-banner-alignment="left"
-        data-banner-media-alignment="left"
         data-banner-style="color-block"
       >
         <div
@@ -26728,7 +26378,6 @@ exports[`src/components/banner/banner.component.yml banner__width = "content" 1`
       <div
         class="banner"
         data-banner-alignment="left"
-        data-banner-media-alignment="left"
         data-banner-style="color-block"
       >
         <div
@@ -26834,7 +26483,6 @@ exports[`src/components/banner/banner.component.yml banner__width = "full" 1`] =
       <div
         class="banner"
         data-banner-alignment="left"
-        data-banner-media-alignment="left"
         data-banner-style="color-block"
       >
         <div
@@ -26940,7 +26588,6 @@ exports[`src/components/banner/banner.component.yml banner__width = "narrow" 1`]
       <div
         class="banner"
         data-banner-alignment="left"
-        data-banner-media-alignment="left"
         data-banner-style="color-block"
       >
         <div
@@ -27046,7 +26693,6 @@ exports[`src/components/banner/banner.component.yml banner__width = "wide" 1`] =
       <div
         class="banner"
         data-banner-alignment="left"
-        data-banner-media-alignment="left"
         data-banner-style="color-block"
       >
         <div
@@ -27152,7 +26798,6 @@ exports[`src/components/banner/banner.component.yml banner__width = null 1`] = `
       <div
         class="banner"
         data-banner-alignment="left"
-        data-banner-media-alignment="left"
         data-banner-style="color-block"
       >
         <div
@@ -27258,7 +26903,6 @@ exports[`src/components/banner/banner.component.yml base_class = renamed 1`] = `
       <div
         class="renamed"
         data-banner-alignment="left"
-        data-banner-media-alignment="left"
         data-banner-style="color-block"
       >
         <div
@@ -27364,7 +27008,6 @@ exports[`src/components/banner/banner.component.yml blockname = parent 1`] = `
       <div
         class="banner parent__banner"
         data-banner-alignment="left"
-        data-banner-media-alignment="left"
         data-banner-style="color-block"
       >
         <div
@@ -27470,7 +27113,6 @@ exports[`src/components/banner/banner.component.yml schema args 1`] = `
       <div
         class="banner"
         data-banner-alignment="left"
-        data-banner-media-alignment="left"
         data-banner-style="color-block"
       >
         <div

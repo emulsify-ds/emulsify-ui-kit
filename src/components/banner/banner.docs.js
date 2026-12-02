@@ -7,47 +7,50 @@ export default {
     component: `
 ## Overview
 
-Use Banner for a section introduction that pairs a copy panel and up to two actions with prominent media. Choose Color Block for media beside a contrasting panel or Overlay for an edge-to-edge decorative image behind a panel in the section's palette.
+Use Banner for a section introduction that pairs a copy panel and up to two actions with prominent media. Choose Color Block for media beside a contrasting panel or Overlay for edge-to-edge decorative media behind a panel in the section's palette.
 
 Use Page Title when the page needs its primary \`h1\` with a place for optional breadcrumbs above it.
 Use Hero when the introduction needs a display heading with a configurable level and a tall layout option.
 
 ## Anatomy & composition
 
-The copy panel holds the overline, heading, supporting text, and actions. In Color Block, media takes about two-thirds of the row on wider sections. The media slot accepts composed markup, and the caption slot supplies a figure caption for that media. In Overlay, the Image component covers the outer Container edge to edge and the texture sits over the image. The copy panel and any caption stay within the Container's inner width. The caption has its own solid background.
+The copy panel holds the overline, heading, supporting text, and actions. In Color Block, media takes about two-thirds of the row on wider sections. The media slot accepts composed markup, and the caption slot supplies a figure caption for that media. In Overlay, a built-in image or native video covers the outer Container edge to edge, with the texture over it. The copy panel and any caption stay within the Container's inner width. The caption has its own solid background.
 
 A single action uses the filled primary CTA style. Two actions use stacked link-style CTAs with an arrow or the supplied icon on the right. Destination actions remain links for keyboard and assistive technology.
 
 ## Variants
 
-Set \`banner__style\` to \`color-block\` (the default) or \`overlay\`. Overlay requires a valid \`banner__image__src\` and the \`image\` media type. A custom media slot, a different media type, or a missing or invalid image URL uses Color Block.
+Set \`banner__style\` to \`color-block\` (the default) or \`overlay\`. Overlay requires an image with a valid \`banner__image__src\` or a native video with a valid source in \`banner__video__sources\`. Banner uses Color Block for custom media, no media, or media without a valid source.
 
-Set \`banner__media_type\` to \`image\`, \`video\`, or \`none\`. Image is the default. The media slot takes priority over the selected type. Set \`banner__video__show_placeholder\` to show a play overlay over a video, with artwork from its poster when available.
+Set \`banner__media_type\` to \`image\`, \`video\`, or \`none\`. Image is the default. The media slot takes priority over the selected type. For Color Block video, set \`banner__video__show_placeholder\` to show a play overlay with artwork from its poster when available. Overlay plays the native video as a muted, looping background and uses its poster while the video is unavailable.
 
-In Color Block, media alignment sets the media's side from the medium container breakpoint. Below that breakpoint, Media Left puts media above the panel and Media Right puts it below. On wider sections, Overlay places the panel opposite the chosen media alignment. The copy comes first in reading order in both styles. \`banner__alignment\` aligns the copy and actions within the panel.
+In Color Block, the media sits to the left of the copy from the medium container breakpoint and above the copy at narrower widths. The copy comes first in reading order in both styles. Set \`banner__alignment\` to \`left\`, \`center\`, or \`right\` to align the copy and actions. From the medium breakpoint, the same setting positions the Overlay panel within the inner content area.
 
-Banner defaults to wide width, left media alignment, two spacing units, and a Dot Grid texture. The Banner story starts in Sea Salt dark with Color Block, an image, and one action. Its labelled controls let you change the style, theme, texture, media, and actions.
+Banner defaults to wide width, left alignment, two spacing units, and a Dot Grid texture. The Banner story starts in Sea Salt dark with Color Block, an image, and one action. Its labelled controls let you change the style, theme, texture, alignment, media, and actions.
 
 ## Accessibility
 
-Choose a heading level that fits the page. Supply a unique \`banner__id\` to make the heading label the section. Give informative images in Color Block meaningful alternative text and mark decorative images accordingly. The Overlay image is decorative. Give video a descriptive title and supply captions for meaningful audio. Video uses native controls and starts paused. Activating an enabled placeholder starts playback and moves focus to the player.
+Choose a heading level that fits the page. Supply a unique \`banner__id\` to make the heading label the section. Give informative images in Color Block meaningful alternative text and mark decorative images accordingly. Give foreground video a descriptive title and supply captions for meaningful audio. In Color Block, video uses native controls and starts paused. Activating an enabled placeholder starts playback and moves focus to the player.
+
+Overlay media is decorative. Its background video uses Video's playback behavior and starts muted. Automatic playback respects the viewer's reduced-motion preference. The play and pause control remains available when reduced motion is enabled.
 
 CTA actions follow source order and use their native keyboard behavior. Static text, links, and media remain available without Drupal behavior attachment. Keep any essential information visible in the banner text, including when decorative media is unavailable.
 
 ### Testing checklist
 
 - Tab through CTA and media controls in order and confirm each can be operated from the keyboard. When the video placeholder is enabled, activate it and check that focus moves to the player.
-- With a screen reader, check the heading, section name, action labels, and informational media alternatives. Confirm the decorative Overlay image is skipped.
+- With a screen reader, check the heading, section name, action labels, and informational media alternatives. Confirm decorative Overlay media is skipped and its playback button announces Play or Pause as appropriate.
+- Load an Overlay video with reduced motion enabled. Confirm playback stays paused until requested, and use the keyboard to play and pause the video.
 - At 400% zoom, check that content wraps and media controls fit the banner.
 - Check text and link contrast against the panel and caption backgrounds in every theme you use. Text needs at least 4.5:1. Check visible focus indicators against the surfaces they touch.
 
 ## Content guidelines
 
-Keep the heading short and the supporting copy focused so they fit the narrower panel. Give each action a distinct destination and descriptive label. Use a crop-friendly image. Put information carried by the decorative Overlay image into the copy or caption, or use Color Block for an informative image with alternative text. Video retains its player aspect ratio.
+Keep the heading short and the supporting copy focused so they fit the narrower panel. Give each action a distinct destination and descriptive label. Choose Overlay images and footage that can crop with the section. Put essential information in the copy or caption, or use Color Block for an informative image or video. Color Block video retains its player aspect ratio.
 
 ## Integration
 
-Pass slot variables by name when including this component (\`banner__media_content\`, \`banner__media_caption_content\`). Drupal themes with \`enforce_prop_schemas: true\` can use these slots. For a decorative cover image, pass \`banner__style: 'overlay'\` with the image URL.
+Pass slot variables by name when including this component (\`banner__media_content\`, \`banner__media_caption_content\`). Drupal themes with \`enforce_prop_schemas: true\` can use these slots. For decorative cover media, pass \`banner__style: 'overlay'\` with the image URL or select \`video\` and pass native video sources and a poster.
 
 ### Drupal
 
@@ -82,13 +85,13 @@ Map a post title, image, and destination to props. Set the media type to video f
 
 ## Theming
 
-Set the shared section width, spacing, and theme props. The banner inherits surrounding color roles when both theme props are omitted. In Overlay, the width setting still sizes the inner content area. Set \`banner__texture\` to \`waves\`, \`blueprint\`, \`dot-grid\`, \`contour\`, or \`none\`. The neutral theme tint gives the Overlay image a subtle texture. Use \`--container-texture-color\` on the section wrapper to change the tint, or choose \`none\` to remove the texture.
+Set the shared section width, spacing, and theme props. The banner inherits surrounding color roles when both theme props are omitted. In Overlay, the width setting still sizes the inner content area. Set \`banner__texture\` to \`waves\`, \`blueprint\`, \`dot-grid\`, \`contour\`, or \`none\`. The neutral theme tint gives Overlay media a subtle texture. Use \`--container-texture-color\` on the section wrapper to change the tint, or choose \`none\` to remove the texture.
 
-In Color Block, the copy panel uses the opposite variation of the same named theme, and its heading uses that panel's body color. Overlay uses the Container's palette and its standard heading color. For example, in a Sea Salt dark section, Color Block uses a Sea Salt light panel and Overlay uses a Sea Salt dark panel. Both panels have an opaque fill by default. Scope \`--banner-panel-background\` to customize the copy panel fill, and check text contrast again whenever the panel fill or texture tint changes. Use \`--banner-gap\` for the layout gap, \`--banner-media-radius\` for Color Block media corners, and \`--banner-media-position\` for the image crop position. The image crop defaults to center top.
+In Color Block, the copy panel uses the opposite variation of the same named theme, and its heading uses that panel's body color. Overlay uses the Container's palette and its standard heading color. For example, in a Sea Salt dark section, Color Block uses a Sea Salt light panel and Overlay uses a Sea Salt dark panel. Both panels have an opaque fill by default. Scope \`--banner-panel-background\` to customize the copy panel fill, and check text contrast again whenever the panel fill or texture tint changes. Use \`--banner-gap\` for the layout gap, \`--banner-media-radius\` for Color Block media corners, and \`--banner-media-position\` for the crop position. The default crop position is center top.
 
 ## Changes from 1.x
 
-Use \`banner__heading_level\` and \`banner__ctas\`, and migrate media and caption overrides to \`banner__media_content\` and \`banner__media_caption_content\`. Set \`banner__media_type: 'video'\` when passing \`banner__video__sources\`. Image is the default media type and uses \`banner__image__src\`. Color Block is the default layout. Set media alignment to \`right\`, spacing to \`one\`, and texture to \`none\` to match the previous 2.0 prerelease placement and spacing. Two actions now use the stacked link treatment.
+Use \`banner__heading_level\` and \`banner__ctas\`, and migrate media and caption overrides to \`banner__media_content\` and \`banner__media_caption_content\`. Set \`banner__media_type: 'video'\` when passing \`banner__video__sources\`. Image is the default media type and uses \`banner__image__src\`. Color Block is the default layout. Use \`banner__alignment\` for copy and Overlay panel alignment. Color Block uses a fixed media position. Set spacing to \`one\` and texture to \`none\` to match the previous 2.0 prerelease spacing and texture. Two actions now use the stacked link treatment.
 `,
   },
 };

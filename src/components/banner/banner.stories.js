@@ -24,7 +24,7 @@ const {
   banner__overline,
   banner__heading,
   banner__text,
-  banner__media_alignment,
+  banner__alignment,
   banner__media_type,
   banner__style,
   banner__texture,
@@ -66,7 +66,7 @@ export default {
     themeVariation: 'dark',
     banner__style,
     banner__texture,
-    banner__media_alignment,
+    banner__alignment,
     banner__overline,
     banner__heading,
     banner__text,
@@ -102,13 +102,15 @@ export default {
       options: properties.banner__texture.enum.filter(Boolean),
       table: appearance,
     },
-    banner__media_alignment: {
-      name: 'Media Alignment',
+    banner__alignment: {
+      name: 'Banner Alignment',
+      description:
+        'Aligns the copy and actions and positions the Overlay panel on wider sections.',
       control: {
         type: 'select',
-        labels: { left: 'Media Left', right: 'Media Right' },
+        labels: { left: 'Left', center: 'Center', right: 'Right' },
       },
-      options: properties.banner__media_alignment.enum.filter(Boolean),
+      options: properties.banner__alignment.enum.filter(Boolean),
       table: appearance,
     },
     banner__overline: {
@@ -148,6 +150,7 @@ export default {
     },
     banner__video__show_placeholder: {
       name: 'Show Video Placeholder',
+      description: 'Shows a play placeholder for Color Block video only.',
       control: 'boolean',
       if: { arg: 'banner__media_type', eq: 'video' },
       table: { category: 'Behavior' },

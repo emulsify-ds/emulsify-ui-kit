@@ -58,9 +58,7 @@ test('uses the default section layout and inherits the theme when no theme is su
   expect(section.querySelector('.banner').dataset.bannerStyle).toBe(
     'color-block',
   );
-  expect(section.querySelector('.banner').dataset.bannerMediaAlignment).toBe(
-    'left',
-  );
+  expect(section.querySelector('.banner').dataset.bannerAlignment).toBe('left');
   expect(section.querySelector('h2').id).toBe('');
   expect(section.hasAttribute('aria-labelledby')).toBe(false);
   expect(section.querySelector('.banner__media')).toBeNull();
@@ -129,8 +127,8 @@ test('renders up to two actions as links with icons after each label', () => {
   });
 });
 
-test.each(['left', 'right'])(
-  'places copy before the image in source order with %s alignment',
+test.each(['left', 'center', 'right'])(
+  'sets %s copy alignment and places copy before the image in source order',
   (alignment) => {
     const section = renderBanner({
       banner__media_type: 'image',
@@ -139,11 +137,11 @@ test.each(['left', 'right'])(
       banner__image__srcset: '/workshop.jpg 847w',
       banner__image__sizes: '66vw',
       banner__video__sources: [{ src: '/tour.mp4' }],
-      banner__media_alignment: alignment,
+      banner__alignment: alignment,
     });
     const banner = section.querySelector('.banner');
 
-    expect(banner.dataset.bannerMediaAlignment).toBe(alignment);
+    expect(banner.dataset.bannerAlignment).toBe(alignment);
     expect([...banner.children].map((child) => child.className)).toEqual([
       'banner__content',
       'banner__media',
@@ -191,15 +189,44 @@ test('renders the decorative Overlay backdrop outside the inner Container width'
   );
 });
 
+test('renders a muted, looping Overlay video with motion-aware playback controls', () => {
+  const section = renderBanner({
+    banner__style: 'overlay',
+    banner__media_type: 'video',
+    banner__video__sources: [{ src: '/tour.mp4' }],
+    banner__video__tracks: [{ src: '/captions.vtt' }],
+    banner__video__poster: '/preview.jpg',
+    banner__video__show_placeholder: true,
+  });
+  const backdrop = section.querySelector(':scope > .banner__background');
+  const player = backdrop.querySelector('.js-video');
+  const video = player.querySelector('video');
+
+  expect(section.querySelector('.banner').dataset.bannerStyle).toBe('overlay');
+  expect(player.dataset).toMatchObject({
+    videoAutoplay: 'true',
+    videoDecorative: 'true',
+  });
+  expect(video.defaultMuted).toBe(true);
+  expect(video.loop).toBe(true);
+  expect(video.playsInline).toBe(true);
+  expect(video.autoplay).toBe(false);
+  expect(video.getAttribute('poster')).toBe('/preview.jpg');
+  expect(video.querySelector('source').getAttribute('src')).toBe('/tour.mp4');
+  expect(video.querySelector('track')).toBeNull();
+  expect(player.querySelector('.js-video__toggle').hidden).toBe(true);
+  expect(player.querySelector('.js-video__placeholder')).toBeNull();
+});
+
 test.each([
   ['missing image', {}],
   ['invalid image URL', { banner__image__src: 'ftp://example.test/image.jpg' }],
   ['no media', { banner__media_type: 'none' }],
   [
-    'video',
+    'an invalid video URL',
     {
       banner__media_type: 'video',
-      banner__video__sources: [{ src: '/tour.mp4' }],
+      banner__video__sources: [{ src: 'ftp://example.test/tour.mp4' }],
     },
   ],
   ['media slot', { banner__media_content: '<span>Composed media</span>' }],
@@ -231,6 +258,8 @@ test('renders the selected video with captions and manual playback', () => {
   expect(video.getAttribute('aria-label')).toBe('A tour of the workshop');
   expect(video.controls).toBe(true);
   expect(video.autoplay).toBe(false);
+  expect(video.loop).toBe(false);
+  expect(video.defaultMuted).toBe(false);
   expect(video.querySelector('track').kind).toBe('captions');
   expect(section.querySelector('img')).toBeNull();
   expect(section.querySelector('.js-video__placeholder')).toBeNull();

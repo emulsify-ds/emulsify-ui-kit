@@ -979,8 +979,8 @@
             "string",
             "null"
           ],
-          "title": "Copy alignment",
-          "description": "Alignment of the copy and actions.",
+          "title": "Banner alignment",
+          "description": "Alignment of the copy and actions. Also positions the Overlay panel at wider widths.",
           "required": false,
           "enum": [
             "left",
@@ -1173,22 +1173,6 @@
           "default": null
         },
         {
-          "name": "banner__media_alignment",
-          "type": [
-            "string",
-            "null"
-          ],
-          "title": "Media alignment",
-          "description": "Side of the copy on which the media is placed in the wider layout.",
-          "required": false,
-          "enum": [
-            "left",
-            "right",
-            null
-          ],
-          "default": "left"
-        },
-        {
           "name": "banner__media_type",
           "type": [
             "string",
@@ -1243,7 +1227,7 @@
             "null"
           ],
           "title": "Banner style",
-          "description": "Color Block places media beside the panel. Overlay fills the section background with a decorative image.",
+          "description": "Color Block places media beside the panel. Overlay fills the section background with a decorative image or muted, looping video.",
           "required": false,
           "enum": [
             "color-block",
@@ -1388,7 +1372,7 @@
             "null"
           ],
           "title": "Video tracks",
-          "description": "Captions, subtitles, or other WebVTT tracks for the video.",
+          "description": "Captions, subtitles, or other WebVTT tracks for Color Block video.",
           "required": false,
           "default": []
         },
