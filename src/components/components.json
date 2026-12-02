@@ -220,7 +220,7 @@
           "title": "Section spacing",
           "description": "Vertical spacing around the section.",
           "required": false,
-          "default": "one"
+          "default": "two"
         },
         {
           "name": "accordion__text",
@@ -279,7 +279,7 @@
             "full",
             null
           ],
-          "default": "narrow"
+          "default": "content"
         }
       ],
       "slots": [
@@ -290,7 +290,9 @@
         }
       ],
       "includes": [
-        "cta"
+        "cta",
+        "heading",
+        "text"
       ],
       "behavior": "emulsifyAccordion",
       "docs": "src/components/accordion/accordion.docs.js"

@@ -37,6 +37,10 @@ const getToggle = (id = 'hours') =>
     .querySelector('.js-accordion__toggle');
 const getPanel = (toggle) =>
   document.getElementById(toggle.getAttribute('aria-controls'));
+const getStaticHeading = (toggle) =>
+  toggle
+    .closest('.js-accordion__item')
+    .querySelector('.js-accordion__static-heading');
 let behavior;
 
 beforeAll(async () => {
@@ -59,21 +63,34 @@ test('renders readable headings and panels with hidden controls before enhanceme
   document.body.innerHTML = render({ accordion__show_controls: true });
   const toggle = getToggle();
   const panel = getPanel(toggle);
+  const staticHeading = getStaticHeading(toggle);
 
   expect(toggle.tagName).toBe('BUTTON');
   expect(toggle.type).toBe('button');
+  expect(toggle.classList.contains('accordion__item__cta')).toBe(true);
   expect(toggle.hidden).toBe(true);
   expect(toggle.parentElement.tagName).toBe('H3');
+  expect(
+    toggle.parentElement.classList.contains('accordion__item__heading'),
+  ).toBe(true);
   expect(toggle.parentElement.hidden).toBe(true);
   expect(toggle.parentElement.children).toHaveLength(1);
   expect(toggle.getAttribute('aria-expanded')).toBe('true');
   expect(panel.id).toBe('accordion-library--hours--panel');
   expect(panel.hidden).toBe(false);
   expect(panel.hasAttribute('aria-hidden')).toBe(false);
-  expect(toggle.parentElement.previousElementSibling).toMatchObject({
-    textContent: 'Opening hours',
-    hidden: false,
-  });
+  expect(
+    panel.firstElementChild.classList.contains('accordion__item__panel__inner'),
+  ).toBe(true);
+  expect(
+    staticHeading.classList.contains('accordion__item__heading--static'),
+  ).toBe(true);
+  expect(staticHeading.parentElement).toBe(
+    toggle.closest('.js-accordion__item'),
+  );
+  expect(staticHeading.tagName).toBe(toggle.parentElement.tagName);
+  expect(staticHeading.textContent).toBe('Opening hours');
+  expect(staticHeading.hidden).toBe(false);
   expect(document.querySelector('.js-accordion__controls').hidden).toBe(true);
 });
 
@@ -88,7 +105,7 @@ test('opens and closes with Enter and Space and follows the native Tab sequence'
 
   expect(first.hidden).toBe(false);
   expect(first.parentElement.hidden).toBe(false);
-  expect(first.parentElement.previousElementSibling.hidden).toBe(true);
+  expect(getStaticHeading(first).hidden).toBe(true);
   expect(panel.hidden).toBe(true);
   expect(first.getAttribute('aria-expanded')).toBe('false');
   await user.tab();
@@ -123,12 +140,18 @@ test('activates optional bulk controls by keyboard and keeps their disabled stat
   expect(getPanel(getToggle()).hidden).toBe(false);
   expect(getPanel(getToggle('rooms')).hidden).toBe(false);
   expect(expand.getAttribute('aria-disabled')).toBe('true');
+  expect(expand.disabled).toBe(false);
+  expect(document.activeElement).toBe(expand);
+  await user.keyboard('{Enter}');
+  expect(getPanel(getToggle()).hidden).toBe(false);
+  expect(document.activeElement).toBe(expand);
   await user.tab();
   expect(document.activeElement).toBe(collapse);
   await user.keyboard(' ');
   expect(getPanel(getToggle()).hidden).toBe(true);
   expect(getPanel(getToggle('rooms')).hidden).toBe(true);
   expect(collapse.getAttribute('aria-disabled')).toBe('true');
+  expect(collapse.disabled).toBe(false);
   expect(document.activeElement).toBe(collapse);
 });
 
@@ -147,6 +170,25 @@ test('opens a matching fragment on attach and after hash changes', () => {
   window.dispatchEvent(new HashChangeEvent('hashchange'));
   expect(getPanel(getToggle('rooms')).hidden).toBe(false);
   expect(document.querySelector('.js-accordion__controls')).toBeNull();
+});
+
+test('expands every ancestor when a fragment points inside a nested panel', () => {
+  document.body.innerHTML = render({
+    accordion__items: [
+      { ...items[0], content: render({ accordion__id: 'annex' }) },
+      items[1],
+    ],
+  });
+  window.history.replaceState(null, '', '#accordion-annex--hours--panel');
+  behavior.attach(document);
+
+  const nestedPanel = document.getElementById('accordion-annex--hours--panel');
+  expect(nestedPanel.hidden).toBe(false);
+  expect(getPanel(getToggle()).hidden).toBe(false);
+  expect(getPanel(getToggle('rooms')).hidden).toBe(true);
+  expect(document.getElementById('accordion-annex--rooms--panel').hidden).toBe(
+    true,
+  );
 });
 
 test('keeps IDs distinct across instances and renders invalid or duplicate items as readable content', () => {
@@ -169,11 +211,14 @@ test('keeps IDs distinct across instances and renders invalid or duplicate items
     ...document.querySelectorAll('.js-accordion__item:not([id])'),
   ];
   expect(staticItems).toHaveLength(2);
-  expect(
-    staticItems.every(
-      (item) => item.querySelector('.accordion__panel').hidden === false,
-    ),
-  ).toBe(true);
+  behavior.attach(document);
+  for (const item of staticItems) {
+    expect(item.querySelector('.js-accordion__static-heading').hidden).toBe(
+      false,
+    );
+    expect(item.querySelector('.js-accordion__toggle')).toBeNull();
+    expect(item.querySelector('.accordion__item__panel').hidden).toBe(false);
+  }
 });
 
 test('accepts composed items and enhances new AJAX markup once', () => {
@@ -189,13 +234,19 @@ test('accepts composed items and enhances new AJAX markup once', () => {
   behavior.attach(root);
   expect(getToggle('hours')).not.toBeNull();
   expect(root.querySelectorAll('.js-accordion__item')).toHaveLength(1);
+  getToggle('hours').click();
+  expect(getPanel(getToggle('hours')).hidden).toBe(false);
 
-  root.insertAdjacentHTML('beforeend', item('rooms'));
+  root
+    .querySelector('.accordion__items')
+    .insertAdjacentHTML('beforeend', item('rooms'));
   const added = getToggle('rooms').closest('.js-accordion__item');
+  expect(getStaticHeading(getToggle('rooms')).hidden).toBe(false);
   behavior.attach(added);
   behavior.attach(root);
+  expect(getStaticHeading(getToggle('rooms')).hidden).toBe(true);
   expect(getPanel(getToggle('rooms')).hidden).toBe(true);
   getToggle('rooms').click();
   expect(getPanel(getToggle('rooms')).hidden).toBe(false);
-  expect(getPanel(getToggle('hours')).hidden).toBe(true);
+  expect(getPanel(getToggle('hours')).hidden).toBe(false);
 });
