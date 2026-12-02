@@ -47,10 +47,6 @@
 
 body {
   color: var(--clr-body);
+  color-scheme: var(--clr-scheme);
   background-color: var(--clr-background);
-}
-
-body[data-body-frozen] {
-  overflow: hidden;
-  max-height: 100vh;
 }

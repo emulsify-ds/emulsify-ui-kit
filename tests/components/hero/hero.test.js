@@ -92,6 +92,7 @@ test('keeps media after the copy and forwards image candidates and alternative t
   expect(image.getAttribute('alt')).toBe('');
   expect(image.srcset).toBe('/workshop.jpg 640w');
   expect(image.getAttribute('loading')).toBe('eager');
+  expect(image.getAttribute('fetchpriority')).toBe('high');
 
   const informative = render({
     hero__image__src: '/workshop.jpg',
@@ -99,6 +100,17 @@ test('keeps media after the copy and forwards image candidates and alternative t
   });
   expect(informative.querySelector('img').alt).toBe(
     'A workbench beside a wall of tools',
+  );
+});
+
+test('uses the browser priority when the hero image priority is auto', () => {
+  const section = render({
+    hero__image__src: '/workshop.jpg',
+    hero__image__fetchpriority: 'auto',
+  });
+
+  expect(section.querySelector('img').hasAttribute('fetchpriority')).toBe(
+    false,
   );
 });
 

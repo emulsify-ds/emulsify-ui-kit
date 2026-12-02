@@ -53,9 +53,6 @@ function mockNativeDialog(dialog) {
     dialog.open = false;
     dialog.dispatchEvent(new Event('close'));
   };
-  for (const control of dialog.querySelectorAll('button, a, input')) {
-    control.checkVisibility = () => !control.hidden;
-  }
 }
 
 function press(target, key, options = {}) {
@@ -132,7 +129,16 @@ test.each([
   expect(wrapper.dataset.componentTheme).toBe(expected);
 });
 
-test('once enhances a modal with a custom base class, wraps Tab, and restores trigger focus', () => {
+test.each([
+  ['modal', 'any'],
+  ['pane', null],
+])('renders closedby for %s', (type, expected) => {
+  const { dialog } = render({ offcanvas__type: type });
+
+  expect(dialog.getAttribute('closedby')).toBe(expected);
+});
+
+test('once enhances a custom-class modal and leaves Tab and Escape to the browser', () => {
   const { wrapper, dialog, trigger, close } = render({
     offcanvas__type: 'modal',
     offcanvas__base_class: 'custom-drawer',
@@ -150,24 +156,92 @@ test('once enhances a modal with a custom base class, wraps Tab, and restores tr
   trigger.click();
 
   expect(dialog.dataset.testPresentation).toBe('modal');
-  expect(dialog.getAttribute('aria-modal')).toBe('true');
+  expect(dialog.hasAttribute('aria-modal')).toBe(false);
   expect(trigger.getAttribute('aria-expanded')).toBe('true');
   expect(trigger.getAttribute('aria-controls')).toBe(dialog.id);
   expect(document.activeElement).toBe(close);
 
   const last = dialog.querySelector('a');
-  expect(press(close, 'Tab', { shiftKey: true }).defaultPrevented).toBe(true);
-  expect(document.activeElement).toBe(last);
-  expect(press(last, 'Tab').defaultPrevented).toBe(true);
+  expect(press(close, 'Tab', { shiftKey: true }).defaultPrevented).toBe(false);
   expect(document.activeElement).toBe(close);
+  last.focus();
+  expect(press(last, 'Tab').defaultPrevented).toBe(false);
+  expect(document.activeElement).toBe(last);
 
   // Native Escape closes a modal and dispatches its close event.
-  expect(press(close, 'Escape').defaultPrevented).toBe(false);
+  expect(press(last, 'Escape').defaultPrevented).toBe(false);
   dialog.close();
   expect(trigger.getAttribute('aria-expanded')).toBe('false');
   expect(trigger.hasAttribute('aria-controls')).toBe(false);
   expect(document.activeElement).toBe(trigger);
   expect(dialog.hasAttribute('aria-modal')).toBe(false);
+});
+
+test.each([true, false])(
+  'dismisses a backdrop click in JavaScript only when closedBy is unsupported (%s support)',
+  (supported) => {
+    const prototype = HTMLDialogElement.prototype;
+    const original = Object.getOwnPropertyDescriptor(prototype, 'closedBy');
+    if (supported) {
+      Object.defineProperty(prototype, 'closedBy', {
+        configurable: true,
+        value: 'any',
+      });
+    } else {
+      Reflect.deleteProperty(prototype, 'closedBy');
+    }
+
+    try {
+      const { wrapper, dialog, trigger } = render({ offcanvas__type: 'modal' });
+      mockNativeDialog(dialog);
+      dialog.getBoundingClientRect = () => ({
+        top: 25,
+        bottom: 75,
+        left: 25,
+        right: 75,
+      });
+      behavior.attach(wrapper);
+      trigger.click();
+      dialog.dispatchEvent(
+        new MouseEvent('click', { clientX: 50, clientY: 50 }),
+      );
+      expect(dialog.open).toBe(true);
+      dialog.dispatchEvent(new MouseEvent('click', { clientX: 5, clientY: 5 }));
+      expect(dialog.open).toBe(supported);
+    } finally {
+      if (original) Object.defineProperty(prototype, 'closedBy', original);
+      else Reflect.deleteProperty(prototype, 'closedBy');
+    }
+  },
+);
+
+test('returns focus to the trigger when the browser leaves it on the body', () => {
+  const { wrapper, dialog, trigger, close } = render({
+    offcanvas__type: 'modal',
+  });
+  mockNativeDialog(dialog);
+  behavior.attach(wrapper);
+  trigger.click();
+
+  close.blur();
+  expect(document.activeElement).toBe(document.body);
+  dialog.close();
+  expect(document.activeElement).toBe(trigger);
+});
+
+test('preserves focus already restored outside a closed modal', () => {
+  const { wrapper, dialog, trigger } = render({ offcanvas__type: 'modal' });
+  const outside = document.createElement('button');
+  document.body.append(outside);
+  mockNativeDialog(dialog);
+  behavior.attach(wrapper);
+  trigger.click();
+
+  // Simulate the focus destination the browser gives us after closing.
+  outside.focus();
+  dialog.close();
+  expect(trigger.getAttribute('aria-expanded')).toBe('false');
+  expect(document.activeElement).toBe(outside);
 });
 
 test('closes a pane with Escape or the close CTA', () => {
@@ -192,6 +266,22 @@ test('closes a pane with Escape or the close CTA', () => {
   close.click();
   expect(dialog.open).toBe(false);
   expect(document.activeElement).toBe(trigger);
+});
+
+test('leaves Escape from a nested dialog to that dialog', () => {
+  const { wrapper, dialog, trigger } = render({ offcanvas__type: 'pane' });
+  const nested = document.createElement('dialog');
+  const nestedButton = document.createElement('button');
+  nested.append(nestedButton);
+  dialog.append(nested);
+  mockNativeDialog(dialog);
+  behavior.attach(wrapper);
+  trigger.click();
+
+  expect(press(nestedButton, 'Escape').defaultPrevented).toBe(false);
+  expect(dialog.open).toBe(true);
+  expect(press(trigger, 'Escape').defaultPrevented).toBe(true);
+  expect(dialog.open).toBe(false);
 });
 
 test('detach restores inline content and permits reattachment', () => {

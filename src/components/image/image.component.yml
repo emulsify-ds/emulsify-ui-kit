@@ -79,6 +79,12 @@ props:
       description: Use eager for an image above the fold.
       enum: [lazy, eager, null]
       default: lazy
+    image__fetchpriority:
+      type: [string, 'null']
+      title: Image fetch priority
+      description: Browser fetch priority hint. High forces eager loading, and auto uses the browser default.
+      enum: [high, low, auto, null]
+      default: null
     image__title:
       type: [string, 'null']
       title: Advisory title

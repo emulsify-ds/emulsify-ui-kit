@@ -14,6 +14,7 @@ Build Drupal themes with Single Directory Components, a shared token system, and
 ## Requirements
 
 - Node.js 24.13.0 or later. The repository selects Node 24 LTS in `.nvmrc`.
+- Browsers that support Baseline Widely available features. [Browser support policy](AGENTS.md#browser-support)
 - Emulsify CLI 2.5.1 or later to install this system and rewrite component IDs.
 
 ## Get started

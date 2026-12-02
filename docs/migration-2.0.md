@@ -14,6 +14,8 @@ Move shared style imports from `src/foundation/` to `src/base/`. Use `@use '../.
 
 Change Twig includes from `@foundation/...` to `@base/...`. Update the project structure implementation and CLI system directory to `base` when adapting an existing theme configuration.
 
+Base leaves page sizing and scrolling to the browser. This removes `height`, `max-width`, `overflow`, `scroll-behavior`, and `scroll-snap-type` from `body`, and removes the `body[data-body-frozen]` rule. Update integrations that relied on these rules. Offcanvas contains wheel and touch scrolling at the dialog and backdrop.
+
 ### Storybook
 
 Repository Jest suites that use Twig or other test tools now live under `tests/components/` and `tests/layout/`. Run them from the kit repository with `npm test`.
@@ -483,6 +485,8 @@ Image and Logo sources and Video sources, caption tracks, and posters now accept
 | `video-html5.yml`, `video-embed.yml`, `playback.js`, `video-embed.js` | Use `video.component.yml` and `video.js`. |
 
 Supply `image__src` and `image__alt` when the component generates the image. An empty alternative requires `image__decorative: true`. Image fills its container and preserves its aspect ratio. Use `image__srcset` and `image__sizes` to supply candidates sized for the widest display. Give videos a descriptive title and supply caption tracks for meaningful audio.
+
+Use `image__fetchpriority` to set `high` or `low` on a generated image. A high-priority image always loads eagerly. Hero sets `hero__image__fetchpriority` to `high` by default. Set it to `auto` to let the browser choose the priority. Banner, Teaser, Media Box, and Text with Media forward their prefixed priority props when supplied.
 
 In 1.x, omitted image show flags hid caption and copyright text. In 2.0, both flags default to true. Set a flag to false to keep supplied text or slot content hidden. A shown caption or credit with content creates the figure.
 

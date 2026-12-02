@@ -96,6 +96,18 @@ Use Twig core syntax, `bem()`, and `add_attributes()` in the shared templates. C
 
 Start with native HTML and CSS, Drupal libraries, and small local behaviors. If a component needs a package, verify that it works with the build and accessibility requirements, declare it in the system manifest and `package.json`, and document it for consumers. The CLI installs declared packages when it installs the component. Audio Player uses `@arraypress/waveform-player` to add waveform seeking to a native audio player. [Component npm package guide](component-npm-packages.md)
 
+## Enhance with platform features
+
+The kit targets Baseline Widely available. Newer features enhance the existing experience where supported and keep the existing behavior elsewhere, without polyfills. [Browser support policy](../AGENTS.md#browser-support)
+
+| Feature | Where it is used | Without support |
+| --- | --- | --- |
+| `hidden="until-found"` and `beforematch` | Accordion and Tabs reveal matching collapsed content for browser search and text fragments. | Enhanced panels stay hidden until opened through their controls. With JavaScript disabled, all panels remain readable. |
+| `closedby="any"` | Modal Offcanvas uses native backdrop dismissal. | The Offcanvas click handler dismisses the modal. |
+| `overscroll-behavior` on non-scrolling boxes | Offcanvas contains scroll gestures at the backdrop and modal, even when the content fits. | The page can scroll behind the inert backdrop or non-scrolling dialog. Opening and closing retain the page's scroll position. The modal still makes the page inert. |
+| `fetchpriority` | Image forwards an optional hint, and Hero defaults to high. | The browser prioritizes images normally. A high-priority image still loads eagerly. |
+| `accent-color` | Forms tint native checkboxes and radio buttons. | The browser uses its own control accent. |
+
 ## New component checklist
 
 1. Run `npm run new:component -- <name>`. Append `--section` for a section that owns a Container. The scaffold creates the contract files, a render test, and the manifest entry.

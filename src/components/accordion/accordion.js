@@ -4,9 +4,10 @@
  * In each .js-accordion__item with a valid panel, attachment swaps the visible
  * .js-accordion__static-heading for the heading containing .js-accordion__toggle.
  * The toggle uses aria-controls to find its panel and aria-expanded to expose
- * state. .js-accordion__bulk reads data-accordion-bulk to choose an action and
- * remains focusable when aria-disabled. Drupal.behaviors.emulsifyAccordion
- * uses once() to keep listeners unique and to enhance items added after AJAX.
+ * state. beforematch opens a panel revealed by the browser. .js-accordion__bulk
+ * reads data-accordion-bulk to choose an action and remains focusable when
+ * aria-disabled. Drupal.behaviors.emulsifyAccordion uses once() to keep listeners
+ * unique and enhance items added after AJAX. Unload restores the original markup.
  */
 
 Drupal.behaviors.emulsifyAccordion = (
@@ -20,6 +21,8 @@ Drupal.behaviors.emulsifyAccordion = (
     const itemSelector = '.js-accordion__item';
     const toggleSelector = '.js-accordion__toggle';
     const bulkSelector = '.js-accordion__bulk';
+    const rootCleanups = new WeakMap();
+    const toggleCleanups = new WeakMap();
 
     /**
      * Searches an attachment context that can itself be a matching element.
@@ -77,9 +80,37 @@ Drupal.behaviors.emulsifyAccordion = (
     function setExpanded(toggle, expanded) {
       const panel = panelFor(toggle);
       if (panel) {
-        panel.hidden = !expanded;
+        panel.hidden = expanded ? false : 'until-found';
         toggle.setAttribute('aria-expanded', String(expanded));
       }
+    }
+
+    /**
+     * Saves the server-rendered attributes that enhancement changes.
+     *
+     * @param {Element} element - The element whose attributes will change.
+     * @param {string[]} names - Attributes to restore on unload.
+     * @returns {Function} Restores the saved attribute values and presence.
+     */
+    function preserveAttributes(element, names) {
+      const attributes = names.map(
+        /**
+         * Records the attribute's value before any mutation.
+         *
+         * @param {string} name - The attribute to save.
+         * @returns {Array<string|null>} The name and value of the attribute.
+         */
+        (name) => [name, element.getAttribute(name)],
+      );
+      /**
+       * Restores the original values, including omitted attributes.
+       */
+      return () => {
+        for (const [name, value] of attributes) {
+          if (value === null) element.removeAttribute(name);
+          else element.setAttribute(name, value);
+        }
+      };
     }
 
     /**
@@ -171,6 +202,30 @@ Drupal.behaviors.emulsifyAccordion = (
     }
 
     /**
+     * Updates the disclosure and bulk buttons when the browser finds a panel.
+     *
+     * @param {Event} event - A beforematch event from the panel being revealed.
+     */
+    function handleBeforeMatch(event) {
+      const root = event.currentTarget;
+      const panel = event.target;
+      const toggle = panel
+        .closest?.(itemSelector)
+        ?.querySelector(toggleSelector);
+      if (
+        !toggle ||
+        toggle.hidden ||
+        toggle.closest(rootSelector) !== root ||
+        panelFor(toggle) !== panel
+      ) {
+        return;
+      }
+
+      setExpanded(toggle, true);
+      updateControls(root);
+    }
+
+    /**
      * Reveals the item and any ancestor items containing a fragment target.
      *
      * @param {Document} doc - The document whose URL and panels are used.
@@ -245,7 +300,35 @@ Drupal.behaviors.emulsifyAccordion = (
                * @param {Element} accordion - The newly processed root.
                */
               (accordion) => {
+                const controls = owned(accordion, '.js-accordion__controls')[0];
+                const restorers = owned(accordion, bulkSelector).map(
+                  /**
+                   * Records the server-rendered state of each bulk action.
+                   *
+                   * @param {Element} button - A bulk button owned by this root.
+                   * @returns {Function} Restores the button's availability.
+                   */
+                  (button) => preserveAttributes(button, ['aria-disabled']),
+                );
+                if (controls) {
+                  restorers.push(preserveAttributes(controls, ['hidden']));
+                }
                 accordion.addEventListener('click', handleClick);
+                accordion.addEventListener('beforematch', handleBeforeMatch);
+                rootCleanups.set(
+                  accordion,
+                  /**
+                   * Releases both delegates and restores the bulk controls.
+                   */
+                  () => {
+                    accordion.removeEventListener('click', handleClick);
+                    accordion.removeEventListener(
+                      'beforematch',
+                      handleBeforeMatch,
+                    );
+                    for (const restore of restorers) restore();
+                  },
+                );
               },
             );
             const toggles = owned(root, toggleSelector).filter(panelFor);
@@ -258,12 +341,32 @@ Drupal.behaviors.emulsifyAccordion = (
                */
               (toggle) => {
                 const heading = toggle.parentElement;
-                const fallback = heading.previousElementSibling;
+                const previous = heading.previousElementSibling;
+                const fallback = previous?.matches(
+                  '.js-accordion__static-heading',
+                )
+                  ? previous
+                  : null;
+                const restorers = [
+                  preserveAttributes(toggle, ['aria-expanded', 'hidden']),
+                  preserveAttributes(heading, ['hidden']),
+                  preserveAttributes(panelFor(toggle), ['hidden']),
+                ];
+                if (fallback)
+                  restorers.push(preserveAttributes(fallback, ['hidden']));
+                toggleCleanups.set(
+                  toggle,
+                  /**
+                   * Restores the static heading and panel on unload.
+                   */
+                  () => {
+                    for (const restore of restorers) restore();
+                  },
+                );
                 enhanced = true;
                 toggle.hidden = false;
                 heading.hidden = false;
-                if (fallback?.matches('.js-accordion__static-heading'))
-                  fallback.hidden = true;
+                if (fallback) fallback.hidden = true;
                 setExpanded(toggle, false);
               },
             );
@@ -271,6 +374,46 @@ Drupal.behaviors.emulsifyAccordion = (
           },
         );
         if (enhanced) openFragment(doc);
+      },
+
+      /**
+       * Restores static markup and listeners for accordions or items being removed.
+       *
+       * @param {Document|DocumentFragment|Element} context - The subtree being detached.
+       * @param {object} settings - The Drupal settings supplied with detach.
+       * @param {string} trigger - The Drupal lifecycle reason for detachment.
+       */
+      detach(context, settings, trigger) {
+        if (trigger !== 'unload') return;
+
+        once
+          .remove('emulsify-accordion-toggle', within(context, toggleSelector))
+          .forEach(
+            /**
+             * Restores one disclosure's server-rendered markup.
+             *
+             * @param {Element} toggle - The toggle within the subtree.
+             */
+            (toggle) => {
+              toggleCleanups.get(toggle)?.();
+              toggleCleanups.delete(toggle);
+            },
+          );
+        once
+          .remove('emulsify-accordion', within(context, rootSelector))
+          .forEach(
+            /**
+             * Removes delegated handlers and restores the detached root's controls.
+             *
+             * @param {Element} root - The root within the subtree.
+             */
+            (root) => {
+              rootCleanups.get(root)?.();
+              rootCleanups.delete(root);
+            },
+          );
+        const parent = context.closest?.(rootSelector);
+        if (parent && rootCleanups.has(parent)) updateControls(parent);
       },
     };
   }

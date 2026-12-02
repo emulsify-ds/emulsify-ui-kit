@@ -22,13 +22,16 @@ A pane opens at a viewport edge and leaves the surrounding page available. A mod
 
 ## Accessibility
 
-Opening the dialog moves focus to the close button unless the content sets an autofocus target. In a modal, Tab and Shift+Tab wrap within the dialog. Escape closes the modal or the focused pane. Closing returns focus to the trigger. The heading stays available as the accessible name when visually hidden. [WAI-ARIA APG Modal Dialog Pattern](https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/)
+Opening the dialog moves focus to the close button unless the content sets an autofocus target. In a modal, the browser handles Tab and Shift+Tab, which can reach the browser's own controls. Escape closes the modal or the focused pane. The modal closes on a backdrop click through native light dismiss or the existing click handler in browsers without \`closedBy\`. On close, the browser restores focus to its previous target. Offcanvas focuses the trigger when focus remains inside the dialog or on the page body. The heading stays available as the accessible name when visually hidden. [WAI-ARIA APG Modal Dialog Pattern](https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/)
 
-Native dialog semantics expose the heading referenced by \`aria-labelledby\`. The modal prevents interaction with the rest of the page while open. The pane lets focus leave it. Before behavior attachment, the dialog is open in the page flow and the open and close controls are hidden so the content remains readable. Use a clear heading and label all controls inside the dialog.
+Native dialog semantics expose the heading referenced by \`aria-labelledby\`. The modal makes the rest of the page inert. Its dialog, content, and backdrop contain scroll gestures in supporting browsers and preserve the page's scroll position on open and close. In Safari, scroll gestures over the backdrop or a dialog with no overflow can scroll the page while it remains inert. The pane lets focus leave it. Before behavior attachment, the dialog is open in the page flow and the open and close controls are hidden so the content remains readable. Use a clear heading and label all controls inside the dialog.
+
+The modal preserves page scroll position on open and close. Its dialog, content, and backdrop contain scroll gestures in supporting browsers. Safari may scroll the page behind the backdrop while the page remains inert.
 
 ### Testing checklist
 
-- Use the keyboard to open with Enter and Space. Tab through the dialog in both directions and verify the modal wraps focus and the pane permits exit. Close with Escape and check return focus.
+- Use the keyboard to open with Enter and Space. Tab through the dialog in both directions and verify that background page controls are inert for the modal and reachable from the pane. Close with Escape and check return focus.
+- Open a modal on a scrolled page. Check that opening and closing it keep the underlying scroll position. Try Escape, the close button, and a backdrop click.
 - With a screen reader, verify the dialog name and locate its heading, close button, and content.
 - At 400% zoom, check that scrollable content and the close button remain reachable.
 - Check contrast for the trigger, dialog surfaces, and focus indicators in light and dark themes.
@@ -74,7 +77,7 @@ Use a stable ID, localized trigger text and close label, and rendered content. [
 
 ## Theming
 
-Dialogs inherit the surrounding theme and can set \`offcanvas__theme__variation\`. Use the local \`--offcanvas-background\`, \`--offcanvas-backdrop\`, \`--offcanvas-pane-width\`, and \`--offcanvas-modal-width\` properties to adjust the presentation. Opening motion respects reduced-motion preferences.
+Dialogs inherit the surrounding theme and can set \`offcanvas__theme__variation\`. The dialog applies the theme's color scheme to native controls. Use the local \`--offcanvas-background\`, \`--offcanvas-backdrop\`, \`--offcanvas-pane-width\`, and \`--offcanvas-modal-width\` properties to adjust the presentation. Choose a custom \`--offcanvas-background\` that suits the active color scheme. Opening motion respects reduced-motion preferences.
 
 ## Changes from 1.x
 

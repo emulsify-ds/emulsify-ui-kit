@@ -17,6 +17,7 @@
  # - hero__image__sources: Optional alternatives with srcset and optional media, sizes, or type.
  # - hero__image__width: Intrinsic width in pixels.
  # - hero__image__height: Intrinsic height in pixels.
+ # - hero__image__fetchpriority: Browser fetch priority hint for the hero image. Set auto to use the browser default.
  # - hero__image__caption: Optional visible description under the image.
  # - hero__image__credit: Optional attribution displayed under the image.
  # - hero__video__type: Use HTML video sources or a trusted embedded player.
@@ -78,6 +79,7 @@
           image__caption: hero__image__caption,
           image__credit: hero__image__credit,
           image__loading: 'eager',
+          image__fetchpriority: hero__image__fetchpriority|default('high'),
         }, with_context: false) }}
       {% elseif media_type == 'video' %}
         {% set background_video = hero__video__background is same as(true) and hero__video__type != 'embed' %}

@@ -1,9 +1,5 @@
 @use '../../base' as *;
 
-html:has(.offcanvas__dialog:modal) {
-  overflow: hidden;
-}
-
 .offcanvas__trigger[hidden],
 .offcanvas__close[hidden] {
   display: none;
@@ -22,9 +18,16 @@ html:has(.offcanvas__dialog:modal) {
   border-radius: var(--r-md);
   color: var(--clr-body);
   overflow-wrap: anywhere;
+  color-scheme: var(--clr-scheme);
   background-color: var(--offcanvas-background, var(--clr-background));
 
+  &:modal {
+    overscroll-behavior: contain;
+  }
+
   &::backdrop {
+    overflow: hidden;
+    overscroll-behavior: contain;
     background-color: var(
       --offcanvas-backdrop,
       color-mix(in srgb, var(--clr-body) 45%, transparent)
@@ -112,6 +115,10 @@ html:has(.offcanvas__dialog:modal) {
   overflow-y: auto;
   min-block-size: 0;
   padding: space(16);
+
+  .offcanvas__dialog:modal & {
+    overscroll-behavior: contain;
+  }
 }
 
 .offcanvas__suffix {

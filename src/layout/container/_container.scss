@@ -13,6 +13,7 @@
   @include container-utils.section-spacing;
 
   &[data-component-bg='true']:not([data-component-style='contained']) {
+    color-scheme: var(--clr-scheme);
     background-color: var(--clr-background);
   }
 }
@@ -50,6 +51,7 @@
 
   .container[data-component-style='contained'] > & {
     padding: space(16);
+    color-scheme: var(--clr-scheme);
     background-color: var(--clr-background);
 
     @include breakpoint('md') {

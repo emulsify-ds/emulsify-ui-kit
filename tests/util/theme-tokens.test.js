@@ -3,6 +3,7 @@
  */
 
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import tokens from '../../src/base/tokens/tokens.json' with { type: 'json' };
 import { contrastRatio } from '../../src/util/token-story.js';
 
@@ -44,6 +45,22 @@ test('keeps the existing colors keys as aliases for Cast Iron', () => {
     light: tokens.themes['cast-iron'].light,
     dark: tokens.themes['cast-iron'].dark,
   });
+});
+
+test('emits the scheme of every generated theme variation', () => {
+  const css = readFileSync(
+    new URL('../../src/base/tokens/_custom-properties.scss', import.meta.url),
+    'utf8',
+  );
+  const blocks = [
+    ...css.matchAll(/\[data-component-theme~='(light|dark)'\]\s*\{([^}]+)\}/gu),
+  ];
+  expect(blocks).toHaveLength(Object.keys(tokens.themes).length * 2);
+  for (const [, variation, declarations] of blocks) {
+    expect(declarations).toContain(`--clr-scheme: ${variation};`);
+    const inverse = variation === 'light' ? 'dark' : 'light';
+    expect(declarations).toContain(`--clr-inverse-scheme: ${inverse};`);
+  }
 });
 
 test.each(palettes)(

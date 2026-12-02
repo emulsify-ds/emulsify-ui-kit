@@ -267,6 +267,7 @@ Run `npm run lint` to check documentation. Use `npm run new:component -- <name> 
 
 - For 2.0 component styles, load the shared Sass API with `@use '../../base' as *;`.
 - Set colors with `var(--clr-*)` and use `color-mix()` for alpha. Avoid hex and 1.x token names.
+- Set `color-scheme: var(--clr-scheme)` when painting a themed surface. Transparent wrappers inherit their ancestor's color scheme.
 - Use `space()` for spacing with pixel keys from its scale. Avoid off-scale pixel values.
 - Use `breakpoint()` inside the selector it styles. Prefer putting declarations directly inside the mixin call. Repeat the call inside each selector when several selectors need the same breakpoint.
 - Put Sass variables, custom properties, and blockless includes before CSS declarations. Group declarations by positioning, layout and box model, typography, visual properties, and animation. Put nested selectors and includes with blocks after declarations. Run `npm run lint-styles -- --fix` to apply the order.
@@ -357,6 +358,7 @@ The generated token maps supply spacing, breakpoints, and typography. The global
 - Drupal validates props, applies component YAML defaults, and passes `NULL` for empty fields. Storybook skips validation and default application. Type optional props as nullable and normalize them before passing them to strictly typed children.
 - Restart Storybook after adding a component because it discovers CSS at startup.
 - `breakpoint()` emits `@container` queries. Give the component an ancestor with `container-type` because queries never match the element that establishes the container. Pass `$media: true` for viewport rules.
+- Keep overflow, fixed sizes, and `position: fixed` off `html`, `:root`, and `body`. Contain modal scroll gestures on the dialog and backdrop as Offcanvas does.
 - Audio Player's `npmDependencies` entry requires a CLI that understands package declarations even if you install other components only. Use Emulsify CLI 2.5.1 or later to install this system and rewrite its component IDs.
 
 ## Accessibility baseline
@@ -369,6 +371,10 @@ Meet WCAG 2.2 AA and follow the WAI-ARIA Authoring Practices for interactive pat
 - Keep content readable without JavaScript.
 - Use the Testing checklist under Accessibility in each component's Docs tab. Check keyboard operation, screen-reader names and states, reflow at 400% zoom, and contrast in light and dark.
 - Run `npm run a11y` to check the Storybook stories. The variants audit checks the dark variation of Components, Layout, and Examples stories, selected interactive states in light and dark, and Container and Banner with a texture in both variations of every named theme. Set the rendered variation from the `themeVariation` story arg. Exercise interactive states and Drupal integrations with manual tests as well.
+
+## Browser support
+
+Target Baseline Widely available. Use newer features as progressive enhancements that preserve today's behavior where support is missing, without polyfills. [Baseline](https://web.dev/baseline) · [Platform features and fallbacks](docs/design-decisions.md#enhance-with-platform-features)
 
 ## Git
 

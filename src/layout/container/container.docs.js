@@ -80,6 +80,8 @@ Register the layout directory as a Twig namespace using the project configuratio
 
 ## Theming
 
+The painted section or contained panel uses \`color-scheme: var(--clr-scheme)\` to match native controls and scrollbars to its variation. Transparent sections inherit the surrounding color scheme.
+
 Pass the theme and its \`light\` or \`dark\` variation to set the local color roles. Without either prop, the container inherits the current roles. Enable \`container__bg_color\` to paint the active theme background or use a matching background on the ancestor. \`--container-texture-color\` defaults to \`--clr-texture\`, which uses the primary role at 20% opacity in light and 12% in dark. The wave tile and the Blueprint pattern come from the Emulsify website. [Emulsify website source](https://github.com/emulsify-ds/emulsify-website)
 
 Rescope the width limits with \`--content-width-narrow\`, \`--content-width\`, \`--content-width-wide\`, or \`--content-width-full\`.

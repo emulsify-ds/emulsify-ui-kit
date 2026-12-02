@@ -242,6 +242,8 @@ function colorBlock(theme, variation) {
 
   return [
     `${root}${selector} {`,
+    `  --clr-scheme: ${variation};`,
+    `  --clr-inverse-scheme: ${inverse};`,
     ...customProperties('clr', themes[theme][variation]),
     ...customProperties('clr-inverse', themes[theme][inverse]),
     '}',

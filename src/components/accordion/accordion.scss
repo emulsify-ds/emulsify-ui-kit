@@ -122,6 +122,6 @@
 .accordion__controls[hidden],
 .accordion__item__heading[hidden],
 .accordion__item__cta[hidden],
-.accordion__item__panel[hidden] {
+.accordion__item__panel[hidden]:not(:where([hidden='until-found' i])) {
   display: none;
 }

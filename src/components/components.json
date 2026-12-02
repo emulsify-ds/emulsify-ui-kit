@@ -1118,6 +1118,22 @@
           "default": false
         },
         {
+          "name": "banner__image__fetchpriority",
+          "type": [
+            "string",
+            "null"
+          ],
+          "title": "Image fetch priority",
+          "description": "Optional browser fetch priority hint for the banner image.",
+          "required": false,
+          "enum": [
+            "high",
+            "low",
+            "auto",
+            null
+          ]
+        },
+        {
           "name": "banner__image__height",
           "type": [
             "integer",
@@ -3600,6 +3616,23 @@
           "default": null
         },
         {
+          "name": "hero__image__fetchpriority",
+          "type": [
+            "string",
+            "null"
+          ],
+          "title": "Image fetch priority",
+          "description": "Browser fetch priority hint for the hero image. Set auto to use the browser default.",
+          "required": false,
+          "enum": [
+            "high",
+            "low",
+            "auto",
+            null
+          ],
+          "default": "high"
+        },
+        {
           "name": "hero__image__height",
           "type": [
             "integer",
@@ -4173,6 +4206,23 @@
           "description": "Use empty alternative text and render the image without a link.",
           "required": false,
           "default": false
+        },
+        {
+          "name": "image__fetchpriority",
+          "type": [
+            "string",
+            "null"
+          ],
+          "title": "Image fetch priority",
+          "description": "Browser fetch priority hint. High forces eager loading, and auto uses the browser default.",
+          "required": false,
+          "enum": [
+            "high",
+            "low",
+            "auto",
+            null
+          ],
+          "default": null
         },
         {
           "name": "image__height",
@@ -5115,6 +5165,22 @@
           "description": "Use empty alternative text and render the image without a link.",
           "required": false,
           "default": false
+        },
+        {
+          "name": "media_box__image__fetchpriority",
+          "type": [
+            "string",
+            "null"
+          ],
+          "title": "Image fetch priority",
+          "description": "Optional browser fetch priority hint for the media box image.",
+          "required": false,
+          "enum": [
+            "high",
+            "low",
+            "auto",
+            null
+          ]
         },
         {
           "name": "media_box__image__height",
@@ -7886,6 +7952,22 @@
           "default": false
         },
         {
+          "name": "teaser__image__fetchpriority",
+          "type": [
+            "string",
+            "null"
+          ],
+          "title": "Image fetch priority",
+          "description": "Optional browser fetch priority hint for the teaser image.",
+          "required": false,
+          "enum": [
+            "high",
+            "low",
+            "auto",
+            null
+          ]
+        },
+        {
           "name": "teaser__image__height",
           "type": [
             "integer",
@@ -8569,6 +8651,22 @@
           "description": "Use empty alternative text for a purely decorative image.",
           "required": false,
           "default": false
+        },
+        {
+          "name": "text_with_media__image__fetchpriority",
+          "type": [
+            "string",
+            "null"
+          ],
+          "title": "Image fetch priority",
+          "description": "Optional browser fetch priority hint for the image.",
+          "required": false,
+          "enum": [
+            "high",
+            "low",
+            "auto",
+            null
+          ]
         },
         {
           "name": "text_with_media__image__height",

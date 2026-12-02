@@ -78,6 +78,7 @@
     id: dialog_id,
     class: bem('dialog', [], offcanvas__base_class, ['js-offcanvas__dialog']),
     'aria-labelledby': heading_id,
+    closedby: type == 'modal' ? 'any' : null,
     'data-offcanvas-type': type,
     'data-offcanvas-direction': type == 'pane' ? direction : null,
   } %}

@@ -120,6 +120,12 @@ props:
       description: Intrinsic height in pixels.
       minimum: 1
       default: null
+    hero__image__fetchpriority:
+      type: [string, 'null']
+      title: Image fetch priority
+      description: Browser fetch priority hint for the hero image. Set auto to use the browser default.
+      enum: [high, low, auto, null]
+      default: high
     hero__image__caption:
       type: [string, 'null']
       title: Image caption

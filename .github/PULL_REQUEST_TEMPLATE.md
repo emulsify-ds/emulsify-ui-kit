@@ -10,6 +10,8 @@
 
 **Component contract**
 
+- [ ] Newer platform features follow the browser support policy in AGENTS.md.
+
 - [ ] Changed components follow the component contract in `AGENTS.md`.
 - [ ] Attributes and classes follow the Twig conventions in `AGENTS.md`.
 - [ ] Changed Twig uses plain data and the shared helpers. Integration docs show Drupal and WordPress wiring, including any translated labels.

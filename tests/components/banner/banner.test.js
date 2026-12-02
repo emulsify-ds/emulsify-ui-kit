@@ -160,10 +160,14 @@ test('defaults to the image even when video sources are present', () => {
     banner__image__src: '/workshop.jpg',
     banner__image__alt: 'A camera on a tripod',
     banner__image__srcset: '/workshop.jpg 847w',
+    banner__image__fetchpriority: 'low',
     banner__video__sources: [{ src: '/tour.mp4' }],
   });
 
   expect(section.querySelector('.banner__media img').sizes).toBe('100vw');
+  expect(
+    section.querySelector('.banner__media img').getAttribute('fetchpriority'),
+  ).toBe('low');
   expect(section.querySelector('video')).toBeNull();
 });
 

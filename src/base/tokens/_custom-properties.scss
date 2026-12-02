@@ -2,6 +2,8 @@
 
 :root,
 [data-component-theme~='light'] {
+  --clr-scheme: light;
+  --clr-inverse-scheme: dark;
   --clr-body: #101618;
   --clr-heading: #212c31;
   --clr-background: #eaebec;
@@ -102,6 +104,8 @@
 }
 
 [data-component-theme~='dark'] {
+  --clr-scheme: dark;
+  --clr-inverse-scheme: light;
   --clr-body: #fff;
   --clr-heading: #eaebec;
   --clr-background: #212c31;
@@ -133,6 +137,8 @@
 }
 
 [data-component-theme~='sea-salt'][data-component-theme~='light'] {
+  --clr-scheme: light;
+  --clr-inverse-scheme: dark;
   --clr-body: #00202e;
   --clr-heading: #00405b;
   --clr-background: #e6f5fc;
@@ -164,6 +170,8 @@
 }
 
 [data-component-theme~='sea-salt'][data-component-theme~='dark'] {
+  --clr-scheme: dark;
+  --clr-inverse-scheme: light;
   --clr-body: #fff;
   --clr-heading: #e6f5fc;
   --clr-background: #00405b;
@@ -195,6 +203,8 @@
 }
 
 [data-component-theme~='blue-plate'][data-component-theme~='light'] {
+  --clr-scheme: light;
+  --clr-inverse-scheme: dark;
   --clr-body: #00202e;
   --clr-heading: #00202e;
   --clr-background: #009fe4;
@@ -226,6 +236,8 @@
 }
 
 [data-component-theme~='blue-plate'][data-component-theme~='dark'] {
+  --clr-scheme: dark;
+  --clr-inverse-scheme: light;
   --clr-body: #fff;
   --clr-heading: #e6f5fc;
   --clr-background: #005f89;
@@ -257,6 +269,8 @@
 }
 
 [data-component-theme~='pilot-light'][data-component-theme~='light'] {
+  --clr-scheme: light;
+  --clr-inverse-scheme: dark;
   --clr-body: #00202e;
   --clr-heading: #00405b;
   --clr-background: #e6f5fc;
@@ -288,6 +302,8 @@
 }
 
 [data-component-theme~='pilot-light'][data-component-theme~='dark'] {
+  --clr-scheme: dark;
+  --clr-inverse-scheme: light;
   --clr-body: #fff;
   --clr-heading: #ffdc9b;
   --clr-background: #00202e;

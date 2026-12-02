@@ -5,6 +5,7 @@
 import { userEvent } from 'storybook/test';
 import once from '../../../node_modules/@drupal/once/src/once.js';
 
+import { emulateHiddenUntilFound } from '../../helpers/hidden-until-found.js';
 import { createTwigTestRenderer } from '../../helpers/twig.js';
 
 const { loadTemplate } = createTwigTestRenderer();
@@ -43,8 +44,11 @@ function expectSelection({ tabs, panels }, selected) {
   expect(tabs.map((tab) => tab.tabIndex)).toEqual(
     tabs.map((_, index) => (index === selected ? 0 : -1)),
   );
-  expect(panels.map((panel) => panel.hidden)).toEqual(
-    panels.map((_, index) => index !== selected),
+  expect(panels.map((panel) => panel.getAttribute('hidden'))).toEqual(
+    panels.map((_, index) => (index === selected ? null : 'until-found')),
+  );
+  expect(panels.map((panel) => panel.getAttribute('tabindex'))).toEqual(
+    panels.map((_, index) => (index === selected ? '0' : null)),
   );
 }
 
@@ -65,8 +69,15 @@ beforeAll(async () => {
   await import('../../../src/components/tabs/tabs.js');
 });
 
+let hiddenSetter;
+
+beforeEach(() => {
+  hiddenSetter = emulateHiddenUntilFound();
+});
+
 afterEach(() => {
   Drupal.behaviors.emulsifyTabs.detach(document, {}, 'unload');
+  hiddenSetter.mockRestore();
   document.body.replaceChildren();
   window.history.replaceState(null, '', window.location.pathname);
 });
@@ -183,6 +194,23 @@ test('starts at a matching fragment and keeps separate instances isolated', () =
   expectSelection(second, 1);
 });
 
+test('selects a panel found by the browser without moving focus', async () => {
+  const first = parts(render());
+  const second = parts(render({ tabs__id: 'second-visit' }));
+  Drupal.behaviors.emulsifyTabs.attach(document);
+  first.tabs[0].focus();
+
+  const matchedPanel = first.panels[2];
+  matchedPanel.dispatchEvent(new Event('beforematch', { bubbles: true }));
+  expectSelection(first, 2);
+  expectSelection(second, 0);
+  expect(document.activeElement).toBe(first.tabs[0]);
+
+  first.tabs[2].focus();
+  await userEvent.setup().tab();
+  expect(document.activeElement).toBe(matchedPanel);
+});
+
 test.each(['', 'hours', 'invalid item id'])(
   'keeps panels visible without emitting tab relationships for item id %p',
   (id) => {
@@ -215,6 +243,8 @@ test('restores the unenhanced layout on unload', () => {
   const container = render();
   const widget = container.querySelector('.tabs');
   const { list, tabs, panels } = parts(container);
+  panels[1].setAttribute('tabindex', '-1');
+  panels[2].removeAttribute('tabindex');
   Drupal.behaviors.emulsifyTabs.attach(widget);
   press(tabs[0], 'End');
   Drupal.behaviors.emulsifyTabs.detach(widget, {}, 'unload');
@@ -222,6 +252,11 @@ test('restores the unenhanced layout on unload', () => {
   expect(list.hidden).toBe(true);
   expect(widget.hasAttribute('data-tabs-enhanced')).toBe(false);
   expect(panels.every((panel) => !panel.hidden)).toBe(true);
+  expect(panels.map((panel) => panel.getAttribute('tabindex'))).toEqual([
+    '0',
+    '-1',
+    null,
+  ]);
   expect(press(tabs[0], 'End')).toBe(false);
   Drupal.behaviors.emulsifyTabs.attach(widget);
   expectSelection({ tabs, panels }, 0);
