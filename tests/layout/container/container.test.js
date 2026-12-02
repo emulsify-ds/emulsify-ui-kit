@@ -105,6 +105,22 @@ test('renders introductory content and a native link', () => {
   expect(link.getAttribute('href')).toBe('/workshops');
 });
 
+test.each(['waves', 'blueprint', 'dot-grid', 'contour'])(
+  'writes the %s texture on the outer wrapper',
+  (texture) => {
+    const container = renderContainer({ container__texture: texture });
+    expect(container.dataset.componentTexture).toBe(texture);
+  },
+);
+
+test.each([undefined, null, 'none', 'unknown'])(
+  'omits an absent or unsupported texture %s',
+  (texture) => {
+    const container = renderContainer({ container__texture: texture });
+    expect(container.hasAttribute('data-component-texture')).toBe(false);
+  },
+);
+
 test('omits the introduction link when its URL scheme is rejected', () => {
   const container = renderContainer({
     container__heading: 'Workshops',

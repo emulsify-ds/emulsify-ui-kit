@@ -71,6 +71,12 @@
           "path": "./assets/fonts",
           "destinationPath": "./assets/fonts",
           "description": "Inter and Source Serif 4 font files and their license notices."
+        },
+        {
+          "name": "textures",
+          "path": "./assets/textures",
+          "destinationPath": "./assets/textures",
+          "description": "Decorative masks for Container background textures."
         }
       ],
       "files": [

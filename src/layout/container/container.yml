@@ -45,6 +45,12 @@ props:
       title: Background
       description: Paint the active theme background on the outer wrapper.
       default: false
+    container__texture:
+      type: [string, 'null']
+      title: Background texture
+      description: Decorative pattern on the outer wrapper.
+      enum: [none, waves, blueprint, dot-grid, contour, null]
+      default: none
     container__spacing:
       type: [string, 'null']
       title: Spacing

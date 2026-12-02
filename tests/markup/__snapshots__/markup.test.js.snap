@@ -81363,6 +81363,358 @@ exports[`src/layout/container/container.yml container__style = null 1`] = `
 </DocumentFragment>
 `;
 
+exports[`src/layout/container/container.yml container__texture = "blueprint" 1`] = `
+<DocumentFragment>
+  <div
+    class="container js-container"
+    data-align-container-intro="left"
+    data-component-alignment="center"
+    data-component-layout="stacked"
+    data-component-spacing="one"
+    data-component-style="none"
+    data-component-texture="blueprint"
+    data-component-width="content"
+  >
+    <div
+      class="container__inner"
+    >
+      <div
+        class="container__intro"
+      >
+        <div
+          class="container__overline"
+        >
+          Field guide
+        </div>
+        <h2
+          class="container__heading"
+        >
+          Plan a community workshop
+        </h2>
+        <div
+          class="container__subheading"
+        >
+          Set a goal, invite your neighbors, and share the plan.
+        </div>
+        <div
+          class="container__text"
+        >
+          The checklist covers everything from choosing a venue to planning follow-up.
+        </div>
+        <a
+          class="container__link"
+          href="?id=layout-grid--grid&viewMode=story"
+        >
+          Explore the grid layout
+        </a>
+      </div>
+      <div
+        class="placeholder"
+      >
+        <span
+          class="placeholder__content"
+        >
+           Placeholder content 
+        </span>
+      </div>
+    </div>
+  </div>
+</DocumentFragment>
+`;
+
+exports[`src/layout/container/container.yml container__texture = "contour" 1`] = `
+<DocumentFragment>
+  <div
+    class="container js-container"
+    data-align-container-intro="left"
+    data-component-alignment="center"
+    data-component-layout="stacked"
+    data-component-spacing="one"
+    data-component-style="none"
+    data-component-texture="contour"
+    data-component-width="content"
+  >
+    <div
+      class="container__inner"
+    >
+      <div
+        class="container__intro"
+      >
+        <div
+          class="container__overline"
+        >
+          Field guide
+        </div>
+        <h2
+          class="container__heading"
+        >
+          Plan a community workshop
+        </h2>
+        <div
+          class="container__subheading"
+        >
+          Set a goal, invite your neighbors, and share the plan.
+        </div>
+        <div
+          class="container__text"
+        >
+          The checklist covers everything from choosing a venue to planning follow-up.
+        </div>
+        <a
+          class="container__link"
+          href="?id=layout-grid--grid&viewMode=story"
+        >
+          Explore the grid layout
+        </a>
+      </div>
+      <div
+        class="placeholder"
+      >
+        <span
+          class="placeholder__content"
+        >
+           Placeholder content 
+        </span>
+      </div>
+    </div>
+  </div>
+</DocumentFragment>
+`;
+
+exports[`src/layout/container/container.yml container__texture = "dot-grid" 1`] = `
+<DocumentFragment>
+  <div
+    class="container js-container"
+    data-align-container-intro="left"
+    data-component-alignment="center"
+    data-component-layout="stacked"
+    data-component-spacing="one"
+    data-component-style="none"
+    data-component-texture="dot-grid"
+    data-component-width="content"
+  >
+    <div
+      class="container__inner"
+    >
+      <div
+        class="container__intro"
+      >
+        <div
+          class="container__overline"
+        >
+          Field guide
+        </div>
+        <h2
+          class="container__heading"
+        >
+          Plan a community workshop
+        </h2>
+        <div
+          class="container__subheading"
+        >
+          Set a goal, invite your neighbors, and share the plan.
+        </div>
+        <div
+          class="container__text"
+        >
+          The checklist covers everything from choosing a venue to planning follow-up.
+        </div>
+        <a
+          class="container__link"
+          href="?id=layout-grid--grid&viewMode=story"
+        >
+          Explore the grid layout
+        </a>
+      </div>
+      <div
+        class="placeholder"
+      >
+        <span
+          class="placeholder__content"
+        >
+           Placeholder content 
+        </span>
+      </div>
+    </div>
+  </div>
+</DocumentFragment>
+`;
+
+exports[`src/layout/container/container.yml container__texture = "none" 1`] = `
+<DocumentFragment>
+  <div
+    class="container js-container"
+    data-align-container-intro="left"
+    data-component-alignment="center"
+    data-component-layout="stacked"
+    data-component-spacing="one"
+    data-component-style="none"
+    data-component-width="content"
+  >
+    <div
+      class="container__inner"
+    >
+      <div
+        class="container__intro"
+      >
+        <div
+          class="container__overline"
+        >
+          Field guide
+        </div>
+        <h2
+          class="container__heading"
+        >
+          Plan a community workshop
+        </h2>
+        <div
+          class="container__subheading"
+        >
+          Set a goal, invite your neighbors, and share the plan.
+        </div>
+        <div
+          class="container__text"
+        >
+          The checklist covers everything from choosing a venue to planning follow-up.
+        </div>
+        <a
+          class="container__link"
+          href="?id=layout-grid--grid&viewMode=story"
+        >
+          Explore the grid layout
+        </a>
+      </div>
+      <div
+        class="placeholder"
+      >
+        <span
+          class="placeholder__content"
+        >
+           Placeholder content 
+        </span>
+      </div>
+    </div>
+  </div>
+</DocumentFragment>
+`;
+
+exports[`src/layout/container/container.yml container__texture = "waves" 1`] = `
+<DocumentFragment>
+  <div
+    class="container js-container"
+    data-align-container-intro="left"
+    data-component-alignment="center"
+    data-component-layout="stacked"
+    data-component-spacing="one"
+    data-component-style="none"
+    data-component-texture="waves"
+    data-component-width="content"
+  >
+    <div
+      class="container__inner"
+    >
+      <div
+        class="container__intro"
+      >
+        <div
+          class="container__overline"
+        >
+          Field guide
+        </div>
+        <h2
+          class="container__heading"
+        >
+          Plan a community workshop
+        </h2>
+        <div
+          class="container__subheading"
+        >
+          Set a goal, invite your neighbors, and share the plan.
+        </div>
+        <div
+          class="container__text"
+        >
+          The checklist covers everything from choosing a venue to planning follow-up.
+        </div>
+        <a
+          class="container__link"
+          href="?id=layout-grid--grid&viewMode=story"
+        >
+          Explore the grid layout
+        </a>
+      </div>
+      <div
+        class="placeholder"
+      >
+        <span
+          class="placeholder__content"
+        >
+           Placeholder content 
+        </span>
+      </div>
+    </div>
+  </div>
+</DocumentFragment>
+`;
+
+exports[`src/layout/container/container.yml container__texture = null 1`] = `
+<DocumentFragment>
+  <div
+    class="container js-container"
+    data-align-container-intro="left"
+    data-component-alignment="center"
+    data-component-layout="stacked"
+    data-component-spacing="one"
+    data-component-style="none"
+    data-component-width="content"
+  >
+    <div
+      class="container__inner"
+    >
+      <div
+        class="container__intro"
+      >
+        <div
+          class="container__overline"
+        >
+          Field guide
+        </div>
+        <h2
+          class="container__heading"
+        >
+          Plan a community workshop
+        </h2>
+        <div
+          class="container__subheading"
+        >
+          Set a goal, invite your neighbors, and share the plan.
+        </div>
+        <div
+          class="container__text"
+        >
+          The checklist covers everything from choosing a venue to planning follow-up.
+        </div>
+        <a
+          class="container__link"
+          href="?id=layout-grid--grid&viewMode=story"
+        >
+          Explore the grid layout
+        </a>
+      </div>
+      <div
+        class="placeholder"
+      >
+        <span
+          class="placeholder__content"
+        >
+           Placeholder content 
+        </span>
+      </div>
+    </div>
+  </div>
+</DocumentFragment>
+`;
+
 exports[`src/layout/container/container.yml container__theme__variation = "dark" 1`] = `
 <DocumentFragment>
   <div
