@@ -14,6 +14,8 @@ Move shared style imports from `src/foundation/` to `src/base/`. Use `@use '../.
 
 Change Twig includes from `@foundation/...` to `@base/...`. Update the project structure implementation and CLI system directory to `base` when adapting an existing theme configuration.
 
+Base leaves page sizing and scrolling to the browser. This removes `height`, `max-width`, `overflow`, `scroll-behavior`, and `scroll-snap-type` from `body`, and removes the `body[data-body-frozen]` rule. Update integrations that relied on these rules. Offcanvas contains wheel and touch scrolling at the dialog and backdrop.
+
 ### Storybook
 
 Repository Jest suites that use Twig or other test tools now live under `tests/components/` and `tests/layout/`. Run them from the kit repository with `npm test`.
