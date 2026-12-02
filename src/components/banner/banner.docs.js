@@ -7,7 +7,7 @@ export default {
     component: `
 ## Overview
 
-Use Banner for a section introduction that pairs a contrasting copy panel and up to two actions with prominent media. Choose Color Block for media beside the panel or Overlay for an edge-to-edge decorative image behind it.
+Use Banner for a section introduction that pairs a copy panel and up to two actions with prominent media. Choose Color Block for media beside a contrasting panel or Overlay for an edge-to-edge decorative image behind a panel in the section's palette.
 
 Use Page Title when the page needs its primary \`h1\` with a place for optional breadcrumbs above it.
 Use Hero when the introduction needs a display heading with a configurable level and a tall layout option.
@@ -84,7 +84,7 @@ Map a post title, image, and destination to props. Set the media type to video f
 
 Set the shared section width, spacing, and theme props. The banner inherits surrounding color roles when both theme props are omitted. In Overlay, the width setting still sizes the inner content area. Set \`banner__texture\` to \`waves\`, \`blueprint\`, \`dot-grid\`, \`contour\`, or \`none\`. The neutral theme tint gives the Overlay image a subtle texture. Use \`--container-texture-color\` on the section wrapper to change the tint, or choose \`none\` to remove the texture.
 
-The copy panel uses the opposite variation of the same named theme in both styles. For example, a Sea Salt dark section uses a Sea Salt light panel. The default fill is opaque, and the heading uses the panel's body color. Scope \`--banner-panel-background\` to customize the copy panel fill, and check text contrast again whenever the panel fill or texture tint changes. Use \`--banner-gap\` for the layout gap, \`--banner-media-radius\` for Color Block media corners, and \`--banner-media-position\` for the image crop position. The image crop defaults to center top.
+In Color Block, the copy panel uses the opposite variation of the same named theme, and its heading uses that panel's body color. Overlay uses the Container's palette and its standard heading color. For example, in a Sea Salt dark section, Color Block uses a Sea Salt light panel and Overlay uses a Sea Salt dark panel. Both panels have an opaque fill by default. Scope \`--banner-panel-background\` to customize the copy panel fill, and check text contrast again whenever the panel fill or texture tint changes. Use \`--banner-gap\` for the layout gap, \`--banner-media-radius\` for Color Block media corners, and \`--banner-media-position\` for the image crop position. The image crop defaults to center top.
 
 ## Changes from 1.x
 

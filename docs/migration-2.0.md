@@ -567,7 +567,7 @@ Select `image`, `video`, or `none` with `banner__media_type`. Integrations that 
 
 `banner__style` defaults to `color-block`. From the medium container breakpoint, media fills about two-thirds of the row beside a copy panel in the opposite variation of the same named theme. Media alignment defaults to `left`, which shows the media above the copy in narrow sections. Set `banner__media_alignment: 'right'` for media below the copy in narrow sections and to its right at wider widths. Spacing now defaults to `two`. Pass `banner__spacing: 'one'` for the former 2.0 spacing. Set `banner__texture: 'none'` to turn off the default Dot Grid texture.
 
-Set `banner__style: 'overlay'` and pass a valid image URL to fill the outer Container with a decorative cover image. The selected texture appears over the image. The copy panel and any caption stay within the configured inner width on solid backgrounds. Video, custom media, no media, and missing or invalid image URLs use Color Block.
+Set `banner__style: 'overlay'` and pass a valid image URL to fill the outer Container with a decorative cover image. The selected texture appears over the image. The copy panel and any caption stay within the configured inner width on solid backgrounds in the Container's palette. Video, custom media, no media, and missing or invalid image URLs use Color Block.
 
 Pass a unique `banner__id` for a stable `#section-{id}` anchor and, when a heading is present, its accessible section label. The previous Video and Copy Only stories are now options in the Banner story's Media Type control.
 
