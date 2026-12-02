@@ -5,6 +5,7 @@
   {% set token__grid_attributes = {
     class: bem('sb-token-grid'),
     role: 'list',
+    'data-component-theme': section.themeScope|default(null),
   } %}
   <ul {{ add_attributes(token__grid_attributes) }}>
     {% for row in section.rows %}

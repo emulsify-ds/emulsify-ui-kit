@@ -45,7 +45,7 @@ describe('Storybook containers', () => {
     );
     const args = {
       title: 'Story',
-      theme: 'default',
+      theme: 'cast-iron',
       themeVariation: 'dark',
       width: 'narrow',
       alignment: 'left',
@@ -57,7 +57,7 @@ describe('Storybook containers', () => {
 
     expect(render).toHaveBeenCalledWith({ ...args, mappedTitle: 'STORY' });
     expect(container.dataset).toMatchObject({
-      componentTheme: 'default dark',
+      componentTheme: 'cast-iron dark',
       componentWidth: 'narrow',
       componentAlignment: 'left',
       componentSpacing: 'half',
@@ -80,7 +80,7 @@ describe('Storybook containers', () => {
     const { dataset } = preview.firstElementChild;
 
     expect(dataset).toMatchObject({
-      componentTheme: 'default light',
+      componentTheme: 'cast-iron light',
       componentWidth: 'wide',
       componentAlignment: 'center',
       componentSpacing: 'compact" & tight',
@@ -94,14 +94,25 @@ test('groups the supported width and theme controls under Appearance', () => {
   const theme = createContainerThemeControls();
 
   expect(width.args).toEqual({ width: 'content' });
-  expect(theme.args).toEqual({ theme: 'default', themeVariation: 'light' });
+  expect(theme.args).toEqual({ theme: 'cast-iron', themeVariation: 'light' });
   expect(width.argTypes.width.options).toEqual([
     'narrow',
     'content',
     'wide',
     'full',
   ]);
-  expect(theme.argTypes.theme.options).toEqual(['default']);
+  expect(theme.argTypes.theme.options).toEqual([
+    'cast-iron',
+    'sea-salt',
+    'blue-plate',
+    'pilot-light',
+  ]);
+  expect(theme.argTypes.theme.control.labels).toEqual({
+    'cast-iron': 'Cast Iron',
+    'sea-salt': 'Sea Salt',
+    'blue-plate': 'Blue Plate',
+    'pilot-light': 'Pilot Light',
+  });
   expect(theme.argTypes.themeVariation.options).toEqual(['light', 'dark']);
   for (const control of Object.values({
     ...width.argTypes,

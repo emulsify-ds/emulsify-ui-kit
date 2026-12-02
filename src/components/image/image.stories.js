@@ -38,7 +38,7 @@ export default {
   ),
   args: {
     ...widthControls.args,
-    theme: 'default',
+    theme: 'cast-iron',
     themeVariation: 'light',
     image__show_caption,
     image__caption,

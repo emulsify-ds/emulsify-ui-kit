@@ -80,7 +80,7 @@ test('renders the APG relationships and keeps every panel readable before attach
   const container = render({
     tabs__heading: 'Visiting the library',
     tabs__heading_level: 2,
-    tabs__theme: 'default',
+    tabs__theme: 'cast-iron',
     tabs__theme__variation: 'dark',
     tabs__bg_color: true,
     tabs__width: 'narrow',
@@ -90,7 +90,7 @@ test('renders the APG relationships and keeps every panel readable before attach
   });
   const { list, tabs, panels } = parts(container);
   expect(container.id).toBe('section-library-visit');
-  expect(container.dataset.componentTheme).toBe('default dark');
+  expect(container.dataset.componentTheme).toBe('cast-iron dark');
   expect(container.dataset.componentWidth).toBe('narrow');
   expect(container.dataset.componentAlignment).toBe('right');
   expect(container.dataset.componentSpacing).toBe('half');

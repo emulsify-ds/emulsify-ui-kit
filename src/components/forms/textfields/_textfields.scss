@@ -52,7 +52,7 @@
   border: var(--bw-sm) solid
     var(
       --forms-control-border,
-      color-mix(in srgb, var(--clr-body) 60%, var(--clr-background))
+      color-mix(in srgb, var(--clr-body) 65%, var(--clr-background))
     );
   border-radius: var(--r-sm);
   font: inherit;
@@ -60,7 +60,7 @@
   background-color: var(--clr-background);
 
   &::placeholder {
-    color: color-mix(in srgb, var(--clr-body) 75%, var(--clr-background));
+    color: var(--clr-secondary);
   }
 
   &:is([aria-invalid='true'], .error),

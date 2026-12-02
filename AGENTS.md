@@ -94,7 +94,7 @@ Start new components with `npm run new:component -- <name>`. Replace each `TODO(
 - Build Base token previews from `src/base/tokens/tokens.json` and use the copy controls in `src/util/_copy-usage.twig` for token examples.
 - Use `tags: ['autodocs']` and source `parameters.docs` from the sibling `.docs.js` file. Put standalone MDX pages under `src/storybook/` and prefix their stylesheets with `sb-` for Storybook-only output.
 - Use `argsFromSchema(component.props)` from `src/util/argsFromSchema.js` to seed args from each prop's first example or default. Merge the `args` and `argTypes` from `createContainerWidthControls()` and `createContainerThemeControls()` in `src/util/storybookContainerControls.js` when the story needs appearance controls.
-- A story may curate its controls. Seed all props with `argsFromSchema()`, use only the curated props as story args, and give each control a display name and an Appearance, Content, or Behavior table category. Merge the remaining fixture props in the render callback. Keep theme args with `table: { disable: true }` on their arg types when the controls are hidden, so the dark audit can still set `themeVariation:dark`. [Image story example](src/components/image/image.stories.js) · [Video story example](src/components/video/video.stories.js) · [Accordion story example](src/components/accordion/accordion.stories.js)
+- Label each control in new or refactored stories and group controls under Content, Appearance, or Behavior. Use only the groups the story needs. Seed all props with `argsFromSchema()`, use only the curated props as story args, and merge the remaining fixture props in the render callback. Keep theme args with `table: { disable: true }` on their arg types when the controls are hidden, so the dark audit can still set `themeVariation:dark`. [Container story example](src/layout/container/container.stories.js) · [Image story example](src/components/image/image.stories.js) · [Video story example](src/components/video/video.stories.js) · [Accordion story example](src/components/accordion/accordion.stories.js)
 - Wrap Twig rendering with `withStorybookContainer()` from `src/util/storybookContainer.js`. Use `renderTwig()` with its default context and map story args inside the wrapper's callback so width and theme reach it.
 
 ```js
@@ -268,7 +268,7 @@ Run `npm run lint` to check documentation. Use `npm run new:component -- <name> 
 - For 2.0 component styles, load the shared Sass API with `@use '../../base' as *;`.
 - Set colors with `var(--clr-*)` and use `color-mix()` for alpha. Avoid hex and 1.x token names.
 - Use `space()` for spacing with pixel keys from its scale. Avoid off-scale pixel values.
-- Use `breakpoint()` for responsive rules.
+- Use `breakpoint()` inside the selector it styles. Prefer putting declarations directly inside the mixin call. Repeat the call inside each selector when several selectors need the same breakpoint.
 - Put Sass variables, custom properties, and blockless includes before CSS declarations. Group declarations by positioning, layout and box model, typography, visual properties, and animation. Put nested selectors and includes with blocks after declarations. Run `npm run lint-styles -- --fix` to apply the order.
 - Keep fallbacks, shorthand overrides, and mixins that emit nested CSS in cascade order. If sorting would change the output, use a scoped Stylelint exception that explains the dependency.
 
@@ -288,7 +288,7 @@ Run `npm run lint` to check documentation. Use `npm run new:component -- <name> 
 
 ### Base API
 
-Import the API with `@use '../../base' as *;`, adjusting the relative path for nested components. Load `src/base/base.scss` as the global stylesheet to provide the token properties. Set `data-component-theme="default light"` or `data-component-theme="default dark"` on the theme's wrapper.
+Import the API with `@use '../../base' as *;`, adjusting the relative path for nested components. Load `src/base/base.scss` as the global stylesheet to provide the token properties. Set `data-component-theme="cast-iron light"` or `data-component-theme="cast-iron dark"` on the wrapper. Sea Salt (`sea-salt`), Blue Plate (`blue-plate`), and Pilot Light (`pilot-light`) work with the same two variations. Without a wrapper, the root uses Cast Iron light.
 
 The global stylesheet establishes a root query container for standalone components. Add `container-type: inline-size` to a closer wrapper when a component should respond to that wrapper's width.
 
@@ -367,8 +367,8 @@ Meet WCAG 2.2 AA and follow the WAI-ARIA Authoring Practices for interactive pat
 - Put motion behind `prefers-reduced-motion`.
 - Size interactive targets to at least 24 × 24 CSS pixels.
 - Keep content readable without JavaScript.
-- Use the Testing checklist under Accessibility in each component's Docs tab. Check keyboard operation, screen-reader names and states, reflow at 400% zoom, and contrast in the default light and dark variations.
-- Run `npm run a11y` to check the Storybook stories. The variants audit checks the dark variation of Components, Layout, and Examples stories and exercises selected interactive states in both themes. Set the rendered theme from the `themeVariation` story arg. Exercise interactive states and Drupal integrations with manual tests as well.
+- Use the Testing checklist under Accessibility in each component's Docs tab. Check keyboard operation, screen-reader names and states, reflow at 400% zoom, and contrast in light and dark.
+- Run `npm run a11y` to check the Storybook stories. The variants audit checks the dark variation of Components, Layout, and Examples stories, selected interactive states in light and dark, and Container with a texture in both variations of every named theme. Set the rendered variation from the `themeVariation` story arg. Exercise interactive states and Drupal integrations with manual tests as well.
 
 ## Git
 

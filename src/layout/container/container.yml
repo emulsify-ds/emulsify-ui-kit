@@ -32,12 +32,12 @@ props:
     container__theme:
       type: [string, 'null']
       title: Theme
-      description: Theme name. Leaving both theme props unset inherits the surrounding theme.
+      description: Named theme such as cast-iron, sea-salt, blue-plate, or pilot-light. Leaving both theme props unset inherits the surrounding theme.
       default: null
     container__theme__variation:
       type: [string, 'null']
       title: Theme variation
-      description: Color variation for the chosen theme. Defaults to light when a theme is set.
+      description: Color variation for the chosen theme. A named theme defaults to light, and a variation alone uses Cast Iron.
       enum: [light, dark, null]
       default: null
     container__bg_color:
@@ -45,6 +45,12 @@ props:
       title: Background
       description: Paint the active theme background on the outer wrapper.
       default: false
+    container__texture:
+      type: [string, 'null']
+      title: Background texture
+      description: Decorative pattern on the container's background surface.
+      enum: [none, waves, blueprint, dot-grid, contour, null]
+      default: none
     container__spacing:
       type: [string, 'null']
       title: Spacing

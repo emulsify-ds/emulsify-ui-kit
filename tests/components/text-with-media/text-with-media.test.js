@@ -89,7 +89,7 @@ test('uses the defaults for unknown layout and media values', () => {
 test('forwards section settings and renders up to two links', () => {
   const section = render({
     text_with_media__width: 'wide',
-    text_with_media__theme: 'default',
+    text_with_media__theme: 'cast-iron',
     text_with_media__theme__variation: 'dark',
     text_with_media__bg_color: true,
     text_with_media__spacing: 'two',
@@ -105,7 +105,7 @@ test('forwards section settings and renders up to two links', () => {
   expect(section.classList.contains('container--feature')).toBe(true);
   expect(section.dataset).toMatchObject({
     componentWidth: 'wide',
-    componentTheme: 'default dark',
+    componentTheme: 'cast-iron dark',
     componentBg: 'true',
     componentSpacing: 'two',
   });

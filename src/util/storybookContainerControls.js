@@ -2,6 +2,13 @@
  * @file Supplies shared Storybook appearance controls for Container previews.
  */
 
+import tokens from '../base/tokens/tokens.json' with { type: 'json' };
+
+const themeLabels = {};
+for (const [name, { label }] of Object.entries(tokens.themes)) {
+  themeLabels[name] = label;
+}
+
 /**
  * Build a select control under the shared Appearance category.
  *
@@ -58,14 +65,14 @@ export function createContainerWidthControls({
 }
 
 /**
- * Expose both theme and variation so dark previews can use the same story.
+ * Expose the named palettes and their light and dark variations.
  *
  * @param {object} [options] - Control configuration.
  * @param {string} [options.themeArg='theme'] - Storybook arg holding the theme.
  * @param {string} [options.themeVariationArg='themeVariation'] - Storybook arg holding the variation.
  * @param {string} [options.componentName] - Component name for the control labels.
  * @param {object} [options.condition] - Storybook condition controlling visibility of both controls.
- * @returns {object} The theme controls and their default light args.
+ * @returns {object} The theme controls and their initial Cast Iron light args.
  */
 export function createContainerThemeControls({
   themeArg = 'theme',
@@ -77,17 +84,17 @@ export function createContainerThemeControls({
     argTypes: {
       [themeArg]: appearanceSelect(
         componentName ? `${componentName} Theme` : 'Container theme',
-        ['default'],
-        componentName && { default: 'Default' },
+        Object.keys(themeLabels),
+        themeLabels,
         condition,
       ),
       [themeVariationArg]: appearanceSelect(
         componentName ? `${componentName} Theme Variation` : 'Theme variation',
         ['light', 'dark'],
-        componentName && { light: 'Light', dark: 'Dark' },
+        { light: 'Light', dark: 'Dark' },
         condition,
       ),
     },
-    args: { [themeArg]: 'default', [themeVariationArg]: 'light' },
+    args: { [themeArg]: 'cast-iron', [themeVariationArg]: 'light' },
   };
 }

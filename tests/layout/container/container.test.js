@@ -19,7 +19,7 @@ test('writes the section id and layout attributes on the wrapper', () => {
     container__id: 'overview',
     container__width: 'wide',
     container__alignment: 'right',
-    container__theme: 'default',
+    container__theme: 'cast-iron',
     container__theme__variation: 'dark',
     container__spacing: 'three-bottom',
     container__bg_color: true,
@@ -32,7 +32,7 @@ test('writes the section id and layout attributes on the wrapper', () => {
   expect(container.id).toBe('section-overview');
   expect(container.getAttribute('aria-label')).toBe('Overview');
   expect(container.dataset).toMatchObject({
-    componentTheme: 'default dark',
+    componentTheme: 'cast-iron dark',
     componentWidth: 'wide',
     componentAlignment: 'right',
     componentSpacing: 'three-bottom',
@@ -45,11 +45,14 @@ test('writes the section id and layout attributes on the wrapper', () => {
 });
 
 test.each([
-  [{ container__theme: 'default' }, 'default light'],
-  [{ container__theme__variation: 'dark' }, 'default dark'],
-  [{ container__theme: 'inverse' }, 'default dark'],
-  [{ container__theme: 'standard' }, 'default light'],
-  [{ container__theme: 'default dark' }, 'default dark'],
+  [{ container__theme: 'cast-iron' }, 'cast-iron light'],
+  [{ container__theme: 'sea-salt' }, 'sea-salt light'],
+  [{ container__theme: 'blue-plate' }, 'blue-plate light'],
+  [
+    { container__theme: 'pilot-light', container__theme__variation: 'dark' },
+    'pilot-light dark',
+  ],
+  [{ container__theme__variation: 'dark' }, 'cast-iron dark'],
   [{ container__theme: null, container__theme__variation: null }, undefined],
 ])('composes or inherits the theme for %j', (props, expected) => {
   const container = renderContainer(props);
@@ -58,6 +61,15 @@ test.each([
   expect(container.dataset.componentWidth).toBe('content');
   expect(container.dataset.componentSpacing).toBe('one');
   expect(container.dataset.componentBg).toBeUndefined();
+});
+
+test.each([
+  ['default', 'cast-iron light'],
+  ['inverse', 'cast-iron dark'],
+  ['standard', 'cast-iron light'],
+])('maps the legacy theme %s to %s', (theme, expected) => {
+  const container = renderContainer({ container__theme: theme });
+  expect(container.dataset.componentTheme).toBe(expected);
 });
 
 test.each([
@@ -92,6 +104,22 @@ test('renders introductory content and a native link', () => {
   expect(link.textContent).toBe('Find a workshop');
   expect(link.getAttribute('href')).toBe('/workshops');
 });
+
+test.each(['waves', 'blueprint', 'dot-grid', 'contour'])(
+  'writes the %s texture on the outer wrapper',
+  (texture) => {
+    const container = renderContainer({ container__texture: texture });
+    expect(container.dataset.componentTexture).toBe(texture);
+  },
+);
+
+test.each([undefined, null, 'none', 'unknown'])(
+  'omits an absent or unsupported texture %s',
+  (texture) => {
+    const container = renderContainer({ container__texture: texture });
+    expect(container.hasAttribute('data-component-texture')).toBe(false);
+  },
+);
 
 test('omits the introduction link when its URL scheme is rejected', () => {
   const container = renderContainer({

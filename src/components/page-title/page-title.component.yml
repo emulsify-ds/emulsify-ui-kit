@@ -77,7 +77,7 @@ props:
     page_title__theme:
       type: [string, 'null']
       title: Theme
-      description: Container theme name. Inherits the surrounding theme when omitted.
+      description: Named theme such as cast-iron, sea-salt, blue-plate, or pilot-light. Omit both theme props to inherit the surrounding theme.
       default: null
     page_title__theme__variation:
       type: [string, 'null']

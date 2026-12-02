@@ -45,7 +45,6 @@
 
   &[aria-selected='true'] {
     border-block-end-color: var(--clr-link);
-    color: var(--clr-link);
     background-color: color-mix(
       in srgb,
       var(--clr-link) 12%,

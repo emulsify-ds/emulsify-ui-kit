@@ -13,21 +13,31 @@ export default {
 };
 
 function colorStory(theme) {
-  const colors = tokens.colors[theme];
-  const rows = tokenRows(colors, 'clr', 'color').map((row) => ({
-    ...row,
-    contrast: contrastRatio(row.value, colors.background).toFixed(2),
-  }));
-
+  const { label, light, dark } = tokens.themes[theme];
   return {
     args: {
-      heading: 'Colors',
-      description: `Contrast against the default ${theme} background (${colors.background}).`,
-      theme,
-      sections: [{ rows }],
+      heading: label,
+      description:
+        'Each ratio compares the role with its variation’s background. The texture swatch shows the translucent role over that background.',
+      sections: [
+        ['Light', light],
+        ['Dark', dark],
+      ].map(([title, colors]) => ({
+        title: `${title} · ${colors.background}`,
+        themeScope: `${theme} ${title.toLowerCase()}`,
+        rows: tokenRows(colors, 'clr', 'color').map((row) => ({
+          ...row,
+          contrast:
+            row.name === 'texture'
+              ? undefined
+              : contrastRatio(row.value, colors.background).toFixed(2),
+        })),
+      })),
     },
   };
 }
 
-export const Light = colorStory('light');
-export const Dark = colorStory('dark');
+export const CastIron = colorStory('cast-iron');
+export const SeaSalt = colorStory('sea-salt');
+export const BluePlate = colorStory('blue-plate');
+export const PilotLight = colorStory('pilot-light');

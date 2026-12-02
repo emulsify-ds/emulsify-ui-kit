@@ -43,7 +43,7 @@ export default {
   args: {
     video__aspect_ratio,
     ...widthControls.args,
-    theme: 'default',
+    theme: 'cast-iron',
     themeVariation: 'light',
     video__type,
     video__show_placeholder,

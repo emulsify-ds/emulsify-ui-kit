@@ -293,11 +293,11 @@ test('resolves local theme colors again and redraws each mounted waveform', asyn
   const theme = document.createElement('div');
   document.body.append(theme);
   theme.append(root);
-  theme.dataset.componentTheme = 'default light';
+  theme.dataset.componentTheme = 'cast-iron light';
   jest.spyOn(window, 'getComputedStyle').mockImplementation((probe) => {
     const dark =
       probe.parentElement.parentElement === theme &&
-      theme.dataset.componentTheme === 'default dark';
+      theme.dataset.componentTheme === 'cast-iron dark';
     return {
       color:
         probe.style.color === 'var(--audio-player-waveform-color)'
@@ -316,7 +316,7 @@ test('resolves local theme colors again and redraws each mounted waveform', asyn
   expect(player.options.progressColor).toBe('black');
   expect(player.refreshTheme).not.toHaveBeenCalled();
 
-  theme.dataset.componentTheme = 'default dark';
+  theme.dataset.componentTheme = 'cast-iron dark';
   await Promise.resolve();
 
   expect(player.options.waveformColor).toBe('white');

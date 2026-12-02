@@ -238,7 +238,7 @@ props:
     text_with_media__theme:
       type: [string, 'null']
       title: Theme
-      description: Theme name. Leaving both theme props unset inherits the surrounding theme.
+      description: Named theme such as cast-iron, sea-salt, blue-plate, or pilot-light. Omit both theme props to inherit the surrounding theme.
       default: null
     text_with_media__theme__variation:
       type: [string, 'null']

@@ -235,6 +235,49 @@
           "type": "color"
         }
       },
+      "EmulsifyOrange": {
+        "100": {
+          "value": "#fff6e6",
+          "type": "color",
+          "description": "Orange ramp from the Emulsify website (https://github.com/emulsify-ds/emulsify-website/blob/bcd2a94a30c6af27dea6fbe7d540f6700090ea5e/tailwind.config.js#L56-L67)."
+        },
+        "200": {
+          "value": "#ffedcd",
+          "type": "color"
+        },
+        "300": {
+          "value": "#ffdc9b",
+          "type": "color"
+        },
+        "400": {
+          "value": "#ffca69",
+          "type": "color"
+        },
+        "500": {
+          "value": "#ffb937",
+          "type": "color"
+        },
+        "600": {
+          "value": "#ffa705",
+          "type": "color"
+        },
+        "700": {
+          "value": "#cc8604",
+          "type": "color"
+        },
+        "800": {
+          "value": "#996403",
+          "type": "color"
+        },
+        "900": {
+          "value": "#664302",
+          "type": "color"
+        },
+        "1000": {
+          "value": "#332101",
+          "type": "color"
+        }
+      },
       "grays": {
         "100": {
           "value": "#eaebec",
@@ -1636,19 +1679,19 @@
     },
     "color-role": {
       "body": {
-        "value": "{color.EmulsifyBlue.1000}",
+        "value": "{color.grays.900}",
         "type": "color"
       },
       "heading": {
-        "value": "{color.role-palette.heading}",
+        "value": "{color.grays.700}",
         "type": "color"
       },
       "background": {
-        "value": "{color.white}",
+        "value": "{color.grays.100}",
         "type": "color"
       },
       "border": {
-        "value": "{color.grays.200}",
+        "value": "{color.grays.300}",
         "type": "color"
       },
       "primary": {
@@ -1796,7 +1839,7 @@
       }
     }
   },
-  "default-light": {
+  "cast-iron-light": {
     "theme-color": {
       "body": {
         "value": "{color-role.body}",
@@ -1849,21 +1892,34 @@
       "error": {
         "value": "{color-role.error}",
         "type": "color"
+      },
+      "texture": {
+        "value": "{theme-color.primary}",
+        "type": "color",
+        "$extensions": {
+          "studio.tokens": {
+            "modify": {
+              "type": "alpha",
+              "value": "0.2",
+              "space": "srgb"
+            }
+          }
+        }
       }
     }
   },
-  "default-dark": {
+  "cast-iron-dark": {
     "theme-color": {
       "body": {
         "value": "{color.white}",
         "type": "color"
       },
       "heading": {
-        "value": "{color.EmulsifyBlue.100}",
+        "value": "{color.grays.100}",
         "type": "color"
       },
       "background": {
-        "value": "{color.grays.900}",
+        "value": "{color.grays.700}",
         "type": "color"
       },
       "border": {
@@ -1887,7 +1943,7 @@
         "type": "color"
       },
       "focus": {
-        "value": "{color.EmulsifyBlue.500}",
+        "value": "{color.EmulsifyBlue.400}",
         "type": "color"
       },
       "success": {
@@ -1905,6 +1961,433 @@
       "error": {
         "value": "{color.role-palette.error-dark}",
         "type": "color"
+      },
+      "texture": {
+        "value": "{theme-color.primary}",
+        "type": "color",
+        "$extensions": {
+          "studio.tokens": {
+            "modify": {
+              "type": "alpha",
+              "value": "0.12",
+              "space": "srgb"
+            }
+          }
+        }
+      }
+    }
+  },
+  "sea-salt-light": {
+    "theme-color": {
+      "body": {
+        "value": "{color.EmulsifyBlue.1000}",
+        "type": "color"
+      },
+      "heading": {
+        "value": "{color.EmulsifyBlue.900}",
+        "type": "color"
+      },
+      "background": {
+        "value": "{color.EmulsifyBlue.100}",
+        "type": "color"
+      },
+      "border": {
+        "value": "{color.EmulsifyBlue.300}",
+        "type": "color"
+      },
+      "primary": {
+        "value": "{color.EmulsifyBlue.600}",
+        "type": "color"
+      },
+      "secondary": {
+        "value": "{color.grays.600}",
+        "type": "color"
+      },
+      "link": {
+        "value": "{color.EmulsifyBlue.800}",
+        "type": "color"
+      },
+      "link-hover": {
+        "value": "{color.EmulsifyBlue.1000}",
+        "type": "color"
+      },
+      "focus": {
+        "value": "{color.EmulsifyBlue.900}",
+        "type": "color"
+      },
+      "success": {
+        "value": "{color.role-palette.success}",
+        "type": "color"
+      },
+      "info": {
+        "value": "{color.role-palette.info}",
+        "type": "color"
+      },
+      "warning": {
+        "value": "{color.role-palette.warning}",
+        "type": "color"
+      },
+      "error": {
+        "value": "{color.role-palette.error}",
+        "type": "color"
+      },
+      "texture": {
+        "value": "{theme-color.primary}",
+        "type": "color",
+        "$extensions": {
+          "studio.tokens": {
+            "modify": {
+              "type": "alpha",
+              "value": "0.2",
+              "space": "srgb"
+            }
+          }
+        }
+      }
+    }
+  },
+  "sea-salt-dark": {
+    "theme-color": {
+      "body": {
+        "value": "{color.white}",
+        "type": "color"
+      },
+      "heading": {
+        "value": "{color.EmulsifyBlue.100}",
+        "type": "color"
+      },
+      "background": {
+        "value": "{color.EmulsifyBlue.900}",
+        "type": "color"
+      },
+      "border": {
+        "value": "{color.EmulsifyBlue.700}",
+        "type": "color"
+      },
+      "primary": {
+        "value": "{color.EmulsifyBlue.400}",
+        "type": "color"
+      },
+      "secondary": {
+        "value": "{color.grays.200}",
+        "type": "color"
+      },
+      "link": {
+        "value": "{color.EmulsifyBlue.300}",
+        "type": "color"
+      },
+      "link-hover": {
+        "value": "{color.EmulsifyBlue.100}",
+        "type": "color"
+      },
+      "focus": {
+        "value": "{color.EmulsifyBlue.400}",
+        "type": "color"
+      },
+      "success": {
+        "value": "{color.role-palette.success}",
+        "type": "color"
+      },
+      "info": {
+        "value": "{color.role-palette.info}",
+        "type": "color"
+      },
+      "warning": {
+        "value": "{color.role-palette.warning}",
+        "type": "color"
+      },
+      "error": {
+        "value": "{color.role-palette.error-dark}",
+        "type": "color"
+      },
+      "texture": {
+        "value": "{theme-color.primary}",
+        "type": "color",
+        "$extensions": {
+          "studio.tokens": {
+            "modify": {
+              "type": "alpha",
+              "value": "0.12",
+              "space": "srgb"
+            }
+          }
+        }
+      }
+    }
+  },
+  "blue-plate-light": {
+    "theme-color": {
+      "body": {
+        "value": "{color.EmulsifyBlue.1000}",
+        "type": "color"
+      },
+      "heading": {
+        "value": "{color.EmulsifyBlue.1000}",
+        "type": "color"
+      },
+      "background": {
+        "value": "{color.EmulsifyBlue.600}",
+        "type": "color"
+      },
+      "border": {
+        "value": "{color.EmulsifyBlue.800}",
+        "type": "color"
+      },
+      "primary": {
+        "value": "{color.EmulsifyBlue.100}",
+        "type": "color"
+      },
+      "secondary": {
+        "value": "{color.EmulsifyBlue.1000}",
+        "type": "color"
+      },
+      "link": {
+        "value": "{color.EmulsifyBlue.1000}",
+        "type": "color"
+      },
+      "link-hover": {
+        "value": "{color.EmulsifyBlue.1000}",
+        "type": "color"
+      },
+      "focus": {
+        "value": "{color.EmulsifyBlue.1000}",
+        "type": "color"
+      },
+      "success": {
+        "value": "{color.role-palette.success}",
+        "type": "color"
+      },
+      "info": {
+        "value": "{color.role-palette.info}",
+        "type": "color"
+      },
+      "warning": {
+        "value": "{color.role-palette.warning}",
+        "type": "color"
+      },
+      "error": {
+        "value": "{color.role-palette.error}",
+        "type": "color"
+      },
+      "texture": {
+        "value": "{theme-color.primary}",
+        "type": "color",
+        "$extensions": {
+          "studio.tokens": {
+            "modify": {
+              "type": "alpha",
+              "value": "0.2",
+              "space": "srgb"
+            }
+          }
+        }
+      }
+    }
+  },
+  "blue-plate-dark": {
+    "theme-color": {
+      "body": {
+        "value": "{color.white}",
+        "type": "color"
+      },
+      "heading": {
+        "value": "{color.EmulsifyBlue.100}",
+        "type": "color"
+      },
+      "background": {
+        "value": "{color.EmulsifyBlue.800}",
+        "type": "color"
+      },
+      "border": {
+        "value": "{color.EmulsifyBlue.500}",
+        "type": "color"
+      },
+      "primary": {
+        "value": "{color.EmulsifyBlue.300}",
+        "type": "color"
+      },
+      "secondary": {
+        "value": "{color.EmulsifyBlue.100}",
+        "type": "color"
+      },
+      "link": {
+        "value": "{color.EmulsifyBlue.200}",
+        "type": "color"
+      },
+      "link-hover": {
+        "value": "{color.white}",
+        "type": "color"
+      },
+      "focus": {
+        "value": "{color.white}",
+        "type": "color"
+      },
+      "success": {
+        "value": "{color.role-palette.success}",
+        "type": "color"
+      },
+      "info": {
+        "value": "{color.role-palette.info}",
+        "type": "color"
+      },
+      "warning": {
+        "value": "{color.role-palette.warning}",
+        "type": "color"
+      },
+      "error": {
+        "value": "{color.role-palette.error-dark}",
+        "type": "color"
+      },
+      "texture": {
+        "value": "{theme-color.primary}",
+        "type": "color",
+        "$extensions": {
+          "studio.tokens": {
+            "modify": {
+              "type": "alpha",
+              "value": "0.12",
+              "space": "srgb"
+            }
+          }
+        }
+      }
+    }
+  },
+  "pilot-light-light": {
+    "theme-color": {
+      "body": {
+        "value": "{color.EmulsifyBlue.1000}",
+        "type": "color"
+      },
+      "heading": {
+        "value": "{color.EmulsifyBlue.900}",
+        "type": "color"
+      },
+      "background": {
+        "value": "{color.EmulsifyBlue.100}",
+        "type": "color"
+      },
+      "border": {
+        "value": "{color.EmulsifyBlue.300}",
+        "type": "color"
+      },
+      "primary": {
+        "value": "{color.EmulsifyOrange.600}",
+        "type": "color"
+      },
+      "secondary": {
+        "value": "{color.grays.600}",
+        "type": "color"
+      },
+      "link": {
+        "value": "{color.EmulsifyBlue.800}",
+        "type": "color"
+      },
+      "link-hover": {
+        "value": "{color.EmulsifyBlue.1000}",
+        "type": "color"
+      },
+      "focus": {
+        "value": "{color.EmulsifyBlue.900}",
+        "type": "color"
+      },
+      "success": {
+        "value": "{color.role-palette.success}",
+        "type": "color"
+      },
+      "info": {
+        "value": "{color.role-palette.info}",
+        "type": "color"
+      },
+      "warning": {
+        "value": "{color.role-palette.warning}",
+        "type": "color"
+      },
+      "error": {
+        "value": "{color.role-palette.error}",
+        "type": "color"
+      },
+      "texture": {
+        "value": "{theme-color.primary}",
+        "type": "color",
+        "$extensions": {
+          "studio.tokens": {
+            "modify": {
+              "type": "alpha",
+              "value": "0.2",
+              "space": "srgb"
+            }
+          }
+        }
+      }
+    }
+  },
+  "pilot-light-dark": {
+    "theme-color": {
+      "body": {
+        "value": "{color.white}",
+        "type": "color"
+      },
+      "heading": {
+        "value": "{color.EmulsifyOrange.300}",
+        "type": "color"
+      },
+      "background": {
+        "value": "{color.EmulsifyBlue.1000}",
+        "type": "color"
+      },
+      "border": {
+        "value": "{color.EmulsifyBlue.800}",
+        "type": "color"
+      },
+      "primary": {
+        "value": "{color.EmulsifyOrange.600}",
+        "type": "color"
+      },
+      "secondary": {
+        "value": "{color.EmulsifyBlue.200}",
+        "type": "color"
+      },
+      "link": {
+        "value": "{color.EmulsifyOrange.400}",
+        "type": "color"
+      },
+      "link-hover": {
+        "value": "{color.EmulsifyOrange.100}",
+        "type": "color"
+      },
+      "focus": {
+        "value": "{color.EmulsifyOrange.500}",
+        "type": "color"
+      },
+      "success": {
+        "value": "{color.role-palette.success}",
+        "type": "color"
+      },
+      "info": {
+        "value": "{color.role-palette.info}",
+        "type": "color"
+      },
+      "warning": {
+        "value": "{color.role-palette.warning}",
+        "type": "color"
+      },
+      "error": {
+        "value": "{color.role-palette.error-dark}",
+        "type": "color"
+      },
+      "texture": {
+        "value": "{theme-color.primary}",
+        "type": "color",
+        "$extensions": {
+          "studio.tokens": {
+            "modify": {
+              "type": "alpha",
+              "value": "0.12",
+              "space": "srgb"
+            }
+          }
+        }
       }
     }
   },
@@ -3676,25 +4159,97 @@
     },
     {
       "id": "acfea3dcc882df14094991b1e53ea29391793158",
-      "name": "default-light",
-      "group": "Default",
+      "name": "cast-iron-light",
+      "group": "Themes",
       "$figmaStyleReferences": {},
       "selectedTokenSets": {
         "global": "source",
         "semantic": "source",
-        "default-light": "enabled"
+        "cast-iron-light": "enabled"
       },
       "$figmaVariableReferences": {}
     },
     {
       "id": "cf325a25057da0f840db6e3878831744ed3721c2",
-      "name": "default-dark",
-      "group": "Default",
+      "name": "cast-iron-dark",
+      "group": "Themes",
       "$figmaStyleReferences": {},
       "selectedTokenSets": {
         "global": "source",
         "semantic": "source",
-        "default-dark": "enabled"
+        "cast-iron-dark": "enabled"
+      },
+      "$figmaVariableReferences": {}
+    },
+    {
+      "id": "dc05b1338d9fc808a2160146be26489900c4e0d9",
+      "name": "sea-salt-light",
+      "group": "Themes",
+      "$figmaStyleReferences": {},
+      "selectedTokenSets": {
+        "global": "source",
+        "semantic": "source",
+        "sea-salt-light": "enabled"
+      },
+      "$figmaVariableReferences": {}
+    },
+    {
+      "id": "81c480db3debacd91aecdfb19256b21ef28054dc",
+      "name": "sea-salt-dark",
+      "group": "Themes",
+      "$figmaStyleReferences": {},
+      "selectedTokenSets": {
+        "global": "source",
+        "semantic": "source",
+        "sea-salt-dark": "enabled"
+      },
+      "$figmaVariableReferences": {}
+    },
+    {
+      "id": "42d2bead865508541a9df15c4a0dee64e7a0af3f",
+      "name": "blue-plate-light",
+      "group": "Themes",
+      "$figmaStyleReferences": {},
+      "selectedTokenSets": {
+        "global": "source",
+        "semantic": "source",
+        "blue-plate-light": "enabled"
+      },
+      "$figmaVariableReferences": {}
+    },
+    {
+      "id": "b8d15812857c5fc12efec16a68b97d182d8f4034",
+      "name": "blue-plate-dark",
+      "group": "Themes",
+      "$figmaStyleReferences": {},
+      "selectedTokenSets": {
+        "global": "source",
+        "semantic": "source",
+        "blue-plate-dark": "enabled"
+      },
+      "$figmaVariableReferences": {}
+    },
+    {
+      "id": "d46c449722400719a937e66762379ae6b93d2db1",
+      "name": "pilot-light-light",
+      "group": "Themes",
+      "$figmaStyleReferences": {},
+      "selectedTokenSets": {
+        "global": "source",
+        "semantic": "source",
+        "pilot-light-light": "enabled"
+      },
+      "$figmaVariableReferences": {}
+    },
+    {
+      "id": "9de78da6f0b477efa5c68fef2926ac4a31cb1c94",
+      "name": "pilot-light-dark",
+      "group": "Themes",
+      "$figmaStyleReferences": {},
+      "selectedTokenSets": {
+        "global": "source",
+        "semantic": "source",
+        "pilot-light-dark": "enabled"
       },
       "$figmaVariableReferences": {}
     }
@@ -3703,8 +4258,14 @@
     "tokenSetOrder": [
       "global",
       "semantic",
-      "default-light",
-      "default-dark",
+      "cast-iron-light",
+      "cast-iron-dark",
+      "sea-salt-light",
+      "sea-salt-dark",
+      "blue-plate-light",
+      "blue-plate-dark",
+      "pilot-light-light",
+      "pilot-light-dark",
       "components/accordion",
       "components/announcement",
       "components/banner",

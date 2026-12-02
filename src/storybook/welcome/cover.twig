@@ -1,7 +1,7 @@
 {% set cover__base_class = cover__base_class|default('sb-cover') %}
 {% set cover__attributes = {
   class: bem(cover__base_class),
-  'data-component-theme': 'default dark',
+  'data-component-theme': 'cast-iron dark',
 } %}
 <div {{ add_attributes(cover__attributes) }}>
   {% set cover__title_attributes = { class: bem('title', [], cover__base_class) } %}

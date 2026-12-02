@@ -30,7 +30,8 @@ Update bookmarks, embeds, and other links to renamed Storybook entries.
 | `pages-basic--basic` | `examples-basic--basic` |
 | `pages-home--home` | `examples-home--home` |
 | `tokens-*` | `base-*` |
-| `base-colors--colors` | `base-colors--light` or `base-colors--dark` |
+| `base-colors--colors`, `base-colors--light`, `base-colors--dark` | `base-colors--cast-iron`, with both variations. Each named theme has its own Base/Colors story. |
+| `layout-container--contained` | `layout-container--container`, with Container Style set to Contained |
 | `base-type-faces--type-faces`, `base-type-scale--type-scale`, `base-line-height--line-height` | `base-typography--typography` |
 | `base-border-radius--border-radius`, `base-borders--borders` | `base-radius--radius` |
 | `base-sizes--sizes` | `base-spacing--spacing` |
@@ -73,14 +74,14 @@ The former `--size-*` scale uses the same values and can follow the same mapping
 
 ### Color roles
 
-Use `var(--clr-<role>)` inside a wrapper with `data-component-theme="default light"` or `data-component-theme="default dark"`. Light is the root default. These mappings preserve the resolved light values where the old property served the same role.
+Use `var(--clr-<role>)` inside a wrapper such as `data-component-theme="cast-iron light"` or `data-component-theme="cast-iron dark"`. Cast Iron light is the root palette and paints an unthemed page light gray (`#eaebec`). The table shows the new Cast Iron light values.
 
 | 1.x property or use | 2.0 property | Light value |
 | --- | --- | --- |
-| `--color-text-body` | `--clr-body` | `#00202e` |
-| `--color-text-heading` | `--clr-heading` | `#006089` |
-| `--color-white` used as a background | `--clr-background` | `#fff` |
-| `--color-grays-200` used as a border | `--clr-border` | `#d4d7d8` |
+| `--color-text-body` | `--clr-body` | `#101618` |
+| `--color-text-heading` | `--clr-heading` | `#212c31` |
+| `--color-white` used as a background | `--clr-background` | `#eaebec` |
+| `--color-grays-200` used as a border | `--clr-border` | `#a9afb1` |
 | `--color-primary-default` | `--clr-primary` | `#009fe4` |
 | `--color-grays-600` used as a secondary color | `--clr-secondary` | `#29373d` |
 | `--color-link` | `--clr-link` | `#005f89` |
@@ -90,8 +91,22 @@ Use `var(--clr-<role>)` inside a wrapper with `data-component-theme="default lig
 | `--status-color-info-bg` used as an info accent | `--clr-info` | `#16bdde` |
 | `--status-color-warning-bg` used as a warning accent | `--clr-warning` | `#f6c40f` |
 | `--status-color-danger-bg` used as an error accent, or `--color-warning-default` used for a field error | `--clr-error` | `#bd1919` |
+| Decorative texture tint | `--clr-texture` | Primary at 20% opacity |
 
 Choose roles by purpose when replacing palette shades or variant colors. Use `color-mix()` for alpha and check the result in both theme modes.
+
+### Named themes and Tokens Studio
+
+Replace the `default` theme value in props and wrappers with `cast-iron`. Bare `light` and `dark` wrappers use the matching Cast Iron variation. Update schemas and theme selectors wherever a project had added its own uses of the previous value.
+
+| Theme label | Theme value | Light background | Dark background |
+| --- | --- | --- | --- |
+| Cast Iron | `cast-iron` | `#eaebec` | `#212c31` |
+| Sea Salt | `sea-salt` | `#e6f5fc` | `#00405b` |
+| Blue Plate | `blue-plate` | `#009fe4` | `#005f89` |
+| Pilot Light | `pilot-light` | `#e6f5fc` | `#00202e` |
+
+Before the next Figma sync, import the updated Tokens Studio source into the Figma file. The `Themes` group contains a `-light` and `-dark` set for each theme above. Switch existing references from `default-light` and `default-dark` to `cast-iron-light` and `cast-iron-dark`. The build checks that all theme sets define the same roles. The Emulsify website supplies the brand ramps, including the orange ramp used by Pilot Light. [Emulsify website theme source](https://github.com/emulsify-ds/emulsify-website/blob/main/tailwind.config.js)
 
 ### Typography and other properties
 
@@ -115,7 +130,7 @@ Source Serif 4 replaces the bundled Sentinel fonts in 2.0. The secondary stack i
 
 ### Component tokens
 
-The Tokens Studio `components/*` and `storybook` sets remain available for design work. The pipeline emits shared tokens from `global`, `semantic`, and the default theme sets. Migrate component-specific global properties such as `--status-color-warning-bg`, `--radius-fieldset`, and `--button-primary-*` to the relevant component's local custom-property hooks. Find available hooks in each component's Storybook Theming section.
+The Tokens Studio `components/*` and `storybook` sets remain available for design work. The pipeline emits shared tokens from `global`, `semantic`, and the named theme sets. Migrate component-specific global properties such as `--status-color-warning-bg`, `--radius-fieldset`, and `--button-primary-*` to the relevant component's local custom-property hooks. Find available hooks in each component's Storybook Theming section.
 
 ## Breakpoints
 
@@ -181,7 +196,8 @@ The container's `-top` and `-bottom` variants set the named edge and keep one un
 | --- | --- |
 | `.container--*-spacing` | `[data-component-spacing]` on the container, set with `container__spacing` |
 | `.container--with-bg` | `container__bg_color: true` to paint the theme background |
-| `data-component-theme="inverse"` or `"standard"` | `container__theme: 'default'` with `container__theme__variation: 'dark'` or `'light'` |
+| `data-component-theme="inverse"` or `"standard"` | `container__theme: 'cast-iron'` with `container__theme__variation: 'dark'` or `'light'` |
+| `container__theme: 'default'` | `container__theme: 'cast-iron'`. Container still maps the old prop value to Cast Iron. |
 | `container__inner_additional_classes` | `container__inner__additional_classes` |
 | `container__prefix__intro` | Use `container__prefix` above the wrapper or `container__content` inside it |
 | `container__show_link` | Supply the link label and URL or fill `container__intro__link` |
@@ -193,6 +209,8 @@ The container's `-top` and `-bottom` variants set the named edge and keep one un
 | `place_holder` and `place_holder__modifiers` | `placeholder__text` and `placeholder__modifiers` |
 
 Keep grid items as direct children of `grid__content`. The heading, prefix, and suffix blocks render outside the tracks. Pass `grid__inner__attributes` for the inner element and `grid__attributes` for the outer element. The Grid Docs tab covers final-row alignment and the focus-column fallback.
+
+Set `container__texture` to `waves`, `blueprint`, `dot-grid`, or `contour` for a decorative background over the theme surface. The default is `none`. The CLI installs the texture files under `assets/textures/`. Copy the directory when migrating an installation by hand. The wave tile and blueprint grid are adapted from the Emulsify website. [Emulsify website texture source](https://github.com/emulsify-ds/emulsify-website/blob/main/src/styles/tailwind.css)
 
 Update Placeholder story links from `layout-place-holder--place-holder` to `layout-placeholder--placeholder`. Use the Base/Placement guide for `grid-tracks()` and `grid-column()` examples.
 
@@ -528,7 +546,7 @@ Use `text_with_media__display` to choose `side-by-side` (the default), `text-wra
 | `call-to-action` SDC, `@components/call-to-action/call-to-action.twig` | `'emulsify-ui-kit:callout'` |
 | `call_to_action__heading`, `call_to_action__overline`, `call_to_action__text` | Match the suffix under the `callout__` prefix. Set `callout__heading_level` to match the page outline. |
 | `call_to_action__button__text`, `call_to_action__button__url` | `callout__ctas[0].content` and `callout__ctas[0].url` |
-| `call_to_action__theme: 'white-bg'` or `'light-blue-bg'` | Use `callout__theme: 'default'` and `callout__theme__variation`, with `--callout-background` scoped to the panel for a custom fill. |
+| `call_to_action__theme: 'white-bg'` or `'light-blue-bg'` | Use `callout__theme: 'cast-iron'` and `callout__theme__variation`, with `--callout-background` scoped to the panel for a custom fill. |
 | `call_to_action__blockname`, `call_to_action__modifiers` | `callout__blockname`, `callout__modifiers` |
 
 Callout forwards the shared container props and supports two CTAs. Its styles use the `.callout` BEM block. In Tokens Studio, sync the renamed `components/callout` token set (formerly `components/cta`).

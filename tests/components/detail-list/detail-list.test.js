@@ -49,7 +49,7 @@ test('forwards the section options and keeps caller attributes on the container'
   const section = renderDetailList({
     detail_list__id: 'workshop-details',
     detail_list__width: 'wide',
-    detail_list__theme: 'default',
+    detail_list__theme: 'cast-iron',
     detail_list__theme__variation: 'dark',
     detail_list__bg_color: true,
     detail_list__spacing: 'three',
@@ -70,7 +70,7 @@ test('forwards the section options and keeps caller attributes on the container'
   expect(section.matches('.container--quiet.contextual-region')).toBe(true);
   expect(section.dataset).toMatchObject({
     componentWidth: 'wide',
-    componentTheme: 'default dark',
+    componentTheme: 'cast-iron dark',
     componentBg: 'true',
     componentSpacing: 'three',
     example: 'workshop',

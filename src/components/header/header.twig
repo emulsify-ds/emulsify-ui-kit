@@ -18,7 +18,7 @@
  # - header__search__label: Accessible name for the Search input.
  # - header__search__action: Destination for the built-in GET form.
  # - header__search__input_name: Query parameter submitted by the built-in form.
- # - header__theme: Optional theme name for the header and dialog.
+ # - header__theme: Named theme. Omit both theme props to inherit the surrounding theme.
  # - header__theme__variation: Inherit the surrounding theme or set a light or dark appearance.
  # - header__submenu_label: Text following an item title in its submenu disclosure label.
  # - header__close_label: Text on the compact menu close button.
@@ -52,7 +52,7 @@
 }) %}
 {% if header__theme or header__theme__variation %}
   {% set header__attributes = header__attributes|merge({
-    'data-component-theme': header__theme|default('default') ~ ' ' ~ (header__theme__variation == 'dark' ? 'dark' : 'light'),
+    'data-component-theme': header__theme|default('cast-iron') ~ ' ' ~ (header__theme__variation == 'dark' ? 'dark' : 'light'),
   }) %}
 {% endif %}
 

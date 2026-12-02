@@ -19,7 +19,7 @@ test('forwards section props and keeps the heading and formatted copy', () => {
     callout__text: '<p>All materials are provided.</p>',
     callout__width: 'wide',
     callout__alignment: 'right',
-    callout__theme: 'default',
+    callout__theme: 'cast-iron',
     callout__theme__variation: 'dark',
     callout__spacing: 'two-bottom',
     callout__bg_color: true,
@@ -38,7 +38,7 @@ test('forwards section props and keeps the heading and formatted copy', () => {
   expect(section.dataset).toMatchObject({
     componentWidth: 'wide',
     componentAlignment: 'right',
-    componentTheme: 'default dark',
+    componentTheme: 'cast-iron dark',
     componentSpacing: 'two-bottom',
     componentBg: 'true',
   });

@@ -1,5 +1,5 @@
 /**
- * @file Audits dark previews and interactive Storybook states with Pa11y.
+ * @file Audits dark previews, textured themes, and interactive Storybook states.
  */
 
 import { once } from 'node:events';
@@ -35,6 +35,10 @@ const landmarkRules = [
 const timeout = 60_000;
 const preview = '#storybook-root > *';
 const darkTheme = '#storybook-root [data-component-theme~="dark"]';
+const textureSurface = [
+  '#storybook-root .container[data-component-texture]:not([data-component-style="contained"])',
+  '#storybook-root .container[data-component-texture][data-component-style="contained"] > .container__inner',
+].join(', ');
 const compact = { width: 480, height: 800 };
 const dialog = {
   trigger: '.js-offcanvas__trigger',
@@ -42,7 +46,25 @@ const dialog = {
   visible: true,
 };
 const expanded = '[aria-expanded="true"]';
-const openedStates = {
+const storyStates = {
+  'layout-container--container': [
+    ...['cast-iron', 'sea-salt', 'blue-plate', 'pilot-light'].map(
+      (themeName) => ({
+        label: `${themeName} blueprint`,
+        args: `theme:${themeName};container__show_texture:!true;container__texture:blueprint`,
+        expected: `[data-component-theme~="${themeName}"][data-component-bg="true"][data-component-texture="blueprint"]`,
+        texture: true,
+      }),
+    ),
+    {
+      label: 'contained layout with blueprint',
+      args: 'theme:cast-iron;container__style:contained;container__layout:inline;width:wide;container__show_texture:!true;container__texture:blueprint',
+      expected:
+        '[data-component-style="contained"][data-component-layout="inline"][data-component-width="wide"][data-component-texture="blueprint"]',
+      texture: true,
+      variations: ['dark'],
+    },
+  ],
   'components-offcanvas--offcanvas': dialog,
   'components-offcanvas--modal': dialog,
   'components-accordion--accordion': [
@@ -104,22 +126,80 @@ const storyIds = Object.values(entries)
       type === 'story' && /^(Components|Layout|Examples)\//u.test(title),
   )
   .map(({ id }) => id);
-for (const id of Object.keys(openedStates)) {
+for (const id of Object.keys(storyStates)) {
   if (!storyIds.includes(id)) {
-    throw new Error(`No Storybook entry for opened-state audit: ${id}`);
+    throw new Error(`No Storybook entry for variant audit: ${id}`);
   }
 }
 
 const scans = [
   ...storyIds.map((id) => ({ id, theme: 'dark' })),
-  ...Object.entries(openedStates).flatMap(([id, states]) =>
-    [states]
-      .flat()
-      .flatMap((state) =>
-        ['light', 'dark'].map((theme) => ({ id, theme, state })),
-      ),
+  ...Object.entries(storyStates).flatMap(([id, states]) =>
+    [states].flat().flatMap((state) =>
+      (state.variations ?? ['light', 'dark']).map((theme) => ({
+        id,
+        theme,
+        state,
+      })),
+    ),
   ),
 ];
+
+async function reviewTextureContrast(page, issues) {
+  // Axe leaves masked backgrounds for manual review. Re-run its contrast rule
+  // against solid bounds of the actual texture blend to resolve these findings.
+  const reviews = issues.filter(
+    ({ code, runnerExtras }) =>
+      code === 'color-contrast' && runnerExtras?.needsFurtherReview,
+  );
+  if (!reviews.length) return issues;
+
+  const verified = await page.evaluate(async (selector) => {
+    const scope = document.querySelector(selector);
+    const { backgroundColor } = getComputedStyle(scope);
+    const mask = getComputedStyle(scope, '::before');
+    if (mask.maskImage === 'none') {
+      throw new Error('Container texture mask is missing.');
+    }
+
+    // Use the browser's sRGB compositing before bounding all mask opacities.
+    const canvas = document.createElement('canvas');
+    canvas.width = 1;
+    canvas.height = 1;
+    const context = canvas.getContext('2d', { willReadFrequently: true });
+    const paint = (color) => {
+      context.fillStyle = color;
+      context.fillRect(0, 0, 1, 1);
+      return context.getImageData(0, 0, 1, 1).data;
+    };
+    const [red, green, blue, alpha] = paint(backgroundColor);
+    if (alpha !== 255) throw new Error('Expected an opaque theme surface.');
+    const plain = [red, green, blue];
+    const blended = paint(mask.backgroundColor);
+
+    const style = document.createElement('style');
+    document.head.append(style);
+    try {
+      for (const bound of [Math.min, Math.max]) {
+        const surface = plain.map((channel, i) => bound(channel, blended[i]));
+        style.textContent = [
+          `${selector} { background-color: rgb(${surface.join(' ')}) !important; }`,
+          `:is(${selector})::before { content: none !important; }`,
+        ].join(' ');
+        const { violations, incomplete } = await window.axe.run({
+          runOnly: ['color-contrast'],
+        });
+        if (violations.length || incomplete.length) return false;
+      }
+      return true;
+    } finally {
+      style.remove();
+    }
+  }, textureSurface);
+
+  // Preserve original violations and findings from all other rules.
+  return verified ? issues.filter((issue) => !reviews.includes(issue)) : issues;
+}
 
 async function audit(browser, page, baseUrl, { id, theme, state }, signal) {
   const url = new URL('/iframe.html', baseUrl);
@@ -147,7 +227,38 @@ async function audit(browser, page, baseUrl, { id, theme, state }, signal) {
     ];
   }
 
-  if (state) {
+  if (state?.expected) {
+    const expected = `#storybook-root [data-component-theme~="${theme}"]${state.expected}`;
+    const rendered = await page.evaluate(
+      (selector, texture, surfaceSelector) => {
+        const container = document.querySelector(selector);
+        if (!container || !texture) return Boolean(container);
+
+        const surface = document.querySelector(surfaceSelector);
+        return (
+          surface &&
+          getComputedStyle(surface, '::before').maskImage !== 'none' &&
+          (surface === container ||
+            (surface.parentElement === container &&
+              getComputedStyle(container, '::before').maskImage === 'none'))
+        );
+      },
+      expected,
+      state.texture,
+      textureSurface,
+    );
+    if (!rendered) {
+      return [
+        {
+          code: 'preview-variant',
+          selector: expected,
+          message: 'The preview did not render the requested Container state.',
+        },
+      ];
+    }
+  }
+
+  if (state?.trigger) {
     // Wait for behavior attachment before clicking, then verify the state changed.
     const trigger = await page.waitForSelector(state.trigger, {
       visible: true,
@@ -186,7 +297,10 @@ async function audit(browser, page, baseUrl, { id, theme, state }, signal) {
   });
 
   // Axe reports these landmark rules at lower severities than Core retains.
-  return issues
+  const findings = state?.texture
+    ? await reviewTextureContrast(page, issues)
+    : issues;
+  return findings
     .filter(issueIsValid)
     .filter(
       ({ code, type }) =>
@@ -241,9 +355,11 @@ try {
   await Promise.all(Array.from({ length: 4 }, worker));
   for (const failure of results.flat()) console.error(failure);
   const failed = results.filter((issues) => issues.length > 0).length;
+  const containerPreviews = scans.filter(({ state }) => state?.expected).length;
+  const opened = scans.filter(({ state }) => state?.trigger).length;
   const seconds = ((performance.now() - started) / 1000).toFixed(1);
   console.log(
-    `Accessibility variants: ${storyIds.length} dark stories and ${scans.length - storyIds.length} opened states, ${scans.length - failed} passed, ${failed} failed in ${seconds}s.`,
+    `Accessibility variants: ${storyIds.length} dark stories, ${containerPreviews} Container previews, and ${opened} opened states. ${scans.length - failed} passed, ${failed} failed in ${seconds}s.`,
   );
   if (failed) process.exitCode = 1;
 } finally {

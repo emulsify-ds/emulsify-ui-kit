@@ -99,7 +99,7 @@ jobs:
           emulsify system install --repository "$GITHUB_WORKSPACE" --checkout emulsify-ci-system --all --yes
         env:
           STARTER_DIRECTORY: ${{ matrix.directory }}
-      - name: Verify installed component index, IDs and packages
+      - name: Verify installed component index, textures, IDs and packages
         working-directory: ${{ matrix.directory }}
         env:
           STARTER_PLATFORM: ${{ matrix.platform }}
@@ -115,6 +115,13 @@ jobs:
             throw new Error('Installed component index differs from ' + indexPath);
           }
           console.log('Verified installed component index at ' + indexPath);
+          for (const name of ['waves.png', 'dot-grid.svg', 'contour.webp']) {
+            const path = join('assets', 'textures', name);
+            if (!readFileSync(path).equals(readFileSync(join(process.env.GITHUB_WORKSPACE, path)))) {
+              throw new Error('Installed texture differs from ' + path);
+            }
+          }
+          console.log('Verified installed Container textures');
           const system = readJson(join(process.env.GITHUB_WORKSPACE, 'system.emulsify.json'));
           const variant = system.variants.find(({ platform }) =>
             platform.split('||').some((name) => name.trim() === process.env.STARTER_PLATFORM),

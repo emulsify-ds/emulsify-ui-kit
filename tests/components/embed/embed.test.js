@@ -20,7 +20,7 @@ test('renders the titled iframe with native loading and a semantic caption', () 
     embed__heading_level: 3,
     embed__caption: 'The entrance faces the main street.',
     embed__width: 'wide',
-    embed__theme: 'default',
+    embed__theme: 'cast-iron',
     embed__theme__variation: 'dark',
     embed__bg_color: true,
     embed__spacing: 'two',
@@ -38,7 +38,7 @@ test('renders the titled iframe with native loading and a semantic caption', () 
   expect(section.id).toBe('section-library');
   expect(section.dataset).toMatchObject({
     componentWidth: 'wide',
-    componentTheme: 'default dark',
+    componentTheme: 'cast-iron dark',
     componentBg: 'true',
     componentSpacing: 'two',
   });

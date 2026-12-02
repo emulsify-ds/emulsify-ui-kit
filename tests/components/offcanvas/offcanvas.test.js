@@ -78,7 +78,7 @@ test('serves a labelled inline dialog and hides both CTA controls before enhance
     offcanvas__suffix: '<p>Workshop footer.</p>',
   });
 
-  expect(wrapper.dataset.componentTheme).toBe('default dark');
+  expect(wrapper.dataset.componentTheme).toBe('cast-iron dark');
   expect(dialog.open).toBe(true);
   expect(dialog.hasAttribute('aria-modal')).toBe(false);
   expect(dialog.id).toBe('workshop-15');
@@ -115,6 +115,21 @@ test('renders custom trigger, body and footer slots', () => {
   expect(dialog.querySelector('footer').textContent.trim()).toBe(
     'Custom footer.',
   );
+});
+
+test.each([
+  ['sea-salt', null, 'sea-salt light'],
+  ['blue-plate', 'dark', 'blue-plate dark'],
+  ['light', null, 'cast-iron light'],
+  ['dark', null, 'cast-iron dark'],
+  [null, null, undefined],
+])('scopes theme %s with variation %s', (theme, variation, expected) => {
+  const { wrapper } = render({
+    offcanvas__theme: theme,
+    offcanvas__theme__variation: variation,
+  });
+
+  expect(wrapper.dataset.componentTheme).toBe(expected);
 });
 
 test('once enhances a modal with a custom base class, wraps Tab, and restores trigger focus', () => {
