@@ -106,7 +106,7 @@ Replace the `default` theme value in props and wrappers with `cast-iron`. Bare `
 | Cast Iron | `cast-iron` | `#eaebec` | `#212c31` |
 | Sea Salt | `sea-salt` | `#e6f5fc` | `#00405b` |
 | Blue Plate | `blue-plate` | `#009fe4` | `#005f89` |
-| Pilot Light | `pilot-light` | `#e6f5fc` | `#00202e` |
+| Pilot Light | `pilot-light` | `#fff6e6` | `#00202e` |
 
 Before the next Figma sync, import the updated Tokens Studio source into the Figma file. The `Themes` group contains a `-light` and `-dark` set for each theme above. Switch existing references from `default-light` and `default-dark` to `cast-iron-light` and `cast-iron-dark`. The build checks that all theme sets define the same roles. The Emulsify website supplies the brand ramps, including the orange ramp used by Pilot Light. [Emulsify website theme source](https://github.com/emulsify-ds/emulsify-website/blob/main/tailwind.config.js)
 

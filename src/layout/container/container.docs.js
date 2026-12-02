@@ -7,7 +7,7 @@ export default {
     component: `
 ## Overview
 
-Container sets the width, theme, and spacing for a page section. Use Cast Iron for neutral surfaces, Sea Salt for a quieter blue section, Blue Plate for a saturated blue feature, and Pilot Light for warm accents on blue surfaces. Every theme comes in light and dark.
+Container sets the width, theme, and spacing for a page section. Use Cast Iron for neutral surfaces, Sea Salt for a quieter blue section, and Blue Plate for a saturated blue feature. Pilot Light pairs a warm cream surface with orange accents in light and a navy surface with orange text in dark. Every theme comes in light and dark.
 
 ## Anatomy & composition
 
