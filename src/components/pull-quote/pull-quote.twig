@@ -1,0 +1,60 @@
+{#
+ # Presents a quotation and optional attribution as one figure.
+ #
+ # Props:
+ # - pull_quote__quote: The quoted text or a rendered formatted quotation.
+ # - pull_quote__attribution: The speaker or author of the quotation.
+ # - pull_quote__attribution_secondary: Optional source or context shown after the attribution.
+ # - pull_quote__style: Shows a start bar, end bar, or decorative quotation mark.
+ # - pull_quote__blockname: Optional parent BEM block for the figure.
+ # - pull_quote__modifiers: BEM modifiers for the figure.
+ # - pull_quote__additional_classes: Extra classes for the figure.
+ # - pull_quote__base_class: Optional BEM base class for the component.
+ # - pull_quote__attributes: Additional attributes for the figure.
+ #
+ # Slots:
+ # - pull_quote__quote_content: Replaces the default quote with rendered markup.
+ # - pull_quote__attribution_content: Replaces the text attribution with rendered markup.
+ #}
+{% set pull_quote__base_class = pull_quote__base_class|default('pull-quote') %}
+{% set pull_quote__style = pull_quote__style in ['bar-left', 'bar-right', 'quote-left'] ? pull_quote__style : 'bar-left' %}
+{% set pull_quote__attributes = pull_quote__attributes|default([]) %}
+{% set pull_quote__classes = pull_quote__attributes.class|default([]) %}
+{% if pull_quote__classes is not iterable %}
+  {% set pull_quote__classes = [pull_quote__classes] %}
+{% endif %}
+{% set pull_quote__classes = pull_quote__additional_classes|default([])|merge(pull_quote__classes)|merge(pull_quote__blockname ? [pull_quote__base_class] : []) %}
+{% set pull_quote__attributes = pull_quote__attributes|merge({
+  class: bem(pull_quote__base_class, pull_quote__modifiers, pull_quote__blockname, pull_quote__classes),
+  'data-pull-quote-style': pull_quote__style,
+}) %}
+
+{% set pull_quote__rendered_attribution %}
+  {%- block pull_quote__attribution_content -%}
+    {% if pull_quote__attribution_content is defined and pull_quote__attribution_content is not empty %}
+      {{ pull_quote__attribution_content }}
+    {% else %}
+      {% if pull_quote__attribution %}
+        {% set pull_quote__attribution_attributes = { class: bem('attribution', [], pull_quote__base_class) } %}
+        <span {{ add_attributes(pull_quote__attribution_attributes) }}>{{ pull_quote__attribution|e('html', null, true) }}</span>
+      {% endif %}
+      {% if pull_quote__attribution_secondary %}
+        {% set pull_quote__attribution_secondary_attributes = { class: bem('attribution-secondary', [], pull_quote__base_class) } %}
+        <span {{ add_attributes(pull_quote__attribution_secondary_attributes) }}>{{ pull_quote__attribution_secondary|e('html', null, true) }}</span>
+      {% endif %}
+    {% endif %}
+  {%- endblock -%}
+{% endset %}
+
+<figure {{ add_attributes(pull_quote__attributes) }}>
+  {% set pull_quote__quote_attributes = { class: bem('quote', [], pull_quote__base_class) } %}
+  <blockquote {{ add_attributes(pull_quote__quote_attributes) }}>
+    {%- block pull_quote__quote_content -%}
+      {{- pull_quote__quote_content|default(pull_quote__quote) -}}
+    {%- endblock -%}
+  </blockquote>
+  {% if pull_quote__rendered_attribution|trim is not empty %}
+    {% set pull_quote__caption_attributes = { class: bem('caption', [], pull_quote__base_class) } %}
+    <figcaption {{ add_attributes(pull_quote__caption_attributes) }}>{{ pull_quote__rendered_attribution }}</figcaption>
+  {% endif %}
+</figure>

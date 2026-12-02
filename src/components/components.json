@@ -1718,129 +1718,6 @@
       "docs": "src/components/navigation/base/base.docs.js"
     },
     {
-      "name": "blockquote",
-      "title": "Blockquote",
-      "description": "Presents a quotation and optional attribution as one figure.",
-      "group": "Components",
-      "status": "stable",
-      "path": "src/components/blockquote",
-      "props": [
-        {
-          "name": "blockquote__additional_classes",
-          "type": [
-            "array",
-            "null"
-          ],
-          "title": "Additional classes",
-          "description": "Extra classes for the figure.",
-          "required": false
-        },
-        {
-          "name": "blockquote__attributes",
-          "type": [
-            "object",
-            "null"
-          ],
-          "title": "Attributes",
-          "description": "Additional attributes for the figure.",
-          "required": false
-        },
-        {
-          "name": "blockquote__attribution",
-          "type": [
-            "string",
-            "null"
-          ],
-          "title": "Attribution",
-          "description": "The speaker or author of the quotation.",
-          "required": false
-        },
-        {
-          "name": "blockquote__attribution_secondary",
-          "type": [
-            "string",
-            "null"
-          ],
-          "title": "Secondary attribution",
-          "description": "Optional source or context shown after the attribution.",
-          "required": false
-        },
-        {
-          "name": "blockquote__base_class",
-          "type": [
-            "string",
-            "null"
-          ],
-          "title": "Base class",
-          "description": "Optional BEM base class for the component.",
-          "required": false,
-          "default": "blockquote"
-        },
-        {
-          "name": "blockquote__blockname",
-          "type": [
-            "string",
-            "null"
-          ],
-          "title": "Parent block",
-          "description": "Optional parent BEM block for the figure.",
-          "required": false
-        },
-        {
-          "name": "blockquote__modifiers",
-          "type": [
-            "array",
-            "null"
-          ],
-          "title": "Modifiers",
-          "description": "BEM modifiers for the figure.",
-          "required": false
-        },
-        {
-          "name": "blockquote__quote",
-          "type": [
-            "string",
-            "object",
-            "null"
-          ],
-          "title": "Quotation",
-          "description": "The quoted text or a rendered formatted quotation.",
-          "required": false
-        },
-        {
-          "name": "blockquote__style",
-          "type": [
-            "string",
-            "null"
-          ],
-          "title": "Style",
-          "description": "Shows a start bar, end bar, or decorative quotation mark.",
-          "required": false,
-          "enum": [
-            "bar-left",
-            "bar-right",
-            "quote-left",
-            null
-          ],
-          "default": "bar-left"
-        }
-      ],
-      "slots": [
-        {
-          "name": "blockquote__attribution_content",
-          "title": "Attribution content",
-          "description": "Replaces the text attribution with rendered markup."
-        },
-        {
-          "name": "blockquote__quote_content",
-          "title": "Quote content",
-          "description": "Replaces the default quote with rendered markup."
-        }
-      ],
-      "includes": [],
-      "docs": "src/components/blockquote/blockquote.docs.js"
-    },
-    {
       "name": "breadcrumbs",
       "title": "Breadcrumbs",
       "description": "An ordered trail of links that ends at the current page.",
@@ -6449,6 +6326,129 @@
       "slots": [],
       "includes": [],
       "docs": "src/components/navigation/pager/pager.docs.js"
+    },
+    {
+      "name": "pull-quote",
+      "title": "Pull Quote",
+      "description": "Presents a quotation and optional attribution as one figure.",
+      "group": "Components",
+      "status": "stable",
+      "path": "src/components/pull-quote",
+      "props": [
+        {
+          "name": "pull_quote__additional_classes",
+          "type": [
+            "array",
+            "null"
+          ],
+          "title": "Additional classes",
+          "description": "Extra classes for the figure.",
+          "required": false
+        },
+        {
+          "name": "pull_quote__attributes",
+          "type": [
+            "object",
+            "null"
+          ],
+          "title": "Attributes",
+          "description": "Additional attributes for the figure.",
+          "required": false
+        },
+        {
+          "name": "pull_quote__attribution",
+          "type": [
+            "string",
+            "null"
+          ],
+          "title": "Attribution",
+          "description": "The speaker or author of the quotation.",
+          "required": false
+        },
+        {
+          "name": "pull_quote__attribution_secondary",
+          "type": [
+            "string",
+            "null"
+          ],
+          "title": "Secondary attribution",
+          "description": "Optional source or context shown after the attribution.",
+          "required": false
+        },
+        {
+          "name": "pull_quote__base_class",
+          "type": [
+            "string",
+            "null"
+          ],
+          "title": "Base class",
+          "description": "Optional BEM base class for the component.",
+          "required": false,
+          "default": "pull-quote"
+        },
+        {
+          "name": "pull_quote__blockname",
+          "type": [
+            "string",
+            "null"
+          ],
+          "title": "Parent block",
+          "description": "Optional parent BEM block for the figure.",
+          "required": false
+        },
+        {
+          "name": "pull_quote__modifiers",
+          "type": [
+            "array",
+            "null"
+          ],
+          "title": "Modifiers",
+          "description": "BEM modifiers for the figure.",
+          "required": false
+        },
+        {
+          "name": "pull_quote__quote",
+          "type": [
+            "string",
+            "object",
+            "null"
+          ],
+          "title": "Quotation",
+          "description": "The quoted text or a rendered formatted quotation.",
+          "required": false
+        },
+        {
+          "name": "pull_quote__style",
+          "type": [
+            "string",
+            "null"
+          ],
+          "title": "Style",
+          "description": "Shows a start bar, end bar, or decorative quotation mark.",
+          "required": false,
+          "enum": [
+            "bar-left",
+            "bar-right",
+            "quote-left",
+            null
+          ],
+          "default": "bar-left"
+        }
+      ],
+      "slots": [
+        {
+          "name": "pull_quote__attribution_content",
+          "title": "Attribution content",
+          "description": "Replaces the text attribution with rendered markup."
+        },
+        {
+          "name": "pull_quote__quote_content",
+          "title": "Quote content",
+          "description": "Replaces the default quote with rendered markup."
+        }
+      ],
+      "includes": [],
+      "docs": "src/components/pull-quote/pull-quote.docs.js"
     },
     {
       "name": "resource-list",

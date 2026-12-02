@@ -289,7 +289,7 @@
           "dependency": ["cta", "heading", "image", "text", "video"]
         },
         {
-          "name": "blockquote",
+          "name": "pull-quote",
           "structure": "components",
           "dependency": []
         },

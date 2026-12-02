@@ -29008,248 +29008,6 @@ exports[`src/components/banner/banner.component.yml schema args 1`] = `
 </DocumentFragment>
 `;
 
-exports[`src/components/blockquote/blockquote.component.yml CMS attributes 1`] = `
-<DocumentFragment>
-  <figure
-    class="blockquote contextual-region"
-    data-blockquote-style="bar-left"
-    data-cms-region="provided"
-    id="cms-region"
-  >
-    <blockquote
-      class="blockquote__quote"
-    >
-      Leave enough room for an idea to grow.
-    </blockquote>
-    <figcaption
-      class="blockquote__caption"
-    >
-       
-      <span
-        class="blockquote__attribution"
-      >
-        Workshop facilitator
-      </span>
-      <span
-        class="blockquote__attribution-secondary"
-      >
-        Opening remarks
-      </span>
-    </figcaption>
-  </figure>
-</DocumentFragment>
-`;
-
-exports[`src/components/blockquote/blockquote.component.yml base_class = renamed 1`] = `
-<DocumentFragment>
-  <figure
-    class="renamed"
-    data-blockquote-style="bar-left"
-  >
-    <blockquote
-      class="renamed__quote"
-    >
-      Leave enough room for an idea to grow.
-    </blockquote>
-    <figcaption
-      class="renamed__caption"
-    >
-       
-      <span
-        class="renamed__attribution"
-      >
-        Workshop facilitator
-      </span>
-      <span
-        class="renamed__attribution-secondary"
-      >
-        Opening remarks
-      </span>
-    </figcaption>
-  </figure>
-</DocumentFragment>
-`;
-
-exports[`src/components/blockquote/blockquote.component.yml blockname = parent 1`] = `
-<DocumentFragment>
-  <figure
-    class="blockquote parent__blockquote"
-    data-blockquote-style="bar-left"
-  >
-    <blockquote
-      class="blockquote__quote"
-    >
-      Leave enough room for an idea to grow.
-    </blockquote>
-    <figcaption
-      class="blockquote__caption"
-    >
-       
-      <span
-        class="blockquote__attribution"
-      >
-        Workshop facilitator
-      </span>
-      <span
-        class="blockquote__attribution-secondary"
-      >
-        Opening remarks
-      </span>
-    </figcaption>
-  </figure>
-</DocumentFragment>
-`;
-
-exports[`src/components/blockquote/blockquote.component.yml blockquote__style = "bar-left" 1`] = `
-<DocumentFragment>
-  <figure
-    class="blockquote"
-    data-blockquote-style="bar-left"
-  >
-    <blockquote
-      class="blockquote__quote"
-    >
-      Leave enough room for an idea to grow.
-    </blockquote>
-    <figcaption
-      class="blockquote__caption"
-    >
-       
-      <span
-        class="blockquote__attribution"
-      >
-        Workshop facilitator
-      </span>
-      <span
-        class="blockquote__attribution-secondary"
-      >
-        Opening remarks
-      </span>
-    </figcaption>
-  </figure>
-</DocumentFragment>
-`;
-
-exports[`src/components/blockquote/blockquote.component.yml blockquote__style = "bar-right" 1`] = `
-<DocumentFragment>
-  <figure
-    class="blockquote"
-    data-blockquote-style="bar-right"
-  >
-    <blockquote
-      class="blockquote__quote"
-    >
-      Leave enough room for an idea to grow.
-    </blockquote>
-    <figcaption
-      class="blockquote__caption"
-    >
-       
-      <span
-        class="blockquote__attribution"
-      >
-        Workshop facilitator
-      </span>
-      <span
-        class="blockquote__attribution-secondary"
-      >
-        Opening remarks
-      </span>
-    </figcaption>
-  </figure>
-</DocumentFragment>
-`;
-
-exports[`src/components/blockquote/blockquote.component.yml blockquote__style = "quote-left" 1`] = `
-<DocumentFragment>
-  <figure
-    class="blockquote"
-    data-blockquote-style="quote-left"
-  >
-    <blockquote
-      class="blockquote__quote"
-    >
-      Leave enough room for an idea to grow.
-    </blockquote>
-    <figcaption
-      class="blockquote__caption"
-    >
-       
-      <span
-        class="blockquote__attribution"
-      >
-        Workshop facilitator
-      </span>
-      <span
-        class="blockquote__attribution-secondary"
-      >
-        Opening remarks
-      </span>
-    </figcaption>
-  </figure>
-</DocumentFragment>
-`;
-
-exports[`src/components/blockquote/blockquote.component.yml blockquote__style = null 1`] = `
-<DocumentFragment>
-  <figure
-    class="blockquote"
-    data-blockquote-style="bar-left"
-  >
-    <blockquote
-      class="blockquote__quote"
-    >
-      Leave enough room for an idea to grow.
-    </blockquote>
-    <figcaption
-      class="blockquote__caption"
-    >
-       
-      <span
-        class="blockquote__attribution"
-      >
-        Workshop facilitator
-      </span>
-      <span
-        class="blockquote__attribution-secondary"
-      >
-        Opening remarks
-      </span>
-    </figcaption>
-  </figure>
-</DocumentFragment>
-`;
-
-exports[`src/components/blockquote/blockquote.component.yml schema args 1`] = `
-<DocumentFragment>
-  <figure
-    class="blockquote"
-    data-blockquote-style="bar-left"
-  >
-    <blockquote
-      class="blockquote__quote"
-    >
-      Leave enough room for an idea to grow.
-    </blockquote>
-    <figcaption
-      class="blockquote__caption"
-    >
-       
-      <span
-        class="blockquote__attribution"
-      >
-        Workshop facilitator
-      </span>
-      <span
-        class="blockquote__attribution-secondary"
-      >
-        Opening remarks
-      </span>
-    </figcaption>
-  </figure>
-</DocumentFragment>
-`;
-
 exports[`src/components/callout/callout.component.yml CMS attributes 1`] = `
 <DocumentFragment>
   <section
@@ -58999,6 +58757,248 @@ exports[`src/components/page-title/page-title.component.yml schema args 1`] = `
       </div>
     </div>
   </div>
+</DocumentFragment>
+`;
+
+exports[`src/components/pull-quote/pull-quote.component.yml CMS attributes 1`] = `
+<DocumentFragment>
+  <figure
+    class="contextual-region pull-quote"
+    data-cms-region="provided"
+    data-pull-quote-style="bar-left"
+    id="cms-region"
+  >
+    <blockquote
+      class="pull-quote__quote"
+    >
+      Leave enough room for an idea to grow.
+    </blockquote>
+    <figcaption
+      class="pull-quote__caption"
+    >
+       
+      <span
+        class="pull-quote__attribution"
+      >
+        Workshop facilitator
+      </span>
+      <span
+        class="pull-quote__attribution-secondary"
+      >
+        Opening remarks
+      </span>
+    </figcaption>
+  </figure>
+</DocumentFragment>
+`;
+
+exports[`src/components/pull-quote/pull-quote.component.yml base_class = renamed 1`] = `
+<DocumentFragment>
+  <figure
+    class="renamed"
+    data-pull-quote-style="bar-left"
+  >
+    <blockquote
+      class="renamed__quote"
+    >
+      Leave enough room for an idea to grow.
+    </blockquote>
+    <figcaption
+      class="renamed__caption"
+    >
+       
+      <span
+        class="renamed__attribution"
+      >
+        Workshop facilitator
+      </span>
+      <span
+        class="renamed__attribution-secondary"
+      >
+        Opening remarks
+      </span>
+    </figcaption>
+  </figure>
+</DocumentFragment>
+`;
+
+exports[`src/components/pull-quote/pull-quote.component.yml blockname = parent 1`] = `
+<DocumentFragment>
+  <figure
+    class="parent__pull-quote pull-quote"
+    data-pull-quote-style="bar-left"
+  >
+    <blockquote
+      class="pull-quote__quote"
+    >
+      Leave enough room for an idea to grow.
+    </blockquote>
+    <figcaption
+      class="pull-quote__caption"
+    >
+       
+      <span
+        class="pull-quote__attribution"
+      >
+        Workshop facilitator
+      </span>
+      <span
+        class="pull-quote__attribution-secondary"
+      >
+        Opening remarks
+      </span>
+    </figcaption>
+  </figure>
+</DocumentFragment>
+`;
+
+exports[`src/components/pull-quote/pull-quote.component.yml pull_quote__style = "bar-left" 1`] = `
+<DocumentFragment>
+  <figure
+    class="pull-quote"
+    data-pull-quote-style="bar-left"
+  >
+    <blockquote
+      class="pull-quote__quote"
+    >
+      Leave enough room for an idea to grow.
+    </blockquote>
+    <figcaption
+      class="pull-quote__caption"
+    >
+       
+      <span
+        class="pull-quote__attribution"
+      >
+        Workshop facilitator
+      </span>
+      <span
+        class="pull-quote__attribution-secondary"
+      >
+        Opening remarks
+      </span>
+    </figcaption>
+  </figure>
+</DocumentFragment>
+`;
+
+exports[`src/components/pull-quote/pull-quote.component.yml pull_quote__style = "bar-right" 1`] = `
+<DocumentFragment>
+  <figure
+    class="pull-quote"
+    data-pull-quote-style="bar-right"
+  >
+    <blockquote
+      class="pull-quote__quote"
+    >
+      Leave enough room for an idea to grow.
+    </blockquote>
+    <figcaption
+      class="pull-quote__caption"
+    >
+       
+      <span
+        class="pull-quote__attribution"
+      >
+        Workshop facilitator
+      </span>
+      <span
+        class="pull-quote__attribution-secondary"
+      >
+        Opening remarks
+      </span>
+    </figcaption>
+  </figure>
+</DocumentFragment>
+`;
+
+exports[`src/components/pull-quote/pull-quote.component.yml pull_quote__style = "quote-left" 1`] = `
+<DocumentFragment>
+  <figure
+    class="pull-quote"
+    data-pull-quote-style="quote-left"
+  >
+    <blockquote
+      class="pull-quote__quote"
+    >
+      Leave enough room for an idea to grow.
+    </blockquote>
+    <figcaption
+      class="pull-quote__caption"
+    >
+       
+      <span
+        class="pull-quote__attribution"
+      >
+        Workshop facilitator
+      </span>
+      <span
+        class="pull-quote__attribution-secondary"
+      >
+        Opening remarks
+      </span>
+    </figcaption>
+  </figure>
+</DocumentFragment>
+`;
+
+exports[`src/components/pull-quote/pull-quote.component.yml pull_quote__style = null 1`] = `
+<DocumentFragment>
+  <figure
+    class="pull-quote"
+    data-pull-quote-style="bar-left"
+  >
+    <blockquote
+      class="pull-quote__quote"
+    >
+      Leave enough room for an idea to grow.
+    </blockquote>
+    <figcaption
+      class="pull-quote__caption"
+    >
+       
+      <span
+        class="pull-quote__attribution"
+      >
+        Workshop facilitator
+      </span>
+      <span
+        class="pull-quote__attribution-secondary"
+      >
+        Opening remarks
+      </span>
+    </figcaption>
+  </figure>
+</DocumentFragment>
+`;
+
+exports[`src/components/pull-quote/pull-quote.component.yml schema args 1`] = `
+<DocumentFragment>
+  <figure
+    class="pull-quote"
+    data-pull-quote-style="bar-left"
+  >
+    <blockquote
+      class="pull-quote__quote"
+    >
+      Leave enough room for an idea to grow.
+    </blockquote>
+    <figcaption
+      class="pull-quote__caption"
+    >
+       
+      <span
+        class="pull-quote__attribution"
+      >
+        Workshop facilitator
+      </span>
+      <span
+        class="pull-quote__attribution-secondary"
+      >
+        Opening remarks
+      </span>
+    </figcaption>
+  </figure>
 </DocumentFragment>
 `;
 

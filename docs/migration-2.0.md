@@ -48,7 +48,7 @@ Update bookmarks, embeds, and other links to renamed Storybook entries.
 | `components-typography-links--*` | `components-cta--docs` for action links. Base styles plain text anchors. |
 | `components-typography--headings` | `components-heading--heading` |
 | `components-typography--random` | `components-text--inline-elements` |
-| `components-typography--blockquote` | `components-blockquote--bar-left` |
+| `components-typography--blockquote` | `components-pull-quote--bar-left` |
 | `components-typography--code`, `components-typography--preformatted` | `components-code--code` |
 | `components-icons--icons` | `base-icons--library` |
 | `components-typography--tables` | `components-table--table` |
@@ -442,7 +442,7 @@ Keep old style-only values such as `filled` out of `cta__button_type`. Set a CTA
 
 Pass relative URLs or HTTP, HTTPS, email, and telephone URLs in `cta__url`. The `cta__link` render-array prop is removed. Resolve the route, query, and fragment before passing `cta__url`. Pass the link title in `cta__text` and HTML options in the plain `cta__attributes` map. Apply access checks and preserve cache metadata in the Drupal integration. Include the new-tab notice in any accessible name you supply through `aria-label` or `aria-labelledby`. The CTA story that used a render array is now Caller Attributes.
 
-### Heading, Text, Blockquote, and Code
+### Heading, Text, Pull Quote, and Code
 
 | 1.x template or prop | 2.0 replacement |
 | --- | --- |
@@ -451,9 +451,9 @@ Pass relative URLs or HTTP, HTTPS, email, and telephone URLs in `cta__url`. The 
 | `@components/typography/text/text.twig` and `paragraph.twig` | `@components/text/_text.twig`. Pass `text__element: 'div'` for block markup or `p` for a paragraph. Map `paragraph_*` to the corresponding `text__*` props. |
 | `@components/text/text.twig` block `text_content` | `text__formatted_content`. Use processed Drupal markup or a render array in `text__content` for a whole formatted value. |
 | `text_field__heading`, `text_field__container_modifiers` | `text__heading`, `text__container__modifiers` |
-| `@components/typography/text/blockquote.twig` | `'emulsify-ui-kit:blockquote'` |
-| `blockquote__content` | `blockquote__quote` for the prop and `blockquote__quote_content` for the slot. Use `blockquote__attribution_content` for custom attribution markup. |
-| `blockquote__aria_label` | Pass `aria-label` through `blockquote__attributes` when the quotation needs one. |
+| `@components/typography/text/blockquote.twig` | `'emulsify-ui-kit:pull-quote'` |
+| `blockquote__content` | `pull_quote__quote` for the prop and `pull_quote__quote_content` for the slot. Use `pull_quote__attribution_content` for custom attribution markup. |
+| `blockquote__aria_label` | Pass `aria-label` through `pull_quote__attributes` when the quotation needs one. |
 | `@components/typography/text/code.twig` | `'emulsify-ui-kit:code'` |
 | `code_content` | `code__content` for literal source and `code__snippet_content` for author-controlled markup. Pass raw source text so the escaping preserves HTML tags and indentation. |
 

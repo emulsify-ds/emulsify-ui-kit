@@ -2514,7 +2514,7 @@
       }
     }
   },
-  "components/blockQuote": {
+  "components/pullQuote": {
     "blockQuote": {
       "padding": {
         "x": {
@@ -3654,7 +3654,7 @@
         "global": "enabled",
         "storybook": "enabled",
         "components/accordion": "enabled",
-        "components/blockQuote": "enabled",
+        "components/pullQuote": "enabled",
         "components/breadcrumbs": "enabled",
         "components/button": "enabled",
         "components/card": "enabled",
@@ -3951,7 +3951,7 @@
       "$figmaStyleReferences": {},
       "selectedTokenSets": {
         "components/accordion": "enabled",
-        "components/blockQuote": "enabled",
+        "components/pullQuote": "enabled",
         "components/breadcrumbs": "enabled",
         "components/button": "enabled",
         "components/card": "enabled",
@@ -4105,7 +4105,7 @@
       "selectedTokenSets": {
         "global": "enabled",
         "components/accordion": "enabled",
-        "components/blockQuote": "enabled",
+        "components/pullQuote": "enabled",
         "components/breadcrumbs": "enabled",
         "components/button": "enabled",
         "components/card": "enabled",
@@ -4135,7 +4135,7 @@
       "selectedTokenSets": {
         "global": "enabled",
         "components/accordion": "enabled",
-        "components/blockQuote": "enabled",
+        "components/pullQuote": "enabled",
         "components/breadcrumbs": "enabled",
         "components/button": "enabled",
         "components/card": "enabled",
@@ -4269,7 +4269,7 @@
       "components/accordion",
       "components/announcement",
       "components/banner",
-      "components/blockQuote",
+      "components/pullQuote",
       "components/breadcrumbs",
       "components/button",
       "components/card",

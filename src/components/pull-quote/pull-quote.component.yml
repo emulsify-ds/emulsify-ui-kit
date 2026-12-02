@@ -1,61 +1,61 @@
 $schema: https://git.drupalcode.org/project/drupal/-/raw/HEAD/core/assets/schemas/v1/metadata.schema.json
-name: Blockquote
+name: Pull Quote
 description: Presents a quotation and optional attribution as one figure.
 group: Components
 status: stable
 props:
   type: object
   properties:
-    blockquote__quote:
+    pull_quote__quote:
       type: [string, object, 'null']
       title: Quotation
       description: The quoted text or a rendered formatted quotation.
       examples: ['Leave enough room for an idea to grow.']
-    blockquote__attribution:
+    pull_quote__attribution:
       type: [string, 'null']
       title: Attribution
       description: The speaker or author of the quotation.
       examples: [Workshop facilitator]
-    blockquote__attribution_secondary:
+    pull_quote__attribution_secondary:
       type: [string, 'null']
       title: Secondary attribution
       description: Optional source or context shown after the attribution.
       examples: [Opening remarks]
-    blockquote__style:
+    pull_quote__style:
       type: [string, 'null']
       title: Style
       description: Shows a start bar, end bar, or decorative quotation mark.
       enum: [bar-left, bar-right, quote-left, null]
       default: bar-left
-    blockquote__blockname:
+    pull_quote__blockname:
       type: [string, 'null']
       title: Parent block
       description: Optional parent BEM block for the figure.
-    blockquote__modifiers:
+    pull_quote__modifiers:
       type: [array, 'null']
       title: Modifiers
       description: BEM modifiers for the figure.
       items:
         type: string
-    blockquote__additional_classes:
+    pull_quote__additional_classes:
       type: [array, 'null']
       title: Additional classes
       description: Extra classes for the figure.
       items:
         type: string
-    blockquote__base_class:
+    pull_quote__base_class:
       type: [string, 'null']
       title: Base class
       description: Optional BEM base class for the component.
-      default: blockquote
-    blockquote__attributes:
+      default: pull-quote
+    pull_quote__attributes:
       type: [object, 'null']
       title: Attributes
       description: Additional attributes for the figure.
 slots:
-  blockquote__quote_content:
+  pull_quote__quote_content:
     title: Quote content
     description: Replaces the default quote with rendered markup.
-  blockquote__attribution_content:
+  pull_quote__attribution_content:
     title: Attribution content
     description: Replaces the text attribution with rendered markup.
