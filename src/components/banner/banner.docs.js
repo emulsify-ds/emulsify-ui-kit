@@ -7,14 +7,14 @@ export default {
     component: `
 ## Overview
 
-Use Banner for a section introduction that pairs a contrasting copy panel and up to two actions with prominent media. Choose Color Block for media beside the panel or Overlay for a decorative image behind it.
+Use Banner for a section introduction that pairs a contrasting copy panel and up to two actions with prominent media. Choose Color Block for media beside the panel or Overlay for an edge-to-edge decorative image behind it.
 
 Use Page Title when the page needs its primary \`h1\` with a place for optional breadcrumbs above it.
 Use Hero when the introduction needs a display heading with a configurable level and a tall layout option.
 
 ## Anatomy & composition
 
-The copy panel holds the overline, heading, supporting text, and actions. In Color Block, media takes about two-thirds of the row on wider sections. The media slot accepts composed markup, and the caption slot supplies a figure caption for that media. Overlay uses the Image component to fill the area behind the panel, with any caption in a separate row below the image.
+The copy panel holds the overline, heading, supporting text, and actions. In Color Block, media takes about two-thirds of the row on wider sections. The media slot accepts composed markup, and the caption slot supplies a figure caption for that media. In Overlay, the Image component covers the outer Container edge to edge and the texture sits over the image. The copy panel and any caption stay within the Container's inner width. The caption has its own solid background.
 
 A single action uses the filled primary CTA style. Two actions use stacked link-style CTAs with an arrow or the supplied icon on the right. Destination actions remain links for keyboard and assistive technology.
 
@@ -39,7 +39,7 @@ CTA actions follow source order and use their native keyboard behavior. Static t
 - Tab through CTA and media controls in order and confirm each can be operated from the keyboard. When the video placeholder is enabled, activate it and check that focus moves to the player.
 - With a screen reader, check the heading, section name, action labels, and informational media alternatives. Confirm the decorative Overlay image is skipped.
 - At 400% zoom, check that content wraps and media controls fit the banner.
-- Check text and link contrast against the panel as it appears over the texture or Overlay image in every theme you use. Text needs at least 4.5:1. Check visible focus indicators against the surfaces they touch.
+- Check text and link contrast against the panel and caption backgrounds in every theme you use. Text needs at least 4.5:1. Check visible focus indicators against the surfaces they touch.
 
 ## Content guidelines
 
@@ -82,9 +82,9 @@ Map a post title, image, and destination to props. Set the media type to video f
 
 ## Theming
 
-Set the shared section width, spacing, and theme props. The banner inherits surrounding color roles when both theme props are omitted. Set \`banner__texture\` to \`waves\`, \`blueprint\`, \`dot-grid\`, \`contour\`, or \`none\`. Banner tints Container's texture with a neutral theme role. Use \`--container-texture-color\` on the section wrapper to change that tint.
+Set the shared section width, spacing, and theme props. The banner inherits surrounding color roles when both theme props are omitted. In Overlay, the width setting still sizes the inner content area. Set \`banner__texture\` to \`waves\`, \`blueprint\`, \`dot-grid\`, \`contour\`, or \`none\`. The neutral theme tint gives the Overlay image a subtle texture. Use \`--container-texture-color\` on the section wrapper to change the tint, or choose \`none\` to remove the texture.
 
-The copy panel uses the opposite variation of the same named theme in both styles. For example, a Sea Salt dark section uses a Sea Salt light panel. The default fill is opaque, and the heading uses the panel's body color. Scope \`--banner-panel-background\` to customize the copy panel fill, and check text contrast again whenever the panel fill or texture tint changes. Use \`--banner-gap\` for the layout gap, \`--banner-media-radius\` for the media corners, and \`--banner-media-position\` for the image crop position. The image crop defaults to center top.
+The copy panel uses the opposite variation of the same named theme in both styles. For example, a Sea Salt dark section uses a Sea Salt light panel. The default fill is opaque, and the heading uses the panel's body color. Scope \`--banner-panel-background\` to customize the copy panel fill, and check text contrast again whenever the panel fill or texture tint changes. Use \`--banner-gap\` for the layout gap, \`--banner-media-radius\` for Color Block media corners, and \`--banner-media-position\` for the image crop position. The image crop defaults to center top.
 
 ## Changes from 1.x
 

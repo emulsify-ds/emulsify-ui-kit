@@ -1243,7 +1243,7 @@
             "null"
           ],
           "title": "Banner style",
-          "description": "Color Block places media beside the panel. Overlay puts a decorative image behind it.",
+          "description": "Color Block places media beside the panel. Overlay fills the section background with a decorative image.",
           "required": false,
           "enum": [
             "color-block",

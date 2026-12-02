@@ -169,7 +169,7 @@ test('defaults to the image even when video sources are present', () => {
   expect(section.querySelector('video')).toBeNull();
 });
 
-test('uses the responsive image as a decorative Overlay backdrop', () => {
+test('renders the decorative Overlay backdrop outside the inner Container width', () => {
   const section = renderBanner({
     banner__style: 'overlay',
     banner__image__src: '/workshop.jpg',
@@ -178,13 +178,15 @@ test('uses the responsive image as a decorative Overlay backdrop', () => {
     banner__media_caption_content: 'Library workshop',
   });
 
-  const banner = section.querySelector('.banner');
-  const image = banner.querySelector('.banner__media img');
+  const backdrop = section.querySelector(':scope > .banner__background');
+  const banner = section.querySelector('.container__inner > .banner');
+  const image = backdrop.querySelector('img');
   expect(banner.dataset.bannerStyle).toBe('overlay');
+  expect(banner.querySelector('img')).toBeNull();
   expect(image.getAttribute('src')).toBe('/workshop.jpg');
   expect(image.alt).toBe('');
   expect(image.sizes).toBe('100vw');
-  expect(banner.querySelector('figcaption').textContent.trim()).toBe(
+  expect(banner.querySelector('.banner__caption').textContent.trim()).toBe(
     'Library workshop',
   );
 });

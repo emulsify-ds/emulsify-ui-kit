@@ -62,7 +62,7 @@ props:
     banner__style:
       type: [string, 'null']
       title: Banner style
-      description: Color Block places media beside the panel. Overlay puts a decorative image behind it.
+      description: Color Block places media beside the panel. Overlay fills the section background with a decorative image.
       enum: [color-block, overlay, null]
       default: color-block
     banner__media_alignment:

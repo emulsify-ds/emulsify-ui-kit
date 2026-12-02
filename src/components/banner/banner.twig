@@ -8,7 +8,7 @@
  # - banner__text: Supporting copy or processed rich text.
  # - banner__ctas: Up to two destinations. One renders as a primary action. Two render as links, each with an icon on the right.
  # - banner__alignment: Alignment of the copy and actions.
- # - banner__style: Color Block places media beside the panel. Overlay puts a decorative image behind it.
+ # - banner__style: Color Block places media beside the panel. Overlay fills the section background with a decorative image.
  # - banner__media_alignment: Side of the copy on which the media is placed in the wider layout.
  # - banner__media_type: Show an image, video, or no media. A supplied media slot takes precedence.
  # - banner__image__src: Image URL when Media Type is Image.
@@ -86,6 +86,13 @@
     }, with_context: false) }}
   {% endif %}
 {% endset %}
+{% set banner_overlay = banner_overlay_image and banner_media|trim is not empty %}
+{% set banner_background %}
+  {% if banner_overlay %}
+    {% set banner__background_attributes = { class: bem('background', [], banner__base_class) } %}
+    <div {{ add_attributes(banner__background_attributes) }}>{{ banner_media }}</div>
+  {% endif %}
+{% endset %}
 {% set banner_caption %}
   {% block banner__media_caption_content %}
     {{ banner__media_caption_content }}
@@ -103,7 +110,7 @@
 {% set banner_panel %}
   {% set banner__inner_attributes = {
     class: bem(banner__base_class, banner__modifiers, banner__blockname, banner__additional_classes|default([])|merge(banner__blockname ? [banner__base_class] : [])),
-    'data-banner-style': banner_overlay_image and banner_media|trim is not empty ? 'overlay' : 'color-block',
+    'data-banner-style': banner_overlay ? 'overlay' : 'color-block',
     'data-banner-alignment': banner_alignment,
     'data-banner-media-alignment': banner__media_alignment == 'right' ? 'right' : 'left',
   } %}
@@ -145,7 +152,12 @@
         </div>
       {% endif %}
     </div>
-    {% if banner_media|trim %}
+    {% if banner_overlay %}
+      {% if banner_caption|trim %}
+        {% set banner__caption_attributes = { class: bem('caption', [], banner__base_class) } %}
+        <div {{ add_attributes(banner__caption_attributes) }}>{{ banner_caption }}</div>
+      {% endif %}
+    {% elseif banner_media|trim %}
       {% set media_element = banner_caption|trim ? 'figure' : 'div' %}
       {% set banner__media_attributes = { class: bem('media', [], banner__base_class) } %}
       <{{ media_element }} {{ add_attributes(banner__media_attributes) }}>
@@ -170,5 +182,6 @@
   container__id: banner__id,
   container__modifiers: banner__container__modifiers|default([])|merge(['banner']),
   container__attributes: banner__attributes,
+  container__prefix: banner_background,
   container__content: banner_panel,
 }, with_context: false) }}

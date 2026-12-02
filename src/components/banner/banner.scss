@@ -8,6 +8,10 @@
   );
 
   overflow: clip;
+
+  &:has(> .banner__background) {
+    isolation: isolate;
+  }
 }
 
 .banner {
@@ -43,7 +47,7 @@
 
   &[data-banner-style='overlay'] {
     grid-template-columns: minmax(0, 1fr);
-    grid-template-rows: minmax(#{space(120)}, auto) auto;
+    grid-template-rows: minmax(max(#{space(120)}, 40cqi), auto);
   }
 }
 
@@ -74,7 +78,6 @@
   background-color: var(--banner-panel-background, var(--clr-background));
 
   [data-banner-style='overlay'] > & {
-    z-index: 1;
     align-self: center;
     margin: space(80) space(12) space(12);
 
@@ -141,6 +144,25 @@
   }
 }
 
+// Sit between the section fill and Container's texture layer at z-index: -1.
+.banner__background {
+  pointer-events: none;
+  position: absolute;
+  z-index: -2;
+  inset: 0;
+
+  :is(img, picture) {
+    display: block;
+    inline-size: 100%;
+    block-size: 100%;
+  }
+
+  img {
+    object-fit: cover;
+    object-position: var(--banner-media-position, center top);
+  }
+}
+
 .banner__media {
   grid-area: media;
   min-inline-size: 0;
@@ -149,14 +171,6 @@
   &:has(> img.image, > .image__picture) {
     display: grid;
     grid-template-rows: minmax(#{space(120)}, 1fr) auto;
-  }
-
-  // Share the image row with the copy and leave the caption on its own row.
-  [data-banner-style='overlay'] > & {
-    display: grid;
-    grid-column: 1;
-    grid-row: 1 / -1;
-    grid-template-rows: subgrid;
   }
 
   > .image__picture {
@@ -177,4 +191,11 @@
   @include body-s;
 
   margin-block-start: space(8);
+
+  [data-banner-style='overlay'] > & {
+    justify-self: start;
+    padding: space(4) space(8);
+    color: var(--clr-body);
+    background-color: var(--clr-background);
+  }
 }

@@ -25022,6 +25022,18 @@ exports[`src/components/banner/banner.component.yml banner__style = "overlay" 1`
     data-component-width="wide"
   >
     <div
+      class="banner__background"
+    >
+      <img
+        alt=""
+        class="image"
+        height="451"
+        loading="eager"
+        src="assets/images/example/basic-camera-image.png"
+        width="847"
+      />
+    </div>
+    <div
       class="container__inner"
     >
       <div
@@ -25095,18 +25107,6 @@ exports[`src/components/banner/banner.component.yml banner__style = "overlay" 1`
               </svg>
             </a>
           </div>
-        </div>
-        <div
-          class="banner__media"
-        >
-          <img
-            alt=""
-            class="image"
-            height="451"
-            loading="eager"
-            src="assets/images/example/basic-camera-image.png"
-            width="847"
-          />
         </div>
       </div>
     </div>
