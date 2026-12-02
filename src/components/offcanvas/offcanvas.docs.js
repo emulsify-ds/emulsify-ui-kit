@@ -26,6 +26,8 @@ Opening the dialog moves focus to the close button unless the content sets an au
 
 Native dialog semantics expose the heading referenced by \`aria-labelledby\`. The modal prevents interaction with the rest of the page while open. The pane lets focus leave it. Before behavior attachment, the dialog is open in the page flow and the open and close controls are hidden so the content remains readable. Use a clear heading and label all controls inside the dialog.
 
+The modal preserves page scroll position on open and close. Its dialog, content, and backdrop contain scroll gestures in supporting browsers. Safari may scroll the page behind the backdrop while the page remains inert.
+
 ### Testing checklist
 
 - Use the keyboard to open with Enter and Space. Tab through the dialog in both directions and verify the modal wraps focus and the pane permits exit. Close with Escape and check return focus.
