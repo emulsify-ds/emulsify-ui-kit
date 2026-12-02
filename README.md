@@ -213,7 +213,7 @@ CTA inherits the active theme. Set its local properties on an ancestor to custom
 
 ### Use design tokens
 
-Use the 2.0 token tables to look up current names and map 1.x tokens. Browse the Base stories in Storybook to preview token values and copy their CSS custom properties. [Token tables](docs/migration-2.0.md#tokens) · [Base stories](https://emulsify-ds.github.io/emulsify-ui-kit/?path=/story/base-colors--palettes)
+Use the 2.0 token tables to look up current names and map 1.x tokens. Browse the Base stories in Storybook to preview token values and copy their CSS custom properties. [Token tables](docs/migration-2.0.md#tokens) · [Base color stories](https://emulsify-ds.github.io/emulsify-ui-kit/?path=/story/base-colors--cast-iron)
 
 ### Connecting a component's story to the corresponding Figma frame
 
