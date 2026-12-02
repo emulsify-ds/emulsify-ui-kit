@@ -47,6 +47,16 @@ test('keeps the existing colors keys as aliases for Cast Iron', () => {
   });
 });
 
+test.each(['light', 'dark'])(
+  'gives every theme a distinct %s background',
+  (variation) => {
+    const backgrounds = Object.values(tokens.themes).map((theme) =>
+      theme[variation].background.toLowerCase(),
+    );
+    expect(backgrounds).toEqual([...new Set(backgrounds)]);
+  },
+);
+
 test('emits the scheme of every generated theme variation', () => {
   const css = readFileSync(
     new URL('../../src/base/tokens/_custom-properties.scss', import.meta.url),

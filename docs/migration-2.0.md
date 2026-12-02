@@ -76,13 +76,13 @@ The former `--size-*` scale uses the same values and can follow the same mapping
 
 ### Color roles
 
-Use `var(--clr-<role>)` inside a wrapper such as `data-component-theme="cast-iron light"` or `data-component-theme="cast-iron dark"`. Cast Iron light is the root palette and paints an unthemed page light gray (`#eaebec`). The table shows the new Cast Iron light values.
+Use `var(--clr-<role>)` inside a wrapper such as `data-component-theme="cast-iron light"` or `data-component-theme="cast-iron dark"`. Cast Iron light is the root palette and paints an unthemed page white (`#ffffff`). The table shows the new Cast Iron light values.
 
 | 1.x property or use | 2.0 property | Light value |
 | --- | --- | --- |
 | `--color-text-body` | `--clr-body` | `#101618` |
 | `--color-text-heading` | `--clr-heading` | `#212c31` |
-| `--color-white` used as a background | `--clr-background` | `#eaebec` |
+| `--color-white` used as a background | `--clr-background` | `#ffffff` |
 | `--color-grays-200` used as a border | `--clr-border` | `#a9afb1` |
 | `--color-primary-default` | `--clr-primary` | `#009fe4` |
 | `--color-grays-600` used as a secondary color | `--clr-secondary` | `#29373d` |
@@ -103,10 +103,10 @@ Replace the `default` theme value in props and wrappers with `cast-iron`. Bare `
 
 | Theme label | Theme value | Light background | Dark background |
 | --- | --- | --- | --- |
-| Cast Iron | `cast-iron` | `#eaebec` | `#212c31` |
+| Cast Iron | `cast-iron` | `#ffffff` | `#212c31` |
 | Sea Salt | `sea-salt` | `#e6f5fc` | `#00405b` |
-| Blue Plate | `blue-plate` | `#009fe4` | `#005f89` |
-| Pilot Light | `pilot-light` | `#e6f5fc` | `#00202e` |
+| Blue Plate | `blue-plate` | `#99d9f4` | `#005f89` |
+| Pilot Light | `pilot-light` | `#fff6e6` | `#00202e` |
 
 Before the next Figma sync, import the updated Tokens Studio source into the Figma file. The `Themes` group contains a `-light` and `-dark` set for each theme above. Switch existing references from `default-light` and `default-dark` to `cast-iron-light` and `cast-iron-dark`. The build checks that all theme sets define the same roles. The Emulsify website supplies the brand ramps, including the orange ramp used by Pilot Light. [Emulsify website theme source](https://github.com/emulsify-ds/emulsify-website/blob/main/tailwind.config.js)
 

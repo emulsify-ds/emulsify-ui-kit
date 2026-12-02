@@ -1687,7 +1687,7 @@
         "type": "color"
       },
       "background": {
-        "value": "{color.grays.100}",
+        "value": "{color.white}",
         "type": "color"
       },
       "border": {
@@ -2000,7 +2000,7 @@
         "type": "color"
       },
       "secondary": {
-        "value": "{color.grays.600}",
+        "value": "{color.EmulsifyBlue.900}",
         "type": "color"
       },
       "link": {
@@ -2126,7 +2126,7 @@
         "type": "color"
       },
       "background": {
-        "value": "{color.EmulsifyBlue.600}",
+        "value": "{color.EmulsifyBlue.300}",
         "type": "color"
       },
       "border": {
@@ -2264,11 +2264,11 @@
         "type": "color"
       },
       "background": {
-        "value": "{color.EmulsifyBlue.100}",
+        "value": "{color.EmulsifyOrange.100}",
         "type": "color"
       },
       "border": {
-        "value": "{color.EmulsifyBlue.300}",
+        "value": "{color.EmulsifyOrange.300}",
         "type": "color"
       },
       "primary": {
@@ -2276,7 +2276,7 @@
         "type": "color"
       },
       "secondary": {
-        "value": "{color.grays.600}",
+        "value": "{color.EmulsifyOrange.900}",
         "type": "color"
       },
       "link": {

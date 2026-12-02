@@ -7,7 +7,7 @@ export default {
     component: `
 ## Overview
 
-Container sets the width, theme, and spacing for a page section. Use Cast Iron for neutral surfaces, Sea Salt for a quieter blue section, Blue Plate for a saturated blue feature, and Pilot Light for warm accents on blue surfaces. Every theme comes in light and dark.
+Container sets the width, theme, and spacing for a page section. Use Cast Iron for neutral surfaces, Sea Salt for a quieter blue section, and Blue Plate for a feature with a soft blue surface in light mode or deep blue in dark mode. Pilot Light pairs a warm cream surface with orange accents in light and a navy surface with orange text in dark. Every theme comes in light and dark.
 
 ## Anatomy & composition
 
@@ -17,7 +17,7 @@ The outer wrapper contains a prefix, an inner wrapper, and a suffix. The inner w
 
 Choose \`narrow\`, \`content\`, \`wide\`, or \`full\` for width and \`left\`, \`center\`, or \`right\` for alignment. \`full\` fills the available width. The \`inline\` layout puts the introduction next to the content at the medium container breakpoint. \`contained\` paints the inner wrapper and adds inset padding. Spacing ranges from \`none\` to \`four\`. A \`-top\` or \`-bottom\` suffix applies the multiplier to that edge and leaves normal padding on the other edge.
 
-Use \`container__texture\` to choose Waves, Blueprint, Dot Grid, or Contour, or leave the default of \`none\`. The \`contained\` style confines the texture to the inner panel. In Storybook, the Container story starts with Pilot Light and paints the selected theme's background automatically. The Appearance controls reveal Background Texture when Show Background Texture is on. The Content controls edit the introduction.
+Use \`container__texture\` to choose Waves, Blueprint, Dot Grid, or Contour, or leave the default of \`none\`. The \`contained\` style confines the texture to the inner panel. In Storybook, the Container story starts with Cast Iron light and paints the selected theme's background automatically. The Appearance controls reveal Background Texture when Show Background Texture is on. The Content controls edit the introduction.
 
 ## Accessibility
 

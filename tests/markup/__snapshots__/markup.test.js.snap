@@ -214,7 +214,7 @@ exports[`Base/Colors BluePlate 1`] = `
         Each ratio compares the role with its variation’s background. The texture swatch shows the translucent role over that background.
       </p>
       <h2>
-        Light · #009fe4
+        Light · #99d9f4
       </h2>
       <ul
         class="sb-token-grid"
@@ -236,7 +236,7 @@ exports[`Base/Colors BluePlate 1`] = `
             style="--sb-token-value: var(--clr-body)"
           />
           <span>
-            5.68:1 contrast
+            10.90:1 contrast
           </span>
           <button
             aria-label="Copy var(--clr-body)"
@@ -266,7 +266,7 @@ exports[`Base/Colors BluePlate 1`] = `
             style="--sb-token-value: var(--clr-heading)"
           />
           <span>
-            5.68:1 contrast
+            10.90:1 contrast
           </span>
           <button
             aria-label="Copy var(--clr-heading)"
@@ -288,7 +288,7 @@ exports[`Base/Colors BluePlate 1`] = `
             background
           </strong>
           <code>
-            #009fe4
+            #99d9f4
           </code>
           <span
             aria-hidden="true"
@@ -326,7 +326,7 @@ exports[`Base/Colors BluePlate 1`] = `
             style="--sb-token-value: var(--clr-border)"
           />
           <span>
-            2.36:1 contrast
+            4.53:1 contrast
           </span>
           <button
             aria-label="Copy var(--clr-border)"
@@ -356,7 +356,7 @@ exports[`Base/Colors BluePlate 1`] = `
             style="--sb-token-value: var(--clr-primary)"
           />
           <span>
-            2.66:1 contrast
+            1.39:1 contrast
           </span>
           <button
             aria-label="Copy var(--clr-primary)"
@@ -386,7 +386,7 @@ exports[`Base/Colors BluePlate 1`] = `
             style="--sb-token-value: var(--clr-secondary)"
           />
           <span>
-            5.68:1 contrast
+            10.90:1 contrast
           </span>
           <button
             aria-label="Copy var(--clr-secondary)"
@@ -416,7 +416,7 @@ exports[`Base/Colors BluePlate 1`] = `
             style="--sb-token-value: var(--clr-link)"
           />
           <span>
-            5.68:1 contrast
+            10.90:1 contrast
           </span>
           <button
             aria-label="Copy var(--clr-link)"
@@ -446,7 +446,7 @@ exports[`Base/Colors BluePlate 1`] = `
             style="--sb-token-value: var(--clr-link-hover)"
           />
           <span>
-            5.68:1 contrast
+            10.90:1 contrast
           </span>
           <button
             aria-label="Copy var(--clr-link-hover)"
@@ -476,7 +476,7 @@ exports[`Base/Colors BluePlate 1`] = `
             style="--sb-token-value: var(--clr-focus)"
           />
           <span>
-            5.68:1 contrast
+            10.90:1 contrast
           </span>
           <button
             aria-label="Copy var(--clr-focus)"
@@ -506,7 +506,7 @@ exports[`Base/Colors BluePlate 1`] = `
             style="--sb-token-value: var(--clr-success)"
           />
           <span>
-            1.76:1 contrast
+            3.38:1 contrast
           </span>
           <button
             aria-label="Copy var(--clr-success)"
@@ -536,7 +536,7 @@ exports[`Base/Colors BluePlate 1`] = `
             style="--sb-token-value: var(--clr-info)"
           />
           <span>
-            1.32:1 contrast
+            1.45:1 contrast
           </span>
           <button
             aria-label="Copy var(--clr-info)"
@@ -566,7 +566,7 @@ exports[`Base/Colors BluePlate 1`] = `
             style="--sb-token-value: var(--clr-warning)"
           />
           <span>
-            1.81:1 contrast
+            1.06:1 contrast
           </span>
           <button
             aria-label="Copy var(--clr-warning)"
@@ -596,7 +596,7 @@ exports[`Base/Colors BluePlate 1`] = `
             style="--sb-token-value: var(--clr-error)"
           />
           <span>
-            2.13:1 contrast
+            4.10:1 contrast
           </span>
           <button
             aria-label="Copy var(--clr-error)"
@@ -1086,7 +1086,7 @@ exports[`Base/Colors CastIron 1`] = `
         Each ratio compares the role with its variation’s background. The texture swatch shows the translucent role over that background.
       </p>
       <h2>
-        Light · #eaebec
+        Light · #ffffff
       </h2>
       <ul
         class="sb-token-grid"
@@ -1108,7 +1108,7 @@ exports[`Base/Colors CastIron 1`] = `
             style="--sb-token-value: var(--clr-body)"
           />
           <span>
-            15.30:1 contrast
+            18.26:1 contrast
           </span>
           <button
             aria-label="Copy var(--clr-body)"
@@ -1138,7 +1138,7 @@ exports[`Base/Colors CastIron 1`] = `
             style="--sb-token-value: var(--clr-heading)"
           />
           <span>
-            11.97:1 contrast
+            14.29:1 contrast
           </span>
           <button
             aria-label="Copy var(--clr-heading)"
@@ -1160,7 +1160,7 @@ exports[`Base/Colors CastIron 1`] = `
             background
           </strong>
           <code>
-            #eaebec
+            #ffffff
           </code>
           <span
             aria-hidden="true"
@@ -1198,7 +1198,7 @@ exports[`Base/Colors CastIron 1`] = `
             style="--sb-token-value: var(--clr-border)"
           />
           <span>
-            1.86:1 contrast
+            2.22:1 contrast
           </span>
           <button
             aria-label="Copy var(--clr-border)"
@@ -1228,7 +1228,7 @@ exports[`Base/Colors CastIron 1`] = `
             style="--sb-token-value: var(--clr-primary)"
           />
           <span>
-            2.49:1 contrast
+            2.97:1 contrast
           </span>
           <button
             aria-label="Copy var(--clr-primary)"
@@ -1258,7 +1258,7 @@ exports[`Base/Colors CastIron 1`] = `
             style="--sb-token-value: var(--clr-secondary)"
           />
           <span>
-            10.30:1 contrast
+            12.29:1 contrast
           </span>
           <button
             aria-label="Copy var(--clr-secondary)"
@@ -1288,7 +1288,7 @@ exports[`Base/Colors CastIron 1`] = `
             style="--sb-token-value: var(--clr-link)"
           />
           <span>
-            5.87:1 contrast
+            7.00:1 contrast
           </span>
           <button
             aria-label="Copy var(--clr-link)"
@@ -1318,7 +1318,7 @@ exports[`Base/Colors CastIron 1`] = `
             style="--sb-token-value: var(--clr-link-hover)"
           />
           <span>
-            14.12:1 contrast
+            16.85:1 contrast
           </span>
           <button
             aria-label="Copy var(--clr-link-hover)"
@@ -1348,7 +1348,7 @@ exports[`Base/Colors CastIron 1`] = `
             style="--sb-token-value: var(--clr-focus)"
           />
           <span>
-            9.34:1 contrast
+            11.14:1 contrast
           </span>
           <button
             aria-label="Copy var(--clr-focus)"
@@ -1378,7 +1378,7 @@ exports[`Base/Colors CastIron 1`] = `
             style="--sb-token-value: var(--clr-success)"
           />
           <span>
-            4.38:1 contrast
+            5.22:1 contrast
           </span>
           <button
             aria-label="Copy var(--clr-success)"
@@ -1408,7 +1408,7 @@ exports[`Base/Colors CastIron 1`] = `
             style="--sb-token-value: var(--clr-info)"
           />
           <span>
-            1.88:1 contrast
+            2.24:1 contrast
           </span>
           <button
             aria-label="Copy var(--clr-info)"
@@ -1438,7 +1438,7 @@ exports[`Base/Colors CastIron 1`] = `
             style="--sb-token-value: var(--clr-warning)"
           />
           <span>
-            1.37:1 contrast
+            1.64:1 contrast
           </span>
           <button
             aria-label="Copy var(--clr-warning)"
@@ -1468,7 +1468,7 @@ exports[`Base/Colors CastIron 1`] = `
             style="--sb-token-value: var(--clr-error)"
           />
           <span>
-            5.30:1 contrast
+            6.33:1 contrast
           </span>
           <button
             aria-label="Copy var(--clr-error)"
@@ -1958,7 +1958,7 @@ exports[`Base/Colors PilotLight 1`] = `
         Each ratio compares the role with its variation’s background. The texture swatch shows the translucent role over that background.
       </p>
       <h2>
-        Light · #e6f5fc
+        Light · #fff6e6
       </h2>
       <ul
         class="sb-token-grid"
@@ -1980,7 +1980,7 @@ exports[`Base/Colors PilotLight 1`] = `
             style="--sb-token-value: var(--clr-body)"
           />
           <span>
-            15.11:1 contrast
+            15.71:1 contrast
           </span>
           <button
             aria-label="Copy var(--clr-body)"
@@ -2010,7 +2010,7 @@ exports[`Base/Colors PilotLight 1`] = `
             style="--sb-token-value: var(--clr-heading)"
           />
           <span>
-            9.99:1 contrast
+            10.39:1 contrast
           </span>
           <button
             aria-label="Copy var(--clr-heading)"
@@ -2032,7 +2032,7 @@ exports[`Base/Colors PilotLight 1`] = `
             background
           </strong>
           <code>
-            #e6f5fc
+            #fff6e6
           </code>
           <span
             aria-hidden="true"
@@ -2062,7 +2062,7 @@ exports[`Base/Colors PilotLight 1`] = `
             border
           </strong>
           <code>
-            #99d9f4
+            #ffdc9b
           </code>
           <span
             aria-hidden="true"
@@ -2070,7 +2070,7 @@ exports[`Base/Colors PilotLight 1`] = `
             style="--sb-token-value: var(--clr-border)"
           />
           <span>
-            1.39:1 contrast
+            1.23:1 contrast
           </span>
           <button
             aria-label="Copy var(--clr-border)"
@@ -2100,7 +2100,7 @@ exports[`Base/Colors PilotLight 1`] = `
             style="--sb-token-value: var(--clr-primary)"
           />
           <span>
-            1.75:1 contrast
+            1.82:1 contrast
           </span>
           <button
             aria-label="Copy var(--clr-primary)"
@@ -2122,7 +2122,7 @@ exports[`Base/Colors PilotLight 1`] = `
             secondary
           </strong>
           <code>
-            #29373d
+            #664302
           </code>
           <span
             aria-hidden="true"
@@ -2130,7 +2130,7 @@ exports[`Base/Colors PilotLight 1`] = `
             style="--sb-token-value: var(--clr-secondary)"
           />
           <span>
-            11.02:1 contrast
+            8.26:1 contrast
           </span>
           <button
             aria-label="Copy var(--clr-secondary)"
@@ -2160,7 +2160,7 @@ exports[`Base/Colors PilotLight 1`] = `
             style="--sb-token-value: var(--clr-link)"
           />
           <span>
-            6.28:1 contrast
+            6.53:1 contrast
           </span>
           <button
             aria-label="Copy var(--clr-link)"
@@ -2190,7 +2190,7 @@ exports[`Base/Colors PilotLight 1`] = `
             style="--sb-token-value: var(--clr-link-hover)"
           />
           <span>
-            15.11:1 contrast
+            15.71:1 contrast
           </span>
           <button
             aria-label="Copy var(--clr-link-hover)"
@@ -2220,7 +2220,7 @@ exports[`Base/Colors PilotLight 1`] = `
             style="--sb-token-value: var(--clr-focus)"
           />
           <span>
-            9.99:1 contrast
+            10.39:1 contrast
           </span>
           <button
             aria-label="Copy var(--clr-focus)"
@@ -2250,7 +2250,7 @@ exports[`Base/Colors PilotLight 1`] = `
             style="--sb-token-value: var(--clr-success)"
           />
           <span>
-            4.68:1 contrast
+            4.87:1 contrast
           </span>
           <button
             aria-label="Copy var(--clr-success)"
@@ -2280,7 +2280,7 @@ exports[`Base/Colors PilotLight 1`] = `
             style="--sb-token-value: var(--clr-info)"
           />
           <span>
-            2.01:1 contrast
+            2.09:1 contrast
           </span>
           <button
             aria-label="Copy var(--clr-info)"
@@ -2310,7 +2310,7 @@ exports[`Base/Colors PilotLight 1`] = `
             style="--sb-token-value: var(--clr-warning)"
           />
           <span>
-            1.47:1 contrast
+            1.53:1 contrast
           </span>
           <button
             aria-label="Copy var(--clr-warning)"
@@ -2340,7 +2340,7 @@ exports[`Base/Colors PilotLight 1`] = `
             style="--sb-token-value: var(--clr-error)"
           />
           <span>
-            5.68:1 contrast
+            5.90:1 contrast
           </span>
           <button
             aria-label="Copy var(--clr-error)"
@@ -2994,7 +2994,7 @@ exports[`Base/Colors SeaSalt 1`] = `
             secondary
           </strong>
           <code>
-            #29373d
+            #00405b
           </code>
           <span
             aria-hidden="true"
@@ -3002,7 +3002,7 @@ exports[`Base/Colors SeaSalt 1`] = `
             style="--sb-token-value: var(--clr-secondary)"
           />
           <span>
-            11.02:1 contrast
+            9.99:1 contrast
           </span>
           <button
             aria-label="Copy var(--clr-secondary)"
