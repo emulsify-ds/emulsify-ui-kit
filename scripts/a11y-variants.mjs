@@ -1,5 +1,5 @@
 /**
- * @file Audits dark previews, textured themes, and interactive Storybook states.
+ * @file Audits Storybook defaults, dark previews, textures, and interactive states.
  */
 
 import { once } from 'node:events';
@@ -16,6 +16,8 @@ const { default: coreConfig } = await import(
 const {
   applyProjectA11yConfig,
   issueIsValid,
+  lintReportAndExit,
+  resolvePa11yStoryIds,
   resolveStorybookBuildDir,
   startStorybookServer,
 } = await import(new URL('./scripts/a11y.js', corePackage));
@@ -46,16 +48,19 @@ const dialog = {
   visible: true,
 };
 const expanded = '[aria-expanded="true"]';
+const themeNames = ['cast-iron', 'sea-salt', 'blue-plate', 'pilot-light'];
+const bannerStory = 'components-banner--banner';
+const bannerTexture =
+  '.container--banner[data-component-bg="true"][data-component-texture="dot-grid"]';
+const bannerPreview = { expected: bannerTexture, texture: true };
 const storyStates = {
   'layout-container--container': [
-    ...['cast-iron', 'sea-salt', 'blue-plate', 'pilot-light'].map(
-      (themeName) => ({
-        label: `${themeName} blueprint`,
-        args: `theme:${themeName};container__show_texture:!true;container__texture:blueprint`,
-        expected: `[data-component-theme~="${themeName}"][data-component-bg="true"][data-component-texture="blueprint"]`,
-        texture: true,
-      }),
-    ),
+    ...themeNames.map((themeName) => ({
+      label: `${themeName} blueprint`,
+      args: `theme:${themeName};container__show_texture:!true;container__texture:blueprint`,
+      expected: `[data-component-theme~="${themeName}"][data-component-bg="true"][data-component-texture="blueprint"]`,
+      texture: true,
+    })),
     {
       label: 'contained layout with blueprint',
       args: 'theme:cast-iron;container__style:contained;container__layout:inline;width:wide;container__show_texture:!true;container__texture:blueprint',
@@ -63,6 +68,29 @@ const storyStates = {
         '[data-component-style="contained"][data-component-layout="inline"][data-component-width="wide"][data-component-texture="blueprint"]',
       texture: true,
       variations: ['dark'],
+    },
+  ],
+  [bannerStory]: [
+    ...themeNames.flatMap((themeName) =>
+      ['color-block', 'overlay'].map((style) => ({
+        ...bannerPreview,
+        label: `${themeName} ${style}`,
+        args: `theme:${themeName};banner__texture:dot-grid;banner__style:${style}`,
+        expected: `${bannerTexture}[data-component-theme~="${themeName}"]:has(.banner[data-banner-style="${style}"])`,
+      })),
+    ),
+    ...themeNames.map((themeName) => ({
+      ...bannerPreview,
+      label: `${themeName} overlay video`,
+      args: `theme:${themeName};banner__style:overlay;banner__media_type:video`,
+      expected: `${bannerTexture}[data-component-theme~="${themeName}"]:has(> .banner__background .js-video__toggle:not([hidden]))`,
+    })),
+    {
+      ...bannerPreview,
+      label: 'video placeholder activated',
+      args: 'banner__media_type:video;banner__video__show_placeholder:!true',
+      trigger: '.js-video__play',
+      target: '.js-video__placeholder[data-video-dismissed]',
     },
   ],
   'components-offcanvas--offcanvas': dialog,
@@ -133,7 +161,18 @@ for (const id of Object.keys(storyStates)) {
 }
 
 const scans = [
-  ...storyIds.map((id) => ({ id, theme: 'dark' })),
+  {
+    id: bannerStory,
+    state: {
+      ...bannerPreview,
+      expected: `${bannerTexture}[data-component-theme~="sea-salt"][data-component-theme~="dark"]`,
+    },
+  },
+  ...storyIds.map((id) => ({
+    id,
+    theme: 'dark',
+    state: id === bannerStory ? bannerPreview : undefined,
+  })),
   ...Object.entries(storyStates).flatMap(([id, states]) =>
     [states].flat().flatMap((state) =>
       (state.variations ?? ['light', 'dark']).map((theme) => ({
@@ -206,7 +245,9 @@ async function audit(browser, page, baseUrl, { id, theme, state }, signal) {
   url.search = new URLSearchParams({
     id,
     viewMode: 'story',
-    args: [`themeVariation:${theme}`, state?.args].filter(Boolean).join(';'),
+    args: [theme && `themeVariation:${theme}`, state?.args]
+      .filter(Boolean)
+      .join(';'),
   });
   const viewport =
     state?.viewport ?? options.viewport ?? pa11y.defaults.viewport;
@@ -228,7 +269,8 @@ async function audit(browser, page, baseUrl, { id, theme, state }, signal) {
   }
 
   if (state?.expected) {
-    const expected = `#storybook-root [data-component-theme~="${theme}"]${state.expected}`;
+    const variation = theme ? `[data-component-theme~="${theme}"]` : '';
+    const expected = `#storybook-root ${variation}${state.expected}`;
     const rendered = await page.evaluate(
       (selector, texture, surfaceSelector) => {
         const container = document.querySelector(selector);
@@ -252,7 +294,7 @@ async function audit(browser, page, baseUrl, { id, theme, state }, signal) {
         {
           code: 'preview-variant',
           selector: expected,
-          message: 'The preview did not render the requested Container state.',
+          message: 'The preview did not render the requested theme or texture.',
         },
       ];
     }
@@ -311,10 +353,16 @@ async function audit(browser, page, baseUrl, { id, theme, state }, signal) {
     );
 }
 
-const started = performance.now();
 const server = await startStorybookServer();
 let browser;
 try {
+  // Banner ships with a mask in its default story, so its default audit uses
+  // the same texture contrast review as the themed variants below.
+  await lintReportAndExit(
+    resolvePa11yStoryIds().filter((id) => id !== bannerStory),
+    { baseUrl: `${server.baseUrl}/iframe.html` },
+  );
+  const started = performance.now();
   browser = await launch({
     ...(options.chromeLaunchConfig ?? pa11y.defaults.chromeLaunchConfig),
   });
@@ -325,8 +373,9 @@ try {
       const index = nextScan;
       nextScan += 1;
       const scan = scans[index];
-      const stateLabel = scan.state?.label ?? 'opened state';
-      const label = `${scan.id} (${scan.theme}${scan.state ? `, ${stateLabel}` : ''})`;
+      const stateLabel =
+        scan.state?.label ?? (scan.state?.trigger ? 'opened state' : null);
+      const label = `${scan.id} (${scan.theme ?? 'default'}${stateLabel ? `, ${stateLabel}` : ''})`;
       let page;
       try {
         // Background tabs can give axe incomplete contrast results for clipped text.
@@ -355,11 +404,13 @@ try {
   await Promise.all(Array.from({ length: 4 }, worker));
   for (const failure of results.flat()) console.error(failure);
   const failed = results.filter((issues) => issues.length > 0).length;
-  const containerPreviews = scans.filter(({ state }) => state?.expected).length;
+  const themed = scans.filter(
+    ({ state }) => state?.label && state.texture && !state.trigger,
+  ).length;
   const opened = scans.filter(({ state }) => state?.trigger).length;
   const seconds = ((performance.now() - started) / 1000).toFixed(1);
   console.log(
-    `Accessibility variants: ${storyIds.length} dark stories, ${containerPreviews} Container previews, and ${opened} opened states. ${scans.length - failed} passed, ${failed} failed in ${seconds}s.`,
+    `Accessibility variants: ${storyIds.length} dark stories, ${themed} textured previews, ${opened} opened states, and the default textured Banner. ${scans.length - failed} passed, ${failed} failed in ${seconds}s.`,
   );
   if (failed) process.exitCode = 1;
 } finally {

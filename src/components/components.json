@@ -958,7 +958,7 @@
     {
       "name": "banner",
       "title": "Banner",
-      "description": "Introduces a section with copy, actions, and optional responsive media.",
+      "description": "Pairs copy and actions with media beside a contrasting panel or behind it.",
       "group": "Components",
       "status": "stable",
       "path": "src/components/banner",
@@ -979,8 +979,8 @@
             "string",
             "null"
           ],
-          "title": "Copy alignment",
-          "description": "Alignment of the copy and actions.",
+          "title": "Banner alignment",
+          "description": "Alignment of the copy and actions. Also positions the Overlay panel at wider widths.",
           "required": false,
           "enum": [
             "left",
@@ -1039,7 +1039,7 @@
             "null"
           ],
           "title": "Container modifiers",
-          "description": "BEM modifiers applied to the section.",
+          "description": "Additional BEM modifiers applied to the section alongside the banner modifier.",
           "required": false,
           "default": []
         },
@@ -1050,7 +1050,7 @@
             "null"
           ],
           "title": "Actions",
-          "description": "Up to two destinations in order of priority.",
+          "description": "Up to two destinations. One renders as a primary action. Two render as links, each with an icon on the right.",
           "required": false,
           "default": []
         },
@@ -1135,7 +1135,7 @@
             "null"
           ],
           "title": "Image sizes",
-          "description": "Slot widths for the responsive image candidates.",
+          "description": "Slot widths for responsive image candidates, with a default of 100vw when a source set is supplied.",
           "required": false,
           "default": null
         },
@@ -1146,7 +1146,7 @@
             "null"
           ],
           "title": "Image URL",
-          "description": "Source of the image with an optional responsive source set.",
+          "description": "Image URL when Media Type is Image.",
           "required": false,
           "default": null
         },
@@ -1173,20 +1173,21 @@
           "default": null
         },
         {
-          "name": "banner__media_alignment",
+          "name": "banner__media_type",
           "type": [
             "string",
             "null"
           ],
-          "title": "Media alignment",
-          "description": "Side of the copy on which the media is placed in the wider layout.",
+          "title": "Media type",
+          "description": "Show an image, video, or no media. A supplied media slot takes precedence.",
           "required": false,
           "enum": [
-            "left",
-            "right",
+            "image",
+            "video",
+            "none",
             null
           ],
-          "default": "right"
+          "default": "image"
         },
         {
           "name": "banner__modifiers",
@@ -1217,7 +1218,23 @@
           "title": "Spacing",
           "description": "Section spacing preset from Container.",
           "required": false,
-          "default": "one"
+          "default": "two"
+        },
+        {
+          "name": "banner__style",
+          "type": [
+            "string",
+            "null"
+          ],
+          "title": "Banner style",
+          "description": "Color Block places media beside the panel. Overlay fills the section background with a decorative image or muted, looping video.",
+          "required": false,
+          "enum": [
+            "color-block",
+            "overlay",
+            null
+          ],
+          "default": "color-block"
         },
         {
           "name": "banner__text",
@@ -1232,13 +1249,32 @@
           "required": false
         },
         {
+          "name": "banner__texture",
+          "type": [
+            "string",
+            "null"
+          ],
+          "title": "Texture",
+          "description": "Decorative pattern on the section background. Use none for a plain background.",
+          "required": false,
+          "enum": [
+            "none",
+            "waves",
+            "blueprint",
+            "dot-grid",
+            "contour",
+            null
+          ],
+          "default": "dot-grid"
+        },
+        {
           "name": "banner__theme",
           "type": [
             "string",
             "null"
           ],
           "title": "Theme",
-          "description": "Named theme. Omit both theme props to inherit the surrounding theme.",
+          "description": "Cast Iron, Sea Salt, Blue Plate, or Pilot Light. Omit both theme props to inherit the surrounding theme.",
           "required": false,
           "enum": [
             "cast-iron",
@@ -1292,9 +1328,20 @@
             "null"
           ],
           "title": "Video poster",
-          "description": "Native image shown before playback.",
+          "description": "Native image shown before playback and used as artwork for the optional play overlay.",
           "required": false,
           "default": null
+        },
+        {
+          "name": "banner__video__show_placeholder",
+          "type": [
+            "boolean",
+            "null"
+          ],
+          "title": "Show video placeholder",
+          "description": "Offer a play overlay before video playback when JavaScript is available.",
+          "required": false,
+          "default": false
         },
         {
           "name": "banner__video__sources",
@@ -1303,7 +1350,7 @@
             "null"
           ],
           "title": "Video sources",
-          "description": "Ordered HTML video source URLs with optional media types.",
+          "description": "Ordered source URLs with optional media types when Media Type is Video.",
           "required": false,
           "default": []
         },
@@ -1325,7 +1372,7 @@
             "null"
           ],
           "title": "Video tracks",
-          "description": "Captions, subtitles, or other WebVTT tracks for the video.",
+          "description": "Captions, subtitles, or other WebVTT tracks for Color Block video.",
           "required": false,
           "default": []
         },
@@ -1368,7 +1415,7 @@
         {
           "name": "banner__media_content",
           "title": "Media content",
-          "description": "Media markup that replaces the built-in image or video."
+          "description": "Media markup that replaces the built-in media regardless of the selected type."
         }
       ],
       "includes": [

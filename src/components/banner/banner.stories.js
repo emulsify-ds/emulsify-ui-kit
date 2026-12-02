@@ -1,5 +1,5 @@
 /**
- * @file Presents Components/Banner examples in Storybook.
+ * @file Presents Banner composition, media, and section controls in Storybook.
  */
 
 import { renderTwig } from '@emulsify/core/storybook';
@@ -14,68 +14,148 @@ import schema from './banner.component.yml';
 import docs from './banner.docs.js';
 import template from './banner.twig';
 
-const widthControls = createContainerWidthControls();
-const themeControls = createContainerThemeControls();
+const { properties } = schema.props;
+const widthControls = createContainerWidthControls({
+  componentName: 'Banner',
+  defaultWidth: properties.banner__width.default,
+});
+const themeControls = createContainerThemeControls({ componentName: 'Banner' });
+const {
+  banner__overline,
+  banner__heading,
+  banner__text,
+  banner__alignment,
+  banner__media_type,
+  banner__style,
+  banner__texture,
+  banner__video__show_placeholder,
+  banner__ctas: actions,
+  ...fixture
+} = argsFromSchema(schema.props);
+const appearance = { category: 'Appearance' };
+const content = { category: 'Content' };
 
 export default {
   title: 'Components/Banner',
   tags: ['autodocs'],
   parameters: { docs },
-  render: renderTwig(({ themeVariation, ...args }) =>
-    template({ ...args, banner__theme__variation: themeVariation }),
+  render: renderTwig(
+    ({
+      width,
+      theme,
+      themeVariation,
+      showPrimaryCta,
+      showSecondaryCta,
+      ...args
+    }) =>
+      template({
+        ...fixture,
+        ...args,
+        banner__width: width,
+        banner__theme: theme,
+        banner__theme__variation: themeVariation,
+        banner__ctas: showPrimaryCta
+          ? actions.slice(0, showSecondaryCta ? 2 : 1)
+          : [],
+      }),
   ),
   args: {
-    ...argsFromSchema(schema.props),
-    banner__theme: themeControls.args.theme,
-    themeVariation: themeControls.args.themeVariation,
-    banner__image__src: 'assets/images/example/basic-camera-image.png',
-    banner__image__alt: 'A film camera on a tripod',
-    banner__image__width: 847,
-    banner__image__height: 451,
+    ...widthControls.args,
+    ...themeControls.args,
+    theme: 'sea-salt',
+    themeVariation: 'dark',
+    banner__style,
+    banner__texture,
+    banner__alignment,
+    banner__overline,
+    banner__heading,
+    banner__text,
+    banner__media_type,
+    showPrimaryCta: true,
+    showSecondaryCta: false,
+    banner__video__show_placeholder,
   },
   argTypes: {
-    banner__width: widthControls.argTypes.width,
-    banner__theme: themeControls.argTypes.theme,
-    themeVariation: themeControls.argTypes.themeVariation,
+    ...widthControls.argTypes,
+    ...themeControls.argTypes,
+    banner__style: {
+      name: 'Banner Style',
+      control: {
+        type: 'select',
+        labels: { 'color-block': 'Color Block', overlay: 'Overlay' },
+      },
+      options: properties.banner__style.enum.filter(Boolean),
+      table: appearance,
+    },
+    banner__texture: {
+      name: 'Banner Texture',
+      control: {
+        type: 'select',
+        labels: {
+          none: 'None',
+          waves: 'Waves',
+          blueprint: 'Blueprint',
+          'dot-grid': 'Dot Grid',
+          contour: 'Contour',
+        },
+      },
+      options: properties.banner__texture.enum.filter(Boolean),
+      table: appearance,
+    },
+    banner__alignment: {
+      name: 'Banner Alignment',
+      description:
+        'Aligns the copy and actions and positions the Overlay panel on wider sections.',
+      control: {
+        type: 'select',
+        labels: { left: 'Left', center: 'Center', right: 'Right' },
+      },
+      options: properties.banner__alignment.enum.filter(Boolean),
+      table: appearance,
+    },
+    banner__overline: {
+      name: 'Overline',
+      control: 'text',
+      table: content,
+    },
+    banner__heading: {
+      name: 'Heading',
+      control: 'text',
+      table: content,
+    },
+    banner__text: {
+      name: 'Description',
+      control: 'text',
+      table: content,
+    },
+    banner__media_type: {
+      name: 'Media Type',
+      control: {
+        type: 'select',
+        labels: { image: 'Image', video: 'Video', none: 'None' },
+      },
+      options: properties.banner__media_type.enum.filter(Boolean),
+      table: content,
+    },
+    showPrimaryCta: {
+      name: 'Show Primary CTA',
+      control: 'boolean',
+      table: content,
+    },
+    showSecondaryCta: {
+      name: 'Show Secondary CTA',
+      control: 'boolean',
+      if: { arg: 'showPrimaryCta', truthy: true },
+      table: content,
+    },
+    banner__video__show_placeholder: {
+      name: 'Show Video Placeholder',
+      description: 'Shows a play placeholder for Color Block video only.',
+      control: 'boolean',
+      if: { arg: 'banner__media_type', eq: 'video' },
+      table: { category: 'Behavior' },
+    },
   },
 };
 
 export const Banner = {};
-
-export const Video = {
-  args: {
-    banner__overline: 'From the garden',
-    banner__heading: 'Watch pollinators up close',
-    banner__text: 'See how a bee moves across a flower.',
-    themeVariation: 'dark',
-    banner__media_alignment: 'left',
-    banner__image__src: null,
-    banner__video__title: 'A bee on a flower',
-    banner__video__sources: [
-      {
-        src: 'https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4',
-        type: 'video/mp4',
-      },
-    ],
-    banner__video__tracks: [
-      {
-        src: 'assets/video/flower.en.vtt',
-        kind: 'captions',
-        srclang: 'en',
-        label: 'English',
-      },
-    ],
-    banner__ctas: [
-      { content: 'Plan a visit', url: '/visit' },
-      { content: 'Find garden resources', url: '/garden-resources' },
-    ],
-  },
-};
-
-export const CopyOnly = {
-  args: {
-    banner__image__src: null,
-    banner__alignment: 'center',
-    banner__width: 'narrow',
-  },
-};

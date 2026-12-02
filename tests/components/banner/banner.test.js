@@ -2,7 +2,7 @@
  * @file Verifies Banner rendering and supported inputs.
  */
 
-import { createTwigTestRenderer } from '../../helpers/twig.js';
+import { createTwigTestRenderer, readTwigAsset } from '../../helpers/twig.js';
 
 const { loadTemplate } = createTwigTestRenderer();
 const template = loadTemplate('emulsify-ui-kit:banner');
@@ -24,6 +24,7 @@ test('derives stable section and heading IDs from the section anchor suffix', ()
     banner__bg_color: false,
     banner__width: 'full',
     banner__spacing: 'two',
+    banner__texture: 'waves',
     banner__container__modifiers: ['programs'],
   };
   const section = renderBanner(props);
@@ -32,24 +33,43 @@ test('derives stable section and heading IDs from the section anchor suffix', ()
   expect(section.id).toBe('section-library-workshops');
   expect(heading.id).toBe('banner-heading-library-workshops');
   expect(section.getAttribute('aria-labelledby')).toBe(heading.id);
+  expect(section.classList.contains('container--banner')).toBe(true);
   expect(section.classList.contains('container--programs')).toBe(true);
   expect(section.dataset).toMatchObject({
     componentWidth: 'full',
     componentTheme: 'cast-iron dark',
     componentSpacing: 'two',
+    componentTexture: 'waves',
   });
   expect(section.dataset.componentBg).toBeUndefined();
   expect(renderBanner(props).querySelector('h3').id).toBe(heading.id);
 });
 
-test('omits generated IDs when no anchor suffix is supplied', () => {
+test('uses the default section layout and inherits the theme when no theme is supplied', () => {
   const section = renderBanner({});
+
+  expect(section.dataset).toMatchObject({
+    componentWidth: 'wide',
+    componentAlignment: 'center',
+    componentSpacing: 'two',
+    componentTexture: 'dot-grid',
+  });
+  expect(section.dataset.componentTheme).toBeUndefined();
+  expect(section.querySelector('.banner').dataset.bannerStyle).toBe(
+    'color-block',
+  );
+  expect(section.querySelector('.banner').dataset.bannerAlignment).toBe('left');
   expect(section.querySelector('h2').id).toBe('');
   expect(section.hasAttribute('aria-labelledby')).toBe(false);
   expect(section.querySelector('.banner__media')).toBeNull();
 });
 
-test('renders up to two shared CTA links with the supplied icon', () => {
+test('omits the pattern when the caller disables texture', () => {
+  const section = renderBanner({ banner__texture: 'none' });
+  expect(section.dataset.componentTexture).toBeUndefined();
+});
+
+test('renders one action as a primary CTA and preserves the supplied icon position', () => {
   const section = renderBanner({
     banner__ctas: [
       {
@@ -58,43 +78,168 @@ test('renders up to two shared CTA links with the supplied icon', () => {
         icon: 'arrow-right',
         icon_position: 'left',
       },
+      { content: '', url: '/hours' },
+    ],
+  });
+  const actions = section.querySelectorAll('.banner__actions > a.cta');
+
+  expect(actions).toHaveLength(1);
+  expect(actions[0].getAttribute('href')).toBe('/workshops');
+  expect(actions[0].dataset.ctaVariant).toBe('primary');
+  expect(actions[0].firstElementChild.matches('svg.cta__icon')).toBe(true);
+});
+
+test('renders up to two actions as links with icons after each label', () => {
+  const section = renderBanner({
+    banner__ctas: [
+      {
+        content: 'Browse workshops',
+        url: '/workshops',
+        icon: 'chevron-right',
+        icon_position: 'left',
+      },
       { content: 'See library hours', url: '/hours' },
       { content: 'Find a library', url: '/locations' },
     ],
   });
-  const actions = [...section.querySelectorAll('a.cta')];
+  const actions = [...section.querySelectorAll('.banner__actions > a.cta')];
 
   expect(actions.map((action) => action.getAttribute('href'))).toEqual([
     '/workshops',
     '/hours',
   ]);
   expect(actions.map((action) => action.dataset.ctaVariant)).toEqual([
-    'primary',
-    'secondary',
+    'link',
+    'link',
   ]);
-  expect(actions[0].firstElementChild.tagName.toLowerCase()).toBe('svg');
+  const icons = ['chevron-right', 'arrow-right'];
+  actions.forEach((action, index) => {
+    const icon = action.lastElementChild;
+    expect(icon.matches('svg.cta__icon')).toBe(true);
+    expect(icon.getAttribute('aria-hidden')).toBe('true');
+    const artwork = new DOMParser().parseFromString(
+      readTwigAsset(`@assets/icons/${icons[index]}.svg`),
+      'image/svg+xml',
+    );
+    expect(icon.querySelector('path').getAttribute('d')).toBe(
+      artwork.querySelector('path').getAttribute('d'),
+    );
+  });
 });
 
-test('places copy before responsive media and supports alt text', () => {
+test.each(['left', 'center', 'right'])(
+  'sets %s copy alignment and places copy before the image in source order',
+  (alignment) => {
+    const section = renderBanner({
+      banner__media_type: 'image',
+      banner__image__src: '/workshop.jpg',
+      banner__image__alt: 'A camera on a tripod',
+      banner__image__srcset: '/workshop.jpg 847w',
+      banner__image__sizes: '66vw',
+      banner__video__sources: [{ src: '/tour.mp4' }],
+      banner__alignment: alignment,
+    });
+    const banner = section.querySelector('.banner');
+
+    expect(banner.dataset.bannerAlignment).toBe(alignment);
+    expect([...banner.children].map((child) => child.className)).toEqual([
+      'banner__content',
+      'banner__media',
+    ]);
+    const image = banner.querySelector('img');
+    expect(image.alt).toBe('A camera on a tripod');
+    expect(image.srcset).toBe('/workshop.jpg 847w');
+    expect(image.sizes).toBe('66vw');
+    expect(image.getAttribute('loading')).toBe('eager');
+    expect(banner.querySelector('video')).toBeNull();
+  },
+);
+
+test('defaults to the image even when video sources are present', () => {
   const section = renderBanner({
     banner__image__src: '/workshop.jpg',
     banner__image__alt: 'A camera on a tripod',
     banner__image__srcset: '/workshop.jpg 847w',
-    banner__image__sizes: '66vw',
-    banner__media_alignment: 'left',
+    banner__video__sources: [{ src: '/tour.mp4' }],
   });
-  const banner = section.querySelector('.banner');
 
-  expect(banner.dataset.bannerMediaAlignment).toBe('left');
-  expect(banner.firstElementChild.className).toBe('banner__content');
-  const image = banner.querySelector('img');
-  expect(image.alt).toBe('A camera on a tripod');
-  expect(image.srcset).toBe('/workshop.jpg 847w');
-  expect(image.sizes).toBe('66vw');
+  expect(section.querySelector('.banner__media img').sizes).toBe('100vw');
+  expect(section.querySelector('video')).toBeNull();
 });
 
-test('renders titled video with captions and manual playback ahead of the image', () => {
+test('renders the decorative Overlay backdrop outside the inner Container width', () => {
   const section = renderBanner({
+    banner__style: 'overlay',
+    banner__image__src: '/workshop.jpg',
+    banner__image__alt: 'A camera on a tripod',
+    banner__image__srcset: '/workshop.jpg 847w',
+    banner__media_caption_content: 'Library workshop',
+  });
+
+  const backdrop = section.querySelector(':scope > .banner__background');
+  const banner = section.querySelector('.container__inner > .banner');
+  const image = backdrop.querySelector('img');
+  expect(banner.dataset.bannerStyle).toBe('overlay');
+  expect(banner.querySelector('img')).toBeNull();
+  expect(image.getAttribute('src')).toBe('/workshop.jpg');
+  expect(image.alt).toBe('');
+  expect(image.sizes).toBe('100vw');
+  expect(banner.querySelector('.banner__caption').textContent.trim()).toBe(
+    'Library workshop',
+  );
+});
+
+test('renders a muted, looping Overlay video with motion-aware playback controls', () => {
+  const section = renderBanner({
+    banner__style: 'overlay',
+    banner__media_type: 'video',
+    banner__video__sources: [{ src: '/tour.mp4' }],
+    banner__video__tracks: [{ src: '/captions.vtt' }],
+    banner__video__poster: '/preview.jpg',
+    banner__video__show_placeholder: true,
+  });
+  const backdrop = section.querySelector(':scope > .banner__background');
+  const player = backdrop.querySelector('.js-video');
+  const video = player.querySelector('video');
+
+  expect(section.querySelector('.banner').dataset.bannerStyle).toBe('overlay');
+  expect(player.dataset).toMatchObject({
+    videoAutoplay: 'true',
+    videoDecorative: 'true',
+  });
+  expect(video.defaultMuted).toBe(true);
+  expect(video.loop).toBe(true);
+  expect(video.playsInline).toBe(true);
+  expect(video.autoplay).toBe(false);
+  expect(video.getAttribute('poster')).toBe('/preview.jpg');
+  expect(video.querySelector('source').getAttribute('src')).toBe('/tour.mp4');
+  expect(video.querySelector('track')).toBeNull();
+  expect(player.querySelector('.js-video__toggle').hidden).toBe(true);
+  expect(player.querySelector('.js-video__placeholder')).toBeNull();
+});
+
+test.each([
+  ['missing image', {}],
+  ['invalid image URL', { banner__image__src: 'ftp://example.test/image.jpg' }],
+  ['no media', { banner__media_type: 'none' }],
+  [
+    'an invalid video URL',
+    {
+      banner__media_type: 'video',
+      banner__video__sources: [{ src: 'ftp://example.test/tour.mp4' }],
+    },
+  ],
+  ['media slot', { banner__media_content: '<span>Composed media</span>' }],
+])('falls back to Color Block when Overlay has %s', (_, props) => {
+  const section = renderBanner({ banner__style: 'overlay', ...props });
+  expect(section.querySelector('.banner').dataset.bannerStyle).toBe(
+    'color-block',
+  );
+});
+
+test('renders the selected video with captions and manual playback', () => {
+  const section = renderBanner({
+    banner__media_type: 'video',
     banner__image__src: '/workshop.jpg',
     banner__image__decorative: true,
     banner__video__title: 'A tour of the workshop',
@@ -113,21 +258,62 @@ test('renders titled video with captions and manual playback ahead of the image'
   expect(video.getAttribute('aria-label')).toBe('A tour of the workshop');
   expect(video.controls).toBe(true);
   expect(video.autoplay).toBe(false);
+  expect(video.loop).toBe(false);
+  expect(video.defaultMuted).toBe(false);
   expect(video.querySelector('track').kind).toBe('captions');
   expect(section.querySelector('img')).toBeNull();
+  expect(section.querySelector('.js-video__placeholder')).toBeNull();
 });
 
-test('pairs custom media and caption slots in a figure', () => {
+test('forwards the video play label and placeholder flag', () => {
   const section = renderBanner({
+    banner__media_type: 'video',
     banner__video__sources: [{ src: '/tour.mp4' }],
-    banner__media_content: '<img src="/equipment.jpg" alt="Studio equipment">',
+    banner__video__poster: '/preview.jpg',
+    banner__video__show_placeholder: true,
+    banner__video__play_label: 'Play the library tour',
+  });
+  const placeholder = section.querySelector('.js-video__placeholder');
+
+  expect(placeholder.hidden).toBe(true);
+  expect(placeholder.querySelector('img').getAttribute('src')).toBe(
+    '/preview.jpg',
+  );
+  expect(placeholder.querySelector('.js-video__play').textContent.trim()).toBe(
+    'Play the library tour',
+  );
+});
+
+test('renders no media when the selected type is none', () => {
+  const section = renderBanner({
+    banner__media_type: 'none',
+    banner__image__src: '/workshop.jpg',
+    banner__image__decorative: true,
+    banner__video__sources: [{ src: '/tour.mp4' }],
     banner__media_caption_content: 'Equipment in the library studio.',
   });
-  const figure = section.querySelector('figure.banner__media');
 
-  expect(figure.querySelector('img').alt).toBe('Studio equipment');
-  expect(figure.querySelector('figcaption').textContent.trim()).toBe(
-    'Equipment in the library studio.',
-  );
-  expect(figure.querySelector('video')).toBeNull();
+  expect(section.querySelector('.banner__media')).toBeNull();
 });
+
+test.each(['image', 'video', 'none'])(
+  'pairs the media and caption slots in a figure with media type %s',
+  (type) => {
+    const section = renderBanner({
+      banner__media_type: type,
+      banner__image__src: '/workshop.jpg',
+      banner__image__decorative: true,
+      banner__video__sources: [{ src: '/tour.mp4' }],
+      banner__media_content:
+        '<img src="/equipment.jpg" alt="Studio equipment">',
+      banner__media_caption_content: 'Equipment in the library studio.',
+    });
+    const figure = section.querySelector('figure.banner__media');
+
+    expect(figure.querySelector('img').alt).toBe('Studio equipment');
+    expect(figure.querySelector('figcaption').textContent.trim()).toBe(
+      'Equipment in the library studio.',
+    );
+    expect(figure.querySelector('video')).toBeNull();
+  },
+);
