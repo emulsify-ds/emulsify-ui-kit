@@ -45,7 +45,7 @@
   }
 
   .container__subheading {
-    @include body;
+    @include body-l;
   }
 
   .container__text > :first-child {
