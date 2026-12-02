@@ -5,6 +5,7 @@
   container-type: inline-size;
   border-block-end: var(--bw-sm) solid var(--header-border, var(--clr-border));
   color: var(--clr-body);
+  color-scheme: var(--clr-scheme);
   background-color: var(--header-background, var(--clr-background));
 }
 

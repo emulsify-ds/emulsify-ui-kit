@@ -51,6 +51,7 @@
   min-inline-size: 0;
   padding: space(32) space(12);
   color: var(--clr-body);
+  color-scheme: var(--clr-scheme);
   background-color: var(--banner-panel-background, var(--clr-background));
 
   [data-banner-alignment='center'] > & {
@@ -72,6 +73,7 @@
     --clr-link: var(--clr-inverse-link);
     --clr-link-hover: var(--clr-inverse-link-hover);
     --clr-primary: var(--clr-inverse-primary);
+    --clr-scheme: var(--clr-inverse-scheme);
     --clr-secondary: var(--clr-inverse-secondary);
     --clr-success: var(--clr-inverse-success);
     --clr-texture: var(--clr-inverse-texture);
@@ -230,6 +232,7 @@
     justify-self: start;
     padding: space(4) space(8);
     color: var(--clr-body);
+    color-scheme: var(--clr-scheme);
     background-color: var(--clr-background);
   }
 }

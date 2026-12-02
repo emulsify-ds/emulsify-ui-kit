@@ -14,6 +14,8 @@ Section components can set a theme and variation through props. Omit both props 
 
 The dark variation changes the same role properties that the light variation uses. A component should use the role for its text, links, outlines, and background in both variations. Use the Appearance controls or a dark story to review a different scope in Storybook.
 
+Base generates `--clr-scheme` from each theme's variation. Surfaces that paint the theme background apply `color-scheme: var(--clr-scheme)` so native controls and scrollbars match. A transparent theme wrapper inherits its ancestor's scheme.
+
 ## Add a named theme
 
 Define the named theme's roles in a consuming-theme stylesheet loaded after Base. Base supplies the light and dark variations of the four built-in themes. Keep theme-specific overrides in the consuming theme.

@@ -2,11 +2,13 @@
 
 .example {
   color: var(--clr-body);
+  color-scheme: var(--clr-scheme);
   background-color: var(--clr-background);
 }
 
 .example__footer {
   color: var(--clr-body);
+  color-scheme: var(--clr-scheme);
   background-color: var(--clr-background);
 }
 

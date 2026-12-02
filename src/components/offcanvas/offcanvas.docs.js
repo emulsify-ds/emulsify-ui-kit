@@ -76,7 +76,7 @@ Use a stable ID, localized trigger text and close label, and rendered content. [
 
 ## Theming
 
-Dialogs inherit the surrounding theme and can set \`offcanvas__theme__variation\`. Use the local \`--offcanvas-background\`, \`--offcanvas-backdrop\`, \`--offcanvas-pane-width\`, and \`--offcanvas-modal-width\` properties to adjust the presentation. Opening motion respects reduced-motion preferences.
+Dialogs inherit the surrounding theme and can set \`offcanvas__theme__variation\`. The dialog applies the theme's color scheme to native controls. Use the local \`--offcanvas-background\`, \`--offcanvas-backdrop\`, \`--offcanvas-pane-width\`, and \`--offcanvas-modal-width\` properties to adjust the presentation. Choose a custom \`--offcanvas-background\` that suits the active color scheme. Opening motion respects reduced-motion preferences.
 
 ## Changes from 1.x
 
