@@ -127,7 +127,6 @@ export default {
   },
   args: {
     ...themeDefaults,
-    theme: 'pilot-light',
     container__style: fixture.container__style,
     container__layout: fixture.container__layout,
     ...widthDefaults,
