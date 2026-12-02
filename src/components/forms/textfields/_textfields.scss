@@ -63,9 +63,10 @@
     color: var(--clr-secondary);
   }
 
-  &:is([aria-invalid='true'], .error),
+  &:is([aria-invalid='true'], .error, :user-invalid),
   .form-item--error & {
     border-color: var(--clr-error);
+    box-shadow: inset 0 0 0 var(--bw-sm) var(--clr-error);
   }
 }
 
