@@ -303,7 +303,7 @@
     {
       "name": "announcement",
       "title": "Announcement",
-      "description": "A notice with a heading, short message, and optional actions.",
+      "description": "A full-width notice with a heading, short message, and optional actions and dismissal.",
       "group": "Components",
       "status": "stable",
       "path": "src/components/announcement",
@@ -315,7 +315,7 @@
             "null"
           ],
           "title": "Additional classes",
-          "description": "Extra CSS classes on the wrapper.",
+          "description": "Extra CSS classes on the inner announcement block.",
           "required": false
         },
         {
@@ -325,7 +325,7 @@
             "null"
           ],
           "title": "Attributes",
-          "description": "Extra HTML attributes for the wrapper.",
+          "description": "Extra HTML attributes for the outer section.",
           "required": false
         },
         {
@@ -340,6 +340,17 @@
           "default": "announcement"
         },
         {
+          "name": "announcement__bg_color",
+          "type": [
+            "boolean",
+            "null"
+          ],
+          "title": "Background",
+          "description": "Paint the active theme background on the section in the default surface style.",
+          "required": false,
+          "default": true
+        },
+        {
           "name": "announcement__blockname",
           "type": [
             "string",
@@ -348,6 +359,17 @@
           "title": "BEM block name",
           "description": "Optional parent block name for the announcement.",
           "required": false
+        },
+        {
+          "name": "announcement__container__modifiers",
+          "type": [
+            "array",
+            "null"
+          ],
+          "title": "Container modifiers",
+          "description": "Additional BEM modifiers applied to the section alongside the announcement modifier.",
+          "required": false,
+          "default": []
         },
         {
           "name": "announcement__content",
@@ -374,7 +396,7 @@
             "null"
           ],
           "title": "Dismiss label",
-          "description": "Text on the notice dismissal button.",
+          "description": "Accessible close button label, followed by the announcement heading.",
           "required": false,
           "default": "Dismiss announcement"
         },
@@ -385,7 +407,7 @@
             "null"
           ],
           "title": "Dismissible",
-          "description": "Offer a dismissal button when JavaScript is available.",
+          "description": "Offer a close button that hides the entire section when JavaScript is available.",
           "required": false,
           "default": false
         },
@@ -422,8 +444,21 @@
             "null"
           ],
           "title": "Icon",
-          "description": "An optional decorative icon from the icon library.",
-          "required": false
+          "description": "Decorative icon from the icon library, shown in the tile.",
+          "required": false,
+          "default": "circle-info"
+        },
+        {
+          "name": "announcement__id",
+          "type": [
+            "string",
+            "integer",
+            "null"
+          ],
+          "title": "Anchor suffix",
+          "description": "Unique stable suffix for the section and heading IDs.",
+          "required": false,
+          "default": null
         },
         {
           "name": "announcement__modifiers",
@@ -432,8 +467,64 @@
             "null"
           ],
           "title": "Modifiers",
-          "description": "BEM modifiers on the announcement wrapper.",
+          "description": "BEM modifiers on the inner announcement block.",
           "required": false
+        },
+        {
+          "name": "announcement__show_icon",
+          "type": [
+            "boolean",
+            "null"
+          ],
+          "title": "Show icon",
+          "description": "Show the decorative icon tile before the notice text.",
+          "required": false,
+          "default": true
+        },
+        {
+          "name": "announcement__spacing",
+          "type": [
+            "string",
+            "null"
+          ],
+          "title": "Spacing",
+          "description": "Section spacing preset from Container.",
+          "required": false,
+          "default": "half"
+        },
+        {
+          "name": "announcement__theme",
+          "type": [
+            "string",
+            "null"
+          ],
+          "title": "Theme",
+          "description": "Named theme. Omit both theme props to inherit the surrounding theme.",
+          "required": false,
+          "enum": [
+            "cast-iron",
+            "sea-salt",
+            "blue-plate",
+            "pilot-light",
+            null
+          ],
+          "default": null
+        },
+        {
+          "name": "announcement__theme__variation",
+          "type": [
+            "string",
+            "null"
+          ],
+          "title": "Theme variation",
+          "description": "Color variation for the chosen theme. A named theme defaults to light, and a variation alone uses Cast Iron.",
+          "required": false,
+          "enum": [
+            "light",
+            "dark",
+            null
+          ],
+          "default": null
         },
         {
           "name": "announcement__variant",
@@ -442,7 +533,7 @@
             "null"
           ],
           "title": "Variant",
-          "description": "The surface style in the active theme.",
+          "description": "The theme background or a tint mixed with the theme link color.",
           "required": false,
           "enum": [
             "default",
@@ -450,6 +541,24 @@
             null
           ],
           "default": "default"
+        },
+        {
+          "name": "announcement__width",
+          "type": [
+            "string",
+            "null"
+          ],
+          "title": "Width",
+          "description": "Maximum inline size of the inner wrapper.",
+          "required": false,
+          "enum": [
+            "narrow",
+            "content",
+            "wide",
+            "full",
+            null
+          ],
+          "default": "wide"
         }
       ],
       "slots": [],

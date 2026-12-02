@@ -20584,705 +20584,2089 @@ exports[`src/components/accordion/accordion.component.yml schema args 1`] = `
 
 exports[`src/components/announcement/announcement.component.yml CMS attributes 1`] = `
 <DocumentFragment>
-  <div
-    class="announcement contextual-region js-announcement"
+  <section
+    class="container container--announcement container--with-bg contextual-region js-announcement js-container"
+    data-align-container-intro="left"
     data-announcement-variant="default"
     data-cms-region="provided"
+    data-component-alignment="center"
+    data-component-bg="true"
+    data-component-layout="stacked"
+    data-component-spacing="half"
+    data-component-style="none"
+    data-component-width="wide"
     id="cms-region"
   >
     <div
-      class="announcement__body"
+      class="container__inner"
     >
-      <svg
-        aria-hidden="true"
-        class="announcement__icon icon"
-        focusable="false"
-        viewBox="0 0 512 512"
-      >
-        <path
-          d="M256 0C114.6 0 0 114.6 0 256s114.6 256 256 256s256-114.6 256-256S397.4 0 256 0zM256 464c-114.7 0-208-93.31-208-208S141.3 48 256 48s208 93.31 208 208S370.7 464 256 464zM296 336h-16V248C280 234.8 269.3 224 256 224H224C210.8 224 200 234.8 200 248S210.8 272 224 272h8v64h-16C202.8 336 192 346.8 192 360S202.8 384 216 384h80c13.25 0 24-10.75 24-24S309.3 336 296 336zM256 192c17.67 0 32-14.33 32-32c0-17.67-14.33-32-32-32S224 142.3 224 160C224 177.7 238.3 192 256 192z"
-        />
-      </svg>
       <div
-        class="announcement__text"
+        class="announcement"
       >
-        <h4
-          class="announcement__heading announcement__heading--h4 heading"
-          data-heading-style="h4"
+        <div
+          class="announcement__icon-tile"
         >
-          Library hours are changing
-        </h4>
-        <p
-          class="announcement__content"
+          <svg
+            aria-hidden="true"
+            class="announcement__icon icon"
+            focusable="false"
+            viewBox="0 0 512 512"
+          >
+            <path
+              d="M256 0C114.6 0 0 114.6 0 256s114.6 256 256 256s256-114.6 256-256S397.4 0 256 0zM256 464c-114.7 0-208-93.31-208-208S141.3 48 256 48s208 93.31 208 208S370.7 464 256 464zM296 336h-16V248C280 234.8 269.3 224 256 224H224C210.8 224 200 234.8 200 248S210.8 272 224 272h8v64h-16C202.8 336 192 346.8 192 360S202.8 384 216 384h80c13.25 0 24-10.75 24-24S309.3 336 296 336zM256 192c17.67 0 32-14.33 32-32c0-17.67-14.33-32-32-32S224 142.3 224 160C224 177.7 238.3 192 256 192z"
+            />
+          </svg>
+        </div>
+        <div
+          class="announcement__text"
         >
-          Starting Monday, the library will close at 6 p.m.
-        </p>
+          <h4
+            class="announcement__heading announcement__heading--h4 heading"
+            data-heading-style="h4"
+          >
+            Library hours are changing
+          </h4>
+          <p
+            class="announcement__content"
+          >
+            Starting Monday, the library will close at 6 p.m.
+          </p>
+        </div>
+        <div
+          class="announcement__actions"
+        >
+          <a
+            class="cta cta--primary"
+            data-cta-variant="primary"
+            href="/library/hours"
+          >
+            <span
+              class="cta__label"
+            >
+              Check opening hours
+            </span>
+          </a>
+          <a
+            class="cta cta--secondary"
+            data-cta-variant="secondary"
+            href="/library/contact"
+          >
+            <span
+              class="cta__label"
+            >
+              Contact the library
+            </span>
+          </a>
+        </div>
       </div>
     </div>
-    <div
-      class="announcement__actions"
-    >
-      <a
-        class="cta cta--primary"
-        data-cta-variant="primary"
-        href="/library/hours"
-      >
-        <span
-          class="cta__label"
-        >
-          Check opening hours
-        </span>
-      </a>
-    </div>
-  </div>
+  </section>
 </DocumentFragment>
 `;
 
 exports[`src/components/announcement/announcement.component.yml announcement__heading_level = 2 1`] = `
 <DocumentFragment>
-  <div
-    class="announcement js-announcement"
+  <section
+    class="container container--announcement container--with-bg js-announcement js-container"
+    data-align-container-intro="left"
     data-announcement-variant="default"
+    data-component-alignment="center"
+    data-component-bg="true"
+    data-component-layout="stacked"
+    data-component-spacing="half"
+    data-component-style="none"
+    data-component-width="wide"
   >
     <div
-      class="announcement__body"
+      class="container__inner"
     >
-      <svg
-        aria-hidden="true"
-        class="announcement__icon icon"
-        focusable="false"
-        viewBox="0 0 512 512"
-      >
-        <path
-          d="M256 0C114.6 0 0 114.6 0 256s114.6 256 256 256s256-114.6 256-256S397.4 0 256 0zM256 464c-114.7 0-208-93.31-208-208S141.3 48 256 48s208 93.31 208 208S370.7 464 256 464zM296 336h-16V248C280 234.8 269.3 224 256 224H224C210.8 224 200 234.8 200 248S210.8 272 224 272h8v64h-16C202.8 336 192 346.8 192 360S202.8 384 216 384h80c13.25 0 24-10.75 24-24S309.3 336 296 336zM256 192c17.67 0 32-14.33 32-32c0-17.67-14.33-32-32-32S224 142.3 224 160C224 177.7 238.3 192 256 192z"
-        />
-      </svg>
       <div
-        class="announcement__text"
+        class="announcement"
       >
-        <h2
-          class="announcement__heading announcement__heading--h4 heading"
-          data-heading-style="h4"
+        <div
+          class="announcement__icon-tile"
         >
-          Library hours are changing
-        </h2>
-        <p
-          class="announcement__content"
+          <svg
+            aria-hidden="true"
+            class="announcement__icon icon"
+            focusable="false"
+            viewBox="0 0 512 512"
+          >
+            <path
+              d="M256 0C114.6 0 0 114.6 0 256s114.6 256 256 256s256-114.6 256-256S397.4 0 256 0zM256 464c-114.7 0-208-93.31-208-208S141.3 48 256 48s208 93.31 208 208S370.7 464 256 464zM296 336h-16V248C280 234.8 269.3 224 256 224H224C210.8 224 200 234.8 200 248S210.8 272 224 272h8v64h-16C202.8 336 192 346.8 192 360S202.8 384 216 384h80c13.25 0 24-10.75 24-24S309.3 336 296 336zM256 192c17.67 0 32-14.33 32-32c0-17.67-14.33-32-32-32S224 142.3 224 160C224 177.7 238.3 192 256 192z"
+            />
+          </svg>
+        </div>
+        <div
+          class="announcement__text"
         >
-          Starting Monday, the library will close at 6 p.m.
-        </p>
+          <h2
+            class="announcement__heading announcement__heading--h4 heading"
+            data-heading-style="h4"
+          >
+            Library hours are changing
+          </h2>
+          <p
+            class="announcement__content"
+          >
+            Starting Monday, the library will close at 6 p.m.
+          </p>
+        </div>
+        <div
+          class="announcement__actions"
+        >
+          <a
+            class="cta cta--primary"
+            data-cta-variant="primary"
+            href="/library/hours"
+          >
+            <span
+              class="cta__label"
+            >
+              Check opening hours
+            </span>
+          </a>
+          <a
+            class="cta cta--secondary"
+            data-cta-variant="secondary"
+            href="/library/contact"
+          >
+            <span
+              class="cta__label"
+            >
+              Contact the library
+            </span>
+          </a>
+        </div>
       </div>
     </div>
-    <div
-      class="announcement__actions"
-    >
-      <a
-        class="cta cta--primary"
-        data-cta-variant="primary"
-        href="/library/hours"
-      >
-        <span
-          class="cta__label"
-        >
-          Check opening hours
-        </span>
-      </a>
-    </div>
-  </div>
+  </section>
 </DocumentFragment>
 `;
 
 exports[`src/components/announcement/announcement.component.yml announcement__heading_level = 3 1`] = `
 <DocumentFragment>
-  <div
-    class="announcement js-announcement"
+  <section
+    class="container container--announcement container--with-bg js-announcement js-container"
+    data-align-container-intro="left"
     data-announcement-variant="default"
+    data-component-alignment="center"
+    data-component-bg="true"
+    data-component-layout="stacked"
+    data-component-spacing="half"
+    data-component-style="none"
+    data-component-width="wide"
   >
     <div
-      class="announcement__body"
+      class="container__inner"
     >
-      <svg
-        aria-hidden="true"
-        class="announcement__icon icon"
-        focusable="false"
-        viewBox="0 0 512 512"
-      >
-        <path
-          d="M256 0C114.6 0 0 114.6 0 256s114.6 256 256 256s256-114.6 256-256S397.4 0 256 0zM256 464c-114.7 0-208-93.31-208-208S141.3 48 256 48s208 93.31 208 208S370.7 464 256 464zM296 336h-16V248C280 234.8 269.3 224 256 224H224C210.8 224 200 234.8 200 248S210.8 272 224 272h8v64h-16C202.8 336 192 346.8 192 360S202.8 384 216 384h80c13.25 0 24-10.75 24-24S309.3 336 296 336zM256 192c17.67 0 32-14.33 32-32c0-17.67-14.33-32-32-32S224 142.3 224 160C224 177.7 238.3 192 256 192z"
-        />
-      </svg>
       <div
-        class="announcement__text"
+        class="announcement"
       >
-        <h3
-          class="announcement__heading announcement__heading--h4 heading"
-          data-heading-style="h4"
+        <div
+          class="announcement__icon-tile"
         >
-          Library hours are changing
-        </h3>
-        <p
-          class="announcement__content"
+          <svg
+            aria-hidden="true"
+            class="announcement__icon icon"
+            focusable="false"
+            viewBox="0 0 512 512"
+          >
+            <path
+              d="M256 0C114.6 0 0 114.6 0 256s114.6 256 256 256s256-114.6 256-256S397.4 0 256 0zM256 464c-114.7 0-208-93.31-208-208S141.3 48 256 48s208 93.31 208 208S370.7 464 256 464zM296 336h-16V248C280 234.8 269.3 224 256 224H224C210.8 224 200 234.8 200 248S210.8 272 224 272h8v64h-16C202.8 336 192 346.8 192 360S202.8 384 216 384h80c13.25 0 24-10.75 24-24S309.3 336 296 336zM256 192c17.67 0 32-14.33 32-32c0-17.67-14.33-32-32-32S224 142.3 224 160C224 177.7 238.3 192 256 192z"
+            />
+          </svg>
+        </div>
+        <div
+          class="announcement__text"
         >
-          Starting Monday, the library will close at 6 p.m.
-        </p>
+          <h3
+            class="announcement__heading announcement__heading--h4 heading"
+            data-heading-style="h4"
+          >
+            Library hours are changing
+          </h3>
+          <p
+            class="announcement__content"
+          >
+            Starting Monday, the library will close at 6 p.m.
+          </p>
+        </div>
+        <div
+          class="announcement__actions"
+        >
+          <a
+            class="cta cta--primary"
+            data-cta-variant="primary"
+            href="/library/hours"
+          >
+            <span
+              class="cta__label"
+            >
+              Check opening hours
+            </span>
+          </a>
+          <a
+            class="cta cta--secondary"
+            data-cta-variant="secondary"
+            href="/library/contact"
+          >
+            <span
+              class="cta__label"
+            >
+              Contact the library
+            </span>
+          </a>
+        </div>
       </div>
     </div>
-    <div
-      class="announcement__actions"
-    >
-      <a
-        class="cta cta--primary"
-        data-cta-variant="primary"
-        href="/library/hours"
-      >
-        <span
-          class="cta__label"
-        >
-          Check opening hours
-        </span>
-      </a>
-    </div>
-  </div>
+  </section>
 </DocumentFragment>
 `;
 
 exports[`src/components/announcement/announcement.component.yml announcement__heading_level = 4 1`] = `
 <DocumentFragment>
-  <div
-    class="announcement js-announcement"
+  <section
+    class="container container--announcement container--with-bg js-announcement js-container"
+    data-align-container-intro="left"
     data-announcement-variant="default"
+    data-component-alignment="center"
+    data-component-bg="true"
+    data-component-layout="stacked"
+    data-component-spacing="half"
+    data-component-style="none"
+    data-component-width="wide"
   >
     <div
-      class="announcement__body"
+      class="container__inner"
     >
-      <svg
-        aria-hidden="true"
-        class="announcement__icon icon"
-        focusable="false"
-        viewBox="0 0 512 512"
-      >
-        <path
-          d="M256 0C114.6 0 0 114.6 0 256s114.6 256 256 256s256-114.6 256-256S397.4 0 256 0zM256 464c-114.7 0-208-93.31-208-208S141.3 48 256 48s208 93.31 208 208S370.7 464 256 464zM296 336h-16V248C280 234.8 269.3 224 256 224H224C210.8 224 200 234.8 200 248S210.8 272 224 272h8v64h-16C202.8 336 192 346.8 192 360S202.8 384 216 384h80c13.25 0 24-10.75 24-24S309.3 336 296 336zM256 192c17.67 0 32-14.33 32-32c0-17.67-14.33-32-32-32S224 142.3 224 160C224 177.7 238.3 192 256 192z"
-        />
-      </svg>
       <div
-        class="announcement__text"
+        class="announcement"
       >
-        <h4
-          class="announcement__heading announcement__heading--h4 heading"
-          data-heading-style="h4"
+        <div
+          class="announcement__icon-tile"
         >
-          Library hours are changing
-        </h4>
-        <p
-          class="announcement__content"
+          <svg
+            aria-hidden="true"
+            class="announcement__icon icon"
+            focusable="false"
+            viewBox="0 0 512 512"
+          >
+            <path
+              d="M256 0C114.6 0 0 114.6 0 256s114.6 256 256 256s256-114.6 256-256S397.4 0 256 0zM256 464c-114.7 0-208-93.31-208-208S141.3 48 256 48s208 93.31 208 208S370.7 464 256 464zM296 336h-16V248C280 234.8 269.3 224 256 224H224C210.8 224 200 234.8 200 248S210.8 272 224 272h8v64h-16C202.8 336 192 346.8 192 360S202.8 384 216 384h80c13.25 0 24-10.75 24-24S309.3 336 296 336zM256 192c17.67 0 32-14.33 32-32c0-17.67-14.33-32-32-32S224 142.3 224 160C224 177.7 238.3 192 256 192z"
+            />
+          </svg>
+        </div>
+        <div
+          class="announcement__text"
         >
-          Starting Monday, the library will close at 6 p.m.
-        </p>
+          <h4
+            class="announcement__heading announcement__heading--h4 heading"
+            data-heading-style="h4"
+          >
+            Library hours are changing
+          </h4>
+          <p
+            class="announcement__content"
+          >
+            Starting Monday, the library will close at 6 p.m.
+          </p>
+        </div>
+        <div
+          class="announcement__actions"
+        >
+          <a
+            class="cta cta--primary"
+            data-cta-variant="primary"
+            href="/library/hours"
+          >
+            <span
+              class="cta__label"
+            >
+              Check opening hours
+            </span>
+          </a>
+          <a
+            class="cta cta--secondary"
+            data-cta-variant="secondary"
+            href="/library/contact"
+          >
+            <span
+              class="cta__label"
+            >
+              Contact the library
+            </span>
+          </a>
+        </div>
       </div>
     </div>
-    <div
-      class="announcement__actions"
-    >
-      <a
-        class="cta cta--primary"
-        data-cta-variant="primary"
-        href="/library/hours"
-      >
-        <span
-          class="cta__label"
-        >
-          Check opening hours
-        </span>
-      </a>
-    </div>
-  </div>
+  </section>
 </DocumentFragment>
 `;
 
 exports[`src/components/announcement/announcement.component.yml announcement__heading_level = 5 1`] = `
 <DocumentFragment>
-  <div
-    class="announcement js-announcement"
+  <section
+    class="container container--announcement container--with-bg js-announcement js-container"
+    data-align-container-intro="left"
     data-announcement-variant="default"
+    data-component-alignment="center"
+    data-component-bg="true"
+    data-component-layout="stacked"
+    data-component-spacing="half"
+    data-component-style="none"
+    data-component-width="wide"
   >
     <div
-      class="announcement__body"
+      class="container__inner"
     >
-      <svg
-        aria-hidden="true"
-        class="announcement__icon icon"
-        focusable="false"
-        viewBox="0 0 512 512"
-      >
-        <path
-          d="M256 0C114.6 0 0 114.6 0 256s114.6 256 256 256s256-114.6 256-256S397.4 0 256 0zM256 464c-114.7 0-208-93.31-208-208S141.3 48 256 48s208 93.31 208 208S370.7 464 256 464zM296 336h-16V248C280 234.8 269.3 224 256 224H224C210.8 224 200 234.8 200 248S210.8 272 224 272h8v64h-16C202.8 336 192 346.8 192 360S202.8 384 216 384h80c13.25 0 24-10.75 24-24S309.3 336 296 336zM256 192c17.67 0 32-14.33 32-32c0-17.67-14.33-32-32-32S224 142.3 224 160C224 177.7 238.3 192 256 192z"
-        />
-      </svg>
       <div
-        class="announcement__text"
+        class="announcement"
       >
-        <h5
-          class="announcement__heading announcement__heading--h4 heading"
-          data-heading-style="h4"
+        <div
+          class="announcement__icon-tile"
         >
-          Library hours are changing
-        </h5>
-        <p
-          class="announcement__content"
+          <svg
+            aria-hidden="true"
+            class="announcement__icon icon"
+            focusable="false"
+            viewBox="0 0 512 512"
+          >
+            <path
+              d="M256 0C114.6 0 0 114.6 0 256s114.6 256 256 256s256-114.6 256-256S397.4 0 256 0zM256 464c-114.7 0-208-93.31-208-208S141.3 48 256 48s208 93.31 208 208S370.7 464 256 464zM296 336h-16V248C280 234.8 269.3 224 256 224H224C210.8 224 200 234.8 200 248S210.8 272 224 272h8v64h-16C202.8 336 192 346.8 192 360S202.8 384 216 384h80c13.25 0 24-10.75 24-24S309.3 336 296 336zM256 192c17.67 0 32-14.33 32-32c0-17.67-14.33-32-32-32S224 142.3 224 160C224 177.7 238.3 192 256 192z"
+            />
+          </svg>
+        </div>
+        <div
+          class="announcement__text"
         >
-          Starting Monday, the library will close at 6 p.m.
-        </p>
+          <h5
+            class="announcement__heading announcement__heading--h4 heading"
+            data-heading-style="h4"
+          >
+            Library hours are changing
+          </h5>
+          <p
+            class="announcement__content"
+          >
+            Starting Monday, the library will close at 6 p.m.
+          </p>
+        </div>
+        <div
+          class="announcement__actions"
+        >
+          <a
+            class="cta cta--primary"
+            data-cta-variant="primary"
+            href="/library/hours"
+          >
+            <span
+              class="cta__label"
+            >
+              Check opening hours
+            </span>
+          </a>
+          <a
+            class="cta cta--secondary"
+            data-cta-variant="secondary"
+            href="/library/contact"
+          >
+            <span
+              class="cta__label"
+            >
+              Contact the library
+            </span>
+          </a>
+        </div>
       </div>
     </div>
-    <div
-      class="announcement__actions"
-    >
-      <a
-        class="cta cta--primary"
-        data-cta-variant="primary"
-        href="/library/hours"
-      >
-        <span
-          class="cta__label"
-        >
-          Check opening hours
-        </span>
-      </a>
-    </div>
-  </div>
+  </section>
 </DocumentFragment>
 `;
 
 exports[`src/components/announcement/announcement.component.yml announcement__heading_level = 6 1`] = `
 <DocumentFragment>
-  <div
-    class="announcement js-announcement"
+  <section
+    class="container container--announcement container--with-bg js-announcement js-container"
+    data-align-container-intro="left"
     data-announcement-variant="default"
+    data-component-alignment="center"
+    data-component-bg="true"
+    data-component-layout="stacked"
+    data-component-spacing="half"
+    data-component-style="none"
+    data-component-width="wide"
   >
     <div
-      class="announcement__body"
+      class="container__inner"
     >
-      <svg
-        aria-hidden="true"
-        class="announcement__icon icon"
-        focusable="false"
-        viewBox="0 0 512 512"
-      >
-        <path
-          d="M256 0C114.6 0 0 114.6 0 256s114.6 256 256 256s256-114.6 256-256S397.4 0 256 0zM256 464c-114.7 0-208-93.31-208-208S141.3 48 256 48s208 93.31 208 208S370.7 464 256 464zM296 336h-16V248C280 234.8 269.3 224 256 224H224C210.8 224 200 234.8 200 248S210.8 272 224 272h8v64h-16C202.8 336 192 346.8 192 360S202.8 384 216 384h80c13.25 0 24-10.75 24-24S309.3 336 296 336zM256 192c17.67 0 32-14.33 32-32c0-17.67-14.33-32-32-32S224 142.3 224 160C224 177.7 238.3 192 256 192z"
-        />
-      </svg>
       <div
-        class="announcement__text"
+        class="announcement"
       >
-        <h6
-          class="announcement__heading announcement__heading--h4 heading"
-          data-heading-style="h4"
+        <div
+          class="announcement__icon-tile"
         >
-          Library hours are changing
-        </h6>
-        <p
-          class="announcement__content"
+          <svg
+            aria-hidden="true"
+            class="announcement__icon icon"
+            focusable="false"
+            viewBox="0 0 512 512"
+          >
+            <path
+              d="M256 0C114.6 0 0 114.6 0 256s114.6 256 256 256s256-114.6 256-256S397.4 0 256 0zM256 464c-114.7 0-208-93.31-208-208S141.3 48 256 48s208 93.31 208 208S370.7 464 256 464zM296 336h-16V248C280 234.8 269.3 224 256 224H224C210.8 224 200 234.8 200 248S210.8 272 224 272h8v64h-16C202.8 336 192 346.8 192 360S202.8 384 216 384h80c13.25 0 24-10.75 24-24S309.3 336 296 336zM256 192c17.67 0 32-14.33 32-32c0-17.67-14.33-32-32-32S224 142.3 224 160C224 177.7 238.3 192 256 192z"
+            />
+          </svg>
+        </div>
+        <div
+          class="announcement__text"
         >
-          Starting Monday, the library will close at 6 p.m.
-        </p>
+          <h6
+            class="announcement__heading announcement__heading--h4 heading"
+            data-heading-style="h4"
+          >
+            Library hours are changing
+          </h6>
+          <p
+            class="announcement__content"
+          >
+            Starting Monday, the library will close at 6 p.m.
+          </p>
+        </div>
+        <div
+          class="announcement__actions"
+        >
+          <a
+            class="cta cta--primary"
+            data-cta-variant="primary"
+            href="/library/hours"
+          >
+            <span
+              class="cta__label"
+            >
+              Check opening hours
+            </span>
+          </a>
+          <a
+            class="cta cta--secondary"
+            data-cta-variant="secondary"
+            href="/library/contact"
+          >
+            <span
+              class="cta__label"
+            >
+              Contact the library
+            </span>
+          </a>
+        </div>
       </div>
     </div>
-    <div
-      class="announcement__actions"
-    >
-      <a
-        class="cta cta--primary"
-        data-cta-variant="primary"
-        href="/library/hours"
-      >
-        <span
-          class="cta__label"
-        >
-          Check opening hours
-        </span>
-      </a>
-    </div>
-  </div>
+  </section>
 </DocumentFragment>
 `;
 
 exports[`src/components/announcement/announcement.component.yml announcement__heading_level = null 1`] = `
 <DocumentFragment>
-  <div
-    class="announcement js-announcement"
+  <section
+    class="container container--announcement container--with-bg js-announcement js-container"
+    data-align-container-intro="left"
     data-announcement-variant="default"
+    data-component-alignment="center"
+    data-component-bg="true"
+    data-component-layout="stacked"
+    data-component-spacing="half"
+    data-component-style="none"
+    data-component-width="wide"
   >
     <div
-      class="announcement__body"
+      class="container__inner"
     >
-      <svg
-        aria-hidden="true"
-        class="announcement__icon icon"
-        focusable="false"
-        viewBox="0 0 512 512"
-      >
-        <path
-          d="M256 0C114.6 0 0 114.6 0 256s114.6 256 256 256s256-114.6 256-256S397.4 0 256 0zM256 464c-114.7 0-208-93.31-208-208S141.3 48 256 48s208 93.31 208 208S370.7 464 256 464zM296 336h-16V248C280 234.8 269.3 224 256 224H224C210.8 224 200 234.8 200 248S210.8 272 224 272h8v64h-16C202.8 336 192 346.8 192 360S202.8 384 216 384h80c13.25 0 24-10.75 24-24S309.3 336 296 336zM256 192c17.67 0 32-14.33 32-32c0-17.67-14.33-32-32-32S224 142.3 224 160C224 177.7 238.3 192 256 192z"
-        />
-      </svg>
       <div
-        class="announcement__text"
+        class="announcement"
       >
-        <h4
-          class="announcement__heading announcement__heading--h4 heading"
-          data-heading-style="h4"
+        <div
+          class="announcement__icon-tile"
         >
-          Library hours are changing
-        </h4>
-        <p
-          class="announcement__content"
+          <svg
+            aria-hidden="true"
+            class="announcement__icon icon"
+            focusable="false"
+            viewBox="0 0 512 512"
+          >
+            <path
+              d="M256 0C114.6 0 0 114.6 0 256s114.6 256 256 256s256-114.6 256-256S397.4 0 256 0zM256 464c-114.7 0-208-93.31-208-208S141.3 48 256 48s208 93.31 208 208S370.7 464 256 464zM296 336h-16V248C280 234.8 269.3 224 256 224H224C210.8 224 200 234.8 200 248S210.8 272 224 272h8v64h-16C202.8 336 192 346.8 192 360S202.8 384 216 384h80c13.25 0 24-10.75 24-24S309.3 336 296 336zM256 192c17.67 0 32-14.33 32-32c0-17.67-14.33-32-32-32S224 142.3 224 160C224 177.7 238.3 192 256 192z"
+            />
+          </svg>
+        </div>
+        <div
+          class="announcement__text"
         >
-          Starting Monday, the library will close at 6 p.m.
-        </p>
+          <h4
+            class="announcement__heading announcement__heading--h4 heading"
+            data-heading-style="h4"
+          >
+            Library hours are changing
+          </h4>
+          <p
+            class="announcement__content"
+          >
+            Starting Monday, the library will close at 6 p.m.
+          </p>
+        </div>
+        <div
+          class="announcement__actions"
+        >
+          <a
+            class="cta cta--primary"
+            data-cta-variant="primary"
+            href="/library/hours"
+          >
+            <span
+              class="cta__label"
+            >
+              Check opening hours
+            </span>
+          </a>
+          <a
+            class="cta cta--secondary"
+            data-cta-variant="secondary"
+            href="/library/contact"
+          >
+            <span
+              class="cta__label"
+            >
+              Contact the library
+            </span>
+          </a>
+        </div>
       </div>
     </div>
+  </section>
+</DocumentFragment>
+`;
+
+exports[`src/components/announcement/announcement.component.yml announcement__theme = "blue-plate" 1`] = `
+<DocumentFragment>
+  <section
+    class="container container--announcement container--with-bg js-announcement js-container"
+    data-align-container-intro="left"
+    data-announcement-variant="default"
+    data-component-alignment="center"
+    data-component-bg="true"
+    data-component-layout="stacked"
+    data-component-spacing="half"
+    data-component-style="none"
+    data-component-theme="blue-plate light"
+    data-component-width="wide"
+  >
     <div
-      class="announcement__actions"
+      class="container__inner"
     >
-      <a
-        class="cta cta--primary"
-        data-cta-variant="primary"
-        href="/library/hours"
+      <div
+        class="announcement"
       >
-        <span
-          class="cta__label"
+        <div
+          class="announcement__icon-tile"
         >
-          Check opening hours
-        </span>
-      </a>
+          <svg
+            aria-hidden="true"
+            class="announcement__icon icon"
+            focusable="false"
+            viewBox="0 0 512 512"
+          >
+            <path
+              d="M256 0C114.6 0 0 114.6 0 256s114.6 256 256 256s256-114.6 256-256S397.4 0 256 0zM256 464c-114.7 0-208-93.31-208-208S141.3 48 256 48s208 93.31 208 208S370.7 464 256 464zM296 336h-16V248C280 234.8 269.3 224 256 224H224C210.8 224 200 234.8 200 248S210.8 272 224 272h8v64h-16C202.8 336 192 346.8 192 360S202.8 384 216 384h80c13.25 0 24-10.75 24-24S309.3 336 296 336zM256 192c17.67 0 32-14.33 32-32c0-17.67-14.33-32-32-32S224 142.3 224 160C224 177.7 238.3 192 256 192z"
+            />
+          </svg>
+        </div>
+        <div
+          class="announcement__text"
+        >
+          <h4
+            class="announcement__heading announcement__heading--h4 heading"
+            data-heading-style="h4"
+          >
+            Library hours are changing
+          </h4>
+          <p
+            class="announcement__content"
+          >
+            Starting Monday, the library will close at 6 p.m.
+          </p>
+        </div>
+        <div
+          class="announcement__actions"
+        >
+          <a
+            class="cta cta--primary"
+            data-cta-variant="primary"
+            href="/library/hours"
+          >
+            <span
+              class="cta__label"
+            >
+              Check opening hours
+            </span>
+          </a>
+          <a
+            class="cta cta--secondary"
+            data-cta-variant="secondary"
+            href="/library/contact"
+          >
+            <span
+              class="cta__label"
+            >
+              Contact the library
+            </span>
+          </a>
+        </div>
+      </div>
     </div>
-  </div>
+  </section>
+</DocumentFragment>
+`;
+
+exports[`src/components/announcement/announcement.component.yml announcement__theme = "cast-iron" 1`] = `
+<DocumentFragment>
+  <section
+    class="container container--announcement container--with-bg js-announcement js-container"
+    data-align-container-intro="left"
+    data-announcement-variant="default"
+    data-component-alignment="center"
+    data-component-bg="true"
+    data-component-layout="stacked"
+    data-component-spacing="half"
+    data-component-style="none"
+    data-component-theme="cast-iron light"
+    data-component-width="wide"
+  >
+    <div
+      class="container__inner"
+    >
+      <div
+        class="announcement"
+      >
+        <div
+          class="announcement__icon-tile"
+        >
+          <svg
+            aria-hidden="true"
+            class="announcement__icon icon"
+            focusable="false"
+            viewBox="0 0 512 512"
+          >
+            <path
+              d="M256 0C114.6 0 0 114.6 0 256s114.6 256 256 256s256-114.6 256-256S397.4 0 256 0zM256 464c-114.7 0-208-93.31-208-208S141.3 48 256 48s208 93.31 208 208S370.7 464 256 464zM296 336h-16V248C280 234.8 269.3 224 256 224H224C210.8 224 200 234.8 200 248S210.8 272 224 272h8v64h-16C202.8 336 192 346.8 192 360S202.8 384 216 384h80c13.25 0 24-10.75 24-24S309.3 336 296 336zM256 192c17.67 0 32-14.33 32-32c0-17.67-14.33-32-32-32S224 142.3 224 160C224 177.7 238.3 192 256 192z"
+            />
+          </svg>
+        </div>
+        <div
+          class="announcement__text"
+        >
+          <h4
+            class="announcement__heading announcement__heading--h4 heading"
+            data-heading-style="h4"
+          >
+            Library hours are changing
+          </h4>
+          <p
+            class="announcement__content"
+          >
+            Starting Monday, the library will close at 6 p.m.
+          </p>
+        </div>
+        <div
+          class="announcement__actions"
+        >
+          <a
+            class="cta cta--primary"
+            data-cta-variant="primary"
+            href="/library/hours"
+          >
+            <span
+              class="cta__label"
+            >
+              Check opening hours
+            </span>
+          </a>
+          <a
+            class="cta cta--secondary"
+            data-cta-variant="secondary"
+            href="/library/contact"
+          >
+            <span
+              class="cta__label"
+            >
+              Contact the library
+            </span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+</DocumentFragment>
+`;
+
+exports[`src/components/announcement/announcement.component.yml announcement__theme = "pilot-light" 1`] = `
+<DocumentFragment>
+  <section
+    class="container container--announcement container--with-bg js-announcement js-container"
+    data-align-container-intro="left"
+    data-announcement-variant="default"
+    data-component-alignment="center"
+    data-component-bg="true"
+    data-component-layout="stacked"
+    data-component-spacing="half"
+    data-component-style="none"
+    data-component-theme="pilot-light light"
+    data-component-width="wide"
+  >
+    <div
+      class="container__inner"
+    >
+      <div
+        class="announcement"
+      >
+        <div
+          class="announcement__icon-tile"
+        >
+          <svg
+            aria-hidden="true"
+            class="announcement__icon icon"
+            focusable="false"
+            viewBox="0 0 512 512"
+          >
+            <path
+              d="M256 0C114.6 0 0 114.6 0 256s114.6 256 256 256s256-114.6 256-256S397.4 0 256 0zM256 464c-114.7 0-208-93.31-208-208S141.3 48 256 48s208 93.31 208 208S370.7 464 256 464zM296 336h-16V248C280 234.8 269.3 224 256 224H224C210.8 224 200 234.8 200 248S210.8 272 224 272h8v64h-16C202.8 336 192 346.8 192 360S202.8 384 216 384h80c13.25 0 24-10.75 24-24S309.3 336 296 336zM256 192c17.67 0 32-14.33 32-32c0-17.67-14.33-32-32-32S224 142.3 224 160C224 177.7 238.3 192 256 192z"
+            />
+          </svg>
+        </div>
+        <div
+          class="announcement__text"
+        >
+          <h4
+            class="announcement__heading announcement__heading--h4 heading"
+            data-heading-style="h4"
+          >
+            Library hours are changing
+          </h4>
+          <p
+            class="announcement__content"
+          >
+            Starting Monday, the library will close at 6 p.m.
+          </p>
+        </div>
+        <div
+          class="announcement__actions"
+        >
+          <a
+            class="cta cta--primary"
+            data-cta-variant="primary"
+            href="/library/hours"
+          >
+            <span
+              class="cta__label"
+            >
+              Check opening hours
+            </span>
+          </a>
+          <a
+            class="cta cta--secondary"
+            data-cta-variant="secondary"
+            href="/library/contact"
+          >
+            <span
+              class="cta__label"
+            >
+              Contact the library
+            </span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+</DocumentFragment>
+`;
+
+exports[`src/components/announcement/announcement.component.yml announcement__theme = "sea-salt" 1`] = `
+<DocumentFragment>
+  <section
+    class="container container--announcement container--with-bg js-announcement js-container"
+    data-align-container-intro="left"
+    data-announcement-variant="default"
+    data-component-alignment="center"
+    data-component-bg="true"
+    data-component-layout="stacked"
+    data-component-spacing="half"
+    data-component-style="none"
+    data-component-theme="sea-salt light"
+    data-component-width="wide"
+  >
+    <div
+      class="container__inner"
+    >
+      <div
+        class="announcement"
+      >
+        <div
+          class="announcement__icon-tile"
+        >
+          <svg
+            aria-hidden="true"
+            class="announcement__icon icon"
+            focusable="false"
+            viewBox="0 0 512 512"
+          >
+            <path
+              d="M256 0C114.6 0 0 114.6 0 256s114.6 256 256 256s256-114.6 256-256S397.4 0 256 0zM256 464c-114.7 0-208-93.31-208-208S141.3 48 256 48s208 93.31 208 208S370.7 464 256 464zM296 336h-16V248C280 234.8 269.3 224 256 224H224C210.8 224 200 234.8 200 248S210.8 272 224 272h8v64h-16C202.8 336 192 346.8 192 360S202.8 384 216 384h80c13.25 0 24-10.75 24-24S309.3 336 296 336zM256 192c17.67 0 32-14.33 32-32c0-17.67-14.33-32-32-32S224 142.3 224 160C224 177.7 238.3 192 256 192z"
+            />
+          </svg>
+        </div>
+        <div
+          class="announcement__text"
+        >
+          <h4
+            class="announcement__heading announcement__heading--h4 heading"
+            data-heading-style="h4"
+          >
+            Library hours are changing
+          </h4>
+          <p
+            class="announcement__content"
+          >
+            Starting Monday, the library will close at 6 p.m.
+          </p>
+        </div>
+        <div
+          class="announcement__actions"
+        >
+          <a
+            class="cta cta--primary"
+            data-cta-variant="primary"
+            href="/library/hours"
+          >
+            <span
+              class="cta__label"
+            >
+              Check opening hours
+            </span>
+          </a>
+          <a
+            class="cta cta--secondary"
+            data-cta-variant="secondary"
+            href="/library/contact"
+          >
+            <span
+              class="cta__label"
+            >
+              Contact the library
+            </span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+</DocumentFragment>
+`;
+
+exports[`src/components/announcement/announcement.component.yml announcement__theme = null 1`] = `
+<DocumentFragment>
+  <section
+    class="container container--announcement container--with-bg js-announcement js-container"
+    data-align-container-intro="left"
+    data-announcement-variant="default"
+    data-component-alignment="center"
+    data-component-bg="true"
+    data-component-layout="stacked"
+    data-component-spacing="half"
+    data-component-style="none"
+    data-component-width="wide"
+  >
+    <div
+      class="container__inner"
+    >
+      <div
+        class="announcement"
+      >
+        <div
+          class="announcement__icon-tile"
+        >
+          <svg
+            aria-hidden="true"
+            class="announcement__icon icon"
+            focusable="false"
+            viewBox="0 0 512 512"
+          >
+            <path
+              d="M256 0C114.6 0 0 114.6 0 256s114.6 256 256 256s256-114.6 256-256S397.4 0 256 0zM256 464c-114.7 0-208-93.31-208-208S141.3 48 256 48s208 93.31 208 208S370.7 464 256 464zM296 336h-16V248C280 234.8 269.3 224 256 224H224C210.8 224 200 234.8 200 248S210.8 272 224 272h8v64h-16C202.8 336 192 346.8 192 360S202.8 384 216 384h80c13.25 0 24-10.75 24-24S309.3 336 296 336zM256 192c17.67 0 32-14.33 32-32c0-17.67-14.33-32-32-32S224 142.3 224 160C224 177.7 238.3 192 256 192z"
+            />
+          </svg>
+        </div>
+        <div
+          class="announcement__text"
+        >
+          <h4
+            class="announcement__heading announcement__heading--h4 heading"
+            data-heading-style="h4"
+          >
+            Library hours are changing
+          </h4>
+          <p
+            class="announcement__content"
+          >
+            Starting Monday, the library will close at 6 p.m.
+          </p>
+        </div>
+        <div
+          class="announcement__actions"
+        >
+          <a
+            class="cta cta--primary"
+            data-cta-variant="primary"
+            href="/library/hours"
+          >
+            <span
+              class="cta__label"
+            >
+              Check opening hours
+            </span>
+          </a>
+          <a
+            class="cta cta--secondary"
+            data-cta-variant="secondary"
+            href="/library/contact"
+          >
+            <span
+              class="cta__label"
+            >
+              Contact the library
+            </span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+</DocumentFragment>
+`;
+
+exports[`src/components/announcement/announcement.component.yml announcement__theme__variation = "dark" 1`] = `
+<DocumentFragment>
+  <section
+    class="container container--announcement container--with-bg js-announcement js-container"
+    data-align-container-intro="left"
+    data-announcement-variant="default"
+    data-component-alignment="center"
+    data-component-bg="true"
+    data-component-layout="stacked"
+    data-component-spacing="half"
+    data-component-style="none"
+    data-component-theme="cast-iron dark"
+    data-component-width="wide"
+  >
+    <div
+      class="container__inner"
+    >
+      <div
+        class="announcement"
+      >
+        <div
+          class="announcement__icon-tile"
+        >
+          <svg
+            aria-hidden="true"
+            class="announcement__icon icon"
+            focusable="false"
+            viewBox="0 0 512 512"
+          >
+            <path
+              d="M256 0C114.6 0 0 114.6 0 256s114.6 256 256 256s256-114.6 256-256S397.4 0 256 0zM256 464c-114.7 0-208-93.31-208-208S141.3 48 256 48s208 93.31 208 208S370.7 464 256 464zM296 336h-16V248C280 234.8 269.3 224 256 224H224C210.8 224 200 234.8 200 248S210.8 272 224 272h8v64h-16C202.8 336 192 346.8 192 360S202.8 384 216 384h80c13.25 0 24-10.75 24-24S309.3 336 296 336zM256 192c17.67 0 32-14.33 32-32c0-17.67-14.33-32-32-32S224 142.3 224 160C224 177.7 238.3 192 256 192z"
+            />
+          </svg>
+        </div>
+        <div
+          class="announcement__text"
+        >
+          <h4
+            class="announcement__heading announcement__heading--h4 heading"
+            data-heading-style="h4"
+          >
+            Library hours are changing
+          </h4>
+          <p
+            class="announcement__content"
+          >
+            Starting Monday, the library will close at 6 p.m.
+          </p>
+        </div>
+        <div
+          class="announcement__actions"
+        >
+          <a
+            class="cta cta--primary"
+            data-cta-variant="primary"
+            href="/library/hours"
+          >
+            <span
+              class="cta__label"
+            >
+              Check opening hours
+            </span>
+          </a>
+          <a
+            class="cta cta--secondary"
+            data-cta-variant="secondary"
+            href="/library/contact"
+          >
+            <span
+              class="cta__label"
+            >
+              Contact the library
+            </span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+</DocumentFragment>
+`;
+
+exports[`src/components/announcement/announcement.component.yml announcement__theme__variation = "light" 1`] = `
+<DocumentFragment>
+  <section
+    class="container container--announcement container--with-bg js-announcement js-container"
+    data-align-container-intro="left"
+    data-announcement-variant="default"
+    data-component-alignment="center"
+    data-component-bg="true"
+    data-component-layout="stacked"
+    data-component-spacing="half"
+    data-component-style="none"
+    data-component-theme="cast-iron light"
+    data-component-width="wide"
+  >
+    <div
+      class="container__inner"
+    >
+      <div
+        class="announcement"
+      >
+        <div
+          class="announcement__icon-tile"
+        >
+          <svg
+            aria-hidden="true"
+            class="announcement__icon icon"
+            focusable="false"
+            viewBox="0 0 512 512"
+          >
+            <path
+              d="M256 0C114.6 0 0 114.6 0 256s114.6 256 256 256s256-114.6 256-256S397.4 0 256 0zM256 464c-114.7 0-208-93.31-208-208S141.3 48 256 48s208 93.31 208 208S370.7 464 256 464zM296 336h-16V248C280 234.8 269.3 224 256 224H224C210.8 224 200 234.8 200 248S210.8 272 224 272h8v64h-16C202.8 336 192 346.8 192 360S202.8 384 216 384h80c13.25 0 24-10.75 24-24S309.3 336 296 336zM256 192c17.67 0 32-14.33 32-32c0-17.67-14.33-32-32-32S224 142.3 224 160C224 177.7 238.3 192 256 192z"
+            />
+          </svg>
+        </div>
+        <div
+          class="announcement__text"
+        >
+          <h4
+            class="announcement__heading announcement__heading--h4 heading"
+            data-heading-style="h4"
+          >
+            Library hours are changing
+          </h4>
+          <p
+            class="announcement__content"
+          >
+            Starting Monday, the library will close at 6 p.m.
+          </p>
+        </div>
+        <div
+          class="announcement__actions"
+        >
+          <a
+            class="cta cta--primary"
+            data-cta-variant="primary"
+            href="/library/hours"
+          >
+            <span
+              class="cta__label"
+            >
+              Check opening hours
+            </span>
+          </a>
+          <a
+            class="cta cta--secondary"
+            data-cta-variant="secondary"
+            href="/library/contact"
+          >
+            <span
+              class="cta__label"
+            >
+              Contact the library
+            </span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+</DocumentFragment>
+`;
+
+exports[`src/components/announcement/announcement.component.yml announcement__theme__variation = null 1`] = `
+<DocumentFragment>
+  <section
+    class="container container--announcement container--with-bg js-announcement js-container"
+    data-align-container-intro="left"
+    data-announcement-variant="default"
+    data-component-alignment="center"
+    data-component-bg="true"
+    data-component-layout="stacked"
+    data-component-spacing="half"
+    data-component-style="none"
+    data-component-width="wide"
+  >
+    <div
+      class="container__inner"
+    >
+      <div
+        class="announcement"
+      >
+        <div
+          class="announcement__icon-tile"
+        >
+          <svg
+            aria-hidden="true"
+            class="announcement__icon icon"
+            focusable="false"
+            viewBox="0 0 512 512"
+          >
+            <path
+              d="M256 0C114.6 0 0 114.6 0 256s114.6 256 256 256s256-114.6 256-256S397.4 0 256 0zM256 464c-114.7 0-208-93.31-208-208S141.3 48 256 48s208 93.31 208 208S370.7 464 256 464zM296 336h-16V248C280 234.8 269.3 224 256 224H224C210.8 224 200 234.8 200 248S210.8 272 224 272h8v64h-16C202.8 336 192 346.8 192 360S202.8 384 216 384h80c13.25 0 24-10.75 24-24S309.3 336 296 336zM256 192c17.67 0 32-14.33 32-32c0-17.67-14.33-32-32-32S224 142.3 224 160C224 177.7 238.3 192 256 192z"
+            />
+          </svg>
+        </div>
+        <div
+          class="announcement__text"
+        >
+          <h4
+            class="announcement__heading announcement__heading--h4 heading"
+            data-heading-style="h4"
+          >
+            Library hours are changing
+          </h4>
+          <p
+            class="announcement__content"
+          >
+            Starting Monday, the library will close at 6 p.m.
+          </p>
+        </div>
+        <div
+          class="announcement__actions"
+        >
+          <a
+            class="cta cta--primary"
+            data-cta-variant="primary"
+            href="/library/hours"
+          >
+            <span
+              class="cta__label"
+            >
+              Check opening hours
+            </span>
+          </a>
+          <a
+            class="cta cta--secondary"
+            data-cta-variant="secondary"
+            href="/library/contact"
+          >
+            <span
+              class="cta__label"
+            >
+              Contact the library
+            </span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
 </DocumentFragment>
 `;
 
 exports[`src/components/announcement/announcement.component.yml announcement__variant = "default" 1`] = `
 <DocumentFragment>
-  <div
-    class="announcement js-announcement"
+  <section
+    class="container container--announcement container--with-bg js-announcement js-container"
+    data-align-container-intro="left"
     data-announcement-variant="default"
+    data-component-alignment="center"
+    data-component-bg="true"
+    data-component-layout="stacked"
+    data-component-spacing="half"
+    data-component-style="none"
+    data-component-width="wide"
   >
     <div
-      class="announcement__body"
+      class="container__inner"
     >
-      <svg
-        aria-hidden="true"
-        class="announcement__icon icon"
-        focusable="false"
-        viewBox="0 0 512 512"
-      >
-        <path
-          d="M256 0C114.6 0 0 114.6 0 256s114.6 256 256 256s256-114.6 256-256S397.4 0 256 0zM256 464c-114.7 0-208-93.31-208-208S141.3 48 256 48s208 93.31 208 208S370.7 464 256 464zM296 336h-16V248C280 234.8 269.3 224 256 224H224C210.8 224 200 234.8 200 248S210.8 272 224 272h8v64h-16C202.8 336 192 346.8 192 360S202.8 384 216 384h80c13.25 0 24-10.75 24-24S309.3 336 296 336zM256 192c17.67 0 32-14.33 32-32c0-17.67-14.33-32-32-32S224 142.3 224 160C224 177.7 238.3 192 256 192z"
-        />
-      </svg>
       <div
-        class="announcement__text"
+        class="announcement"
       >
-        <h4
-          class="announcement__heading announcement__heading--h4 heading"
-          data-heading-style="h4"
+        <div
+          class="announcement__icon-tile"
         >
-          Library hours are changing
-        </h4>
-        <p
-          class="announcement__content"
+          <svg
+            aria-hidden="true"
+            class="announcement__icon icon"
+            focusable="false"
+            viewBox="0 0 512 512"
+          >
+            <path
+              d="M256 0C114.6 0 0 114.6 0 256s114.6 256 256 256s256-114.6 256-256S397.4 0 256 0zM256 464c-114.7 0-208-93.31-208-208S141.3 48 256 48s208 93.31 208 208S370.7 464 256 464zM296 336h-16V248C280 234.8 269.3 224 256 224H224C210.8 224 200 234.8 200 248S210.8 272 224 272h8v64h-16C202.8 336 192 346.8 192 360S202.8 384 216 384h80c13.25 0 24-10.75 24-24S309.3 336 296 336zM256 192c17.67 0 32-14.33 32-32c0-17.67-14.33-32-32-32S224 142.3 224 160C224 177.7 238.3 192 256 192z"
+            />
+          </svg>
+        </div>
+        <div
+          class="announcement__text"
         >
-          Starting Monday, the library will close at 6 p.m.
-        </p>
+          <h4
+            class="announcement__heading announcement__heading--h4 heading"
+            data-heading-style="h4"
+          >
+            Library hours are changing
+          </h4>
+          <p
+            class="announcement__content"
+          >
+            Starting Monday, the library will close at 6 p.m.
+          </p>
+        </div>
+        <div
+          class="announcement__actions"
+        >
+          <a
+            class="cta cta--primary"
+            data-cta-variant="primary"
+            href="/library/hours"
+          >
+            <span
+              class="cta__label"
+            >
+              Check opening hours
+            </span>
+          </a>
+          <a
+            class="cta cta--secondary"
+            data-cta-variant="secondary"
+            href="/library/contact"
+          >
+            <span
+              class="cta__label"
+            >
+              Contact the library
+            </span>
+          </a>
+        </div>
       </div>
     </div>
-    <div
-      class="announcement__actions"
-    >
-      <a
-        class="cta cta--primary"
-        data-cta-variant="primary"
-        href="/library/hours"
-      >
-        <span
-          class="cta__label"
-        >
-          Check opening hours
-        </span>
-      </a>
-    </div>
-  </div>
+  </section>
 </DocumentFragment>
 `;
 
 exports[`src/components/announcement/announcement.component.yml announcement__variant = "tint" 1`] = `
 <DocumentFragment>
-  <div
-    class="announcement js-announcement"
+  <section
+    class="container container--announcement container--with-bg js-announcement js-container"
+    data-align-container-intro="left"
     data-announcement-variant="tint"
+    data-component-alignment="center"
+    data-component-bg="true"
+    data-component-layout="stacked"
+    data-component-spacing="half"
+    data-component-style="none"
+    data-component-width="wide"
   >
     <div
-      class="announcement__body"
+      class="container__inner"
     >
-      <svg
-        aria-hidden="true"
-        class="announcement__icon icon"
-        focusable="false"
-        viewBox="0 0 512 512"
-      >
-        <path
-          d="M256 0C114.6 0 0 114.6 0 256s114.6 256 256 256s256-114.6 256-256S397.4 0 256 0zM256 464c-114.7 0-208-93.31-208-208S141.3 48 256 48s208 93.31 208 208S370.7 464 256 464zM296 336h-16V248C280 234.8 269.3 224 256 224H224C210.8 224 200 234.8 200 248S210.8 272 224 272h8v64h-16C202.8 336 192 346.8 192 360S202.8 384 216 384h80c13.25 0 24-10.75 24-24S309.3 336 296 336zM256 192c17.67 0 32-14.33 32-32c0-17.67-14.33-32-32-32S224 142.3 224 160C224 177.7 238.3 192 256 192z"
-        />
-      </svg>
       <div
-        class="announcement__text"
+        class="announcement"
       >
-        <h4
-          class="announcement__heading announcement__heading--h4 heading"
-          data-heading-style="h4"
+        <div
+          class="announcement__icon-tile"
         >
-          Library hours are changing
-        </h4>
-        <p
-          class="announcement__content"
+          <svg
+            aria-hidden="true"
+            class="announcement__icon icon"
+            focusable="false"
+            viewBox="0 0 512 512"
+          >
+            <path
+              d="M256 0C114.6 0 0 114.6 0 256s114.6 256 256 256s256-114.6 256-256S397.4 0 256 0zM256 464c-114.7 0-208-93.31-208-208S141.3 48 256 48s208 93.31 208 208S370.7 464 256 464zM296 336h-16V248C280 234.8 269.3 224 256 224H224C210.8 224 200 234.8 200 248S210.8 272 224 272h8v64h-16C202.8 336 192 346.8 192 360S202.8 384 216 384h80c13.25 0 24-10.75 24-24S309.3 336 296 336zM256 192c17.67 0 32-14.33 32-32c0-17.67-14.33-32-32-32S224 142.3 224 160C224 177.7 238.3 192 256 192z"
+            />
+          </svg>
+        </div>
+        <div
+          class="announcement__text"
         >
-          Starting Monday, the library will close at 6 p.m.
-        </p>
+          <h4
+            class="announcement__heading announcement__heading--h4 heading"
+            data-heading-style="h4"
+          >
+            Library hours are changing
+          </h4>
+          <p
+            class="announcement__content"
+          >
+            Starting Monday, the library will close at 6 p.m.
+          </p>
+        </div>
+        <div
+          class="announcement__actions"
+        >
+          <a
+            class="cta cta--primary"
+            data-cta-variant="primary"
+            href="/library/hours"
+          >
+            <span
+              class="cta__label"
+            >
+              Check opening hours
+            </span>
+          </a>
+          <a
+            class="cta cta--secondary"
+            data-cta-variant="secondary"
+            href="/library/contact"
+          >
+            <span
+              class="cta__label"
+            >
+              Contact the library
+            </span>
+          </a>
+        </div>
       </div>
     </div>
-    <div
-      class="announcement__actions"
-    >
-      <a
-        class="cta cta--primary"
-        data-cta-variant="primary"
-        href="/library/hours"
-      >
-        <span
-          class="cta__label"
-        >
-          Check opening hours
-        </span>
-      </a>
-    </div>
-  </div>
+  </section>
 </DocumentFragment>
 `;
 
 exports[`src/components/announcement/announcement.component.yml announcement__variant = null 1`] = `
 <DocumentFragment>
-  <div
-    class="announcement js-announcement"
+  <section
+    class="container container--announcement container--with-bg js-announcement js-container"
+    data-align-container-intro="left"
     data-announcement-variant="default"
+    data-component-alignment="center"
+    data-component-bg="true"
+    data-component-layout="stacked"
+    data-component-spacing="half"
+    data-component-style="none"
+    data-component-width="wide"
   >
     <div
-      class="announcement__body"
+      class="container__inner"
     >
-      <svg
-        aria-hidden="true"
-        class="announcement__icon icon"
-        focusable="false"
-        viewBox="0 0 512 512"
-      >
-        <path
-          d="M256 0C114.6 0 0 114.6 0 256s114.6 256 256 256s256-114.6 256-256S397.4 0 256 0zM256 464c-114.7 0-208-93.31-208-208S141.3 48 256 48s208 93.31 208 208S370.7 464 256 464zM296 336h-16V248C280 234.8 269.3 224 256 224H224C210.8 224 200 234.8 200 248S210.8 272 224 272h8v64h-16C202.8 336 192 346.8 192 360S202.8 384 216 384h80c13.25 0 24-10.75 24-24S309.3 336 296 336zM256 192c17.67 0 32-14.33 32-32c0-17.67-14.33-32-32-32S224 142.3 224 160C224 177.7 238.3 192 256 192z"
-        />
-      </svg>
       <div
-        class="announcement__text"
+        class="announcement"
       >
-        <h4
-          class="announcement__heading announcement__heading--h4 heading"
-          data-heading-style="h4"
+        <div
+          class="announcement__icon-tile"
         >
-          Library hours are changing
-        </h4>
-        <p
-          class="announcement__content"
+          <svg
+            aria-hidden="true"
+            class="announcement__icon icon"
+            focusable="false"
+            viewBox="0 0 512 512"
+          >
+            <path
+              d="M256 0C114.6 0 0 114.6 0 256s114.6 256 256 256s256-114.6 256-256S397.4 0 256 0zM256 464c-114.7 0-208-93.31-208-208S141.3 48 256 48s208 93.31 208 208S370.7 464 256 464zM296 336h-16V248C280 234.8 269.3 224 256 224H224C210.8 224 200 234.8 200 248S210.8 272 224 272h8v64h-16C202.8 336 192 346.8 192 360S202.8 384 216 384h80c13.25 0 24-10.75 24-24S309.3 336 296 336zM256 192c17.67 0 32-14.33 32-32c0-17.67-14.33-32-32-32S224 142.3 224 160C224 177.7 238.3 192 256 192z"
+            />
+          </svg>
+        </div>
+        <div
+          class="announcement__text"
         >
-          Starting Monday, the library will close at 6 p.m.
-        </p>
+          <h4
+            class="announcement__heading announcement__heading--h4 heading"
+            data-heading-style="h4"
+          >
+            Library hours are changing
+          </h4>
+          <p
+            class="announcement__content"
+          >
+            Starting Monday, the library will close at 6 p.m.
+          </p>
+        </div>
+        <div
+          class="announcement__actions"
+        >
+          <a
+            class="cta cta--primary"
+            data-cta-variant="primary"
+            href="/library/hours"
+          >
+            <span
+              class="cta__label"
+            >
+              Check opening hours
+            </span>
+          </a>
+          <a
+            class="cta cta--secondary"
+            data-cta-variant="secondary"
+            href="/library/contact"
+          >
+            <span
+              class="cta__label"
+            >
+              Contact the library
+            </span>
+          </a>
+        </div>
       </div>
     </div>
+  </section>
+</DocumentFragment>
+`;
+
+exports[`src/components/announcement/announcement.component.yml announcement__width = "content" 1`] = `
+<DocumentFragment>
+  <section
+    class="container container--announcement container--with-bg js-announcement js-container"
+    data-align-container-intro="left"
+    data-announcement-variant="default"
+    data-component-alignment="center"
+    data-component-bg="true"
+    data-component-layout="stacked"
+    data-component-spacing="half"
+    data-component-style="none"
+    data-component-width="content"
+  >
     <div
-      class="announcement__actions"
+      class="container__inner"
     >
-      <a
-        class="cta cta--primary"
-        data-cta-variant="primary"
-        href="/library/hours"
+      <div
+        class="announcement"
       >
-        <span
-          class="cta__label"
+        <div
+          class="announcement__icon-tile"
         >
-          Check opening hours
-        </span>
-      </a>
+          <svg
+            aria-hidden="true"
+            class="announcement__icon icon"
+            focusable="false"
+            viewBox="0 0 512 512"
+          >
+            <path
+              d="M256 0C114.6 0 0 114.6 0 256s114.6 256 256 256s256-114.6 256-256S397.4 0 256 0zM256 464c-114.7 0-208-93.31-208-208S141.3 48 256 48s208 93.31 208 208S370.7 464 256 464zM296 336h-16V248C280 234.8 269.3 224 256 224H224C210.8 224 200 234.8 200 248S210.8 272 224 272h8v64h-16C202.8 336 192 346.8 192 360S202.8 384 216 384h80c13.25 0 24-10.75 24-24S309.3 336 296 336zM256 192c17.67 0 32-14.33 32-32c0-17.67-14.33-32-32-32S224 142.3 224 160C224 177.7 238.3 192 256 192z"
+            />
+          </svg>
+        </div>
+        <div
+          class="announcement__text"
+        >
+          <h4
+            class="announcement__heading announcement__heading--h4 heading"
+            data-heading-style="h4"
+          >
+            Library hours are changing
+          </h4>
+          <p
+            class="announcement__content"
+          >
+            Starting Monday, the library will close at 6 p.m.
+          </p>
+        </div>
+        <div
+          class="announcement__actions"
+        >
+          <a
+            class="cta cta--primary"
+            data-cta-variant="primary"
+            href="/library/hours"
+          >
+            <span
+              class="cta__label"
+            >
+              Check opening hours
+            </span>
+          </a>
+          <a
+            class="cta cta--secondary"
+            data-cta-variant="secondary"
+            href="/library/contact"
+          >
+            <span
+              class="cta__label"
+            >
+              Contact the library
+            </span>
+          </a>
+        </div>
+      </div>
     </div>
-  </div>
+  </section>
+</DocumentFragment>
+`;
+
+exports[`src/components/announcement/announcement.component.yml announcement__width = "full" 1`] = `
+<DocumentFragment>
+  <section
+    class="container container--announcement container--with-bg js-announcement js-container"
+    data-align-container-intro="left"
+    data-announcement-variant="default"
+    data-component-alignment="center"
+    data-component-bg="true"
+    data-component-layout="stacked"
+    data-component-spacing="half"
+    data-component-style="none"
+    data-component-width="full"
+  >
+    <div
+      class="container__inner"
+    >
+      <div
+        class="announcement"
+      >
+        <div
+          class="announcement__icon-tile"
+        >
+          <svg
+            aria-hidden="true"
+            class="announcement__icon icon"
+            focusable="false"
+            viewBox="0 0 512 512"
+          >
+            <path
+              d="M256 0C114.6 0 0 114.6 0 256s114.6 256 256 256s256-114.6 256-256S397.4 0 256 0zM256 464c-114.7 0-208-93.31-208-208S141.3 48 256 48s208 93.31 208 208S370.7 464 256 464zM296 336h-16V248C280 234.8 269.3 224 256 224H224C210.8 224 200 234.8 200 248S210.8 272 224 272h8v64h-16C202.8 336 192 346.8 192 360S202.8 384 216 384h80c13.25 0 24-10.75 24-24S309.3 336 296 336zM256 192c17.67 0 32-14.33 32-32c0-17.67-14.33-32-32-32S224 142.3 224 160C224 177.7 238.3 192 256 192z"
+            />
+          </svg>
+        </div>
+        <div
+          class="announcement__text"
+        >
+          <h4
+            class="announcement__heading announcement__heading--h4 heading"
+            data-heading-style="h4"
+          >
+            Library hours are changing
+          </h4>
+          <p
+            class="announcement__content"
+          >
+            Starting Monday, the library will close at 6 p.m.
+          </p>
+        </div>
+        <div
+          class="announcement__actions"
+        >
+          <a
+            class="cta cta--primary"
+            data-cta-variant="primary"
+            href="/library/hours"
+          >
+            <span
+              class="cta__label"
+            >
+              Check opening hours
+            </span>
+          </a>
+          <a
+            class="cta cta--secondary"
+            data-cta-variant="secondary"
+            href="/library/contact"
+          >
+            <span
+              class="cta__label"
+            >
+              Contact the library
+            </span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+</DocumentFragment>
+`;
+
+exports[`src/components/announcement/announcement.component.yml announcement__width = "narrow" 1`] = `
+<DocumentFragment>
+  <section
+    class="container container--announcement container--with-bg js-announcement js-container"
+    data-align-container-intro="left"
+    data-announcement-variant="default"
+    data-component-alignment="center"
+    data-component-bg="true"
+    data-component-layout="stacked"
+    data-component-spacing="half"
+    data-component-style="none"
+    data-component-width="narrow"
+  >
+    <div
+      class="container__inner"
+    >
+      <div
+        class="announcement"
+      >
+        <div
+          class="announcement__icon-tile"
+        >
+          <svg
+            aria-hidden="true"
+            class="announcement__icon icon"
+            focusable="false"
+            viewBox="0 0 512 512"
+          >
+            <path
+              d="M256 0C114.6 0 0 114.6 0 256s114.6 256 256 256s256-114.6 256-256S397.4 0 256 0zM256 464c-114.7 0-208-93.31-208-208S141.3 48 256 48s208 93.31 208 208S370.7 464 256 464zM296 336h-16V248C280 234.8 269.3 224 256 224H224C210.8 224 200 234.8 200 248S210.8 272 224 272h8v64h-16C202.8 336 192 346.8 192 360S202.8 384 216 384h80c13.25 0 24-10.75 24-24S309.3 336 296 336zM256 192c17.67 0 32-14.33 32-32c0-17.67-14.33-32-32-32S224 142.3 224 160C224 177.7 238.3 192 256 192z"
+            />
+          </svg>
+        </div>
+        <div
+          class="announcement__text"
+        >
+          <h4
+            class="announcement__heading announcement__heading--h4 heading"
+            data-heading-style="h4"
+          >
+            Library hours are changing
+          </h4>
+          <p
+            class="announcement__content"
+          >
+            Starting Monday, the library will close at 6 p.m.
+          </p>
+        </div>
+        <div
+          class="announcement__actions"
+        >
+          <a
+            class="cta cta--primary"
+            data-cta-variant="primary"
+            href="/library/hours"
+          >
+            <span
+              class="cta__label"
+            >
+              Check opening hours
+            </span>
+          </a>
+          <a
+            class="cta cta--secondary"
+            data-cta-variant="secondary"
+            href="/library/contact"
+          >
+            <span
+              class="cta__label"
+            >
+              Contact the library
+            </span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+</DocumentFragment>
+`;
+
+exports[`src/components/announcement/announcement.component.yml announcement__width = "wide" 1`] = `
+<DocumentFragment>
+  <section
+    class="container container--announcement container--with-bg js-announcement js-container"
+    data-align-container-intro="left"
+    data-announcement-variant="default"
+    data-component-alignment="center"
+    data-component-bg="true"
+    data-component-layout="stacked"
+    data-component-spacing="half"
+    data-component-style="none"
+    data-component-width="wide"
+  >
+    <div
+      class="container__inner"
+    >
+      <div
+        class="announcement"
+      >
+        <div
+          class="announcement__icon-tile"
+        >
+          <svg
+            aria-hidden="true"
+            class="announcement__icon icon"
+            focusable="false"
+            viewBox="0 0 512 512"
+          >
+            <path
+              d="M256 0C114.6 0 0 114.6 0 256s114.6 256 256 256s256-114.6 256-256S397.4 0 256 0zM256 464c-114.7 0-208-93.31-208-208S141.3 48 256 48s208 93.31 208 208S370.7 464 256 464zM296 336h-16V248C280 234.8 269.3 224 256 224H224C210.8 224 200 234.8 200 248S210.8 272 224 272h8v64h-16C202.8 336 192 346.8 192 360S202.8 384 216 384h80c13.25 0 24-10.75 24-24S309.3 336 296 336zM256 192c17.67 0 32-14.33 32-32c0-17.67-14.33-32-32-32S224 142.3 224 160C224 177.7 238.3 192 256 192z"
+            />
+          </svg>
+        </div>
+        <div
+          class="announcement__text"
+        >
+          <h4
+            class="announcement__heading announcement__heading--h4 heading"
+            data-heading-style="h4"
+          >
+            Library hours are changing
+          </h4>
+          <p
+            class="announcement__content"
+          >
+            Starting Monday, the library will close at 6 p.m.
+          </p>
+        </div>
+        <div
+          class="announcement__actions"
+        >
+          <a
+            class="cta cta--primary"
+            data-cta-variant="primary"
+            href="/library/hours"
+          >
+            <span
+              class="cta__label"
+            >
+              Check opening hours
+            </span>
+          </a>
+          <a
+            class="cta cta--secondary"
+            data-cta-variant="secondary"
+            href="/library/contact"
+          >
+            <span
+              class="cta__label"
+            >
+              Contact the library
+            </span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+</DocumentFragment>
+`;
+
+exports[`src/components/announcement/announcement.component.yml announcement__width = null 1`] = `
+<DocumentFragment>
+  <section
+    class="container container--announcement container--with-bg js-announcement js-container"
+    data-align-container-intro="left"
+    data-announcement-variant="default"
+    data-component-alignment="center"
+    data-component-bg="true"
+    data-component-layout="stacked"
+    data-component-spacing="half"
+    data-component-style="none"
+    data-component-width="wide"
+  >
+    <div
+      class="container__inner"
+    >
+      <div
+        class="announcement"
+      >
+        <div
+          class="announcement__icon-tile"
+        >
+          <svg
+            aria-hidden="true"
+            class="announcement__icon icon"
+            focusable="false"
+            viewBox="0 0 512 512"
+          >
+            <path
+              d="M256 0C114.6 0 0 114.6 0 256s114.6 256 256 256s256-114.6 256-256S397.4 0 256 0zM256 464c-114.7 0-208-93.31-208-208S141.3 48 256 48s208 93.31 208 208S370.7 464 256 464zM296 336h-16V248C280 234.8 269.3 224 256 224H224C210.8 224 200 234.8 200 248S210.8 272 224 272h8v64h-16C202.8 336 192 346.8 192 360S202.8 384 216 384h80c13.25 0 24-10.75 24-24S309.3 336 296 336zM256 192c17.67 0 32-14.33 32-32c0-17.67-14.33-32-32-32S224 142.3 224 160C224 177.7 238.3 192 256 192z"
+            />
+          </svg>
+        </div>
+        <div
+          class="announcement__text"
+        >
+          <h4
+            class="announcement__heading announcement__heading--h4 heading"
+            data-heading-style="h4"
+          >
+            Library hours are changing
+          </h4>
+          <p
+            class="announcement__content"
+          >
+            Starting Monday, the library will close at 6 p.m.
+          </p>
+        </div>
+        <div
+          class="announcement__actions"
+        >
+          <a
+            class="cta cta--primary"
+            data-cta-variant="primary"
+            href="/library/hours"
+          >
+            <span
+              class="cta__label"
+            >
+              Check opening hours
+            </span>
+          </a>
+          <a
+            class="cta cta--secondary"
+            data-cta-variant="secondary"
+            href="/library/contact"
+          >
+            <span
+              class="cta__label"
+            >
+              Contact the library
+            </span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
 </DocumentFragment>
 `;
 
 exports[`src/components/announcement/announcement.component.yml base_class = renamed 1`] = `
 <DocumentFragment>
-  <div
-    class="js-announcement renamed"
+  <section
+    class="container container--announcement container--with-bg js-announcement js-container"
+    data-align-container-intro="left"
     data-announcement-variant="default"
+    data-component-alignment="center"
+    data-component-bg="true"
+    data-component-layout="stacked"
+    data-component-spacing="half"
+    data-component-style="none"
+    data-component-width="wide"
   >
     <div
-      class="renamed__body"
+      class="container__inner"
     >
-      <svg
-        aria-hidden="true"
-        class="icon renamed__icon"
-        focusable="false"
-        viewBox="0 0 512 512"
-      >
-        <path
-          d="M256 0C114.6 0 0 114.6 0 256s114.6 256 256 256s256-114.6 256-256S397.4 0 256 0zM256 464c-114.7 0-208-93.31-208-208S141.3 48 256 48s208 93.31 208 208S370.7 464 256 464zM296 336h-16V248C280 234.8 269.3 224 256 224H224C210.8 224 200 234.8 200 248S210.8 272 224 272h8v64h-16C202.8 336 192 346.8 192 360S202.8 384 216 384h80c13.25 0 24-10.75 24-24S309.3 336 296 336zM256 192c17.67 0 32-14.33 32-32c0-17.67-14.33-32-32-32S224 142.3 224 160C224 177.7 238.3 192 256 192z"
-        />
-      </svg>
       <div
-        class="renamed__text"
+        class="renamed"
       >
-        <h4
-          class="heading renamed__heading renamed__heading--h4"
-          data-heading-style="h4"
+        <div
+          class="renamed__icon-tile"
         >
-          Library hours are changing
-        </h4>
-        <p
-          class="renamed__content"
+          <svg
+            aria-hidden="true"
+            class="icon renamed__icon"
+            focusable="false"
+            viewBox="0 0 512 512"
+          >
+            <path
+              d="M256 0C114.6 0 0 114.6 0 256s114.6 256 256 256s256-114.6 256-256S397.4 0 256 0zM256 464c-114.7 0-208-93.31-208-208S141.3 48 256 48s208 93.31 208 208S370.7 464 256 464zM296 336h-16V248C280 234.8 269.3 224 256 224H224C210.8 224 200 234.8 200 248S210.8 272 224 272h8v64h-16C202.8 336 192 346.8 192 360S202.8 384 216 384h80c13.25 0 24-10.75 24-24S309.3 336 296 336zM256 192c17.67 0 32-14.33 32-32c0-17.67-14.33-32-32-32S224 142.3 224 160C224 177.7 238.3 192 256 192z"
+            />
+          </svg>
+        </div>
+        <div
+          class="renamed__text"
         >
-          Starting Monday, the library will close at 6 p.m.
-        </p>
+          <h4
+            class="heading renamed__heading renamed__heading--h4"
+            data-heading-style="h4"
+          >
+            Library hours are changing
+          </h4>
+          <p
+            class="renamed__content"
+          >
+            Starting Monday, the library will close at 6 p.m.
+          </p>
+        </div>
+        <div
+          class="renamed__actions"
+        >
+          <a
+            class="cta cta--primary"
+            data-cta-variant="primary"
+            href="/library/hours"
+          >
+            <span
+              class="cta__label"
+            >
+              Check opening hours
+            </span>
+          </a>
+          <a
+            class="cta cta--secondary"
+            data-cta-variant="secondary"
+            href="/library/contact"
+          >
+            <span
+              class="cta__label"
+            >
+              Contact the library
+            </span>
+          </a>
+        </div>
       </div>
     </div>
-    <div
-      class="renamed__actions"
-    >
-      <a
-        class="cta cta--primary"
-        data-cta-variant="primary"
-        href="/library/hours"
-      >
-        <span
-          class="cta__label"
-        >
-          Check opening hours
-        </span>
-      </a>
-    </div>
-  </div>
+  </section>
 </DocumentFragment>
 `;
 
 exports[`src/components/announcement/announcement.component.yml blockname = parent 1`] = `
 <DocumentFragment>
-  <div
-    class="announcement js-announcement parent__announcement"
+  <section
+    class="container container--announcement container--with-bg js-announcement js-container"
+    data-align-container-intro="left"
     data-announcement-variant="default"
+    data-component-alignment="center"
+    data-component-bg="true"
+    data-component-layout="stacked"
+    data-component-spacing="half"
+    data-component-style="none"
+    data-component-width="wide"
   >
     <div
-      class="announcement__body"
+      class="container__inner"
     >
-      <svg
-        aria-hidden="true"
-        class="announcement__icon icon"
-        focusable="false"
-        viewBox="0 0 512 512"
-      >
-        <path
-          d="M256 0C114.6 0 0 114.6 0 256s114.6 256 256 256s256-114.6 256-256S397.4 0 256 0zM256 464c-114.7 0-208-93.31-208-208S141.3 48 256 48s208 93.31 208 208S370.7 464 256 464zM296 336h-16V248C280 234.8 269.3 224 256 224H224C210.8 224 200 234.8 200 248S210.8 272 224 272h8v64h-16C202.8 336 192 346.8 192 360S202.8 384 216 384h80c13.25 0 24-10.75 24-24S309.3 336 296 336zM256 192c17.67 0 32-14.33 32-32c0-17.67-14.33-32-32-32S224 142.3 224 160C224 177.7 238.3 192 256 192z"
-        />
-      </svg>
       <div
-        class="announcement__text"
+        class="announcement parent__announcement"
       >
-        <h4
-          class="announcement__heading announcement__heading--h4 heading"
-          data-heading-style="h4"
+        <div
+          class="announcement__icon-tile"
         >
-          Library hours are changing
-        </h4>
-        <p
-          class="announcement__content"
+          <svg
+            aria-hidden="true"
+            class="announcement__icon icon"
+            focusable="false"
+            viewBox="0 0 512 512"
+          >
+            <path
+              d="M256 0C114.6 0 0 114.6 0 256s114.6 256 256 256s256-114.6 256-256S397.4 0 256 0zM256 464c-114.7 0-208-93.31-208-208S141.3 48 256 48s208 93.31 208 208S370.7 464 256 464zM296 336h-16V248C280 234.8 269.3 224 256 224H224C210.8 224 200 234.8 200 248S210.8 272 224 272h8v64h-16C202.8 336 192 346.8 192 360S202.8 384 216 384h80c13.25 0 24-10.75 24-24S309.3 336 296 336zM256 192c17.67 0 32-14.33 32-32c0-17.67-14.33-32-32-32S224 142.3 224 160C224 177.7 238.3 192 256 192z"
+            />
+          </svg>
+        </div>
+        <div
+          class="announcement__text"
         >
-          Starting Monday, the library will close at 6 p.m.
-        </p>
+          <h4
+            class="announcement__heading announcement__heading--h4 heading"
+            data-heading-style="h4"
+          >
+            Library hours are changing
+          </h4>
+          <p
+            class="announcement__content"
+          >
+            Starting Monday, the library will close at 6 p.m.
+          </p>
+        </div>
+        <div
+          class="announcement__actions"
+        >
+          <a
+            class="cta cta--primary"
+            data-cta-variant="primary"
+            href="/library/hours"
+          >
+            <span
+              class="cta__label"
+            >
+              Check opening hours
+            </span>
+          </a>
+          <a
+            class="cta cta--secondary"
+            data-cta-variant="secondary"
+            href="/library/contact"
+          >
+            <span
+              class="cta__label"
+            >
+              Contact the library
+            </span>
+          </a>
+        </div>
       </div>
     </div>
-    <div
-      class="announcement__actions"
-    >
-      <a
-        class="cta cta--primary"
-        data-cta-variant="primary"
-        href="/library/hours"
-      >
-        <span
-          class="cta__label"
-        >
-          Check opening hours
-        </span>
-      </a>
-    </div>
-  </div>
+  </section>
 </DocumentFragment>
 `;
 
 exports[`src/components/announcement/announcement.component.yml schema args 1`] = `
 <DocumentFragment>
-  <div
-    class="announcement js-announcement"
+  <section
+    class="container container--announcement container--with-bg js-announcement js-container"
+    data-align-container-intro="left"
     data-announcement-variant="default"
+    data-component-alignment="center"
+    data-component-bg="true"
+    data-component-layout="stacked"
+    data-component-spacing="half"
+    data-component-style="none"
+    data-component-width="wide"
   >
     <div
-      class="announcement__body"
+      class="container__inner"
     >
-      <svg
-        aria-hidden="true"
-        class="announcement__icon icon"
-        focusable="false"
-        viewBox="0 0 512 512"
-      >
-        <path
-          d="M256 0C114.6 0 0 114.6 0 256s114.6 256 256 256s256-114.6 256-256S397.4 0 256 0zM256 464c-114.7 0-208-93.31-208-208S141.3 48 256 48s208 93.31 208 208S370.7 464 256 464zM296 336h-16V248C280 234.8 269.3 224 256 224H224C210.8 224 200 234.8 200 248S210.8 272 224 272h8v64h-16C202.8 336 192 346.8 192 360S202.8 384 216 384h80c13.25 0 24-10.75 24-24S309.3 336 296 336zM256 192c17.67 0 32-14.33 32-32c0-17.67-14.33-32-32-32S224 142.3 224 160C224 177.7 238.3 192 256 192z"
-        />
-      </svg>
       <div
-        class="announcement__text"
+        class="announcement"
       >
-        <h4
-          class="announcement__heading announcement__heading--h4 heading"
-          data-heading-style="h4"
+        <div
+          class="announcement__icon-tile"
         >
-          Library hours are changing
-        </h4>
-        <p
-          class="announcement__content"
+          <svg
+            aria-hidden="true"
+            class="announcement__icon icon"
+            focusable="false"
+            viewBox="0 0 512 512"
+          >
+            <path
+              d="M256 0C114.6 0 0 114.6 0 256s114.6 256 256 256s256-114.6 256-256S397.4 0 256 0zM256 464c-114.7 0-208-93.31-208-208S141.3 48 256 48s208 93.31 208 208S370.7 464 256 464zM296 336h-16V248C280 234.8 269.3 224 256 224H224C210.8 224 200 234.8 200 248S210.8 272 224 272h8v64h-16C202.8 336 192 346.8 192 360S202.8 384 216 384h80c13.25 0 24-10.75 24-24S309.3 336 296 336zM256 192c17.67 0 32-14.33 32-32c0-17.67-14.33-32-32-32S224 142.3 224 160C224 177.7 238.3 192 256 192z"
+            />
+          </svg>
+        </div>
+        <div
+          class="announcement__text"
         >
-          Starting Monday, the library will close at 6 p.m.
-        </p>
+          <h4
+            class="announcement__heading announcement__heading--h4 heading"
+            data-heading-style="h4"
+          >
+            Library hours are changing
+          </h4>
+          <p
+            class="announcement__content"
+          >
+            Starting Monday, the library will close at 6 p.m.
+          </p>
+        </div>
+        <div
+          class="announcement__actions"
+        >
+          <a
+            class="cta cta--primary"
+            data-cta-variant="primary"
+            href="/library/hours"
+          >
+            <span
+              class="cta__label"
+            >
+              Check opening hours
+            </span>
+          </a>
+          <a
+            class="cta cta--secondary"
+            data-cta-variant="secondary"
+            href="/library/contact"
+          >
+            <span
+              class="cta__label"
+            >
+              Contact the library
+            </span>
+          </a>
+        </div>
       </div>
     </div>
-    <div
-      class="announcement__actions"
-    >
-      <a
-        class="cta cta--primary"
-        data-cta-variant="primary"
-        href="/library/hours"
-      >
-        <span
-          class="cta__label"
-        >
-          Check opening hours
-        </span>
-      </a>
-    </div>
-  </div>
+  </section>
 </DocumentFragment>
 `;
 

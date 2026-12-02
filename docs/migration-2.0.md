@@ -40,6 +40,7 @@ Update bookmarks, embeds, and other links to renamed Storybook entries.
 | `component-search--*` | `components-search--*` |
 | `components-cards--card-vertical`, `components-card--card-vertical` | `components-teaser--card` |
 | `components-cards--card-horizontal`, `components-card--card-horizontal` | `components-teaser--inline` |
+| `components-announcement--basic`, `components-announcement--light`, `components-announcement--dark`, `components-announcement--no-icon`, `components-announcement--dismissible` | `components-announcement--announcement`, with controls for the theme, surface, icon, links, and dismissal. |
 | `components-call-to-action--call-to-action` | `components-callout--callout` |
 | `components-headers-page-title--*` | `components-page-title--*` |
 | `components-media-*` | `components-*` |
@@ -385,7 +386,7 @@ Use the new hooks in behaviors and in custom markup that replaces part of a comp
 | --- | --- | --- |
 | Accordion | `[data-accordion]`, `[data-accordion-item]`, `[data-accordion-toggle]`, `[data-accordion-controls]`, `[data-accordion-static-heading]` | `.js-accordion`, `.js-accordion__item`, `.js-accordion__toggle`, `.js-accordion__controls`, `.js-accordion__static-heading` |
 | Accordion | `button[data-accordion-bulk]` | `.js-accordion__bulk` |
-| Announcement | `.announcement`, `[data-announcement-dismiss]` | `.js-announcement`, `.js-announcement__dismiss` |
+| Announcement | `.announcement`, `[data-announcement-dismiss]` | `.js-announcement` on the outer section, `.js-announcement__dismiss` on the close button |
 | Container | `.container` | `.js-container` |
 | Header | `[data-header]`, `[data-header-bar]`, `[data-header-drawer]`, `[data-header-menu]`, `[data-header-nav-drawer]`, `[data-header-nav-home]` | `.js-header`, `.js-header__bar`, `.js-header__drawer`, `.js-header__menu`, `.js-header__nav-drawer`, `.js-header__nav-home` |
 | Navigation | `[data-menu]`, `[data-menu-root-panel]`, `[data-menu-fallback-label]` | `.js-menu`, `.js-menu__root-panel`, `.js-menu__fallback-label` |
@@ -579,7 +580,11 @@ Pass a unique `banner__id` for a stable `#section-{id}` anchor and, when a headi
 
 - Replace `announcement__title` with `announcement__heading` and `announcement__heading__level` with the integer `announcement__heading_level`.
 - Replace `announcement__button_text` and `announcement__button_url` with the `content` and `url` fields in `announcement__ctas`. Replace `additional_attributes` with `announcement__attributes`.
-- Set `announcement__icon` to an icon name, and supply plain text in `announcement__content`. Replace the `light` or `dark` variant with `announcement__variant: 'tint'` inside the corresponding theme wrapper.
+- Supply plain text in `announcement__content`. The decorative icon tile shows `circle-info` by default. Set `announcement__icon` to a different icon name or set `announcement__show_icon: false` to omit the tile.
+- Announcement is now a Container section with wide content (`announcement__width: 'wide'`), half spacing (`announcement__spacing: 'half'`), and a painted background (`announcement__bg_color: true`). Use `announcement__theme` and `announcement__theme__variation` to choose a theme or omit both to inherit the surrounding theme. Replace the `light` or `dark` variant with `announcement__variant: 'tint'` and the corresponding theme variation. Tint paints the section even when the background prop is false.
+- Pass an optional, unique `announcement__id` for the `#section-{id}` anchor and a heading-labelled section. Use `announcement__container__modifiers` to add Container modifiers alongside `announcement`.
+- `announcement__attributes`, `.js-announcement`, `data-announcement-variant`, and `data-announcement-dismissible` now belong to the outer section. Update selectors that previously expected the dismissal hook or data attributes on the same element as the `.announcement` BEM block. The inner element carries the BEM block, its modifiers, and `announcement__additional_classes`.
+- Set `announcement__dismissible: true` for the icon-only close button. Its accessible name joins `announcement__dismiss_label` with the heading. Dismissing hides the section for the current visit and moves focus to the next focusable element, or to the previous one when none follows.
 
 ### Stats Group
 

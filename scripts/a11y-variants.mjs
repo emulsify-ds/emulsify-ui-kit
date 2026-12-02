@@ -139,10 +139,18 @@ const storyStates = {
     trigger: '.js-status__dismiss',
     target: '.js-status__message[hidden]',
   },
-  'components-announcement--dismissible': {
-    trigger: '.js-announcement__dismiss',
-    target: '.js-announcement[hidden]',
-  },
+  'components-announcement--announcement': [
+    ...themeNames.map((themeName) => ({
+      label: `${themeName} tint`,
+      args: `theme:${themeName};announcement__variant:tint`,
+      expected: `.js-announcement[data-announcement-variant="tint"][data-component-theme~="${themeName}"]`,
+    })),
+    {
+      label: 'dismissed',
+      trigger: '.js-announcement__dismiss',
+      target: '.js-announcement[hidden]',
+    },
+  ],
 };
 
 const { entries } = JSON.parse(
