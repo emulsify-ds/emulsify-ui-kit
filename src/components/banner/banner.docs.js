@@ -7,35 +7,41 @@ export default {
     component: `
 ## Overview
 
-Use a banner to introduce a section and point readers to an action.
+Use Banner for a section introduction that puts a translucent copy panel beside prominent media on a textured background.
 
 Use Page Title when the page needs its primary \`h1\` with a place for optional breadcrumbs above it.
 Use Hero when the introduction needs a display heading with a configurable level and a tall layout option.
 
 ## Anatomy & composition
 
-The section has an optional overline, heading, supporting copy, up to two CTAs, and media. Supply a responsive image, a video, or composed media in the media slot. The caption slot adds a figure caption when media is present.
+The copy panel holds the overline, heading, supporting text, and actions. On wider sections the media takes about two-thirds of the row beside the panel. The media slot accepts composed markup, and the caption slot adds a figure caption when media is present.
+
+A single action uses the filled primary CTA style. Two actions use stacked link-style CTAs with an arrow or the supplied icon on the right. Destination actions remain links for keyboard and assistive technology.
 
 ## Variants
 
-The copy stacks above the media in narrow sections. At the medium container breakpoint, \`banner__media_alignment\` places media on either side. \`banner__alignment\` aligns the copy and actions.
+Set \`banner__media_type\` to \`image\`, \`video\`, or \`none\`. Image is the default. The media slot takes priority over the selected type. Set \`banner__video__show_placeholder\` to show a play overlay over a video, with artwork from its poster when available.
+
+Media alignment sets the media's side from the medium container breakpoint. Below that breakpoint, Media Left puts media above the panel and Media Right puts it below. The copy comes first in reading order in both layouts. \`banner__alignment\` aligns the copy and actions within the panel.
+
+Banner defaults to wide width, left media alignment, two spacing units, and a Dot Grid texture. The Banner story starts in Sea Salt dark with an image and one action. Its labelled controls let you change the theme, texture, media, and actions.
 
 ## Accessibility
 
-Choose a heading level that fits the page. Supply a unique \`banner__id\` to make the heading label the section. Give informative images meaningful alternative text and mark decorative images accordingly. Give video a descriptive title and supply captions for meaningful audio. Video uses native controls and starts paused.
+Choose a heading level that fits the page. Supply a unique \`banner__id\` to make the heading label the section. Give informative images meaningful alternative text and mark decorative images accordingly. Give video a descriptive title and supply captions for meaningful audio. Video uses native controls and starts paused. Activating an enabled placeholder starts playback and moves focus to the player.
 
 CTA actions follow source order and use their native keyboard behavior. Static text, links, and media remain available without Drupal behavior attachment. Keep any essential information visible in the banner text, including when decorative media is unavailable.
 
 ### Testing checklist
 
-- Tab through CTA and media controls in order and confirm each can be operated from the keyboard.
+- Tab through CTA and media controls in order and confirm each can be operated from the keyboard. When the video placeholder is enabled, activate it and check that focus moves to the player.
 - With a screen reader, check the heading, section name, action labels, and informational media alternatives.
 - At 400% zoom, check that content wraps and media controls fit the banner.
-- Check contrast for text, links, and focus indicators against the actual banner background in light and dark themes.
+- Check text and link contrast against the panel as it appears over the texture in every theme you use. Text needs at least 4.5:1. Check visible focus indicators against the surfaces they touch.
 
 ## Content guidelines
 
-Keep the heading short. Use the supporting copy to explain why readers should follow the action. Give each action a distinct destination and descriptive label.
+Keep the heading short and the supporting copy focused so they fit the narrower panel. Give each action a distinct destination and descriptive label. Use a crop-friendly image and keep essential information in copy or captions. Video retains its player aspect ratio.
 
 ## Integration
 
@@ -45,23 +51,27 @@ Pass slot variables by name when including this component (\`banner__media_conte
 
 In a Drupal template, pass the CMS attributes as \`banner__attributes: attributes.toArray()\` and isolate the component's context.
 
-Render \`banner\` with the consuming theme's SDC prefix. Supply \`banner__ctas\` as a list of items with \`content\` and \`url\`. Use an entity or field identifier as \`banner__id\` and link to \`#section-{id}\`. For custom media, fill \`banner__media_content\` and optionally \`banner__media_caption_content\`.
+Render \`banner\` with the consuming theme's SDC prefix. Supply \`banner__ctas\` as a list of items with \`content\` and \`url\`. Use an entity or field identifier as \`banner__id\` and link to \`#section-{id}\`. For custom media, fill \`banner__media_content\` and optionally \`banner__media_caption_content\`. For a native video, select \`banner__media_type: 'video'\` and pass the video sources, title, and caption tracks.
 
 \`\`\`twig
 {{ include('emulsify-ui-kit:banner', {
   banner__attributes: attributes.toArray(),
   banner__heading: banner_title,
+  banner__media_type: 'image',
+  banner__image__src: banner_image_url,
+  banner__image__alt: banner_image_alt,
   banner__ctas: [{ content: 'View event details'|t, url: event_url }],
 }, with_context: false) }}
 \`\`\`
 
 ### WordPress
 
-Map a post title, image, and destination to props. Use the media slot for a separately rendered embed.
+Map a post title, image, and destination to props. Set the media type to video for native sources or use the media slot for a separately rendered embed.
 
 \`\`\`twig
 {{ include('emulsify-ui-kit:banner', {
   banner__heading: post.title,
+  banner__media_type: 'image',
   banner__image__src: post.thumbnail.src,
   banner__image__alt: post.thumbnail.alt,
   banner__ctas: [{ content: __('View event details', 'textdomain'), url: post.link }],
@@ -70,11 +80,13 @@ Map a post title, image, and destination to props. Use the media slot for a sepa
 
 ## Theming
 
-Set the shared section width, spacing, and theme props. The banner inherits the surrounding color roles when the theme props are omitted. Scope \`--banner-gap\` or \`--banner-media-radius\` to a banner to customize its layout.
+Set the shared section width, spacing, and theme props. The banner inherits surrounding color roles when both theme props are omitted. Set \`banner__texture\` to \`waves\`, \`blueprint\`, \`dot-grid\`, \`contour\`, or \`none\`. Banner tints Container's texture with a neutral theme role. Use \`--container-texture-color\` on the section wrapper to change that tint.
+
+Scope \`--banner-panel-background\` to customize the copy panel fill. It defaults to the theme background at 80% opacity. The heading uses the theme body color. Check the 4.5:1 text contrast requirement again whenever the panel fill or texture tint changes. Use \`--banner-gap\` for the layout gap, \`--banner-media-radius\` for the media corners, and \`--banner-media-position\` for the image crop position. The image crop defaults to center top.
 
 ## Changes from 1.x
 
-Use \`banner__heading_level\`, \`banner__ctas\`, \`banner__image__src\`, and \`banner__video__sources\`. Migrate media and caption overrides to the new slot names. Media sits beside the copy at wide widths and video plays on demand.
+Use \`banner__heading_level\` and \`banner__ctas\`, and migrate media and caption overrides to \`banner__media_content\` and \`banner__media_caption_content\`. Set \`banner__media_type: 'video'\` when passing \`banner__video__sources\`. Image is the default media type and uses \`banner__image__src\`. To keep the previous 2.0 prerelease layout, set media alignment to \`right\`, spacing to \`one\`, and texture to \`none\`. Two actions now use the stacked link treatment.
 `,
   },
 };

@@ -555,15 +555,19 @@ Callout forwards the shared container props and supports two CTAs. Its styles us
 
 | 1.x input | 2.0 replacement |
 | --- | --- |
-| `banner__link_items` | `banner__ctas` with up to two items containing `content` and `url`, plus optional `icon` and `icon_position`. |
+| `banner__link_items` | `banner__ctas` with up to two items containing `content` and `url`, plus optional `icon` and `icon_position`. A single action uses the filled primary style. Two render as stacked links with their icons on the right. |
 | `banner__heading__level` | `banner__heading_level` as an integer from 2 to 6. Set it to 4 to keep the old default level. |
-| `banner__image` | `banner__image__src` with meaningful `banner__image__alt`, or `banner__image__decorative: true` for decorative images. |
-| `banner__video` | `banner__video__sources` with `{ src, type? }` objects. Supply `banner__video__title` and caption tracks for meaningful audio. |
-| `banner__media` and `banner__media_caption` blocks | `banner__media_content` and `banner__media_caption_content` slots. An explicit media slot takes priority, followed by video sources and then an image source. |
+| `banner__image` | `banner__image__src` with meaningful `banner__image__alt`, or `banner__image__decorative: true` for decorative images. Image is the default media type. |
+| `banner__video` | Use `banner__media_type: 'video'` and `banner__video__sources` with `{ src, type? }` objects. Supply `banner__video__title` and caption tracks for meaningful audio. |
+| `banner__media` and `banner__media_caption` blocks | `banner__media_content` and `banner__media_caption_content` slots. The media slot takes priority over the selected media type. |
 | `banner__container_modifiers` | `banner__container__modifiers` |
 | Default narrow width and dark theme | Set `banner__width: 'narrow'` and `banner__theme__variation: 'dark'` to preserve those defaults. The new default is wide and inherits the theme. |
 
-Media stacks below the copy on narrow sections and sits beside it at wider widths. Video starts paused with native controls. Pass a unique `banner__id` for a stable `#section-{id}` anchor and, when a heading is present, its accessible section label.
+Select `image`, `video`, or `none` with `banner__media_type`. Integrations that previously relied on Banner choosing a video from the presence of sources must select `video` explicitly. Video starts paused with native controls. Enable `banner__video__show_placeholder` for a play overlay that uses the poster when available.
+
+From the medium container breakpoint, media fills about two-thirds of the row beside the translucent copy panel. Media alignment defaults to `left`, which shows the media above the copy in narrow sections. Set `banner__media_alignment: 'right'` for media below the copy in narrow sections and to its right at wider widths. Spacing now defaults to `two`. Pass `banner__spacing: 'one'` for the former 2.0 spacing. Set `banner__texture: 'none'` to turn off the default Dot Grid texture.
+
+Pass a unique `banner__id` for a stable `#section-{id}` anchor and, when a heading is present, its accessible section label. The previous Video and Copy Only stories are now options in the Banner story's Media Type control.
 
 ### Announcement
 
