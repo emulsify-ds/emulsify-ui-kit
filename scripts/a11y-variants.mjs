@@ -35,6 +35,10 @@ const landmarkRules = [
 const timeout = 60_000;
 const preview = '#storybook-root > *';
 const darkTheme = '#storybook-root [data-component-theme~="dark"]';
+const textureSurface = [
+  '#storybook-root .container[data-component-texture]:not([data-component-style="contained"])',
+  '#storybook-root .container[data-component-texture][data-component-style="contained"] > .container__inner',
+].join(', ');
 const compact = { width: 480, height: 800 };
 const dialog = {
   trigger: '.js-offcanvas__trigger',
@@ -53,10 +57,11 @@ const storyStates = {
       }),
     ),
     {
-      label: 'contained layout',
-      args: 'theme:cast-iron;container__style:contained;container__layout:inline;width:wide',
+      label: 'contained layout with blueprint',
+      args: 'theme:cast-iron;container__style:contained;container__layout:inline;width:wide;container__show_texture:!true;container__texture:blueprint',
       expected:
-        '[data-component-style="contained"][data-component-layout="inline"][data-component-width="wide"]',
+        '[data-component-style="contained"][data-component-layout="inline"][data-component-width="wide"][data-component-texture="blueprint"]',
+      texture: true,
       variations: ['dark'],
     },
   ],
@@ -149,8 +154,7 @@ async function reviewTextureContrast(page, issues) {
   );
   if (!reviews.length) return issues;
 
-  const verified = await page.evaluate(async () => {
-    const selector = '#storybook-root [data-component-texture]';
+  const verified = await page.evaluate(async (selector) => {
     const scope = document.querySelector(selector);
     const { backgroundColor } = getComputedStyle(scope);
     const mask = getComputedStyle(scope, '::before');
@@ -180,7 +184,7 @@ async function reviewTextureContrast(page, issues) {
         const surface = plain.map((channel, i) => bound(channel, blended[i]));
         style.textContent = [
           `${selector} { background-color: rgb(${surface.join(' ')}) !important; }`,
-          `${selector}::before { content: none !important; }`,
+          `:is(${selector})::before { content: none !important; }`,
         ].join(' ');
         const { violations, incomplete } = await window.axe.run({
           runOnly: ['color-contrast'],
@@ -191,7 +195,7 @@ async function reviewTextureContrast(page, issues) {
     } finally {
       style.remove();
     }
-  });
+  }, textureSurface);
 
   // Preserve original violations and findings from all other rules.
   return verified ? issues.filter((issue) => !reviews.includes(issue)) : issues;
@@ -226,16 +230,22 @@ async function audit(browser, page, baseUrl, { id, theme, state }, signal) {
   if (state?.expected) {
     const expected = `#storybook-root [data-component-theme~="${theme}"]${state.expected}`;
     const rendered = await page.evaluate(
-      (selector, texture) => {
+      (selector, texture, surfaceSelector) => {
         const container = document.querySelector(selector);
+        if (!container || !texture) return Boolean(container);
+
+        const surface = document.querySelector(surfaceSelector);
         return (
-          container &&
-          (!texture ||
-            getComputedStyle(container, '::before').maskImage !== 'none')
+          surface &&
+          getComputedStyle(surface, '::before').maskImage !== 'none' &&
+          (surface === container ||
+            (surface.parentElement === container &&
+              getComputedStyle(container, '::before').maskImage === 'none'))
         );
       },
       expected,
       state.texture,
+      textureSurface,
     );
     if (!rendered) {
       return [
