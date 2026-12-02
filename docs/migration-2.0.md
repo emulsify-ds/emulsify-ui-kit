@@ -48,7 +48,7 @@ Update bookmarks, embeds, and other links to renamed Storybook entries.
 | `components-typography-links--*` | `components-cta--docs` for action links. Base styles plain text anchors. |
 | `components-typography--headings` | `components-heading--heading` |
 | `components-typography--random` | `components-text--inline-elements` |
-| `components-typography--blockquote` | `components-pull-quote--bar-left` |
+| `components-typography--blockquote`, `components-blockquote--bar-left`, `components-blockquote--bar-right`, `components-blockquote--quote-left` | `components-pull-quote--pull-quote` |
 | `components-typography--code`, `components-typography--preformatted` | `components-code--code` |
 | `components-icons--icons` | `base-icons--library` |
 | `components-typography--tables` | `components-table--table` |
@@ -451,13 +451,18 @@ Pass relative URLs or HTTP, HTTPS, email, and telephone URLs in `cta__url`. The 
 | `@components/typography/text/text.twig` and `paragraph.twig` | `@components/text/_text.twig`. Pass `text__element: 'div'` for block markup or `p` for a paragraph. Map `paragraph_*` to the corresponding `text__*` props. |
 | `@components/text/text.twig` block `text_content` | `text__formatted_content`. Use processed Drupal markup or a render array in `text__content` for a whole formatted value. |
 | `text_field__heading`, `text_field__container_modifiers` | `text__heading`, `text__container__modifiers` |
-| `@components/typography/text/blockquote.twig` | `'emulsify-ui-kit:pull-quote'` |
-| `blockquote__content` | `pull_quote__quote` for the prop and `pull_quote__quote_content` for the slot. Use `pull_quote__attribution_content` for custom attribution markup. |
-| `blockquote__aria_label` | Pass `aria-label` through `pull_quote__attributes` when the quotation needs one. |
+| `@components/typography/text/blockquote.twig`, `@components/blockquote/blockquote.twig` | `'emulsify-ui-kit:pull-quote'` |
+| `blockquote__content`, `blockquote__quote` | `pull_quote__quote` for the prop and `pull_quote__quote_content` for the slot. |
+| `blockquote__cite`, `blockquote__attribution` | `pull_quote__name` for a speaker or author. Use `pull_quote__attribution_content` for rendered attribution, including a work title in `<cite>`. |
+| `blockquote__style: 'bar-left'` or `'bar-right'` | `pull_quote__style: 'bar'`. The rule sits at the inline start. |
+| `blockquote__style: 'quote-left'` | `pull_quote__style: 'quote-mark'`, the new default. |
+| `blockquote__aria_label` | Pass `aria-label` through `pull_quote__attributes` when the section needs a name. |
 | `@components/typography/text/code.twig` | `'emulsify-ui-kit:code'` |
 | `code_content` | `code__content` for literal source and `code__snippet_content` for author-controlled markup. Pass raw source text so the escaping preserves HTML tags and indentation. |
 
 Use `heading__level` for the document outline and a modifier such as `h3` or `display` for visual size. Linked headings use the Base anchor treatment. The `typography` component directory and CLI group have been removed.
+
+The CLI installs Pull Quote as `pull-quote`. It owns a section with content width, one spacing unit, and an inherited theme by default. The caller's `pull_quote__attributes` go on the outer section, and the `.pull-quote` BEM block styles the figure. Pass a name and subtitle as `pull_quote__name` and `pull_quote__subtitle`. The optional image can be an avatar in the caption or a portrait beside the quotation. In Tokens Studio, sync the renamed `components/pullQuote` token set (formerly `components/blockQuote`).
 
 ### Icon and List
 

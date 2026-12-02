@@ -30,7 +30,7 @@ A component renders the heading that names its content and exposes its semantic 
 | Menu composition, page location, and paging | Navigation Base, Breadcrumbs, and Pager | Navigation Base supplies shared menu and toggle markup. Breadcrumbs render the current page’s ancestors. Pager links to other pages of results. |
 | Navigation links | [Main Navigation](../src/components/navigation/main/main.docs.js), [Link Group](../src/components/link-group/link-group.docs.js), [Social Navigation](../src/components/navigation/social/social.docs.js) | Main Navigation supports submenus and a compact toggle for primary site links. Link Group presents a flat list of CTA links. Social Navigation labels and lists social profiles. |
 | Search and form fields | Search and Forms | Search supplies a search field and submit control. Forms wraps other fields as a form with shared styles. |
-| Individual editorial content | Heading, Text, Pull Quote, Code, Icon, and List | Heading sets a level and type style. Text holds formatted copy. Pull Quote gives a quotation its own author credit. Code renders source. Icon provides a symbol. List groups ordered or unordered items. |
+| Individual editorial content | Heading, Text, [Pull Quote](../src/components/pull-quote/pull-quote.docs.js), Code, Icon, and List | Heading sets a level and type style. Text holds formatted copy, including quotations in the flow of a longer field. Pull Quote highlights a short excerpt in a section with optional attribution and an image. Code renders source. Icon provides a symbol. List groups ordered or unordered items. |
 | A single link or action | [CTA](../src/components/cta/cta.docs.js), [plain link](../src/base/typography/_links.scss) | Use a plain link inside a sentence. CTA renders a prominent standalone link or an action button. |
 | A preview, destinations, or media | [Teaser](../src/components/teaser/teaser.docs.js), [Link Group](../src/components/link-group/link-group.docs.js), [Media Box](../src/components/media-box/media-box.docs.js) | Teaser previews one linked destination with a heading and summary. Link Group lists several destinations as CTA links. Media Box puts titled or introduced media below the copy. |
 | A responsive image with alternative text | Image | Use it when the only media needed is an image that can include a caption or credit. |
@@ -107,6 +107,8 @@ The kit targets Baseline Widely available. Newer features enhance the existing e
 | `overscroll-behavior` on non-scrolling boxes | Offcanvas contains scroll gestures at the backdrop and modal, even when the content fits. | The page can scroll behind the inert backdrop or non-scrolling dialog. Opening and closing retain the page's scroll position. The modal still makes the page inert. |
 | `fetchpriority` | Image forwards an optional hint, and Hero defaults to high. | The browser prioritizes images normally. A high-priority image still loads eagerly. |
 | `accent-color` | Forms tint native checkboxes and radio buttons. | The browser uses its own control accent. |
+| `text-wrap: balance` | Pull Quote balances the lines of a short quotation. | Quotes use normal wrapping. |
+| Image `sizes` with `auto` | Pull Quote uses the rendered width to select a source for its lazy-loaded image. | The browser uses the avatar or portrait size that follows `auto`. |
 
 ## New component checklist
 

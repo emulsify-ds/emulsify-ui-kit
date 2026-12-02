@@ -7,61 +7,80 @@ export default {
     component: `
 ## Overview
 
-Pull Quote presents quoted material with an optional attribution.
+Use Pull Quote to highlight a short excerpt in its own section. Use a native \`<blockquote>\` inside Text for a quotation that belongs in the flow of a longer formatted field.
 
 ## Anatomy & composition
 
-The figure contains a native blockquote and an optional caption. Set \`pull_quote__quote\` for the quotation and use the attribution props for its source. Slots accept rendered quotation and attribution content.
+Container supplies width, spacing, and theme around a figure. The figure holds a native \`<blockquote>\` and, when attribution has content, a caption. The caption presents the speaker's name and subtitle as text. HTML reserves \`<cite>\` for the title of a work. Use the attribution slot when the source calls for a title.
+
+Pass the source URL in \`pull_quote__source_url\`. The component accepts relative, HTTP, and HTTPS URLs and puts an accepted value in the quote's \`cite\` attribute. Browsers do not display that attribute as a source link.
 
 ## Variants
 
-Set \`pull_quote__style\` to \`bar-left\`, \`bar-right\`, or \`quote-left\` to choose its accent.
+Choose Quote Mark for the default decorative opening mark or Bar for an inline-start rule. An optional Avatar sits beside the attribution and needs a caption. A Portrait appears above the quotation in a narrow container and sits beside it from the medium container breakpoint. It can appear without a caption.
+
+The section defaults to content width, one spacing unit, and a transparent background. It inherits the surrounding theme. Use the width, theme, variant, and image controls to review these options in Storybook.
 
 ## Accessibility
 
-Use this component for actual quotations. Keep the attribution distinct from the quoted text. The decorative quotation mark is hidden from assistive technology.
+The quotation comes before the name and subtitle in reading order. The opening mark is decorative. A portrait or avatar with an empty alternative is decorative when the attribution identifies the speaker. Supply concise alternative text when the image adds information. When passing image markup through the slot, supply the appropriate alternative in that markup.
 
-The native quotation and caption remain available without JavaScript. A plain quote adds no tab stop. If the quote or attribution includes a link, give it a descriptive label and keep it in reading order.
+When the pull quote repeats text that is already on the page, you can set \`aria-hidden: 'true'\` through \`pull_quote__attributes\` if the entire section contains no links or other focusable content. Keep the original passage available to assistive technology.
 
 ### Testing checklist
 
-- Use the keyboard to tab past a plain quotation and through any links inside a linked quotation.
-- With a screen reader, check that the quotation and attribution are understandable in reading order.
-- At 400% zoom, verify long quotations and attribution text wrap without overlap.
-- Check contrast for quote and attribution text, plus any link focus indicators, in light and dark themes.
+- In both image layouts, check that assistive technology reads the quote and attribution in order and skips the decorative mark and images with empty alternatives.
+- Tab through links supplied in the quote or attribution. Verify visible focus and confirm a plain quotation adds no tab stop.
+- At 400% zoom, check that long quotes and names wrap and that the portrait fits above the text without horizontal scrolling.
+- Check the text and link contrast in light and dark themes.
 
 ## Content guidelines
 
-Preserve the wording of the original quotation. Name the speaker or source when known.
+Preserve the exact wording of the excerpt and keep it brief. Credit the speaker or author and use the subtitle for their role or context. Use a portrait with room for a 3:4 crop or an avatar that reads at a small circular size.
+
+When you pass a source set, Pull Quote supplies a default sizes value for the selected image layout. Supply \`pull_quote__image__sizes\` if your theme changes how much space the image takes.
 
 ## Integration
 
-Pass slot variables by name when including this component (\`pull_quote__quote_content\`, \`pull_quote__attribution_content\`). Drupal themes with \`enforce_prop_schemas: true\` can use these slots.
+Pass the quotation through \`pull_quote__quote\` or supply rendered markup as \`pull_quote__quote_content\`. Use \`pull_quote__attribution_content\` to replace the name and subtitle. The avatar remains beside custom attribution. Pass rendered image markup in \`pull_quote__image_content\` to replace the image generated from props.
 
 ### Drupal
 
-In a Drupal template, pass the CMS attributes as \`pull_quote__attributes: attributes.toArray()\` and isolate the component's context.
+Use the installed theme's component ID and pass caller attributes as a plain map. Pass formatted fields as rendered content or render arrays in the slots. These slots work with \`enforce_prop_schemas: true\`.
 
-Include \`'emulsify-ui-kit:pull-quote'\`. Pass rendered rich text as \`pull_quote__quote\` or populate \`pull_quote__quote_content\`.
+\`\`\`twig
+{{ include('emulsify-ui-kit:pull-quote', {
+  pull_quote__attributes: attributes.toArray(),
+  pull_quote__quote_content: quote_field,
+  pull_quote__name: speaker_name,
+  pull_quote__subtitle: speaker_role,
+  pull_quote__source_url: source_url,
+  pull_quote__image_content: portrait_field,
+  pull_quote__image_layout: 'portrait',
+}, with_context: false) }}
+\`\`\`
 
 ### WordPress
 
-Map the quotation and attribution from custom fields. Use the quote slot for composed markup.
+With Timber, pass plain values for the quote and attribution. Pass a sanitized capture to a slot if the theme renders rich text or media.
 
 \`\`\`twig
 {{ include('emulsify-ui-kit:pull-quote', {
   pull_quote__quote: quote,
-  pull_quote__attribution: speaker,
+  pull_quote__name: speaker_name,
+  pull_quote__subtitle: speaker_role,
+  pull_quote__image__src: speaker_image.src,
+  pull_quote__image__alt: speaker_image.alt,
 }, with_context: false) }}
 \`\`\`
 
 ## Theming
 
-Text and the accent inherit local color roles. Set \`--pull-quote-text-color\` or \`--pull-quote-accent-color\` on the figure or its wrapper to customize them.
+Scope \`--pull-quote-text-color\` and \`--pull-quote-accent-color\` to the figure or a wrapper. They default to \`--clr-heading\` and \`--clr-primary\`. The name uses the body color and the subtitle uses the secondary color. Use the shared Container props to set the section's width, theme, background, spacing, and anchor. Keep the accent decorative and verify text contrast when overriding color roles.
 
 ## Changes from 1.x
 
-The typography quotation template and the former standalone quotation component are now one component. Use \`pull_quote__quote\` for the content prop and \`pull_quote__quote_content\` for the slot. The attribution renders in a figure caption.
+Both legacy quotation templates have been consolidated into the Pull Quote section. Move the quote and attribution to the \`pull_quote__*\` props or slots and pass caller attributes through \`pull_quote__attributes\` for the outer section. Choose Bar for either legacy bar style or Quote Mark for the legacy opening mark. Use the attribution slot for work titles that should retain \`<cite>\` markup.
 `,
   },
 };
