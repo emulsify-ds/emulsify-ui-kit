@@ -23,14 +23,14 @@
 .sb-welcome[data-component-texture='waves']::before {
   // Let the tile settle once while the fade mask stays in place.
   @include motion-safe {
-    animation: sb-welcome-wave-drift 4s ease-out;
+    animation: sb-welcome-wave-drift 4s ease-in-out;
   }
 }
 
 @keyframes sb-welcome-wave-drift {
   from {
     mask-position:
-      calc(space(12) * -1) calc(space(8) * -1),
+      calc(space(80) * -1) calc(space(40) * -1),
       0 0;
   }
 
