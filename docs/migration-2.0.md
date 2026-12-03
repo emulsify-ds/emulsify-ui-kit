@@ -55,8 +55,8 @@ Update bookmarks, embeds, and other links to renamed Storybook entries. Each com
 | `components-header--compact` | `components-header--header` with Header Width set to Narrow |
 | `components-typography--headings`, `components-heading--display`, `components-heading--linked` | `components-heading--heading`. Choose Display for Heading Size or turn on Link Heading. |
 | `components-hero--background-video`, `components-hero--copy-only` | `components-hero--hero` with Media Type set to Video and Background Video on, or Media Type set to None |
-| `components-media-icons--icons`, `components-icons--icons` | `base-icons--library` |
-| `components-icon--meaningful`, `components-icon--decorative` | `components-icon--icon`. Turn on Decorative for the decorative example. |
+| `components-media-icons--icons`, `components-icons--icons`, `base-icons--library` | `components-icon--icon` lists the kit's SVGs. `guides-icon-browser--icon-browser` searches Google's Material Symbols. |
+| `components-icon--meaningful`, `components-icon--decorative` | `components-icon--icon`. See `components-icon--docs` for meaningful and decorative use. |
 | `components-media-image--image`, `components-image--figure`, `components-image--decorative` | `components-image--image`. Use Show Caption and Show Copyright for the figure. The Image docs and render tests cover decorative images. |
 | `components-link-group--boxes` | `components-link-group--link-group` with Link Group Display set to Boxes |
 | `components-typography-list--unordered`, `components-typography-list--ordered`, `components-list--unordered`, `components-list--ordered`, `components-list--inline` | `components-list--list`. Choose Unordered or Ordered for List Type, or choose Inline for List Style. |
@@ -494,6 +494,7 @@ The CLI installs Pull Quote as `pull-quote`. It owns a section with content widt
 
 - Include the Icon component ID in place of the former `@components/icons/_icon.twig`. Icon inlines the SVG file from `assets/icons/`. Register `assets: assets` under `components.namespaces` in your theme's `.info.yml` if the namespace is missing.
 - For meaningful icons, set `icon__decorative: false` and supply a title. Set a distinct `icon__id` per rendered instance to derive stable title and description IDs. For decorative icons, use `icon__decorative: true`.
+- The kit's interface SVGs use Material Symbols artwork under their existing filenames. Review custom sizing against the redrawn symbols. The Video placeholder play icon and navigation submenu chevrons use 32 px SVG boxes to account for the artwork's padding. Find source and license information in [the icon provenance file](../assets/icons/README.md).
 - Change `@components/lists/list.twig` to the List component ID. Change `@components/lists/_list-item.twig` to `@components/list/_list-item.twig`. Rename `list__addition_classes` to `list__additional_classes`. `list__content` and `list__item__content` remain available for embeds.
 - Pass list entries as `{ content, children? }` objects. A nested list goes in `children` with its own `type`, `items`, and optional `modifiers`. Standalone lists show native markers by default. Scoped navigation lists retain their marker-free treatment.
 

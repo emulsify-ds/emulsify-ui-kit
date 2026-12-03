@@ -1,23 +1,19 @@
 /**
- * @file Presents Base/Icons examples in Storybook.
+ * @file Presents the searchable Icon Browser in Storybook.
  */
 
 import { renderTwig } from '@emulsify/core/storybook';
-import { withStorybookContainer } from '../../util/storybookContainer.js';
-import { createContainerThemeControls } from '../../util/storybookContainerControls.js';
-import gallery from './icons.twig';
-
-const theme = createContainerThemeControls({ componentName: 'Icons' });
-const assets = import.meta.glob('/assets/icons/*.svg');
-const icons = Object.keys(assets)
-  .map((path) => path.split('/').at(-1).slice(0, -4))
-  .sort();
+import { initMaterialSymbolsBrowser } from '../../util/material-symbols-browser.js';
+import materialSymbols from './material-symbols.twig';
 
 export default {
-  title: 'Base/Icons',
-  render: renderTwig(withStorybookContainer(() => gallery({ icons }))),
-  args: theme.args,
-  argTypes: { ...theme.argTypes },
+  title: 'Guides/Icon Browser',
+  render: renderTwig(materialSymbols),
 };
 
-export const Library = {};
+export const IconBrowser = {
+  play: ({ canvasElement }) => initMaterialSymbolsBrowser(canvasElement),
+  parameters: {
+    percy: { waitForSelector: '.js-material-symbols-browser[data-ready]' },
+  },
+};

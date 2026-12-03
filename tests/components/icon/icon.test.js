@@ -25,7 +25,7 @@ test('renders the icon inline with its viewBox and keeps decorative icons hidden
     icon__blockname: 'cta',
   });
 
-  expect(icon.getAttribute('viewBox')).toBe('0 0 48 48');
+  expect(icon.getAttribute('viewBox')).toBe('0 -960 960 960');
   expect(icon.getAttribute('class')).toContain('cta__icon');
   expect(icon.getAttribute('aria-hidden')).toBe('true');
   expect(icon.getAttribute('focusable')).toBe('false');

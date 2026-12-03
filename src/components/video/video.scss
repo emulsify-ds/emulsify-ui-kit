@@ -104,6 +104,8 @@
 }
 
 .video__play-icon {
+  --icon-size: #{space(32)};
+
   display: grid;
   place-items: center;
   inline-size: space(64);
