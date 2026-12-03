@@ -37,6 +37,11 @@ describe('Base Sass errors', () => {
       '$value: base.safe-map-get(null, focus, role);',
       /safe-map-get\(\): role map is null or not a map/,
     ],
+    [
+      'rejects unknown slide directions',
+      ".probe { @include base.slide-in-start('diagonal'); }",
+      /Unknown slide direction "diagonal"/,
+    ],
   ]) {
     it(name, () => {
       assert.throws(
