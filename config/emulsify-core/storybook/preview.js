@@ -23,11 +23,4 @@ export const parameters = {
   actions: { argTypesRegex: '^on[A-Z].*' },
   layout: 'fullscreen',
   docs: { theme: create(docsPalette) },
-  options: {
-    storySort: {
-      method: 'alphabetical',
-      order: ['Welcome', 'Guides', 'Base', 'Layout', 'Components', 'Examples'],
-      locales: 'en-US',
-    },
-  },
 };

@@ -309,11 +309,13 @@ for (const storyFile of storyFiles) {
 }
 
 test('Welcome', () => {
-  // Welcome.mdx renders cover.twig with no args.
   const cover = templates.get(
     resolve(root, 'src/storybook/welcome/cover.twig'),
   );
+  const { version } = JSON.parse(read('package.json'));
   expect(
-    normalize(renderToStaticMarkup(renderTwig(cover)({}))),
+    normalize(
+      renderToStaticMarkup(renderTwig(cover)({ cover__version: version })),
+    ),
   ).toMatchSnapshot();
 });

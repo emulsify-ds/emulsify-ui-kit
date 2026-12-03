@@ -10852,56 +10852,101 @@ exports[`Welcome 1`] = `
   <div
     data-emulsify-twig-story=""
   >
-    <div
-      class="sb-cover"
-      data-component-theme="cast-iron dark"
+    <section
+      aria-labelledby="welcome-title"
+      class="container container--with-bg js-container sb-welcome"
+      data-align-container-intro="left"
+      data-component-alignment="center"
+      data-component-bg="true"
+      data-component-layout="stacked"
+      data-component-spacing="two"
+      data-component-style="none"
+      data-component-texture="waves"
+      data-component-theme="sea-salt dark"
+      data-component-width="wide"
     >
-      <h1
-        class="sb-cover__title"
-      >
-        Emulsify UI Kit
-      </h1>
       <div
-        class="sb-cover__links"
+        class="container__inner sb-cover"
       >
-        <a
-          class="cta cta--primary"
-          data-cta-variant="primary"
-          href="https://www.figma.com/community/file/1141071510618977331"
-          rel="noopener noreferrer"
-          target="_blank"
+        <h1
+          class="sb-cover__title"
+          id="welcome-title"
         >
-          <span
-            class="cta__label"
-          >
-            Figma UI Kit
+          <img
+            alt="Emulsify"
+            class="sb-cover__wordmark"
+            height="60"
+            src="./assets/images/logo-text-white.svg"
+            width="175"
+          />
+          <span>
+            UI Kit
           </span>
-          <span
-            class="visually-hidden"
-          >
-             (opens in a new tab)
-          </span>
-        </a>
-        <a
-          class="cta cta--primary"
-          data-cta-variant="primary"
-          href="https://github.com/emulsify-ds/emulsify-ui-kit"
-          rel="noopener noreferrer"
-          target="_blank"
+        </h1>
+        <p
+          class="sb-cover__tagline"
         >
-          <span
-            class="cta__label"
+          Explore Twig components, design tokens, and layout primitives.
+        </p>
+        <p
+          class="sb-cover__version"
+        >
+          Version 2.0.0
+        </p>
+        <div
+          class="sb-cover__links"
+        >
+          <a
+            class="cta cta--primary"
+            data-cta-variant="primary"
+            href="./?path=/docs/guides-getting-started--docs"
+            target="_top"
           >
-            GitHub
-          </span>
-          <span
-            class="visually-hidden"
+            <span
+              class="cta__label"
+            >
+              Get started
+            </span>
+          </a>
+          <a
+            class="cta cta--secondary"
+            data-cta-variant="secondary"
+            href="https://www.figma.com/community/file/1141071510618977331"
+            rel="noopener noreferrer"
+            target="_blank"
           >
-             (opens in a new tab)
-          </span>
-        </a>
+            <span
+              class="cta__label"
+            >
+              Figma UI Kit
+            </span>
+            <span
+              class="visually-hidden"
+            >
+               (opens in a new tab)
+            </span>
+          </a>
+          <a
+            class="cta cta--secondary"
+            data-cta-variant="secondary"
+            href="https://github.com/emulsify-ds/emulsify-ui-kit"
+            rel="noopener noreferrer"
+            target="_blank"
+          >
+            <span
+              class="cta__label"
+            >
+              GitHub
+            </span>
+            <span
+              class="visually-hidden"
+            >
+               (opens in a new tab)
+            </span>
+          </a>
+        </div>
       </div>
-    </div>
+    </section>
   </div>
 </DocumentFragment>
 `;
