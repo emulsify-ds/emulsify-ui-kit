@@ -151,7 +151,13 @@ Before the next Figma sync, import the updated Tokens Studio source into the Fig
 | `--border-{sm,md,lg}` | `--bw-{sm,md,lg}` |
 | `--opacity-{0…100}` | `--op-{0…100}`. Use decimal ratios in place of percentages. |
 
-Use `--mo-duration` and `--mo-easing` for the shared motion defaults. The heading mixins use a CSS weight of `700`. The `h1` and `h2` styles use zero tracking, matching the earlier rendered result of their unitless tracking value.
+The heading mixins use a CSS weight of `700`. The `h1` and `h2` styles use zero tracking, matching the earlier rendered result of their unitless tracking value.
+
+#### Motion
+
+`--mo-duration` changes from `0.3s` to `333ms`. `--mo-easing` changes from `ease-in-out` to `cubic-bezier(0.4, 0, 0.2, 1)`. Entrances use the new `--mo-easing-enter` token, `cubic-bezier(0, 0, 0.2, 1)`. Import these values into Tokens Studio before the next Figma sync.
+
+Use the Base `transition`, `transition-start` and `fade` mixins for state changes, `animate-show` and `animate-hidden` for visibility, `slide-in` and `expand-in` for entrances, and `interactive-scale` for hover and keyboard focus. Use the paired start-state mixins for entrances that wait for a trigger. With reduced motion enabled, movement and resizing are skipped and entrances show their final state. Color and opacity transitions still run. See [the Base API](../AGENTS.md#base-api).
 
 #### Secondary font
 
@@ -621,6 +627,7 @@ Pass a unique `banner__id` for a stable `#section-{id}` anchor and, when a headi
 ### Stats Group
 
 - Use `stats_group__width` in place of `stats_group__container_width`. Set `stats_group__animate` to opt into motion. The old Twig input `stats_group__motion` is replaced.
+- The animated entrance uses the shared slide mixin with a 333ms duration and `--mo-easing-enter`, replacing the 350ms `ease-out` entrance. `--stats-group-duration` still overrides the duration.
 - Pass `stats_group__heading_level` and `stats_group__grid_columns` as integers. Each item's `description` is a plain-text label. Statistics now render as description-list terms and values. Use `stats_group__heading_level` for the section heading.
 - Switch the `stats_group__items__block` override to the `stats_group__items_content` slot. Supply complete statistic items in that slot in place of the old `_stats-group-item.twig` partial, and update CSS selectors to `.stats-group__description` and `.stats-group__metric`.
 
