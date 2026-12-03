@@ -1,5 +1,5 @@
 /**
- * @file Presents Components/Callout examples in Storybook.
+ * @file Presents the Callout component controls in Storybook.
  */
 
 import { renderTwig } from '@emulsify/core/storybook';
@@ -12,37 +12,87 @@ import schema from './callout.component.yml';
 import docs from './callout.docs.js';
 import template from './callout.twig';
 
-const widthControls = createContainerWidthControls();
-const themeControls = createContainerThemeControls();
+const widthControls = createContainerWidthControls({
+  componentName: 'Callout',
+  defaultWidth: schema.props.properties.callout__width.default,
+});
+const themeControls = createContainerThemeControls({
+  componentName: 'Callout',
+});
+const {
+  callout__alignment,
+  callout__ctas: actions,
+  ...fixture
+} = argsFromSchema(schema.props);
 
 export default {
   title: 'Components/Callout',
   tags: ['autodocs'],
-  parameters: { docs },
+  parameters: {
+    docs,
+    percy: {
+      additionalSnapshots: [
+        {
+          name: 'Components/Callout: Single Action',
+          args: { showSecondaryCta: false },
+        },
+      ],
+    },
+  },
+  render: renderTwig(
+    ({
+      width,
+      theme,
+      themeVariation,
+      showPrimaryCta,
+      showSecondaryCta,
+      ...args
+    }) => {
+      const shownActions = showSecondaryCta
+        ? actions
+        : [{ content: actions[0].content, url: actions[0].url }];
+      return template({
+        ...fixture,
+        ...args,
+        callout__width: width,
+        callout__theme: theme,
+        callout__theme__variation: themeVariation,
+        callout__bg_color: true,
+        callout__ctas: showPrimaryCta ? shownActions : [],
+      });
+    },
+  ),
   args: {
-    ...argsFromSchema(schema.props),
     ...widthControls.args,
     ...themeControls.args,
-    callout__bg_color: true,
+    callout__alignment,
+    showPrimaryCta: true,
+    showSecondaryCta: true,
   },
   argTypes: {
     ...widthControls.argTypes,
     ...themeControls.argTypes,
+    callout__alignment: {
+      name: 'Callout Alignment',
+      control: {
+        type: 'select',
+        labels: { left: 'Left', center: 'Center', right: 'Right' },
+      },
+      options: ['left', 'center', 'right'],
+      table: { category: 'Appearance' },
+    },
+    showPrimaryCta: {
+      name: 'Show Primary CTA',
+      control: 'boolean',
+      table: { category: 'Content' },
+    },
+    showSecondaryCta: {
+      name: 'Show Secondary CTA',
+      control: 'boolean',
+      if: { arg: 'showPrimaryCta', truthy: true },
+      table: { category: 'Content' },
+    },
   },
-  render: renderTwig(({ width, theme, themeVariation, ...args }) =>
-    template({
-      ...args,
-      callout__width: width,
-      callout__theme: theme,
-      callout__theme__variation: themeVariation,
-    }),
-  ),
 };
 
 export const Callout = {};
-
-export const SingleAction = {
-  args: {
-    callout__ctas: [{ content: 'Find a workshop', url: '/workshops' }],
-  },
-};

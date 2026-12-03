@@ -3,7 +3,6 @@
  */
 
 import { globSync, readFileSync, writeFileSync } from 'node:fs';
-import { createRequire } from 'node:module';
 import { basename, dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -11,17 +10,15 @@ import { renderTwig } from '@emulsify/core/storybook';
 import { load } from 'js-yaml';
 
 import { argsFromSchema } from '../../src/util/argsFromSchema.js';
+import {
+  mockStoryModules,
+  renderToStaticMarkup,
+} from '../helpers/storybook.js';
 import { createTwigTestRenderer } from '../helpers/twig.js';
 import { createPropChecks } from './props.js';
 import { compareRenderResults, serializeMarkup } from './render-results.js';
 
-const { jest } = import.meta;
 const root = fileURLToPath(new URL('../../', import.meta.url));
-const require = createRequire(import.meta.url);
-const requireCore = createRequire(
-  require.resolve('@emulsify/core/package.json'),
-);
-const { renderToStaticMarkup } = requireCore('react-dom/server');
 const glob = (patterns) => globSync(patterns, { cwd: root }).sort();
 const read = (file) => readFileSync(resolve(root, file), 'utf8');
 const readYaml = (file) => load(read(file));
@@ -274,17 +271,7 @@ afterAll(() => {
   if (resultsFile) compareRenderResults(casesFile, resultsFile, normalize);
 });
 
-// Jest supplies the same text modules that Vite provides to the stories.
-for (const [path, render] of templates) {
-  jest.unstable_mockModule(path, () => ({ default: render }));
-}
-for (const file of glob('src/**/*.{json,yml}')) {
-  const data = readYaml(file);
-  jest.unstable_mockModule(resolve(root, file), () => ({
-    ...data,
-    default: data,
-  }));
-}
+mockStoryModules(templates);
 
 const storyFiles = [
   ...glob('src/{base,storybook,util}/**/*.stories.js'),
@@ -292,11 +279,20 @@ const storyFiles = [
   'src/components/forms/forms.stories.js',
 ];
 
-globalThis.Drupal = { behaviors: {} };
 for (const storyFile of storyFiles) {
   const { default: meta, ...stories } = await import(resolve(root, storyFile));
+  // Keep the four form fixtures under their existing snapshot names.
+  const cases =
+    meta.title === 'Components/Forms'
+      ? {
+          Checkboxes: { args: { fieldType: 'checkboxes' } },
+          RadioButtons: { args: { fieldType: 'radio-buttons' } },
+          SelectDropdowns: { args: { fieldType: 'select' } },
+          TextfieldsExamples: { args: { fieldType: 'text-fields' } },
+        }
+      : stories;
   describe(meta.title, () => {
-    for (const [name, story] of Object.entries(stories)) {
+    for (const [name, story] of Object.entries(cases)) {
       test(name, () => {
         const render = story.render ?? meta.render;
         const args = fresh({ ...meta.args, ...story.args });

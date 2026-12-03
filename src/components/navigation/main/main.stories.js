@@ -1,5 +1,5 @@
 /**
- * @file Presents Components/Navigation/Main examples in Storybook.
+ * @file Presents Main Menu navigation with responsive and long-title examples.
  */
 
 import { renderTwig } from '@emulsify/core/storybook';
@@ -15,35 +15,60 @@ import template from './main.twig';
 import '../base/menu-toggle/menu-toggle.js';
 import './main.js';
 
-const theme = createContainerThemeControls();
-const width = createContainerWidthControls();
-const renderMenu = withStorybookContainer(template);
+const widthControls = createContainerWidthControls({
+  componentName: schema.name,
+  defaultWidth: 'wide',
+});
+const themeControls = createContainerThemeControls({
+  componentName: schema.name,
+});
+const fixture = argsFromSchema(schema.props);
+const longItems = [
+  { title: 'Books and digital resources', url: '/collections' },
+  { title: 'Accessibility and visitor information', url: '/visit' },
+  { title: 'Community programs and library events', url: '/programs' },
+  { title: 'Borrowing and renewing library materials', url: '/borrow' },
+];
 
 export default {
   title: 'Components/Navigation/Main',
   tags: ['autodocs'],
-  parameters: { docs },
-  args: {
-    ...argsFromSchema(schema.props),
-    ...theme.args,
-    ...width.args,
-    width: 'wide',
+  parameters: {
+    docs,
+    percy: {
+      additionalSnapshots: [
+        {
+          name: 'Components/Navigation/Main: Compact',
+          args: { width: 'narrow', longItemTitles: true },
+        },
+      ],
+    },
   },
-  argTypes: { ...theme.argTypes, ...width.argTypes },
-  render: renderTwig(renderMenu),
+  args: {
+    ...widthControls.args,
+    ...themeControls.args,
+    longItemTitles: false,
+  },
+  argTypes: {
+    ...widthControls.argTypes,
+    ...themeControls.argTypes,
+    longItemTitles: {
+      name: 'Long Item Titles',
+      description:
+        'Use longer link titles to preview how the menu responds to limited space.',
+      control: 'boolean',
+      table: { category: 'Content' },
+    },
+  },
+  render: renderTwig(
+    withStorybookContainer(({ longItemTitles }) =>
+      template(
+        longItemTitles
+          ? { ...fixture, main__id: 'compact-main-nav', main__items: longItems }
+          : { ...fixture },
+      ),
+    ),
+  ),
 };
 
 export const Main = {};
-
-export const Compact = {
-  args: {
-    main__id: 'compact-main-nav',
-    main__items: [
-      { title: 'Books and digital resources', url: '/collections' },
-      { title: 'Accessibility and visitor information', url: '/visit' },
-      { title: 'Community programs and library events', url: '/programs' },
-      { title: 'Borrowing and renewing library materials', url: '/borrow' },
-    ],
-    width: 'narrow',
-  },
-};

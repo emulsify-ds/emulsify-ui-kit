@@ -1,9 +1,8 @@
 /**
- * @file Presents Components/Media Box examples in Storybook.
+ * @file Presents the Media Box component controls in Storybook.
  */
 
 import { renderTwig } from '@emulsify/core/storybook';
-
 import { argsFromSchema } from '../../util/argsFromSchema.js';
 import {
   createContainerThemeControls,
@@ -12,59 +11,83 @@ import {
 import '../video/video.js';
 import schema from './media-box.component.yml';
 import docs from './media-box.docs.js';
-import mediaBoxTwig from './media-box.twig';
+import template from './media-box.twig';
 
-const widthControls = createContainerWidthControls();
-const themeControls = createContainerThemeControls();
+const widthControls = createContainerWidthControls({
+  componentName: 'Media Box',
+  defaultWidth: schema.props.properties.media_box__width.default,
+});
+const themeControls = createContainerThemeControls({
+  componentName: 'Media Box',
+});
+const { media_box__type, ...fixture } = argsFromSchema(schema.props);
+const imageFixture = {
+  media_box__image__width: 847,
+  media_box__image__height: 451,
+  media_box__image__caption: 'A camera set up for a location shoot.',
+};
+const videoFixture = {
+  media_box__heading: 'A closer look at pollinators',
+  media_box__text: 'Watch how a bee moves from petal to petal.',
+  media_box__video__title: 'A bee on a flower',
+  media_box__video__sources: [
+    {
+      src: 'https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4',
+      type: 'video/mp4',
+    },
+  ],
+  media_box__video__tracks: [
+    {
+      src: 'assets/video/flower.en.vtt',
+      kind: 'captions',
+      srclang: 'en',
+      label: 'English',
+      default: true,
+    },
+  ],
+};
 
 export default {
   title: 'Components/Media Box',
   tags: ['autodocs'],
-  parameters: { docs },
-  render: renderTwig(({ themeVariation, ...args }) =>
-    mediaBoxTwig({ ...args, media_box__theme__variation: themeVariation }),
-  ),
-  args: {
-    ...argsFromSchema(schema.props),
-    media_box__width: 'narrow',
-    media_box__theme: themeControls.args.theme,
-    themeVariation: themeControls.args.themeVariation,
-    media_box__bg_color: true,
-    media_box__image__width: 847,
-    media_box__image__height: 451,
-    media_box__image__caption: 'A camera set up for a location shoot.',
+  parameters: {
+    docs,
+    percy: {
+      args: { width: 'narrow' },
+      additionalSnapshots: [
+        {
+          name: 'Components/Media Box: Video',
+          args: {
+            media_box__type: 'video',
+            width: 'narrow',
+            themeVariation: 'dark',
+          },
+        },
+      ],
+    },
   },
+  render: renderTwig(({ width, theme, themeVariation, ...args }) =>
+    template({
+      ...fixture,
+      ...(args.media_box__type === 'video' ? videoFixture : imageFixture),
+      ...args,
+      media_box__width: width,
+      media_box__theme: theme,
+      media_box__theme__variation: themeVariation,
+      media_box__bg_color: true,
+    }),
+  ),
+  args: { ...widthControls.args, ...themeControls.args, media_box__type },
   argTypes: {
-    media_box__type: { control: 'select', options: ['image', 'video'] },
-    media_box__width: widthControls.argTypes.width,
-    media_box__theme: themeControls.argTypes.theme,
-    themeVariation: themeControls.argTypes.themeVariation,
+    ...widthControls.argTypes,
+    ...themeControls.argTypes,
+    media_box__type: {
+      name: 'Media Type',
+      control: { type: 'select', labels: { image: 'Image', video: 'Video' } },
+      options: ['image', 'video'],
+      table: { category: 'Content' },
+    },
   },
 };
 
 export const MediaBox = {};
-
-export const Video = {
-  args: {
-    media_box__type: 'video',
-    media_box__heading: 'A closer look at pollinators',
-    media_box__text: 'Watch how a bee moves from petal to petal.',
-    media_box__video__title: 'A bee on a flower',
-    media_box__video__sources: [
-      {
-        src: 'https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4',
-        type: 'video/mp4',
-      },
-    ],
-    media_box__video__tracks: [
-      {
-        src: 'assets/video/flower.en.vtt',
-        kind: 'captions',
-        srclang: 'en',
-        label: 'English',
-        default: true,
-      },
-    ],
-    themeVariation: 'dark',
-  },
-};

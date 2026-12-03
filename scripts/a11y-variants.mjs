@@ -93,8 +93,36 @@ const storyStates = {
       target: '.js-video__placeholder[data-video-dismissed]',
     },
   ],
-  'components-offcanvas--offcanvas': dialog,
-  'components-offcanvas--modal': dialog,
+  'components-offcanvas--offcanvas': [
+    dialog,
+    {
+      label: 'modal',
+      args: 'offcanvas__type:modal',
+      expected: ':has(dialog[data-offcanvas-type="modal"])',
+    },
+    {
+      label: 'modal opened',
+      args: 'offcanvas__type:modal',
+      trigger: '.js-offcanvas__trigger',
+      target: 'dialog[open]',
+      visible: true,
+    },
+  ],
+  'components-audio-player--audio-player': [
+    {
+      label: 'with transcript',
+      args: 'showTranscriptLink:!true',
+      expected:
+        '.container:has(.audio-player__transcript[href="#chime-transcript"])',
+    },
+    {
+      label: 'native playback',
+      args: 'enhanceWithJavaScript:!false',
+      expected:
+        '.container:has(.audio-player:not(.js-audio-player) audio[controls])',
+    },
+  ],
+
   'components-accordion--accordion': [
     {
       label: 'item opened',
@@ -109,28 +137,37 @@ const storyStates = {
       target: `.js-accordion__toggle${expanded}`,
     },
   ],
-  'components-search--disclosure': {
-    trigger: '.js-search__toggle[aria-expanded="false"]',
-    updated: expanded,
-  },
-  'components-navigation-main--main': {
-    trigger: '.js-main-nav button[aria-expanded="false"]:not([hidden])',
-    updated: expanded,
-  },
-  'components-navigation-main--compact': {
-    trigger: '.js-menu__toggle[aria-expanded="false"]:not([hidden])',
-    updated: expanded,
-    viewport: compact,
-  },
-  'components-header--compact': {
-    ...dialog,
-    trigger: '.js-header .js-offcanvas__trigger',
-    viewport: compact,
-  },
-  'components-tabs--tabs': {
-    trigger: '.js-tabs__tab[aria-selected="false"]',
-    updated: '[aria-selected="true"]',
-  },
+
+  'components-navigation-main--main': [
+    {
+      trigger: '.js-main-nav button[aria-expanded="false"]:not([hidden])',
+      updated: expanded,
+    },
+    {
+      label: 'compact with long items',
+      args: 'width:narrow;longItemTitles:!true',
+      expected:
+        '[data-component-width="narrow"]:has(.js-main-nav[data-menu-mode="compact"])',
+    },
+    {
+      label: 'compact menu opened',
+      args: 'width:narrow;longItemTitles:!true',
+      trigger: '.js-menu__toggle[aria-expanded="false"]:not([hidden])',
+      updated: '[aria-expanded="true"]',
+      viewport: { width: 480, height: 800 },
+    },
+  ],
+
+  'components-tabs--tabs': [
+    {
+      trigger: '.js-tabs__tab[aria-selected="false"]',
+      updated: '[aria-selected="true"]',
+    },
+    {
+      label: 'narrow',
+      args: 'width:narrow;showHeading:!false;tabs__active:access',
+    },
+  ],
   'components-video--video': {
     trigger: '.js-video__play',
     target: '.js-video__placeholder[data-video-dismissed]',
@@ -141,10 +178,7 @@ const storyStates = {
     expected:
       '.container--pull-quote:has(.pull-quote[data-pull-quote-image="portrait"] img)',
   },
-  'components-status--dismissible': {
-    trigger: '.js-status__dismiss',
-    target: '.js-status__message[hidden]',
-  },
+
   'components-announcement--announcement': [
     ...themeNames.map((themeName) => ({
       label: `${themeName} tint`,
@@ -155,6 +189,242 @@ const storyStates = {
       label: 'dismissed',
       trigger: '.js-announcement__dismiss',
       target: '.js-announcement[hidden]',
+    },
+  ],
+  'components-aside--aside': [
+    { label: 'split actions', args: 'aside__ctas_placement:split' },
+    {
+      label: 'embedded',
+      args: 'aside__element:div;showLabel:!false;showActions:!false',
+    },
+  ],
+  'components-callout--callout': [
+    { label: 'single action', args: 'showSecondaryCta:!false' },
+  ],
+  'components-embed--embed': [
+    { label: 'map', args: 'embedSource:map;embed__ratio:4-3' },
+  ],
+  'components-hero--hero': [
+    {
+      label: 'background video',
+      args: 'hero__media_type:video;hero__height:tall;hero__media_alignment:left;hero__video__background:!true;showSecondaryCta:!false',
+    },
+    { label: 'copy only', args: 'hero__media_type:none;width:narrow' },
+  ],
+  'components-link-group--link-group': [
+    { label: 'boxes', args: 'link_group__display:boxes;width:wide' },
+  ],
+  'components-media-box--media-box': [
+    { label: 'video', args: 'media_box__type:video;width:narrow' },
+  ],
+  'components-page-title--page-title': [
+    {
+      label: 'with breadcrumbs',
+      args: 'showBreadcrumbs:!true;showOverline:!false;showSubheading:!false;showPrimaryCta:!false',
+    },
+    {
+      label: 'with media',
+      args: 'showMedia:!true;showOverline:!false;showPrimaryCta:!false',
+    },
+  ],
+  'components-resource-list--resource-list': [
+    { label: 'links only', args: 'showHeading:!false;showItemDetails:!false' },
+  ],
+  'layout-grid--grid': [
+    {
+      label: 'focus',
+      args: 'grid__type:focus;grid__column_focus:2;grid__alignment:center',
+    },
+  ],
+  'components-cta--cta': [
+    {
+      label: 'secondary CTA',
+      args: 'ctaStyle:secondary;ctaIcon:arrow-left;cta__icon_position:left;cta__text:Back to overview',
+      expected:
+        '.container:has(a.cta[data-cta-variant="secondary"] .cta__icon)',
+    },
+    {
+      label: 'link CTA',
+      args: 'ctaStyle:link;ctaIcon:arrow-right;cta__text:Explore the library',
+      expected: '.container:has(a.cta[data-cta-variant="link"] .cta__icon)',
+    },
+    {
+      label: 'clean CTA',
+      args: 'ctaStyle:clean;cta__text:Read more about the library',
+      expected: '.container:has(a.cta[data-cta-variant="clean"])',
+    },
+    {
+      label: 'CTA in a form',
+      args: 'cta__element:button;cta__text:Preview selection',
+      expected: '.container:has(form > button.cta)',
+    },
+    {
+      label: 'CTA opens a new tab',
+      args: 'ctaStyle:link;cta__new_tab:!true',
+      expected: '.container:has(a.cta[target="_blank"])',
+    },
+  ],
+  'components-heading--heading': [
+    {
+      label: 'display heading',
+      args: 'headingSize:display;heading__content:Explore the library;heading__level:2',
+      expected: '.container:has(h2.heading[data-heading-style="display"])',
+    },
+    {
+      label: 'linked heading',
+      args: 'linkHeading:!true;heading__content:Browse components;heading__level:2',
+      expected: '.container:has(h2.heading a[href="#components"])',
+    },
+  ],
+  'components-icon--icon': [
+    {
+      label: 'decorative icon',
+      args: 'icon__name:arrow-right;icon__decorative:!true',
+      expected: '.container:has(svg.icon[aria-hidden="true"])',
+    },
+  ],
+  'components-list--list': [
+    {
+      label: 'ordered list',
+      args: 'list__type:ol',
+      expected: '.container:has(ol.list)',
+    },
+    {
+      label: 'inline list',
+      args: 'listStyle:inline',
+      expected: '.container:has(.list[data-list-style="inline"])',
+    },
+  ],
+  'components-logo--logo': [
+    {
+      label: 'linked header logo',
+      args: 'logoStyle:header;linkToHome:!true',
+      expected: '.container:has(.logo--header a.logo__link[href="/"])',
+    },
+  ],
+  'components-tags--tags': [
+    {
+      label: 'color accents',
+      args: 'showColorAccents:!true',
+      expected: '.container:has(.tags [data-tag-color="primary"])',
+    },
+  ],
+  'components-teaser--teaser': [
+    {
+      label: 'card teaser',
+      args: 'teaser__style:card',
+      expected: '.container:has(.teaser[data-teaser-style="card"])',
+    },
+    {
+      label: 'inline spotlight teaser',
+      args: 'width:wide;teaser__layout:inline;teaser__style:spotlight;teaser__media__alignment:left;teaser__media__shape:square',
+      expected:
+        '.container:has(.teaser[data-teaser-layout="inline"][data-teaser-style="spotlight"][data-teaser-media-alignment="left"][data-teaser-media-shape="square"])',
+    },
+    {
+      label: 'teaser without media',
+      args: 'teaserExample:workspace;teaser__style:framed;teaser__show_media:!false;showMetadata:!false;showActions:!false',
+      expected:
+        '.container:has(.teaser[data-teaser-style="framed"]):not(:has(.teaser__media))',
+    },
+  ],
+  'components-text--text': [
+    {
+      label: 'inline text elements',
+      args: 'textExample:inline',
+      expected: '.container:has(.text kbd)',
+    },
+    {
+      label: 'single text element',
+      args: 'textExample:single',
+      expected: '.container:has(p.text)',
+    },
+  ],
+  'components-table--table': [
+    {
+      label: 'wide table',
+      args: 'wideTable:!true',
+      expected: '.container:has(.table thead th:nth-child(7))',
+    },
+  ],
+  'components-forms--forms': [
+    {
+      label: 'checkboxes',
+      args: 'fieldType:checkboxes',
+      expected: ':has(form input[type="checkbox"])',
+    },
+    {
+      label: 'radio buttons',
+      args: 'fieldType:radio-buttons',
+      expected: ':has(form input[type="radio"])',
+    },
+    {
+      label: 'select dropdown',
+      args: 'fieldType:select',
+      expected: ':has(form select)',
+    },
+  ],
+  'components-header--header': [
+    {
+      label: 'compact',
+      args: 'width:narrow',
+      expected: '[data-component-width="narrow"]:has(.js-header)',
+    },
+    {
+      label: 'compact menu opened',
+      args: 'width:narrow',
+      trigger: '.js-header .js-offcanvas__trigger',
+      target: 'dialog[open]',
+      visible: true,
+      viewport: { width: 480, height: 800 },
+    },
+  ],
+  'components-navigation-pager--pager': [
+    {
+      label: 'next',
+      args: 'showNext:!true',
+      expected: ':has(.pager__link--next)',
+    },
+    {
+      label: 'previous',
+      args: 'showPrevious:!true',
+      expected: ':has(.pager__link--previous)',
+    },
+    {
+      label: 'previous and next',
+      args: 'showPrevious:!true;showNext:!true',
+      expected: ':has(.pager__link--previous):has(.pager__link--next)',
+    },
+    {
+      label: 'first and last',
+      args: 'showPrevious:!true;showNext:!true;showFirstAndLast:!true',
+      expected: ':has(.pager__link--first):has(.pager__link--last)',
+    },
+  ],
+  'components-search--search': [
+    {
+      label: 'disclosure',
+      args: 'search__show_toggle:!true;search__show_label:!false',
+      expected: ':has(.js-search__toggle)',
+    },
+    {
+      label: 'disclosure opened',
+      args: 'search__show_toggle:!true;search__show_label:!false',
+      trigger: '.js-search__toggle[aria-expanded="false"]',
+      updated: '[aria-expanded="true"]',
+    },
+  ],
+  'components-status--status': [
+    {
+      label: 'dismissible',
+      args: 'status__dismissible:!true',
+      expected: ':has(.js-status__dismiss)',
+    },
+    {
+      label: 'dismissed',
+      args: 'status__dismissible:!true',
+      trigger: '.js-status__dismiss',
+      target: '.js-status__message[hidden]',
     },
   ],
 };

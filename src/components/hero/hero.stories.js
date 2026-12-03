@@ -1,9 +1,8 @@
 /**
- * @file Presents Components/Hero examples in Storybook.
+ * @file Presents the Hero component controls in Storybook.
  */
 
 import { renderTwig } from '@emulsify/core/storybook';
-
 import { argsFromSchema } from '../../util/argsFromSchema.js';
 import {
   createContainerThemeControls,
@@ -14,73 +13,163 @@ import schema from './hero.component.yml';
 import docs from './hero.docs.js';
 import template from './hero.twig';
 
-const widthControls = createContainerWidthControls();
-const themeControls = createContainerThemeControls();
+const widthControls = createContainerWidthControls({
+  componentName: 'Hero',
+  defaultWidth: schema.props.properties.hero__width.default,
+});
+const themeControls = createContainerThemeControls({ componentName: 'Hero' });
+const {
+  hero__height,
+  hero__media_type,
+  hero__media_alignment,
+  hero__ctas: actions,
+  hero__video__background,
+  ...fixture
+} = argsFromSchema(schema.props);
+const imageFixture = {
+  hero__id: null,
+  hero__image__src: 'assets/images/example/hero.jpg',
+  hero__image__width: 1440,
+  hero__image__height: 650,
+};
+const videoFixture = {
+  hero__heading: 'A place to grow',
+  hero__text: 'Visit the community garden and explore the seasonal displays.',
+  hero__id: 'community-garden',
+  hero__video__poster: imageFixture.hero__image__src,
+  hero__video__sources: [
+    {
+      src: 'https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4',
+      type: 'video/mp4',
+    },
+  ],
+  hero__video__tracks: [
+    {
+      src: 'assets/video/flower.en.vtt',
+      kind: 'captions',
+      srclang: 'en',
+      label: 'English',
+      default: true,
+    },
+  ],
+};
+const copyFixture = {
+  hero__heading: 'Find your next project',
+  hero__id: 'next-project',
+};
+const mediaFixtures = {
+  image: imageFixture,
+  video: videoFixture,
+  none: copyFixture,
+};
+const videoActions = [
+  { content: 'Plan a garden visit', url: '/garden' },
+  actions[1],
+];
 
 export default {
   title: 'Components/Hero',
   tags: ['autodocs'],
-  parameters: { docs },
+  parameters: {
+    docs,
+    percy: {
+      additionalSnapshots: [
+        {
+          name: 'Components/Hero: Background Video',
+          args: {
+            hero__media_type: 'video',
+            hero__height: 'tall',
+            hero__media_alignment: 'left',
+            hero__video__background: true,
+            showSecondaryCta: false,
+            themeVariation: 'dark',
+          },
+        },
+        {
+          name: 'Components/Hero: Copy Only',
+          args: { hero__media_type: 'none', width: 'narrow' },
+        },
+      ],
+    },
+  },
+  render: renderTwig(
+    ({
+      width,
+      theme,
+      themeVariation,
+      showPrimaryCta,
+      showSecondaryCta,
+      ...args
+    }) =>
+      template({
+        ...fixture,
+        ...mediaFixtures[args.hero__media_type],
+        ...args,
+        hero__width: width,
+        hero__theme: theme,
+        hero__theme__variation: themeVariation,
+        hero__bg_color: true,
+        hero__ctas: showPrimaryCta
+          ? (args.hero__media_type === 'video' ? videoActions : actions).slice(
+              0,
+              showSecondaryCta ? 2 : 1,
+            )
+          : [],
+      }),
+  ),
   args: {
-    ...argsFromSchema(schema.props),
     ...widthControls.args,
     ...themeControls.args,
-    width: 'wide',
+    hero__height,
+    hero__media_alignment,
+    hero__media_type,
+    showPrimaryCta: true,
+    showSecondaryCta: true,
+    hero__video__background,
   },
   argTypes: {
     ...widthControls.argTypes,
     ...themeControls.argTypes,
-    hero__media_type: {
-      control: 'select',
-      options: ['image', 'video', 'none'],
+    hero__height: {
+      name: 'Hero Height',
+      control: { type: 'select', labels: { auto: 'Auto', tall: 'Tall' } },
+      options: ['auto', 'tall'],
+      table: { category: 'Appearance' },
     },
-    hero__media_alignment: { control: 'radio', options: ['left', 'right'] },
-    hero__height: { control: 'radio', options: ['auto', 'tall'] },
-  },
-  render: ({ width, theme, themeVariation, ...args }) =>
-    renderTwig(template)({
-      ...args,
-      hero__width: width,
-      hero__theme: theme,
-      hero__theme__variation: themeVariation,
-    }),
-};
-
-export const Hero = {
-  args: {
-    hero__id: null,
-    hero__image__src: 'assets/images/example/hero.jpg',
-    hero__image__width: 1440,
-    hero__image__height: 650,
-  },
-};
-
-export const BackgroundVideo = {
-  args: {
-    hero__heading: 'A place to grow',
-    hero__text: 'Visit the community garden and explore the seasonal displays.',
-    hero__ctas: [{ content: 'Plan a garden visit', url: '/garden' }],
-    hero__id: 'community-garden',
-    hero__media_type: 'video',
-    hero__media_alignment: 'left',
-    hero__video__background: true,
-    hero__video__poster: 'assets/images/example/hero.jpg',
-    hero__video__sources: [
-      {
-        src: 'https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4',
-        type: 'video/mp4',
+    hero__media_alignment: {
+      name: 'Media Alignment',
+      control: { type: 'select', labels: { left: 'Left', right: 'Right' } },
+      options: ['left', 'right'],
+      if: { arg: 'hero__media_type', neq: 'none' },
+      table: { category: 'Appearance' },
+    },
+    hero__media_type: {
+      name: 'Media Type',
+      control: {
+        type: 'select',
+        labels: { image: 'Image', video: 'Video', none: 'None' },
       },
-    ],
-    hero__height: 'tall',
-    themeVariation: 'dark',
+      options: ['image', 'video', 'none'],
+      table: { category: 'Content' },
+    },
+    showPrimaryCta: {
+      name: 'Show Primary CTA',
+      control: 'boolean',
+      table: { category: 'Content' },
+    },
+    showSecondaryCta: {
+      name: 'Show Secondary CTA',
+      control: 'boolean',
+      if: { arg: 'showPrimaryCta', truthy: true },
+      table: { category: 'Content' },
+    },
+    hero__video__background: {
+      name: 'Background Video',
+      control: 'boolean',
+      if: { arg: 'hero__media_type', eq: 'video' },
+      table: { category: 'Behavior' },
+    },
   },
 };
 
-export const CopyOnly = {
-  args: {
-    hero__heading: 'Find your next project',
-    hero__id: 'next-project',
-    hero__media_type: 'none',
-    width: 'narrow',
-  },
-};
+export const Hero = {};

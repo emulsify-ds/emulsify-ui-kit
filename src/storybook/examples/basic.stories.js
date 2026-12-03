@@ -17,9 +17,15 @@ import '../../components/header/header.js';
 export default {
   title: 'Examples/Basic',
   tags: ['autodocs'],
-  parameters: { docs, layout: 'fullscreen', hasPageMain: true },
+  parameters: {
+    docs,
+    layout: 'fullscreen',
+    hasPageMain: true,
+    controls: { include: ['themeVariation'] },
+  },
   argTypes: {
-    themeVariation: createContainerThemeControls().argTypes.themeVariation,
+    themeVariation: createContainerThemeControls({ componentName: 'Page' })
+      .argTypes.themeVariation,
   },
   render: renderTwig(template),
 };

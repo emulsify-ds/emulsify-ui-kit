@@ -247,20 +247,6 @@ ${docsText.replaceAll('`', '\\`')}
   },
 };
 `;
-  const controls = [
-    [prop('width'), 'width', 'width'],
-    [prop('theme'), 'theme', 'theme'],
-    ['themeVariation', 'theme', 'themeVariation'],
-  ];
-  const storyControls = (field) =>
-    section
-      ? controls
-          .map(
-            ([key, source, property]) =>
-              `    ${key}: ${source}.${field}.${property},`,
-          )
-          .join('\n')
-      : `    ...width.${field},\n    ...theme.${field},`;
   const story = `/**
  * @file Presents ${title} examples in Storybook.
  */
@@ -281,8 +267,11 @@ import schema from './${name}.component.yml';
 import docs from './${name}.docs.js';
 import template from './${name}.twig';
 
-const width = createContainerWidthControls();
-const theme = createContainerThemeControls();
+const width = createContainerWidthControls({
+  componentName: '${title}',
+${section ? `  defaultWidth: schema.props.properties.${prop('width')}.default,\n` : ''}});
+const theme = createContainerThemeControls({ componentName: '${title}' });
+const { ${prop('text')}, ...fixture } = argsFromSchema(schema.props);
 
 export default {
   title: 'Components/${title}',
@@ -290,20 +279,34 @@ export default {
   parameters: { docs },
   render: renderTwig(${
     section
-      ? `({ themeVariation, ...args }) =>
-    template({ ...args, ${prop('theme__variation')}: themeVariation })`
-      : 'withStorybookContainer(template)'
+      ? `({ width: sectionWidth, theme: sectionTheme, themeVariation, ...args }) =>
+    template({
+      ...fixture,
+      ...args,
+      ${prop('width')}: sectionWidth,
+      ${prop('theme')}: sectionTheme,
+      ${prop('theme__variation')}: themeVariation,
+      ${prop('bg_color')}: true,
+    })`
+      : 'withStorybookContainer((args) => template({ ...fixture, ...args }))'
   }),
   args: {
-    ...argsFromSchema(schema.props),
-${storyControls('args')}
+    ...width.args,
+    ...theme.args,
+    ${prop('text')},
   },
   argTypes: {
-${storyControls('argTypes')}
+    ...width.argTypes,
+    ...theme.argTypes,
+    ${prop('text')}: {
+      name: 'Text',
+      control: 'text',
+      table: { category: 'Content' },
+    },
   },
 };
 
-export const Default = {};
+export const ${title.replaceAll(' ', '')} = { name: '${title}' };
 `;
   const test = `/**
  * @file Verifies ${title} rendering and caller attributes.

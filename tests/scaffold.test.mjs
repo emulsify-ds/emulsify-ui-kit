@@ -40,6 +40,7 @@ test('new components meet the contract after replacing scaffold placeholders', a
   for (const path of [
     'src',
     'tests',
+    'config',
     'scripts',
     'docs',
     'package.json',
@@ -103,6 +104,17 @@ test('new components meet the contract after replacing scaffold placeholders', a
       }
       runNode(cwd, ['scripts/components-index.mjs']);
       runNode(cwd, contract);
+      runNode(cwd, [
+        '--experimental-vm-modules',
+        'node_modules/jest/bin/jest.js',
+        '--config',
+        'config/jest.config.js',
+        '--runInBand',
+        '--runTestsByPath',
+        'tests/util/story-conventions.test.js',
+        '--testNamePattern',
+        `src/components/${component}/`,
+      ]);
     });
   }
 });

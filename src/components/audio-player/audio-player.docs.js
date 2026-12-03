@@ -27,6 +27,8 @@ Choose Mirror (the default), Bars, Line, Blocks, Dots, or Seekbar with \`audio_p
 
 All four toggles default to on. Set preload, mute, or loop to suit the recording. Playback starts on a listener's action.
 
+Use Show Transcript Link to preview the player with a transcript. Turn off Enhance With JavaScript to preview the native browser player.
+
 ## Accessibility
 
 Give each recording a distinct \`audio_player__label\`. It names the waveform group or the native audio element. The play button is named Play or Pause according to playback state. The waveform is a slider named Seek that announces the current position and duration. Load errors announce the configured error message.

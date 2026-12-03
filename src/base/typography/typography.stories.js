@@ -10,6 +10,7 @@ import tokens from '../tokens/tokens.json' with { type: 'json' };
 
 export default {
   title: 'Base/Typography',
+  parameters: { controls: { disable: true } },
   render: renderTwig(template),
 };
 

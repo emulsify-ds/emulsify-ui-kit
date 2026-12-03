@@ -72,7 +72,7 @@ Pager uses the active theme's text, link, and focus roles. The links wrap at nar
 
 ## Changes from 1.x
 
-Use the prefixed props as the canonical inputs. The current page is a text marker. The five Storybook configurations now use examples in \`pager.component.yml\`.
+Use the prefixed props as the canonical inputs. The current page is a text marker. Use Show Previous, Show Next, and Show First and Last in the Pager story to preview different sets of directional links. The story uses examples in \`pager.component.yml\`.
 `,
   },
 };

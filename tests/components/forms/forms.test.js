@@ -45,13 +45,13 @@ jest.unstable_mockModule(
   fileURLToPath(new URL('./forms.component.yml', sourceDirectory)),
   () => ({ default: load(read('./forms.component.yml')) }),
 );
-const { TextfieldsExamples, default: formStories } =
+const { default: formStories } =
   await import('../../../src/components/forms/forms.stories.js');
 
 const textfields = {
   render() {
-    const story = TextfieldsExamples.render(
-      { ...formStories.args, ...TextfieldsExamples.args },
+    const story = formStories.render(
+      { ...formStories.args, fieldType: 'text-fields' },
       { viewMode: 'story' },
     );
     const preview = document.createElement('template');

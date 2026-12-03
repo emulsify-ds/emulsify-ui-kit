@@ -82,7 +82,7 @@ export default {
     ...widthControls.argTypes,
     ...themeControls.argTypes,
     announcement__variant: {
-      name: 'Surface',
+      name: 'Announcement Surface',
       control: { type: 'select', labels: { default: 'Default', tint: 'Tint' } },
       options: properties.announcement__variant.enum.filter(Boolean),
       table: appearance,

@@ -13,16 +13,29 @@ import docs from './placeholder.docs.js';
 import template from './placeholder.twig';
 import schema from './placeholder.yml';
 
-const width = createContainerWidthControls();
-const theme = createContainerThemeControls();
+const width = createContainerWidthControls({ componentName: 'Placeholder' });
+const theme = createContainerThemeControls({ componentName: 'Placeholder' });
+const { placeholder__text, ...fixture } = argsFromSchema(schema.props);
 
 export default {
   title: 'Layout/Placeholder',
   tags: ['autodocs'],
   parameters: { docs },
-  args: { ...argsFromSchema(schema.props), ...width.args, ...theme.args },
-  argTypes: { ...width.argTypes, ...theme.argTypes },
-  render: renderTwig(withStorybookContainer(template)),
+  args: { ...width.args, ...theme.args, placeholder__text },
+  argTypes: {
+    ...width.argTypes,
+    ...theme.argTypes,
+    placeholder__text: {
+      name: 'Placeholder Text',
+      control: 'text',
+      table: { category: 'Content' },
+    },
+  },
+  render: renderTwig(
+    withStorybookContainer(({ placeholder__text }) =>
+      template({ ...fixture, placeholder__text }),
+    ),
+  ),
 };
 
 export const Placeholder = {};

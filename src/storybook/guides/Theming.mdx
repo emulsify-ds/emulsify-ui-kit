@@ -12,7 +12,7 @@ Base uses Cast Iron light on the page root, with a white surface. Set `data-comp
 
 Section components can set a theme and variation through props. Omit both props to inherit the theme. Enable the section's background prop to paint the active background role. Set `container__texture` to add a decorative mask tinted with `--clr-texture`.
 
-The dark variation changes the same role properties that the light variation uses. A component should use the role for its text, links, outlines, and background in both variations. Use the Appearance controls or a dark story to review a different scope in Storybook.
+The dark variation changes the same role properties that the light variation uses. A component should use the role for its text, links, outlines, and background in both variations. Use the theme and theme variation controls in Appearance to preview a component in a different color scheme.
 
 Base generates `--clr-scheme` from each theme's variation. Surfaces that paint the theme background apply `color-scheme: var(--clr-scheme)` so native controls and scrollbars match. A transparent theme wrapper inherits its ancestor's scheme.
 
