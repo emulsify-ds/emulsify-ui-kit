@@ -47,7 +47,7 @@
     list-style-type: decimal;
   }
 
-  :where(blockquote:not(.blockquote__quote)) {
+  :where(blockquote:not(.pull-quote__quote)) {
     padding-inline-start: space(16);
     border-inline-start: space(4) solid var(--clr-border);
   }

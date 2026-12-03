@@ -289,11 +289,6 @@
           "dependency": ["cta", "heading", "image", "text", "video"]
         },
         {
-          "name": "blockquote",
-          "structure": "components",
-          "dependency": []
-        },
-        {
           "name": "callout",
           "structure": "components",
           "dependency": ["cta", "heading", "text"]
@@ -412,6 +407,11 @@
           "name": "page-title",
           "structure": "components",
           "dependency": ["cta", "heading", "image", "navigation/breadcrumbs"]
+        },
+        {
+          "name": "pull-quote",
+          "structure": "components",
+          "dependency": ["image"]
         },
         {
           "name": "resource-list",

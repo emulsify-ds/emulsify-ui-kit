@@ -29008,248 +29008,6 @@ exports[`src/components/banner/banner.component.yml schema args 1`] = `
 </DocumentFragment>
 `;
 
-exports[`src/components/blockquote/blockquote.component.yml CMS attributes 1`] = `
-<DocumentFragment>
-  <figure
-    class="blockquote contextual-region"
-    data-blockquote-style="bar-left"
-    data-cms-region="provided"
-    id="cms-region"
-  >
-    <blockquote
-      class="blockquote__quote"
-    >
-      Leave enough room for an idea to grow.
-    </blockquote>
-    <figcaption
-      class="blockquote__caption"
-    >
-       
-      <span
-        class="blockquote__attribution"
-      >
-        Workshop facilitator
-      </span>
-      <span
-        class="blockquote__attribution-secondary"
-      >
-        Opening remarks
-      </span>
-    </figcaption>
-  </figure>
-</DocumentFragment>
-`;
-
-exports[`src/components/blockquote/blockquote.component.yml base_class = renamed 1`] = `
-<DocumentFragment>
-  <figure
-    class="renamed"
-    data-blockquote-style="bar-left"
-  >
-    <blockquote
-      class="renamed__quote"
-    >
-      Leave enough room for an idea to grow.
-    </blockquote>
-    <figcaption
-      class="renamed__caption"
-    >
-       
-      <span
-        class="renamed__attribution"
-      >
-        Workshop facilitator
-      </span>
-      <span
-        class="renamed__attribution-secondary"
-      >
-        Opening remarks
-      </span>
-    </figcaption>
-  </figure>
-</DocumentFragment>
-`;
-
-exports[`src/components/blockquote/blockquote.component.yml blockname = parent 1`] = `
-<DocumentFragment>
-  <figure
-    class="blockquote parent__blockquote"
-    data-blockquote-style="bar-left"
-  >
-    <blockquote
-      class="blockquote__quote"
-    >
-      Leave enough room for an idea to grow.
-    </blockquote>
-    <figcaption
-      class="blockquote__caption"
-    >
-       
-      <span
-        class="blockquote__attribution"
-      >
-        Workshop facilitator
-      </span>
-      <span
-        class="blockquote__attribution-secondary"
-      >
-        Opening remarks
-      </span>
-    </figcaption>
-  </figure>
-</DocumentFragment>
-`;
-
-exports[`src/components/blockquote/blockquote.component.yml blockquote__style = "bar-left" 1`] = `
-<DocumentFragment>
-  <figure
-    class="blockquote"
-    data-blockquote-style="bar-left"
-  >
-    <blockquote
-      class="blockquote__quote"
-    >
-      Leave enough room for an idea to grow.
-    </blockquote>
-    <figcaption
-      class="blockquote__caption"
-    >
-       
-      <span
-        class="blockquote__attribution"
-      >
-        Workshop facilitator
-      </span>
-      <span
-        class="blockquote__attribution-secondary"
-      >
-        Opening remarks
-      </span>
-    </figcaption>
-  </figure>
-</DocumentFragment>
-`;
-
-exports[`src/components/blockquote/blockquote.component.yml blockquote__style = "bar-right" 1`] = `
-<DocumentFragment>
-  <figure
-    class="blockquote"
-    data-blockquote-style="bar-right"
-  >
-    <blockquote
-      class="blockquote__quote"
-    >
-      Leave enough room for an idea to grow.
-    </blockquote>
-    <figcaption
-      class="blockquote__caption"
-    >
-       
-      <span
-        class="blockquote__attribution"
-      >
-        Workshop facilitator
-      </span>
-      <span
-        class="blockquote__attribution-secondary"
-      >
-        Opening remarks
-      </span>
-    </figcaption>
-  </figure>
-</DocumentFragment>
-`;
-
-exports[`src/components/blockquote/blockquote.component.yml blockquote__style = "quote-left" 1`] = `
-<DocumentFragment>
-  <figure
-    class="blockquote"
-    data-blockquote-style="quote-left"
-  >
-    <blockquote
-      class="blockquote__quote"
-    >
-      Leave enough room for an idea to grow.
-    </blockquote>
-    <figcaption
-      class="blockquote__caption"
-    >
-       
-      <span
-        class="blockquote__attribution"
-      >
-        Workshop facilitator
-      </span>
-      <span
-        class="blockquote__attribution-secondary"
-      >
-        Opening remarks
-      </span>
-    </figcaption>
-  </figure>
-</DocumentFragment>
-`;
-
-exports[`src/components/blockquote/blockquote.component.yml blockquote__style = null 1`] = `
-<DocumentFragment>
-  <figure
-    class="blockquote"
-    data-blockquote-style="bar-left"
-  >
-    <blockquote
-      class="blockquote__quote"
-    >
-      Leave enough room for an idea to grow.
-    </blockquote>
-    <figcaption
-      class="blockquote__caption"
-    >
-       
-      <span
-        class="blockquote__attribution"
-      >
-        Workshop facilitator
-      </span>
-      <span
-        class="blockquote__attribution-secondary"
-      >
-        Opening remarks
-      </span>
-    </figcaption>
-  </figure>
-</DocumentFragment>
-`;
-
-exports[`src/components/blockquote/blockquote.component.yml schema args 1`] = `
-<DocumentFragment>
-  <figure
-    class="blockquote"
-    data-blockquote-style="bar-left"
-  >
-    <blockquote
-      class="blockquote__quote"
-    >
-      Leave enough room for an idea to grow.
-    </blockquote>
-    <figcaption
-      class="blockquote__caption"
-    >
-       
-      <span
-        class="blockquote__attribution"
-      >
-        Workshop facilitator
-      </span>
-      <span
-        class="blockquote__attribution-secondary"
-      >
-        Opening remarks
-      </span>
-    </figcaption>
-  </figure>
-</DocumentFragment>
-`;
-
 exports[`src/components/callout/callout.component.yml CMS attributes 1`] = `
 <DocumentFragment>
   <section
@@ -58999,6 +58757,1325 @@ exports[`src/components/page-title/page-title.component.yml schema args 1`] = `
       </div>
     </div>
   </div>
+</DocumentFragment>
+`;
+
+exports[`src/components/pull-quote/pull-quote.component.yml CMS attributes 1`] = `
+<DocumentFragment>
+  <section
+    class="container container--pull-quote contextual-region js-container"
+    data-align-container-intro="left"
+    data-cms-region="provided"
+    data-component-alignment="center"
+    data-component-layout="stacked"
+    data-component-spacing="one"
+    data-component-style="none"
+    data-component-width="content"
+    id="cms-region"
+  >
+    <div
+      class="container__inner"
+    >
+      <figure
+        class="pull-quote"
+        data-pull-quote-image="avatar"
+        data-pull-quote-style="quote-mark"
+      >
+        <blockquote
+          cite="https://example.com/workshop-notes"
+          class="pull-quote__quote"
+        >
+          Leave enough room for an idea to grow.
+        </blockquote>
+        <figcaption
+          class="pull-quote__caption"
+        >
+          <div
+            class="pull-quote__image"
+          >
+            <img
+              alt=""
+              class="image"
+              height="300"
+              loading="lazy"
+              src="assets/images/example/watch-Image.png"
+              width="300"
+            />
+          </div>
+          <span
+            class="pull-quote__name"
+          >
+            Dana Whitfield
+          </span>
+          <span
+            class="pull-quote__subtitle"
+          >
+            Workshop facilitator
+          </span>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+</DocumentFragment>
+`;
+
+exports[`src/components/pull-quote/pull-quote.component.yml base_class = renamed 1`] = `
+<DocumentFragment>
+  <section
+    class="container container--pull-quote js-container"
+    data-align-container-intro="left"
+    data-component-alignment="center"
+    data-component-layout="stacked"
+    data-component-spacing="one"
+    data-component-style="none"
+    data-component-width="content"
+  >
+    <div
+      class="container__inner"
+    >
+      <figure
+        class="renamed"
+        data-pull-quote-image="avatar"
+        data-pull-quote-style="quote-mark"
+      >
+        <blockquote
+          cite="https://example.com/workshop-notes"
+          class="renamed__quote"
+        >
+          Leave enough room for an idea to grow.
+        </blockquote>
+        <figcaption
+          class="renamed__caption"
+        >
+          <div
+            class="renamed__image"
+          >
+            <img
+              alt=""
+              class="image"
+              height="300"
+              loading="lazy"
+              src="assets/images/example/watch-Image.png"
+              width="300"
+            />
+          </div>
+          <span
+            class="renamed__name"
+          >
+            Dana Whitfield
+          </span>
+          <span
+            class="renamed__subtitle"
+          >
+            Workshop facilitator
+          </span>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+</DocumentFragment>
+`;
+
+exports[`src/components/pull-quote/pull-quote.component.yml blockname = parent 1`] = `
+<DocumentFragment>
+  <section
+    class="container container--pull-quote js-container"
+    data-align-container-intro="left"
+    data-component-alignment="center"
+    data-component-layout="stacked"
+    data-component-spacing="one"
+    data-component-style="none"
+    data-component-width="content"
+  >
+    <div
+      class="container__inner"
+    >
+      <figure
+        class="parent__pull-quote pull-quote"
+        data-pull-quote-image="avatar"
+        data-pull-quote-style="quote-mark"
+      >
+        <blockquote
+          cite="https://example.com/workshop-notes"
+          class="pull-quote__quote"
+        >
+          Leave enough room for an idea to grow.
+        </blockquote>
+        <figcaption
+          class="pull-quote__caption"
+        >
+          <div
+            class="pull-quote__image"
+          >
+            <img
+              alt=""
+              class="image"
+              height="300"
+              loading="lazy"
+              src="assets/images/example/watch-Image.png"
+              width="300"
+            />
+          </div>
+          <span
+            class="pull-quote__name"
+          >
+            Dana Whitfield
+          </span>
+          <span
+            class="pull-quote__subtitle"
+          >
+            Workshop facilitator
+          </span>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+</DocumentFragment>
+`;
+
+exports[`src/components/pull-quote/pull-quote.component.yml pull_quote__image_layout = "avatar" 1`] = `
+<DocumentFragment>
+  <section
+    class="container container--pull-quote js-container"
+    data-align-container-intro="left"
+    data-component-alignment="center"
+    data-component-layout="stacked"
+    data-component-spacing="one"
+    data-component-style="none"
+    data-component-width="content"
+  >
+    <div
+      class="container__inner"
+    >
+      <figure
+        class="pull-quote"
+        data-pull-quote-image="avatar"
+        data-pull-quote-style="quote-mark"
+      >
+        <blockquote
+          cite="https://example.com/workshop-notes"
+          class="pull-quote__quote"
+        >
+          Leave enough room for an idea to grow.
+        </blockquote>
+        <figcaption
+          class="pull-quote__caption"
+        >
+          <div
+            class="pull-quote__image"
+          >
+            <img
+              alt=""
+              class="image"
+              height="300"
+              loading="lazy"
+              src="assets/images/example/watch-Image.png"
+              width="300"
+            />
+          </div>
+          <span
+            class="pull-quote__name"
+          >
+            Dana Whitfield
+          </span>
+          <span
+            class="pull-quote__subtitle"
+          >
+            Workshop facilitator
+          </span>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+</DocumentFragment>
+`;
+
+exports[`src/components/pull-quote/pull-quote.component.yml pull_quote__image_layout = "portrait" 1`] = `
+<DocumentFragment>
+  <section
+    class="container container--pull-quote js-container"
+    data-align-container-intro="left"
+    data-component-alignment="center"
+    data-component-layout="stacked"
+    data-component-spacing="one"
+    data-component-style="none"
+    data-component-width="content"
+  >
+    <div
+      class="container__inner"
+    >
+      <figure
+        class="pull-quote"
+        data-pull-quote-image="portrait"
+        data-pull-quote-style="quote-mark"
+      >
+        <div
+          class="pull-quote__image"
+        >
+          <img
+            alt=""
+            class="image"
+            height="300"
+            loading="lazy"
+            src="assets/images/example/watch-Image.png"
+            width="300"
+          />
+        </div>
+        <blockquote
+          cite="https://example.com/workshop-notes"
+          class="pull-quote__quote"
+        >
+          Leave enough room for an idea to grow.
+        </blockquote>
+        <figcaption
+          class="pull-quote__caption"
+        >
+          <span
+            class="pull-quote__name"
+          >
+            Dana Whitfield
+          </span>
+          <span
+            class="pull-quote__subtitle"
+          >
+            Workshop facilitator
+          </span>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+</DocumentFragment>
+`;
+
+exports[`src/components/pull-quote/pull-quote.component.yml pull_quote__image_layout = null 1`] = `
+<DocumentFragment>
+  <section
+    class="container container--pull-quote js-container"
+    data-align-container-intro="left"
+    data-component-alignment="center"
+    data-component-layout="stacked"
+    data-component-spacing="one"
+    data-component-style="none"
+    data-component-width="content"
+  >
+    <div
+      class="container__inner"
+    >
+      <figure
+        class="pull-quote"
+        data-pull-quote-image="avatar"
+        data-pull-quote-style="quote-mark"
+      >
+        <blockquote
+          cite="https://example.com/workshop-notes"
+          class="pull-quote__quote"
+        >
+          Leave enough room for an idea to grow.
+        </blockquote>
+        <figcaption
+          class="pull-quote__caption"
+        >
+          <div
+            class="pull-quote__image"
+          >
+            <img
+              alt=""
+              class="image"
+              height="300"
+              loading="lazy"
+              src="assets/images/example/watch-Image.png"
+              width="300"
+            />
+          </div>
+          <span
+            class="pull-quote__name"
+          >
+            Dana Whitfield
+          </span>
+          <span
+            class="pull-quote__subtitle"
+          >
+            Workshop facilitator
+          </span>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+</DocumentFragment>
+`;
+
+exports[`src/components/pull-quote/pull-quote.component.yml pull_quote__style = "bar" 1`] = `
+<DocumentFragment>
+  <section
+    class="container container--pull-quote js-container"
+    data-align-container-intro="left"
+    data-component-alignment="center"
+    data-component-layout="stacked"
+    data-component-spacing="one"
+    data-component-style="none"
+    data-component-width="content"
+  >
+    <div
+      class="container__inner"
+    >
+      <figure
+        class="pull-quote"
+        data-pull-quote-image="avatar"
+        data-pull-quote-style="bar"
+      >
+        <blockquote
+          cite="https://example.com/workshop-notes"
+          class="pull-quote__quote"
+        >
+          Leave enough room for an idea to grow.
+        </blockquote>
+        <figcaption
+          class="pull-quote__caption"
+        >
+          <div
+            class="pull-quote__image"
+          >
+            <img
+              alt=""
+              class="image"
+              height="300"
+              loading="lazy"
+              src="assets/images/example/watch-Image.png"
+              width="300"
+            />
+          </div>
+          <span
+            class="pull-quote__name"
+          >
+            Dana Whitfield
+          </span>
+          <span
+            class="pull-quote__subtitle"
+          >
+            Workshop facilitator
+          </span>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+</DocumentFragment>
+`;
+
+exports[`src/components/pull-quote/pull-quote.component.yml pull_quote__style = "quote-mark" 1`] = `
+<DocumentFragment>
+  <section
+    class="container container--pull-quote js-container"
+    data-align-container-intro="left"
+    data-component-alignment="center"
+    data-component-layout="stacked"
+    data-component-spacing="one"
+    data-component-style="none"
+    data-component-width="content"
+  >
+    <div
+      class="container__inner"
+    >
+      <figure
+        class="pull-quote"
+        data-pull-quote-image="avatar"
+        data-pull-quote-style="quote-mark"
+      >
+        <blockquote
+          cite="https://example.com/workshop-notes"
+          class="pull-quote__quote"
+        >
+          Leave enough room for an idea to grow.
+        </blockquote>
+        <figcaption
+          class="pull-quote__caption"
+        >
+          <div
+            class="pull-quote__image"
+          >
+            <img
+              alt=""
+              class="image"
+              height="300"
+              loading="lazy"
+              src="assets/images/example/watch-Image.png"
+              width="300"
+            />
+          </div>
+          <span
+            class="pull-quote__name"
+          >
+            Dana Whitfield
+          </span>
+          <span
+            class="pull-quote__subtitle"
+          >
+            Workshop facilitator
+          </span>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+</DocumentFragment>
+`;
+
+exports[`src/components/pull-quote/pull-quote.component.yml pull_quote__style = null 1`] = `
+<DocumentFragment>
+  <section
+    class="container container--pull-quote js-container"
+    data-align-container-intro="left"
+    data-component-alignment="center"
+    data-component-layout="stacked"
+    data-component-spacing="one"
+    data-component-style="none"
+    data-component-width="content"
+  >
+    <div
+      class="container__inner"
+    >
+      <figure
+        class="pull-quote"
+        data-pull-quote-image="avatar"
+        data-pull-quote-style="quote-mark"
+      >
+        <blockquote
+          cite="https://example.com/workshop-notes"
+          class="pull-quote__quote"
+        >
+          Leave enough room for an idea to grow.
+        </blockquote>
+        <figcaption
+          class="pull-quote__caption"
+        >
+          <div
+            class="pull-quote__image"
+          >
+            <img
+              alt=""
+              class="image"
+              height="300"
+              loading="lazy"
+              src="assets/images/example/watch-Image.png"
+              width="300"
+            />
+          </div>
+          <span
+            class="pull-quote__name"
+          >
+            Dana Whitfield
+          </span>
+          <span
+            class="pull-quote__subtitle"
+          >
+            Workshop facilitator
+          </span>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+</DocumentFragment>
+`;
+
+exports[`src/components/pull-quote/pull-quote.component.yml pull_quote__theme = "blue-plate" 1`] = `
+<DocumentFragment>
+  <section
+    class="container container--pull-quote js-container"
+    data-align-container-intro="left"
+    data-component-alignment="center"
+    data-component-layout="stacked"
+    data-component-spacing="one"
+    data-component-style="none"
+    data-component-theme="blue-plate light"
+    data-component-width="content"
+  >
+    <div
+      class="container__inner"
+    >
+      <figure
+        class="pull-quote"
+        data-pull-quote-image="avatar"
+        data-pull-quote-style="quote-mark"
+      >
+        <blockquote
+          cite="https://example.com/workshop-notes"
+          class="pull-quote__quote"
+        >
+          Leave enough room for an idea to grow.
+        </blockquote>
+        <figcaption
+          class="pull-quote__caption"
+        >
+          <div
+            class="pull-quote__image"
+          >
+            <img
+              alt=""
+              class="image"
+              height="300"
+              loading="lazy"
+              src="assets/images/example/watch-Image.png"
+              width="300"
+            />
+          </div>
+          <span
+            class="pull-quote__name"
+          >
+            Dana Whitfield
+          </span>
+          <span
+            class="pull-quote__subtitle"
+          >
+            Workshop facilitator
+          </span>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+</DocumentFragment>
+`;
+
+exports[`src/components/pull-quote/pull-quote.component.yml pull_quote__theme = "cast-iron" 1`] = `
+<DocumentFragment>
+  <section
+    class="container container--pull-quote js-container"
+    data-align-container-intro="left"
+    data-component-alignment="center"
+    data-component-layout="stacked"
+    data-component-spacing="one"
+    data-component-style="none"
+    data-component-theme="cast-iron light"
+    data-component-width="content"
+  >
+    <div
+      class="container__inner"
+    >
+      <figure
+        class="pull-quote"
+        data-pull-quote-image="avatar"
+        data-pull-quote-style="quote-mark"
+      >
+        <blockquote
+          cite="https://example.com/workshop-notes"
+          class="pull-quote__quote"
+        >
+          Leave enough room for an idea to grow.
+        </blockquote>
+        <figcaption
+          class="pull-quote__caption"
+        >
+          <div
+            class="pull-quote__image"
+          >
+            <img
+              alt=""
+              class="image"
+              height="300"
+              loading="lazy"
+              src="assets/images/example/watch-Image.png"
+              width="300"
+            />
+          </div>
+          <span
+            class="pull-quote__name"
+          >
+            Dana Whitfield
+          </span>
+          <span
+            class="pull-quote__subtitle"
+          >
+            Workshop facilitator
+          </span>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+</DocumentFragment>
+`;
+
+exports[`src/components/pull-quote/pull-quote.component.yml pull_quote__theme = "pilot-light" 1`] = `
+<DocumentFragment>
+  <section
+    class="container container--pull-quote js-container"
+    data-align-container-intro="left"
+    data-component-alignment="center"
+    data-component-layout="stacked"
+    data-component-spacing="one"
+    data-component-style="none"
+    data-component-theme="pilot-light light"
+    data-component-width="content"
+  >
+    <div
+      class="container__inner"
+    >
+      <figure
+        class="pull-quote"
+        data-pull-quote-image="avatar"
+        data-pull-quote-style="quote-mark"
+      >
+        <blockquote
+          cite="https://example.com/workshop-notes"
+          class="pull-quote__quote"
+        >
+          Leave enough room for an idea to grow.
+        </blockquote>
+        <figcaption
+          class="pull-quote__caption"
+        >
+          <div
+            class="pull-quote__image"
+          >
+            <img
+              alt=""
+              class="image"
+              height="300"
+              loading="lazy"
+              src="assets/images/example/watch-Image.png"
+              width="300"
+            />
+          </div>
+          <span
+            class="pull-quote__name"
+          >
+            Dana Whitfield
+          </span>
+          <span
+            class="pull-quote__subtitle"
+          >
+            Workshop facilitator
+          </span>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+</DocumentFragment>
+`;
+
+exports[`src/components/pull-quote/pull-quote.component.yml pull_quote__theme = "sea-salt" 1`] = `
+<DocumentFragment>
+  <section
+    class="container container--pull-quote js-container"
+    data-align-container-intro="left"
+    data-component-alignment="center"
+    data-component-layout="stacked"
+    data-component-spacing="one"
+    data-component-style="none"
+    data-component-theme="sea-salt light"
+    data-component-width="content"
+  >
+    <div
+      class="container__inner"
+    >
+      <figure
+        class="pull-quote"
+        data-pull-quote-image="avatar"
+        data-pull-quote-style="quote-mark"
+      >
+        <blockquote
+          cite="https://example.com/workshop-notes"
+          class="pull-quote__quote"
+        >
+          Leave enough room for an idea to grow.
+        </blockquote>
+        <figcaption
+          class="pull-quote__caption"
+        >
+          <div
+            class="pull-quote__image"
+          >
+            <img
+              alt=""
+              class="image"
+              height="300"
+              loading="lazy"
+              src="assets/images/example/watch-Image.png"
+              width="300"
+            />
+          </div>
+          <span
+            class="pull-quote__name"
+          >
+            Dana Whitfield
+          </span>
+          <span
+            class="pull-quote__subtitle"
+          >
+            Workshop facilitator
+          </span>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+</DocumentFragment>
+`;
+
+exports[`src/components/pull-quote/pull-quote.component.yml pull_quote__theme = null 1`] = `
+<DocumentFragment>
+  <section
+    class="container container--pull-quote js-container"
+    data-align-container-intro="left"
+    data-component-alignment="center"
+    data-component-layout="stacked"
+    data-component-spacing="one"
+    data-component-style="none"
+    data-component-width="content"
+  >
+    <div
+      class="container__inner"
+    >
+      <figure
+        class="pull-quote"
+        data-pull-quote-image="avatar"
+        data-pull-quote-style="quote-mark"
+      >
+        <blockquote
+          cite="https://example.com/workshop-notes"
+          class="pull-quote__quote"
+        >
+          Leave enough room for an idea to grow.
+        </blockquote>
+        <figcaption
+          class="pull-quote__caption"
+        >
+          <div
+            class="pull-quote__image"
+          >
+            <img
+              alt=""
+              class="image"
+              height="300"
+              loading="lazy"
+              src="assets/images/example/watch-Image.png"
+              width="300"
+            />
+          </div>
+          <span
+            class="pull-quote__name"
+          >
+            Dana Whitfield
+          </span>
+          <span
+            class="pull-quote__subtitle"
+          >
+            Workshop facilitator
+          </span>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+</DocumentFragment>
+`;
+
+exports[`src/components/pull-quote/pull-quote.component.yml pull_quote__theme__variation = "dark" 1`] = `
+<DocumentFragment>
+  <section
+    class="container container--pull-quote js-container"
+    data-align-container-intro="left"
+    data-component-alignment="center"
+    data-component-layout="stacked"
+    data-component-spacing="one"
+    data-component-style="none"
+    data-component-theme="cast-iron dark"
+    data-component-width="content"
+  >
+    <div
+      class="container__inner"
+    >
+      <figure
+        class="pull-quote"
+        data-pull-quote-image="avatar"
+        data-pull-quote-style="quote-mark"
+      >
+        <blockquote
+          cite="https://example.com/workshop-notes"
+          class="pull-quote__quote"
+        >
+          Leave enough room for an idea to grow.
+        </blockquote>
+        <figcaption
+          class="pull-quote__caption"
+        >
+          <div
+            class="pull-quote__image"
+          >
+            <img
+              alt=""
+              class="image"
+              height="300"
+              loading="lazy"
+              src="assets/images/example/watch-Image.png"
+              width="300"
+            />
+          </div>
+          <span
+            class="pull-quote__name"
+          >
+            Dana Whitfield
+          </span>
+          <span
+            class="pull-quote__subtitle"
+          >
+            Workshop facilitator
+          </span>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+</DocumentFragment>
+`;
+
+exports[`src/components/pull-quote/pull-quote.component.yml pull_quote__theme__variation = "light" 1`] = `
+<DocumentFragment>
+  <section
+    class="container container--pull-quote js-container"
+    data-align-container-intro="left"
+    data-component-alignment="center"
+    data-component-layout="stacked"
+    data-component-spacing="one"
+    data-component-style="none"
+    data-component-theme="cast-iron light"
+    data-component-width="content"
+  >
+    <div
+      class="container__inner"
+    >
+      <figure
+        class="pull-quote"
+        data-pull-quote-image="avatar"
+        data-pull-quote-style="quote-mark"
+      >
+        <blockquote
+          cite="https://example.com/workshop-notes"
+          class="pull-quote__quote"
+        >
+          Leave enough room for an idea to grow.
+        </blockquote>
+        <figcaption
+          class="pull-quote__caption"
+        >
+          <div
+            class="pull-quote__image"
+          >
+            <img
+              alt=""
+              class="image"
+              height="300"
+              loading="lazy"
+              src="assets/images/example/watch-Image.png"
+              width="300"
+            />
+          </div>
+          <span
+            class="pull-quote__name"
+          >
+            Dana Whitfield
+          </span>
+          <span
+            class="pull-quote__subtitle"
+          >
+            Workshop facilitator
+          </span>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+</DocumentFragment>
+`;
+
+exports[`src/components/pull-quote/pull-quote.component.yml pull_quote__theme__variation = null 1`] = `
+<DocumentFragment>
+  <section
+    class="container container--pull-quote js-container"
+    data-align-container-intro="left"
+    data-component-alignment="center"
+    data-component-layout="stacked"
+    data-component-spacing="one"
+    data-component-style="none"
+    data-component-width="content"
+  >
+    <div
+      class="container__inner"
+    >
+      <figure
+        class="pull-quote"
+        data-pull-quote-image="avatar"
+        data-pull-quote-style="quote-mark"
+      >
+        <blockquote
+          cite="https://example.com/workshop-notes"
+          class="pull-quote__quote"
+        >
+          Leave enough room for an idea to grow.
+        </blockquote>
+        <figcaption
+          class="pull-quote__caption"
+        >
+          <div
+            class="pull-quote__image"
+          >
+            <img
+              alt=""
+              class="image"
+              height="300"
+              loading="lazy"
+              src="assets/images/example/watch-Image.png"
+              width="300"
+            />
+          </div>
+          <span
+            class="pull-quote__name"
+          >
+            Dana Whitfield
+          </span>
+          <span
+            class="pull-quote__subtitle"
+          >
+            Workshop facilitator
+          </span>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+</DocumentFragment>
+`;
+
+exports[`src/components/pull-quote/pull-quote.component.yml pull_quote__width = "content" 1`] = `
+<DocumentFragment>
+  <section
+    class="container container--pull-quote js-container"
+    data-align-container-intro="left"
+    data-component-alignment="center"
+    data-component-layout="stacked"
+    data-component-spacing="one"
+    data-component-style="none"
+    data-component-width="content"
+  >
+    <div
+      class="container__inner"
+    >
+      <figure
+        class="pull-quote"
+        data-pull-quote-image="avatar"
+        data-pull-quote-style="quote-mark"
+      >
+        <blockquote
+          cite="https://example.com/workshop-notes"
+          class="pull-quote__quote"
+        >
+          Leave enough room for an idea to grow.
+        </blockquote>
+        <figcaption
+          class="pull-quote__caption"
+        >
+          <div
+            class="pull-quote__image"
+          >
+            <img
+              alt=""
+              class="image"
+              height="300"
+              loading="lazy"
+              src="assets/images/example/watch-Image.png"
+              width="300"
+            />
+          </div>
+          <span
+            class="pull-quote__name"
+          >
+            Dana Whitfield
+          </span>
+          <span
+            class="pull-quote__subtitle"
+          >
+            Workshop facilitator
+          </span>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+</DocumentFragment>
+`;
+
+exports[`src/components/pull-quote/pull-quote.component.yml pull_quote__width = "full" 1`] = `
+<DocumentFragment>
+  <section
+    class="container container--pull-quote js-container"
+    data-align-container-intro="left"
+    data-component-alignment="center"
+    data-component-layout="stacked"
+    data-component-spacing="one"
+    data-component-style="none"
+    data-component-width="full"
+  >
+    <div
+      class="container__inner"
+    >
+      <figure
+        class="pull-quote"
+        data-pull-quote-image="avatar"
+        data-pull-quote-style="quote-mark"
+      >
+        <blockquote
+          cite="https://example.com/workshop-notes"
+          class="pull-quote__quote"
+        >
+          Leave enough room for an idea to grow.
+        </blockquote>
+        <figcaption
+          class="pull-quote__caption"
+        >
+          <div
+            class="pull-quote__image"
+          >
+            <img
+              alt=""
+              class="image"
+              height="300"
+              loading="lazy"
+              src="assets/images/example/watch-Image.png"
+              width="300"
+            />
+          </div>
+          <span
+            class="pull-quote__name"
+          >
+            Dana Whitfield
+          </span>
+          <span
+            class="pull-quote__subtitle"
+          >
+            Workshop facilitator
+          </span>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+</DocumentFragment>
+`;
+
+exports[`src/components/pull-quote/pull-quote.component.yml pull_quote__width = "narrow" 1`] = `
+<DocumentFragment>
+  <section
+    class="container container--pull-quote js-container"
+    data-align-container-intro="left"
+    data-component-alignment="center"
+    data-component-layout="stacked"
+    data-component-spacing="one"
+    data-component-style="none"
+    data-component-width="narrow"
+  >
+    <div
+      class="container__inner"
+    >
+      <figure
+        class="pull-quote"
+        data-pull-quote-image="avatar"
+        data-pull-quote-style="quote-mark"
+      >
+        <blockquote
+          cite="https://example.com/workshop-notes"
+          class="pull-quote__quote"
+        >
+          Leave enough room for an idea to grow.
+        </blockquote>
+        <figcaption
+          class="pull-quote__caption"
+        >
+          <div
+            class="pull-quote__image"
+          >
+            <img
+              alt=""
+              class="image"
+              height="300"
+              loading="lazy"
+              src="assets/images/example/watch-Image.png"
+              width="300"
+            />
+          </div>
+          <span
+            class="pull-quote__name"
+          >
+            Dana Whitfield
+          </span>
+          <span
+            class="pull-quote__subtitle"
+          >
+            Workshop facilitator
+          </span>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+</DocumentFragment>
+`;
+
+exports[`src/components/pull-quote/pull-quote.component.yml pull_quote__width = "wide" 1`] = `
+<DocumentFragment>
+  <section
+    class="container container--pull-quote js-container"
+    data-align-container-intro="left"
+    data-component-alignment="center"
+    data-component-layout="stacked"
+    data-component-spacing="one"
+    data-component-style="none"
+    data-component-width="wide"
+  >
+    <div
+      class="container__inner"
+    >
+      <figure
+        class="pull-quote"
+        data-pull-quote-image="avatar"
+        data-pull-quote-style="quote-mark"
+      >
+        <blockquote
+          cite="https://example.com/workshop-notes"
+          class="pull-quote__quote"
+        >
+          Leave enough room for an idea to grow.
+        </blockquote>
+        <figcaption
+          class="pull-quote__caption"
+        >
+          <div
+            class="pull-quote__image"
+          >
+            <img
+              alt=""
+              class="image"
+              height="300"
+              loading="lazy"
+              src="assets/images/example/watch-Image.png"
+              width="300"
+            />
+          </div>
+          <span
+            class="pull-quote__name"
+          >
+            Dana Whitfield
+          </span>
+          <span
+            class="pull-quote__subtitle"
+          >
+            Workshop facilitator
+          </span>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+</DocumentFragment>
+`;
+
+exports[`src/components/pull-quote/pull-quote.component.yml pull_quote__width = null 1`] = `
+<DocumentFragment>
+  <section
+    class="container container--pull-quote js-container"
+    data-align-container-intro="left"
+    data-component-alignment="center"
+    data-component-layout="stacked"
+    data-component-spacing="one"
+    data-component-style="none"
+    data-component-width="content"
+  >
+    <div
+      class="container__inner"
+    >
+      <figure
+        class="pull-quote"
+        data-pull-quote-image="avatar"
+        data-pull-quote-style="quote-mark"
+      >
+        <blockquote
+          cite="https://example.com/workshop-notes"
+          class="pull-quote__quote"
+        >
+          Leave enough room for an idea to grow.
+        </blockquote>
+        <figcaption
+          class="pull-quote__caption"
+        >
+          <div
+            class="pull-quote__image"
+          >
+            <img
+              alt=""
+              class="image"
+              height="300"
+              loading="lazy"
+              src="assets/images/example/watch-Image.png"
+              width="300"
+            />
+          </div>
+          <span
+            class="pull-quote__name"
+          >
+            Dana Whitfield
+          </span>
+          <span
+            class="pull-quote__subtitle"
+          >
+            Workshop facilitator
+          </span>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+</DocumentFragment>
+`;
+
+exports[`src/components/pull-quote/pull-quote.component.yml schema args 1`] = `
+<DocumentFragment>
+  <section
+    class="container container--pull-quote js-container"
+    data-align-container-intro="left"
+    data-component-alignment="center"
+    data-component-layout="stacked"
+    data-component-spacing="one"
+    data-component-style="none"
+    data-component-width="content"
+  >
+    <div
+      class="container__inner"
+    >
+      <figure
+        class="pull-quote"
+        data-pull-quote-image="avatar"
+        data-pull-quote-style="quote-mark"
+      >
+        <blockquote
+          cite="https://example.com/workshop-notes"
+          class="pull-quote__quote"
+        >
+          Leave enough room for an idea to grow.
+        </blockquote>
+        <figcaption
+          class="pull-quote__caption"
+        >
+          <div
+            class="pull-quote__image"
+          >
+            <img
+              alt=""
+              class="image"
+              height="300"
+              loading="lazy"
+              src="assets/images/example/watch-Image.png"
+              width="300"
+            />
+          </div>
+          <span
+            class="pull-quote__name"
+          >
+            Dana Whitfield
+          </span>
+          <span
+            class="pull-quote__subtitle"
+          >
+            Workshop facilitator
+          </span>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
 </DocumentFragment>
 `;
 
