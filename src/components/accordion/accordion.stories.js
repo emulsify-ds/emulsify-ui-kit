@@ -44,7 +44,7 @@ export default {
     accordion__heading_level,
     accordion__text,
     accordion__item__heading_level: 3,
-    accordion__item_count: maxItemCount,
+    itemCount: maxItemCount,
     accordion__show_controls,
     accordion__controls_label,
     accordion__expand_all_label,
@@ -81,7 +81,7 @@ export default {
         ),
       table: { category: 'Content' },
     },
-    accordion__item_count: {
+    itemCount: {
       name: 'Accordion Items',
       control: { type: 'range', min: 1, max: maxItemCount, step: 1 },
       table: { category: 'Content' },
@@ -98,29 +98,28 @@ export default {
       table: { category: 'Behavior' },
     },
     accordion__expand_all_label: {
-      name: 'Expand-all Label',
+      name: 'Expand All Label',
       control: 'text',
       if: { arg: 'accordion__show_controls', truthy: true },
       table: { category: 'Behavior' },
     },
     accordion__collapse_all_label: {
-      name: 'Collapse-all Label',
+      name: 'Collapse All Label',
       control: 'text',
       if: { arg: 'accordion__show_controls', truthy: true },
       table: { category: 'Behavior' },
     },
   },
-  render: renderTwig(
-    ({ width, theme, themeVariation, accordion__item_count, ...args }) =>
-      template({
-        ...accordionFixture,
-        ...args,
-        accordion__items: accordion__items.slice(0, accordion__item_count),
-        accordion__width: width,
-        accordion__theme: theme,
-        accordion__theme__variation: themeVariation,
-        accordion__bg_color: true,
-      }),
+  render: renderTwig(({ width, theme, themeVariation, itemCount, ...args }) =>
+    template({
+      ...accordionFixture,
+      ...args,
+      accordion__items: accordion__items.slice(0, itemCount),
+      accordion__width: width,
+      accordion__theme: theme,
+      accordion__theme__variation: themeVariation,
+      accordion__bg_color: true,
+    }),
   ),
 };
 

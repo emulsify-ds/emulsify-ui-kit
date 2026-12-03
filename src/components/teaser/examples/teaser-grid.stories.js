@@ -10,12 +10,19 @@ import {
 } from '../../../util/storybookContainerControls.js';
 import teaserGridTwig from './_teaser-grid.twig';
 
-const themeControls = createContainerThemeControls();
-const widthControls = createContainerWidthControls();
+const themeControls = createContainerThemeControls({
+  componentName: 'Teaser Grid',
+});
+const widthControls = createContainerWidthControls({
+  componentName: 'Teaser Grid',
+});
 
 export default {
   title: 'Examples/Teaser Grid',
-  parameters: { layout: 'fullscreen' },
+  parameters: {
+    layout: 'fullscreen',
+    controls: { include: ['width', 'theme', 'themeVariation', 'columns'] },
+  },
   render: renderTwig(teaserGridTwig),
   args: {
     ...themeControls.args,
@@ -26,6 +33,11 @@ export default {
   argTypes: {
     ...themeControls.argTypes,
     ...widthControls.argTypes,
+    columns: {
+      name: 'Teaser Grid Columns',
+      control: { type: 'range', min: 1, max: 6, step: 1 },
+      table: { category: 'Appearance' },
+    },
   },
 };
 

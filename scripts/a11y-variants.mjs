@@ -94,6 +94,20 @@ const storyStates = {
     },
   ],
   'components-offcanvas--offcanvas': dialog,
+  'components-audio-player--audio-player': [
+    {
+      label: 'with transcript',
+      args: 'showTranscriptLink:!true',
+      expected:
+        '.container:has(.audio-player__transcript[href="#chime-transcript"])',
+    },
+    {
+      label: 'native playback',
+      args: 'enhanceWithJavaScript:!false',
+      expected:
+        '.container:has(.audio-player:not(.js-audio-player) audio[controls])',
+    },
+  ],
   'components-offcanvas--modal': dialog,
   'components-accordion--accordion': [
     {

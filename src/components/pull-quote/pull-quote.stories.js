@@ -61,7 +61,7 @@ export default {
     ...widthControls.argTypes,
     ...themeControls.argTypes,
     pull_quote__style: {
-      name: 'Quote Style',
+      name: 'Pull Quote Style',
       control: {
         type: 'select',
         labels: { 'quote-mark': 'Quote Mark', bar: 'Bar' },
