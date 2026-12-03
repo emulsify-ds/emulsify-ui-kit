@@ -44,7 +44,7 @@
     color-mix(in srgb, var(--clr-body) 20%, transparent);
 
   @include motion-safe {
-    animation: offcanvas-enter var(--mo-duration) var(--mo-easing);
+    animation: offcanvas-enter var(--mo-duration) var(--mo-easing-enter);
   }
 
   // stylelint-disable-next-line order/order -- Preserve the motion query before the dialog variant selectors.

@@ -17,10 +17,12 @@
     color-mix(in srgb, var(--clr-link) 6%, var(--clr-background))
   );
 
-  @include motion-safe {
-    .stats-group[data-stats-group-animate='true'] & {
-      animation: stats-group-enter var(--stats-group-duration, 0.35s) ease-out;
-    }
+  .stats-group[data-stats-group-animate='true'] & {
+    @include slide-in(
+      'bottom',
+      8,
+      $duration: var(--stats-group-duration, var(--mo-duration))
+    );
   }
 }
 
@@ -29,10 +31,4 @@
 
   margin: 0;
   color: var(--stats-group-metric, var(--clr-heading));
-}
-
-@keyframes stats-group-enter {
-  from {
-    transform: translateY(space(8));
-  }
 }

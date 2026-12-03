@@ -36,6 +36,8 @@
 }
 
 .video__placeholder {
+  @include transition((opacity, visibility), 200ms);
+
   position: absolute;
   z-index: 1;
   inset: 0;
@@ -51,12 +53,6 @@
   .image {
     block-size: 100%;
     object-fit: cover;
-  }
-
-  @include motion-safe {
-    transition:
-      opacity 200ms ease,
-      visibility 200ms;
   }
 }
 
