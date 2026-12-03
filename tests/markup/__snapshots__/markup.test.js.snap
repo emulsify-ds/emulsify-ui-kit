@@ -10852,101 +10852,205 @@ exports[`Welcome 1`] = `
   <div
     data-emulsify-twig-story=""
   >
-    <section
+    <main
       aria-labelledby="welcome-title"
       class="container container--with-bg js-container sb-welcome"
       data-align-container-intro="left"
       data-component-alignment="center"
       data-component-bg="true"
       data-component-layout="stacked"
-      data-component-spacing="two"
+      data-component-spacing="one"
       data-component-style="none"
       data-component-texture="waves"
       data-component-theme="sea-salt dark"
-      data-component-width="wide"
+      data-component-width="content"
     >
       <div
         class="container__inner sb-cover"
       >
-        <h1
-          class="sb-cover__title"
-          id="welcome-title"
-        >
-          <img
-            alt="Emulsify"
-            class="sb-cover__wordmark"
-            height="60"
-            src="./assets/images/logo-text-white.svg"
-            width="175"
-          />
-          <span>
-            UI Kit
-          </span>
-        </h1>
-        <p
-          class="sb-cover__tagline"
-        >
-          Explore Twig components, design tokens, and layout primitives.
-        </p>
-        <p
-          class="sb-cover__version"
-        >
-          Version 2.0.0
-        </p>
         <div
-          class="sb-cover__links"
+          class="sb-cover__intro"
         >
-          <a
-            class="cta cta--primary"
-            data-cta-variant="primary"
-            href="./?path=/docs/guides-getting-started--docs"
-            target="_top"
+          <p
+            class="sb-cover__version"
           >
-            <span
-              class="cta__label"
-            >
-              Get started
-            </span>
-          </a>
-          <a
-            class="cta cta--secondary"
-            data-cta-variant="secondary"
-            href="https://www.figma.com/community/file/1141071510618977331"
-            rel="noopener noreferrer"
-            target="_blank"
+            Version 2.0.0
+          </p>
+          <h1
+            class="sb-cover__title"
+            id="welcome-title"
           >
-            <span
-              class="cta__label"
-            >
-              Figma UI Kit
+            <img
+              alt="Emulsify"
+              class="sb-cover__wordmark"
+              height="60"
+              src="./assets/images/logo-text-white.svg"
+              width="175"
+            />
+            <span>
+              UI Kit
             </span>
-            <span
-              class="visually-hidden"
-            >
-               (opens in a new tab)
-            </span>
-          </a>
-          <a
-            class="cta cta--secondary"
-            data-cta-variant="secondary"
-            href="https://github.com/emulsify-ds/emulsify-ui-kit"
-            rel="noopener noreferrer"
-            target="_blank"
+          </h1>
+          <p
+            class="sb-cover__tagline"
           >
-            <span
-              class="cta__label"
+            Explore Twig components, design tokens, and layout primitives.
+          </p>
+          <div
+            class="sb-cover__links"
+          >
+            <a
+              class="cta cta--primary"
+              data-cta-variant="primary"
+              href="./?path=/docs/guides-getting-started--docs"
+              target="_top"
             >
-              GitHub
-            </span>
-            <span
-              class="visually-hidden"
+              <span
+                class="cta__label"
+              >
+                Get started
+              </span>
+            </a>
+            <a
+              class="cta cta--secondary"
+              data-cta-variant="secondary"
+              href="https://www.figma.com/community/file/1141071510618977331"
+              rel="noopener noreferrer"
+              target="_blank"
             >
-               (opens in a new tab)
-            </span>
-          </a>
+              <span
+                class="cta__label"
+              >
+                Figma UI Kit
+              </span>
+              <span
+                class="visually-hidden"
+              >
+                 (opens in a new tab)
+              </span>
+            </a>
+            <a
+              class="cta cta--secondary"
+              data-cta-variant="secondary"
+              href="https://github.com/emulsify-ds/emulsify-ui-kit"
+              rel="noopener noreferrer"
+              target="_blank"
+            >
+              <span
+                class="cta__label"
+              >
+                GitHub
+              </span>
+              <span
+                class="visually-hidden"
+              >
+                 (opens in a new tab)
+              </span>
+            </a>
+          </div>
         </div>
+        <nav
+          aria-labelledby="start-here"
+          class="sb-cover__guides"
+        >
+          <h2
+            class="sb-cover__guides-heading"
+            id="start-here"
+          >
+            Start here
+          </h2>
+          <ul
+            class="sb-cover__guides-list"
+            role="list"
+          >
+            <li>
+              <a
+                class="sb-cover__guide"
+                href="./?path=/docs/guides-theming--docs"
+                target="_top"
+              >
+                <span>
+                  Theming
+                </span>
+                <svg
+                  aria-hidden="true"
+                  class="icon"
+                  focusable="false"
+                  viewBox="0 0 48 48"
+                >
+                  <path
+                    d="M22.95 38.9q-.4-.4-.4-1.05t.4-1.05l11.3-11.3H9.5q-.65 0-1.075-.425Q8 24.65 8 24q0-.65.425-1.075Q8.85 22.5 9.5 22.5h24.75l-11.3-11.3q-.4-.4-.4-1.075 0-.675.4-1.075.4-.4 1.05-.4t1.05.4l13.9 13.9q.25.25.35.5.1.25.1.55 0 .25-.1.525t-.35.525l-13.9 13.9q-.4.4-1.05.375-.65-.025-1.05-.425Z"
+                  />
+                </svg>
+              </a>
+            </li>
+            <li>
+              <a
+                class="sb-cover__guide"
+                href="./?path=/docs/guides-accessibility--docs"
+                target="_top"
+              >
+                <span>
+                  Accessibility
+                </span>
+                <svg
+                  aria-hidden="true"
+                  class="icon"
+                  focusable="false"
+                  viewBox="0 0 48 48"
+                >
+                  <path
+                    d="M22.95 38.9q-.4-.4-.4-1.05t.4-1.05l11.3-11.3H9.5q-.65 0-1.075-.425Q8 24.65 8 24q0-.65.425-1.075Q8.85 22.5 9.5 22.5h24.75l-11.3-11.3q-.4-.4-.4-1.075 0-.675.4-1.075.4-.4 1.05-.4t1.05.4l13.9 13.9q.25.25.35.5.1.25.1.55 0 .25-.1.525t-.35.525l-13.9 13.9q-.4.4-1.05.375-.65-.025-1.05-.425Z"
+                  />
+                </svg>
+              </a>
+            </li>
+            <li>
+              <a
+                class="sb-cover__guide"
+                href="./?path=/docs/guides-migrating-to-2-0--docs"
+                target="_top"
+              >
+                <span>
+                  Migrating to 2.0
+                </span>
+                <svg
+                  aria-hidden="true"
+                  class="icon"
+                  focusable="false"
+                  viewBox="0 0 48 48"
+                >
+                  <path
+                    d="M22.95 38.9q-.4-.4-.4-1.05t.4-1.05l11.3-11.3H9.5q-.65 0-1.075-.425Q8 24.65 8 24q0-.65.425-1.075Q8.85 22.5 9.5 22.5h24.75l-11.3-11.3q-.4-.4-.4-1.075 0-.675.4-1.075.4-.4 1.05-.4t1.05.4l13.9 13.9q.25.25.35.5.1.25.1.55 0 .25-.1.525t-.35.525l-13.9 13.9q-.4.4-1.05.375-.65-.025-1.05-.425Z"
+                  />
+                </svg>
+              </a>
+            </li>
+            <li>
+              <a
+                class="sb-cover__guide"
+                href="./?path=/story/examples-home--home"
+                target="_top"
+              >
+                <span>
+                  Home example
+                </span>
+                <svg
+                  aria-hidden="true"
+                  class="icon"
+                  focusable="false"
+                  viewBox="0 0 48 48"
+                >
+                  <path
+                    d="M22.95 38.9q-.4-.4-.4-1.05t.4-1.05l11.3-11.3H9.5q-.65 0-1.075-.425Q8 24.65 8 24q0-.65.425-1.075Q8.85 22.5 9.5 22.5h24.75l-11.3-11.3q-.4-.4-.4-1.075 0-.675.4-1.075.4-.4 1.05-.4t1.05.4l13.9 13.9q.25.25.35.5.1.25.1.55 0 .25-.1.525t-.35.525l-13.9 13.9q-.4.4-1.05.375-.65-.025-1.05-.425Z"
+                  />
+                </svg>
+              </a>
+            </li>
+          </ul>
+        </nav>
       </div>
-    </section>
+    </main>
   </div>
 </DocumentFragment>
 `;
