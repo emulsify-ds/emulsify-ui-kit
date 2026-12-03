@@ -30,15 +30,6 @@ const navigationNames = {
   Main: 'Main Menu',
   Social: 'Social Navigation',
 };
-const pending = new Set([
-  'src/components/forms/forms.stories.js',
-  'src/components/header/header.stories.js',
-  'src/components/navigation/main/main.stories.js',
-  'src/components/navigation/pager/pager.stories.js',
-  'src/components/offcanvas/offcanvas.stories.js',
-  'src/components/search/search.stories.js',
-  'src/components/status/status.stories.js',
-]);
 
 function isTitleCase(label) {
   return (
@@ -79,7 +70,7 @@ const storyFiles = globSync('src/{components,layout}/**/*.stories.js', {
   exclude: ['**/examples/**'],
 }).sort();
 
-for (const file of storyFiles.filter((path) => !pending.has(path))) {
+for (const file of storyFiles) {
   const { default: meta, ...stories } = await import(resolve(root, file));
   const segment = meta.title.split('/').at(-1);
   const name = meta.title.startsWith('Components/Navigation/')

@@ -93,7 +93,21 @@ const storyStates = {
       target: '.js-video__placeholder[data-video-dismissed]',
     },
   ],
-  'components-offcanvas--offcanvas': dialog,
+  'components-offcanvas--offcanvas': [
+    dialog,
+    {
+      label: 'modal',
+      args: 'offcanvas__type:modal',
+      expected: ':has(dialog[data-offcanvas-type="modal"])',
+    },
+    {
+      label: 'modal opened',
+      args: 'offcanvas__type:modal',
+      trigger: '.js-offcanvas__trigger',
+      target: 'dialog[open]',
+      visible: true,
+    },
+  ],
   'components-audio-player--audio-player': [
     {
       label: 'with transcript',
@@ -108,7 +122,7 @@ const storyStates = {
         '.container:has(.audio-player:not(.js-audio-player) audio[controls])',
     },
   ],
-  'components-offcanvas--modal': dialog,
+
   'components-accordion--accordion': [
     {
       label: 'item opened',
@@ -123,24 +137,27 @@ const storyStates = {
       target: `.js-accordion__toggle${expanded}`,
     },
   ],
-  'components-search--disclosure': {
-    trigger: '.js-search__toggle[aria-expanded="false"]',
-    updated: expanded,
-  },
-  'components-navigation-main--main': {
-    trigger: '.js-main-nav button[aria-expanded="false"]:not([hidden])',
-    updated: expanded,
-  },
-  'components-navigation-main--compact': {
-    trigger: '.js-menu__toggle[aria-expanded="false"]:not([hidden])',
-    updated: expanded,
-    viewport: compact,
-  },
-  'components-header--compact': {
-    ...dialog,
-    trigger: '.js-header .js-offcanvas__trigger',
-    viewport: compact,
-  },
+
+  'components-navigation-main--main': [
+    {
+      trigger: '.js-main-nav button[aria-expanded="false"]:not([hidden])',
+      updated: expanded,
+    },
+    {
+      label: 'compact with long items',
+      args: 'width:narrow;longItemTitles:!true',
+      expected:
+        '[data-component-width="narrow"]:has(.js-main-nav[data-menu-mode="compact"])',
+    },
+    {
+      label: 'compact menu opened',
+      args: 'width:narrow;longItemTitles:!true',
+      trigger: '.js-menu__toggle[aria-expanded="false"]:not([hidden])',
+      updated: '[aria-expanded="true"]',
+      viewport: { width: 480, height: 800 },
+    },
+  ],
+
   'components-tabs--tabs': [
     {
       trigger: '.js-tabs__tab[aria-selected="false"]',
@@ -161,10 +178,7 @@ const storyStates = {
     expected:
       '.container--pull-quote:has(.pull-quote[data-pull-quote-image="portrait"] img)',
   },
-  'components-status--dismissible': {
-    trigger: '.js-status__dismiss',
-    target: '.js-status__message[hidden]',
-  },
+
   'components-announcement--announcement': [
     ...themeNames.map((themeName) => ({
       label: `${themeName} tint`,
@@ -331,6 +345,86 @@ const storyStates = {
       label: 'wide table',
       args: 'wideTable:!true',
       expected: '.container:has(.table thead th:nth-child(7))',
+    },
+  ],
+  'components-forms--forms': [
+    {
+      label: 'checkboxes',
+      args: 'fieldType:checkboxes',
+      expected: ':has(form input[type="checkbox"])',
+    },
+    {
+      label: 'radio buttons',
+      args: 'fieldType:radio-buttons',
+      expected: ':has(form input[type="radio"])',
+    },
+    {
+      label: 'select dropdown',
+      args: 'fieldType:select',
+      expected: ':has(form select)',
+    },
+  ],
+  'components-header--header': [
+    {
+      label: 'compact',
+      args: 'width:narrow',
+      expected: '[data-component-width="narrow"]:has(.js-header)',
+    },
+    {
+      label: 'compact menu opened',
+      args: 'width:narrow',
+      trigger: '.js-header .js-offcanvas__trigger',
+      target: 'dialog[open]',
+      visible: true,
+      viewport: { width: 480, height: 800 },
+    },
+  ],
+  'components-navigation-pager--pager': [
+    {
+      label: 'next',
+      args: 'showNext:!true',
+      expected: ':has(.pager__link--next)',
+    },
+    {
+      label: 'previous',
+      args: 'showPrevious:!true',
+      expected: ':has(.pager__link--previous)',
+    },
+    {
+      label: 'previous and next',
+      args: 'showPrevious:!true;showNext:!true',
+      expected: ':has(.pager__link--previous):has(.pager__link--next)',
+    },
+    {
+      label: 'first and last',
+      args: 'showPrevious:!true;showNext:!true;showFirstAndLast:!true',
+      expected: ':has(.pager__link--first):has(.pager__link--last)',
+    },
+  ],
+  'components-search--search': [
+    {
+      label: 'disclosure',
+      args: 'search__show_toggle:!true;search__show_label:!false',
+      expected: ':has(.js-search__toggle)',
+    },
+    {
+      label: 'disclosure opened',
+      args: 'search__show_toggle:!true;search__show_label:!false',
+      trigger: '.js-search__toggle[aria-expanded="false"]',
+      updated: '[aria-expanded="true"]',
+    },
+  ],
+  'components-status--status': [
+    {
+      label: 'dismissible',
+      args: 'status__dismissible:!true',
+      expected: ':has(.js-status__dismiss)',
+    },
+    {
+      label: 'dismissed',
+      args: 'status__dismissible:!true',
+      trigger: '.js-status__dismiss',
+      target: '.js-status__message[hidden]',
     },
   ],
 };

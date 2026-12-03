@@ -281,8 +281,18 @@ const storyFiles = [
 
 for (const storyFile of storyFiles) {
   const { default: meta, ...stories } = await import(resolve(root, storyFile));
+  // Keep the four form fixtures under their existing snapshot names.
+  const cases =
+    meta.title === 'Components/Forms'
+      ? {
+          Checkboxes: { args: { fieldType: 'checkboxes' } },
+          RadioButtons: { args: { fieldType: 'radio-buttons' } },
+          SelectDropdowns: { args: { fieldType: 'select' } },
+          TextfieldsExamples: { args: { fieldType: 'text-fields' } },
+        }
+      : stories;
   describe(meta.title, () => {
-    for (const [name, story] of Object.entries(stories)) {
+    for (const [name, story] of Object.entries(cases)) {
       test(name, () => {
         const render = story.render ?? meta.render;
         const args = fresh({ ...meta.args, ...story.args });
