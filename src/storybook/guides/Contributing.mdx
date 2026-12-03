@@ -23,6 +23,10 @@ Use Conventional Commits and run Husky's commit hooks. Include the updated stori
 
 Check newer platform features against the kit's browser support policy. [Browser support](https://github.com/emulsify-ds/emulsify-ui-kit/blob/main/AGENTS.md#browser-support)
 
+## Change the Storybook theme
+
+Update the manager and Docs palettes in `config/emulsify-core/storybook/theme-colors.js`. Keep text at 4.5:1 and control borders, focus indicators, selection states, and icons at 3:1. Use stable Storybook selectors for overrides and `./assets/` URLs for branding that works from a subpath. Run `npm run a11y` and check keyboard focus in the sidebar, toolbar, and Controls panel. [Interface theme conventions](https://github.com/emulsify-ds/emulsify-ui-kit/blob/main/AGENTS.md#interface-theme)
+
 ## Use a package when a component needs one
 
 Prefer native HTML and CSS, a Drupal library, or a focused local behavior. If a runtime package is necessary, check its compatibility and declare the tested range in both the system manifest and the root package dependencies. The CLI installs the declared dependencies when it installs the component. [Component npm package guide](https://github.com/emulsify-ds/emulsify-ui-kit/blob/main/docs/component-npm-packages.md)

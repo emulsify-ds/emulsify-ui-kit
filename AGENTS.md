@@ -23,7 +23,7 @@ Install the kit with Emulsify CLI 2.5.1 or later. [Installation commands](README
 | `npm run validate` | Run lint, component contract checks, release tests, Sass tests, and Jest. |
 | `npm run inspect:components` | Inspect components with Emulsify Core. |
 | `npm run components:index` | Regenerate the installed component index. |
-| `npm run a11y` | Build Storybook and audit default stories, dark variants, and selected views in light and dark. |
+| `npm run a11y` | Build Storybook and audit stories, light and dark variants, and contrast in the manager and Docs. |
 | `npm run tokens:build` | Transform Figma tokens and rebuild the generated token files. |
 | `npm run new:component -- <name>` | Scaffold a component, its render test, and its manifest entry. Add `--section` for a Container wrapper or `--behavior` for a documented behavior stub. |
 
@@ -100,6 +100,12 @@ Start new components with `npm run new:component -- <name>`. Replace each `TODO(
 - For components that do not render a section, pass a `withStorybookContainer()` callback to `renderTwig()`. Sections map width and theme args to their own props and enable the themed background. [Accordion](src/components/accordion/accordion.stories.js) · [Banner](src/components/banner/banner.stories.js) · [Pull Quote](src/components/pull-quote/pull-quote.stories.js)
 - When folding stories into controls, keep existing Percy snapshot names and add a11y variant scans for the former views. The standard dark audit covers views that only changed the theme variation.
 - The preview loads `once()` for Drupal behaviors and the copy helper for Base token stories. A native button with `class="js-copy-trigger"` and `data-usage` containing the code snippet enables copying and status feedback.
+
+### Interface theme
+
+Edit the manager and Docs palettes in [theme-colors.js](config/emulsify-core/storybook/theme-colors.js). The [theme test](tests/util/storybook-theme.test.js) checks 4.5:1 for text and 3:1 for control borders, focus indicators, selection states, and icons. Run `npm run a11y` to check rendered contrast in the sidebar, toolbar, Controls panel, search results, and Docs.
+
+Use document-relative asset paths such as `./assets/` in the theme, head files, and Welcome page so the build can run from a subpath. Use stable Storybook classes, IDs, roles, and ARIA attributes for CSS overrides. Scope preview overrides to Docs.
 
 ## Twig conventions
 
