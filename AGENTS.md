@@ -109,7 +109,7 @@ Use document-relative asset paths such as `./assets/` in the theme, head files, 
 
 ### Icons
 
-Use Google's Material Symbols for new SVGs by default. Record the source and license for each added icon in [the icon provenance file](assets/icons/README.md). Components → Icon previews the installed SVGs through the Icon SDC. Base → Icons → Icon Browser helps you find artwork to add. Its Storybook-only font, names, and license live in `src/util/material-symbols/`.
+Use Google's Material Symbols for new SVGs by default. Record the source and license for each added icon in [the icon provenance file](assets/icons/README.md). Components → Icon previews the installed SVGs through the Icon SDC in the selected theme's link color. Guides → Icon Browser helps you find artwork to add. Its Storybook-only font, names, and license live in `src/util/material-symbols/`.
 
 ## Twig conventions
 

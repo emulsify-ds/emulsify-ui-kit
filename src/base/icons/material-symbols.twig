@@ -92,7 +92,8 @@
       <th scope="row">
         {% include '../../util/_copy-usage.twig' with { usage: '', label: 'Icon' } only %}
       </th>
-      <td>
+      {% set material_symbols__preview_attributes = { class: bem('preview', [], 'sb-icon-table') } %}
+      <td {{ add_attributes(material_symbols__preview_attributes) }}>
         {% set material_symbols__glyph_attributes = {
           class: bem('glyph', [], material_symbols__base_class, ['js-material-symbols-glyph']),
           translate: 'no',

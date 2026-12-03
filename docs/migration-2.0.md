@@ -55,7 +55,7 @@ Update bookmarks, embeds, and other links to renamed Storybook entries. Each com
 | `components-header--compact` | `components-header--header` with Header Width set to Narrow |
 | `components-typography--headings`, `components-heading--display`, `components-heading--linked` | `components-heading--heading`. Choose Display for Heading Size or turn on Link Heading. |
 | `components-hero--background-video`, `components-hero--copy-only` | `components-hero--hero` with Media Type set to Video and Background Video on, or Media Type set to None |
-| `components-media-icons--icons`, `components-icons--icons`, `base-icons--library` | `components-icon--icon` lists the kit's SVGs. `base-icons--icon-browser` searches Google's Material Symbols. |
+| `components-media-icons--icons`, `components-icons--icons`, `base-icons--library` | `components-icon--icon` lists the kit's SVGs. `guides-icon-browser--icon-browser` searches Google's Material Symbols. |
 | `components-icon--meaningful`, `components-icon--decorative` | `components-icon--icon`. See `components-icon--docs` for meaningful and decorative use. |
 | `components-media-image--image`, `components-image--figure`, `components-image--decorative` | `components-image--image`. Use Show Caption and Show Copyright for the figure. The Image docs and render tests cover decorative images. |
 | `components-link-group--boxes` | `components-link-group--link-group` with Link Group Display set to Boxes |

@@ -54,7 +54,7 @@ const bannerStory = 'components-banner--banner';
 const bannerTexture =
   '.container--banner[data-component-bg="true"][data-component-texture="dot-grid"]';
 const bannerPreview = { expected: bannerTexture, texture: true };
-const iconBrowserStory = 'base-icons--icon-browser';
+const iconBrowserStory = 'guides-icon-browser--icon-browser';
 const iconBrowserReady = {
   variations: [null],
   ready: '.js-material-symbols-browser[data-ready]',

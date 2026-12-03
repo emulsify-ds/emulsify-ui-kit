@@ -7,7 +7,7 @@ import { initMaterialSymbolsBrowser } from '../../util/material-symbols-browser.
 import materialSymbols from './material-symbols.twig';
 
 export default {
-  title: 'Base/Icons',
+  title: 'Guides/Icon Browser',
   render: renderTwig(materialSymbols),
 };
 

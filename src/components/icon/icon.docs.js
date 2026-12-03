@@ -7,7 +7,7 @@ export default {
     component: `
 ## Overview
 
-Icon renders an SVG glyph from the UI Kit's icon assets. The Icon story lists every SVG in \`assets/icons/\` with a themed preview and a button that copies its Twig include.
+Icon renders an SVG glyph from the UI Kit's icon assets. The Icon story lists every SVG in \`assets/icons/\` with a preview in the selected theme's link color and a button that copies its Twig include.
 
 ## Anatomy & composition
 
@@ -36,7 +36,7 @@ Use familiar symbols and add visible text when a symbol may have more than one m
 
 ### Add a Material Symbol
 
-1. Search the Icon Browser under Base → Icons.
+1. Search the Icon Browser under Guides.
 2. Select **Open SVG** for the symbol you want.
 3. Save the artwork in \`assets/icons/\` with a kebab-case filename, such as \`arrow-forward.svg\`. Record its source and license in \`assets/icons/README.md\`.
 4. Use the row's copy button for the Twig include, or pass the filename without \`.svg\` as \`icon__name\`.

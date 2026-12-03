@@ -63,4 +63,6 @@
 
 .sb-icon-table__preview {
   --icon-size: #{space(40)};
+
+  color: var(--clr-link);
 }
