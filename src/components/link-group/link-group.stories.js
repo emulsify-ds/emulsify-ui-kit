@@ -1,5 +1,5 @@
 /**
- * @file Presents Components/Link Group examples in Storybook.
+ * @file Presents the Link Group component controls in Storybook.
  */
 
 import { renderTwig } from '@emulsify/core/storybook';
@@ -12,40 +12,72 @@ import schema from './link-group.component.yml';
 import docs from './link-group.docs.js';
 import template from './link-group.twig';
 
-const widthControls = createContainerWidthControls();
-const themeControls = createContainerThemeControls();
+const widthControls = createContainerWidthControls({
+  componentName: 'Link Group',
+  defaultWidth: schema.props.properties.link_group__width.default,
+});
+const themeControls = createContainerThemeControls({
+  componentName: 'Link Group',
+});
+const { link_group__display, link_group__alignment, ...fixture } =
+  argsFromSchema(schema.props);
 
 export default {
   title: 'Components/Link Group',
   tags: ['autodocs'],
-  parameters: { docs },
-  render: renderTwig(({ themeVariation, ...args }) =>
-    template({ ...args, link_group__theme__variation: themeVariation }),
+  parameters: {
+    docs,
+    percy: {
+      additionalSnapshots: [
+        {
+          name: 'Components/Link Group: Boxes',
+          args: { link_group__display: 'boxes', width: 'wide' },
+        },
+      ],
+    },
+  },
+  render: renderTwig(({ width, theme, themeVariation, ...args }) =>
+    template({
+      ...fixture,
+      ...args,
+      link_group__width: width,
+      link_group__theme: theme,
+      link_group__theme__variation: themeVariation,
+      link_group__bg_color: true,
+      link_group__nav_label:
+        args.link_group__display === 'boxes'
+          ? 'Library resources'
+          : fixture.link_group__nav_label,
+    }),
   ),
   args: {
-    ...argsFromSchema(schema.props),
-    link_group__width: widthControls.args.width,
-    link_group__theme: themeControls.args.theme,
-    themeVariation: themeControls.args.themeVariation,
-    link_group__bg_color: true,
+    ...widthControls.args,
+    ...themeControls.args,
+    link_group__display,
+    link_group__alignment,
   },
   argTypes: {
-    link_group__width: widthControls.argTypes.width,
-    link_group__theme: themeControls.argTypes.theme,
-    themeVariation: themeControls.argTypes.themeVariation,
+    ...widthControls.argTypes,
+    ...themeControls.argTypes,
     link_group__display: {
-      control: 'select',
+      name: 'Link Group Display',
+      control: {
+        type: 'select',
+        labels: { button: 'Buttons', boxes: 'Boxes' },
+      },
       options: ['button', 'boxes'],
+      table: { category: 'Appearance' },
+    },
+    link_group__alignment: {
+      name: 'Link Group Alignment',
+      control: {
+        type: 'select',
+        labels: { left: 'Left', center: 'Center', right: 'Right' },
+      },
+      options: ['left', 'center', 'right'],
+      table: { category: 'Appearance' },
     },
   },
 };
 
 export const LinkGroup = {};
-
-export const Boxes = {
-  args: {
-    link_group__display: 'boxes',
-    link_group__width: 'wide',
-    link_group__nav_label: 'Library resources',
-  },
-};

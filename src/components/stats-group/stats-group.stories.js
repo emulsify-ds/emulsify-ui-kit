@@ -1,5 +1,5 @@
 /**
- * @file Presents Components/Stats Group examples in Storybook.
+ * @file Presents the Stats Group component controls in Storybook.
  */
 
 import { renderTwig } from '@emulsify/core/storybook';
@@ -12,36 +12,79 @@ import schema from './stats-group.component.yml';
 import docs from './stats-group.docs.js';
 import template from './stats-group.twig';
 
-const widthControls = createContainerWidthControls();
-const themeControls = createContainerThemeControls();
+const widthControls = createContainerWidthControls({
+  componentName: 'Stats Group',
+  defaultWidth: schema.props.properties.stats_group__width.default,
+});
+const themeControls = createContainerThemeControls({
+  componentName: 'Stats Group',
+});
+const {
+  stats_group__grid_columns,
+  stats_group__alignment,
+  stats_group__animate,
+  ...fixture
+} = argsFromSchema(schema.props);
 
 export default {
   title: 'Components/Stats Group',
   tags: ['autodocs'],
-  parameters: { docs },
-  render: renderTwig(({ themeVariation, ...args }) =>
-    template({ ...args, stats_group__theme__variation: themeVariation }),
+  parameters: {
+    docs,
+    percy: {
+      args: { width: 'wide' },
+      additionalSnapshots: [
+        {
+          name: 'Components/Stats Group: Dark',
+          args: { themeVariation: 'dark', width: 'wide' },
+        },
+      ],
+    },
+  },
+  render: renderTwig(({ width, theme, themeVariation, ...args }) =>
+    template({
+      ...fixture,
+      ...args,
+      stats_group__width: width,
+      stats_group__theme: theme,
+      stats_group__theme__variation: themeVariation,
+      stats_group__bg_color: true,
+    }),
   ),
   args: {
-    ...argsFromSchema(schema.props),
-    stats_group__width: 'wide',
-    stats_group__theme: themeControls.args.theme,
-    themeVariation: themeControls.args.themeVariation,
-    stats_group__bg_color: true,
+    ...widthControls.args,
+    ...themeControls.args,
+    stats_group__grid_columns,
+    stats_group__alignment,
+    stats_group__animate,
   },
   argTypes: {
-    stats_group__width: widthControls.argTypes.width,
-    stats_group__theme: themeControls.argTypes.theme,
-    themeVariation: themeControls.argTypes.themeVariation,
+    ...widthControls.argTypes,
+    ...themeControls.argTypes,
     stats_group__grid_columns: {
-      control: 'select',
+      name: 'Stats Group Columns',
+      control: {
+        type: 'select',
+        labels: { 1: '1', 2: '2', 3: '3', 4: '4', 5: '5', 6: '6' },
+      },
       options: [1, 2, 3, 4, 5, 6],
+      table: { category: 'Appearance' },
+    },
+    stats_group__alignment: {
+      name: 'Stats Group Alignment',
+      control: {
+        type: 'select',
+        labels: { left: 'Left', center: 'Center', right: 'Right' },
+      },
+      options: ['left', 'center', 'right'],
+      table: { category: 'Appearance' },
+    },
+    stats_group__animate: {
+      name: 'Animate Numbers',
+      control: 'boolean',
+      table: { category: 'Behavior' },
     },
   },
 };
 
 export const StatsGroup = {};
-
-export const Dark = {
-  args: { themeVariation: 'dark' },
-};

@@ -141,10 +141,16 @@ const storyStates = {
     trigger: '.js-header .js-offcanvas__trigger',
     viewport: compact,
   },
-  'components-tabs--tabs': {
-    trigger: '.js-tabs__tab[aria-selected="false"]',
-    updated: '[aria-selected="true"]',
-  },
+  'components-tabs--tabs': [
+    {
+      trigger: '.js-tabs__tab[aria-selected="false"]',
+      updated: '[aria-selected="true"]',
+    },
+    {
+      label: 'narrow',
+      args: 'width:narrow;showHeading:!false;tabs__active:access',
+    },
+  ],
   'components-video--video': {
     trigger: '.js-video__play',
     target: '.js-video__placeholder[data-video-dismissed]',
@@ -169,6 +175,51 @@ const storyStates = {
       label: 'dismissed',
       trigger: '.js-announcement__dismiss',
       target: '.js-announcement[hidden]',
+    },
+  ],
+  'components-aside--aside': [
+    { label: 'split actions', args: 'aside__ctas_placement:split' },
+    {
+      label: 'embedded',
+      args: 'aside__element:div;showLabel:!false;showActions:!false',
+    },
+  ],
+  'components-callout--callout': [
+    { label: 'single action', args: 'showSecondaryCta:!false' },
+  ],
+  'components-embed--embed': [
+    { label: 'map', args: 'embedSource:map;embed__ratio:4-3' },
+  ],
+  'components-hero--hero': [
+    {
+      label: 'background video',
+      args: 'hero__media_type:video;hero__height:tall;hero__media_alignment:left;hero__video__background:!true;showSecondaryCta:!false',
+    },
+    { label: 'copy only', args: 'hero__media_type:none;width:narrow' },
+  ],
+  'components-link-group--link-group': [
+    { label: 'boxes', args: 'link_group__display:boxes;width:wide' },
+  ],
+  'components-media-box--media-box': [
+    { label: 'video', args: 'media_box__type:video;width:narrow' },
+  ],
+  'components-page-title--page-title': [
+    {
+      label: 'with breadcrumbs',
+      args: 'showBreadcrumbs:!true;showOverline:!false;showSubheading:!false;showPrimaryCta:!false',
+    },
+    {
+      label: 'with media',
+      args: 'showMedia:!true;showOverline:!false;showPrimaryCta:!false',
+    },
+  ],
+  'components-resource-list--resource-list': [
+    { label: 'links only', args: 'showHeading:!false;showItemDetails:!false' },
+  ],
+  'layout-grid--grid': [
+    {
+      label: 'focus',
+      args: 'grid__type:focus;grid__column_focus:2;grid__alignment:center',
     },
   ],
 };
