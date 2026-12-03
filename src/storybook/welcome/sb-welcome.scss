@@ -20,10 +20,46 @@
   );
 }
 
-.sb-welcome[data-component-texture='waves']::before {
-  // Let the tile settle once while the fade mask stays in place.
+.sb-cover__motion {
+  cursor: pointer;
+  display: none;
+  gap: space(8);
+  align-items: center;
+  min-block-size: space(32);
+  font-size: font-size('caption');
+  color: var(--clr-heading);
+}
+
+.sb-cover__pause {
+  @include focus;
+
+  inline-size: space(16);
+  block-size: space(16);
+  margin: 0;
+  accent-color: var(--clr-link);
+  box-shadow: 0 0 0 var(--bw-sm) var(--clr-link);
+}
+
+// Loop only where the texture can render and the checkbox can pause it.
+@supports (mask-composite: intersect) and selector(:has(*)) {
   @include motion-safe {
-    animation: sb-welcome-wave-drift 4s ease-in-out;
+    .sb-welcome[data-component-texture='waves']::before {
+      animation: sb-welcome-wave-drift 4s ease-in-out infinite alternate;
+    }
+
+    .sb-welcome:has(.sb-cover__pause:checked)::before {
+      animation-play-state: paused;
+    }
+
+    .sb-cover__motion {
+      display: inline-flex;
+    }
+  }
+
+  @media print, (forced-colors: active) {
+    .sb-cover__motion {
+      display: none;
+    }
   }
 }
 
@@ -51,6 +87,13 @@
     display: grid;
     gap: space(20);
     justify-items: start;
+  }
+
+  &__meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: space(16);
+    align-items: center;
   }
 
   .sb-cover__title {

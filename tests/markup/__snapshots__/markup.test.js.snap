@@ -10871,11 +10871,26 @@ exports[`Welcome 1`] = `
         <div
           class="sb-cover__intro"
         >
-          <p
-            class="sb-cover__version"
+          <div
+            class="sb-cover__meta"
           >
-            Version 2.0.0
-          </p>
+            <p
+              class="sb-cover__version"
+            >
+              Version 2.0.0
+            </p>
+            <label
+              class="sb-cover__motion"
+            >
+              <input
+                class="sb-cover__pause"
+                type="checkbox"
+              />
+              <span>
+                Pause Waves
+              </span>
+            </label>
+          </div>
           <h1
             class="sb-cover__title"
             id="welcome-title"
