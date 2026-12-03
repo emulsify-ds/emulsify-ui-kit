@@ -17,20 +17,8 @@
 {% set cover__content %}
   {% set cover__intro_attributes = { class: bem('intro', [], cover__base_class) } %}
   <div {{ add_attributes(cover__intro_attributes) }}>
-    {% set cover__meta_attributes = { class: bem('meta', [], cover__base_class) } %}
-    <div {{ add_attributes(cover__meta_attributes) }}>
-      {% set cover__version_attributes = { class: bem('version', [], cover__base_class) } %}
-      <p {{ add_attributes(cover__version_attributes) }}>Version {{ cover__version|e }}</p>
-      {% set cover__motion_attributes = { class: bem('motion', [], cover__base_class) } %}
-      <label {{ add_attributes(cover__motion_attributes) }}>
-        {% set cover__pause_attributes = {
-          class: bem('pause', [], cover__base_class),
-          type: 'checkbox',
-        } %}
-        <input {{ add_attributes(cover__pause_attributes) }}>
-        <span>Pause Waves</span>
-      </label>
-    </div>
+    {% set cover__version_attributes = { class: bem('version', [], cover__base_class) } %}
+    <p {{ add_attributes(cover__version_attributes) }}>Version {{ cover__version|e }}</p>
 
     {% set cover__title_attributes = {
       class: bem('title', [], cover__base_class),

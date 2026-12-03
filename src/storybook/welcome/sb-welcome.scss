@@ -20,60 +20,15 @@
   );
 }
 
-.sb-cover__motion {
-  cursor: pointer;
-  display: none;
-  gap: space(8);
-  align-items: center;
-  min-block-size: space(32);
-  font-size: font-size('caption');
-  color: var(--clr-heading);
-}
-
-.sb-cover__pause {
-  @include focus;
-
-  inline-size: space(16);
-  block-size: space(16);
-  margin: 0;
-  accent-color: var(--clr-link);
-  box-shadow: 0 0 0 var(--bw-sm) var(--clr-link);
-}
-
-// Loop only where the texture can render and the checkbox can pause it.
-@supports (mask-composite: intersect) and selector(:has(*)) {
-  @include motion-safe {
-    .sb-welcome[data-component-texture='waves']::before {
-      animation: sb-welcome-wave-drift 4s ease-in-out infinite alternate;
+.sb-welcome-waves .sb-welcome[data-component-texture='waves']::before {
+  @media screen and (any-hover: hover) and (any-pointer: fine) {
+    @include motion-safe {
+      // Move the wave tile while keeping the fade mask fixed.
+      mask-position:
+        var(--sb-waves-position, 0 0),
+        0 0;
+      transition: mask-position 0.2s ease-out;
     }
-
-    .sb-welcome:has(.sb-cover__pause:checked)::before {
-      animation-play-state: paused;
-    }
-
-    .sb-cover__motion {
-      display: inline-flex;
-    }
-  }
-
-  @media print, (forced-colors: active) {
-    .sb-cover__motion {
-      display: none;
-    }
-  }
-}
-
-@keyframes sb-welcome-wave-drift {
-  from {
-    mask-position:
-      calc(space(80) * -1) calc(space(40) * -1),
-      0 0;
-  }
-
-  to {
-    mask-position:
-      0 0,
-      0 0;
   }
 }
 
@@ -87,13 +42,6 @@
     display: grid;
     gap: space(20);
     justify-items: start;
-  }
-
-  &__meta {
-    display: flex;
-    flex-wrap: wrap;
-    gap: space(16);
-    align-items: center;
   }
 
   .sb-cover__title {
