@@ -59,7 +59,26 @@ const iconBrowserReady = {
   variations: [null],
   ready: '.js-material-symbols-browser[data-ready]',
 };
+const motionStory = 'base-motion--motion';
+const motionPreview = { variations: [null] };
+const motionPanelOpen = '.js-motion-panel[data-motion-state="open"]';
 const storyStates = {
+  [motionStory]: [
+    { ...motionPreview, label: 'motion demos' },
+    {
+      ...motionPreview,
+      label: 'panel opened',
+      trigger: '.js-motion-toggle',
+      target: motionPanelOpen,
+      settled: motionPanelOpen,
+    },
+    {
+      ...motionPreview,
+      label: 'entrance played',
+      trigger: '.js-motion-entrance-button',
+      target: '.js-motion-entrance[data-motion-played="true"]',
+    },
+  ],
   [iconBrowserStory]: [
     { ...iconBrowserReady, label: 'icon browser loaded' },
     {
@@ -624,6 +643,13 @@ async function audit(browser, page, baseUrl, { id, theme, state }, signal) {
         signal,
       });
     }
+    if (state.settled) {
+      await page.$eval(state.settled, (element) =>
+        Promise.allSettled(
+          element.getAnimations().map((animation) => animation.finished),
+        ),
+      );
+    }
   }
 
   const { issues } = await pa11y(url.href, {
@@ -659,10 +685,10 @@ let browser;
 try {
   // Banner ships with a mask in its default story, so its default audit uses
   // the same texture contrast review as the themed variants below.
-  // The catalogue waits for the preview font before its dedicated scans.
+  // The catalogue and motion demos have their own default and interactive scans.
   await lintReportAndExit(
     resolvePa11yStoryIds().filter(
-      (id) => id !== bannerStory && id !== iconBrowserStory,
+      (id) => ![bannerStory, iconBrowserStory, motionStory].includes(id),
     ),
     { baseUrl: `${server.baseUrl}/iframe.html` },
   );
