@@ -3686,708 +3686,135 @@ exports[`Base/Colors SeaSalt 1`] = `
 </DocumentFragment>
 `;
 
-exports[`Base/Icons Library 1`] = `
+exports[`Base/Icons MaterialIconsLibrary 1`] = `
 <DocumentFragment>
   <div
     data-emulsify-twig-story=""
   >
-    <div
-      class="container container--with-bg"
-      data-component-alignment="center"
-      data-component-bg="true"
-      data-component-spacing="one"
+    <section
+      class="js-material-symbols-browser sb-material-symbols sb-token-story"
       data-component-theme="cast-iron light"
-      data-component-width="content"
     >
-      <div
-        class="container__inner"
-      >
-        <section
-          class="sb-icon-gallery"
+      <h1>
+        Material Icons Library
+      </h1>
+      <p>
+        Find a Material Symbol to add to the kit. The Icon component renders the SVG files in 
+        <code>
+          assets/icons
+        </code>
+        .
+      </p>
+      <ol>
+        <li>
+          Search by icon name.
+        </li>
+        <li>
+          Use 
+          <strong>
+            Open SVG
+          </strong>
+           to view the file in a new tab.
+        </li>
+        <li>
+          Save it in 
+          <code>
+            assets/icons
+          </code>
+           with a kebab-case filename, such as 
+          <code>
+            arrow-forward.svg
+          </code>
+          .
+        </li>
+        <li>
+          Use the name’s copy button to copy its Twig include.
+        </li>
+      </ol>
+      <p>
+        <a
+          href="https://developers.google.com/fonts/docs/material_symbols"
         >
-          <h1>
-            Icons
-          </h1>
-          <p>
-            Select a filename to copy its Twig include.
-          </p>
-          <table
-            class="sb-icon-table"
+          Material Symbols
+        </a>
+         by Google, under the 
+        <a
+          href="https://www.apache.org/licenses/LICENSE-2.0"
+        >
+          Apache License 2.0
+        </a>
+        .
+      </p>
+      <div
+        class="sb-material-symbols__controls"
+      >
+        <label
+          class="sb-material-symbols__search"
+        >
+           Search icons 
+          <input
+            class="js-material-symbols-search sb-material-symbols__input"
+            type="search"
+          />
+        </label>
+        <div
+          class="sb-material-symbols__pager"
+        >
+          <button
+            class="js-material-symbols-previous sb-material-symbols__page-button"
+            disabled=""
+            type="button"
           >
-            <caption>
-              Icons in assets/icons
-            </caption>
-            <thead>
-              <tr>
-                <th
-                  scope="col"
-                >
-                  Name
-                </th>
-                <th
-                  scope="col"
-                >
-                  Preview
-                </th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <th
-                  scope="row"
-                >
-                  <button
-                    aria-label="Copy angle-down"
-                    class="js-copy-trigger sb-copy-trigger"
-                    data-usage="{{ include('emulsify-ui-kit:icon', { icon__name: 'angle-down' }, with_context: false) }}"
-                    type="button"
-                  >
-                    <code
-                      class="sb-custom-property-name"
-                    >
-                      angle-down
-                    </code>
-                  </button>
-                </th>
-                <td
-                  class="sb-icon-table__preview"
-                >
-                  <svg
-                    aria-hidden="true"
-                    class="icon"
-                    focusable="false"
-                    viewBox="0 -960 960 960"
-                  >
-                    <path
-                      d="M480-345 240-585l56-56 184 184 184-184 56 56-240 240Z"
-                    />
-                  </svg>
-                </td>
-              </tr>
-              <tr>
-                <th
-                  scope="row"
-                >
-                  <button
-                    aria-label="Copy arrow-left"
-                    class="js-copy-trigger sb-copy-trigger"
-                    data-usage="{{ include('emulsify-ui-kit:icon', { icon__name: 'arrow-left' }, with_context: false) }}"
-                    type="button"
-                  >
-                    <code
-                      class="sb-custom-property-name"
-                    >
-                      arrow-left
-                    </code>
-                  </button>
-                </th>
-                <td
-                  class="sb-icon-table__preview"
-                >
-                  <svg
-                    aria-hidden="true"
-                    class="icon"
-                    focusable="false"
-                    viewBox="0 -960 960 960"
-                  >
-                    <path
-                      d="m313-440 224 224-57 56-320-320 320-320 57 56-224 224h487v80H313Z"
-                    />
-                  </svg>
-                </td>
-              </tr>
-              <tr>
-                <th
-                  scope="row"
-                >
-                  <button
-                    aria-label="Copy arrow-right"
-                    class="js-copy-trigger sb-copy-trigger"
-                    data-usage="{{ include('emulsify-ui-kit:icon', { icon__name: 'arrow-right' }, with_context: false) }}"
-                    type="button"
-                  >
-                    <code
-                      class="sb-custom-property-name"
-                    >
-                      arrow-right
-                    </code>
-                  </button>
-                </th>
-                <td
-                  class="sb-icon-table__preview"
-                >
-                  <svg
-                    aria-hidden="true"
-                    class="icon"
-                    focusable="false"
-                    viewBox="0 -960 960 960"
-                  >
-                    <path
-                      d="M647-440H160v-80h487L423-744l57-56 320 320-320 320-57-56 224-224Z"
-                    />
-                  </svg>
-                </td>
-              </tr>
-              <tr>
-                <th
-                  scope="row"
-                >
-                  <button
-                    aria-label="Copy chevron-down"
-                    class="js-copy-trigger sb-copy-trigger"
-                    data-usage="{{ include('emulsify-ui-kit:icon', { icon__name: 'chevron-down' }, with_context: false) }}"
-                    type="button"
-                  >
-                    <code
-                      class="sb-custom-property-name"
-                    >
-                      chevron-down
-                    </code>
-                  </button>
-                </th>
-                <td
-                  class="sb-icon-table__preview"
-                >
-                  <svg
-                    aria-hidden="true"
-                    class="icon"
-                    focusable="false"
-                    viewBox="0 -960 960 960"
-                  >
-                    <path
-                      d="M480-345 240-585l56-56 184 184 184-184 56 56-240 240Z"
-                    />
-                  </svg>
-                </td>
-              </tr>
-              <tr>
-                <th
-                  scope="row"
-                >
-                  <button
-                    aria-label="Copy chevron-left"
-                    class="js-copy-trigger sb-copy-trigger"
-                    data-usage="{{ include('emulsify-ui-kit:icon', { icon__name: 'chevron-left' }, with_context: false) }}"
-                    type="button"
-                  >
-                    <code
-                      class="sb-custom-property-name"
-                    >
-                      chevron-left
-                    </code>
-                  </button>
-                </th>
-                <td
-                  class="sb-icon-table__preview"
-                >
-                  <svg
-                    aria-hidden="true"
-                    class="icon"
-                    focusable="false"
-                    viewBox="0 -960 960 960"
-                  >
-                    <path
-                      d="M560-240 320-480l240-240 56 56-184 184 184 184-56 56Z"
-                    />
-                  </svg>
-                </td>
-              </tr>
-              <tr>
-                <th
-                  scope="row"
-                >
-                  <button
-                    aria-label="Copy chevron-right"
-                    class="js-copy-trigger sb-copy-trigger"
-                    data-usage="{{ include('emulsify-ui-kit:icon', { icon__name: 'chevron-right' }, with_context: false) }}"
-                    type="button"
-                  >
-                    <code
-                      class="sb-custom-property-name"
-                    >
-                      chevron-right
-                    </code>
-                  </button>
-                </th>
-                <td
-                  class="sb-icon-table__preview"
-                >
-                  <svg
-                    aria-hidden="true"
-                    class="icon"
-                    focusable="false"
-                    viewBox="0 -960 960 960"
-                  >
-                    <path
-                      d="M504-480 320-664l56-56 240 240-240 240-56-56 184-184Z"
-                    />
-                  </svg>
-                </td>
-              </tr>
-              <tr>
-                <th
-                  scope="row"
-                >
-                  <button
-                    aria-label="Copy circle-info"
-                    class="js-copy-trigger sb-copy-trigger"
-                    data-usage="{{ include('emulsify-ui-kit:icon', { icon__name: 'circle-info' }, with_context: false) }}"
-                    type="button"
-                  >
-                    <code
-                      class="sb-custom-property-name"
-                    >
-                      circle-info
-                    </code>
-                  </button>
-                </th>
-                <td
-                  class="sb-icon-table__preview"
-                >
-                  <svg
-                    aria-hidden="true"
-                    class="icon"
-                    focusable="false"
-                    viewBox="0 -960 960 960"
-                  >
-                    <path
-                      d="M440-280h80v-240h-80v240Zm40-320q17 0 28.5-11.5T520-640q0-17-11.5-28.5T480-680q-17 0-28.5 11.5T440-640q0 17 11.5 28.5T480-600Zm0 520q-83 0-156-31.5T197-197q-54-54-85.5-127T80-480q0-83 31.5-156T197-763q54-54 127-85.5T480-880q83 0 156 31.5T763-763q54 54 85.5 127T880-480q0 83-31.5 156T763-197q-54 54-127 85.5T480-80Zm0-80q134 0 227-93t93-227q0-134-93-227t-227-93q-134 0-227 93t-93 227q0 134 93 227t227 93Zm0-320Z"
-                    />
-                  </svg>
-                </td>
-              </tr>
-              <tr>
-                <th
-                  scope="row"
-                >
-                  <button
-                    aria-label="Copy close"
-                    class="js-copy-trigger sb-copy-trigger"
-                    data-usage="{{ include('emulsify-ui-kit:icon', { icon__name: 'close' }, with_context: false) }}"
-                    type="button"
-                  >
-                    <code
-                      class="sb-custom-property-name"
-                    >
-                      close
-                    </code>
-                  </button>
-                </th>
-                <td
-                  class="sb-icon-table__preview"
-                >
-                  <svg
-                    aria-hidden="true"
-                    class="icon"
-                    focusable="false"
-                    viewBox="0 -960 960 960"
-                  >
-                    <path
-                      d="m336-280 144-144 144 144 56-56-144-144 144-144-56-56-144 144-144-144-56 56 144 144-144 144 56 56ZM480-80q-83 0-156-31.5T197-197q-54-54-85.5-127T80-480q0-83 31.5-156T197-763q54-54 127-85.5T480-880q83 0 156 31.5T763-763q54 54 85.5 127T880-480q0 83-31.5 156T763-197q-54 54-127 85.5T480-80Zm0-80q134 0 227-93t93-227q0-134-93-227t-227-93q-134 0-227 93t-93 227q0 134 93 227t227 93Zm0-320Z"
-                    />
-                  </svg>
-                </td>
-              </tr>
-              <tr>
-                <th
-                  scope="row"
-                >
-                  <button
-                    aria-label="Copy facebook"
-                    class="js-copy-trigger sb-copy-trigger"
-                    data-usage="{{ include('emulsify-ui-kit:icon', { icon__name: 'facebook' }, with_context: false) }}"
-                    type="button"
-                  >
-                    <code
-                      class="sb-custom-property-name"
-                    >
-                      facebook
-                    </code>
-                  </button>
-                </th>
-                <td
-                  class="sb-icon-table__preview"
-                >
-                  <svg
-                    aria-hidden="true"
-                    class="icon"
-                    focusable="false"
-                    viewBox="0 0 264 512"
-                  >
-                    <path
-                      d="M76.7 512V283H0v-91h76.7v-71.7C76.7 42.4 124.3 0 193.8 0c33.3 0 61.9 2.5 70.2 3.6V85h-48.2c-37.8 0-45.1 18-45.1 44.3V192H256l-11.7 91h-73.6v229"
-                    />
-                  </svg>
-                </td>
-              </tr>
-              <tr>
-                <th
-                  scope="row"
-                >
-                  <button
-                    aria-label="Copy instagram"
-                    class="js-copy-trigger sb-copy-trigger"
-                    data-usage="{{ include('emulsify-ui-kit:icon', { icon__name: 'instagram' }, with_context: false) }}"
-                    type="button"
-                  >
-                    <code
-                      class="sb-custom-property-name"
-                    >
-                      instagram
-                    </code>
-                  </button>
-                </th>
-                <td
-                  class="sb-icon-table__preview"
-                >
-                  <svg
-                    aria-hidden="true"
-                    class="icon"
-                    focusable="false"
-                    viewBox="0 0 448 512"
-                  >
-                    <path
-                      d="M224.1 141c-63.6 0-114.9 51.3-114.9 114.9s51.3 114.9 114.9 114.9S339 319.5 339 255.9 287.7 141 224.1 141zm0 189.6c-41.1 0-74.7-33.5-74.7-74.7s33.5-74.7 74.7-74.7 74.7 33.5 74.7 74.7-33.6 74.7-74.7 74.7zm146.4-194.3c0 14.9-12 26.8-26.8 26.8-14.9 0-26.8-12-26.8-26.8s12-26.8 26.8-26.8 26.8 12 26.8 26.8zm76.1 27.2c-1.7-35.9-9.9-67.7-36.2-93.9-26.2-26.2-58-34.4-93.9-36.2-37-2.1-147.9-2.1-184.9 0-35.8 1.7-67.6 9.9-93.9 36.1s-34.4 58-36.2 93.9c-2.1 37-2.1 147.9 0 184.9 1.7 35.9 9.9 67.7 36.2 93.9s58 34.4 93.9 36.2c37 2.1 147.9 2.1 184.9 0 35.9-1.7 67.7-9.9 93.9-36.2 26.2-26.2 34.4-58 36.2-93.9 2.1-37 2.1-147.8 0-184.8zM398.8 388c-7.8 19.6-22.9 34.7-42.6 42.6-29.5 11.7-99.5 9-132.1 9s-102.7 2.6-132.1-9c-19.6-7.8-34.7-22.9-42.6-42.6-11.7-29.5-9-99.5-9-132.1s-2.6-102.7 9-132.1c7.8-19.6 22.9-34.7 42.6-42.6 29.5-11.7 99.5-9 132.1-9s102.7-2.6 132.1 9c19.6 7.8 34.7 22.9 42.6 42.6 11.7 29.5 9 99.5 9 132.1s2.7 102.7-9 132.1z"
-                    />
-                  </svg>
-                </td>
-              </tr>
-              <tr>
-                <th
-                  scope="row"
-                >
-                  <button
-                    aria-label="Copy linkedin"
-                    class="js-copy-trigger sb-copy-trigger"
-                    data-usage="{{ include('emulsify-ui-kit:icon', { icon__name: 'linkedin' }, with_context: false) }}"
-                    type="button"
-                  >
-                    <code
-                      class="sb-custom-property-name"
-                    >
-                      linkedin
-                    </code>
-                  </button>
-                </th>
-                <td
-                  class="sb-icon-table__preview"
-                >
-                  <svg
-                    aria-hidden="true"
-                    class="icon"
-                    focusable="false"
-                    viewBox="0 0 22 22"
-                  >
-                    <path
-                      d="M97.7475763,18.7469652 L94.4847635,18.7469652 L94.4847635,13.64099 C94.4847635,12.4236229 94.4639851,10.8573016 92.7894942,10.8573016 C91.0911692,10.8573016 90.8320509,12.1840607 90.8320509,13.5542098 L90.8320509,18.7469652 L87.5729048,18.7469652 L87.5729048,8.24778466 L90.7006584,8.24778466 L90.7006584,9.68332454 L90.7458818,9.68332454 C91.181005,8.85769049 92.2455902,7.9874441 93.8326898,7.9874441 C97.1370594,7.9874441 97.7475763,10.1612267 97.7475763,12.9889164 L97.7475763,18.7469652 Z M83.8939137,6.81346704 C82.8458291,6.81346704 82.0006389,5.96583238 82.0006389,4.92080336 C82.0006389,3.87638546 82.8458291,3.0287508 83.8939137,3.0287508 C84.9377205,3.0287508 85.784744,3.87638546 85.784744,4.92080336 C85.784744,5.96583238 84.9377205,6.81346704 83.8939137,6.81346704 Z M82.2597572,18.7469652 L85.5262368,18.7469652 L85.5262368,8.24778466 L82.2597572,8.24778466 L82.2597572,18.7469652 Z M99.3725659,0 L80.6225451,0 C79.7272424,0 79,0.710130837 79,1.58648851 L79,20.4129004 C79,21.289258 79.7272424,22.0006111 80.6225451,22.0006111 L99.3725659,22.0006111 C100.269702,22.0006111 101,21.289258 101,20.4129004 L101,1.58648851 C101,0.710130837 100.269702,0 99.3725659,0 L99.3725659,0 Z"
-                      fill="currentColor"
-                      fill-rule="evenodd"
-                      transform="translate(-79)"
-                    />
-                  </svg>
-                </td>
-              </tr>
-              <tr>
-                <th
-                  scope="row"
-                >
-                  <button
-                    aria-label="Copy menu"
-                    class="js-copy-trigger sb-copy-trigger"
-                    data-usage="{{ include('emulsify-ui-kit:icon', { icon__name: 'menu' }, with_context: false) }}"
-                    type="button"
-                  >
-                    <code
-                      class="sb-custom-property-name"
-                    >
-                      menu
-                    </code>
-                  </button>
-                </th>
-                <td
-                  class="sb-icon-table__preview"
-                >
-                  <svg
-                    aria-hidden="true"
-                    class="icon"
-                    focusable="false"
-                    viewBox="0 -960 960 960"
-                  >
-                    <path
-                      d="M120-240v-80h720v80H120Zm0-200v-80h720v80H120Zm0-200v-80h720v80H120Z"
-                    />
-                  </svg>
-                </td>
-              </tr>
-              <tr>
-                <th
-                  scope="row"
-                >
-                  <button
-                    aria-label="Copy menu-close"
-                    class="js-copy-trigger sb-copy-trigger"
-                    data-usage="{{ include('emulsify-ui-kit:icon', { icon__name: 'menu-close' }, with_context: false) }}"
-                    type="button"
-                  >
-                    <code
-                      class="sb-custom-property-name"
-                    >
-                      menu-close
-                    </code>
-                  </button>
-                </th>
-                <td
-                  class="sb-icon-table__preview"
-                >
-                  <svg
-                    aria-hidden="true"
-                    class="icon"
-                    focusable="false"
-                    viewBox="0 -960 960 960"
-                  >
-                    <path
-                      d="m256-200-56-56 224-224-224-224 56-56 224 224 224-224 56 56-224 224 224 224-56 56-224-224-224 224Z"
-                    />
-                  </svg>
-                </td>
-              </tr>
-              <tr>
-                <th
-                  scope="row"
-                >
-                  <button
-                    aria-label="Copy pause"
-                    class="js-copy-trigger sb-copy-trigger"
-                    data-usage="{{ include('emulsify-ui-kit:icon', { icon__name: 'pause' }, with_context: false) }}"
-                    type="button"
-                  >
-                    <code
-                      class="sb-custom-property-name"
-                    >
-                      pause
-                    </code>
-                  </button>
-                </th>
-                <td
-                  class="sb-icon-table__preview"
-                >
-                  <svg
-                    aria-hidden="true"
-                    class="icon"
-                    focusable="false"
-                    viewBox="0 -960 960 960"
-                  >
-                    <path
-                      d="M560-200v-560h160v560H560Zm-320 0v-560h160v560H240Z"
-                    />
-                  </svg>
-                </td>
-              </tr>
-              <tr>
-                <th
-                  scope="row"
-                >
-                  <button
-                    aria-label="Copy play"
-                    class="js-copy-trigger sb-copy-trigger"
-                    data-usage="{{ include('emulsify-ui-kit:icon', { icon__name: 'play' }, with_context: false) }}"
-                    type="button"
-                  >
-                    <code
-                      class="sb-custom-property-name"
-                    >
-                      play
-                    </code>
-                  </button>
-                </th>
-                <td
-                  class="sb-icon-table__preview"
-                >
-                  <svg
-                    aria-hidden="true"
-                    class="icon"
-                    focusable="false"
-                    viewBox="0 -960 960 960"
-                  >
-                    <path
-                      d="M320-200v-560l440 280-440 280Z"
-                    />
-                  </svg>
-                </td>
-              </tr>
-              <tr>
-                <th
-                  scope="row"
-                >
-                  <button
-                    aria-label="Copy search"
-                    class="js-copy-trigger sb-copy-trigger"
-                    data-usage="{{ include('emulsify-ui-kit:icon', { icon__name: 'search' }, with_context: false) }}"
-                    type="button"
-                  >
-                    <code
-                      class="sb-custom-property-name"
-                    >
-                      search
-                    </code>
-                  </button>
-                </th>
-                <td
-                  class="sb-icon-table__preview"
-                >
-                  <svg
-                    aria-hidden="true"
-                    class="icon"
-                    focusable="false"
-                    viewBox="0 -960 960 960"
-                  >
-                    <path
-                      d="M784-120 532-372q-30 24-69 38t-83 14q-109 0-184.5-75.5T120-580q0-109 75.5-184.5T380-840q109 0 184.5 75.5T640-580q0 44-14 83t-38 69l252 252-56 56ZM380-400q75 0 127.5-52.5T560-580q0-75-52.5-127.5T380-760q-75 0-127.5 52.5T200-580q0 75 52.5 127.5T380-400Z"
-                    />
-                  </svg>
-                </td>
-              </tr>
-              <tr>
-                <th
-                  scope="row"
-                >
-                  <button
-                    aria-label="Copy star-solid"
-                    class="js-copy-trigger sb-copy-trigger"
-                    data-usage="{{ include('emulsify-ui-kit:icon', { icon__name: 'star-solid' }, with_context: false) }}"
-                    type="button"
-                  >
-                    <code
-                      class="sb-custom-property-name"
-                    >
-                      star-solid
-                    </code>
-                  </button>
-                </th>
-                <td
-                  class="sb-icon-table__preview"
-                >
-                  <svg
-                    aria-hidden="true"
-                    class="icon"
-                    focusable="false"
-                    viewBox="0 -960 960 960"
-                  >
-                    <path
-                      d="m233-120 65-281L80-590l288-25 112-265 112 265 288 25-218 189 65 281-247-149-247 149Z"
-                    />
-                  </svg>
-                </td>
-              </tr>
-              <tr>
-                <th
-                  scope="row"
-                >
-                  <button
-                    aria-label="Copy triangle-exclamation"
-                    class="js-copy-trigger sb-copy-trigger"
-                    data-usage="{{ include('emulsify-ui-kit:icon', { icon__name: 'triangle-exclamation' }, with_context: false) }}"
-                    type="button"
-                  >
-                    <code
-                      class="sb-custom-property-name"
-                    >
-                      triangle-exclamation
-                    </code>
-                  </button>
-                </th>
-                <td
-                  class="sb-icon-table__preview"
-                >
-                  <svg
-                    aria-hidden="true"
-                    class="icon"
-                    focusable="false"
-                    viewBox="0 -960 960 960"
-                  >
-                    <path
-                      d="m40-120 440-760 440 760H40Zm138-80h604L480-720 178-200Zm302-40q17 0 28.5-11.5T520-280q0-17-11.5-28.5T480-320q-17 0-28.5 11.5T440-280q0 17 11.5 28.5T480-240Zm-40-120h80v-200h-80v200Zm40-100Z"
-                    />
-                  </svg>
-                </td>
-              </tr>
-              <tr>
-                <th
-                  scope="row"
-                >
-                  <button
-                    aria-label="Copy x"
-                    class="js-copy-trigger sb-copy-trigger"
-                    data-usage="{{ include('emulsify-ui-kit:icon', { icon__name: 'x' }, with_context: false) }}"
-                    type="button"
-                  >
-                    <code
-                      class="sb-custom-property-name"
-                    >
-                      x
-                    </code>
-                  </button>
-                </th>
-                <td
-                  class="sb-icon-table__preview"
-                >
-                  <svg
-                    aria-hidden="true"
-                    class="icon"
-                    focusable="false"
-                    viewBox="0 0 17.409 17.814"
-                  >
-                    <g>
-                      <path
-                        d="m12.891 16.654-4.6312-6.7288-0.65953-0.95784-5.374-7.808h2.3117l4.346 6.3145 0.65947 0.95784 5.6593 8.2223zm3.2673-0.65727-5.8331-8.4743-0.65947-0.95843-4.1726-6.062-0.34583-0.50237h-5.1273l1.2505 1.8171 5.548 8.0611 0.6595 0.9574 4.4577 6.4769 0.34586 0.50178h5.1273l-1.2505-1.8171"
-                      />
-                      <path
-                        d="m7.6003 8.9678 0.65953 0.95784-0.78184 0.90992-5.9987 6.9787h-1.4793l6.8185-7.9361 0.78181-0.91036"
-                      />
-                      <path
-                        d="m16.792 0-6.4663 7.5228-0.78184 0.90934-0.65947-0.95784 0.78184-0.90992 4.3802-5.0983 1.2663-1.4661h1.4793"
-                      />
-                    </g>
-                  </svg>
-                </td>
-              </tr>
-              <tr>
-                <th
-                  scope="row"
-                >
-                  <button
-                    aria-label="Copy xmark"
-                    class="js-copy-trigger sb-copy-trigger"
-                    data-usage="{{ include('emulsify-ui-kit:icon', { icon__name: 'xmark' }, with_context: false) }}"
-                    type="button"
-                  >
-                    <code
-                      class="sb-custom-property-name"
-                    >
-                      xmark
-                    </code>
-                  </button>
-                </th>
-                <td
-                  class="sb-icon-table__preview"
-                >
-                  <svg
-                    aria-hidden="true"
-                    class="icon"
-                    focusable="false"
-                    viewBox="0 -960 960 960"
-                  >
-                    <path
-                      d="m256-200-56-56 224-224-224-224 56-56 224 224 224-224 56 56-224 224 224 224-56 56-224-224-224 224Z"
-                    />
-                  </svg>
-                </td>
-              </tr>
-            </tbody>
-          </table>
-        </section>
+            Previous
+          </button>
+          <button
+            class="js-material-symbols-next sb-material-symbols__page-button"
+            disabled=""
+            type="button"
+          >
+            Next
+          </button>
+        </div>
       </div>
-    </div>
+      <p
+        class="js-material-symbols-status sb-material-symbols__status"
+        role="status"
+      >
+        Loading icons…
+      </p>
+      <table
+        class="sb-icon-table"
+      >
+        <caption>
+          Available Material Symbols
+        </caption>
+        <thead>
+          <tr>
+            <th
+              scope="col"
+            >
+              Name
+            </th>
+            <th
+              scope="col"
+            >
+              Preview
+            </th>
+            <th
+              scope="col"
+            >
+              SVG
+            </th>
+          </tr>
+        </thead>
+        <tbody
+          class="js-material-symbols-rows"
+        />
+      </table>
+      <template
+        class="js-material-symbols-template"
+      />
+    </section>
   </div>
 </DocumentFragment>
 `;

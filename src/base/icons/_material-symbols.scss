@@ -1,0 +1,80 @@
+@use '../' as *;
+
+.sb-material-symbols__controls,
+.sb-material-symbols__pager {
+  display: flex;
+  flex-wrap: wrap;
+  gap: space(8);
+  align-items: end;
+}
+
+.sb-material-symbols__controls {
+  gap: space(16);
+  margin-block-start: space(24);
+}
+
+.sb-material-symbols__search {
+  display: grid;
+  flex: 1 1 auto;
+  gap: space(8);
+  min-inline-size: 0;
+  font-weight: font-weight('primary-bold');
+}
+
+.sb-material-symbols__input,
+.sb-material-symbols__page-button {
+  @include focus;
+
+  min-block-size: space(40);
+  padding: space(8) space(12);
+  border: var(--bw-sm) solid var(--clr-secondary);
+  border-radius: var(--r-sm);
+  color: var(--clr-body);
+  background-color: var(--clr-background);
+}
+
+.sb-material-symbols__input {
+  inline-size: 100%;
+}
+
+.sb-material-symbols__page-button {
+  cursor: pointer;
+
+  &:hover:not(:disabled) {
+    color: var(--clr-background);
+    background-color: var(--clr-link);
+  }
+
+  &:disabled {
+    cursor: default;
+    opacity: 0.6;
+  }
+}
+
+.sb-material-symbols__status {
+  margin-block: space(16);
+  color: var(--clr-secondary);
+}
+
+.sb-material-symbols__glyph {
+  direction: ltr;
+  display: inline-block;
+  font-family: 'Material Symbols Outlined', sans-serif;
+  font-size: space(24);
+  font-feature-settings: 'liga';
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: normal;
+  white-space: nowrap;
+  visibility: hidden;
+
+  .sb-material-symbols[data-ready] & {
+    visibility: visible;
+  }
+}
+
+.sb-material-symbols__svg {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: space(24);
+}

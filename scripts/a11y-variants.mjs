@@ -54,7 +54,21 @@ const bannerStory = 'components-banner--banner';
 const bannerTexture =
   '.container--banner[data-component-bg="true"][data-component-texture="dot-grid"]';
 const bannerPreview = { expected: bannerTexture, texture: true };
+const materialIconsStory = 'base-icons--material-icons-library';
+const materialIconsReady = {
+  variations: [null],
+  ready: '.js-material-symbols-browser[data-ready]',
+};
 const storyStates = {
+  [materialIconsStory]: [
+    { ...materialIconsReady, label: 'catalogue loaded' },
+    {
+      ...materialIconsReady,
+      label: 'catalogue next page',
+      trigger: '.js-material-symbols-next',
+      target: '.js-material-symbols-browser[data-material-symbols-page="2"]',
+    },
+  ],
   'layout-container--container': [
     ...themeNames.map((themeName) => ({
       label: `${themeName} blueprint`,
@@ -439,7 +453,7 @@ const storyIds = Object.values(entries)
   )
   .map(({ id }) => id);
 for (const id of Object.keys(storyStates)) {
-  if (!storyIds.includes(id)) {
+  if (entries[id]?.type !== 'story') {
     throw new Error(`No Storybook entry for variant audit: ${id}`);
   }
 }
@@ -541,6 +555,9 @@ async function audit(browser, page, baseUrl, { id, theme, state }, signal) {
   ]);
   await page.goto(url.href, { waitUntil: 'networkidle2', timeout, signal });
   await page.waitForSelector(preview, { visible: true, timeout, signal });
+  if (state?.ready) {
+    await page.waitForSelector(state.ready, { visible: true, timeout, signal });
+  }
 
   if (theme === 'dark' && !(await page.$(darkTheme))) {
     return [
@@ -642,8 +659,11 @@ let browser;
 try {
   // Banner ships with a mask in its default story, so its default audit uses
   // the same texture contrast review as the themed variants below.
+  // The catalogue waits for the preview font before its dedicated scans.
   await lintReportAndExit(
-    resolvePa11yStoryIds().filter((id) => id !== bannerStory),
+    resolvePa11yStoryIds().filter(
+      (id) => id !== bannerStory && id !== materialIconsStory,
+    ),
     { baseUrl: `${server.baseUrl}/iframe.html` },
   );
   const started = performance.now();
