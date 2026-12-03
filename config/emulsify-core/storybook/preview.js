@@ -3,6 +3,8 @@
  */
 
 import { createElement } from 'react';
+import { create } from 'storybook/theming';
+import { docsPalette } from './theme-colors.js';
 
 // The package export omits the leading `./` required by Vite.
 import once from '../../../node_modules/@drupal/once/src/once.js';
@@ -17,17 +19,8 @@ export const decorators = [
       : Story(),
 ];
 
-// export global parameters as config overrides.
-// This is useful for reorganizing your stories.
-// See https://storybook.js.org/docs/writing-stories/parameters#story-parameters.
-export const overrideParams = {
+export const parameters = {
   actions: { argTypesRegex: '^on[A-Z].*' },
   layout: 'fullscreen',
-  options: {
-    storySort: {
-      method: 'alphabetical',
-      order: ['Welcome', 'Guides', 'Base', 'Layout', 'Components', 'Examples'],
-      locales: 'en-US',
-    },
-  },
+  docs: { theme: create(docsPalette) },
 };

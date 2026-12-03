@@ -36,7 +36,8 @@ export function extendConfig(config) {
       fileURLToPath(new URL('./preview.js', import.meta.url)),
     ],
     stories: [
-      // Welcome and guides are MDX pages. Example stories come last.
+      // Core's preview owns storySort. Discover Welcome and the guides before
+      // the ordered story roots so Welcome is the default entry.
       `${sourcePath}storybook/**/*.mdx`,
       ...config.stories.toSorted(
         (a, b) => storyRootOrder(a) - storyRootOrder(b),

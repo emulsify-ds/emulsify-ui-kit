@@ -8,6 +8,7 @@ import { join } from 'node:path';
 import pa11y from 'pa11y';
 import { launch } from 'puppeteer';
 import projectConfig from '../config/emulsify-core/a11y.config.js';
+import { auditStorybookInterface } from './a11y-storybook-interface.mjs';
 
 const corePackage = import.meta.resolve('@emulsify/core/package.json');
 const { default: coreConfig } = await import(
@@ -650,6 +651,9 @@ try {
   browser = await launch({
     ...(options.chromeLaunchConfig ?? pa11y.defaults.chromeLaunchConfig),
   });
+  if (!(await auditStorybookInterface(browser, server.baseUrl))) {
+    process.exitCode = 1;
+  }
   const results = new Array(scans.length);
   let nextScan = 0;
   async function worker() {

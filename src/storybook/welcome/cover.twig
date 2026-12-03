@@ -1,24 +1,114 @@
-{% set cover__base_class = cover__base_class|default('sb-cover') %}
-{% set cover__attributes = {
-  class: bem(cover__base_class),
-  'data-component-theme': 'cast-iron dark',
-} %}
-<div {{ add_attributes(cover__attributes) }}>
-  {% set cover__title_attributes = { class: bem('title', [], cover__base_class) } %}
-  <h1 {{ add_attributes(cover__title_attributes) }}>Emulsify UI Kit</h1>
-  {% set cover__links_attributes = { class: bem('links', [], cover__base_class) } %}
-  <div {{ add_attributes(cover__links_attributes) }}>
-    {{ include('emulsify-ui-kit:cta', {
-      cta__text: 'Figma UI Kit',
-      cta__url: 'https://www.figma.com/community/file/1141071510618977331',
-      cta__modifiers: ['primary'],
-      cta__new_tab: true,
-    }, with_context: false) }}
-    {{ include('emulsify-ui-kit:cta', {
-      cta__text: 'GitHub',
-      cta__url: 'https://github.com/emulsify-ds/emulsify-ui-kit',
-      cta__modifiers: ['primary'],
-      cta__new_tab: true,
-    }, with_context: false) }}
+{#
+ # Introduces Emulsify UI Kit on the Storybook Welcome page.
+ #
+ # Props:
+ # - cover__version: The current UI Kit version from package.json.
+ #}
+{% import '@base/_url.twig' as urls %}
+
+{% set cover__base_class = 'sb-cover' %}
+{% set cover__wordmark_url = './assets/images/logo-text-white.svg' %}
+{% set cover__guides = [
+  { label: 'Theming', url: './?path=/docs/guides-theming--docs' },
+  { label: 'Accessibility', url: './?path=/docs/guides-accessibility--docs' },
+  { label: 'Migrating to 2.0', url: './?path=/docs/guides-migrating-to-2-0--docs' },
+  { label: 'Home example', url: './?path=/story/examples-home--home' },
+] %}
+{% set cover__content %}
+  {% set cover__intro_attributes = { class: bem('intro', [], cover__base_class) } %}
+  <div {{ add_attributes(cover__intro_attributes) }}>
+    {% set cover__version_attributes = { class: bem('version', [], cover__base_class) } %}
+    <p {{ add_attributes(cover__version_attributes) }}>Version {{ cover__version|e }}</p>
+
+    {% set cover__title_attributes = {
+      class: bem('title', [], cover__base_class),
+      id: 'welcome-title',
+    } %}
+    <h1 {{ add_attributes(cover__title_attributes) }}>
+      {% set cover__wordmark_attributes = {
+        class: bem('wordmark', [], cover__base_class),
+        src: urls.is_safe(cover__wordmark_url, ['http', 'https']) == 'safe' ? cover__wordmark_url : null,
+        alt: 'Emulsify',
+        width: 175,
+        height: 60,
+      } %}
+      <img {{ add_attributes(cover__wordmark_attributes) }}>
+      <span>UI Kit</span>
+    </h1>
+
+    {% set cover__tagline_attributes = { class: bem('tagline', [], cover__base_class) } %}
+    <p {{ add_attributes(cover__tagline_attributes) }}>Explore Twig components, design tokens, and layout primitives.</p>
+
+    {% set cover__links_attributes = {
+      class: bem('links', [], cover__base_class),
+      'data-component-theme': 'pilot-light dark',
+    } %}
+    <div {{ add_attributes(cover__links_attributes) }}>
+      {{ include('emulsify-ui-kit:cta', {
+        cta__text: 'Get started',
+        cta__url: './?path=/docs/guides-getting-started--docs',
+        cta__modifiers: ['primary'],
+        cta__attributes: { target: '_top' },
+      }, with_context: false) }}
+      {{ include('emulsify-ui-kit:cta', {
+        cta__text: 'Figma UI Kit',
+        cta__url: 'https://www.figma.com/community/file/1141071510618977331',
+        cta__modifiers: ['secondary'],
+        cta__new_tab: true,
+      }, with_context: false) }}
+      {{ include('emulsify-ui-kit:cta', {
+        cta__text: 'GitHub',
+        cta__url: 'https://github.com/emulsify-ds/emulsify-ui-kit',
+        cta__modifiers: ['secondary'],
+        cta__new_tab: true,
+      }, with_context: false) }}
+    </div>
   </div>
-</div>
+
+  {% set cover__guides_attributes = {
+    class: bem('guides', [], cover__base_class),
+    'aria-labelledby': 'start-here',
+    'data-component-theme': 'pilot-light light',
+  } %}
+  <nav {{ add_attributes(cover__guides_attributes) }}>
+    {% set cover__guides_heading_attributes = {
+      class: bem('guides-heading', [], cover__base_class),
+      id: 'start-here',
+    } %}
+    <h2 {{ add_attributes(cover__guides_heading_attributes) }}>Start here</h2>
+    {% set cover__guides_list_attributes = {
+      class: bem('guides-list', [], cover__base_class),
+      role: 'list',
+    } %}
+    <ul {{ add_attributes(cover__guides_list_attributes) }}>
+      {% for guide in cover__guides %}
+        {% set cover__guide_attributes = {
+          class: bem('guide', [], cover__base_class),
+          href: urls.is_safe(guide.url, ['http', 'https']) == 'safe' ? guide.url : null,
+          target: '_top',
+        } %}
+        <li>
+          <a {{ add_attributes(cover__guide_attributes) }}>
+            <span>{{ guide.label }}</span>
+            {{ include('emulsify-ui-kit:icon', {
+              icon__name: 'arrow-right',
+              icon__decorative: true,
+            }, with_context: false) }}
+          </a>
+        </li>
+      {% endfor %}
+    </ul>
+  </nav>
+{% endset %}
+
+{{ include('@layout/container/container.twig', {
+  container__element: 'main',
+  container__theme: 'sea-salt',
+  container__theme__variation: 'dark',
+  container__bg_color: true,
+  container__texture: 'waves',
+  container__attributes: { 'aria-labelledby': 'welcome-title' },
+  container__additional_classes: ['sb-welcome'],
+  container__inner__additional_classes: [cover__base_class],
+  container__content: cover__content,
+}, with_context: false) }}
