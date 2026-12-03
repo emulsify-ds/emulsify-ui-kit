@@ -56,6 +56,13 @@
     @include visually-hidden;
   }
 
+  &[data-menu-toggle='submenu'] .cta__icon {
+    --icon-size: #{space(32)};
+
+    inline-size: var(--icon-size);
+    block-size: var(--icon-size);
+  }
+
   &[aria-expanded='true'][data-menu-toggle='submenu'] .cta__icon {
     transform: rotate(180deg);
   }

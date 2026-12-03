@@ -141,6 +141,18 @@
           "description": "Default artwork for the Logo and Header examples."
         },
         {
+          "name": "icon-attribution",
+          "path": "./assets/icons/README.md",
+          "destinationPath": "./assets/icons/README.md",
+          "description": "Source and license information for the installed icons."
+        },
+        {
+          "name": "icon-material-symbols-license",
+          "path": "./assets/icons/LICENSE-Material-Symbols.txt",
+          "destinationPath": "./assets/icons/LICENSE-Material-Symbols.txt",
+          "description": "Apache License 2.0 text for the Material Symbols artwork."
+        },
+        {
           "name": "icon-angle-down",
           "path": "./assets/icons/angle-down.svg",
           "destinationPath": "./assets/icons/angle-down.svg",
