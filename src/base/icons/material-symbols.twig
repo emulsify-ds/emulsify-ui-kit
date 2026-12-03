@@ -1,22 +1,25 @@
 {#
- # Presents the Storybook catalogue for finding and adding Material Symbols.
+ # Presents the Icon Browser for finding and adding Material Symbols.
  # Props: None.
  #}
 {% import '@base/_url.twig' as urls %}
 {% set material_symbols__base_class = 'sb-material-symbols' %}
-{% set material_symbols__attributes = {
-  class: bem(material_symbols__base_class, [], '', ['sb-token-story', 'js-material-symbols-browser']),
-  'data-component-theme': 'cast-iron light',
-} %}
-<section {{ add_attributes(material_symbols__attributes) }}>
-  <h1>Material Icons Library</h1>
+{% set material_symbols__content %}
+  {{ include('emulsify-ui-kit:heading', {
+    heading__content: 'Icon Browser',
+    heading__level: 1,
+    heading__attributes: { id: 'icon-browser-heading' },
+  }, with_context: false) }}
   <p>Find a Material Symbol to add to the kit. The Icon component renders the SVG files in <code>assets/icons</code>.</p>
-  <ol>
-    <li>Search by icon name.</li>
-    <li>Use <strong>Open SVG</strong> to view the file in a new tab.</li>
-    <li>Save it in <code>assets/icons</code> with a kebab-case filename, such as <code>arrow-forward.svg</code>.</li>
-    <li>Use the name’s copy button to copy its Twig include.</li>
-  </ol>
+  {{ include('emulsify-ui-kit:list', {
+    list__type: 'ol',
+    list__items: [
+      'Search by icon name.',
+      'Select Open SVG to view the file in a new tab.',
+      'Save it in assets/icons with a kebab-case filename, such as arrow-forward.svg.',
+      'Use the name’s copy button to copy its Twig include.',
+    ],
+  }, with_context: false) }}
   {% set material_symbols__source = 'https://developers.google.com/fonts/docs/material_symbols' %}
   {% set material_symbols__license = 'https://www.apache.org/licenses/LICENSE-2.0' %}
   {% set material_symbols__source_attributes = { href: urls.is_safe(material_symbols__source, ['https']) is not empty ? material_symbols__source : null } %}
@@ -25,29 +28,43 @@
 
   {% set material_symbols__controls_attributes = { class: bem('controls', [], material_symbols__base_class) } %}
   <div {{ add_attributes(material_symbols__controls_attributes) }}>
-    {% set material_symbols__label_attributes = { class: bem('search', [], material_symbols__base_class) } %}
-    <label {{ add_attributes(material_symbols__label_attributes) }}>
-      Search icons
-      {% set material_symbols__input_attributes = {
-        class: bem('input', [], material_symbols__base_class, ['js-material-symbols-search']),
-        type: 'search',
-      } %}
-      <input {{ add_attributes(material_symbols__input_attributes) }}>
-    </label>
+    {% set material_symbols__search_label %}
+      {{ include('@components/forms/_form-label.twig', {
+        title: 'Search icons',
+        form_label__attributes: { for: 'icon-browser-search' },
+      }, with_context: false) }}
+    {% endset %}
+    {% set material_symbols__search_input %}
+      {{ include('@components/forms/_input.twig', {
+        input__attributes: {
+          class: ['js-material-symbols-search'],
+          id: 'icon-browser-search',
+          type: 'search',
+        },
+      }, with_context: false) }}
+    {% endset %}
+    {{ include('@components/forms/_form-element.twig', {
+      form_element__attributes: { class: [material_symbols__base_class ~ '__search'] },
+      label: material_symbols__search_label,
+      label_display: 'before',
+      children: material_symbols__search_input,
+    }, with_context: false) }}
     {% set material_symbols__pager_attributes = { class: bem('pager', [], material_symbols__base_class) } %}
     <div {{ add_attributes(material_symbols__pager_attributes) }}>
-      {% set material_symbols__previous_attributes = {
-        class: bem('page-button', [], material_symbols__base_class, ['js-material-symbols-previous']),
-        type: 'button',
-        disabled: true,
-      } %}
-      <button {{ add_attributes(material_symbols__previous_attributes) }}>Previous</button>
-      {% set material_symbols__next_attributes = {
-        class: bem('page-button', [], material_symbols__base_class, ['js-material-symbols-next']),
-        type: 'button',
-        disabled: true,
-      } %}
-      <button {{ add_attributes(material_symbols__next_attributes) }}>Next</button>
+      {{ include('emulsify-ui-kit:cta', {
+        cta__element: 'button',
+        cta__modifiers: ['secondary'],
+        cta__text: 'Previous',
+        cta__additional_classes: ['js-material-symbols-previous'],
+        cta__attributes: { disabled: true },
+      }, with_context: false) }}
+      {{ include('emulsify-ui-kit:cta', {
+        cta__element: 'button',
+        cta__modifiers: ['secondary'],
+        cta__text: 'Next',
+        cta__additional_classes: ['js-material-symbols-next'],
+        cta__attributes: { disabled: true },
+      }, with_context: false) }}
     </div>
   </div>
   {% set material_symbols__status_attributes = {
@@ -84,13 +101,22 @@
         <span {{ add_attributes(material_symbols__glyph_attributes) }}></span>
       </td>
       <td>
-        {% set material_symbols__svg_attributes = {
-          class: bem('svg', [], material_symbols__base_class, ['js-material-symbols-svg']),
-          target: '_blank',
-          rel: 'noopener',
-        } %}
-        <a {{ add_attributes(material_symbols__svg_attributes) }}>Open SVG</a>
+        {{ include('emulsify-ui-kit:cta', {
+          cta__text: 'Open SVG',
+          cta__url: material_symbols__source,
+          cta__modifiers: ['link'],
+          cta__new_tab: true,
+          cta__additional_classes: ['js-material-symbols-svg'],
+        }, with_context: false) }}
       </td>
     </tr>
   </template>
-</section>
+{% endset %}
+{{ include('@layout/container/container.twig', {
+  container__element: 'section',
+  container__theme: 'cast-iron',
+  container__bg_color: true,
+  container__attributes: { 'aria-labelledby': 'icon-browser-heading' },
+  container__additional_classes: [material_symbols__base_class, 'js-material-symbols-browser'],
+  container__content: material_symbols__content,
+}, with_context: false) }}

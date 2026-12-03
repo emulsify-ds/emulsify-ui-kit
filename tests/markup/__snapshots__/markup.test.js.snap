@@ -3686,134 +3686,165 @@ exports[`Base/Colors SeaSalt 1`] = `
 </DocumentFragment>
 `;
 
-exports[`Base/Icons MaterialIconsLibrary 1`] = `
+exports[`Base/Icons IconBrowser 1`] = `
 <DocumentFragment>
   <div
     data-emulsify-twig-story=""
   >
     <section
-      class="js-material-symbols-browser sb-material-symbols sb-token-story"
+      aria-labelledby="icon-browser-heading"
+      class="container container--with-bg js-container js-material-symbols-browser sb-material-symbols"
+      data-align-container-intro="left"
+      data-component-alignment="center"
+      data-component-bg="true"
+      data-component-layout="stacked"
+      data-component-spacing="one"
+      data-component-style="none"
       data-component-theme="cast-iron light"
+      data-component-width="content"
     >
-      <h1>
-        Material Icons Library
-      </h1>
-      <p>
-        Find a Material Symbol to add to the kit. The Icon component renders the SVG files in 
-        <code>
-          assets/icons
-        </code>
-        .
-      </p>
-      <ol>
-        <li>
-          Search by icon name.
-        </li>
-        <li>
-          Use 
-          <strong>
-            Open SVG
-          </strong>
-           to view the file in a new tab.
-        </li>
-        <li>
-          Save it in 
+      <div
+        class="container__inner"
+      >
+        <h1
+          class="heading"
+          data-heading-style="h1"
+          id="icon-browser-heading"
+        >
+          Icon Browser
+        </h1>
+        <p>
+          Find a Material Symbol to add to the kit. The Icon component renders the SVG files in 
           <code>
             assets/icons
           </code>
-           with a kebab-case filename, such as 
-          <code>
-            arrow-forward.svg
-          </code>
           .
-        </li>
-        <li>
-          Use the name’s copy button to copy its Twig include.
-        </li>
-      </ol>
-      <p>
-        <a
-          href="https://developers.google.com/fonts/docs/material_symbols"
+        </p>
+        <ol
+          class="list"
+          data-list-style="default"
         >
-          Material Symbols
-        </a>
-         by Google, under the 
-        <a
-          href="https://www.apache.org/licenses/LICENSE-2.0"
-        >
-          Apache License 2.0
-        </a>
-        .
-      </p>
-      <div
-        class="sb-material-symbols__controls"
-      >
-        <label
-          class="sb-material-symbols__search"
-        >
-           Search icons 
-          <input
-            class="js-material-symbols-search sb-material-symbols__input"
-            type="search"
-          />
-        </label>
+          <li
+            class="list__item"
+          >
+             Search by icon name. 
+          </li>
+          <li
+            class="list__item"
+          >
+             Select Open SVG to view the file in a new tab. 
+          </li>
+          <li
+            class="list__item"
+          >
+             Save it in assets/icons with a kebab-case filename, such as arrow-forward.svg. 
+          </li>
+          <li
+            class="list__item"
+          >
+             Use the name’s copy button to copy its Twig include. 
+          </li>
+        </ol>
+        <p>
+          <a
+            href="https://developers.google.com/fonts/docs/material_symbols"
+          >
+            Material Symbols
+          </a>
+           by Google, under the 
+          <a
+            href="https://www.apache.org/licenses/LICENSE-2.0"
+          >
+            Apache License 2.0
+          </a>
+          .
+        </p>
         <div
-          class="sb-material-symbols__pager"
+          class="sb-material-symbols__controls"
         >
-          <button
-            class="js-material-symbols-previous sb-material-symbols__page-button"
-            disabled=""
-            type="button"
+          <div
+            class="form-item js-form-item sb-material-symbols__search"
           >
-            Previous
-          </button>
-          <button
-            class="js-material-symbols-next sb-material-symbols__page-button"
-            disabled=""
-            type="button"
+            <label
+              class="form-item__label"
+              for="icon-browser-search"
+            >
+              Search icons
+            </label>
+            <input
+              class="form-item__textfield js-material-symbols-search"
+              id="icon-browser-search"
+              type="search"
+            />
+          </div>
+          <div
+            class="sb-material-symbols__pager"
           >
-            Next
-          </button>
+            <button
+              class="cta cta--secondary js-material-symbols-previous"
+              data-cta-variant="secondary"
+              disabled=""
+              type="button"
+            >
+              <span
+                class="cta__label"
+              >
+                Previous
+              </span>
+            </button>
+            <button
+              class="cta cta--secondary js-material-symbols-next"
+              data-cta-variant="secondary"
+              disabled=""
+              type="button"
+            >
+              <span
+                class="cta__label"
+              >
+                Next
+              </span>
+            </button>
+          </div>
         </div>
-      </div>
-      <p
-        class="js-material-symbols-status sb-material-symbols__status"
-        role="status"
-      >
-        Loading icons…
-      </p>
-      <table
-        class="sb-icon-table"
-      >
-        <caption>
-          Available Material Symbols
-        </caption>
-        <thead>
-          <tr>
-            <th
-              scope="col"
-            >
-              Name
-            </th>
-            <th
-              scope="col"
-            >
-              Preview
-            </th>
-            <th
-              scope="col"
-            >
-              SVG
-            </th>
-          </tr>
-        </thead>
-        <tbody
-          class="js-material-symbols-rows"
+        <p
+          class="js-material-symbols-status sb-material-symbols__status"
+          role="status"
+        >
+          Loading icons…
+        </p>
+        <table
+          class="sb-icon-table"
+        >
+          <caption>
+            Available Material Symbols
+          </caption>
+          <thead>
+            <tr>
+              <th
+                scope="col"
+              >
+                Name
+              </th>
+              <th
+                scope="col"
+              >
+                Preview
+              </th>
+              <th
+                scope="col"
+              >
+                SVG
+              </th>
+            </tr>
+          </thead>
+          <tbody
+            class="js-material-symbols-rows"
+          />
+        </table>
+        <template
+          class="js-material-symbols-template"
         />
-      </table>
-      <template
-        class="js-material-symbols-template"
-      />
+      </div>
     </section>
   </div>
 </DocumentFragment>

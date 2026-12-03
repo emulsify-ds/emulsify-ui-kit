@@ -54,17 +54,17 @@ const bannerStory = 'components-banner--banner';
 const bannerTexture =
   '.container--banner[data-component-bg="true"][data-component-texture="dot-grid"]';
 const bannerPreview = { expected: bannerTexture, texture: true };
-const materialIconsStory = 'base-icons--material-icons-library';
-const materialIconsReady = {
+const iconBrowserStory = 'base-icons--icon-browser';
+const iconBrowserReady = {
   variations: [null],
   ready: '.js-material-symbols-browser[data-ready]',
 };
 const storyStates = {
-  [materialIconsStory]: [
-    { ...materialIconsReady, label: 'catalogue loaded' },
+  [iconBrowserStory]: [
+    { ...iconBrowserReady, label: 'icon browser loaded' },
     {
-      ...materialIconsReady,
-      label: 'catalogue next page',
+      ...iconBrowserReady,
+      label: 'icon browser next page',
       trigger: '.js-material-symbols-next',
       target: '.js-material-symbols-browser[data-material-symbols-page="2"]',
     },
@@ -662,7 +662,7 @@ try {
   // The catalogue waits for the preview font before its dedicated scans.
   await lintReportAndExit(
     resolvePa11yStoryIds().filter(
-      (id) => id !== bannerStory && id !== materialIconsStory,
+      (id) => id !== bannerStory && id !== iconBrowserStory,
     ),
     { baseUrl: `${server.baseUrl}/iframe.html` },
   );

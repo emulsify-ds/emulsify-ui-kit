@@ -36,7 +36,7 @@ Use familiar symbols and add visible text when a symbol may have more than one m
 
 ### Add a Material Symbol
 
-1. Search the Material Icons Library under Base → Icons.
+1. Search the Icon Browser under Base → Icons.
 2. Select **Open SVG** for the symbol you want.
 3. Save the artwork in \`assets/icons/\` with a kebab-case filename, such as \`arrow-forward.svg\`. Record its source and license in \`assets/icons/README.md\`.
 4. Use the row's copy button for the Twig include, or pass the filename without \`.svg\` as \`icon__name\`.

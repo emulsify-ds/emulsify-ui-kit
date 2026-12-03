@@ -44,6 +44,15 @@ function typeSearch(value) {
 }
 
 test('renders the first page and waits for the font before marking it ready', async () => {
+  expect(root.classList.contains('container')).toBe(true);
+  expect(root.dataset.componentTheme).toBe('cast-iron light');
+  expect(root.querySelector('h1.heading').textContent).toBe('Icon Browser');
+  expect(root.querySelector('ol.list')).not.toBeNull();
+  expect(search.matches('.form-item__textfield')).toBe(true);
+  expect(search.labels[0].textContent.trim()).toBe('Search icons');
+  expect(previous.matches('button.cta')).toBe(true);
+  expect(next.matches('button.cta')).toBe(true);
+
   const readiness = initMaterialSymbolsBrowser(document.body);
   expect(results()).toHaveLength(100);
   expect(results()[0].querySelector('th').textContent.trim()).toBe('10k');

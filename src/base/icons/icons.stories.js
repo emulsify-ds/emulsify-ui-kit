@@ -1,5 +1,5 @@
 /**
- * @file Presents the searchable Material Symbols catalogue in Storybook.
+ * @file Presents the searchable Icon Browser in Storybook.
  */
 
 import { renderTwig } from '@emulsify/core/storybook';
@@ -11,7 +11,7 @@ export default {
   render: renderTwig(materialSymbols),
 };
 
-export const MaterialIconsLibrary = {
+export const IconBrowser = {
   play: ({ canvasElement }) => initMaterialSymbolsBrowser(canvasElement),
   parameters: {
     percy: { waitForSelector: '.js-material-symbols-browser[data-ready]' },
