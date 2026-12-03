@@ -222,6 +222,117 @@ const storyStates = {
       args: 'grid__type:focus;grid__column_focus:2;grid__alignment:center',
     },
   ],
+  'components-cta--cta': [
+    {
+      label: 'secondary CTA',
+      args: 'ctaStyle:secondary;ctaIcon:arrow-left;cta__icon_position:left;cta__text:Back to overview',
+      expected:
+        '.container:has(a.cta[data-cta-variant="secondary"] .cta__icon)',
+    },
+    {
+      label: 'link CTA',
+      args: 'ctaStyle:link;ctaIcon:arrow-right;cta__text:Explore the library',
+      expected: '.container:has(a.cta[data-cta-variant="link"] .cta__icon)',
+    },
+    {
+      label: 'clean CTA',
+      args: 'ctaStyle:clean;cta__text:Read more about the library',
+      expected: '.container:has(a.cta[data-cta-variant="clean"])',
+    },
+    {
+      label: 'CTA in a form',
+      args: 'cta__element:button;cta__text:Preview selection',
+      expected: '.container:has(form > button.cta)',
+    },
+    {
+      label: 'CTA opens a new tab',
+      args: 'ctaStyle:link;cta__new_tab:!true',
+      expected: '.container:has(a.cta[target="_blank"])',
+    },
+  ],
+  'components-heading--heading': [
+    {
+      label: 'display heading',
+      args: 'headingSize:display;heading__content:Explore the library;heading__level:2',
+      expected: '.container:has(h2.heading[data-heading-style="display"])',
+    },
+    {
+      label: 'linked heading',
+      args: 'linkHeading:!true;heading__content:Browse components;heading__level:2',
+      expected: '.container:has(h2.heading a[href="#components"])',
+    },
+  ],
+  'components-icon--icon': [
+    {
+      label: 'decorative icon',
+      args: 'icon__name:arrow-right;icon__decorative:!true',
+      expected: '.container:has(svg.icon[aria-hidden="true"])',
+    },
+  ],
+  'components-list--list': [
+    {
+      label: 'ordered list',
+      args: 'list__type:ol',
+      expected: '.container:has(ol.list)',
+    },
+    {
+      label: 'inline list',
+      args: 'listStyle:inline',
+      expected: '.container:has(.list[data-list-style="inline"])',
+    },
+  ],
+  'components-logo--logo': [
+    {
+      label: 'linked header logo',
+      args: 'logoStyle:header;linkToHome:!true',
+      expected: '.container:has(.logo--header a.logo__link[href="/"])',
+    },
+  ],
+  'components-tags--tags': [
+    {
+      label: 'color accents',
+      args: 'showColorAccents:!true',
+      expected: '.container:has(.tags [data-tag-color="primary"])',
+    },
+  ],
+  'components-teaser--teaser': [
+    {
+      label: 'card teaser',
+      args: 'teaser__style:card',
+      expected: '.container:has(.teaser[data-teaser-style="card"])',
+    },
+    {
+      label: 'inline spotlight teaser',
+      args: 'width:wide;teaser__layout:inline;teaser__style:spotlight;teaser__media__alignment:left;teaser__media__shape:square',
+      expected:
+        '.container:has(.teaser[data-teaser-layout="inline"][data-teaser-style="spotlight"][data-teaser-media-alignment="left"][data-teaser-media-shape="square"])',
+    },
+    {
+      label: 'teaser without media',
+      args: 'teaserExample:workspace;teaser__style:framed;teaser__show_media:!false;showMetadata:!false;showActions:!false',
+      expected:
+        '.container:has(.teaser[data-teaser-style="framed"]):not(:has(.teaser__media))',
+    },
+  ],
+  'components-text--text': [
+    {
+      label: 'inline text elements',
+      args: 'textExample:inline',
+      expected: '.container:has(.text kbd)',
+    },
+    {
+      label: 'single text element',
+      args: 'textExample:single',
+      expected: '.container:has(p.text)',
+    },
+  ],
+  'components-table--table': [
+    {
+      label: 'wide table',
+      args: 'wideTable:!true',
+      expected: '.container:has(.table thead th:nth-child(7))',
+    },
+  ],
 };
 
 const { entries } = JSON.parse(

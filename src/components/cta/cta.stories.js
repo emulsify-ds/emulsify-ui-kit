@@ -1,5 +1,5 @@
 /**
- * @file Presents Components/CTA examples in Storybook.
+ * @file Previews CTA as a link or native form button.
  */
 
 import { renderTwig } from '@emulsify/core/storybook';
@@ -10,92 +10,167 @@ import schema from './cta.component.yml';
 import docs from './cta.docs.js';
 import ctaTwig from './cta.twig';
 
-const themeControls = createContainerThemeControls();
-const { properties } = schema.props;
+const themeControls = createContainerThemeControls({ componentName: 'CTA' });
+const {
+  cta__text,
+  cta__element,
+  cta__button_type,
+  cta__icon_position,
+  cta__new_tab,
+  cta__modifiers: defaultModifiers,
+  ...fixture
+} = argsFromSchema(schema.props);
+const defaultText = cta__text;
+const appearance = { category: 'Appearance' };
+const behavior = { category: 'Behavior' };
+const styleLabels = {
+  primary: 'Primary',
+  secondary: 'Secondary',
+  link: 'Link',
+  clean: 'Clean',
+};
+const iconLabels = {
+  none: 'None',
+  'arrow-right': 'Arrow Right',
+  'arrow-left': 'Arrow Left',
+};
+const buttonTypeLabels = { button: 'Button', submit: 'Submit', reset: 'Reset' };
 
 export default {
   title: 'Components/CTA',
   tags: ['autodocs'],
-  parameters: { docs },
-  render: renderTwig(withStorybookContainer(ctaTwig)),
+  parameters: {
+    docs,
+    percy: {
+      name: 'Components/CTA: Primary',
+      additionalSnapshots: [
+        {
+          name: 'Components/CTA: Secondary',
+          args: {
+            ctaStyle: 'secondary',
+            ctaIcon: 'arrow-left',
+            cta__icon_position: 'left',
+            cta__text: 'Back to overview',
+          },
+        },
+        {
+          name: 'Components/CTA: Link',
+          args: {
+            ctaStyle: 'link',
+            ctaIcon: 'arrow-right',
+            cta__text: 'Explore the library',
+          },
+        },
+        {
+          name: 'Components/CTA: Clean',
+          args: {
+            ctaStyle: 'clean',
+            cta__text: 'Read more about the library',
+          },
+        },
+        {
+          name: 'Components/CTA: Button',
+          args: {
+            cta__element: 'button',
+            cta__text: 'Preview selection',
+          },
+        },
+        {
+          name: 'Components/CTA: New Tab',
+          args: {
+            ctaStyle: 'link',
+            cta__new_tab: true,
+          },
+        },
+      ],
+    },
+  },
+  render: renderTwig(
+    withStorybookContainer(
+      ({
+        ctaStyle,
+        ctaIcon,
+        cta__element,
+        cta__new_tab,
+        cta__text,
+        cta__button_type,
+        cta__icon_position,
+      }) => {
+        const opensNewTab = cta__element === 'a' && cta__new_tab;
+        const action = ctaTwig({
+          ...fixture,
+          cta__text:
+            opensNewTab && cta__text === defaultText
+              ? 'Visit example.com'
+              : cta__text,
+          cta__element,
+          cta__button_type,
+          cta__icon_position,
+          cta__new_tab: opensNewTab,
+          cta__url: opensNewTab ? 'https://example.com/' : fixture.cta__url,
+          cta__modifiers: [ctaStyle],
+          cta__icon: ctaIcon === 'none' ? null : ctaIcon,
+        });
+        return cta__element === 'button' ? `<form>${action}</form>` : action;
+      },
+    ),
+  ),
   args: {
-    ...argsFromSchema(schema.props),
     ...themeControls.args,
-    cta__icon: null,
+    ctaStyle: defaultModifiers[0],
+    ctaIcon: 'none',
+    cta__icon_position,
+    cta__text,
+    cta__element,
+    cta__new_tab,
+    cta__button_type,
   },
   argTypes: {
     ...themeControls.argTypes,
-    cta__element: {
-      control: 'select',
-      options: properties.cta__element.enum.filter(Boolean),
+    ctaStyle: {
+      name: 'CTA Style',
+      control: { type: 'select', labels: styleLabels },
+      options: Object.keys(styleLabels),
+      table: appearance,
     },
-    cta__button_type: {
-      control: 'select',
-      options: properties.cta__button_type.enum.filter(Boolean),
-      if: { arg: 'cta__element', eq: 'button' },
-    },
-    cta__modifiers: {
-      control: 'check',
-      options: ['primary', 'secondary', 'link', 'clean'],
-      table: { category: 'Appearance' },
+    ctaIcon: {
+      name: 'CTA Icon',
+      control: { type: 'select', labels: iconLabels },
+      options: Object.keys(iconLabels),
+      table: appearance,
     },
     cta__icon_position: {
-      control: 'select',
-      options: properties.cta__icon_position.enum.filter(Boolean),
-      if: { arg: 'cta__icon', truthy: true },
+      name: 'Icon Position',
+      control: { type: 'select', labels: { left: 'Left', right: 'Right' } },
+      options: ['left', 'right'],
+      if: { arg: 'ctaIcon', neq: 'none' },
+      table: appearance,
     },
-    cta__url: { if: { arg: 'cta__element', eq: 'a' } },
-    cta__new_tab: { if: { arg: 'cta__element', eq: 'a' } },
+    cta__text: {
+      name: 'Text',
+      control: 'text',
+      table: { category: 'Content' },
+    },
+    cta__element: {
+      name: 'CTA Element',
+      control: { type: 'select', labels: { a: 'Link', button: 'Button' } },
+      options: ['a', 'button'],
+      table: behavior,
+    },
+    cta__new_tab: {
+      name: 'Open in New Tab',
+      control: 'boolean',
+      if: { arg: 'cta__element', eq: 'a' },
+      table: behavior,
+    },
+    cta__button_type: {
+      name: 'Button Type',
+      control: { type: 'select', labels: buttonTypeLabels },
+      options: Object.keys(buttonTypeLabels),
+      if: { arg: 'cta__element', eq: 'button' },
+      table: behavior,
+    },
   },
 };
 
-export const Primary = {};
-
-export const Secondary = {
-  args: {
-    cta__modifiers: ['secondary'],
-    cta__icon: 'arrow-left',
-    cta__icon_position: 'left',
-    cta__text: 'Back to overview',
-  },
-};
-
-export const Link = {
-  args: {
-    cta__modifiers: ['link'],
-    cta__icon: 'arrow-right',
-    cta__icon_position: 'right',
-    cta__text: 'Explore the library',
-  },
-};
-
-export const Clean = {
-  args: {
-    cta__modifiers: ['clean'],
-    cta__text: 'Read more about the library',
-  },
-};
-
-export const Button = {
-  args: { cta__element: 'button', cta__text: 'Preview selection' },
-  render: renderTwig(
-    withStorybookContainer((args) => `<form>${ctaTwig(args)}</form>`),
-  ),
-};
-
-export const NewTab = {
-  args: {
-    cta__modifiers: ['link'],
-    cta__new_tab: true,
-    cta__text: 'Visit example.com',
-    cta__url: 'https://example.com/',
-  },
-};
-
-export const CallerAttributes = {
-  args: {
-    cta__text: 'View event details',
-    cta__url: '/events',
-    cta__attributes: { 'data-track': 'event-details' },
-  },
-};
+export const CTA = {};

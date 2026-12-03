@@ -31,22 +31,13 @@ const navigationNames = {
   Social: 'Social Navigation',
 };
 const pending = new Set([
-  'src/components/cta/cta.stories.js',
   'src/components/forms/forms.stories.js',
   'src/components/header/header.stories.js',
-  'src/components/heading/heading.stories.js',
-  'src/components/icon/icon.stories.js',
-  'src/components/list/list.stories.js',
-  'src/components/logo/logo.stories.js',
   'src/components/navigation/main/main.stories.js',
   'src/components/navigation/pager/pager.stories.js',
   'src/components/offcanvas/offcanvas.stories.js',
   'src/components/search/search.stories.js',
   'src/components/status/status.stories.js',
-  'src/components/table/table.stories.js',
-  'src/components/tags/tags.stories.js',
-  'src/components/teaser/teaser.stories.js',
-  'src/components/text/text.stories.js',
 ]);
 
 function isTitleCase(label) {
