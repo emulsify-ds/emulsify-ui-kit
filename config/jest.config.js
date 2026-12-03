@@ -12,6 +12,8 @@ export default {
   transform: {
     'src/base/icons/icons\\.stories\\.js$':
       '<rootDir>/tests/markup/vite-glob.cjs',
+    'src/components/icon/icon\\.stories\\.js$':
+      '<rootDir>/tests/markup/vite-glob.cjs',
   },
   collectCoverageFrom: [
     'components/**/*.{js,mjs,cjs}',

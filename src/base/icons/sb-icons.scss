@@ -1,23 +1,65 @@
 @use '../' as *;
 
-.icons-demo {
+.sb-icon-gallery {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 8rem), 1fr));
-  gap: space(8);
-  margin: 0;
-  padding-inline: space(24);
+  gap: space(16);
+  color: var(--clr-body);
+
+  h1,
+  p {
+    margin: 0;
+  }
 }
 
-.icons-demo__item {
-  --icon-size: #{space(40)};
-
-  display: grid;
-  gap: space(8);
-  align-content: center;
-  justify-items: center;
-  padding: space(16);
-  border: var(--bw-sm) solid var(--clr-border);
+.sb-icon-table {
+  border-collapse: collapse;
+  inline-size: 100%;
   color: var(--clr-body);
-  text-align: center;
-  overflow-wrap: anywhere;
+
+  caption,
+  th {
+    font-weight: font-weight('primary-bold');
+    color: var(--clr-heading);
+    text-align: start;
+  }
+
+  caption {
+    padding-block-end: space(8);
+  }
+
+  th,
+  td {
+    padding: space(8);
+    border-block-end: var(--bw-sm) solid var(--clr-border);
+  }
+
+  .sb-copy-trigger {
+    @include focus;
+
+    cursor: copy;
+    min-inline-size: space(24);
+    max-inline-size: 100%;
+    min-block-size: space(24);
+    padding: space(4) space(8);
+    border: var(--bw-sm) solid currentcolor;
+    border-radius: var(--r-sm);
+    color: var(--clr-link);
+    text-align: start;
+    background-color: transparent;
+
+    &:hover {
+      color: var(--clr-link-hover);
+    }
+  }
+
+  .sb-custom-property-name {
+    color: inherit;
+    overflow-wrap: anywhere;
+    white-space: normal;
+    background-color: transparent;
+  }
+}
+
+.sb-icon-table__preview {
+  --icon-size: #{space(40)};
 }

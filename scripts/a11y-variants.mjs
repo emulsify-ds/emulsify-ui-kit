@@ -279,9 +279,8 @@ const storyStates = {
   ],
   'components-icon--icon': [
     {
-      label: 'decorative icon',
-      args: 'icon__name:arrow-right;icon__decorative:!true',
-      expected: '.container:has(svg.icon[aria-hidden="true"])',
+      label: 'installed icon table',
+      expected: '.container:has(table tbody svg.icon[aria-hidden="true"])',
     },
   ],
   'components-list--list': [

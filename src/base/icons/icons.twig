@@ -1,14 +1,33 @@
-{% set icons_demo__base_class = icons_demo__base_class|default('icons-demo') %}
-{% set icons_demo__list_attributes = { class: bem(icons_demo__base_class) } %}
-<ul {{ add_attributes(icons_demo__list_attributes) }}>
-  {% for name in icons %}
-    {% set icons_demo__item_attributes = { class: bem('item', [], icons_demo__base_class) } %}
-    <li {{ add_attributes(icons_demo__item_attributes) }}>
-      {{ include('emulsify-ui-kit:icon', {
-        icon__name: name,
-        icon__decorative: true,
-      }, with_context: false) }}
-      <code>{{ name }}</code>
-    </li>
-  {% endfor %}
-</ul>
+{% set icons_gallery__attributes = { class: bem('sb-icon-gallery') } %}
+<section {{ add_attributes(icons_gallery__attributes) }}>
+  <h1>Icons</h1>
+  <p>Select a filename to copy its Twig include.</p>
+
+  {% set icons_gallery__table_attributes = { class: bem('sb-icon-table') } %}
+  <table {{ add_attributes(icons_gallery__table_attributes) }}>
+    <caption>Icons in assets/icons</caption>
+    <thead>
+      <tr>
+        <th scope="col">Name</th>
+        <th scope="col">Preview</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for name in icons %}
+        {% set snippet = "{{ include('emulsify-ui-kit:icon', { icon__name: '" ~ name ~ "' }, with_context: false) }}" %}
+        <tr>
+          <th scope="row">
+            {% include '../../util/_copy-usage.twig' with { usage: snippet, label: name } only %}
+          </th>
+          {% set icons_gallery__preview_attributes = { class: bem('preview', [], 'sb-icon-table') } %}
+          <td {{ add_attributes(icons_gallery__preview_attributes) }}>
+            {{ include('emulsify-ui-kit:icon', {
+              icon__name: name,
+              icon__decorative: true,
+            }, with_context: false) }}
+          </td>
+        </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</section>
