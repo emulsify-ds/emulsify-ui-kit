@@ -107,6 +107,10 @@ Edit the manager and Docs palettes in [theme-colors.js](config/emulsify-core/sto
 
 Use document-relative asset paths such as `./assets/` in the theme, head files, and Welcome page so the build can run from a subpath. Use stable Storybook classes, IDs, roles, and ARIA attributes for CSS overrides. Scope preview overrides to Docs.
 
+### Icons
+
+Use Google's Material Symbols for new SVGs by default. Record the source and license for each added icon in [the icon provenance file](assets/icons/README.md). Components → Icon lists the installed SVGs. Base → Icons → Material Icons Library helps you find artwork to add. Its Storybook-only font, names, and license live in `src/util/material-symbols/`.
+
 ## Twig conventions
 
 - Use Twig 3 core filters, functions, and tags, plus `bem()` and `add_attributes()`. Keep CMS filters, functions, object methods, render-array keys, and CMS terminology out of component Twig, including comments.

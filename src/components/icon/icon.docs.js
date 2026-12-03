@@ -7,7 +7,7 @@ export default {
     component: `
 ## Overview
 
-Icon renders an SVG glyph from the UI Kit's icon assets.
+Icon renders an SVG glyph from the UI Kit's icon assets. The Icon story lists every SVG in \`assets/icons/\` with a themed preview and a button that copies its Twig include.
 
 ## Anatomy & composition
 
@@ -15,7 +15,7 @@ Use the SVG on its own for a meaningful symbol or within a labeled control for d
 
 ## Variants
 
-Set \`icon__name\` to a filename from Base → Icons. Set \`icon__decorative\` when surrounding text names the action.
+Set \`icon__name\` to a filename from the Icon story, without the extension. Set \`icon__decorative\` when surrounding text names the action.
 
 ## Accessibility
 
@@ -33,6 +33,15 @@ SVG accessibility names are rendered in HTML and require no behavior attachment.
 ## Content guidelines
 
 Use familiar symbols and add visible text when a symbol may have more than one meaning.
+
+### Add a Material Symbol
+
+1. Search the Material Icons Library under Base → Icons.
+2. Select **Open SVG** for the symbol you want.
+3. Save the artwork in \`assets/icons/\` with a kebab-case filename, such as \`arrow-forward.svg\`. Record its source and license in \`assets/icons/README.md\`.
+4. Use the row's copy button for the Twig include, or pass the filename without \`.svg\` as \`icon__name\`.
+
+Pages receive only the inline SVG artwork they use. The catalogue uses an icon font to preview the full collection in Storybook. The kit's shipped artwork credits and licenses are recorded in \`assets/icons/README.md\`.
 
 ## Integration
 
@@ -71,7 +80,7 @@ The SVG inherits its text color. Set \`--icon-size\` on the icon or its context 
 
 ## Changes from 1.x
 
-The Icon directory and template names are singular. Replace the sprite partial include with the Icon template and pass a stable instance ID when you need title and description references. Use \`icon__additional_classes\` in place of \`icon__extra_class\`.
+The Icon directory and template names are singular. Replace the sprite partial include with the Icon template and pass a stable instance ID when you need title and description references. Use \`icon__additional_classes\` in place of \`icon__extra_class\`. The interface SVGs use Material Symbols artwork under the same filenames.
 `,
   },
 };
