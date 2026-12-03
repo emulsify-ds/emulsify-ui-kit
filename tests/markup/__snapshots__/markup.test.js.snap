@@ -10898,6 +10898,7 @@ exports[`Welcome 1`] = `
           </p>
           <div
             class="sb-cover__links"
+            data-component-theme="pilot-light dark"
           >
             <a
               class="cta cta--primary"
@@ -10952,6 +10953,7 @@ exports[`Welcome 1`] = `
         <nav
           aria-labelledby="start-here"
           class="sb-cover__guides"
+          data-component-theme="pilot-light light"
         >
           <h2
             class="sb-cover__guides-heading"

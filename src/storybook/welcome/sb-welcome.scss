@@ -20,6 +20,27 @@
   );
 }
 
+.sb-welcome[data-component-texture='waves']::before {
+  // Let the tile settle once while the fade mask stays in place.
+  @include motion-safe {
+    animation: sb-welcome-wave-drift 4s ease-out;
+  }
+}
+
+@keyframes sb-welcome-wave-drift {
+  from {
+    mask-position:
+      calc(space(12) * -1) calc(space(8) * -1),
+      0 0;
+  }
+
+  to {
+    mask-position:
+      0 0,
+      0 0;
+  }
+}
+
 .sb-cover {
   display: grid;
   gap: space(32);
@@ -41,7 +62,7 @@
     font-size: clamp(font-size('display'), 10vw, font-size('uber'));
     font-weight: font-weight('primary-bold');
     line-height: line-height('none');
-    color: var(--clr-link);
+    color: var(--clr-heading);
     letter-spacing: letter-spacing('tight');
   }
 
@@ -62,15 +83,15 @@
   .sb-cover__version {
     margin: 0;
     padding: space(4) space(12);
-    border: var(--bw-sm) solid var(--clr-primary);
+    border: var(--bw-sm) solid var(--clr-success);
     border-radius: var(--r-lg);
     font-size: font-size('caption');
     line-height: line-height('normal');
-    color: var(--clr-heading);
+    color: var(--clr-inverse-body);
     background-color: color-mix(
       in srgb,
-      var(--clr-background) 74%,
-      var(--clr-inverse-body)
+      var(--clr-success) 36%,
+      var(--clr-body)
     );
   }
 
@@ -79,19 +100,23 @@
     flex-wrap: wrap;
     gap: space(12);
     margin-block-start: space(4);
+
+    [data-cta-variant='secondary'] {
+      --cta-color: var(--clr-link-hover);
+      --cta-color-hover: var(--clr-link);
+      --cta-background-color: var(--clr-background);
+    }
   }
 
   &__guides {
     padding: space(24);
     border: var(--bw-sm) solid var(--clr-border);
     border-radius: var(--r-lg);
-    background-color: color-mix(
-      in srgb,
-      var(--clr-background) 74%,
-      var(--clr-inverse-body)
-    );
+    color: var(--clr-body);
+    color-scheme: var(--clr-scheme);
+    background-color: var(--clr-background);
     box-shadow: 0 space(24) space(56)
-      color-mix(in srgb, var(--clr-inverse-body) 48%, transparent);
+      color-mix(in srgb, var(--clr-body) 48%, transparent);
 
     @include breakpoint('lg') {
       padding: space(32);

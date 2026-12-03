@@ -39,7 +39,10 @@
     {% set cover__tagline_attributes = { class: bem('tagline', [], cover__base_class) } %}
     <p {{ add_attributes(cover__tagline_attributes) }}>Explore Twig components, design tokens, and layout primitives.</p>
 
-    {% set cover__links_attributes = { class: bem('links', [], cover__base_class) } %}
+    {% set cover__links_attributes = {
+      class: bem('links', [], cover__base_class),
+      'data-component-theme': 'pilot-light dark',
+    } %}
     <div {{ add_attributes(cover__links_attributes) }}>
       {{ include('emulsify-ui-kit:cta', {
         cta__text: 'Get started',
@@ -65,6 +68,7 @@
   {% set cover__guides_attributes = {
     class: bem('guides', [], cover__base_class),
     'aria-labelledby': 'start-here',
+    'data-component-theme': 'pilot-light light',
   } %}
   <nav {{ add_attributes(cover__guides_attributes) }}>
     {% set cover__guides_heading_attributes = {
