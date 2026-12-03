@@ -23,7 +23,7 @@ Install the kit with Emulsify CLI 2.5.1 or later. [Installation commands](README
 | `npm run validate` | Run lint, component contract checks, release tests, Sass tests, and Jest. |
 | `npm run inspect:components` | Inspect components with Emulsify Core. |
 | `npm run components:index` | Regenerate the installed component index. |
-| `npm run a11y` | Build Storybook and audit default stories, dark variants, and interactive states in both themes. |
+| `npm run a11y` | Build Storybook and audit default stories, dark variants, and selected views in light and dark. |
 | `npm run tokens:build` | Transform Figma tokens and rebuild the generated token files. |
 | `npm run new:component -- <name>` | Scaffold a component, its render test, and its manifest entry. Add `--section` for a Container wrapper or `--behavior` for a documented behavior stub. |
 
@@ -93,18 +93,12 @@ Start new components with `npm run new:component -- <name>`. Replace each `TODO(
 - The standalone Storybook canvas supplies a main landmark. Set `parameters.hasPageMain: true` for a full-page story that renders its own main landmark.
 - Build Base token previews from `src/base/tokens/tokens.json` and use the copy controls in `src/util/_copy-usage.twig` for token examples.
 - Use `tags: ['autodocs']` and source `parameters.docs` from the sibling `.docs.js` file. Put standalone MDX pages under `src/storybook/` and prefix their stylesheets with `sb-` for Storybook-only output.
-- Use `argsFromSchema(component.props)` from `src/util/argsFromSchema.js` to seed args from each prop's first example or default. Merge the `args` and `argTypes` from `createContainerWidthControls()` and `createContainerThemeControls()` in `src/util/storybookContainerControls.js` when the story needs appearance controls.
-- Label each control in new or refactored stories and group controls under Content, Appearance, or Behavior. Use only the groups the story needs. Seed all props with `argsFromSchema()`, use only the curated props as story args, and merge the remaining fixture props in the render callback. Keep theme args with `table: { disable: true }` on their arg types when the controls are hidden, so the dark audit can still set `themeVariation:dark`. [Container story example](src/layout/container/container.stories.js) · [Image story example](src/components/image/image.stories.js) · [Video story example](src/components/video/video.stories.js) · [Accordion story example](src/components/accordion/accordion.stories.js)
-- Wrap Twig rendering with `withStorybookContainer()` from `src/util/storybookContainer.js`. Use `renderTwig()` with its default context and map story args inside the wrapper's callback so width and theme reach it.
-
-```js
-render: renderTwig(
-  withStorybookContainer((args) =>
-    exampleTwig({ ...args, example__label: args.label }),
-  ),
-),
-```
-
+- Export one story per component or layout. Match its displayed name and ID suffix to the title’s final segment. Use the controls to show display options. Base and Examples can keep multiple stories.
+- Use `argsFromSchema()` to seed the fixture. Use only curated strings, numbers, booleans, or `null` as story args. Use camelCase for story-only args and map them to the fixture in the render callback so they stay out of the Twig context.
+- Label visible controls and select options in title case. Add a description when the label needs context. Order groups as Appearance, Content, Behavior and include only the groups the story uses. Use `if` to hide controls that depend on another arg.
+- Pass `componentName` to the Container control helpers. Every story has `<Component> Theme` and `<Component> Theme Variation`. Add `<Component> Width` when the component fills its container. Use the schema’s width default where it has one. Navigation labels use the schema name. Qualify generic labels such as `Style` with the component’s name, as in `Banner Style`.
+- For components that do not render a section, pass a `withStorybookContainer()` callback to `renderTwig()`. Sections map width and theme args to their own props and enable the themed background. [Accordion](src/components/accordion/accordion.stories.js) · [Banner](src/components/banner/banner.stories.js) · [Pull Quote](src/components/pull-quote/pull-quote.stories.js)
+- When folding stories into controls, keep existing Percy snapshot names and add a11y variant scans for the former views. The standard dark audit covers views that only changed the theme variation.
 - The preview loads `once()` for Drupal behaviors and the copy helper for Base token stories. A native button with `class="js-copy-trigger"` and `data-usage` containing the code snippet enables copying and status feedback.
 
 ## Twig conventions
@@ -372,7 +366,7 @@ Meet WCAG 2.2 AA and follow the WAI-ARIA Authoring Practices for interactive pat
 - Size interactive targets to at least 24 × 24 CSS pixels.
 - Keep content readable without JavaScript.
 - Use the Testing checklist under Accessibility in each component's Docs tab. Check keyboard operation, screen-reader names and states, reflow at 400% zoom, and contrast in light and dark.
-- Run `npm run a11y` to check the Storybook stories. The variants audit checks the dark variation of Components, Layout, and Examples stories, selected interactive states in light and dark, and both variations of every named theme for textured Container and Banner and tinted Announcement. Set the rendered variation from the `themeVariation` story arg. Exercise interactive states and Drupal integrations with manual tests as well.
+- Run `npm run a11y` to check the Storybook stories. The variants audit checks the dark variation of Components, Layout, and Examples stories, selected control configurations and interactive states in light and dark, and both variations of every named theme for textured Container and Banner and tinted Announcement. Keep `themeVariation` available as a story arg. Exercise interactive states and Drupal integrations with manual tests as well.
 
 ## Browser support
 

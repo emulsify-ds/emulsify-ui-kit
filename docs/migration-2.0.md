@@ -20,39 +20,65 @@ Base leaves page sizing and scrolling to the browser. This removes `height`, `ma
 
 Repository Jest suites that use Twig or other test tools now live under `tests/components/` and `tests/layout/`. Run them from the kit repository with `npm test`.
 
-Replace JSX decorators in `.stories.js` with Twig render callbacks. For themed previews, pass a `withStorybookContainer()` callback to `renderTwig()`, and map component args inside that callback. See the [Storybook conventions](../AGENTS.md#storybook-conventions).
+Replace JSX decorators in `.stories.js` with Twig render callbacks. Sections map width and theme controls to their own props. For other components and layouts, pass a `withStorybookContainer()` callback to `renderTwig()` and map component args inside the callback. [Storybook conventions](../AGENTS.md#storybook-conventions)
 
 Move custom Welcome pages and examples from `src/components/docs/` to `src/storybook/`. Use the project's `examples` structure implementation and `@examples` Twig namespace for shared example templates. Example styles now build under `dist/storybook/`. Put standalone MDX documentation in `src/storybook/guides/` and load component docs from the adjacent `.docs.js`.
 
-Update bookmarks, embeds, and other links to renamed Storybook entries.
+Update bookmarks, embeds, and other links to renamed Storybook entries. Each component and layout has one story. Use its labelled controls to reproduce previous views. The table includes IDs from 1.x and earlier 2.0 previews.
 
-| Previous entry ID or prefix | New entry ID or prefix |
+| Previous entry ID or prefix | Current entry and control settings |
 | --- | --- |
 | `docs-cover--cover` | `welcome--docs` |
 | `pages-basic--basic` | `examples-basic--basic` |
 | `pages-home--home` | `examples-home--home` |
-| `tokens-*` | `base-*` |
-| `base-colors--colors`, `base-colors--light`, `base-colors--dark` | `base-colors--cast-iron`, with both variations. Each named theme has its own Base/Colors story. |
-| `layout-container--contained` | `layout-container--container`, with Container Style set to Contained |
-| `base-type-faces--type-faces`, `base-type-scale--type-scale`, `base-line-height--line-height` | `base-typography--typography` |
-| `base-border-radius--border-radius`, `base-borders--borders` | `base-radius--radius` |
-| `base-sizes--sizes` | `base-spacing--spacing` |
-| `component-search--*` | `components-search--*` |
-| `components-cards--card-vertical`, `components-card--card-vertical` | `components-teaser--card` |
-| `components-cards--card-horizontal`, `components-card--card-horizontal` | `components-teaser--inline` |
-| `components-announcement--basic`, `components-announcement--light`, `components-announcement--dark`, `components-announcement--no-icon`, `components-announcement--dismissible` | `components-announcement--announcement`, with controls for the theme, surface, icon, links, and dismissal. |
-| `components-call-to-action--call-to-action` | `components-callout--callout` |
-| `components-headers-page-title--*` | `components-page-title--*` |
-| `components-media-*` | `components-*` |
-| `components-button--*` | `components-cta--docs` |
-| `components-typography-links--*` | `components-cta--docs` for action links. Base styles plain text anchors. |
-| `components-typography--headings` | `components-heading--heading` |
-| `components-typography--random` | `components-text--inline-elements` |
-| `components-typography--blockquote`, `components-blockquote--bar-left`, `components-blockquote--bar-right`, `components-blockquote--quote-left` | `components-pull-quote--pull-quote` |
+| `tokens-*` | `base-*`. Use the rows below for merged token topics. |
+| `tokens-colors--colors`, `base-colors--colors`, `base-colors--light`, `base-colors--dark` | `base-colors--cast-iron` shows both variations. Each named theme has its own Base/Colors story. |
+| `tokens-type-faces--type-faces`, `tokens-type-scale--type-scale`, `tokens-line-height--line-height`, `base-type-faces--type-faces`, `base-type-scale--type-scale`, `base-line-height--line-height` | `base-typography--typography` |
+| `tokens-border-radius--border-radius`, `tokens-borders--borders`, `base-border-radius--border-radius`, `base-borders--borders` | `base-radius--radius` |
+| `tokens-sizes--sizes`, `base-sizes--sizes` | `base-spacing--spacing` |
+| `layout-container--contained` | `layout-container--container` with Container Style set to Contained |
+| `layout-grid--focus` | `layout-grid--grid` with Grid Type set to Focus |
+| `layout-place-holder--place-holder` | `layout-placeholder--placeholder` |
+| `components-accordion--bulk-controls` | `components-accordion--accordion` with Show Expand/Collapse Controls on |
+| `components-announcement--basic`, `components-announcement--light`, `components-announcement--dark`, `components-announcement--no-icon`, `components-announcement--dismissible` | `components-announcement--announcement`. Use the theme, surface, icon, and Dismissible controls to select the view. |
+| `components-aside--default`, `components-aside--split-actions`, `components-aside--embedded` | `components-aside--aside`. Choose Split for Actions Placement or Div for Aside Element. For the embedded example, also turn off Show Label and Show Actions. |
+| `components-media-audio-player--audio-player`, `components-audio-player--with-transcript`, `components-audio-player--no-java-script` | `components-audio-player--audio-player`. Turn on Show Transcript Link or turn off Enhance With JavaScript. |
+| `components-banner--video`, `components-banner--copy-only` | `components-banner--banner` with Media Type set to Video or None |
+| `components-call-to-action--call-to-action`, `components-callout--single-action` | `components-callout--callout`. Turn off Show Secondary CTA to preview one action. |
+| `components-cards--card-vertical`, `components-card--card-vertical`, `components-teaser--card` | `components-teaser--teaser` with Teaser Style set to Card |
+| `components-cards--card-horizontal`, `components-card--card-horizontal`, `components-teaser--inline` | `components-teaser--teaser` with Teaser Layout set to Inline. The former 2.0 preview also used the Spotlight style. |
+| `components-teaser--without-media` | `components-teaser--teaser` with Show Media off |
+| `components-button--*`, `components-typography-links--*`, `components-cta--*` story IDs | `components-cta--cta`. Use CTA Style, CTA Icon, Icon Position, CTA Element, or Open in New Tab to preview an action. Base styles plain text anchors. See `components-cta--docs` for caller attributes. |
+| `components-detail-list--default`, `components-detail-list--dark` | `components-detail-list--detail-list` with Detail List Theme Variation set to Light or Dark |
+| `components-embed--map` | `components-embed--embed` with Embed Source set to Map and Aspect Ratio set to 4:3 |
+| `components-forms--checkboxes`, `components-forms--radio-buttons`, `components-forms--select-dropdowns`, `components-forms--textfields-examples` | `components-forms--forms` with Field Type set to Checkboxes, Radio Buttons, Select, or Text Fields |
+| `components-header--compact` | `components-header--header` with Header Width set to Narrow |
+| `components-typography--headings`, `components-heading--display`, `components-heading--linked` | `components-heading--heading`. Choose Display for Heading Size or turn on Link Heading. |
+| `components-hero--background-video`, `components-hero--copy-only` | `components-hero--hero` with Media Type set to Video and Background Video on, or Media Type set to None |
+| `components-media-icons--icons`, `components-icons--icons` | `base-icons--library` |
+| `components-icon--meaningful`, `components-icon--decorative` | `components-icon--icon`. Turn on Decorative for the decorative example. |
+| `components-media-image--image`, `components-image--figure`, `components-image--decorative` | `components-image--image`. Use Show Caption and Show Copyright for the figure. The Image docs and render tests cover decorative images. |
+| `components-link-group--boxes` | `components-link-group--link-group` with Link Group Display set to Boxes |
+| `components-typography-list--unordered`, `components-typography-list--ordered`, `components-list--unordered`, `components-list--ordered`, `components-list--inline` | `components-list--list`. Choose Unordered or Ordered for List Type, or choose Inline for List Style. |
+| `components-logo--linked` | `components-logo--logo` with Link to Home on |
+| `components-media-box--video` | `components-media-box--media-box` with Media Type set to Video |
+| `components-navigation-base--menu` | `components-navigation-base--base` |
+| `components-navigation-main--compact` | `components-navigation-main--main` with Main Menu Width set to Narrow and Long Item Titles on |
+| `components-navigation-pager--basic`, `components-navigation-pager--with-next`, `components-navigation-pager--with-previous`, `components-navigation-pager--with-both`, `components-navigation-pager--with-first-and-last` | `components-navigation-pager--pager`. Use Show Next and Show Previous independently or together. Turn on Show First and Last to add both end links. |
+| `components-offcanvas--modal` | `components-offcanvas--offcanvas` with Offcanvas Type set to Modal |
+| `components-headers-page-title--*`, `components-page-title--with-breadcrumbs`, `components-page-title--with-media` | `components-page-title--page-title`. Use Show Breadcrumbs or Show Media, and tune the other content controls for the composition. |
+| `components-typography--blockquote`, `components-blockquote--bar-left`, `components-blockquote--bar-right`, `components-blockquote--quote-left` | `components-pull-quote--pull-quote` with Pull Quote Style set to Bar or Quote Mark |
+| `components-resource-list--links-only`, `components-resource-list--dark` | `components-resource-list--resource-list`. Turn off Show Item Details and Show Heading for links only, or choose Dark for Resource List Theme Variation. |
+| `component-search--search`, `components-search--disclosure` | `components-search--search`. For the disclosure, turn on Show Toggle and turn off Show Label. |
+| `components-stats-group--dark` | `components-stats-group--stats-group` with Stats Group Theme Variation set to Dark |
+| `components-status--status-examples`, `components-status--dismissible` | `components-status--status` with Dismissible off or on |
+| `components-typography--tables`, `components-table--wide` | `components-table--table`. Turn on Wide Table to preview seven columns. |
+| `components-tabs--narrow` | `components-tabs--tabs` with Tabs Width set to Narrow, Show Heading off, and Active Tab set to Access |
+| `components-tags--color-accents` | `components-tags--tags` with Show Color Accents on |
+| `components-typography--random`, `components-text--inline-elements`, `components-text--single-element` | `components-text--text` with Text Example set to Inline Elements or Single Element |
+| `components-text-with-image--text-with-image`, `components-text-with-image--image-right` | `components-text-with-media--text-with-media`. Set Media Type to Image. Choose Right for Media Alignment and Media for Text with Media Focus to preview the former right-aligned composition. |
 | `components-typography--code`, `components-typography--preformatted` | `components-code--code` |
-| `components-icons--icons` | `base-icons--library` |
-| `components-typography--tables` | `components-table--table` |
-| `components-typography-list--*` | `components-list--*` |
+| `components-media-video--video-embed`, `components-media-video--video-html-5`, `components-video--video-embed`, `components-video--video-html-5` | `components-video--video` with Video Type set to Embed or HTML5 |
 
 ## Tokens
 
@@ -498,7 +524,7 @@ In 1.x, omitted image show flags hid caption and copyright text. In 2.0, both fl
 
 Use `image__media_content` for a trusted, rendered `<img>` or `<picture>` from the integration. The slot replaces the raw media props and may be used without `image__src` or `image__alt`. Image wraps the supplied markup in `image__media` and applies `image__attributes` to the outermost element. The integration owns the safe URLs and alternative text within the rendered markup. Use `image__caption_content` and `image__credit_content` to supply rendered markup in place of the default caption and credit spans. The corresponding show flags apply to both forms. Pass the slot values by name or override their blocks with Twig `embed`.
 
-The Image story now demonstrates caption and credit through its controls. Update links to the former Figure and Decorative stories to the Image story. The `image__decorative` option remains available in templates.
+Use Show Caption and Show Copyright in the Image story to preview its figure. The Image docs and render tests cover decorative images. The `image__decorative` option remains available in templates.
 
 `video__aspect_ratio` now sizes both HTML5 and embedded players and accepts `9:16` along with `16:9`, `4:3`, and `1:1`. Use `video__preload` to set the native player's preload hint and `video__tracks` for timed captions, subtitles, or descriptions. A shown caption or credit with text creates a figure. Update style overrides from `.video__wrap` to `.video__player` and use `.video__figcaption` for the caption and credit group.
 
@@ -579,7 +605,7 @@ Select `image`, `video`, or `none` with `banner__media_type`. Integrations that 
 
 Set `banner__style: 'overlay'` with a valid image URL or native video source to fill the outer Container with decorative media. Overlay video loops muted, uses its poster as a fallback, and provides a play and pause control that respects reduced motion. The selected texture appears over the media. The copy panel and any caption stay within the configured inner width on solid backgrounds in the Container's palette. Custom media, no media, and missing or invalid sources use Color Block.
 
-Pass a unique `banner__id` for a stable `#section-{id}` anchor and, when a heading is present, its accessible section label. The previous Video and Copy Only stories are now options in the Banner story's Media Type control.
+Pass a unique `banner__id` for a stable `#section-{id}` anchor and, when a heading is present, its accessible section label. Use Banner’s Media Type control to preview Image, Video, or None.
 
 ### Announcement
 
@@ -645,7 +671,7 @@ Pass a unique `banner__id` for a stable `#section-{id}` anchor and, when a headi
 - Rename the `accordion__items` slot to `accordion__items_content`. For a custom item partial, pass both IDs and use its `accordion__item__body_content` slot. Replace `accordion__block_name` with `accordion__blockname`.
 - Set `accordion__show_controls: true` to retain the expand-all and collapse-all controls that 1.x enabled automatically for two or more items. Each bulk button stays focusable when its action is unavailable and signals that state with `aria-disabled`. Items start expanded in server output and collapse when the behavior attaches, except for the item referenced by the URL fragment and any panels containing it.
 - The default width is `content` and spacing is `two`. Pass `accordion__width: 'narrow'` and `accordion__spacing: 'one'` to retain the 1.x compact width and normal section spacing, which were also the defaults before the 2.0 redesign. Section and item heading levels are independent of the item headings' H5 visual size. To retain the 1.x heading hierarchy, select section level 2 and item level 3, or use the automatic item level 2 when there is no section heading.
-- Both preview modes now use the single Accordion story. Enable Show Expand/Collapse Controls to replace the former Bulk Controls preview.
+- Enable Show Expand/Collapse Controls in the Accordion story to preview the bulk buttons.
 
 | Previous selector | 2.0 selector |
 | --- | --- |
@@ -708,7 +734,7 @@ Override `--accordion-rule-color` on the Accordion to customize its item rules. 
 
 ### Forms
 
-- `forms.component.yml` defines the Forms SDC. The former `forms.yml` demo data now lives in the stories. Pass fields and actions through the `forms__fields_content` slot when using the native wrapper. Keep the wrapper supplied by Drupal for Form API forms.
+- `forms.component.yml` defines the Forms SDC. The Forms story maintains the demo data that previously lived in `forms.yml`. Use Field Type to select the field examples. Pass fields and actions through the `forms__fields_content` slot when using the native wrapper. Keep the wrapper supplied by Drupal for Form API forms.
 - The installed Forms templates no longer include `forms/textfields/textfields.twig`. Its Storybook demo composes the same partials as the real field overrides. Forward each template’s attributes as a plain array in its prefixed prop, such as `input__attributes: attributes.toArray()` for `_input.twig`. The Forms Integration section lists the partials and their props.
 - Compile `forms.scss` to include the five field style groups. Form API and the field partials use native labels, descriptions, required states, and errors. Keep each field's existing `aria-describedby` IDs and append the error ID when adding an inline error. Style theme variations through the inherited color roles.
 
@@ -749,4 +775,4 @@ Supply one `page_title__heading` for the page's h1. Pass a rendered navigation t
 - Remove the old private package registry settings from any copied `.npmrc`. The kit uses packages from the public npm registry.
 - Replace raw global `attributes` wiring and former JavaScript-only data selectors with explicit component props and static hook classes. [Twig and behavior migration](#twig-attributes-and-classes)
 - Replace the Button and Link SDCs, Twig includes, and Sass imports with CTA or the Base link styles. The Deprecated stories are removed. [CTA prop mappings](#button-and-link--cta)
-- Seed Storybook controls with `argsFromSchema()` and wrap previews with `withStorybookContainer()`. These replace `mapDataToTwig()`, `controlData.yml`, and `withStorybookPadding()`.
+- Seed Storybook fixtures with `argsFromSchema()` and use `withStorybookContainer()` for previews that do not render their own section. These replace `mapDataToTwig()`, `controlData.yml`, and `withStorybookPadding()`.

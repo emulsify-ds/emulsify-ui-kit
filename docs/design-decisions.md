@@ -114,7 +114,7 @@ The kit targets Baseline Widely available. Newer features enhance the existing e
 
 1. Run `npm run new:component -- <name>`. Append `--section` for a section that owns a Container. The scaffold creates the contract files, a render test, and the manifest entry.
 2. Reuse the shared prop contracts and components above. Add component dependencies to the manifest and define the markup, style, behaviors, and slot contract.
-3. Add representative stories and a Testing checklist to Accessibility in the component docs. Check the variants, keyboard and screen-reader behavior, reflow, light and dark contrast, and content with JavaScript disabled.
+3. Add one story with labelled controls for the component’s display options and a Testing checklist under Accessibility in its docs. Check the variants, keyboard and screen-reader behavior, reflow, light and dark contrast, and content with JavaScript disabled. [Storybook conventions](../AGENTS.md#storybook-conventions)
 4. Add behavior tests where applicable. Refresh the markup snapshots with `npm test -- --updateSnapshot --runTestsByPath tests/markup/markup.test.js` and review the changes.
 5. Run `npm run validate`, `npm run build`, `npm run storybook-build`, and `npm run a11y`. Check the built assets and verify the Drupal integration when the component depends on Drupal behavior.
 6. Record migration notes for changes to existing components. Commit with Conventional Commits and leave the Husky hooks enabled.

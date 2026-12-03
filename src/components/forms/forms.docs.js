@@ -15,7 +15,7 @@ The form wraps existing fields and actions in the \`forms__fields_content\` slot
 
 ## Variants
 
-The stories show native checkboxes, radio buttons, a select menu, and text inputs with inline help and an error.
+Use Field Type in the Forms story to preview Text Fields with inline help and an error, Checkboxes, Radio Buttons, or Select.
 
 ## Accessibility
 
@@ -120,7 +120,7 @@ Controls inherit the active theme's body, background, link, and focus roles. The
 
 ## Changes from 1.x
 
-Install the Forms component and build \`forms.scss\` for all five field style groups. The old \`forms.yml\` Storybook data is now maintained in the stories.
+Install the Forms component and build \`forms.scss\` for all five field style groups. The Forms story maintains the demo data that previously lived in \`forms.yml\`.
 `,
   },
 };
