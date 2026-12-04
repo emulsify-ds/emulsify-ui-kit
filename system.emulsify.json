@@ -440,6 +440,11 @@
           "dependency": ["cta"]
         },
         {
+          "name": "forms/search",
+          "structure": "components",
+          "dependency": ["cta"]
+        },
+        {
           "name": "gallery",
           "structure": "components",
           "dependency": ["cta", "icon", "image", "media-box", "offcanvas"],
@@ -448,7 +453,7 @@
         {
           "name": "header",
           "structure": "components",
-          "dependency": ["cta", "logo", "navigation/base", "navigation/main", "offcanvas", "search"]
+          "dependency": ["cta", "forms/search", "logo", "navigation/base", "navigation/main", "offcanvas"]
         },
         {
           "name": "heading",
@@ -543,11 +548,6 @@
           "name": "resource-list",
           "structure": "components",
           "dependency": ["heading"]
-        },
-        {
-          "name": "search",
-          "structure": "components",
-          "dependency": ["cta"]
         },
         {
           "name": "stats-group",

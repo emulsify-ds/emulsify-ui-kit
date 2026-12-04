@@ -11,7 +11,7 @@ import { menu_items, social_menu_items } from './home.yml';
 import '../../components/navigation/base/menu-toggle/menu-toggle.js';
 import '../../components/navigation/main/main.js';
 import '../../components/offcanvas/offcanvas.js';
-import '../../components/search/search.js';
+import '../../components/forms/search/search.js';
 import '../../components/header/header.js';
 
 export default {

@@ -15,7 +15,7 @@ import template from './header.twig';
 import '../navigation/base/menu-toggle/menu-toggle.js';
 import '../navigation/main/main.js';
 import '../offcanvas/offcanvas.js';
-import '../search/search.js';
+import '../forms/search/search.js';
 import './header.js';
 
 const widthControls = createContainerWidthControls({

@@ -2835,7 +2835,7 @@
       "name": "forms",
       "title": "Forms",
       "description": "A native form with shared styles for fields and groups.",
-      "group": "Components",
+      "group": "Components/Forms",
       "status": "stable",
       "path": "src/components/forms",
       "props": [
@@ -7388,9 +7388,9 @@
       "name": "search",
       "title": "Search",
       "description": "A labelled search form with a submit button and an optional disclosure.",
-      "group": "Components",
+      "group": "Components/Forms",
       "status": "stable",
-      "path": "src/components/search",
+      "path": "src/components/forms/search",
       "props": [
         {
           "name": "search__action",
@@ -7565,7 +7565,7 @@
         "cta"
       ],
       "behavior": "emulsifySearch",
-      "docs": "src/components/search/search.docs.js"
+      "docs": "src/components/forms/search/search.docs.js"
     },
     {
       "name": "social",

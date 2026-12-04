@@ -1,7 +1,7 @@
 $schema: https://git.drupalcode.org/project/drupal/-/raw/HEAD/core/assets/schemas/v1/metadata.schema.json
 name: Forms
 description: A native form with shared styles for fields and groups.
-group: Components
+group: Components/Forms
 status: stable
 props:
   type: object

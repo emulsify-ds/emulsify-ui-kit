@@ -460,7 +460,7 @@ const storyStates = {
       expected: ':has(.pager__link--first):has(.pager__link--last)',
     },
   ],
-  'components-search--search': [
+  'components-forms-search--search': [
     {
       label: 'disclosure',
       args: 'search__show_toggle:!true;search__show_label:!false',

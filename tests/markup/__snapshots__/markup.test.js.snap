@@ -39244,6 +39244,232 @@ exports[`src/components/forms/forms.component.yml schema args 1`] = `
 </DocumentFragment>
 `;
 
+exports[`src/components/forms/search/search.component.yml CMS attributes 1`] = `
+<DocumentFragment>
+  <div
+    class="contextual-region js-search search"
+    data-cms-region="provided"
+    id="cms-region"
+  >
+    <search
+      aria-label="Site search"
+      class="js-search__panel search__panel"
+    >
+      <form
+        action="/search"
+        class="search__form"
+        method="get"
+      >
+        <label
+          class="search__field"
+        >
+          <span
+            class="search__label"
+          >
+            Search this site
+          </span>
+          <input
+            class="js-search__input search__input"
+            name="keys"
+            placeholder="Enter search terms"
+            type="search"
+          />
+        </label>
+        <button
+          class="cta search__submit"
+          data-cta-variant="primary"
+          type="submit"
+        >
+          <span
+            class="cta__label"
+          >
+            Search
+          </span>
+          <svg
+            aria-hidden="true"
+            class="cta__icon icon"
+            focusable="false"
+            viewBox="0 -960 960 960"
+          >
+            <path
+              d="M784-120 532-372q-30 24-69 38t-83 14q-109 0-184.5-75.5T120-580q0-109 75.5-184.5T380-840q109 0 184.5 75.5T640-580q0 44-14 83t-38 69l252 252-56 56ZM380-400q75 0 127.5-52.5T560-580q0-75-52.5-127.5T380-760q-75 0-127.5 52.5T200-580q0 75 52.5 127.5T380-400Z"
+            />
+          </svg>
+        </button>
+      </form>
+    </search>
+  </div>
+</DocumentFragment>
+`;
+
+exports[`src/components/forms/search/search.component.yml base_class = renamed 1`] = `
+<DocumentFragment>
+  <div
+    class="js-search renamed"
+  >
+    <search
+      aria-label="Site search"
+      class="js-search__panel renamed__panel"
+    >
+      <form
+        action="/search"
+        class="renamed__form"
+        method="get"
+      >
+        <label
+          class="renamed__field"
+        >
+          <span
+            class="renamed__label"
+          >
+            Search this site
+          </span>
+          <input
+            class="js-search__input renamed__input"
+            name="keys"
+            placeholder="Enter search terms"
+            type="search"
+          />
+        </label>
+        <button
+          class="cta renamed__submit"
+          data-cta-variant="primary"
+          type="submit"
+        >
+          <span
+            class="cta__label"
+          >
+            Search
+          </span>
+          <svg
+            aria-hidden="true"
+            class="cta__icon icon"
+            focusable="false"
+            viewBox="0 -960 960 960"
+          >
+            <path
+              d="M784-120 532-372q-30 24-69 38t-83 14q-109 0-184.5-75.5T120-580q0-109 75.5-184.5T380-840q109 0 184.5 75.5T640-580q0 44-14 83t-38 69l252 252-56 56ZM380-400q75 0 127.5-52.5T560-580q0-75-52.5-127.5T380-760q-75 0-127.5 52.5T200-580q0 75 52.5 127.5T380-400Z"
+            />
+          </svg>
+        </button>
+      </form>
+    </search>
+  </div>
+</DocumentFragment>
+`;
+
+exports[`src/components/forms/search/search.component.yml blockname = parent 1`] = `
+<DocumentFragment>
+  <div
+    class="js-search parent__search search"
+  >
+    <search
+      aria-label="Site search"
+      class="js-search__panel search__panel"
+    >
+      <form
+        action="/search"
+        class="search__form"
+        method="get"
+      >
+        <label
+          class="search__field"
+        >
+          <span
+            class="search__label"
+          >
+            Search this site
+          </span>
+          <input
+            class="js-search__input search__input"
+            name="keys"
+            placeholder="Enter search terms"
+            type="search"
+          />
+        </label>
+        <button
+          class="cta search__submit"
+          data-cta-variant="primary"
+          type="submit"
+        >
+          <span
+            class="cta__label"
+          >
+            Search
+          </span>
+          <svg
+            aria-hidden="true"
+            class="cta__icon icon"
+            focusable="false"
+            viewBox="0 -960 960 960"
+          >
+            <path
+              d="M784-120 532-372q-30 24-69 38t-83 14q-109 0-184.5-75.5T120-580q0-109 75.5-184.5T380-840q109 0 184.5 75.5T640-580q0 44-14 83t-38 69l252 252-56 56ZM380-400q75 0 127.5-52.5T560-580q0-75-52.5-127.5T380-760q-75 0-127.5 52.5T200-580q0 75 52.5 127.5T380-400Z"
+            />
+          </svg>
+        </button>
+      </form>
+    </search>
+  </div>
+</DocumentFragment>
+`;
+
+exports[`src/components/forms/search/search.component.yml schema args 1`] = `
+<DocumentFragment>
+  <div
+    class="js-search search"
+  >
+    <search
+      aria-label="Site search"
+      class="js-search__panel search__panel"
+    >
+      <form
+        action="/search"
+        class="search__form"
+        method="get"
+      >
+        <label
+          class="search__field"
+        >
+          <span
+            class="search__label"
+          >
+            Search this site
+          </span>
+          <input
+            class="js-search__input search__input"
+            name="keys"
+            placeholder="Enter search terms"
+            type="search"
+          />
+        </label>
+        <button
+          class="cta search__submit"
+          data-cta-variant="primary"
+          type="submit"
+        >
+          <span
+            class="cta__label"
+          >
+            Search
+          </span>
+          <svg
+            aria-hidden="true"
+            class="cta__icon icon"
+            focusable="false"
+            viewBox="0 -960 960 960"
+          >
+            <path
+              d="M784-120 532-372q-30 24-69 38t-83 14q-109 0-184.5-75.5T120-580q0-109 75.5-184.5T380-840q109 0 184.5 75.5T640-580q0 44-14 83t-38 69l252 252-56 56ZM380-400q75 0 127.5-52.5T560-580q0-75-52.5-127.5T380-760q-75 0-127.5 52.5T200-580q0 75 52.5 127.5T380-400Z"
+            />
+          </svg>
+        </button>
+      </form>
+    </search>
+  </div>
+</DocumentFragment>
+`;
+
 exports[`src/components/gallery/gallery.component.yml CMS attributes 1`] = `
 <DocumentFragment>
   <section
@@ -78013,232 +78239,6 @@ exports[`src/components/resource-list/resource-list.component.yml schema args 1`
       </div>
     </div>
   </section>
-</DocumentFragment>
-`;
-
-exports[`src/components/search/search.component.yml CMS attributes 1`] = `
-<DocumentFragment>
-  <div
-    class="contextual-region js-search search"
-    data-cms-region="provided"
-    id="cms-region"
-  >
-    <search
-      aria-label="Site search"
-      class="js-search__panel search__panel"
-    >
-      <form
-        action="/search"
-        class="search__form"
-        method="get"
-      >
-        <label
-          class="search__field"
-        >
-          <span
-            class="search__label"
-          >
-            Search this site
-          </span>
-          <input
-            class="js-search__input search__input"
-            name="keys"
-            placeholder="Enter search terms"
-            type="search"
-          />
-        </label>
-        <button
-          class="cta search__submit"
-          data-cta-variant="primary"
-          type="submit"
-        >
-          <span
-            class="cta__label"
-          >
-            Search
-          </span>
-          <svg
-            aria-hidden="true"
-            class="cta__icon icon"
-            focusable="false"
-            viewBox="0 -960 960 960"
-          >
-            <path
-              d="M784-120 532-372q-30 24-69 38t-83 14q-109 0-184.5-75.5T120-580q0-109 75.5-184.5T380-840q109 0 184.5 75.5T640-580q0 44-14 83t-38 69l252 252-56 56ZM380-400q75 0 127.5-52.5T560-580q0-75-52.5-127.5T380-760q-75 0-127.5 52.5T200-580q0 75 52.5 127.5T380-400Z"
-            />
-          </svg>
-        </button>
-      </form>
-    </search>
-  </div>
-</DocumentFragment>
-`;
-
-exports[`src/components/search/search.component.yml base_class = renamed 1`] = `
-<DocumentFragment>
-  <div
-    class="js-search renamed"
-  >
-    <search
-      aria-label="Site search"
-      class="js-search__panel renamed__panel"
-    >
-      <form
-        action="/search"
-        class="renamed__form"
-        method="get"
-      >
-        <label
-          class="renamed__field"
-        >
-          <span
-            class="renamed__label"
-          >
-            Search this site
-          </span>
-          <input
-            class="js-search__input renamed__input"
-            name="keys"
-            placeholder="Enter search terms"
-            type="search"
-          />
-        </label>
-        <button
-          class="cta renamed__submit"
-          data-cta-variant="primary"
-          type="submit"
-        >
-          <span
-            class="cta__label"
-          >
-            Search
-          </span>
-          <svg
-            aria-hidden="true"
-            class="cta__icon icon"
-            focusable="false"
-            viewBox="0 -960 960 960"
-          >
-            <path
-              d="M784-120 532-372q-30 24-69 38t-83 14q-109 0-184.5-75.5T120-580q0-109 75.5-184.5T380-840q109 0 184.5 75.5T640-580q0 44-14 83t-38 69l252 252-56 56ZM380-400q75 0 127.5-52.5T560-580q0-75-52.5-127.5T380-760q-75 0-127.5 52.5T200-580q0 75 52.5 127.5T380-400Z"
-            />
-          </svg>
-        </button>
-      </form>
-    </search>
-  </div>
-</DocumentFragment>
-`;
-
-exports[`src/components/search/search.component.yml blockname = parent 1`] = `
-<DocumentFragment>
-  <div
-    class="js-search parent__search search"
-  >
-    <search
-      aria-label="Site search"
-      class="js-search__panel search__panel"
-    >
-      <form
-        action="/search"
-        class="search__form"
-        method="get"
-      >
-        <label
-          class="search__field"
-        >
-          <span
-            class="search__label"
-          >
-            Search this site
-          </span>
-          <input
-            class="js-search__input search__input"
-            name="keys"
-            placeholder="Enter search terms"
-            type="search"
-          />
-        </label>
-        <button
-          class="cta search__submit"
-          data-cta-variant="primary"
-          type="submit"
-        >
-          <span
-            class="cta__label"
-          >
-            Search
-          </span>
-          <svg
-            aria-hidden="true"
-            class="cta__icon icon"
-            focusable="false"
-            viewBox="0 -960 960 960"
-          >
-            <path
-              d="M784-120 532-372q-30 24-69 38t-83 14q-109 0-184.5-75.5T120-580q0-109 75.5-184.5T380-840q109 0 184.5 75.5T640-580q0 44-14 83t-38 69l252 252-56 56ZM380-400q75 0 127.5-52.5T560-580q0-75-52.5-127.5T380-760q-75 0-127.5 52.5T200-580q0 75 52.5 127.5T380-400Z"
-            />
-          </svg>
-        </button>
-      </form>
-    </search>
-  </div>
-</DocumentFragment>
-`;
-
-exports[`src/components/search/search.component.yml schema args 1`] = `
-<DocumentFragment>
-  <div
-    class="js-search search"
-  >
-    <search
-      aria-label="Site search"
-      class="js-search__panel search__panel"
-    >
-      <form
-        action="/search"
-        class="search__form"
-        method="get"
-      >
-        <label
-          class="search__field"
-        >
-          <span
-            class="search__label"
-          >
-            Search this site
-          </span>
-          <input
-            class="js-search__input search__input"
-            name="keys"
-            placeholder="Enter search terms"
-            type="search"
-          />
-        </label>
-        <button
-          class="cta search__submit"
-          data-cta-variant="primary"
-          type="submit"
-        >
-          <span
-            class="cta__label"
-          >
-            Search
-          </span>
-          <svg
-            aria-hidden="true"
-            class="cta__icon icon"
-            focusable="false"
-            viewBox="0 -960 960 960"
-          >
-            <path
-              d="M784-120 532-372q-30 24-69 38t-83 14q-109 0-184.5-75.5T120-580q0-109 75.5-184.5T380-840q109 0 184.5 75.5T640-580q0 44-14 83t-38 69l252 252-56 56ZM380-400q75 0 127.5-52.5T560-580q0-75-52.5-127.5T380-760q-75 0-127.5 52.5T200-580q0 75 52.5 127.5T380-400Z"
-            />
-          </svg>
-        </button>
-      </form>
-    </search>
-  </div>
 </DocumentFragment>
 `;
 
