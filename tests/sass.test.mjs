@@ -34,16 +34,23 @@ describe('form-control()', () => {
     );
     assert.match(css, /border-radius: var\(--r-sm\)/u);
     assert.match(css, /color-scheme: var\(--clr-scheme\)/u);
+    assert.match(css, /background-color: color-mix\([^;]+3%/u);
     assert.match(css, /\.field:focus-visible\s*\{\s*outline:/u);
   });
 
-  it('keeps focus, error, and autofill cues without movement', () => {
-    assert.match(css, /\.field:focus\s*\{\s*border-color: var\(--clr-link\)/u);
+  it('animates the focus outline offset only when motion is allowed', () => {
+    const transitions = css.match(/transition: [^;]+;/gu);
+    assert.equal(transitions?.length, 2);
+    assert.match(transitions[0], /background-color.+border-color.+box-shadow/u);
+    assert.doesNotMatch(transitions[0], /outline-offset/u);
     assert.match(
       css,
-      /transition: background-color [^;]+border-color [^;]+box-shadow [^;]+;/u,
+      /@media \(prefers-reduced-motion: no-preference\) \{\s*\.field\s*\{\s*transition:[^;]+outline-offset/u,
     );
-    assert.doesNotMatch(css, /prefers-reduced-motion/u);
+  });
+
+  it('keeps focus, error, and autofill cues', () => {
+    assert.match(css, /\.field:focus\s*\{\s*border-color: var\(--clr-link\)/u);
     assert.match(css, /:user-invalid\)[\s\S]*?box-shadow: inset/u);
     assert.match(css, /:autofill[^{}]*\{\s*box-shadow: 0 0 0/u);
   });

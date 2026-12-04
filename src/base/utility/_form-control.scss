@@ -2,8 +2,8 @@
 @use '../spacing/space' as *;
 @use './accessibility' as *;
 
-// Shared outlined surface for text fields, textareas, and selects.
-@mixin form-control {
+// Paint the surface on the input or on a frame shared with its label.
+@mixin form-control-frame {
   --forms-control-edge: var(
     --forms-control-border,
     color-mix(in srgb, var(--clr-secondary) 70%, var(--clr-background))
@@ -13,6 +13,31 @@
     var(--clr-error) 36%,
     var(--clr-body)
   );
+  --forms-control-hover-fill: color-mix(
+    in srgb,
+    var(--clr-primary) 8%,
+    var(--clr-background)
+  );
+
+  border: var(--bw-sm) solid var(--forms-control-edge);
+  border-radius: var(--r-sm);
+  color-scheme: var(--clr-scheme);
+  background-color: color-mix(
+    in srgb,
+    var(--clr-primary) 3%,
+    var(--clr-background)
+  );
+  outline-offset: 0;
+
+  // stylelint-disable-next-line order/order -- Emit the transition after the frame declarations.
+  @include transition(
+    (background-color, border-color, box-shadow, outline-offset)
+  );
+}
+
+// Shared outlined surface for text fields, textareas, and selects.
+@mixin form-control {
+  @include form-control-frame;
 
   box-sizing: border-box;
   inline-size: 100%;
@@ -20,17 +45,17 @@
   max-inline-size: 100%;
   min-block-size: space(40);
   padding: space(4) space(12);
-  border: var(--bw-sm) solid var(--forms-control-edge);
-  border-radius: var(--r-sm);
   font: inherit;
   font-size: max(1rem, 1em);
   color: var(--clr-body);
-  color-scheme: var(--clr-scheme);
-  background-color: var(--clr-background);
 
   // stylelint-disable-next-line order/order -- Emit focus rules after the field declarations.
   @include focus;
-  @include transition((background-color, border-color, box-shadow));
+
+  // Match the other fields' starting offset when Normalize insets search outlines.
+  &[type='search']:not(:focus-visible) {
+    outline-offset: 0;
+  }
 
   &::placeholder {
     color: var(--clr-secondary);
@@ -38,11 +63,7 @@
   }
 
   &:hover:enabled:not([readonly]) {
-    background-color: color-mix(
-      in srgb,
-      var(--clr-primary) 5%,
-      var(--clr-background)
-    );
+    background-color: var(--forms-control-hover-fill);
   }
 
   &:focus {

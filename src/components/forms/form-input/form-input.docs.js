@@ -23,7 +23,7 @@ Use Label Style in Textfield, Textarea, and Select to compare label placement, o
 - **Contained** keeps the label at the top inside the outline for text fields, textareas, date and time fields, and selects.
 - **Floating** lowers the label in an empty, unfocused text field or textarea. Focus or an entered value moves it to the top. When browser support for the empty-state selector is unavailable, the label sits at the top.
 
-The two outlined layouts draw on Mantine’s examples. Choose a consistent layout for related fields, use a real visible label, and put essential instructions in persistent help below the field. [Mantine input examples](https://ui.mantine.dev/category/inputs/) · [Carbon form guidelines](https://www.carbondesignsystem.com/building-blocks/core/components/form/guidelines)
+The floating and contained layouts share the same tinted surface and keyboard focus treatment as the standard field. Choose a consistent layout for related fields, use a real visible label, and put essential instructions in persistent help below the field. [Mantine input examples](https://ui.mantine.dev/category/inputs/) · [Carbon form guidelines](https://www.carbondesignsystem.com/building-blocks/core/components/form/guidelines)
 
 ## Accessibility
 

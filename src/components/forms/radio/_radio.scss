@@ -16,24 +16,25 @@
   .form-item--radio__item input[type='radio'],
   input.form-radio
 ) {
-  border-radius: 50%;
-
   &::before {
+    border-radius: 50%;
+  }
+
+  &::after {
     @include transition((opacity, scale));
 
-    content: '';
-    inline-size: space(20);
-    block-size: space(20);
+    inline-size: space(8);
+    block-size: space(8);
     border-radius: 50%;
     opacity: 0;
-    background-color: var(--forms-choice-edge);
+    background-color: var(--forms-choice-mark);
 
     @include motion-safe {
       scale: 0;
     }
   }
 
-  &:checked::before {
+  &:checked::after {
     scale: 1;
     opacity: 1;
   }

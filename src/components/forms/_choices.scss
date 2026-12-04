@@ -7,13 +7,26 @@
   input.form-checkbox,
   input.form-radio
 ) {
-  --forms-choice-edge: var(--forms-control-border, var(--clr-secondary));
+  --forms-choice-edge: var(
+    --forms-control-border,
+    color-mix(in srgb, var(--clr-secondary) 70%, var(--clr-background))
+  );
+  --forms-choice-accent: var(--clr-link);
   --forms-choice-surface: var(--clr-background);
-  --forms-choice-fill: var(--clr-link);
-  --forms-choice-mark: var(--clr-background);
+  --forms-choice-fill: color-mix(
+    in srgb,
+    var(--clr-primary) 20%,
+    var(--clr-background)
+  );
+  --forms-choice-hover: color-mix(
+    in srgb,
+    var(--clr-primary) 8%,
+    var(--clr-background)
+  );
+  --forms-choice-mark: var(--clr-body);
   --forms-choice-error: color-mix(
     in srgb,
-    var(--clr-error) 36%,
+    var(--clr-error) 24%,
     var(--clr-body)
   );
 
@@ -26,55 +39,80 @@
   block-size: calc(space(40) + space(4));
   margin: 0;
   padding: 0;
-  border: var(--bw-md) solid var(--forms-choice-edge);
+  border: 0;
+  border-radius: var(--r-sm);
   appearance: none;
-  color-scheme: var(--clr-scheme);
-  background-color: var(--forms-choice-surface);
+  background-color: transparent;
+  outline-offset: 0;
 
   // stylelint-disable-next-line order/order -- Emit focus rules after the choice declarations.
   @include focus;
-  @include transition((background-color, border-color, box-shadow, scale));
+  @include transition(outline-offset);
 
-  @supports (color: light-dark(currentcolor, currentcolor)) {
-    --forms-choice-fill: var(--clr-primary);
-    --forms-choice-mark: light-dark(var(--clr-body), var(--clr-inverse-body));
+  // Draw the mark inside the full-size input so padding remains tappable.
+  &::before,
+  &::after {
+    content: '';
+    grid-area: 1 / 1;
+    box-sizing: border-box;
   }
 
-  &:hover:enabled {
-    box-shadow: 0 0 0 var(--bw-md)
-      color-mix(in srgb, var(--forms-choice-edge) 24%, transparent);
+  &::before {
+    @include transition((background-color, border-color, box-shadow));
+
+    inline-size: space(20);
+    block-size: space(20);
+    border: var(--bw-sm) solid var(--forms-choice-edge);
+    border-radius: var(--r-sm);
+    background-color: var(--forms-choice-surface);
   }
 
-  &:active:enabled {
-    @include motion-safe {
-      scale: 0.95;
-    }
+  &:hover:enabled:not(:checked, [type='checkbox']:indeterminate) {
+    --forms-choice-surface: var(--forms-choice-hover);
+  }
+
+  &:is(:checked, [type='checkbox']:indeterminate) {
+    --forms-choice-edge: var(--forms-choice-accent);
+    --forms-choice-surface: var(--forms-choice-fill);
   }
 
   &:disabled {
     cursor: not-allowed;
-    border-style: dashed;
+
+    &::before {
+      border-style: dashed;
+    }
   }
 
-  &:is([aria-invalid='true'], .error, :user-invalid),
-  .form-item--error & {
-    --forms-choice-edge: var(--forms-choice-error);
-
-    box-shadow: inset 0 0 0 var(--bw-sm) var(--forms-choice-edge);
+  &:is([aria-invalid='true'], .error, :user-invalid)::before,
+  .form-item--error &::before {
+    border-color: var(--forms-choice-error);
+    box-shadow: inset 0 0 0 var(--bw-sm) var(--forms-choice-error);
   }
 
   @media (forced-colors: active) {
     --clr-focus: Highlight;
     --forms-choice-edge: CanvasText;
+    --forms-choice-accent: Highlight;
     --forms-choice-surface: Canvas;
+    --forms-choice-hover: Canvas;
     --forms-choice-fill: Highlight;
-    --forms-choice-mark: HighlightText;
+    --forms-choice-mark: CanvasText;
     --forms-choice-error: CanvasText;
 
     forced-color-adjust: none;
 
-    &:disabled {
+    &:is(:checked, [type='checkbox']:indeterminate) {
+      --forms-choice-mark: HighlightText;
+    }
+
+    &:disabled:not(:checked, [type='checkbox']:indeterminate) {
       --forms-choice-edge: GrayText;
+    }
+
+    &:is([aria-invalid='true'], .error, :user-invalid)::before,
+    .form-item--error &::before {
+      border-width: var(--bw-md);
     }
   }
 }
@@ -96,11 +134,24 @@
     cursor: pointer;
     min-inline-size: 0;
     margin: 0;
+    font-size: font-size('caption');
+    font-weight: font-weight('primary-regular');
   }
 
   > input:disabled + label {
     cursor: not-allowed;
   }
+}
+
+:where(
+    .form-item--checkboxes,
+    .form-checkboxes,
+    .form-item--radio,
+    .form-item--radios,
+    .form-radios
+  )
+  > .form-item {
+  margin-block-end: 0;
 }
 
 :where(.form-item--tiles)
@@ -123,9 +174,12 @@
   border-radius: var(--r-md);
   color-scheme: var(--clr-scheme);
   background-color: var(--clr-background);
+  outline-offset: 0;
 
   // stylelint-disable-next-line order/order -- Transitions follow the tile declarations.
-  @include transition((background-color, border-color, box-shadow, translate));
+  @include transition(
+    (background-color, border-color, box-shadow, outline-offset, translate)
+  );
 
   > label:not(.visually-hidden) {
     padding-block: space(4);
