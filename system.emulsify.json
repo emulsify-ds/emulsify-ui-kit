@@ -437,7 +437,7 @@
           "name": "forms",
           "structure": "components",
           "required": true,
-          "dependency": ["cta"]
+          "dependency": ["cta", "icon"]
         },
         {
           "name": "forms/form-input",

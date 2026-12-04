@@ -6,24 +6,35 @@
   list-style: none;
 }
 
-:where(.form-item--radios, .form-radios) {
+:where(.form-item--radio, .form-item--radios, .form-radios) {
   display: grid;
   gap: space(8);
 }
 
-:where(.form-item--radio__item, .form-type-radio, .js-form-type-radio) {
-  display: flex;
-  flex-wrap: wrap;
-  gap: space(8);
-  align-items: center;
-}
+:where(
+  .form-item input[type='radio'],
+  .form-item--radio__item input[type='radio'],
+  input.form-radio
+) {
+  border-radius: 50%;
 
-:where(.form-item, .form-item--radio__item) input[type='radio'] {
-  @include focus;
+  &::before {
+    @include transition((opacity, scale));
 
-  flex: none;
-  inline-size: space(24);
-  block-size: space(24);
-  margin: 0;
-  accent-color: var(--clr-link);
+    content: '';
+    inline-size: space(20);
+    block-size: space(20);
+    border-radius: 50%;
+    opacity: 0;
+    background-color: var(--forms-choice-edge);
+
+    @include motion-safe {
+      scale: 0;
+    }
+  }
+
+  &:checked::before {
+    scale: 1;
+    opacity: 1;
+  }
 }

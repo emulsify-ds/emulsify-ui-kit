@@ -9,10 +9,17 @@
   border-radius: var(--r-sm);
 
   > legend {
+    @include typography('h5');
+
     max-inline-size: 100%;
-    padding-inline: space(4);
-    font-weight: font-weight('primary-bold');
-    color: var(--clr-body);
+    padding-inline: space(8);
+    color: var(--clr-heading);
     overflow-wrap: anywhere;
+
+    > span:first-child {
+      display: inline-block;
+      padding-block-end: space(4);
+      border-block-end: var(--bw-sm) solid var(--clr-secondary);
+    }
   }
 }

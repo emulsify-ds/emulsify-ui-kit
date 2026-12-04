@@ -1,0 +1,170 @@
+@use '../../base' as *;
+
+:where(
+  .form-item input:is([type='checkbox'], [type='radio']),
+  .form-item--checkbox__item input[type='checkbox'],
+  .form-item--radio__item input[type='radio'],
+  input.form-checkbox,
+  input.form-radio
+) {
+  --forms-choice-edge: var(--forms-control-border, var(--clr-secondary));
+  --forms-choice-surface: var(--clr-background);
+  --forms-choice-fill: var(--clr-link);
+  --forms-choice-mark: var(--clr-background);
+  --forms-choice-error: color-mix(
+    in srgb,
+    var(--clr-error) 36%,
+    var(--clr-body)
+  );
+
+  cursor: pointer;
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  box-sizing: border-box;
+  inline-size: calc(space(40) + space(4));
+  block-size: calc(space(40) + space(4));
+  margin: 0;
+  padding: 0;
+  border: var(--bw-md) solid var(--forms-choice-edge);
+  appearance: none;
+  color-scheme: var(--clr-scheme);
+  background-color: var(--forms-choice-surface);
+
+  // stylelint-disable-next-line order/order -- Emit focus rules after the choice declarations.
+  @include focus;
+  @include transition((background-color, border-color, box-shadow, scale));
+
+  @supports (color: light-dark(currentcolor, currentcolor)) {
+    --forms-choice-fill: var(--clr-primary);
+    --forms-choice-mark: light-dark(var(--clr-body), var(--clr-inverse-body));
+  }
+
+  &:hover:enabled {
+    box-shadow: 0 0 0 var(--bw-md)
+      color-mix(in srgb, var(--forms-choice-edge) 24%, transparent);
+  }
+
+  &:active:enabled {
+    @include motion-safe {
+      scale: 0.95;
+    }
+  }
+
+  &:disabled {
+    cursor: not-allowed;
+    border-style: dashed;
+  }
+
+  &:is([aria-invalid='true'], .error, :user-invalid),
+  .form-item--error & {
+    --forms-choice-edge: var(--forms-choice-error);
+
+    box-shadow: inset 0 0 0 var(--bw-sm) var(--forms-choice-edge);
+  }
+
+  @media (forced-colors: active) {
+    --clr-focus: Highlight;
+    --forms-choice-edge: CanvasText;
+    --forms-choice-surface: Canvas;
+    --forms-choice-fill: Highlight;
+    --forms-choice-mark: HighlightText;
+    --forms-choice-error: CanvasText;
+
+    forced-color-adjust: none;
+
+    &:disabled {
+      --forms-choice-edge: GrayText;
+    }
+  }
+}
+
+:where(
+  .form-type-checkbox,
+  .js-form-type-checkbox,
+  .form-item--checkbox__item,
+  .form-type-radio,
+  .js-form-type-radio,
+  .form-item--radio__item
+) {
+  display: flex;
+  flex-wrap: wrap;
+  gap: space(8);
+  align-items: center;
+
+  > label:not(.visually-hidden) {
+    cursor: pointer;
+    min-inline-size: 0;
+    margin: 0;
+  }
+
+  > input:disabled + label {
+    cursor: not-allowed;
+  }
+}
+
+:where(.form-item--tiles)
+  :where(
+    .form-item--checkbox__item,
+    .form-item--radio__item,
+    .form-type-checkbox,
+    .js-form-type-checkbox,
+    .form-type-radio,
+    .js-form-type-radio
+  ) {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 0 space(8);
+  align-items: center;
+  min-inline-size: 0;
+  margin: 0;
+  padding: space(8);
+  border: var(--bw-sm) solid var(--forms-control-border, var(--clr-secondary));
+  border-radius: var(--r-md);
+  color-scheme: var(--clr-scheme);
+  background-color: var(--clr-background);
+
+  // stylelint-disable-next-line order/order -- Transitions follow the tile declarations.
+  @include transition((background-color, border-color, box-shadow, translate));
+
+  > label:not(.visually-hidden) {
+    padding-block: space(4);
+    font-weight: font-weight('primary-bold');
+  }
+
+  > :where(.description, .form-item__description) {
+    grid-column: 2;
+    margin-block: 0 space(4);
+  }
+
+  &:hover:has(> input:enabled) {
+    box-shadow: 0 space(4) space(12)
+      color-mix(in srgb, var(--clr-secondary) 18%, transparent);
+
+    @include motion-safe {
+      translate: 0 calc(-1 * space(2));
+    }
+  }
+
+  &:has(> input:checked) {
+    border-color: color-mix(
+      in srgb,
+      var(--clr-primary) 35%,
+      var(--clr-secondary)
+    );
+    background-color: color-mix(
+      in srgb,
+      var(--clr-primary) 12%,
+      var(--clr-background)
+    );
+  }
+
+  &:has(> input:focus-visible) {
+    @include focus-styles;
+
+    > input:focus-visible {
+      // stylelint-disable-next-line declaration-no-important -- The shared focus outline uses !important.
+      outline: none !important;
+    }
+  }
+}

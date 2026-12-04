@@ -4,7 +4,14 @@
   display: block;
   padding: space(12);
   color: var(--clr-body);
+  color-scheme: var(--clr-scheme);
   background: var(--clr-background);
+}
+
+.search__toggle:not([hidden]) + .search__panel:not([hidden]) {
+  // Animate entry while the closed form leaves the focus order immediately.
+  @include transition((opacity, translate, display), $allow-discrete: true);
+  @include transition-start($opacity: 0, $translate: 0 calc(-1 * #{space(8)}));
 }
 
 .search__panel[hidden],
@@ -31,22 +38,7 @@
 }
 
 .search__input {
-  @include focus;
-
-  box-sizing: border-box;
-  inline-size: 100%;
-  min-block-size: space(48);
-  padding: space(8) space(12);
-  border: space(2) solid var(--clr-body);
-  border-radius: var(--r-sm);
-  font: inherit;
-  color: var(--clr-body);
-  background: var(--clr-background);
-
-  &::placeholder {
-    color: var(--clr-body);
-    opacity: 1;
-  }
+  @include form-control;
 }
 
 .search__toggle.cta {

@@ -3247,7 +3247,9 @@
           "description": "Rendered form content, including labels, fields, and submit controls."
         }
       ],
-      "includes": [],
+      "includes": [
+        "icon"
+      ],
       "docs": "src/components/forms/forms.docs.js"
     },
     {

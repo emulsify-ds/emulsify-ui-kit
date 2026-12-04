@@ -1,26 +1,99 @@
 @use '../../../base' as *;
 
 :where(.form-item__select, .form-select, .form-item select) {
-  @include focus;
+  @include form-control;
+}
 
-  box-sizing: border-box;
-  inline-size: 100%;
-  max-inline-size: 100%;
-  min-block-size: space(48);
-  padding: space(8) space(12);
-  border: var(--bw-sm) solid
-    var(
-      --forms-control-border,
-      color-mix(in srgb, var(--clr-body) 65%, var(--clr-background))
-    );
-  border-radius: var(--r-sm);
-  font: inherit;
-  color: var(--clr-body);
-  background-color: var(--clr-background);
+@supports (appearance: base-select) {
+  :where(.form-item__select, .form-select, .form-item select):where(
+    :not([multiple], [size])
+  ) {
+    &,
+    &::picker(select) {
+      appearance: base-select;
+    }
 
-  &:is([aria-invalid='true'], .error, :user-invalid),
-  .form-item--error & {
-    border-color: var(--clr-error);
-    box-shadow: inset 0 0 0 var(--bw-sm) var(--clr-error);
+    &::picker(select) {
+      @include transition(
+        (opacity, scale, display, overlay),
+        $allow-discrete: true
+      );
+
+      transform-origin: top;
+      padding: space(4);
+      border: var(--bw-sm) solid
+        var(--forms-control-border, var(--clr-secondary));
+      border-radius: var(--r-md);
+      color: var(--clr-body);
+      color-scheme: var(--clr-scheme);
+      opacity: 0;
+      background-color: var(--clr-background);
+      box-shadow: 0 space(8) space(24)
+        color-mix(in srgb, var(--clr-body) 22%, transparent);
+
+      @include motion-safe {
+        scale: 0.96;
+      }
+    }
+
+    &:open::picker(select) {
+      @include transition-start($opacity: 0, $scale: 0.96);
+
+      opacity: 1;
+
+      @include motion-safe {
+        scale: 1;
+      }
+    }
+
+    &::picker-icon {
+      @include transition((color, rotate));
+
+      color: var(--clr-link);
+    }
+
+    &:open::picker-icon {
+      @include motion-safe {
+        rotate: 180deg;
+      }
+    }
+
+    option {
+      min-block-size: space(48);
+      padding-block: space(8);
+      padding-inline: space(12);
+      border-inline-start: var(--bw-md) solid transparent;
+      color: var(--clr-body);
+      overflow-wrap: anywhere;
+
+      // stylelint-disable-next-line order/order -- Transition after the option declarations.
+      @include focus;
+      @include transition((background-color, border-color));
+
+      &:enabled:is(:hover, :focus-visible, :checked) {
+        border-inline-start-color: var(--clr-link);
+        background-color: color-mix(
+          in srgb,
+          var(--clr-primary) 14%,
+          var(--clr-background)
+        );
+      }
+
+      &:disabled {
+        color: var(--clr-secondary);
+      }
+
+      &::checkmark {
+        margin-inline-end: space(4);
+        font-weight: font-weight('primary-bold');
+        color: var(--clr-link);
+      }
+
+      @media (forced-colors: active) {
+        &:enabled:is(:hover, :focus-visible, :checked) {
+          border-inline-start-color: Highlight;
+        }
+      }
+    }
   }
 }

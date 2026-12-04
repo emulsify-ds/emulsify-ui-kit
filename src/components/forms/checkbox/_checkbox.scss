@@ -1,5 +1,7 @@
 @use '../../../base' as *;
 
+$checkmark: polygon(0 53%, 13% 39%, 37% 63%, 87% 12%, 100% 26%, 37% 90%);
+
 :where(ul.form-item--checkboxes) {
   margin: 0;
   padding: 0;
@@ -12,22 +14,95 @@
 }
 
 :where(
-  .form-item--checkbox__item,
-  .form-type-checkbox,
-  .js-form-type-checkbox
-) {
-  display: flex;
-  flex-wrap: wrap;
-  gap: space(8);
-  align-items: center;
+  .form-item input[type='checkbox'],
+  .form-item--checkbox__item input[type='checkbox'],
+  input.form-checkbox
+):not(:where([switch], [role='switch'])) {
+  border-radius: var(--r-sm);
+
+  &::before {
+    @include transition((opacity, clip-path));
+
+    content: '';
+    inline-size: space(24);
+    block-size: space(24);
+    opacity: 0;
+    background-color: var(--forms-choice-mark);
+    clip-path: $checkmark;
+
+    @include motion-safe {
+      clip-path: polygon(0 53%, 13% 39%, 37% 63%, 37% 63%, 49% 77%, 37% 90%);
+    }
+  }
+
+  &:is(:checked, :indeterminate) {
+    background-color: var(--forms-choice-fill);
+
+    &::before {
+      opacity: 1;
+      clip-path: $checkmark;
+    }
+  }
+
+  &:indeterminate::before {
+    clip-path: inset(42% 10%);
+  }
 }
 
-:where(.form-item, .form-item--checkbox__item) input[type='checkbox'] {
-  @include focus;
+:where(
+  .form-item input[type='checkbox'],
+  .form-item--checkbox__item input[type='checkbox'],
+  input.form-checkbox
+):is(:where([switch], [role='switch'])) {
+  --forms-switch-travel: #{calc(space(32) + space(4))};
 
-  flex: none;
-  inline-size: space(24);
-  block-size: space(24);
-  margin: 0;
-  accent-color: var(--clr-link);
+  place-items: center start;
+  inline-size: space(80);
+  padding-inline: space(4);
+  border-radius: space(48);
+
+  &:dir(rtl) {
+    --forms-switch-travel: #{calc(-1 * (space(32) + space(4)))};
+  }
+
+  &::before,
+  &::after {
+    @include transition((background-color, translate));
+
+    content: '';
+    grid-area: 1 / 1;
+  }
+
+  &::before {
+    inline-size: space(32);
+    block-size: space(32);
+    border-radius: 50%;
+    background-color: var(--forms-choice-edge);
+  }
+
+  &::after {
+    inline-size: space(16);
+    block-size: space(16);
+    margin-inline-start: space(8);
+    background-color: var(--forms-choice-surface);
+    clip-path: inset(42% 10%);
+  }
+
+  &:checked {
+    background-color: var(--forms-choice-fill);
+
+    &::before,
+    &::after {
+      translate: var(--forms-switch-travel) 0;
+    }
+
+    &::before {
+      background-color: var(--forms-choice-mark);
+    }
+
+    &::after {
+      background-color: var(--forms-choice-fill);
+      clip-path: $checkmark;
+    }
+  }
 }
