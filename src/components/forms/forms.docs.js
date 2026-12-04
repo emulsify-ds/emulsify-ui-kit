@@ -15,7 +15,7 @@ The form wraps existing fields and actions in the \`forms__fields_content\` slot
 
 ## Variants
 
-The Kitchen Sink covers text and date inputs, checkboxes, a switch, radio buttons, choice tiles, single and multiple selects, a range, a color swatch, files, and a textarea. It includes required, disabled, read-only, placeholder, help, and server error states. Use Form Input Type in the Form Input story to compare one control at a time.
+The Kitchen Sink covers text and date inputs, checkboxes, a switch, radio buttons, choice tiles, single and multiple selects, a range, a color swatch, files, and a textarea. It includes required, disabled, read-only, placeholder, help, and server error states. Open a Form Inputs story to compare individual controls and states.
 
 ## Accessibility
 
@@ -126,7 +126,7 @@ Hover, focus, and errors use color and shadow feedback. The focus bar, choice ma
 
 ## Changes from 1.x
 
-Install Forms and build \`forms.scss\` for the shared styles. The Kitchen Sink and Form Input stories replace the earlier field example templates. Existing Drupal field partial paths stay available.
+Install Forms and build \`forms.scss\` for the shared styles. The Kitchen Sink and Form Inputs stories replace the earlier field example templates. Existing Drupal field partial paths stay available.
 `,
   },
 };

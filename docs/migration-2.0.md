@@ -24,7 +24,7 @@ Replace JSX decorators in `.stories.js` with Twig render callbacks. Sections map
 
 Move custom Welcome pages and examples from `src/components/docs/` to `src/storybook/`. Use the project's `examples` structure implementation and `@examples` Twig namespace for shared example templates. Example styles now build under `dist/storybook/`. Put standalone MDX documentation in `src/storybook/guides/` and load component docs from the adjacent `.docs.js`.
 
-Update bookmarks, embeds, and other links to renamed Storybook entries. Each component and layout has one story. Use its labelled controls to reproduce previous views. The table includes IDs from 1.x and earlier 2.0 previews.
+Update bookmarks, embeds, and other links to renamed Storybook entries. Use labelled controls to reproduce previous views. Form Inputs has separate stories for each field family. The table includes IDs from 1.x and earlier 2.0 previews.
 
 | Previous entry ID or prefix | Current entry and control settings |
 | --- | --- |
@@ -51,8 +51,11 @@ Update bookmarks, embeds, and other links to renamed Storybook entries. Each com
 | `components-button--*`, `components-typography-links--*`, `components-cta--*` story IDs | `components-cta--cta`. Use CTA Style, CTA Icon, Icon Position, CTA Element, or Open in New Tab to preview an action. Base styles plain text anchors. See `components-cta--docs` for caller attributes. |
 | `components-detail-list--default`, `components-detail-list--dark` | `components-detail-list--detail-list` with Detail List Theme Variation set to Light or Dark |
 | `components-embed--map` | `components-embed--embed` with Embed Source set to Map and Aspect Ratio set to 4:3 |
-| `components-forms--forms`, `components-forms--textfields-examples` | `components-forms-kitchen-sink-form--kitchen-sink-form` shows a named form with all supported controls. Use `components-forms-form-input--form-input` with Form Input Type set to Text for an isolated field. |
-| `components-forms--checkboxes`, `components-forms--radio-buttons`, `components-forms--select-dropdowns` | `components-forms-form-input--form-input` with Form Input Type set to Checkboxes, Radios, or Select |
+| `components-forms--forms`, `components-forms--textfields-examples` | `components-forms-kitchen-sink-form--kitchen-sink-form` shows a named form with all supported controls. Use `components-forms-form-inputs--textfield` for an isolated field. |
+| `components-forms--checkboxes` | `components-forms-form-inputs--checkbox` with Input Type set to Checkboxes |
+| `components-forms--radio-buttons` | `components-forms-form-inputs--radio` |
+| `components-forms--select-dropdowns` | `components-forms-form-inputs--select` |
+| `components-forms-form-input--form-input` | Choose a field family under `components-forms-form-inputs--*`. Use Input Type in Textfield, Checkbox, and Radio to select a variant. |
 | `components-header--compact` | `components-header--header` with Header Width set to Narrow |
 | `components-typography--headings`, `components-heading--display`, `components-heading--linked` | `components-heading--heading`. Choose Display for Heading Size or turn on Link Heading. |
 | `components-hero--background-video`, `components-hero--copy-only` | `components-hero--hero` with Media Type set to Video and Background Video on, or Media Type set to None |
@@ -747,7 +750,7 @@ Override `--accordion-rule-color` on the Accordion to customize its item rules. 
 
 ### Forms
 
-- `forms.component.yml` defines the Forms SDC. Use Kitchen Sink Form to preview all controls together and Form Input Type to browse a single control. Pass fields and actions through `forms__fields_content` when using the native wrapper. Keep the wrapper supplied by Drupal for Form API forms.
+- `forms.component.yml` defines the Forms SDC. Use Kitchen Sink Form to preview all controls together and the Form Inputs stories to browse individual fields. Pass fields and actions through `forms__fields_content` when using the native wrapper. Keep the wrapper supplied by Drupal for Form API forms.
 - The installed Forms templates no longer include `forms/textfields/textfields.twig`. Kitchen Sink Form composes the same partials as the Drupal field overrides. Forward each template’s attributes as a plain array in its prefixed prop, such as `input__attributes: attributes.toArray()` for `_input.twig`. The Forms Integration section lists the partials and their props.
 - Remove imports of the old demo templates and data under `forms/checkbox`, `forms/radio`, and `forms/select`. Their Sass partials and the Drupal field partials stay at the same paths. Render individual fields through `emulsify-ui-kit:form-input` with the kit's source ID, or use the installed theme's namespace.
 - Forms and Search share tinted trays, a focus accent, and a thicker validation edge. Custom choice marks support forced colors. The single-select picker and auto-growing textarea use progressive CSS enhancements. Movement respects reduced motion.

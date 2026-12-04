@@ -7564,14 +7564,28 @@ exports[`Components/Forms/Kitchen Sink Form KitchenSinkForm 1`] = `
                 >
                   Email address
                 </label>
-                <input
-                  aria-describedby="email--description"
-                  autocomplete="email"
-                  class="form-item__textfield"
-                  id="email"
-                  name="email"
-                  type="email"
-                />
+                <div
+                  class="form-input__control"
+                >
+                  <input
+                    aria-describedby="email--description"
+                    autocomplete="email"
+                    class="form-item__textfield"
+                    id="email"
+                    name="email"
+                    type="email"
+                  />
+                  <svg
+                    aria-hidden="true"
+                    class="icon"
+                    focusable="false"
+                    viewBox="0 -960 960 960"
+                  >
+                    <path
+                      d="M160-160q-33 0-56.5-23.5T80-240v-480q0-33 23.5-56.5T160-800h640q33 0 56.5 23.5T880-720v480q0 33-23.5 56.5T800-160H160Zm320-280L160-640v400h640v-400L480-440Zm0-80 320-200H160l320 200ZM160-640v-80 480-400Z"
+                    />
+                  </svg>
+                </div>
                 <div
                   class="description form-item__description"
                   id="email--description"
@@ -7592,14 +7606,28 @@ exports[`Components/Forms/Kitchen Sink Form KitchenSinkForm 1`] = `
                 >
                   New password
                 </label>
-                <input
-                  aria-describedby="password--description"
-                  autocomplete="new-password"
-                  class="form-item__textfield"
-                  id="password"
-                  name="password"
-                  type="password"
-                />
+                <div
+                  class="form-input__control"
+                >
+                  <input
+                    aria-describedby="password--description"
+                    autocomplete="new-password"
+                    class="form-item__textfield"
+                    id="password"
+                    name="password"
+                    type="password"
+                  />
+                  <svg
+                    aria-hidden="true"
+                    class="icon"
+                    focusable="false"
+                    viewBox="0 -960 960 960"
+                  >
+                    <path
+                      d="M240-80q-33 0-56.5-23.5T160-160v-400q0-33 23.5-56.5T240-640h40v-80q0-83 58.5-141.5T480-920q83 0 141.5 58.5T680-720v80h40q33 0 56.5 23.5T800-560v400q0 33-23.5 56.5T720-80H240Zm0-80h480v-400H240v400Zm240-120q33 0 56.5-23.5T560-360q0-33-23.5-56.5T480-440q-33 0-56.5 23.5T400-360q0 33 23.5 56.5T480-280ZM360-640h240v-80q0-50-35-85t-85-35q-50 0-85 35t-35 85v80ZM240-160v-400 400Z"
+                    />
+                  </svg>
+                </div>
                 <div
                   class="description form-item__description"
                   id="password--description"
@@ -7620,13 +7648,28 @@ exports[`Components/Forms/Kitchen Sink Form KitchenSinkForm 1`] = `
                 >
                   Phone number
                 </label>
-                <input
-                  autocomplete="tel"
-                  class="form-item__textfield"
-                  id="phone"
-                  name="phone"
-                  type="tel"
-                />
+                <div
+                  class="form-input__control"
+                  dir="ltr"
+                >
+                  <input
+                    autocomplete="tel"
+                    class="form-item__textfield"
+                    id="phone"
+                    name="phone"
+                    type="tel"
+                  />
+                  <svg
+                    aria-hidden="true"
+                    class="icon"
+                    focusable="false"
+                    viewBox="0 -960 960 960"
+                  >
+                    <path
+                      d="M798-120q-125 0-247-54.5T329-329Q229-429 174.5-551T120-798q0-18 12-30t30-12h162q14 0 25 9.5t13 22.5l26 140q2 16-1 27t-11 19l-97 98q20 37 47.5 71.5T387-386q31 31 65 57.5t72 48.5l94-94q9-9 23.5-13.5T670-390l138 28q14 4 23 14.5t9 23.5v162q0 18-12 30t-30 12ZM241-600l66-66-17-94h-89q5 41 14 81t26 79Zm358 358q39 17 79.5 27t81.5 13v-88l-94-19-67 67ZM241-600Zm358 358Z"
+                    />
+                  </svg>
+                </div>
               </div>
             </div>
             <div
@@ -7641,13 +7684,27 @@ exports[`Components/Forms/Kitchen Sink Form KitchenSinkForm 1`] = `
                 >
                   Website
                 </label>
-                <input
-                  autocomplete="url"
-                  class="form-item__textfield"
-                  id="website"
-                  name="website"
-                  type="url"
-                />
+                <div
+                  class="form-input__control"
+                >
+                  <input
+                    autocomplete="url"
+                    class="form-item__textfield"
+                    id="website"
+                    name="website"
+                    type="url"
+                  />
+                  <svg
+                    aria-hidden="true"
+                    class="icon"
+                    focusable="false"
+                    viewBox="0 -960 960 960"
+                  >
+                    <path
+                      d="M440-280H280q-83 0-141.5-58.5T80-480q0-83 58.5-141.5T280-680h160v80H280q-50 0-85 35t-35 85q0 50 35 85t85 35h160v80ZM320-440v-80h320v80H320Zm200 160v-80h160q50 0 85-35t35-85q0-50-35-85t-85-35H520v-80h160q83 0 141.5 58.5T880-480q0 83-58.5 141.5T680-280H520Z"
+                    />
+                  </svg>
+                </div>
               </div>
             </div>
             <div
@@ -7662,12 +7719,26 @@ exports[`Components/Forms/Kitchen Sink Form KitchenSinkForm 1`] = `
                 >
                   Find a topic
                 </label>
-                <input
-                  class="form-item__textfield"
-                  id="query"
-                  name="query"
-                  type="search"
-                />
+                <div
+                  class="form-input__control"
+                >
+                  <input
+                    class="form-item__textfield"
+                    id="query"
+                    name="query"
+                    type="search"
+                  />
+                  <svg
+                    aria-hidden="true"
+                    class="icon"
+                    focusable="false"
+                    viewBox="0 -960 960 960"
+                  >
+                    <path
+                      d="M784-120 532-372q-30 24-69 38t-83 14q-109 0-184.5-75.5T120-580q0-109 75.5-184.5T380-840q109 0 184.5 75.5T640-580q0 44-14 83t-38 69l252 252-56 56ZM380-400q75 0 127.5-52.5T560-580q0-75-52.5-127.5T380-760q-75 0-127.5 52.5T200-580q0 75 52.5 127.5T380-400Z"
+                    />
+                  </svg>
+                </div>
               </div>
             </div>
             <div
@@ -7682,15 +7753,29 @@ exports[`Components/Forms/Kitchen Sink Form KitchenSinkForm 1`] = `
                 >
                   Seats needed
                 </label>
-                <input
-                  class="form-item__textfield"
-                  id="seats"
-                  max="8"
-                  min="1"
-                  name="seats"
-                  step="1"
-                  type="number"
-                />
+                <div
+                  class="form-input__control"
+                >
+                  <input
+                    class="form-item__textfield"
+                    id="seats"
+                    max="8"
+                    min="1"
+                    name="seats"
+                    step="1"
+                    type="number"
+                  />
+                  <svg
+                    aria-hidden="true"
+                    class="icon"
+                    focusable="false"
+                    viewBox="0 -960 960 960"
+                  >
+                    <path
+                      d="m240-160 40-160H120l20-80h160l40-160H180l20-80h160l40-160h80l-40 160h160l40-160h80l-40 160h160l-20 80H660l-40 160h160l-20 80H600l-40 160h-80l40-160H360l-40 160h-80Zm140-240h160l40-160H420l-40 160Z"
+                    />
+                  </svg>
+                </div>
               </div>
             </div>
           </fieldset>
@@ -40074,12 +40159,26 @@ exports[`src/components/forms/form-input/form-input.component.yml form_input__ty
       >
         Full name
       </label>
-      <input
-        class="form-item__textfield"
-        id="field"
-        name="field"
-        type="email"
-      />
+      <div
+        class="form-input__control"
+      >
+        <input
+          class="form-item__textfield"
+          id="field"
+          name="field"
+          type="email"
+        />
+        <svg
+          aria-hidden="true"
+          class="icon"
+          focusable="false"
+          viewBox="0 -960 960 960"
+        >
+          <path
+            d="M160-160q-33 0-56.5-23.5T80-240v-480q0-33 23.5-56.5T160-800h640q33 0 56.5 23.5T880-720v480q0 33-23.5 56.5T800-160H160Zm320-280L160-640v400h640v-400L480-440Zm0-80 320-200H160l320 200ZM160-640v-80 480-400Z"
+          />
+        </svg>
+      </div>
     </div>
   </div>
 </DocumentFragment>
@@ -40149,12 +40248,26 @@ exports[`src/components/forms/form-input/form-input.component.yml form_input__ty
       >
         Full name
       </label>
-      <input
-        class="form-item__textfield"
-        id="field"
-        name="field"
-        type="number"
-      />
+      <div
+        class="form-input__control"
+      >
+        <input
+          class="form-item__textfield"
+          id="field"
+          name="field"
+          type="number"
+        />
+        <svg
+          aria-hidden="true"
+          class="icon"
+          focusable="false"
+          viewBox="0 -960 960 960"
+        >
+          <path
+            d="m240-160 40-160H120l20-80h160l40-160H180l20-80h160l40-160h80l-40 160h160l40-160h80l-40 160h160l-20 80H660l-40 160h160l-20 80H600l-40 160h-80l40-160H360l-40 160h-80Zm140-240h160l40-160H420l-40 160Z"
+          />
+        </svg>
+      </div>
     </div>
   </div>
 </DocumentFragment>
@@ -40174,12 +40287,26 @@ exports[`src/components/forms/form-input/form-input.component.yml form_input__ty
       >
         Full name
       </label>
-      <input
-        class="form-item__textfield"
-        id="field"
-        name="field"
-        type="password"
-      />
+      <div
+        class="form-input__control"
+      >
+        <input
+          class="form-item__textfield"
+          id="field"
+          name="field"
+          type="password"
+        />
+        <svg
+          aria-hidden="true"
+          class="icon"
+          focusable="false"
+          viewBox="0 -960 960 960"
+        >
+          <path
+            d="M240-80q-33 0-56.5-23.5T160-160v-400q0-33 23.5-56.5T240-640h40v-80q0-83 58.5-141.5T480-920q83 0 141.5 58.5T680-720v80h40q33 0 56.5 23.5T800-560v400q0 33-23.5 56.5T720-80H240Zm0-80h480v-400H240v400Zm240-120q33 0 56.5-23.5T560-360q0-33-23.5-56.5T480-440q-33 0-56.5 23.5T400-360q0 33 23.5 56.5T480-280ZM360-640h240v-80q0-50-35-85t-85-35q-50 0-85 35t-35 85v80ZM240-160v-400 400Z"
+          />
+        </svg>
+      </div>
     </div>
   </div>
 </DocumentFragment>
@@ -40248,12 +40375,26 @@ exports[`src/components/forms/form-input/form-input.component.yml form_input__ty
       >
         Full name
       </label>
-      <input
-        class="form-item__textfield"
-        id="field"
-        name="field"
-        type="search"
-      />
+      <div
+        class="form-input__control"
+      >
+        <input
+          class="form-item__textfield"
+          id="field"
+          name="field"
+          type="search"
+        />
+        <svg
+          aria-hidden="true"
+          class="icon"
+          focusable="false"
+          viewBox="0 -960 960 960"
+        >
+          <path
+            d="M784-120 532-372q-30 24-69 38t-83 14q-109 0-184.5-75.5T120-580q0-109 75.5-184.5T380-840q109 0 184.5 75.5T640-580q0 44-14 83t-38 69l252 252-56 56ZM380-400q75 0 127.5-52.5T560-580q0-75-52.5-127.5T380-760q-75 0-127.5 52.5T200-580q0 75 52.5 127.5T380-400Z"
+          />
+        </svg>
+      </div>
     </div>
   </div>
 </DocumentFragment>
@@ -40329,12 +40470,27 @@ exports[`src/components/forms/form-input/form-input.component.yml form_input__ty
       >
         Full name
       </label>
-      <input
-        class="form-item__textfield"
-        id="field"
-        name="field"
-        type="tel"
-      />
+      <div
+        class="form-input__control"
+        dir="ltr"
+      >
+        <input
+          class="form-item__textfield"
+          id="field"
+          name="field"
+          type="tel"
+        />
+        <svg
+          aria-hidden="true"
+          class="icon"
+          focusable="false"
+          viewBox="0 -960 960 960"
+        >
+          <path
+            d="M798-120q-125 0-247-54.5T329-329Q229-429 174.5-551T120-798q0-18 12-30t30-12h162q14 0 25 9.5t13 22.5l26 140q2 16-1 27t-11 19l-97 98q20 37 47.5 71.5T387-386q31 31 65 57.5t72 48.5l94-94q9-9 23.5-13.5T670-390l138 28q14 4 23 14.5t9 23.5v162q0 18-12 30t-30 12ZM241-600l66-66-17-94h-89q5 41 14 81t26 79Zm358 358q39 17 79.5 27t81.5 13v-88l-94-19-67 67ZM241-600Zm358 358Z"
+          />
+        </svg>
+      </div>
     </div>
   </div>
 </DocumentFragment>
@@ -40430,12 +40586,26 @@ exports[`src/components/forms/form-input/form-input.component.yml form_input__ty
       >
         Full name
       </label>
-      <input
-        class="form-item__textfield"
-        id="field"
-        name="field"
-        type="url"
-      />
+      <div
+        class="form-input__control"
+      >
+        <input
+          class="form-item__textfield"
+          id="field"
+          name="field"
+          type="url"
+        />
+        <svg
+          aria-hidden="true"
+          class="icon"
+          focusable="false"
+          viewBox="0 -960 960 960"
+        >
+          <path
+            d="M440-280H280q-83 0-141.5-58.5T80-480q0-83 58.5-141.5T280-680h160v80H280q-50 0-85 35t-35 85q0 50 35 85t85 35h160v80ZM320-440v-80h320v80H320Zm200 160v-80h160q50 0 85-35t35-85q0-50-35-85t-85-35H520v-80h160q83 0 141.5 58.5T880-480q0 83-58.5 141.5T680-280H520Z"
+          />
+        </svg>
+      </div>
     </div>
   </div>
 </DocumentFragment>

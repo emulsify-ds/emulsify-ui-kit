@@ -408,16 +408,11 @@ const storyStates = {
       expected: '.container:has(.table thead th:nth-child(7))',
     },
   ],
-  'components-forms-form-input--form-input': [
+  'components-forms-form-inputs--checkbox': [
     {
       label: 'checkboxes',
       args: 'inputType:checkboxes',
       expected: ':has(fieldset input[type="checkbox"])',
-    },
-    {
-      label: 'radio tiles',
-      args: 'inputType:radio-tiles',
-      expected: ':has(.form-item--tiles input[type="radio"])',
     },
     {
       label: 'switch',
@@ -425,29 +420,24 @@ const storyStates = {
       expected: ':has(input[role="switch"])',
     },
     {
-      label: 'select',
-      args: 'inputType:select',
-      expected: ':has(select)',
+      label: 'checkbox tiles',
+      args: 'inputType:checkbox-tiles',
+      expected: ':has(.form-item--tiles input[type="checkbox"])',
     },
+  ],
+  'components-forms-form-inputs--radio': [
     {
-      label: 'range',
-      args: 'inputType:range',
-      expected: ':has(input[type="range"])',
+      label: 'radio tiles',
+      args: 'inputType:radio-tiles',
+      expected: ':has(.form-item--tiles input[type="radio"])',
     },
+  ],
+  'components-forms-form-inputs--textfield': [
     {
-      label: 'color',
-      args: 'inputType:color',
-      expected: ':has(input[type="color"])',
-    },
-    {
-      label: 'file',
-      args: 'inputType:file',
-      expected: ':has(input[type="file"])',
-    },
-    {
-      label: 'server error',
-      args: 'form_input__error:Enter a valid value',
-      expected: ':has([aria-invalid="true"]):has(.form-item--error-message)',
+      label: 'email with server error',
+      args: 'inputType:email;form_input__error:Enter a valid email address',
+      expected:
+        ':has(input[type="email"][aria-invalid="true"]):has(.form-item--error-message)',
     },
     {
       label: 'disabled',

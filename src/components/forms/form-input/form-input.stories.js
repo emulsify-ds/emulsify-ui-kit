@@ -13,12 +13,12 @@ import schema from './form-input.component.yml';
 import docs from './form-input.docs.js';
 import formInputTwig from './form-input.twig';
 
-const componentName = 'Form Input';
+const componentName = 'Form Inputs';
 const width = createContainerWidthControls({ componentName });
 const theme = createContainerThemeControls({ componentName });
 const fixture = argsFromSchema(schema.props);
 
-const labels = {
+const textfieldTypes = {
   text: 'Text',
   email: 'Email',
   password: 'Password',
@@ -31,16 +31,15 @@ const labels = {
   'datetime-local': 'Date and Time',
   month: 'Month',
   week: 'Week',
-  color: 'Color',
-  range: 'Range',
-  file: 'File',
-  textarea: 'Textarea',
-  select: 'Select',
+};
+const checkboxTypes = {
   checkbox: 'Checkbox',
   switch: 'Switch',
   checkboxes: 'Checkboxes',
-  radios: 'Radios',
   'checkbox-tiles': 'Checkbox Tiles',
+};
+const radioTypes = {
+  radios: 'Radios',
   'radio-tiles': 'Radio Tiles',
 };
 const choices = [
@@ -83,153 +82,215 @@ const appearance = { category: 'Appearance' };
 const content = { category: 'Content' };
 const behavior = { category: 'Behavior' };
 
+const fieldControls = {
+  form_input__label: {
+    name: 'Form Input Label',
+    control: 'text',
+    table: content,
+  },
+  form_input__show_label: {
+    name: 'Form Input Show Label',
+    control: 'boolean',
+    table: content,
+  },
+  form_input__help: {
+    name: 'Form Input Help',
+    control: 'text',
+    table: content,
+  },
+  form_input__placeholder: {
+    name: 'Form Input Placeholder',
+    description: 'Used by text-like inputs and textareas.',
+    control: 'text',
+    table: content,
+  },
+  form_input__error: {
+    name: 'Form Input Error',
+    control: 'text',
+    table: content,
+  },
+  form_input__required: {
+    name: 'Form Input Required',
+    control: 'boolean',
+    table: behavior,
+  },
+  form_input__disabled: {
+    name: 'Form Input Disabled',
+    control: 'boolean',
+    table: behavior,
+  },
+  form_input__readonly: {
+    name: 'Form Input Read Only',
+    control: 'boolean',
+    table: behavior,
+  },
+  form_input__multiple: {
+    name: 'Form Input Multiple',
+    control: 'boolean',
+    table: behavior,
+  },
+};
+const optionalControls = [
+  'form_input__placeholder',
+  'form_input__required',
+  'form_input__readonly',
+  'form_input__multiple',
+];
+const textfieldControls = [
+  'form_input__placeholder',
+  'form_input__required',
+  'form_input__readonly',
+];
+const multipleControls = ['form_input__required', 'form_input__multiple'];
+const baseline = 'Components/Forms/Form Input';
+
 export default {
-  title: 'Components/Forms/Form Input',
+  title: 'Components/Forms/Form Inputs',
   tags: ['autodocs'],
-  parameters: {
-    docs,
-    percy: {
-      additionalSnapshots: [
-        {
-          name: 'Components/Forms/Form Input: Checkboxes',
-          args: {
-            inputType: 'checkboxes',
-            form_input__label: 'Preferred times',
-          },
+  parameters: { docs },
+};
+
+function preview(
+  defaultType,
+  {
+    labels,
+    label = fixture.form_input__label,
+    controls = ['form_input__required'],
+    percy,
+  } = {},
+) {
+  const argTypes = Object.fromEntries(
+    Object.entries(fieldControls).filter(
+      ([prop]) => !optionalControls.includes(prop) || controls.includes(prop),
+    ),
+  );
+
+  return {
+    parameters: percy ? { percy } : {},
+    args: {
+      ...(labels && { inputType: defaultType }),
+      ...theme.args,
+      ...width.args,
+      ...Object.fromEntries(
+        Object.keys(argTypes).map((prop) => [prop, fixture[prop]]),
+      ),
+      form_input__label: label,
+    },
+    argTypes: {
+      ...(labels && {
+        inputType: {
+          name: 'Input Type',
+          control: { type: 'select', labels },
+          options: Object.keys(labels),
+          table: appearance,
         },
-        {
-          name: 'Components/Forms/Form Input: Radio Tiles',
-          args: {
-            inputType: 'radio-tiles',
-            form_input__label: 'Preferred time',
-          },
-        },
-        {
-          name: 'Components/Forms/Form Input: Switch',
-          args: { inputType: 'switch', form_input__label: 'Enable reminders' },
-        },
-        {
-          name: 'Components/Forms/Form Input: Select',
-          args: { inputType: 'select', form_input__label: 'Location' },
-        },
-        {
-          name: 'Components/Forms/Form Input: Range',
-          args: { inputType: 'range', form_input__label: 'Zoom level' },
-        },
-        {
-          name: 'Components/Forms/Form Input: File',
-          args: { inputType: 'file', form_input__label: 'Reference image' },
-        },
-        {
-          name: 'Components/Forms/Form Input: Error',
-          args: {
-            inputType: 'email',
-            form_input__label: 'Email address',
-            form_input__error: 'Enter a complete email address.',
-          },
-        },
-      ],
+      }),
+      ...theme.argTypes,
+      ...width.argTypes,
+      ...argTypes,
     },
-  },
-  args: {
-    inputType: fixture.form_input__type,
-    ...theme.args,
-    ...width.args,
-    form_input__label: fixture.form_input__label,
-    form_input__show_label: fixture.form_input__show_label,
-    form_input__help: fixture.form_input__help,
-    form_input__placeholder: fixture.form_input__placeholder,
-    form_input__error: fixture.form_input__error,
-    form_input__required: fixture.form_input__required,
-    form_input__disabled: fixture.form_input__disabled,
-    form_input__readonly: fixture.form_input__readonly,
-    form_input__multiple: fixture.form_input__multiple,
-  },
-  argTypes: {
-    inputType: {
-      name: 'Form Input Type',
-      control: { type: 'select', labels },
-      options: Object.keys(labels),
-      table: appearance,
-    },
-    ...theme.argTypes,
-    ...width.argTypes,
-    form_input__label: {
-      name: 'Form Input Label',
-      control: 'text',
-      table: content,
-    },
-    form_input__show_label: {
-      name: 'Form Input Show Label',
-      control: 'boolean',
-      table: content,
-    },
-    form_input__help: {
-      name: 'Form Input Help',
-      control: 'text',
-      table: content,
-    },
-    form_input__placeholder: {
-      name: 'Form Input Placeholder',
-      description: 'Used by text-like inputs and textareas.',
-      control: 'text',
-      table: content,
-    },
-    form_input__error: {
-      name: 'Form Input Error',
-      control: 'text',
-      table: content,
-    },
-    form_input__required: {
-      name: 'Form Input Required',
-      control: 'boolean',
-      table: behavior,
-    },
-    form_input__disabled: {
-      name: 'Form Input Disabled',
-      control: 'boolean',
-      table: behavior,
-    },
-    form_input__readonly: {
-      name: 'Form Input Read Only',
-      description:
-        'Used by text-like inputs, date and time inputs, and textareas.',
-      control: 'boolean',
-      table: behavior,
-    },
-    form_input__multiple: {
-      name: 'Form Input Multiple',
-      description: 'Used by select and file inputs.',
-      control: 'boolean',
-      table: behavior,
-    },
-  },
-  render: renderTwig(
-    withStorybookContainer(
-      ({
-        inputType,
-        theme: _theme,
-        themeVariation: _variation,
-        width: _width,
-        ...props
-      }) => {
+    render: renderTwig(
+      withStorybookContainer(({ inputType, ...args }) => {
+        const variant =
+          labels && Object.hasOwn(labels, inputType) ? inputType : defaultType;
         const type =
           {
             'checkbox-tiles': 'checkboxes',
             'radio-tiles': 'radios',
-          }[inputType] ?? inputType;
+          }[variant] ?? variant;
+        const props = Object.fromEntries(
+          Object.entries(args).filter(([prop]) =>
+            Object.hasOwn(argTypes, prop),
+          ),
+        );
 
         return formInputTwig({
           ...fixture,
           ...samples[type],
           ...props,
+          form_input__label:
+            props.form_input__label ||
+            (type === 'text' ? fixture.form_input__label : labels?.[variant]) ||
+            label,
           form_input__type: type,
-          form_input__style: type === inputType ? 'default' : 'tiles',
+          form_input__style: type === variant ? 'default' : 'tiles',
           form_input__name: 'input-preview',
         });
-      },
+      }),
     ),
-  ),
-};
+  };
+}
 
-export const FormInput = {};
+export const Textfield = preview(fixture.form_input__type, {
+  labels: textfieldTypes,
+  label: null,
+  controls: textfieldControls,
+  percy: {
+    name: `${baseline}: Form Input`,
+    additionalSnapshots: [
+      {
+        name: `${baseline}: Error`,
+        args: {
+          inputType: 'email',
+          form_input__label: 'Email address',
+          form_input__error: 'Enter a complete email address.',
+        },
+      },
+    ],
+  },
+});
+
+export const Checkbox = preview('checkbox', {
+  labels: checkboxTypes,
+  label: 'Enable reminders',
+  percy: {
+    additionalSnapshots: [
+      {
+        name: `${baseline}: Checkboxes`,
+        args: { inputType: 'checkboxes', form_input__label: 'Preferred times' },
+      },
+      {
+        name: `${baseline}: Switch`,
+        args: { inputType: 'switch' },
+      },
+    ],
+  },
+});
+
+export const Radio = preview('radios', {
+  labels: radioTypes,
+  label: 'Preferred time',
+  percy: {
+    additionalSnapshots: [
+      {
+        name: `${baseline}: Radio Tiles`,
+        args: { inputType: 'radio-tiles' },
+      },
+    ],
+  },
+});
+
+export const Textarea = preview('textarea', {
+  label: 'Project notes',
+  controls: textfieldControls,
+});
+
+export const Select = preview('select', {
+  label: 'Location',
+  controls: multipleControls,
+  percy: { name: `${baseline}: Select` },
+});
+
+export const Range = preview('range', {
+  label: 'Zoom level',
+  controls: [],
+  percy: { name: `${baseline}: Range` },
+});
+
+export const Color = preview('color', { label: 'Accent color', controls: [] });
+
+export const File = preview('file', {
+  label: 'Reference image',
+  controls: multipleControls,
+  percy: { name: `${baseline}: File` },
+});

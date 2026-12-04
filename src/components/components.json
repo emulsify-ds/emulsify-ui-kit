@@ -3165,7 +3165,8 @@
       ],
       "slots": [],
       "includes": [
-        "forms"
+        "forms",
+        "icon"
       ],
       "docs": "src/components/forms/form-input/form-input.docs.js"
     },

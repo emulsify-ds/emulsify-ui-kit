@@ -142,6 +142,24 @@
         } only %}
       {%- endset %}
     {% endif %}
+    {% set icons = {email: 'mail', password: 'lock', tel: 'call', url: 'link', search: 'search', number: 'tag'} %}
+    {% set icon = icons[type]|default(null) %}
+    {% if icon %}
+      {% set control_with_icon -%}
+        {% set form_input__control_attributes = {
+          class: bem('control', [], form_input__base_class),
+          dir: type == 'tel' ? 'ltr' : null,
+        } %}
+        <div {{ add_attributes(form_input__control_attributes) }}>
+          {{ control }}
+          {{ include('emulsify-ui-kit:icon', {
+            icon__name: icon,
+            icon__decorative: true,
+          }, with_context: false) }}
+        </div>
+      {%- endset %}
+      {% set control = control_with_icon %}
+    {% endif %}
     {{ include('@components/forms/_form-element.twig', {
       form_element__attributes: {class: ['form-type-' ~ native_type, 'js-form-type-' ~ native_type]},
       label: label,

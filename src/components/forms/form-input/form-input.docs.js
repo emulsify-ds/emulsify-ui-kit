@@ -7,15 +7,15 @@ export default {
     component: `
 ## Overview
 
-Form Input renders a labelled native control or choice group. Use Forms to place controls and actions in a form that can submit. The Form Input story isolates a control for review.
+Form Input renders a labelled native control or choice group. Use Forms to place controls and actions in a form that can submit. Browse each field family in the Form Inputs stories.
 
 ## Anatomy & composition
 
-The wrapper contains the input, its label or legend, and any help text or error message. Checkboxes and switches place their label after the control.
+The wrapper contains the input, its label or legend, and any help text or error message. Email, password, telephone, URL, search, and number fields have a decorative icon at the start of the input. Checkboxes and switches place their label after the control.
 
 ## Variants
 
-Choose a text, date, time, or other native input type with \`form_input__type\`. Textarea and Select also use the shared tray. Checkboxes and radios use a fieldset. Use \`form_input__style: 'tiles'\` to give their choices bordered tiles with optional descriptions. The switch uses a native checkbox with a labelled switch role, and the thumb and its icon communicate state.
+Choose a text, date, time, or other native input type with \`form_input__type\`. In Storybook, use Input Type in Textfield, Checkbox, and Radio to switch between related variants. Textarea and Select also use the shared tray. Checkboxes and radios use a fieldset. Use \`form_input__style: 'tiles'\` to give their choices bordered tiles with optional descriptions. The switch uses a native checkbox with a labelled switch role, and the thumb and its icon communicate state.
 
 ## Accessibility
 
@@ -24,6 +24,7 @@ Always provide a label. A hidden label or legend remains available to assistive 
 ### Testing checklist
 
 - Check that the label, help, and any error are announced with the control.
+- Check that the input type icon stays visible in high-contrast themes and is skipped by assistive technology.
 - Confirm that Tab reaches enabled controls, and that native keys operate switches, selects, ranges, and radio groups.
 - Check visible focus, dark themes, forced colors, and reflow at 400% zoom.
 

@@ -1,0 +1,24 @@
+@use '../../../base' as *;
+
+:where(.form-input__control) {
+  position: relative;
+
+  > input {
+    padding-inline-start: space(48);
+  }
+
+  > .icon {
+    --icon-size: #{space(24)};
+
+    pointer-events: none;
+    position: absolute;
+    inset-block-start: 50%;
+    inset-inline-start: space(12);
+    translate: 0 -50%;
+    color: var(--clr-link);
+
+    @media (forced-colors: active) {
+      color: CanvasText;
+    }
+  }
+}

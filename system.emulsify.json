@@ -379,6 +379,36 @@
           "path": "./assets/icons/xmark.svg",
           "destinationPath": "./assets/icons/xmark.svg",
           "description": "Icon - Xmark"
+        },
+        {
+          "name": "icon-call",
+          "path": "./assets/icons/call.svg",
+          "destinationPath": "./assets/icons/call.svg",
+          "description": "Icon - Call"
+        },
+        {
+          "name": "icon-link",
+          "path": "./assets/icons/link.svg",
+          "destinationPath": "./assets/icons/link.svg",
+          "description": "Icon - Link"
+        },
+        {
+          "name": "icon-lock",
+          "path": "./assets/icons/lock.svg",
+          "destinationPath": "./assets/icons/lock.svg",
+          "description": "Icon - Lock"
+        },
+        {
+          "name": "icon-mail",
+          "path": "./assets/icons/mail.svg",
+          "destinationPath": "./assets/icons/mail.svg",
+          "description": "Icon - Mail"
+        },
+        {
+          "name": "icon-tag",
+          "path": "./assets/icons/tag.svg",
+          "destinationPath": "./assets/icons/tag.svg",
+          "description": "Icon - Tag"
         }
       ],
       "components": [
@@ -442,7 +472,7 @@
         {
           "name": "forms/form-input",
           "structure": "components",
-          "dependency": ["forms"]
+          "dependency": ["forms", "icon"]
         },
         {
           "name": "forms/search",

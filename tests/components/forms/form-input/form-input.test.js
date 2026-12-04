@@ -52,6 +52,27 @@ test('names a field and connects its state, help, and error to the control', () 
   ]);
 });
 
+test('adds decorative icons to semantic text fields and leaves other controls unchanged', () => {
+  for (const type of ['email', 'password', 'tel', 'url', 'search', 'number']) {
+    const field = render({ form_input__type: type });
+    const frame = field.querySelector('.form-input__control');
+    const icon = frame.querySelector('svg.icon');
+
+    expect(icon.querySelector('path')).not.toBeNull();
+    expect(icon.getAttribute('aria-hidden')).toBe('true');
+    expect(icon.getAttribute('focusable')).toBe('false');
+    expect(frame.getAttribute('dir')).toBe(type === 'tel' ? 'ltr' : null);
+    expect(field.querySelector('input').labels[0].textContent).toBe(
+      'Field label',
+    );
+  }
+  for (const type of ['text', 'date', 'time', 'textarea']) {
+    expect(
+      render({ form_input__type: type }).querySelector('.form-input__control'),
+    ).toBeNull();
+  }
+});
+
 test('renders a checkbox and switch with native state and the label after the control', () => {
   for (const type of ['checkbox', 'switch']) {
     const field = render({
