@@ -115,6 +115,19 @@ test('renders custom trigger, body and footer slots', () => {
 });
 
 test.each([
+  [undefined, 'primary'],
+  [null, 'primary'],
+  ['unknown', 'primary'],
+  ['secondary', 'secondary'],
+  ['link', 'link'],
+  ['clean', 'clean'],
+])('renders CTA trigger style %s as %s', (style, expected) => {
+  const { trigger } = render({ offcanvas__trigger__style: style });
+
+  expect(trigger.dataset.ctaVariant).toBe(expected);
+});
+
+test.each([
   ['sea-salt', null, 'sea-salt light'],
   ['blue-plate', 'dark', 'blue-plate dark'],
   ['light', null, 'cast-iron light'],

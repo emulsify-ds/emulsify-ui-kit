@@ -11,6 +11,7 @@
  # - offcanvas__theme: Optional named theme. The light and dark values select the corresponding Cast Iron variation.
  # - offcanvas__theme__variation: Color variation for the dialog and trigger.
  # - offcanvas__trigger__text: Label of the trigger button. Defaults to the heading.
+ # - offcanvas__trigger__style: Visual style of the CTA trigger button.
  # - offcanvas__content: Default text or renderable content in the dialog body.
  # - offcanvas__suffix: Optional text or renderable content after the dialog body.
  # - offcanvas__heading_fallback_text: Displayed heading when no dialog heading is supplied.
@@ -56,12 +57,13 @@
   {% block offcanvas__trigger_content %}{{ offcanvas__trigger_content }}{% endblock %}
 {% endset %}
 
+{% set trigger_style = offcanvas__trigger__style in ['primary', 'secondary', 'link', 'clean'] ? offcanvas__trigger__style : 'primary' %}
 {% set trigger_props = {
   cta__text: offcanvas__trigger__text|default(heading),
   cta__content: trigger_content|trim ? trigger_content : null,
   cta__element: 'button',
   cta__button_type: 'button',
-  cta__modifiers: ['primary'],
+  cta__modifiers: [trigger_style],
   cta__additional_classes: [offcanvas__base_class ~ '__trigger', 'js-offcanvas__trigger'],
   cta__attributes: {
     hidden: true,

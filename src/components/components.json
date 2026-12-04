@@ -5811,6 +5811,24 @@
           "default": null
         },
         {
+          "name": "offcanvas__trigger__style",
+          "type": [
+            "string",
+            "null"
+          ],
+          "title": "Trigger style",
+          "description": "Visual style of the CTA trigger button.",
+          "required": false,
+          "enum": [
+            "primary",
+            "secondary",
+            "link",
+            "clean",
+            null
+          ],
+          "default": "primary"
+        },
+        {
           "name": "offcanvas__trigger__text",
           "type": [
             "string",
