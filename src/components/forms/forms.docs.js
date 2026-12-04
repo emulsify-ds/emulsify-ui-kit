@@ -7,7 +7,7 @@ export default {
     component: `
 ## Overview
 
-Forms supplies the native wrapper and styles for labelled inputs, text areas, select menus, checkboxes, and radios.
+Forms supplies a native wrapper and shared control styles. The Kitchen Sink Form story demonstrates the controls together in a named form. Use Form Input to render an individual field or choice group. Use Search for a dedicated search landmark.
 
 ## Anatomy & composition
 
@@ -15,15 +15,17 @@ The form wraps existing fields and actions in the \`forms__fields_content\` slot
 
 ## Variants
 
-Use Field Type in the Forms story to preview Text Fields with inline help and an error, Checkboxes, Radio Buttons, or Select.
+The Kitchen Sink covers text and date inputs, checkboxes, a switch, radio buttons, choice tiles, single and multiple selects, a range, a color swatch, files, and a textarea. It includes required, disabled, read-only, placeholder, and help states. The Validation messages fieldset previews two supplied errors and an advisory formatting warning. Open a Form Inputs story to compare individual controls and states.
+
+The Label styles fieldset shows a floating text label and a contained select label. Use Form Input’s Label Style control to compare these treatments with the above-label layout. Keep a consistent label treatment within a group of related fields.
 
 ## Accessibility
 
-Connect each label to its field with matching \`for\` and \`id\` values. Mark required fields with \`required\` and a visible indicator. Use \`aria-describedby\` to reference the description and any inline error. Mark invalid fields with \`aria-invalid="true"\` and explain how to fix the error. Keep browser keyboard support for every native control.
+Connect each label to its field with matching \`for\` and \`id\` values. Mark required fields with \`required\` and a visible indicator. The required tag uses wording and a red-tinted outline so it stands out before validation. Use \`aria-describedby\` to reference the description and any inline error. Mark invalid fields with \`aria-invalid="true"\` and explain how to fix the error. Keep browser keyboard support for every native control.
 
 Keep DOM order aligned with the visual layout. Tab moves between controls and the browser implements keys for native controls. Use a fieldset and legend to name a related group. When enhanced validation is unavailable, submit to a server route that returns the entered values, validates the request, and explains each error.
 
-After someone changes and leaves an invalid field, the browser can apply the error color and a thicker inset border through \`:user-invalid\`. Server error states use the same cue. The browser or server supplies the error message on submission.
+After someone changes and leaves an invalid field, the browser can apply an error color and a thicker inset border through \`:user-invalid\`. Server error states use the same cue with a warning icon beside the message. Use an advisory warning for an accepted value that could be improved, and include the word “warning” in its text. Associate it through \`aria-describedby\` and reserve \`aria-invalid\` for actual errors.
 
 ### Testing checklist
 
@@ -41,6 +43,10 @@ Use specific labels and concise help. Tell people which values are expected befo
 ## Integration
 
 Pass slot variables by name when including this component (\`forms__fields_content\`). Drupal themes with \`enforce_prop_schemas: true\` can use these slots.
+
+The CMS supplies the message and decides when it appears. For an inline advisory, add \`form-item--warning-message\` to the field description in \`description.attributes.class\`, or render the class on your own message element. Give the message an ID and include it in the field’s \`aria-describedby\`. For a blocking error, pass the message as \`errors\` to the field partial or as \`form_input__error\` to Form Input.
+
+The CLI's default install copies Forms with its nested Form Input and Search directories. The \`forms/form-input\` and \`forms/search\` entries also support individual install commands.
 
 ### Drupal
 
@@ -101,9 +107,11 @@ For a \`form-element-label.html.twig\` override, pass the translated required no
 }, with_context: false) }}
 \`\`\`
 
+Add \`form-item--tiles\` to a choice-group wrapper to use the tile layout. A switch uses a labelled checkbox with the \`switch\` attribute and \`role="switch"\`. Keep the field name, checked state, and native checkbox submission behavior.
+
 ### WordPress
 
-Prepare named controls, matching descriptions, and the submit action in a Timber block. Pass the rendered fields into the slot, along with a plain attribute map. Add server-side validation and any required hidden fields or nonce in the consuming theme.
+Render named fields through Form Input in Timber or standalone Twig. Pass the fields and actions into Forms with a plain attribute map. Add server-side validation and any required hidden fields or nonce in the consuming theme.
 
 \`\`\`twig
 {{ include('emulsify-ui-kit:forms', {
@@ -116,11 +124,15 @@ When rendering field partials directly, give each one a plain attribute map. For
 
 ## Theming
 
-Controls inherit the active theme's body, background, link, and focus roles. The Forms stylesheet also recognizes Drupal's \`.form-item\`, \`.description\`, and error classes.
+Text fields, textareas, and selects use the Base \`form-control\` outline and a light tint over the theme background. Single-line fields have a compact minimum height and a larger target for touch. Labels use regular-weight caption type. Checkboxes and radios draw a compact 20px shape inside a 44px input. The switch draws a compact track inside the same target, and the thumb's position and mark show its state. Set \`--forms-control-border\` to adjust the boundary and keep at least 3:1 contrast against the adjacent surface.
+
+Date and time fields use the active Container palette for their surface and the controls the browser exposes to CSS. They pass the theme's light or dark scheme to the browser, which determines the native popup's appearance. Single selects get a themed picker with padded options, group dividers, and trailing checkmarks where \`appearance: base-select\` is supported. Sized and multiple selects remain native with their own list spacing.
+
+The tint deepens on hover and errors have a thicker validation edge. Keyboard focus shows a solid ring immediately. Its offset eases outward when motion is allowed and reaches its final position immediately under reduced motion. Choice marks, switch thumb, tiles, picker, and range thumb follow the same preference. The stylesheet recognizes Drupal's \`.form-item\`, \`.description\`, and error classes.
 
 ## Changes from 1.x
 
-Install the Forms component and build \`forms.scss\` for all five field style groups. The Forms story maintains the demo data that previously lived in \`forms.yml\`.
+Install Forms and build \`forms.scss\` for the shared styles. The Kitchen Sink and Form Inputs stories replace the earlier field example templates. Existing Drupal field partial paths stay available.
 `,
   },
 };

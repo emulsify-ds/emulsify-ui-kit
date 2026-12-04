@@ -100,11 +100,11 @@ function checkSchemaMetadata(schema, file, issue) {
     issue(`use an SDC status: ${componentStatuses.join(', ')}`);
   }
 
-  const group = file.startsWith('src/layout/')
-    ? 'Layout'
-    : file.startsWith('src/components/navigation/')
-      ? 'Components/Navigation'
-      : 'Components';
+  let group = 'Components';
+  if (file.startsWith('src/layout/')) group = 'Layout';
+  else if (file.startsWith('src/components/navigation/'))
+    group = 'Components/Navigation';
+  else if (file.startsWith('src/components/forms/')) group = 'Components/Forms';
   if (isText(schema.group) && schema.group !== group)
     issue(`set group to ${group}`);
 

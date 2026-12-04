@@ -54,7 +54,8 @@
     {% endif %}
     {% set form_element__error_attributes = form_element__error_attributes|merge({class: bem('form-item--error-message', [], null, form_element__error_classes)}) %}
     <div {{ add_attributes(form_element__error_attributes) }}>
-      {{ errors }}
+      {{ include('emulsify-ui-kit:icon', {icon__name: 'triangle-exclamation', icon__decorative: true}, with_context: false) }}
+      <div>{{ errors }}</div>
     </div>
   {% endif %}
   {% if description_display in ['after', 'invisible'] and description.content %}

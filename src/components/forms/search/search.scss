@@ -1,0 +1,48 @@
+@use '../../../base' as *;
+
+.search__panel {
+  display: block;
+  padding: space(12);
+  color: var(--clr-body);
+  color-scheme: var(--clr-scheme);
+  background: var(--clr-background);
+}
+
+.search__toggle:not([hidden]) + .search__panel:not([hidden]) {
+  // Animate entry while the closed form leaves the focus order immediately.
+  @include transition((opacity, translate, display), $allow-discrete: true);
+  @include transition-start($opacity: 0, $translate: 0 calc(-1 * #{space(8)}));
+}
+
+.search__panel[hidden],
+.search__toggle[hidden] {
+  display: none;
+}
+
+.search__form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: space(8);
+  align-items: flex-end;
+}
+
+.search__field {
+  display: grid;
+  flex: 1 1 space(120);
+  gap: space(4);
+  min-inline-size: 0;
+}
+
+.search__label {
+  font-size: font-size('caption');
+  font-weight: font-weight('primary-regular');
+  line-height: line-height('normal');
+}
+
+.search__input {
+  @include form-control;
+}
+
+.search__toggle.cta {
+  min-block-size: space(48);
+}

@@ -1,83 +1,35 @@
 /**
- * @file Verifies Forms rendering and supported inputs.
+ * @file Verifies the Forms wrapper and its Kitchen Sink composition.
  */
 
-import { readFileSync } from 'node:fs';
-import { createRequire } from 'node:module';
-import { fileURLToPath, URL } from 'node:url';
-import { load } from 'js-yaml';
-
+import {
+  mockStoryModules,
+  renderToStaticMarkup,
+} from '../../helpers/storybook.js';
 import { createTwigTestRenderer } from '../../helpers/twig.js';
 
-const sourceDirectory = new URL(
-  '../../../src/components/forms/',
-  import.meta.url,
-);
-
-const require = createRequire(import.meta.url);
-const requireCore = createRequire(
-  require.resolve('@emulsify/core/package.json'),
-);
-const { renderToStaticMarkup } = requireCore('react-dom/server');
 const { loadTemplate, templates } = createTwigTestRenderer();
-const read = (path) => readFileSync(new URL(path, sourceDirectory), 'utf8');
 const forms = loadTemplate('emulsify-ui-kit:forms');
-const select = loadTemplate('@components/forms/select/select.twig');
-const checkboxes = loadTemplate('@components/forms/checkbox/checkbox.twig');
-const radios = loadTemplate('@components/forms/radio/radio.twig');
-const { jest } = import.meta;
-for (const path of [
-  './forms.twig',
-  './select/select.twig',
-  './checkbox/checkbox.twig',
-  './radio/radio.twig',
-  './_fieldset.twig',
-  './_form-element.twig',
-  './_form-label.twig',
-  './_input.twig',
-  './_textarea.twig',
-  '../cta/cta.twig',
-]) {
-  const file = fileURLToPath(new URL(path, sourceDirectory));
-  jest.unstable_mockModule(file, () => ({ default: templates.get(file) }));
-}
-jest.unstable_mockModule(
-  fileURLToPath(new URL('./forms.component.yml', sourceDirectory)),
-  () => ({ default: load(read('./forms.component.yml')) }),
-);
-const { default: formStories } =
+
+mockStoryModules(templates);
+const { default: kitchenSink } =
   await import('../../../src/components/forms/forms.stories.js');
 
-const textfields = {
-  render() {
-    const story = formStories.render(
-      { ...formStories.args, fieldType: 'text-fields' },
-      { viewMode: 'story' },
-    );
-    const preview = document.createElement('template');
-    preview.innerHTML = renderToStaticMarkup(story);
-    return preview.content.querySelector('form').innerHTML;
-  },
-};
-
-function render(fields, props = {}, formsProps = {}) {
-  document.body.innerHTML = forms.render({
-    forms__fields_content: fields.render(props),
-    ...formsProps,
-  });
+function renderKitchenSink() {
+  document.body.innerHTML = renderToStaticMarkup(
+    kitchenSink.render({ ...kitchenSink.args }, { viewMode: 'story' }),
+  );
   return document.querySelector('form');
 }
 
-test('renders one native form with the supplied Drupal attributes and classes', () => {
-  const form = render(
-    textfields,
-    {},
-    {
-      forms__attributes: { id: 'workshop', method: 'post', class: 'custom' },
-      forms__additional_classes: ['form-layout'],
-    },
-  );
+test('keeps caller attributes on the native form', () => {
+  document.body.innerHTML = forms({
+    forms__attributes: { id: 'workshop', method: 'post', class: 'custom' },
+    forms__additional_classes: ['form-layout'],
+    forms__fields_content: '<input name="workshop-name">',
+  });
 
+  const form = document.querySelector('form');
   expect(document.querySelectorAll('form')).toHaveLength(1);
   expect(form.id).toBe('workshop');
   expect(form.method).toBe('post');
@@ -86,71 +38,107 @@ test('renders one native form with the supplied Drupal attributes and classes', 
     'form-layout',
     'forms',
   ]);
-  expect(form.querySelector('button').type).toBe('submit');
+  expect(form.elements['workshop-name']).toBeTruthy();
 });
 
-test('connects labels, native required state, Drupal help, and inline errors', () => {
-  const form = render(textfields);
-  const email = form.querySelector('#forms-email');
-  const references = email.getAttribute('aria-describedby').split(' ');
+test('names a single native form and renders each input type', () => {
+  const form = renderKitchenSink();
+  expect(document.querySelectorAll('form')).toHaveLength(1);
+  expect(form.method).toBe('post');
+  const heading = document.getElementById(form.getAttribute('aria-labelledby'));
+  expect(heading.tagName).toBe('H2');
+  expect(heading.textContent).toBe('The Kitchen Sink Form');
 
-  expect(form.querySelector('legend').textContent).toBe(
-    'Workshop registration',
-  );
-  expect(email.labels[0].textContent).toContain('Email address (required)');
-  expect(email.required).toBe(true);
-  expect(email.getAttribute('aria-invalid')).toBe('true');
-  expect(email.closest('.form-item--error')).not.toBeNull();
-  expect(references).toEqual([
-    'forms-email--description',
-    'forms-email--error',
-  ]);
-  expect(
-    document
-      .getElementById(references[0])
-      .matches('.description.form-item__description'),
-  ).toBe(true);
-  expect(
-    document.getElementById(references[1]).matches('.form-item--error-message'),
-  ).toBe(true);
-  expect(document.getElementById(references[1]).textContent).toContain(
-    'Enter a complete email address',
-  );
-  expect(form.querySelector('#forms-notes').labels[0].textContent).toBe(
-    'Access needs',
-  );
-});
-
-test('keeps native options, labels, and control grouping', () => {
-  const nativeSelect = render(select, {
-    select: [
-      { title: 'Choose', value: '' },
-      { title: 'Library', value: 'library' },
-    ],
-  }).querySelector('select');
-  expect(nativeSelect.labels[0].textContent).toBe('Workshop location');
-  expect(nativeSelect.options[0].getAttribute('value')).toBe('');
-  expect(nativeSelect.options[1].value).toBe('library');
-  expect(
-    document.getElementById(nativeSelect.getAttribute('aria-describedby')),
-  ).not.toBeNull();
-
-  const options = [
-    { title: 'Morning', checked: 'checked' },
-    { title: 'Evening', disabled: 'disabled' },
-  ];
-  for (const [component, props, type] of [
-    [checkboxes, { checkboxes: options }, 'checkbox'],
-    [radios, { radios: options }, 'radio'],
+  for (const type of [
+    'text',
+    'email',
+    'password',
+    'tel',
+    'url',
+    'search',
+    'number',
+    'date',
+    'time',
+    'datetime-local',
+    'month',
+    'week',
+    'checkbox',
+    'radio',
+    'range',
+    'color',
+    'file',
   ]) {
-    const form = render(component, props);
-    const [first, second] = form.querySelectorAll(`input[type="${type}"]`);
-    expect(
-      first.closest('fieldset').querySelector('legend').textContent,
-    ).not.toBe('');
-    expect(first.labels[0].textContent.trim()).toBe('Morning');
-    expect(first.checked).toBe(true);
-    expect(second.labels[0].textContent.trim()).toBe('Evening');
-    expect(second.disabled).toBe(true);
+    expect(form.querySelector(`input[type="${type}"]`)).not.toBeNull();
   }
+  expect(form.querySelector('textarea').rows).toBe(4);
+  expect(form.querySelector('select[multiple]')).not.toBeNull();
+  expect(form.querySelector('select optgroup[label="Art"]')).not.toBeNull();
+  expect(form.querySelector('select option[value=""]').textContent).toBe(
+    'Choose a location',
+  );
+  expect(
+    form.querySelector('input[type="checkbox"][switch][role="switch"]'),
+  ).not.toBeNull();
+  expect(
+    form.querySelector('.form-item--tiles input[type="radio"]'),
+  ).not.toBeNull();
+  expect(form.querySelector('input[type="checkbox"]:disabled')).not.toBeNull();
+  expect(form.querySelector('input[type="file"][multiple]').accept).toBe(
+    'image/*',
+  );
+  expect(form.querySelector('input[type="range"]').max).toBe('10');
+});
+
+test('shows native and server states with associated text and the three action styles', () => {
+  const form = renderKitchenSink();
+  const { email, contact, reference } = form.elements;
+
+  expect(email.autocomplete).toBe('email');
+  expect(form.elements.password.autocomplete).toBe('new-password');
+  expect(
+    document.getElementById(email.getAttribute('aria-describedby')).textContent,
+  ).toContain('confirmation');
+  expect(contact.required).toBe(true);
+  expect(contact.labels[0].textContent).toContain('(required)');
+  expect(form.elements['registration-status'].disabled).toBe(true);
+  expect(reference.readOnly).toBe(true);
+  expect(form.elements.organization.placeholder).toContain('local library');
+  expect(
+    form.querySelector('button[type="submit"][data-cta-variant="primary"]'),
+  ).not.toBeNull();
+  expect(
+    form.querySelector('button[type="reset"][data-cta-variant="secondary"]'),
+  ).not.toBeNull();
+  expect(
+    form.querySelector('button[type="button"][data-cta-variant="link"]'),
+  ).not.toBeNull();
+});
+
+test('previews the blocking errors and advisory warning with their own fields', () => {
+  const form = renderKitchenSink();
+  const code = form.elements['registration-code'];
+  const email = form.elements['confirmation-email'];
+  const reference = form.elements['reference-format'];
+  const messageFor = (field) =>
+    document.getElementById(field.getAttribute('aria-describedby'));
+
+  expect(
+    reference.closest('fieldset').querySelector('legend').textContent,
+  ).toBe('Validation messages');
+  expect(code.getAttribute('aria-invalid')).toBe('true');
+  expect(messageFor(code).classList.contains('form-item--error-message')).toBe(
+    true,
+  );
+  expect(messageFor(code).textContent).toContain('four-digit code');
+  expect(email.getAttribute('aria-invalid')).toBe('true');
+  expect(messageFor(email).classList.contains('form-item--error-message')).toBe(
+    true,
+  );
+  expect(messageFor(email).textContent).toContain('full domain');
+  expect(reference.hasAttribute('aria-invalid')).toBe(false);
+  expect(reference.validity.valid).toBe(true);
+  expect(
+    messageFor(reference).classList.contains('form-item--warning-message'),
+  ).toBe(true);
+  expect(messageFor(reference).textContent).toContain('Format warning');
 });

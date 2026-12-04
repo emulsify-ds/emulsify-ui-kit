@@ -1,0 +1,208 @@
+$schema: https://git.drupalcode.org/project/drupal/-/raw/HEAD/core/assets/schemas/v1/metadata.schema.json
+name: Form Input
+description: A labeled native form control or choice group with optional help and validation.
+group: Components/Forms
+status: stable
+props:
+  type: object
+  required: [form_input__label]
+  properties:
+    form_input__type:
+      type: [string, 'null']
+      title: Input type
+      description: Native control or choice group to render.
+      enum:
+        - text
+        - email
+        - password
+        - tel
+        - url
+        - search
+        - number
+        - date
+        - time
+        - datetime-local
+        - month
+        - week
+        - color
+        - range
+        - file
+        - textarea
+        - select
+        - checkbox
+        - switch
+        - checkboxes
+        - radios
+        - null
+      default: text
+    form_input__style:
+      type: [string, 'null']
+      title: Choice style
+      description: Display style for checkbox and radio groups.
+      enum: [default, tiles, null]
+      default: default
+    form_input__label:
+      type: string
+      title: Label
+      description: Text that identifies the control or choice group.
+      minLength: 1
+      examples: ['Full name']
+    form_input__label_style:
+      type: [string, 'null']
+      title: Label style
+      description: Placement of a visible label. Floating supports text-like inputs and textareas. Contained also supports date and time inputs and selects.
+      enum: [above, floating, contained, null]
+      default: above
+    form_input__show_label:
+      type: [boolean, 'null']
+      title: Show label
+      description: Whether the label or legend is visible.
+      default: true
+    form_input__name:
+      type: [string, 'null']
+      title: Name
+      description: Name submitted with the field.
+      default: field
+    form_input__id:
+      type: [string, 'null']
+      title: ID
+      description: Unique control ID. Omit to derive it from the name.
+      default: null
+    form_input__value:
+      type: [string, number, boolean, 'null']
+      title: Value
+      description: Initial field value. Use true to check a checkbox or switch.
+      default: null
+    form_input__placeholder:
+      type: [string, 'null']
+      title: Placeholder
+      description: Example text for fields that accept a placeholder.
+      default: null
+    form_input__help:
+      type: [string, 'null']
+      title: Help
+      description: Optional instructions associated with the field.
+      default: null
+    form_input__error:
+      type: [string, 'null']
+      title: Error
+      description: Optional validation message associated with the field.
+      default: null
+    form_input__required:
+      type: [boolean, 'null']
+      title: Required
+      description: Whether the field is required.
+      default: false
+    form_input__disabled:
+      type: [boolean, 'null']
+      title: Disabled
+      description: Whether the field is disabled.
+      default: false
+    form_input__readonly:
+      type: [boolean, 'null']
+      title: Read only
+      description: Whether supported inputs can be read and submitted without editing.
+      default: false
+    form_input__multiple:
+      type: [boolean, 'null']
+      title: Multiple values
+      description: Whether a select or file field accepts multiple values.
+      default: false
+    form_input__options:
+      type: [array, 'null']
+      title: Options
+      description: Choices for selects, checkboxes, and radios.
+      items:
+        type: object
+        required: [value, label]
+        properties:
+          value:
+            type: [string, number]
+            title: Value
+            description: Name of the choice in the submitted data.
+          label:
+            type: string
+            title: Label
+            description: Name presented to the user.
+          description:
+            type: [string, 'null']
+            title: Description
+            description: Supplemental description shown on a choice tile.
+          selected:
+            type: [boolean, 'null']
+            title: Selected
+            description: Whether a select option starts selected.
+          checked:
+            type: [boolean, 'null']
+            title: Checked
+            description: Whether a checkbox or radio option starts checked.
+          disabled:
+            type: [boolean, 'null']
+            title: Disabled
+            description: Whether the option can be chosen.
+          group:
+            type: [string, 'null']
+            title: Group
+            description: Optional optgroup label for a select option.
+      default: []
+    form_input__autocomplete:
+      type: [string, 'null']
+      title: Autocomplete
+      description: Native autocomplete tokens for the control.
+      default: null
+    form_input__min:
+      type: [string, number, 'null']
+      title: Minimum
+      description: Minimum value for an input that supports bounds.
+      default: null
+    form_input__max:
+      type: [string, number, 'null']
+      title: Maximum
+      description: Maximum value for an input that supports bounds.
+      default: null
+    form_input__step:
+      type: [string, number, 'null']
+      title: Step
+      description: Step increment or any for an input that supports steps.
+      default: null
+    form_input__rows:
+      type: [integer, 'null']
+      title: Rows
+      description: Initial height of a textarea in lines.
+      minimum: 1
+      default: null
+    form_input__accept:
+      type: [string, 'null']
+      title: Accepted files
+      description: File extensions and media types accepted by a file input.
+      default: null
+    form_input__required_label:
+      type: [string, 'null']
+      title: Required field label
+      description: Text appended to the label or legend when the field is required.
+      default: '(required)'
+    form_input__blockname:
+      type: [string, 'null']
+      title: Parent block
+      description: An optional BEM parent block.
+    form_input__modifiers:
+      type: [array, 'null']
+      title: Modifiers
+      description: BEM modifiers applied to the field wrapper.
+      items:
+        type: string
+    form_input__additional_classes:
+      type: [array, 'null']
+      title: Additional classes
+      description: CSS classes applied to the field wrapper.
+      items:
+        type: string
+    form_input__base_class:
+      type: [string, 'null']
+      title: Base class
+      description: Optional BEM base class for the field wrapper.
+      default: form-input
+    form_input__attributes:
+      type: [object, 'null']
+      title: Wrapper attributes
+      description: HTML attributes applied to the field wrapper.

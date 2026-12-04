@@ -2,18 +2,22 @@
 
 ## Interface icons
 
-The interface artwork comes from Google's [Material Symbols Outlined SVGs at commit `10ecc147`](https://github.com/google/material-design-icons/tree/10ecc14790612ca8fd164e3f4ffe9c16fc50d5b7/symbols/web), downloaded December 3, 2026. All files in this table use the [Apache License 2.0](LICENSE-Material-Symbols.txt). The kit removes the SVG sizing attributes so the Icon component can set the size and color. The upstream view boxes and paths are unchanged.
+The interface artwork comes from Google's [Material Symbols Outlined SVGs at commit `10ecc147`](https://github.com/google/material-design-icons/tree/10ecc14790612ca8fd164e3f4ffe9c16fc50d5b7/symbols/web). The original set was downloaded December 3, 2026. The five form field icons (`call`, `link`, `lock`, `mail` and `tag`) were downloaded December 4, 2026. All files in this table use the [Apache License 2.0](LICENSE-Material-Symbols.txt). The kit removes the SVG sizing attributes so the Icon component can set the size and color. The upstream view boxes and paths are unchanged.
 
 | Kit file | Material Symbol | 24 px style |
 | --- | --- | --- |
 | `angle-down.svg` | `expand_more` | Outlined |
 | `arrow-left.svg` | `arrow_back` | Outlined |
 | `arrow-right.svg` | `arrow_forward` | Outlined |
+| `call.svg` | `call` | Outlined |
 | `chevron-down.svg` | `expand_more` | Outlined |
 | `chevron-left.svg` | `chevron_left` | Outlined |
 | `chevron-right.svg` | `chevron_right` | Outlined |
 | `circle-info.svg` | `info` | Outlined |
 | `close.svg` | `cancel` | Outlined |
+| `link.svg` | `link` | Outlined |
+| `lock.svg` | `lock` | Outlined |
+| `mail.svg` | `mail` | Outlined |
 | `menu.svg` | `menu` | Outlined |
 | `menu-close.svg` | `close` | Outlined |
 | `open-in-full.svg` | `open_in_full` | Outlined |
@@ -21,6 +25,7 @@ The interface artwork comes from Google's [Material Symbols Outlined SVGs at com
 | `play.svg` | `play_arrow` | Outlined, fill 1 |
 | `search.svg` | `search` | Outlined |
 | `star-solid.svg` | `star` | Outlined, fill 1 |
+| `tag.svg` | `tag` | Outlined |
 | `triangle-exclamation.svg` | `warning` | Outlined |
 | `xmark.svg` | `close` | Outlined |
 

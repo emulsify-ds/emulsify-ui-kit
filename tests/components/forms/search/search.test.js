@@ -2,9 +2,9 @@
  * @file Verifies Search rendering and supported inputs.
  */
 
-import once from '../../../node_modules/@drupal/once/src/once.js';
+import once from '../../../../node_modules/@drupal/once/src/once.js';
 
-import { createTwigTestRenderer } from '../../helpers/twig.js';
+import { createTwigTestRenderer } from '../../../helpers/twig.js';
 
 const { loadTemplate } = createTwigTestRenderer();
 const template = loadTemplate('emulsify-ui-kit:search');
@@ -19,7 +19,7 @@ function render(props = {}) {
 beforeAll(async () => {
   globalThis.Drupal = { behaviors: {} };
   globalThis.once = once;
-  await import('../../../src/components/search/search.js');
+  await import('../../../../src/components/forms/search/search.js');
   behavior = globalThis.Drupal.behaviors.emulsifySearch;
 });
 

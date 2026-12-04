@@ -1,7 +1,7 @@
 $schema: https://git.drupalcode.org/project/drupal/-/raw/HEAD/core/assets/schemas/v1/metadata.schema.json
 name: Search
 description: A labelled search form with a submit button and an optional disclosure.
-group: Components
+group: Components/Forms
 status: stable
 libraryOverrides:
   dependencies: [core/drupal, core/once]

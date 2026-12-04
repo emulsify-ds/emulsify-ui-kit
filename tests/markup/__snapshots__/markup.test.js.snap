@@ -7497,7 +7497,7 @@ exports[`Base/Typography Typography 1`] = `
 </DocumentFragment>
 `;
 
-exports[`Components/Forms Checkboxes 1`] = `
+exports[`Components/Forms/Kitchen Sink Form KitchenSinkForm 1`] = `
 <DocumentFragment>
   <div
     data-emulsify-twig-story=""
@@ -7514,371 +7514,1181 @@ exports[`Components/Forms Checkboxes 1`] = `
         class="container__inner"
       >
         <form
+          aria-labelledby="kitchen-sink-form-heading"
           class="forms"
           method="post"
         >
-          <fieldset
-            class="form-fieldset form-item--checkbox"
+          <h2
+            id="kitchen-sink-form-heading"
           >
-            <legend>
-              Workshop topics
-            </legend>
-            <ul
-              class="form-item--checkboxes"
-              role="list"
-            >
-              <li
-                class="form-item--checkbox__item"
-              >
-                <input
-                  checked="checked"
-                  id="checkbox0"
-                  name="checkbox"
-                  type="checkbox"
-                />
-                <label
-                  class="form-item--checkbox__item--label"
-                  for="checkbox0"
-                >
-                  Book repair
-                </label>
-              </li>
-              <li
-                class="form-item--checkbox__item"
-              >
-                <input
-                  id="checkbox1"
-                  name="checkbox"
-                  type="checkbox"
-                />
-                <label
-                  class="form-item--checkbox__item--label"
-                  for="checkbox1"
-                >
-                  Printmaking
-                </label>
-              </li>
-              <li
-                class="form-item--checkbox__item"
-              >
-                <input
-                  disabled="disabled"
-                  id="checkbox2"
-                  name="checkbox"
-                  type="checkbox"
-                />
-                <label
-                  class="form-item--checkbox__item--label form-item--checkbox__item--label__disabled"
-                  for="checkbox2"
-                >
-                  Community archives
-                </label>
-              </li>
-            </ul>
-          </fieldset>
-        </form>
-      </div>
-    </div>
-  </div>
-</DocumentFragment>
-`;
-
-exports[`Components/Forms RadioButtons 1`] = `
-<DocumentFragment>
-  <div
-    data-emulsify-twig-story=""
-  >
-    <div
-      class="container container--with-bg"
-      data-component-alignment="center"
-      data-component-bg="true"
-      data-component-spacing="one"
-      data-component-theme="cast-iron light"
-      data-component-width="content"
-    >
-      <div
-        class="container__inner"
-      >
-        <form
-          class="forms"
-          method="post"
-        >
-          <fieldset
-            class="form-fieldset form-item--radio"
-          >
-            <legend>
-              Preferred session
-            </legend>
-            <ul
-              class="form-item--radios"
-              role="list"
-            >
-              <li
-                class="form-item--radio__item"
-              >
-                <input
-                  checked="checked"
-                  class="radio"
-                  id="radio0"
-                  name="radio"
-                  type="radio"
-                />
-                <label
-                  class="form-item--radio__item--label"
-                  for="radio0"
-                >
-                  Morning
-                </label>
-              </li>
-              <li
-                class="form-item--radio__item"
-              >
-                <input
-                  class="radio"
-                  id="radio1"
-                  name="radio"
-                  type="radio"
-                />
-                <label
-                  class="form-item--radio__item--label"
-                  for="radio1"
-                >
-                  Afternoon
-                </label>
-              </li>
-              <li
-                class="form-item--radio__item"
-              >
-                <input
-                  class="radio"
-                  disabled="disabled"
-                  id="radio2"
-                  name="radio"
-                  type="radio"
-                />
-                <label
-                  class="form-item--radio__item--label form-item--radio__item--label__disabled"
-                  for="radio2"
-                >
-                  Evening
-                </label>
-              </li>
-            </ul>
-          </fieldset>
-        </form>
-      </div>
-    </div>
-  </div>
-</DocumentFragment>
-`;
-
-exports[`Components/Forms SelectDropdowns 1`] = `
-<DocumentFragment>
-  <div
-    data-emulsify-twig-story=""
-  >
-    <div
-      class="container container--with-bg"
-      data-component-alignment="center"
-      data-component-bg="true"
-      data-component-spacing="one"
-      data-component-theme="cast-iron light"
-      data-component-width="content"
-    >
-      <div
-        class="container__inner"
-      >
-        <form
-          class="forms"
-          method="post"
-        >
-          <div
-            class="form-item"
-          >
-            <label
-              class="form-item__label"
-              for="forms-workshop-location"
-            >
-              Workshop location
-            </label>
-            <div
-              class="form-item__dropdown"
-            >
-              <select
-                aria-describedby="forms-workshop-location-description"
-                class="form-item__select"
-                id="forms-workshop-location"
-                name="location"
-              >
-                <option
-                  value=""
-                >
-                  Choose a location
-                </option>
-                <option
-                  value="library"
-                >
-                  Library
-                </option>
-                <option
-                  value="community-center"
-                >
-                  Community center
-                </option>
-              </select>
-            </div>
-            <div
-              class="description form-item__description"
-              id="forms-workshop-location-description"
-            >
-              Choose where you would like to attend.
-            </div>
-          </div>
-        </form>
-      </div>
-    </div>
-  </div>
-</DocumentFragment>
-`;
-
-exports[`Components/Forms TextfieldsExamples 1`] = `
-<DocumentFragment>
-  <div
-    data-emulsify-twig-story=""
-  >
-    <div
-      class="container container--with-bg"
-      data-component-alignment="center"
-      data-component-bg="true"
-      data-component-spacing="one"
-      data-component-theme="cast-iron light"
-      data-component-width="content"
-    >
-      <div
-        class="container__inner"
-      >
-        <form
-          class="forms"
-          method="post"
-        >
+            The Kitchen Sink Form
+          </h2>
           <fieldset
             class="form-fieldset form-item form-wrapper js-form-item js-form-wrapper"
           >
             <legend>
               <span>
-                Workshop registration
+                Text inputs
               </span>
             </legend>
             <div
-              class="form-item js-form-item"
+              class="form-input"
             >
-              <label
-                class="form-item__label form-required js-form-required"
-                for="forms-name"
-              >
-                Name 
-                <span
-                  class="forms__required"
-                >
-                  (required)
-                </span>
-              </label>
-              <input
-                autocomplete="name"
-                class="form-item__textfield"
-                id="forms-name"
-                name="name"
-                required=""
-                type="text"
-              />
-            </div>
-            <div
-              class="form-item form-item--error js-form-item"
-            >
-              <label
-                class="form-item__label form-required js-form-required"
-                for="forms-email"
-              >
-                Email address 
-                <span
-                  class="forms__required"
-                >
-                  (required)
-                </span>
-              </label>
-              <input
-                aria-describedby="forms-email--description forms-email--error"
-                aria-invalid="true"
-                autocomplete="email"
-                class="form-item__textfield"
-                id="forms-email"
-                name="email"
-                required=""
-                type="email"
-                value="reader@"
-              />
               <div
-                class="form-item--error-message"
-                id="forms-email--error"
+                class="form-item form-type-text js-form-item js-form-type-text"
               >
-                 Enter a complete email address, such as reader@example.com. 
-              </div>
-              <div
-                class="description form-item__description"
-                id="forms-email--description"
-              >
-                 We will send a confirmation to this address. 
-              </div>
-            </div>
-            <div
-              class="form-item js-form-item"
-            >
-              <label
-                class="form-item__label"
-                for="forms-website"
-              >
-                Website
-              </label>
-              <input
-                autocomplete="url"
-                class="form-item__textfield"
-                id="forms-website"
-                name="website"
-                type="url"
-              />
-            </div>
-            <div
-              class="form-item js-form-item"
-            >
-              <label
-                class="form-item__label"
-                for="forms-places"
-              >
-                Places needed
-              </label>
-              <input
-                class="form-item__textfield"
-                id="forms-places"
-                name="places"
-                type="number"
-              />
-            </div>
-            <div
-              class="form-item js-form-item"
-            >
-              <label
-                class="form-item__label"
-                for="forms-notes"
-              >
-                Access needs
-              </label>
-              <div>
-                <textarea
-                  class="form-item__textarea form-item__textfield"
-                  id="forms-notes"
-                  name="notes"
-                  rows="3"
+                <label
+                  class="form-item__label"
+                  for="name"
+                >
+                  Full name
+                </label>
+                <input
+                  autocomplete="name"
+                  class="form-item__textfield"
+                  id="name"
+                  name="name"
+                  type="text"
                 />
+              </div>
+            </div>
+            <div
+              class="form-input"
+            >
+              <div
+                class="form-item form-type-email js-form-item js-form-type-email"
+              >
+                <label
+                  class="form-item__label"
+                  for="email"
+                >
+                  Email address
+                </label>
+                <div
+                  class="form-input__control"
+                >
+                  <input
+                    aria-describedby="email--description"
+                    autocomplete="email"
+                    class="form-item__textfield"
+                    id="email"
+                    name="email"
+                    type="email"
+                  />
+                  <svg
+                    aria-hidden="true"
+                    class="icon"
+                    focusable="false"
+                    viewBox="0 -960 960 960"
+                  >
+                    <path
+                      d="M160-160q-33 0-56.5-23.5T80-240v-480q0-33 23.5-56.5T160-800h640q33 0 56.5 23.5T880-720v480q0 33-23.5 56.5T800-160H160Zm320-280L160-640v400h640v-400L480-440Zm0-80 320-200H160l320 200ZM160-640v-80 480-400Z"
+                    />
+                  </svg>
+                </div>
+                <div
+                  class="description form-item__description"
+                  id="email--description"
+                >
+                   We will send your confirmation to this address. 
+                </div>
+              </div>
+            </div>
+            <div
+              class="form-input"
+            >
+              <div
+                class="form-item form-type-password js-form-item js-form-type-password"
+              >
+                <label
+                  class="form-item__label"
+                  for="password"
+                >
+                  New password
+                </label>
+                <div
+                  class="form-input__control"
+                >
+                  <input
+                    aria-describedby="password--description"
+                    autocomplete="new-password"
+                    class="form-item__textfield"
+                    id="password"
+                    name="password"
+                    type="password"
+                  />
+                  <svg
+                    aria-hidden="true"
+                    class="icon"
+                    focusable="false"
+                    viewBox="0 -960 960 960"
+                  >
+                    <path
+                      d="M240-80q-33 0-56.5-23.5T160-160v-400q0-33 23.5-56.5T240-640h40v-80q0-83 58.5-141.5T480-920q83 0 141.5 58.5T680-720v80h40q33 0 56.5 23.5T800-560v400q0 33-23.5 56.5T720-80H240Zm0-80h480v-400H240v400Zm240-120q33 0 56.5-23.5T560-360q0-33-23.5-56.5T480-440q-33 0-56.5 23.5T400-360q0 33 23.5 56.5T480-280ZM360-640h240v-80q0-50-35-85t-85-35q-50 0-85 35t-35 85v80ZM240-160v-400 400Z"
+                    />
+                  </svg>
+                </div>
+                <div
+                  class="description form-item__description"
+                  id="password--description"
+                >
+                   Use a passphrase you can remember. 
+                </div>
+              </div>
+            </div>
+            <div
+              class="form-input"
+            >
+              <div
+                class="form-item form-type-tel js-form-item js-form-type-tel"
+              >
+                <label
+                  class="form-item__label"
+                  for="phone"
+                >
+                  Phone number
+                </label>
+                <div
+                  class="form-input__control"
+                  dir="ltr"
+                >
+                  <input
+                    autocomplete="tel"
+                    class="form-item__textfield"
+                    id="phone"
+                    name="phone"
+                    type="tel"
+                  />
+                  <svg
+                    aria-hidden="true"
+                    class="icon"
+                    focusable="false"
+                    viewBox="0 -960 960 960"
+                  >
+                    <path
+                      d="M798-120q-125 0-247-54.5T329-329Q229-429 174.5-551T120-798q0-18 12-30t30-12h162q14 0 25 9.5t13 22.5l26 140q2 16-1 27t-11 19l-97 98q20 37 47.5 71.5T387-386q31 31 65 57.5t72 48.5l94-94q9-9 23.5-13.5T670-390l138 28q14 4 23 14.5t9 23.5v162q0 18-12 30t-30 12ZM241-600l66-66-17-94h-89q5 41 14 81t26 79Zm358 358q39 17 79.5 27t81.5 13v-88l-94-19-67 67ZM241-600Zm358 358Z"
+                    />
+                  </svg>
+                </div>
+              </div>
+            </div>
+            <div
+              class="form-input"
+            >
+              <div
+                class="form-item form-type-url js-form-item js-form-type-url"
+              >
+                <label
+                  class="form-item__label"
+                  for="website"
+                >
+                  Website
+                </label>
+                <div
+                  class="form-input__control"
+                >
+                  <input
+                    autocomplete="url"
+                    class="form-item__textfield"
+                    id="website"
+                    name="website"
+                    type="url"
+                  />
+                  <svg
+                    aria-hidden="true"
+                    class="icon"
+                    focusable="false"
+                    viewBox="0 -960 960 960"
+                  >
+                    <path
+                      d="M440-280H280q-83 0-141.5-58.5T80-480q0-83 58.5-141.5T280-680h160v80H280q-50 0-85 35t-35 85q0 50 35 85t85 35h160v80ZM320-440v-80h320v80H320Zm200 160v-80h160q50 0 85-35t35-85q0-50-35-85t-85-35H520v-80h160q83 0 141.5 58.5T880-480q0 83-58.5 141.5T680-280H520Z"
+                    />
+                  </svg>
+                </div>
+              </div>
+            </div>
+            <div
+              class="form-input"
+            >
+              <div
+                class="form-item form-type-search js-form-item js-form-type-search"
+              >
+                <label
+                  class="form-item__label"
+                  for="query"
+                >
+                  Find a topic
+                </label>
+                <div
+                  class="form-input__control"
+                >
+                  <input
+                    class="form-item__textfield"
+                    id="query"
+                    name="query"
+                    type="search"
+                  />
+                  <svg
+                    aria-hidden="true"
+                    class="icon"
+                    focusable="false"
+                    viewBox="0 -960 960 960"
+                  >
+                    <path
+                      d="M784-120 532-372q-30 24-69 38t-83 14q-109 0-184.5-75.5T120-580q0-109 75.5-184.5T380-840q109 0 184.5 75.5T640-580q0 44-14 83t-38 69l252 252-56 56ZM380-400q75 0 127.5-52.5T560-580q0-75-52.5-127.5T380-760q-75 0-127.5 52.5T200-580q0 75 52.5 127.5T380-400Z"
+                    />
+                  </svg>
+                </div>
+              </div>
+            </div>
+            <div
+              class="form-input"
+            >
+              <div
+                class="form-item form-type-number js-form-item js-form-type-number"
+              >
+                <label
+                  class="form-item__label"
+                  for="seats"
+                >
+                  Seats needed
+                </label>
+                <div
+                  class="form-input__control"
+                >
+                  <input
+                    class="form-item__textfield"
+                    id="seats"
+                    max="8"
+                    min="1"
+                    name="seats"
+                    step="1"
+                    type="number"
+                  />
+                  <svg
+                    aria-hidden="true"
+                    class="icon"
+                    focusable="false"
+                    viewBox="0 -960 960 960"
+                  >
+                    <path
+                      d="m240-160 40-160H120l20-80h160l40-160H180l20-80h160l40-160h80l-40 160h160l40-160h80l-40 160h160l-20 80H660l-40 160h160l-20 80H600l-40 160h-80l40-160H360l-40 160h-80Zm140-240h160l40-160H420l-40 160Z"
+                    />
+                  </svg>
+                </div>
+              </div>
+            </div>
+          </fieldset>
+          <fieldset
+            class="form-fieldset form-item form-wrapper js-form-item js-form-wrapper"
+          >
+            <legend>
+              <span>
+                Label styles
+              </span>
+            </legend>
+            <div
+              class="form-input"
+            >
+              <div
+                class="form-item form-type-text js-form-item js-form-type-text"
+              >
+                <div
+                  class="form-input__control form-input__control--floating"
+                >
+                  <label
+                    class="form-item__label"
+                    for="preferred-name"
+                  >
+                    Preferred name
+                  </label>
+                  <input
+                    aria-describedby="preferred-name--description"
+                    autocomplete="nickname"
+                    class="form-item__textfield"
+                    id="preferred-name"
+                    name="preferred-name"
+                    placeholder="For example, Alex"
+                    type="text"
+                  />
+                </div>
+                <div
+                  class="description form-item__description"
+                  id="preferred-name--description"
+                >
+                   Enter the name you would like on your workshop badge. 
+                </div>
+              </div>
+            </div>
+            <div
+              class="form-input"
+            >
+              <div
+                class="form-item form-type-select js-form-item js-form-type-select"
+              >
+                <div
+                  class="form-input__control form-input__control--contained"
+                >
+                  <label
+                    class="form-item__label"
+                    for="session-location"
+                  >
+                    Session location
+                  </label>
+                  <div
+                    class="form-item__dropdown"
+                  >
+                    <select
+                      class="form-item__select"
+                      id="session-location"
+                      name="session-location"
+                    >
+                      <option
+                        selected="selected"
+                        value=""
+                      >
+                        Choose a location
+                      </option>
+                      <option
+                        value="library"
+                      >
+                        Library
+                      </option>
+                      <option
+                        value="community-center"
+                      >
+                        Community center
+                      </option>
+                    </select>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </fieldset>
+          <fieldset
+            class="form-fieldset form-item form-wrapper js-form-item js-form-wrapper"
+          >
+            <legend>
+              <span>
+                Dates and times
+              </span>
+            </legend>
+            <div
+              class="form-input"
+            >
+              <div
+                class="form-item form-type-date js-form-item js-form-type-date"
+              >
+                <label
+                  class="form-item__label"
+                  for="start-date"
+                >
+                  Start date
+                </label>
+                <input
+                  class="form-item__textfield"
+                  id="start-date"
+                  name="start-date"
+                  type="date"
+                />
+              </div>
+            </div>
+            <div
+              class="form-input"
+            >
+              <div
+                class="form-item form-type-time js-form-item js-form-type-time"
+              >
+                <label
+                  class="form-item__label"
+                  for="start-time"
+                >
+                  Start time
+                </label>
+                <input
+                  class="form-item__textfield"
+                  id="start-time"
+                  name="start-time"
+                  type="time"
+                />
+              </div>
+            </div>
+            <div
+              class="form-input"
+            >
+              <div
+                class="form-item form-type-datetime-local js-form-item js-form-type-datetime-local"
+              >
+                <label
+                  class="form-item__label"
+                  for="arrival"
+                >
+                  Local arrival date and time
+                </label>
+                <input
+                  class="form-item__textfield"
+                  id="arrival"
+                  name="arrival"
+                  type="datetime-local"
+                />
+              </div>
+            </div>
+            <div
+              class="form-input"
+            >
+              <div
+                class="form-item form-type-month js-form-item js-form-type-month"
+              >
+                <label
+                  class="form-item__label"
+                  for="session-month"
+                >
+                  Session month
+                </label>
+                <input
+                  class="form-item__textfield"
+                  id="session-month"
+                  name="session-month"
+                  type="month"
+                />
+              </div>
+            </div>
+            <div
+              class="form-input"
+            >
+              <div
+                class="form-item form-type-week js-form-item js-form-type-week"
+              >
+                <label
+                  class="form-item__label"
+                  for="session-week"
+                >
+                  Session week
+                </label>
+                <input
+                  class="form-item__textfield"
+                  id="session-week"
+                  name="session-week"
+                  type="week"
+                />
+              </div>
+            </div>
+          </fieldset>
+          <fieldset
+            class="form-fieldset form-item form-wrapper js-form-item js-form-wrapper"
+          >
+            <legend>
+              <span>
+                Choices
+              </span>
+            </legend>
+            <div
+              class="form-input"
+            >
+              <div
+                class="form-item form-type-checkbox js-form-item js-form-type-checkbox"
+              >
+                <input
+                  checked=""
+                  class="form-item__textfield"
+                  id="newsletter"
+                  name="newsletter"
+                  type="checkbox"
+                  value="1"
+                />
+                <label
+                  class="form-item__label option"
+                  for="newsletter"
+                >
+                  Send me the newsletter
+                </label>
+              </div>
+            </div>
+            <div
+              class="form-input"
+            >
+              <div
+                class="form-item form-type-checkbox js-form-item js-form-type-checkbox"
+              >
+                <input
+                  checked=""
+                  class="form-item__textfield"
+                  id="reminders"
+                  name="reminders"
+                  role="switch"
+                  switch=""
+                  type="checkbox"
+                  value="1"
+                />
+                <label
+                  class="form-item__label option"
+                  for="reminders"
+                >
+                  Enable reminders
+                </label>
+              </div>
+            </div>
+            <div
+              class="form-input"
+            >
+              <fieldset
+                class="form-fieldset form-item form-wrapper js-form-item js-form-wrapper"
+                id="topics"
+              >
+                <legend>
+                  <span>
+                    Workshop topics
+                  </span>
+                </legend>
+                <div
+                  class="form-item--checkboxes"
+                >
+                  <div
+                    class="form-item form-type-checkbox js-form-item js-form-type-checkbox"
+                  >
+                    <input
+                      checked=""
+                      class="form-item__textfield"
+                      id="topics-1"
+                      name="topics"
+                      type="checkbox"
+                      value="repair"
+                    />
+                    <label
+                      class="form-item__label option"
+                      for="topics-1"
+                    >
+                      Book repair
+                    </label>
+                  </div>
+                  <div
+                    class="form-item form-type-checkbox js-form-item js-form-type-checkbox"
+                  >
+                    <input
+                      class="form-item__textfield"
+                      id="topics-2"
+                      name="topics"
+                      type="checkbox"
+                      value="print"
+                    />
+                    <label
+                      class="form-item__label option"
+                      for="topics-2"
+                    >
+                      Printmaking
+                    </label>
+                  </div>
+                  <div
+                    class="form-item form-type-checkbox js-form-item js-form-type-checkbox"
+                  >
+                    <input
+                      class="form-item__textfield"
+                      disabled=""
+                      id="topics-3"
+                      name="topics"
+                      type="checkbox"
+                      value="archives"
+                    />
+                    <label
+                      class="form-item__label option"
+                      for="topics-3"
+                    >
+                      Community archives
+                    </label>
+                  </div>
+                </div>
+              </fieldset>
+            </div>
+            <div
+              class="form-input"
+            >
+              <fieldset
+                class="form-fieldset form-item form-wrapper js-form-item js-form-wrapper"
+                id="time-preference"
+              >
+                <legend>
+                  <span>
+                    Preferred time
+                  </span>
+                </legend>
+                <div
+                  class="form-item--radio form-radios"
+                >
+                  <div
+                    class="form-item form-type-radio js-form-item js-form-type-radio"
+                  >
+                    <input
+                      checked=""
+                      class="form-item__textfield"
+                      id="time-preference-1"
+                      name="time-preference"
+                      type="radio"
+                      value="morning"
+                    />
+                    <label
+                      class="form-item__label option"
+                      for="time-preference-1"
+                    >
+                      Morning
+                    </label>
+                  </div>
+                  <div
+                    class="form-item form-type-radio js-form-item js-form-type-radio"
+                  >
+                    <input
+                      class="form-item__textfield"
+                      id="time-preference-2"
+                      name="time-preference"
+                      type="radio"
+                      value="afternoon"
+                    />
+                    <label
+                      class="form-item__label option"
+                      for="time-preference-2"
+                    >
+                      Afternoon
+                    </label>
+                  </div>
+                </div>
+              </fieldset>
+            </div>
+            <div
+              class="form-input"
+            >
+              <fieldset
+                class="form-fieldset form-item form-item--tiles form-wrapper js-form-item js-form-wrapper"
+                id="visit-type"
+              >
+                <legend>
+                  <span>
+                    Visit type
+                  </span>
+                </legend>
+                <div
+                  class="form-item--radio form-radios"
+                >
+                  <div
+                    class="form-item form-type-radio js-form-item js-form-type-radio"
+                  >
+                    <input
+                      aria-describedby="visit-type-1--description"
+                      checked=""
+                      class="form-item__textfield"
+                      id="visit-type-1"
+                      name="visit-type"
+                      type="radio"
+                      value="guided"
+                    />
+                    <label
+                      class="form-item__label option"
+                      for="visit-type-1"
+                    >
+                      Guided visit
+                    </label>
+                    <div
+                      class="description form-item__description"
+                      id="visit-type-1--description"
+                    >
+                       Join a member of staff for a tour. 
+                    </div>
+                  </div>
+                  <div
+                    class="form-item form-type-radio js-form-item js-form-type-radio"
+                  >
+                    <input
+                      aria-describedby="visit-type-2--description"
+                      class="form-item__textfield"
+                      id="visit-type-2"
+                      name="visit-type"
+                      type="radio"
+                      value="independent"
+                    />
+                    <label
+                      class="form-item__label option"
+                      for="visit-type-2"
+                    >
+                      Independent visit
+                    </label>
+                    <div
+                      class="description form-item__description"
+                      id="visit-type-2--description"
+                    >
+                       Explore at your own pace. 
+                    </div>
+                  </div>
+                </div>
+              </fieldset>
+            </div>
+            <div
+              class="form-input"
+            >
+              <div
+                class="form-item form-type-select js-form-item js-form-type-select"
+              >
+                <label
+                  class="form-item__label"
+                  for="location"
+                >
+                  Workshop location
+                </label>
+                <div
+                  class="form-item__dropdown"
+                >
+                  <select
+                    class="form-item__select"
+                    id="location"
+                    name="location"
+                  >
+                    <option
+                      selected="selected"
+                      value=""
+                    >
+                      Choose a location
+                    </option>
+                    <option
+                      value="library"
+                    >
+                      Library
+                    </option>
+                    <option
+                      value="community-center"
+                    >
+                      Community center
+                    </option>
+                  </select>
+                </div>
+              </div>
+            </div>
+            <div
+              class="form-input"
+            >
+              <div
+                class="form-item form-type-select js-form-item js-form-type-select"
+              >
+                <label
+                  class="form-item__label"
+                  for="program"
+                >
+                  Program
+                </label>
+                <div
+                  class="form-item__dropdown"
+                >
+                  <select
+                    class="form-item__select"
+                    id="program"
+                    name="program"
+                  >
+                    <optgroup
+                      label="Art"
+                    >
+                      <option
+                        value="drawing"
+                      >
+                        Drawing
+                      </option>
+                      <option
+                        value="painting"
+                      >
+                        Painting
+                      </option>
+                    </optgroup>
+                    <optgroup
+                      label="Writing"
+                    >
+                      <option
+                        value="poetry"
+                      >
+                        Poetry
+                      </option>
+                    </optgroup>
+                  </select>
+                </div>
+              </div>
+            </div>
+            <div
+              class="form-input"
+            >
+              <div
+                class="form-item form-type-select js-form-item js-form-type-select"
+              >
+                <label
+                  class="form-item__label"
+                  for="materials"
+                >
+                  Materials
+                </label>
+                <div
+                  class="form-item__dropdown"
+                >
+                  <select
+                    class="form-item__select"
+                    id="materials"
+                    multiple=""
+                    name="materials"
+                  >
+                    <option
+                      selected="selected"
+                      value="paper"
+                    >
+                      Paper
+                    </option>
+                    <option
+                      value="pens"
+                    >
+                      Pens
+                    </option>
+                    <option
+                      value="ink"
+                    >
+                      Ink
+                    </option>
+                  </select>
+                </div>
+              </div>
+            </div>
+          </fieldset>
+          <fieldset
+            class="form-fieldset form-item form-wrapper js-form-item js-form-wrapper"
+          >
+            <legend>
+              <span>
+                More inputs
+              </span>
+            </legend>
+            <div
+              class="form-input"
+            >
+              <div
+                class="form-item form-type-range js-form-item js-form-type-range"
+              >
+                <label
+                  class="form-item__label"
+                  for="experience"
+                >
+                  Experience
+                </label>
+                <input
+                  class="form-item__textfield"
+                  id="experience"
+                  max="10"
+                  min="0"
+                  name="experience"
+                  step="1"
+                  type="range"
+                  value="5"
+                />
+              </div>
+            </div>
+            <div
+              class="form-input"
+            >
+              <div
+                class="form-item form-type-color js-form-item js-form-type-color"
+              >
+                <label
+                  class="form-item__label"
+                  for="badge-color"
+                >
+                  Badge color
+                </label>
+                <input
+                  class="form-item__textfield"
+                  id="badge-color"
+                  name="badge-color"
+                  type="color"
+                  value="#267fa2"
+                />
+              </div>
+            </div>
+            <div
+              class="form-input"
+            >
+              <div
+                class="form-item form-type-file js-form-item js-form-type-file"
+              >
+                <label
+                  class="form-item__label"
+                  for="images"
+                >
+                  Upload images
+                </label>
+                <input
+                  accept="image/*"
+                  class="form-item__textfield"
+                  id="images"
+                  multiple=""
+                  name="images"
+                  type="file"
+                />
+              </div>
+            </div>
+          </fieldset>
+          <fieldset
+            class="form-fieldset form-item form-wrapper js-form-item js-form-wrapper"
+          >
+            <legend>
+              <span>
+                Long text
+              </span>
+            </legend>
+            <div
+              class="form-input"
+            >
+              <div
+                class="form-item form-type-textarea js-form-item js-form-type-textarea"
+              >
+                <label
+                  class="form-item__label"
+                  for="access-needs"
+                >
+                  Access needs
+                </label>
+                <div>
+                  <textarea
+                    aria-describedby="access-needs--description"
+                    class="form-item__textarea form-item__textfield"
+                    id="access-needs"
+                    name="access-needs"
+                    rows="4"
+                  />
+                </div>
+                <div
+                  class="description form-item__description"
+                  id="access-needs--description"
+                >
+                   Tell us how we can make the workshop accessible to you. 
+                </div>
+              </div>
+            </div>
+          </fieldset>
+          <fieldset
+            class="form-fieldset form-item form-wrapper js-form-item js-form-wrapper"
+          >
+            <legend>
+              <span>
+                Field states
+              </span>
+            </legend>
+            <div
+              class="form-input"
+            >
+              <div
+                class="form-item form-type-text js-form-item js-form-type-text"
+              >
+                <label
+                  class="form-item__label form-required js-form-required"
+                  for="contact"
+                >
+                  Contact person 
+                  <span
+                    class="forms__required"
+                  >
+                    (required)
+                  </span>
+                </label>
+                <input
+                  class="form-item__textfield"
+                  id="contact"
+                  name="contact"
+                  required=""
+                  type="text"
+                />
+              </div>
+            </div>
+            <div
+              class="form-input"
+            >
+              <div
+                class="form-item form-type-text js-form-item js-form-type-text"
+              >
+                <label
+                  class="form-item__label"
+                  for="registration-status"
+                >
+                  Registration status
+                </label>
+                <input
+                  class="form-item__textfield"
+                  disabled=""
+                  id="registration-status"
+                  name="registration-status"
+                  type="text"
+                  value="Pending"
+                />
+              </div>
+            </div>
+            <div
+              class="form-input"
+            >
+              <div
+                class="form-item form-type-text js-form-item js-form-type-text"
+              >
+                <label
+                  class="form-item__label"
+                  for="reference"
+                >
+                  Reference number
+                </label>
+                <input
+                  class="form-item__textfield"
+                  id="reference"
+                  name="reference"
+                  readonly=""
+                  type="text"
+                  value="WS-204"
+                />
+              </div>
+            </div>
+            <div
+              class="form-input"
+            >
+              <div
+                class="form-item form-type-text js-form-item js-form-type-text"
+              >
+                <label
+                  class="form-item__label"
+                  for="organization"
+                >
+                  Organization
+                </label>
+                <input
+                  autocomplete="organization"
+                  class="form-item__textfield"
+                  id="organization"
+                  name="organization"
+                  placeholder="For example, a local library"
+                  type="text"
+                />
+              </div>
+            </div>
+          </fieldset>
+          <fieldset
+            class="form-fieldset form-item form-wrapper js-form-item js-form-wrapper"
+          >
+            <legend>
+              <span>
+                Validation messages
+              </span>
+            </legend>
+            <div
+              class="form-input"
+            >
+              <div
+                class="form-item form-item--error form-type-text js-form-item js-form-type-text"
+              >
+                <label
+                  class="form-item__label"
+                  for="registration-code"
+                >
+                  Registration code
+                </label>
+                <input
+                  aria-describedby="registration-code--error"
+                  aria-invalid="true"
+                  class="form-item__textfield"
+                  id="registration-code"
+                  name="registration-code"
+                  type="text"
+                  value="204"
+                />
+                <div
+                  class="form-item--error-message"
+                  id="registration-code--error"
+                >
+                  <svg
+                    aria-hidden="true"
+                    class="icon"
+                    focusable="false"
+                    viewBox="0 -960 960 960"
+                  >
+                    <path
+                      d="m40-120 440-760 440 760H40Zm138-80h604L480-720 178-200Zm302-40q17 0 28.5-11.5T520-280q0-17-11.5-28.5T480-320q-17 0-28.5 11.5T440-280q0 17 11.5 28.5T480-240Zm-40-120h80v-200h-80v200Zm40-100Z"
+                    />
+                  </svg>
+                  <div>
+                    Enter the four-digit code from your invitation.
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div
+              class="form-input"
+            >
+              <div
+                class="form-item form-item--error form-type-email js-form-item js-form-type-email"
+              >
+                <label
+                  class="form-item__label"
+                  for="confirmation-email"
+                >
+                  Confirmation email
+                </label>
+                <div
+                  class="form-input__control"
+                >
+                  <input
+                    aria-describedby="confirmation-email--error"
+                    aria-invalid="true"
+                    class="form-item__textfield"
+                    id="confirmation-email"
+                    name="confirmation-email"
+                    type="email"
+                    value="guest@example"
+                  />
+                  <svg
+                    aria-hidden="true"
+                    class="icon"
+                    focusable="false"
+                    viewBox="0 -960 960 960"
+                  >
+                    <path
+                      d="M160-160q-33 0-56.5-23.5T80-240v-480q0-33 23.5-56.5T160-800h640q33 0 56.5 23.5T880-720v480q0 33-23.5 56.5T800-160H160Zm320-280L160-640v400h640v-400L480-440Zm0-80 320-200H160l320 200ZM160-640v-80 480-400Z"
+                    />
+                  </svg>
+                </div>
+                <div
+                  class="form-item--error-message"
+                  id="confirmation-email--error"
+                >
+                  <svg
+                    aria-hidden="true"
+                    class="icon"
+                    focusable="false"
+                    viewBox="0 -960 960 960"
+                  >
+                    <path
+                      d="m40-120 440-760 440 760H40Zm138-80h604L480-720 178-200Zm302-40q17 0 28.5-11.5T520-280q0-17-11.5-28.5T480-320q-17 0-28.5 11.5T440-280q0 17 11.5 28.5T480-240Zm-40-120h80v-200h-80v200Zm40-100Z"
+                    />
+                  </svg>
+                  <div>
+                    Use an email address with a full domain, such as guest@example.org.
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div
+              class="form-item js-form-item"
+            >
+              <label
+                class="form-item__label"
+                for="reference-format"
+              >
+                Workshop reference
+              </label>
+              <input
+                aria-describedby="reference-format--warning"
+                class="form-item__textfield"
+                id="reference-format"
+                name="reference-format"
+                type="text"
+                value="ws 204"
+              />
+              <div
+                class="description form-item--warning-message form-item__description"
+                id="reference-format--warning"
+              >
+                 Format warning. The preferred format is WS-204. 
               </div>
             </div>
           </fieldset>
@@ -7890,7 +8700,29 @@ exports[`Components/Forms TextfieldsExamples 1`] = `
             <span
               class="cta__label"
             >
-              Register
+              Submit
+            </span>
+          </button>
+          <button
+            class="cta cta--secondary"
+            data-cta-variant="secondary"
+            type="reset"
+          >
+            <span
+              class="cta__label"
+            >
+              Reset
+            </span>
+          </button>
+          <button
+            class="cta cta--link"
+            data-cta-variant="link"
+            type="button"
+          >
+            <span
+              class="cta__label"
+            >
+              Review fields
             </span>
           </button>
         </form>
@@ -39210,6 +40042,933 @@ exports[`src/components/embed/embed.component.yml schema args 1`] = `
 </DocumentFragment>
 `;
 
+exports[`src/components/forms/form-input/form-input.component.yml CMS attributes 1`] = `
+<DocumentFragment>
+  <div
+    class="contextual-region form-input"
+    data-cms-region="provided"
+    id="cms-region"
+  >
+    <div
+      class="form-item form-type-text js-form-item js-form-type-text"
+    >
+      <label
+        class="form-item__label"
+        for="field"
+      >
+        Full name
+      </label>
+      <input
+        class="form-item__textfield"
+        id="field"
+        name="field"
+        type="text"
+      />
+    </div>
+  </div>
+</DocumentFragment>
+`;
+
+exports[`src/components/forms/form-input/form-input.component.yml base_class = renamed 1`] = `
+<DocumentFragment>
+  <div
+    class="renamed"
+  >
+    <div
+      class="form-item form-type-text js-form-item js-form-type-text"
+    >
+      <label
+        class="form-item__label"
+        for="field"
+      >
+        Full name
+      </label>
+      <input
+        class="form-item__textfield"
+        id="field"
+        name="field"
+        type="text"
+      />
+    </div>
+  </div>
+</DocumentFragment>
+`;
+
+exports[`src/components/forms/form-input/form-input.component.yml blockname = parent 1`] = `
+<DocumentFragment>
+  <div
+    class="form-input parent__form-input"
+  >
+    <div
+      class="form-item form-type-text js-form-item js-form-type-text"
+    >
+      <label
+        class="form-item__label"
+        for="field"
+      >
+        Full name
+      </label>
+      <input
+        class="form-item__textfield"
+        id="field"
+        name="field"
+        type="text"
+      />
+    </div>
+  </div>
+</DocumentFragment>
+`;
+
+exports[`src/components/forms/form-input/form-input.component.yml form_input__label_style = "above" 1`] = `
+<DocumentFragment>
+  <div
+    class="form-input"
+  >
+    <div
+      class="form-item form-type-text js-form-item js-form-type-text"
+    >
+      <label
+        class="form-item__label"
+        for="field"
+      >
+        Full name
+      </label>
+      <input
+        class="form-item__textfield"
+        id="field"
+        name="field"
+        type="text"
+      />
+    </div>
+  </div>
+</DocumentFragment>
+`;
+
+exports[`src/components/forms/form-input/form-input.component.yml form_input__label_style = "contained" 1`] = `
+<DocumentFragment>
+  <div
+    class="form-input"
+  >
+    <div
+      class="form-item form-type-text js-form-item js-form-type-text"
+    >
+      <div
+        class="form-input__control form-input__control--contained"
+      >
+        <label
+          class="form-item__label"
+          for="field"
+        >
+          Full name
+        </label>
+        <input
+          class="form-item__textfield"
+          id="field"
+          name="field"
+          type="text"
+        />
+      </div>
+    </div>
+  </div>
+</DocumentFragment>
+`;
+
+exports[`src/components/forms/form-input/form-input.component.yml form_input__label_style = "floating" 1`] = `
+<DocumentFragment>
+  <div
+    class="form-input"
+  >
+    <div
+      class="form-item form-type-text js-form-item js-form-type-text"
+    >
+      <div
+        class="form-input__control form-input__control--floating"
+      >
+        <label
+          class="form-item__label"
+          for="field"
+        >
+          Full name
+        </label>
+        <input
+          class="form-item__textfield"
+          id="field"
+          name="field"
+          placeholder=" "
+          type="text"
+        />
+      </div>
+    </div>
+  </div>
+</DocumentFragment>
+`;
+
+exports[`src/components/forms/form-input/form-input.component.yml form_input__label_style = null 1`] = `
+<DocumentFragment>
+  <div
+    class="form-input"
+  >
+    <div
+      class="form-item form-type-text js-form-item js-form-type-text"
+    >
+      <label
+        class="form-item__label"
+        for="field"
+      >
+        Full name
+      </label>
+      <input
+        class="form-item__textfield"
+        id="field"
+        name="field"
+        type="text"
+      />
+    </div>
+  </div>
+</DocumentFragment>
+`;
+
+exports[`src/components/forms/form-input/form-input.component.yml form_input__style = "default" 1`] = `
+<DocumentFragment>
+  <div
+    class="form-input"
+  >
+    <div
+      class="form-item form-type-text js-form-item js-form-type-text"
+    >
+      <label
+        class="form-item__label"
+        for="field"
+      >
+        Full name
+      </label>
+      <input
+        class="form-item__textfield"
+        id="field"
+        name="field"
+        type="text"
+      />
+    </div>
+  </div>
+</DocumentFragment>
+`;
+
+exports[`src/components/forms/form-input/form-input.component.yml form_input__style = "tiles" 1`] = `
+<DocumentFragment>
+  <div
+    class="form-input"
+  >
+    <div
+      class="form-item form-type-text js-form-item js-form-type-text"
+    >
+      <label
+        class="form-item__label"
+        for="field"
+      >
+        Full name
+      </label>
+      <input
+        class="form-item__textfield"
+        id="field"
+        name="field"
+        type="text"
+      />
+    </div>
+  </div>
+</DocumentFragment>
+`;
+
+exports[`src/components/forms/form-input/form-input.component.yml form_input__style = null 1`] = `
+<DocumentFragment>
+  <div
+    class="form-input"
+  >
+    <div
+      class="form-item form-type-text js-form-item js-form-type-text"
+    >
+      <label
+        class="form-item__label"
+        for="field"
+      >
+        Full name
+      </label>
+      <input
+        class="form-item__textfield"
+        id="field"
+        name="field"
+        type="text"
+      />
+    </div>
+  </div>
+</DocumentFragment>
+`;
+
+exports[`src/components/forms/form-input/form-input.component.yml form_input__type = "checkbox" 1`] = `
+<DocumentFragment>
+  <div
+    class="form-input"
+  >
+    <div
+      class="form-item form-type-checkbox js-form-item js-form-type-checkbox"
+    >
+      <input
+        class="form-item__textfield"
+        id="field"
+        name="field"
+        type="checkbox"
+        value="1"
+      />
+      <label
+        class="form-item__label option"
+        for="field"
+      >
+        Full name
+      </label>
+    </div>
+  </div>
+</DocumentFragment>
+`;
+
+exports[`src/components/forms/form-input/form-input.component.yml form_input__type = "checkboxes" 1`] = `
+<DocumentFragment>
+  <div
+    class="form-input"
+  >
+    <fieldset
+      class="form-fieldset form-item form-wrapper js-form-item js-form-wrapper"
+      id="field"
+    >
+      <legend>
+        <span>
+          Full name
+        </span>
+      </legend>
+      <div
+        class="form-item--checkboxes"
+      >
+         
+      </div>
+    </fieldset>
+  </div>
+</DocumentFragment>
+`;
+
+exports[`src/components/forms/form-input/form-input.component.yml form_input__type = "color" 1`] = `
+<DocumentFragment>
+  <div
+    class="form-input"
+  >
+    <div
+      class="form-item form-type-color js-form-item js-form-type-color"
+    >
+      <label
+        class="form-item__label"
+        for="field"
+      >
+        Full name
+      </label>
+      <input
+        class="form-item__textfield"
+        id="field"
+        name="field"
+        type="color"
+      />
+    </div>
+  </div>
+</DocumentFragment>
+`;
+
+exports[`src/components/forms/form-input/form-input.component.yml form_input__type = "date" 1`] = `
+<DocumentFragment>
+  <div
+    class="form-input"
+  >
+    <div
+      class="form-item form-type-date js-form-item js-form-type-date"
+    >
+      <label
+        class="form-item__label"
+        for="field"
+      >
+        Full name
+      </label>
+      <input
+        class="form-item__textfield"
+        id="field"
+        name="field"
+        type="date"
+      />
+    </div>
+  </div>
+</DocumentFragment>
+`;
+
+exports[`src/components/forms/form-input/form-input.component.yml form_input__type = "datetime-local" 1`] = `
+<DocumentFragment>
+  <div
+    class="form-input"
+  >
+    <div
+      class="form-item form-type-datetime-local js-form-item js-form-type-datetime-local"
+    >
+      <label
+        class="form-item__label"
+        for="field"
+      >
+        Full name
+      </label>
+      <input
+        class="form-item__textfield"
+        id="field"
+        name="field"
+        type="datetime-local"
+      />
+    </div>
+  </div>
+</DocumentFragment>
+`;
+
+exports[`src/components/forms/form-input/form-input.component.yml form_input__type = "email" 1`] = `
+<DocumentFragment>
+  <div
+    class="form-input"
+  >
+    <div
+      class="form-item form-type-email js-form-item js-form-type-email"
+    >
+      <label
+        class="form-item__label"
+        for="field"
+      >
+        Full name
+      </label>
+      <div
+        class="form-input__control"
+      >
+        <input
+          class="form-item__textfield"
+          id="field"
+          name="field"
+          type="email"
+        />
+        <svg
+          aria-hidden="true"
+          class="icon"
+          focusable="false"
+          viewBox="0 -960 960 960"
+        >
+          <path
+            d="M160-160q-33 0-56.5-23.5T80-240v-480q0-33 23.5-56.5T160-800h640q33 0 56.5 23.5T880-720v480q0 33-23.5 56.5T800-160H160Zm320-280L160-640v400h640v-400L480-440Zm0-80 320-200H160l320 200ZM160-640v-80 480-400Z"
+          />
+        </svg>
+      </div>
+    </div>
+  </div>
+</DocumentFragment>
+`;
+
+exports[`src/components/forms/form-input/form-input.component.yml form_input__type = "file" 1`] = `
+<DocumentFragment>
+  <div
+    class="form-input"
+  >
+    <div
+      class="form-item form-type-file js-form-item js-form-type-file"
+    >
+      <label
+        class="form-item__label"
+        for="field"
+      >
+        Full name
+      </label>
+      <input
+        class="form-item__textfield"
+        id="field"
+        name="field"
+        type="file"
+      />
+    </div>
+  </div>
+</DocumentFragment>
+`;
+
+exports[`src/components/forms/form-input/form-input.component.yml form_input__type = "month" 1`] = `
+<DocumentFragment>
+  <div
+    class="form-input"
+  >
+    <div
+      class="form-item form-type-month js-form-item js-form-type-month"
+    >
+      <label
+        class="form-item__label"
+        for="field"
+      >
+        Full name
+      </label>
+      <input
+        class="form-item__textfield"
+        id="field"
+        name="field"
+        type="month"
+      />
+    </div>
+  </div>
+</DocumentFragment>
+`;
+
+exports[`src/components/forms/form-input/form-input.component.yml form_input__type = "number" 1`] = `
+<DocumentFragment>
+  <div
+    class="form-input"
+  >
+    <div
+      class="form-item form-type-number js-form-item js-form-type-number"
+    >
+      <label
+        class="form-item__label"
+        for="field"
+      >
+        Full name
+      </label>
+      <div
+        class="form-input__control"
+      >
+        <input
+          class="form-item__textfield"
+          id="field"
+          name="field"
+          type="number"
+        />
+        <svg
+          aria-hidden="true"
+          class="icon"
+          focusable="false"
+          viewBox="0 -960 960 960"
+        >
+          <path
+            d="m240-160 40-160H120l20-80h160l40-160H180l20-80h160l40-160h80l-40 160h160l40-160h80l-40 160h160l-20 80H660l-40 160h160l-20 80H600l-40 160h-80l40-160H360l-40 160h-80Zm140-240h160l40-160H420l-40 160Z"
+          />
+        </svg>
+      </div>
+    </div>
+  </div>
+</DocumentFragment>
+`;
+
+exports[`src/components/forms/form-input/form-input.component.yml form_input__type = "password" 1`] = `
+<DocumentFragment>
+  <div
+    class="form-input"
+  >
+    <div
+      class="form-item form-type-password js-form-item js-form-type-password"
+    >
+      <label
+        class="form-item__label"
+        for="field"
+      >
+        Full name
+      </label>
+      <div
+        class="form-input__control"
+      >
+        <input
+          class="form-item__textfield"
+          id="field"
+          name="field"
+          type="password"
+        />
+        <svg
+          aria-hidden="true"
+          class="icon"
+          focusable="false"
+          viewBox="0 -960 960 960"
+        >
+          <path
+            d="M240-80q-33 0-56.5-23.5T160-160v-400q0-33 23.5-56.5T240-640h40v-80q0-83 58.5-141.5T480-920q83 0 141.5 58.5T680-720v80h40q33 0 56.5 23.5T800-560v400q0 33-23.5 56.5T720-80H240Zm0-80h480v-400H240v400Zm240-120q33 0 56.5-23.5T560-360q0-33-23.5-56.5T480-440q-33 0-56.5 23.5T400-360q0 33 23.5 56.5T480-280ZM360-640h240v-80q0-50-35-85t-85-35q-50 0-85 35t-35 85v80ZM240-160v-400 400Z"
+          />
+        </svg>
+      </div>
+    </div>
+  </div>
+</DocumentFragment>
+`;
+
+exports[`src/components/forms/form-input/form-input.component.yml form_input__type = "radios" 1`] = `
+<DocumentFragment>
+  <div
+    class="form-input"
+  >
+    <fieldset
+      class="form-fieldset form-item form-wrapper js-form-item js-form-wrapper"
+      id="field"
+    >
+      <legend>
+        <span>
+          Full name
+        </span>
+      </legend>
+      <div
+        class="form-item--radio form-radios"
+      >
+         
+      </div>
+    </fieldset>
+  </div>
+</DocumentFragment>
+`;
+
+exports[`src/components/forms/form-input/form-input.component.yml form_input__type = "range" 1`] = `
+<DocumentFragment>
+  <div
+    class="form-input"
+  >
+    <div
+      class="form-item form-type-range js-form-item js-form-type-range"
+    >
+      <label
+        class="form-item__label"
+        for="field"
+      >
+        Full name
+      </label>
+      <input
+        class="form-item__textfield"
+        id="field"
+        name="field"
+        type="range"
+      />
+    </div>
+  </div>
+</DocumentFragment>
+`;
+
+exports[`src/components/forms/form-input/form-input.component.yml form_input__type = "search" 1`] = `
+<DocumentFragment>
+  <div
+    class="form-input"
+  >
+    <div
+      class="form-item form-type-search js-form-item js-form-type-search"
+    >
+      <label
+        class="form-item__label"
+        for="field"
+      >
+        Full name
+      </label>
+      <div
+        class="form-input__control"
+      >
+        <input
+          class="form-item__textfield"
+          id="field"
+          name="field"
+          type="search"
+        />
+        <svg
+          aria-hidden="true"
+          class="icon"
+          focusable="false"
+          viewBox="0 -960 960 960"
+        >
+          <path
+            d="M784-120 532-372q-30 24-69 38t-83 14q-109 0-184.5-75.5T120-580q0-109 75.5-184.5T380-840q109 0 184.5 75.5T640-580q0 44-14 83t-38 69l252 252-56 56ZM380-400q75 0 127.5-52.5T560-580q0-75-52.5-127.5T380-760q-75 0-127.5 52.5T200-580q0 75 52.5 127.5T380-400Z"
+          />
+        </svg>
+      </div>
+    </div>
+  </div>
+</DocumentFragment>
+`;
+
+exports[`src/components/forms/form-input/form-input.component.yml form_input__type = "select" 1`] = `
+<DocumentFragment>
+  <div
+    class="form-input"
+  >
+    <div
+      class="form-item form-type-select js-form-item js-form-type-select"
+    >
+      <label
+        class="form-item__label"
+        for="field"
+      >
+        Full name
+      </label>
+      <div
+        class="form-item__dropdown"
+      >
+        <select
+          class="form-item__select"
+          id="field"
+          name="field"
+        />
+      </div>
+    </div>
+  </div>
+</DocumentFragment>
+`;
+
+exports[`src/components/forms/form-input/form-input.component.yml form_input__type = "switch" 1`] = `
+<DocumentFragment>
+  <div
+    class="form-input"
+  >
+    <div
+      class="form-item form-type-checkbox js-form-item js-form-type-checkbox"
+    >
+      <input
+        class="form-item__textfield"
+        id="field"
+        name="field"
+        role="switch"
+        switch=""
+        type="checkbox"
+        value="1"
+      />
+      <label
+        class="form-item__label option"
+        for="field"
+      >
+        Full name
+      </label>
+    </div>
+  </div>
+</DocumentFragment>
+`;
+
+exports[`src/components/forms/form-input/form-input.component.yml form_input__type = "tel" 1`] = `
+<DocumentFragment>
+  <div
+    class="form-input"
+  >
+    <div
+      class="form-item form-type-tel js-form-item js-form-type-tel"
+    >
+      <label
+        class="form-item__label"
+        for="field"
+      >
+        Full name
+      </label>
+      <div
+        class="form-input__control"
+        dir="ltr"
+      >
+        <input
+          class="form-item__textfield"
+          id="field"
+          name="field"
+          type="tel"
+        />
+        <svg
+          aria-hidden="true"
+          class="icon"
+          focusable="false"
+          viewBox="0 -960 960 960"
+        >
+          <path
+            d="M798-120q-125 0-247-54.5T329-329Q229-429 174.5-551T120-798q0-18 12-30t30-12h162q14 0 25 9.5t13 22.5l26 140q2 16-1 27t-11 19l-97 98q20 37 47.5 71.5T387-386q31 31 65 57.5t72 48.5l94-94q9-9 23.5-13.5T670-390l138 28q14 4 23 14.5t9 23.5v162q0 18-12 30t-30 12ZM241-600l66-66-17-94h-89q5 41 14 81t26 79Zm358 358q39 17 79.5 27t81.5 13v-88l-94-19-67 67ZM241-600Zm358 358Z"
+          />
+        </svg>
+      </div>
+    </div>
+  </div>
+</DocumentFragment>
+`;
+
+exports[`src/components/forms/form-input/form-input.component.yml form_input__type = "text" 1`] = `
+<DocumentFragment>
+  <div
+    class="form-input"
+  >
+    <div
+      class="form-item form-type-text js-form-item js-form-type-text"
+    >
+      <label
+        class="form-item__label"
+        for="field"
+      >
+        Full name
+      </label>
+      <input
+        class="form-item__textfield"
+        id="field"
+        name="field"
+        type="text"
+      />
+    </div>
+  </div>
+</DocumentFragment>
+`;
+
+exports[`src/components/forms/form-input/form-input.component.yml form_input__type = "textarea" 1`] = `
+<DocumentFragment>
+  <div
+    class="form-input"
+  >
+    <div
+      class="form-item form-type-textarea js-form-item js-form-type-textarea"
+    >
+      <label
+        class="form-item__label"
+        for="field"
+      >
+        Full name
+      </label>
+      <div>
+        <textarea
+          class="form-item__textarea form-item__textfield"
+          id="field"
+          name="field"
+        />
+      </div>
+    </div>
+  </div>
+</DocumentFragment>
+`;
+
+exports[`src/components/forms/form-input/form-input.component.yml form_input__type = "time" 1`] = `
+<DocumentFragment>
+  <div
+    class="form-input"
+  >
+    <div
+      class="form-item form-type-time js-form-item js-form-type-time"
+    >
+      <label
+        class="form-item__label"
+        for="field"
+      >
+        Full name
+      </label>
+      <input
+        class="form-item__textfield"
+        id="field"
+        name="field"
+        type="time"
+      />
+    </div>
+  </div>
+</DocumentFragment>
+`;
+
+exports[`src/components/forms/form-input/form-input.component.yml form_input__type = "url" 1`] = `
+<DocumentFragment>
+  <div
+    class="form-input"
+  >
+    <div
+      class="form-item form-type-url js-form-item js-form-type-url"
+    >
+      <label
+        class="form-item__label"
+        for="field"
+      >
+        Full name
+      </label>
+      <div
+        class="form-input__control"
+      >
+        <input
+          class="form-item__textfield"
+          id="field"
+          name="field"
+          type="url"
+        />
+        <svg
+          aria-hidden="true"
+          class="icon"
+          focusable="false"
+          viewBox="0 -960 960 960"
+        >
+          <path
+            d="M440-280H280q-83 0-141.5-58.5T80-480q0-83 58.5-141.5T280-680h160v80H280q-50 0-85 35t-35 85q0 50 35 85t85 35h160v80ZM320-440v-80h320v80H320Zm200 160v-80h160q50 0 85-35t35-85q0-50-35-85t-85-35H520v-80h160q83 0 141.5 58.5T880-480q0 83-58.5 141.5T680-280H520Z"
+          />
+        </svg>
+      </div>
+    </div>
+  </div>
+</DocumentFragment>
+`;
+
+exports[`src/components/forms/form-input/form-input.component.yml form_input__type = "week" 1`] = `
+<DocumentFragment>
+  <div
+    class="form-input"
+  >
+    <div
+      class="form-item form-type-week js-form-item js-form-type-week"
+    >
+      <label
+        class="form-item__label"
+        for="field"
+      >
+        Full name
+      </label>
+      <input
+        class="form-item__textfield"
+        id="field"
+        name="field"
+        type="week"
+      />
+    </div>
+  </div>
+</DocumentFragment>
+`;
+
+exports[`src/components/forms/form-input/form-input.component.yml form_input__type = null 1`] = `
+<DocumentFragment>
+  <div
+    class="form-input"
+  >
+    <div
+      class="form-item form-type-text js-form-item js-form-type-text"
+    >
+      <label
+        class="form-item__label"
+        for="field"
+      >
+        Full name
+      </label>
+      <input
+        class="form-item__textfield"
+        id="field"
+        name="field"
+        type="text"
+      />
+    </div>
+  </div>
+</DocumentFragment>
+`;
+
+exports[`src/components/forms/form-input/form-input.component.yml schema args 1`] = `
+<DocumentFragment>
+  <div
+    class="form-input"
+  >
+    <div
+      class="form-item form-type-text js-form-item js-form-type-text"
+    >
+      <label
+        class="form-item__label"
+        for="field"
+      >
+        Full name
+      </label>
+      <input
+        class="form-item__textfield"
+        id="field"
+        name="field"
+        type="text"
+      />
+    </div>
+  </div>
+</DocumentFragment>
+`;
+
 exports[`src/components/forms/forms.component.yml CMS attributes 1`] = `
 <DocumentFragment>
   <form
@@ -39241,6 +41000,232 @@ exports[`src/components/forms/forms.component.yml schema args 1`] = `
   <form
     class="forms"
   />
+</DocumentFragment>
+`;
+
+exports[`src/components/forms/search/search.component.yml CMS attributes 1`] = `
+<DocumentFragment>
+  <div
+    class="contextual-region js-search search"
+    data-cms-region="provided"
+    id="cms-region"
+  >
+    <search
+      aria-label="Site search"
+      class="js-search__panel search__panel"
+    >
+      <form
+        action="/search"
+        class="search__form"
+        method="get"
+      >
+        <label
+          class="search__field"
+        >
+          <span
+            class="search__label"
+          >
+            Search this site
+          </span>
+          <input
+            class="js-search__input search__input"
+            name="keys"
+            placeholder="Enter search terms"
+            type="search"
+          />
+        </label>
+        <button
+          class="cta search__submit"
+          data-cta-variant="primary"
+          type="submit"
+        >
+          <span
+            class="cta__label"
+          >
+            Search
+          </span>
+          <svg
+            aria-hidden="true"
+            class="cta__icon icon"
+            focusable="false"
+            viewBox="0 -960 960 960"
+          >
+            <path
+              d="M784-120 532-372q-30 24-69 38t-83 14q-109 0-184.5-75.5T120-580q0-109 75.5-184.5T380-840q109 0 184.5 75.5T640-580q0 44-14 83t-38 69l252 252-56 56ZM380-400q75 0 127.5-52.5T560-580q0-75-52.5-127.5T380-760q-75 0-127.5 52.5T200-580q0 75 52.5 127.5T380-400Z"
+            />
+          </svg>
+        </button>
+      </form>
+    </search>
+  </div>
+</DocumentFragment>
+`;
+
+exports[`src/components/forms/search/search.component.yml base_class = renamed 1`] = `
+<DocumentFragment>
+  <div
+    class="js-search renamed"
+  >
+    <search
+      aria-label="Site search"
+      class="js-search__panel renamed__panel"
+    >
+      <form
+        action="/search"
+        class="renamed__form"
+        method="get"
+      >
+        <label
+          class="renamed__field"
+        >
+          <span
+            class="renamed__label"
+          >
+            Search this site
+          </span>
+          <input
+            class="js-search__input renamed__input"
+            name="keys"
+            placeholder="Enter search terms"
+            type="search"
+          />
+        </label>
+        <button
+          class="cta renamed__submit"
+          data-cta-variant="primary"
+          type="submit"
+        >
+          <span
+            class="cta__label"
+          >
+            Search
+          </span>
+          <svg
+            aria-hidden="true"
+            class="cta__icon icon"
+            focusable="false"
+            viewBox="0 -960 960 960"
+          >
+            <path
+              d="M784-120 532-372q-30 24-69 38t-83 14q-109 0-184.5-75.5T120-580q0-109 75.5-184.5T380-840q109 0 184.5 75.5T640-580q0 44-14 83t-38 69l252 252-56 56ZM380-400q75 0 127.5-52.5T560-580q0-75-52.5-127.5T380-760q-75 0-127.5 52.5T200-580q0 75 52.5 127.5T380-400Z"
+            />
+          </svg>
+        </button>
+      </form>
+    </search>
+  </div>
+</DocumentFragment>
+`;
+
+exports[`src/components/forms/search/search.component.yml blockname = parent 1`] = `
+<DocumentFragment>
+  <div
+    class="js-search parent__search search"
+  >
+    <search
+      aria-label="Site search"
+      class="js-search__panel search__panel"
+    >
+      <form
+        action="/search"
+        class="search__form"
+        method="get"
+      >
+        <label
+          class="search__field"
+        >
+          <span
+            class="search__label"
+          >
+            Search this site
+          </span>
+          <input
+            class="js-search__input search__input"
+            name="keys"
+            placeholder="Enter search terms"
+            type="search"
+          />
+        </label>
+        <button
+          class="cta search__submit"
+          data-cta-variant="primary"
+          type="submit"
+        >
+          <span
+            class="cta__label"
+          >
+            Search
+          </span>
+          <svg
+            aria-hidden="true"
+            class="cta__icon icon"
+            focusable="false"
+            viewBox="0 -960 960 960"
+          >
+            <path
+              d="M784-120 532-372q-30 24-69 38t-83 14q-109 0-184.5-75.5T120-580q0-109 75.5-184.5T380-840q109 0 184.5 75.5T640-580q0 44-14 83t-38 69l252 252-56 56ZM380-400q75 0 127.5-52.5T560-580q0-75-52.5-127.5T380-760q-75 0-127.5 52.5T200-580q0 75 52.5 127.5T380-400Z"
+            />
+          </svg>
+        </button>
+      </form>
+    </search>
+  </div>
+</DocumentFragment>
+`;
+
+exports[`src/components/forms/search/search.component.yml schema args 1`] = `
+<DocumentFragment>
+  <div
+    class="js-search search"
+  >
+    <search
+      aria-label="Site search"
+      class="js-search__panel search__panel"
+    >
+      <form
+        action="/search"
+        class="search__form"
+        method="get"
+      >
+        <label
+          class="search__field"
+        >
+          <span
+            class="search__label"
+          >
+            Search this site
+          </span>
+          <input
+            class="js-search__input search__input"
+            name="keys"
+            placeholder="Enter search terms"
+            type="search"
+          />
+        </label>
+        <button
+          class="cta search__submit"
+          data-cta-variant="primary"
+          type="submit"
+        >
+          <span
+            class="cta__label"
+          >
+            Search
+          </span>
+          <svg
+            aria-hidden="true"
+            class="cta__icon icon"
+            focusable="false"
+            viewBox="0 -960 960 960"
+          >
+            <path
+              d="M784-120 532-372q-30 24-69 38t-83 14q-109 0-184.5-75.5T120-580q0-109 75.5-184.5T380-840q109 0 184.5 75.5T640-580q0 44-14 83t-38 69l252 252-56 56ZM380-400q75 0 127.5-52.5T560-580q0-75-52.5-127.5T380-760q-75 0-127.5 52.5T200-580q0 75 52.5 127.5T380-400Z"
+            />
+          </svg>
+        </button>
+      </form>
+    </search>
+  </div>
 </DocumentFragment>
 `;
 
@@ -78013,232 +79998,6 @@ exports[`src/components/resource-list/resource-list.component.yml schema args 1`
       </div>
     </div>
   </section>
-</DocumentFragment>
-`;
-
-exports[`src/components/search/search.component.yml CMS attributes 1`] = `
-<DocumentFragment>
-  <div
-    class="contextual-region js-search search"
-    data-cms-region="provided"
-    id="cms-region"
-  >
-    <search
-      aria-label="Site search"
-      class="js-search__panel search__panel"
-    >
-      <form
-        action="/search"
-        class="search__form"
-        method="get"
-      >
-        <label
-          class="search__field"
-        >
-          <span
-            class="search__label"
-          >
-            Search this site
-          </span>
-          <input
-            class="js-search__input search__input"
-            name="keys"
-            placeholder="Enter search terms"
-            type="search"
-          />
-        </label>
-        <button
-          class="cta search__submit"
-          data-cta-variant="primary"
-          type="submit"
-        >
-          <span
-            class="cta__label"
-          >
-            Search
-          </span>
-          <svg
-            aria-hidden="true"
-            class="cta__icon icon"
-            focusable="false"
-            viewBox="0 -960 960 960"
-          >
-            <path
-              d="M784-120 532-372q-30 24-69 38t-83 14q-109 0-184.5-75.5T120-580q0-109 75.5-184.5T380-840q109 0 184.5 75.5T640-580q0 44-14 83t-38 69l252 252-56 56ZM380-400q75 0 127.5-52.5T560-580q0-75-52.5-127.5T380-760q-75 0-127.5 52.5T200-580q0 75 52.5 127.5T380-400Z"
-            />
-          </svg>
-        </button>
-      </form>
-    </search>
-  </div>
-</DocumentFragment>
-`;
-
-exports[`src/components/search/search.component.yml base_class = renamed 1`] = `
-<DocumentFragment>
-  <div
-    class="js-search renamed"
-  >
-    <search
-      aria-label="Site search"
-      class="js-search__panel renamed__panel"
-    >
-      <form
-        action="/search"
-        class="renamed__form"
-        method="get"
-      >
-        <label
-          class="renamed__field"
-        >
-          <span
-            class="renamed__label"
-          >
-            Search this site
-          </span>
-          <input
-            class="js-search__input renamed__input"
-            name="keys"
-            placeholder="Enter search terms"
-            type="search"
-          />
-        </label>
-        <button
-          class="cta renamed__submit"
-          data-cta-variant="primary"
-          type="submit"
-        >
-          <span
-            class="cta__label"
-          >
-            Search
-          </span>
-          <svg
-            aria-hidden="true"
-            class="cta__icon icon"
-            focusable="false"
-            viewBox="0 -960 960 960"
-          >
-            <path
-              d="M784-120 532-372q-30 24-69 38t-83 14q-109 0-184.5-75.5T120-580q0-109 75.5-184.5T380-840q109 0 184.5 75.5T640-580q0 44-14 83t-38 69l252 252-56 56ZM380-400q75 0 127.5-52.5T560-580q0-75-52.5-127.5T380-760q-75 0-127.5 52.5T200-580q0 75 52.5 127.5T380-400Z"
-            />
-          </svg>
-        </button>
-      </form>
-    </search>
-  </div>
-</DocumentFragment>
-`;
-
-exports[`src/components/search/search.component.yml blockname = parent 1`] = `
-<DocumentFragment>
-  <div
-    class="js-search parent__search search"
-  >
-    <search
-      aria-label="Site search"
-      class="js-search__panel search__panel"
-    >
-      <form
-        action="/search"
-        class="search__form"
-        method="get"
-      >
-        <label
-          class="search__field"
-        >
-          <span
-            class="search__label"
-          >
-            Search this site
-          </span>
-          <input
-            class="js-search__input search__input"
-            name="keys"
-            placeholder="Enter search terms"
-            type="search"
-          />
-        </label>
-        <button
-          class="cta search__submit"
-          data-cta-variant="primary"
-          type="submit"
-        >
-          <span
-            class="cta__label"
-          >
-            Search
-          </span>
-          <svg
-            aria-hidden="true"
-            class="cta__icon icon"
-            focusable="false"
-            viewBox="0 -960 960 960"
-          >
-            <path
-              d="M784-120 532-372q-30 24-69 38t-83 14q-109 0-184.5-75.5T120-580q0-109 75.5-184.5T380-840q109 0 184.5 75.5T640-580q0 44-14 83t-38 69l252 252-56 56ZM380-400q75 0 127.5-52.5T560-580q0-75-52.5-127.5T380-760q-75 0-127.5 52.5T200-580q0 75 52.5 127.5T380-400Z"
-            />
-          </svg>
-        </button>
-      </form>
-    </search>
-  </div>
-</DocumentFragment>
-`;
-
-exports[`src/components/search/search.component.yml schema args 1`] = `
-<DocumentFragment>
-  <div
-    class="js-search search"
-  >
-    <search
-      aria-label="Site search"
-      class="js-search__panel search__panel"
-    >
-      <form
-        action="/search"
-        class="search__form"
-        method="get"
-      >
-        <label
-          class="search__field"
-        >
-          <span
-            class="search__label"
-          >
-            Search this site
-          </span>
-          <input
-            class="js-search__input search__input"
-            name="keys"
-            placeholder="Enter search terms"
-            type="search"
-          />
-        </label>
-        <button
-          class="cta search__submit"
-          data-cta-variant="primary"
-          type="submit"
-        >
-          <span
-            class="cta__label"
-          >
-            Search
-          </span>
-          <svg
-            aria-hidden="true"
-            class="cta__icon icon"
-            focusable="false"
-            viewBox="0 -960 960 960"
-          >
-            <path
-              d="M784-120 532-372q-30 24-69 38t-83 14q-109 0-184.5-75.5T120-580q0-109 75.5-184.5T380-840q109 0 184.5 75.5T640-580q0 44-14 83t-38 69l252 252-56 56ZM380-400q75 0 127.5-52.5T560-580q0-75-52.5-127.5T380-760q-75 0-127.5 52.5T200-580q0 75 52.5 127.5T380-400Z"
-            />
-          </svg>
-        </button>
-      </form>
-    </search>
-  </div>
 </DocumentFragment>
 `;
 

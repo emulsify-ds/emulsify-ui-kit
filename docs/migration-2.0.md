@@ -24,7 +24,7 @@ Replace JSX decorators in `.stories.js` with Twig render callbacks. Sections map
 
 Move custom Welcome pages and examples from `src/components/docs/` to `src/storybook/`. Use the project's `examples` structure implementation and `@examples` Twig namespace for shared example templates. Example styles now build under `dist/storybook/`. Put standalone MDX documentation in `src/storybook/guides/` and load component docs from the adjacent `.docs.js`.
 
-Update bookmarks, embeds, and other links to renamed Storybook entries. Each component and layout has one story. Use its labelled controls to reproduce previous views. The table includes IDs from 1.x and earlier 2.0 previews.
+Update bookmarks, embeds, and other links to renamed Storybook entries. Use labelled controls to reproduce previous views. Form Inputs has separate stories for each field family. The table includes IDs from 1.x and earlier 2.0 previews.
 
 | Previous entry ID or prefix | Current entry and control settings |
 | --- | --- |
@@ -51,7 +51,11 @@ Update bookmarks, embeds, and other links to renamed Storybook entries. Each com
 | `components-button--*`, `components-typography-links--*`, `components-cta--*` story IDs | `components-cta--cta`. Use CTA Style, CTA Icon, Icon Position, CTA Element, or Open in New Tab to preview an action. Base styles plain text anchors. See `components-cta--docs` for caller attributes. |
 | `components-detail-list--default`, `components-detail-list--dark` | `components-detail-list--detail-list` with Detail List Theme Variation set to Light or Dark |
 | `components-embed--map` | `components-embed--embed` with Embed Source set to Map and Aspect Ratio set to 4:3 |
-| `components-forms--checkboxes`, `components-forms--radio-buttons`, `components-forms--select-dropdowns`, `components-forms--textfields-examples` | `components-forms--forms` with Field Type set to Checkboxes, Radio Buttons, Select, or Text Fields |
+| `components-forms--forms`, `components-forms--textfields-examples` | `components-forms-kitchen-sink-form--kitchen-sink-form` shows a named form with all supported controls. Use `components-forms-form-inputs--textfield` for an isolated field. |
+| `components-forms--checkboxes` | `components-forms-form-inputs--checkbox` with Input Type set to Checkboxes |
+| `components-forms--radio-buttons` | `components-forms-form-inputs--radio` |
+| `components-forms--select-dropdowns` | `components-forms-form-inputs--select` |
+| `components-forms-form-input--form-input` | Choose a field family under `components-forms-form-inputs--*`. Use Input Type in Textfield, Checkbox, and Radio to select a variant. |
 | `components-header--compact` | `components-header--header` with Header Width set to Narrow |
 | `components-typography--headings`, `components-heading--display`, `components-heading--linked` | `components-heading--heading`. Choose Display for Heading Size or turn on Link Heading. |
 | `components-hero--background-video`, `components-hero--copy-only` | `components-hero--hero` with Media Type set to Video and Background Video on, or Media Type set to None |
@@ -69,7 +73,7 @@ Update bookmarks, embeds, and other links to renamed Storybook entries. Each com
 | `components-headers-page-title--*`, `components-page-title--with-breadcrumbs`, `components-page-title--with-media` | `components-page-title--page-title`. Use Show Breadcrumbs or Show Media, and tune the other content controls for the composition. |
 | `components-typography--blockquote`, `components-blockquote--bar-left`, `components-blockquote--bar-right`, `components-blockquote--quote-left` | `components-pull-quote--pull-quote` with Pull Quote Style set to Bar or Quote Mark |
 | `components-resource-list--links-only`, `components-resource-list--dark` | `components-resource-list--resource-list`. Turn off Show Item Details and Show Heading for links only, or choose Dark for Resource List Theme Variation. |
-| `component-search--search`, `components-search--disclosure` | `components-search--search`. For the disclosure, turn on Show Toggle and turn off Show Label. |
+| `component-search--search`, `components-search--search`, `components-search--disclosure` | `components-forms-search--search`. For the disclosure, turn on Show Toggle and turn off Show Label. |
 | `components-stats-group--dark` | `components-stats-group--stats-group` with Stats Group Theme Variation set to Dark |
 | `components-status--status-examples`, `components-status--dismissible` | `components-status--status` with Dismissible off or on |
 | `components-typography--tables`, `components-table--wide` | `components-table--table`. Turn on Wide Table to preview seven columns. |
@@ -261,7 +265,7 @@ Replace includes and embeds of component main templates with quoted IDs. In the 
 
 Keep paths for layout primitives, partials such as `@components/navigation/base/menu.twig`, and Storybook-only templates. Keep the context isolated with `with_context: false` or `only`. Drupal now validates props on nested component IDs. Supply each required prop with the type declared in the schema.
 
-With the Emulsify WordPress 2.0.0 parent theme, register `src/components/navigation` as a component root so short IDs such as `'my_theme:main'` resolve. [WordPress setup](../README.md#use-the-emulsify-cli)
+With the Emulsify WordPress 2.0.0 parent theme, register `src/components/navigation` and `src/components/forms` as component roots so short IDs such as `'my_theme:main'`, `'my_theme:form-input'`, and `'my_theme:search'` resolve. [WordPress setup](../README.md#use-the-emulsify-cli)
 
 ### Template inputs
 
@@ -739,13 +743,17 @@ Override `--accordion-rule-color` on the Accordion to customize its item rules. 
 
 ### Search
 
+- Search moves to `src/components/forms/search` and the CLI name becomes `forms/search`. Update file imports and CLI commands. If a previously installed theme still has `src/components/search`, remove the superseded copy so Drupal discovers one Search SDC. The SDC ID stays `emulsify-ui-kit:search` in this repository and keeps the installed theme's namespace in projects.
+
 - Use `search__label` for the input label and `search__toggle_label` for the optional disclosure. The form is visible by default. Set `search__show_toggle: true` and a page-unique `search__id` to enable the disclosure, and use `search__show_label: false` for a visually hidden input label.
 - Set `search__action` and `search__input_name` to the route and query parameter used by your site. Pass a rendered Drupal form to `search__form_content` in place of overriding the old `header__search` block inside Search. Search keeps the form within its landmark at all widths.
 
 ### Forms
 
-- `forms.component.yml` defines the Forms SDC. The Forms story maintains the demo data that previously lived in `forms.yml`. Use Field Type to select the field examples. Pass fields and actions through the `forms__fields_content` slot when using the native wrapper. Keep the wrapper supplied by Drupal for Form API forms.
-- The installed Forms templates no longer include `forms/textfields/textfields.twig`. Its Storybook demo composes the same partials as the real field overrides. Forward each template’s attributes as a plain array in its prefixed prop, such as `input__attributes: attributes.toArray()` for `_input.twig`. The Forms Integration section lists the partials and their props.
+- `forms.component.yml` defines the Forms SDC. Use Kitchen Sink Form to preview all controls together and the Form Inputs stories to browse individual fields. Pass fields and actions through `forms__fields_content` when using the native wrapper. Keep the wrapper supplied by Drupal for Form API forms.
+- The installed Forms templates no longer include `forms/textfields/textfields.twig`. Kitchen Sink Form composes the same partials as the Drupal field overrides. Forward each template’s attributes as a plain array in its prefixed prop, such as `input__attributes: attributes.toArray()` for `_input.twig`. The Forms Integration section lists the partials and their props.
+- Remove imports of the old demo templates and data under `forms/checkbox`, `forms/radio`, and `forms/select`. Their Sass partials and the Drupal field partials stay at the same paths. Render individual fields through `emulsify-ui-kit:form-input` with the kit's source ID, or use the installed theme's namespace.
+- Forms and Search share compact outlines, subtly tinted fields, smaller labels, and a thicker validation edge. The visible required tag uses a theme-aware red accent. Compact checkbox, radio, and switch marks keep 44px targets and support forced colors. Date and time fields pass the active color scheme to the browser's native pickers. Single-select pickers and auto-growing textareas use progressive CSS enhancements. The shared solid keyboard focus ring appears immediately and eases outward on form controls when motion is allowed.
 - Compile `forms.scss` to include the five field style groups. Form API and the field partials use native labels, descriptions, required states, and errors. Keep each field's existing `aria-describedby` IDs and append the error ID when adding an inline error. Style theme variations through the inherited color roles.
 
 ### Hero

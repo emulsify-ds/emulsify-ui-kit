@@ -30,6 +30,17 @@ const navigationNames = {
   Main: 'Main Menu',
   Social: 'Social Navigation',
 };
+const formInputsFile = 'src/components/forms/form-input/form-input.stories.js';
+const formInputStories = [
+  'Checkbox',
+  'Color',
+  'File',
+  'Radio',
+  'Range',
+  'Select',
+  'Textarea',
+  'Textfield',
+];
 
 function isTitleCase(label) {
   return (
@@ -76,72 +87,93 @@ for (const file of storyFiles) {
   const name = meta.title.startsWith('Components/Navigation/')
     ? (navigationNames[segment] ?? segment)
     : segment;
-  const [exportName, story] = Object.entries(stories)[0] ?? [];
-  const args = { ...meta.args, ...story?.args };
-  const argTypes = { ...meta.argTypes, ...story?.argTypes };
+  const formInputs = file === formInputsFile;
 
-  describe(file, () => {
-    test('exports one story named after its title segment', () => {
-      expect(Object.keys(stories)).toHaveLength(1);
-      expect(story.name ?? storyNameFromExport(exportName)).toBe(segment);
-      expect(toId(meta.title, storyNameFromExport(exportName))).toBe(
-        toId(meta.title, segment),
-      );
-    });
-
-    test('labels visible controls in Appearance, Content, Behavior order', () => {
-      expect(Object.keys(argTypes).sort()).toEqual(Object.keys(args).sort());
-      const order = Object.values(argTypes).map(({ table }) =>
-        categories.indexOf(table?.category),
-      );
-      expect(order).not.toContain(-1);
-      expect(order).toEqual([...order].sort((first, second) => first - second));
-      // Storybook's Controls panel groups rows in the order it sees the args.
-      const argsOrder = Object.keys(args).map((key) =>
-        categories.indexOf(argTypes[key].table?.category),
-      );
-      expect(argsOrder).toEqual(
-        [...argsOrder].sort((first, second) => first - second),
-      );
-
-      for (const [key, definition] of Object.entries(argTypes)) {
-        expect(definition.table?.disable).not.toBe(true);
-        expect(controlType(definition)).toEqual(expect.any(String));
-        expect(isTitleCase(definition.name)).toBe(true);
-        if (definition.if) expect(args).toHaveProperty(definition.if.arg);
-        const value = args[key];
-        expect(
-          value === null ||
-            ['string', 'number', 'boolean'].includes(typeof value),
-        ).toBe(true);
-      }
-
-      expect(argTypes.theme.name).toBe(name + ' Theme');
-      expect(argTypes.themeVariation.name).toBe(name + ' Theme Variation');
-      if (argTypes.width) expect(argTypes.width.name).toBe(name + ' Width');
-    });
-
-    const variants = [['defaults', args]];
-    for (const [key, definition] of Object.entries(argTypes)) {
-      const values =
-        controlType(definition) === 'boolean'
-          ? [true, false]
-          : (definition.options ?? []);
-      for (const value of values) {
-        variants.push([
-          key + ' = ' + value,
-          variantArgs(args, argTypes, key, value),
-        ]);
-      }
-    }
-    test.each(variants)('renders %s', (_variant, values) => {
-      const render = story?.render ?? meta.render;
-      const markup = renderToStaticMarkup(
-        render({ ...values }, { viewMode: 'story' }),
-      );
-      expect(markup).not.toContain(
-        'An error occurred whilst rendering Twig story',
-      );
-    });
+  test(`${file} exports its expected stories`, () => {
+    const names = Object.entries(stories).map(
+      ([exportName, story]) => story.name ?? storyNameFromExport(exportName),
+    );
+    expect(names.sort()).toEqual(formInputs ? formInputStories : [segment]);
+    if (formInputs) expect(meta.title).toBe('Components/Forms/Form Inputs');
   });
+
+  describe.each(Object.entries(stories))(
+    `${file} (%s)`,
+    (exportName, story) => {
+      const storyName = storyNameFromExport(exportName);
+      const args = { ...meta.args, ...story.args };
+      const argTypes = { ...meta.argTypes, ...story.argTypes };
+
+      test('uses the displayed name in the Storybook ID', () => {
+        expect(toId(meta.title, storyName)).toBe(
+          toId(meta.title, story.name ?? storyName),
+        );
+      });
+
+      test('labels visible controls in Appearance, Content, Behavior order', () => {
+        expect(Object.keys(argTypes).sort()).toEqual(Object.keys(args).sort());
+        const order = Object.values(argTypes).map(({ table }) =>
+          categories.indexOf(table?.category),
+        );
+        expect(order).not.toContain(-1);
+        expect(order).toEqual(
+          [...order].sort((first, second) => first - second),
+        );
+        // Storybook's Controls panel groups rows in the order it sees the args.
+        const argsOrder = Object.keys(args).map((key) =>
+          categories.indexOf(argTypes[key].table?.category),
+        );
+        expect(argsOrder).toEqual(
+          [...argsOrder].sort((first, second) => first - second),
+        );
+
+        for (const [key, definition] of Object.entries(argTypes)) {
+          expect(definition.table?.disable).not.toBe(true);
+          expect(controlType(definition)).toEqual(expect.any(String));
+          expect(isTitleCase(definition.name)).toBe(true);
+          if (definition.if) expect(args).toHaveProperty(definition.if.arg);
+          const value = args[key];
+          expect(
+            value === null ||
+              ['string', 'number', 'boolean'].includes(typeof value),
+          ).toBe(true);
+        }
+
+        expect(argTypes.theme.name).toBe(name + ' Theme');
+        expect(argTypes.themeVariation.name).toBe(name + ' Theme Variation');
+        if (argTypes.width) expect(argTypes.width.name).toBe(name + ' Width');
+
+        if (formInputs) {
+          if (['Checkbox', 'Radio', 'Textfield'].includes(storyName)) {
+            expect(argTypes.inputType.name).toBe('Input Type');
+          } else {
+            expect(argTypes).not.toHaveProperty('inputType');
+          }
+        }
+      });
+
+      const variants = [['defaults', args]];
+      for (const [key, definition] of Object.entries(argTypes)) {
+        const values =
+          controlType(definition) === 'boolean'
+            ? [true, false]
+            : (definition.options ?? []);
+        for (const value of values) {
+          variants.push([
+            key + ' = ' + value,
+            variantArgs(args, argTypes, key, value),
+          ]);
+        }
+      }
+      test.each(variants)('renders %s', (_variant, values) => {
+        const render = story?.render ?? meta.render;
+        const markup = renderToStaticMarkup(
+          render({ ...values }, { viewMode: 'story' }),
+        );
+        expect(markup).not.toContain(
+          'An error occurred whilst rendering Twig story',
+        );
+      });
+    },
+  );
 }
