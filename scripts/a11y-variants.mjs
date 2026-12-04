@@ -251,6 +251,14 @@ const storyStates = {
   'components-media-box--media-box': [
     { label: 'video', args: 'media_box__type:video;width:narrow' },
   ],
+  'components-gallery--gallery': [
+    {
+      label: 'larger image opened',
+      trigger: '.js-gallery .js-offcanvas__trigger',
+      target: '.js-gallery dialog[open]',
+      visible: true,
+    },
+  ],
   'components-page-title--page-title': [
     {
       label: 'with breadcrumbs',

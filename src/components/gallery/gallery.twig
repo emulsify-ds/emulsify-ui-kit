@@ -1,0 +1,87 @@
+{#
+ # A responsive collection of images with larger views.
+ #
+ # Props:
+ # - gallery__heading: Optional heading that names the gallery.
+ # - gallery__heading_level: Semantic level of the gallery heading.
+ # - gallery__text: Optional text above the images.
+ # - gallery__label: Accessible name when the gallery has no heading.
+ # - gallery__type: Display the images as a grid.
+ # - gallery__items: Images with optional responsive sources, thumbnails, captions, and credits.
+ # - gallery__image_ratio: Crop thumbnails to an aspect ratio or retain their original proportions.
+ # - gallery__columns: Maximum number of columns in the responsive grid.
+ # - gallery__open_label: Action text read before the thumbnail description.
+ # - gallery__close_label: Label of the button that closes a larger view.
+ # - gallery__width: Maximum width of the layout container.
+ # - gallery__theme: Named theme. Omit both theme props to inherit the surrounding theme.
+ # - gallery__theme__variation: Section theme variation. Omit to inherit.
+ # - gallery__bg_color: Paint the section with the active theme background.
+ # - gallery__spacing: Section padding multiplier. An edge variant applies that multiplier to the named edge, with normal padding on the opposite edge.
+ # - gallery__id: Stable unique suffix for the section, heading, and gallery controls.
+ # - gallery__container__modifiers: BEM modifiers for the layout container.
+ # - gallery__blockname: Optional parent BEM block name.
+ # - gallery__modifiers: BEM modifiers for the gallery wrapper.
+ # - gallery__additional_classes: Additional classes for the gallery wrapper.
+ # - gallery__base_class: Optional BEM base class for the component.
+ # - gallery__attributes: Additional HTML attributes for the outer container.
+ #}
+{% import '@base/_url.twig' as urls %}
+{% set gallery__base_class = gallery__base_class|default('gallery') %}
+{% set heading = gallery__heading|default('')|trim %}
+{% set level = gallery__heading_level in [2, 3, 4, 5, 6] ? gallery__heading_level : 2 %}
+{% set label = gallery__label|default('Image gallery') %}
+{% set gallery_instance = 'gallery-' ~ (gallery__id|default((heading|default(label))|lower|replace({' ': '-', '_': '-'})|url_encode)) %}
+{% set heading_id = heading ? gallery_instance ~ '-heading' : null %}
+{% set width = gallery__width in ['narrow', 'content', 'wide', 'full'] ? gallery__width : 'wide' %}
+{% set ratio = gallery__image_ratio in ['1:1', '4:3', '16:9', 'original'] ? gallery__image_ratio : '4:3' %}
+{% set items = [] %}
+{% for item in gallery__items|default([]) %}
+  {% if item.image__alt|default('')|trim and urls.is_safe(item.image__src|default('')|trim, ['http', 'https']) == 'safe' %}
+    {% set items = items|merge([item]) %}
+  {% endif %}
+{% endfor %}
+
+{% set gallery_markup %}
+  {% if heading %}
+    {% set gallery__heading_attributes = { id: heading_id, class: bem('heading', [], gallery__base_class) } %}
+    <h{{ level }} {{ add_attributes(gallery__heading_attributes) }}>{{ heading|e('html', null, true) }}</h{{ level }}>
+  {% endif %}
+  {% if gallery__text %}
+    {% set gallery__text_attributes = { class: bem('text', [], gallery__base_class) } %}
+    <p {{ add_attributes(gallery__text_attributes) }}>{{ gallery__text|e('html', null, true) }}</p>
+  {% endif %}
+  {% set gallery__inner_attributes = {
+    class: bem(gallery__base_class, gallery__modifiers, gallery__blockname, gallery__additional_classes|default([])|merge(gallery__blockname ? [gallery__base_class] : [])|merge(['js-gallery'])),
+    role: 'group',
+    'aria-labelledby': heading_id,
+    'aria-label': heading_id ? null : label,
+    'data-gallery-type': 'grid',
+    'data-gallery-image-ratio': ratio,
+  } %}
+  <div {{ add_attributes(gallery__inner_attributes) }}>
+    {% if items %}
+      {{ include('@components/gallery/_gallery-grid.twig', {
+        gallery__base_class: gallery__base_class,
+        gallery__items: items,
+        gallery__columns: gallery__columns,
+        gallery__width: width,
+        gallery__open_label: gallery__open_label|default('View larger image'),
+        gallery__close_label: gallery__close_label|default('Close'),
+        gallery_dialog_prefix: gallery_instance ~ '-image-',
+      }, with_context: false) }}
+    {% endif %}
+  </div>
+{% endset %}
+
+{{ include('@layout/container/container.twig', {
+  container__element: 'section',
+  container__attributes: gallery__attributes|default([]),
+  container__id: gallery__id,
+  container__width: width,
+  container__theme: gallery__theme,
+  container__theme__variation: gallery__theme__variation,
+  container__bg_color: gallery__bg_color,
+  container__spacing: gallery__spacing|default('one'),
+  container__modifiers: gallery__container__modifiers,
+  container__content: gallery_markup,
+}, with_context: false) }}

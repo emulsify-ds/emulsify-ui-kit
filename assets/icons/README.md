@@ -16,6 +16,7 @@ The interface artwork comes from Google's [Material Symbols Outlined SVGs at com
 | `close.svg` | `cancel` | Outlined |
 | `menu.svg` | `menu` | Outlined |
 | `menu-close.svg` | `close` | Outlined |
+| `open-in-full.svg` | `open_in_full` | Outlined |
 | `pause.svg` | `pause` | Outlined, fill 1 |
 | `play.svg` | `play_arrow` | Outlined, fill 1 |
 | `search.svg` | `search` | Outlined |

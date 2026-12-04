@@ -1,0 +1,17 @@
+{# Estimate slot widths for a gallery that spans the page. Lazy images can use their actual size through auto. #}
+{% macro sizes(width, md, lg, xl, gap) %}
+  {%- set limits = { narrow: '48rem', content: '64rem', wide: '80rem' } -%}
+  {%- set full = width == 'full' -%}
+  {%- set available = full ? '100vw' : 'min(92vw, ' ~ limits[width]|default('80rem') ~ ')' -%}
+  {%- set tiers = [
+    { min: full ? '80rem' : '86.96rem', columns: xl, active: width in ['full', 'wide'] },
+    { min: full ? '64rem' : '69.57rem', columns: lg, active: width != 'narrow' },
+    { min: full ? '48rem' : '52.18rem', columns: md, active: true },
+  ] -%}
+  {%- for tier in tiers -%}
+    {%- if tier.active -%}
+      (min-width: {{ tier.min }}) calc(({{ available }} - {{ (tier.columns - 1) * gap }}rem) / {{ tier.columns }}),{{ ' ' }}
+    {%- endif -%}
+  {%- endfor -%}
+  {{- available -}}
+{% endmacro %}

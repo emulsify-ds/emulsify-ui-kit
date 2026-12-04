@@ -2913,6 +2913,331 @@
       "docs": "src/components/forms/forms.docs.js"
     },
     {
+      "name": "gallery",
+      "title": "Gallery",
+      "description": "A responsive collection of images with larger views.",
+      "group": "Components",
+      "status": "stable",
+      "path": "src/components/gallery",
+      "props": [
+        {
+          "name": "gallery__additional_classes",
+          "type": [
+            "array",
+            "null"
+          ],
+          "title": "Classes",
+          "description": "Additional classes for the gallery wrapper.",
+          "required": false
+        },
+        {
+          "name": "gallery__attributes",
+          "type": [
+            "object",
+            "null"
+          ],
+          "title": "Attributes",
+          "description": "Additional HTML attributes for the outer container.",
+          "required": false
+        },
+        {
+          "name": "gallery__base_class",
+          "type": [
+            "string",
+            "null"
+          ],
+          "title": "Base class",
+          "description": "Optional BEM base class for the component.",
+          "required": false,
+          "default": "gallery"
+        },
+        {
+          "name": "gallery__bg_color",
+          "type": [
+            "boolean",
+            "null"
+          ],
+          "title": "Background",
+          "description": "Paint the section with the active theme background.",
+          "required": false,
+          "default": false
+        },
+        {
+          "name": "gallery__blockname",
+          "type": [
+            "string",
+            "null"
+          ],
+          "title": "Parent block",
+          "description": "Optional parent BEM block name.",
+          "required": false
+        },
+        {
+          "name": "gallery__close_label",
+          "type": [
+            "string",
+            "null"
+          ],
+          "title": "Close label",
+          "description": "Label of the button that closes a larger view.",
+          "required": false,
+          "default": "Close"
+        },
+        {
+          "name": "gallery__columns",
+          "type": [
+            "integer",
+            "null"
+          ],
+          "title": "Grid columns",
+          "description": "Maximum number of columns in the responsive grid.",
+          "required": false,
+          "enum": [
+            2,
+            3,
+            4,
+            5,
+            6,
+            null
+          ],
+          "default": 3
+        },
+        {
+          "name": "gallery__container__modifiers",
+          "type": [
+            "array",
+            "null"
+          ],
+          "title": "Container modifiers",
+          "description": "BEM modifiers for the layout container.",
+          "required": false,
+          "default": []
+        },
+        {
+          "name": "gallery__heading",
+          "type": [
+            "string",
+            "null"
+          ],
+          "title": "Heading",
+          "description": "Optional heading that names the gallery.",
+          "required": false
+        },
+        {
+          "name": "gallery__heading_level",
+          "type": [
+            "integer",
+            "null"
+          ],
+          "title": "Heading level",
+          "description": "Semantic level of the gallery heading.",
+          "required": false,
+          "enum": [
+            2,
+            3,
+            4,
+            5,
+            6,
+            null
+          ],
+          "default": 2
+        },
+        {
+          "name": "gallery__id",
+          "type": [
+            "string",
+            "null"
+          ],
+          "title": "ID",
+          "description": "Stable unique suffix for the section, heading, and gallery controls.",
+          "required": false,
+          "default": null
+        },
+        {
+          "name": "gallery__image_ratio",
+          "type": [
+            "string",
+            "null"
+          ],
+          "title": "Image ratio",
+          "description": "Crop thumbnails to an aspect ratio or retain their original proportions.",
+          "required": false,
+          "enum": [
+            "1:1",
+            "4:3",
+            "16:9",
+            "original",
+            null
+          ],
+          "default": "4:3"
+        },
+        {
+          "name": "gallery__items",
+          "type": [
+            "array",
+            "null"
+          ],
+          "title": "Images",
+          "description": "Images with optional responsive sources, thumbnails, captions, and credits.",
+          "required": false,
+          "default": []
+        },
+        {
+          "name": "gallery__label",
+          "type": [
+            "string",
+            "null"
+          ],
+          "title": "Gallery label",
+          "description": "Accessible name when the gallery has no heading.",
+          "required": false,
+          "default": "Image gallery"
+        },
+        {
+          "name": "gallery__modifiers",
+          "type": [
+            "array",
+            "null"
+          ],
+          "title": "Modifiers",
+          "description": "BEM modifiers for the gallery wrapper.",
+          "required": false
+        },
+        {
+          "name": "gallery__open_label",
+          "type": [
+            "string",
+            "null"
+          ],
+          "title": "Larger view label",
+          "description": "Action text read before the thumbnail description.",
+          "required": false,
+          "default": "View larger image"
+        },
+        {
+          "name": "gallery__spacing",
+          "type": [
+            "string",
+            "null"
+          ],
+          "title": "Spacing",
+          "description": "Section padding multiplier. An edge variant applies that multiplier to the named edge, with normal padding on the opposite edge.",
+          "required": false,
+          "enum": [
+            "none",
+            "quarter",
+            "half",
+            "one",
+            "two",
+            "three",
+            "four",
+            "none-top",
+            "quarter-top",
+            "half-top",
+            "one-top",
+            "two-top",
+            "three-top",
+            "four-top",
+            "none-bottom",
+            "quarter-bottom",
+            "half-bottom",
+            "one-bottom",
+            "two-bottom",
+            "three-bottom",
+            "four-bottom",
+            null
+          ],
+          "default": "one"
+        },
+        {
+          "name": "gallery__text",
+          "type": [
+            "string",
+            "null"
+          ],
+          "title": "Introduction",
+          "description": "Optional text above the images.",
+          "required": false,
+          "default": null
+        },
+        {
+          "name": "gallery__theme",
+          "type": [
+            "string",
+            "null"
+          ],
+          "title": "Theme",
+          "description": "Named theme. Omit both theme props to inherit the surrounding theme.",
+          "required": false,
+          "enum": [
+            "cast-iron",
+            "sea-salt",
+            "blue-plate",
+            "pilot-light",
+            null
+          ]
+        },
+        {
+          "name": "gallery__theme__variation",
+          "type": [
+            "string",
+            "null"
+          ],
+          "title": "Theme variation",
+          "description": "Section theme variation. Omit to inherit.",
+          "required": false,
+          "enum": [
+            "light",
+            "dark",
+            null
+          ]
+        },
+        {
+          "name": "gallery__type",
+          "type": [
+            "string",
+            "null"
+          ],
+          "title": "Type",
+          "description": "Display the images as a grid.",
+          "required": false,
+          "enum": [
+            "grid",
+            null
+          ],
+          "default": "grid"
+        },
+        {
+          "name": "gallery__width",
+          "type": [
+            "string",
+            "null"
+          ],
+          "title": "Width",
+          "description": "Maximum width of the layout container.",
+          "required": false,
+          "enum": [
+            "narrow",
+            "content",
+            "wide",
+            "full",
+            null
+          ],
+          "default": "wide"
+        }
+      ],
+      "slots": [],
+      "includes": [
+        "cta",
+        "icon",
+        "image",
+        "media-box",
+        "offcanvas"
+      ],
+      "behavior": "emulsifyGallery",
+      "docs": "src/components/gallery/gallery.docs.js"
+    },
+    {
       "name": "header",
       "title": "Header",
       "description": "A page banner with branding, primary navigation, and optional search.",
