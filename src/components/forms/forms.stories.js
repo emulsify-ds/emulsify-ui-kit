@@ -1,5 +1,5 @@
 /**
- * @file Presents Components/Forms examples in Storybook.
+ * @file Presents the full Forms fixture in Storybook.
  */
 
 import { renderTwig } from '@emulsify/core/storybook';
@@ -9,195 +9,288 @@ import {
   createContainerThemeControls,
   createContainerWidthControls,
 } from '../../util/storybookContainerControls.js';
-
-import docs from './forms.docs.js';
-import component from './forms.component.yml';
-import formsTwig from './forms.twig';
-import checkboxTwig from './checkbox/checkbox.twig';
-import radioTwig from './radio/radio.twig';
-import selectTwig from './select/select.twig';
-import fieldsetTwig from './_fieldset.twig';
-import formElementTwig from './_form-element.twig';
-import formLabelTwig from './_form-label.twig';
-import inputTwig from './_input.twig';
-import textareaTwig from './_textarea.twig';
 import ctaTwig from '../cta/cta.twig';
+import fieldsetTwig from './_fieldset.twig';
+import formInputTwig from './form-input/form-input.twig';
+import schema from './forms.component.yml';
+import docs from './forms.docs.js';
+import formsTwig from './forms.twig';
 
-const componentName = 'Forms';
+const componentName = 'Kitchen Sink Form';
 const width = createContainerWidthControls({ componentName });
 const theme = createContainerThemeControls({ componentName });
-const fixture = argsFromSchema(component.props);
+const fixture = argsFromSchema(schema.props);
+const headingId = 'kitchen-sink-form-heading';
 
-const checkboxes = [
-  { title: 'Book repair', checked: 'checked' },
-  { title: 'Printmaking' },
-  { title: 'Community archives', disabled: 'disabled' },
-];
-const radios = [
-  { title: 'Morning', checked: 'checked' },
-  { title: 'Afternoon' },
-  { title: 'Evening', disabled: 'disabled' },
-];
-const select = [
-  { value: '', title: 'Choose a location' },
-  { value: 'library', title: 'Library' },
-  { value: 'community-center', title: 'Community center' },
+const locationOptions = [
+  { value: '', label: 'Choose a location', selected: true },
+  { value: 'library', label: 'Library' },
+  { value: 'community-center', label: 'Community center' },
 ];
 
-const textFields = [
+const fieldsets = [
   {
-    id: 'forms-name',
-    name: 'name',
-    type: 'text',
-    title: 'Name',
-    required: true,
-    autocomplete: 'name',
+    legend: 'Text inputs',
+    fields: [
+      { type: 'text', name: 'name', label: 'Full name', autocomplete: 'name' },
+      {
+        type: 'email',
+        name: 'email',
+        label: 'Email address',
+        autocomplete: 'email',
+        help: 'We will send your confirmation to this address.',
+      },
+      {
+        type: 'password',
+        name: 'password',
+        label: 'New password',
+        autocomplete: 'new-password',
+        help: 'Use a passphrase you can remember.',
+      },
+      {
+        type: 'tel',
+        name: 'phone',
+        label: 'Phone number',
+        autocomplete: 'tel',
+      },
+      { type: 'url', name: 'website', label: 'Website', autocomplete: 'url' },
+      { type: 'search', name: 'query', label: 'Find a topic' },
+      {
+        type: 'number',
+        name: 'seats',
+        label: 'Seats needed',
+        min: 1,
+        max: 8,
+        step: 1,
+      },
+    ],
   },
   {
-    id: 'forms-email',
-    name: 'email',
-    type: 'email',
-    title: 'Email address',
-    autocomplete: 'email',
-    required: true,
-    value: 'reader@',
-    help: 'We will send a confirmation to this address.',
-    error: 'Enter a complete email address, such as reader@example.com.',
+    legend: 'Dates and times',
+    fields: [
+      { type: 'date', name: 'start-date', label: 'Start date' },
+      { type: 'time', name: 'start-time', label: 'Start time' },
+      {
+        type: 'datetime-local',
+        name: 'arrival',
+        label: 'Local arrival date and time',
+      },
+      { type: 'month', name: 'session-month', label: 'Session month' },
+      { type: 'week', name: 'session-week', label: 'Session week' },
+    ],
   },
   {
-    id: 'forms-website',
-    name: 'website',
-    type: 'url',
-    title: 'Website',
-    autocomplete: 'url',
+    legend: 'Choices',
+    fields: [
+      {
+        type: 'checkbox',
+        name: 'newsletter',
+        label: 'Send me the newsletter',
+        value: true,
+      },
+      {
+        type: 'switch',
+        name: 'reminders',
+        label: 'Enable reminders',
+        value: true,
+      },
+      {
+        type: 'checkboxes',
+        name: 'topics',
+        label: 'Workshop topics',
+        options: [
+          { value: 'repair', label: 'Book repair', checked: true },
+          { value: 'print', label: 'Printmaking' },
+          { value: 'archives', label: 'Community archives', disabled: true },
+        ],
+      },
+      {
+        type: 'radios',
+        name: 'time-preference',
+        label: 'Preferred time',
+        options: [
+          { value: 'morning', label: 'Morning', checked: true },
+          { value: 'afternoon', label: 'Afternoon' },
+        ],
+      },
+      {
+        type: 'radios',
+        style: 'tiles',
+        name: 'visit-type',
+        label: 'Visit type',
+        options: [
+          {
+            value: 'guided',
+            label: 'Guided visit',
+            description: 'Join a member of staff for a tour.',
+            checked: true,
+          },
+          {
+            value: 'independent',
+            label: 'Independent visit',
+            description: 'Explore at your own pace.',
+          },
+        ],
+      },
+      {
+        type: 'select',
+        name: 'location',
+        label: 'Workshop location',
+        options: locationOptions,
+      },
+      {
+        type: 'select',
+        name: 'program',
+        label: 'Program',
+        options: [
+          { value: 'drawing', label: 'Drawing', group: 'Art' },
+          { value: 'painting', label: 'Painting', group: 'Art' },
+          { value: 'poetry', label: 'Poetry', group: 'Writing' },
+        ],
+      },
+      {
+        type: 'select',
+        name: 'materials',
+        label: 'Materials',
+        multiple: true,
+        options: [
+          { value: 'paper', label: 'Paper', selected: true },
+          { value: 'pens', label: 'Pens' },
+          { value: 'ink', label: 'Ink' },
+        ],
+      },
+    ],
   },
   {
-    id: 'forms-places',
-    name: 'places',
-    type: 'number',
-    title: 'Places needed',
+    legend: 'More inputs',
+    fields: [
+      {
+        type: 'range',
+        name: 'experience',
+        label: 'Experience',
+        min: 0,
+        max: 10,
+        step: 1,
+        value: 5,
+      },
+      {
+        type: 'color',
+        name: 'badge-color',
+        label: 'Badge color',
+        value: '#267fa2',
+      },
+      {
+        type: 'file',
+        name: 'images',
+        label: 'Upload images',
+        accept: 'image/*',
+        multiple: true,
+      },
+    ],
   },
   {
-    id: 'forms-notes',
-    name: 'notes',
-    rows: 3,
-    title: 'Access needs',
-    multiline: true,
+    legend: 'Long text',
+    fields: [
+      {
+        type: 'textarea',
+        name: 'access-needs',
+        label: 'Access needs',
+        rows: 4,
+        help: 'Tell us how we can make the workshop accessible to you.',
+      },
+    ],
+  },
+  {
+    legend: 'Field states',
+    fields: [
+      {
+        type: 'text',
+        name: 'contact',
+        label: 'Contact person',
+        required: true,
+      },
+      {
+        type: 'text',
+        name: 'registration-status',
+        label: 'Registration status',
+        value: 'Pending',
+        disabled: true,
+      },
+      {
+        type: 'text',
+        name: 'reference',
+        label: 'Reference number',
+        value: 'WS-204',
+        readonly: true,
+      },
+      {
+        type: 'text',
+        name: 'organization',
+        label: 'Organization',
+        placeholder: 'For example, a local library',
+        autocomplete: 'organization',
+      },
+      {
+        type: 'text',
+        name: 'registration-code',
+        label: 'Registration code',
+        value: '204',
+        error: 'Enter the four-digit code from your invitation.',
+      },
+    ],
   },
 ];
 
-function renderTextfield(
-  { title, help, error, multiline, ...field },
-  requiredLabel,
-) {
-  const helpId = help ? `${field.id}--description` : null;
-  const errorId = error ? `${field.id}--error` : null;
-  const fieldAttributes = {
-    ...field,
-    'aria-describedby': [helpId, errorId].filter(Boolean).join(' ') || null,
-    'aria-invalid': error ? 'true' : null,
-  };
-  const label = formLabelTwig({
-    form_label__attributes: { for: field.id },
-    title,
-    required: field.required,
-    forms__required_label: requiredLabel,
-  });
-  const children = multiline
-    ? textareaTwig({ textarea__attributes: fieldAttributes })
-    : inputTwig({ input__attributes: fieldAttributes });
-
-  return formElementTwig({
-    label,
-    label_display: 'before',
-    description: { content: help, attributes: { id: helpId } },
-    description_display: 'after',
-    errors: error,
-    error_attributes: { id: errorId },
-    children,
+function renderField(field) {
+  return formInputTwig({
+    form_input__required_label: fixture.forms__required_label,
+    ...Object.fromEntries(
+      Object.entries(field).map(([key, value]) => [
+        `form_input__${key}`,
+        value,
+      ]),
+    ),
   });
 }
 
-function renderTextFields() {
-  const requiredLabel = fixture.forms__required_label;
-  const group = fieldsetTwig({
-    legend: { title: 'Workshop registration' },
-    forms__required_label: requiredLabel,
-    children: textFields
-      .map((field) => renderTextfield(field, requiredLabel))
-      .join(''),
+function renderFieldset({ legend, fields }) {
+  return fieldsetTwig({
+    legend: { title: legend },
+    children: fields.map(renderField).join(''),
   });
-  const submit = ctaTwig({
+}
+
+function renderAction(text, type, variant) {
+  return ctaTwig({
     cta__element: 'button',
-    cta__button_type: 'submit',
-    cta__text: 'Register',
-    cta__modifiers: ['primary'],
+    cta__button_type: type,
+    cta__modifiers: [variant],
+    cta__text: text,
   });
-  return group + submit;
 }
 
-const fieldRenderers = {
-  'text-fields': renderTextFields,
-  checkboxes: () => checkboxTwig({ checkboxes }),
-  'radio-buttons': () => radioTwig({ radios }),
-  select: () => selectTwig({ select }),
-};
+function renderKitchenSink() {
+  const heading = `<h2 id="${headingId}">The Kitchen Sink Form</h2>`;
+  const fields = fieldsets.map(renderFieldset).join('');
+  const actions = [
+    renderAction('Submit', 'submit', 'primary'),
+    renderAction('Reset', 'reset', 'secondary'),
+    renderAction('Review fields', 'button', 'link'),
+  ];
+  return formsTwig({
+    ...fixture,
+    forms__attributes: { method: 'post', 'aria-labelledby': headingId },
+    forms__fields_content: heading + fields + actions.join(' '),
+  });
+}
 
 export default {
-  title: 'Components/Forms',
+  title: 'Components/Forms/Kitchen Sink Form',
   tags: ['autodocs'],
-  parameters: {
-    docs,
-    percy: {
-      name: 'Components/Forms: Textfields Examples',
-      additionalSnapshots: [
-        {
-          name: 'Components/Forms: Checkboxes',
-          args: { fieldType: 'checkboxes' },
-        },
-        {
-          name: 'Components/Forms: Radio Buttons',
-          args: { fieldType: 'radio-buttons' },
-        },
-        {
-          name: 'Components/Forms: Select Dropdowns',
-          args: { fieldType: 'select' },
-        },
-      ],
-    },
-  },
-  args: {
-    ...width.args,
-    ...theme.args,
-    fieldType: 'text-fields',
-  },
-  argTypes: {
-    ...width.argTypes,
-    ...theme.argTypes,
-    fieldType: {
-      name: 'Field Type',
-      control: {
-        type: 'select',
-        labels: {
-          'text-fields': 'Text Fields',
-          checkboxes: 'Checkboxes',
-          'radio-buttons': 'Radio Buttons',
-          select: 'Select',
-        },
-      },
-      options: Object.keys(fieldRenderers),
-      table: { category: 'Content' },
-    },
-  },
-  render: renderTwig(
-    withStorybookContainer(({ fieldType }) =>
-      formsTwig({
-        ...fixture,
-        forms__attributes: { method: 'post' },
-        forms__fields_content: fieldRenderers[fieldType](),
-      }),
-    ),
-  ),
+  parameters: { docs },
+  render: renderTwig(withStorybookContainer(renderKitchenSink)),
+  args: { ...width.args, ...theme.args },
+  argTypes: { ...width.argTypes, ...theme.argTypes },
 };
 
-export const Forms = {};
+export const KitchenSinkForm = {};

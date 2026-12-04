@@ -7497,7 +7497,7 @@ exports[`Base/Typography Typography 1`] = `
 </DocumentFragment>
 `;
 
-exports[`Components/Forms Checkboxes 1`] = `
+exports[`Components/Forms/Kitchen Sink Form KitchenSinkForm 1`] = `
 <DocumentFragment>
   <div
     data-emulsify-twig-story=""
@@ -7514,383 +7514,922 @@ exports[`Components/Forms Checkboxes 1`] = `
         class="container__inner"
       >
         <form
+          aria-labelledby="kitchen-sink-form-heading"
           class="forms"
           method="post"
         >
-          <fieldset
-            class="form-fieldset form-item--checkbox"
+          <h2
+            id="kitchen-sink-form-heading"
           >
-            <legend>
-              Workshop topics
-            </legend>
-            <ul
-              class="form-item--checkboxes"
-              role="list"
-            >
-              <li
-                class="form-item--checkbox__item"
-              >
-                <input
-                  checked="checked"
-                  id="checkbox0"
-                  name="checkbox"
-                  type="checkbox"
-                />
-                <label
-                  class="form-item--checkbox__item--label"
-                  for="checkbox0"
-                >
-                  Book repair
-                </label>
-              </li>
-              <li
-                class="form-item--checkbox__item"
-              >
-                <input
-                  id="checkbox1"
-                  name="checkbox"
-                  type="checkbox"
-                />
-                <label
-                  class="form-item--checkbox__item--label"
-                  for="checkbox1"
-                >
-                  Printmaking
-                </label>
-              </li>
-              <li
-                class="form-item--checkbox__item"
-              >
-                <input
-                  disabled="disabled"
-                  id="checkbox2"
-                  name="checkbox"
-                  type="checkbox"
-                />
-                <label
-                  class="form-item--checkbox__item--label form-item--checkbox__item--label__disabled"
-                  for="checkbox2"
-                >
-                  Community archives
-                </label>
-              </li>
-            </ul>
-          </fieldset>
-        </form>
-      </div>
-    </div>
-  </div>
-</DocumentFragment>
-`;
-
-exports[`Components/Forms RadioButtons 1`] = `
-<DocumentFragment>
-  <div
-    data-emulsify-twig-story=""
-  >
-    <div
-      class="container container--with-bg"
-      data-component-alignment="center"
-      data-component-bg="true"
-      data-component-spacing="one"
-      data-component-theme="cast-iron light"
-      data-component-width="content"
-    >
-      <div
-        class="container__inner"
-      >
-        <form
-          class="forms"
-          method="post"
-        >
-          <fieldset
-            class="form-fieldset form-item--radio"
-          >
-            <legend>
-              Preferred session
-            </legend>
-            <ul
-              class="form-item--radios"
-              role="list"
-            >
-              <li
-                class="form-item--radio__item"
-              >
-                <input
-                  checked="checked"
-                  class="radio"
-                  id="radio0"
-                  name="radio"
-                  type="radio"
-                />
-                <label
-                  class="form-item--radio__item--label"
-                  for="radio0"
-                >
-                  Morning
-                </label>
-              </li>
-              <li
-                class="form-item--radio__item"
-              >
-                <input
-                  class="radio"
-                  id="radio1"
-                  name="radio"
-                  type="radio"
-                />
-                <label
-                  class="form-item--radio__item--label"
-                  for="radio1"
-                >
-                  Afternoon
-                </label>
-              </li>
-              <li
-                class="form-item--radio__item"
-              >
-                <input
-                  class="radio"
-                  disabled="disabled"
-                  id="radio2"
-                  name="radio"
-                  type="radio"
-                />
-                <label
-                  class="form-item--radio__item--label form-item--radio__item--label__disabled"
-                  for="radio2"
-                >
-                  Evening
-                </label>
-              </li>
-            </ul>
-          </fieldset>
-        </form>
-      </div>
-    </div>
-  </div>
-</DocumentFragment>
-`;
-
-exports[`Components/Forms SelectDropdowns 1`] = `
-<DocumentFragment>
-  <div
-    data-emulsify-twig-story=""
-  >
-    <div
-      class="container container--with-bg"
-      data-component-alignment="center"
-      data-component-bg="true"
-      data-component-spacing="one"
-      data-component-theme="cast-iron light"
-      data-component-width="content"
-    >
-      <div
-        class="container__inner"
-      >
-        <form
-          class="forms"
-          method="post"
-        >
-          <div
-            class="form-item"
-          >
-            <label
-              class="form-item__label"
-              for="forms-workshop-location"
-            >
-              Workshop location
-            </label>
-            <div
-              class="form-item__dropdown"
-            >
-              <select
-                aria-describedby="forms-workshop-location-description"
-                class="form-item__select"
-                id="forms-workshop-location"
-                name="location"
-              >
-                <option
-                  value=""
-                >
-                  Choose a location
-                </option>
-                <option
-                  value="library"
-                >
-                  Library
-                </option>
-                <option
-                  value="community-center"
-                >
-                  Community center
-                </option>
-              </select>
-            </div>
-            <div
-              class="description form-item__description"
-              id="forms-workshop-location-description"
-            >
-              Choose where you would like to attend.
-            </div>
-          </div>
-        </form>
-      </div>
-    </div>
-  </div>
-</DocumentFragment>
-`;
-
-exports[`Components/Forms TextfieldsExamples 1`] = `
-<DocumentFragment>
-  <div
-    data-emulsify-twig-story=""
-  >
-    <div
-      class="container container--with-bg"
-      data-component-alignment="center"
-      data-component-bg="true"
-      data-component-spacing="one"
-      data-component-theme="cast-iron light"
-      data-component-width="content"
-    >
-      <div
-        class="container__inner"
-      >
-        <form
-          class="forms"
-          method="post"
-        >
+            The Kitchen Sink Form
+          </h2>
           <fieldset
             class="form-fieldset form-item form-wrapper js-form-item js-form-wrapper"
           >
             <legend>
               <span>
-                Workshop registration
+                Text inputs
               </span>
             </legend>
             <div
-              class="form-item js-form-item"
+              class="form-input"
             >
-              <label
-                class="form-item__label form-required js-form-required"
-                for="forms-name"
+              <div
+                class="form-item form-type-text js-form-item js-form-type-text"
               >
-                Name 
-                <span
-                  class="forms__required"
+                <label
+                  class="form-item__label"
+                  for="name"
                 >
-                  (required)
-                </span>
-              </label>
-              <input
-                autocomplete="name"
-                class="form-item__textfield"
-                id="forms-name"
-                name="name"
-                required=""
-                type="text"
-              />
+                  Full name
+                </label>
+                <input
+                  autocomplete="name"
+                  class="form-item__textfield"
+                  id="name"
+                  name="name"
+                  type="text"
+                />
+              </div>
             </div>
             <div
-              class="form-item form-item--error js-form-item"
+              class="form-input"
             >
-              <label
-                class="form-item__label form-required js-form-required"
-                for="forms-email"
-              >
-                Email address 
-                <span
-                  class="forms__required"
-                >
-                  (required)
-                </span>
-              </label>
-              <input
-                aria-describedby="forms-email--description forms-email--error"
-                aria-invalid="true"
-                autocomplete="email"
-                class="form-item__textfield"
-                id="forms-email"
-                name="email"
-                required=""
-                type="email"
-                value="reader@"
-              />
               <div
-                class="form-item--error-message"
-                id="forms-email--error"
+                class="form-item form-type-email js-form-item js-form-type-email"
               >
-                <svg
-                  aria-hidden="true"
-                  class="icon"
-                  focusable="false"
-                  viewBox="0 -960 960 960"
+                <label
+                  class="form-item__label"
+                  for="email"
                 >
-                  <path
-                    d="m40-120 440-760 440 760H40Zm138-80h604L480-720 178-200Zm302-40q17 0 28.5-11.5T520-280q0-17-11.5-28.5T480-320q-17 0-28.5 11.5T440-280q0 17 11.5 28.5T480-240Zm-40-120h80v-200h-80v200Zm40-100Z"
-                  />
-                </svg>
-                <div>
-                  Enter a complete email address, such as reader@example.com.
+                  Email address
+                </label>
+                <input
+                  aria-describedby="email--description"
+                  autocomplete="email"
+                  class="form-item__textfield"
+                  id="email"
+                  name="email"
+                  type="email"
+                />
+                <div
+                  class="description form-item__description"
+                  id="email--description"
+                >
+                   We will send your confirmation to this address. 
                 </div>
               </div>
+            </div>
+            <div
+              class="form-input"
+            >
               <div
-                class="description form-item__description"
-                id="forms-email--description"
+                class="form-item form-type-password js-form-item js-form-type-password"
               >
-                 We will send a confirmation to this address. 
+                <label
+                  class="form-item__label"
+                  for="password"
+                >
+                  New password
+                </label>
+                <input
+                  aria-describedby="password--description"
+                  autocomplete="new-password"
+                  class="form-item__textfield"
+                  id="password"
+                  name="password"
+                  type="password"
+                />
+                <div
+                  class="description form-item__description"
+                  id="password--description"
+                >
+                   Use a passphrase you can remember. 
+                </div>
               </div>
             </div>
             <div
-              class="form-item js-form-item"
+              class="form-input"
             >
-              <label
-                class="form-item__label"
-                for="forms-website"
+              <div
+                class="form-item form-type-tel js-form-item js-form-type-tel"
               >
-                Website
-              </label>
-              <input
-                autocomplete="url"
-                class="form-item__textfield"
-                id="forms-website"
-                name="website"
-                type="url"
-              />
-            </div>
-            <div
-              class="form-item js-form-item"
-            >
-              <label
-                class="form-item__label"
-                for="forms-places"
-              >
-                Places needed
-              </label>
-              <input
-                class="form-item__textfield"
-                id="forms-places"
-                name="places"
-                type="number"
-              />
-            </div>
-            <div
-              class="form-item js-form-item"
-            >
-              <label
-                class="form-item__label"
-                for="forms-notes"
-              >
-                Access needs
-              </label>
-              <div>
-                <textarea
-                  class="form-item__textarea form-item__textfield"
-                  id="forms-notes"
-                  name="notes"
-                  rows="3"
+                <label
+                  class="form-item__label"
+                  for="phone"
+                >
+                  Phone number
+                </label>
+                <input
+                  autocomplete="tel"
+                  class="form-item__textfield"
+                  id="phone"
+                  name="phone"
+                  type="tel"
                 />
+              </div>
+            </div>
+            <div
+              class="form-input"
+            >
+              <div
+                class="form-item form-type-url js-form-item js-form-type-url"
+              >
+                <label
+                  class="form-item__label"
+                  for="website"
+                >
+                  Website
+                </label>
+                <input
+                  autocomplete="url"
+                  class="form-item__textfield"
+                  id="website"
+                  name="website"
+                  type="url"
+                />
+              </div>
+            </div>
+            <div
+              class="form-input"
+            >
+              <div
+                class="form-item form-type-search js-form-item js-form-type-search"
+              >
+                <label
+                  class="form-item__label"
+                  for="query"
+                >
+                  Find a topic
+                </label>
+                <input
+                  class="form-item__textfield"
+                  id="query"
+                  name="query"
+                  type="search"
+                />
+              </div>
+            </div>
+            <div
+              class="form-input"
+            >
+              <div
+                class="form-item form-type-number js-form-item js-form-type-number"
+              >
+                <label
+                  class="form-item__label"
+                  for="seats"
+                >
+                  Seats needed
+                </label>
+                <input
+                  class="form-item__textfield"
+                  id="seats"
+                  max="8"
+                  min="1"
+                  name="seats"
+                  step="1"
+                  type="number"
+                />
+              </div>
+            </div>
+          </fieldset>
+          <fieldset
+            class="form-fieldset form-item form-wrapper js-form-item js-form-wrapper"
+          >
+            <legend>
+              <span>
+                Dates and times
+              </span>
+            </legend>
+            <div
+              class="form-input"
+            >
+              <div
+                class="form-item form-type-date js-form-item js-form-type-date"
+              >
+                <label
+                  class="form-item__label"
+                  for="start-date"
+                >
+                  Start date
+                </label>
+                <input
+                  class="form-item__textfield"
+                  id="start-date"
+                  name="start-date"
+                  type="date"
+                />
+              </div>
+            </div>
+            <div
+              class="form-input"
+            >
+              <div
+                class="form-item form-type-time js-form-item js-form-type-time"
+              >
+                <label
+                  class="form-item__label"
+                  for="start-time"
+                >
+                  Start time
+                </label>
+                <input
+                  class="form-item__textfield"
+                  id="start-time"
+                  name="start-time"
+                  type="time"
+                />
+              </div>
+            </div>
+            <div
+              class="form-input"
+            >
+              <div
+                class="form-item form-type-datetime-local js-form-item js-form-type-datetime-local"
+              >
+                <label
+                  class="form-item__label"
+                  for="arrival"
+                >
+                  Local arrival date and time
+                </label>
+                <input
+                  class="form-item__textfield"
+                  id="arrival"
+                  name="arrival"
+                  type="datetime-local"
+                />
+              </div>
+            </div>
+            <div
+              class="form-input"
+            >
+              <div
+                class="form-item form-type-month js-form-item js-form-type-month"
+              >
+                <label
+                  class="form-item__label"
+                  for="session-month"
+                >
+                  Session month
+                </label>
+                <input
+                  class="form-item__textfield"
+                  id="session-month"
+                  name="session-month"
+                  type="month"
+                />
+              </div>
+            </div>
+            <div
+              class="form-input"
+            >
+              <div
+                class="form-item form-type-week js-form-item js-form-type-week"
+              >
+                <label
+                  class="form-item__label"
+                  for="session-week"
+                >
+                  Session week
+                </label>
+                <input
+                  class="form-item__textfield"
+                  id="session-week"
+                  name="session-week"
+                  type="week"
+                />
+              </div>
+            </div>
+          </fieldset>
+          <fieldset
+            class="form-fieldset form-item form-wrapper js-form-item js-form-wrapper"
+          >
+            <legend>
+              <span>
+                Choices
+              </span>
+            </legend>
+            <div
+              class="form-input"
+            >
+              <div
+                class="form-item form-type-checkbox js-form-item js-form-type-checkbox"
+              >
+                <input
+                  checked=""
+                  class="form-item__textfield"
+                  id="newsletter"
+                  name="newsletter"
+                  type="checkbox"
+                  value="1"
+                />
+                <label
+                  class="form-item__label option"
+                  for="newsletter"
+                >
+                  Send me the newsletter
+                </label>
+              </div>
+            </div>
+            <div
+              class="form-input"
+            >
+              <div
+                class="form-item form-type-checkbox js-form-item js-form-type-checkbox"
+              >
+                <input
+                  checked=""
+                  class="form-item__textfield"
+                  id="reminders"
+                  name="reminders"
+                  role="switch"
+                  switch=""
+                  type="checkbox"
+                  value="1"
+                />
+                <label
+                  class="form-item__label option"
+                  for="reminders"
+                >
+                  Enable reminders
+                </label>
+              </div>
+            </div>
+            <div
+              class="form-input"
+            >
+              <fieldset
+                class="form-fieldset form-item form-wrapper js-form-item js-form-wrapper"
+                id="topics"
+              >
+                <legend>
+                  <span>
+                    Workshop topics
+                  </span>
+                </legend>
+                <div
+                  class="form-item--checkboxes"
+                >
+                  <div
+                    class="form-item form-type-checkbox js-form-item js-form-type-checkbox"
+                  >
+                    <input
+                      checked=""
+                      class="form-item__textfield"
+                      id="topics-1"
+                      name="topics"
+                      type="checkbox"
+                      value="repair"
+                    />
+                    <label
+                      class="form-item__label option"
+                      for="topics-1"
+                    >
+                      Book repair
+                    </label>
+                  </div>
+                  <div
+                    class="form-item form-type-checkbox js-form-item js-form-type-checkbox"
+                  >
+                    <input
+                      class="form-item__textfield"
+                      id="topics-2"
+                      name="topics"
+                      type="checkbox"
+                      value="print"
+                    />
+                    <label
+                      class="form-item__label option"
+                      for="topics-2"
+                    >
+                      Printmaking
+                    </label>
+                  </div>
+                  <div
+                    class="form-item form-type-checkbox js-form-item js-form-type-checkbox"
+                  >
+                    <input
+                      class="form-item__textfield"
+                      disabled=""
+                      id="topics-3"
+                      name="topics"
+                      type="checkbox"
+                      value="archives"
+                    />
+                    <label
+                      class="form-item__label option"
+                      for="topics-3"
+                    >
+                      Community archives
+                    </label>
+                  </div>
+                </div>
+              </fieldset>
+            </div>
+            <div
+              class="form-input"
+            >
+              <fieldset
+                class="form-fieldset form-item form-wrapper js-form-item js-form-wrapper"
+                id="time-preference"
+              >
+                <legend>
+                  <span>
+                    Preferred time
+                  </span>
+                </legend>
+                <div
+                  class="form-item--radio form-radios"
+                >
+                  <div
+                    class="form-item form-type-radio js-form-item js-form-type-radio"
+                  >
+                    <input
+                      checked=""
+                      class="form-item__textfield"
+                      id="time-preference-1"
+                      name="time-preference"
+                      type="radio"
+                      value="morning"
+                    />
+                    <label
+                      class="form-item__label option"
+                      for="time-preference-1"
+                    >
+                      Morning
+                    </label>
+                  </div>
+                  <div
+                    class="form-item form-type-radio js-form-item js-form-type-radio"
+                  >
+                    <input
+                      class="form-item__textfield"
+                      id="time-preference-2"
+                      name="time-preference"
+                      type="radio"
+                      value="afternoon"
+                    />
+                    <label
+                      class="form-item__label option"
+                      for="time-preference-2"
+                    >
+                      Afternoon
+                    </label>
+                  </div>
+                </div>
+              </fieldset>
+            </div>
+            <div
+              class="form-input"
+            >
+              <fieldset
+                class="form-fieldset form-item form-item--tiles form-wrapper js-form-item js-form-wrapper"
+                id="visit-type"
+              >
+                <legend>
+                  <span>
+                    Visit type
+                  </span>
+                </legend>
+                <div
+                  class="form-item--radio form-radios"
+                >
+                  <div
+                    class="form-item form-type-radio js-form-item js-form-type-radio"
+                  >
+                    <input
+                      aria-describedby="visit-type-1--description"
+                      checked=""
+                      class="form-item__textfield"
+                      id="visit-type-1"
+                      name="visit-type"
+                      type="radio"
+                      value="guided"
+                    />
+                    <label
+                      class="form-item__label option"
+                      for="visit-type-1"
+                    >
+                      Guided visit
+                    </label>
+                    <div
+                      class="description form-item__description"
+                      id="visit-type-1--description"
+                    >
+                       Join a member of staff for a tour. 
+                    </div>
+                  </div>
+                  <div
+                    class="form-item form-type-radio js-form-item js-form-type-radio"
+                  >
+                    <input
+                      aria-describedby="visit-type-2--description"
+                      class="form-item__textfield"
+                      id="visit-type-2"
+                      name="visit-type"
+                      type="radio"
+                      value="independent"
+                    />
+                    <label
+                      class="form-item__label option"
+                      for="visit-type-2"
+                    >
+                      Independent visit
+                    </label>
+                    <div
+                      class="description form-item__description"
+                      id="visit-type-2--description"
+                    >
+                       Explore at your own pace. 
+                    </div>
+                  </div>
+                </div>
+              </fieldset>
+            </div>
+            <div
+              class="form-input"
+            >
+              <div
+                class="form-item form-type-select js-form-item js-form-type-select"
+              >
+                <label
+                  class="form-item__label"
+                  for="location"
+                >
+                  Workshop location
+                </label>
+                <div
+                  class="form-item__dropdown"
+                >
+                  <select
+                    class="form-item__select"
+                    id="location"
+                    name="location"
+                  >
+                    <option
+                      selected="selected"
+                      value=""
+                    >
+                      Choose a location
+                    </option>
+                    <option
+                      value="library"
+                    >
+                      Library
+                    </option>
+                    <option
+                      value="community-center"
+                    >
+                      Community center
+                    </option>
+                  </select>
+                </div>
+              </div>
+            </div>
+            <div
+              class="form-input"
+            >
+              <div
+                class="form-item form-type-select js-form-item js-form-type-select"
+              >
+                <label
+                  class="form-item__label"
+                  for="program"
+                >
+                  Program
+                </label>
+                <div
+                  class="form-item__dropdown"
+                >
+                  <select
+                    class="form-item__select"
+                    id="program"
+                    name="program"
+                  >
+                    <optgroup
+                      label="Art"
+                    >
+                      <option
+                        value="drawing"
+                      >
+                        Drawing
+                      </option>
+                      <option
+                        value="painting"
+                      >
+                        Painting
+                      </option>
+                    </optgroup>
+                    <optgroup
+                      label="Writing"
+                    >
+                      <option
+                        value="poetry"
+                      >
+                        Poetry
+                      </option>
+                    </optgroup>
+                  </select>
+                </div>
+              </div>
+            </div>
+            <div
+              class="form-input"
+            >
+              <div
+                class="form-item form-type-select js-form-item js-form-type-select"
+              >
+                <label
+                  class="form-item__label"
+                  for="materials"
+                >
+                  Materials
+                </label>
+                <div
+                  class="form-item__dropdown"
+                >
+                  <select
+                    class="form-item__select"
+                    id="materials"
+                    multiple=""
+                    name="materials"
+                  >
+                    <option
+                      selected="selected"
+                      value="paper"
+                    >
+                      Paper
+                    </option>
+                    <option
+                      value="pens"
+                    >
+                      Pens
+                    </option>
+                    <option
+                      value="ink"
+                    >
+                      Ink
+                    </option>
+                  </select>
+                </div>
+              </div>
+            </div>
+          </fieldset>
+          <fieldset
+            class="form-fieldset form-item form-wrapper js-form-item js-form-wrapper"
+          >
+            <legend>
+              <span>
+                More inputs
+              </span>
+            </legend>
+            <div
+              class="form-input"
+            >
+              <div
+                class="form-item form-type-range js-form-item js-form-type-range"
+              >
+                <label
+                  class="form-item__label"
+                  for="experience"
+                >
+                  Experience
+                </label>
+                <input
+                  class="form-item__textfield"
+                  id="experience"
+                  max="10"
+                  min="0"
+                  name="experience"
+                  step="1"
+                  type="range"
+                  value="5"
+                />
+              </div>
+            </div>
+            <div
+              class="form-input"
+            >
+              <div
+                class="form-item form-type-color js-form-item js-form-type-color"
+              >
+                <label
+                  class="form-item__label"
+                  for="badge-color"
+                >
+                  Badge color
+                </label>
+                <input
+                  class="form-item__textfield"
+                  id="badge-color"
+                  name="badge-color"
+                  type="color"
+                  value="#267fa2"
+                />
+              </div>
+            </div>
+            <div
+              class="form-input"
+            >
+              <div
+                class="form-item form-type-file js-form-item js-form-type-file"
+              >
+                <label
+                  class="form-item__label"
+                  for="images"
+                >
+                  Upload images
+                </label>
+                <input
+                  accept="image/*"
+                  class="form-item__textfield"
+                  id="images"
+                  multiple=""
+                  name="images"
+                  type="file"
+                />
+              </div>
+            </div>
+          </fieldset>
+          <fieldset
+            class="form-fieldset form-item form-wrapper js-form-item js-form-wrapper"
+          >
+            <legend>
+              <span>
+                Long text
+              </span>
+            </legend>
+            <div
+              class="form-input"
+            >
+              <div
+                class="form-item form-type-textarea js-form-item js-form-type-textarea"
+              >
+                <label
+                  class="form-item__label"
+                  for="access-needs"
+                >
+                  Access needs
+                </label>
+                <div>
+                  <textarea
+                    aria-describedby="access-needs--description"
+                    class="form-item__textarea form-item__textfield"
+                    id="access-needs"
+                    name="access-needs"
+                    rows="4"
+                  />
+                </div>
+                <div
+                  class="description form-item__description"
+                  id="access-needs--description"
+                >
+                   Tell us how we can make the workshop accessible to you. 
+                </div>
+              </div>
+            </div>
+          </fieldset>
+          <fieldset
+            class="form-fieldset form-item form-wrapper js-form-item js-form-wrapper"
+          >
+            <legend>
+              <span>
+                Field states
+              </span>
+            </legend>
+            <div
+              class="form-input"
+            >
+              <div
+                class="form-item form-type-text js-form-item js-form-type-text"
+              >
+                <label
+                  class="form-item__label form-required js-form-required"
+                  for="contact"
+                >
+                  Contact person 
+                  <span
+                    class="forms__required"
+                  >
+                    (required)
+                  </span>
+                </label>
+                <input
+                  class="form-item__textfield"
+                  id="contact"
+                  name="contact"
+                  required=""
+                  type="text"
+                />
+              </div>
+            </div>
+            <div
+              class="form-input"
+            >
+              <div
+                class="form-item form-type-text js-form-item js-form-type-text"
+              >
+                <label
+                  class="form-item__label"
+                  for="registration-status"
+                >
+                  Registration status
+                </label>
+                <input
+                  class="form-item__textfield"
+                  disabled=""
+                  id="registration-status"
+                  name="registration-status"
+                  type="text"
+                  value="Pending"
+                />
+              </div>
+            </div>
+            <div
+              class="form-input"
+            >
+              <div
+                class="form-item form-type-text js-form-item js-form-type-text"
+              >
+                <label
+                  class="form-item__label"
+                  for="reference"
+                >
+                  Reference number
+                </label>
+                <input
+                  class="form-item__textfield"
+                  id="reference"
+                  name="reference"
+                  readonly=""
+                  type="text"
+                  value="WS-204"
+                />
+              </div>
+            </div>
+            <div
+              class="form-input"
+            >
+              <div
+                class="form-item form-type-text js-form-item js-form-type-text"
+              >
+                <label
+                  class="form-item__label"
+                  for="organization"
+                >
+                  Organization
+                </label>
+                <input
+                  autocomplete="organization"
+                  class="form-item__textfield"
+                  id="organization"
+                  name="organization"
+                  placeholder="For example, a local library"
+                  type="text"
+                />
+              </div>
+            </div>
+            <div
+              class="form-input"
+            >
+              <div
+                class="form-item form-item--error form-type-text js-form-item js-form-type-text"
+              >
+                <label
+                  class="form-item__label"
+                  for="registration-code"
+                >
+                  Registration code
+                </label>
+                <input
+                  aria-describedby="registration-code--error"
+                  aria-invalid="true"
+                  class="form-item__textfield"
+                  id="registration-code"
+                  name="registration-code"
+                  type="text"
+                  value="204"
+                />
+                <div
+                  class="form-item--error-message"
+                  id="registration-code--error"
+                >
+                  <svg
+                    aria-hidden="true"
+                    class="icon"
+                    focusable="false"
+                    viewBox="0 -960 960 960"
+                  >
+                    <path
+                      d="m40-120 440-760 440 760H40Zm138-80h604L480-720 178-200Zm302-40q17 0 28.5-11.5T520-280q0-17-11.5-28.5T480-320q-17 0-28.5 11.5T440-280q0 17 11.5 28.5T480-240Zm-40-120h80v-200h-80v200Zm40-100Z"
+                    />
+                  </svg>
+                  <div>
+                    Enter the four-digit code from your invitation.
+                  </div>
+                </div>
               </div>
             </div>
           </fieldset>
@@ -7902,7 +8441,29 @@ exports[`Components/Forms TextfieldsExamples 1`] = `
             <span
               class="cta__label"
             >
-              Register
+              Submit
+            </span>
+          </button>
+          <button
+            class="cta cta--secondary"
+            data-cta-variant="secondary"
+            type="reset"
+          >
+            <span
+              class="cta__label"
+            >
+              Reset
+            </span>
+          </button>
+          <button
+            class="cta cta--link"
+            data-cta-variant="link"
+            type="button"
+          >
+            <span
+              class="cta__label"
+            >
+              Review fields
             </span>
           </button>
         </form>
