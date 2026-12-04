@@ -1,3 +1,157 @@
+/*! @license @arraypress/waveform-player
+ * MIT License
+ *
+ * Copyright (c) 2025-2026 ArrayPress Limited
+ *
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
+ *
+ * The above copyright notice and this permission notice shall be included in all
+ * copies or substantial portions of the Software.
+ *
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+ * LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+ * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+ * SOFTWARE.
+ */
+
+@use '../../base' as *;
+@use '@arraypress/waveform-player/styles.css';
+
+.audio-player {
+  --audio-player-waveform-color: color-mix(
+    in srgb,
+    var(--clr-body),
+    var(--clr-background)
+  );
+  --audio-player-progress-color: var(--clr-body);
+  --audio-player-control-color: var(--clr-heading);
+
+  display: grid;
+  gap: space(8);
+}
+
+.audio-player__waveform,
 .audio-player__player {
-  width: 100%;
+  inline-size: 100%;
+  min-inline-size: 0;
+}
+
+.audio-player__waveform,
+.audio-player__player,
+.audio-player__transcript {
+  @include focus;
+}
+
+.audio-player__transcript {
+  display: inline-flex;
+  align-items: center;
+  justify-self: start;
+  min-inline-size: space(24);
+  min-block-size: space(24);
+}
+
+// Override the library's background-detected theme with the component's roles.
+.audio-player .audio-player__waveform.waveform-player {
+  --wfp-button-color: var(--audio-player-control-color);
+  --wfp-text-color: var(--clr-body);
+  --wfp-text-secondary-color: var(--clr-secondary);
+  --wfp-accent: var(--clr-focus);
+  --waveform-line-height: #{line-height(normal)};
+  --waveform-body-gap: #{space(8)};
+  --waveform-track-gap: #{space(12)};
+
+  .waveform-btn,
+  .waveform-container,
+  .waveform-ctrl,
+  .waveform-volume-slider {
+    @include focus;
+  }
+
+  .waveform-btn {
+    --wfp-btn-size: #{space(40)};
+
+    opacity: 1;
+  }
+
+  .waveform-info {
+    flex-wrap: wrap;
+    gap: space(8);
+    font-size: font-size(caption);
+  }
+
+  .waveform-text,
+  .waveform-volume {
+    gap: space(2);
+  }
+
+  .waveform-title,
+  .waveform-artist {
+    overflow: visible;
+    overflow-wrap: anywhere;
+    white-space: normal;
+  }
+
+  .waveform-artist,
+  .waveform-time,
+  .waveform-hover-time {
+    font-size: font-size(x-small);
+  }
+
+  .waveform-ctrl {
+    min-inline-size: space(24);
+    min-block-size: space(24);
+    padding: space(4);
+    border-radius: var(--r-sm);
+
+    &[aria-pressed='true'] {
+      background-color: color-mix(
+        in srgb,
+        var(--clr-body) 12%,
+        var(--clr-background)
+      );
+    }
+  }
+
+  .waveform-volume-slider {
+    inline-size: space(64);
+    min-block-size: space(24);
+  }
+
+  .waveform-loading {
+    background: color-mix(in srgb, var(--clr-body) 10%, transparent);
+  }
+
+  .waveform-error {
+    color: var(--clr-body);
+    background: var(--clr-background);
+  }
+
+  .waveform-error-text {
+    padding-inline: space(8);
+    font-size: font-size(caption);
+    opacity: 1;
+  }
+
+  .waveform-hover-time {
+    bottom: calc(100% + space(4));
+    padding: space(2) space(8);
+    border-radius: var(--r-sm);
+    color: var(--clr-background);
+    background: var(--clr-heading);
+  }
+
+  .waveform-seek-handle {
+    width: space(12);
+    height: space(12);
+    background: var(--clr-background);
+    box-shadow: 0 0 0 var(--bw-sm) var(--clr-body);
+  }
 }

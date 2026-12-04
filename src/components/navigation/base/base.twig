@@ -1,0 +1,41 @@
+{#
+ # A named navigation list with optional parent and submenu disclosure controls.
+ #
+ # Props:
+ # - base__id: Stable and unique identifier for the menu instance.
+ # - base__label: Name distinguishing the navigation landmark.
+ # - base__items: The navigation tree with title, a URL string or an empty URL, and optional child items in below.
+ # - base__toggle: Collapse the whole menu behind a disclosure button after attachment.
+ # - base__toggle_label: Visible text for the overall menu disclosure button.
+ # - base__submenu_label: Text after an item title in its submenu disclosure label. Override the complete label with an item's submenu_label.
+ # - base__disclosures: Collapse submenus behind their own disclosure buttons after attachment.
+ # - base__list_type: Element used for the top-level list.
+ # - base__blockname: Optional parent block for the navigation landmark.
+ # - base__modifiers: Optional BEM modifiers for the navigation landmark.
+ # - base__additional_classes: Extra classes for the navigation landmark.
+ # - base__base_class: Optional BEM base class for the component.
+ # - base__attributes: Additional attributes for the navigation landmark.
+ #
+ # Slots:
+ # - base__items_content: Supply complete list items instead of rendering the menu item tree.
+ #}
+{% set base__attributes = base__attributes|default([]) %}
+{% set items_content %}
+  {% block base__items_content %}{{ base__items_content }}{% endblock %}
+{% endset %}
+{{ include('@components/navigation/base/menu.twig', {
+  menu__id: base__id,
+  menu__base_class: base__base_class|default('menu'),
+  menu__name: base__label,
+  menu__items: base__items,
+  menu__items_content: items_content|trim ? items_content : null,
+  menu__toggle: base__toggle,
+  menu__toggle_label: base__toggle_label,
+  menu__submenu_label: base__submenu_label,
+  menu__level_toggle: base__disclosures,
+  menu__list__type: base__list_type,
+  menu__blockname: base__blockname,
+  menu__modifiers: base__modifiers,
+  menu__additional_classes: base__additional_classes,
+  menu__attributes: base__attributes,
+}, with_context: false) }}

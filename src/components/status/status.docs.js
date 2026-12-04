@@ -1,0 +1,78 @@
+/**
+ * @file Documents Status in Storybook.
+ */
+
+export default {
+  description: {
+    component: `
+## Overview
+
+Status displays feedback such as confirmations, warnings, and errors.
+
+Use Announcement when an editorial notice needs a heading, optional dismissal, and up to two CTA links.
+
+## Anatomy & composition
+
+Each group contains a visible type label, a decorative icon, and one or more messages. An optional dismiss action sits outside the live region.
+
+## Variants
+
+Choose \`info\`, \`success\`, \`warning\`, or \`error\`. The Drupal \`status\` key uses the success variant and \`danger\` uses error.
+
+## Accessibility
+
+Info and success use \`role="status"\`. Warning and error use \`role="alert"\`. Use alerts for feedback that needs immediate attention. Messages are readable without JavaScript. Dismissing a message moves focus to a remaining dismiss button or to the message group wrapper.
+
+Use concise messages that describe what happened and give any next step. Dismiss buttons use native keyboard activation and appear after behavior attachment. A message already present when the page loads can be read in document order. A live role is useful when the application inserts or updates a message.
+
+### Testing checklist
+
+- Use the keyboard to tab to each dismiss button, activate it with Enter or Space, and confirm focus moves to the expected control or wrapper.
+- With a screen reader, check announced message text and dismissal names for both live-role types.
+- At 400% zoom, verify lengthy messages wrap and dismiss buttons remain reachable.
+- Check contrast for text, icons, and focus indicators for each status in light and dark themes.
+- Disable JavaScript and verify the message text remains visible.
+
+## Content guidelines
+
+Explain what happened and include a specific next step when a problem needs to be resolved. Keep messages brief and avoid relying on the color of the box.
+
+## Integration
+
+### Drupal
+
+In a Drupal template, pass the CMS attributes as \`status__attributes: attributes.toArray()\` and isolate the component's context.
+
+Map each message to plain text or rendered markup and pass the list as \`status__messages\` and translated status headings as \`status__labels\` when needed. Set \`status__dismissible\` for feedback people can dismiss.
+
+\`\`\`twig
+{{ include('emulsify-ui-kit:status', {
+  status__attributes: attributes.toArray(),
+  status__messages: messages,
+  status__success_label: 'Success'|t,
+  status__dismiss_label: 'Dismiss'|t,
+}, with_context: false) }}
+\`\`\`
+
+### WordPress
+
+Organize outcome messages by type in PHP and pass localized labels from your theme. [Load component behaviors in WordPress](https://github.com/emulsify-ds/emulsify-ui-kit#load-component-behaviors-outside-drupal)
+
+\`\`\`twig
+{{ include('emulsify-ui-kit:status', {
+  status__messages: { success: [__('Reservation saved.', 'textdomain')] },
+  status__success_label: __('Success', 'textdomain'),
+  status__dismiss_label: __('Dismiss', 'textdomain'),
+}, with_context: false) }}
+\`\`\`
+
+## Theming
+
+Status inherits the surrounding light or dark theme. Override \`--status-background\` on the wrapper to customize its fill.
+
+## Changes from 1.x
+
+Use \`status__messages\` in place of \`message_list\`, and \`status__attributes\` to customize the wrapper. Variant selectors use \`data-status-type\`.
+`,
+  },
+};

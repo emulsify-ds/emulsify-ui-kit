@@ -1,60 +1,93 @@
-import { renderTwig } from '@emulsify/core/storybook';
-import mediaBoxData from './media-box.component.yml';
-import mediaBoxTwig from './media-box.twig';
-import '../video/video-embed';
+/**
+ * @file Presents the Media Box component controls in Storybook.
+ */
 
-const { properties } = mediaBoxData.props;
+import { renderTwig } from '@emulsify/core/storybook';
+import { argsFromSchema } from '../../util/argsFromSchema.js';
+import {
+  createContainerThemeControls,
+  createContainerWidthControls,
+} from '../../util/storybookContainerControls.js';
+import '../video/video.js';
+import schema from './media-box.component.yml';
+import docs from './media-box.docs.js';
+import template from './media-box.twig';
+
+const widthControls = createContainerWidthControls({
+  componentName: 'Media Box',
+  defaultWidth: schema.props.properties.media_box__width.default,
+});
+const themeControls = createContainerThemeControls({
+  componentName: 'Media Box',
+});
+const { media_box__type, ...fixture } = argsFromSchema(schema.props);
+const imageFixture = {
+  media_box__image__width: 847,
+  media_box__image__height: 451,
+  media_box__image__caption: 'A camera set up for a location shoot.',
+};
+const videoFixture = {
+  media_box__heading: 'A closer look at pollinators',
+  media_box__text: 'Watch how a bee moves from petal to petal.',
+  media_box__video__title: 'A bee on a flower',
+  media_box__video__sources: [
+    {
+      src: 'https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4',
+      type: 'video/mp4',
+    },
+  ],
+  media_box__video__tracks: [
+    {
+      src: 'assets/video/flower.en.vtt',
+      kind: 'captions',
+      srclang: 'en',
+      label: 'English',
+      default: true,
+    },
+  ],
+};
 
 export default {
   title: 'Components/Media Box',
-  render: renderTwig(mediaBoxTwig),
+  tags: ['autodocs'],
+  parameters: {
+    docs,
+    percy: {
+      args: { width: 'narrow' },
+      additionalSnapshots: [
+        {
+          name: 'Components/Media Box: Video',
+          args: {
+            media_box__type: 'video',
+            width: 'narrow',
+            themeVariation: 'dark',
+          },
+        },
+      ],
+    },
+  },
+  render: renderTwig(({ width, theme, themeVariation, ...args }) =>
+    template({
+      ...fixture,
+      ...(args.media_box__type === 'video' ? videoFixture : imageFixture),
+      ...args,
+      media_box__width: width,
+      media_box__theme: theme,
+      media_box__theme__variation: themeVariation,
+      media_box__bg_color: true,
+    }),
+  ),
+  args: { ...widthControls.args, ...themeControls.args, media_box__type },
   argTypes: {
+    ...widthControls.argTypes,
+    ...themeControls.argTypes,
     media_box__type: {
       name: 'Media Type',
-      control: 'select',
+      control: { type: 'select', labels: { image: 'Image', video: 'Video' } },
       options: ['image', 'video'],
-    },
-    media_box__width: {
-      name: 'Media Box Width',
-      control: 'select',
-      options: ['compact', 'standard'],
-    },
-    media_box__heading: {
-      name: 'Heading',
-      control: 'text',
-    },
-    media_box__text: {
-      name: 'Text',
-      control: 'text',
-    },
-    media_box__show_caption: {
-      name: 'Show Media Caption',
-      control: 'boolean',
-    },
-    media_box__caption: {
-      name: 'Caption',
-      control: 'text',
-    },
-    media_box__show_copyright: {
-      name: 'Show Media Copyright',
-      control: 'boolean',
-    },
-    media_box__copyright: {
-      name: 'Copyright',
-      control: 'text',
+      table: { category: 'Content' },
     },
   },
 };
 
-export const mediaBox = {
-  args: {
-    media_box__type: 'image',
-    media_box__width: 'compact',
-    media_box__heading: properties.media_box__heading.data,
-    media_box__text: properties.media_box__text.data,
-    media_box__show_caption: true,
-    media_box__caption: properties.media_box__caption.data,
-    media_box__show_copyright: true,
-    media_box__copyright: properties.media_box__copyright.data,
-  },
-};
+export const MediaBox = {};

@@ -1,0 +1,627 @@
+{
+  "storyTitle": [
+    {
+      "name": "checks each Storybook title segment",
+      "source": "export default { title: 'Examples/Teaser grid' };",
+      "issue": "use title case for the story title segment"
+    },
+    {
+      "name": "allows minor words and ignores content titles",
+      "source": "export default { title: 'Components/Text with Media', args: { title: 'Ordinary sentence case' } };"
+    },
+    {
+      "name": "checks the MDX Meta title",
+      "source": "<Meta title=\"Guides/Getting started\" />",
+      "mdx": true,
+      "issue": "use title case for the story title segment"
+    },
+    {
+      "name": "allows numbers in guide titles",
+      "source": "<Meta title=\"Guides/Migrating to 2.0\" />",
+      "mdx": true
+    }
+  ],
+  "overview": [
+    {
+      "name": "rejects an alternative named only under another heading",
+      "source": "## Overview\nUse this component for recordings.\n\n## Variants\nUse Video for a clip.",
+      "alternatives": ["Video", "Embed"],
+      "issue": "name an alternative in Overview"
+    },
+    {
+      "name": "accepts a named alternative in the Overview",
+      "source": "## Overview\nUse a plain link for navigation in a sentence.",
+      "alternatives": ["plain link"]
+    }
+  ],
+  "componentFiles": [
+    {
+      "name": "rejects Markdown in a nested component directory",
+      "file": "examples/README.md",
+      "issue": "put documentation in the component docs.js"
+    },
+    {
+      "name": "allows the Storybook component docs module",
+      "file": "example.docs.js"
+    }
+  ],
+  "storyMain": [
+    {
+      "name": "rejects a canvas-only main wrapper without the landmark flag",
+      "source": "export default { render: renderTwig(template, { wrapper: viewMode === 'docs' ? 'div' : 'main' }) };",
+      "issue": "set parameters.hasPageMain: true"
+    },
+    {
+      "name": "allows a story to declare its own main wrapper",
+      "source": "export default { render: renderTwig(template, { wrapper: 'main' }), parameters: { hasPageMain: true } };"
+    },
+    {
+      "name": "allows a named story to supply its own main wrapper",
+      "source": "export default {}; export const Page = { parameters: { hasPageMain: true }, render: renderTwig(template, { wrapper: 'main' }) };"
+    },
+    {
+      "name": "allows a wrapper without a landmark",
+      "source": "export default { render: renderTwig(template, { wrapper: 'div' }) };"
+    }
+  ],
+  "openingComments": [
+    {
+      "name": "documents props and slots on separate lines",
+      "source": "{#\n # Renders an example.\n #\n # Props:\n # - example__title: Title text.\n #\n # Slots:\n # - example__body: Body content.\n #}",
+      "names": ["example__title", "example__body"]
+    },
+    {
+      "name": "rejects props listed together",
+      "source": "{#\n # Renders an example.\n # Props:\n # - example__title: Title text, example__other: Secondary text.\n #}",
+      "names": ["example__title", "example__other"],
+      "issue": "document example__other on its own line in the opening comment"
+    },
+    {
+      "name": "requires slot entries in the opening comment",
+      "source": "{#\n # Renders an example.\n #}\n{#\n # Slots:\n # - example__body: Body content.\n #}",
+      "names": ["example__body"],
+      "issue": "document example__body on its own line in the opening comment"
+    }
+  ],
+  "schemaMetadata": [
+    {
+      "name": "accepts a lowercase connective in a title case name",
+      "schema": {
+        "name": "Call to Action",
+        "group": "Components",
+        "status": "stable"
+      }
+    },
+    {
+      "name": "accepts experimental layout metadata",
+      "file": "src/layout/container/container.yml",
+      "schema": {
+        "name": "Container",
+        "group": "Layout",
+        "status": "experimental"
+      }
+    },
+    {
+      "name": "rejects an unknown SDC status",
+      "schema": { "name": "Example", "group": "Components", "status": "ready" },
+      "issue": "use an SDC status"
+    },
+    {
+      "name": "requires the navigation group for nested navigation components",
+      "file": "src/components/navigation/pager/pager.component.yml",
+      "schema": { "name": "Pager", "group": "Components", "status": "stable" },
+      "issue": "set group to Components/Navigation"
+    },
+    {
+      "name": "requires the layout group for primitives",
+      "file": "src/layout/grid/grid.yml",
+      "schema": { "name": "Grid", "group": "Components", "status": "stable" },
+      "issue": "set group to Layout"
+    },
+    {
+      "name": "requires the components group outside navigation and layout",
+      "schema": { "name": "Example", "group": "Layout", "status": "stable" },
+      "issue": "set group to Components"
+    },
+    {
+      "name": "rejects sentence case names",
+      "schema": {
+        "name": "Call to action",
+        "group": "Components",
+        "status": "stable"
+      },
+      "issue": "use title case for the schema name"
+    },
+    {
+      "name": "rejects Drupal in a component description",
+      "schema": {
+        "name": "Example",
+        "group": "Components",
+        "status": "stable",
+        "description": "Displays Drupal content."
+      },
+      "issue": "keep description platform-neutral"
+    },
+    {
+      "name": "rejects Drupal in a nested title",
+      "schema": {
+        "name": "Example",
+        "group": "Components",
+        "status": "stable",
+        "props": {
+          "properties": { "example": { "items": { "title": "Drupal item" } } }
+        }
+      },
+      "issue": "keep props.properties.example.items.title platform-neutral"
+    },
+    {
+      "name": "permits Drupal as example content",
+      "schema": {
+        "name": "Example",
+        "group": "Components",
+        "status": "stable",
+        "props": {
+          "properties": { "example": { "examples": [{ "title": "Drupal" }] } }
+        }
+      }
+    }
+  ],
+  "inputs": [
+    {
+      "name": "declared props and slots",
+      "source": "{{ example__title }}{% block example__body %}{{ example__body }}{% endblock %}",
+      "names": ["example__title", "example__body"]
+    },
+    {
+      "name": "local assignments and captured markup",
+      "source": "{% set label = example__title %}{% set content %}{{ label }}{% endset %}{{ content }}",
+      "names": ["example__title"]
+    },
+    {
+      "name": "loop and macro arguments and Twig special variables",
+      "source": "{% macro label(value) %}{{ value }}{{ _context }}{% endmacro %}{% for key, entry in example__items %}{{ loop.index }}{{ key }}{{ _self.label(entry.text) }}{% endfor %}",
+      "names": ["example__items"]
+    },
+    {
+      "name": "object keys, strings, function and filter names, tests, and named arguments",
+      "source": "{# {{ missing }} #}{{ include('emulsify-ui-kit:cta', {cta__text: example__title|default('missing')}, with_context: example__inherit is same as(true)) }}",
+      "names": ["example__title", "example__inherit"]
+    },
+    {
+      "name": "explicit embed context binds a local variable",
+      "source": "{% embed '@layout/container/container.twig' with {content: example__title} only %}{% block container__content %}{{ content }}{% endblock %}{% endembed %}",
+      "names": ["example__title"]
+    },
+    {
+      "name": "fallback to an undeclared input",
+      "source": "{{ example__title ?? title }}",
+      "names": ["example__title"],
+      "issue": "read undeclared Twig input title"
+    },
+    {
+      "name": "undeclared input in a nested expression",
+      "source": "{{ include('emulsify-ui-kit:cta', {cta__text: example__title|default(example__items[missing_key])}, with_context: false) }}",
+      "names": ["example__title", "example__items"],
+      "issue": "read undeclared Twig input missing_key"
+    },
+    {
+      "name": "undeclared argument value",
+      "source": "{{ include('emulsify-ui-kit:cta', {}, with_context: inherited) }}",
+      "issue": "read undeclared Twig input inherited"
+    },
+    {
+      "name": "loop bindings cannot be read after the loop",
+      "source": "{% for row in example__items %}{{ row.label }}{% endfor %}{{ row }}",
+      "names": ["example__items"],
+      "issue": "read undeclared Twig input row"
+    },
+    {
+      "name": "macro arguments cannot be read outside their macro",
+      "source": "{% macro part(label) %}{{ label }}{% endmacro %}{{ label }}",
+      "issue": "read undeclared Twig input label"
+    },
+    {
+      "name": "setting a name does not declare its earlier input",
+      "source": "{% set heading = heading|default('Example') %}{{ heading }}",
+      "issue": "read undeclared Twig input heading"
+    }
+  ],
+  "slots": [
+    {
+      "name": "declared block prints its variable with a fallback",
+      "source": "{% set captured %}{% block example__body %}{{- example__body|default('Fallback') -}}{% endblock %}{% endset %}{{ captured }}",
+      "slots": ["example__body"]
+    },
+    {
+      "name": "shorthand block prints its variable",
+      "source": "{% block example__body example__body %}",
+      "slots": ["example__body"]
+    },
+    {
+      "name": "child block inside an embed is undeclared",
+      "source": "{% embed '@layout/container/container.twig' with { example__body: example__body } only %}{% block container__content %}{{ example__body }}{% endblock %}{% endembed %}",
+      "slots": ["example__body"],
+      "issue": "block container__content is not a declared slot"
+    },
+    {
+      "name": "shorthand block must be declared",
+      "source": "{% block title 'Example' %}",
+      "issue": "block title is not a declared slot"
+    },
+    {
+      "name": "checking a variable does not print it",
+      "source": "{% block example__body %}{% if example__body %}Override{% endif %}{% endblock %}",
+      "slots": ["example__body"],
+      "issue": "slot block example__body must print its own variable"
+    },
+    {
+      "name": "the variable must be printed inside its own block",
+      "source": "{{ example__body }}{% block example__body %}{# {{ example__body }} #}{{ other }}{% endblock %}",
+      "slots": ["example__body"],
+      "names": ["other"],
+      "issue": "slot block example__body must print its own variable"
+    }
+  ],
+  "twig": [
+    {
+      "name": "defined element map and root variable",
+      "source": "{# class=\"ignored\" {{ bem('ignored') }} {{ add_attributes() }} {{ attributes }} #}\n{%- set example__label_attributes = { class: bem('label', [], example__base_class) } -%}\n<{{ element }} data-class=\"custom\" {{- add_attributes(example__attributes) -}}><span {{ add_attributes(example__label_attributes) }}>{{ item['attributes']|default('attributes') }}</span></{{ element }}>"
+    },
+    {
+      "name": "inline map",
+      "source": "<div {{ add_attributes({ class: 'example' }) }}></div>",
+      "issue": "pass one prefixed root or previously assigned element map"
+    },
+    {
+      "name": "empty call",
+      "source": "<div {{ add_attributes() }}></div>",
+      "issue": "pass one prefixed root or previously assigned element map"
+    },
+    {
+      "name": "multiple arguments",
+      "source": "<div {{ add_attributes(example__attributes, extra) }}></div>",
+      "issue": "pass one prefixed root or previously assigned element map"
+    },
+    {
+      "name": "filtered variable",
+      "source": "<div {{ add_attributes(example__attributes|default([])) }}></div>",
+      "issue": "pass one prefixed root or previously assigned element map"
+    },
+    {
+      "name": "string containing variable name",
+      "source": "<div {{ add_attributes('example__attributes') }}></div>",
+      "issue": "pass one prefixed root or previously assigned element map"
+    },
+    {
+      "name": "element map used before assignment",
+      "source": "<div {{ add_attributes(example__label_attributes) }}></div>{% set example__label_attributes = { class: bem('label', [], example__base_class) } %}",
+      "issue": "pass one prefixed root or previously assigned element map"
+    },
+    {
+      "name": "bem output",
+      "source": "<div {{- bem('example') -}}></div>",
+      "issue": "instead of printing it"
+    },
+    {
+      "name": "literal HTML class",
+      "source": "<{{ element }} class = \"example\"></{{ element }}>",
+      "issue": "instead of literal HTML"
+    },
+    {
+      "name": "generic attributes identifier",
+      "source": "{% set example__attributes = attributes.toArray() %}",
+      "issue": "instead of generic attributes"
+    },
+    {
+      "name": "an element map named after a prop",
+      "source": "{% set example__label_attributes = { class: bem('label', [], example__base_class) } %}",
+      "props": ["example__label_attributes"],
+      "issue": "shares a name with a prop"
+    },
+    {
+      "name": "normalizing a prop before creating a separate element map",
+      "source": "{% set example__link_attributes = example__link_attributes|default([]) %}{% set example__anchor_attributes = example__link_attributes|merge({ class: bem('link', [], example__base_class) }) %}<a {{ add_attributes(example__anchor_attributes) }}></a>",
+      "props": ["example__link_attributes"]
+    }
+  ],
+  "includeReferences": [
+    {
+      "name": "main component through canonical ID",
+      "source": "{{ include('emulsify-ui-kit:cta', {}, with_context: false) }}"
+    },
+    {
+      "name": "nested component through schema basename",
+      "source": "{%- include 'emulsify-ui-kit:main' with {} only -%}"
+    },
+    {
+      "name": "component embed through canonical ID",
+      "source": "{% embed 'emulsify-ui-kit:cta' with {} only %}{% endembed %}"
+    },
+    {
+      "name": "layout primitive keeps its layout path",
+      "source": "{% embed '@layout/grid/grid.twig' with {} only %}{% endembed %}"
+    },
+    {
+      "name": "partials keep paths, including non-underscore templates",
+      "source": "{{ include('@components/navigation/base/menu.twig', {}, with_context: false) }}{{ include('@components/navigation/base/_menu-item.twig', {}, with_context: false) }}"
+    },
+    {
+      "name": "Storybook templates keep namespace and relative paths",
+      "source": "{{ include('@examples/examples/assets/_header.twig', {}, with_context: false) }}{% include '../../util/_token-groups.twig' with {} only %}",
+      "file": "src/base/typography/typography.twig"
+    },
+    {
+      "name": "ignore references in Twig comments, strings, and verbatim",
+      "source": "{# {{ include('@components/cta/cta.twig') }} #}{{ \"include('@components/cta/cta.twig')\" }}{% verbatim %}{% include '@components/cta/cta.twig' %}{% endverbatim %}"
+    },
+    {
+      "name": "component include function rejects legacy path",
+      "source": "{{ include('@components/cta/cta.twig', {}, with_context: false) }}",
+      "issue": "use component ID emulsify-ui-kit:cta"
+    },
+    {
+      "name": "component include tag rejects relative path",
+      "source": "{% include '../cta/cta.twig' with {} only %}",
+      "issue": "use component ID emulsify-ui-kit:cta"
+    },
+    {
+      "name": "nested component embed rejects legacy path",
+      "source": "{% embed '@components/navigation/main/main.twig' with {} only %}{% endembed %}",
+      "issue": "use component ID emulsify-ui-kit:main"
+    },
+    {
+      "name": "installed prefix is disallowed in source",
+      "source": "{{ include('my_theme:cta', {}, with_context: false) }}",
+      "issue": "use component ID emulsify-ui-kit:cta"
+    },
+    {
+      "name": "layout primitive is not a component ID",
+      "source": "{% embed 'emulsify-ui-kit:grid' with {} only %}{% endembed %}",
+      "issue": "unknown component ID emulsify-ui-kit:grid"
+    },
+    {
+      "name": "layout primitive requires the layout namespace",
+      "source": "{% include '../../layout/grid/grid.twig' with {} only %}",
+      "issue": "keep the layout path @layout/grid/grid.twig"
+    },
+    {
+      "name": "unknown partial path",
+      "source": "{{ include('@components/cta/_missing.twig', {}, with_context: false) }}",
+      "issue": "unknown Twig template path @components/cta/_missing.twig"
+    },
+    {
+      "name": "computed include target cannot be checked or rewritten",
+      "source": "{{ include('emulsify-ui-kit:' ~ name, {}, with_context: false) }}",
+      "issue": "use a literal template reference in include()"
+    }
+  ],
+  "portability": [
+    {
+      "name": "core tags, filters, functions, macros, and plain maps",
+      "source": "{% import 'list.twig' as lists %}{% from 'icon.twig' import icon as render_icon %}{% if entries is not same as(null) %}{% apply upper %}{{ lists.render(entries) }}{{ render_icon('arrow') }}{{ include('item.twig', { data: { link: ['#main'] } }, with_context: false) }}{% endapply %}{% endif %}{{ bem('example') }}{{ add_attributes(example__attributes) }}"
+    },
+    {
+      "name": "ignore literal Twig syntax in text, quoted strings, and comments",
+      "source": "An optional filter looks like |render. {# {{ link('ignored') }} #} {% verbatim %}{{ path('ignored') }}{% endverbatim %}{{ '%} |t link() toArray()' }}"
+    },
+    {
+      "name": "translation filter",
+      "source": "{{- 'Open drawer'|t -}}",
+      "issue": "use a Twig core filter instead of t"
+    },
+    {
+      "name": "non-core filter in an apply tag",
+      "source": "{% apply render|upper %}Text{% endapply %}",
+      "issue": "use a Twig core filter instead of render"
+    },
+    {
+      "name": "non-core function",
+      "source": "{{ link('Home', url) }}",
+      "issue": "use a Twig core function instead of link()"
+    },
+    {
+      "name": "non-core function in Twig string interpolation",
+      "source": "{{ \"Link #{path(\"example\")}\" }}",
+      "issue": "use a Twig core function instead of path()"
+    },
+    {
+      "name": "non-core tag",
+      "source": "{% trans %}",
+      "issue": "use a Twig core tag instead of trans"
+    },
+    {
+      "name": "non-core test",
+      "source": "{% if item is selectedchoice(choice) %}Selected{% endif %}",
+      "issue": "use a Twig core test instead of selectedchoice"
+    },
+    {
+      "name": "attribute object method",
+      "source": "{% set attrs = example__attributes.toArray() %}",
+      "issue": "pass plain data instead of object method toArray"
+    },
+    {
+      "name": "URL object's implicit getter",
+      "source": "{% if item.url.isRouted %}Route{% endif %}",
+      "issue": "pass plain data instead of object method isRouted"
+    },
+    {
+      "name": "render-array key lookup",
+      "source": "{{ item['#url'] }}",
+      "issue": "pass plain data instead of render-array key '#url'"
+    },
+    {
+      "name": "render-array key lookup with the attribute function",
+      "source": "{{ attribute(data|merge({ name: 'example' }), '#url') }}",
+      "issue": "pass plain data instead of render-array key '#url'"
+    },
+    {
+      "name": "render-array key declaration in nested maps",
+      "source": "{{ { render_object: {'#type': 'link'}} }}",
+      "issue": "pass plain data instead of render-array key '#type'"
+    },
+    {
+      "name": "platform wording in a comment",
+      "source": "{# Drupal contextual links. #}<p>Text</p>",
+      "issue": "keep Drupal wording out of Twig templates"
+    }
+  ],
+  "integration": [
+    {
+      "name": "both platforms under Integration",
+      "source": "## Integration\n\n### Drupal\n\nPass the plain map.\n\n### WordPress\n\nUse the Timber context."
+    },
+    {
+      "name": "stale Drupal usage heading",
+      "source": "## Drupal usage\n\n### Drupal\n\n### WordPress",
+      "issue": "include ## Integration"
+    },
+    {
+      "name": "Drupal heading outside Integration",
+      "source": "## Integration\n\n### WordPress\n\n## Theming\n\n### Drupal",
+      "issue": "include ### Drupal under ## Integration"
+    },
+    {
+      "name": "WordPress heading only in a code sample",
+      "source": "## Integration\n\n### Drupal\n\n```md\n### WordPress\n```",
+      "issue": "include ### WordPress under ## Integration"
+    }
+  ],
+  "behaviorIdentity": [
+    {
+      "name": "names the root block and uses namespaced keys",
+      "block": "main-nav",
+      "source": "const root = '.js-main-nav'; const key = 'emulsify-main-nav'; Drupal.behaviors.emulsifyMainNav = {}; once(key, root); once.remove(key, root); window.once.filter(key, root); globalThis.once.find(key); once.find(); Drupal.behaviors.emulsifyOther?.attach(document);"
+    },
+    {
+      "name": "allows static element hooks in the root block",
+      "source": "Drupal['behaviors']['emulsifyExample'] = {}; once('emulsify-example-part', '.js-example__part');"
+    },
+    {
+      "name": "missing registration",
+      "source": "once('emulsify-example', '.js-example');",
+      "issue": "register exactly one Drupal.behaviors.emulsifyExample"
+    },
+    {
+      "name": "behavior name differs from its root block",
+      "source": "Drupal.behaviors.emulsifyOther = {}; once('emulsify-example', '.js-example');",
+      "issue": "register exactly one Drupal.behaviors.emulsifyExample"
+    },
+    {
+      "name": "duplicate registrations",
+      "source": "Drupal.behaviors.emulsifyExample = {}; Drupal.behaviors.emulsifyExample = {}; once('emulsify-example', '.js-example');",
+      "issue": "register exactly one Drupal.behaviors.emulsifyExample"
+    },
+    {
+      "name": "behavior selects hooks only from an unrelated block",
+      "source": "Drupal.behaviors.emulsifyExample = {}; once('emulsify-example', '.js-example-other');",
+      "issue": "select a hook in the js-example block"
+    },
+    {
+      "name": "unnamespaced once key",
+      "source": "Drupal.behaviors.emulsifyExample = {}; once('example-init', '.js-example');",
+      "issue": "use a statically checkable emulsify- key in once()"
+    },
+    {
+      "name": "unnamespaced once.remove key through a constant",
+      "source": "const key = 'example-cleanup'; Drupal.behaviors.emulsifyExample = {}; once.remove(key, '.js-example');",
+      "issue": "use a statically checkable emulsify- key in once.remove()"
+    },
+    {
+      "name": "unnamespaced once.filter key via window",
+      "source": "Drupal.behaviors.emulsifyExample = {}; window.once.filter('example-filter', '.js-example');",
+      "issue": "use a statically checkable emulsify- key in once.filter()"
+    },
+    {
+      "name": "unnamespaced once.find key",
+      "source": "Drupal.behaviors.emulsifyExample = {}; document.querySelector('.js-example'); once.find('example-lookup');",
+      "issue": "use a statically checkable emulsify- key in once.find()"
+    },
+    {
+      "name": "uncheckable once key",
+      "source": "Drupal.behaviors.emulsifyExample = {}; once(callerKey, '.js-example');",
+      "issue": "use a statically checkable emulsify- key in once()"
+    }
+  ],
+  "behavior": [
+    {
+      "name": "hook selectors and once on elements",
+      "source": "const root = '.js-example'; const child = '.js-example__button'; function select(context, selector) { return context.querySelectorAll(selector); } select(document, `:scope > ${root} ${child}`); element?.closest?.(`${root}, ${child}`); once('example', [element]); window.once('other', child, document); once.remove('example', document.querySelectorAll('.js-example'));"
+    },
+    {
+      "name": "styling class",
+      "source": "const selector = '.example__button'; element.querySelector(selector);",
+      "issue": "js- class selectors in querySelector(): .example__button"
+    },
+    {
+      "name": "data attribute selector forwarded through a local helper",
+      "source": "const select = (selector) => element.querySelectorAll(selector); select('[data-example]');",
+      "issue": "js- class selectors in querySelectorAll(): [data-example]"
+    },
+    {
+      "name": "bare tag through optional closest",
+      "source": "element?.closest?.('dialog');",
+      "issue": "js- class selectors in closest(): dialog"
+    },
+    {
+      "name": "attribute qualifier in matches",
+      "source": "element.matches('.js-example[aria-expanded]');",
+      "issue": "js- class selectors in matches(): .js-example[aria-expanded]"
+    },
+    {
+      "name": "template literal with ordinary class in once",
+      "source": "const selector = '.example'; once('example', `${selector}`);",
+      "issue": "js- class selectors in once(): .example"
+    },
+    {
+      "name": "once remove by role",
+      "source": "once.remove('example', '[role=menu]');",
+      "issue": "js- class selectors in once(): [role=menu]"
+    }
+  ],
+  "behaviorLibraries": [
+    {
+      "name": "Drupal behavior dependencies with another library",
+      "schema": {
+        "libraryOverrides": {
+          "dependencies": ["core/drupal", "core/once", "example/other"]
+        }
+      }
+    },
+    {
+      "name": "behavior with no library overrides",
+      "schema": {},
+      "issue": "libraryOverrides.dependencies: core/drupal, core/once"
+    },
+    {
+      "name": "behavior missing Drupal once",
+      "schema": { "libraryOverrides": { "dependencies": ["core/drupal"] } },
+      "issue": "libraryOverrides.dependencies: core/once"
+    },
+    {
+      "name": "behavior missing the Drupal registry",
+      "schema": { "libraryOverrides": { "dependencies": ["core/once"] } },
+      "issue": "libraryOverrides.dependencies: core/drupal"
+    }
+  ],
+  "baseClass": [
+    {
+      "name": "nullable string with a default",
+      "props": {
+        "example__base_class": {
+          "type": ["string", "null"],
+          "default": "example"
+        }
+      }
+    },
+    {
+      "name": "missing declaration",
+      "props": {},
+      "issue": "declare the example__base_class prop"
+    },
+    {
+      "name": "missing default",
+      "props": { "example__base_class": { "type": ["string", "null"] } },
+      "issue": "give example__base_class a nullable string type and a default class"
+    }
+  ]
+}

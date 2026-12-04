@@ -1,0 +1,80 @@
+/**
+ * @file Documents Search in Storybook.
+ */
+
+export default {
+  description: {
+    component: `
+## Overview
+
+Search helps readers query the site from a named search landmark.
+
+## Anatomy & composition
+
+The form includes a search input with a native label and a CTA submit button. An optional disclosure button controls the form's visibility.
+
+## Variants
+
+The form is visible by default. Set \`search__show_toggle\` with a unique \`search__id\` for a compact disclosure. Set \`search__show_label: false\` to visually hide the input label.
+
+## Accessibility
+
+A native label names the input, including when the label is visually hidden. The disclosure moves focus to the input on open. Escape closes the form and restores focus to the disclosure button. The form remains usable without JavaScript.
+
+Give each search landmark a distinct name when using several on one page. When present, the disclosure uses \`aria-expanded\` and points to its pane with \`aria-controls\`. The native search input and submit control remain in normal keyboard order. Keep the search endpoint available without the disclosure enhancement.
+
+### Testing checklist
+
+- Use the keyboard to open the disclosure with Enter and Space, confirm focus reaches the input, submit a query, and test Escape and return focus.
+- With a screen reader, verify the search landmark, input label, submit name, and disclosure state.
+- At 400% zoom, check that the input, submit button, and their focus indicators remain visible and usable.
+- Check contrast for text, control boundaries, and visible focus in light and dark themes.
+- Disable JavaScript and verify the form can still be reached and submitted.
+
+## Content guidelines
+
+Use a label that describes the scope of the search. Give search landmarks distinct names when several searches share a page.
+
+## Integration
+
+Pass slot variables by name when including this component (\`search__form_content\`). Drupal themes with \`enforce_prop_schemas: true\` can use these slots.
+
+### Drupal
+
+Pass the CMS attribute map with \`search__attributes: attributes.toArray()\` and isolate the component's context with \`with_context: false\`.
+
+Set \`search__action\` and \`search__input_name\` to match the search route. When the theme supplies a Form API render array as \`search_form\`, render it into \`search__form_content\` to replace the built-in GET form. The supplied form should have its own accessible input label and a submit control.
+
+\`\`\`twig
+{{ include('emulsify-ui-kit:search', {
+  search__attributes: attributes.toArray(),
+  search__action: search_url,
+  search__form_content: search_form|default(null) ? search_form|render : null,
+  search__label: 'Search this site'|t,
+  search__submit_label: 'Search'|t,
+}, with_context: false) }}
+\`\`\`
+
+### WordPress
+
+Use the WordPress home URL as the action and set the query parameter to s. Translate the built-in field and submit labels in the theme. [Load component behaviors in WordPress](https://github.com/emulsify-ds/emulsify-ui-kit#load-component-behaviors-outside-drupal)
+
+\`\`\`twig
+{{ include('emulsify-ui-kit:search', {
+  search__action: site.url,
+  search__input_name: 's',
+  search__label: __('Search this site', 'textdomain'),
+  search__submit_label: __('Search', 'textdomain'),
+}, with_context: false) }}
+\`\`\`
+
+## Theming
+
+Search inherits the active theme and uses its body, background, and focus roles.
+
+## Changes from 1.x
+
+Use \`search__label\` for the field and \`search__toggle_label\` for a disclosure button. Move Drupal form content to \`search__form_content\`. The component keeps the form within the search landmark across layouts.
+`,
+  },
+};

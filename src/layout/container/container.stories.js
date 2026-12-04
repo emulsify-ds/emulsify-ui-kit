@@ -1,60 +1,145 @@
-import { renderTwig } from '@emulsify/core/storybook';
+/**
+ * @file Previews Container content, named themes, and textures in Storybook.
+ */
 
+import { renderTwig } from '@emulsify/core/storybook';
+import { argsFromSchema } from '../../util/argsFromSchema.js';
+import {
+  createContainerThemeControls,
+  createContainerWidthControls,
+} from '../../util/storybookContainerControls.js';
+import docs from './container.docs.js';
+import schema from './container.yml';
 import containerTwig from './container.twig';
+
+const { argTypes: widthControls, args: widthDefaults } =
+  createContainerWidthControls({ componentName: 'Container' });
+const { argTypes: themeControls, args: themeDefaults } =
+  createContainerThemeControls({ componentName: 'Container' });
+const fixture = argsFromSchema(schema.props);
+const appearance = { category: 'Appearance' };
+const content = { category: 'Content' };
+const spacingLabels = {
+  none: '0x Spacing',
+  one: '1x Spacing',
+  two: '2x Spacing',
+  three: '3x Spacing',
+  four: '4x Spacing',
+};
+const textureLabels = {
+  waves: 'Waves',
+  blueprint: 'Blueprint',
+  'dot-grid': 'Dot Grid',
+  contour: 'Contour',
+};
 
 export default {
   title: 'Layout/Container',
-  render: renderTwig(containerTwig),
+  tags: ['autodocs'],
+  parameters: { docs },
+  render: renderTwig(
+    ({ width, theme, themeVariation, container__show_texture, ...args }) =>
+      containerTwig({
+        ...fixture,
+        ...args,
+        container__width: width,
+        container__theme: theme,
+        container__theme__variation: themeVariation,
+        container__bg_color: Boolean(theme),
+        container__texture: container__show_texture
+          ? args.container__texture
+          : 'none',
+      }),
+  ),
   argTypes: {
-    container__bg_color: {
-      name: 'Background Color',
-      control: 'boolean',
-    },
-    container__component_width: {
-      name: 'Container Width',
-      control: 'select',
-      options: ['content', 'compressed', 'standard', 'extended', 'max', 'full'],
-    },
-    container__modifiers: {
-      name: 'Container Spacing',
-      control: 'select',
-      options: ['no-spacing', '', 'two-spacing'],
-      mapping: {
-        'no-spacing': ['no-spacing'],
-        '': [],
-        'two-spacing': ['two-spacing'],
+    ...themeControls,
+    container__style: {
+      name: 'Container Style',
+      control: {
+        type: 'select',
+        labels: { none: 'None', contained: 'Contained' },
       },
-    },
-    container__component_alignment: {
-      name: 'Component Alignment',
-      control: 'select',
-      options: ['left', 'center', 'right'],
+      options: ['none', 'contained'],
+      table: appearance,
     },
     container__layout: {
-      name: 'Component Layout',
-      options: ['inline', 'stacked'],
+      name: 'Container Layout',
+      control: {
+        type: 'select',
+        labels: { stacked: 'Stacked', inline: 'Inline' },
+      },
+      options: ['stacked', 'inline'],
+      table: appearance,
+    },
+    ...widthControls,
+    container__spacing: {
+      name: 'Container Spacing',
+      control: { type: 'select', labels: spacingLabels },
+      options: Object.keys(spacingLabels),
+      table: appearance,
+    },
+    container__alignment: {
+      name: 'Component Alignment',
       control: 'select',
+      options:
+        schema.props.properties.container__alignment.enum.filter(Boolean),
+      table: appearance,
+    },
+    container__align_intro: {
+      name: 'Container Intro Alignment',
+      control: 'select',
+      options:
+        schema.props.properties.container__align_intro.enum.filter(Boolean),
+      table: appearance,
+    },
+    container__show_texture: {
+      name: 'Show Background Texture',
+      control: 'boolean',
+      table: appearance,
+    },
+    container__texture: {
+      name: 'Background Texture',
+      control: { type: 'select', labels: textureLabels },
+      options: Object.keys(textureLabels),
+      if: { arg: 'container__show_texture', truthy: true },
+      table: appearance,
+    },
+    container__overline: {
+      name: 'Container Overline',
+      control: 'text',
+      table: content,
     },
     container__heading: {
       name: 'Container Heading',
       control: 'text',
+      table: content,
+    },
+    container__subheading: {
+      name: 'Container Subheading',
+      control: 'text',
+      table: content,
     },
     container__text: {
       name: 'Container Text',
       control: 'text',
+      table: content,
     },
+  },
+  args: {
+    ...themeDefaults,
+    container__style: fixture.container__style,
+    container__layout: fixture.container__layout,
+    ...widthDefaults,
+    container__spacing: fixture.container__spacing,
+    container__alignment: fixture.container__alignment,
+    container__align_intro: fixture.container__align_intro,
+    container__show_texture: false,
+    container__texture: 'waves',
+    container__overline: fixture.container__overline,
+    container__heading: fixture.container__heading,
+    container__subheading: fixture.container__subheading,
+    container__text: fixture.container__text,
   },
 };
 
-export const container = {
-  args: {
-    container__bg_color: false,
-    container__component_width: 'content',
-    container__modifiers: '',
-    container__component_alignment: 'center',
-    container__layout: 'inline',
-    container__heading: 'This is an example container heading',
-    container__text:
-      'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Duis eget eleifend ex, non ullamcorper tellus. Nullam in lectus a nulla feugiat ultricies in sed lectus. Maecenas tincidunt eu massa sit amet molestie.',
-  },
-};
+export const Container = {};

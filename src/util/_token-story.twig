@@ -1,0 +1,12 @@
+{% set token_story__base_class = token_story__base_class|default('sb-token-story') %}
+{% set token_story__attributes = {
+  class: bem(token_story__base_class),
+  'data-component-theme': 'cast-iron ' ~ theme|default('light'),
+} %}
+<section {{ add_attributes(token_story__attributes) }}>
+  <h1>{{ heading }}</h1>
+  {% if description is defined %}
+    <p>{{ description }}</p>
+  {% endif %}
+  {% include './_token-groups.twig' with { sections: sections } only %}
+</section>

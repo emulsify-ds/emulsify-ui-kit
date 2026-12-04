@@ -1,0 +1,82 @@
+/**
+ * @file Documents Main in Storybook.
+ */
+
+export default {
+  description: {
+    component: `
+## Overview
+
+Main Menu presents the primary destinations in a named navigation landmark.
+
+Use Link Group when you need a flat list of CTA links with an optional navigation landmark.
+Use Social Navigation when the navigation landmark lists social profiles with text labels and decorative icons.
+
+## Anatomy & composition
+
+The navigation is a list of links. A parent with a destination keeps its link and has a separate submenu button. A parent without a destination displays its label in the submenu button.
+
+## Variants
+
+The menu measures its inline links against its available width. When the links cannot fit, it switches to a compact layout behind a Menu button.
+
+## Accessibility
+
+Enter and Space activate the focused disclosure. Tab and Shift+Tab move through links and controls in document order. Escape closes the nearest open submenu and returns focus to its button. Links and child lists remain visible before behavior attachment. [WAI-ARIA Disclosure Navigation](https://www.w3.org/WAI/ARIA/apg/patterns/disclosure/examples/disclosure-navigation/)
+
+Assign a distinct navigation landmark name and unique IDs. \`aria-expanded\` reports each disclosure state, and \`aria-current\` identifies the current page. The component adapts to available width by moving from inline navigation to its compact disclosure. Keep normal Tab order when composing it into a header.
+
+### Testing checklist
+
+- Use the keyboard to test Tab, Enter, Space, and Escape with the navigation inline and compact. Check focus when a focused link moves into the compact menu.
+- With a screen reader, check landmark and control names, expanded states, and the current-page link.
+- At 400% zoom, confirm all links remain reachable through the compact menu.
+- Check link, disclosure icon, and focus contrast in both light and dark themes.
+- Disable JavaScript and confirm links and child lists remain available.
+
+## Content guidelines
+
+Choose short names that describe the destinations. Give each top-level category a distinct label.
+
+## Integration
+
+### Drupal
+
+Pass the CMS attribute map with \`main__attributes: attributes.toArray()\` and isolate the component's context with \`with_context: false\`.
+
+Pass a unique \`main__id\` when rendering multiple instances and set \`main__items\` to the plain menu tree from the preprocess example in Navigation Base. Supply an id or key for each item to keep its submenu ID stable when items are reordered. Include the shared menu toggle and main menu behaviors.
+
+\`\`\`twig
+{{ include('emulsify-ui-kit:main', {
+  main__attributes: attributes.toArray(),
+  main__items: kit_menu_items,
+  main__label: 'Main navigation'|t,
+  main__toggle_label: 'Menu'|t,
+  main__submenu_label: 'submenu'|t,
+}, with_context: false) }}
+\`\`\`
+
+### WordPress
+
+Prepare a nested menu tree using the same plain item shape as Navigation Base. Use a stable ID per submenu. [Load component behaviors in WordPress](https://github.com/emulsify-ds/emulsify-ui-kit#load-component-behaviors-outside-drupal)
+
+\`\`\`twig
+{{ include('emulsify-ui-kit:main', {
+  main__id: 'main-nav',
+  main__items: primary_items,
+  main__label: __('Main navigation', 'textdomain'),
+  main__toggle_label: __('Menu', 'textdomain'),
+  main__submenu_label: __('submenu', 'textdomain'),
+}, with_context: false) }}
+\`\`\`
+
+## Theming
+
+The menu inherits the active theme. Use \`--main-nav-panel-background\` to set the inline submenu surface. Changing \`main__base_class\` replaces the \`main-nav\` block and its element classes. The shared \`base-menu\` and \`base-menu__*\` classes still provide the common navigation styles.
+
+## Changes from 1.x
+
+Use \`main__items\` in new templates. The legacy items alias still accepts an existing menu tree. Main Menu responds to its available width. Submenus open with disclosure buttons.
+`,
+  },
+};

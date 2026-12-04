@@ -1,0 +1,60 @@
+{#
+ # A semantic list with optional nested items and marker-free variants.
+ #
+ # Props:
+ # - list__items: Text items or objects with content, attributes, classes, modifiers, and a nested list.
+ # - list__type: Use ol when sequence matters and ul for an unordered group.
+ # - list__base_class: Base class passed to BEM when composing a custom list.
+ # - list__blockname: Parent block for a BEM element.
+ # - list__modifiers: Use plain to hide markers or inline for an inline list that can wrap.
+ # - list__additional_classes: Additional CSS classes applied to the list.
+ # - list__attributes: Additional HTML attributes such as id or aria-label.
+ #
+ # Slots:
+ # - list__content: Rendered list items that replace the default loop.
+ #}
+{% set list__type = list__type == 'ol' ? 'ol' : 'ul' %}
+{% set list__base_class = list__base_class|default('list') %}
+{% set list__modifiers = list__modifiers|default([]) %}
+{% set list__attributes = list__attributes|default([]) %}
+{% set list__style = 'default' %}
+{% if 'inline' in list__modifiers %}
+  {% set list__style = 'inline' %}
+{% elseif 'plain' in list__modifiers or list__blockname %}
+  {% set list__style = 'plain' %}
+{% endif %}
+
+{% set list__rendered_items %}
+  {% block list__content %}
+    {% if list__content is defined and list__content is not null %}
+      {{ list__content }}
+    {% else %}
+      {% for item in list__items|default([]) %}
+        {{ include('@components/list/_list-item.twig', {
+          list__item: item,
+          list__item__attributes: item['attributes']|default(null),
+          list__item__blockname: list__base_class,
+          list__base_class: list__base_class,
+          list__type: list__type,
+        }, with_context: false) }}
+      {% endfor %}
+    {% endif %}
+  {% endblock %}
+{% endset %}
+
+{% if list__rendered_items|trim %}
+  {% set list__classes = list__attributes.class|default([]) %}
+  {% if list__classes is not iterable %}
+    {% set list__classes = [list__classes] %}
+  {% endif %}
+  {% set list__classes = list__additional_classes|default([])|merge(list__classes)|merge(list__blockname ? [list__base_class] : []) %}
+  {% set list__attributes = list__attributes|merge({
+    class: bem(list__base_class, list__modifiers, list__blockname, list__classes),
+    'data-list-style': list__style,
+  }) %}
+  {# Explicit list semantics keep marker-free lists exposed in Safari. #}
+  {% if list__style != 'default' and list__attributes.role is empty %}
+    {% set list__attributes = list__attributes|merge({role: 'list'}) %}
+  {% endif %}
+  <{{ list__type }} {{ add_attributes(list__attributes) }}>{{ list__rendered_items }}</{{ list__type }}>
+{% endif %}

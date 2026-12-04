@@ -1,0 +1,84 @@
+/**
+ * @file Documents Tabs in Storybook.
+ */
+
+export default {
+  description: {
+    component: `
+## Overview
+
+Tabs group related content and show one panel at a time when JavaScript is available.
+
+Use Accordion when several heading buttons should independently expand their panels.
+Use Offcanvas when a button should open a named dialog as a pane or modal.
+
+## Anatomy & composition
+
+A named tab list contains native buttons. Each button controls one panel, and the panel takes its accessible name from that button. The server renders all panels with their headings and hides the tab list until the behavior attaches.
+
+## Variants
+
+The horizontal list wraps onto additional lines in a narrow container. Use \`tabs__active\` to choose the initial tab when the URL does not point to a tab or panel.
+
+## Accessibility
+
+Tab enters the list at the selected tab and then moves to the current panel. Left and Right Arrow move focus and select the next tab in that direction, wrapping at the ends. Home and End select the first or last tab. Up and Down Arrow preserve normal browser scrolling. [WAI-ARIA Tabs Pattern](https://www.w3.org/WAI/ARIA/apg/patterns/tabs/)
+
+The selected tab uses \`aria-selected\` and references its panel with \`aria-controls\`. Give each tab a short name and use stable IDs. Before behavior attachment, the tab list is hidden and the panel content stays in document order.
+
+Inactive panels use \`hidden="until-found"\` and leave the tab order. In supporting browsers, Find in page and text-fragment links select a matching panel without moving focus to its tab. Safari added support for findable panels in 26.2. In browsers without support, activate a tab or follow a link to the panel ID. [Safari 26.2 release notes](https://webkit.org/blog/17640/webkit-features-for-safari-26-2/)
+
+### Testing checklist
+
+- Use the keyboard to use Tab to reach the selected tab, then check Left and Right Arrow wrapping and Home and End. Tab onwards into the current panel.
+- With a screen reader, verify the tab-list name, selected state, and the panel’s name.
+- At 400% zoom, check that tab labels wrap and focus remains visible as panels change.
+- Check contrast for labels, selected states, and focus indicators in light and dark themes.
+- Disable JavaScript and verify every panel remains available in reading order.
+- In a browser with findable panel support, search for text in an inactive panel and verify its tab becomes selected. Use Tab to check that only the selected panel is in the tab order.
+
+## Content guidelines
+
+Use concise, distinct labels. Keep all panel content local so keyboard selection updates immediately. Provide a visible heading for the set or a specific \`tabs__label\`.
+
+## Integration
+
+Pass slot variables by name when including this component (\`tabs__panels_content\`). Drupal themes with \`enforce_prop_schemas: true\` can use these slots.
+
+### Drupal
+
+In a Drupal template, pass the CMS attributes as \`tabs__attributes: attributes.toArray()\` and isolate the component's context.
+
+Provide a page-unique \`tabs__id\` and stable, unique \`id\` values for items. Tab IDs use \`tabs-{tabs__id}:tab:{id}\`. Panel IDs use \`tabs-{tabs__id}:panel:{id}\`. Link to a panel ID for a direct link. Use the \`tabs__panels_content\` slot for custom panels with matching IDs, \`role="tabpanel"\`, \`aria-labelledby\`, and \`tabindex="0"\`.
+
+\`\`\`twig
+{{ include('emulsify-ui-kit:tabs', {
+  tabs__attributes: attributes.toArray(),
+  tabs__id: 'event-information',
+  tabs__items: tab_items,
+  tabs__label: 'Event information'|t,
+}, with_context: false) }}
+\`\`\`
+
+### WordPress
+
+Prepare the panels as items with stable IDs, labels, and rendered content, or fill the panels slot with composed panels. [Load component behaviors in WordPress](https://github.com/emulsify-ds/emulsify-ui-kit#load-component-behaviors-outside-drupal)
+
+\`\`\`twig
+{{ include('emulsify-ui-kit:tabs', {
+  tabs__id: 'event-information',
+  tabs__label: __('Event information', 'textdomain'),
+  tabs__items: tab_items,
+}, with_context: false) }}
+\`\`\`
+
+## Theming
+
+Tabs inherit the active light or dark theme. The shared Container props set the width, alignment, theme, and spacing.
+
+## Changes from 1.x
+
+Pass \`tabs__items\` in place of \`tabs\`. Each item's \`tab__label\`, \`tab__content\`, and optional \`tab__icon\` become \`label\`, \`content\`, and \`icon\`. Supply stable IDs and replace the former \`tab__content\` slot with \`tabs__panels_content\`.
+`,
+  },
+};

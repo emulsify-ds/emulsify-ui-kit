@@ -1,8 +1,18 @@
-{% set labelClasses = radio_item_disabled ? 'form-item--radio__item--label__disabled' : '' %}
-
-<li class="form-item--radio__item">
-	<input id="radio{{ key }}" name="radio" type="radio" class="radio" {% if radio_item_checked %} checked="{{ radio_item_checked }}" {% endif %} {% if radio_item_disabled %} disabled="{{ radio_item_disabled }}" {% endif %}>
-	<label for="radio{{ key }}" class="form-item--radio__item--label {{ labelClasses }}">
-		{{ radio_item }}
-	</label>
+{% set radio__id = 'radio' ~ key %}
+{% set radio__item_attributes = {class: bem('form-item--radio__item')} %}
+<li {{ add_attributes(radio__item_attributes) }}>
+  {% set radio__input_attributes = {
+    class: bem('radio'),
+    id: radio__id,
+    name: 'radio',
+    type: 'radio',
+    checked: radio_item_checked ?: null,
+    disabled: radio_item_disabled ?: null,
+  } %}
+  <input {{ add_attributes(radio__input_attributes) }}>
+  {% set radio__label_attributes = {
+    class: bem('form-item--radio__item--label', [], null, radio_item_disabled ? ['form-item--radio__item--label__disabled'] : []),
+    for: radio__id,
+  } %}
+  <label {{ add_attributes(radio__label_attributes) }}>{{ radio_item }}</label>
 </li>

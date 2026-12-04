@@ -1,45 +1,92 @@
 {#
-  # Search Component Template
-  # Available Variables:
-  # - search__placeholder: (string) placeholder text for the search input
-  # - search__label: (string) label for the toggle button
-  #}
+ # A labelled search form with a submit button and an optional disclosure.
+ #
+ # Props:
+ # - search__id: Stable, unique ID for the landmark controlled by the optional disclosure.
+ # - search__label: Accessible name of the search input.
+ # - search__placeholder: Optional example query for the search input.
+ # - search__show_label: Display the field label visually.
+ # - search__action: Destination that receives the GET query.
+ # - search__input_name: Query parameter used for the search term.
+ # - search__submit_label: Label shown on the submit button.
+ # - search__show_toggle: Add a disclosure button for the form when a panel ID is set.
+ # - search__toggle_label: Label shown on the disclosure button.
+ # - search__landmark_label: Name that distinguishes the search landmark.
+ # - search__blockname: Parent block name used to compose the search class.
+ # - search__modifiers: BEM modifiers applied to the wrapper.
+ # - search__additional_classes: Additional CSS classes applied to the wrapper.
+ # - search__base_class: Optional BEM base class for the component.
+ # - search__attributes: HTML attributes applied to the wrapper.
+ #
+ # Slots:
+ # - search__form_content: Replace the default form with a labelled search form.
+ #}
+{% import '@base/_url.twig' as urls %}
+{% set search__id = search__id|default('')|trim %}
+{% set search__show_toggle = search__show_toggle is same as(true) and search__id %}
+{% set search__action = search__action|default('/search')|trim %}
+{% if urls.is_safe(search__action, ['http', 'https']) != 'safe' %}
+  {% set search__action = '/search' %}
+{% endif %}
 
-{% set search__base_class = 'search' %}
-{% set search__label = search__label|default('Search') %}
-{% set search__placeholder = search__placeholder|default('Search') %}
+{% set search__base_class = search__base_class|default('search') %}
+{% set search__attributes = search__attributes|default([]) %}
+{% set search__classes = search__attributes.class|default([]) %}
+{% set search__classes = search__classes is iterable ? search__classes : [search__classes] %}
+{% set search__classes = search__additional_classes|default([])|merge(search__classes)|merge(search__blockname ? [search__base_class] : [])|merge(['js-search']) %}
+{% set search__attributes = search__attributes|merge({
+  class: bem(search__base_class, search__modifiers, search__blockname, search__classes),
+}) %}
 
-{% set search_form %}
-  <div {{ bem('wrapper', [], search__base_class ~ '__form') }} aria-hidden="true">
-    {% block header__search %}
-      <form {{ bem('form', [], search__base_class) }} action="">
-        <input {{ bem('input', [], search__base_class ~ '__form') }} type="search" placeholder="{{ search__placeholder }}">
-        <div {{ bem('actions', [], search__base_class ~ '__form') }}>
-          <button type="button" {{ bem('submit', [], search__base_class ~ '__form') }}>
-            <span class="visually-hidden">{{ search__label }}</span>
-            {% include "@components/icons/_icon.twig" with {
-              icon__name: 'search',
-              icon__decorative: true,
-            } %}
-          </button>
-          <button type="button" {{ bem('toggle', [], search__base_class) }}>
-            <span class="visually-hidden">{{ header__cancel_label|default('Close') }}</span>
-            {% include "@components/icons/_icon.twig" with {
-              icon__name: 'close',
-              icon__decorative: true,
-            } %}
-          </button>
-        </div>
-      </form>
-    {% endblock %}
-  </div>
+{% set default_form %}
+  {% set search__form_attributes = {class: bem('form', [], search__base_class), action: search__action, method: 'get'} %}
+  <form {{ add_attributes(search__form_attributes) }}>
+    {% set search__field_attributes = {class: bem('field', [], search__base_class)} %}
+    <label {{ add_attributes(search__field_attributes) }}>
+      {% set search__label_attributes = {class: bem('label', [], search__base_class, search__show_label is same as(false) ? ['visually-hidden'] : [])} %}
+      <span {{ add_attributes(search__label_attributes) }}>{{ search__label|default('Search this site')|e('html', null, true) }}</span>
+      {% set search__input_attributes = {
+        class: bem('input', [], search__base_class, ['js-search__input']),
+        type: 'search',
+        name: search__input_name|default('keys'),
+        placeholder: search__placeholder,
+      } %}
+      <input {{ add_attributes(search__input_attributes) }}>
+    </label>
+    {{ include('emulsify-ui-kit:cta', {
+      cta__element: 'button',
+      cta__button_type: 'submit',
+      cta__text: search__submit_label|default('Search'),
+      cta__icon: 'search',
+      cta__additional_classes: [search__base_class ~ '__submit'],
+    }, with_context: false) }}
+  </form>
 {% endset %}
 
-<div {{ bem(search__base_class) }}>
-  <button type="button" {{ bem('toggle', [], search__base_class) }} aria-expanded="false" aria-controls="">
-    <span>{{ search__label }}</span>
-    {% include "@components/icons/_icon.twig" with { icon__decorative: true, icon__name: 'search', icon__modifiers: ['search'] } %}
-    {% include "@components/icons/_icon.twig" with { icon__decorative: true, icon__name: 'close', icon__modifiers: ['close'] } %}
-  </button>
-  {{ search_form }}
+<div {{ add_attributes(search__attributes) }}>
+  {% if search__show_toggle %}
+    {{ include('emulsify-ui-kit:cta', {
+      cta__element: 'button',
+      cta__button_type: 'button',
+      cta__text: search__toggle_label|default('Search'),
+      cta__icon: 'search',
+      cta__modifiers: ['clean'],
+      cta__additional_classes: [search__base_class ~ '__toggle', 'js-search__toggle'],
+      cta__attributes: {
+        'aria-controls': search__id,
+        'aria-expanded': 'true',
+        hidden: true,
+      },
+    }, with_context: false) }}
+  {% endif %}
+  {% set search__panel_attributes = {
+    id: search__id ?: null,
+    class: bem('panel', [], search__base_class, ['js-search__panel']),
+    'aria-label': search__landmark_label|default('Site search'),
+  } %}
+  <search {{ add_attributes(search__panel_attributes) }}>
+    {% block search__form_content %}
+      {{ search__form_content ?? default_form }}
+    {% endblock %}
+  </search>
 </div>

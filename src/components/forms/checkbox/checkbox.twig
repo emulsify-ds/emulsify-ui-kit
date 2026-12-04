@@ -1,16 +1,16 @@
-{% if not attributes %}
-	<fieldset class="form-item form-item--checkbox">
-		<legend>Options as Checkboxes</legend>
-		<ul class="form-item--checkboxes">
-		{% endif %}
-		{% for key, checkbox in checkboxes %}
-			{% include "@components/forms/checkbox/_checkbox-item.twig" with {
-      checkbox_item: checkbox.title,
-      checkbox_item_checked: checkbox.checked,
-      checkbox_item_disabled: checkbox.disabled,
-    } %}
-		{% endfor %}
-		{% if not attributes %}
-		</ul>
-	</fieldset>
-{% endif %}
+{# Storybook example of a group of native checkbox controls. #}
+{% set checkbox__fieldset_attributes = {class: bem('form-fieldset', [], null, ['form-item--checkbox'])} %}
+<fieldset {{ add_attributes(checkbox__fieldset_attributes) }}>
+  <legend>Workshop topics</legend>
+  {% set checkbox__list_attributes = {class: bem('form-item--checkboxes'), role: 'list'} %}
+  <ul {{ add_attributes(checkbox__list_attributes) }}>
+    {% for key, item in checkboxes %}
+      {{ include('@components/forms/checkbox/_checkbox-item.twig', {
+        key: key,
+        checkbox_item: item.title,
+        checkbox_item_checked: item.checked,
+        checkbox_item_disabled: item.disabled,
+      }, with_context: false) }}
+    {% endfor %}
+  </ul>
+</fieldset>

@@ -1,0 +1,10 @@
+@use '../../base' as *;
+
+:where(.icon) {
+  display: inline-block;
+  flex: none;
+  inline-size: var(--icon-size, #{space(24)});
+  block-size: var(--icon-size, #{space(24)});
+  vertical-align: middle;
+  fill: currentcolor;
+}

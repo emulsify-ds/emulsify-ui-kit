@@ -1,0 +1,136 @@
+@use '..' as *;
+
+.sb-motion__demos {
+  display: grid;
+  grid-template-columns: repeat(
+    auto-fit,
+    minmax(min(100%, calc(2 * space(96))), 1fr)
+  );
+  gap: space(24);
+}
+
+.sb-motion__card {
+  display: grid;
+  gap: space(8);
+  align-content: start;
+  justify-items: start;
+  min-inline-size: 0;
+
+  h3 {
+    @include typography(h5);
+
+    margin: 0;
+  }
+
+  code {
+    overflow-wrap: anywhere;
+  }
+}
+
+.sb-motion__stage {
+  @include focus;
+
+  display: grid;
+  place-items: center;
+  inline-size: min(100%, space(120));
+  min-block-size: space(96);
+  border: var(--bw-sm) solid var(--clr-secondary);
+  border-radius: var(--r-sm);
+}
+
+.sb-motion__box {
+  inline-size: space(48);
+  block-size: space(48);
+  border: var(--bw-sm) solid var(--clr-secondary);
+  border-radius: var(--r-sm);
+  background-color: color-mix(
+    in srgb,
+    var(--clr-link) 12%,
+    var(--clr-background)
+  );
+}
+
+.sb-motion__stage--transition {
+  .sb-motion__box {
+    @include transition((border-color, translate));
+  }
+
+  &:is(:hover, :focus-visible) .sb-motion__box {
+    border-color: var(--clr-link);
+
+    @include motion-safe {
+      translate: space(8) 0;
+    }
+  }
+}
+
+.sb-motion__stage--fade {
+  .sb-motion__box {
+    @include fade;
+  }
+
+  &:is(:hover, :focus-visible) .sb-motion__box {
+    opacity: 0;
+  }
+}
+
+.sb-motion__stage--scale {
+  @include interactive-scale;
+}
+
+.sb-motion__button {
+  @include focus;
+  @include transition(background-color);
+
+  cursor: pointer;
+  min-block-size: space(40);
+  padding: space(8) space(12);
+  border: var(--bw-sm) solid var(--clr-secondary);
+  border-radius: var(--r-sm);
+  color: var(--clr-body);
+  text-align: start;
+  background-color: var(--clr-background);
+
+  &:is(:hover, :focus-visible) {
+    background-color: color-mix(
+      in srgb,
+      var(--clr-link) 8%,
+      var(--clr-background)
+    );
+  }
+}
+
+.sb-motion__panel {
+  max-inline-size: calc(4 * space(96));
+  padding: space(16);
+  border: var(--bw-sm) solid var(--clr-border);
+  border-radius: var(--r-sm);
+  visibility: hidden;
+  opacity: 0;
+
+  &[data-motion-state='open'] {
+    @include animate-show($opacity: true);
+  }
+
+  &[data-motion-state='closed'] {
+    @include animate-hidden($opacity: true);
+  }
+}
+
+@each $direction in bottom, top, left, right {
+  .sb-motion__box--#{$direction} {
+    @include slide-in-start($direction, $opacity: true);
+
+    &[data-motion-played='true'] {
+      @include slide-in($direction, $opacity: true);
+    }
+  }
+}
+
+.sb-motion__box--expand {
+  @include expand-in-start;
+
+  &[data-motion-played='true'] {
+    @include expand-in;
+  }
+}

@@ -1,18 +1,28 @@
-{% if not attributes %}
-	<div class="form-item">
-		<label for="select" class="form-item__label">Select Dropdown</label>
-		<div class="form-item__dropdown">
-			<select class="form-item__select" id="select">
-				<optgroup label="Whatever">
-				{% endif %}
-				{% for selection in select %}
-					{% include "@components/forms/select/_select-item.twig" with {
-            select_item: selection.title
-          } %}
-				{% endfor %}
-				{% if not attributes %}
-				</optgroup>
-			</select>
-		</div>
-	</div>
-{% endif %}
+{# Storybook example of a native select control. #}
+{% set select__item_attributes = {class: bem('form-item')} %}
+<div {{ add_attributes(select__item_attributes) }}>
+  {% set select__label_attributes = {class: bem('form-item__label'), for: 'forms-workshop-location'} %}
+  <label {{ add_attributes(select__label_attributes) }}>Workshop location</label>
+  {% set select__dropdown_attributes = {class: bem('form-item__dropdown')} %}
+  <div {{ add_attributes(select__dropdown_attributes) }}>
+    {% set select__control_attributes = {
+      class: bem('form-item__select'),
+      id: 'forms-workshop-location',
+      name: 'location',
+      'aria-describedby': 'forms-workshop-location-description',
+    } %}
+    <select {{ add_attributes(select__control_attributes) }}>
+      {% for selection in select %}
+        {{ include('@components/forms/select/_select-item.twig', {
+          select_item: selection.title,
+          select_item_value: selection.value,
+        }, with_context: false) }}
+      {% endfor %}
+    </select>
+  </div>
+  {% set select__description_attributes = {
+    class: bem('form-item__description', [], null, ['description']),
+    id: 'forms-workshop-location-description',
+  } %}
+  <div {{ add_attributes(select__description_attributes) }}>Choose where you would like to attend.</div>
+</div>

@@ -1,0 +1,57 @@
+@use '../../base' as *;
+
+.table__scroll {
+  @include focus;
+
+  scroll-padding-inline: space(8);
+  overflow-x: auto;
+  min-inline-size: 0;
+  max-inline-size: 100%;
+}
+
+.table,
+.text-field table {
+  border-collapse: collapse;
+  inline-size: 100%;
+  color: var(--clr-body);
+  text-align: start;
+
+  caption {
+    caption-side: bottom;
+    padding-block: space(8);
+    text-align: start;
+  }
+
+  :is(td, th) {
+    padding: space(12);
+    border: var(--bw-sm) solid var(--clr-border);
+    text-align: start;
+    vertical-align: top;
+  }
+
+  th {
+    font-weight: font-weight('primary-bold');
+  }
+
+  thead {
+    background-color: var(
+      --table-header-background,
+      color-mix(in srgb, var(--clr-primary) 12%, var(--clr-background))
+    );
+  }
+
+  tbody tr:nth-child(even) {
+    background-color: var(
+      --table-stripe-background,
+      color-mix(in srgb, var(--clr-primary) 6%, var(--clr-background))
+    );
+  }
+
+  tfoot {
+    border-block-start: space(2) solid var(--clr-border);
+  }
+
+  .table__cell--empty {
+    text-align: center;
+  }
+}

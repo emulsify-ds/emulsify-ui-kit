@@ -1,249 +1,307 @@
-Drupal.behaviors.menuToggle = {
-  attach(context) {
-    // Selectors
-    const menu = context.querySelectorAll('.menu-with-toggle');
+/**
+ * @file Manages .js-menu disclosures and their .js-menu__toggle buttons.
+ *
+ * Native buttons drive aria-expanded and the panel identified by aria-controls.
+ * Escape closes the nearest open disclosure and returns focus to its button.
+ * data-menu-toggle distinguishes root and submenu actions, while
+ * data-menu-collapse-on-overflow hands the root control to Main Navigation.
+ * Drupal.behaviors.emulsifyMenu uses separate once() keys for menus and toggles.
+ */
 
-    // Close submenu when keyboard focus leaves it (Tab past last item
-    // or Shift+Tab before first item). This follows the WAI-ARIA
-    // disclosure navigation pattern instead of trapping focus.
-    function trapKeyboard(menuItem) {
-      if (menuItem.nextElementSibling) {
-        const submenu = menuItem.nextElementSibling;
-        const focusableElements = submenu.querySelectorAll(
-          'button, [href], [tabindex]',
-        );
-        const firstFocusableElement = focusableElements[0];
-        const lastFocusableElement =
-          focusableElements[focusableElements.length - 1];
+Drupal.behaviors.emulsifyMenu = (
+  /**
+   * Creates the menu disclosure behavior and its listener registry.
+   *
+   * @returns {object} The Drupal attachment and cleanup methods.
+   */
+  () => {
+    const menuSelector = '.js-menu';
+    const toggleSelector = '.js-menu__toggle';
+    const behaviorId = 'emulsify-menu';
+    const toggleId = 'emulsify-menu-toggle';
+    const listeners = new WeakMap();
 
-        submenu.addEventListener('keydown', (e) => {
-          const isTabPressed = e.key === 'Tab' || e.keyCode === 9;
-
-          if (!isTabPressed) {
-            return;
-          }
-
-          // When focus leaves the submenu, close it and let focus flow naturally.
-          if (e.shiftKey) {
-            if (document.activeElement === firstFocusableElement) {
-              menuItem.parentElement.classList.remove('sub--open');
-              menuItem.setAttribute('aria-expanded', 'false');
-            }
-          } else if (document.activeElement === lastFocusableElement) {
-            menuItem.parentElement.classList.remove('sub--open');
-            menuItem.setAttribute('aria-expanded', 'false');
-          }
-        });
-      }
+    /**
+     * Includes the enclosing menu when Drupal attaches to a replaced subtree.
+     *
+     * @param {Document|DocumentFragment|Element} context - The Drupal attachment subtree.
+     * @returns {Set<Element>} Menus affected by the attachment.
+     */
+    function menusIn(context) {
+      const menus = new Set(context.querySelectorAll(menuSelector));
+      const owner = context.closest?.(menuSelector);
+      if (owner) menus.add(owner);
+      return menus;
     }
 
-    // Toggle aria-expanded attribute.
-    function toggleAria(el) {
-      // el may be a placeholder <span> so we need to target the button
-      const button = el.parentElement.querySelector('[class*="__toggle"]');
-      const list = el.parentElement.querySelector(
-        '[class*="__menu-list-wrapper"]',
+    /**
+     * Finds controls that this menu can update independently.
+     *
+     * @param {Element} menu - The menu whose controls are needed.
+     * @returns {Element[]} The owned disclosure buttons.
+     */
+    function togglesFor(menu) {
+      return [...menu.querySelectorAll(toggleSelector)].filter(
+        /**
+         * Leaves controls in nested menu instances to those instances.
+         *
+         * @param {Element} toggle - A candidate disclosure button.
+         * @returns {boolean} Whether this menu owns the button.
+         */
+        (toggle) => toggle.closest(menuSelector) === menu,
       );
-
-      // reset all existing items
-      Array.prototype.forEach.call(menu, (m) => {
-        Array.prototype.forEach.call(
-          m
-            .querySelector('[class*="__menu-list-wrapper"]')
-            .querySelectorAll('[class*="__toggle"]'),
-          (i) => {
-            if (i.outerHTML !== button.outerHTML && i.nextElementSibling) {
-              i.setAttribute('aria-expanded', 'false');
-              i.nextElementSibling.setAttribute('aria-hidden', 'true');
-            }
-          },
-        );
-      });
-
-      button.setAttribute(
-        'aria-expanded',
-        button.getAttribute('aria-expanded') === 'true' ? 'false' : 'true',
-      );
-
-      if (button.getAttribute('aria-expanded') === 'false') {
-        list.setAttribute('aria-hidden', 'true');
-      } else {
-        list.setAttribute('aria-hidden', 'false');
-      }
     }
 
-    function toggleMenu(el, menuName) {
-      const menuItems = context.querySelectorAll(`.${menuName}__item`);
+    /**
+     * Resolves an aria-controls target within the same menu.
+     *
+     * @param {Element} menu - The owning menu.
+     * @param {Element} toggle - The button pointing to the panel.
+     * @returns {HTMLElement|null} The panel when it belongs to this menu.
+     */
+    function panelFor(menu, toggle) {
+      const panel = menu.ownerDocument.getElementById(
+        toggle.getAttribute('aria-controls'),
+      );
+      return panel?.closest(menuSelector) === menu ? panel : null;
+    }
 
-      // Tell global nav what level is active.
-      let menuLevel = '';
-      if (el.getAttribute('data-menu-level')) {
-        menuLevel = el.getAttribute('data-menu-level');
-      } else {
-        menuLevel = el.nextElementSibling.getAttribute('data-menu-level');
-      }
-      // Reset any open levels.
-      Array.prototype.forEach.call(menu, (m) => {
-        m.setAttribute('data-menu-level', menuLevel);
-      });
+    /**
+     * Synchronizes the disclosure button and its panel.
+     *
+     * @param {Element} menu - The owning menu.
+     * @param {Element} toggle - The button whose panel should change.
+     * @param {boolean} expanded - Whether to show the panel.
+     */
+    function setExpanded(menu, toggle, expanded) {
+      const panel = panelFor(menu, toggle);
+      if (!panel) return;
 
-      // Primary toggle for the whole menu tree.
-      if (el.parentElement.hasAttribute('aria-labelledby')) {
-        el.parentElement.classList.toggle('menu--open');
-        // Reset any open levels.
-        Array.prototype.forEach.call(menuItems, (item) => {
-          item.classList.remove('sub--open');
-        });
-        // Toggle the button label.
-        const label = el.lastElementChild;
-        if (el.getAttribute('aria-expanded') === 'true') {
-          label.innerText = 'Close';
-        } else {
-          label.innerText = el.getAttribute('aria-label');
+      toggle.setAttribute('aria-expanded', String(expanded));
+      panel.hidden = !expanded;
+      if (!expanded) {
+        // Reset descendant disclosures so they start closed when reopened.
+        for (const child of togglesFor(menu)) {
+          if (panel.contains(child)) {
+            child.setAttribute('aria-expanded', 'false');
+            const childPanel = panelFor(menu, child);
+            if (childPanel) childPanel.hidden = true;
+          }
         }
       }
-      // Expand/arrow navigation.
-      else if (
-        el.nextElementSibling &&
-        el.nextElementSibling.classList.contains(
-          `${menuName}__menu-list-wrapper`,
-        )
-      ) {
-        Array.prototype.forEach.call(menuItems, (item) => {
-          if (
-            item.innerText !== el.parentElement.innerText &&
-            item.classList.contains('sub--open') &&
-            !item.contains(el)
-          ) {
-            item.classList.remove('sub--open');
-          }
-        });
-        el.parentElement.classList.toggle('sub--open');
-      }
-      // Expand/placeholder navigation.
-      else if (
-        el.nextElementSibling &&
-        el.nextElementSibling.nextElementSibling &&
-        el.nextElementSibling.nextElementSibling.classList.contains(
-          `${menuName}__menu-list-wrapper`,
-        )
-      ) {
-        Array.prototype.forEach.call(menuItems, (item) => {
-          if (
-            item.innerText !== el.parentElement.innerText &&
-            item.classList.contains('sub--open')
-          ) {
-            item.classList.remove('sub--open');
-          }
-        });
-        el.parentElement.classList.toggle('sub--open');
-      }
-      // Back to [level] toggle.
-      else {
-        Array.prototype.forEach.call(menuItems, (item) => {
-          if (
-            item.innerText !== el.parentElement.innerText &&
-            item.classList.contains('sub--open')
-          ) {
-            item.classList.remove('sub--open');
-          }
-        });
-        el.parentElement.classList.toggle('sub--open');
-      }
     }
 
-    const observer = new MutationObserver(function (mutations) {
-      mutations.forEach(function (mutation) {
-        if (
-          mutation.type === 'attributes' &&
-          mutation.attributeName === 'class'
-        ) {
-          const placeholder = mutation.target.querySelector(
-            '[class*="__placeholder"]',
-          );
-          const submenu = mutation.target.querySelector(
-            '[class*="__menu-list-wrapper"]',
-          );
-          if (submenu && placeholder) {
-            if (mutation.target.classList.contains('sub--open')) {
-              // Check if the menus are cut off on right side of page.
-              const rect = submenu.getBoundingClientRect();
-              const diff = window.innerWidth - rect.right;
-              if (diff < 0) {
-                submenu.style.transform = `translateX(${diff}px)`;
-                placeholder.classList.add('cut');
-              }
-            } else {
-              submenu.style.transform = 'translateX(0)';
-              placeholder.classList.remove('cut');
-            }
-          }
-        }
-      });
-    });
-
-    // Toggle mobile menu classes when clicked.
-    if (menu) {
-      Array.prototype.forEach.call(menu, (m) => {
-        const toggleExpand = m.querySelectorAll('[class*="__toggle"]');
-        Array.prototype.forEach.call(toggleExpand, (item) => {
-          item.addEventListener('click', () => {
-            toggleAria(item);
-            trapKeyboard(item);
-            toggleMenu(item, m.id);
-          });
-        });
-
-        const placeholderItem = m.querySelectorAll('[class*="__placeholder"]');
-        Array.prototype.forEach.call(placeholderItem, (item) => {
-          item.addEventListener('keypress', (event) => {
-            if (event.key === 'Enter' || event.key === 'Escape') {
-              event.preventDefault();
-              item.click();
-            }
-          });
-          item.addEventListener('click', () => {
-            toggleAria(item);
-            trapKeyboard(item);
-            toggleMenu(item, m.id);
-          });
-        });
-
-        const menuItem = m.querySelectorAll('[class*="__item--with-sub"]');
-        Array.prototype.forEach.call(menuItem, (item) => {
-          observer.observe(item, {
-            attributes: true,
-          });
-        });
-      });
-      document.onkeydown = (evt) => {
-        if (evt.key === 'Escape') {
-          // Reset any open levels.
-          Array.from(context.querySelectorAll('[class*="__item"]')).forEach(
-            (g) => g.classList.remove('sub--open'),
-          );
-          context.querySelector('body').removeAttribute('data-body-frozen');
-          // Reset all aria-expanded.
-          Array.prototype.forEach.call(menu, (m) => {
-            m.classList.remove('menu--open');
-            Array.prototype.forEach.call(
-              m.querySelectorAll('button, [href], [tabindex]'),
-              (i) => {
-                i.setAttribute('aria-expanded', 'false');
-              },
-            );
-
-            Array.prototype.forEach.call(
-              m
-                .querySelector('[class*="__menu-list-wrapper"]')
-                .querySelectorAll('[class*="__menu-list-wrapper"]'),
-              (i) => {
-                i.setAttribute('aria-hidden', 'true');
-              },
-            );
-          });
+    /**
+     * Prepares a callback for one level of disclosure.
+     *
+     * @param {Element} menu - The menu whose panel may need closing.
+     * @param {string} type - The data-menu-toggle value to close.
+     * @returns {Function} A callback that closes a matching button's panel.
+     */
+    function close(menu, type) {
+      /**
+       * Closes an available toggle at the requested level.
+       *
+       * @param {HTMLElement} toggle - A candidate disclosure button.
+       */
+      return (toggle) => {
+        if (toggle.dataset.menuToggle === type && !toggle.hidden) {
+          setExpanded(menu, toggle, false);
         }
       };
     }
-  },
-};
+
+    /**
+     * Delegates menu events through one controller for unload cleanup.
+     *
+     * @param {Element} menu - The menu that owns these listeners.
+     */
+    function attachListeners(menu) {
+      const controller = new AbortController();
+      listeners.set(menu, controller);
+      const options = { signal: controller.signal };
+
+      menu.addEventListener(
+        'click',
+        /**
+         * Handles native button activation even when it starts on an icon.
+         *
+         * @param {MouseEvent} event - A click that reached the menu.
+         */
+        (event) => {
+          const toggle = event.target.closest?.(toggleSelector);
+          if (
+            !toggle ||
+            toggle.hidden ||
+            toggle.closest(menuSelector) !== menu
+          ) {
+            return;
+          }
+          setExpanded(
+            menu,
+            toggle,
+            toggle.getAttribute('aria-expanded') !== 'true',
+          );
+        },
+        options,
+      );
+
+      menu.addEventListener(
+        'keydown',
+        /**
+         * Gives an open disclosure within this menu first claim on Escape.
+         *
+         * @param {KeyboardEvent} event - A keystroke that reached the menu.
+         */
+        (event) => {
+          if (event.key !== 'Escape' || event.defaultPrevented) return;
+          if (event.target.closest?.(menuSelector) !== menu) return;
+
+          // Iterate in reverse document order to close the innermost panel first.
+          const openToggle = togglesFor(menu)
+            .reverse()
+            .find(
+              /**
+               * Locates an open toggle that owns the focused control.
+               *
+               * @param {HTMLElement} toggle - A candidate disclosure button.
+               * @returns {boolean|undefined} Whether focus is on the toggle or within its panel.
+               */
+              (toggle) => {
+                if (
+                  toggle.hidden ||
+                  toggle.getAttribute('aria-expanded') !== 'true'
+                ) {
+                  return false;
+                }
+                return (
+                  toggle === event.target ||
+                  panelFor(menu, toggle)?.contains(event.target)
+                );
+              },
+            );
+          if (!openToggle) return;
+
+          event.preventDefault();
+          // Leave ancestor handlers alone so one key closes one disclosure.
+          event.stopPropagation();
+          setExpanded(menu, openToggle, false);
+          openToggle.focus();
+        },
+        options,
+      );
+
+      menu.addEventListener(
+        'focusout',
+        /**
+         * Clears open panels when focus moves to another part of the page.
+         *
+         * @param {FocusEvent} event - The transition from the current focus.
+         */
+        (event) => {
+          if (!event.relatedTarget || menu.contains(event.relatedTarget))
+            return;
+          const toggles = togglesFor(menu);
+          toggles.forEach(close(menu, 'submenu'));
+          toggles.forEach(close(menu, 'root'));
+        },
+        options,
+      );
+    }
+
+    /**
+     * Finds the label that serves as the unenhanced alternative to a toggle.
+     *
+     * @param {Element} toggle - The enhanced disclosure button.
+     * @returns {Element|null} The fallback label when the markup supplies one.
+     */
+    function fallbackLabelFor(toggle) {
+      return toggle.parentElement.querySelector('.js-menu__fallback-label');
+    }
+
+    return {
+      /**
+       * Initializes each menu and each newly added toggle exactly once.
+       *
+       * @param {Document|DocumentFragment|Element} context - The Drupal attachment subtree.
+       */
+      attach(context) {
+        menusIn(context).forEach(
+          /**
+           * Attaches shared listeners and processes unseen controls.
+           *
+           * @param {Element} menu - The affected menu.
+           */
+          (menu) => {
+            once(behaviorId, [menu]).forEach(attachListeners);
+            once(toggleId, togglesFor(menu)).forEach(
+              /**
+               * Activates a toggle after confirming it owns a panel.
+               *
+               * @param {HTMLElement} toggle - The newly processed button.
+               */
+              (toggle) => {
+                if (!panelFor(menu, toggle)) return;
+                // Leave the responsive root toggle to the overflow behavior.
+                if (
+                  toggle.dataset.menuToggle === 'root' &&
+                  menu.hasAttribute('data-menu-collapse-on-overflow')
+                ) {
+                  return;
+                }
+                setExpanded(menu, toggle, false);
+                toggle.hidden = false;
+                const label = fallbackLabelFor(toggle);
+                if (label) label.hidden = true;
+              },
+            );
+          },
+        );
+      },
+
+      /**
+       * Restores the static menu when Drupal unloads its markup.
+       *
+       * @param {Document|DocumentFragment|Element} context - The subtree being detached.
+       * @param {object} settings - The Drupal settings supplied with detach.
+       * @param {string} trigger - The Drupal lifecycle reason for detachment.
+       */
+      detach(context, settings, trigger) {
+        if (trigger !== 'unload') return;
+        const menus = [...menusIn(context)].filter(
+          /**
+           * Preserves ancestor menus when Drupal removes only a child.
+           *
+           * @param {Element} menu - A menu found during context discovery.
+           * @returns {boolean} Whether the menu is part of the unloaded subtree.
+           */
+          (menu) => context.contains(menu),
+        );
+        once.remove(behaviorId, menus).forEach(
+          /**
+           * Removes delegated listeners and clears toggle initialization markers.
+           *
+           * @param {Element} menu - An enhanced menu being unloaded.
+           */
+          (menu) => {
+            listeners.get(menu)?.abort();
+            listeners.delete(menu);
+            once.remove(toggleId, togglesFor(menu)).forEach(
+              /**
+               * Reveals the static content so a later attachment can start fresh.
+               *
+               * @param {HTMLElement} toggle - The enhanced toggle being unloaded.
+               */
+              (toggle) => {
+                setExpanded(menu, toggle, true);
+                toggle.hidden = true;
+                const label = fallbackLabelFor(toggle);
+                if (label) label.hidden = false;
+              },
+            );
+          },
+        );
+      },
+    };
+  }
+)();

@@ -1,0 +1,226 @@
+@use 'sass:list';
+@use 'sass:map';
+@use '../spacing/space' as *;
+
+$motion-duration: var(--mo-duration);
+$motion-easing: var(--mo-easing);
+$motion-easing-enter: var(--mo-easing-enter);
+$motion-delay: 0ms;
+$-stationary-properties: (
+  color,
+  background-color,
+  border-color,
+  border-top-color,
+  border-right-color,
+  border-bottom-color,
+  border-left-color,
+  border-block-color,
+  border-block-start-color,
+  border-block-end-color,
+  border-inline-color,
+  border-inline-start-color,
+  border-inline-end-color,
+  outline-color,
+  text-decoration,
+  text-decoration-color,
+  text-decoration-line,
+  text-decoration-style,
+  text-decoration-thickness,
+  box-shadow,
+  opacity,
+  visibility,
+  display
+);
+$-slide-positions: (
+  bottom: (
+    0 var(--motion-slide-distance),
+  ),
+  top: (
+    0 calc(var(--motion-slide-distance) * -1),
+  ),
+  left: (calc(var(--motion-slide-distance) * -1)),
+  right: var(--motion-slide-distance),
+);
+
+@mixin motion-safe {
+  @media (prefers-reduced-motion: no-preference) {
+    @content;
+  }
+}
+
+@mixin -property-transition($definitions, $allow-discrete) {
+  transition: $definitions;
+
+  @if $allow-discrete {
+    // The shorthand resets transition-behavior.
+    transition-behavior: allow-discrete;
+  }
+}
+
+// Name individual properties so stationary effects also run with reduced motion.
+@mixin transition(
+  $properties,
+  $duration: $motion-duration,
+  $delay: $motion-delay,
+  $allow-discrete: false
+) {
+  $transitions: ();
+  $stationary: ();
+
+  @each $property in $properties {
+    $definition: #{$property} $duration $motion-easing $delay;
+    $transitions: list.append($transitions, $definition, comma);
+
+    @if list.index($-stationary-properties, $property) {
+      $stationary: list.append($stationary, $definition, comma);
+    }
+  }
+
+  @if list.length($stationary) > 0 {
+    @include -property-transition($stationary, $allow-discrete);
+  }
+
+  @if $transitions != $stationary {
+    @include motion-safe {
+      @include -property-transition($transitions, $allow-discrete);
+    }
+  }
+}
+
+// Defines the optional first frame when an element starts rendering.
+@mixin transition-start($opacity: null, $translate: null, $scale: null) {
+  @if $opacity {
+    @starting-style {
+      opacity: $opacity;
+    }
+  }
+
+  @if $translate or $scale {
+    @include motion-safe {
+      @starting-style {
+        translate: $translate;
+        scale: $scale;
+      }
+    }
+  }
+}
+
+@mixin fade($duration: $motion-duration, $delay: $motion-delay) {
+  @include transition(opacity, $duration, $delay);
+}
+
+@mixin animate-show(
+  $opacity: false,
+  $duration: $motion-duration,
+  $delay: $motion-delay
+) {
+  visibility: visible;
+
+  @if $opacity {
+    opacity: 1;
+    animation: motion-show $duration $motion-easing $delay both;
+  }
+}
+
+@mixin animate-hidden(
+  $opacity: false,
+  $duration: $motion-duration,
+  $delay: $motion-delay
+) {
+  visibility: hidden;
+
+  @if $opacity {
+    opacity: 0;
+    animation: motion-hide $duration $motion-easing $delay both;
+  }
+}
+
+// Holds an entrance at its first frame while movement is allowed.
+@mixin slide-in-start($direction: 'bottom', $distance: 16, $opacity: false) {
+  @if not map.has-key($-slide-positions, $direction) {
+    @error 'Unknown slide direction "#{$direction}". Available directions: #{map.keys($-slide-positions)}.';
+  }
+
+  @if not $distance {
+    $distance: 16;
+  }
+
+  @include motion-safe {
+    --motion-slide-distance: #{space($distance)};
+
+    translate: map.get($-slide-positions, $direction);
+
+    @if $opacity {
+      opacity: 0;
+    }
+  }
+}
+
+@mixin -entrance($name, $opacity, $duration, $delay) {
+  @include motion-safe {
+    $animations: $name $duration $motion-easing-enter $delay both;
+
+    @if $opacity {
+      $animations:
+        $animations,
+        motion-fade-in $duration $motion-easing-enter $delay both;
+    }
+
+    animation: $animations;
+  }
+}
+
+@mixin slide-in(
+  $direction: 'bottom',
+  $distance: 16,
+  $opacity: false,
+  $duration: $motion-duration,
+  $delay: $motion-delay
+) {
+  @include slide-in-start($direction, $distance, $opacity);
+  @include -entrance(
+    motion-slide-in-from-#{$direction},
+    $opacity,
+    $duration,
+    $delay
+  );
+}
+
+@mixin expand-in-start($scale: 0.9, $opacity: false) {
+  @include motion-safe {
+    --motion-expand-scale: #{$scale};
+
+    scale: var(--motion-expand-scale);
+
+    @if $opacity {
+      opacity: 0;
+    }
+  }
+}
+
+@mixin expand-in(
+  $scale: 0.9,
+  $opacity: false,
+  $duration: $motion-duration,
+  $delay: $motion-delay
+) {
+  @include expand-in-start($scale, $opacity);
+  @include -entrance(motion-expand-in, $opacity, $duration, $delay);
+}
+
+@mixin interactive-scale(
+  $scale: 1.1,
+  $duration: $motion-duration,
+  $delay: $motion-delay
+) {
+  @include transition(scale, $duration, $delay);
+
+  @include motion-safe {
+    scale: 1;
+
+    &:hover,
+    &:focus-visible {
+      scale: $scale;
+    }
+  }
+}

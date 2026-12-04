@@ -1,57 +1,58 @@
 {#
-/**
- * @file
- * Theme override for a fieldset element and its children.
- *
- * Available variables:
- * - attributes: HTML attributes for the fieldset element.
- * - errors: (optional) Any errors for this fieldset element, may not be set.
- * - required: Boolean indicating whether the fieldeset element is required.
- * - legend: The legend element containing the following properties:
- *   - title: Title of the fieldset, intended for use as the text of the legend.
- *   - attributes: HTML attributes to apply to the legend.
- * - description: The description element containing the following properties:
- *   - content: The description content of the fieldset.
- *   - attributes: HTML attributes to apply to the description container.
- * - children: The rendered child elements of the fieldset.
- * - prefix: The content to add before the fieldset children.
- * - suffix: The content to add after the fieldset children.
- *
- * @see template_preprocess_fieldset()
- */
-#}
-{%
-  set classes = [
-    'form-fieldset',
-    'js-form-item',
-    'form-item',
-    'js-form-wrapper',
-    'form-wrapper',
-  ]
-%}
-<fieldset{{ attributes.addClass(classes) }}>
-  {%
-    set legend_classes = [
-      'h2',
-      required ? 'js-form-required',
-      required ? 'form-required',
-    ]
-  %}
-  {#  Always wrap fieldset legends in a SPAN for CSS positioning. #}
-  <legend{{ legend.attributes.addClass(legend_classes) }}>{{ legend.title }}</legend>
+ # Groups related form fields under a legend.
+ # - fieldset__attributes: Plain HTML attribute map for the fieldset.
+ # - legend: Map with title text and optional attributes for the legend.
+ # - legend_span: Map with optional attributes for the span inside the legend.
+ # - required: Whether the group is required.
+ # - forms__required_label: Text that identifies a required group.
+ # - errors: Optional error content.
+ # - description: Map with optional content and attributes for the description.
+ # - children: Rendered field controls.
+ # - prefix, suffix: Optional content before and after the fields.
+ #}
+{% set fieldset__attributes = fieldset__attributes|default([]) %}
+{% set fieldset__classes = fieldset__attributes.class|default([]) %}
+{% if fieldset__classes is not iterable %}
+  {% set fieldset__classes = [fieldset__classes] %}
+{% endif %}
+{% set fieldset__attributes = fieldset__attributes|merge({class: bem('form-fieldset', [], null, fieldset__classes|merge(['js-form-item', 'form-item', 'js-form-wrapper', 'form-wrapper', errors ? 'form-item--error' : null]))}) %}
+<fieldset {{ add_attributes(fieldset__attributes) }}>
+  {% set fieldset__legend_attributes = legend['attributes']|default([]) %}
+  {% set fieldset__legend_classes = fieldset__legend_attributes.class|default([]) %}
+  {% if fieldset__legend_classes is not iterable %}
+    {% set fieldset__legend_classes = [fieldset__legend_classes] %}
+  {% endif %}
+  {% set fieldset__legend_attributes = fieldset__legend_attributes|merge({class: bem(null, [], null, fieldset__legend_classes|merge(required ? ['js-form-required', 'form-required'] : []))}) %}
+  <legend {{ add_attributes(fieldset__legend_attributes) }}>
+    {%- set fieldset__legend_span_attributes = legend_span['attributes']|default([]) -%}
+    {% set fieldset__legend_span_classes = fieldset__legend_span_attributes.class|default([]) -%}
+    {% if fieldset__legend_span_classes is not iterable -%}
+      {% set fieldset__legend_span_classes = [fieldset__legend_span_classes] -%}
+    {% endif -%}
+    {% set fieldset__legend_span_attributes = fieldset__legend_span_attributes|merge({class: bem(null, [], null, fieldset__legend_span_classes)}) -%}
+    <span {{ add_attributes(fieldset__legend_span_attributes) }}>{{ legend.title }}{% if required %} {% set fieldset__required_attributes = {class: bem('forms__required')} %}<span {{ add_attributes(fieldset__required_attributes) }}>{{ forms__required_label|default('(required)') }}</span>{% endif %}</span></legend>
   {% if errors %}
-    <div>
+    {% set fieldset__error_attributes = {class: bem('form-item--error-message')} %}
+    <div {{ add_attributes(fieldset__error_attributes) }}>
       {{ errors }}
     </div>
   {% endif %}
   {% if prefix %}
-    <span class="field-prefix">{{ prefix }}</span>
+    {% set fieldset__prefix_attributes = {class: bem('field-prefix')} %}
+    <span {{ add_attributes(fieldset__prefix_attributes) }}>{{ prefix }}</span>
   {% endif %}
   {{ children }}
   {% if suffix %}
-    <span class="field-suffix">{{ suffix }}</span>
+    {% set fieldset__suffix_attributes = {class: bem('field-suffix')} %}
+    <span {{ add_attributes(fieldset__suffix_attributes) }}>{{ suffix }}</span>
   {% endif %}
   {% if description.content %}
-    <div{{ description.attributes.addClass('description') }}>{{ description.content }}</div>
+    {% set fieldset__description_attributes = description['attributes']|default([]) %}
+    {% set fieldset__description_classes = fieldset__description_attributes.class|default([]) %}
+    {% if fieldset__description_classes is not iterable %}
+      {% set fieldset__description_classes = [fieldset__description_classes] %}
+    {% endif %}
+    {% set fieldset__description_attributes = fieldset__description_attributes|merge({class: bem('description', [], null, fieldset__description_classes)}) %}
+    <div {{ add_attributes(fieldset__description_attributes) }}>{{ description.content }}</div>
   {% endif %}
 </fieldset>

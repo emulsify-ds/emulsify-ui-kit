@@ -1,0 +1,90 @@
+{#
+ # Supporting details and optional calls to action for a sidebar.
+ #
+ # Props:
+ # - aside__element: Use aside for a complementary landmark or div for a group within existing content.
+ # - aside__label: A specific name for the panel, especially when multiple complementary landmarks appear together.
+ # - aside__items: Labels with one or more text or numeric values, which may be links.
+ # - aside__ctas: Up to two links, in priority order.
+ # - aside__ctas_placement: Place both actions before or after the list, or split them around it.
+ # - aside__fallback_label: Name of an aside without a specific accessible name.
+ # - aside__base_class: BEM base class for the panel.
+ # - aside__blockname: Optional parent BEM block name.
+ # - aside__modifiers: Additional BEM modifiers for the panel.
+ # - aside__additional_classes: Extra class names for the panel.
+ # - aside__attributes: Caller attributes for the outermost element.
+ #
+ # Slots:
+ # - aside__list_content: Replace the generated list with rendered content. The calls to action stay outside this slot.
+ #}
+
+{% set aside__base_class = aside__base_class|default('aside') %}
+{% set aside__element = aside__element == 'div' ? 'div' : 'aside' %}
+{% set aside__ctas_placement = aside__ctas_placement in ['top', 'split'] ? aside__ctas_placement : 'bottom' %}
+{% set aside__attributes = aside__attributes|default([]) %}
+{% set aside__classes = aside__attributes.class|default([]) %}
+{% if aside__classes is not iterable %}
+  {% set aside__classes = [aside__classes] %}
+{% endif %}
+{% set aside__classes = aside__additional_classes|default([])|merge(aside__classes) %}
+{% set aside__name = (aside__label|default('')|trim)|default(aside__attributes['aria-label']|default(null)) %}
+{% set aside__labelledby = aside__attributes['aria-labelledby']|default(null) %}
+{% if aside__element == 'aside' and aside__name is empty and aside__labelledby is empty %}
+  {% set aside__name = aside__fallback_label|default('Related information') %}
+{% endif %}
+{% set aside__role = aside__element == 'div' and (aside__name is not empty or aside__labelledby is not empty) ? 'group' : null %}
+{% set aside__attributes = aside__attributes|merge({
+  class: bem(aside__base_class, aside__modifiers, aside__blockname, aside__classes|merge(aside__blockname ? [aside__base_class] : [])),
+  role: aside__attributes.role|default(aside__role),
+  'aria-label': aside__name,
+  'aria-labelledby': aside__labelledby,
+}) %}
+
+{% set aside__actions = [] %}
+{% for action in aside__ctas|default([])|slice(0, 2) %}
+  {% set action_label = action.content|default('')|trim %}
+  {% set action_url = action.url|default('')|trim %}
+  {% if action_label is not empty and action_url is not empty %}
+    {% set aside__action %}
+      {{ include('emulsify-ui-kit:cta', {
+        cta__blockname: aside__base_class,
+        cta__text: action_label,
+        cta__url: action_url,
+        cta__modifiers: [aside__actions is empty ? 'primary' : 'secondary'],
+        cta__icon: action.icon|default(null),
+        cta__icon_position: action.icon_position|default(null),
+      }, with_context: false) }}
+    {% endset %}
+    {% set aside__actions = aside__actions|merge([aside__action]) %}
+  {% endif %}
+{% endfor %}
+
+{% set aside__top_actions = aside__ctas_placement == 'top' ? aside__actions : (aside__ctas_placement == 'split' ? aside__actions|slice(0, 1) : []) %}
+{% set aside__bottom_actions = aside__ctas_placement == 'bottom' ? aside__actions : (aside__ctas_placement == 'split' ? aside__actions|slice(1) : []) %}
+
+{% set aside__default_list %}
+  {{ include('@components/detail-list/_detail-list.twig', {
+    detail_list__items: aside__items|default([]),
+    detail_list__compact: true,
+  }, with_context: false) }}
+{% endset %}
+
+<{{ aside__element }} {{ add_attributes(aside__attributes) }}>
+  {% if aside__top_actions %}
+    {% set aside__top_actions_attributes = { class: bem('actions', [], aside__base_class) } %}
+    <div {{ add_attributes(aside__top_actions_attributes) }}>
+      {% for action_markup in aside__top_actions %}{{ action_markup }}{% endfor %}
+    </div>
+  {% endif %}
+
+  {% block aside__list_content %}
+    {{ aside__list_content ?? aside__default_list }}
+  {% endblock %}
+
+  {% if aside__bottom_actions %}
+    {% set aside__bottom_actions_attributes = { class: bem('actions', [], aside__base_class) } %}
+    <div {{ add_attributes(aside__bottom_actions_attributes) }}>
+      {% for action_markup in aside__bottom_actions %}{{ action_markup }}{% endfor %}
+    </div>
+  {% endif %}
+</{{ aside__element }}>

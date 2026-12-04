@@ -1,0 +1,66 @@
+/**
+ * @file Documents Tags in Storybook.
+ */
+
+export default {
+  description: {
+    component: `
+## Overview
+
+Tags label related topics. A tag can also link to a page or filtered list for its topic.
+
+## Anatomy & composition
+
+The component renders an unordered list. Each item contains a text label or a link. Use the \`tags__items_content\` slot to supply composed list items.
+
+## Variants
+
+Tags have an outline by default. Set an item's \`color\` to \`primary\`, \`dark\`, \`yellow\`, or \`green\` for a theme tint. A CSS color also works as a custom tint when the Drupal behavior is attached.
+
+## Accessibility
+
+Tags preserve list semantics with markers hidden. Links have a visible underline and focus indicator. Static labels stay outside the tab order. Labels use theme foreground colors, including when an accent is present.
+
+Links use their native keyboard behavior. Keep the text meaningful on its own because color accents are decorative. The list and valid links render without JavaScript. Theme-specific custom colors also need a contrast check wherever they are configured.
+
+### Testing checklist
+
+- Use the keyboard to tab through linked tags and activate them with Enter. Check that static tags add no extra stops.
+- With a screen reader, confirm the list structure and the meaning of each link label.
+- At 400% zoom, verify the tags wrap and their labels and focus rings remain visible.
+- Check contrast for default and custom accents, text, links, and visible focus in light and dark themes.
+
+## Content guidelines
+
+Use short, specific topic names. Make the label describe the destination when the tag links somewhere.
+
+## Integration
+
+Pass slot variables by name when including this component (\`tags__items_content\`). Drupal themes with \`enforce_prop_schemas: true\` can use these slots.
+
+### Drupal
+
+In a Drupal template, pass the CMS attributes as \`tags__attributes: attributes.toArray()\` and isolate the component's context.
+
+Include \`'emulsify-ui-kit:tags'\` with an isolated context and pass \`tags__items\`. Set \`title\` for each item and include \`url\` for linked topics. Load the component's behavior and Drupal once for custom tints.
+
+### WordPress
+
+Map term names and links to title and URL pairs. Pass a rendered custom list through the items slot. [Load component behaviors in WordPress](https://github.com/emulsify-ds/emulsify-ui-kit#load-component-behaviors-outside-drupal)
+
+\`\`\`twig
+{{ include('emulsify-ui-kit:tags', {
+  tags__items: term_links,
+}, with_context: false) }}
+\`\`\`
+
+## Theming
+
+The component inherits the theme and uses its body, background, and focus roles. For local adjustments, scope \`--tags-foreground\`, \`--tags-background\`, or \`--tags-border-color\`. Verify contrast when overriding these values.
+
+## Changes from 1.x
+
+Rename \`items\` to \`tags__items\`, the \`tags__items\` block to \`tags__items_content\`, and \`tags__addition_classes\` to \`tags__additional_classes\`. Use \`tags__blockname\` or \`tags__additional_classes\` in place of \`tags__base_class\`. Color values tint the background while the theme controls the text color.
+`,
+  },
+};

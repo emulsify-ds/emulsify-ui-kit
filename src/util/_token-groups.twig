@@ -1,0 +1,31 @@
+{% for section in sections %}
+  {% if section.title is defined %}
+    <h2>{{ section.title }}</h2>
+  {% endif %}
+  {% set token__grid_attributes = {
+    class: bem('sb-token-grid'),
+    role: 'list',
+    'data-component-theme': section.themeScope|default(null),
+  } %}
+  <ul {{ add_attributes(token__grid_attributes) }}>
+    {% for row in section.rows %}
+      {% set token__card_attributes = { class: bem('sb-token-card') } %}
+      <li {{ add_attributes(token__card_attributes) }}>
+        <strong>{{ row.name }}</strong>
+        <code>{{ row.value }}</code>
+        {% if row.sample %}
+          {% set token__preview_attributes = {
+            class: bem('sb-token-preview', [row.sample]),
+            style: '--sb-token-value: ' ~ row.usage,
+            'aria-hidden': 'true',
+          } %}
+          <span {{ add_attributes(token__preview_attributes) }}></span>
+        {% endif %}
+        {% if row.contrast is defined %}
+          <span>{{ row.contrast }}:1 contrast</span>
+        {% endif %}
+        {% include './_copy-usage.twig' with { usage: row.usage } only %}
+      </li>
+    {% endfor %}
+  </ul>
+{% endfor %}

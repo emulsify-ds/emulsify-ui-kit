@@ -1,99 +1,122 @@
-@use '../../foundation/typography/typography' as *;
-@use '../../foundation/breakpoints/breakpoints' as *;
+@use '../../base' as *;
+
+.container.container--announcement[data-announcement-variant] {
+  border-block-end: var(--bw-sm) solid var(--clr-border);
+
+  &[data-component-bg='true'][data-announcement-variant='default'] {
+    color-scheme: var(--clr-scheme);
+    background-color: var(--announcement-background, var(--clr-background));
+  }
+
+  &[data-announcement-variant='tint'] {
+    color-scheme: var(--clr-scheme);
+    background-color: var(
+      --announcement-background,
+      color-mix(in srgb, var(--clr-link) 8%, var(--clr-background))
+    );
+  }
+
+  &[hidden] {
+    display: none;
+  }
+}
 
 .announcement {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  row-gap: var(--spacing-lg);
-  padding: var(--spacing-xl);
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  row-gap: space(12);
+  align-items: center;
+  overflow-wrap: anywhere;
 
-  @include breakpoint('medium') {
-    flex-direction: row;
-    column-gap: var(--spacing-xl);
-    align-items: center;
+  @include breakpoint('lg') {
+    grid-template-columns: auto minmax(0, 1fr) fit-content(45%) auto;
   }
 }
 
-.announcement__icon {
-  width: 3.5rem;
-  height: 3.5rem;
+.announcement__icon-tile {
+  --icon-size: #{space(24)};
+
+  display: grid;
+  grid-area: 1 / 1;
+  place-items: center;
+  box-sizing: border-box;
+  inline-size: space(48);
+  block-size: space(48);
+  border-radius: 50%;
+  color: var(--announcement-icon-color, var(--clr-background));
+  background-color: var(--announcement-accent, var(--clr-link));
+
+  @include breakpoint('md') {
+    --icon-size: #{space(32)};
+
+    inline-size: space(64);
+    block-size: space(64);
+    margin-inline-end: space(16);
+  }
+
+  @media (forced-colors: active) {
+    border: var(--bw-sm) solid CanvasText;
+  }
 }
 
+.announcement__text {
+  display: grid;
+  grid-column: 1 / -1;
+  gap: space(8);
+  min-inline-size: 0;
+
+  @include breakpoint('md') {
+    grid-column: 2;
+  }
+}
+
+.announcement__heading,
 .announcement__content {
-  flex: 1;
+  margin: 0;
+}
+
+.announcement__actions {
   display: flex;
-  flex-direction: column;
+  grid-column: 1 / -1;
+  flex-wrap: wrap;
+  gap: space(12);
+  align-items: center;
+  min-inline-size: 0;
 
-  .heading {
-    @include h4;
-
-    margin: 0 0 var(--spacing-md);
-    color: var(--color-primary-darker);
+  @include breakpoint('md') {
+    grid-column: 2;
   }
 
-  p {
-    margin: 0;
-    color: var(--color-text-body);
-    font-size: var(--font-size-small);
+  @include breakpoint('lg') {
+    grid-column: 3;
+    margin-inline-start: space(16);
   }
 }
 
-.announcement__action button {
-  font-size: var(--font-size-small);
+.announcement__close {
+  grid-area: 1 / -2;
+
+  // Keep the dismiss target's space while the button awaits enhancement.
+  min-inline-size: space(48);
+  min-block-size: space(48);
+
+  @include breakpoint('md') {
+    margin-inline-start: space(16);
+  }
 }
 
-/* Variants -- Default style for announcements */
-.announcement--default {
-  background-color: var(--announcement-background-default);
-}
+.announcement__close > .cta {
+  @include focus;
 
-.announcement--default .announcement__icon {
-  fill: var(--announcement-heading-default);
-}
+  gap: 0;
+  inline-size: space(48);
+  min-block-size: space(48);
 
-.announcement__content--default .heading {
-  color: var(--announcement-heading-default);
-}
+  &[hidden] {
+    display: none;
+  }
 
-.announcement__content--default p {
-  color: var(--color-text-body);
-}
-
-/* Variants -- Light style for announcements */
-.announcement--light {
-  background-color: var(--announcement-background-light);
-}
-
-.announcement--light .announcement__icon {
-  fill: var(--announcement-heading-dark);
-}
-
-.announcement__content--light .heading {
-  color: var(--announcement-heading-dark);
-}
-
-.announcement__content--light p {
-  color: var(--color-text-body);
-}
-
-/* Variants -- Dark style for announcements */
-.announcement--dark {
-  background-color: var(--announcement-background-dark);
-}
-
-.announcement--dark .announcement__icon {
-  fill: var(--announcement-heading-light);
-}
-
-.announcement__content--dark p,
-.announcement__content--dark .heading {
-  color: var(--announcement-heading-light);
-}
-
-.announcement__action--dark button[data-button-style='primary'],
-.announcement__action--dark button[data-button-style='primary']:hover,
-.announcement__action--dark button[data-button-style='primary']:focus {
-  color: var(--announcement-heading-dark);
-  background-color: var(--announcement-background-light);
+  @media (forced-colors: active) {
+    border-width: var(--bw-sm);
+  }
 }

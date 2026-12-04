@@ -1,0 +1,68 @@
+@use '../../base' as *;
+
+.gallery__offcanvas {
+  --offcanvas-modal-width: var(--content-width-wide, 80rem);
+
+  > .offcanvas__trigger:not([hidden]) {
+    position: relative;
+    display: block;
+    inline-size: 100%;
+  }
+
+  .offcanvas__trigger > .cta__label {
+    display: block;
+  }
+
+  .offcanvas__dialog:modal .media-box img {
+    // Reserve room for the dialog controls, padding, and a short caption and credit.
+    max-block-size: calc(100dvh - #{space(120)} - #{space(56)});
+    object-fit: contain;
+  }
+}
+
+.gallery__thumbnail {
+  overflow: hidden;
+  display: block;
+
+  img {
+    @include transition((filter, scale));
+
+    aspect-ratio: var(--gallery-image-ratio);
+    object-fit: cover;
+  }
+
+  .offcanvas__trigger:is(:hover, :focus-visible) & img {
+    filter: brightness(0.78);
+
+    @include motion-safe {
+      scale: 1.04;
+    }
+  }
+}
+
+.gallery__expand {
+  --icon-size: #{space(20)};
+
+  @include fade;
+
+  position: absolute;
+  inset-block-end: space(8);
+  inset-inline-end: space(8);
+  display: grid;
+  place-items: center;
+  inline-size: space(40);
+  block-size: space(40);
+  border-radius: var(--r-sm);
+  color: var(--clr-link);
+  color-scheme: var(--clr-scheme);
+  opacity: 0;
+  background-color: var(--clr-background);
+
+  .offcanvas__trigger:is(:hover, :focus-visible) & {
+    opacity: 1;
+  }
+
+  @media (hover: none) {
+    opacity: 1;
+  }
+}

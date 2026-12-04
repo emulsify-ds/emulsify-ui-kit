@@ -1,0 +1,18 @@
+// Libraries.
+@use './normalize.css';
+
+/* Box sizing rules */
+html {
+  box-sizing: border-box;
+}
+
+/* Set core body defaults */
+body {
+  margin: 0;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}

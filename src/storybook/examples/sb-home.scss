@@ -1,0 +1,43 @@
+@use '../../base' as *;
+
+.example {
+  color: var(--clr-body);
+  color-scheme: var(--clr-scheme);
+  background-color: var(--clr-background);
+}
+
+.example__footer {
+  color: var(--clr-body);
+  color-scheme: var(--clr-scheme);
+  background-color: var(--clr-background);
+}
+
+.example__footer-inner {
+  display: flex;
+  flex-wrap: wrap;
+  gap: space(24);
+  align-items: center;
+  box-sizing: border-box;
+  max-inline-size: var(--content-width-wide, 80rem);
+  margin-inline: auto;
+  padding: space(32);
+}
+
+.example__footer .social-nav__menu-list,
+.example__quick-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: space(8) space(16);
+}
+
+.example__quick-links {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  a {
+    display: inline-flex;
+    align-items: center;
+    min-block-size: space(24);
+  }
+}

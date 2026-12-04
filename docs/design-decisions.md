@@ -1,0 +1,123 @@
+# Emulsify UI Kit design decisions
+
+The kit supplies Twig components, Drupal Single Directory Component metadata, layout primitives, and a shared styling API. Compose the templates in Drupal, WordPress with Timber, or another Twig project and use Storybook to review components in isolation and in page examples.
+
+## Choose a layout
+
+Use `grid-tracks()` and `grid-column()` for different parts of one component, such as copy alongside media. The tracks stack below `md` and expand to 12 equal tracks by default. Assign a span and, where needed, a starting track. Keep the content in reading order when you position it visually.
+
+Use the Grid layout primitive for a collection of items that share a layout, such as a list of teasers. It adapts the items to its available width, up to the requested number of columns, and supports equal columns and focus layouts. Keep each item as a direct grid child. [Placement example](../src/storybook/guides/Placement.mdx) · [Grid template](../src/layout/grid/grid.twig)
+
+## Give sections a container
+
+Every section includes `@layout/container/container.twig` and passes its captured markup as `container__content`. Container defines the width, alignment, vertical rhythm, theme scope, and section anchor. These controls behave consistently whether a section contains a heading, media, or a collection. Forward the shared props and caller attributes through the include.
+
+Column content such as Teaser and Aside inherits the surrounding theme and placement. A nested Container would add another layer of spacing and width constraints. Container, Grid, and Placeholder are layout primitives included by path. The CLI installs them as a directory.
+
+## Keep headings with their content
+
+A component renders the heading that names its content and exposes its semantic level. This keeps the heading next to the content it describes and lets the component use the heading ID for its accessible name. Reuse Heading to choose the semantic level and visual type style independently. Page Title owns the page's `h1` when used as the page title. Choose a subordinate level for Hero and other sections on the same page. [Heading](../src/components/heading/heading.docs.js) · [Page Title](../src/components/page-title/page-title.docs.js)
+
+## Reuse index
+
+| Need | Component or primitive | How to choose |
+| --- | --- | --- |
+| Width, theme, spacing, and section boundaries | Container | Use it to give one section a shared width, theme, and outer spacing. |
+| Responsive columns | [Grid](../src/layout/grid/grid.docs.js), [placement mixins](#choose-a-layout) | Grid lays out repeated items with the same column rules. Use the placement mixins to assign spans and starting tracks to different parts of a component. |
+| Temporary layout content during development | Placeholder | Reserve a visible area for content while building a layout. |
+| A page heading or a section introduction | [Page Title](../src/components/page-title/page-title.docs.js), [Hero](../src/components/hero/hero.docs.js), [Banner](../src/components/banner/banner.docs.js) | Page Title renders the page’s `h1` and can show breadcrumbs. Hero provides a display heading and an optional tall layout. Banner puts media beside a contrasting copy panel in Color Block or places a panel in the section’s palette over an edge-to-edge decorative image or native video in Overlay. |
+| Site branding and navigation that can move into a drawer | Header and Logo | Header wraps the site navigation and its drawer. Logo renders the branding image and optional home link. |
+| Menu composition, page location, and paging | Navigation Base, Breadcrumbs, and Pager | Navigation Base supplies shared menu and toggle markup. Breadcrumbs render the current page’s ancestors. Pager links to other pages of results. |
+| Navigation links | [Main Navigation](../src/components/navigation/main/main.docs.js), [Link Group](../src/components/link-group/link-group.docs.js), [Social Navigation](../src/components/navigation/social/social.docs.js) | Main Navigation supports submenus and a compact toggle for primary site links. Link Group presents a flat list of CTA links. Social Navigation labels and lists social profiles. |
+| Search and form fields | Search and Forms | Search supplies a search field and submit control. Forms wraps other fields as a form with shared styles. |
+| Individual editorial content | Heading, Text, [Pull Quote](../src/components/pull-quote/pull-quote.docs.js), Code, Icon, and List | Heading sets a level and type style. Text holds formatted copy, including quotations in the flow of a longer field. Pull Quote highlights a short excerpt in a section with optional attribution and an image. Code renders source. Icon provides a symbol. List groups ordered or unordered items. |
+| A single link or action | [CTA](../src/components/cta/cta.docs.js), [plain link](../src/base/typography/_links.scss) | Use a plain link inside a sentence. CTA renders a prominent standalone link or an action button. |
+| A preview, destinations, or media | [Teaser](../src/components/teaser/teaser.docs.js), [Link Group](../src/components/link-group/link-group.docs.js), [Media Box](../src/components/media-box/media-box.docs.js) | Teaser previews one linked destination with a heading and summary. Link Group lists several destinations as CTA links. Media Box puts titled or introduced media below the copy. |
+| A responsive image with alternative text | Image | Use it when the only media needed is an image that can include a caption or credit. |
+| A collection of images | [Gallery](../src/components/gallery/gallery.docs.js), [Media Box](../src/components/media-box/media-box.docs.js) | Gallery offers a browsable slider or a grid with larger views. Media Box gives one image or video its own heading, introduction, and caption. |
+| A section with copy and media or actions | [Text with Media](../src/components/text-with-media/text-with-media.docs.js), [Media Box](../src/components/media-box/media-box.docs.js), [Callout](../src/components/callout/callout.docs.js) | Text with Media pairs copy with an image or video. Choose Side by Side for columns, Text Wrap for longer copy, or Spotlight for a short panel beside prominent media. Media Box puts the full introduction above the media. Callout gives one or two CTAs a dedicated section. |
+| Video, a widget, or a recording | [Video](../src/components/video/video.docs.js), [Embed](../src/components/embed/embed.docs.js), [Audio Player](../src/components/audio-player/audio-player.docs.js) | Video supports native playback with caption tracks or an embedded video player, with an optional image and play button over either player. Embed accepts a titled iframe or a trusted widget. Audio Player provides waveform seeking, native audio controls without JavaScript, and an optional transcript link. |
+| Labeled facts, resources, or supporting information | [Detail List](../src/components/detail-list/detail-list.docs.js), [Resource List](../src/components/resource-list/resource-list.docs.js), [Aside](../src/components/aside/aside.docs.js) | Detail List groups facts and their values in the main content. Resource List links to materials and displays optional date and file metadata. Aside groups supporting facts in a complementary landmark with optional actions. |
+| Data, facts, or metrics | [Table](../src/components/table/table.docs.js), [Detail List](../src/components/detail-list/detail-list.docs.js), [Stats Group](../src/components/stats-group/stats-group.docs.js) | Table compares data cells using row and column headers. Detail List associates values with labels. Stats Group arranges prominent labeled metrics in a responsive grid. |
+| Labels or topics attached to content | Tags | Group topic labels with optional links to related content. |
+| A notice or operation feedback | [Announcement](../src/components/announcement/announcement.docs.js), [Status](../src/components/status/status.docs.js) | Announcement gives an editorial message a full-width band with optional CTA links and a close button. Status announces feedback through a `status` or `alert` live region. |
+| Content controllable by the reader | [Accordion](../src/components/accordion/accordion.docs.js), [Tabs](../src/components/tabs/tabs.docs.js), [Offcanvas](../src/components/offcanvas/offcanvas.docs.js) | Accordion toggles panels independently. Tabs selects one panel at a time. Offcanvas opens a named dialog as a pane or modal. |
+
+For content previews that used Card in 1.x, choose Teaser's `card` style. [Migration guide](migration-2.0.md#card--teaser)
+
+## Share prop contracts
+
+Use a snake_case block prefix so required inputs, attributes, and slots remain scoped to the component.
+
+| Contract | Use |
+| --- | --- |
+| `<block>__heading`, `<block>__heading_level` | Supply the heading text and a semantic level, normally 2–6 for sections within a page. |
+| `<block>__ctas` | Render up to two `{ content, url, icon?, icon_position? }` items with CTA. Map `content` to `cta__text`. |
+| `<block>__image__*` | Forward the image source, text alternative, and responsive inputs to Image. |
+| `<block>__media_content` | Accept composed media through a slot. |
+| `<block>__width`, `<block>__theme`, `<block>__theme__variation`, `<block>__bg_color`, `<block>__spacing`, `<block>__id` | Pass section layout and theme choices to Container. Omitting the theme and variation inherits the enclosing theme. |
+| `<block>__container__modifiers` | Pass outer modifiers to `container__modifiers`. |
+| `<block>__base_class`, `<block>__blockname`, `<block>__modifiers`, `<block>__additional_classes`, `<block>__attributes` | Expose a stable map for classes and caller attributes. Prefix slot names and give them an ending such as `_content` to keep them distinct from props. |
+
+## Style with tokens
+
+The token build resolves the shared Tokens Studio sets into Sass maps, CSS custom properties, and Storybook preview data. Components inherit semantic color roles such as `--clr-body`, `--clr-background`, and `--clr-focus`. A theme supplies those roles in light and dark. The component keeps the same styles in either variation.
+
+Choose Cast Iron for neutral page surfaces, Sea Salt for a quieter blue section, and Blue Plate for a feature with a soft blue surface in light mode or deep blue in dark mode. Pilot Light pairs a warm cream surface with orange accents in light and a navy surface with orange text in dark. Pair the selected roles with their background. Use Waves or Contour for organic lines, Blueprint for a fading grid, or Dot Grid for an evenly spaced pattern. Keep textures decorative and verify that the text roles still reach 4.5:1 if you override the tint. The brand colors, wave tile, and blueprint pattern come from the Emulsify website. [Emulsify website source](https://github.com/emulsify-ds/emulsify-website)
+
+Use `space()` with a documented spacing value, `typography()` for a complete type style, and the Base mixins for focus and motion. Expose local custom properties when a component needs a scoped override. Use the existing role as its default so the override can be limited to one component or layout. Keep token changes in the source JSON and regenerate the Base files. [Base API](../AGENTS.md#base-api) · [Token build instructions](../README.md#rebuild-tokens-in-an-installed-theme)
+
+## Respond to available width
+
+A component can appear in a page region, a column, or a sidebar at the same viewport width. `breakpoint()` emits container queries by default so the component responds to its actual space. Find the nearest ancestor with `container-type: inline-size`, or add a wrapper when the component needs its own size context. A container query styles descendants of that container. Use `$media: true` for rules that depend on the viewport. [Breakpoint names and values](../AGENTS.md#base-api)
+
+## Place full-bleed media
+
+Set the section width to `full` when media should fill the available section width. Keep text on a readable track or inside its own content-width wrapper. Use Container's prefix or suffix slot for an edge-to-edge band next to a width-limited inner region. The page layout determines the space available to the section.
+
+Use Image's responsive sources and preserve the aspect ratio for informative media. Apply `object-fit: cover` when intentional cropping is safe, such as for decorative background video. Check the crop, captions, controls, and reflow in narrow contexts. [Hero styles](../src/components/hero/hero.scss) · [Container slots](../src/layout/container/container.docs.js)
+
+## Assemble attributes at each element
+
+The integration owns the incoming data. A Drupal template converts its Attribute object with `attributes.toArray()` and passes the plain map as `<block>__attributes` with an isolated context. The same map works with SDC object-prop validation. A Timber template passes an ordinary PHP array or Twig map. Empty maps are supported.
+
+Include component main templates by ID so Drupal can validate their props and attach their libraries. Emulsify CLI rewrites the kit's source prefix to the project's machine name. The suffix identifies the component even when its directory is grouped under Navigation or another folder. Keep layout primitives and partials on their Twig paths.
+
+The component never reads the generic variable. Twig extensions consume those attributes on their first call and can otherwise place them on a child or keep only the classes. A section forwards its map to Container so CMS classes, IDs, contextual links, and Layout Builder data stay on the outermost element. Its component classes belong on the inner element.
+
+Build a named map immediately before the element it describes. Fold caller classes into `bem()` before merging, because merging replaces the entire class entry. Pass one named map to `add_attributes()` so each renderer can use the same inputs. Use `null` for absent attributes.
+
+Use static `js-` classes for selectors because a theme can override the BEM base class. Keep data attributes for values, states, and variants. Use `once()` for initialization on initial page loads and Drupal AJAX attachments. [Twig conventions](../AGENTS.md#twig-conventions) · [Drupal wiring migration](migration-2.0.md#twig-attributes-and-classes)
+
+## Translate and resolve data in the integration
+
+Use Twig core syntax, `bem()`, and `add_attributes()` in the shared templates. Convert link objects to URL strings and pass resolved labels, data, or rendered slot content from the caller. Supply English defaults for UI labels in both the schema and Twig. The integration chooses the locale and passes translated labels, using Drupal translation or the WordPress text domain as appropriate.
+
+## Decide whether to use an npm package
+
+Start with native HTML and CSS, Drupal libraries, and small local behaviors. If a component needs a package, verify that it works with the build and accessibility requirements, declare it in the system manifest and `package.json`, and document it for consumers. The CLI installs declared packages when it installs the component. Audio Player uses `@arraypress/waveform-player` to add waveform seeking to a native audio player. [Component npm package guide](component-npm-packages.md)
+
+## Enhance with platform features
+
+The kit targets Baseline Widely available. Newer features enhance the existing experience where supported and keep the existing behavior elsewhere, without polyfills. [Browser support policy](../AGENTS.md#browser-support)
+
+| Feature | Where it is used | Without support |
+| --- | --- | --- |
+| `hidden="until-found"` and `beforematch` | Accordion and Tabs reveal matching collapsed content for browser search and text fragments. | Enhanced panels stay hidden until opened through their controls. With JavaScript disabled, all panels remain readable. |
+| `closedby="any"` | Modal Offcanvas uses native backdrop dismissal. | The Offcanvas click handler dismisses the modal. |
+| `overscroll-behavior` on non-scrolling boxes | Offcanvas contains scroll gestures at the backdrop and modal, even when the content fits. | The page can scroll behind the inert backdrop or non-scrolling dialog. Opening and closing retain the page's scroll position. The modal still makes the page inert. |
+| `fetchpriority` | Image forwards an optional hint, and Hero defaults to high. | The browser prioritizes images normally. A high-priority image still loads eagerly. |
+| `accent-color` | Forms tint native checkboxes and radio buttons. | The browser uses its own control accent. |
+| `text-wrap: balance` | Pull Quote balances the lines of a short quotation. | Quotes use normal wrapping. |
+| Image `sizes` with `auto` | Pull Quote uses the rendered width to select a source for its lazy-loaded image. | The browser uses the avatar or portrait size that follows `auto`. |
+| `@starting-style` | The Base motion API supplies the first frame for an entering element's transition. | The element appears in its final state. |
+| `transition-behavior: allow-discrete` | The Base transition mixin can opt in to timing discrete changes such as `display`. | Continuous transitions still work and discrete properties change immediately. |
+
+## New component checklist
+
+1. Run `npm run new:component -- <name>`. Append `--section` for a section that owns a Container. The scaffold creates the contract files, a render test, and the manifest entry.
+2. Reuse the shared prop contracts and components above. Add component dependencies to the manifest and define the markup, style, behaviors, and slot contract.
+3. Add one story with labelled controls for the component’s display options and a Testing checklist under Accessibility in its docs. Check the variants, keyboard and screen-reader behavior, reflow, light and dark contrast, and content with JavaScript disabled. [Storybook conventions](../AGENTS.md#storybook-conventions)
+4. Add behavior tests where applicable. Refresh the markup snapshots with `npm test -- --updateSnapshot --runTestsByPath tests/markup/markup.test.js` and review the changes.
+5. Run `npm run validate`, `npm run build`, `npm run storybook-build`, and `npm run a11y`. Check the built assets and verify the Drupal integration when the component depends on Drupal behavior.
+6. Record migration notes for changes to existing components. Commit with Conventional Commits and leave the Husky hooks enabled.

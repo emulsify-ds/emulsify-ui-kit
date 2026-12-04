@@ -1,129 +1,94 @@
-import embedTwig from './embed.twig';
-import { props } from './embed.component.yml';
-
-const embedData = props.properties;
-
 /**
- * Storybook Definition.
- *
- * Every embed source below uses a privacy-conscious or mock URL:
- * youtube-nocookie.com, player.vimeo.com, and OpenStreetMap's export
- * embed don't require API keys or set third-party cookies on load, and
- * the "Mock widget" option points at example.com purely to illustrate
- * markup shape.
+ * @file Presents the Embed component controls in Storybook.
  */
-const EMBED_SOURCES = {
-  'YouTube video (16:9)': embedData.embed_content.data,
-  'Vimeo video (square)':
-    '<iframe title="Sample square video" src="https://player.vimeo.com/video/76979871" width="640" height="640" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>',
-  'OpenStreetMap (4:3)':
-    '<iframe title="Map of central London" src="https://www.openstreetmap.org/export/embed.html?bbox=-0.489%2C51.28%2C0.236%2C51.686&amp;layer=mapnik" width="600" height="450" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>',
-  'Mock widget':
-    '<iframe title="Newsletter signup form" src="https://example.com/embed/newsletter-signup-form" width="600" height="450" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>',
+
+import { renderTwig } from '@emulsify/core/storybook';
+import { argsFromSchema } from '../../util/argsFromSchema.js';
+import {
+  createContainerThemeControls,
+  createContainerWidthControls,
+} from '../../util/storybookContainerControls.js';
+import schema from './embed.component.yml';
+import docs from './embed.docs.js';
+import template from './embed.twig';
+
+const widthControls = createContainerWidthControls({
+  componentName: 'Embed',
+  defaultWidth: schema.props.properties.embed__width.default,
+});
+const themeControls = createContainerThemeControls({ componentName: 'Embed' });
+const { embed__alignment, embed__ratio, ...fixture } = argsFromSchema(
+  schema.props,
+);
+const mapFixture = {
+  embed__heading: 'Find the library',
+  embed__title: 'Map of the library neighborhood',
+  embed__text: null,
+  embed__caption: 'The entrance faces the main street.',
+  embed__src:
+    'https://www.openstreetmap.org/export/embed.html?bbox=-0.133%2C51.517%2C-0.121%2C51.524&layer=mapnik',
 };
 
 export default {
   title: 'Components/Embed',
-  argTypes: {
-    heading: {
-      name: 'Heading',
-      control: 'text',
-    },
-    headingLevel: {
-      name: 'Heading level',
-      control: { type: 'select' },
-      options: ['1', '2', '3', '4', '5', '6'],
-    },
-    text: {
-      name: 'Introductory text',
-      control: 'text',
-    },
-    caption: {
-      name: 'Caption',
-      control: 'text',
-    },
-    source: {
-      name: 'Embed source',
-      control: { type: 'select' },
-      options: EMBED_SOURCES,
-    },
-    ratio: {
-      name: 'Aspect ratio',
-      control: { type: 'select' },
-      options: ['16-9', '4-3', '1-1', 'custom'],
-    },
-    ratioCustom: {
-      name: 'Custom ratio (used when ratio = "custom")',
-      control: 'text',
-    },
-    width: {
-      name: 'Container width',
-      control: { type: 'select' },
-      options: {
-        Compressed: 'compressed',
-        Standard: 'standard',
-        Extended: 'extended',
-        Max: 'max',
-        Full: 'full',
-      },
-    },
-    alignment: {
-      name: 'Container alignment',
-      control: { type: 'select' },
-      options: ['left', 'center', 'right'],
-    },
-    theme: {
-      name: 'Container theme',
-      control: { type: 'select' },
-      options: { Default: '', Inverse: 'inverse' },
-    },
-    backgroundColor: {
-      name: 'Container background',
-      control: 'boolean',
+  tags: ['autodocs'],
+  parameters: {
+    docs,
+    percy: {
+      additionalSnapshots: [
+        {
+          name: 'Components/Embed: Map',
+          args: { embedSource: 'map', embed__ratio: '4-3' },
+        },
+      ],
     },
   },
+  render: renderTwig(({ width, theme, themeVariation, embedSource, ...args }) =>
+    template({
+      ...fixture,
+      ...(embedSource === 'map' ? mapFixture : {}),
+      ...args,
+      embed__width: width,
+      embed__theme: theme,
+      embed__theme__variation: themeVariation,
+      embed__bg_color: true,
+    }),
+  ),
   args: {
-    heading: embedData.embed__heading.data,
-    headingLevel: embedData.embed__heading_level.data,
-    text: embedData.embed__text.data,
-    caption: embedData.embed__caption.data,
-    source: EMBED_SOURCES['YouTube video (16:9)'],
-    ratio: '16-9',
-    ratioCustom: embedData.embed__ratio_custom.data,
-    width: embedData.embed__width.data,
-    alignment: embedData.embed__alignment.data,
-    theme: '',
-    backgroundColor: false,
+    ...widthControls.args,
+    ...themeControls.args,
+    embed__alignment,
+    embed__ratio,
+    embedSource: 'video',
+  },
+  argTypes: {
+    ...widthControls.argTypes,
+    ...themeControls.argTypes,
+    embed__alignment: {
+      name: 'Embed Alignment',
+      control: {
+        type: 'select',
+        labels: { left: 'Left', center: 'Center', right: 'Right' },
+      },
+      options: ['left', 'center', 'right'],
+      table: { category: 'Appearance' },
+    },
+    embed__ratio: {
+      name: 'Aspect Ratio',
+      control: {
+        type: 'select',
+        labels: { '16-9': '16:9', '4-3': '4:3', '1-1': '1:1' },
+      },
+      options: ['16-9', '4-3', '1-1'],
+      table: { category: 'Appearance' },
+    },
+    embedSource: {
+      name: 'Embed Source',
+      control: { type: 'select', labels: { video: 'Video', map: 'Map' } },
+      options: ['video', 'map'],
+      table: { category: 'Content' },
+    },
   },
 };
 
-// A single, controls-driven example. Use the Controls panel to explore
-// aspect ratios (16:9, 4:3, 1:1, custom), embed sources (video/map/mock
-// widget), container width/alignment/theme/background, and to confirm
-// no heading/intro wrapper renders when heading and text are cleared.
-export const embed = ({
-  heading,
-  headingLevel,
-  text,
-  caption,
-  source,
-  ratio,
-  ratioCustom,
-  width,
-  alignment,
-  theme,
-  backgroundColor,
-}) =>
-  embedTwig({
-    embed__heading: heading,
-    embed__heading_level: headingLevel,
-    embed__text: text,
-    embed__caption: caption,
-    embed_content: source,
-    embed__ratio: ratio,
-    embed__ratio_custom: ratioCustom,
-    embed__width: width,
-    embed__alignment: alignment,
-    embed__theme: theme,
-    embed__bg_color: backgroundColor,
-  });
+export const Embed = {};

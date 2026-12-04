@@ -1,0 +1,289 @@
+$schema: https://git.drupalcode.org/project/drupal/-/raw/HEAD/core/assets/schemas/v1/metadata.schema.json
+name: Gallery
+description: A responsive collection of images with larger views.
+group: Components
+status: stable
+libraryOverrides:
+  js:
+    gallery.js:
+      attributes:
+        type: module
+  dependencies: [core/drupal, core/once]
+props:
+  type: object
+  properties:
+    gallery__heading:
+      type: [string, 'null']
+      title: Heading
+      description: Optional heading that names the gallery.
+      examples: ['Image gallery']
+    gallery__heading_level:
+      type: [integer, 'null']
+      title: Heading level
+      description: Semantic level of the gallery heading.
+      enum: [2, 3, 4, 5, 6, null]
+      default: 2
+    gallery__text:
+      type: [string, 'null']
+      title: Introduction
+      description: Optional text above the images.
+      default: null
+    gallery__label:
+      type: [string, 'null']
+      title: Gallery label
+      description: Accessible name when the gallery has no heading.
+      default: 'Image gallery'
+    gallery__type:
+      type: [string, 'null']
+      title: Type
+      description: Display the images as a grid or a slider.
+      enum: [grid, slider, null]
+      default: grid
+    gallery__items:
+      type: [array, 'null']
+      title: Images
+      description: Images with optional responsive sources, thumbnails, captions, and credits.
+      default: []
+      items:
+        type: object
+        required: [image__src, image__alt]
+        properties:
+          image__src:
+            type: string
+            title: Image source
+            description: URL of the larger image.
+            minLength: 1
+          image__alt:
+            type: string
+            title: Alternative text
+            description: Description of the image.
+            pattern: '\S'
+          image__srcset:
+            type: [string, 'null']
+            title: Image source set
+            description: Responsive candidates for the image.
+          image__width:
+            type: [integer, 'null']
+            title: Image width
+            description: Intrinsic width of the image in pixels.
+            minimum: 1
+          image__height:
+            type: [integer, 'null']
+            title: Image height
+            description: Intrinsic height of the image in pixels.
+            minimum: 1
+          image__caption:
+            type: [string, 'null']
+            title: Image caption
+            description: Visible caption for the image.
+          image__credit:
+            type: [string, 'null']
+            title: Image credit
+            description: Visible source or copyright credit for the image.
+          thumbnail__src:
+            type: [string, 'null']
+            title: Thumbnail source
+            description: URL of the thumbnail. Omit to use the larger image source.
+          thumbnail__srcset:
+            type: [string, 'null']
+            title: Thumbnail source set
+            description: Responsive candidates for the thumbnail. Omit to use the image source set.
+          thumbnail__width:
+            type: [integer, 'null']
+            title: Thumbnail width
+            description: Intrinsic width of the thumbnail in pixels. Omit to use the image width.
+            minimum: 1
+          thumbnail__height:
+            type: [integer, 'null']
+            title: Thumbnail height
+            description: Intrinsic height of the thumbnail in pixels. Omit to use the image height.
+            minimum: 1
+      examples:
+        - - image__src: assets/images/example/basic-camera-image.png
+            image__alt: A film camera on a tripod
+            image__width: 847
+            image__height: 451
+            image__caption: A camera set up for a location shoot.
+    gallery__image_ratio:
+      type: [string, 'null']
+      title: Image ratio
+      description: Crop thumbnails and slide images to an aspect ratio or retain their original proportions.
+      enum: ['1:1', '4:3', '16:9', original, null]
+      default: '4:3'
+    gallery__columns:
+      type: [integer, 'null']
+      title: Grid columns
+      description: Maximum number of columns in the responsive grid.
+      enum: [2, 3, 4, 5, 6, null]
+      default: 3
+    gallery__slides_per_view:
+      type: [integer, 'null']
+      title: Slides per view
+      description: Maximum visible slides on a wide slider. Narrower slider widths show one or two slides.
+      enum: [1, 2, 3, 4, 5, 6, null]
+      default: 3
+    gallery__controls:
+      type: [string, 'null']
+      title: Slider controls
+      description: Place the previous and next buttons beside the slider or below it, or omit them.
+      enum: [none, inline, stacked, null]
+      default: inline
+    gallery__pager:
+      type: [string, 'null']
+      title: Slider pager
+      description: Show a position fraction, a button for each slide, or no visible pager.
+      enum: [none, current-total, active-state, null]
+      default: none
+    gallery__loop:
+      type: [boolean, 'null']
+      title: Loop
+      description: Wrap around the slider when there are enough images to loop.
+      default: false
+    gallery__autoplay:
+      type: [boolean, 'null']
+      title: Autoplay
+      description: Advance automatically when motion is allowed, with a pause control and holds for hover, focus, and hidden tabs.
+      default: false
+    gallery__autoplay_delay:
+      type: [integer, 'null']
+      title: Autoplay delay
+      description: Milliseconds between automatic slide changes.
+      minimum: 1000
+      default: 5000
+    gallery__previous_label:
+      type: [string, 'null']
+      title: Previous label
+      description: Accessible name of the previous-slide button.
+      default: 'Previous slide'
+    gallery__next_label:
+      type: [string, 'null']
+      title: Next label
+      description: Accessible name of the next-slide button.
+      default: 'Next slide'
+    gallery__pause_label:
+      type: [string, 'null']
+      title: Pause label
+      description: Accessible name of the button that pauses automatic rotation.
+      default: 'Pause automatic slide rotation'
+    gallery__play_label:
+      type: [string, 'null']
+      title: Play label
+      description: Accessible name of the button that starts automatic rotation.
+      default: 'Start automatic slide rotation'
+    gallery__slide_label:
+      type: [string, 'null']
+      title: Slide name
+      description: Accessible slide name with @index for the position and @total for the number of images.
+      default: '@index of @total'
+    gallery__pager_label:
+      type: [string, 'null']
+      title: Pager button label
+      description: Accessible name of an active-state pager button with @slide for the destination.
+      default: 'Go to slide @slide'
+    gallery__status_label:
+      type: [string, 'null']
+      title: Slider status label
+      description: Live status after a slide change with @current for the position and @total for the number of images.
+      default: 'Slide @current of @total'
+    gallery__keyboard_label:
+      type: [string, 'null']
+      title: Slider keyboard label
+      description: Accessible name and instructions for the focusable slider viewport.
+      default: 'Slide navigation. Use left and right arrow keys to move between slides.'
+    gallery__open_label:
+      type: [string, 'null']
+      title: Larger view label
+      description: Action text read before the thumbnail description.
+      default: 'View larger image'
+    gallery__close_label:
+      type: [string, 'null']
+      title: Close label
+      description: Label of the button that closes a larger view.
+      default: 'Close'
+    gallery__width:
+      type: [string, 'null']
+      title: Width
+      description: Maximum width of the layout container.
+      enum: [narrow, content, wide, full, null]
+      default: wide
+    gallery__theme:
+      type: [string, 'null']
+      title: Theme
+      description: Named theme. Omit both theme props to inherit the surrounding theme.
+      enum: [cast-iron, sea-salt, blue-plate, pilot-light, null]
+    gallery__theme__variation:
+      type: [string, 'null']
+      title: Theme variation
+      description: Section theme variation. Omit to inherit.
+      enum: [light, dark, null]
+    gallery__bg_color:
+      type: [boolean, 'null']
+      title: Background
+      description: Paint the section with the active theme background.
+      default: false
+    gallery__spacing:
+      type: [string, 'null']
+      title: Spacing
+      description: Section padding multiplier. An edge variant applies that multiplier to the named edge, with normal padding on the opposite edge.
+      default: one
+      enum:
+        - none
+        - quarter
+        - half
+        - one
+        - two
+        - three
+        - four
+        - none-top
+        - quarter-top
+        - half-top
+        - one-top
+        - two-top
+        - three-top
+        - four-top
+        - none-bottom
+        - quarter-bottom
+        - half-bottom
+        - one-bottom
+        - two-bottom
+        - three-bottom
+        - four-bottom
+        - null
+    gallery__id:
+      type: [string, 'null']
+      title: ID
+      description: Stable unique suffix for the section, heading, and gallery controls.
+      pattern: '^\S+$'
+      default: null
+    gallery__container__modifiers:
+      type: [array, 'null']
+      title: Container modifiers
+      description: BEM modifiers for the layout container.
+      items:
+        type: string
+      default: []
+    gallery__blockname:
+      type: [string, 'null']
+      title: Parent block
+      description: Optional parent BEM block name.
+    gallery__modifiers:
+      type: [array, 'null']
+      title: Modifiers
+      description: BEM modifiers for the gallery wrapper.
+      items:
+        type: string
+    gallery__additional_classes:
+      type: [array, 'null']
+      title: Classes
+      description: Additional classes for the gallery wrapper.
+      items:
+        type: string
+    gallery__base_class:
+      type: [string, 'null']
+      title: Base class
+      description: Optional BEM base class for the component.
+      default: gallery
+    gallery__attributes:
+      type: [object, 'null']
+      title: Attributes
+      description: Additional HTML attributes for the outer container.

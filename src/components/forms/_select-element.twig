@@ -1,29 +1,31 @@
 {#
-/**
- * @file
- * Theme override for a select element.
- *
- * Available variables:
- * - attributes: HTML attributes for the select tag.
- * - options: The option element children.
- *
- * @see template_preprocess_select()
- */
-#}
-{% spaceless %}
-  <div class="form-item__dropdown">
-    <select{{ attributes.addClass('form-item__select') }}>
-      {% for option in options %}
-        {% if option.type == 'optgroup' %}
-          <optgroup label="{{ option.label }}">
-            {% for sub_option in option.options %}
-              <option value="{{ sub_option.value }}"{{ sub_option.selected ? ' selected="selected"' }}>{{ sub_option.label }}</option>
-            {% endfor %}
-          </optgroup>
-        {% elseif option.type == 'option' %}
-          <option value="{{ option.value }}"{{ option.selected ? ' selected="selected"' }}>{{ option.label }}</option>
-        {% endif %}
-      {% endfor %}
-    </select>
-  </div>
-{% endspaceless %}
+ # Renders a native select and its options.
+ # - select__attributes: Plain HTML attribute map for the select.
+ # - options: Plain list of choices. An option has type, value, label, and
+ #   selected keys. An optgroup has type, label, and a nested options list.
+ #}
+{% set select__dropdown_attributes = {class: bem('form-item__dropdown')} %}
+<div {{ add_attributes(select__dropdown_attributes) }}>
+  {% set select__attributes = select__attributes|default([]) %}
+  {% set select__classes = select__attributes.class|default([]) %}
+  {% if select__classes is not iterable %}
+    {% set select__classes = [select__classes] %}
+  {% endif %}
+  {% set select__attributes = select__attributes|merge({class: bem('form-item__select', [], null, select__classes)}) %}
+  <select {{ add_attributes(select__attributes) }}>
+    {% for option in options %}
+      {% if option.type == 'optgroup' %}
+        {% set select__group_attributes = {class: bem(null), label: option.label} %}
+        <optgroup {{ add_attributes(select__group_attributes) }}>
+          {% for sub_option in option.options %}
+            {% set select__option_attributes = {class: bem(null), value: sub_option.value is same as('') ? true : sub_option.value, selected: sub_option.selected ? 'selected' : null} %}
+            <option {{ add_attributes(select__option_attributes) }}>{{ sub_option.label }}</option>
+          {% endfor %}
+        </optgroup>
+      {% elseif option.type == 'option' %}
+        {% set select__option_attributes = {class: bem(null), value: option.value is same as('') ? true : option.value, selected: option.selected ? 'selected' : null} %}
+        <option {{ add_attributes(select__option_attributes) }}>{{ option.label }}</option>
+      {% endif %}
+    {% endfor %}
+  </select>
+</div>
