@@ -39210,6 +39210,739 @@ exports[`src/components/embed/embed.component.yml schema args 1`] = `
 </DocumentFragment>
 `;
 
+exports[`src/components/forms/form-input/form-input.component.yml CMS attributes 1`] = `
+<DocumentFragment>
+  <div
+    class="contextual-region form-input"
+    data-cms-region="provided"
+    id="cms-region"
+  >
+    <div
+      class="form-item form-type-text js-form-item js-form-type-text"
+    >
+      <label
+        class="form-item__label"
+        for="field"
+      >
+        Full name
+      </label>
+      <input
+        class="form-item__textfield"
+        id="field"
+        name="field"
+        type="text"
+      />
+    </div>
+  </div>
+</DocumentFragment>
+`;
+
+exports[`src/components/forms/form-input/form-input.component.yml base_class = renamed 1`] = `
+<DocumentFragment>
+  <div
+    class="renamed"
+  >
+    <div
+      class="form-item form-type-text js-form-item js-form-type-text"
+    >
+      <label
+        class="form-item__label"
+        for="field"
+      >
+        Full name
+      </label>
+      <input
+        class="form-item__textfield"
+        id="field"
+        name="field"
+        type="text"
+      />
+    </div>
+  </div>
+</DocumentFragment>
+`;
+
+exports[`src/components/forms/form-input/form-input.component.yml blockname = parent 1`] = `
+<DocumentFragment>
+  <div
+    class="form-input parent__form-input"
+  >
+    <div
+      class="form-item form-type-text js-form-item js-form-type-text"
+    >
+      <label
+        class="form-item__label"
+        for="field"
+      >
+        Full name
+      </label>
+      <input
+        class="form-item__textfield"
+        id="field"
+        name="field"
+        type="text"
+      />
+    </div>
+  </div>
+</DocumentFragment>
+`;
+
+exports[`src/components/forms/form-input/form-input.component.yml form_input__style = "default" 1`] = `
+<DocumentFragment>
+  <div
+    class="form-input"
+  >
+    <div
+      class="form-item form-type-text js-form-item js-form-type-text"
+    >
+      <label
+        class="form-item__label"
+        for="field"
+      >
+        Full name
+      </label>
+      <input
+        class="form-item__textfield"
+        id="field"
+        name="field"
+        type="text"
+      />
+    </div>
+  </div>
+</DocumentFragment>
+`;
+
+exports[`src/components/forms/form-input/form-input.component.yml form_input__style = "tiles" 1`] = `
+<DocumentFragment>
+  <div
+    class="form-input"
+  >
+    <div
+      class="form-item form-type-text js-form-item js-form-type-text"
+    >
+      <label
+        class="form-item__label"
+        for="field"
+      >
+        Full name
+      </label>
+      <input
+        class="form-item__textfield"
+        id="field"
+        name="field"
+        type="text"
+      />
+    </div>
+  </div>
+</DocumentFragment>
+`;
+
+exports[`src/components/forms/form-input/form-input.component.yml form_input__style = null 1`] = `
+<DocumentFragment>
+  <div
+    class="form-input"
+  >
+    <div
+      class="form-item form-type-text js-form-item js-form-type-text"
+    >
+      <label
+        class="form-item__label"
+        for="field"
+      >
+        Full name
+      </label>
+      <input
+        class="form-item__textfield"
+        id="field"
+        name="field"
+        type="text"
+      />
+    </div>
+  </div>
+</DocumentFragment>
+`;
+
+exports[`src/components/forms/form-input/form-input.component.yml form_input__type = "checkbox" 1`] = `
+<DocumentFragment>
+  <div
+    class="form-input"
+  >
+    <div
+      class="form-item form-type-checkbox js-form-item js-form-type-checkbox"
+    >
+      <input
+        class="form-item__textfield"
+        id="field"
+        name="field"
+        type="checkbox"
+        value="1"
+      />
+      <label
+        class="form-item__label option"
+        for="field"
+      >
+        Full name
+      </label>
+    </div>
+  </div>
+</DocumentFragment>
+`;
+
+exports[`src/components/forms/form-input/form-input.component.yml form_input__type = "checkboxes" 1`] = `
+<DocumentFragment>
+  <div
+    class="form-input"
+  >
+    <fieldset
+      class="form-fieldset form-item form-wrapper js-form-item js-form-wrapper"
+      id="field"
+    >
+      <legend>
+        <span>
+          Full name
+        </span>
+      </legend>
+      <div
+        class="form-item--checkboxes"
+      >
+         
+      </div>
+    </fieldset>
+  </div>
+</DocumentFragment>
+`;
+
+exports[`src/components/forms/form-input/form-input.component.yml form_input__type = "color" 1`] = `
+<DocumentFragment>
+  <div
+    class="form-input"
+  >
+    <div
+      class="form-item form-type-color js-form-item js-form-type-color"
+    >
+      <label
+        class="form-item__label"
+        for="field"
+      >
+        Full name
+      </label>
+      <input
+        class="form-item__textfield"
+        id="field"
+        name="field"
+        type="color"
+      />
+    </div>
+  </div>
+</DocumentFragment>
+`;
+
+exports[`src/components/forms/form-input/form-input.component.yml form_input__type = "date" 1`] = `
+<DocumentFragment>
+  <div
+    class="form-input"
+  >
+    <div
+      class="form-item form-type-date js-form-item js-form-type-date"
+    >
+      <label
+        class="form-item__label"
+        for="field"
+      >
+        Full name
+      </label>
+      <input
+        class="form-item__textfield"
+        id="field"
+        name="field"
+        type="date"
+      />
+    </div>
+  </div>
+</DocumentFragment>
+`;
+
+exports[`src/components/forms/form-input/form-input.component.yml form_input__type = "datetime-local" 1`] = `
+<DocumentFragment>
+  <div
+    class="form-input"
+  >
+    <div
+      class="form-item form-type-datetime-local js-form-item js-form-type-datetime-local"
+    >
+      <label
+        class="form-item__label"
+        for="field"
+      >
+        Full name
+      </label>
+      <input
+        class="form-item__textfield"
+        id="field"
+        name="field"
+        type="datetime-local"
+      />
+    </div>
+  </div>
+</DocumentFragment>
+`;
+
+exports[`src/components/forms/form-input/form-input.component.yml form_input__type = "email" 1`] = `
+<DocumentFragment>
+  <div
+    class="form-input"
+  >
+    <div
+      class="form-item form-type-email js-form-item js-form-type-email"
+    >
+      <label
+        class="form-item__label"
+        for="field"
+      >
+        Full name
+      </label>
+      <input
+        class="form-item__textfield"
+        id="field"
+        name="field"
+        type="email"
+      />
+    </div>
+  </div>
+</DocumentFragment>
+`;
+
+exports[`src/components/forms/form-input/form-input.component.yml form_input__type = "file" 1`] = `
+<DocumentFragment>
+  <div
+    class="form-input"
+  >
+    <div
+      class="form-item form-type-file js-form-item js-form-type-file"
+    >
+      <label
+        class="form-item__label"
+        for="field"
+      >
+        Full name
+      </label>
+      <input
+        class="form-item__textfield"
+        id="field"
+        name="field"
+        type="file"
+      />
+    </div>
+  </div>
+</DocumentFragment>
+`;
+
+exports[`src/components/forms/form-input/form-input.component.yml form_input__type = "month" 1`] = `
+<DocumentFragment>
+  <div
+    class="form-input"
+  >
+    <div
+      class="form-item form-type-month js-form-item js-form-type-month"
+    >
+      <label
+        class="form-item__label"
+        for="field"
+      >
+        Full name
+      </label>
+      <input
+        class="form-item__textfield"
+        id="field"
+        name="field"
+        type="month"
+      />
+    </div>
+  </div>
+</DocumentFragment>
+`;
+
+exports[`src/components/forms/form-input/form-input.component.yml form_input__type = "number" 1`] = `
+<DocumentFragment>
+  <div
+    class="form-input"
+  >
+    <div
+      class="form-item form-type-number js-form-item js-form-type-number"
+    >
+      <label
+        class="form-item__label"
+        for="field"
+      >
+        Full name
+      </label>
+      <input
+        class="form-item__textfield"
+        id="field"
+        name="field"
+        type="number"
+      />
+    </div>
+  </div>
+</DocumentFragment>
+`;
+
+exports[`src/components/forms/form-input/form-input.component.yml form_input__type = "password" 1`] = `
+<DocumentFragment>
+  <div
+    class="form-input"
+  >
+    <div
+      class="form-item form-type-password js-form-item js-form-type-password"
+    >
+      <label
+        class="form-item__label"
+        for="field"
+      >
+        Full name
+      </label>
+      <input
+        class="form-item__textfield"
+        id="field"
+        name="field"
+        type="password"
+      />
+    </div>
+  </div>
+</DocumentFragment>
+`;
+
+exports[`src/components/forms/form-input/form-input.component.yml form_input__type = "radios" 1`] = `
+<DocumentFragment>
+  <div
+    class="form-input"
+  >
+    <fieldset
+      class="form-fieldset form-item form-wrapper js-form-item js-form-wrapper"
+      id="field"
+    >
+      <legend>
+        <span>
+          Full name
+        </span>
+      </legend>
+      <div
+        class="form-item--radio form-radios"
+      >
+         
+      </div>
+    </fieldset>
+  </div>
+</DocumentFragment>
+`;
+
+exports[`src/components/forms/form-input/form-input.component.yml form_input__type = "range" 1`] = `
+<DocumentFragment>
+  <div
+    class="form-input"
+  >
+    <div
+      class="form-item form-type-range js-form-item js-form-type-range"
+    >
+      <label
+        class="form-item__label"
+        for="field"
+      >
+        Full name
+      </label>
+      <input
+        class="form-item__textfield"
+        id="field"
+        name="field"
+        type="range"
+      />
+    </div>
+  </div>
+</DocumentFragment>
+`;
+
+exports[`src/components/forms/form-input/form-input.component.yml form_input__type = "search" 1`] = `
+<DocumentFragment>
+  <div
+    class="form-input"
+  >
+    <div
+      class="form-item form-type-search js-form-item js-form-type-search"
+    >
+      <label
+        class="form-item__label"
+        for="field"
+      >
+        Full name
+      </label>
+      <input
+        class="form-item__textfield"
+        id="field"
+        name="field"
+        type="search"
+      />
+    </div>
+  </div>
+</DocumentFragment>
+`;
+
+exports[`src/components/forms/form-input/form-input.component.yml form_input__type = "select" 1`] = `
+<DocumentFragment>
+  <div
+    class="form-input"
+  >
+    <div
+      class="form-item form-type-select js-form-item js-form-type-select"
+    >
+      <label
+        class="form-item__label"
+        for="field"
+      >
+        Full name
+      </label>
+      <div
+        class="form-item__dropdown"
+      >
+        <select
+          class="form-item__select"
+          id="field"
+          name="field"
+        />
+      </div>
+    </div>
+  </div>
+</DocumentFragment>
+`;
+
+exports[`src/components/forms/form-input/form-input.component.yml form_input__type = "switch" 1`] = `
+<DocumentFragment>
+  <div
+    class="form-input"
+  >
+    <div
+      class="form-item form-type-checkbox js-form-item js-form-type-checkbox"
+    >
+      <input
+        class="form-item__textfield"
+        id="field"
+        name="field"
+        role="switch"
+        switch=""
+        type="checkbox"
+        value="1"
+      />
+      <label
+        class="form-item__label option"
+        for="field"
+      >
+        Full name
+      </label>
+    </div>
+  </div>
+</DocumentFragment>
+`;
+
+exports[`src/components/forms/form-input/form-input.component.yml form_input__type = "tel" 1`] = `
+<DocumentFragment>
+  <div
+    class="form-input"
+  >
+    <div
+      class="form-item form-type-tel js-form-item js-form-type-tel"
+    >
+      <label
+        class="form-item__label"
+        for="field"
+      >
+        Full name
+      </label>
+      <input
+        class="form-item__textfield"
+        id="field"
+        name="field"
+        type="tel"
+      />
+    </div>
+  </div>
+</DocumentFragment>
+`;
+
+exports[`src/components/forms/form-input/form-input.component.yml form_input__type = "text" 1`] = `
+<DocumentFragment>
+  <div
+    class="form-input"
+  >
+    <div
+      class="form-item form-type-text js-form-item js-form-type-text"
+    >
+      <label
+        class="form-item__label"
+        for="field"
+      >
+        Full name
+      </label>
+      <input
+        class="form-item__textfield"
+        id="field"
+        name="field"
+        type="text"
+      />
+    </div>
+  </div>
+</DocumentFragment>
+`;
+
+exports[`src/components/forms/form-input/form-input.component.yml form_input__type = "textarea" 1`] = `
+<DocumentFragment>
+  <div
+    class="form-input"
+  >
+    <div
+      class="form-item form-type-textarea js-form-item js-form-type-textarea"
+    >
+      <label
+        class="form-item__label"
+        for="field"
+      >
+        Full name
+      </label>
+      <div>
+        <textarea
+          class="form-item__textarea form-item__textfield"
+          id="field"
+          name="field"
+        />
+      </div>
+    </div>
+  </div>
+</DocumentFragment>
+`;
+
+exports[`src/components/forms/form-input/form-input.component.yml form_input__type = "time" 1`] = `
+<DocumentFragment>
+  <div
+    class="form-input"
+  >
+    <div
+      class="form-item form-type-time js-form-item js-form-type-time"
+    >
+      <label
+        class="form-item__label"
+        for="field"
+      >
+        Full name
+      </label>
+      <input
+        class="form-item__textfield"
+        id="field"
+        name="field"
+        type="time"
+      />
+    </div>
+  </div>
+</DocumentFragment>
+`;
+
+exports[`src/components/forms/form-input/form-input.component.yml form_input__type = "url" 1`] = `
+<DocumentFragment>
+  <div
+    class="form-input"
+  >
+    <div
+      class="form-item form-type-url js-form-item js-form-type-url"
+    >
+      <label
+        class="form-item__label"
+        for="field"
+      >
+        Full name
+      </label>
+      <input
+        class="form-item__textfield"
+        id="field"
+        name="field"
+        type="url"
+      />
+    </div>
+  </div>
+</DocumentFragment>
+`;
+
+exports[`src/components/forms/form-input/form-input.component.yml form_input__type = "week" 1`] = `
+<DocumentFragment>
+  <div
+    class="form-input"
+  >
+    <div
+      class="form-item form-type-week js-form-item js-form-type-week"
+    >
+      <label
+        class="form-item__label"
+        for="field"
+      >
+        Full name
+      </label>
+      <input
+        class="form-item__textfield"
+        id="field"
+        name="field"
+        type="week"
+      />
+    </div>
+  </div>
+</DocumentFragment>
+`;
+
+exports[`src/components/forms/form-input/form-input.component.yml form_input__type = null 1`] = `
+<DocumentFragment>
+  <div
+    class="form-input"
+  >
+    <div
+      class="form-item form-type-text js-form-item js-form-type-text"
+    >
+      <label
+        class="form-item__label"
+        for="field"
+      >
+        Full name
+      </label>
+      <input
+        class="form-item__textfield"
+        id="field"
+        name="field"
+        type="text"
+      />
+    </div>
+  </div>
+</DocumentFragment>
+`;
+
+exports[`src/components/forms/form-input/form-input.component.yml schema args 1`] = `
+<DocumentFragment>
+  <div
+    class="form-input"
+  >
+    <div
+      class="form-item form-type-text js-form-item js-form-type-text"
+    >
+      <label
+        class="form-item__label"
+        for="field"
+      >
+        Full name
+      </label>
+      <input
+        class="form-item__textfield"
+        id="field"
+        name="field"
+        type="text"
+      />
+    </div>
+  </div>
+</DocumentFragment>
+`;
+
 exports[`src/components/forms/forms.component.yml CMS attributes 1`] = `
 <DocumentFragment>
   <form

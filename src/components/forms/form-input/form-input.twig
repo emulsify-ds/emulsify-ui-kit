@@ -1,0 +1,156 @@
+{#
+ # A labeled native form control or choice group with optional help and validation.
+ #
+ # Props:
+ # - form_input__type: Native control or choice group to render.
+ # - form_input__style: Display style for checkbox and radio groups.
+ # - form_input__label: Text that identifies the control or choice group.
+ # - form_input__show_label: Whether the label or legend is visible.
+ # - form_input__name: Name submitted with the field.
+ # - form_input__id: Unique control ID. Omit to derive it from the name.
+ # - form_input__value: Initial field value. Use true to check a checkbox or switch.
+ # - form_input__placeholder: Example text for fields that accept a placeholder.
+ # - form_input__help: Optional instructions associated with the field.
+ # - form_input__error: Optional validation message associated with the field.
+ # - form_input__required: Whether the field is required.
+ # - form_input__disabled: Whether the field is disabled.
+ # - form_input__readonly: Whether supported inputs can be read and submitted without editing.
+ # - form_input__multiple: Whether a select or file field accepts multiple values.
+ # - form_input__options: Choices for selects, checkboxes, and radios.
+ # - form_input__autocomplete: Native autocomplete tokens for the control.
+ # - form_input__min: Minimum value for an input that supports bounds.
+ # - form_input__max: Maximum value for an input that supports bounds.
+ # - form_input__step: Step increment or any for an input that supports steps.
+ # - form_input__rows: Initial height of a textarea in lines.
+ # - form_input__accept: File extensions and media types accepted by a file input.
+ # - form_input__required_label: Text appended to the label or legend when the field is required.
+ # - form_input__blockname: An optional BEM parent block.
+ # - form_input__modifiers: BEM modifiers applied to the field wrapper.
+ # - form_input__additional_classes: CSS classes applied to the field wrapper.
+ # - form_input__base_class: Optional BEM base class for the field wrapper.
+ # - form_input__attributes: HTML attributes applied to the field wrapper.
+ #}
+
+{% set types = ['text', 'email', 'password', 'tel', 'url', 'search', 'number', 'date', 'time', 'datetime-local', 'month', 'week', 'color', 'range', 'file', 'textarea', 'select', 'checkbox', 'switch', 'checkboxes', 'radios'] %}
+{% set type = form_input__type in types ? form_input__type : 'text' %}
+{% set name = form_input__name|default('field') %}
+{% set field_id = form_input__id|default(name|replace({'[': '-', ']': '', ' ': '-'})|trim('-')) %}
+{% set group = type in ['checkboxes', 'radios'] %}
+{% set choice = type in ['checkbox', 'switch'] %}
+{% set native_type = type == 'switch' ? 'checkbox' : type %}
+{% set tiles = group and form_input__style == 'tiles' %}
+{% set show_label = form_input__show_label is not same as(false) %}
+{% set required_label = form_input__required_label|default('(required)')|e('html', null, true) %}
+{% set help_id = form_input__help ? field_id ~ '--description' : null %}
+{% set error_id = form_input__error ? field_id ~ '--error' : null %}
+{% set described_by = (help_id ~ ' ' ~ error_id)|trim|default(null) %}
+{% set description = {content: form_input__help|default('')|e('html', null, true), 'attributes': {id: help_id}} %}
+{% set label_text = form_input__label|e('html', null, true) %}
+{% set error_text = form_input__error|default('')|e('html', null, true) %}
+{% set form_input__base_class = form_input__base_class|default('form-input') %}
+{% set form_input__attributes = form_input__attributes|default([]) %}
+{% set form_input__classes = form_input__attributes.class|default([]) %}
+{% if form_input__classes is not iterable %}
+  {% set form_input__classes = [form_input__classes] %}
+{% endif %}
+{% set form_input__classes = form_input__classes|merge(form_input__additional_classes|default([]))|merge(form_input__blockname ? [form_input__base_class] : []) %}
+{% set form_input__attributes = form_input__attributes|merge({
+  class: bem(form_input__base_class, form_input__modifiers|default([]), form_input__blockname, form_input__classes),
+}) %}
+<div {{ add_attributes(form_input__attributes) }}>
+  {% if group %}
+    {{ include('@components/forms/form-input/_choice-group.twig', {
+      type: type,
+      field_id: field_id,
+      name: name,
+      label: label_text,
+      show_label: show_label,
+      options: form_input__options|default([]),
+      tiles: tiles,
+      required: form_input__required,
+      disabled: form_input__disabled,
+      required_label: required_label,
+      description: description,
+      error: error_text,
+      error_id: error_id,
+      described_by: described_by,
+    }, with_context: false) }}
+  {% else %}
+    {% set bounded = type in ['number', 'range', 'date', 'time', 'datetime-local', 'month', 'week'] %}
+    {% set has_placeholder = type in ['text', 'email', 'password', 'tel', 'url', 'search', 'number', 'textarea'] %}
+    {% set has_readonly = has_placeholder or type in ['date', 'time', 'datetime-local', 'month', 'week'] %}
+    {% set label -%}
+      {% include '@components/forms/_form-label.twig' with {
+        title: label_text,
+        title_display: choice ? 'after' : 'before',
+        required: form_input__required,
+        forms__required_label: required_label,
+        form_label__attributes: {for: field_id, class: show_label ? [] : ['visually-hidden']},
+      } only %}
+    {%- endset %}
+    {% set control_attributes = {
+      id: field_id,
+      name: name,
+      required: form_input__required ? true : null,
+      disabled: form_input__disabled ? true : null,
+      autocomplete: type in ['file', 'checkbox', 'switch', 'color', 'range'] ? null : form_input__autocomplete,
+      'aria-invalid': form_input__error ? 'true' : null,
+      'aria-describedby': described_by,
+    } %}
+    {% if type == 'textarea' %}
+      {% set control -%}
+        {% include '@components/forms/_textarea.twig' with {
+          textarea__attributes: control_attributes|merge({
+            placeholder: form_input__placeholder,
+            readonly: form_input__readonly ? true : null,
+            rows: form_input__rows,
+          }),
+          value: form_input__value|default('')|e('html', null, true),
+        } only %}
+      {%- endset %}
+    {% elseif type == 'select' %}
+      {% set control -%}
+        {% include '@components/forms/form-input/_select.twig' with {
+          select__attributes: control_attributes|merge({multiple: form_input__multiple ? true : null}),
+          choices: form_input__options|default([]),
+          current_value: form_input__value,
+        } only %}
+      {%- endset %}
+    {% else %}
+      {% set value = form_input__value %}
+      {% if type == 'file' %}
+        {% set value = null %}
+      {% elseif choice and (value is same as(true) or value is same as(false) or value is null) %}
+        {% set value = '1' %}
+      {% endif %}
+      {% set control -%}
+        {% include '@components/forms/_input.twig' with {
+          input__attributes: control_attributes|merge({
+            type: native_type,
+            value: value,
+            placeholder: has_placeholder ? form_input__placeholder : null,
+            readonly: has_readonly and form_input__readonly ? true : null,
+            multiple: type == 'file' and form_input__multiple ? true : null,
+            checked: choice and form_input__value is same as(true) ? true : null,
+            switch: type == 'switch' ? true : null,
+            role: type == 'switch' ? 'switch' : null,
+            min: bounded ? form_input__min : null,
+            max: bounded ? form_input__max : null,
+            step: bounded ? form_input__step : null,
+            accept: type == 'file' ? form_input__accept : null,
+          }),
+        } only %}
+      {%- endset %}
+    {% endif %}
+    {{ include('@components/forms/_form-element.twig', {
+      form_element__attributes: {class: ['form-type-' ~ native_type, 'js-form-type-' ~ native_type]},
+      label: label,
+      label_display: choice ? 'after' : 'before',
+      children: control,
+      description: description,
+      description_display: 'after',
+      errors: error_text,
+      error_attributes: {id: error_id},
+    }, with_context: false) }}
+  {% endif %}
+</div>

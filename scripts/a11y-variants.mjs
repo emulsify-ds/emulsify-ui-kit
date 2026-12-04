@@ -406,6 +406,58 @@ const storyStates = {
       expected: '.container:has(.table thead th:nth-child(7))',
     },
   ],
+  'components-forms-form-input--form-input': [
+    {
+      label: 'checkboxes',
+      args: 'inputType:checkboxes',
+      expected: ':has(fieldset input[type="checkbox"])',
+    },
+    {
+      label: 'radio tiles',
+      args: 'inputType:radio-tiles',
+      expected: ':has(.form-item--tiles input[type="radio"])',
+    },
+    {
+      label: 'switch',
+      args: 'inputType:switch',
+      expected: ':has(input[role="switch"])',
+    },
+    {
+      label: 'select',
+      args: 'inputType:select',
+      expected: ':has(select)',
+    },
+    {
+      label: 'range',
+      args: 'inputType:range',
+      expected: ':has(input[type="range"])',
+    },
+    {
+      label: 'color',
+      args: 'inputType:color',
+      expected: ':has(input[type="color"])',
+    },
+    {
+      label: 'file',
+      args: 'inputType:file',
+      expected: ':has(input[type="file"])',
+    },
+    {
+      label: 'server error',
+      args: 'form_input__error:Enter a valid value',
+      expected: ':has([aria-invalid="true"]):has(.form-item--error-message)',
+    },
+    {
+      label: 'disabled',
+      args: 'form_input__disabled:!true',
+      expected: ':has(input:disabled)',
+    },
+    {
+      label: 'read only',
+      args: 'form_input__readonly:!true',
+      expected: ':has(input[readonly])',
+    },
+  ],
   'components-forms--forms': [
     {
       label: 'checkboxes',

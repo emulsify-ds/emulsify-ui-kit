@@ -2832,6 +2832,344 @@
       "docs": "src/components/embed/embed.docs.js"
     },
     {
+      "name": "form-input",
+      "title": "Form Input",
+      "description": "A labeled native form control or choice group with optional help and validation.",
+      "group": "Components/Forms",
+      "status": "stable",
+      "path": "src/components/forms/form-input",
+      "props": [
+        {
+          "name": "form_input__accept",
+          "type": [
+            "string",
+            "null"
+          ],
+          "title": "Accepted files",
+          "description": "File extensions and media types accepted by a file input.",
+          "required": false,
+          "default": null
+        },
+        {
+          "name": "form_input__additional_classes",
+          "type": [
+            "array",
+            "null"
+          ],
+          "title": "Additional classes",
+          "description": "CSS classes applied to the field wrapper.",
+          "required": false
+        },
+        {
+          "name": "form_input__attributes",
+          "type": [
+            "object",
+            "null"
+          ],
+          "title": "Wrapper attributes",
+          "description": "HTML attributes applied to the field wrapper.",
+          "required": false
+        },
+        {
+          "name": "form_input__autocomplete",
+          "type": [
+            "string",
+            "null"
+          ],
+          "title": "Autocomplete",
+          "description": "Native autocomplete tokens for the control.",
+          "required": false,
+          "default": null
+        },
+        {
+          "name": "form_input__base_class",
+          "type": [
+            "string",
+            "null"
+          ],
+          "title": "Base class",
+          "description": "Optional BEM base class for the field wrapper.",
+          "required": false,
+          "default": "form-input"
+        },
+        {
+          "name": "form_input__blockname",
+          "type": [
+            "string",
+            "null"
+          ],
+          "title": "Parent block",
+          "description": "An optional BEM parent block.",
+          "required": false
+        },
+        {
+          "name": "form_input__disabled",
+          "type": [
+            "boolean",
+            "null"
+          ],
+          "title": "Disabled",
+          "description": "Whether the field is disabled.",
+          "required": false,
+          "default": false
+        },
+        {
+          "name": "form_input__error",
+          "type": [
+            "string",
+            "null"
+          ],
+          "title": "Error",
+          "description": "Optional validation message associated with the field.",
+          "required": false,
+          "default": null
+        },
+        {
+          "name": "form_input__help",
+          "type": [
+            "string",
+            "null"
+          ],
+          "title": "Help",
+          "description": "Optional instructions associated with the field.",
+          "required": false,
+          "default": null
+        },
+        {
+          "name": "form_input__id",
+          "type": [
+            "string",
+            "null"
+          ],
+          "title": "ID",
+          "description": "Unique control ID. Omit to derive it from the name.",
+          "required": false,
+          "default": null
+        },
+        {
+          "name": "form_input__label",
+          "type": "string",
+          "title": "Label",
+          "description": "Text that identifies the control or choice group.",
+          "required": true
+        },
+        {
+          "name": "form_input__max",
+          "type": [
+            "string",
+            "number",
+            "null"
+          ],
+          "title": "Maximum",
+          "description": "Maximum value for an input that supports bounds.",
+          "required": false,
+          "default": null
+        },
+        {
+          "name": "form_input__min",
+          "type": [
+            "string",
+            "number",
+            "null"
+          ],
+          "title": "Minimum",
+          "description": "Minimum value for an input that supports bounds.",
+          "required": false,
+          "default": null
+        },
+        {
+          "name": "form_input__modifiers",
+          "type": [
+            "array",
+            "null"
+          ],
+          "title": "Modifiers",
+          "description": "BEM modifiers applied to the field wrapper.",
+          "required": false
+        },
+        {
+          "name": "form_input__multiple",
+          "type": [
+            "boolean",
+            "null"
+          ],
+          "title": "Multiple values",
+          "description": "Whether a select or file field accepts multiple values.",
+          "required": false,
+          "default": false
+        },
+        {
+          "name": "form_input__name",
+          "type": [
+            "string",
+            "null"
+          ],
+          "title": "Name",
+          "description": "Name submitted with the field.",
+          "required": false,
+          "default": "field"
+        },
+        {
+          "name": "form_input__options",
+          "type": [
+            "array",
+            "null"
+          ],
+          "title": "Options",
+          "description": "Choices for selects, checkboxes, and radios.",
+          "required": false,
+          "default": []
+        },
+        {
+          "name": "form_input__placeholder",
+          "type": [
+            "string",
+            "null"
+          ],
+          "title": "Placeholder",
+          "description": "Example text for fields that accept a placeholder.",
+          "required": false,
+          "default": null
+        },
+        {
+          "name": "form_input__readonly",
+          "type": [
+            "boolean",
+            "null"
+          ],
+          "title": "Read only",
+          "description": "Whether supported inputs can be read and submitted without editing.",
+          "required": false,
+          "default": false
+        },
+        {
+          "name": "form_input__required",
+          "type": [
+            "boolean",
+            "null"
+          ],
+          "title": "Required",
+          "description": "Whether the field is required.",
+          "required": false,
+          "default": false
+        },
+        {
+          "name": "form_input__required_label",
+          "type": [
+            "string",
+            "null"
+          ],
+          "title": "Required field label",
+          "description": "Text appended to the label or legend when the field is required.",
+          "required": false,
+          "default": "(required)"
+        },
+        {
+          "name": "form_input__rows",
+          "type": [
+            "integer",
+            "null"
+          ],
+          "title": "Rows",
+          "description": "Initial height of a textarea in lines.",
+          "required": false,
+          "default": null
+        },
+        {
+          "name": "form_input__show_label",
+          "type": [
+            "boolean",
+            "null"
+          ],
+          "title": "Show label",
+          "description": "Whether the label or legend is visible.",
+          "required": false,
+          "default": true
+        },
+        {
+          "name": "form_input__step",
+          "type": [
+            "string",
+            "number",
+            "null"
+          ],
+          "title": "Step",
+          "description": "Step increment or any for an input that supports steps.",
+          "required": false,
+          "default": null
+        },
+        {
+          "name": "form_input__style",
+          "type": [
+            "string",
+            "null"
+          ],
+          "title": "Choice style",
+          "description": "Display style for checkbox and radio groups.",
+          "required": false,
+          "enum": [
+            "default",
+            "tiles",
+            null
+          ],
+          "default": "default"
+        },
+        {
+          "name": "form_input__type",
+          "type": [
+            "string",
+            "null"
+          ],
+          "title": "Input type",
+          "description": "Native control or choice group to render.",
+          "required": false,
+          "enum": [
+            "text",
+            "email",
+            "password",
+            "tel",
+            "url",
+            "search",
+            "number",
+            "date",
+            "time",
+            "datetime-local",
+            "month",
+            "week",
+            "color",
+            "range",
+            "file",
+            "textarea",
+            "select",
+            "checkbox",
+            "switch",
+            "checkboxes",
+            "radios",
+            null
+          ],
+          "default": "text"
+        },
+        {
+          "name": "form_input__value",
+          "type": [
+            "string",
+            "number",
+            "boolean",
+            "null"
+          ],
+          "title": "Value",
+          "description": "Initial field value. Use true to check a checkbox or switch.",
+          "required": false,
+          "default": null
+        }
+      ],
+      "slots": [],
+      "includes": [
+        "forms"
+      ],
+      "docs": "src/components/forms/form-input/form-input.docs.js"
+    },
+    {
       "name": "forms",
       "title": "Forms",
       "description": "A native form with shared styles for fields and groups.",

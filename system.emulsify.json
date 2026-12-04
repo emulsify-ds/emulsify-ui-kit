@@ -440,6 +440,11 @@
           "dependency": ["cta"]
         },
         {
+          "name": "forms/form-input",
+          "structure": "components",
+          "dependency": ["forms"]
+        },
+        {
           "name": "forms/search",
           "structure": "components",
           "dependency": ["cta"]

@@ -1,0 +1,75 @@
+{# Composes native checkbox and radio choices with a shared fieldset and legend. #}
+{% set native_type = type == 'radios' ? 'radio' : 'checkbox' %}
+{% set items %}
+  {% for option in options %}
+    {% set option_id = field_id ~ '-' ~ loop.index %}
+    {% set option_help = tiles ? option.description|default('')|e('html', null, true) : null %}
+    {% set option_help_id = option_help ? option_id ~ '--description' : null %}
+    {% set option_described_by = (described_by ~ ' ' ~ option_help_id)|trim|default(null) %}
+    {% set input -%}
+      {% include '@components/forms/_input.twig' with {
+        input__attributes: {
+          type: native_type,
+          id: option_id,
+          name: name,
+          value: option.value,
+          checked: option.checked ? true : null,
+          disabled: disabled or option.disabled ? true : null,
+          required: required and type == 'radios' ? true : null,
+          'aria-invalid': error ? 'true' : null,
+          'aria-describedby': option_described_by,
+        },
+      } only %}
+    {%- endset %}
+    {% set option_label -%}
+      {% include '@components/forms/_form-label.twig' with {
+        title: option.label|e('html', null, true),
+        title_display: 'after',
+        required: false,
+        form_label__attributes: {for: option_id},
+      } only %}
+    {%- endset %}
+    {% set option_attributes = {class: ['form-type-' ~ native_type, 'js-form-type-' ~ native_type]} %}
+    {% set option_description = {content: option_help, 'attributes': {id: option_help_id}} %}
+    {% include '@components/forms/_form-element.twig' with {
+      form_element__attributes: option_attributes,
+      label: option_label,
+      label_display: 'after',
+      children: input,
+      description: option_description,
+      description_display: 'after',
+    } only %}
+  {% endfor %}
+{% endset %}
+{% if type == 'radios' %}
+  {% set controls -%}
+    {% include '@components/forms/_radios.twig' with {
+      radios__attributes: {class: ['form-radios']},
+      children: items,
+    } only %}
+  {%- endset %}
+{% else %}
+  {% set controls -%}
+    {% include '@components/forms/_checkboxes.twig' with {children: items} only %}
+  {%- endset %}
+{% endif %}
+{% set group_error = null %}
+{% if error %}
+  {% set form_input__group_error_attributes = {id: error_id} %}
+  {% set group_error %}<span {{ add_attributes(form_input__group_error_attributes) }}>{{ error }}</span>{% endset %}
+{% endif %}
+{% include '@components/forms/_fieldset.twig' with {
+  fieldset__attributes: {
+    id: field_id,
+    class: tiles ? ['form-item--tiles'] : [],
+    disabled: disabled ? true : null,
+    'aria-invalid': error ? 'true' : null,
+    'aria-describedby': described_by,
+  },
+  legend: {title: label, 'attributes': {class: show_label ? [] : ['visually-hidden']}},
+  required: required,
+  forms__required_label: required_label,
+  description: description,
+  errors: group_error,
+  children: controls,
+} only %}
