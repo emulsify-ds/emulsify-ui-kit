@@ -21,7 +21,7 @@ The Label styles fieldset shows a floating text label and a contained select lab
 
 ## Accessibility
 
-Connect each label to its field with matching \`for\` and \`id\` values. Mark required fields with \`required\` and a visible indicator. Use \`aria-describedby\` to reference the description and any inline error. Mark invalid fields with \`aria-invalid="true"\` and explain how to fix the error. Keep browser keyboard support for every native control.
+Connect each label to its field with matching \`for\` and \`id\` values. Mark required fields with \`required\` and a visible indicator. The required tag uses wording and a red-tinted outline so it stands out before validation. Use \`aria-describedby\` to reference the description and any inline error. Mark invalid fields with \`aria-invalid="true"\` and explain how to fix the error. Keep browser keyboard support for every native control.
 
 Keep DOM order aligned with the visual layout. Tab moves between controls and the browser implements keys for native controls. Use a fieldset and legend to name a related group. When enhanced validation is unavailable, submit to a server route that returns the entered values, validates the request, and explains each error.
 
@@ -124,9 +124,11 @@ When rendering field partials directly, give each one a plain attribute map. For
 
 ## Theming
 
-Text fields, textareas, and selects use the Base \`form-control\` outline and a light tint over the theme background. Single-line fields have a compact minimum height and a larger target for touch. Labels use regular-weight caption type. Checkboxes and radios draw a compact 20px shape inside a 44px input. The switch draws a compact track inside the same target, and the thumb's position and mark show its state. Set \`--forms-control-border\` to adjust the boundary and keep at least 3:1 contrast against the adjacent surface. The controls inherit the theme's roles and color scheme. A single select gets a styled picker where \`appearance: base-select\` is supported. Sized and multiple selects use native pickers.
+Text fields, textareas, and selects use the Base \`form-control\` outline and a light tint over the theme background. Single-line fields have a compact minimum height and a larger target for touch. Labels use regular-weight caption type. Checkboxes and radios draw a compact 20px shape inside a 44px input. The switch draws a compact track inside the same target, and the thumb's position and mark show its state. Set \`--forms-control-border\` to adjust the boundary and keep at least 3:1 contrast against the adjacent surface.
 
-The tint deepens on hover and errors have a thicker validation edge. Keyboard focus shows the ring immediately. Its offset eases outward when motion is allowed and reaches its final position immediately under reduced motion. Choice marks, switch thumb, tiles, picker, and range thumb follow the same preference. The stylesheet recognizes Drupal's \`.form-item\`, \`.description\`, and error classes.
+Date and time fields use the active Container palette for their surface and the controls the browser exposes to CSS. They pass the theme's light or dark scheme to the browser, which determines the native popup's appearance. Single selects get a themed picker with padded options, group dividers, and trailing checkmarks where \`appearance: base-select\` is supported. Sized and multiple selects remain native with their own list spacing.
+
+The tint deepens on hover and errors have a thicker validation edge. Keyboard focus shows a solid ring immediately. Its offset eases outward when motion is allowed and reaches its final position immediately under reduced motion. Choice marks, switch thumb, tiles, picker, and range thumb follow the same preference. The stylesheet recognizes Drupal's \`.form-item\`, \`.description\`, and error classes.
 
 ## Changes from 1.x
 

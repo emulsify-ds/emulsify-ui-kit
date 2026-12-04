@@ -29,12 +29,7 @@
     [type='search'],
     [type='number'],
     [type='url'],
-    [type='tel'],
-    [type='date'],
-    [type='time'],
-    [type='datetime-local'],
-    [type='month'],
-    [type='week']
+    [type='tel']
   ),
   .form-text,
   .form-email,
@@ -106,17 +101,32 @@
 }
 
 :where(.forms__required) {
+  --forms-required-ink: color-mix(
+    in srgb,
+    var(--clr-error) 18%,
+    var(--clr-body)
+  );
+
   padding-inline: space(4);
+  border: var(--bw-sm) solid currentcolor;
   border-radius: var(--r-sm);
   font-size: font-size('x-small');
   font-weight: font-weight('primary-regular');
-  color: var(--clr-body);
+  color: var(--forms-required-ink);
   color-scheme: var(--clr-scheme);
   background-color: color-mix(
     in srgb,
-    var(--clr-primary) 12%,
+    var(--clr-error) 8%,
     var(--clr-background)
   );
+
+  // Keep the browser's color-scheme resolution when the theme varies by wrapper.
+  @supports (color: light-dark(black, white)) {
+    color: light-dark(
+      color-mix(in srgb, var(--clr-error) 78%, var(--clr-body)),
+      var(--forms-required-ink)
+    );
+  }
 }
 
 :where(label.form-required, legend.form-required):has(.forms__required)::after {

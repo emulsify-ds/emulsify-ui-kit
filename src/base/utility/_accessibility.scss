@@ -10,7 +10,7 @@
 }
 
 @mixin focus-styles {
-  outline: space(2) dotted var(--clr-focus) !important;
+  outline: space(2) solid var(--clr-focus) !important;
   outline-offset: space(2);
 }
 

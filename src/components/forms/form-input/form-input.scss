@@ -127,11 +127,21 @@
   }
 
   @supports selector(:has(:focus-visible)) {
-    &:has(:is(input, textarea, select):focus-visible) {
+    // WebKit can focus a date segment without matching :focus-visible on the input.
+    &:has(
+      :is(input, textarea, select):focus-visible,
+      > input:where(
+          [type='date'],
+          [type='time'],
+          [type='datetime-local'],
+          [type='month'],
+          [type='week']
+        ):focus-within
+    ) {
       @include focus-styles;
     }
 
-    :is(input, textarea, select):focus,
+    :is(input, textarea, select):focus-within,
     :is(input, textarea, select):is([aria-invalid='true'], :user-invalid) {
       // The outline encloses the label and control together.
       outline: none !important;

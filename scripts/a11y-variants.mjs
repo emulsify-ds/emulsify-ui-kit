@@ -471,6 +471,13 @@ const storyStates = {
   ],
   'components-forms-form-inputs--select': [
     {
+      label: 'select picker',
+      supports: '(appearance: base-select)',
+      trigger: '.form-item__select',
+      target: '.form-item__select:open option',
+      visible: true,
+    },
+    {
       label: 'contained select label',
       args: 'form_input__label_style:contained',
       expected: ':has(.form-input__control--contained select)',
@@ -763,7 +770,13 @@ async function audit(browser, page, baseUrl, { id, theme, state }, signal) {
     }
   }
 
-  if (state?.trigger) {
+  const canOpen = state?.supports
+    ? await page.evaluate(
+        (condition) => CSS.supports(condition),
+        state.supports,
+      )
+    : true;
+  if (state?.trigger && canOpen) {
     // Wait for behavior attachment before clicking, then verify the state changed.
     const trigger = await page.waitForSelector(state.trigger, {
       visible: true,

@@ -313,7 +313,7 @@ The global stylesheet establishes a root query container for standalone componen
 | `grid-column($span, $start: auto, $from: 'md')` | Place an item on the tracks at the selected container breakpoint. Use `$from: none` for unconditional placement. |
 | `str-replace($string, $search, $replace: '')` | Replace all occurrences of a substring. |
 | `safe-map-get($map, $key, $label: 'value', $fn-name: 'safe-map-get')` | Look up a Sass map entry and raise a Sass error for a missing key or invalid map. |
-| `focus`, `focus-styles`, `visually-hidden` | Apply the shared focus treatment, reuse its outline declarations, or hide content visually while keeping it available to assistive technology. |
+| `focus`, `focus-styles`, `visually-hidden` | Apply the shared solid focus outline, reuse its outline declarations, or hide content visually while keeping it available to assistive technology. |
 | `form-control`, `form-control-frame` | Style text fields, textareas, and selects. Use the frame mixin for an integrated label and its field to share the same fill, boundary, and outline transition. Use `--forms-control-border` to tune the boundary. |
 | `motion-safe` | Apply movement or resizing only when the user expresses no reduced-motion preference. |
 | `transition($properties, $duration, $delay, $allow-discrete: false)` | Transition the listed properties with the standard curve. Only the properties that change geometry are gated by `motion-safe`. |
