@@ -2954,6 +2954,23 @@
           "required": true
         },
         {
+          "name": "form_input__label_style",
+          "type": [
+            "string",
+            "null"
+          ],
+          "title": "Label style",
+          "description": "Placement of a visible label. Floating supports text-like inputs and textareas. Contained also supports date and time inputs and selects.",
+          "required": false,
+          "enum": [
+            "above",
+            "floating",
+            "contained",
+            null
+          ],
+          "default": "above"
+        },
+        {
           "name": "form_input__max",
           "type": [
             "string",

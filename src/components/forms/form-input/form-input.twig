@@ -5,6 +5,7 @@
  # - form_input__type: Native control or choice group to render.
  # - form_input__style: Display style for checkbox and radio groups.
  # - form_input__label: Text that identifies the control or choice group.
+ # - form_input__label_style: Placement of a visible label. Floating supports text-like inputs and textareas. Contained also supports date and time inputs and selects.
  # - form_input__show_label: Whether the label or legend is visible.
  # - form_input__name: Name submitted with the field.
  # - form_input__id: Unique control ID. Omit to derive it from the name.
@@ -79,13 +80,22 @@
     {% set bounded = type in ['number', 'range', 'date', 'time', 'datetime-local', 'month', 'week'] %}
     {% set has_placeholder = type in ['text', 'email', 'password', 'tel', 'url', 'search', 'number', 'textarea'] %}
     {% set has_readonly = has_placeholder or type in ['date', 'time', 'datetime-local', 'month', 'week'] %}
+    {% set label_style = form_input__label_style|default('above') %}
+    {% set floating_label = show_label and label_style == 'floating' and has_placeholder %}
+    {% set contained_label = show_label and label_style == 'contained' and (has_readonly or type == 'select') %}
+    {% set integrated_label = floating_label or contained_label %}
+    {% set placeholder = floating_label ? form_input__placeholder|default(' ') : form_input__placeholder %}
     {% set label -%}
       {% include '@components/forms/_form-label.twig' with {
         title: label_text,
         title_display: choice ? 'after' : 'before',
         required: form_input__required,
         forms__required_label: required_label,
-        form_label__attributes: {for: field_id, class: show_label ? [] : ['visually-hidden']},
+        form_label__attributes: {
+          for: field_id,
+          class: show_label ? [] : ['visually-hidden'],
+          dir: integrated_label and type == 'tel' ? 'auto' : null,
+        },
       } only %}
     {%- endset %}
     {% set control_attributes = {
@@ -101,7 +111,7 @@
       {% set control -%}
         {% include '@components/forms/_textarea.twig' with {
           textarea__attributes: control_attributes|merge({
-            placeholder: form_input__placeholder,
+            placeholder: placeholder,
             readonly: form_input__readonly ? true : null,
             rows: form_input__rows,
           }),
@@ -128,7 +138,7 @@
           input__attributes: control_attributes|merge({
             type: native_type,
             value: value,
-            placeholder: has_placeholder ? form_input__placeholder : null,
+            placeholder: has_placeholder ? placeholder : null,
             readonly: has_readonly and form_input__readonly ? true : null,
             multiple: type == 'file' and form_input__multiple ? true : null,
             checked: choice and form_input__value is same as(true) ? true : null,
@@ -144,25 +154,28 @@
     {% endif %}
     {% set icons = {email: 'mail', password: 'lock', tel: 'call', url: 'link', search: 'search', number: 'tag'} %}
     {% set icon = icons[type]|default(null) %}
-    {% if icon %}
-      {% set control_with_icon -%}
+    {% if icon or integrated_label %}
+      {% set framed_control -%}
         {% set form_input__control_attributes = {
-          class: bem('control', [], form_input__base_class),
+          class: bem('control', integrated_label ? [label_style] : [], form_input__base_class),
           dir: type == 'tel' ? 'ltr' : null,
         } %}
         <div {{ add_attributes(form_input__control_attributes) }}>
+          {% if integrated_label %}{{ label }}{% endif %}
           {{ control }}
-          {{ include('emulsify-ui-kit:icon', {
-            icon__name: icon,
-            icon__decorative: true,
-          }, with_context: false) }}
+          {% if icon %}
+            {{ include('emulsify-ui-kit:icon', {
+              icon__name: icon,
+              icon__decorative: true,
+            }, with_context: false) }}
+          {% endif %}
         </div>
       {%- endset %}
-      {% set control = control_with_icon %}
+      {% set control = framed_control %}
     {% endif %}
     {{ include('@components/forms/_form-element.twig', {
       form_element__attributes: {class: ['form-type-' ~ native_type, 'js-form-type-' ~ native_type]},
-      label: label,
+      label: integrated_label ? null : label,
       label_display: choice ? 'after' : 'before',
       children: control,
       description: description,

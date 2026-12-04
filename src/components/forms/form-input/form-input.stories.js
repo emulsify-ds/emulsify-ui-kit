@@ -83,6 +83,18 @@ const content = { category: 'Content' };
 const behavior = { category: 'Behavior' };
 
 const fieldControls = {
+  form_input__label_style: {
+    name: 'Label Style',
+    description:
+      'Floating applies to text-like fields and textareas. Date and time fields use Above in its place.',
+    control: {
+      type: 'select',
+      labels: { above: 'Above', floating: 'Floating', contained: 'Contained' },
+    },
+    options: ['above', 'floating', 'contained'],
+    table: appearance,
+    if: { arg: 'form_input__show_label', truthy: true },
+  },
   form_input__label: {
     name: 'Form Input Label',
     control: 'text',
@@ -131,12 +143,14 @@ const fieldControls = {
   },
 };
 const optionalControls = [
+  'form_input__label_style',
   'form_input__placeholder',
   'form_input__required',
   'form_input__readonly',
   'form_input__multiple',
 ];
 const textfieldControls = [
+  'form_input__label_style',
   'form_input__placeholder',
   'form_input__required',
   'form_input__readonly',
@@ -164,6 +178,13 @@ function preview(
       ([prop]) => !optionalControls.includes(prop) || controls.includes(prop),
     ),
   );
+  if (defaultType === 'select') {
+    argTypes.form_input__label_style = {
+      ...fieldControls.form_input__label_style,
+      options: ['above', 'contained'],
+      description: 'Choose a label above the field or within its frame.',
+    };
+  }
 
   return {
     parameters: percy ? { percy } : {},
@@ -277,7 +298,7 @@ export const Textarea = preview('textarea', {
 
 export const Select = preview('select', {
   label: 'Location',
-  controls: multipleControls,
+  controls: [...multipleControls, 'form_input__label_style'],
   percy: { name: `${baseline}: Select` },
 });
 

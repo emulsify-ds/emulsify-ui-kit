@@ -17,6 +17,14 @@ The wrapper contains the input, its label or legend, and any help text or error 
 
 Choose a text, date, time, or other native input type with \`form_input__type\`. In Storybook, use Input Type in Textfield, Checkbox, and Radio to switch between related variants. Textarea and Select also use the shared tray. Checkboxes and radios use a fieldset. Use \`form_input__style: 'tiles'\` to give their choices bordered tiles with optional descriptions. The switch uses a native checkbox with a labelled switch role, and the thumb and its icon communicate state.
 
+Use Label Style in Textfield, Textarea, and Select to compare label placement, or pass \`form_input__label_style\` in a template.
+
+- **Above** places the label outside the tray. Use it for dense or complex forms.
+- **Contained** keeps the label at the top inside the tray for text fields, textareas, date and time fields, and selects.
+- **Floating** lowers the label in an empty, unfocused text field or textarea. Focus or an entered value moves it to the top. When browser support for the empty-state selector is unavailable, the label sits at the top.
+
+The two in-tray layouts draw on Mantine’s examples. Choose a consistent layout for related fields, use a real visible label, and put essential instructions in persistent help below the field. [Mantine input examples](https://ui.mantine.dev/category/inputs/) · [Carbon form guidelines](https://www.carbondesignsystem.com/building-blocks/core/components/form/guidelines)
+
 ## Accessibility
 
 Always provide a label. A hidden label or legend remains available to assistive technology. Supply a unique ID or a unique name for each field. Form Input associates help and errors with the control and marks server errors with \`aria-invalid\`. Read-only values remain part of a native submission. Validate submissions on the server, including the number of selected items in required checkbox groups.
@@ -25,6 +33,7 @@ Always provide a label. A hidden label or legend remains available to assistive 
 
 - Check that the label, help, and any error are announced with the control.
 - Check that the input type icon stays visible in high-contrast themes and is skipped by assistive technology.
+- Check floating labels on empty, focused, and filled fields. A long label should wrap without covering the input text.
 - Confirm that Tab reaches enabled controls, and that native keys operate switches, selects, ranges, and radio groups.
 - Check visible focus, dark themes, forced colors, and reflow at 400% zoom.
 

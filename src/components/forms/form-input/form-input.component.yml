@@ -47,6 +47,12 @@ props:
       description: Text that identifies the control or choice group.
       minLength: 1
       examples: ['Full name']
+    form_input__label_style:
+      type: [string, 'null']
+      title: Label style
+      description: Placement of a visible label. Floating supports text-like inputs and textareas. Contained also supports date and time inputs and selects.
+      enum: [above, floating, contained, null]
+      default: above
     form_input__show_label:
       type: [boolean, 'null']
       title: Show label

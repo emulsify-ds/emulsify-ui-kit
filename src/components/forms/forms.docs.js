@@ -17,6 +17,8 @@ The form wraps existing fields and actions in the \`forms__fields_content\` slot
 
 The Kitchen Sink covers text and date inputs, checkboxes, a switch, radio buttons, choice tiles, single and multiple selects, a range, a color swatch, files, and a textarea. It includes required, disabled, read-only, placeholder, and help states. The Validation messages fieldset previews two supplied errors and an advisory formatting warning. Open a Form Inputs story to compare individual controls and states.
 
+The Label styles fieldset shows a floating text label and a contained select label. Use Form Input’s Label Style control to compare these treatments with the above-label layout. Keep a consistent label treatment within a group of related fields.
+
 ## Accessibility
 
 Connect each label to its field with matching \`for\` and \`id\` values. Mark required fields with \`required\` and a visible indicator. Use \`aria-describedby\` to reference the description and any inline error. Mark invalid fields with \`aria-invalid="true"\` and explain how to fix the error. Keep browser keyboard support for every native control.

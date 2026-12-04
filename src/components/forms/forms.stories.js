@@ -69,6 +69,27 @@ const fieldsets = [
     ],
   },
   {
+    legend: 'Label styles',
+    fields: [
+      {
+        type: 'text',
+        name: 'preferred-name',
+        label: 'Preferred name',
+        label_style: 'floating',
+        autocomplete: 'nickname',
+        placeholder: 'For example, Alex',
+        help: 'Enter the name you would like on your workshop badge.',
+      },
+      {
+        type: 'select',
+        name: 'session-location',
+        label: 'Session location',
+        label_style: 'contained',
+        options: locationOptions,
+      },
+    ],
+  },
+  {
     legend: 'Dates and times',
     fields: [
       { type: 'date', name: 'start-date', label: 'Start date' },

@@ -73,6 +73,91 @@ test('adds decorative icons to semantic text fields and leaves other controls un
   }
 });
 
+test('places a floating label before its input and keeps the placeholder, icon, and error association', () => {
+  const field = render({
+    form_input__type: 'tel',
+    form_input__label_style: 'floating',
+    form_input__id: 'phone',
+    form_input__placeholder: '+1 555 0123',
+    form_input__required: true,
+    form_input__help: 'Include the country code.',
+    form_input__error: 'Enter a phone number.',
+  });
+  const frame = field.querySelector('.form-input__control--floating');
+  const [label, input, icon] = frame.children;
+
+  expect(field.querySelectorAll('label')).toHaveLength(1);
+  expect(input.id).toBe('phone');
+  expect(input.labels[0]).toBe(label);
+  expect(input.placeholder).toBe('+1 555 0123');
+  expect(label.textContent).toBe('Field label (required)');
+  expect(label.getAttribute('dir')).toBe('auto');
+  expect(icon.getAttribute('aria-hidden')).toBe('true');
+  expect(descriptionText(field, input)).toEqual([
+    'Include the country code.',
+    'Enter a phone number.',
+  ]);
+});
+
+test.each(['text', 'textarea'])(
+  'uses a blank placeholder marker for a floating %s label without example text',
+  (type) => {
+    const field = render({
+      form_input__type: type,
+      form_input__label_style: 'floating',
+    });
+    const control = field.querySelector('input, textarea');
+    const frame = field.querySelector('.form-input__control--floating');
+
+    expect(frame.firstElementChild).toBe(control.labels[0]);
+    expect(control.placeholder).toBe(' ');
+  },
+);
+
+test.each(['textarea', 'text', 'date', 'select'])(
+  'contains the %s label and leaves native placeholders unchanged',
+  (type) => {
+    const field = render({
+      form_input__type: type,
+      form_input__label_style: 'contained',
+    });
+    const frame = field.querySelector('.form-input__control--contained');
+    const control = frame.querySelector('input, textarea, select');
+
+    expect(frame.firstElementChild).toBe(control.labels[0]);
+    expect(control.hasAttribute('placeholder')).toBe(false);
+  },
+);
+
+test.each([
+  ['email', 'floating', false],
+  ['text', 'unknown', true],
+  ['date', 'floating', true],
+  ['select', 'floating', true],
+  ['range', 'contained', true],
+  ['checkbox', 'contained', true],
+])(
+  'uses the normal label placement for %s, %s, visible=%s',
+  (type, style, visible) => {
+    const field = render({
+      form_input__type: type,
+      form_input__label_style: style,
+      form_input__show_label: visible,
+    });
+    const control = field.querySelector('input, select');
+    const [label] = control.labels;
+
+    expect(
+      field.querySelector(
+        '.form-input__control--floating, .form-input__control--contained',
+      ),
+    ).toBeNull();
+    expect(label.parentElement.classList.contains('form-item')).toBe(true);
+    expect(label.classList.contains('visually-hidden')).toBe(!visible);
+    expect(control.hasAttribute('placeholder')).toBe(false);
+  },
+);
+
 test('renders a checkbox and switch with native state and the label after the control', () => {
   for (const type of ['checkbox', 'switch']) {
     const field = render({

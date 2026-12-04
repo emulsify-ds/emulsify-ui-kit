@@ -7784,6 +7784,92 @@ exports[`Components/Forms/Kitchen Sink Form KitchenSinkForm 1`] = `
           >
             <legend>
               <span>
+                Label styles
+              </span>
+            </legend>
+            <div
+              class="form-input"
+            >
+              <div
+                class="form-item form-type-text js-form-item js-form-type-text"
+              >
+                <div
+                  class="form-input__control form-input__control--floating"
+                >
+                  <label
+                    class="form-item__label"
+                    for="preferred-name"
+                  >
+                    Preferred name
+                  </label>
+                  <input
+                    aria-describedby="preferred-name--description"
+                    autocomplete="nickname"
+                    class="form-item__textfield"
+                    id="preferred-name"
+                    name="preferred-name"
+                    placeholder="For example, Alex"
+                    type="text"
+                  />
+                </div>
+                <div
+                  class="description form-item__description"
+                  id="preferred-name--description"
+                >
+                   Enter the name you would like on your workshop badge. 
+                </div>
+              </div>
+            </div>
+            <div
+              class="form-input"
+            >
+              <div
+                class="form-item form-type-select js-form-item js-form-type-select"
+              >
+                <div
+                  class="form-input__control form-input__control--contained"
+                >
+                  <label
+                    class="form-item__label"
+                    for="session-location"
+                  >
+                    Session location
+                  </label>
+                  <div
+                    class="form-item__dropdown"
+                  >
+                    <select
+                      class="form-item__select"
+                      id="session-location"
+                      name="session-location"
+                    >
+                      <option
+                        selected="selected"
+                        value=""
+                      >
+                        Choose a location
+                      </option>
+                      <option
+                        value="library"
+                      >
+                        Library
+                      </option>
+                      <option
+                        value="community-center"
+                      >
+                        Community center
+                      </option>
+                    </select>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </fieldset>
+          <fieldset
+            class="form-fieldset form-item form-wrapper js-form-item js-form-wrapper"
+          >
+            <legend>
+              <span>
                 Dates and times
               </span>
             </legend>
@@ -40012,6 +40098,115 @@ exports[`src/components/forms/form-input/form-input.component.yml blockname = pa
 <DocumentFragment>
   <div
     class="form-input parent__form-input"
+  >
+    <div
+      class="form-item form-type-text js-form-item js-form-type-text"
+    >
+      <label
+        class="form-item__label"
+        for="field"
+      >
+        Full name
+      </label>
+      <input
+        class="form-item__textfield"
+        id="field"
+        name="field"
+        type="text"
+      />
+    </div>
+  </div>
+</DocumentFragment>
+`;
+
+exports[`src/components/forms/form-input/form-input.component.yml form_input__label_style = "above" 1`] = `
+<DocumentFragment>
+  <div
+    class="form-input"
+  >
+    <div
+      class="form-item form-type-text js-form-item js-form-type-text"
+    >
+      <label
+        class="form-item__label"
+        for="field"
+      >
+        Full name
+      </label>
+      <input
+        class="form-item__textfield"
+        id="field"
+        name="field"
+        type="text"
+      />
+    </div>
+  </div>
+</DocumentFragment>
+`;
+
+exports[`src/components/forms/form-input/form-input.component.yml form_input__label_style = "contained" 1`] = `
+<DocumentFragment>
+  <div
+    class="form-input"
+  >
+    <div
+      class="form-item form-type-text js-form-item js-form-type-text"
+    >
+      <div
+        class="form-input__control form-input__control--contained"
+      >
+        <label
+          class="form-item__label"
+          for="field"
+        >
+          Full name
+        </label>
+        <input
+          class="form-item__textfield"
+          id="field"
+          name="field"
+          type="text"
+        />
+      </div>
+    </div>
+  </div>
+</DocumentFragment>
+`;
+
+exports[`src/components/forms/form-input/form-input.component.yml form_input__label_style = "floating" 1`] = `
+<DocumentFragment>
+  <div
+    class="form-input"
+  >
+    <div
+      class="form-item form-type-text js-form-item js-form-type-text"
+    >
+      <div
+        class="form-input__control form-input__control--floating"
+      >
+        <label
+          class="form-item__label"
+          for="field"
+        >
+          Full name
+        </label>
+        <input
+          class="form-item__textfield"
+          id="field"
+          name="field"
+          placeholder=" "
+          type="text"
+        />
+      </div>
+    </div>
+  </div>
+</DocumentFragment>
+`;
+
+exports[`src/components/forms/form-input/form-input.component.yml form_input__label_style = null 1`] = `
+<DocumentFragment>
+  <div
+    class="form-input"
   >
     <div
       class="form-item form-type-text js-form-item js-form-type-text"

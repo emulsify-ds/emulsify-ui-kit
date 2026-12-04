@@ -434,6 +434,18 @@ const storyStates = {
   ],
   'components-forms-form-inputs--textfield': [
     {
+      label: 'floating email label',
+      args: 'inputType:email;form_input__label_style:floating',
+      expected:
+        ':has(.form-input__control--floating > label + input[type="email"])',
+    },
+    {
+      label: 'contained date label',
+      args: 'inputType:date;form_input__label_style:contained',
+      expected:
+        ':has(.form-input__control--contained > label + input[type="date"])',
+    },
+    {
       label: 'email with server error',
       args: 'inputType:email;form_input__error:Enter a valid email address',
       expected:
@@ -448,6 +460,20 @@ const storyStates = {
       label: 'read only',
       args: 'form_input__readonly:!true',
       expected: ':has(input[readonly])',
+    },
+  ],
+  'components-forms-form-inputs--textarea': [
+    {
+      label: 'floating textarea label',
+      args: 'form_input__label_style:floating',
+      expected: ':has(.form-input__control--floating textarea)',
+    },
+  ],
+  'components-forms-form-inputs--select': [
+    {
+      label: 'contained select label',
+      args: 'form_input__label_style:contained',
+      expected: ':has(.form-input__control--contained select)',
     },
   ],
   'components-header--header': [
