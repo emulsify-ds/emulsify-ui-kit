@@ -109,6 +109,8 @@ The kit targets Baseline Widely available. Newer features enhance the existing e
 | `accent-color` | Forms tint native checkboxes and radio buttons. | The browser uses its own control accent. |
 | `text-wrap: balance` | Pull Quote balances the lines of a short quotation. | Quotes use normal wrapping. |
 | Image `sizes` with `auto` | Pull Quote uses the rendered width to select a source for its lazy-loaded image. | The browser uses the avatar or portrait size that follows `auto`. |
+| `@starting-style` | The Base motion API supplies the first frame for an entering element's transition. | The element appears in its final state. |
+| `transition-behavior: allow-discrete` | The Base transition mixin can opt in to timing discrete changes such as `display`. | Continuous transitions still work and discrete properties change immediately. |
 
 ## New component checklist
 

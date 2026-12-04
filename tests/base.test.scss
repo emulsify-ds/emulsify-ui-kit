@@ -131,3 +131,158 @@
     @include test.assert-equal(base.safe-map-get($values, override), null);
   }
 }
+
+@include test.describe('Motion') {
+  @include test.it('keeps stationary transitions outside the movement query') {
+    @include test.assert {
+      @include test.output {
+        @include base.transition(
+          (background-color, border, translate, display, text-decoration),
+          $allow-discrete: true
+        );
+      }
+
+      @include test.expect {
+        transition:
+          background-color var(--mo-duration) var(--mo-easing) 0ms,
+          display var(--mo-duration) var(--mo-easing) 0ms,
+          text-decoration var(--mo-duration) var(--mo-easing) 0ms;
+        transition-behavior: allow-discrete;
+
+        @media (prefers-reduced-motion: no-preference) {
+          transition:
+            background-color var(--mo-duration) var(--mo-easing) 0ms,
+            border var(--mo-duration) var(--mo-easing) 0ms,
+            translate var(--mo-duration) var(--mo-easing) 0ms,
+            display var(--mo-duration) var(--mo-easing) 0ms,
+            text-decoration var(--mo-duration) var(--mo-easing) 0ms;
+          transition-behavior: allow-discrete;
+        }
+      }
+    }
+  }
+
+  @include test.it('gates only movement in the transition start state') {
+    @include test.assert {
+      @include test.output {
+        @include base.transition-start(0, 0 1rem, 0.9);
+      }
+
+      @include test.expect {
+        @starting-style {
+          opacity: 0;
+        }
+
+        @media (prefers-reduced-motion: no-preference) {
+          @starting-style {
+            translate: 0 1rem;
+            scale: 0.9;
+          }
+        }
+      }
+    }
+  }
+
+  @include test.it('uses the standard curve for fade and visibility effects') {
+    @include test.assert {
+      @include test.output {
+        .fade {
+          @include base.fade();
+        }
+
+        .show {
+          @include base.animate-show(true);
+        }
+
+        .hide {
+          @include base.animate-hidden(true);
+        }
+      }
+
+      @include test.expect {
+        .fade {
+          transition: opacity var(--mo-duration) var(--mo-easing) 0ms;
+        }
+
+        .show {
+          visibility: visible;
+          opacity: 1;
+          animation: motion-show var(--mo-duration) var(--mo-easing) 0ms both;
+        }
+
+        .hide {
+          visibility: hidden;
+          opacity: 0;
+          animation: motion-hide var(--mo-duration) var(--mo-easing) 0ms both;
+        }
+      }
+    }
+  }
+
+  @include test.it('gates the slide start state and entrance together') {
+    @include test.assert {
+      @include test.output {
+        @include base.slide-in('left', $opacity: true);
+      }
+
+      @include test.expect {
+        @media (prefers-reduced-motion: no-preference) {
+          --motion-slide-distance: var(--space-16, 1rem);
+          translate: calc(var(--motion-slide-distance) * -1);
+          opacity: 0;
+        }
+
+        @media (prefers-reduced-motion: no-preference) {
+          animation:
+            motion-slide-in-from-left var(--mo-duration) var(--mo-easing-enter)
+              0ms both,
+            motion-fade-in var(--mo-duration) var(--mo-easing-enter) 0ms both;
+        }
+      }
+    }
+  }
+
+  @include test.it('gates the expand start state and entrance together') {
+    @include test.assert {
+      @include test.output {
+        @include base.expand-in($duration: 150ms, $delay: 20ms);
+      }
+
+      @include test.expect {
+        @media (prefers-reduced-motion: no-preference) {
+          --motion-expand-scale: 0.9;
+          scale: var(--motion-expand-scale);
+        }
+
+        @media (prefers-reduced-motion: no-preference) {
+          animation: motion-expand-in 150ms var(--mo-easing-enter) 20ms both;
+        }
+      }
+    }
+  }
+
+  @include test.it(
+    'scales on hover and keyboard focus only when motion is allowed'
+  ) {
+    @include test.assert {
+      @include test.output {
+        @include base.interactive-scale();
+      }
+
+      @include test.expect {
+        @media (prefers-reduced-motion: no-preference) {
+          transition: scale var(--mo-duration) var(--mo-easing) 0ms;
+        }
+
+        @media (prefers-reduced-motion: no-preference) {
+          scale: 1;
+
+          &:hover,
+          &:focus-visible {
+            scale: 1.1;
+          }
+        }
+      }
+    }
+  }
+}

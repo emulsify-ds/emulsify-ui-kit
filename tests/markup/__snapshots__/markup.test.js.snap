@@ -3692,15 +3692,18 @@ exports[`Base/Motion Motion 1`] = `
     data-emulsify-twig-story=""
   >
     <section
-      class="sb-token-story"
+      class="js-motion-demo sb-motion sb-token-story"
       data-component-theme="cast-iron light"
     >
       <h1>
         Motion
       </h1>
       <p>
-        Hover a preview or focus its copy control to see the transition.
+        The mixins use the motion tokens by default. With reduced motion enabled, colors and fades still change, and elements stay in place at their final size.
       </p>
+      <h2>
+        Tokens
+      </h2>
       <ul
         class="sb-token-grid"
         role="list"
@@ -3712,13 +3715,8 @@ exports[`Base/Motion Motion 1`] = `
             duration
           </strong>
           <code>
-            0.3s
+            0.333s
           </code>
-          <span
-            aria-hidden="true"
-            class="sb-token-preview sb-token-preview--duration"
-            style="--sb-token-value: var(--mo-duration)"
-          />
           <button
             aria-label="Copy var(--mo-duration)"
             class="js-copy-trigger sb-copy-trigger"
@@ -3739,13 +3737,8 @@ exports[`Base/Motion Motion 1`] = `
             easing
           </strong>
           <code>
-            ease-in-out
+            cubic-bezier(0.4, 0, 0.2, 1)
           </code>
-          <span
-            aria-hidden="true"
-            class="sb-token-preview sb-token-preview--easing"
-            style="--sb-token-value: var(--mo-easing)"
-          />
           <button
             aria-label="Copy var(--mo-easing)"
             class="js-copy-trigger sb-copy-trigger"
@@ -3759,7 +3752,299 @@ exports[`Base/Motion Motion 1`] = `
             </code>
           </button>
         </li>
+        <li
+          class="sb-token-card"
+        >
+          <strong>
+            easing-enter
+          </strong>
+          <code>
+            cubic-bezier(0, 0, 0.2, 1)
+          </code>
+          <button
+            aria-label="Copy var(--mo-easing-enter)"
+            class="js-copy-trigger sb-copy-trigger"
+            data-usage="var(--mo-easing-enter)"
+            type="button"
+          >
+            <code
+              class="sb-custom-property-name"
+            >
+              var(--mo-easing-enter)
+            </code>
+          </button>
+        </li>
       </ul>
+      <h2>
+        Transition
+      </h2>
+      <p>
+        Hover over each preview or focus it with Tab to see its transition.
+      </p>
+      <div
+        class="sb-motion__demos"
+      >
+        <div
+          class="sb-motion__card"
+        >
+          <h3
+            id="motion-transition-title"
+          >
+            Border and movement
+          </h3>
+          <div
+            aria-labelledby="motion-transition-title"
+            class="sb-motion__stage sb-motion__stage--transition"
+            role="group"
+            tabindex="0"
+          >
+            <span
+              aria-hidden="true"
+              class="sb-motion__box"
+            />
+          </div>
+          <code>
+            transition((border-color, translate))
+          </code>
+        </div>
+        <div
+          class="sb-motion__card"
+        >
+          <h3
+            id="motion-fade-title"
+          >
+            Fade
+          </h3>
+          <div
+            aria-labelledby="motion-fade-title"
+            class="sb-motion__stage sb-motion__stage--fade"
+            role="group"
+            tabindex="0"
+          >
+            <span
+              aria-hidden="true"
+              class="sb-motion__box"
+            />
+          </div>
+          <code>
+            fade()
+          </code>
+        </div>
+      </div>
+      <h2>
+        Interactive feedback
+      </h2>
+      <p>
+        Scaling gives the same feedback on hover and keyboard focus.
+      </p>
+      <div
+        class="sb-motion__demos"
+      >
+        <div
+          class="sb-motion__card"
+        >
+          <h3
+            id="motion-scale-title"
+          >
+            Scale
+          </h3>
+          <div
+            aria-labelledby="motion-scale-title"
+            class="sb-motion__stage sb-motion__stage--scale"
+            role="group"
+            tabindex="0"
+          >
+            <span
+              aria-hidden="true"
+              class="sb-motion__box"
+            />
+          </div>
+          <code>
+            interactive-scale()
+          </code>
+        </div>
+      </div>
+      <h2>
+        Show and hide
+      </h2>
+      <p>
+        Use 
+        <code>
+          animate-show($opacity: true)
+        </code>
+         and 
+        <code>
+          animate-hidden($opacity: true)
+        </code>
+         to fade a panel in and out.
+      </p>
+      <button
+        aria-controls="motion-show-hide-panel"
+        aria-expanded="false"
+        class="js-motion-toggle sb-motion__button"
+        type="button"
+      >
+        Show content
+      </button>
+      <p
+        class="js-motion-panel sb-motion__panel"
+        id="motion-show-hide-panel"
+      >
+        This panel fades in when opened and becomes hidden after it fades out.
+      </p>
+      <h2>
+        Entrance effects
+      </h2>
+      <p>
+        Play each entrance to see it reach its final state. Reset returns it to the start set by 
+        <code>
+          slide-in-start()
+        </code>
+         or 
+        <code>
+          expand-in-start()
+        </code>
+        .
+      </p>
+      <div
+        class="sb-motion__demos"
+      >
+        <div
+          class="sb-motion__card"
+        >
+          <h3>
+            Slide from bottom
+          </h3>
+          <div
+            class="sb-motion__stage"
+          >
+            <span
+              aria-hidden="true"
+              class="js-motion-entrance sb-motion__box sb-motion__box--bottom"
+              id="motion-entrance-bottom"
+            />
+          </div>
+          <button
+            aria-controls="motion-entrance-bottom"
+            class="js-motion-entrance-button sb-motion__button"
+            data-motion-label="slide from bottom"
+            type="button"
+          >
+            Play slide from bottom
+          </button>
+          <code>
+            slide-in('bottom', $opacity: true)
+          </code>
+        </div>
+        <div
+          class="sb-motion__card"
+        >
+          <h3>
+            Slide from top
+          </h3>
+          <div
+            class="sb-motion__stage"
+          >
+            <span
+              aria-hidden="true"
+              class="js-motion-entrance sb-motion__box sb-motion__box--top"
+              id="motion-entrance-top"
+            />
+          </div>
+          <button
+            aria-controls="motion-entrance-top"
+            class="js-motion-entrance-button sb-motion__button"
+            data-motion-label="slide from top"
+            type="button"
+          >
+            Play slide from top
+          </button>
+          <code>
+            slide-in('top', $opacity: true)
+          </code>
+        </div>
+        <div
+          class="sb-motion__card"
+        >
+          <h3>
+            Slide from left
+          </h3>
+          <div
+            class="sb-motion__stage"
+          >
+            <span
+              aria-hidden="true"
+              class="js-motion-entrance sb-motion__box sb-motion__box--left"
+              id="motion-entrance-left"
+            />
+          </div>
+          <button
+            aria-controls="motion-entrance-left"
+            class="js-motion-entrance-button sb-motion__button"
+            data-motion-label="slide from left"
+            type="button"
+          >
+            Play slide from left
+          </button>
+          <code>
+            slide-in('left', $opacity: true)
+          </code>
+        </div>
+        <div
+          class="sb-motion__card"
+        >
+          <h3>
+            Slide from right
+          </h3>
+          <div
+            class="sb-motion__stage"
+          >
+            <span
+              aria-hidden="true"
+              class="js-motion-entrance sb-motion__box sb-motion__box--right"
+              id="motion-entrance-right"
+            />
+          </div>
+          <button
+            aria-controls="motion-entrance-right"
+            class="js-motion-entrance-button sb-motion__button"
+            data-motion-label="slide from right"
+            type="button"
+          >
+            Play slide from right
+          </button>
+          <code>
+            slide-in('right', $opacity: true)
+          </code>
+        </div>
+        <div
+          class="sb-motion__card"
+        >
+          <h3>
+            Expand
+          </h3>
+          <div
+            class="sb-motion__stage"
+          >
+            <span
+              aria-hidden="true"
+              class="js-motion-entrance sb-motion__box sb-motion__box--expand"
+              id="motion-entrance-expand"
+            />
+          </div>
+          <button
+            aria-controls="motion-entrance-expand"
+            class="js-motion-entrance-button sb-motion__button"
+            data-motion-label="expansion"
+            type="button"
+          >
+            Play expansion
+          </button>
+          <code>
+            expand-in()
+          </code>
+        </div>
+      </div>
     </section>
   </div>
 </DocumentFragment>

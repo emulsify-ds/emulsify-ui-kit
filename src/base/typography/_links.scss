@@ -1,16 +1,14 @@
 @use '../motion/motion-mixins' as *;
 
 @mixin link-underline {
+  @include transition(text-decoration-thickness);
+
   text-decoration: underline;
   text-decoration-thickness: 0.08em;
   text-underline-offset: 0.18em;
 
   &:where(:hover, :focus-visible) {
     text-decoration-thickness: 0.14em;
-  }
-
-  @include motion-safe {
-    transition: text-decoration-thickness var(--mo-duration) var(--mo-easing);
   }
 }
 
