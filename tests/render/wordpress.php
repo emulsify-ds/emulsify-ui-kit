@@ -38,9 +38,10 @@ require ABSPATH . WPINC . '/kses.php';
 $runtime = new EmulsifyTwig();
 $runtime->register();
 // The 2.0.0 loader resolves short IDs against registered roots. Navigation
-// templates share a subdirectory of the component root.
+// and Forms each have components nested in a subdirectory.
 add_filter('emulsify_theme_project_component_roots', static function (array $roots) use ($project): array {
     $roots[] = $project . '/src/components/navigation';
+    $roots[] = $project . '/src/components/forms';
     return $roots;
 });
 $filesystem = new FilesystemLoader();

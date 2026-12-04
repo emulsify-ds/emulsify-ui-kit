@@ -41,7 +41,7 @@ Keep Form API markup and behavior when overriding Drupal templates. Use the shar
 
 ### WordPress
 
-Pass Form Input its props from Timber and render it inside a Forms wrapper. Supply the field name expected by the submission handler. Use the same props in standalone Twig.
+Pass Form Input its props from Timber and render it inside a Forms wrapper. With the Emulsify WordPress 2.0.0 parent theme, register Forms as a component root. Supply the field name expected by the submission handler. Use the same props in standalone Twig. [WordPress setup](https://github.com/emulsify-ds/emulsify-ui-kit#use-the-emulsify-cli)
 
 \`\`\`twig
 {{ include('my_theme:form-input', {

@@ -262,7 +262,7 @@ Replace includes and embeds of component main templates with quoted IDs. In the 
 
 Keep paths for layout primitives, partials such as `@components/navigation/base/menu.twig`, and Storybook-only templates. Keep the context isolated with `with_context: false` or `only`. Drupal now validates props on nested component IDs. Supply each required prop with the type declared in the schema.
 
-With the Emulsify WordPress 2.0.0 parent theme, register `src/components/navigation` as a component root so short IDs such as `'my_theme:main'` resolve. [WordPress setup](../README.md#use-the-emulsify-cli)
+With the Emulsify WordPress 2.0.0 parent theme, register `src/components/navigation` and `src/components/forms` as component roots so short IDs such as `'my_theme:main'`, `'my_theme:form-input'`, and `'my_theme:search'` resolve. [WordPress setup](../README.md#use-the-emulsify-cli)
 
 ### Template inputs
 

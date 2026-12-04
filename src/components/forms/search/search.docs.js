@@ -57,7 +57,7 @@ Set \`search__action\` and \`search__input_name\` to match the search route. Whe
 
 ### WordPress
 
-Use the WordPress home URL as the action and set the query parameter to s. Translate the built-in field and submit labels in the theme. [Load component behaviors in WordPress](https://github.com/emulsify-ds/emulsify-ui-kit#load-component-behaviors-outside-drupal)
+Use the WordPress home URL as the action and set the query parameter to s. Translate the built-in field and submit labels in the theme. With the Emulsify WordPress 2.0.0 parent theme, register Forms as a component root. [WordPress setup](https://github.com/emulsify-ds/emulsify-ui-kit#use-the-emulsify-cli) · [Load component behaviors in WordPress](https://github.com/emulsify-ds/emulsify-ui-kit#load-component-behaviors-outside-drupal)
 
 \`\`\`twig
 {{ include('emulsify-ui-kit:search', {
@@ -74,7 +74,7 @@ The input uses the same Base \`form-control\` tray as Forms. The disclosure fade
 
 ## Changes from 1.x
 
-Search lives at \`src/components/forms/search\` and installs as \`forms/search\`. Its SDC ID remains \`emulsify-ui-kit:search\`. Use \`search__label\` for the field and \`search__toggle_label\` for a disclosure button. Move Drupal form content to \`search__form_content\`.
+Search lives at \`src/components/forms/search\` and installs as \`forms/search\`. Include \`search\` with your theme's SDC prefix. Use \`search__label\` for the field and \`search__toggle_label\` for a disclosure button. Move Drupal form content to \`search__form_content\`.
 `,
   },
 };
