@@ -9,7 +9,9 @@
 :where(.form-item__label, .form-item > label) {
   display: block;
   margin-block-end: space(4);
-  font-weight: font-weight('primary-bold');
+  font-size: font-size('caption');
+  font-weight: font-weight('primary-regular');
+  line-height: line-height('normal');
   overflow-wrap: anywhere;
 }
 
@@ -104,9 +106,9 @@
 }
 
 :where(.forms__required) {
-  padding-inline: space(8);
+  padding-inline: space(4);
   border-radius: var(--r-sm);
-  font-size: font-size('caption');
+  font-size: font-size('x-small');
   font-weight: font-weight('primary-regular');
   color: var(--clr-body);
   color-scheme: var(--clr-scheme);

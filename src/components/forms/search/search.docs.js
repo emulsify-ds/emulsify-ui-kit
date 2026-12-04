@@ -70,7 +70,7 @@ Use the WordPress home URL as the action and set the query parameter to s. Trans
 
 ## Theming
 
-The input uses the same Base \`form-control\` tray as Forms. The disclosure fades and slides in when opened. Reduced motion keeps the fade and removes the slide.
+The input uses the same Base \`form-control\` outline as Forms. The disclosure fades and slides in when opened. Reduced motion keeps the fade and removes the slide.
 
 ## Changes from 1.x
 

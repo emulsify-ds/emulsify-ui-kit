@@ -34,7 +34,9 @@
 }
 
 .search__label {
-  font-weight: font-weight('primary-bold');
+  font-size: font-size('caption');
+  font-weight: font-weight('primary-regular');
+  line-height: line-height('normal');
 }
 
 .search__input {

@@ -129,7 +129,6 @@
 
   > label:not(.visually-hidden) {
     padding-block: space(4);
-    font-weight: font-weight('primary-bold');
   }
 
   > :where(.description, .form-item__description) {

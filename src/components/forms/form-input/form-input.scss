@@ -4,11 +4,11 @@
   position: relative;
 
   > input {
-    padding-inline-start: space(48);
+    padding-inline-start: space(40);
   }
 
   > .icon {
-    --icon-size: #{space(24)};
+    --icon-size: #{space(20)};
 
     pointer-events: none;
     position: absolute;
@@ -26,29 +26,69 @@
 :is(.form-input__control--contained, .form-input__control--floating) {
   --form-input-label-inset: #{space(12)};
 
-  @include transition(background-color);
+  @include transition((background-color, border-color, box-shadow));
 
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  border-start-start-radius: var(--r-md);
-  border-start-end-radius: var(--r-md);
+  border: var(--bw-sm) solid
+    var(
+      --forms-control-border,
+      color-mix(in srgb, var(--clr-secondary) 70%, var(--clr-background))
+    );
+  border-radius: var(--r-sm);
   color-scheme: var(--clr-scheme);
-  background-color: color-mix(
-    in srgb,
-    var(--clr-primary) 8%,
-    var(--clr-background)
-  );
+  background-color: var(--clr-background);
 
   &:has(> .icon) {
-    --form-input-label-inset: #{space(48)};
+    --form-input-label-inset: #{space(40)};
   }
 
   &:has(:is(input, textarea, select):hover:enabled:not([readonly])) {
     background-color: color-mix(
       in srgb,
-      var(--clr-primary) 14%,
+      var(--clr-primary) 5%,
       var(--clr-background)
     );
+  }
+
+  &:has(:is(input, textarea, select):disabled) {
+    background-color: color-mix(
+      in srgb,
+      var(--clr-secondary) 7%,
+      var(--clr-background)
+    );
+  }
+
+  &:focus-within {
+    border-color: var(--clr-link);
+
+    > .form-item__label {
+      color: var(--clr-link);
+    }
+  }
+
+  &:has(:is(input, textarea)[readonly]) {
+    border-style: dashed;
+  }
+
+  &:has(:is(input, textarea, select):is(:autofill, :-webkit-autofill)) {
+    box-shadow: 0 0 0 var(--bw-md)
+      color-mix(in srgb, var(--clr-info) 48%, var(--clr-body));
+  }
+
+  &:has(:is(input, textarea, select):is([aria-invalid='true'], :user-invalid)) {
+    --form-input-error-edge: color-mix(
+      in srgb,
+      var(--clr-error) 36%,
+      var(--clr-body)
+    );
+
+    border-color: var(--form-input-error-edge);
+    box-shadow: inset 0 0 0 var(--bw-sm) var(--form-input-error-edge);
+
+    @media (forced-colors: active) {
+      outline: var(--bw-sm) solid CanvasText;
+    }
   }
 
   > .form-item__label {
@@ -57,12 +97,7 @@
     margin: 0;
     padding-block-start: space(8);
     padding-inline: var(--form-input-label-inset) space(12);
-    font-size: font-size('small');
     color: var(--clr-body);
-  }
-
-  &:focus-within > .form-item__label {
-    color: var(--clr-link);
   }
 
   > :is(input, div) {
@@ -85,10 +120,20 @@
 
   > input,
   > div > :is(textarea, select) {
-    padding-block-start: space(12);
-    border-start-start-radius: 0;
-    border-start-end-radius: 0;
+    padding-block: space(4);
+    border: 0;
+    border-radius: 0 0 var(--r-sm) var(--r-sm);
     background-color: transparent;
+    box-shadow: none;
+  }
+
+  > input,
+  > div > select {
+    min-block-size: space(32);
+
+    @media (pointer: coarse) {
+      min-block-size: space(40);
+    }
   }
 
   > .icon {
@@ -104,15 +149,12 @@
       @include focus-styles;
     }
 
-    :is(input, textarea, select):focus-visible {
-      // The tray's outline encloses the label and the control together.
+    :is(input, textarea, select):focus,
+    :is(input, textarea, select):is([aria-invalid='true'], :user-invalid) {
+      // The outline encloses the label and control together.
       outline: none !important;
     }
   }
-}
-
-.form-input__control--floating > .form-item__label {
-  @include transition(translate);
 }
 
 @supports selector(:has(input:placeholder-shown)) {
@@ -122,8 +164,17 @@
           :is([readonly], [aria-invalid='true'], :user-invalid, :autofill)
         )
     ) {
+    // Animate the return after blur so the label never crosses a visible value.
+    > :is(.form-item__label, .icon) {
+      @include transition(translate);
+    }
+
     > .form-item__label {
       translate: 0 space(12);
+    }
+
+    > .icon {
+      translate: 0 calc(-1 * space(16));
     }
 
     :is(input, textarea)::placeholder {

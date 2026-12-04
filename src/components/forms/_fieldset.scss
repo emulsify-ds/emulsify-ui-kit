@@ -22,4 +22,16 @@
       border-block-end: var(--bw-sm) solid var(--clr-secondary);
     }
   }
+
+  &:has(> :is(.form-item--checkboxes, .form-item--radio)) > legend {
+    font-size: font-size('caption');
+    font-weight: font-weight('primary-regular');
+    line-height: line-height('normal');
+    color: var(--clr-body);
+
+    > span:first-child {
+      padding-block-end: 0;
+      border-block-end: 0;
+    }
+  }
 }

@@ -124,9 +124,9 @@ When rendering field partials directly, give each one a plain attribute map. For
 
 ## Theming
 
-Text fields, textareas, and selects use the Base \`form-control\` tray with an accent bar and visible focus ring. Set \`--forms-control-border\` to adjust the boundary and keep at least 3:1 contrast against the adjacent surface. The controls inherit the theme's roles and color scheme. A single select gets a styled picker where \`appearance: base-select\` is supported. Sized and multiple selects use native pickers.
+Text fields, textareas, and selects use the Base \`form-control\` outline with the same radius on all corners and a visible keyboard focus ring. Single-line fields have a compact minimum height and a larger target for touch. Labels use regular-weight caption type. Set \`--forms-control-border\` to adjust the boundary and keep at least 3:1 contrast against the adjacent surface. The controls inherit the theme's roles and color scheme. A single select gets a styled picker where \`appearance: base-select\` is supported. Sized and multiple selects use native pickers.
 
-Hover, focus, and errors use color and shadow feedback. The focus bar, choice marks, switch thumb, tiles, picker, and range thumb use movement only when the user allows it. Under reduced motion, controls still show their final state and retain color and opacity feedback. The stylesheet recognizes Drupal's \`.form-item\`, \`.description\`, and error classes.
+Hover uses a subtle tint, focus changes the outline, and errors have a thicker validation edge. Choice marks, switch thumb, tiles, picker, and range thumb use movement only when the user allows it. Under reduced motion, controls still show their final state and retain color and opacity feedback. The stylesheet recognizes Drupal's \`.form-item\`, \`.description\`, and error classes.
 
 ## Changes from 1.x
 

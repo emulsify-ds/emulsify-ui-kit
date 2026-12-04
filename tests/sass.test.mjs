@@ -21,26 +21,29 @@ describe('form-control()', () => {
     sassOptions,
   );
 
-  it('retains the tray boundary hook, minimum target and themed native UI', () => {
-    assert.match(css, /min-block-size: var\(--space-48, 3rem\)/u);
-    assert.match(css, /border-block-end-color: var\(--forms-control-border,/u);
+  it('outlines every edge and gives touch inputs a larger target', () => {
+    assert.match(css, /min-block-size: var\(--space-40, 2\.5rem\)/u);
+    assert.match(
+      css,
+      /@media \(pointer: coarse\) \{\s*\.field\s*\{\s*min-block-size: var\(--space-48, 3rem\)/u,
+    );
+    assert.match(css, /--forms-control-edge: var\(\s*--forms-control-border,/u);
+    assert.match(
+      css,
+      /border: var\(--bw-sm\) solid var\(--forms-control-edge\)/u,
+    );
+    assert.match(css, /border-radius: var\(--r-sm\)/u);
     assert.match(css, /color-scheme: var\(--clr-scheme\)/u);
     assert.match(css, /\.field:focus-visible\s*\{\s*outline:/u);
   });
 
-  it('keeps stationary feedback and gates the focus bar transition', () => {
+  it('keeps focus, error, and autofill cues without movement', () => {
+    assert.match(css, /\.field:focus\s*\{\s*border-color: var\(--clr-link\)/u);
     assert.match(
       css,
-      /\.field:focus\s*\{\s*border-block-end-color: var\(--forms-control-accent\)/u,
+      /transition: background-color [^;]+border-color [^;]+box-shadow [^;]+;/u,
     );
-    assert.match(
-      css,
-      /@media \(prefers-reduced-motion: no-preference\) \{\s*\.field:focus\s*\{\s*background-image: linear-gradient\([^;]+;\s*background-size: 100%/u,
-    );
-    assert.match(
-      css,
-      /transition: background-color [^;]+box-shadow [^;]+;\s*\}\s*@media \(prefers-reduced-motion: no-preference\) \{\s*\.field\s*\{\s*transition:[^;]+background-size /u,
-    );
+    assert.doesNotMatch(css, /prefers-reduced-motion/u);
     assert.match(css, /:user-invalid\)[\s\S]*?box-shadow: inset/u);
     assert.match(css, /:autofill[^{}]*\{\s*box-shadow: 0 0 0/u);
   });
