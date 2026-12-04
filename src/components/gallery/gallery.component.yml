@@ -3,6 +3,12 @@ name: Gallery
 description: A responsive collection of images with larger views.
 group: Components
 status: stable
+libraryOverrides:
+  js:
+    gallery.js:
+      attributes:
+        type: module
+  dependencies: [core/drupal, core/once]
 props:
   type: object
   properties:
@@ -30,8 +36,8 @@ props:
     gallery__type:
       type: [string, 'null']
       title: Type
-      description: Display the images as a grid.
-      enum: [grid, null]
+      description: Display the images as a grid or a slider.
+      enum: [grid, slider, null]
       default: grid
     gallery__items:
       type: [array, 'null']
@@ -101,7 +107,7 @@ props:
     gallery__image_ratio:
       type: [string, 'null']
       title: Image ratio
-      description: Crop thumbnails to an aspect ratio or retain their original proportions.
+      description: Crop thumbnails and slide images to an aspect ratio or retain their original proportions.
       enum: ['1:1', '4:3', '16:9', original, null]
       default: '4:3'
     gallery__columns:
@@ -110,6 +116,80 @@ props:
       description: Maximum number of columns in the responsive grid.
       enum: [2, 3, 4, 5, 6, null]
       default: 3
+    gallery__slides_per_view:
+      type: [integer, 'null']
+      title: Slides per view
+      description: Maximum visible slides on a wide slider. Narrower slider widths show one or two slides.
+      enum: [1, 2, 3, 4, 5, 6, null]
+      default: 3
+    gallery__controls:
+      type: [string, 'null']
+      title: Slider controls
+      description: Place the previous and next buttons beside the slider or below it, or omit them.
+      enum: [none, inline, stacked, null]
+      default: inline
+    gallery__pager:
+      type: [string, 'null']
+      title: Slider pager
+      description: Show a position fraction, a button for each slide, or no visible pager.
+      enum: [none, current-total, active-state, null]
+      default: none
+    gallery__loop:
+      type: [boolean, 'null']
+      title: Loop
+      description: Wrap around the slider when there are enough images to loop.
+      default: false
+    gallery__autoplay:
+      type: [boolean, 'null']
+      title: Autoplay
+      description: Advance automatically when motion is allowed, with a pause control and holds for hover, focus, and hidden tabs.
+      default: false
+    gallery__autoplay_delay:
+      type: [integer, 'null']
+      title: Autoplay delay
+      description: Milliseconds between automatic slide changes.
+      minimum: 1000
+      default: 5000
+    gallery__previous_label:
+      type: [string, 'null']
+      title: Previous label
+      description: Accessible name of the previous-slide button.
+      default: 'Previous slide'
+    gallery__next_label:
+      type: [string, 'null']
+      title: Next label
+      description: Accessible name of the next-slide button.
+      default: 'Next slide'
+    gallery__pause_label:
+      type: [string, 'null']
+      title: Pause label
+      description: Accessible name of the button that pauses automatic rotation.
+      default: 'Pause automatic slide rotation'
+    gallery__play_label:
+      type: [string, 'null']
+      title: Play label
+      description: Accessible name of the button that starts automatic rotation.
+      default: 'Start automatic slide rotation'
+    gallery__slide_label:
+      type: [string, 'null']
+      title: Slide name
+      description: Accessible slide name with @index for the position and @total for the number of images.
+      default: '@index of @total'
+    gallery__pager_label:
+      type: [string, 'null']
+      title: Pager button label
+      description: Accessible name of an active-state pager button with @slide for the destination.
+      default: 'Go to slide @slide'
+    gallery__status_label:
+      type: [string, 'null']
+      title: Slider status label
+      description: Live status after a slide change with @current for the position and @total for the number of images.
+      default: 'Slide @current of @total'
+    gallery__keyboard_label:
+      type: [string, 'null']
+      title: Slider keyboard label
+      description: Accessible name and instructions for the focusable slider viewport.
+      default: 'Slide navigation. Use left and right arrow keys to move between slides.'
     gallery__open_label:
       type: [string, 'null']
       title: Larger view label

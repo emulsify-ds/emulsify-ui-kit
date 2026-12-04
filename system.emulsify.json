@@ -442,7 +442,8 @@
         {
           "name": "gallery",
           "structure": "components",
-          "dependency": ["icon", "image", "media-box", "offcanvas"]
+          "dependency": ["cta", "icon", "image", "media-box", "offcanvas"],
+          "npmDependencies": { "swiper": "^14.4.0" }
         },
         {
           "name": "header",

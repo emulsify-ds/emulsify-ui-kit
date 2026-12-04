@@ -2941,6 +2941,28 @@
           "required": false
         },
         {
+          "name": "gallery__autoplay",
+          "type": [
+            "boolean",
+            "null"
+          ],
+          "title": "Autoplay",
+          "description": "Advance automatically when motion is allowed, with a pause control and holds for hover, focus, and hidden tabs.",
+          "required": false,
+          "default": false
+        },
+        {
+          "name": "gallery__autoplay_delay",
+          "type": [
+            "integer",
+            "null"
+          ],
+          "title": "Autoplay delay",
+          "description": "Milliseconds between automatic slide changes.",
+          "required": false,
+          "default": 5000
+        },
+        {
           "name": "gallery__base_class",
           "type": [
             "string",
@@ -3014,6 +3036,23 @@
           "default": []
         },
         {
+          "name": "gallery__controls",
+          "type": [
+            "string",
+            "null"
+          ],
+          "title": "Slider controls",
+          "description": "Place the previous and next buttons beside the slider or below it, or omit them.",
+          "required": false,
+          "enum": [
+            "none",
+            "inline",
+            "stacked",
+            null
+          ],
+          "default": "inline"
+        },
+        {
           "name": "gallery__heading",
           "type": [
             "string",
@@ -3060,7 +3099,7 @@
             "null"
           ],
           "title": "Image ratio",
-          "description": "Crop thumbnails to an aspect ratio or retain their original proportions.",
+          "description": "Crop thumbnails and slide images to an aspect ratio or retain their original proportions.",
           "required": false,
           "enum": [
             "1:1",
@@ -3083,6 +3122,17 @@
           "default": []
         },
         {
+          "name": "gallery__keyboard_label",
+          "type": [
+            "string",
+            "null"
+          ],
+          "title": "Slider keyboard label",
+          "description": "Accessible name and instructions for the focusable slider viewport.",
+          "required": false,
+          "default": "Slide navigation. Use left and right arrow keys to move between slides."
+        },
+        {
           "name": "gallery__label",
           "type": [
             "string",
@@ -3092,6 +3142,17 @@
           "description": "Accessible name when the gallery has no heading.",
           "required": false,
           "default": "Image gallery"
+        },
+        {
+          "name": "gallery__loop",
+          "type": [
+            "boolean",
+            "null"
+          ],
+          "title": "Loop",
+          "description": "Wrap around the slider when there are enough images to loop.",
+          "required": false,
+          "default": false
         },
         {
           "name": "gallery__modifiers",
@@ -3104,6 +3165,17 @@
           "required": false
         },
         {
+          "name": "gallery__next_label",
+          "type": [
+            "string",
+            "null"
+          ],
+          "title": "Next label",
+          "description": "Accessible name of the next-slide button.",
+          "required": false,
+          "default": "Next slide"
+        },
+        {
           "name": "gallery__open_label",
           "type": [
             "string",
@@ -3113,6 +3185,98 @@
           "description": "Action text read before the thumbnail description.",
           "required": false,
           "default": "View larger image"
+        },
+        {
+          "name": "gallery__pager",
+          "type": [
+            "string",
+            "null"
+          ],
+          "title": "Slider pager",
+          "description": "Show a position fraction, a button for each slide, or no visible pager.",
+          "required": false,
+          "enum": [
+            "none",
+            "current-total",
+            "active-state",
+            null
+          ],
+          "default": "none"
+        },
+        {
+          "name": "gallery__pager_label",
+          "type": [
+            "string",
+            "null"
+          ],
+          "title": "Pager button label",
+          "description": "Accessible name of an active-state pager button with @slide for the destination.",
+          "required": false,
+          "default": "Go to slide @slide"
+        },
+        {
+          "name": "gallery__pause_label",
+          "type": [
+            "string",
+            "null"
+          ],
+          "title": "Pause label",
+          "description": "Accessible name of the button that pauses automatic rotation.",
+          "required": false,
+          "default": "Pause automatic slide rotation"
+        },
+        {
+          "name": "gallery__play_label",
+          "type": [
+            "string",
+            "null"
+          ],
+          "title": "Play label",
+          "description": "Accessible name of the button that starts automatic rotation.",
+          "required": false,
+          "default": "Start automatic slide rotation"
+        },
+        {
+          "name": "gallery__previous_label",
+          "type": [
+            "string",
+            "null"
+          ],
+          "title": "Previous label",
+          "description": "Accessible name of the previous-slide button.",
+          "required": false,
+          "default": "Previous slide"
+        },
+        {
+          "name": "gallery__slide_label",
+          "type": [
+            "string",
+            "null"
+          ],
+          "title": "Slide name",
+          "description": "Accessible slide name with @index for the position and @total for the number of images.",
+          "required": false,
+          "default": "@index of @total"
+        },
+        {
+          "name": "gallery__slides_per_view",
+          "type": [
+            "integer",
+            "null"
+          ],
+          "title": "Slides per view",
+          "description": "Maximum visible slides on a wide slider. Narrower slider widths show one or two slides.",
+          "required": false,
+          "enum": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            null
+          ],
+          "default": 3
         },
         {
           "name": "gallery__spacing",
@@ -3148,6 +3312,17 @@
             null
           ],
           "default": "one"
+        },
+        {
+          "name": "gallery__status_label",
+          "type": [
+            "string",
+            "null"
+          ],
+          "title": "Slider status label",
+          "description": "Live status after a slide change with @current for the position and @total for the number of images.",
+          "required": false,
+          "default": "Slide @current of @total"
         },
         {
           "name": "gallery__text",
@@ -3199,10 +3374,11 @@
             "null"
           ],
           "title": "Type",
-          "description": "Display the images as a grid.",
+          "description": "Display the images as a grid or a slider.",
           "required": false,
           "enum": [
             "grid",
+            "slider",
             null
           ],
           "default": "grid"

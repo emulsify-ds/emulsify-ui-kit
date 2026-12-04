@@ -40929,6 +40929,754 @@ exports[`src/components/gallery/gallery.component.yml gallery__columns = null 1`
 </DocumentFragment>
 `;
 
+exports[`src/components/gallery/gallery.component.yml gallery__controls = "inline" 1`] = `
+<DocumentFragment>
+  <section
+    class="container js-container"
+    data-align-container-intro="left"
+    data-component-alignment="center"
+    data-component-layout="stacked"
+    data-component-spacing="one"
+    data-component-style="none"
+    data-component-width="wide"
+  >
+    <div
+      class="container__inner"
+    >
+      <h2
+        class="gallery__heading"
+        id="gallery-image-gallery-heading"
+      >
+        Image gallery
+      </h2>
+      <div
+        aria-labelledby="gallery-image-gallery-heading"
+        class="gallery js-gallery"
+        data-gallery-image-ratio="4:3"
+        data-gallery-type="grid"
+        role="group"
+      >
+        <div
+          class="grid"
+          data-grid-alignment="left"
+          data-grid-columns="3"
+          data-grid-last-item-alignment="none"
+          data-grid-spacing="half"
+          data-grid-type="equal"
+        >
+          <div
+            class="grid__inner"
+            role="list"
+          >
+            <div
+              class="gallery__item"
+              role="listitem"
+            >
+              <div
+                class="gallery__offcanvas js-offcanvas offcanvas"
+              >
+                <button
+                  aria-controls="gallery-image-gallery-image-1"
+                  aria-expanded="false"
+                  aria-haspopup="dialog"
+                  class="cta cta--clean js-offcanvas__trigger offcanvas__trigger"
+                  data-cta-variant="clean"
+                  hidden=""
+                  type="button"
+                >
+                  <span
+                    class="cta__label"
+                  >
+                     
+                    <span
+                      class="visually-hidden"
+                    >
+                      View larger image
+                    </span>
+                    <span
+                      class="gallery__thumbnail"
+                    >
+                      <img
+                        alt="A film camera on a tripod"
+                        class="image"
+                        height="451"
+                        loading="lazy"
+                        src="assets/images/example/basic-camera-image.png"
+                        width="847"
+                      />
+                    </span>
+                    <span
+                      class="gallery__expand"
+                    >
+                      <svg
+                        aria-hidden="true"
+                        class="icon"
+                        focusable="false"
+                        viewBox="0 -960 960 960"
+                      >
+                        <path
+                          d="M120-120v-320h80v184l504-504H520v-80h320v320h-80v-184L256-200h184v80H120Z"
+                        />
+                      </svg>
+                    </span>
+                  </span>
+                </button>
+                <dialog
+                  aria-labelledby="gallery-image-gallery-image-1-heading"
+                  class="js-offcanvas__dialog offcanvas__dialog"
+                  closedby="any"
+                  data-offcanvas-type="modal"
+                  id="gallery-image-gallery-image-1"
+                  open=""
+                >
+                  <div
+                    class="offcanvas__header"
+                  >
+                    <h2
+                      class="offcanvas__heading visually-hidden"
+                      id="gallery-image-gallery-image-1-heading"
+                    >
+                      A film camera on a tripod
+                    </h2>
+                    <button
+                      class="cta cta--clean js-offcanvas__close offcanvas__close"
+                      data-cta-variant="clean"
+                      hidden=""
+                      type="button"
+                    >
+                      <span
+                        class="cta__label"
+                      >
+                        Close
+                      </span>
+                      <svg
+                        aria-hidden="true"
+                        class="cta__icon icon"
+                        focusable="false"
+                        viewBox="0 -960 960 960"
+                      >
+                        <path
+                          d="m256-200-56-56 224-224-224-224 56-56 224 224 224-224 56 56-224 224 224 224-56 56-224-224-224 224Z"
+                        />
+                      </svg>
+                    </button>
+                  </div>
+                  <div
+                    class="offcanvas__content"
+                  >
+                    <div
+                      class="container js-container"
+                      data-align-container-intro="left"
+                      data-component-alignment="center"
+                      data-component-layout="stacked"
+                      data-component-spacing="none"
+                      data-component-style="none"
+                      data-component-width="full"
+                    >
+                      <div
+                        class="container__inner"
+                      >
+                        <div
+                          class="media-box"
+                          data-media-type="image"
+                        >
+                          <figure
+                            class="image__figure"
+                          >
+                            <img
+                              alt="A film camera on a tripod"
+                              class="image"
+                              height="451"
+                              loading="lazy"
+                              src="assets/images/example/basic-camera-image.png"
+                              width="847"
+                            />
+                            <figcaption
+                              class="image__caption"
+                            >
+                              <span
+                                class="image__caption-text"
+                              >
+                                A camera set up for a location shoot.
+                              </span>
+                            </figcaption>
+                          </figure>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </dialog>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</DocumentFragment>
+`;
+
+exports[`src/components/gallery/gallery.component.yml gallery__controls = "none" 1`] = `
+<DocumentFragment>
+  <section
+    class="container js-container"
+    data-align-container-intro="left"
+    data-component-alignment="center"
+    data-component-layout="stacked"
+    data-component-spacing="one"
+    data-component-style="none"
+    data-component-width="wide"
+  >
+    <div
+      class="container__inner"
+    >
+      <h2
+        class="gallery__heading"
+        id="gallery-image-gallery-heading"
+      >
+        Image gallery
+      </h2>
+      <div
+        aria-labelledby="gallery-image-gallery-heading"
+        class="gallery js-gallery"
+        data-gallery-image-ratio="4:3"
+        data-gallery-type="grid"
+        role="group"
+      >
+        <div
+          class="grid"
+          data-grid-alignment="left"
+          data-grid-columns="3"
+          data-grid-last-item-alignment="none"
+          data-grid-spacing="half"
+          data-grid-type="equal"
+        >
+          <div
+            class="grid__inner"
+            role="list"
+          >
+            <div
+              class="gallery__item"
+              role="listitem"
+            >
+              <div
+                class="gallery__offcanvas js-offcanvas offcanvas"
+              >
+                <button
+                  aria-controls="gallery-image-gallery-image-1"
+                  aria-expanded="false"
+                  aria-haspopup="dialog"
+                  class="cta cta--clean js-offcanvas__trigger offcanvas__trigger"
+                  data-cta-variant="clean"
+                  hidden=""
+                  type="button"
+                >
+                  <span
+                    class="cta__label"
+                  >
+                     
+                    <span
+                      class="visually-hidden"
+                    >
+                      View larger image
+                    </span>
+                    <span
+                      class="gallery__thumbnail"
+                    >
+                      <img
+                        alt="A film camera on a tripod"
+                        class="image"
+                        height="451"
+                        loading="lazy"
+                        src="assets/images/example/basic-camera-image.png"
+                        width="847"
+                      />
+                    </span>
+                    <span
+                      class="gallery__expand"
+                    >
+                      <svg
+                        aria-hidden="true"
+                        class="icon"
+                        focusable="false"
+                        viewBox="0 -960 960 960"
+                      >
+                        <path
+                          d="M120-120v-320h80v184l504-504H520v-80h320v320h-80v-184L256-200h184v80H120Z"
+                        />
+                      </svg>
+                    </span>
+                  </span>
+                </button>
+                <dialog
+                  aria-labelledby="gallery-image-gallery-image-1-heading"
+                  class="js-offcanvas__dialog offcanvas__dialog"
+                  closedby="any"
+                  data-offcanvas-type="modal"
+                  id="gallery-image-gallery-image-1"
+                  open=""
+                >
+                  <div
+                    class="offcanvas__header"
+                  >
+                    <h2
+                      class="offcanvas__heading visually-hidden"
+                      id="gallery-image-gallery-image-1-heading"
+                    >
+                      A film camera on a tripod
+                    </h2>
+                    <button
+                      class="cta cta--clean js-offcanvas__close offcanvas__close"
+                      data-cta-variant="clean"
+                      hidden=""
+                      type="button"
+                    >
+                      <span
+                        class="cta__label"
+                      >
+                        Close
+                      </span>
+                      <svg
+                        aria-hidden="true"
+                        class="cta__icon icon"
+                        focusable="false"
+                        viewBox="0 -960 960 960"
+                      >
+                        <path
+                          d="m256-200-56-56 224-224-224-224 56-56 224 224 224-224 56 56-224 224 224 224-56 56-224-224-224 224Z"
+                        />
+                      </svg>
+                    </button>
+                  </div>
+                  <div
+                    class="offcanvas__content"
+                  >
+                    <div
+                      class="container js-container"
+                      data-align-container-intro="left"
+                      data-component-alignment="center"
+                      data-component-layout="stacked"
+                      data-component-spacing="none"
+                      data-component-style="none"
+                      data-component-width="full"
+                    >
+                      <div
+                        class="container__inner"
+                      >
+                        <div
+                          class="media-box"
+                          data-media-type="image"
+                        >
+                          <figure
+                            class="image__figure"
+                          >
+                            <img
+                              alt="A film camera on a tripod"
+                              class="image"
+                              height="451"
+                              loading="lazy"
+                              src="assets/images/example/basic-camera-image.png"
+                              width="847"
+                            />
+                            <figcaption
+                              class="image__caption"
+                            >
+                              <span
+                                class="image__caption-text"
+                              >
+                                A camera set up for a location shoot.
+                              </span>
+                            </figcaption>
+                          </figure>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </dialog>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</DocumentFragment>
+`;
+
+exports[`src/components/gallery/gallery.component.yml gallery__controls = "stacked" 1`] = `
+<DocumentFragment>
+  <section
+    class="container js-container"
+    data-align-container-intro="left"
+    data-component-alignment="center"
+    data-component-layout="stacked"
+    data-component-spacing="one"
+    data-component-style="none"
+    data-component-width="wide"
+  >
+    <div
+      class="container__inner"
+    >
+      <h2
+        class="gallery__heading"
+        id="gallery-image-gallery-heading"
+      >
+        Image gallery
+      </h2>
+      <div
+        aria-labelledby="gallery-image-gallery-heading"
+        class="gallery js-gallery"
+        data-gallery-image-ratio="4:3"
+        data-gallery-type="grid"
+        role="group"
+      >
+        <div
+          class="grid"
+          data-grid-alignment="left"
+          data-grid-columns="3"
+          data-grid-last-item-alignment="none"
+          data-grid-spacing="half"
+          data-grid-type="equal"
+        >
+          <div
+            class="grid__inner"
+            role="list"
+          >
+            <div
+              class="gallery__item"
+              role="listitem"
+            >
+              <div
+                class="gallery__offcanvas js-offcanvas offcanvas"
+              >
+                <button
+                  aria-controls="gallery-image-gallery-image-1"
+                  aria-expanded="false"
+                  aria-haspopup="dialog"
+                  class="cta cta--clean js-offcanvas__trigger offcanvas__trigger"
+                  data-cta-variant="clean"
+                  hidden=""
+                  type="button"
+                >
+                  <span
+                    class="cta__label"
+                  >
+                     
+                    <span
+                      class="visually-hidden"
+                    >
+                      View larger image
+                    </span>
+                    <span
+                      class="gallery__thumbnail"
+                    >
+                      <img
+                        alt="A film camera on a tripod"
+                        class="image"
+                        height="451"
+                        loading="lazy"
+                        src="assets/images/example/basic-camera-image.png"
+                        width="847"
+                      />
+                    </span>
+                    <span
+                      class="gallery__expand"
+                    >
+                      <svg
+                        aria-hidden="true"
+                        class="icon"
+                        focusable="false"
+                        viewBox="0 -960 960 960"
+                      >
+                        <path
+                          d="M120-120v-320h80v184l504-504H520v-80h320v320h-80v-184L256-200h184v80H120Z"
+                        />
+                      </svg>
+                    </span>
+                  </span>
+                </button>
+                <dialog
+                  aria-labelledby="gallery-image-gallery-image-1-heading"
+                  class="js-offcanvas__dialog offcanvas__dialog"
+                  closedby="any"
+                  data-offcanvas-type="modal"
+                  id="gallery-image-gallery-image-1"
+                  open=""
+                >
+                  <div
+                    class="offcanvas__header"
+                  >
+                    <h2
+                      class="offcanvas__heading visually-hidden"
+                      id="gallery-image-gallery-image-1-heading"
+                    >
+                      A film camera on a tripod
+                    </h2>
+                    <button
+                      class="cta cta--clean js-offcanvas__close offcanvas__close"
+                      data-cta-variant="clean"
+                      hidden=""
+                      type="button"
+                    >
+                      <span
+                        class="cta__label"
+                      >
+                        Close
+                      </span>
+                      <svg
+                        aria-hidden="true"
+                        class="cta__icon icon"
+                        focusable="false"
+                        viewBox="0 -960 960 960"
+                      >
+                        <path
+                          d="m256-200-56-56 224-224-224-224 56-56 224 224 224-224 56 56-224 224 224 224-56 56-224-224-224 224Z"
+                        />
+                      </svg>
+                    </button>
+                  </div>
+                  <div
+                    class="offcanvas__content"
+                  >
+                    <div
+                      class="container js-container"
+                      data-align-container-intro="left"
+                      data-component-alignment="center"
+                      data-component-layout="stacked"
+                      data-component-spacing="none"
+                      data-component-style="none"
+                      data-component-width="full"
+                    >
+                      <div
+                        class="container__inner"
+                      >
+                        <div
+                          class="media-box"
+                          data-media-type="image"
+                        >
+                          <figure
+                            class="image__figure"
+                          >
+                            <img
+                              alt="A film camera on a tripod"
+                              class="image"
+                              height="451"
+                              loading="lazy"
+                              src="assets/images/example/basic-camera-image.png"
+                              width="847"
+                            />
+                            <figcaption
+                              class="image__caption"
+                            >
+                              <span
+                                class="image__caption-text"
+                              >
+                                A camera set up for a location shoot.
+                              </span>
+                            </figcaption>
+                          </figure>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </dialog>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</DocumentFragment>
+`;
+
+exports[`src/components/gallery/gallery.component.yml gallery__controls = null 1`] = `
+<DocumentFragment>
+  <section
+    class="container js-container"
+    data-align-container-intro="left"
+    data-component-alignment="center"
+    data-component-layout="stacked"
+    data-component-spacing="one"
+    data-component-style="none"
+    data-component-width="wide"
+  >
+    <div
+      class="container__inner"
+    >
+      <h2
+        class="gallery__heading"
+        id="gallery-image-gallery-heading"
+      >
+        Image gallery
+      </h2>
+      <div
+        aria-labelledby="gallery-image-gallery-heading"
+        class="gallery js-gallery"
+        data-gallery-image-ratio="4:3"
+        data-gallery-type="grid"
+        role="group"
+      >
+        <div
+          class="grid"
+          data-grid-alignment="left"
+          data-grid-columns="3"
+          data-grid-last-item-alignment="none"
+          data-grid-spacing="half"
+          data-grid-type="equal"
+        >
+          <div
+            class="grid__inner"
+            role="list"
+          >
+            <div
+              class="gallery__item"
+              role="listitem"
+            >
+              <div
+                class="gallery__offcanvas js-offcanvas offcanvas"
+              >
+                <button
+                  aria-controls="gallery-image-gallery-image-1"
+                  aria-expanded="false"
+                  aria-haspopup="dialog"
+                  class="cta cta--clean js-offcanvas__trigger offcanvas__trigger"
+                  data-cta-variant="clean"
+                  hidden=""
+                  type="button"
+                >
+                  <span
+                    class="cta__label"
+                  >
+                     
+                    <span
+                      class="visually-hidden"
+                    >
+                      View larger image
+                    </span>
+                    <span
+                      class="gallery__thumbnail"
+                    >
+                      <img
+                        alt="A film camera on a tripod"
+                        class="image"
+                        height="451"
+                        loading="lazy"
+                        src="assets/images/example/basic-camera-image.png"
+                        width="847"
+                      />
+                    </span>
+                    <span
+                      class="gallery__expand"
+                    >
+                      <svg
+                        aria-hidden="true"
+                        class="icon"
+                        focusable="false"
+                        viewBox="0 -960 960 960"
+                      >
+                        <path
+                          d="M120-120v-320h80v184l504-504H520v-80h320v320h-80v-184L256-200h184v80H120Z"
+                        />
+                      </svg>
+                    </span>
+                  </span>
+                </button>
+                <dialog
+                  aria-labelledby="gallery-image-gallery-image-1-heading"
+                  class="js-offcanvas__dialog offcanvas__dialog"
+                  closedby="any"
+                  data-offcanvas-type="modal"
+                  id="gallery-image-gallery-image-1"
+                  open=""
+                >
+                  <div
+                    class="offcanvas__header"
+                  >
+                    <h2
+                      class="offcanvas__heading visually-hidden"
+                      id="gallery-image-gallery-image-1-heading"
+                    >
+                      A film camera on a tripod
+                    </h2>
+                    <button
+                      class="cta cta--clean js-offcanvas__close offcanvas__close"
+                      data-cta-variant="clean"
+                      hidden=""
+                      type="button"
+                    >
+                      <span
+                        class="cta__label"
+                      >
+                        Close
+                      </span>
+                      <svg
+                        aria-hidden="true"
+                        class="cta__icon icon"
+                        focusable="false"
+                        viewBox="0 -960 960 960"
+                      >
+                        <path
+                          d="m256-200-56-56 224-224-224-224 56-56 224 224 224-224 56 56-224 224 224 224-56 56-224-224-224 224Z"
+                        />
+                      </svg>
+                    </button>
+                  </div>
+                  <div
+                    class="offcanvas__content"
+                  >
+                    <div
+                      class="container js-container"
+                      data-align-container-intro="left"
+                      data-component-alignment="center"
+                      data-component-layout="stacked"
+                      data-component-spacing="none"
+                      data-component-style="none"
+                      data-component-width="full"
+                    >
+                      <div
+                        class="container__inner"
+                      >
+                        <div
+                          class="media-box"
+                          data-media-type="image"
+                        >
+                          <figure
+                            class="image__figure"
+                          >
+                            <img
+                              alt="A film camera on a tripod"
+                              class="image"
+                              height="451"
+                              loading="lazy"
+                              src="assets/images/example/basic-camera-image.png"
+                              width="847"
+                            />
+                            <figcaption
+                              class="image__caption"
+                            >
+                              <span
+                                class="image__caption-text"
+                              >
+                                A camera set up for a location shoot.
+                              </span>
+                            </figcaption>
+                          </figure>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </dialog>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</DocumentFragment>
+`;
+
 exports[`src/components/gallery/gallery.component.yml gallery__heading_level = 2 1`] = `
 <DocumentFragment>
   <section
@@ -42800,6 +43548,2063 @@ exports[`src/components/gallery/gallery.component.yml gallery__image_ratio = "or
 `;
 
 exports[`src/components/gallery/gallery.component.yml gallery__image_ratio = null 1`] = `
+<DocumentFragment>
+  <section
+    class="container js-container"
+    data-align-container-intro="left"
+    data-component-alignment="center"
+    data-component-layout="stacked"
+    data-component-spacing="one"
+    data-component-style="none"
+    data-component-width="wide"
+  >
+    <div
+      class="container__inner"
+    >
+      <h2
+        class="gallery__heading"
+        id="gallery-image-gallery-heading"
+      >
+        Image gallery
+      </h2>
+      <div
+        aria-labelledby="gallery-image-gallery-heading"
+        class="gallery js-gallery"
+        data-gallery-image-ratio="4:3"
+        data-gallery-type="grid"
+        role="group"
+      >
+        <div
+          class="grid"
+          data-grid-alignment="left"
+          data-grid-columns="3"
+          data-grid-last-item-alignment="none"
+          data-grid-spacing="half"
+          data-grid-type="equal"
+        >
+          <div
+            class="grid__inner"
+            role="list"
+          >
+            <div
+              class="gallery__item"
+              role="listitem"
+            >
+              <div
+                class="gallery__offcanvas js-offcanvas offcanvas"
+              >
+                <button
+                  aria-controls="gallery-image-gallery-image-1"
+                  aria-expanded="false"
+                  aria-haspopup="dialog"
+                  class="cta cta--clean js-offcanvas__trigger offcanvas__trigger"
+                  data-cta-variant="clean"
+                  hidden=""
+                  type="button"
+                >
+                  <span
+                    class="cta__label"
+                  >
+                     
+                    <span
+                      class="visually-hidden"
+                    >
+                      View larger image
+                    </span>
+                    <span
+                      class="gallery__thumbnail"
+                    >
+                      <img
+                        alt="A film camera on a tripod"
+                        class="image"
+                        height="451"
+                        loading="lazy"
+                        src="assets/images/example/basic-camera-image.png"
+                        width="847"
+                      />
+                    </span>
+                    <span
+                      class="gallery__expand"
+                    >
+                      <svg
+                        aria-hidden="true"
+                        class="icon"
+                        focusable="false"
+                        viewBox="0 -960 960 960"
+                      >
+                        <path
+                          d="M120-120v-320h80v184l504-504H520v-80h320v320h-80v-184L256-200h184v80H120Z"
+                        />
+                      </svg>
+                    </span>
+                  </span>
+                </button>
+                <dialog
+                  aria-labelledby="gallery-image-gallery-image-1-heading"
+                  class="js-offcanvas__dialog offcanvas__dialog"
+                  closedby="any"
+                  data-offcanvas-type="modal"
+                  id="gallery-image-gallery-image-1"
+                  open=""
+                >
+                  <div
+                    class="offcanvas__header"
+                  >
+                    <h2
+                      class="offcanvas__heading visually-hidden"
+                      id="gallery-image-gallery-image-1-heading"
+                    >
+                      A film camera on a tripod
+                    </h2>
+                    <button
+                      class="cta cta--clean js-offcanvas__close offcanvas__close"
+                      data-cta-variant="clean"
+                      hidden=""
+                      type="button"
+                    >
+                      <span
+                        class="cta__label"
+                      >
+                        Close
+                      </span>
+                      <svg
+                        aria-hidden="true"
+                        class="cta__icon icon"
+                        focusable="false"
+                        viewBox="0 -960 960 960"
+                      >
+                        <path
+                          d="m256-200-56-56 224-224-224-224 56-56 224 224 224-224 56 56-224 224 224 224-56 56-224-224-224 224Z"
+                        />
+                      </svg>
+                    </button>
+                  </div>
+                  <div
+                    class="offcanvas__content"
+                  >
+                    <div
+                      class="container js-container"
+                      data-align-container-intro="left"
+                      data-component-alignment="center"
+                      data-component-layout="stacked"
+                      data-component-spacing="none"
+                      data-component-style="none"
+                      data-component-width="full"
+                    >
+                      <div
+                        class="container__inner"
+                      >
+                        <div
+                          class="media-box"
+                          data-media-type="image"
+                        >
+                          <figure
+                            class="image__figure"
+                          >
+                            <img
+                              alt="A film camera on a tripod"
+                              class="image"
+                              height="451"
+                              loading="lazy"
+                              src="assets/images/example/basic-camera-image.png"
+                              width="847"
+                            />
+                            <figcaption
+                              class="image__caption"
+                            >
+                              <span
+                                class="image__caption-text"
+                              >
+                                A camera set up for a location shoot.
+                              </span>
+                            </figcaption>
+                          </figure>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </dialog>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</DocumentFragment>
+`;
+
+exports[`src/components/gallery/gallery.component.yml gallery__pager = "active-state" 1`] = `
+<DocumentFragment>
+  <section
+    class="container js-container"
+    data-align-container-intro="left"
+    data-component-alignment="center"
+    data-component-layout="stacked"
+    data-component-spacing="one"
+    data-component-style="none"
+    data-component-width="wide"
+  >
+    <div
+      class="container__inner"
+    >
+      <h2
+        class="gallery__heading"
+        id="gallery-image-gallery-heading"
+      >
+        Image gallery
+      </h2>
+      <div
+        aria-labelledby="gallery-image-gallery-heading"
+        class="gallery js-gallery"
+        data-gallery-image-ratio="4:3"
+        data-gallery-type="grid"
+        role="group"
+      >
+        <div
+          class="grid"
+          data-grid-alignment="left"
+          data-grid-columns="3"
+          data-grid-last-item-alignment="none"
+          data-grid-spacing="half"
+          data-grid-type="equal"
+        >
+          <div
+            class="grid__inner"
+            role="list"
+          >
+            <div
+              class="gallery__item"
+              role="listitem"
+            >
+              <div
+                class="gallery__offcanvas js-offcanvas offcanvas"
+              >
+                <button
+                  aria-controls="gallery-image-gallery-image-1"
+                  aria-expanded="false"
+                  aria-haspopup="dialog"
+                  class="cta cta--clean js-offcanvas__trigger offcanvas__trigger"
+                  data-cta-variant="clean"
+                  hidden=""
+                  type="button"
+                >
+                  <span
+                    class="cta__label"
+                  >
+                     
+                    <span
+                      class="visually-hidden"
+                    >
+                      View larger image
+                    </span>
+                    <span
+                      class="gallery__thumbnail"
+                    >
+                      <img
+                        alt="A film camera on a tripod"
+                        class="image"
+                        height="451"
+                        loading="lazy"
+                        src="assets/images/example/basic-camera-image.png"
+                        width="847"
+                      />
+                    </span>
+                    <span
+                      class="gallery__expand"
+                    >
+                      <svg
+                        aria-hidden="true"
+                        class="icon"
+                        focusable="false"
+                        viewBox="0 -960 960 960"
+                      >
+                        <path
+                          d="M120-120v-320h80v184l504-504H520v-80h320v320h-80v-184L256-200h184v80H120Z"
+                        />
+                      </svg>
+                    </span>
+                  </span>
+                </button>
+                <dialog
+                  aria-labelledby="gallery-image-gallery-image-1-heading"
+                  class="js-offcanvas__dialog offcanvas__dialog"
+                  closedby="any"
+                  data-offcanvas-type="modal"
+                  id="gallery-image-gallery-image-1"
+                  open=""
+                >
+                  <div
+                    class="offcanvas__header"
+                  >
+                    <h2
+                      class="offcanvas__heading visually-hidden"
+                      id="gallery-image-gallery-image-1-heading"
+                    >
+                      A film camera on a tripod
+                    </h2>
+                    <button
+                      class="cta cta--clean js-offcanvas__close offcanvas__close"
+                      data-cta-variant="clean"
+                      hidden=""
+                      type="button"
+                    >
+                      <span
+                        class="cta__label"
+                      >
+                        Close
+                      </span>
+                      <svg
+                        aria-hidden="true"
+                        class="cta__icon icon"
+                        focusable="false"
+                        viewBox="0 -960 960 960"
+                      >
+                        <path
+                          d="m256-200-56-56 224-224-224-224 56-56 224 224 224-224 56 56-224 224 224 224-56 56-224-224-224 224Z"
+                        />
+                      </svg>
+                    </button>
+                  </div>
+                  <div
+                    class="offcanvas__content"
+                  >
+                    <div
+                      class="container js-container"
+                      data-align-container-intro="left"
+                      data-component-alignment="center"
+                      data-component-layout="stacked"
+                      data-component-spacing="none"
+                      data-component-style="none"
+                      data-component-width="full"
+                    >
+                      <div
+                        class="container__inner"
+                      >
+                        <div
+                          class="media-box"
+                          data-media-type="image"
+                        >
+                          <figure
+                            class="image__figure"
+                          >
+                            <img
+                              alt="A film camera on a tripod"
+                              class="image"
+                              height="451"
+                              loading="lazy"
+                              src="assets/images/example/basic-camera-image.png"
+                              width="847"
+                            />
+                            <figcaption
+                              class="image__caption"
+                            >
+                              <span
+                                class="image__caption-text"
+                              >
+                                A camera set up for a location shoot.
+                              </span>
+                            </figcaption>
+                          </figure>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </dialog>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</DocumentFragment>
+`;
+
+exports[`src/components/gallery/gallery.component.yml gallery__pager = "current-total" 1`] = `
+<DocumentFragment>
+  <section
+    class="container js-container"
+    data-align-container-intro="left"
+    data-component-alignment="center"
+    data-component-layout="stacked"
+    data-component-spacing="one"
+    data-component-style="none"
+    data-component-width="wide"
+  >
+    <div
+      class="container__inner"
+    >
+      <h2
+        class="gallery__heading"
+        id="gallery-image-gallery-heading"
+      >
+        Image gallery
+      </h2>
+      <div
+        aria-labelledby="gallery-image-gallery-heading"
+        class="gallery js-gallery"
+        data-gallery-image-ratio="4:3"
+        data-gallery-type="grid"
+        role="group"
+      >
+        <div
+          class="grid"
+          data-grid-alignment="left"
+          data-grid-columns="3"
+          data-grid-last-item-alignment="none"
+          data-grid-spacing="half"
+          data-grid-type="equal"
+        >
+          <div
+            class="grid__inner"
+            role="list"
+          >
+            <div
+              class="gallery__item"
+              role="listitem"
+            >
+              <div
+                class="gallery__offcanvas js-offcanvas offcanvas"
+              >
+                <button
+                  aria-controls="gallery-image-gallery-image-1"
+                  aria-expanded="false"
+                  aria-haspopup="dialog"
+                  class="cta cta--clean js-offcanvas__trigger offcanvas__trigger"
+                  data-cta-variant="clean"
+                  hidden=""
+                  type="button"
+                >
+                  <span
+                    class="cta__label"
+                  >
+                     
+                    <span
+                      class="visually-hidden"
+                    >
+                      View larger image
+                    </span>
+                    <span
+                      class="gallery__thumbnail"
+                    >
+                      <img
+                        alt="A film camera on a tripod"
+                        class="image"
+                        height="451"
+                        loading="lazy"
+                        src="assets/images/example/basic-camera-image.png"
+                        width="847"
+                      />
+                    </span>
+                    <span
+                      class="gallery__expand"
+                    >
+                      <svg
+                        aria-hidden="true"
+                        class="icon"
+                        focusable="false"
+                        viewBox="0 -960 960 960"
+                      >
+                        <path
+                          d="M120-120v-320h80v184l504-504H520v-80h320v320h-80v-184L256-200h184v80H120Z"
+                        />
+                      </svg>
+                    </span>
+                  </span>
+                </button>
+                <dialog
+                  aria-labelledby="gallery-image-gallery-image-1-heading"
+                  class="js-offcanvas__dialog offcanvas__dialog"
+                  closedby="any"
+                  data-offcanvas-type="modal"
+                  id="gallery-image-gallery-image-1"
+                  open=""
+                >
+                  <div
+                    class="offcanvas__header"
+                  >
+                    <h2
+                      class="offcanvas__heading visually-hidden"
+                      id="gallery-image-gallery-image-1-heading"
+                    >
+                      A film camera on a tripod
+                    </h2>
+                    <button
+                      class="cta cta--clean js-offcanvas__close offcanvas__close"
+                      data-cta-variant="clean"
+                      hidden=""
+                      type="button"
+                    >
+                      <span
+                        class="cta__label"
+                      >
+                        Close
+                      </span>
+                      <svg
+                        aria-hidden="true"
+                        class="cta__icon icon"
+                        focusable="false"
+                        viewBox="0 -960 960 960"
+                      >
+                        <path
+                          d="m256-200-56-56 224-224-224-224 56-56 224 224 224-224 56 56-224 224 224 224-56 56-224-224-224 224Z"
+                        />
+                      </svg>
+                    </button>
+                  </div>
+                  <div
+                    class="offcanvas__content"
+                  >
+                    <div
+                      class="container js-container"
+                      data-align-container-intro="left"
+                      data-component-alignment="center"
+                      data-component-layout="stacked"
+                      data-component-spacing="none"
+                      data-component-style="none"
+                      data-component-width="full"
+                    >
+                      <div
+                        class="container__inner"
+                      >
+                        <div
+                          class="media-box"
+                          data-media-type="image"
+                        >
+                          <figure
+                            class="image__figure"
+                          >
+                            <img
+                              alt="A film camera on a tripod"
+                              class="image"
+                              height="451"
+                              loading="lazy"
+                              src="assets/images/example/basic-camera-image.png"
+                              width="847"
+                            />
+                            <figcaption
+                              class="image__caption"
+                            >
+                              <span
+                                class="image__caption-text"
+                              >
+                                A camera set up for a location shoot.
+                              </span>
+                            </figcaption>
+                          </figure>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </dialog>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</DocumentFragment>
+`;
+
+exports[`src/components/gallery/gallery.component.yml gallery__pager = "none" 1`] = `
+<DocumentFragment>
+  <section
+    class="container js-container"
+    data-align-container-intro="left"
+    data-component-alignment="center"
+    data-component-layout="stacked"
+    data-component-spacing="one"
+    data-component-style="none"
+    data-component-width="wide"
+  >
+    <div
+      class="container__inner"
+    >
+      <h2
+        class="gallery__heading"
+        id="gallery-image-gallery-heading"
+      >
+        Image gallery
+      </h2>
+      <div
+        aria-labelledby="gallery-image-gallery-heading"
+        class="gallery js-gallery"
+        data-gallery-image-ratio="4:3"
+        data-gallery-type="grid"
+        role="group"
+      >
+        <div
+          class="grid"
+          data-grid-alignment="left"
+          data-grid-columns="3"
+          data-grid-last-item-alignment="none"
+          data-grid-spacing="half"
+          data-grid-type="equal"
+        >
+          <div
+            class="grid__inner"
+            role="list"
+          >
+            <div
+              class="gallery__item"
+              role="listitem"
+            >
+              <div
+                class="gallery__offcanvas js-offcanvas offcanvas"
+              >
+                <button
+                  aria-controls="gallery-image-gallery-image-1"
+                  aria-expanded="false"
+                  aria-haspopup="dialog"
+                  class="cta cta--clean js-offcanvas__trigger offcanvas__trigger"
+                  data-cta-variant="clean"
+                  hidden=""
+                  type="button"
+                >
+                  <span
+                    class="cta__label"
+                  >
+                     
+                    <span
+                      class="visually-hidden"
+                    >
+                      View larger image
+                    </span>
+                    <span
+                      class="gallery__thumbnail"
+                    >
+                      <img
+                        alt="A film camera on a tripod"
+                        class="image"
+                        height="451"
+                        loading="lazy"
+                        src="assets/images/example/basic-camera-image.png"
+                        width="847"
+                      />
+                    </span>
+                    <span
+                      class="gallery__expand"
+                    >
+                      <svg
+                        aria-hidden="true"
+                        class="icon"
+                        focusable="false"
+                        viewBox="0 -960 960 960"
+                      >
+                        <path
+                          d="M120-120v-320h80v184l504-504H520v-80h320v320h-80v-184L256-200h184v80H120Z"
+                        />
+                      </svg>
+                    </span>
+                  </span>
+                </button>
+                <dialog
+                  aria-labelledby="gallery-image-gallery-image-1-heading"
+                  class="js-offcanvas__dialog offcanvas__dialog"
+                  closedby="any"
+                  data-offcanvas-type="modal"
+                  id="gallery-image-gallery-image-1"
+                  open=""
+                >
+                  <div
+                    class="offcanvas__header"
+                  >
+                    <h2
+                      class="offcanvas__heading visually-hidden"
+                      id="gallery-image-gallery-image-1-heading"
+                    >
+                      A film camera on a tripod
+                    </h2>
+                    <button
+                      class="cta cta--clean js-offcanvas__close offcanvas__close"
+                      data-cta-variant="clean"
+                      hidden=""
+                      type="button"
+                    >
+                      <span
+                        class="cta__label"
+                      >
+                        Close
+                      </span>
+                      <svg
+                        aria-hidden="true"
+                        class="cta__icon icon"
+                        focusable="false"
+                        viewBox="0 -960 960 960"
+                      >
+                        <path
+                          d="m256-200-56-56 224-224-224-224 56-56 224 224 224-224 56 56-224 224 224 224-56 56-224-224-224 224Z"
+                        />
+                      </svg>
+                    </button>
+                  </div>
+                  <div
+                    class="offcanvas__content"
+                  >
+                    <div
+                      class="container js-container"
+                      data-align-container-intro="left"
+                      data-component-alignment="center"
+                      data-component-layout="stacked"
+                      data-component-spacing="none"
+                      data-component-style="none"
+                      data-component-width="full"
+                    >
+                      <div
+                        class="container__inner"
+                      >
+                        <div
+                          class="media-box"
+                          data-media-type="image"
+                        >
+                          <figure
+                            class="image__figure"
+                          >
+                            <img
+                              alt="A film camera on a tripod"
+                              class="image"
+                              height="451"
+                              loading="lazy"
+                              src="assets/images/example/basic-camera-image.png"
+                              width="847"
+                            />
+                            <figcaption
+                              class="image__caption"
+                            >
+                              <span
+                                class="image__caption-text"
+                              >
+                                A camera set up for a location shoot.
+                              </span>
+                            </figcaption>
+                          </figure>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </dialog>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</DocumentFragment>
+`;
+
+exports[`src/components/gallery/gallery.component.yml gallery__pager = null 1`] = `
+<DocumentFragment>
+  <section
+    class="container js-container"
+    data-align-container-intro="left"
+    data-component-alignment="center"
+    data-component-layout="stacked"
+    data-component-spacing="one"
+    data-component-style="none"
+    data-component-width="wide"
+  >
+    <div
+      class="container__inner"
+    >
+      <h2
+        class="gallery__heading"
+        id="gallery-image-gallery-heading"
+      >
+        Image gallery
+      </h2>
+      <div
+        aria-labelledby="gallery-image-gallery-heading"
+        class="gallery js-gallery"
+        data-gallery-image-ratio="4:3"
+        data-gallery-type="grid"
+        role="group"
+      >
+        <div
+          class="grid"
+          data-grid-alignment="left"
+          data-grid-columns="3"
+          data-grid-last-item-alignment="none"
+          data-grid-spacing="half"
+          data-grid-type="equal"
+        >
+          <div
+            class="grid__inner"
+            role="list"
+          >
+            <div
+              class="gallery__item"
+              role="listitem"
+            >
+              <div
+                class="gallery__offcanvas js-offcanvas offcanvas"
+              >
+                <button
+                  aria-controls="gallery-image-gallery-image-1"
+                  aria-expanded="false"
+                  aria-haspopup="dialog"
+                  class="cta cta--clean js-offcanvas__trigger offcanvas__trigger"
+                  data-cta-variant="clean"
+                  hidden=""
+                  type="button"
+                >
+                  <span
+                    class="cta__label"
+                  >
+                     
+                    <span
+                      class="visually-hidden"
+                    >
+                      View larger image
+                    </span>
+                    <span
+                      class="gallery__thumbnail"
+                    >
+                      <img
+                        alt="A film camera on a tripod"
+                        class="image"
+                        height="451"
+                        loading="lazy"
+                        src="assets/images/example/basic-camera-image.png"
+                        width="847"
+                      />
+                    </span>
+                    <span
+                      class="gallery__expand"
+                    >
+                      <svg
+                        aria-hidden="true"
+                        class="icon"
+                        focusable="false"
+                        viewBox="0 -960 960 960"
+                      >
+                        <path
+                          d="M120-120v-320h80v184l504-504H520v-80h320v320h-80v-184L256-200h184v80H120Z"
+                        />
+                      </svg>
+                    </span>
+                  </span>
+                </button>
+                <dialog
+                  aria-labelledby="gallery-image-gallery-image-1-heading"
+                  class="js-offcanvas__dialog offcanvas__dialog"
+                  closedby="any"
+                  data-offcanvas-type="modal"
+                  id="gallery-image-gallery-image-1"
+                  open=""
+                >
+                  <div
+                    class="offcanvas__header"
+                  >
+                    <h2
+                      class="offcanvas__heading visually-hidden"
+                      id="gallery-image-gallery-image-1-heading"
+                    >
+                      A film camera on a tripod
+                    </h2>
+                    <button
+                      class="cta cta--clean js-offcanvas__close offcanvas__close"
+                      data-cta-variant="clean"
+                      hidden=""
+                      type="button"
+                    >
+                      <span
+                        class="cta__label"
+                      >
+                        Close
+                      </span>
+                      <svg
+                        aria-hidden="true"
+                        class="cta__icon icon"
+                        focusable="false"
+                        viewBox="0 -960 960 960"
+                      >
+                        <path
+                          d="m256-200-56-56 224-224-224-224 56-56 224 224 224-224 56 56-224 224 224 224-56 56-224-224-224 224Z"
+                        />
+                      </svg>
+                    </button>
+                  </div>
+                  <div
+                    class="offcanvas__content"
+                  >
+                    <div
+                      class="container js-container"
+                      data-align-container-intro="left"
+                      data-component-alignment="center"
+                      data-component-layout="stacked"
+                      data-component-spacing="none"
+                      data-component-style="none"
+                      data-component-width="full"
+                    >
+                      <div
+                        class="container__inner"
+                      >
+                        <div
+                          class="media-box"
+                          data-media-type="image"
+                        >
+                          <figure
+                            class="image__figure"
+                          >
+                            <img
+                              alt="A film camera on a tripod"
+                              class="image"
+                              height="451"
+                              loading="lazy"
+                              src="assets/images/example/basic-camera-image.png"
+                              width="847"
+                            />
+                            <figcaption
+                              class="image__caption"
+                            >
+                              <span
+                                class="image__caption-text"
+                              >
+                                A camera set up for a location shoot.
+                              </span>
+                            </figcaption>
+                          </figure>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </dialog>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</DocumentFragment>
+`;
+
+exports[`src/components/gallery/gallery.component.yml gallery__slides_per_view = 1 1`] = `
+<DocumentFragment>
+  <section
+    class="container js-container"
+    data-align-container-intro="left"
+    data-component-alignment="center"
+    data-component-layout="stacked"
+    data-component-spacing="one"
+    data-component-style="none"
+    data-component-width="wide"
+  >
+    <div
+      class="container__inner"
+    >
+      <h2
+        class="gallery__heading"
+        id="gallery-image-gallery-heading"
+      >
+        Image gallery
+      </h2>
+      <div
+        aria-labelledby="gallery-image-gallery-heading"
+        class="gallery js-gallery"
+        data-gallery-image-ratio="4:3"
+        data-gallery-type="grid"
+        role="group"
+      >
+        <div
+          class="grid"
+          data-grid-alignment="left"
+          data-grid-columns="3"
+          data-grid-last-item-alignment="none"
+          data-grid-spacing="half"
+          data-grid-type="equal"
+        >
+          <div
+            class="grid__inner"
+            role="list"
+          >
+            <div
+              class="gallery__item"
+              role="listitem"
+            >
+              <div
+                class="gallery__offcanvas js-offcanvas offcanvas"
+              >
+                <button
+                  aria-controls="gallery-image-gallery-image-1"
+                  aria-expanded="false"
+                  aria-haspopup="dialog"
+                  class="cta cta--clean js-offcanvas__trigger offcanvas__trigger"
+                  data-cta-variant="clean"
+                  hidden=""
+                  type="button"
+                >
+                  <span
+                    class="cta__label"
+                  >
+                     
+                    <span
+                      class="visually-hidden"
+                    >
+                      View larger image
+                    </span>
+                    <span
+                      class="gallery__thumbnail"
+                    >
+                      <img
+                        alt="A film camera on a tripod"
+                        class="image"
+                        height="451"
+                        loading="lazy"
+                        src="assets/images/example/basic-camera-image.png"
+                        width="847"
+                      />
+                    </span>
+                    <span
+                      class="gallery__expand"
+                    >
+                      <svg
+                        aria-hidden="true"
+                        class="icon"
+                        focusable="false"
+                        viewBox="0 -960 960 960"
+                      >
+                        <path
+                          d="M120-120v-320h80v184l504-504H520v-80h320v320h-80v-184L256-200h184v80H120Z"
+                        />
+                      </svg>
+                    </span>
+                  </span>
+                </button>
+                <dialog
+                  aria-labelledby="gallery-image-gallery-image-1-heading"
+                  class="js-offcanvas__dialog offcanvas__dialog"
+                  closedby="any"
+                  data-offcanvas-type="modal"
+                  id="gallery-image-gallery-image-1"
+                  open=""
+                >
+                  <div
+                    class="offcanvas__header"
+                  >
+                    <h2
+                      class="offcanvas__heading visually-hidden"
+                      id="gallery-image-gallery-image-1-heading"
+                    >
+                      A film camera on a tripod
+                    </h2>
+                    <button
+                      class="cta cta--clean js-offcanvas__close offcanvas__close"
+                      data-cta-variant="clean"
+                      hidden=""
+                      type="button"
+                    >
+                      <span
+                        class="cta__label"
+                      >
+                        Close
+                      </span>
+                      <svg
+                        aria-hidden="true"
+                        class="cta__icon icon"
+                        focusable="false"
+                        viewBox="0 -960 960 960"
+                      >
+                        <path
+                          d="m256-200-56-56 224-224-224-224 56-56 224 224 224-224 56 56-224 224 224 224-56 56-224-224-224 224Z"
+                        />
+                      </svg>
+                    </button>
+                  </div>
+                  <div
+                    class="offcanvas__content"
+                  >
+                    <div
+                      class="container js-container"
+                      data-align-container-intro="left"
+                      data-component-alignment="center"
+                      data-component-layout="stacked"
+                      data-component-spacing="none"
+                      data-component-style="none"
+                      data-component-width="full"
+                    >
+                      <div
+                        class="container__inner"
+                      >
+                        <div
+                          class="media-box"
+                          data-media-type="image"
+                        >
+                          <figure
+                            class="image__figure"
+                          >
+                            <img
+                              alt="A film camera on a tripod"
+                              class="image"
+                              height="451"
+                              loading="lazy"
+                              src="assets/images/example/basic-camera-image.png"
+                              width="847"
+                            />
+                            <figcaption
+                              class="image__caption"
+                            >
+                              <span
+                                class="image__caption-text"
+                              >
+                                A camera set up for a location shoot.
+                              </span>
+                            </figcaption>
+                          </figure>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </dialog>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</DocumentFragment>
+`;
+
+exports[`src/components/gallery/gallery.component.yml gallery__slides_per_view = 2 1`] = `
+<DocumentFragment>
+  <section
+    class="container js-container"
+    data-align-container-intro="left"
+    data-component-alignment="center"
+    data-component-layout="stacked"
+    data-component-spacing="one"
+    data-component-style="none"
+    data-component-width="wide"
+  >
+    <div
+      class="container__inner"
+    >
+      <h2
+        class="gallery__heading"
+        id="gallery-image-gallery-heading"
+      >
+        Image gallery
+      </h2>
+      <div
+        aria-labelledby="gallery-image-gallery-heading"
+        class="gallery js-gallery"
+        data-gallery-image-ratio="4:3"
+        data-gallery-type="grid"
+        role="group"
+      >
+        <div
+          class="grid"
+          data-grid-alignment="left"
+          data-grid-columns="3"
+          data-grid-last-item-alignment="none"
+          data-grid-spacing="half"
+          data-grid-type="equal"
+        >
+          <div
+            class="grid__inner"
+            role="list"
+          >
+            <div
+              class="gallery__item"
+              role="listitem"
+            >
+              <div
+                class="gallery__offcanvas js-offcanvas offcanvas"
+              >
+                <button
+                  aria-controls="gallery-image-gallery-image-1"
+                  aria-expanded="false"
+                  aria-haspopup="dialog"
+                  class="cta cta--clean js-offcanvas__trigger offcanvas__trigger"
+                  data-cta-variant="clean"
+                  hidden=""
+                  type="button"
+                >
+                  <span
+                    class="cta__label"
+                  >
+                     
+                    <span
+                      class="visually-hidden"
+                    >
+                      View larger image
+                    </span>
+                    <span
+                      class="gallery__thumbnail"
+                    >
+                      <img
+                        alt="A film camera on a tripod"
+                        class="image"
+                        height="451"
+                        loading="lazy"
+                        src="assets/images/example/basic-camera-image.png"
+                        width="847"
+                      />
+                    </span>
+                    <span
+                      class="gallery__expand"
+                    >
+                      <svg
+                        aria-hidden="true"
+                        class="icon"
+                        focusable="false"
+                        viewBox="0 -960 960 960"
+                      >
+                        <path
+                          d="M120-120v-320h80v184l504-504H520v-80h320v320h-80v-184L256-200h184v80H120Z"
+                        />
+                      </svg>
+                    </span>
+                  </span>
+                </button>
+                <dialog
+                  aria-labelledby="gallery-image-gallery-image-1-heading"
+                  class="js-offcanvas__dialog offcanvas__dialog"
+                  closedby="any"
+                  data-offcanvas-type="modal"
+                  id="gallery-image-gallery-image-1"
+                  open=""
+                >
+                  <div
+                    class="offcanvas__header"
+                  >
+                    <h2
+                      class="offcanvas__heading visually-hidden"
+                      id="gallery-image-gallery-image-1-heading"
+                    >
+                      A film camera on a tripod
+                    </h2>
+                    <button
+                      class="cta cta--clean js-offcanvas__close offcanvas__close"
+                      data-cta-variant="clean"
+                      hidden=""
+                      type="button"
+                    >
+                      <span
+                        class="cta__label"
+                      >
+                        Close
+                      </span>
+                      <svg
+                        aria-hidden="true"
+                        class="cta__icon icon"
+                        focusable="false"
+                        viewBox="0 -960 960 960"
+                      >
+                        <path
+                          d="m256-200-56-56 224-224-224-224 56-56 224 224 224-224 56 56-224 224 224 224-56 56-224-224-224 224Z"
+                        />
+                      </svg>
+                    </button>
+                  </div>
+                  <div
+                    class="offcanvas__content"
+                  >
+                    <div
+                      class="container js-container"
+                      data-align-container-intro="left"
+                      data-component-alignment="center"
+                      data-component-layout="stacked"
+                      data-component-spacing="none"
+                      data-component-style="none"
+                      data-component-width="full"
+                    >
+                      <div
+                        class="container__inner"
+                      >
+                        <div
+                          class="media-box"
+                          data-media-type="image"
+                        >
+                          <figure
+                            class="image__figure"
+                          >
+                            <img
+                              alt="A film camera on a tripod"
+                              class="image"
+                              height="451"
+                              loading="lazy"
+                              src="assets/images/example/basic-camera-image.png"
+                              width="847"
+                            />
+                            <figcaption
+                              class="image__caption"
+                            >
+                              <span
+                                class="image__caption-text"
+                              >
+                                A camera set up for a location shoot.
+                              </span>
+                            </figcaption>
+                          </figure>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </dialog>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</DocumentFragment>
+`;
+
+exports[`src/components/gallery/gallery.component.yml gallery__slides_per_view = 3 1`] = `
+<DocumentFragment>
+  <section
+    class="container js-container"
+    data-align-container-intro="left"
+    data-component-alignment="center"
+    data-component-layout="stacked"
+    data-component-spacing="one"
+    data-component-style="none"
+    data-component-width="wide"
+  >
+    <div
+      class="container__inner"
+    >
+      <h2
+        class="gallery__heading"
+        id="gallery-image-gallery-heading"
+      >
+        Image gallery
+      </h2>
+      <div
+        aria-labelledby="gallery-image-gallery-heading"
+        class="gallery js-gallery"
+        data-gallery-image-ratio="4:3"
+        data-gallery-type="grid"
+        role="group"
+      >
+        <div
+          class="grid"
+          data-grid-alignment="left"
+          data-grid-columns="3"
+          data-grid-last-item-alignment="none"
+          data-grid-spacing="half"
+          data-grid-type="equal"
+        >
+          <div
+            class="grid__inner"
+            role="list"
+          >
+            <div
+              class="gallery__item"
+              role="listitem"
+            >
+              <div
+                class="gallery__offcanvas js-offcanvas offcanvas"
+              >
+                <button
+                  aria-controls="gallery-image-gallery-image-1"
+                  aria-expanded="false"
+                  aria-haspopup="dialog"
+                  class="cta cta--clean js-offcanvas__trigger offcanvas__trigger"
+                  data-cta-variant="clean"
+                  hidden=""
+                  type="button"
+                >
+                  <span
+                    class="cta__label"
+                  >
+                     
+                    <span
+                      class="visually-hidden"
+                    >
+                      View larger image
+                    </span>
+                    <span
+                      class="gallery__thumbnail"
+                    >
+                      <img
+                        alt="A film camera on a tripod"
+                        class="image"
+                        height="451"
+                        loading="lazy"
+                        src="assets/images/example/basic-camera-image.png"
+                        width="847"
+                      />
+                    </span>
+                    <span
+                      class="gallery__expand"
+                    >
+                      <svg
+                        aria-hidden="true"
+                        class="icon"
+                        focusable="false"
+                        viewBox="0 -960 960 960"
+                      >
+                        <path
+                          d="M120-120v-320h80v184l504-504H520v-80h320v320h-80v-184L256-200h184v80H120Z"
+                        />
+                      </svg>
+                    </span>
+                  </span>
+                </button>
+                <dialog
+                  aria-labelledby="gallery-image-gallery-image-1-heading"
+                  class="js-offcanvas__dialog offcanvas__dialog"
+                  closedby="any"
+                  data-offcanvas-type="modal"
+                  id="gallery-image-gallery-image-1"
+                  open=""
+                >
+                  <div
+                    class="offcanvas__header"
+                  >
+                    <h2
+                      class="offcanvas__heading visually-hidden"
+                      id="gallery-image-gallery-image-1-heading"
+                    >
+                      A film camera on a tripod
+                    </h2>
+                    <button
+                      class="cta cta--clean js-offcanvas__close offcanvas__close"
+                      data-cta-variant="clean"
+                      hidden=""
+                      type="button"
+                    >
+                      <span
+                        class="cta__label"
+                      >
+                        Close
+                      </span>
+                      <svg
+                        aria-hidden="true"
+                        class="cta__icon icon"
+                        focusable="false"
+                        viewBox="0 -960 960 960"
+                      >
+                        <path
+                          d="m256-200-56-56 224-224-224-224 56-56 224 224 224-224 56 56-224 224 224 224-56 56-224-224-224 224Z"
+                        />
+                      </svg>
+                    </button>
+                  </div>
+                  <div
+                    class="offcanvas__content"
+                  >
+                    <div
+                      class="container js-container"
+                      data-align-container-intro="left"
+                      data-component-alignment="center"
+                      data-component-layout="stacked"
+                      data-component-spacing="none"
+                      data-component-style="none"
+                      data-component-width="full"
+                    >
+                      <div
+                        class="container__inner"
+                      >
+                        <div
+                          class="media-box"
+                          data-media-type="image"
+                        >
+                          <figure
+                            class="image__figure"
+                          >
+                            <img
+                              alt="A film camera on a tripod"
+                              class="image"
+                              height="451"
+                              loading="lazy"
+                              src="assets/images/example/basic-camera-image.png"
+                              width="847"
+                            />
+                            <figcaption
+                              class="image__caption"
+                            >
+                              <span
+                                class="image__caption-text"
+                              >
+                                A camera set up for a location shoot.
+                              </span>
+                            </figcaption>
+                          </figure>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </dialog>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</DocumentFragment>
+`;
+
+exports[`src/components/gallery/gallery.component.yml gallery__slides_per_view = 4 1`] = `
+<DocumentFragment>
+  <section
+    class="container js-container"
+    data-align-container-intro="left"
+    data-component-alignment="center"
+    data-component-layout="stacked"
+    data-component-spacing="one"
+    data-component-style="none"
+    data-component-width="wide"
+  >
+    <div
+      class="container__inner"
+    >
+      <h2
+        class="gallery__heading"
+        id="gallery-image-gallery-heading"
+      >
+        Image gallery
+      </h2>
+      <div
+        aria-labelledby="gallery-image-gallery-heading"
+        class="gallery js-gallery"
+        data-gallery-image-ratio="4:3"
+        data-gallery-type="grid"
+        role="group"
+      >
+        <div
+          class="grid"
+          data-grid-alignment="left"
+          data-grid-columns="3"
+          data-grid-last-item-alignment="none"
+          data-grid-spacing="half"
+          data-grid-type="equal"
+        >
+          <div
+            class="grid__inner"
+            role="list"
+          >
+            <div
+              class="gallery__item"
+              role="listitem"
+            >
+              <div
+                class="gallery__offcanvas js-offcanvas offcanvas"
+              >
+                <button
+                  aria-controls="gallery-image-gallery-image-1"
+                  aria-expanded="false"
+                  aria-haspopup="dialog"
+                  class="cta cta--clean js-offcanvas__trigger offcanvas__trigger"
+                  data-cta-variant="clean"
+                  hidden=""
+                  type="button"
+                >
+                  <span
+                    class="cta__label"
+                  >
+                     
+                    <span
+                      class="visually-hidden"
+                    >
+                      View larger image
+                    </span>
+                    <span
+                      class="gallery__thumbnail"
+                    >
+                      <img
+                        alt="A film camera on a tripod"
+                        class="image"
+                        height="451"
+                        loading="lazy"
+                        src="assets/images/example/basic-camera-image.png"
+                        width="847"
+                      />
+                    </span>
+                    <span
+                      class="gallery__expand"
+                    >
+                      <svg
+                        aria-hidden="true"
+                        class="icon"
+                        focusable="false"
+                        viewBox="0 -960 960 960"
+                      >
+                        <path
+                          d="M120-120v-320h80v184l504-504H520v-80h320v320h-80v-184L256-200h184v80H120Z"
+                        />
+                      </svg>
+                    </span>
+                  </span>
+                </button>
+                <dialog
+                  aria-labelledby="gallery-image-gallery-image-1-heading"
+                  class="js-offcanvas__dialog offcanvas__dialog"
+                  closedby="any"
+                  data-offcanvas-type="modal"
+                  id="gallery-image-gallery-image-1"
+                  open=""
+                >
+                  <div
+                    class="offcanvas__header"
+                  >
+                    <h2
+                      class="offcanvas__heading visually-hidden"
+                      id="gallery-image-gallery-image-1-heading"
+                    >
+                      A film camera on a tripod
+                    </h2>
+                    <button
+                      class="cta cta--clean js-offcanvas__close offcanvas__close"
+                      data-cta-variant="clean"
+                      hidden=""
+                      type="button"
+                    >
+                      <span
+                        class="cta__label"
+                      >
+                        Close
+                      </span>
+                      <svg
+                        aria-hidden="true"
+                        class="cta__icon icon"
+                        focusable="false"
+                        viewBox="0 -960 960 960"
+                      >
+                        <path
+                          d="m256-200-56-56 224-224-224-224 56-56 224 224 224-224 56 56-224 224 224 224-56 56-224-224-224 224Z"
+                        />
+                      </svg>
+                    </button>
+                  </div>
+                  <div
+                    class="offcanvas__content"
+                  >
+                    <div
+                      class="container js-container"
+                      data-align-container-intro="left"
+                      data-component-alignment="center"
+                      data-component-layout="stacked"
+                      data-component-spacing="none"
+                      data-component-style="none"
+                      data-component-width="full"
+                    >
+                      <div
+                        class="container__inner"
+                      >
+                        <div
+                          class="media-box"
+                          data-media-type="image"
+                        >
+                          <figure
+                            class="image__figure"
+                          >
+                            <img
+                              alt="A film camera on a tripod"
+                              class="image"
+                              height="451"
+                              loading="lazy"
+                              src="assets/images/example/basic-camera-image.png"
+                              width="847"
+                            />
+                            <figcaption
+                              class="image__caption"
+                            >
+                              <span
+                                class="image__caption-text"
+                              >
+                                A camera set up for a location shoot.
+                              </span>
+                            </figcaption>
+                          </figure>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </dialog>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</DocumentFragment>
+`;
+
+exports[`src/components/gallery/gallery.component.yml gallery__slides_per_view = 5 1`] = `
+<DocumentFragment>
+  <section
+    class="container js-container"
+    data-align-container-intro="left"
+    data-component-alignment="center"
+    data-component-layout="stacked"
+    data-component-spacing="one"
+    data-component-style="none"
+    data-component-width="wide"
+  >
+    <div
+      class="container__inner"
+    >
+      <h2
+        class="gallery__heading"
+        id="gallery-image-gallery-heading"
+      >
+        Image gallery
+      </h2>
+      <div
+        aria-labelledby="gallery-image-gallery-heading"
+        class="gallery js-gallery"
+        data-gallery-image-ratio="4:3"
+        data-gallery-type="grid"
+        role="group"
+      >
+        <div
+          class="grid"
+          data-grid-alignment="left"
+          data-grid-columns="3"
+          data-grid-last-item-alignment="none"
+          data-grid-spacing="half"
+          data-grid-type="equal"
+        >
+          <div
+            class="grid__inner"
+            role="list"
+          >
+            <div
+              class="gallery__item"
+              role="listitem"
+            >
+              <div
+                class="gallery__offcanvas js-offcanvas offcanvas"
+              >
+                <button
+                  aria-controls="gallery-image-gallery-image-1"
+                  aria-expanded="false"
+                  aria-haspopup="dialog"
+                  class="cta cta--clean js-offcanvas__trigger offcanvas__trigger"
+                  data-cta-variant="clean"
+                  hidden=""
+                  type="button"
+                >
+                  <span
+                    class="cta__label"
+                  >
+                     
+                    <span
+                      class="visually-hidden"
+                    >
+                      View larger image
+                    </span>
+                    <span
+                      class="gallery__thumbnail"
+                    >
+                      <img
+                        alt="A film camera on a tripod"
+                        class="image"
+                        height="451"
+                        loading="lazy"
+                        src="assets/images/example/basic-camera-image.png"
+                        width="847"
+                      />
+                    </span>
+                    <span
+                      class="gallery__expand"
+                    >
+                      <svg
+                        aria-hidden="true"
+                        class="icon"
+                        focusable="false"
+                        viewBox="0 -960 960 960"
+                      >
+                        <path
+                          d="M120-120v-320h80v184l504-504H520v-80h320v320h-80v-184L256-200h184v80H120Z"
+                        />
+                      </svg>
+                    </span>
+                  </span>
+                </button>
+                <dialog
+                  aria-labelledby="gallery-image-gallery-image-1-heading"
+                  class="js-offcanvas__dialog offcanvas__dialog"
+                  closedby="any"
+                  data-offcanvas-type="modal"
+                  id="gallery-image-gallery-image-1"
+                  open=""
+                >
+                  <div
+                    class="offcanvas__header"
+                  >
+                    <h2
+                      class="offcanvas__heading visually-hidden"
+                      id="gallery-image-gallery-image-1-heading"
+                    >
+                      A film camera on a tripod
+                    </h2>
+                    <button
+                      class="cta cta--clean js-offcanvas__close offcanvas__close"
+                      data-cta-variant="clean"
+                      hidden=""
+                      type="button"
+                    >
+                      <span
+                        class="cta__label"
+                      >
+                        Close
+                      </span>
+                      <svg
+                        aria-hidden="true"
+                        class="cta__icon icon"
+                        focusable="false"
+                        viewBox="0 -960 960 960"
+                      >
+                        <path
+                          d="m256-200-56-56 224-224-224-224 56-56 224 224 224-224 56 56-224 224 224 224-56 56-224-224-224 224Z"
+                        />
+                      </svg>
+                    </button>
+                  </div>
+                  <div
+                    class="offcanvas__content"
+                  >
+                    <div
+                      class="container js-container"
+                      data-align-container-intro="left"
+                      data-component-alignment="center"
+                      data-component-layout="stacked"
+                      data-component-spacing="none"
+                      data-component-style="none"
+                      data-component-width="full"
+                    >
+                      <div
+                        class="container__inner"
+                      >
+                        <div
+                          class="media-box"
+                          data-media-type="image"
+                        >
+                          <figure
+                            class="image__figure"
+                          >
+                            <img
+                              alt="A film camera on a tripod"
+                              class="image"
+                              height="451"
+                              loading="lazy"
+                              src="assets/images/example/basic-camera-image.png"
+                              width="847"
+                            />
+                            <figcaption
+                              class="image__caption"
+                            >
+                              <span
+                                class="image__caption-text"
+                              >
+                                A camera set up for a location shoot.
+                              </span>
+                            </figcaption>
+                          </figure>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </dialog>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</DocumentFragment>
+`;
+
+exports[`src/components/gallery/gallery.component.yml gallery__slides_per_view = 6 1`] = `
+<DocumentFragment>
+  <section
+    class="container js-container"
+    data-align-container-intro="left"
+    data-component-alignment="center"
+    data-component-layout="stacked"
+    data-component-spacing="one"
+    data-component-style="none"
+    data-component-width="wide"
+  >
+    <div
+      class="container__inner"
+    >
+      <h2
+        class="gallery__heading"
+        id="gallery-image-gallery-heading"
+      >
+        Image gallery
+      </h2>
+      <div
+        aria-labelledby="gallery-image-gallery-heading"
+        class="gallery js-gallery"
+        data-gallery-image-ratio="4:3"
+        data-gallery-type="grid"
+        role="group"
+      >
+        <div
+          class="grid"
+          data-grid-alignment="left"
+          data-grid-columns="3"
+          data-grid-last-item-alignment="none"
+          data-grid-spacing="half"
+          data-grid-type="equal"
+        >
+          <div
+            class="grid__inner"
+            role="list"
+          >
+            <div
+              class="gallery__item"
+              role="listitem"
+            >
+              <div
+                class="gallery__offcanvas js-offcanvas offcanvas"
+              >
+                <button
+                  aria-controls="gallery-image-gallery-image-1"
+                  aria-expanded="false"
+                  aria-haspopup="dialog"
+                  class="cta cta--clean js-offcanvas__trigger offcanvas__trigger"
+                  data-cta-variant="clean"
+                  hidden=""
+                  type="button"
+                >
+                  <span
+                    class="cta__label"
+                  >
+                     
+                    <span
+                      class="visually-hidden"
+                    >
+                      View larger image
+                    </span>
+                    <span
+                      class="gallery__thumbnail"
+                    >
+                      <img
+                        alt="A film camera on a tripod"
+                        class="image"
+                        height="451"
+                        loading="lazy"
+                        src="assets/images/example/basic-camera-image.png"
+                        width="847"
+                      />
+                    </span>
+                    <span
+                      class="gallery__expand"
+                    >
+                      <svg
+                        aria-hidden="true"
+                        class="icon"
+                        focusable="false"
+                        viewBox="0 -960 960 960"
+                      >
+                        <path
+                          d="M120-120v-320h80v184l504-504H520v-80h320v320h-80v-184L256-200h184v80H120Z"
+                        />
+                      </svg>
+                    </span>
+                  </span>
+                </button>
+                <dialog
+                  aria-labelledby="gallery-image-gallery-image-1-heading"
+                  class="js-offcanvas__dialog offcanvas__dialog"
+                  closedby="any"
+                  data-offcanvas-type="modal"
+                  id="gallery-image-gallery-image-1"
+                  open=""
+                >
+                  <div
+                    class="offcanvas__header"
+                  >
+                    <h2
+                      class="offcanvas__heading visually-hidden"
+                      id="gallery-image-gallery-image-1-heading"
+                    >
+                      A film camera on a tripod
+                    </h2>
+                    <button
+                      class="cta cta--clean js-offcanvas__close offcanvas__close"
+                      data-cta-variant="clean"
+                      hidden=""
+                      type="button"
+                    >
+                      <span
+                        class="cta__label"
+                      >
+                        Close
+                      </span>
+                      <svg
+                        aria-hidden="true"
+                        class="cta__icon icon"
+                        focusable="false"
+                        viewBox="0 -960 960 960"
+                      >
+                        <path
+                          d="m256-200-56-56 224-224-224-224 56-56 224 224 224-224 56 56-224 224 224 224-56 56-224-224-224 224Z"
+                        />
+                      </svg>
+                    </button>
+                  </div>
+                  <div
+                    class="offcanvas__content"
+                  >
+                    <div
+                      class="container js-container"
+                      data-align-container-intro="left"
+                      data-component-alignment="center"
+                      data-component-layout="stacked"
+                      data-component-spacing="none"
+                      data-component-style="none"
+                      data-component-width="full"
+                    >
+                      <div
+                        class="container__inner"
+                      >
+                        <div
+                          class="media-box"
+                          data-media-type="image"
+                        >
+                          <figure
+                            class="image__figure"
+                          >
+                            <img
+                              alt="A film camera on a tripod"
+                              class="image"
+                              height="451"
+                              loading="lazy"
+                              src="assets/images/example/basic-camera-image.png"
+                              width="847"
+                            />
+                            <figcaption
+                              class="image__caption"
+                            >
+                              <span
+                                class="image__caption-text"
+                              >
+                                A camera set up for a location shoot.
+                              </span>
+                            </figcaption>
+                          </figure>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </dialog>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</DocumentFragment>
+`;
+
+exports[`src/components/gallery/gallery.component.yml gallery__slides_per_view = null 1`] = `
 <DocumentFragment>
   <section
     class="container js-container"
@@ -48782,6 +51587,150 @@ exports[`src/components/gallery/gallery.component.yml gallery__type = "grid" 1`]
               </div>
             </div>
           </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</DocumentFragment>
+`;
+
+exports[`src/components/gallery/gallery.component.yml gallery__type = "slider" 1`] = `
+<DocumentFragment>
+  <section
+    class="container js-container"
+    data-align-container-intro="left"
+    data-component-alignment="center"
+    data-component-layout="stacked"
+    data-component-spacing="one"
+    data-component-style="none"
+    data-component-width="wide"
+  >
+    <div
+      class="container__inner"
+    >
+      <h2
+        class="gallery__heading"
+        id="gallery-image-gallery-heading"
+      >
+        Image gallery
+      </h2>
+      <div
+        aria-labelledby="gallery-image-gallery-heading"
+        aria-roledescription="carousel"
+        class="gallery js-gallery"
+        data-gallery-image-ratio="4:3"
+        data-gallery-type="slider"
+        role="group"
+      >
+        <div
+          class="gallery__slider js-gallery__slider"
+          data-gallery-autoplay="false"
+          data-gallery-autoplay-delay="5000"
+          data-gallery-controls="inline"
+          data-gallery-keyboard-label="Slide navigation. Use left and right arrow keys to move between slides."
+          data-gallery-loop="false"
+          data-gallery-pager="none"
+          data-gallery-slides-per-view="3"
+          data-gallery-status-label="Slide @current of @total"
+        >
+          <button
+            aria-controls="gallery-image-gallery-track"
+            class="cta cta--clean gallery__control gallery__control--previous js-gallery__previous"
+            data-cta-variant="clean"
+            hidden=""
+            type="button"
+          >
+            <span
+              class="cta__label"
+            >
+              <span
+                class="visually-hidden"
+              >
+                Previous slide
+              </span>
+            </span>
+            <svg
+              aria-hidden="true"
+              class="cta__icon icon"
+              focusable="false"
+              viewBox="0 -960 960 960"
+            >
+              <path
+                d="m313-440 224 224-57 56-320-320 320-320 57 56-224 224h487v80H313Z"
+              />
+            </svg>
+          </button>
+          <div
+            class="gallery__viewport js-gallery__viewport swiper"
+          >
+            <div
+              class="gallery__track js-gallery__track swiper-wrapper"
+              id="gallery-image-gallery-track"
+            >
+              <div
+                aria-label="1 of 1"
+                aria-roledescription="slide"
+                class="gallery__slide js-gallery__slide swiper-slide"
+                role="group"
+              >
+                <figure
+                  class="image__figure"
+                >
+                  <img
+                    alt="A film camera on a tripod"
+                    class="image"
+                    height="451"
+                    loading="eager"
+                    sizes="(min-width: 86.96rem) calc((min(92vw, 80rem) - 5rem) / 3), (min-width: 69.57rem) calc((min(92vw, 80rem) - 5rem) / 3), (min-width: 52.18rem) calc((min(92vw, 80rem) - 2.5rem) / 2), min(92vw, 80rem)"
+                    src="assets/images/example/basic-camera-image.png"
+                    width="847"
+                  />
+                  <figcaption
+                    class="image__caption"
+                  >
+                    <span
+                      class="image__caption-text"
+                    >
+                      A camera set up for a location shoot.
+                    </span>
+                  </figcaption>
+                </figure>
+              </div>
+            </div>
+          </div>
+          <button
+            aria-controls="gallery-image-gallery-track"
+            class="cta cta--clean gallery__control gallery__control--next js-gallery__next"
+            data-cta-variant="clean"
+            hidden=""
+            type="button"
+          >
+            <span
+              class="cta__label"
+            >
+              <span
+                class="visually-hidden"
+              >
+                Next slide
+              </span>
+            </span>
+            <svg
+              aria-hidden="true"
+              class="cta__icon icon"
+              focusable="false"
+              viewBox="0 -960 960 960"
+            >
+              <path
+                d="M647-440H160v-80h487L423-744l57-56 320 320-320 320-57-56 224-224Z"
+              />
+            </svg>
+          </button>
+          <span
+            aria-atomic="true"
+            aria-live="polite"
+            class="gallery__status js-gallery__status visually-hidden"
+            role="status"
+          />
         </div>
       </div>
     </div>
