@@ -2913,6 +2913,507 @@
       "docs": "src/components/forms/forms.docs.js"
     },
     {
+      "name": "gallery",
+      "title": "Gallery",
+      "description": "A responsive collection of images with larger views.",
+      "group": "Components",
+      "status": "stable",
+      "path": "src/components/gallery",
+      "props": [
+        {
+          "name": "gallery__additional_classes",
+          "type": [
+            "array",
+            "null"
+          ],
+          "title": "Classes",
+          "description": "Additional classes for the gallery wrapper.",
+          "required": false
+        },
+        {
+          "name": "gallery__attributes",
+          "type": [
+            "object",
+            "null"
+          ],
+          "title": "Attributes",
+          "description": "Additional HTML attributes for the outer container.",
+          "required": false
+        },
+        {
+          "name": "gallery__autoplay",
+          "type": [
+            "boolean",
+            "null"
+          ],
+          "title": "Autoplay",
+          "description": "Advance automatically when motion is allowed, with a pause control and holds for hover, focus, and hidden tabs.",
+          "required": false,
+          "default": false
+        },
+        {
+          "name": "gallery__autoplay_delay",
+          "type": [
+            "integer",
+            "null"
+          ],
+          "title": "Autoplay delay",
+          "description": "Milliseconds between automatic slide changes.",
+          "required": false,
+          "default": 5000
+        },
+        {
+          "name": "gallery__base_class",
+          "type": [
+            "string",
+            "null"
+          ],
+          "title": "Base class",
+          "description": "Optional BEM base class for the component.",
+          "required": false,
+          "default": "gallery"
+        },
+        {
+          "name": "gallery__bg_color",
+          "type": [
+            "boolean",
+            "null"
+          ],
+          "title": "Background",
+          "description": "Paint the section with the active theme background.",
+          "required": false,
+          "default": false
+        },
+        {
+          "name": "gallery__blockname",
+          "type": [
+            "string",
+            "null"
+          ],
+          "title": "Parent block",
+          "description": "Optional parent BEM block name.",
+          "required": false
+        },
+        {
+          "name": "gallery__close_label",
+          "type": [
+            "string",
+            "null"
+          ],
+          "title": "Close label",
+          "description": "Label of the button that closes a larger view.",
+          "required": false,
+          "default": "Close"
+        },
+        {
+          "name": "gallery__columns",
+          "type": [
+            "integer",
+            "null"
+          ],
+          "title": "Grid columns",
+          "description": "Maximum number of columns in the responsive grid.",
+          "required": false,
+          "enum": [
+            2,
+            3,
+            4,
+            5,
+            6,
+            null
+          ],
+          "default": 3
+        },
+        {
+          "name": "gallery__container__modifiers",
+          "type": [
+            "array",
+            "null"
+          ],
+          "title": "Container modifiers",
+          "description": "BEM modifiers for the layout container.",
+          "required": false,
+          "default": []
+        },
+        {
+          "name": "gallery__controls",
+          "type": [
+            "string",
+            "null"
+          ],
+          "title": "Slider controls",
+          "description": "Place the previous and next buttons beside the slider or below it, or omit them.",
+          "required": false,
+          "enum": [
+            "none",
+            "inline",
+            "stacked",
+            null
+          ],
+          "default": "inline"
+        },
+        {
+          "name": "gallery__heading",
+          "type": [
+            "string",
+            "null"
+          ],
+          "title": "Heading",
+          "description": "Optional heading that names the gallery.",
+          "required": false
+        },
+        {
+          "name": "gallery__heading_level",
+          "type": [
+            "integer",
+            "null"
+          ],
+          "title": "Heading level",
+          "description": "Semantic level of the gallery heading.",
+          "required": false,
+          "enum": [
+            2,
+            3,
+            4,
+            5,
+            6,
+            null
+          ],
+          "default": 2
+        },
+        {
+          "name": "gallery__id",
+          "type": [
+            "string",
+            "null"
+          ],
+          "title": "ID",
+          "description": "Stable unique suffix for the section, heading, and gallery controls.",
+          "required": false,
+          "default": null
+        },
+        {
+          "name": "gallery__image_ratio",
+          "type": [
+            "string",
+            "null"
+          ],
+          "title": "Image ratio",
+          "description": "Crop thumbnails and slide images to an aspect ratio or retain their original proportions.",
+          "required": false,
+          "enum": [
+            "1:1",
+            "4:3",
+            "16:9",
+            "original",
+            null
+          ],
+          "default": "4:3"
+        },
+        {
+          "name": "gallery__items",
+          "type": [
+            "array",
+            "null"
+          ],
+          "title": "Images",
+          "description": "Images with optional responsive sources, thumbnails, captions, and credits.",
+          "required": false,
+          "default": []
+        },
+        {
+          "name": "gallery__keyboard_label",
+          "type": [
+            "string",
+            "null"
+          ],
+          "title": "Slider keyboard label",
+          "description": "Accessible name and instructions for the focusable slider viewport.",
+          "required": false,
+          "default": "Slide navigation. Use left and right arrow keys to move between slides."
+        },
+        {
+          "name": "gallery__label",
+          "type": [
+            "string",
+            "null"
+          ],
+          "title": "Gallery label",
+          "description": "Accessible name when the gallery has no heading.",
+          "required": false,
+          "default": "Image gallery"
+        },
+        {
+          "name": "gallery__loop",
+          "type": [
+            "boolean",
+            "null"
+          ],
+          "title": "Loop",
+          "description": "Wrap around the slider when there are enough images to loop.",
+          "required": false,
+          "default": false
+        },
+        {
+          "name": "gallery__modifiers",
+          "type": [
+            "array",
+            "null"
+          ],
+          "title": "Modifiers",
+          "description": "BEM modifiers for the gallery wrapper.",
+          "required": false
+        },
+        {
+          "name": "gallery__next_label",
+          "type": [
+            "string",
+            "null"
+          ],
+          "title": "Next label",
+          "description": "Accessible name of the next-slide button.",
+          "required": false,
+          "default": "Next slide"
+        },
+        {
+          "name": "gallery__open_label",
+          "type": [
+            "string",
+            "null"
+          ],
+          "title": "Larger view label",
+          "description": "Action text read before the thumbnail description.",
+          "required": false,
+          "default": "View larger image"
+        },
+        {
+          "name": "gallery__pager",
+          "type": [
+            "string",
+            "null"
+          ],
+          "title": "Slider pager",
+          "description": "Show a position fraction, a button for each slide, or no visible pager.",
+          "required": false,
+          "enum": [
+            "none",
+            "current-total",
+            "active-state",
+            null
+          ],
+          "default": "none"
+        },
+        {
+          "name": "gallery__pager_label",
+          "type": [
+            "string",
+            "null"
+          ],
+          "title": "Pager button label",
+          "description": "Accessible name of an active-state pager button with @slide for the destination.",
+          "required": false,
+          "default": "Go to slide @slide"
+        },
+        {
+          "name": "gallery__pause_label",
+          "type": [
+            "string",
+            "null"
+          ],
+          "title": "Pause label",
+          "description": "Accessible name of the button that pauses automatic rotation.",
+          "required": false,
+          "default": "Pause automatic slide rotation"
+        },
+        {
+          "name": "gallery__play_label",
+          "type": [
+            "string",
+            "null"
+          ],
+          "title": "Play label",
+          "description": "Accessible name of the button that starts automatic rotation.",
+          "required": false,
+          "default": "Start automatic slide rotation"
+        },
+        {
+          "name": "gallery__previous_label",
+          "type": [
+            "string",
+            "null"
+          ],
+          "title": "Previous label",
+          "description": "Accessible name of the previous-slide button.",
+          "required": false,
+          "default": "Previous slide"
+        },
+        {
+          "name": "gallery__slide_label",
+          "type": [
+            "string",
+            "null"
+          ],
+          "title": "Slide name",
+          "description": "Accessible slide name with @index for the position and @total for the number of images.",
+          "required": false,
+          "default": "@index of @total"
+        },
+        {
+          "name": "gallery__slides_per_view",
+          "type": [
+            "integer",
+            "null"
+          ],
+          "title": "Slides per view",
+          "description": "Maximum visible slides on a wide slider. Narrower slider widths show one or two slides.",
+          "required": false,
+          "enum": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            null
+          ],
+          "default": 3
+        },
+        {
+          "name": "gallery__spacing",
+          "type": [
+            "string",
+            "null"
+          ],
+          "title": "Spacing",
+          "description": "Section padding multiplier. An edge variant applies that multiplier to the named edge, with normal padding on the opposite edge.",
+          "required": false,
+          "enum": [
+            "none",
+            "quarter",
+            "half",
+            "one",
+            "two",
+            "three",
+            "four",
+            "none-top",
+            "quarter-top",
+            "half-top",
+            "one-top",
+            "two-top",
+            "three-top",
+            "four-top",
+            "none-bottom",
+            "quarter-bottom",
+            "half-bottom",
+            "one-bottom",
+            "two-bottom",
+            "three-bottom",
+            "four-bottom",
+            null
+          ],
+          "default": "one"
+        },
+        {
+          "name": "gallery__status_label",
+          "type": [
+            "string",
+            "null"
+          ],
+          "title": "Slider status label",
+          "description": "Live status after a slide change with @current for the position and @total for the number of images.",
+          "required": false,
+          "default": "Slide @current of @total"
+        },
+        {
+          "name": "gallery__text",
+          "type": [
+            "string",
+            "null"
+          ],
+          "title": "Introduction",
+          "description": "Optional text above the images.",
+          "required": false,
+          "default": null
+        },
+        {
+          "name": "gallery__theme",
+          "type": [
+            "string",
+            "null"
+          ],
+          "title": "Theme",
+          "description": "Named theme. Omit both theme props to inherit the surrounding theme.",
+          "required": false,
+          "enum": [
+            "cast-iron",
+            "sea-salt",
+            "blue-plate",
+            "pilot-light",
+            null
+          ]
+        },
+        {
+          "name": "gallery__theme__variation",
+          "type": [
+            "string",
+            "null"
+          ],
+          "title": "Theme variation",
+          "description": "Section theme variation. Omit to inherit.",
+          "required": false,
+          "enum": [
+            "light",
+            "dark",
+            null
+          ]
+        },
+        {
+          "name": "gallery__type",
+          "type": [
+            "string",
+            "null"
+          ],
+          "title": "Type",
+          "description": "Display the images as a grid or a slider.",
+          "required": false,
+          "enum": [
+            "grid",
+            "slider",
+            null
+          ],
+          "default": "grid"
+        },
+        {
+          "name": "gallery__width",
+          "type": [
+            "string",
+            "null"
+          ],
+          "title": "Width",
+          "description": "Maximum width of the layout container.",
+          "required": false,
+          "enum": [
+            "narrow",
+            "content",
+            "wide",
+            "full",
+            null
+          ],
+          "default": "wide"
+        }
+      ],
+      "slots": [],
+      "includes": [
+        "cta",
+        "icon",
+        "image",
+        "media-box",
+        "offcanvas"
+      ],
+      "behavior": "emulsifyGallery",
+      "docs": "src/components/gallery/gallery.docs.js"
+    },
+    {
       "name": "header",
       "title": "Header",
       "description": "A page banner with branding, primary navigation, and optional search.",
@@ -5809,6 +6310,24 @@
             null
           ],
           "default": null
+        },
+        {
+          "name": "offcanvas__trigger__style",
+          "type": [
+            "string",
+            "null"
+          ],
+          "title": "Trigger style",
+          "description": "Visual style of the CTA trigger button.",
+          "required": false,
+          "enum": [
+            "primary",
+            "secondary",
+            "link",
+            "clean",
+            null
+          ],
+          "default": "primary"
         },
         {
           "name": "offcanvas__trigger__text",

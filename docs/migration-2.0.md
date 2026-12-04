@@ -286,6 +286,7 @@ Every declared slot also accepts a variable with the slot's name. Pass custom ma
 - **Detail List** groups labels and values in a description list, with optional decorative icons. Pass facts in `detail_list__items` and follow-up content in `detail_list__suffix_content`. Use the shared container props for the section.
 - **Resource List** groups plain resource links and optional dates under a section heading. Set the heading level with `resource_list__heading_level`. File type and size are part of each link’s name.
 - **Aside** adds a compact list of supporting facts and up to two CTAs inside an existing layout. Set `aside__label` to distinguish complementary landmarks. Use `aside__list_content` to replace the list while keeping the CTAs.
+- **Gallery** is new in 2.0. It presents image collections as a grid with larger views or as a slider. The CLI installs `swiper` when Gallery is selected. Build `gallery.js` and load it as a module. [Gallery](../src/components/gallery/gallery.docs.js)
 
 ### Translatable labels
 
@@ -703,6 +704,7 @@ Override `--accordion-rule-color` on the Accordion to customize its item rules. 
 - Keep `offcanvas__content` and `offcanvas__suffix` as props. Rename the old `offcanvas__content` and `offcanvas__suffix` slot overrides to `offcanvas__body_content` and `offcanvas__footer_content`. Rename the `offcanvas__trigger` slot to `offcanvas__trigger_content`.
 - Use `offcanvas__heading_level` in place of `offcanvas__heading__level`. Pass a distinct ID for each dialog. Use `offcanvas__theme__variation` to select light or dark.
 - Attach the Offcanvas Drupal behavior with Drupal once. The pane is non-modal and the modal type uses the browser's modal dialog. The trigger and close action use CTA styles.
+- Use `offcanvas__trigger__style` to choose a CTA style for the trigger. Existing triggers keep the `primary` default.
 - Pane triggers expose the disclosure state through `aria-expanded` and reference the pane with `aria-controls` when open. Use `.js-offcanvas__trigger` for behavior hooks. Only modal triggers carry `aria-haspopup="dialog"`.
 
 ### Navigation Base

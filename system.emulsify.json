@@ -129,6 +129,108 @@
           "description": "Camera image for media examples."
         },
         {
+          "name": "example-gallery-attribution",
+          "path": "./assets/images/example/gallery/README.md",
+          "destinationPath": "./assets/images/example/gallery/README.md",
+          "description": "Source, rights, and credits for the Gallery photos."
+        },
+        {
+          "name": "example-gallery-amazon-river-thumb",
+          "path": "./assets/images/example/gallery/amazon-river-thumb.webp",
+          "destinationPath": "./assets/images/example/gallery/amazon-river-thumb.webp",
+          "description": "Gallery example thumbnail."
+        },
+        {
+          "name": "example-gallery-amazon-river",
+          "path": "./assets/images/example/gallery/amazon-river.webp",
+          "destinationPath": "./assets/images/example/gallery/amazon-river.webp",
+          "description": "Gallery example photograph."
+        },
+        {
+          "name": "example-gallery-aurora-thumb",
+          "path": "./assets/images/example/gallery/aurora-thumb.webp",
+          "destinationPath": "./assets/images/example/gallery/aurora-thumb.webp",
+          "description": "Gallery example thumbnail."
+        },
+        {
+          "name": "example-gallery-aurora",
+          "path": "./assets/images/example/gallery/aurora.webp",
+          "destinationPath": "./assets/images/example/gallery/aurora.webp",
+          "description": "Gallery example photograph."
+        },
+        {
+          "name": "example-gallery-caribbean-thumb",
+          "path": "./assets/images/example/gallery/caribbean-thumb.webp",
+          "destinationPath": "./assets/images/example/gallery/caribbean-thumb.webp",
+          "description": "Gallery example thumbnail."
+        },
+        {
+          "name": "example-gallery-caribbean",
+          "path": "./assets/images/example/gallery/caribbean.webp",
+          "destinationPath": "./assets/images/example/gallery/caribbean.webp",
+          "description": "Gallery example photograph."
+        },
+        {
+          "name": "example-gallery-coatepeque-thumb",
+          "path": "./assets/images/example/gallery/coatepeque-thumb.webp",
+          "destinationPath": "./assets/images/example/gallery/coatepeque-thumb.webp",
+          "description": "Gallery example thumbnail."
+        },
+        {
+          "name": "example-gallery-coatepeque",
+          "path": "./assets/images/example/gallery/coatepeque.webp",
+          "destinationPath": "./assets/images/example/gallery/coatepeque.webp",
+          "description": "Gallery example photograph."
+        },
+        {
+          "name": "example-gallery-monterrey-thumb",
+          "path": "./assets/images/example/gallery/monterrey-thumb.webp",
+          "destinationPath": "./assets/images/example/gallery/monterrey-thumb.webp",
+          "description": "Gallery example thumbnail."
+        },
+        {
+          "name": "example-gallery-monterrey",
+          "path": "./assets/images/example/gallery/monterrey.webp",
+          "destinationPath": "./assets/images/example/gallery/monterrey.webp",
+          "description": "Gallery example photograph."
+        },
+        {
+          "name": "example-gallery-mount-st-helens-thumb",
+          "path": "./assets/images/example/gallery/mount-st-helens-thumb.webp",
+          "destinationPath": "./assets/images/example/gallery/mount-st-helens-thumb.webp",
+          "description": "Gallery example thumbnail."
+        },
+        {
+          "name": "example-gallery-mount-st-helens",
+          "path": "./assets/images/example/gallery/mount-st-helens.webp",
+          "destinationPath": "./assets/images/example/gallery/mount-st-helens.webp",
+          "description": "Gallery example photograph."
+        },
+        {
+          "name": "example-gallery-namib-dunes-thumb",
+          "path": "./assets/images/example/gallery/namib-dunes-thumb.webp",
+          "destinationPath": "./assets/images/example/gallery/namib-dunes-thumb.webp",
+          "description": "Gallery example thumbnail."
+        },
+        {
+          "name": "example-gallery-namib-dunes",
+          "path": "./assets/images/example/gallery/namib-dunes.webp",
+          "destinationPath": "./assets/images/example/gallery/namib-dunes.webp",
+          "description": "Gallery example photograph."
+        },
+        {
+          "name": "example-gallery-patagonia-thumb",
+          "path": "./assets/images/example/gallery/patagonia-thumb.webp",
+          "destinationPath": "./assets/images/example/gallery/patagonia-thumb.webp",
+          "description": "Gallery example thumbnail."
+        },
+        {
+          "name": "example-gallery-patagonia",
+          "path": "./assets/images/example/gallery/patagonia.webp",
+          "destinationPath": "./assets/images/example/gallery/patagonia.webp",
+          "description": "Gallery example photograph."
+        },
+        {
           "name": "example-hero-image",
           "path": "./assets/images/example/hero.jpg",
           "destinationPath": "./assets/images/example/hero.jpg",
@@ -249,6 +351,12 @@
           "description": "Icon - Close"
         },
         {
+          "name": "icon-open-in-full",
+          "path": "./assets/icons/open-in-full.svg",
+          "destinationPath": "./assets/icons/open-in-full.svg",
+          "description": "Larger-image action icon."
+        },
+        {
           "name": "icon-pause",
           "path": "./assets/icons/pause.svg",
           "destinationPath": "./assets/icons/pause.svg",
@@ -330,6 +438,12 @@
           "structure": "components",
           "required": true,
           "dependency": ["cta"]
+        },
+        {
+          "name": "gallery",
+          "structure": "components",
+          "dependency": ["cta", "icon", "image", "media-box", "offcanvas"],
+          "npmDependencies": { "swiper": "^14.4.0" }
         },
         {
           "name": "header",

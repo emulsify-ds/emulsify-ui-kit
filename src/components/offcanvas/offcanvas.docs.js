@@ -20,6 +20,8 @@ The component contains a CTA trigger and a native dialog. The heading names the 
 
 A pane opens at a viewport edge and leaves the surrounding page available. A modal is centered and makes the surrounding page inert.
 
+The trigger uses the primary CTA style by default. Set \`offcanvas__trigger__style\` to \`secondary\`, \`link\`, or \`clean\` for another treatment, such as a clean trigger for a thumbnail.
+
 ## Accessibility
 
 Opening the dialog moves focus to the close button unless the content sets an autofocus target. In a modal, the browser handles Tab and Shift+Tab, which can reach the browser's own controls. Escape closes the modal or the focused pane. The modal closes on a backdrop click through native light dismiss or the existing click handler in browsers without \`closedBy\`. On close, the browser restores focus to its previous target. Offcanvas focuses the trigger when focus remains inside the dialog or on the page body. The heading stays available as the accessible name when visually hidden. [WAI-ARIA APG Modal Dialog Pattern](https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/)

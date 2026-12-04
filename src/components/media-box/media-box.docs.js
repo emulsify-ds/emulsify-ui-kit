@@ -9,6 +9,7 @@ export default {
 
 Media Box places media below an optional heading and introduction in the shared section container.
 
+Use Gallery for a collection of images with larger views or slide navigation.
 Use Teaser when one destination needs a linked heading and a short preview with optional media or metadata.
 Use Link Group when you need a flat list of CTA links with an optional navigation landmark.
 Use Text with Media when copy should sit alongside or wrap around a related image or video on wider containers.

@@ -61,6 +61,12 @@ props:
       title: Trigger label
       description: Label of the trigger button. Defaults to the heading.
       examples: ['View workshop details']
+    offcanvas__trigger__style:
+      type: [string, 'null']
+      title: Trigger style
+      description: Visual style of the CTA trigger button.
+      enum: [primary, secondary, link, clean, null]
+      default: primary
     offcanvas__content:
       type: [string, array, object, 'null']
       title: Body
