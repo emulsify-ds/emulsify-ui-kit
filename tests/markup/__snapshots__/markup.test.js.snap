@@ -8476,6 +8476,15 @@ exports[`Components/Forms/Kitchen Sink Form KitchenSinkForm 1`] = `
                 />
               </div>
             </div>
+          </fieldset>
+          <fieldset
+            class="form-fieldset form-item form-wrapper js-form-item js-form-wrapper"
+          >
+            <legend>
+              <span>
+                Validation messages
+              </span>
+            </legend>
             <div
               class="form-input"
             >
@@ -8515,6 +8524,85 @@ exports[`Components/Forms/Kitchen Sink Form KitchenSinkForm 1`] = `
                     Enter the four-digit code from your invitation.
                   </div>
                 </div>
+              </div>
+            </div>
+            <div
+              class="form-input"
+            >
+              <div
+                class="form-item form-item--error form-type-email js-form-item js-form-type-email"
+              >
+                <label
+                  class="form-item__label"
+                  for="confirmation-email"
+                >
+                  Confirmation email
+                </label>
+                <div
+                  class="form-input__control"
+                >
+                  <input
+                    aria-describedby="confirmation-email--error"
+                    aria-invalid="true"
+                    class="form-item__textfield"
+                    id="confirmation-email"
+                    name="confirmation-email"
+                    type="email"
+                    value="guest@example"
+                  />
+                  <svg
+                    aria-hidden="true"
+                    class="icon"
+                    focusable="false"
+                    viewBox="0 -960 960 960"
+                  >
+                    <path
+                      d="M160-160q-33 0-56.5-23.5T80-240v-480q0-33 23.5-56.5T160-800h640q33 0 56.5 23.5T880-720v480q0 33-23.5 56.5T800-160H160Zm320-280L160-640v400h640v-400L480-440Zm0-80 320-200H160l320 200ZM160-640v-80 480-400Z"
+                    />
+                  </svg>
+                </div>
+                <div
+                  class="form-item--error-message"
+                  id="confirmation-email--error"
+                >
+                  <svg
+                    aria-hidden="true"
+                    class="icon"
+                    focusable="false"
+                    viewBox="0 -960 960 960"
+                  >
+                    <path
+                      d="m40-120 440-760 440 760H40Zm138-80h604L480-720 178-200Zm302-40q17 0 28.5-11.5T520-280q0-17-11.5-28.5T480-320q-17 0-28.5 11.5T440-280q0 17 11.5 28.5T480-240Zm-40-120h80v-200h-80v200Zm40-100Z"
+                    />
+                  </svg>
+                  <div>
+                    Use an email address with a full domain, such as guest@example.org.
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div
+              class="form-item js-form-item"
+            >
+              <label
+                class="form-item__label"
+                for="reference-format"
+              >
+                Workshop reference
+              </label>
+              <input
+                aria-describedby="reference-format--warning"
+                class="form-item__textfield"
+                id="reference-format"
+                name="reference-format"
+                type="text"
+                value="ws 204"
+              />
+              <div
+                class="description form-item--warning-message form-item__description"
+                id="reference-format--warning"
+              >
+                 Format warning. The preferred format is WS-204. 
               </div>
             </div>
           </fieldset>

@@ -92,7 +92,6 @@ test('names a single native form and renders each input type', () => {
 test('shows native and server states with associated text and the three action styles', () => {
   const form = renderKitchenSink();
   const { email, contact, reference } = form.elements;
-  const invalid = form.elements['registration-code'];
 
   expect(email.autocomplete).toBe('email');
   expect(form.elements.password.autocomplete).toBe('new-password');
@@ -104,11 +103,6 @@ test('shows native and server states with associated text and the three action s
   expect(form.elements['registration-status'].disabled).toBe(true);
   expect(reference.readOnly).toBe(true);
   expect(form.elements.organization.placeholder).toContain('local library');
-  expect(invalid.getAttribute('aria-invalid')).toBe('true');
-  expect(
-    document.getElementById(invalid.getAttribute('aria-describedby'))
-      .textContent,
-  ).toContain('four-digit code');
   expect(
     form.querySelector('button[type="submit"][data-cta-variant="primary"]'),
   ).not.toBeNull();
@@ -118,4 +112,33 @@ test('shows native and server states with associated text and the three action s
   expect(
     form.querySelector('button[type="button"][data-cta-variant="link"]'),
   ).not.toBeNull();
+});
+
+test('previews the blocking errors and advisory warning with their own fields', () => {
+  const form = renderKitchenSink();
+  const code = form.elements['registration-code'];
+  const email = form.elements['confirmation-email'];
+  const reference = form.elements['reference-format'];
+  const messageFor = (field) =>
+    document.getElementById(field.getAttribute('aria-describedby'));
+
+  expect(
+    reference.closest('fieldset').querySelector('legend').textContent,
+  ).toBe('Validation messages');
+  expect(code.getAttribute('aria-invalid')).toBe('true');
+  expect(messageFor(code).classList.contains('form-item--error-message')).toBe(
+    true,
+  );
+  expect(messageFor(code).textContent).toContain('four-digit code');
+  expect(email.getAttribute('aria-invalid')).toBe('true');
+  expect(messageFor(email).classList.contains('form-item--error-message')).toBe(
+    true,
+  );
+  expect(messageFor(email).textContent).toContain('full domain');
+  expect(reference.hasAttribute('aria-invalid')).toBe(false);
+  expect(reference.validity.valid).toBe(true);
+  expect(
+    messageFor(reference).classList.contains('form-item--warning-message'),
+  ).toBe(true);
+  expect(messageFor(reference).textContent).toContain('Format warning');
 });

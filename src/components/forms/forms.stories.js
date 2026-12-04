@@ -11,6 +11,9 @@ import {
 } from '../../util/storybookContainerControls.js';
 import ctaTwig from '../cta/cta.twig';
 import fieldsetTwig from './_fieldset.twig';
+import formElementTwig from './_form-element.twig';
+import formLabelTwig from './_form-label.twig';
+import inputTwig from './_input.twig';
 import formInputTwig from './form-input/form-input.twig';
 import schema from './forms.component.yml';
 import docs from './forms.docs.js';
@@ -230,14 +233,25 @@ const fieldsets = [
         placeholder: 'For example, a local library',
         autocomplete: 'organization',
       },
-      {
-        type: 'text',
-        name: 'registration-code',
-        label: 'Registration code',
-        value: '204',
-        error: 'Enter the four-digit code from your invitation.',
-      },
     ],
+  },
+];
+
+const validationErrors = [
+  {
+    type: 'text',
+    name: 'registration-code',
+    label: 'Registration code',
+    value: '204',
+    error: 'Enter the four-digit code from your invitation.',
+  },
+  {
+    type: 'email',
+    name: 'confirmation-email',
+    label: 'Confirmation email',
+    value: 'guest@example',
+    error:
+      'Use an email address with a full domain, such as guest@example.org.',
   },
 ];
 
@@ -253,10 +267,37 @@ function renderField(field) {
   });
 }
 
-function renderFieldset({ legend, fields }) {
+function renderFieldset({ legend, fields, after = '' }) {
   return fieldsetTwig({
     legend: { title: legend },
-    children: fields.map(renderField).join(''),
+    children: fields.map(renderField).join('') + after,
+  });
+}
+
+function renderFormatWarning() {
+  const fieldId = 'reference-format';
+  const messageId = fieldId + '--warning';
+
+  return formElementTwig({
+    label: formLabelTwig({
+      title: 'Workshop reference',
+      form_label__attributes: { for: fieldId },
+    }),
+    label_display: 'before',
+    children: inputTwig({
+      input__attributes: {
+        id: fieldId,
+        name: fieldId,
+        type: 'text',
+        value: 'ws 204',
+        'aria-describedby': messageId,
+      },
+    }),
+    description: {
+      content: 'Format warning. The preferred format is WS-204.',
+      attributes: { id: messageId, class: ['form-item--warning-message'] },
+    },
+    description_display: 'after',
   });
 }
 
@@ -272,6 +313,11 @@ function renderAction(text, type, variant) {
 function renderKitchenSink() {
   const heading = `<h2 id="${headingId}">The Kitchen Sink Form</h2>`;
   const fields = fieldsets.map(renderFieldset).join('');
+  const validation = renderFieldset({
+    legend: 'Validation messages',
+    fields: validationErrors,
+    after: renderFormatWarning(),
+  });
   const actions = [
     renderAction('Submit', 'submit', 'primary'),
     renderAction('Reset', 'reset', 'secondary'),
@@ -280,7 +326,7 @@ function renderKitchenSink() {
   return formsTwig({
     ...fixture,
     forms__attributes: { method: 'post', 'aria-labelledby': headingId },
-    forms__fields_content: heading + fields + actions.join(' '),
+    forms__fields_content: heading + fields + validation + actions.join(' '),
   });
 }
 

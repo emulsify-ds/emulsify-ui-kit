@@ -15,7 +15,7 @@ The form wraps existing fields and actions in the \`forms__fields_content\` slot
 
 ## Variants
 
-The Kitchen Sink covers text and date inputs, checkboxes, a switch, radio buttons, choice tiles, single and multiple selects, a range, a color swatch, files, and a textarea. It includes required, disabled, read-only, placeholder, help, and server error states. Open a Form Inputs story to compare individual controls and states.
+The Kitchen Sink covers text and date inputs, checkboxes, a switch, radio buttons, choice tiles, single and multiple selects, a range, a color swatch, files, and a textarea. It includes required, disabled, read-only, placeholder, and help states. The Validation messages fieldset previews two supplied errors and an advisory formatting warning. Open a Form Inputs story to compare individual controls and states.
 
 ## Accessibility
 
@@ -23,7 +23,7 @@ Connect each label to its field with matching \`for\` and \`id\` values. Mark re
 
 Keep DOM order aligned with the visual layout. Tab moves between controls and the browser implements keys for native controls. Use a fieldset and legend to name a related group. When enhanced validation is unavailable, submit to a server route that returns the entered values, validates the request, and explains each error.
 
-After someone changes and leaves an invalid field, the browser can apply an error color and a thicker inset border through \`:user-invalid\`. Server error states use the same cue with a warning icon beside the message. Native and server validation supply messages on submission.
+After someone changes and leaves an invalid field, the browser can apply an error color and a thicker inset border through \`:user-invalid\`. Server error states use the same cue with a warning icon beside the message. Use an advisory warning for an accepted value that could be improved, and include the word “warning” in its text. Associate it through \`aria-describedby\` and reserve \`aria-invalid\` for actual errors.
 
 ### Testing checklist
 
@@ -41,6 +41,8 @@ Use specific labels and concise help. Tell people which values are expected befo
 ## Integration
 
 Pass slot variables by name when including this component (\`forms__fields_content\`). Drupal themes with \`enforce_prop_schemas: true\` can use these slots.
+
+The CMS supplies the message and decides when it appears. For an inline advisory, add \`form-item--warning-message\` to the field description in \`description.attributes.class\`, or render the class on your own message element. Give the message an ID and include it in the field’s \`aria-describedby\`. For a blocking error, pass the message as \`errors\` to the field partial or as \`form_input__error\` to Form Input.
 
 The CLI's default install copies Forms with its nested Form Input and Search directories. The \`forms/form-input\` and \`forms/search\` entries also support individual install commands.
 

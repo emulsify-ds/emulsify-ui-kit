@@ -80,7 +80,27 @@
   > .icon {
     margin-block-start: space(2);
     color: color-mix(in srgb, var(--clr-error) 36%, var(--clr-body));
+
+    @media (forced-colors: active) {
+      color: CanvasText;
+    }
   }
+}
+
+:where(.form-item--warning-message) {
+  margin-block: space(8);
+  padding: space(8) space(12);
+  border-inline-start: var(--bw-md) solid
+    color-mix(in srgb, var(--clr-warning) 36%, var(--clr-body));
+  font-size: font-size('small');
+  color: var(--clr-body);
+  overflow-wrap: anywhere;
+  color-scheme: var(--clr-scheme);
+  background-color: color-mix(
+    in srgb,
+    var(--clr-warning) 10%,
+    var(--clr-background)
+  );
 }
 
 :where(.forms__required) {
