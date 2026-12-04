@@ -7,7 +7,7 @@ export default {
     component: `
 ## Overview
 
-Forms supplies the native wrapper and styles for labelled inputs, text areas, select menus, checkboxes, and radios.
+Forms supplies a native wrapper and shared control styles. The Kitchen Sink Form story demonstrates the controls together in a named form. Use Form Input to render an individual field or choice group. Use Search for a dedicated search landmark.
 
 ## Anatomy & composition
 
@@ -15,7 +15,7 @@ The form wraps existing fields and actions in the \`forms__fields_content\` slot
 
 ## Variants
 
-Use Field Type in the Forms story to preview Text Fields with inline help and an error, Checkboxes, Radio Buttons, or Select.
+The Kitchen Sink covers text and date inputs, checkboxes, a switch, radio buttons, choice tiles, single and multiple selects, a range, a color swatch, files, and a textarea. It includes required, disabled, read-only, placeholder, help, and server error states. Use Form Input Type in the Form Input story to compare one control at a time.
 
 ## Accessibility
 
@@ -23,7 +23,7 @@ Connect each label to its field with matching \`for\` and \`id\` values. Mark re
 
 Keep DOM order aligned with the visual layout. Tab moves between controls and the browser implements keys for native controls. Use a fieldset and legend to name a related group. When enhanced validation is unavailable, submit to a server route that returns the entered values, validates the request, and explains each error.
 
-After someone changes and leaves an invalid field, the browser can apply the error color and a thicker inset border through \`:user-invalid\`. Server error states use the same cue. The browser or server supplies the error message on submission.
+After someone changes and leaves an invalid field, the browser can apply an error color and a thicker inset border through \`:user-invalid\`. Server error states use the same cue with a warning icon beside the message. Native and server validation supply messages on submission.
 
 ### Testing checklist
 
@@ -41,6 +41,8 @@ Use specific labels and concise help. Tell people which values are expected befo
 ## Integration
 
 Pass slot variables by name when including this component (\`forms__fields_content\`). Drupal themes with \`enforce_prop_schemas: true\` can use these slots.
+
+The CLI's default install copies Forms with its nested Form Input and Search directories. The \`forms/form-input\` and \`forms/search\` entries also support individual install commands.
 
 ### Drupal
 
@@ -101,9 +103,11 @@ For a \`form-element-label.html.twig\` override, pass the translated required no
 }, with_context: false) }}
 \`\`\`
 
+Add \`form-item--tiles\` to a choice-group wrapper to use the tile layout. A switch uses a labelled checkbox with the \`switch\` attribute and \`role="switch"\`. Keep the field name, checked state, and native checkbox submission behavior.
+
 ### WordPress
 
-Prepare named controls, matching descriptions, and the submit action in a Timber block. Pass the rendered fields into the slot, along with a plain attribute map. Add server-side validation and any required hidden fields or nonce in the consuming theme.
+Render named fields through Form Input in Timber or standalone Twig. Pass the fields and actions into Forms with a plain attribute map. Add server-side validation and any required hidden fields or nonce in the consuming theme.
 
 \`\`\`twig
 {{ include('emulsify-ui-kit:forms', {
@@ -116,11 +120,13 @@ When rendering field partials directly, give each one a plain attribute map. For
 
 ## Theming
 
-Controls inherit the active theme's body, background, link, and focus roles. The Forms stylesheet also recognizes Drupal's \`.form-item\`, \`.description\`, and error classes.
+Text fields, textareas, and selects use the Base \`form-control\` tray with an accent bar and visible focus ring. Set \`--forms-control-border\` to adjust the boundary and keep at least 3:1 contrast against the adjacent surface. The controls inherit the theme's roles and color scheme. A single select gets a styled picker where \`appearance: base-select\` is supported. Sized and multiple selects use native pickers.
+
+Hover, focus, and errors use color and shadow feedback. The focus bar, choice marks, switch thumb, tiles, picker, and range thumb use movement only when the user allows it. Under reduced motion, controls still show their final state and retain color and opacity feedback. The stylesheet recognizes Drupal's \`.form-item\`, \`.description\`, and error classes.
 
 ## Changes from 1.x
 
-Install the Forms component and build \`forms.scss\` for all five field style groups. The Forms story maintains the demo data that previously lived in \`forms.yml\`.
+Install Forms and build \`forms.scss\` for the shared styles. The Kitchen Sink and Form Input stories replace the earlier field example templates. Existing Drupal field partial paths stay available.
 `,
   },
 };

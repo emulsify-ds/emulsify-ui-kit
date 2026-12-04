@@ -7,7 +7,7 @@ export default {
     component: `
 ## Overview
 
-Search helps readers query the site from a named search landmark.
+Search helps readers query the site from a named search landmark. Find it under Components → Forms → Search in Storybook.
 
 ## Anatomy & composition
 
@@ -70,11 +70,11 @@ Use the WordPress home URL as the action and set the query parameter to s. Trans
 
 ## Theming
 
-Search inherits the active theme and uses its body, background, and focus roles.
+The input uses the same Base \`form-control\` tray as Forms. The disclosure fades and slides in when opened. Reduced motion keeps the fade and removes the slide.
 
 ## Changes from 1.x
 
-Use \`search__label\` for the field and \`search__toggle_label\` for a disclosure button. Move Drupal form content to \`search__form_content\`. The component keeps the form within the search landmark across layouts.
+Search lives at \`src/components/forms/search\` and installs as \`forms/search\`. Its SDC ID remains \`emulsify-ui-kit:search\`. Use \`search__label\` for the field and \`search__toggle_label\` for a disclosure button. Move Drupal form content to \`search__form_content\`.
 `,
   },
 };

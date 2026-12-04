@@ -7,7 +7,7 @@ export default {
     component: `
 ## Overview
 
-Form Input renders a labeled native control or choice group. Use Forms to place controls and actions in a form that can submit.
+Form Input renders a labelled native control or choice group. Use Forms to place controls and actions in a form that can submit. The Form Input story isolates a control for review.
 
 ## Anatomy & composition
 
@@ -15,11 +15,11 @@ The wrapper contains the input, its label or legend, and any help text or error 
 
 ## Variants
 
-Choose the input type with \`form_input__type\`. Use \`form_input__style: 'tiles'\` to give checkbox or radio choices bordered tiles with optional descriptions.
+Choose a text, date, time, or other native input type with \`form_input__type\`. Textarea and Select also use the shared tray. Checkboxes and radios use a fieldset. Use \`form_input__style: 'tiles'\` to give their choices bordered tiles with optional descriptions. The switch uses a native checkbox with a labelled switch role, and the thumb and its icon communicate state.
 
 ## Accessibility
 
-Always provide a label. A hidden label or legend remains available to assistive technology. Supply a unique ID or a unique name for each field. Form Input associates help and errors with the control. Validate submissions on the server, including required checkbox groups.
+Always provide a label. A hidden label or legend remains available to assistive technology. Supply a unique ID or a unique name for each field. Form Input associates help and errors with the control and marks server errors with \`aria-invalid\`. Read-only values remain part of a native submission. Validate submissions on the server, including the number of selected items in required checkbox groups.
 
 ### Testing checklist
 
@@ -33,19 +33,29 @@ Use a short label and explain requirements in help text. Tell people how to corr
 
 ## Integration
 
-Install Forms for the shared partials and styles. Supply options as plain maps with a value and label. Use selected for a select, checked for a choice group, and disabled for an unavailable option.
+Install Forms for the shared partials and styles. Supply options as plain maps with \`value\` and \`label\`. Use \`selected\` for a select, \`checked\` for a choice group, and \`disabled\` for an unavailable option. In a select, give options the same \`group\` to create an optgroup. A boolean \`true\` checks a single checkbox or switch by default.
 
 ### Drupal
 
-Keep Form API markup and behavior when overriding Drupal templates. Use the shared Forms partials for those overrides.
+Keep Form API markup and behavior when overriding Drupal templates. Use the shared Forms partials for those overrides. When composing a plain form through SDCs, pass translated labels and native field names to Form Input and render the fields in the Forms slot.
 
 ### WordPress
 
-Pass Form Input its props from Timber and render it inside a Forms wrapper. Supply the field name expected by the submission handler.
+Pass Form Input its props from Timber and render it inside a Forms wrapper. Supply the field name expected by the submission handler. Use the same props in standalone Twig.
+
+\`\`\`twig
+{{ include('my_theme:form-input', {
+  form_input__type: 'email',
+  form_input__name: 'email',
+  form_input__label: email_label,
+  form_input__autocomplete: 'email',
+  form_input__required: true,
+}, with_context: false) }}
+\`\`\`
 
 ## Theming
 
-The field inherits color roles and the control border hook from Forms.
+The field inherits color roles, color scheme, and \`--forms-control-border\` from Forms. The CSS draws the focus accent, choice marks, switch, picker, and range feedback. Reduced motion keeps the final states, colors, and fades.
 
 ## Changes from 1.x
 
