@@ -83,6 +83,7 @@ Start new components with `npm run new:component -- <name>`. Replace each `TODO(
 
 - Declare packages on component entries and match the effective range in the root `package.json` dependencies. Name each package in the component's Integration section. The contract limits a runtime package to one importing component directory.
 - When install directories nest, declare the package on each applicable component entry. The CLI follows component dependencies. Audio Player declares `@arraypress/waveform-player` and demonstrates the package contract.
+- Load package bundles as modules when the build hoists names to the top level. Gallery's `libraryOverrides` sets `type: module` on `gallery.js` for Drupal. Enqueue the built module in WordPress after loading the behavior shim.
 - Installed stories, docs, and tests can import local files, Emulsify Core, and packages their component declares. Tests can also import Node built-ins. Keep Base and Layout runtime imports local. Shared helpers can import Emulsify Core.
 - Follow the installation, review, and build instructions in the [component npm package guide](docs/component-npm-packages.md).
 
