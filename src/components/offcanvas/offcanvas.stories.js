@@ -16,6 +16,9 @@ import './offcanvas.js';
 
 const widthControls = createContainerWidthControls({
   componentName: 'Offcanvas',
+  widthArg: 'offcanvas__width',
+  defaultWidth: 'narrow',
+  condition: { arg: 'offcanvas__type', eq: 'modal' },
 });
 const themeControls = createContainerThemeControls({
   componentName: 'Offcanvas',
@@ -88,6 +91,7 @@ export default {
       ({
         offcanvas__type: type,
         offcanvas__direction: direction,
+        offcanvas__width: width,
         offcanvas__show_heading: showHeading,
       }) =>
         template({
@@ -96,6 +100,7 @@ export default {
           ...(type === 'modal' ? modalFixture : {}),
           offcanvas__type: type,
           offcanvas__direction: direction,
+          offcanvas__width: width,
           offcanvas__show_heading: showHeading,
         }),
     ),

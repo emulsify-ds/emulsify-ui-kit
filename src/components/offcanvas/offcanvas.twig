@@ -8,6 +8,7 @@
  # - offcanvas__show_heading: Show the heading visually. The heading always names the dialog.
  # - offcanvas__type: Display the dialog as a pane or modal.
  # - offcanvas__direction: Viewport edge where the pane opens.
+ # - offcanvas__width: Width of a modal. Null uses the inherited dialog width or the default 48rem.
  # - offcanvas__theme: Optional named theme. The light and dark values select the corresponding Cast Iron variation.
  # - offcanvas__theme__variation: Color variation for the dialog and trigger.
  # - offcanvas__trigger__text: Label of the trigger button. Defaults to the heading.
@@ -34,6 +35,7 @@
 {% set heading_id = dialog_id ~ '-heading' %}
 {% set type = offcanvas__type == 'modal' ? 'modal' : 'pane' %}
 {% set direction = offcanvas__direction in ['top', 'right', 'bottom', 'left'] ? offcanvas__direction : 'right' %}
+{% set width = offcanvas__width in ['narrow', 'content', 'wide', 'full'] ? offcanvas__width : null %}
 
 {% set theme = offcanvas__theme|default('') %}
 {% set theme_name = theme and theme not in ['light', 'dark'] ? theme : 'cast-iron' %}
@@ -83,6 +85,7 @@
     closedby: type == 'modal' ? 'any' : null,
     'data-offcanvas-type': type,
     'data-offcanvas-direction': type == 'pane' ? direction : null,
+    'data-offcanvas-width': type == 'modal' ? width : null,
   } %}
   <dialog open {{ add_attributes(offcanvas__dialog_attributes) }}>
     {% set offcanvas__header_attributes = { class: bem('header', [], offcanvas__base_class) } %}

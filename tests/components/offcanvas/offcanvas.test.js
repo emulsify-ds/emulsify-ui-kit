@@ -131,6 +131,28 @@ test('renders custom trigger, body and footer slots', () => {
   );
 });
 
+test.each(['narrow', 'content', 'wide', 'full'])(
+  'applies the %s width to modals only',
+  (width) => {
+    const modal = render({ offcanvas__type: 'modal', offcanvas__width: width });
+    expect(modal.dialog.dataset.offcanvasWidth).toBe(width);
+
+    const pane = render({ offcanvas__type: 'pane', offcanvas__width: width });
+    expect(pane.dialog.hasAttribute('data-offcanvas-width')).toBe(false);
+  },
+);
+
+test.each([null, undefined, 'unknown'])(
+  'keeps the inherited modal width for %s',
+  (width) => {
+    const { dialog } = render({
+      offcanvas__type: 'modal',
+      offcanvas__width: width,
+    });
+    expect(dialog.hasAttribute('data-offcanvas-width')).toBe(false);
+  },
+);
+
 test.each([
   [undefined, 'primary'],
   [null, 'primary'],

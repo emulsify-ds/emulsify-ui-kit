@@ -56,6 +56,22 @@
       calc(100% - #{space(32)})
     );
     margin: auto;
+
+    &[data-offcanvas-width='narrow'] {
+      --offcanvas-modal-width: var(--content-width-narrow, 48rem);
+    }
+
+    &[data-offcanvas-width='content'] {
+      --offcanvas-modal-width: var(--content-width, 64rem);
+    }
+
+    &[data-offcanvas-width='wide'] {
+      --offcanvas-modal-width: var(--content-width-wide, 80rem);
+    }
+
+    &[data-offcanvas-width='full'] {
+      --offcanvas-modal-width: var(--content-width-full, 100%);
+    }
   }
 
   &[data-offcanvas-type='pane'] {
