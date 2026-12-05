@@ -2,7 +2,9 @@
  * @file Enhances native .js-form-input__combobox fields with a searchable
  * listbox. The combobox manages keyboard focus, selection and tag reordering;
  * the native field retains its form value and validation. The
- * emulsify-form-input once() key scopes enhancement and unload cleanup.
+ * same behavior attaches dialogs to .js-form-input__picker-field, keeping the
+ * native date or time input editable. The emulsify-form-input once() key
+ * scopes enhancement and unload cleanup for both controls.
  */
 
 /*! @license @github/combobox-nav
@@ -30,8 +32,9 @@
  */
 
 import Combobox from '@github/combobox-nav';
+import { enhanceDatePicker } from '../../../util/formInputDatePicker.js';
 
-const selector = '.js-form-input__combobox';
+const selector = '.js-form-input__combobox, .js-form-input__picker-field';
 const onceKey = 'emulsify-form-input';
 const cleanupByControl = new WeakMap();
 
@@ -53,7 +56,9 @@ Drupal.behaviors.emulsifyFormInput = {
    */
   attach(context) {
     for (const control of once(onceKey, controlsIn(context))) {
-      const cleanup = enhanceCombobox(control);
+      const cleanup = control.matches('.js-form-input__picker-field')
+        ? enhanceDatePicker(control)
+        : enhanceCombobox(control);
       if (cleanup) cleanupByControl.set(control, cleanup);
     }
   },

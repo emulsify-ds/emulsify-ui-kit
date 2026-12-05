@@ -1,0 +1,106 @@
+{#
+ # Provides a progressively enhanced calendar and time picker beside a native input.
+ #}
+{% set picker_id = field_id ~ '--picker' %}
+{% set month_id = picker_id ~ '-month' %}
+{% set form_input__picker_trigger_attributes = {
+  class: bem('picker-trigger', [], 'form-input', ['js-form-input__picker-trigger']),
+  type: 'button',
+  hidden: true,
+  'aria-label': label,
+  'aria-haspopup': 'dialog',
+  'aria-expanded': 'false',
+} %}
+<button {{ add_attributes(form_input__picker_trigger_attributes) }}>
+  {{ include('emulsify-ui-kit:icon', {icon__name: icon, icon__decorative: true}, with_context: false) }}
+</button>
+{% set form_input__picker_attributes = {
+  class: bem('picker', [], 'form-input', ['js-form-input__picker']),
+  id: picker_id,
+  'aria-labelledby': picker_id ~ '-heading',
+  'data-form-input-invalid-label': invalid_label,
+} %}
+<dialog {{ add_attributes(form_input__picker_attributes) }}>
+  {% set form_input__picker_heading_attributes = {
+    class: bem('picker-heading', [], 'form-input'),
+    id: picker_id ~ '-heading',
+  } %}
+  <h2 {{ add_attributes(form_input__picker_heading_attributes) }}>{{ label|e('html', null, true) }}</h2>
+  {% if type != 'time' %}
+    {% set form_input__picker_nav_attributes = {class: bem('picker-nav', [], 'form-input')} %}
+    <div {{ add_attributes(form_input__picker_nav_attributes) }}>
+      {% for direction, nav_label in {previous: previous_label, next: next_label} %}
+        {% if direction == 'next' %}
+          {% set form_input__picker_month_attributes = {
+            class: bem('picker-month', [], 'form-input', ['js-form-input__picker-month']),
+            id: month_id,
+            'aria-live': 'polite',
+            'aria-atomic': 'true',
+          } %}
+          <h3 {{ add_attributes(form_input__picker_month_attributes) }}></h3>
+        {% endif %}
+        {% set form_input__picker_arrow_attributes = {
+          class: bem('picker-arrow', [direction], 'form-input', ['js-form-input__picker-' ~ direction]),
+          'aria-label': nav_label,
+          type: 'button',
+        } %}
+        <button {{ add_attributes(form_input__picker_arrow_attributes) }}>
+          {{ include('emulsify-ui-kit:icon', {
+            icon__name: direction == 'previous' ? 'chevron-left' : 'chevron-right',
+            icon__decorative: true,
+          }, with_context: false) }}
+        </button>
+      {% endfor %}
+    </div>
+    {% set form_input__picker_grid_attributes = {
+      class: bem('picker-grid', [], 'form-input', ['js-form-input__picker-grid']),
+      role: 'grid',
+      'aria-labelledby': month_id,
+    } %}
+    <table {{ add_attributes(form_input__picker_grid_attributes) }}></table>
+  {% endif %}
+  {% if type != 'date' %}
+    {% set form_input__picker_time_attributes = {class: bem('picker-time', [], 'form-input')} %}
+    <div {{ add_attributes(form_input__picker_time_attributes) }}>
+      {% for part, part_label in {hour: hour_label, minute: minute_label, second: second_label} %}
+        {% set form_input__picker_time_field_attributes = {
+          class: bem('picker-time-field', [part], 'form-input'),
+          hidden: part == 'second' ? true : null,
+        } %}
+        <label {{ add_attributes(form_input__picker_time_field_attributes) }}>
+          <span>{{ part_label|e('html', null, true) }}</span>
+          {% set form_input__picker_number_attributes = {
+            class: bem('picker-number', [], 'form-input', ['js-form-input__picker-' ~ part]),
+            type: 'number',
+            min: 0,
+            max: part == 'hour' ? 23 : (part == 'second' ? 59.999 : 59),
+            step: part == 'second' ? 'any' : 1,
+            inputmode: part == 'second' ? 'decimal' : 'numeric',
+            disabled: true,
+          } %}
+          <input {{ add_attributes(form_input__picker_number_attributes) }} />
+        </label>
+      {% endfor %}
+    </div>
+    {% set form_input__picker_status_attributes = {
+      class: bem('picker-status', [], 'form-input', ['js-form-input__picker-status']),
+      role: 'status',
+    } %}
+    <div {{ add_attributes(form_input__picker_status_attributes) }}></div>
+  {% endif %}
+  {% set form_input__picker_actions_attributes = {class: bem('picker-actions', [], 'form-input')} %}
+  <div {{ add_attributes(form_input__picker_actions_attributes) }}>
+    {% set form_input__picker_cancel_attributes = {
+      class: bem('picker-button', [], 'form-input', ['js-form-input__picker-cancel']),
+      type: 'button',
+    } %}
+    <button {{ add_attributes(form_input__picker_cancel_attributes) }}>{{ cancel_label|e('html', null, true) }}</button>
+    {% if type != 'date' %}
+      {% set form_input__picker_apply_attributes = {
+        class: bem('picker-button', ['apply'], 'form-input', ['js-form-input__picker-apply']),
+        type: 'button',
+      } %}
+      <button {{ add_attributes(form_input__picker_apply_attributes) }}>{{ apply_label|e('html', null, true) }}</button>
+    {% endif %}
+  </div>
+</dialog>

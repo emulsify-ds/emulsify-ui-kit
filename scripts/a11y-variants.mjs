@@ -62,6 +62,11 @@ const formInputSuggestions = {
   settled: '.form-input__combobox-options[role="listbox"]',
   visible: true,
 };
+const formInputPicker = {
+  trigger: '.js-form-input__picker-trigger',
+  target: '.js-form-input__picker:modal',
+  visible: true,
+};
 const iconBrowserStory = 'guides-icon-browser--icon-browser';
 const iconBrowserReady = {
   variations: [null],
@@ -444,6 +449,11 @@ const storyStates = {
     },
   ],
   'components-forms-form-inputs--textfield': [
+    ...['date', 'time', 'datetime-local'].map((type) => ({
+      ...formInputPicker,
+      label: `${type} picker open`,
+      args: `inputType:${type}`,
+    })),
     {
       ...formInputSuggestions,
       label: 'tag suggestions open',

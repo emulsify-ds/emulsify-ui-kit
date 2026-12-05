@@ -3082,6 +3082,105 @@
           "default": []
         },
         {
+          "name": "form_input__picker_apply_label",
+          "type": [
+            "string",
+            "null"
+          ],
+          "title": "Apply label",
+          "description": "Label for the button that applies the selected value.",
+          "required": false,
+          "default": "Apply"
+        },
+        {
+          "name": "form_input__picker_cancel_label",
+          "type": [
+            "string",
+            "null"
+          ],
+          "title": "Cancel label",
+          "description": "Label for the button that closes the picker.",
+          "required": false,
+          "default": "Cancel"
+        },
+        {
+          "name": "form_input__picker_hour_label",
+          "type": [
+            "string",
+            "null"
+          ],
+          "title": "Hour label",
+          "description": "Label for the 24-hour time field.",
+          "required": false,
+          "default": "Hour (0–23)"
+        },
+        {
+          "name": "form_input__picker_invalid_label",
+          "type": [
+            "string",
+            "null"
+          ],
+          "title": "Invalid selection message",
+          "description": "Message shown when the selected value does not meet the field constraints.",
+          "required": false,
+          "default": "Choose a value within the allowed range and interval."
+        },
+        {
+          "name": "form_input__picker_label",
+          "type": [
+            "string",
+            "null"
+          ],
+          "title": "Date and time picker label",
+          "description": "Name of the picker trigger and dialog. Use @label for the field label.",
+          "required": false,
+          "default": "Choose @label"
+        },
+        {
+          "name": "form_input__picker_minute_label",
+          "type": [
+            "string",
+            "null"
+          ],
+          "title": "Minute label",
+          "description": "Label for the minute field.",
+          "required": false,
+          "default": "Minute"
+        },
+        {
+          "name": "form_input__picker_next_label",
+          "type": [
+            "string",
+            "null"
+          ],
+          "title": "Next month label",
+          "description": "Name of the next-month button.",
+          "required": false,
+          "default": "Next month"
+        },
+        {
+          "name": "form_input__picker_previous_label",
+          "type": [
+            "string",
+            "null"
+          ],
+          "title": "Previous month label",
+          "description": "Name of the previous-month button.",
+          "required": false,
+          "default": "Previous month"
+        },
+        {
+          "name": "form_input__picker_second_label",
+          "type": [
+            "string",
+            "null"
+          ],
+          "title": "Second label",
+          "description": "Label for the second field.",
+          "required": false,
+          "default": "Second"
+        },
+        {
           "name": "form_input__placeholder",
           "type": [
             "string",
