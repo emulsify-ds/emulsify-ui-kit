@@ -15,7 +15,7 @@
   );
   --forms-control-hover-fill: color-mix(
     in srgb,
-    var(--clr-primary) 8%,
+    var(--clr-body) 8%,
     var(--clr-background)
   );
 
@@ -24,7 +24,7 @@
   color-scheme: var(--clr-scheme);
   background-color: color-mix(
     in srgb,
-    var(--clr-primary) 3%,
+    var(--clr-body) 6%,
     var(--clr-background)
   );
   outline-offset: 0;
@@ -78,11 +78,7 @@
     cursor: not-allowed;
     color: var(--clr-secondary);
     opacity: 1;
-    background-color: color-mix(
-      in srgb,
-      var(--clr-secondary) 7%,
-      var(--clr-background)
-    );
+    background-color: var(--clr-background);
   }
 
   &:is(:autofill, :-webkit-autofill) {

@@ -40,11 +40,7 @@
   }
 
   &:has(:is(input, textarea, select):disabled) {
-    background-color: color-mix(
-      in srgb,
-      var(--clr-secondary) 7%,
-      var(--clr-background)
-    );
+    background-color: var(--clr-background);
   }
 
   &:focus-within {

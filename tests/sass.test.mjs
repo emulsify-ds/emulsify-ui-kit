@@ -34,7 +34,18 @@ describe('form-control()', () => {
     );
     assert.match(css, /border-radius: var\(--r-sm\)/u);
     assert.match(css, /color-scheme: var\(--clr-scheme\)/u);
-    assert.match(css, /background-color: color-mix\([^;]+3%/u);
+    assert.match(
+      css,
+      /background-color: color-mix\(\s*in srgb,\s*var\(--clr-body\) 6%/u,
+    );
+    assert.match(
+      css,
+      /--forms-control-hover-fill: color-mix\(\s*in srgb,\s*var\(--clr-body\) 8%/u,
+    );
+    assert.match(
+      css,
+      /\.field:disabled\s*\{[^}]+background-color: var\(--clr-background\)/u,
+    );
     assert.match(
       css,
       /\.field:focus-visible\s*\{\s*outline: [^;]+ solid var\(--clr-focus\)/u,
