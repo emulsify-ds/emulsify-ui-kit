@@ -1,4 +1,5 @@
 @use '../../../base' as *;
+@use 'combobox';
 
 :where(.form-input__control) {
   position: relative;
@@ -94,11 +95,11 @@
     padding-inline-start: space(12);
   }
 
-  > div {
+  > div:not(.form-input__combobox) {
     display: grid;
   }
 
-  > input,
+  > input:not([hidden]),
   > div > textarea {
     display: block;
   }
@@ -154,7 +155,10 @@
 
 @supports selector(:has(input:placeholder-shown)) {
   // Reserve the label row so wrapped labels and adjacent fields stay in place.
-  .form-input__control--floating:not(:focus-within):has(
+  .form-input__control--floating:not(
+      :focus-within,
+      :has(.form-input__combobox)
+    ):has(
       :is(input, textarea):placeholder-shown:enabled:not(
           :is([readonly], [aria-invalid='true'], :user-invalid, :autofill)
         )
