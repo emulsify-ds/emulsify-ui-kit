@@ -30,6 +30,25 @@
   }
 }
 
+:where(.forms__range) {
+  display: flex;
+  gap: space(8);
+  align-items: center;
+
+  > .js-forms__range {
+    flex: 1;
+    min-inline-size: space(24);
+  }
+}
+
+:where(.forms__range-value) {
+  max-inline-size: 40%;
+  font-size: font-size('small');
+  font-variant-numeric: tabular-nums;
+  color: var(--clr-secondary);
+  overflow-wrap: anywhere;
+}
+
 :where(.form-item input[type='range'], input.form-range) {
   cursor: pointer;
   box-sizing: border-box;
@@ -47,7 +66,27 @@
   @include focus;
 
   &::-webkit-slider-runnable-track {
+    --forms-range-fill: var(--clr-link);
+
     @include range-track;
+
+    background-image: linear-gradient(
+      var(--forms-range-direction, to right),
+      var(--forms-range-fill) 0 var(--forms-range-progress, 0%),
+      transparent var(--forms-range-progress, 0%)
+    );
+
+    @media (forced-colors: active) {
+      --forms-range-fill: Highlight;
+
+      border-color: CanvasText;
+      forced-color-adjust: none;
+      background-color: Canvas;
+    }
+  }
+
+  &:dir(rtl) {
+    --forms-range-direction: to left;
   }
 
   &::-moz-range-track {
@@ -119,6 +158,16 @@
     background-color: color-mix(
       in srgb,
       var(--clr-primary) 14%,
+      var(--clr-background)
+    );
+  }
+
+  &:enabled[data-forms-dragging] {
+    border-color: var(--clr-link);
+    border-style: solid;
+    background-color: color-mix(
+      in srgb,
+      var(--clr-primary) 18%,
       var(--clr-background)
     );
   }
