@@ -362,6 +362,9 @@ function enhanceCombobox(source) {
   const navigation = new Combobox(editor, list, {
     tabInsertsSuggestions: false,
   });
+  // A combobox implicitly has a listbox popup. Keep aria-controls pointing
+  // directly to that list without the library's redundant popup declaration.
+  editor.removeAttribute('aria-haspopup');
 
   /**
    * Reads selected options without moving their original DOM nodes.

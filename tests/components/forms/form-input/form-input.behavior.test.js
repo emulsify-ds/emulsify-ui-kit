@@ -85,6 +85,9 @@ test('keeps a CSV input named, uses the label, and commits both suggestions and 
   const label = form.querySelector('label');
   expect(label.htmlFor).toBe(editor.id);
   expect(editor.getAttribute('aria-labelledby')).toBe(label.id);
+  expect(editor.getAttribute('role')).toBe('combobox');
+  expect(editor.hasAttribute('aria-haspopup')).toBe(false);
+  expect(editor.getAttribute('aria-controls')).toBe(list.id);
   expect(source.hidden).toBe(true);
   expect(source.hasAttribute('list')).toBe(false);
   expect(source.getAttribute('aria-hidden')).toBe('true');
