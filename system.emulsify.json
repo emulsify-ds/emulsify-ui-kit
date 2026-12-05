@@ -129,6 +129,24 @@
           "description": "Camera image for media examples."
         },
         {
+          "name": "example-contact-portrait-one",
+          "path": "./assets/images/example/watch-Image.png",
+          "destinationPath": "./assets/images/example/watch-Image.png",
+          "description": "Portrait for contact options in the Forms previews."
+        },
+        {
+          "name": "example-contact-portrait-two",
+          "path": "./assets/images/example/watch-Image-1.png",
+          "destinationPath": "./assets/images/example/watch-Image-1.png",
+          "description": "Portrait for contact options in the Forms previews."
+        },
+        {
+          "name": "example-contact-portrait-three",
+          "path": "./assets/images/example/watch-Image-2.png",
+          "destinationPath": "./assets/images/example/watch-Image-2.png",
+          "description": "Portrait for contact options in the Forms previews."
+        },
+        {
           "name": "example-gallery-attribution",
           "path": "./assets/images/example/gallery/README.md",
           "destinationPath": "./assets/images/example/gallery/README.md",
@@ -467,12 +485,14 @@
           "name": "forms",
           "structure": "components",
           "required": true,
-          "dependency": ["cta", "icon"]
+          "dependency": ["cta", "icon"],
+          "npmDependencies": { "@github/combobox-nav": "^3.0.2" }
         },
         {
           "name": "forms/form-input",
           "structure": "components",
-          "dependency": ["forms", "icon"]
+          "dependency": ["forms", "icon"],
+          "npmDependencies": { "@github/combobox-nav": "^3.0.2" }
         },
         {
           "name": "forms/search",

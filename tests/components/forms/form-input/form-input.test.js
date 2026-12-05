@@ -209,6 +209,98 @@ test('keeps select placeholder values and preserves optgroups, selection, and di
   expect(select.options[2].disabled).toBe(true);
 });
 
+test('renders tags as a labeled native text field with a datalist of suggestions', () => {
+  const field = render({
+    form_input__type: 'tags',
+    form_input__id: 'topics',
+    form_input__name: 'topics[]',
+    form_input__value: 'Science,History',
+    form_input__readonly: true,
+    form_input__help: 'Add a topic.',
+    form_input__remove_label: 'Delete @value',
+    form_input__options: [
+      { value: 'Science', label: 'Science & technology' },
+      { value: 'History', label: 'History', disabled: true },
+    ],
+  });
+  const input = field.querySelector('input.js-form-input__combobox');
+
+  expect(input.type).toBe('text');
+  expect(input.name).toBe('topics[]');
+  expect(input.value).toBe('Science,History');
+  expect(input.readOnly).toBe(true);
+  expect(input.labels[0].id).toBe('topics--label');
+  expect(input.list.id).toBe('topics--datalist');
+  expect(
+    [...input.list.options].map(({ value, label, disabled }) => [
+      value,
+      label,
+      disabled,
+    ]),
+  ).toEqual([
+    ['Science', 'Science & technology', false],
+    ['History', 'History', true],
+  ]);
+  expect(input.dataset.formInputRemoveLabel).toBe('Delete @value');
+  expect(input.dataset.formInputMoveLaterLabel).toBe('Move later');
+  expect(descriptionText(field, input)).toEqual(['Add a topic.']);
+});
+
+test('supports free-entry tags without a datalist when there are no suggestions', () => {
+  const field = render({ form_input__type: 'tags' });
+
+  expect(field.querySelector('input.js-form-input__combobox').list).toBeNull();
+  expect(field.querySelector('datalist')).toBeNull();
+});
+
+test('adds opt-in searchable select metadata and keeps native option text and values usable', () => {
+  const props = {
+    form_input__type: 'select',
+    form_input__name: 'contact',
+    form_input__required: true,
+    form_input__options: [
+      {
+        value: 'avery',
+        label: 'Avery & Morgan',
+        description: 'Collections archivist',
+        image_src: '/images/avery.webp',
+        group: 'Special collections',
+        selected: true,
+      },
+      {
+        value: 'jordan',
+        label: 'Jordan Lee',
+        description: '<b>Library assistant</b>',
+        image_src: 'javascript:alert(1)',
+        disabled: true,
+      },
+    ],
+  };
+  const field = render({ ...props, form_input__searchable: true });
+  const select = field.querySelector('select.js-form-input__combobox');
+  const [avery, jordan] = select.options;
+
+  expect(select.labels[0].id).toBe('contact--label');
+  expect(select.required).toBe(true);
+  expect(select.value).toBe('avery');
+  expect(avery.parentElement.label).toBe('Special collections');
+  expect(avery.textContent).toBe('Avery & Morgan — Collections archivist');
+  expect({ ...avery.dataset }).toEqual({
+    optionLabel: 'Avery & Morgan',
+    optionDescription: 'Collections archivist',
+    optionImage: '/images/avery.webp',
+  });
+  expect(jordan.disabled).toBe(true);
+  expect(jordan.textContent).toBe('Jordan Lee — <b>Library assistant</b>');
+  expect(jordan.children).toHaveLength(0);
+  expect(jordan.hasAttribute('data-option-image')).toBe(false);
+
+  const native = render(props).querySelector('select');
+  expect(native.classList.contains('js-form-input__combobox')).toBe(false);
+  expect(native.options[0].textContent).toBe('Avery & Morgan');
+  expect(native.options[0].hasAttribute('data-option-label')).toBe(false);
+});
+
 test('uses accessible legends and connects descriptions for radio tiles', () => {
   const group = render({
     form_input__type: 'radios',
