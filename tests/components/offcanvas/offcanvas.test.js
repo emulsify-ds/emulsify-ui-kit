@@ -39,20 +39,37 @@ afterAll(() => {
   delete globalThis.once;
 });
 
+afterEach(() => {
+  behavior.detach(document, {}, 'unload');
+  document.body.replaceChildren();
+});
+
 function mockNativeDialog(dialog) {
   // jsdom provides the open attribute but does not implement the dialog API.
   dialog.showModal = () => {
     dialog.open = true;
     dialog.dataset.testPresentation = 'modal';
   };
-  dialog.show = () => {
-    dialog.open = true;
-    dialog.dataset.testPresentation = 'pane';
-  };
   dialog.close = () => {
     dialog.open = false;
     dialog.dispatchEvent(new Event('close'));
   };
+}
+
+function mockNativePopover(dialog) {
+  // jsdom does not expose the top layer or its open selector.
+  let open = false;
+  const matches = dialog.matches.bind(dialog);
+  dialog.matches = (selector) =>
+    selector.endsWith(':popover-open')
+      ? open && matches(selector.replace(':popover-open', '') || '*')
+      : matches(selector);
+  const toggle = (next) => {
+    open = next;
+    dialog.dispatchEvent(new Event('toggle'));
+  };
+  dialog.showPopover = () => toggle(true);
+  dialog.hidePopover = () => toggle(false);
 }
 
 function press(target, key, options = {}) {
@@ -257,54 +274,130 @@ test('preserves focus already restored outside a closed modal', () => {
   expect(document.activeElement).toBe(outside);
 });
 
-test('closes a pane with Escape or the close CTA', () => {
+test('uses a manual popover and closes a pane with Escape or the close CTA', () => {
   const { wrapper, dialog, trigger, close } = render({
     offcanvas__type: 'pane',
     offcanvas__direction: 'bottom',
   });
-  mockNativeDialog(dialog);
+  mockNativePopover(dialog);
 
+  expect(dialog.hasAttribute('popover')).toBe(false);
   behavior.attach(wrapper);
+  expect(dialog.getAttribute('popover')).toBe('manual');
   trigger.click();
-  expect(dialog.dataset.testPresentation).toBe('pane');
+  expect(dialog.open).toBe(false);
+  expect(dialog.matches(':popover-open')).toBe(true);
   expect(dialog.dataset.offcanvasDirection).toBe('bottom');
   expect(dialog.hasAttribute('aria-modal')).toBe(false);
   expect(document.activeElement).toBe(close);
+  expect(trigger.getAttribute('aria-expanded')).toBe('true');
+  expect(trigger.getAttribute('aria-controls')).toBe(dialog.id);
   expect(press(close, 'Tab').defaultPrevented).toBe(false);
   expect(press(close, 'Escape').defaultPrevented).toBe(true);
-  expect(dialog.open).toBe(false);
+  expect(dialog.matches(':popover-open')).toBe(false);
   expect(document.activeElement).toBe(trigger);
 
   trigger.click();
   close.click();
-  expect(dialog.open).toBe(false);
+  expect(dialog.matches(':popover-open')).toBe(false);
+  expect(trigger.getAttribute('aria-expanded')).toBe('false');
+  expect(trigger.hasAttribute('aria-controls')).toBe(false);
   expect(document.activeElement).toBe(trigger);
 });
 
-test('leaves Escape from a nested dialog to that dialog', () => {
+test('leaves Escape from a nested dialog to that dialog and can close from its trigger', () => {
   const { wrapper, dialog, trigger } = render({ offcanvas__type: 'pane' });
   const nested = document.createElement('dialog');
   const nestedButton = document.createElement('button');
   nested.append(nestedButton);
   dialog.append(nested);
-  mockNativeDialog(dialog);
+  mockNativePopover(dialog);
   behavior.attach(wrapper);
   trigger.click();
 
   expect(press(nestedButton, 'Escape').defaultPrevented).toBe(false);
-  expect(dialog.open).toBe(true);
+  expect(dialog.matches(':popover-open')).toBe(true);
   expect(press(trigger, 'Escape').defaultPrevented).toBe(true);
-  expect(dialog.open).toBe(false);
+  expect(dialog.matches(':popover-open')).toBe(false);
+});
+
+test('dismisses an open pane from elsewhere on the page and respects consumed Escape', () => {
+  const { wrapper, dialog, trigger } = render();
+  const outside = document.createElement('button');
+  document.body.append(outside);
+  mockNativePopover(dialog);
+  behavior.attach(wrapper);
+  trigger.click();
+  outside.focus();
+
+  outside.addEventListener('keydown', (event) => event.preventDefault(), {
+    once: true,
+  });
+  expect(press(outside, 'Escape').defaultPrevented).toBe(true);
+  expect(dialog.matches(':popover-open')).toBe(true);
+  expect(document.activeElement).toBe(outside);
+
+  expect(press(outside, 'Escape').defaultPrevented).toBe(true);
+  expect(dialog.matches(':popover-open')).toBe(false);
+  expect(document.activeElement).toBe(trigger);
+});
+
+test('synchronizes the trigger when native methods toggle a pane', () => {
+  const { wrapper, dialog, trigger } = render();
+  mockNativePopover(dialog);
+  behavior.attach(wrapper);
+
+  dialog.showPopover();
+  expect(trigger.getAttribute('aria-expanded')).toBe('true');
+  dialog.hidePopover();
+  expect(trigger.getAttribute('aria-expanded')).toBe('false');
+  expect(trigger.hasAttribute('aria-controls')).toBe(false);
+});
+
+test('Escape on the page dismisses the most recently opened pane first', () => {
+  const first = render({ offcanvas__id: 'pane-one' });
+  const second = render({ offcanvas__id: 'pane-two' });
+  document.body.prepend(first.wrapper);
+  mockNativePopover(first.dialog);
+  mockNativePopover(second.dialog);
+  behavior.attach(document);
+  first.trigger.click();
+  second.trigger.click();
+
+  press(document.body, 'Escape');
+  expect(first.dialog.matches(':popover-open')).toBe(true);
+  expect(second.dialog.matches(':popover-open')).toBe(false);
+  expect(document.activeElement).toBe(second.trigger);
+
+  press(document.body, 'Escape');
+  expect(first.dialog.matches(':popover-open')).toBe(false);
+  expect(document.activeElement).toBe(first.trigger);
+});
+
+test('keeps the pane inline without the Popover API', () => {
+  const { wrapper, dialog, trigger, close } = render();
+  mockNativeDialog(dialog);
+  dialog.showPopover = undefined;
+  dialog.hidePopover = undefined;
+
+  behavior.attach(wrapper);
+  expect(dialog.open).toBe(true);
+  expect(dialog.hasAttribute('popover')).toBe(false);
+  expect(wrapper.hasAttribute('data-offcanvas-ready')).toBe(false);
+  expect(trigger.hidden).toBe(true);
+  expect(close.hidden).toBe(true);
 });
 
 test('detach restores inline content and permits reattachment', () => {
   const { wrapper, dialog, trigger, close } = render();
-  mockNativeDialog(dialog);
+  mockNativePopover(dialog);
 
   behavior.attach(wrapper);
   trigger.click();
   behavior.detach(wrapper, {}, 'unload');
   expect(dialog.open).toBe(true);
+  expect(dialog.hasAttribute('popover')).toBe(false);
+  expect(dialog.matches(':popover-open')).toBe(false);
   expect(trigger.hidden).toBe(true);
   expect(close.hidden).toBe(true);
   expect(trigger.getAttribute('aria-controls')).toBe(dialog.id);
@@ -314,6 +407,6 @@ test('detach restores inline content and permits reattachment', () => {
   behavior.attach(wrapper);
   expect(dialog.open).toBe(false);
   trigger.click();
-  expect(dialog.open).toBe(true);
+  expect(dialog.matches(':popover-open')).toBe(true);
   expect(document.activeElement).toBe(close);
 });

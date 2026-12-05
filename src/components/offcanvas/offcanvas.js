@@ -1,12 +1,12 @@
 /**
  * @file Enhances each .js-offcanvas with a .js-offcanvas__trigger, a
  * .js-offcanvas__dialog, and a .js-offcanvas__close control. Reads
- * data-offcanvas-type to choose a modal or pane and publishes
- * data-offcanvas-ready for the header. Moves focus into the dialog and lets
- * the browser manage modal keyboard navigation and dismissal. Supplies pane
- * Escape handling, a backdrop click fallback, and trigger focus when the
- * browser leaves focus on the body or in the closed dialog. Drupal.behaviors
- * and once() scope the trigger's ARIA state and cleanup to each instance.
+ * data-offcanvas-type to open a modal or a manual popover and publishes
+ * data-offcanvas-ready for the header. Moves focus into the dialog and handles
+ * Escape across the page for panes. Modals keep native keyboard navigation
+ * and dismissal, with backdrop click and focus return fallbacks.
+ * Drupal.behaviors and once() scope ARIA state and unload cleanup to each
+ * instance, restoring the inline dialog on detach.
  */
 
 Drupal.behaviors.emulsifyOffcanvas =
@@ -19,6 +19,7 @@ Drupal.behaviors.emulsifyOffcanvas =
     const selector = '.js-offcanvas';
     const behaviorId = 'emulsify-offcanvas';
     const cleanupByInstance = new WeakMap();
+    const openPanes = new Set();
 
     /**
      * Resolves the nearest dialog so nested dialogs handle their own keyboard input.
@@ -30,7 +31,7 @@ Drupal.behaviors.emulsifyOffcanvas =
       while (element && element.localName !== 'dialog') {
         element = element.parentElement;
       }
-      return element;
+      return element ?? null;
     }
 
     /**
@@ -59,13 +60,26 @@ Drupal.behaviors.emulsifyOffcanvas =
       if (
         !trigger ||
         !close ||
-        !dialog.close ||
-        !(modal ? dialog.showModal : dialog.show)
+        !(modal
+          ? typeof dialog.showModal === 'function' &&
+            typeof dialog.close === 'function'
+          : typeof dialog.showPopover === 'function' &&
+            typeof dialog.hidePopover === 'function')
       )
         return;
 
       const controller = new AbortController();
       const { signal } = controller;
+
+      /**
+       * Reads the native state of the modal dialog or top-layer pane.
+       *
+       * @returns {boolean} Whether the popup is showing.
+       */
+      const isOpen = () =>
+        modal
+          ? dialog.open
+          : dialog.matches('.js-offcanvas__dialog:popover-open');
 
       /**
        * Aligns the trigger's accessibility state with the popup.
@@ -77,10 +91,25 @@ Drupal.behaviors.emulsifyOffcanvas =
         // A closed popup is absent from the accessibility tree.
         if (expanded) trigger.setAttribute('aria-controls', dialog.id);
         else trigger.removeAttribute('aria-controls');
+        if (!modal) {
+          if (expanded) openPanes.add(dialog);
+          else openPanes.delete(dialog);
+        }
+      };
+
+      /** Closes the popup and returns focus after a pane dismissal. */
+      const dismiss = () => {
+        if (modal) dialog.close();
+        else {
+          dialog.hidePopover();
+          setExpanded(false);
+          trigger.focus({ preventScroll: true });
+        }
       };
 
       // The server-rendered dialog is inline until native behavior is available.
       dialog.open = false;
+      if (!modal) dialog.setAttribute('popover', 'manual');
       setExpanded(false);
       trigger.hidden = false;
       close.hidden = false;
@@ -92,14 +121,14 @@ Drupal.behaviors.emulsifyOffcanvas =
          * Toggles the dialog and directs focus to its first intended action.
          */
         () => {
-          if (dialog.open) {
-            dialog.close();
+          if (isOpen()) {
+            dismiss();
             return;
           }
 
           if (modal) dialog.showModal();
-          else dialog.show();
-          setExpanded(true);
+          else dialog.showPopover();
+          setExpanded(isOpen());
           // Honor the author's autofocus target before using the Close control.
           const initialFocus = [...dialog.getElementsByTagName('*')].find(
             /**
@@ -115,37 +144,27 @@ Drupal.behaviors.emulsifyOffcanvas =
         { signal },
       );
 
-      close.addEventListener(
-        'click',
-        /**
-         * Closes the dialog through its dedicated control.
-         *
-         * @returns {void} Completion of the native close call.
-         */
-        () => dialog.close(),
-        { signal },
-      );
+      close.addEventListener('click', dismiss, { signal });
 
       if (!modal) {
         /**
-         * Closes a non-modal pane when focus is inside it or on its trigger.
+         * Dismisses an open pane even when focus has moved elsewhere on the page.
          *
-         * @param {KeyboardEvent} event - Key pressed in the pane or on its trigger.
+         * @param {KeyboardEvent} event - Key pressed in the document.
          */
         const closePaneOnEscape = (event) => {
-          if (event.defaultPrevented || event.key !== 'Escape' || !dialog.open)
+          if (event.defaultPrevented || event.key !== 'Escape' || !isOpen())
             return;
-          // A nested dialog handles its own Escape key.
-          if (
-            event.currentTarget === dialog &&
-            owningDialog(event.target) !== dialog
-          )
-            return;
+          const owner = owningDialog(event.target);
+          // Other dialogs own their Escape key. From the page, dismiss the most
+          // recently opened pane first if several are in the top layer.
+          if ((owner ?? [...openPanes].at(-1)) !== dialog) return;
           event.preventDefault();
-          dialog.close();
+          dismiss();
         };
-        trigger.addEventListener('keydown', closePaneOnEscape, { signal });
-        dialog.addEventListener('keydown', closePaneOnEscape, { signal });
+        dialog.ownerDocument.addEventListener('keydown', closePaneOnEscape, {
+          signal,
+        });
       } else if (!('closedBy' in HTMLDialogElement.prototype)) {
         dialog.addEventListener(
           'click',
@@ -172,12 +191,13 @@ Drupal.behaviors.emulsifyOffcanvas =
       }
 
       dialog.addEventListener(
-        'close',
-        /** Resets the trigger state and supplies a focus return fallback. */
+        modal ? 'close' : 'toggle',
+        /** Synchronizes native popup changes and supplies a focus return fallback. */
         () => {
-          // A queued close event can arrive after the user has reopened the dialog.
-          if (dialog.open) return;
-          setExpanded(false);
+          // A queued close or toggle can arrive after the user has reopened it.
+          const expanded = isOpen();
+          setExpanded(expanded);
+          if (expanded) return;
           // A pointer click does not always focus the trigger before the dialog
           // opens. Keep the browser's restored focus when it has found a target.
           const { activeElement, body } = dialog.ownerDocument;
@@ -191,9 +211,15 @@ Drupal.behaviors.emulsifyOffcanvas =
         wrapper,
         /** Restores the inline fallback after disconnecting the instance's listeners. */
         () => {
-          // Disarm the close listener to keep focus restoration out of unload.
+          // Disarm focus restoration before closing on unload.
           controller.abort();
-          if (dialog.open) dialog.close();
+          if (modal) {
+            if (dialog.open) dialog.close();
+          } else {
+            if (isOpen()) dialog.hidePopover();
+            dialog.removeAttribute('popover');
+            openPanes.delete(dialog);
+          }
           dialog.open = true;
           close.hidden = true;
           trigger.hidden = true;

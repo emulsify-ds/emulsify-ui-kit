@@ -544,6 +544,20 @@
   ],
   "behavior": [
     {
+      "name": "native popover state on an existing hook",
+      "source": "element.matches('.js-example:popover-open');"
+    },
+    {
+      "name": "popover state without a static hook",
+      "source": "element.matches(':popover-open');",
+      "issue": "js- class selectors in matches(): :popover-open"
+    },
+    {
+      "name": "popover state as a query qualifier",
+      "source": "element.querySelector('.js-example:popover-open');",
+      "issue": "js- class selectors in querySelector(): .js-example:popover-open"
+    },
+    {
       "name": "hook selectors and once on elements",
       "source": "const root = '.js-example'; const child = '.js-example__button'; function select(context, selector) { return context.querySelectorAll(selector); } select(document, `:scope > ${root} ${child}`); element?.closest?.(`${root}, ${child}`); once('example', [element]); window.once('other', child, document); once.remove('example', document.querySelectorAll('.js-example'));"
     },

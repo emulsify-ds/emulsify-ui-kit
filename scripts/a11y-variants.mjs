@@ -45,7 +45,7 @@ const textureSurface = [
 const compact = { width: 480, height: 800 };
 const dialog = {
   trigger: '.js-offcanvas__trigger',
-  target: 'dialog[open]',
+  target: 'dialog:is([open], :popover-open)',
   visible: true,
 };
 const expanded = '[aria-expanded="true"]';
@@ -137,6 +137,11 @@ const storyStates = {
   ],
   'components-offcanvas--offcanvas': [
     dialog,
+    ...['left', 'top'].map((direction) => ({
+      ...dialog,
+      label: `${direction} pane opened`,
+      args: `offcanvas__direction:${direction}`,
+    })),
     {
       label: 'modal',
       args: 'offcanvas__type:modal',
