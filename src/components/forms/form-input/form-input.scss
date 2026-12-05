@@ -48,6 +48,13 @@
 
     > .form-item__label {
       color: var(--clr-link);
+
+      @supports (color: light-dark(black, white)) {
+        color: light-dark(
+          var(--clr-link),
+          color-mix(in srgb, var(--clr-link) 60%, var(--clr-body))
+        );
+      }
     }
   }
 

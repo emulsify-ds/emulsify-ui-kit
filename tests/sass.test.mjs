@@ -27,16 +27,15 @@ describe('form-control()', () => {
       css,
       /@media \(pointer: coarse\) \{\s*\.field\s*\{\s*min-block-size: var\(--space-48, 3rem\)/u,
     );
-    assert.match(css, /--forms-control-edge: var\(\s*--forms-control-border,/u);
     assert.match(
       css,
-      /border: var\(--bw-sm\) solid var\(--forms-control-edge\)/u,
+      /border: var\(--bw-sm\) solid\s+var\(--forms-control-border, var\(--forms-control-edge\)\)/u,
     );
     assert.match(css, /border-radius: var\(--r-sm\)/u);
     assert.match(css, /color-scheme: var\(--clr-scheme\)/u);
     assert.match(
       css,
-      /background-color: color-mix\(\s*in srgb,\s*var\(--clr-body\) 6%/u,
+      /--forms-control-fill: color-mix\(in srgb, var\(--clr-body\) 6%/u,
     );
     assert.match(
       css,
@@ -49,6 +48,18 @@ describe('form-control()', () => {
     assert.match(
       css,
       /\.field:focus-visible\s*\{\s*outline: [^;]+ solid var\(--clr-focus\)/u,
+    );
+  });
+
+  it('uses a stronger tint inside dark field frames', () => {
+    assert.match(css, /@supports \(color: light-dark\(black, white\)\)/u);
+    assert.match(
+      css,
+      /--forms-control-fill: light-dark\([^;]+var\(--clr-body\) 11%/u,
+    );
+    assert.match(
+      css,
+      /--forms-control-hover-fill: light-dark\([^;]+var\(--clr-body\) 13%/u,
     );
   });
 
