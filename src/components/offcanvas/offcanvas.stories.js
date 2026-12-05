@@ -9,6 +9,7 @@ import {
   createContainerThemeControls,
   createContainerWidthControls,
 } from '../../util/storybookContainerControls.js';
+import cta from '../cta/cta.twig';
 import schema from './offcanvas.component.yml';
 import docs from './offcanvas.docs.js';
 import template from './offcanvas.twig';
@@ -34,10 +35,16 @@ const modalFixture = {
   offcanvas__id: 'registration-details',
   offcanvas__heading: 'Registration details',
   offcanvas__trigger__text: 'View registration details',
-  offcanvas__content:
-    '<p>Registration closes the day before the workshop.</p><p><a href="/registration">Review the registration form</a></p>',
-  offcanvas__suffix: '<p>Check your email after registering.</p>',
 };
+const workshopDetails = `
+  <p>Meet in the studio at 10 a.m. for a hands-on book repair workshop.</p>
+  <h3>What to bring</h3>
+  <ul>
+    <li>A book you would like to repair</li>
+    <li>A notebook and pencil</li>
+  </ul>
+  <p>Registration closes the day before the workshop. <a href="/workshops">Browse the workshop schedule</a>.</p>
+`;
 const appearance = { category: 'Appearance' };
 
 export default {
@@ -98,6 +105,12 @@ export default {
           ...fixture,
           offcanvas__id: 'workshop-details',
           ...(type === 'modal' ? modalFixture : {}),
+          offcanvas__content: workshopDetails,
+          offcanvas__suffix: cta({
+            cta__text: 'Review registration',
+            cta__url: '/registration',
+            cta__modifiers: ['primary'],
+          }),
           offcanvas__type: type,
           offcanvas__direction: direction,
           offcanvas__width: width,

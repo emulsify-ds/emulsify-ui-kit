@@ -118,11 +118,12 @@
 }
 
 .offcanvas__header {
-  display: flex;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  flex: none;
   gap: space(12);
-  align-items: flex-start;
-  padding: space(16) space(16) 0;
+  align-items: start;
+  padding: space(24);
 }
 
 .offcanvas__heading {
@@ -130,17 +131,27 @@
 
   margin: 0;
   color: var(--clr-heading);
+
+  .offcanvas__dialog[data-offcanvas-type='pane'] & {
+    @include h3;
+  }
 }
 
 .offcanvas__close {
-  margin-inline-start: auto;
+  grid-area: 1 / 2;
   padding: space(8);
+}
+
+// Keep component styles in the dialog ahead of the formatted body defaults.
+:where(.offcanvas__content) {
+  @include formatted-text;
 }
 
 .offcanvas__content {
   overflow-y: auto;
+  flex: 1 1 auto;
   min-block-size: 0;
-  padding: space(16);
+  padding: space(24);
 
   .offcanvas__dialog:modal & {
     overscroll-behavior: contain;
@@ -148,7 +159,8 @@
 }
 
 .offcanvas__suffix {
-  padding: space(16);
+  flex: none;
+  padding: space(24);
   border-block-start: var(--bw-sm) solid var(--clr-border);
 }
 
