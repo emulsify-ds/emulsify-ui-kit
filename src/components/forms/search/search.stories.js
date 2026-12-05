@@ -3,12 +3,12 @@
  */
 
 import { renderTwig } from '@emulsify/core/storybook';
-import { argsFromSchema } from '../../util/argsFromSchema.js';
-import { withStorybookContainer } from '../../util/storybookContainer.js';
+import { argsFromSchema } from '../../../util/argsFromSchema.js';
+import { withStorybookContainer } from '../../../util/storybookContainer.js';
 import {
   createContainerThemeControls,
   createContainerWidthControls,
-} from '../../util/storybookContainerControls.js';
+} from '../../../util/storybookContainerControls.js';
 import schema from './search.component.yml';
 import docs from './search.docs.js';
 import template from './search.twig';
@@ -21,11 +21,12 @@ const { search__show_label, search__show_toggle, ...fixture } = argsFromSchema(
 );
 
 export default {
-  title: 'Components/Search',
+  title: 'Components/Forms/Search',
   tags: ['autodocs'],
   parameters: {
     docs,
     percy: {
+      name: 'Components/Search: Search',
       additionalSnapshots: [
         {
           name: 'Components/Search: Disclosure',

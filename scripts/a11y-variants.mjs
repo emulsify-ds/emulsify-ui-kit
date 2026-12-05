@@ -54,6 +54,8 @@ const bannerStory = 'components-banner--banner';
 const bannerTexture =
   '.container--banner[data-component-bg="true"][data-component-texture="dot-grid"]';
 const bannerPreview = { expected: bannerTexture, texture: true };
+const kitchenSinkStory =
+  'components-forms-kitchen-sink-form--kitchen-sink-form';
 const iconBrowserStory = 'guides-icon-browser--icon-browser';
 const iconBrowserReady = {
   variations: [null],
@@ -406,21 +408,79 @@ const storyStates = {
       expected: '.container:has(.table thead th:nth-child(7))',
     },
   ],
-  'components-forms--forms': [
+  'components-forms-form-inputs--checkbox': [
     {
       label: 'checkboxes',
-      args: 'fieldType:checkboxes',
-      expected: ':has(form input[type="checkbox"])',
+      args: 'inputType:checkboxes',
+      expected: ':has(fieldset input[type="checkbox"])',
     },
     {
-      label: 'radio buttons',
-      args: 'fieldType:radio-buttons',
-      expected: ':has(form input[type="radio"])',
+      label: 'switch',
+      args: 'inputType:switch',
+      expected: ':has(input[role="switch"])',
     },
     {
-      label: 'select dropdown',
-      args: 'fieldType:select',
-      expected: ':has(form select)',
+      label: 'checkbox tiles',
+      args: 'inputType:checkbox-tiles',
+      expected: ':has(.form-item--tiles input[type="checkbox"])',
+    },
+  ],
+  'components-forms-form-inputs--radio': [
+    {
+      label: 'radio tiles',
+      args: 'inputType:radio-tiles',
+      expected: ':has(.form-item--tiles input[type="radio"])',
+    },
+  ],
+  'components-forms-form-inputs--textfield': [
+    {
+      label: 'floating email label',
+      args: 'inputType:email;form_input__label_style:floating',
+      expected:
+        ':has(.form-input__control--floating > label + input[type="email"])',
+    },
+    {
+      label: 'contained date label',
+      args: 'inputType:date;form_input__label_style:contained',
+      expected:
+        ':has(.form-input__control--contained > label + input[type="date"])',
+    },
+    {
+      label: 'email with server error',
+      args: 'inputType:email;form_input__error:Enter a valid email address',
+      expected:
+        ':has(input[type="email"][aria-invalid="true"]):has(.form-item--error-message)',
+    },
+    {
+      label: 'disabled',
+      args: 'form_input__disabled:!true',
+      expected: ':has(input:disabled)',
+    },
+    {
+      label: 'read only',
+      args: 'form_input__readonly:!true',
+      expected: ':has(input[readonly])',
+    },
+  ],
+  'components-forms-form-inputs--textarea': [
+    {
+      label: 'floating textarea label',
+      args: 'form_input__label_style:floating',
+      expected: ':has(.form-input__control--floating textarea)',
+    },
+  ],
+  'components-forms-form-inputs--select': [
+    {
+      label: 'select picker',
+      supports: '(appearance: base-select)',
+      trigger: '.form-item__select',
+      target: '.form-item__select:open option',
+      visible: true,
+    },
+    {
+      label: 'contained select label',
+      args: 'form_input__label_style:contained',
+      expected: ':has(.form-input__control--contained select)',
     },
   ],
   'components-header--header': [
@@ -460,7 +520,7 @@ const storyStates = {
       expected: ':has(.pager__link--first):has(.pager__link--last)',
     },
   ],
-  'components-search--search': [
+  'components-forms-search--search': [
     {
       label: 'disclosure',
       args: 'search__show_toggle:!true;search__show_label:!false',
@@ -471,6 +531,9 @@ const storyStates = {
       args: 'search__show_toggle:!true;search__show_label:!false',
       trigger: '.js-search__toggle[aria-expanded="false"]',
       updated: '[aria-expanded="true"]',
+      target: '.js-search__panel:not([hidden])',
+      visible: true,
+      settled: '.js-search__panel:not([hidden])',
     },
   ],
   'components-status--status': [
@@ -504,6 +567,7 @@ for (const id of Object.keys(storyStates)) {
 }
 
 const scans = [
+  { id: kitchenSinkStory },
   {
     id: bannerStory,
     state: {
@@ -583,6 +647,66 @@ async function reviewTextureContrast(page, issues) {
   return verified ? issues.filter((issue) => !reviews.includes(issue)) : issues;
 }
 
+async function reviewNativeListboxContrast(page, issues) {
+  const review = issues.find(
+    ({ code, selector, runnerExtras }) =>
+      code === 'color-contrast' &&
+      selector === '#materials' &&
+      runnerExtras?.needsFurtherReview,
+  );
+  if (!review) return issues;
+
+  const verified = await page.$eval(review.selector, async (listbox) => {
+    // Axe samples the listbox center and finds one of the listbox's own options
+    // above it. Check the actual foreground and background of each option.
+    const { incomplete } = await window.axe.run(listbox, {
+      runOnly: ['color-contrast'],
+    });
+    const overlap = incomplete.some(({ nodes }) =>
+      nodes.some(
+        ({ target, any }) =>
+          target[0] === '#materials' &&
+          any.some(({ data }) => data?.messageKey === 'bgOverlap'),
+      ),
+    );
+    const { Color, flattenColors, getContrast } = window.axe.commons.color;
+    const color = (value) => new Color().parseString(value);
+    const options = Array.from(listbox.options);
+    if (
+      !overlap ||
+      !listbox.multiple ||
+      !options.some(({ selected }) => selected) ||
+      !options.some(({ selected }) => !selected)
+    ) {
+      return false;
+    }
+
+    function optionsMeetContrast() {
+      const tray = getComputedStyle(listbox);
+      const background = color(tray.backgroundColor);
+      if (tray.backgroundImage !== 'none' || background.alpha !== 1)
+        return false;
+      return options.every((option) => {
+        const style = getComputedStyle(option);
+        const surface = flattenColors(color(style.backgroundColor), background);
+        const text = flattenColors(color(style.color), surface);
+        return getContrast(surface, text) >= 4.5;
+      });
+    }
+
+    const blurred = optionsMeetContrast();
+    listbox.focus({ preventScroll: true });
+    try {
+      return (
+        blurred && listbox === document.activeElement && optionsMeetContrast()
+      );
+    } finally {
+      listbox.blur();
+    }
+  });
+  return verified ? issues.filter((issue) => issue !== review) : issues;
+}
+
 async function audit(browser, page, baseUrl, { id, theme, state }, signal) {
   const url = new URL('/iframe.html', baseUrl);
   url.search = new URLSearchParams({
@@ -646,7 +770,13 @@ async function audit(browser, page, baseUrl, { id, theme, state }, signal) {
     }
   }
 
-  if (state?.trigger) {
+  const canOpen = state?.supports
+    ? await page.evaluate(
+        (condition) => CSS.supports(condition),
+        state.supports,
+      )
+    : true;
+  if (state?.trigger && canOpen) {
     // Wait for behavior attachment before clicking, then verify the state changed.
     const trigger = await page.waitForSelector(state.trigger, {
       visible: true,
@@ -692,9 +822,12 @@ async function audit(browser, page, baseUrl, { id, theme, state }, signal) {
   });
 
   // Axe reports these landmark rules at lower severities than Core retains.
-  const findings = state?.texture
+  let findings = state?.texture
     ? await reviewTextureContrast(page, issues)
     : issues;
+  if (id === kitchenSinkStory) {
+    findings = await reviewNativeListboxContrast(page, findings);
+  }
   return findings
     .filter(issueIsValid)
     .filter(
@@ -709,12 +842,18 @@ async function audit(browser, page, baseUrl, { id, theme, state }, signal) {
 const server = await startStorybookServer();
 let browser;
 try {
-  // Banner ships with a mask in its default story, so its default audit uses
-  // the same texture contrast review as the themed variants below.
+  // Banner and Kitchen Sink use the same contrast checks for their default
+  // views as their dark variants.
   // The catalogue and motion demos have their own default and interactive scans.
   await lintReportAndExit(
     resolvePa11yStoryIds().filter(
-      (id) => ![bannerStory, iconBrowserStory, motionStory].includes(id),
+      (id) =>
+        ![
+          bannerStory,
+          kitchenSinkStory,
+          iconBrowserStory,
+          motionStory,
+        ].includes(id),
     ),
     { baseUrl: `${server.baseUrl}/iframe.html` },
   );

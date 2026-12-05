@@ -34,7 +34,8 @@
   {% if errors %}
     {% set fieldset__error_attributes = {class: bem('form-item--error-message')} %}
     <div {{ add_attributes(fieldset__error_attributes) }}>
-      {{ errors }}
+      {{ include('emulsify-ui-kit:icon', {icon__name: 'triangle-exclamation', icon__decorative: true}, with_context: false) }}
+      <div>{{ errors }}</div>
     </div>
   {% endif %}
   {% if prefix %}

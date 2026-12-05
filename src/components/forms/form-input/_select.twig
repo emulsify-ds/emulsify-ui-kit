@@ -1,0 +1,25 @@
+{# Maps flat choice data to the shared select and optgroup markup. #}
+{% set options = {} %}
+{% for choice in choices %}
+  {% set option = {
+    type: 'option',
+    value: choice.value,
+    label: choice.label|e('html', null, true),
+    selected: choice.selected is defined and choice.selected is not null
+      ? choice.selected
+      : current_value is not null and (choice.value ~ '') == (current_value ~ ''),
+    disabled: choice.disabled|default(false),
+  } %}
+  {% if choice.group|default('') is not empty %}
+    {% set key = 'group-' ~ choice.group %}
+    {% set group = options[key]|default({type: 'optgroup', label: choice.group, options: []}) %}
+    {% set options = options|merge({(key): group|merge({options: group.options|merge([option])})}) %}
+  {% else %}
+    {% set key = 'option-' ~ loop.index %}
+    {% set options = options|merge({(key): option}) %}
+  {% endif %}
+{% endfor %}
+{{ include('@components/forms/_select-element.twig', {
+  select__attributes: select__attributes,
+  options: options,
+}, with_context: false) }}

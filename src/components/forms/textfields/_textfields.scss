@@ -9,15 +9,15 @@
 :where(.form-item__label, .form-item > label) {
   display: block;
   margin-block-end: space(4);
-  font-weight: font-weight('primary-bold');
-
-  &:not(.option) {
-    overflow-wrap: anywhere;
-  }
+  font-size: font-size('caption');
+  font-weight: font-weight('primary-regular');
+  line-height: line-height('normal');
+  overflow-wrap: anywhere;
 }
 
 :where(.form-item > label.option) {
   margin: 0;
+  font-weight: font-weight('primary-regular');
 }
 
 :where(
@@ -29,10 +29,7 @@
     [type='search'],
     [type='number'],
     [type='url'],
-    [type='tel'],
-    [type='date'],
-    [type='time'],
-    [type='datetime-local']
+    [type='tel']
   ),
   .form-text,
   .form-email,
@@ -42,51 +39,94 @@
   .form-url,
   .form-item textarea
 ) {
-  @include focus;
-
-  box-sizing: border-box;
-  inline-size: 100%;
-  max-inline-size: 100%;
-  min-block-size: space(48);
-  padding: space(8) space(12);
-  border: var(--bw-sm) solid
-    var(
-      --forms-control-border,
-      color-mix(in srgb, var(--clr-body) 65%, var(--clr-background))
-    );
-  border-radius: var(--r-sm);
-  font: inherit;
-  color: var(--clr-body);
-  background-color: var(--clr-background);
-
-  &::placeholder {
-    color: var(--clr-secondary);
-  }
-
-  &:is([aria-invalid='true'], .error, :user-invalid),
-  .form-item--error & {
-    border-color: var(--clr-error);
-    box-shadow: inset 0 0 0 var(--bw-sm) var(--clr-error);
-  }
+  @include form-control;
 }
 
-:where(
-  .form-item__description,
-  .form-item .description,
-  .form-item--error-message
-) {
+:where(.form-item textarea) {
+  resize: vertical;
+  field-sizing: content;
+  min-block-size: space(96);
+  max-block-size: calc(3 * space(120));
+}
+
+:where(.form-item__description, .form-item .description) {
   margin-block: space(4);
   font-size: font-size('small');
+  color: var(--clr-secondary);
+  overflow-wrap: anywhere;
 }
 
 :where(.form-item--error-message) {
+  --icon-size: #{space(20)};
+
+  display: flex;
+  gap: space(8);
+  align-items: flex-start;
+  margin-block: space(8);
+  padding-block: space(4);
   padding-inline-start: space(8);
-  border-inline-start: var(--bw-md) solid var(--clr-error);
+  border-inline-start: var(--bw-md) solid
+    color-mix(in srgb, var(--clr-error) 36%, var(--clr-body));
+  font-size: font-size('small');
   font-weight: font-weight('primary-bold');
+  overflow-wrap: anywhere;
+
+  // stylelint-disable-next-line order/order -- Entrance declarations follow the layout.
+  @include slide-in('top', 4, $opacity: true);
+
+  > .icon {
+    margin-block-start: space(2);
+    color: color-mix(in srgb, var(--clr-error) 36%, var(--clr-body));
+
+    @media (forced-colors: active) {
+      color: CanvasText;
+    }
+  }
+}
+
+:where(.form-item--warning-message) {
+  margin-block: space(8);
+  padding: space(8) space(12);
+  border-inline-start: var(--bw-md) solid
+    color-mix(in srgb, var(--clr-warning) 36%, var(--clr-body));
+  font-size: font-size('small');
+  color: var(--clr-body);
+  overflow-wrap: anywhere;
+  color-scheme: var(--clr-scheme);
+  background-color: color-mix(
+    in srgb,
+    var(--clr-warning) 10%,
+    var(--clr-background)
+  );
 }
 
 :where(.forms__required) {
+  --forms-required-ink: color-mix(
+    in srgb,
+    var(--clr-error) 18%,
+    var(--clr-body)
+  );
+
+  padding-inline: space(4);
+  border: var(--bw-sm) solid currentcolor;
+  border-radius: var(--r-sm);
+  font-size: font-size('x-small');
   font-weight: font-weight('primary-regular');
+  color: var(--forms-required-ink);
+  color-scheme: var(--clr-scheme);
+  background-color: color-mix(
+    in srgb,
+    var(--clr-error) 8%,
+    var(--clr-background)
+  );
+
+  // Keep the browser's color-scheme resolution when the theme varies by wrapper.
+  @supports (color: light-dark(black, white)) {
+    color: light-dark(
+      color-mix(in srgb, var(--clr-error) 78%, var(--clr-body)),
+      var(--forms-required-ink)
+    );
+  }
 }
 
 :where(label.form-required, legend.form-required):has(.forms__required)::after {

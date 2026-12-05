@@ -1,0 +1,179 @@
+@use '../../../base' as *;
+
+:where(.form-input__control) {
+  position: relative;
+
+  > input {
+    padding-inline-start: space(40);
+  }
+
+  > .icon {
+    --icon-size: #{space(20)};
+
+    pointer-events: none;
+    position: absolute;
+    inset-block-start: 50%;
+    inset-inline-start: space(12);
+    translate: 0 -50%;
+    color: var(--clr-link);
+
+    @media (forced-colors: active) {
+      color: CanvasText;
+    }
+  }
+}
+
+:is(.form-input__control--contained, .form-input__control--floating) {
+  --form-input-label-inset: #{space(12)};
+
+  @include form-control-frame;
+
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+
+  &:has(> .icon) {
+    --form-input-label-inset: #{space(40)};
+  }
+
+  &:has(:is(input, textarea, select):hover:enabled:not([readonly])) {
+    background-color: var(--forms-control-hover-fill);
+  }
+
+  &:has(:is(input, textarea, select):disabled) {
+    background-color: var(--clr-background);
+  }
+
+  &:focus-within {
+    border-color: var(--clr-link);
+
+    > .form-item__label {
+      color: var(--clr-link);
+
+      @supports (color: light-dark(black, white)) {
+        color: light-dark(
+          var(--clr-link),
+          color-mix(in srgb, var(--clr-link) 60%, var(--clr-body))
+        );
+      }
+    }
+  }
+
+  &:has(:is(input, textarea)[readonly]) {
+    border-style: dashed;
+  }
+
+  &:has(:is(input, textarea, select):is(:autofill, :-webkit-autofill)) {
+    box-shadow: 0 0 0 var(--bw-md)
+      color-mix(in srgb, var(--clr-info) 48%, var(--clr-body));
+  }
+
+  &:has(:is(input, textarea, select):is([aria-invalid='true'], :user-invalid)) {
+    border-color: var(--forms-control-error);
+    box-shadow: inset 0 0 0 var(--bw-sm) var(--forms-control-error);
+
+    @media (forced-colors: active) {
+      outline: var(--bw-sm) solid CanvasText;
+    }
+  }
+
+  > .form-item__label {
+    z-index: 1;
+    grid-area: 1 / 1;
+    margin: 0;
+    padding-block-start: space(8);
+    padding-inline: var(--form-input-label-inset) space(12);
+    color: var(--clr-body);
+  }
+
+  > :is(input, div) {
+    grid-area: 2 / 1;
+    min-inline-size: 0;
+  }
+
+  > input:not(:has(+ .icon)) {
+    padding-inline-start: space(12);
+  }
+
+  > div {
+    display: grid;
+  }
+
+  > input,
+  > div > textarea {
+    display: block;
+  }
+
+  > input,
+  > div > :is(textarea, select) {
+    padding-block: space(4);
+    border: 0;
+    border-radius: 0 0 var(--r-sm) var(--r-sm);
+    background-color: transparent;
+    box-shadow: none;
+  }
+
+  > input,
+  > div > select {
+    min-block-size: space(32);
+
+    @media (pointer: coarse) {
+      min-block-size: space(40);
+    }
+  }
+
+  > .icon {
+    position: static;
+    translate: none;
+    grid-area: 2 / 1;
+    place-self: center start;
+    margin-inline-start: space(12);
+  }
+
+  @supports selector(:has(:focus-visible)) {
+    // WebKit can focus a date segment without matching :focus-visible on the input.
+    &:has(
+      :is(input, textarea, select):focus-visible,
+      > input:where(
+          [type='date'],
+          [type='time'],
+          [type='datetime-local'],
+          [type='month'],
+          [type='week']
+        ):focus-within
+    ) {
+      @include focus-styles;
+    }
+
+    :is(input, textarea, select):focus-within,
+    :is(input, textarea, select):is([aria-invalid='true'], :user-invalid) {
+      // The outline encloses the label and control together.
+      outline: none !important;
+    }
+  }
+}
+
+@supports selector(:has(input:placeholder-shown)) {
+  // Reserve the label row so wrapped labels and adjacent fields stay in place.
+  .form-input__control--floating:not(:focus-within):has(
+      :is(input, textarea):placeholder-shown:enabled:not(
+          :is([readonly], [aria-invalid='true'], :user-invalid, :autofill)
+        )
+    ) {
+    // Animate the return after blur so the label never crosses a visible value.
+    > :is(.form-item__label, .icon) {
+      @include transition(translate);
+    }
+
+    > .form-item__label {
+      translate: 0 space(12);
+    }
+
+    > .icon {
+      translate: 0 calc(-1 * space(16));
+    }
+
+    :is(input, textarea)::placeholder {
+      opacity: 0;
+    }
+  }
+}
