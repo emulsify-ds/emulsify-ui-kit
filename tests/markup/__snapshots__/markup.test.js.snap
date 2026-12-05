@@ -7885,12 +7885,26 @@ exports[`Components/Forms/Kitchen Sink Form KitchenSinkForm 1`] = `
                 >
                   Start date
                 </label>
-                <input
-                  class="form-item__textfield"
-                  id="start-date"
-                  name="start-date"
-                  type="date"
-                />
+                <div
+                  class="form-input__control"
+                >
+                  <input
+                    class="form-item__textfield"
+                    id="start-date"
+                    name="start-date"
+                    type="date"
+                  />
+                  <svg
+                    aria-hidden="true"
+                    class="icon"
+                    focusable="false"
+                    viewBox="0 -960 960 960"
+                  >
+                    <path
+                      d="M200-80q-33 0-56.5-23.5T120-160v-560q0-33 23.5-56.5T200-800h40v-80h80v80h320v-80h80v80h40q33 0 56.5 23.5T840-720v560q0 33-23.5 56.5T760-80H200Zm0-80h560v-400H200v400Zm0-480h560v-80H200v80Zm0 0v-80 80Z"
+                    />
+                  </svg>
+                </div>
               </div>
             </div>
             <div
@@ -7905,12 +7919,26 @@ exports[`Components/Forms/Kitchen Sink Form KitchenSinkForm 1`] = `
                 >
                   Start time
                 </label>
-                <input
-                  class="form-item__textfield"
-                  id="start-time"
-                  name="start-time"
-                  type="time"
-                />
+                <div
+                  class="form-input__control"
+                >
+                  <input
+                    class="form-item__textfield"
+                    id="start-time"
+                    name="start-time"
+                    type="time"
+                  />
+                  <svg
+                    aria-hidden="true"
+                    class="icon"
+                    focusable="false"
+                    viewBox="0 -960 960 960"
+                  >
+                    <path
+                      d="m612-292 56-56-148-148v-184h-80v216l172 172ZM480-80q-83 0-156-31.5T197-197q-54-54-85.5-127T80-480q0-83 31.5-156T197-763q54-54 127-85.5T480-880q83 0 156 31.5T763-763q54 54 85.5 127T880-480q0 83-31.5 156T763-197q-54 54-127 85.5T480-80Zm0-400Zm0 320q133 0 226.5-93.5T800-480q0-133-93.5-226.5T480-800q-133 0-226.5 93.5T160-480q0 133 93.5 226.5T480-160Z"
+                    />
+                  </svg>
+                </div>
               </div>
             </div>
             <div
@@ -7925,12 +7953,26 @@ exports[`Components/Forms/Kitchen Sink Form KitchenSinkForm 1`] = `
                 >
                   Local arrival date and time
                 </label>
-                <input
-                  class="form-item__textfield"
-                  id="arrival"
-                  name="arrival"
-                  type="datetime-local"
-                />
+                <div
+                  class="form-input__control"
+                >
+                  <input
+                    class="form-item__textfield"
+                    id="arrival"
+                    name="arrival"
+                    type="datetime-local"
+                  />
+                  <svg
+                    aria-hidden="true"
+                    class="icon"
+                    focusable="false"
+                    viewBox="0 -960 960 960"
+                  >
+                    <path
+                      d="M200-80q-33 0-56.5-23.5T120-160v-560q0-33 23.5-56.5T200-800h40v-80h80v80h320v-80h80v80h40q33 0 56.5 23.5T840-720v560q0 33-23.5 56.5T760-80H200Zm0-80h560v-400H200v400Zm0-480h560v-80H200v80Zm0 0v-80 80Z"
+                    />
+                  </svg>
+                </div>
               </div>
             </div>
             <div
@@ -7945,12 +7987,26 @@ exports[`Components/Forms/Kitchen Sink Form KitchenSinkForm 1`] = `
                 >
                   Session month
                 </label>
-                <input
-                  class="form-item__textfield"
-                  id="session-month"
-                  name="session-month"
-                  type="month"
-                />
+                <div
+                  class="form-input__control"
+                >
+                  <input
+                    class="form-item__textfield"
+                    id="session-month"
+                    name="session-month"
+                    type="month"
+                  />
+                  <svg
+                    aria-hidden="true"
+                    class="icon"
+                    focusable="false"
+                    viewBox="0 -960 960 960"
+                  >
+                    <path
+                      d="M200-80q-33 0-56.5-23.5T120-160v-560q0-33 23.5-56.5T200-800h40v-80h80v80h320v-80h80v80h40q33 0 56.5 23.5T840-720v560q0 33-23.5 56.5T760-80H200Zm0-80h560v-400H200v400Zm0-480h560v-80H200v80Zm0 0v-80 80Z"
+                    />
+                  </svg>
+                </div>
               </div>
             </div>
             <div
@@ -7965,12 +8021,26 @@ exports[`Components/Forms/Kitchen Sink Form KitchenSinkForm 1`] = `
                 >
                   Session week
                 </label>
-                <input
-                  class="form-item__textfield"
-                  id="session-week"
-                  name="session-week"
-                  type="week"
-                />
+                <div
+                  class="form-input__control"
+                >
+                  <input
+                    class="form-item__textfield"
+                    id="session-week"
+                    name="session-week"
+                    type="week"
+                  />
+                  <svg
+                    aria-hidden="true"
+                    class="icon"
+                    focusable="false"
+                    viewBox="0 -960 960 960"
+                  >
+                    <path
+                      d="M200-80q-33 0-56.5-23.5T120-160v-560q0-33 23.5-56.5T200-800h40v-80h80v80h320v-80h80v80h40q33 0 56.5 23.5T840-720v560q0 33-23.5 56.5T760-80H200Zm0-80h560v-400H200v400Zm0-480h560v-80H200v80Zm0 0v-80 80Z"
+                    />
+                  </svg>
+                </div>
               </div>
             </div>
           </fieldset>
@@ -8353,6 +8423,289 @@ exports[`Components/Forms/Kitchen Sink Form KitchenSinkForm 1`] = `
           >
             <legend>
               <span>
+                Searchable fields
+              </span>
+            </legend>
+            <div
+              class="form-input"
+            >
+              <div
+                class="form-item form-type-text js-form-item js-form-type-text"
+              >
+                <label
+                  class="form-item__label"
+                  for="interests"
+                  id="interests--label"
+                >
+                  Interests
+                </label>
+                <input
+                  aria-describedby="interests--description"
+                  class="form-item__textfield js-form-input__combobox"
+                  data-form-input-added-label="Added @value."
+                  data-form-input-move-earlier-label="Move earlier"
+                  data-form-input-move-later-label="Move later"
+                  data-form-input-moved-label="@value moved to position @position of @total."
+                  data-form-input-remove-label="Remove @value"
+                  data-form-input-removed-label="Removed @value."
+                  data-form-input-reorder-group-label="Reorder tags"
+                  data-form-input-reorder-label="Reorder @value"
+                  data-form-input-suggestions-label="Suggestions for @label"
+                  id="interests"
+                  list="interests--datalist"
+                  name="interests"
+                  type="text"
+                  value="Printmaking,Bookbinding,Typography"
+                />
+                 
+                <datalist
+                  id="interests--datalist"
+                >
+                  <option
+                    value="Bookbinding"
+                  >
+                    Bookbinding
+                  </option>
+                  <option
+                    value="Letterpress"
+                  >
+                    Letterpress
+                  </option>
+                  <option
+                    value="Photography"
+                  >
+                    Photography
+                  </option>
+                  <option
+                    value="Printmaking"
+                  >
+                    Printmaking
+                  </option>
+                  <option
+                    value="Typography"
+                  >
+                    Typography
+                  </option>
+                </datalist>
+                <div
+                  class="description form-item__description"
+                  id="interests--description"
+                >
+                   Add a tag or choose a suggestion. 
+                </div>
+              </div>
+            </div>
+            <div
+              class="form-input"
+            >
+              <div
+                class="form-item form-type-select js-form-item js-form-type-select"
+              >
+                <label
+                  class="form-item__label"
+                  for="workshop"
+                  id="workshop--label"
+                >
+                  Workshop
+                </label>
+                <div
+                  class="form-item__dropdown"
+                >
+                  <select
+                    class="form-item__select js-form-input__combobox"
+                    data-form-input-added-label="Added @value."
+                    data-form-input-remove-label="Remove @value"
+                    data-form-input-removed-label="Removed @value."
+                    data-form-input-suggestions-label="Suggestions for @label"
+                    id="workshop"
+                    name="workshop"
+                  >
+                    <option
+                      selected="selected"
+                      value=""
+                    >
+                      Choose a workshop
+                    </option>
+                    <optgroup
+                      label="Book arts"
+                    >
+                      <option
+                        value="bookbinding"
+                      >
+                        Bookbinding
+                      </option>
+                      <option
+                        value="paper-repair"
+                      >
+                        Paper repair
+                      </option>
+                      <option
+                        value="typesetting"
+                      >
+                        Typesetting
+                      </option>
+                    </optgroup>
+                    <optgroup
+                      label="Print"
+                    >
+                      <option
+                        value="screen-printing"
+                      >
+                        Screen printing
+                      </option>
+                      <option
+                        value="letterpress"
+                      >
+                        Letterpress
+                      </option>
+                      <option
+                        value="linocut"
+                      >
+                        Linocut
+                      </option>
+                    </optgroup>
+                    <optgroup
+                      label="Image making"
+                    >
+                      <option
+                        value="photo"
+                      >
+                        Photography
+                      </option>
+                      <option
+                        value="drawing"
+                      >
+                        Drawing
+                      </option>
+                      <option
+                        value="watercolor"
+                      >
+                        Watercolor
+                      </option>
+                    </optgroup>
+                  </select>
+                </div>
+              </div>
+            </div>
+            <div
+              class="form-input"
+            >
+              <div
+                class="form-item form-type-select js-form-item js-form-type-select"
+              >
+                <label
+                  class="form-item__label"
+                  for="tools"
+                  id="tools--label"
+                >
+                  Tools
+                </label>
+                <div
+                  class="form-item__dropdown"
+                >
+                  <select
+                    class="form-item__select js-form-input__combobox"
+                    data-form-input-added-label="Added @value."
+                    data-form-input-remove-label="Remove @value"
+                    data-form-input-removed-label="Removed @value."
+                    data-form-input-suggestions-label="Suggestions for @label"
+                    id="tools"
+                    multiple=""
+                    name="tools"
+                  >
+                    <option
+                      selected="selected"
+                      value="paper"
+                    >
+                      Paper
+                    </option>
+                    <option
+                      selected="selected"
+                      value="thread"
+                    >
+                      Linen thread
+                    </option>
+                    <option
+                      value="ink"
+                    >
+                      Ink
+                    </option>
+                    <option
+                      value="brush"
+                    >
+                      Brush
+                    </option>
+                  </select>
+                </div>
+              </div>
+            </div>
+            <div
+              class="form-input"
+            >
+              <div
+                class="form-item form-type-select js-form-item js-form-type-select"
+              >
+                <label
+                  class="form-item__label"
+                  for="contact-person"
+                  id="contact-person--label"
+                >
+                  Workshop contact
+                </label>
+                <div
+                  class="form-item__dropdown"
+                >
+                  <select
+                    aria-describedby="contact-person--description"
+                    class="form-item__select js-form-input__combobox"
+                    data-form-input-added-label="Added @value."
+                    data-form-input-remove-label="Remove @value"
+                    data-form-input-removed-label="Removed @value."
+                    data-form-input-suggestions-label="Suggestions for @label"
+                    id="contact-person"
+                    name="contact-person"
+                  >
+                    <option
+                      data-option-description="Collections archivist"
+                      data-option-image="./assets/images/example/watch-Image.png"
+                      data-option-label="Avery Morgan"
+                      value="avery-morgan"
+                    >
+                      Avery Morgan — Collections archivist
+                    </option>
+                    <option
+                      data-option-description="Community programs coordinator"
+                      data-option-image="./assets/images/example/watch-Image-1.png"
+                      data-option-label="Jordan Lee"
+                      selected="selected"
+                      value="jordan-lee"
+                    >
+                      Jordan Lee — Community programs coordinator
+                    </option>
+                    <option
+                      data-option-description="Book arts instructor"
+                      data-option-image="./assets/images/example/watch-Image-2.png"
+                      data-option-label="Sam Rivera"
+                      value="sam-rivera"
+                    >
+                      Sam Rivera — Book arts instructor
+                    </option>
+                  </select>
+                </div>
+                <div
+                  class="description form-item__description"
+                  id="contact-person--description"
+                >
+                   Search by name or role. 
+                </div>
+              </div>
+            </div>
+          </fieldset>
+          <fieldset
+            class="form-fieldset form-item form-wrapper js-form-item js-form-wrapper"
+          >
+            <legend>
+              <span>
                 More inputs
               </span>
             </legend>
@@ -8369,7 +8722,7 @@ exports[`Components/Forms/Kitchen Sink Form KitchenSinkForm 1`] = `
                   Experience
                 </label>
                 <input
-                  class="form-item__textfield"
+                  class="form-item__textfield js-forms__range"
                   id="experience"
                   max="10"
                   min="0"
@@ -8415,7 +8768,7 @@ exports[`Components/Forms/Kitchen Sink Form KitchenSinkForm 1`] = `
                 </label>
                 <input
                   accept="image/*"
-                  class="form-item__textfield"
+                  class="form-item__textfield js-forms__file"
                   id="images"
                   multiple=""
                   name="images"
@@ -40392,12 +40745,26 @@ exports[`src/components/forms/form-input/form-input.component.yml form_input__ty
       >
         Full name
       </label>
-      <input
-        class="form-item__textfield"
-        id="field"
-        name="field"
-        type="date"
-      />
+      <div
+        class="form-input__control"
+      >
+        <input
+          class="form-item__textfield"
+          id="field"
+          name="field"
+          type="date"
+        />
+        <svg
+          aria-hidden="true"
+          class="icon"
+          focusable="false"
+          viewBox="0 -960 960 960"
+        >
+          <path
+            d="M200-80q-33 0-56.5-23.5T120-160v-560q0-33 23.5-56.5T200-800h40v-80h80v80h320v-80h80v80h40q33 0 56.5 23.5T840-720v560q0 33-23.5 56.5T760-80H200Zm0-80h560v-400H200v400Zm0-480h560v-80H200v80Zm0 0v-80 80Z"
+          />
+        </svg>
+      </div>
     </div>
   </div>
 </DocumentFragment>
@@ -40417,12 +40784,26 @@ exports[`src/components/forms/form-input/form-input.component.yml form_input__ty
       >
         Full name
       </label>
-      <input
-        class="form-item__textfield"
-        id="field"
-        name="field"
-        type="datetime-local"
-      />
+      <div
+        class="form-input__control"
+      >
+        <input
+          class="form-item__textfield"
+          id="field"
+          name="field"
+          type="datetime-local"
+        />
+        <svg
+          aria-hidden="true"
+          class="icon"
+          focusable="false"
+          viewBox="0 -960 960 960"
+        >
+          <path
+            d="M200-80q-33 0-56.5-23.5T120-160v-560q0-33 23.5-56.5T200-800h40v-80h80v80h320v-80h80v80h40q33 0 56.5 23.5T840-720v560q0 33-23.5 56.5T760-80H200Zm0-80h560v-400H200v400Zm0-480h560v-80H200v80Zm0 0v-80 80Z"
+          />
+        </svg>
+      </div>
     </div>
   </div>
 </DocumentFragment>
@@ -40482,7 +40863,7 @@ exports[`src/components/forms/form-input/form-input.component.yml form_input__ty
         Full name
       </label>
       <input
-        class="form-item__textfield"
+        class="form-item__textfield js-forms__file"
         id="field"
         name="field"
         type="file"
@@ -40506,12 +40887,26 @@ exports[`src/components/forms/form-input/form-input.component.yml form_input__ty
       >
         Full name
       </label>
-      <input
-        class="form-item__textfield"
-        id="field"
-        name="field"
-        type="month"
-      />
+      <div
+        class="form-input__control"
+      >
+        <input
+          class="form-item__textfield"
+          id="field"
+          name="field"
+          type="month"
+        />
+        <svg
+          aria-hidden="true"
+          class="icon"
+          focusable="false"
+          viewBox="0 -960 960 960"
+        >
+          <path
+            d="M200-80q-33 0-56.5-23.5T120-160v-560q0-33 23.5-56.5T200-800h40v-80h80v80h320v-80h80v80h40q33 0 56.5 23.5T840-720v560q0 33-23.5 56.5T760-80H200Zm0-80h560v-400H200v400Zm0-480h560v-80H200v80Zm0 0v-80 80Z"
+          />
+        </svg>
+      </div>
     </div>
   </div>
 </DocumentFragment>
@@ -40634,7 +41029,7 @@ exports[`src/components/forms/form-input/form-input.component.yml form_input__ty
         Full name
       </label>
       <input
-        class="form-item__textfield"
+        class="form-item__textfield js-forms__range"
         id="field"
         name="field"
         type="range"
@@ -40734,6 +41129,41 @@ exports[`src/components/forms/form-input/form-input.component.yml form_input__ty
       >
         Full name
       </label>
+    </div>
+  </div>
+</DocumentFragment>
+`;
+
+exports[`src/components/forms/form-input/form-input.component.yml form_input__type = "tags" 1`] = `
+<DocumentFragment>
+  <div
+    class="form-input"
+  >
+    <div
+      class="form-item form-type-text js-form-item js-form-type-text"
+    >
+      <label
+        class="form-item__label"
+        for="field"
+        id="field--label"
+      >
+        Full name
+      </label>
+      <input
+        class="form-item__textfield js-form-input__combobox"
+        data-form-input-added-label="Added @value."
+        data-form-input-move-earlier-label="Move earlier"
+        data-form-input-move-later-label="Move later"
+        data-form-input-moved-label="@value moved to position @position of @total."
+        data-form-input-remove-label="Remove @value"
+        data-form-input-removed-label="Removed @value."
+        data-form-input-reorder-group-label="Reorder tags"
+        data-form-input-reorder-label="Reorder @value"
+        data-form-input-suggestions-label="Suggestions for @label"
+        id="field"
+        name="field"
+        type="text"
+      />
     </div>
   </div>
 </DocumentFragment>
@@ -40844,12 +41274,26 @@ exports[`src/components/forms/form-input/form-input.component.yml form_input__ty
       >
         Full name
       </label>
-      <input
-        class="form-item__textfield"
-        id="field"
-        name="field"
-        type="time"
-      />
+      <div
+        class="form-input__control"
+      >
+        <input
+          class="form-item__textfield"
+          id="field"
+          name="field"
+          type="time"
+        />
+        <svg
+          aria-hidden="true"
+          class="icon"
+          focusable="false"
+          viewBox="0 -960 960 960"
+        >
+          <path
+            d="m612-292 56-56-148-148v-184h-80v216l172 172ZM480-80q-83 0-156-31.5T197-197q-54-54-85.5-127T80-480q0-83 31.5-156T197-763q54-54 127-85.5T480-880q83 0 156 31.5T763-763q54 54 85.5 127T880-480q0 83-31.5 156T763-197q-54 54-127 85.5T480-80Zm0-400Zm0 320q133 0 226.5-93.5T800-480q0-133-93.5-226.5T480-800q-133 0-226.5 93.5T160-480q0 133 93.5 226.5T480-160Z"
+          />
+        </svg>
+      </div>
     </div>
   </div>
 </DocumentFragment>
@@ -40908,12 +41352,26 @@ exports[`src/components/forms/form-input/form-input.component.yml form_input__ty
       >
         Full name
       </label>
-      <input
-        class="form-item__textfield"
-        id="field"
-        name="field"
-        type="week"
-      />
+      <div
+        class="form-input__control"
+      >
+        <input
+          class="form-item__textfield"
+          id="field"
+          name="field"
+          type="week"
+        />
+        <svg
+          aria-hidden="true"
+          class="icon"
+          focusable="false"
+          viewBox="0 -960 960 960"
+        >
+          <path
+            d="M200-80q-33 0-56.5-23.5T120-160v-560q0-33 23.5-56.5T200-800h40v-80h80v80h320v-80h80v80h40q33 0 56.5 23.5T840-720v560q0 33-23.5 56.5T760-80H200Zm0-80h560v-400H200v400Zm0-480h560v-80H200v80Zm0 0v-80 80Z"
+          />
+        </svg>
+      </div>
     </div>
   </div>
 </DocumentFragment>

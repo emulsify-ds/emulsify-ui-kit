@@ -9,6 +9,8 @@
 ) {
   @include form-control;
 
+  min-block-size: space(48);
+  padding-block: space(2);
   font-variant-numeric: tabular-nums;
 
   // Keyboard focus in a native segment does not always match :focus-visible.
@@ -20,6 +22,18 @@
     padding: 0;
   }
 
+  // WebKit uses a low-contrast system fill for empty date and time segments.
+  // Chromium supplies its own contrasting highlight and ink while editing.
+  @supports (font: -apple-system-body) {
+    &:enabled::-webkit-datetime-edit {
+      -webkit-text-fill-color: var(--clr-body);
+
+      @media (forced-colors: active) {
+        -webkit-text-fill-color: CanvasText;
+      }
+    }
+  }
+
   &::-webkit-date-and-time-value {
     margin: 0;
     text-align: start;
@@ -29,17 +43,34 @@
     @include transition((background-color, outline-offset));
 
     box-sizing: border-box;
-    inline-size: space(32);
-    block-size: space(24);
+    inline-size: space(40);
+    block-size: space(40);
     margin-inline-start: space(4);
-    padding: space(4) space(8);
+    padding: space(12);
     border-radius: var(--r-sm);
-    background-color: color-mix(
-      in srgb,
-      var(--clr-primary) 12%,
-      var(--clr-background)
-    );
+    background-color: transparent;
     outline-offset: calc(-1 * space(4));
+  }
+
+  // Leave room for both the date and its time in a narrow container.
+  &[type='datetime-local'] {
+    padding-inline-end: space(4);
+
+    &::-webkit-calendar-picker-indicator {
+      inline-size: space(32);
+      margin-inline-start: space(2);
+      padding-inline: space(8);
+
+      @include breakpoint('sm') {
+        inline-size: space(40);
+        margin-inline-start: space(4);
+        padding-inline: space(12);
+      }
+    }
+
+    @include breakpoint('sm') {
+      padding-inline-end: space(12);
+    }
   }
 
   &:enabled:not([readonly]) {
@@ -51,7 +82,7 @@
     &::-webkit-calendar-picker-indicator:focus-visible {
       background-color: color-mix(
         in srgb,
-        var(--clr-primary) 24%,
+        var(--clr-primary) 16%,
         var(--clr-background)
       );
     }
@@ -67,18 +98,19 @@
       ampm, meridiem
     {
       &::-webkit-datetime-edit-#{$part}-field {
-        @include transition((background-color, color));
-
         border-radius: space(2);
 
         &:focus {
+          // Switch the text and highlight together so the contrast holds during focus.
           color: var(--clr-background);
           background-color: var(--clr-link);
+          -webkit-text-fill-color: var(--clr-background);
 
           @media (forced-colors: active) {
             color: HighlightText;
             forced-color-adjust: none;
             background-color: Highlight;
+            -webkit-text-fill-color: HighlightText;
           }
         }
       }

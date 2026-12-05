@@ -56,6 +56,12 @@ const bannerTexture =
 const bannerPreview = { expected: bannerTexture, texture: true };
 const kitchenSinkStory =
   'components-forms-kitchen-sink-form--kitchen-sink-form';
+const formInputSuggestions = {
+  trigger: '.js-form-input__editor',
+  target: '.form-input__combobox-options[role="listbox"]',
+  settled: '.form-input__combobox-options[role="listbox"]',
+  visible: true,
+};
 const iconBrowserStory = 'guides-icon-browser--icon-browser';
 const iconBrowserReady = {
   variations: [null],
@@ -434,6 +440,11 @@ const storyStates = {
   ],
   'components-forms-form-inputs--textfield': [
     {
+      ...formInputSuggestions,
+      label: 'tag suggestions open',
+      args: 'inputType:tags',
+    },
+    {
       label: 'floating email label',
       args: 'inputType:email;form_input__label_style:floating',
       expected:
@@ -470,6 +481,21 @@ const storyStates = {
     },
   ],
   'components-forms-form-inputs--select': [
+    {
+      ...formInputSuggestions,
+      label: 'searchable select suggestions open',
+      args: 'form_input__searchable:!true',
+    },
+    {
+      ...formInputSuggestions,
+      label: 'searchable multiple select with sortable chips',
+      args: 'form_input__searchable:!true;form_input__multiple:!true',
+    },
+    {
+      ...formInputSuggestions,
+      label: 'searchable contact options open',
+      args: 'form_input__searchable:!true;contactOptions:!true',
+    },
     {
       label: 'select picker',
       supports: '(appearance: base-select)',

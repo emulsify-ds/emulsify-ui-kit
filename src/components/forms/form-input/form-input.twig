@@ -9,7 +9,7 @@
  # - form_input__show_label: Whether the label or legend is visible.
  # - form_input__name: Name submitted with the field.
  # - form_input__id: Unique control ID. Omit to derive it from the name.
- # - form_input__value: Initial field value. Use true to check a checkbox or switch.
+ # - form_input__value: Initial field value. Use true to check a checkbox or switch, or a comma-separated string for tags.
  # - form_input__placeholder: Example text for fields that accept a placeholder.
  # - form_input__help: Optional instructions associated with the field.
  # - form_input__error: Optional validation message associated with the field.
@@ -17,7 +17,17 @@
  # - form_input__disabled: Whether the field is disabled.
  # - form_input__readonly: Whether supported inputs can be read and submitted without editing.
  # - form_input__multiple: Whether a select or file field accepts multiple values.
- # - form_input__options: Choices for selects, checkboxes, and radios.
+ # - form_input__searchable: Whether JavaScript adds search to a select without changing its submitted values.
+ # - form_input__options: Choices for selects, checkboxes, and radios, or suggestions for tags.
+ # - form_input__suggestions_label: Name of the suggestions list. Use @label for the field label.
+ # - form_input__remove_label: Name of a remove button. Use @value for the value label.
+ # - form_input__added_label: Announcement after a value is added. Use @value for the value label.
+ # - form_input__removed_label: Announcement after a value is removed. Use @value for the value label.
+ # - form_input__reorder_label: Name of a reorder handle. Use @value for the tag.
+ # - form_input__reorder_group_label: Name of the group of tag reorder buttons.
+ # - form_input__move_earlier_label: Label for the button that moves a tag earlier.
+ # - form_input__move_later_label: Label for the button that moves a tag later.
+ # - form_input__moved_label: Announcement after reordering a tag. Use @value, @position, and @total for the tag, new position, and total.
  # - form_input__autocomplete: Native autocomplete tokens for the control.
  # - form_input__min: Minimum value for an input that supports bounds.
  # - form_input__max: Maximum value for an input that supports bounds.
@@ -32,13 +42,16 @@
  # - form_input__attributes: HTML attributes applied to the field wrapper.
  #}
 
-{% set types = ['text', 'email', 'password', 'tel', 'url', 'search', 'number', 'date', 'time', 'datetime-local', 'month', 'week', 'color', 'range', 'file', 'textarea', 'select', 'checkbox', 'switch', 'checkboxes', 'radios'] %}
+{% set types = ['text', 'email', 'password', 'tel', 'url', 'search', 'number', 'date', 'time', 'datetime-local', 'month', 'week', 'color', 'range', 'file', 'textarea', 'select', 'tags', 'checkbox', 'switch', 'checkboxes', 'radios'] %}
 {% set type = form_input__type in types ? form_input__type : 'text' %}
 {% set name = form_input__name|default('field') %}
 {% set field_id = form_input__id|default(name|replace({'[': '-', ']': '', ' ': '-'})|trim('-')) %}
 {% set group = type in ['checkboxes', 'radios'] %}
 {% set choice = type in ['checkbox', 'switch'] %}
-{% set native_type = type == 'switch' ? 'checkbox' : type %}
+{% set tags = type == 'tags' %}
+{% set searchable = type == 'select' and form_input__searchable %}
+{% set combobox = tags or searchable %}
+{% set native_type = tags ? 'text' : (type == 'switch' ? 'checkbox' : type) %}
 {% set tiles = group and form_input__style == 'tiles' %}
 {% set show_label = form_input__show_label is not same as(false) %}
 {% set required_label = form_input__required_label|default('(required)')|e('html', null, true) %}
@@ -78,7 +91,7 @@
     }, with_context: false) }}
   {% else %}
     {% set bounded = type in ['number', 'range', 'date', 'time', 'datetime-local', 'month', 'week'] %}
-    {% set has_placeholder = type in ['text', 'email', 'password', 'tel', 'url', 'search', 'number', 'textarea'] %}
+    {% set has_placeholder = native_type in ['text', 'email', 'password', 'tel', 'url', 'search', 'number', 'textarea'] %}
     {% set has_readonly = has_placeholder or type in ['date', 'time', 'datetime-local', 'month', 'week'] %}
     {% set label_style = form_input__label_style|default('above') %}
     {% set floating_label = show_label and label_style == 'floating' and has_placeholder %}
@@ -92,6 +105,7 @@
         required: form_input__required,
         forms__required_label: required_label,
         form_label__attributes: {
+          id: combobox ? field_id ~ '--label' : null,
           for: field_id,
           class: show_label ? [] : ['visually-hidden'],
           dir: integrated_label and type == 'tel' ? 'auto' : null,
@@ -107,6 +121,20 @@
       'aria-invalid': form_input__error ? 'true' : null,
       'aria-describedby': described_by,
     } %}
+    {% if combobox %}
+      {% set control_attributes = control_attributes|merge({
+        class: ['js-form-input__combobox'],
+        'data-form-input-suggestions-label': form_input__suggestions_label|default('Suggestions for @label'),
+        'data-form-input-remove-label': form_input__remove_label|default('Remove @value'),
+        'data-form-input-added-label': form_input__added_label|default('Added @value.'),
+        'data-form-input-removed-label': form_input__removed_label|default('Removed @value.'),
+        'data-form-input-reorder-label': tags ? form_input__reorder_label|default('Reorder @value') : null,
+        'data-form-input-reorder-group-label': tags ? form_input__reorder_group_label|default('Reorder tags') : null,
+        'data-form-input-move-earlier-label': tags ? form_input__move_earlier_label|default('Move earlier') : null,
+        'data-form-input-move-later-label': tags ? form_input__move_later_label|default('Move later') : null,
+        'data-form-input-moved-label': tags ? form_input__moved_label|default('@value moved to position @position of @total.') : null,
+      }) %}
+    {% endif %}
     {% if type == 'textarea' %}
       {% set control -%}
         {% include '@components/forms/_textarea.twig' with {
@@ -124,9 +152,25 @@
           select__attributes: control_attributes|merge({multiple: form_input__multiple ? true : null}),
           choices: form_input__options|default([]),
           current_value: form_input__value,
+          searchable: searchable,
         } only %}
       {%- endset %}
     {% else %}
+      {% set datalist_id = tags and form_input__options is not empty ? field_id ~ '--datalist' : null %}
+      {% set datalist -%}
+        {% if datalist_id %}
+          {% set form_input__datalist_attributes = {id: datalist_id} %}
+          <datalist {{ add_attributes(form_input__datalist_attributes) }}>
+            {% for option in form_input__options %}
+              {% set form_input__suggestion_attributes = {
+                value: option.value,
+                disabled: option.disabled ? true : null,
+              } %}
+              <option {{ add_attributes(form_input__suggestion_attributes) }}>{{ option.label|e('html', null, true) }}</option>
+            {% endfor %}
+          </datalist>
+        {% endif %}
+      {%- endset %}
       {% set value = form_input__value %}
       {% if type == 'file' %}
         {% set value = null %}
@@ -138,6 +182,7 @@
           input__attributes: control_attributes|merge({
             type: native_type,
             value: value,
+            list: datalist_id,
             placeholder: has_placeholder ? placeholder : null,
             readonly: has_readonly and form_input__readonly ? true : null,
             multiple: type == 'file' and form_input__multiple ? true : null,
@@ -149,10 +194,23 @@
             step: bounded ? form_input__step : null,
             accept: type == 'file' ? form_input__accept : null,
           }),
+          children: datalist,
         } only %}
       {%- endset %}
     {% endif %}
-    {% set icons = {email: 'mail', password: 'lock', tel: 'call', url: 'link', search: 'search', number: 'tag'} %}
+    {% set icons = {
+      email: 'mail',
+      password: 'lock',
+      tel: 'call',
+      url: 'link',
+      search: 'search',
+      number: 'tag',
+      date: 'calendar',
+      time: 'clock',
+      'datetime-local': 'calendar',
+      month: 'calendar',
+      week: 'calendar',
+    } %}
     {% set icon = icons[type]|default(null) %}
     {% if icon or integrated_label %}
       {% set framed_control -%}

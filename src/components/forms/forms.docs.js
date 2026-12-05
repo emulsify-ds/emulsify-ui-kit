@@ -46,7 +46,7 @@ Pass slot variables by name when including this component (\`forms__fields_conte
 
 The CMS supplies the message and decides when it appears. For an inline advisory, add \`form-item--warning-message\` to the field description in \`description.attributes.class\`, or render the class on your own message element. Give the message an ID and include it in the field’s \`aria-describedby\`. For a blocking error, pass the message as \`errors\` to the field partial or as \`form_input__error\` to Form Input.
 
-The CLI's default install copies Forms with its nested Form Input and Search directories. The \`forms/form-input\` and \`forms/search\` entries also support individual install commands.
+The CLI's default install copies Forms with its nested Form Input and Search directories and installs \`@github/combobox-nav\` for the nested Form Input behavior. The \`forms/form-input\` and \`forms/search\` entries also support individual install commands.
 
 ### Drupal
 
@@ -62,6 +62,8 @@ Retain Drupal Form API attributes, hidden fields, and rendered children. For exa
 \`\`\`
 
 Apply the same wiring when including the other partials.
+
+The input partial adds \`js-forms__range\` and \`js-forms__file\` to range and file inputs. Attach \`core/components.my_theme--forms\` when using those partials directly, using the installed theme's machine name. The behavior updates the range fill and visible value and highlights the file field during a file drag. Native selection and drop handle the files. Reset synchronizes the range display with the restored value.
 
 | Partial | Map the Drupal attributes to |
 | --- | --- |
@@ -113,6 +115,8 @@ Add \`form-item--tiles\` to a choice-group wrapper to use the tile layout. A swi
 
 Render named fields through Form Input in Timber or standalone Twig. Pass the fields and actions into Forms with a plain attribute map. Add server-side validation and any required hidden fields or nonce in the consuming theme.
 
+Load the behavior shim before the built Forms script to enable range feedback and the file drag highlight.
+
 \`\`\`twig
 {{ include('emulsify-ui-kit:forms', {
   forms__attributes: { method: 'post', action: form_action },
@@ -124,7 +128,7 @@ When rendering field partials directly, give each one a plain attribute map. For
 
 ## Theming
 
-Text fields, textareas, and selects use the Base \`form-control\` outline and a fill tinted with the theme's body color. Disabled fields use the surrounding theme background and secondary text. Single-line fields have a compact minimum height and a larger target for touch. Labels use regular-weight caption type. Checkboxes and radios draw a compact 20px shape inside a 44px input. The switch draws a compact track inside the same target, and the thumb's position and mark show its state. Set \`--forms-control-border\` to adjust the boundary and keep at least 3:1 contrast against the adjacent surface.
+Text fields, textareas, and selects use the Base \`form-control\` outline and a fill tinted with the theme's body color. Disabled fields use the surrounding theme background and secondary text. Single-line text, date, and time fields share a 48px minimum height with labels above. An integrated label and its 40px input row share one frame. Labels use regular-weight caption type. Checkboxes and radios draw a compact 20px shape inside a 44px input. The switch draws a compact track inside the same target, and the thumb's position and mark show its state. Set \`--forms-control-border\` to adjust the boundary and keep at least 3:1 contrast against the adjacent surface.
 
 Date and time fields use the active Container palette for their surface and the controls the browser exposes to CSS. They pass the theme's light or dark scheme to the browser, which determines the native popup's appearance. Single selects get a themed picker with padded options, group dividers, and trailing checkmarks where \`appearance: base-select\` is supported. Sized and multiple selects remain native with their own list spacing.
 

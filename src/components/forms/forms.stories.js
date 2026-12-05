@@ -9,15 +9,19 @@ import {
   createContainerThemeControls,
   createContainerWidthControls,
 } from '../../util/storybookContainerControls.js';
+import { loadFormInputIcons } from '../../util/storybookFormInputIcons.js';
 import ctaTwig from '../cta/cta.twig';
 import fieldsetTwig from './_fieldset.twig';
 import formElementTwig from './_form-element.twig';
 import formLabelTwig from './_form-label.twig';
 import inputTwig from './_input.twig';
+import inputExamples from './form-input/form-input.examples.json' with { type: 'json' };
 import formInputTwig from './form-input/form-input.twig';
 import schema from './forms.component.yml';
 import docs from './forms.docs.js';
 import formsTwig from './forms.twig';
+import './forms.js';
+import './form-input/form-input.js';
 
 const componentName = 'Kitchen Sink Form';
 const width = createContainerWidthControls({ componentName });
@@ -182,6 +186,62 @@ const fieldsets = [
           { value: 'pens', label: 'Pens' },
           { value: 'ink', label: 'Ink' },
         ],
+      },
+    ],
+  },
+  {
+    legend: 'Searchable fields',
+    fields: [
+      {
+        type: 'tags',
+        name: 'interests',
+        label: 'Interests',
+        help: 'Add a tag or choose a suggestion.',
+        value: 'Printmaking,Bookbinding,Typography',
+        options: inputExamples.tags,
+      },
+      {
+        type: 'select',
+        name: 'workshop',
+        label: 'Workshop',
+        searchable: true,
+        options: [
+          { value: '', label: 'Choose a workshop', selected: true },
+          { value: 'bookbinding', label: 'Bookbinding', group: 'Book arts' },
+          { value: 'paper-repair', label: 'Paper repair', group: 'Book arts' },
+          { value: 'typesetting', label: 'Typesetting', group: 'Book arts' },
+          {
+            value: 'screen-printing',
+            label: 'Screen printing',
+            group: 'Print',
+          },
+          { value: 'letterpress', label: 'Letterpress', group: 'Print' },
+          { value: 'linocut', label: 'Linocut', group: 'Print' },
+          { value: 'photo', label: 'Photography', group: 'Image making' },
+          { value: 'drawing', label: 'Drawing', group: 'Image making' },
+          { value: 'watercolor', label: 'Watercolor', group: 'Image making' },
+        ],
+      },
+      {
+        type: 'select',
+        name: 'tools',
+        label: 'Tools',
+        searchable: true,
+        multiple: true,
+        options: [
+          { value: 'paper', label: 'Paper', selected: true },
+          { value: 'thread', label: 'Linen thread', selected: true },
+          { value: 'ink', label: 'Ink' },
+          { value: 'brush', label: 'Brush' },
+        ],
+      },
+      {
+        type: 'select',
+        name: 'contact-person',
+        label: 'Workshop contact',
+        help: 'Search by name or role.',
+        searchable: true,
+        options: inputExamples.contacts,
       },
     ],
   },
@@ -360,4 +420,6 @@ export default {
   argTypes: { ...width.argTypes, ...theme.argTypes },
 };
 
-export const KitchenSinkForm = {};
+export const KitchenSinkForm = {
+  loaders: [loadFormInputIcons],
+};

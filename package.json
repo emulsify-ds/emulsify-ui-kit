@@ -68,6 +68,7 @@
   "dependencies": {
     "@arraypress/waveform-player": "^2.1.0",
     "@emulsify/core": "^4.5.2",
+    "@github/combobox-nav": "^3.0.2",
     "swiper": "^14.4.0"
   },
   "devDependencies": {

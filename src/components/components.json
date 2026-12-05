@@ -2851,6 +2851,17 @@
           "default": null
         },
         {
+          "name": "form_input__added_label",
+          "type": [
+            "string",
+            "null"
+          ],
+          "title": "Value added announcement",
+          "description": "Announcement after a value is added. Use @value for the value label.",
+          "required": false,
+          "default": "Added @value."
+        },
+        {
           "name": "form_input__additional_classes",
           "type": [
             "array",
@@ -3005,6 +3016,39 @@
           "required": false
         },
         {
+          "name": "form_input__move_earlier_label",
+          "type": [
+            "string",
+            "null"
+          ],
+          "title": "Move earlier label",
+          "description": "Label for the button that moves a tag earlier.",
+          "required": false,
+          "default": "Move earlier"
+        },
+        {
+          "name": "form_input__move_later_label",
+          "type": [
+            "string",
+            "null"
+          ],
+          "title": "Move later label",
+          "description": "Label for the button that moves a tag later.",
+          "required": false,
+          "default": "Move later"
+        },
+        {
+          "name": "form_input__moved_label",
+          "type": [
+            "string",
+            "null"
+          ],
+          "title": "Tag moved announcement",
+          "description": "Announcement after reordering a tag. Use @value, @position, and @total for the tag, new position, and total.",
+          "required": false,
+          "default": "@value moved to position @position of @total."
+        },
+        {
           "name": "form_input__multiple",
           "type": [
             "boolean",
@@ -3033,7 +3077,7 @@
             "null"
           ],
           "title": "Options",
-          "description": "Choices for selects, checkboxes, and radios.",
+          "description": "Choices for selects, checkboxes, and radios, or suggestions for tags.",
           "required": false,
           "default": []
         },
@@ -3058,6 +3102,50 @@
           "description": "Whether supported inputs can be read and submitted without editing.",
           "required": false,
           "default": false
+        },
+        {
+          "name": "form_input__remove_label",
+          "type": [
+            "string",
+            "null"
+          ],
+          "title": "Remove value label",
+          "description": "Name of a remove button. Use @value for the value label.",
+          "required": false,
+          "default": "Remove @value"
+        },
+        {
+          "name": "form_input__removed_label",
+          "type": [
+            "string",
+            "null"
+          ],
+          "title": "Value removed announcement",
+          "description": "Announcement after a value is removed. Use @value for the value label.",
+          "required": false,
+          "default": "Removed @value."
+        },
+        {
+          "name": "form_input__reorder_group_label",
+          "type": [
+            "string",
+            "null"
+          ],
+          "title": "Reorder group label",
+          "description": "Name of the group of tag reorder buttons.",
+          "required": false,
+          "default": "Reorder tags"
+        },
+        {
+          "name": "form_input__reorder_label",
+          "type": [
+            "string",
+            "null"
+          ],
+          "title": "Reorder tag label",
+          "description": "Name of a reorder handle. Use @value for the tag.",
+          "required": false,
+          "default": "Reorder @value"
         },
         {
           "name": "form_input__required",
@@ -3091,6 +3179,17 @@
           "description": "Initial height of a textarea in lines.",
           "required": false,
           "default": null
+        },
+        {
+          "name": "form_input__searchable",
+          "type": [
+            "boolean",
+            "null"
+          ],
+          "title": "Searchable select",
+          "description": "Whether JavaScript adds search to a select without changing its submitted values.",
+          "required": false,
+          "default": false
         },
         {
           "name": "form_input__show_label",
@@ -3132,6 +3231,17 @@
           "default": "default"
         },
         {
+          "name": "form_input__suggestions_label",
+          "type": [
+            "string",
+            "null"
+          ],
+          "title": "Suggestions label",
+          "description": "Name of the suggestions list. Use @label for the field label.",
+          "required": false,
+          "default": "Suggestions for @label"
+        },
+        {
           "name": "form_input__type",
           "type": [
             "string",
@@ -3158,6 +3268,7 @@
             "file",
             "textarea",
             "select",
+            "tags",
             "checkbox",
             "switch",
             "checkboxes",
@@ -3175,7 +3286,7 @@
             "null"
           ],
           "title": "Value",
-          "description": "Initial field value. Use true to check a checkbox or switch.",
+          "description": "Initial field value. Use true to check a checkbox or switch, or a comma-separated string for tags.",
           "required": false,
           "default": null
         }
@@ -3185,6 +3296,7 @@
         "forms",
         "icon"
       ],
+      "behavior": "emulsifyFormInput",
       "docs": "src/components/forms/form-input/form-input.docs.js"
     },
     {
@@ -3268,6 +3380,7 @@
       "includes": [
         "icon"
       ],
+      "behavior": "emulsifyForms",
       "docs": "src/components/forms/forms.docs.js"
     },
     {

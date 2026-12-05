@@ -96,6 +96,7 @@ Start new components with `npm run new:component -- <name>`. Replace each `TODO(
 - Use `tags: ['autodocs']` and source `parameters.docs` from the sibling `.docs.js` file. Put standalone MDX pages under `src/storybook/` and prefix their stylesheets with `sb-` for Storybook-only output.
 - Export one story per component or layout. Match its displayed name and ID suffix to the title’s final segment. Use the controls to show display options. Base, Examples, and the Form Inputs catalog can have multiple stories.
 - Under Components → Forms, use Kitchen Sink Form to preview the whole form, Form Inputs for individual controls and states, and Search for the standalone search landmark and disclosure. Form Inputs groups related native variants with an Input Type control on Textfield, Checkbox, and Radio.
+- Preview enhanced text tags in Textfield using Tags, and searchable native options and contact details in Select. Keep the native named input or select as the source of form values.
 - Use `argsFromSchema()` to seed the fixture. Use only curated strings, numbers, booleans, or `null` as story args. Use camelCase for story-only args and map them to the fixture in the render callback so they stay out of the Twig context.
 - Label visible controls and select options in title case. Add a description when the label needs context. Order groups as Appearance, Content, Behavior and include only the groups the story uses. Use `if` to hide controls that depend on another arg.
 - Pass `componentName` to the Container control helpers. Every story has `<Component> Theme` and `<Component> Theme Variation`. Add `<Component> Width` when the component fills its container. Use the schema’s width default where it has one. Navigation labels use the schema name. Qualify generic labels such as `Style` with the component’s name, as in `Banner Style`.
@@ -246,6 +247,8 @@ Begin each JavaScript file with a JSDoc `@file` block. In behavior files, name t
 Register one `Drupal.behaviors.emulsify<Name>` per behavior file. Derive `<Name>` in PascalCase from the root `js-` block. For example, `js-main-nav` registers `emulsifyMainNav`. Use `emulsify-<block>` or `emulsify-<block>-<purpose>` keys in `once()` and its helper methods. Keep the root `js-` block and behavior name stable when a caller overrides `__base_class`.
 
 In SDC metadata for a component with behavior scripts, list `core/drupal` and `core/once` in `libraryOverrides.dependencies` so Drupal loads both before the script.
+
+Forms adds `js-forms__range` and `js-forms__file` through its input partial. `emulsifyForms` adds range feedback and highlights file drags. `emulsifyFormInput` enhances opted-in text inputs and selects through `js-form-input__combobox`. Use the Form Input library for the combobox enhancement and keep site-provided autocomplete behavior on its own fields.
 
 For WordPress and standalone Twig, load `src/util/behaviors.js` before the component scripts. [Loading component behaviors](README.md#load-component-behaviors-outside-drupal)
 

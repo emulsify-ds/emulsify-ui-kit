@@ -9,9 +9,13 @@ import {
   createContainerThemeControls,
   createContainerWidthControls,
 } from '../../../util/storybookContainerControls.js';
+import { loadFormInputIcons } from '../../../util/storybookFormInputIcons.js';
 import schema from './form-input.component.yml';
 import docs from './form-input.docs.js';
+import examples from './form-input.examples.json' with { type: 'json' };
 import formInputTwig from './form-input.twig';
+import '../forms.js';
+import './form-input.js';
 
 const componentName = 'Form Inputs';
 const width = createContainerWidthControls({ componentName });
@@ -31,6 +35,7 @@ const textfieldTypes = {
   'datetime-local': 'Date and Time',
   month: 'Month',
   week: 'Week',
+  tags: 'Tags',
 };
 const checkboxTypes = {
   checkbox: 'Checkbox',
@@ -67,12 +72,22 @@ const selectOptions = [
   },
   { value: 'park', label: 'Park', group: 'Outdoor spaces' },
 ];
+const multipleOptions = [
+  { value: 'paper', label: 'Paper', selected: true },
+  { value: 'thread', label: 'Linen thread', selected: true },
+  { value: 'ink', label: 'Ink' },
+  { value: 'brush', label: 'Brush' },
+];
 const samples = {
   checkbox: { form_input__value: true },
   switch: { form_input__value: true },
   checkboxes: { form_input__options: choices },
   radios: { form_input__options: choices },
   select: { form_input__options: selectOptions },
+  tags: {
+    form_input__options: examples.tags,
+    form_input__value: 'Printmaking,Bookbinding,Typography',
+  },
   range: { form_input__min: 0, form_input__max: 100, form_input__value: 40 },
   color: { form_input__value: '#346780' },
   file: { form_input__accept: 'image/*' },
@@ -121,6 +136,13 @@ const fieldControls = {
     control: 'text',
     table: content,
   },
+  contactOptions: {
+    name: 'Contact Options',
+    description: 'Show choices with a portrait, name, and role.',
+    control: 'boolean',
+    table: content,
+    if: { arg: 'form_input__searchable', truthy: true },
+  },
   form_input__required: {
     name: 'Form Input Required',
     control: 'boolean',
@@ -141,6 +163,11 @@ const fieldControls = {
     control: 'boolean',
     table: behavior,
   },
+  form_input__searchable: {
+    name: 'Form Input Searchable',
+    control: 'boolean',
+    table: behavior,
+  },
 };
 const optionalControls = [
   'form_input__label_style',
@@ -148,6 +175,8 @@ const optionalControls = [
   'form_input__required',
   'form_input__readonly',
   'form_input__multiple',
+  'form_input__searchable',
+  'contactOptions',
 ];
 const textfieldControls = [
   'form_input__label_style',
@@ -170,6 +199,7 @@ function preview(
     labels,
     label = fixture.form_input__label,
     controls = ['form_input__required'],
+    loaders,
     percy,
   } = {},
 ) {
@@ -187,13 +217,17 @@ function preview(
   }
 
   return {
+    loaders,
     parameters: percy ? { percy } : {},
     args: {
       ...(labels && { inputType: defaultType }),
       ...theme.args,
       ...width.args,
       ...Object.fromEntries(
-        Object.keys(argTypes).map((prop) => [prop, fixture[prop]]),
+        Object.keys(argTypes).map((prop) => [
+          prop,
+          prop === 'contactOptions' ? false : fixture[prop],
+        ]),
       ),
       form_input__label: label,
     },
@@ -211,7 +245,7 @@ function preview(
       ...argTypes,
     },
     render: renderTwig(
-      withStorybookContainer(({ inputType, ...args }) => {
+      withStorybookContainer(({ inputType, contactOptions, ...args }) => {
         const variant =
           labels && Object.hasOwn(labels, inputType) ? inputType : defaultType;
         const type =
@@ -224,15 +258,26 @@ function preview(
             Object.hasOwn(argTypes, prop),
           ),
         );
+        const showContacts =
+          type === 'select' && props.form_input__searchable && contactOptions;
 
         return formInputTwig({
           ...fixture,
           ...samples[type],
           ...props,
+          ...(type === 'select' &&
+            props.form_input__multiple && {
+              form_input__options: multipleOptions,
+            }),
+          ...(showContacts && { form_input__options: examples.contacts }),
           form_input__label:
-            props.form_input__label ||
-            (type === 'text' ? fixture.form_input__label : labels?.[variant]) ||
-            label,
+            showContacts && props.form_input__label === label
+              ? 'Contact'
+              : props.form_input__label ||
+                (type === 'text'
+                  ? fixture.form_input__label
+                  : labels?.[variant]) ||
+                label,
           form_input__type: type,
           form_input__style: type === variant ? 'default' : 'tiles',
           form_input__name: 'input-preview',
@@ -246,9 +291,15 @@ export const Textfield = preview(fixture.form_input__type, {
   labels: textfieldTypes,
   label: null,
   controls: textfieldControls,
+  loaders: [loadFormInputIcons],
   percy: {
     name: `${baseline}: Form Input`,
     additionalSnapshots: [
+      {
+        name: `${baseline}: Tags`,
+        args: { inputType: 'tags' },
+        waitForSelector: '.js-form-input__editor',
+      },
       {
         name: `${baseline}: Error`,
         args: {
@@ -298,8 +349,32 @@ export const Textarea = preview('textarea', {
 
 export const Select = preview('select', {
   label: 'Location',
-  controls: [...multipleControls, 'form_input__label_style'],
-  percy: { name: `${baseline}: Select` },
+  controls: [
+    ...multipleControls,
+    'form_input__label_style',
+    'form_input__searchable',
+    'contactOptions',
+  ],
+  percy: {
+    name: `${baseline}: Select`,
+    additionalSnapshots: [
+      {
+        name: `${baseline}: Searchable Select`,
+        args: { form_input__searchable: true },
+        waitForSelector: '.js-form-input__editor',
+      },
+      {
+        name: `${baseline}: Searchable Multiple Select`,
+        args: { form_input__searchable: true, form_input__multiple: true },
+        waitForSelector: '.js-form-input__editor',
+      },
+      {
+        name: `${baseline}: Contact Options`,
+        args: { form_input__searchable: true, contactOptions: true },
+        waitForSelector: '.js-form-input__editor',
+      },
+    ],
+  },
 });
 
 export const Range = preview('range', {

@@ -48,6 +48,7 @@ test('JavaScript package scans handle subpaths, built-ins, aliases and dynamic i
     import fs from 'fs/promises';
     import { createRequire as createLoader } from 'node:module';
     import '@assets/logo.svg';
+    import 'virtual:emulsify-twig-asset-sources';
     import './layout.js';
     export * from '@vendor/tool/runtime';
     const load = createLoader(import.meta.url);
@@ -65,6 +66,7 @@ test('JavaScript package scans handle subpaths, built-ins, aliases and dynamic i
     [
       ['builtin', 'fs/promises'],
       ['builtin', 'module'],
+      ['local', null],
       ['local', null],
       ['local', null],
       ['package', '@vendor/tool'],

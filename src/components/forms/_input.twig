@@ -8,5 +8,9 @@
 {% if input__classes is not iterable %}
   {% set input__classes = [input__classes] %}
 {% endif %}
+{% set input__type = input__attributes.type|default('text')|lower %}
+{% if input__type in ['range', 'file'] %}
+  {% set input__classes = input__classes|merge(['js-forms__' ~ input__type]) %}
+{% endif %}
 {% set input__attributes = input__attributes|merge({class: bem('form-item__textfield', [], null, input__classes)}) %}
 <input {{ add_attributes(input__attributes) }} />{{ children }}

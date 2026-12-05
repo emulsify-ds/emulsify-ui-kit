@@ -452,6 +452,8 @@ Update references on `Drupal.behaviors` and calls such as `once.remove()` in the
 | Search | `headerSearch` | `emulsifySearch` | `emulsify-search` | `emulsify-search` |
 | Tabs | `tabs` | `emulsifyTabs` | `emulsify-tabs` | `emulsify-tabs` |
 | Tags | `tags` | `emulsifyTags` | `emulsify-tag-color` | `emulsify-tags-color` |
+| Forms | New | `emulsifyForms` | New | `emulsify-forms` |
+| Form Input | New | `emulsifyFormInput` | New | `emulsify-form-input` |
 | Container | `containerViewportState` | `emulsifyContainer` | `container-viewport-state` | `emulsify-container` |
 
 Announcement, Header, Offcanvas, Status, Table, and Video keep their behavior names and once keys.
@@ -755,6 +757,8 @@ Override `--accordion-rule-color` on the Accordion to customize its item rules. 
 - Remove imports of the old demo templates and data under `forms/checkbox`, `forms/radio`, and `forms/select`. Their Sass partials and the Drupal field partials stay at the same paths. Render individual fields through `emulsify-ui-kit:form-input` with the kit's source ID, or use the installed theme's namespace.
 - Forms and Search share compact outlines, subtly tinted fields, smaller labels, and a thicker validation edge. The visible required tag uses a theme-aware red accent. Compact checkbox, radio, and switch marks keep 44px targets and support forced colors. Date and time fields pass the active color scheme to the browser's native pickers. Single-select pickers and auto-growing textareas use progressive CSS enhancements. The shared solid keyboard focus ring appears immediately and eases outward on form controls when motion is allowed.
 - Compile `forms.scss` to include the five field style groups. Form API and the field partials use native labels, descriptions, required states, and errors. Keep each field's existing `aria-describedby` IDs and append the error ID when adding an inline error. Style theme variations through the inherited color roles.
+- Form Input adds CSV tags, opt-in searchable selects, and contact choices with a thumbnail, name, and description. Tags and searchable multiple selects have sortable chips. The native text input and datalist or select remain available without JavaScript. The CLI installs `@github/combobox-nav` with Forms and Form Input. On Drupal forms built from partials, attach the installed Form Input component library wherever you add `js-form-input__combobox`.
+- Attach the Forms component library where Form API templates use the range and file hooks from `_input.twig`. The Forms behavior updates range feedback and highlights file drags.
 
 ### Hero
 

@@ -1,10 +1,14 @@
 @use '../../../base' as *;
+@use 'combobox';
 
 :where(.form-input__control) {
+  --form-input-icon-inset: #{space(12)};
+  --form-input-icon-text-inset: #{space(40)};
+
   position: relative;
 
   > input {
-    padding-inline-start: space(40);
+    padding-inline-start: var(--form-input-icon-text-inset);
   }
 
   > .icon {
@@ -13,13 +17,23 @@
     pointer-events: none;
     position: absolute;
     inset-block-start: 50%;
-    inset-inline-start: space(12);
+    inset-inline-start: var(--form-input-icon-inset);
     translate: 0 -50%;
     color: var(--clr-link);
 
     @media (forced-colors: active) {
       color: CanvasText;
     }
+  }
+}
+
+:where(.form-input__control:has(> input[type='datetime-local'])) {
+  --form-input-icon-inset: #{space(8)};
+  --form-input-icon-text-inset: #{space(32)};
+
+  @include breakpoint('sm') {
+    --form-input-icon-inset: #{space(12)};
+    --form-input-icon-text-inset: #{space(40)};
   }
 }
 
@@ -32,7 +46,7 @@
   grid-template-columns: minmax(0, 1fr);
 
   &:has(> .icon) {
-    --form-input-label-inset: #{space(40)};
+    --form-input-label-inset: var(--form-input-icon-text-inset);
   }
 
   &:has(:is(input, textarea, select):hover:enabled:not([readonly])) {
@@ -94,11 +108,11 @@
     padding-inline-start: space(12);
   }
 
-  > div {
+  > div:not(.form-input__combobox) {
     display: grid;
   }
 
-  > input,
+  > input:not([hidden]),
   > div > textarea {
     display: block;
   }
@@ -112,7 +126,10 @@
     box-shadow: none;
   }
 
-  > input,
+  > input {
+    min-block-size: space(40);
+  }
+
   > div > select {
     min-block-size: space(32);
 
@@ -121,12 +138,22 @@
     }
   }
 
+  > input:where(
+      [type='date'],
+      [type='time'],
+      [type='datetime-local'],
+      [type='month'],
+      [type='week']
+    ) {
+    padding-block: 0;
+  }
+
   > .icon {
     position: static;
     translate: none;
     grid-area: 2 / 1;
     place-self: center start;
-    margin-inline-start: space(12);
+    margin-inline-start: var(--form-input-icon-inset);
   }
 
   @supports selector(:has(:focus-visible)) {
@@ -154,7 +181,10 @@
 
 @supports selector(:has(input:placeholder-shown)) {
   // Reserve the label row so wrapped labels and adjacent fields stay in place.
-  .form-input__control--floating:not(:focus-within):has(
+  .form-input__control--floating:not(
+      :focus-within,
+      :has(.form-input__combobox)
+    ):has(
       :is(input, textarea):placeholder-shown:enabled:not(
           :is([readonly], [aria-invalid='true'], :user-invalid, :autofill)
         )

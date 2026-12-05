@@ -63,6 +63,12 @@ Gallery declares `swiper: ^14.4.0` and imports Navigation, A11y, Autoplay, and P
 
 When a bundle hoists package code to the top level, load it as a module. Classic script scope can collide with other component bundles. In Drupal SDC, set `libraryOverrides.js` to the deployed script path and give it `attributes: { type: module }`. Keep `core/drupal` and `core/once` as dependencies. In WordPress, enqueue the module after the behavior shim is available.
 
+## Form Input and combobox-nav
+
+Form Input imports `@github/combobox-nav` at `^3.0.2` to handle keyboard navigation for tags and searchable selects. Both `forms` and `forms/form-input` declare the package because Forms installs its nested component. The published package has a standard MIT license and no runtime dependencies, framework peers, install scripts, or stylesheet. The Form Input module retains its MIT notice. Forms' separate behavior handles native range and file inputs with platform APIs. [Form Input documentation](../src/components/forms/form-input/form-input.docs.js)
+
+The kit build emits the Form Input module at about 18.5 kB minified and 6.4 kB gzipped, and its stylesheet at 20.9 kB and 2.9 kB. The Forms script measures 1.7 kB and 0.8 kB, and its stylesheet 63.4 kB and 5.1 kB. The Form Input asset also ships with `combobox-nav.LICENSE.txt` so consuming builds carry the notice beside the component.
+
 ## Build limits in Emulsify Core 4.5.2
 
 The build probe with Swiper 11.2.0 produced a self-contained bundle when one component imported Swiper. With two components, both entries imported a shared ES module. Drupal's automatic SDC JavaScript attachment uses classic script attributes. An explicit `libraryOverrides` module attachment also needs a deployed chunk at the expected relative path. Core's mirroring mode moved the entries without moving the shared chunk to that relative location. The contract limits each runtime package to one importing component directory. [Drupal SDC library construction](https://api.drupal.org/api/drupal/core%21lib%21Drupal%21Core%21Theme%21ComponentPluginManager.php/function/ComponentPluginManager%3A%3AlibraryFromDefinition/11.x)

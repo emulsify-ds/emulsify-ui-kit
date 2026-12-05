@@ -3,6 +3,8 @@ name: Forms
 description: A native form with shared styles for fields and groups.
 group: Components/Forms
 status: stable
+libraryOverrides:
+  dependencies: [core/drupal, core/once]
 props:
   type: object
   properties:

@@ -3,6 +3,12 @@ name: Form Input
 description: A labeled native form control or choice group with optional help and validation.
 group: Components/Forms
 status: stable
+libraryOverrides:
+  js:
+    form-input.js:
+      attributes:
+        type: module
+  dependencies: [core/drupal, core/once]
 props:
   type: object
   required: [form_input__label]
@@ -29,6 +35,7 @@ props:
         - file
         - textarea
         - select
+        - tags
         - checkbox
         - switch
         - checkboxes
@@ -71,7 +78,7 @@ props:
     form_input__value:
       type: [string, number, boolean, 'null']
       title: Value
-      description: Initial field value. Use true to check a checkbox or switch.
+      description: Initial field value. Use true to check a checkbox or switch, or a comma-separated string for tags.
       default: null
     form_input__placeholder:
       type: [string, 'null']
@@ -108,10 +115,15 @@ props:
       title: Multiple values
       description: Whether a select or file field accepts multiple values.
       default: false
+    form_input__searchable:
+      type: [boolean, 'null']
+      title: Searchable select
+      description: Whether JavaScript adds search to a select without changing its submitted values.
+      default: false
     form_input__options:
       type: [array, 'null']
       title: Options
-      description: Choices for selects, checkboxes, and radios.
+      description: Choices for selects, checkboxes, and radios, or suggestions for tags.
       items:
         type: object
         required: [value, label]
@@ -127,7 +139,11 @@ props:
           description:
             type: [string, 'null']
             title: Description
-            description: Supplemental description shown on a choice tile.
+            description: Supplemental description for a choice tile or searchable select option.
+          image_src:
+            type: [string, 'null']
+            title: Option image URL
+            description: Optional decorative thumbnail for a searchable select option.
           selected:
             type: [boolean, 'null']
             title: Selected
@@ -145,6 +161,51 @@ props:
             title: Group
             description: Optional optgroup label for a select option.
       default: []
+    form_input__suggestions_label:
+      type: [string, 'null']
+      title: Suggestions label
+      description: Name of the suggestions list. Use @label for the field label.
+      default: 'Suggestions for @label'
+    form_input__remove_label:
+      type: [string, 'null']
+      title: Remove value label
+      description: Name of a remove button. Use @value for the value label.
+      default: 'Remove @value'
+    form_input__added_label:
+      type: [string, 'null']
+      title: Value added announcement
+      description: Announcement after a value is added. Use @value for the value label.
+      default: 'Added @value.'
+    form_input__removed_label:
+      type: [string, 'null']
+      title: Value removed announcement
+      description: Announcement after a value is removed. Use @value for the value label.
+      default: 'Removed @value.'
+    form_input__reorder_label:
+      type: [string, 'null']
+      title: Reorder tag label
+      description: Name of a reorder handle. Use @value for the tag.
+      default: 'Reorder @value'
+    form_input__reorder_group_label:
+      type: [string, 'null']
+      title: Reorder group label
+      description: Name of the group of tag reorder buttons.
+      default: Reorder tags
+    form_input__move_earlier_label:
+      type: [string, 'null']
+      title: Move earlier label
+      description: Label for the button that moves a tag earlier.
+      default: Move earlier
+    form_input__move_later_label:
+      type: [string, 'null']
+      title: Move later label
+      description: Label for the button that moves a tag later.
+      default: Move later
+    form_input__moved_label:
+      type: [string, 'null']
+      title: Tag moved announcement
+      description: Announcement after reordering a tag. Use @value, @position, and @total for the tag, new position, and total.
+      default: '@value moved to position @position of @total.'
     form_input__autocomplete:
       type: [string, 'null']
       title: Autocomplete
