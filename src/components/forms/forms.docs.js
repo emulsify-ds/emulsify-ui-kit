@@ -46,7 +46,7 @@ Pass slot variables by name when including this component (\`forms__fields_conte
 
 The CMS supplies the message and decides when it appears. For an inline advisory, add \`form-item--warning-message\` to the field description in \`description.attributes.class\`, or render the class on your own message element. Give the message an ID and include it in the field’s \`aria-describedby\`. For a blocking error, pass the message as \`errors\` to the field partial or as \`form_input__error\` to Form Input.
 
-The CLI's default install copies Forms with its nested Form Input and Search directories. The \`forms/form-input\` and \`forms/search\` entries also support individual install commands.
+The CLI's default install copies Forms with its nested Form Input and Search directories and installs \`@github/combobox-nav\` for the nested Form Input behavior. The \`forms/form-input\` and \`forms/search\` entries also support individual install commands.
 
 ### Drupal
 
@@ -62,6 +62,8 @@ Retain Drupal Form API attributes, hidden fields, and rendered children. For exa
 \`\`\`
 
 Apply the same wiring when including the other partials.
+
+The input partial adds \`js-forms__range\` and \`js-forms__file\` to range and file inputs. Attach \`core/components.my_theme--forms\` when using those partials directly, using the installed theme's machine name. The behavior updates the range fill and visible value and highlights the file field during a file drag. Native selection and drop handle the files. Reset synchronizes the range display with the restored value.
 
 | Partial | Map the Drupal attributes to |
 | --- | --- |
@@ -112,6 +114,8 @@ Add \`form-item--tiles\` to a choice-group wrapper to use the tile layout. A swi
 ### WordPress
 
 Render named fields through Form Input in Timber or standalone Twig. Pass the fields and actions into Forms with a plain attribute map. Add server-side validation and any required hidden fields or nonce in the consuming theme.
+
+Load the behavior shim before the built Forms script to enable range feedback and the file drag highlight.
 
 \`\`\`twig
 {{ include('emulsify-ui-kit:forms', {
