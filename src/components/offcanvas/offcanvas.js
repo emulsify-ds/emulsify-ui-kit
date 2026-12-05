@@ -3,7 +3,7 @@
  * .js-offcanvas__dialog, and a .js-offcanvas__close control. Reads
  * data-offcanvas-type to open a modal or a manual popover and publishes
  * data-offcanvas-ready for the header. Moves focus into the dialog and handles
- * Escape across the page for panes. Modals keep native keyboard navigation
+ * Escape and outside clicks for panes. Modals keep native keyboard navigation
  * and dismissal, with backdrop click and focus return fallbacks.
  * Drupal.behaviors and once() scope ARIA state and unload cleanup to each
  * instance, restoring the inline dialog on detach.
@@ -22,9 +22,9 @@ Drupal.behaviors.emulsifyOffcanvas =
     const openPanes = new Set();
 
     /**
-     * Resolves the nearest dialog so nested dialogs handle their own keyboard input.
+     * Resolves the nearest dialog so nested dialogs handle their own dismissal.
      *
-     * @param {Element|null} element - Target of the delegated keyboard event.
+     * @param {EventTarget|null} element - Target of the delegated event.
      * @returns {HTMLDialogElement|null} The owning dialog when one exists.
      */
     function owningDialog(element) {
@@ -32,6 +32,22 @@ Drupal.behaviors.emulsifyOffcanvas =
         element = element.parentElement;
       }
       return element ?? null;
+    }
+
+    /**
+     * Distinguishes the backdrop from padding on the visible dialog itself.
+     *
+     * @param {MouseEvent} event - Click potentially retargeted from the backdrop.
+     * @param {HTMLDialogElement} dialog - Dialog that paints the backdrop.
+     * @returns {boolean} Whether the click landed outside the dialog's box.
+     */
+    function isBackdropClick(event, dialog) {
+      if (event.target !== dialog) return false;
+      const { left, right, top, bottom } = dialog.getBoundingClientRect();
+      const { clientX, clientY } = event;
+      return (
+        clientX < left || clientX > right || clientY < top || clientY > bottom
+      );
     }
 
     /**
@@ -165,6 +181,40 @@ Drupal.behaviors.emulsifyOffcanvas =
         dialog.ownerDocument.addEventListener('keydown', closePaneOnEscape, {
           signal,
         });
+        dialog.ownerDocument.addEventListener(
+          'click',
+          /**
+           * Dismisses the frontmost pane before an outside pointer click reaches the page.
+           *
+           * @param {MouseEvent} event - The click dispatched in the document.
+           */
+          (event) => {
+            if (
+              event.defaultPrevented ||
+              event.detail === 0 ||
+              !isOpen() ||
+              [...openPanes].at(-1) !== dialog
+            )
+              return;
+            const owner = owningDialog(event.target);
+            if (owner === dialog) {
+              if (!isBackdropClick(event, dialog)) return;
+            } else if (
+              owner &&
+              !openPanes.has(owner) &&
+              !owner.contains(dialog)
+            ) {
+              // A separate or nested dialog handles clicks on its own surface.
+              return;
+            }
+            // The popover backdrop does not receive pointer events. Consume the
+            // click before it reaches the page or another pane listener.
+            event.preventDefault();
+            event.stopImmediatePropagation();
+            dismiss();
+          },
+          { capture: true, signal },
+        );
       } else if (!('closedBy' in HTMLDialogElement.prototype)) {
         dialog.addEventListener(
           'click',
@@ -174,17 +224,7 @@ Drupal.behaviors.emulsifyOffcanvas =
            * @param {MouseEvent} event - Click whose coordinates distinguish the backdrop.
            */
           (event) => {
-            // The backdrop and the dialog's own padding both target the dialog.
-            if (event.target !== dialog || !dialog.open) return;
-            const { left, right, top, bottom } = dialog.getBoundingClientRect();
-            const { clientX, clientY } = event;
-            if (
-              clientX < left ||
-              clientX > right ||
-              clientY < top ||
-              clientY > bottom
-            )
-              dialog.close();
+            if (dialog.open && isBackdropClick(event, dialog)) dismiss();
           },
           { signal },
         );

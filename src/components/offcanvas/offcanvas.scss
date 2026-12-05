@@ -25,7 +25,7 @@
     overscroll-behavior: contain;
   }
 
-  &:modal::backdrop {
+  &:is(:modal, :popover-open)::backdrop {
     overflow: hidden;
     overscroll-behavior: contain;
     background-color: var(

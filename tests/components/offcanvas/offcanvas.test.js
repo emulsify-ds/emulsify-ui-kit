@@ -83,6 +83,17 @@ function press(target, key, options = {}) {
   return event;
 }
 
+function click(target, options = {}) {
+  const event = new MouseEvent('click', {
+    bubbles: true,
+    cancelable: true,
+    detail: 1,
+    ...options,
+  });
+  target.dispatchEvent(event);
+  return event;
+}
+
 test('serves a labelled inline dialog and hides both CTA controls before enhancement', () => {
   const { wrapper, dialog, trigger, close } = render({
     offcanvas__id: 'workshop-15',
@@ -362,6 +373,104 @@ test('dismisses an open pane from elsewhere on the page and respects consumed Es
   expect(press(outside, 'Escape').defaultPrevented).toBe(true);
   expect(dialog.matches(':popover-open')).toBe(false);
   expect(document.activeElement).toBe(trigger);
+});
+
+test('dismisses a pane on its backdrop and keeps clicks in the pane or another dialog local', () => {
+  const { wrapper, dialog, trigger } = render();
+  const nested = document.createElement('dialog');
+  const nestedButton = document.createElement('button');
+  nested.append(nestedButton);
+  dialog.append(nested);
+  mockNativePopover(dialog);
+  dialog.getBoundingClientRect = () => ({
+    top: 25,
+    bottom: 75,
+    left: 25,
+    right: 75,
+  });
+  behavior.attach(wrapper);
+  trigger.click();
+
+  expect(click(dialog, { clientX: 50, clientY: 50 }).defaultPrevented).toBe(
+    false,
+  );
+  expect(click(nestedButton).defaultPrevented).toBe(false);
+  expect(dialog.matches(':popover-open')).toBe(true);
+
+  expect(click(dialog, { clientX: 5, clientY: 5 }).defaultPrevented).toBe(true);
+  expect(dialog.matches(':popover-open')).toBe(false);
+  expect(document.activeElement).toBe(trigger);
+  expect(trigger.getAttribute('aria-expanded')).toBe('false');
+});
+
+test('outside pointer clicks dismiss only the frontmost pane and cannot activate the page', () => {
+  const first = render({ offcanvas__id: 'pane-one' });
+  const second = render({ offcanvas__id: 'pane-two' });
+  document.body.prepend(first.wrapper);
+  const outside = document.createElement('button');
+  document.body.append(outside);
+  let activations = 0;
+  const markActivation = () => {
+    activations += 1;
+  };
+  outside.addEventListener('click', markActivation);
+  const lower = first.dialog.querySelector('p');
+  lower.addEventListener('click', markActivation);
+  mockNativePopover(first.dialog);
+  mockNativePopover(second.dialog);
+  behavior.attach(document);
+  first.trigger.click();
+  second.trigger.click();
+
+  expect(click(outside, { detail: 0 }).defaultPrevented).toBe(false);
+  expect(activations).toBe(1);
+  expect(second.dialog.matches(':popover-open')).toBe(true);
+
+  expect(click(lower).defaultPrevented).toBe(true);
+  expect(activations).toBe(1);
+  expect(first.dialog.matches(':popover-open')).toBe(true);
+  expect(second.dialog.matches(':popover-open')).toBe(false);
+  expect(document.activeElement).toBe(second.trigger);
+
+  expect(click(outside).defaultPrevented).toBe(true);
+  expect(activations).toBe(1);
+  expect(first.dialog.matches(':popover-open')).toBe(false);
+  expect(document.activeElement).toBe(first.trigger);
+});
+
+test('outside pointer clicks in an enclosing modal dismiss only the pane', () => {
+  const { wrapper, dialog, trigger } = render();
+  const modal = document.createElement('dialog');
+  const button = document.createElement('button');
+  modal.append(button, wrapper);
+  document.body.append(modal);
+  mockNativeDialog(modal);
+  mockNativePopover(dialog);
+  behavior.attach(wrapper);
+  modal.showModal();
+  trigger.click();
+
+  expect(click(button).defaultPrevented).toBe(true);
+  expect(dialog.matches(':popover-open')).toBe(false);
+  expect(modal.open).toBe(true);
+  expect(document.activeElement).toBe(trigger);
+});
+
+test('outside pointer activation of another trigger dismisses the pane first', () => {
+  const first = render({ offcanvas__id: 'pane-one' });
+  const second = render({ offcanvas__id: 'pane-two' });
+  document.body.prepend(first.wrapper);
+  mockNativePopover(first.dialog);
+  mockNativePopover(second.dialog);
+  behavior.attach(document);
+  click(first.trigger);
+
+  expect(click(second.trigger).defaultPrevented).toBe(true);
+  expect(first.dialog.matches(':popover-open')).toBe(false);
+  expect(second.dialog.matches(':popover-open')).toBe(false);
+
+  expect(click(second.trigger).defaultPrevented).toBe(false);
+  expect(second.dialog.matches(':popover-open')).toBe(true);
 });
 
 test('synchronizes the trigger when native methods toggle a pane', () => {

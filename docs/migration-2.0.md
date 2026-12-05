@@ -712,7 +712,7 @@ Override `--accordion-rule-color` on the Accordion to customize its item rules. 
 - Attach the Offcanvas Drupal behavior with Drupal once. The pane is non-modal and the modal type uses the browser's modal dialog. The trigger and close action use CTA styles.
 - Use `offcanvas__trigger__style` to choose a CTA style for the trigger. Existing triggers keep the `primary` default.
 - Pane triggers expose the disclosure state through `aria-expanded` and reference the pane with `aria-controls` when open. Use `.js-offcanvas__trigger` for behavior hooks. Only modal triggers carry `aria-haspopup="dialog"`.
-- Panes use the top layer and stay non-modal. Left and right panes fill the viewport height. Top and bottom panes fill its width and grow with their content. Use `:popover-open` for the enhanced pane state and remove any `--offcanvas-pane-layer` override. Without JavaScript or the Popover API, the pane displays inline.
+- Panes use the top layer and stay non-modal. Clicking the backdrop dismisses the pane. Left and right panes fill the viewport height. Top and bottom panes fill its width and grow with their content. Use `:popover-open` for the enhanced pane state and remove any `--offcanvas-pane-layer` override. Without JavaScript or the Popover API, the pane displays inline.
 - Set `offcanvas__width` to `narrow`, `content`, `wide`, or `full` for modals. Leave it null to use the local `--offcanvas-modal-width` or the 48rem default.
 - The dialog body formats headings, lists, and links through the same Base styles as Text. Check any local body typography overrides, especially where a slot already wraps the body in Text.
 
