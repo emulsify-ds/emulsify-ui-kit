@@ -105,6 +105,7 @@ The kit targets Baseline Widely available. Newer features enhance the existing e
 | --- | --- | --- |
 | `hidden="until-found"` and `beforematch` | Accordion and Tabs reveal matching collapsed content for browser search and text fragments. | Enhanced panels stay hidden until opened through their controls. With JavaScript disabled, all panels remain readable. |
 | `closedby="any"` | Modal Offcanvas uses native backdrop dismissal. | The Offcanvas click handler dismisses the modal. |
+| `popover="manual"` | Offcanvas panes open in the top layer and remain non-modal. | The pane stays inline with its content available. |
 | `overscroll-behavior` on non-scrolling boxes | Offcanvas contains scroll gestures at the backdrop and modal, even when the content fits. | The page can scroll behind the inert backdrop or non-scrolling dialog. Opening and closing retain the page's scroll position. The modal still makes the page inert. |
 | `fetchpriority` | Image forwards an optional hint, and Hero defaults to high. | The browser prioritizes images normally. A high-priority image still loads eagerly. |
 | `appearance: none` | Forms paints its own checkbox and radio marks and switch thumb on the native inputs. System colors keep the marks visible in forced colors. | The browser draws native controls. |

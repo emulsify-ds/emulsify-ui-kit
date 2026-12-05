@@ -11,7 +11,7 @@ Form Input renders a labelled native control or choice group. Use Forms to place
 
 ## Anatomy & composition
 
-The wrapper contains the input, its label or legend, and any help text or error message. Email, password, telephone, URL, search, number, date, and time fields have a decorative icon at the start of the input. Date and time fields share the text field height. Where the browser exposes a stylable picker button, it has a 40 × 40 CSS pixel target with themed hover and focus states. The combined date and time field uses a 32 × 40 target in narrow containers to leave room for the value. Each browser supplies its own picker panel. Checkboxes and switches place their label after the control.
+The wrapper contains the input, its label or legend, and any help text or error message. Email, password, telephone, URL, search, number, date, and time fields have a type icon. Date and time fields share the text field height. When the enhancement attaches, the calendar or clock icon becomes the button that opens the themed picker. Checkboxes and switches place their label after the control.
 
 Tags and searchable selects keep the original named control as the source of submitted values. The enhanced field shows multiple selected values as chips. Searchable options can show a decorative thumbnail beside the label and a description, as in the contact example.
 
@@ -22,6 +22,7 @@ Choose a text, date, time, or other native input type with \`form_input__type\`.
 - **Tags** uses \`form_input__type: 'tags'\` for free entry. Choices populate its datalist. The field submits a comma-separated string, including when JavaScript is disabled.
 - **Searchable Select** uses \`form_input__searchable: true\` on a select. The native single or multiple select is the fallback. Options can include a \`description\` and an \`image_src\`. The native option displays the label and description, and both versions submit its original value.
 - **Sortable Chips** are available for Tags and searchable multiple selects. Drag the grip or activate it to reveal Move earlier and Move later. Reordering Tags updates the submitted CSV. Reordering a searchable multiple select changes chip order while the form keeps native option order. Reset restores the field's initial values and chip order.
+- **Date and time pickers** enhance Date, Time, and Date and Time in Chromium and Safari. Date uses a compact calendar and selecting a day applies it. Time uses a 24-hour editor with an Apply button. Date and Time combines the calendar and time editor. Firefox uses its native picker. Month and Week use the platform's native field support. Without JavaScript the original inputs stay available for entry and submission.
 
 Use Label Style in Textfield, Textarea, and Select to compare label placement, or pass \`form_input__label_style\` in a template.
 
@@ -37,6 +38,8 @@ Always provide a label. A hidden label or legend remains available to assistive 
 
 In an enhanced field, focus stays on the editable combobox as the arrow keys highlight suggestions. Enter chooses the active option, and Escape closes the suggestions before an enclosing dialog can close. Tab leaves the editor. Each chip has named remove and reorder controls. Move buttons provide a keyboard and single-pointer alternative to dragging, and a polite announcement reports changes. Contact previews treat the complete row as one option. The image is decorative, and the name and role describe the choice.
 
+In the date picker, arrow keys move by day or week, Home and End move within the week, and Page Up and Page Down change the month. Escape dismisses the dialog and returns focus to the picker button. The original input keeps its name, date or time format, and native validation. Use its minimum, maximum, and step to constrain values. [WAI-ARIA date picker pattern](https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/examples/datepicker-dialog/)
+
 ### Testing checklist
 
 - Check that the label, help, and any error are announced with the control.
@@ -45,6 +48,7 @@ In an enhanced field, focus stays on the editable combobox as the arrow keys hig
 - Confirm that Tab reaches enabled controls, and that native keys operate switches, selects, ranges, and radio groups.
 - With VoiceOver or NVDA, check the label, open state, active suggestion, selection, chip removal and move announcements. Check the contact option's name and role.
 - Compare values with and without JavaScript, reset the form, and check Escape in a modal and a pane.
+- Open Date, Time, and Date and Time with the keyboard. Choose a value, then try Cancel, Escape, a constrained value, and reset. Verify that the original input submits the same format in the native and enhanced views.
 - Check visible focus, dark themes, forced colors, and reflow at 400% zoom.
 
 ## Content guidelines
@@ -55,13 +59,13 @@ Use a short label and explain requirements in help text. Tell people how to corr
 
 Install Forms for the shared partials and styles. Supply options as plain maps with \`value\` and \`label\`. Use \`selected\` for a select, \`checked\` for a choice group, and \`disabled\` for an unavailable option. In a select, give options the same \`group\` to create an optgroup. A boolean \`true\` checks a single checkbox or switch by default.
 
-The Emulsify CLI installs \`@github/combobox-nav\` at \`^3.0.2\` with Forms or Form Input. The MIT-licensed package handles combobox navigation and has no runtime dependencies, framework peers, or stylesheet. Form Input supplies filtering, rendering, validation feedback, and synchronization with the native input. The built Form Input module is about 18.5 kB minified and 6.4 kB gzipped, including the license notice. Its stylesheet is about 20.9 kB and 2.9 kB gzipped.
+The Emulsify CLI installs \`@github/combobox-nav\` at \`^3.0.2\` with Forms or Form Input. The MIT-licensed package handles combobox navigation and has no runtime dependencies, framework peers, or stylesheet. Form Input supplies filtering, rendering, validation feedback, and synchronization with the native input. The built Form Input module is about 26 kB minified and 9 kB gzipped, including the license notice and date and time pickers. Its stylesheet is about 32 kB and 4 kB gzipped.
 
 ### Drupal
 
 Keep Form API markup and behavior when overriding Drupal templates. Use the shared Forms partials for those overrides. When composing a plain form through SDCs, pass translated labels and native field names to Form Input and render the fields in the Forms slot.
 
-Rendering the Form Input SDC attaches its component library. For direct Form API markup, attach \`core/components.my_theme--form-input\` where you add \`js-form-input__combobox\` to a labelled text input with a datalist or to a labelled select. Replace \`my_theme\` with the installed theme's machine name. Keep Drupal autocomplete fields on their existing behavior. Deploy the built Form Input module and stylesheet beside its component metadata in split builds. The module depends on \`core/drupal\` and \`core/once\`. When Drupal AJAX replaces a field, detach the old behavior on unload and attach behaviors to the new markup. Replace the control when changing its option list.
+Rendering the Form Input SDC attaches its component library, including the date and time enhancement. Translate any custom \`form_input__picker_*_label\` values before passing them to the component. For direct Form API markup, attach \`core/components.my_theme--form-input\` where you add \`js-form-input__combobox\` to a labelled text input with a datalist or to a labelled select. Replace \`my_theme\` with the installed theme's machine name. Keep Drupal autocomplete fields on their existing behavior. Deploy the built Form Input module and stylesheet beside its component metadata in split builds. The module depends on \`core/drupal\` and \`core/once\`. When Drupal AJAX replaces a field, detach the old behavior on unload and attach behaviors to the new markup. Replace the control when changing its option list.
 
 ### WordPress
 

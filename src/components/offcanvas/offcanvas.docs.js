@@ -14,25 +14,24 @@ Use Tabs when a tablist should select one panel at a time within the same conten
 
 ## Anatomy & composition
 
-The component contains a CTA trigger and a native dialog. The heading names the dialog. A close CTA stays at the top, followed by the body and an optional footer.
+The component contains a CTA trigger and a native dialog. The heading names the dialog and wraps beside the close button, which stays at the top inline end. The formatted body scrolls between the header and an optional footer. In left and right panes, the footer sits at the bottom of the viewport.
 
 ## Variants
 
-A pane opens at a viewport edge and leaves the surrounding page available. A modal is centered and makes the surrounding page inert.
+A pane opens in the browser's top layer and leaves the surrounding page interactive. Left and right panes fill the viewport height. Top and bottom panes fill the viewport width and grow with their content up to the viewport height. A modal is centered and makes the surrounding page inert. Use \`offcanvas__width\` to choose a modal width.
 
 The trigger uses the primary CTA style by default. Set \`offcanvas__trigger__style\` to \`secondary\`, \`link\`, or \`clean\` for another treatment, such as a clean trigger for a thumbnail.
 
 ## Accessibility
 
-Opening the dialog moves focus to the close button unless the content sets an autofocus target. In a modal, the browser handles Tab and Shift+Tab, which can reach the browser's own controls. Escape closes the modal or the focused pane. The modal closes on a backdrop click through native light dismiss or the existing click handler in browsers without \`closedBy\`. On close, the browser restores focus to its previous target. Offcanvas focuses the trigger when focus remains inside the dialog or on the page body. The heading stays available as the accessible name when visually hidden. [WAI-ARIA APG Modal Dialog Pattern](https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/)
+Opening the dialog moves focus to the close button unless the content sets an autofocus target. Focus can leave a pane. Escape dismisses the pane from anywhere on the page unless another dialog or control handles it first. The pane returns focus to its trigger on dismissal. In a modal, the browser handles Escape, Tab and Shift+Tab. Keyboard focus can reach the browser's own controls. The modal closes on a backdrop click through native light dismiss or a click handler in browsers without \`closedBy\`. After a modal closes, Offcanvas focuses its trigger when focus remains inside the dialog or on the page body. The heading stays available as the accessible name when visually hidden. [WAI-ARIA APG Modal Dialog Pattern](https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/)
 
-Native dialog semantics expose the heading referenced by \`aria-labelledby\`. The modal makes the rest of the page inert. Its dialog, content, and backdrop contain scroll gestures in supporting browsers and preserve the page's scroll position on open and close. In Safari, scroll gestures over the backdrop or a dialog with no overflow can scroll the page while it remains inert. The pane lets focus leave it. Before behavior attachment, the dialog is open in the page flow and the open and close controls are hidden so the content remains readable. Use a clear heading and label all controls inside the dialog.
-
-The modal preserves page scroll position on open and close. Its dialog, content, and backdrop contain scroll gestures in supporting browsers. Safari may scroll the page behind the backdrop while the page remains inert.
+Native dialog semantics expose the heading referenced by \`aria-labelledby\`. The modal preserves page scroll position on open and close. Its dialog, content, and backdrop contain scroll gestures in supporting browsers. Safari may scroll the page behind the backdrop while the page remains inert. Before behavior attachment, the content is displayed inline and the open and close controls are hidden. Browsers without the Popover API keep the inline pane. Use a clear heading and label all controls inside the dialog.
 
 ### Testing checklist
 
 - Use the keyboard to open with Enter and Space. Tab through the dialog in both directions and verify that background page controls are inert for the modal and reachable from the pane. Close with Escape and check return focus.
+- Open every pane direction in the Story and Docs views. Check the viewport edges and press Escape after tabbing out of the pane.
 - Open a modal on a scrolled page. Check that opening and closing it keep the underlying scroll position. Try Escape, the close button, and a backdrop click.
 - With a screen reader, verify the dialog name and locate its heading, close button, and content.
 - At 400% zoom, check that scrollable content and the close button remain reachable.
@@ -79,11 +78,11 @@ Use a stable ID, localized trigger text and close label, and rendered content. [
 
 ## Theming
 
-Dialogs inherit the surrounding theme and can set \`offcanvas__theme__variation\`. The dialog applies the theme's color scheme to native controls. Use the local \`--offcanvas-background\`, \`--offcanvas-backdrop\`, \`--offcanvas-pane-width\`, and \`--offcanvas-modal-width\` properties to adjust the presentation. Choose a custom \`--offcanvas-background\` that suits the active color scheme. Opening motion respects reduced-motion preferences.
+Dialogs inherit the surrounding theme and apply its color scheme to native controls. Set \`offcanvas__theme__variation\` to choose light or dark. Use \`offcanvas__width\` with \`narrow\`, \`content\`, \`wide\`, or \`full\` for a modal. The width is capped at the viewport minus its gutters. Leave the prop null to use an inherited \`--offcanvas-modal-width\` or the 48rem default. Change \`--offcanvas-pane-width\` to size a left or right pane. Use \`--offcanvas-backdrop\` for modal backdrops and a \`--offcanvas-background\` that suits the active color scheme. Opening motion respects reduced-motion preferences.
 
 ## Changes from 1.x
 
-The body and footer props remain \`offcanvas__content\` and \`offcanvas__suffix\`. Override the new slot names to supply custom markup. Use \`offcanvas__heading_level\` to set the heading level. Panes now leave the surrounding page interactive. Use the modal variant when the background must be inert.
+The body and footer props are \`offcanvas__content\` and \`offcanvas__suffix\`. Override the new slot names to supply custom markup. Use \`offcanvas__heading_level\` to set the heading level. Panes open non-modally in the top layer and size to the viewport. Test pane state with \`:popover-open\` and remove any \`--offcanvas-pane-layer\` override. Modal dialogs use the \`open\` attribute.
 `,
   },
 };

@@ -67,7 +67,7 @@ When a bundle hoists package code to the top level, load it as a module. Classic
 
 Form Input imports `@github/combobox-nav` at `^3.0.2` to handle keyboard navigation for tags and searchable selects. Both `forms` and `forms/form-input` declare the package because Forms installs its nested component. The published package has a standard MIT license and no runtime dependencies, framework peers, install scripts, or stylesheet. The Form Input module retains its MIT notice. Forms' separate behavior handles native range and file inputs with platform APIs. [Form Input documentation](../src/components/forms/form-input/form-input.docs.js)
 
-The kit build emits the Form Input module at about 18.5 kB minified and 6.4 kB gzipped, and its stylesheet at 20.9 kB and 2.9 kB. The Forms script measures 1.7 kB and 0.8 kB, and its stylesheet 63.4 kB and 5.1 kB. The Form Input asset also ships with `combobox-nav.LICENSE.txt` so consuming builds carry the notice beside the component.
+The kit build emits the Form Input module, including the date and time pickers, at about 26 kB minified and 9 kB gzipped. Its stylesheet is about 32 kB and 4 kB. The Forms script measures 1.7 kB and 0.8 kB, and its stylesheet 63.4 kB and 5.1 kB. The Form Input asset also ships with `combobox-nav.LICENSE.txt` so consuming builds carry the notice beside the component.
 
 ## Build limits in Emulsify Core 4.5.2
 
