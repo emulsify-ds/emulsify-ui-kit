@@ -291,6 +291,12 @@
           "description": "Icon - Arrow Right"
         },
         {
+          "name": "icon-calendar",
+          "path": "./assets/icons/calendar.svg",
+          "destinationPath": "./assets/icons/calendar.svg",
+          "description": "Icon - Calendar"
+        },
+        {
           "name": "icon-chevron-down",
           "path": "./assets/icons/chevron-down.svg",
           "destinationPath": "./assets/icons/chevron-down.svg",
@@ -313,6 +319,12 @@
           "path": "./assets/icons/circle-info.svg",
           "destinationPath": "./assets/icons/circle-info.svg",
           "description": "Icon - Circle Info"
+        },
+        {
+          "name": "icon-clock",
+          "path": "./assets/icons/clock.svg",
+          "destinationPath": "./assets/icons/clock.svg",
+          "description": "Icon - Clock"
         },
         {
           "name": "icon-facebook",

@@ -11,7 +11,7 @@ Form Input renders a labelled native control or choice group. Use Forms to place
 
 ## Anatomy & composition
 
-The wrapper contains the input, its label or legend, and any help text or error message. Email, password, telephone, URL, search, and number fields have a decorative icon at the start of the input. Checkboxes and switches place their label after the control.
+The wrapper contains the input, its label or legend, and any help text or error message. Email, password, telephone, URL, search, number, date, and time fields have a decorative icon at the start of the input. Date and time fields share the text field height. Where the browser exposes a stylable picker button, it has a 40 × 40 CSS pixel target with themed hover and focus states. The combined date and time field uses a 32 × 40 target in narrow containers to leave room for the value. Each browser supplies its own picker panel. Checkboxes and switches place their label after the control.
 
 Tags and searchable selects keep the original named control as the source of submitted values. The enhanced field shows multiple selected values as chips. Searchable options can show a decorative thumbnail beside the label and a description, as in the contact example.
 

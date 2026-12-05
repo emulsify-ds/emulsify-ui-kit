@@ -198,7 +198,19 @@
         } only %}
       {%- endset %}
     {% endif %}
-    {% set icons = {email: 'mail', password: 'lock', tel: 'call', url: 'link', search: 'search', number: 'tag'} %}
+    {% set icons = {
+      email: 'mail',
+      password: 'lock',
+      tel: 'call',
+      url: 'link',
+      search: 'search',
+      number: 'tag',
+      date: 'calendar',
+      time: 'clock',
+      'datetime-local': 'calendar',
+      month: 'calendar',
+      week: 'calendar',
+    } %}
     {% set icon = icons[type]|default(null) %}
     {% if icon or integrated_label %}
       {% set framed_control -%}

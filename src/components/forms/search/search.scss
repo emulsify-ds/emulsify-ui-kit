@@ -41,6 +41,8 @@
 
 .search__input {
   @include form-control;
+
+  min-block-size: space(48);
 }
 
 .search__toggle.cta {

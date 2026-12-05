@@ -40,6 +40,8 @@
   .form-item textarea
 ) {
   @include form-control;
+
+  min-block-size: space(48);
 }
 
 :where(.form-item textarea) {

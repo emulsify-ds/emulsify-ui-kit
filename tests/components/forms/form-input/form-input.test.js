@@ -52,8 +52,20 @@ test('names a field and connects its state, help, and error to the control', () 
   ]);
 });
 
-test('adds decorative icons to semantic text fields and leaves other controls unchanged', () => {
-  for (const type of ['email', 'password', 'tel', 'url', 'search', 'number']) {
+test('adds decorative icons to semantic text, date, and time fields', () => {
+  for (const type of [
+    'email',
+    'password',
+    'tel',
+    'url',
+    'search',
+    'number',
+    'date',
+    'time',
+    'datetime-local',
+    'month',
+    'week',
+  ]) {
     const field = render({ form_input__type: type });
     const frame = field.querySelector('.form-input__control');
     const icon = frame.querySelector('svg.icon');
@@ -66,7 +78,7 @@ test('adds decorative icons to semantic text fields and leaves other controls un
       'Field label',
     );
   }
-  for (const type of ['text', 'date', 'time', 'textarea']) {
+  for (const type of ['text', 'textarea']) {
     expect(
       render({ form_input__type: type }).querySelector('.form-input__control'),
     ).toBeNull();

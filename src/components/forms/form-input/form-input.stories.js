@@ -9,6 +9,7 @@ import {
   createContainerThemeControls,
   createContainerWidthControls,
 } from '../../../util/storybookContainerControls.js';
+import { loadFormInputIcons } from '../../../util/storybookFormInputIcons.js';
 import schema from './form-input.component.yml';
 import docs from './form-input.docs.js';
 import examples from './form-input.examples.json' with { type: 'json' };
@@ -198,6 +199,7 @@ function preview(
     labels,
     label = fixture.form_input__label,
     controls = ['form_input__required'],
+    loaders,
     percy,
   } = {},
 ) {
@@ -215,6 +217,7 @@ function preview(
   }
 
   return {
+    loaders,
     parameters: percy ? { percy } : {},
     args: {
       ...(labels && { inputType: defaultType }),
@@ -288,6 +291,7 @@ export const Textfield = preview(fixture.form_input__type, {
   labels: textfieldTypes,
   label: null,
   controls: textfieldControls,
+  loaders: [loadFormInputIcons],
   percy: {
     name: `${baseline}: Form Input`,
     additionalSnapshots: [

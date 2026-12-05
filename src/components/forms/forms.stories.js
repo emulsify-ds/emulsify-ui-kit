@@ -9,6 +9,7 @@ import {
   createContainerThemeControls,
   createContainerWidthControls,
 } from '../../util/storybookContainerControls.js';
+import { loadFormInputIcons } from '../../util/storybookFormInputIcons.js';
 import ctaTwig from '../cta/cta.twig';
 import fieldsetTwig from './_fieldset.twig';
 import formElementTwig from './_form-element.twig';
@@ -419,4 +420,6 @@ export default {
   argTypes: { ...width.argTypes, ...theme.argTypes },
 };
 
-export const KitchenSinkForm = {};
+export const KitchenSinkForm = {
+  loaders: [loadFormInputIcons],
+};
