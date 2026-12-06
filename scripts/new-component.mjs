@@ -177,6 +177,14 @@ ${section ? sectionMarkup : rootMarkup}`;
 
 ${description}
 
+### When to use
+
+- ${placeholder('Name a situation where this component helps.')}
+
+### When not to use
+
+- ${placeholder('Name a situation where another choice fits better.')}
+
 ## Anatomy & composition
 
 ${placeholder(`Pass text through \`${prop('text')}\` or render body markup in \`${slot}\`.`)}

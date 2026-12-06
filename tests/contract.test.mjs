@@ -421,11 +421,38 @@ function checkOverviewAlternatives(docs, alternatives, issue) {
   }
 }
 
-function checkIntegration(docs, issue) {
-  const headings = docs.replace(
+function withoutCodeFences(docs) {
+  return docs.replace(
     /^[ \t]*(`{3,}|~{3,})[^\n]*\n[\s\S]*?^[ \t]*\1[ \t]*\r?$/gm,
     '',
   );
+}
+
+function checkOverviewUsage(docs, issue) {
+  const overview = docSection(withoutCodeFences(docs), 'Overview') ?? '';
+  const headings = [...overview.matchAll(/^[ \t]*###[ \t]+(.+?)[ \t]*\r?$/gm)];
+  const required = ['When to use', 'When not to use'];
+  const usage = headings.filter(([, name]) => required.includes(name));
+  if (usage.map(([, name]) => name).join('\n') !== required.join('\n')) {
+    issue(
+      'include ### When to use and ### When not to use in order under ## Overview',
+    );
+    return;
+  }
+  for (const heading of usage) {
+    const next = headings[headings.indexOf(heading) + 1];
+    const section = overview.slice(
+      heading.index + heading[0].length,
+      next?.index,
+    );
+    if (!/^[ \t]*[-+*][ \t]+\S/m.test(section)) {
+      issue(`include a list item under ### ${heading[1]}`);
+    }
+  }
+}
+
+function checkIntegration(docs, issue) {
+  const headings = withoutCodeFences(docs);
   const integration = docSection(headings, 'Integration');
   if (integration === undefined) {
     issue('include ## Integration in the component docs');
@@ -444,6 +471,7 @@ function checkIntegration(docs, issue) {
 
 function checkDocs(program, issue) {
   const docs = docMarkdown(program);
+  checkOverviewUsage(docs, issue);
   const headings = [...docs.matchAll(/^[ \t]*##[ \t]+(.+?)[ \t]*$/gm)].map(
     (match) => match[1],
   );
@@ -995,6 +1023,7 @@ test('markup contract fixtures', async (context) => {
       ),
     overview: ({ source, alternatives }, record) =>
       checkOverviewAlternatives(source, alternatives, record),
+    overviewUsage: ({ source }, record) => checkOverviewUsage(source, record),
     openingComments: ({ source, names }, record) =>
       checkTwig(source, names, record),
     twig: ({ source, props }, record) =>
