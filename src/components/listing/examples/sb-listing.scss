@@ -1,0 +1,18 @@
+@use '../../../base' as *;
+
+.sb-listing-form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: space(12) space(16);
+  align-items: end;
+
+  > .form-item {
+    flex: 1 1 9rem;
+    min-inline-size: 0;
+    margin: 0;
+  }
+}
+
+.sb-listing-form--sort > .form-item {
+  flex-basis: 10rem;
+}

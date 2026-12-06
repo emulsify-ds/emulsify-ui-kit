@@ -1,0 +1,252 @@
+$schema: https://git.drupalcode.org/project/drupal/-/raw/HEAD/core/assets/schemas/v1/metadata.schema.json
+name: Listing
+description: A section for search results and filtered collections with a toolbar and an empty state.
+group: Components
+status: experimental
+libraryOverrides:
+  dependencies:
+    - core/drupal
+    - core/once
+props:
+  type: object
+  properties:
+    listing__heading:
+      type: [string, 'null']
+      title: Heading
+      description: Heading for the search results or collection.
+      examples: ['Search results']
+    listing__heading_level:
+      type: [integer, 'null']
+      title: Heading level
+      description: Semantic heading level in the surrounding page.
+      enum: [2, 3, 4, 5, 6, null]
+      default: 2
+    listing__count_text:
+      type: [string, 'null']
+      title: Result count
+      description: Formatted result count supplied by the integration.
+      examples: ['42 results']
+    listing__filters_label:
+      type: [string, 'null']
+      title: Filters label
+      description: Visible label for the filter disclosure and accessible name for the filter group.
+      default: Filters
+    listing__filters_position:
+      type: [string, 'null']
+      title: Filters position
+      description: Location of the filters on wide containers.
+      enum: [top, side, null]
+      default: top
+    listing__chips:
+      type: [array, 'null']
+      title: Applied filters
+      description: Applied filter names and destinations that remove one filter at a time.
+      default: []
+      items:
+        type: object
+        properties:
+          title:
+            type: string
+            title: Filter name
+          url:
+            type: string
+            title: Removal destination
+        required: [title, url]
+    listing__chips_label:
+      type: [string, 'null']
+      title: Applied filters label
+      description: Visible and accessible name for the applied filters group.
+      default: Applied filters
+    listing__remove_label:
+      type: [string, 'null']
+      title: Remove filter label
+      description: Accessible prefix added before each removable filter name.
+      default: 'Remove filter:'
+    listing__clear_url:
+      type: [string, 'null']
+      title: Clear all destination
+      description: Optional destination that removes all applied filters.
+      examples: ['/search']
+    listing__clear_label:
+      type: [string, 'null']
+      title: Clear all label
+      description: Visible label for the link that removes all applied filters.
+      default: Clear all
+    listing__empty_heading:
+      type: [string, 'null']
+      title: Empty heading
+      description: Heading displayed when no results are present.
+      default: No results
+    listing__empty_text:
+      type: [string, 'null']
+      title: Empty text
+      description: Plain text offering a next step when no results are present.
+      default: Try changing your search or clearing a filter.
+    listing__empty_ctas:
+      type: [array, 'null']
+      title: Empty actions
+      description: Up to two destinations that help readers recover from the empty state.
+      default: []
+      maxItems: 2
+      items:
+        type: object
+        properties:
+          content:
+            type: string
+            title: Label
+            description: Visible link text describing the destination.
+          url:
+            type: string
+            title: URL
+            description: Destination of the action.
+          icon:
+            type: [string, 'null']
+            title: Icon
+            description: Optional decorative icon name.
+          icon_position:
+            type: [string, 'null']
+            title: Icon position
+            description: Side of the label to place the icon.
+            enum: [left, right, null]
+        required: [content, url]
+    listing__base_class:
+      type:
+        - string
+        - 'null'
+      title: Base class
+      description: Replaces the component’s own BEM classes for theme styling.
+      default: listing
+    listing__blockname:
+      type:
+        - string
+        - 'null'
+      title: Parent block
+      description: Nests the component under a parent BEM block and retains its base class.
+    listing__modifiers:
+      type:
+        - array
+        - 'null'
+      title: Modifiers
+      description: BEM modifiers for the component.
+      items:
+        type: string
+    listing__additional_classes:
+      type:
+        - array
+        - 'null'
+      title: Additional classes
+      description: Extra class names for the component.
+      items:
+        type: string
+    listing__attributes:
+      type:
+        - object
+        - 'null'
+      title: Attributes
+      description: Plain map of caller attributes for the outermost element.
+    listing__width:
+      type:
+        - string
+        - 'null'
+      title: Width
+      description: Maximum inline size of the inner wrapper.
+      enum:
+        - narrow
+        - content
+        - wide
+        - full
+        - null
+      default: content
+    listing__theme:
+      type:
+        - string
+        - 'null'
+      title: Theme
+      description: >-
+        Named theme such as cast-iron, sea-salt, blue-plate, or pilot-light.
+        Leaving both theme props unset inherits the surrounding theme.
+      default: null
+    listing__theme__variation:
+      type:
+        - string
+        - 'null'
+      title: Theme variation
+      description: >-
+        Color variation for the chosen theme. A named theme defaults to light,
+        and a variation alone uses Cast Iron.
+      enum:
+        - light
+        - dark
+        - null
+      default: null
+    listing__bg_color:
+      type:
+        - boolean
+        - 'null'
+      title: Background
+      description: Paint the active theme background on the outer wrapper.
+      default: false
+    listing__spacing:
+      type:
+        - string
+        - 'null'
+      title: Spacing
+      description: >-
+        Section padding multiplier. An edge variant applies that multiplier to
+        the named edge, with normal padding on the opposite edge.
+      default: one
+      enum:
+        - none
+        - quarter
+        - half
+        - one
+        - two
+        - three
+        - four
+        - none-top
+        - quarter-top
+        - half-top
+        - one-top
+        - two-top
+        - three-top
+        - four-top
+        - none-bottom
+        - quarter-bottom
+        - half-bottom
+        - one-bottom
+        - two-bottom
+        - three-bottom
+        - four-bottom
+        - null
+    listing__id:
+      type:
+        - string
+        - integer
+        - 'null'
+      title: Anchor suffix
+      description: Stable page-unique suffix for the section anchor and optional filter disclosure.
+      default: null
+    listing__container__modifiers:
+      type:
+        - array
+        - 'null'
+      title: Wrapper modifiers
+      description: BEM modifier names for the container.
+      items:
+        type: string
+slots:
+  listing__filters_content:
+    title: Filters
+    description: Rendered content, such as a filter form with an Apply button; not formatted.
+  listing__sort_content:
+    title: Sort
+    description: Rendered content, such as a separate sort form with an Apply button; not formatted.
+  listing__results_content:
+    title: Results
+    description: Rendered content, such as a list or grid of results; not formatted.
+  listing__pager_content:
+    title: Pager
+    description: Rendered content, such as a Pager; not formatted.
+  listing__empty_content:
+    title: Custom empty state
+    description: Rendered content that replaces the fallback empty state; not formatted.
