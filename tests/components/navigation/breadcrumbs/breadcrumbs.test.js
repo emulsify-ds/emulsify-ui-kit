@@ -20,7 +20,13 @@ test('renders an ordered, labelled trail with one current page', () => {
       { url: '/events/workshops', text: 'Workshops' },
     ],
   });
-  expect(nav.matches('nav[aria-label="Breadcrumb"]')).toBe(true);
+  expect(nav.matches('nav.base-menu[aria-label="Breadcrumb"]')).toBe(true);
+  expect(
+    nav.querySelector(
+      ':scope > ol.breadcrumbs__list.base-menu__list[role="list"]',
+    ),
+  ).not.toBeNull();
+  expect(nav.hasAttribute('id')).toBe(false);
   expect(nav.querySelectorAll('ol > li')).toHaveLength(3);
   expect(
     [...nav.querySelectorAll('a')].map((link) => link.getAttribute('href')),

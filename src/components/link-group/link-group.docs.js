@@ -16,6 +16,8 @@ Use Social Navigation when the navigation landmark lists social profiles with te
 
 ## Anatomy & composition
 
+A labelled Link Group supplies its CTA list items to Base Navigation.
+
 An optional heading and introduction precede an unordered list of CTA links. Supply the list data or replace the generated list items with a slot.
 
 ## Variants

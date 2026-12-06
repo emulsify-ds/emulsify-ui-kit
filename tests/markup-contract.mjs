@@ -58,6 +58,54 @@ export function checkTwigAttributes(source, props, issue) {
   }
 }
 
+export function checkNavigationLandmarks(source, issue) {
+  const bindings = new Map();
+  const elementExpressions = [];
+  const markup = source
+    .replace(/<!--[\s\S]*?-->/g, '')
+    .replace(twigTag, (_match, tag, expression, index, template) => {
+      if (tag === '{' && template[index - 1] === '<') {
+        elementExpressions.push(expression);
+      } else if (tag === '%') {
+        const assignment = /^\s*set\s+(\w+)\s*=([\s\S]+)/.exec(expression);
+        if (assignment) {
+          const [, variable, value] = assignment;
+          const values = bindings.get(variable) ?? [];
+          values.push(value);
+          bindings.set(variable, values);
+        }
+      }
+      if (tag !== '#') {
+        // Layout's nav option is for callers outside the component library.
+        const containerElement =
+          /\bcontainer__element['"]?\s*:\s*([^,}\n]+)/.exec(expression);
+        if (containerElement) elementExpressions.push(containerElement[1]);
+      }
+      return ' ';
+    });
+
+  function referencesNav(expression, visited = new Set()) {
+    const tokens =
+      expression.match(new RegExp(`${quoted.source}|\\b[a-z_]\\w*\\b`, 'gi')) ??
+      [];
+    return tokens.some((token) => {
+      if (/^['"]nav['"]$/i.test(token)) return true;
+      if (visited.has(token)) return false;
+      visited.add(token);
+      return bindings
+        .get(token)
+        ?.some((value) => referencesNav(value, visited));
+    });
+  }
+
+  if (
+    /<nav(?=[\s/>])/i.test(markup) ||
+    elementExpressions.some((expression) => referencesNav(expression))
+  ) {
+    issue("render navigation landmarks through 'emulsify-ui-kit:base'");
+  }
+}
+
 export function checkBaseClass(props, block, issue) {
   const name = `${block}__base_class`;
   const prop = props[name];

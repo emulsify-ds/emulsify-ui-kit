@@ -9,7 +9,11 @@ export default {
 
 Pager helps users move through a list of results spread across several pages.
 
+Use Breadcrumbs when the links describe the current page’s location in the site hierarchy.
+
 ## Anatomy & composition
+
+Pager supplies its page links and controls to Base Navigation.
 
 A navigation landmark contains optional first and previous links, numbered pages, and optional next and last links.
 

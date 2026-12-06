@@ -12,7 +12,7 @@ import {
 import schema from './main.component.yml';
 import docs from './main.docs.js';
 import template from './main.twig';
-import '../base/menu-toggle/menu-toggle.js';
+import '../base/base.js';
 import './main.js';
 
 const widthControls = createContainerWidthControls({

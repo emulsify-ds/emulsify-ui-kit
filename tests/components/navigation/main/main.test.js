@@ -56,7 +56,7 @@ function key(element, value) {
 beforeAll(async () => {
   globalThis.Drupal = { behaviors: {} };
   globalThis.once = once;
-  await import('../../../../src/components/navigation/base/menu-toggle/menu-toggle.js');
+  await import('../../../../src/components/navigation/base/base.js');
   await import('../../../../src/components/navigation/main/main.js');
 });
 

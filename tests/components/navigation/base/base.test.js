@@ -6,7 +6,7 @@ import once from '../../../../node_modules/@drupal/once/src/once.js';
 
 import { createTwigTestRenderer } from '../../../helpers/twig.js';
 
-const { loadTemplate } = createTwigTestRenderer();
+const { compileTemplate, loadTemplate } = createTwigTestRenderer();
 const base = loadTemplate('emulsify-ui-kit:base');
 
 const items = [
@@ -39,7 +39,7 @@ function render() {
 beforeAll(async () => {
   globalThis.Drupal = { behaviors: {} };
   globalThis.once = once;
-  await import('../../../../src/components/navigation/base/menu-toggle/menu-toggle.js');
+  await import('../../../../src/components/navigation/base/base.js');
 });
 
 afterEach(() => {
@@ -59,11 +59,13 @@ test('renders a named native list with stable disclosure relationships before en
   expect(menu.dataset.example).toBe('visits');
   expect(rootPanel.id).toBe('information--panel');
   expect(rootPanel.firstElementChild.tagName).toBe('OL');
+  expect(rootPanel.firstElementChild.getAttribute('role')).toBe('list');
   expect(menu.querySelector('[aria-current="page"]').textContent).toBe(
     'Browse',
   );
   expect(submenu.id).toBe('information--key-visit--submenu');
   expect(submenu.tagName).toBe('UL');
+  expect(submenu.getAttribute('role')).toBe('list');
   expect(submenu.querySelector('a').getAttribute('href')).toBe('/hours');
   expect(
     submenuToggle.closest('li').querySelector('.js-menu__fallback-label')
@@ -73,6 +75,53 @@ test('renders a named native list with stable disclosure relationships before en
   expect(submenuToggle.hidden).toBe(true);
   expect(rootPanel.hidden).toBe(false);
   expect(submenu.hidden).toBe(false);
+});
+
+test('renders a landmark with caller-supplied items, list attributes, and optional slots', () => {
+  const template = compileTemplate(`
+    {% set prefix %}<h2 id="resources-heading">Resources</h2>{% endset %}
+    {% set suffix %}<p>Find more resources at the library.</p>{% endset %}
+    {% set custom_items %}<li>Resource link</li>{% endset %}
+    {{ include('emulsify-ui-kit:base', {
+      base__label: 'Unused fallback',
+      base__base_class: 'resources',
+      base__attributes: { 'aria-labelledby': 'resources-heading' },
+      base__list_attributes: { class: ['resources__list'], 'data-example': 'resources' },
+      base__items: items,
+      base__items_content: custom_items,
+      base__prefix_content: prefix,
+      base__suffix_content: suffix,
+    }, with_context: false) }}
+  `);
+  document.body.innerHTML = template.render({ items });
+  const nav = document.querySelector('nav');
+  const [heading, list, suffix] = nav.children;
+  expect(nav.getAttribute('aria-labelledby')).toBe(heading.id);
+  expect(nav.hasAttribute('aria-label')).toBe(false);
+  expect(nav.hasAttribute('id')).toBe(false);
+  expect(nav.querySelector('.js-menu__root-panel')).toBeNull();
+  expect(nav.querySelector('.js-menu__toggle')).toBeNull();
+  expect(list.matches('ul[role="list"].resources__list.base-menu__list')).toBe(
+    true,
+  );
+  expect(list.dataset.example).toBe('resources');
+  expect(list.children).toHaveLength(1);
+  expect(list.firstElementChild.textContent).toBe('Resource link');
+  expect(suffix.textContent).toBe('Find more resources at the library.');
+});
+
+test('identifies an unlinked current page and keeps the active trail', () => {
+  document.body.innerHTML = base.render({
+    base__items: [
+      { title: 'Current page', current: true, in_active_trail: true },
+    ],
+  });
+  const nav = document.querySelector('nav');
+  expect(nav.getAttribute('aria-label')).toBe('Navigation');
+  expect(
+    nav.querySelector('.menu__item--active-trail span[aria-current="page"]')
+      .textContent,
+  ).toBe('Current page');
 });
 
 test('isolates root and submenu state and restores the readable fallback on unload', () => {

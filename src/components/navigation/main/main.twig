@@ -16,17 +16,17 @@
  #}
 {% set main__attributes = main__attributes|default([]) %}
 {% set main__attributes = main__attributes|merge({'data-menu-collapse-on-overflow': 'true'}) %}
-{{ include('@components/navigation/base/menu.twig', {
-  menu__id: main__id|default('main-nav'),
-  menu__base_class: main__base_class|default('main-nav'),
-  menu__name: main__label|default('Main navigation'),
-  menu__items: main__items|default(items|default([])),
-  menu__toggle: true,
-  menu__level_toggle: true,
-  menu__toggle_label: main__toggle_label,
-  menu__submenu_label: main__submenu_label,
-  menu__blockname: main__blockname,
-  menu__modifiers: main__modifiers,
-  menu__additional_classes: main__additional_classes|default([])|merge(['js-main-nav']),
-  menu__attributes: main__attributes,
+{{ include('emulsify-ui-kit:base', {
+  base__id: main__id|default('main-nav'),
+  base__base_class: main__base_class|default('main-nav'),
+  base__label: main__label|default('Main navigation'),
+  base__items: main__items|default(items|default([])),
+  base__toggle: true,
+  base__disclosures: true,
+  base__toggle_label: main__toggle_label,
+  base__submenu_label: main__submenu_label,
+  base__blockname: main__blockname,
+  base__modifiers: main__modifiers,
+  base__additional_classes: main__additional_classes|default([])|merge(['js-main-nav']),
+  base__attributes: main__attributes,
 }, with_context: false) }}

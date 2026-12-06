@@ -50,6 +50,7 @@ export function generateComponentIndex(root = process.cwd()) {
       description: schema.description,
       group: schema.group,
       status: schema.status,
+      internal: schema.noUi === true ? true : undefined,
       path,
       props: Object.keys(properties)
         .sort()

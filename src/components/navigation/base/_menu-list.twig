@@ -1,33 +1,43 @@
 {# Recursive list renderer. Each sibling key contributes to its submenu path. #}
 {% macro render(items, options, path, level, panel_id = null) %}
   {% import _self as lists %}
-  {% if items %}
+  {% set items_content = level == 0 ? options.items_content : null %}
+  {% if items or items_content %}
     {% set used_keys = [] %}
     {% set menu__base_class = options.class %}
-    {% set menu__list_attributes = {
-      id: panel_id,
-      class: bem('menu-list', ['level-' ~ level], menu__base_class, ['base-menu__list', 'js-menu__list']),
-    } %}
-    <{{ level == 0 ? options.element : 'ul' }} {{ add_attributes(menu__list_attributes) }}>
-      {% for key, item in items %}
-        {% set item_key = item.id|default(item.key|default(key)) ~ '' %}
-        {% set stable_key = item_key matches '/^[A-Za-z0-9]+(?:[-_][A-Za-z0-9]+)*$/' and item_key not in used_keys %}
-        {% set used_keys = used_keys|merge([item_key]) %}
-        {% set item_path = path ~ '--' ~ (stable_key ? 'key-' ~ item_key : 'index-' ~ loop.index) %}
-        {% set children = item.children|default(item.below|default([])) %}
-        {% set submenu_id = children and options.disclosures ? item_path ~ '--submenu' : null %}
-        {% set submenu %}
-          {{ lists.render(children, options, item_path, level + 1, submenu_id) }}
-        {% endset %}
-        {{ include('@components/navigation/base/_menu-item.twig', {
-          menu_item: item,
-          menu_item__submenu_id: submenu_id,
-          menu_item__children_content: submenu,
-          menu__submenu_label: options.submenu_label,
-          menu__base_class: menu__base_class,
-          menu__level: level,
-        }, with_context: false) }}
-      {% endfor %}
-    </{{ level == 0 ? options.element : 'ul' }}>
+    {% set menu__list_type = level == 0 ? options.element : 'ul' %}
+    {% set menu__list_attributes = level == 0 ? options.list_attributes : [] %}
+    {% set classes = menu__list_attributes.class|default([]) %}
+    {% set classes = classes is iterable ? classes : [classes] %}
+    {% set menu__list_attributes = menu__list_attributes|merge({
+      id: panel_id|default(menu__list_attributes.id|default(null)),
+      class: bem('menu-list', ['level-' ~ level], menu__base_class, classes|merge(['base-menu__list', 'js-menu__list'])),
+      role: 'list',
+    }) %}
+    <{{ menu__list_type }} {{ add_attributes(menu__list_attributes) }}>
+      {% if items_content %}
+        {{ items_content }}
+      {% else %}
+        {% for key, item in items %}
+          {% set item_key = item.id|default(item.key|default(key)) ~ '' %}
+          {% set stable_key = item_key matches '/^[A-Za-z0-9]+(?:[-_][A-Za-z0-9]+)*$/' and item_key not in used_keys %}
+          {% set used_keys = used_keys|merge([item_key]) %}
+          {% set item_path = path ~ '--' ~ (stable_key ? 'key-' ~ item_key : 'index-' ~ loop.index) %}
+          {% set children = item.children|default(item.below|default([])) %}
+          {% set submenu_id = children and options.disclosures ? item_path ~ '--submenu' : null %}
+          {% set submenu %}
+            {{ lists.render(children, options, item_path, level + 1, submenu_id) }}
+          {% endset %}
+          {{ include('@components/navigation/base/_menu-item.twig', {
+            menu_item: item,
+            menu_item__submenu_id: submenu_id,
+            menu_item__children_content: submenu,
+            menu__submenu_label: options.submenu_label,
+            menu__base_class: menu__base_class,
+            menu__level: level,
+          }, with_context: false) }}
+        {% endfor %}
+      {% endif %}
+    </{{ menu__list_type }}>
   {% endif %}
 {% endmacro %}

@@ -1554,10 +1554,11 @@
     },
     {
       "name": "base",
-      "title": "Base Menu",
+      "title": "Base Navigation",
       "description": "A named navigation list with optional parent and submenu disclosure controls.",
       "group": "Components/Navigation",
       "status": "stable",
+      "internal": true,
       "path": "src/components/navigation/base",
       "props": [
         {
@@ -1645,6 +1646,16 @@
           "default": "Navigation"
         },
         {
+          "name": "base__list_attributes",
+          "type": [
+            "object",
+            "null"
+          ],
+          "title": "List attributes",
+          "description": "Additional attributes for the top-level list.",
+          "required": false
+        },
+        {
           "name": "base__list_type",
           "type": [
             "string",
@@ -1709,6 +1720,16 @@
           "name": "base__items_content",
           "title": "List items",
           "description": "Supply complete list items instead of rendering the menu item tree."
+        },
+        {
+          "name": "base__prefix_content",
+          "title": "Navigation prefix",
+          "description": "Content inside the landmark before the disclosure controls and list."
+        },
+        {
+          "name": "base__suffix_content",
+          "title": "Navigation suffix",
+          "description": "Content inside the landmark after the list."
         }
       ],
       "includes": [
@@ -1799,7 +1820,9 @@
         }
       ],
       "slots": [],
-      "includes": [],
+      "includes": [
+        "base"
+      ],
       "docs": "src/components/navigation/breadcrumbs/breadcrumbs.docs.js"
     },
     {
@@ -5695,6 +5718,7 @@
         }
       ],
       "includes": [
+        "base",
         "cta"
       ],
       "docs": "src/components/link-group/link-group.docs.js"
@@ -7431,7 +7455,9 @@
         }
       ],
       "slots": [],
-      "includes": [],
+      "includes": [
+        "base"
+      ],
       "docs": "src/components/navigation/pager/pager.docs.js"
     },
     {
@@ -8245,6 +8271,7 @@
         }
       ],
       "includes": [
+        "base",
         "icon"
       ],
       "docs": "src/components/navigation/social/social.docs.js"

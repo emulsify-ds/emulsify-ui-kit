@@ -1,4 +1,69 @@
 {
+  "storyFiles": [
+    {
+      "name": "allows an internal component without a story",
+      "files": ["example.docs.js"],
+      "noUi": true
+    },
+    {
+      "name": "rejects an extra story for an internal component",
+      "files": ["example.docs.js", "another.stories.js"],
+      "noUi": true,
+      "issue": "another.stories.js: remove the story"
+    },
+    {
+      "name": "requires a story for a visible component",
+      "files": ["example.docs.js"],
+      "noUi": false,
+      "issue": "example.stories.js: missing required file"
+    }
+  ],
+  "drupalAssets": [
+    {
+      "name": "allows same-name assets and ignores Storybook files and partials",
+      "files": [
+        "example.scss",
+        "example.js",
+        "example.stories.js",
+        "example.docs.js",
+        "_panel.scss",
+        "more/_detail.scss",
+        "sb-preview.scss",
+        "examples/example.js",
+        "examples/nested/story.scss"
+      ]
+    },
+    {
+      "name": "allows explicitly attached CSS and script paths",
+      "files": ["menu.scss", "disclosure/disclosure.js"],
+      "overrides": {
+        "css": { "component": { "./menu.css": {} } },
+        "js": { "disclosure/disclosure.js": {} }
+      }
+    },
+    {
+      "name": "rejects a stylesheet with a different basename",
+      "files": ["menu.scss"],
+      "issue": "Drupal will not attach menu.css"
+    },
+    {
+      "name": "rejects a script in a nested directory",
+      "files": ["child/example.js"],
+      "issue": "Drupal will not attach child/example.js"
+    },
+    {
+      "name": "requires the built name in the CSS override",
+      "files": ["menu.scss"],
+      "overrides": { "css": { "component": { "menu.scss": {} } } },
+      "issue": "Drupal will not attach menu.css"
+    },
+    {
+      "name": "checks that JS overrides retain the same-name script",
+      "files": ["example.js"],
+      "overrides": { "js": { "extra.js": {} } },
+      "issue": "Drupal will not attach example.js"
+    }
+  ],
   "storyTitle": [
     {
       "name": "checks each Storybook title segment",
@@ -343,7 +408,7 @@
     },
     {
       "name": "partials keep paths, including non-underscore templates",
-      "source": "{{ include('@components/navigation/base/menu.twig', {}, with_context: false) }}{{ include('@components/navigation/base/_menu-item.twig', {}, with_context: false) }}"
+      "source": "{{ include('@components/navigation/base/menu-toggle/menu-toggle.twig', {}, with_context: false) }}{{ include('@components/navigation/base/_menu-item.twig', {}, with_context: false) }}"
     },
     {
       "name": "Storybook templates keep namespace and relative paths",
@@ -615,6 +680,32 @@
       "name": "behavior missing the Drupal registry",
       "schema": { "libraryOverrides": { "dependencies": ["core/once"] } },
       "issue": "libraryOverrides.dependencies: core/drupal"
+    }
+  ],
+  "navigationLandmarks": [
+    {
+      "name": "rejects literal nav landmarks",
+      "source": "<NAV>Menu</NAV>",
+      "issue": "render navigation landmarks through"
+    },
+    {
+      "name": "rejects nav when an element variable can select it",
+      "source": "{% set element = labelled ? 'nav' : 'div' %}{% set tag = element %}<{{ tag }}>{{ content }}</{{ tag }}>",
+      "issue": "render navigation landmarks through"
+    },
+    {
+      "name": "rejects a nav literal in the dynamic element expression",
+      "source": "<{{ tag|default('nav') }}>",
+      "issue": "render navigation landmarks through"
+    },
+    {
+      "name": "rejects a component forwarding a nav landmark to Container",
+      "source": "{{ include('@layout/container/container.twig', {container__element: 'nav'}, with_context: false) }}",
+      "issue": "render navigation landmarks through"
+    },
+    {
+      "name": "allows a BEM name and a nav reference in comments",
+      "source": "{# <nav> #}<!-- <nav> -->{% set classes = bem('nav', [], 'tabs') %}{% set element = 'div' %}<{{ element }} {{ add_attributes(tabs__attributes) }}></{{ element }}>"
     }
   ],
   "baseClass": [

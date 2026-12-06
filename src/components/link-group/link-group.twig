@@ -29,7 +29,6 @@
 {% set link_group__base_class = link_group__base_class|default('link-group') %}
 {% set display = link_group__display == 'boxes' ? 'boxes' : 'button' %}
 {% set nav_label = link_group__nav_label|default('')|trim %}
-{% set group_element = nav_label ? 'nav' : 'div' %}
 {% set link_group__attributes = link_group__attributes|default([]) %}
 {% set link_group__attributes = link_group__attributes|merge({ 'data-link-group-display': display }) %}
 
@@ -67,15 +66,26 @@
 
 {% set group_markup %}
   {% if items_markup|trim %}
-    {% set link_group__inner_attributes = {
-      class: bem(link_group__base_class, link_group__modifiers, link_group__blockname, link_group__additional_classes|default([])|merge(link_group__blockname ? [link_group__base_class] : [])),
-      'aria-label': nav_label ?: null,
-    } %}
-    <{{ group_element }} {{ add_attributes(link_group__inner_attributes) }}>
-      {# Keep list semantics in Safari when markers are hidden. #}
-      {% set link_group__list_attributes = { class: bem('list', [], link_group__base_class), role: 'list' } %}
-      <ul {{ add_attributes(link_group__list_attributes) }}>{{ items_markup }}</ul>
-    </{{ group_element }}>
+    {% if nav_label %}
+      {{ include('emulsify-ui-kit:base', {
+        base__label: nav_label,
+        base__base_class: link_group__base_class,
+        base__blockname: link_group__blockname,
+        base__modifiers: link_group__modifiers,
+        base__additional_classes: link_group__additional_classes,
+        base__list_attributes: { class: [link_group__base_class|trim ~ '__list'] },
+        base__items_content: items_markup,
+      }, with_context: false) }}
+    {% else %}
+      {% set link_group__inner_attributes = {
+        class: bem(link_group__base_class, link_group__modifiers, link_group__blockname, link_group__additional_classes|default([])|merge(link_group__blockname ? [link_group__base_class] : [])),
+      } %}
+      <div {{ add_attributes(link_group__inner_attributes) }}>
+        {# Keep list semantics in Safari when markers are hidden. #}
+        {% set link_group__list_attributes = { class: bem('list', [], link_group__base_class), role: 'list' } %}
+        <ul {{ add_attributes(link_group__list_attributes) }}>{{ items_markup }}</ul>
+      </div>
+    {% endif %}
   {% endif %}
 {% endset %}
 

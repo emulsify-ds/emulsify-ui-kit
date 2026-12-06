@@ -10,6 +10,7 @@
  # - base__submenu_label: Text after an item title in its submenu disclosure label. Override the complete label with an item's submenu_label.
  # - base__disclosures: Collapse submenus behind their own disclosure buttons after attachment.
  # - base__list_type: Element used for the top-level list.
+ # - base__list_attributes: Additional attributes for the top-level list.
  # - base__blockname: Optional parent block for the navigation landmark.
  # - base__modifiers: Optional BEM modifiers for the navigation landmark.
  # - base__additional_classes: Extra classes for the navigation landmark.
@@ -18,24 +19,57 @@
  #
  # Slots:
  # - base__items_content: Supply complete list items instead of rendering the menu item tree.
+ # - base__prefix_content: Content inside the landmark before the disclosure controls and list.
+ # - base__suffix_content: Content inside the landmark after the list.
  #}
+{% import '@components/navigation/base/_menu-list.twig' as menu_list %}
+{% set base__base_class = base__base_class|default('menu') %}
 {% set base__attributes = base__attributes|default([]) %}
+{% set base__toggle = base__toggle is same as(true) %}
+{% set base__disclosures = base__disclosures is same as(true) %}
+{% set nav_id = base__id|default(base__attributes.id|default(base__base_class)) %}
+{% set panel_id = nav_id ~ '--panel' %}
 {% set items_content %}
   {% block base__items_content %}{{ base__items_content }}{% endblock %}
 {% endset %}
-{{ include('@components/navigation/base/menu.twig', {
-  menu__id: base__id,
-  menu__base_class: base__base_class|default('menu'),
-  menu__name: base__label,
-  menu__items: base__items,
-  menu__items_content: items_content|trim ? items_content : null,
-  menu__toggle: base__toggle,
-  menu__toggle_label: base__toggle_label,
-  menu__submenu_label: base__submenu_label,
-  menu__level_toggle: base__disclosures,
-  menu__list__type: base__list_type,
-  menu__blockname: base__blockname,
-  menu__modifiers: base__modifiers,
-  menu__additional_classes: base__additional_classes,
-  menu__attributes: base__attributes,
-}, with_context: false) }}
+{% set list %}
+  {{ menu_list.render(base__items|default([]), {
+    class: base__base_class,
+    element: base__list_type == 'ol' ? 'ol' : 'ul',
+    list_attributes: base__list_attributes|default([]),
+    disclosures: base__disclosures,
+    submenu_label: base__submenu_label,
+    items_content: items_content|trim ? items_content : null,
+  }, nav_id, 0) }}
+{% endset %}
+
+{% if list|trim %}
+  {% set classes = base__attributes.class|default([]) %}
+  {% set classes = classes is iterable ? classes : [classes] %}
+  {% set classes = base__additional_classes|default([])|merge(classes)|merge(base__blockname ? [base__base_class] : [])|merge(['base-menu', 'js-menu']) %}
+  {% set base__attributes = base__attributes|merge({
+    id: base__attributes.id|default(base__id|default(base__toggle or base__disclosures ? nav_id : null)),
+    class: bem(base__base_class, base__modifiers|default([]), base__blockname|default(''), classes),
+    'aria-label': base__attributes['aria-labelledby'] ? null : base__label|default('Navigation'),
+  }) %}
+  <nav {{ add_attributes(base__attributes) }}>
+    {% block base__prefix_content %}{{ base__prefix_content }}{% endblock %}
+    {% if base__toggle %}
+      {{ include('@components/navigation/base/menu-toggle/menu-toggle.twig', {
+        menu_toggle__label: base__toggle_label|default('Menu'),
+        menu_toggle__controls: panel_id,
+        menu_toggle__is_root: true,
+        menu_toggle__icon: 'menu',
+        menu__base_class: base__base_class,
+      }, with_context: false) }}
+      {% set base__root_panel_attributes = {
+        id: panel_id,
+        class: bem('menu-list-wrapper', ['level-0'], base__base_class, ['base-menu__panel', 'js-menu__root-panel']),
+      } %}
+      <div {{ add_attributes(base__root_panel_attributes) }}>{{ list }}</div>
+    {% else %}
+      {{ list }}
+    {% endif %}
+    {% block base__suffix_content %}{{ base__suffix_content }}{% endblock %}
+  </nav>
+{% endif %}

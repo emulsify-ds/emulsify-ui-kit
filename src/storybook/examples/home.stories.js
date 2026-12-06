@@ -6,7 +6,7 @@ import { renderTwig } from '@emulsify/core/storybook';
 import { createContainerThemeControls } from '../../util/storybookContainerControls.js';
 import template from './home.twig';
 import data from './home.yml';
-import '../../components/navigation/base/menu-toggle/menu-toggle.js';
+import '../../components/navigation/base/base.js';
 import '../../components/navigation/main/main.js';
 import '../../components/offcanvas/offcanvas.js';
 import '../../components/forms/search/search.js';

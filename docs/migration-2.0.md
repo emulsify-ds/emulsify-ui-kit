@@ -66,7 +66,7 @@ Update bookmarks, embeds, and other links to renamed Storybook entries. Use labe
 | `components-typography-list--unordered`, `components-typography-list--ordered`, `components-list--unordered`, `components-list--ordered`, `components-list--inline` | `components-list--list`. Choose Unordered or Ordered for List Type, or choose Inline for List Style. |
 | `components-logo--linked` | `components-logo--logo` with Link to Home on |
 | `components-media-box--video` | `components-media-box--media-box` with Media Type set to Video |
-| `components-navigation-base--menu` | `components-navigation-base--base` |
+| `components-navigation-base--menu` | `components-navigation-main--main` (Base Navigation is internal) |
 | `components-navigation-main--compact` | `components-navigation-main--main` with Main Menu Width set to Narrow and Long Item Titles on |
 | `components-navigation-pager--basic`, `components-navigation-pager--with-next`, `components-navigation-pager--with-previous`, `components-navigation-pager--with-both`, `components-navigation-pager--with-first-and-last` | `components-navigation-pager--pager`. Use Show Next and Show Previous independently or together. Turn on Show First and Last to add both end links. |
 | `components-offcanvas--modal` | `components-offcanvas--offcanvas` with Offcanvas Type set to Modal |
@@ -263,7 +263,7 @@ The updated Emulsify system installs and registers `./src/base/` and `./src/layo
 
 Replace includes and embeds of component main templates with quoted IDs. In the kit source, use `'emulsify-ui-kit:<name>'`, where `<name>` is the schema basename. For example, Navigation Main uses `'emulsify-ui-kit:main'`. The CLI rewrites these IDs on installation, so theme templates use IDs such as `'my_theme:main'`.
 
-Keep paths for layout primitives, partials such as `@components/navigation/base/menu.twig`, and Storybook-only templates. Keep the context isolated with `with_context: false` or `only`. Drupal now validates props on nested component IDs. Supply each required prop with the type declared in the schema.
+Keep paths for layout primitives, partials such as `@components/forms/_input.twig`, and Storybook-only templates. Keep the context isolated with `with_context: false` or `only`. Drupal now validates props on nested component IDs. Supply each required prop with the type declared in the schema.
 
 With the Emulsify WordPress 2.0.0 parent theme, register `src/components/navigation` and `src/components/forms` as component roots so short IDs such as `'my_theme:main'`, `'my_theme:form-input'`, and `'my_theme:search'` resolve. [WordPress setup](../README.md#use-the-emulsify-cli)
 
@@ -413,7 +413,7 @@ Container-based sections put these attributes on the container's outer element. 
 
 Set `<block>__blockname` to nest a component or layout primitive under a parent block. For example, `cta__blockname: 'card'` produces `card__cta` and keeps `cta` for the component's own styles. Use `<block>__additional_classes` to append classes without renaming the block.
 
-Set `<block>__base_class` to replace the component's root and element BEM names. Style the new names in the theme. Static `js-` hooks continue to work. Base and Main Navigation also keep the shared `base-menu` and `base-menu__*` classes for their common menu styles.
+Set `<block>__base_class` to replace the component's root and element BEM names. Style the new names in the theme. Static `js-` hooks continue to work. Base Navigation adds the shared `base-menu` and `base-menu__*` classes to its extenders for structural styles.
 
 #### JavaScript hooks
 
@@ -447,7 +447,7 @@ Update references on `Drupal.behaviors` and calls such as `once.remove()` in the
 | Component | Previous behavior | 2.0 behavior | Previous once key | 2.0 once key |
 | --- | --- | --- | --- | --- |
 | Accordion | `accordion` | `emulsifyAccordion` | `accordion`, `accordion-fragment`, `accordion-toggle` | `emulsify-accordion`, `emulsify-accordion-fragment`, `emulsify-accordion-toggle` |
-| Base Menu | `menuToggle` | `emulsifyMenu` | `emulsify-menu`, `emulsify-menu-toggle` | `emulsify-menu`, `emulsify-menu-toggle` |
+| Base Navigation | `menuToggle` | `emulsifyMenu` | `emulsify-menu`, `emulsify-menu-toggle` | `emulsify-menu`, `emulsify-menu-toggle` |
 | Main Navigation | `mainNav` | `emulsifyMainNav` | `emulsify-main-navigation` | `emulsify-main-nav` |
 | Search | `headerSearch` | `emulsifySearch` | `emulsify-search` | `emulsify-search` |
 | Tabs | `tabs` | `emulsifyTabs` | `emulsify-tabs` | `emulsify-tabs` |
@@ -716,12 +716,13 @@ Override `--accordion-rule-color` on the Accordion to customize its item rules. 
 - Set `offcanvas__width` to `narrow`, `content`, `wide`, or `full` for modals. Leave it null to use the local `--offcanvas-modal-width` or the 48rem default.
 - The dialog body formats headings, lists, and links through the same Base styles as Text. Check any local body typography overrides, especially where a slot already wraps the body in Text.
 
-### Navigation Base
+### Base Navigation
 
-- The Emulsify CLI lists `navigation/base`, `navigation/breadcrumbs`, `navigation/main`, `navigation/pager`, and `navigation/social` as separate entries. The default install includes all five.
-- For the Base Menu SDC, pass `base__items` and a page-unique `base__id`. Set `base__label` to name the landmark. Use `base__toggle` for the outer disclosure, `base__disclosures` for submenus, and `base__items_content` to supply complete list items. The shared `menu.twig` partial accepts `menu__items` or the legacy `items` variable, and `menu__id` for the stable menu ID.
-- Supply stable menu item keys or `id` values when possible. The menu derives disclosure IDs from the menu ID and item path. Use `menu_toggle__label` and `menu_toggle__controls` for direct uses of the toggle partial. Update scripts and styles that rely on the old wrapper expansion classes to use the button's `aria-expanded` and the panel's `hidden` state.
-- Pass each item as a plain map with `title`, a string `url`, and any children in `below`. Convert URLs and nested attribute objects in preprocess. Map `<nolink>` and `<button>` route items to an empty URL to keep their text without an anchor. Keep attributes, active states, and other item values in the map.
+- Use Main Navigation, Breadcrumbs, Pager, Social Navigation or a labelled Link Group for navigation landmarks. The CLI still installs their internal `navigation/base` dependency. Base has no Storybook story and sets `noUi: true` for page builders that honor it.
+- Replace any include of `@components/navigation/base/menu.twig` with the Base component ID in a custom extender. Map `menu__name` to `base__label`, `menu__level_toggle` to `base__disclosures`, `menu__list__type` to `base__list_type`, and `menu__items` or `items` to `base__items`. Change the other `menu__*` arguments to the `base__*` prefix. Use `base__items_content` for complete list items and replace `menu_prefix` and `menu_suffix` with `base__prefix_content` and `base__suffix_content`.
+- The root panel renders only when `base__toggle` is enabled. Update selectors that assumed a wrapper around every list or an automatically generated landmark ID. Supply a stable `base__id` for disclosure IDs, and stable item keys or IDs to preserve submenu IDs.
+- The scripts and styles move from `menu-toggle/menu-toggle.js` and `menu.scss` to `base.js` and `base.scss`. Drupal attaches them when an extender includes Base by component ID. Update external script imports. The behavior name and once keys stay the same.
+- Base retains the shared list reset, hidden-state and toggle label styles. Main Navigation owns the menu’s visual styles and the `--base-menu-toggle-background` hook. Breadcrumbs, Pager, Social Navigation and labelled Link Group retain their original BEM classes. Their landmarks gain `base-menu` and `js-menu`, and their top-level lists gain `base-menu__list`, `js-menu__list` and the extender’s `__menu-list--level-0` modifier. Breadcrumbs, Pager and labelled Link Group also gain the extender’s `__menu-list` class.
 
 ### Main Navigation
 

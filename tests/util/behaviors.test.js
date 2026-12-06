@@ -251,7 +251,7 @@ test('enhances rendered Accordion, Tabs, and Base Menu using only the shim', () 
   loadShim();
   loadScript('../../src/components/accordion/accordion.js');
   loadScript('../../src/components/tabs/tabs.js');
-  loadScript('../../src/components/navigation/base/menu-toggle/menu-toggle.js');
+  loadScript('../../src/components/navigation/base/base.js');
   finishLoading();
 
   expect(accordionToggle.hidden).toBe(false);

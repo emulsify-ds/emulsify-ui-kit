@@ -22,7 +22,12 @@ test('renders native links with visually hidden names and decorative icons', () 
   });
   const link = nav.querySelector('li a');
 
-  expect(nav.tagName).toBe('NAV');
+  expect(nav.matches('nav.base-menu')).toBe(true);
+  expect(
+    nav.querySelector(
+      ':scope > ul.social-nav__menu-list.base-menu__list[role="list"]',
+    ),
+  ).not.toBeNull();
   expect(nav.getAttribute('aria-label')).toBe('Library profiles');
   expect(nav.classList.contains('social-nav--footer')).toBe(true);
   expect(link.getAttribute('href')).toBe('/photos');
@@ -57,4 +62,20 @@ test('omits unnamed links and an empty navigation landmark', () => {
   expect(
     render({ social__items: [{ url: '/photos', icon: 'instagram' }] }),
   ).toBeNull();
+});
+
+test('passes supplied list items to Base and keeps the caller landmark attributes', () => {
+  const nav = render({
+    social__attributes: { id: 'profiles', class: 'custom' },
+    social__items: [
+      { title: 'Photo gallery', icon: 'instagram', url: '/photos' },
+    ],
+    social__items_content: '<li><a href="/community">Community</a></li>',
+  });
+
+  expect(nav.matches('nav#profiles.custom.base-menu')).toBe(true);
+  expect(nav.querySelectorAll('ul > li')).toHaveLength(1);
+  expect(nav.querySelector('ul > li > a').getAttribute('href')).toBe(
+    '/community',
+  );
 });
