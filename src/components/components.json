@@ -1,7 +1,7 @@
 {
   "version": "2.0.0",
   "componentIdFormat": "<theme machine name>:<name>",
-  "note": "An installed theme may contain only some of the components listed here.",
+  "note": "Lists component and layout contracts, including their styling API. An installed theme may contain only some of these entries.",
   "components": [
     {
       "name": "accordion",
@@ -298,7 +298,44 @@
         "text"
       ],
       "behavior": "emulsifyAccordion",
-      "docs": "src/components/accordion/accordion.docs.js"
+      "docs": "src/components/accordion/accordion.docs.js",
+      "styling": {
+        "block": "accordion",
+        "elements": [
+          "accordion__controls",
+          "accordion__controls__cta",
+          "accordion__item",
+          "accordion__item__cta",
+          "accordion__item__heading",
+          "accordion__item__panel",
+          "accordion__item__panel__inner",
+          "accordion__items"
+        ],
+        "modifiers": [
+          "accordion__item__heading--static"
+        ],
+        "dataAttributes": {
+          "data-accordion-bulk": [
+            "collapse",
+            "expand"
+          ],
+          "data-cta-variant": [
+            "clean"
+          ]
+        },
+        "customProperties": {
+          "--accordion-rule-color": "color-mix(in srgb, var(--clr-primary) 25%, transparent)"
+        },
+        "hooks": [
+          "js-accordion",
+          "js-accordion__bulk",
+          "js-accordion__controls",
+          "js-accordion__item",
+          "js-accordion__static-heading",
+          "js-accordion__toggle"
+        ],
+        "sharedClasses": []
+      }
     },
     {
       "name": "announcement",
@@ -568,7 +605,46 @@
         "icon"
       ],
       "behavior": "emulsifyAnnouncement",
-      "docs": "src/components/announcement/announcement.docs.js"
+      "docs": "src/components/announcement/announcement.docs.js",
+      "styling": {
+        "block": "announcement",
+        "elements": [
+          "announcement__actions",
+          "announcement__close",
+          "announcement__content",
+          "announcement__heading",
+          "announcement__icon-tile",
+          "announcement__text"
+        ],
+        "modifiers": [],
+        "dataAttributes": {
+          "data-announcement-dismissible": [
+            "true"
+          ],
+          "data-announcement-variant": [
+            "default",
+            "tint"
+          ],
+          "data-component-bg": [
+            "true"
+          ]
+        },
+        "customProperties": {
+          "--announcement-accent": "var(--clr-link)",
+          "--announcement-background": [
+            "color-mix(in srgb, var(--clr-link) 8%, var(--clr-background))",
+            "var(--clr-background)"
+          ],
+          "--announcement-icon-color": "var(--clr-background)"
+        },
+        "hooks": [
+          "js-announcement",
+          "js-announcement__dismiss"
+        ],
+        "sharedClasses": [
+          "visually-hidden"
+        ]
+      }
     },
     {
       "name": "aside",
@@ -718,7 +794,23 @@
         "cta",
         "detail-list"
       ],
-      "docs": "src/components/aside/aside.docs.js"
+      "docs": "src/components/aside/aside.docs.js",
+      "styling": {
+        "block": "aside",
+        "elements": [
+          "aside__actions"
+        ],
+        "modifiers": [],
+        "dataAttributes": {},
+        "customProperties": {
+          "--aside-background": "color-mix(in srgb, var(--clr-link) 5%, var(--clr-background))",
+          "--aside-border-color": "var(--clr-border)",
+          "--aside-gap": "#{space(24)}",
+          "--aside-padding": "#{space(24)}"
+        },
+        "hooks": [],
+        "sharedClasses": []
+      }
     },
     {
       "name": "audio-player",
@@ -1062,7 +1154,77 @@
       "slots": [],
       "includes": [],
       "behavior": "emulsifyAudioPlayer",
-      "docs": "src/components/audio-player/audio-player.docs.js"
+      "docs": "src/components/audio-player/audio-player.docs.js",
+      "styling": {
+        "block": "audio-player",
+        "elements": [
+          "audio-player__player",
+          "audio-player__transcript",
+          "audio-player__waveform"
+        ],
+        "modifiers": [],
+        "dataAttributes": {
+          "data-audio-player-artist": [],
+          "data-audio-player-error-text": [
+            "Unable to load audio"
+          ],
+          "data-audio-player-mute-label": [
+            "Mute"
+          ],
+          "data-audio-player-pause-label": [
+            "Pause"
+          ],
+          "data-audio-player-play-label": [
+            "Play"
+          ],
+          "data-audio-player-seek-label": [
+            "Seek"
+          ],
+          "data-audio-player-seek-value-label": [
+            "%1$s of %2$s"
+          ],
+          "data-audio-player-show-hover-time": [
+            "false",
+            "true"
+          ],
+          "data-audio-player-show-info": [
+            "false",
+            "true"
+          ],
+          "data-audio-player-show-play-button": [
+            "false",
+            "true"
+          ],
+          "data-audio-player-show-time": [
+            "false",
+            "true"
+          ],
+          "data-audio-player-title": [],
+          "data-audio-player-volume-label": [
+            "Volume"
+          ],
+          "data-audio-player-waveform-style": [
+            "bars",
+            "blocks",
+            "dots",
+            "line",
+            "mirror",
+            "seekbar"
+          ]
+        },
+        "customProperties": {
+          "--audio-player-control-color": "var(--clr-heading)",
+          "--audio-player-progress-color": "var(--clr-body)",
+          "--audio-player-waveform-color": "color-mix(in srgb, var(--clr-body), var(--clr-background))"
+        },
+        "hooks": [
+          "js-audio-player",
+          "js-audio-player__audio",
+          "js-audio-player__source",
+          "js-audio-player__waveform"
+        ],
+        "sharedClasses": []
+      }
     },
     {
       "name": "banner",
@@ -1550,7 +1712,41 @@
         "text",
         "video"
       ],
-      "docs": "src/components/banner/banner.docs.js"
+      "docs": "src/components/banner/banner.docs.js",
+      "styling": {
+        "block": "banner",
+        "elements": [
+          "banner__actions",
+          "banner__background",
+          "banner__caption",
+          "banner__content",
+          "banner__heading",
+          "banner__media",
+          "banner__overline",
+          "banner__text"
+        ],
+        "modifiers": [],
+        "dataAttributes": {
+          "data-banner-alignment": [
+            "center",
+            "left",
+            "right"
+          ],
+          "data-banner-style": [
+            "color-block",
+            "overlay"
+          ]
+        },
+        "customProperties": {
+          "--banner-gap": "0",
+          "--banner-media-position": "center top",
+          "--banner-media-radius": "var(--r-md)",
+          "--banner-panel-background": "var(--clr-background)",
+          "--container-texture-color": "color-mix(in srgb, var(--clr-body) 12%, transparent)"
+        },
+        "hooks": [],
+        "sharedClasses": []
+      }
     },
     {
       "name": "base",
@@ -1736,7 +1932,51 @@
         "cta"
       ],
       "behavior": "emulsifyMenu",
-      "docs": "src/components/navigation/base/base.docs.js"
+      "docs": "src/components/navigation/base/base.docs.js",
+      "styling": {
+        "block": "menu",
+        "elements": [
+          "menu__item",
+          "menu__item-label",
+          "menu__link",
+          "menu__menu-list",
+          "menu__menu-list-wrapper",
+          "menu__placeholder",
+          "menu__toggle"
+        ],
+        "modifiers": [
+          "menu__item--active-trail",
+          "menu__menu-list-wrapper--level-0"
+        ],
+        "dataAttributes": {
+          "data-menu-icon-only": [
+            "true"
+          ],
+          "data-menu-toggle": [
+            "root",
+            "submenu"
+          ]
+        },
+        "customProperties": {},
+        "hooks": [
+          "js-menu",
+          "js-menu__fallback-label",
+          "js-menu__link",
+          "js-menu__list",
+          "js-menu__root-panel",
+          "js-menu__toggle"
+        ],
+        "sharedClasses": [
+          "base-menu",
+          "base-menu__item",
+          "base-menu__item-label",
+          "base-menu__label",
+          "base-menu__link",
+          "base-menu__list",
+          "base-menu__panel",
+          "base-menu__toggle"
+        ]
+      }
     },
     {
       "name": "breadcrumbs",
@@ -1823,7 +2063,21 @@
       "includes": [
         "base"
       ],
-      "docs": "src/components/navigation/breadcrumbs/breadcrumbs.docs.js"
+      "docs": "src/components/navigation/breadcrumbs/breadcrumbs.docs.js",
+      "styling": {
+        "block": "breadcrumbs",
+        "elements": [
+          "breadcrumbs__item",
+          "breadcrumbs__link",
+          "breadcrumbs__list",
+          "breadcrumbs__separator"
+        ],
+        "modifiers": [],
+        "dataAttributes": {},
+        "customProperties": {},
+        "hooks": [],
+        "sharedClasses": []
+      }
     },
     {
       "name": "callout",
@@ -2086,7 +2340,24 @@
         "heading",
         "text"
       ],
-      "docs": "src/components/callout/callout.docs.js"
+      "docs": "src/components/callout/callout.docs.js",
+      "styling": {
+        "block": "callout",
+        "elements": [
+          "callout__actions",
+          "callout__copy",
+          "callout__heading",
+          "callout__overline"
+        ],
+        "modifiers": [],
+        "dataAttributes": {},
+        "customProperties": {
+          "--callout-background": "color-mix(in srgb, var(--clr-link) 5%, var(--clr-background))",
+          "--callout-radius": "var(--r-md)"
+        },
+        "hooks": [],
+        "sharedClasses": []
+      }
     },
     {
       "name": "code",
@@ -2177,7 +2448,16 @@
         }
       ],
       "includes": [],
-      "docs": "src/components/code/code.docs.js"
+      "docs": "src/components/code/code.docs.js",
+      "styling": {
+        "block": "code",
+        "elements": [],
+        "modifiers": [],
+        "dataAttributes": {},
+        "customProperties": {},
+        "hooks": [],
+        "sharedClasses": []
+      }
     },
     {
       "name": "cta",
@@ -2404,7 +2684,59 @@
         "icon"
       ],
       "behavior": "emulsifyCta",
-      "docs": "src/components/cta/cta.docs.js"
+      "docs": "src/components/cta/cta.docs.js",
+      "styling": {
+        "block": "cta",
+        "elements": [
+          "cta__icon",
+          "cta__label"
+        ],
+        "modifiers": [],
+        "dataAttributes": {
+          "data-cta-close-on-escape": [
+            "false",
+            "true"
+          ],
+          "data-cta-collapse": [
+            "hidden",
+            "until-found"
+          ],
+          "data-cta-expanded": [
+            "false",
+            "true"
+          ],
+          "data-cta-variant": [
+            "clean",
+            "link",
+            "primary",
+            "secondary"
+          ]
+        },
+        "customProperties": {
+          "--cta-background-color": [
+            "transparent",
+            "var(--clr-link)"
+          ],
+          "--cta-background-color-hover": [
+            "color-mix(in srgb, var(--clr-link) 8%, var(--clr-background))",
+            "color-mix(in srgb, var(--clr-link), var(--clr-body))"
+          ],
+          "--cta-color": [
+            "var(--clr-background)",
+            "var(--clr-link)"
+          ],
+          "--cta-color-hover": [
+            "var(--clr-background)",
+            "var(--clr-link-hover)"
+          ]
+        },
+        "hooks": [
+          "js-cta"
+        ],
+        "sharedClasses": [
+          "visually-hidden"
+        ]
+      }
     },
     {
       "name": "detail-list",
@@ -2600,7 +2932,31 @@
       "includes": [
         "icon"
       ],
-      "docs": "src/components/detail-list/detail-list.docs.js"
+      "docs": "src/components/detail-list/detail-list.docs.js",
+      "styling": {
+        "block": "detail-list",
+        "elements": [
+          "detail-list__icon",
+          "detail-list__item",
+          "detail-list__label",
+          "detail-list__label-text",
+          "detail-list__link",
+          "detail-list__list",
+          "detail-list__suffix",
+          "detail-list__value"
+        ],
+        "modifiers": [],
+        "dataAttributes": {
+          "data-detail-list-compact": [
+            "true"
+          ]
+        },
+        "customProperties": {
+          "--detail-list-rule": "var(--clr-border)"
+        },
+        "hooks": [],
+        "sharedClasses": []
+      }
     },
     {
       "name": "embed",
@@ -2902,7 +3258,26 @@
         }
       ],
       "includes": [],
-      "docs": "src/components/embed/embed.docs.js"
+      "docs": "src/components/embed/embed.docs.js",
+      "styling": {
+        "block": "embed",
+        "elements": [
+          "embed__caption",
+          "embed__media"
+        ],
+        "modifiers": [],
+        "dataAttributes": {
+          "data-embed-ratio": [
+            "1-1",
+            "16-9",
+            "4-3",
+            "custom"
+          ]
+        },
+        "customProperties": {},
+        "hooks": [],
+        "sharedClasses": []
+      }
     },
     {
       "name": "form-input",
@@ -3469,7 +3844,126 @@
         "icon"
       ],
       "behavior": "emulsifyFormInput",
-      "docs": "src/components/forms/form-input/form-input.docs.js"
+      "docs": "src/components/forms/form-input/form-input.docs.js",
+      "styling": {
+        "block": "form-input",
+        "elements": [
+          "form-input__combobox",
+          "form-input__combobox-contact",
+          "form-input__combobox-contact-description",
+          "form-input__combobox-contact-image",
+          "form-input__combobox-contact-name",
+          "form-input__combobox-handle",
+          "form-input__combobox-input",
+          "form-input__combobox-move",
+          "form-input__combobox-option",
+          "form-input__combobox-option-group",
+          "form-input__combobox-option-heading",
+          "form-input__combobox-options",
+          "form-input__combobox-remove",
+          "form-input__combobox-reorder",
+          "form-input__combobox-selected-option",
+          "form-input__combobox-validation",
+          "form-input__combobox-value",
+          "form-input__combobox-value-label",
+          "form-input__combobox-values",
+          "form-input__control",
+          "form-input__picker",
+          "form-input__picker-actions",
+          "form-input__picker-arrow",
+          "form-input__picker-button",
+          "form-input__picker-day",
+          "form-input__picker-grid",
+          "form-input__picker-heading",
+          "form-input__picker-month",
+          "form-input__picker-nav",
+          "form-input__picker-number",
+          "form-input__picker-status",
+          "form-input__picker-time",
+          "form-input__picker-time-field",
+          "form-input__picker-trigger"
+        ],
+        "modifiers": [
+          "form-input__control--contained",
+          "form-input__control--floating",
+          "form-input__picker-arrow--next",
+          "form-input__picker-arrow--previous",
+          "form-input__picker-button--apply",
+          "form-input__picker-time-field--hour",
+          "form-input__picker-time-field--minute",
+          "form-input__picker-time-field--second"
+        ],
+        "dataAttributes": {
+          "data-form-input-added-label": [
+            "Added @value."
+          ],
+          "data-form-input-dragging": [],
+          "data-form-input-drop-target": [],
+          "data-form-input-entering": [],
+          "data-form-input-invalid-label": [],
+          "data-form-input-move-earlier-label": [
+            "Move earlier"
+          ],
+          "data-form-input-move-later-label": [
+            "Move later"
+          ],
+          "data-form-input-moved-label": [
+            "@value moved to position @position of @total."
+          ],
+          "data-form-input-multiple": [],
+          "data-form-input-picker-ready": [],
+          "data-form-input-placement": [
+            "down",
+            "up"
+          ],
+          "data-form-input-remove-label": [
+            "Remove @value"
+          ],
+          "data-form-input-removed-label": [
+            "Removed @value."
+          ],
+          "data-form-input-removing": [],
+          "data-form-input-reorder-group-label": [
+            "Reorder tags"
+          ],
+          "data-form-input-reorder-label": [
+            "Reorder @value"
+          ],
+          "data-form-input-suggestions-label": [
+            "Suggestions for @label"
+          ],
+          "data-option-description": [],
+          "data-option-image": [],
+          "data-option-label": []
+        },
+        "customProperties": {
+          "--forms-control-border": "var(--forms-control-edge)"
+        },
+        "hooks": [
+          "js-form-input__combobox",
+          "js-form-input__editor",
+          "js-form-input__picker",
+          "js-form-input__picker-apply",
+          "js-form-input__picker-cancel",
+          "js-form-input__picker-day",
+          "js-form-input__picker-field",
+          "js-form-input__picker-grid",
+          "js-form-input__picker-hour",
+          "js-form-input__picker-minute",
+          "js-form-input__picker-month",
+          "js-form-input__picker-next",
+          "js-form-input__picker-previous",
+          "js-form-input__picker-second",
+          "js-form-input__picker-source",
+          "js-form-input__picker-status",
+          "js-form-input__picker-trigger"
+        ],
+        "sharedClasses": [
+          "form-item--tiles",
+          "form-radios",
+          "visually-hidden"
+        ]
+      }
     },
     {
       "name": "forms",
@@ -3553,7 +4047,59 @@
         "icon"
       ],
       "behavior": "emulsifyForms",
-      "docs": "src/components/forms/forms.docs.js"
+      "docs": "src/components/forms/forms.docs.js",
+      "styling": {
+        "block": "forms",
+        "elements": [
+          "forms__range",
+          "forms__range-value",
+          "forms__required"
+        ],
+        "modifiers": [
+          "form-item--checkboxes",
+          "form-item--error",
+          "form-item--error-message",
+          "form-item--radio",
+          "form-item--radios",
+          "form-item--tiles",
+          "form-item--warning-message"
+        ],
+        "dataAttributes": {
+          "data-forms-dragging": []
+        },
+        "customProperties": {
+          "--forms-control-border": [
+            "color-mix(in srgb, var(--clr-secondary) 70%, var(--clr-background))",
+            "var(--clr-secondary)"
+          ]
+        },
+        "hooks": [
+          "js-form-item",
+          "js-form-required",
+          "js-form-wrapper",
+          "js-forms__file",
+          "js-forms__range"
+        ],
+        "sharedClasses": [
+          "description",
+          "field-prefix",
+          "field-suffix",
+          "form-fieldset",
+          "form-item",
+          "form-item--checkbox__item",
+          "form-item--radio__item",
+          "form-item__description",
+          "form-item__dropdown",
+          "form-item__label",
+          "form-item__select",
+          "form-item__textarea",
+          "form-item__textfield",
+          "form-required",
+          "form-wrapper",
+          "option",
+          "visually-hidden"
+        ]
+      }
     },
     {
       "name": "gallery",
@@ -4054,7 +4600,117 @@
         "offcanvas"
       ],
       "behavior": "emulsifyGallery",
-      "docs": "src/components/gallery/gallery.docs.js"
+      "docs": "src/components/gallery/gallery.docs.js",
+      "styling": {
+        "block": "gallery",
+        "elements": [
+          "gallery__control",
+          "gallery__expand",
+          "gallery__heading",
+          "gallery__item",
+          "gallery__offcanvas",
+          "gallery__pager",
+          "gallery__pager-dot",
+          "gallery__slide",
+          "gallery__slider",
+          "gallery__status",
+          "gallery__text",
+          "gallery__thumbnail",
+          "gallery__toggle",
+          "gallery__toggle-state",
+          "gallery__track",
+          "gallery__viewport"
+        ],
+        "modifiers": [
+          "gallery__control--next",
+          "gallery__control--previous",
+          "gallery__pager--current-total"
+        ],
+        "dataAttributes": {
+          "data-gallery-autoplay": [
+            "false",
+            "true"
+          ],
+          "data-gallery-autoplay-delay": [],
+          "data-gallery-controls": [
+            "inline",
+            "none",
+            "stacked"
+          ],
+          "data-gallery-dot-class": [],
+          "data-gallery-image-ratio": [
+            "16:9",
+            "1:1",
+            "4:3",
+            "original"
+          ],
+          "data-gallery-initializing": [],
+          "data-gallery-keyboard-label": [
+            "Slide navigation. Use left and right arrow keys to move between slides."
+          ],
+          "data-gallery-loop": [
+            "false",
+            "true"
+          ],
+          "data-gallery-pager": [
+            "active-state",
+            "current-total",
+            "none"
+          ],
+          "data-gallery-pager-label": [
+            "Go to slide @slide"
+          ],
+          "data-gallery-playing": [
+            "false",
+            "true"
+          ],
+          "data-gallery-ready": [],
+          "data-gallery-slides-per-view": [
+            "1",
+            "2",
+            "3",
+            "4",
+            "5",
+            "6"
+          ],
+          "data-gallery-status-label": [
+            "Slide @current of @total"
+          ],
+          "data-gallery-toggle-state": [
+            "pause",
+            "play"
+          ],
+          "data-gallery-type": [
+            "grid",
+            "slider"
+          ]
+        },
+        "customProperties": {
+          "--gallery-gap": "#{space(40)}",
+          "--offcanvas-modal-width": "var(--content-width-wide, 80rem)"
+        },
+        "hooks": [
+          "js-gallery",
+          "js-gallery__dot",
+          "js-gallery__fraction-current",
+          "js-gallery__fraction-total",
+          "js-gallery__next",
+          "js-gallery__pager",
+          "js-gallery__previous",
+          "js-gallery__slide",
+          "js-gallery__slider",
+          "js-gallery__status",
+          "js-gallery__toggle",
+          "js-gallery__track",
+          "js-gallery__viewport"
+        ],
+        "sharedClasses": [
+          "swiper",
+          "swiper-slide",
+          "swiper-wrapper",
+          "visually-hidden"
+        ]
+      }
     },
     {
       "name": "header",
@@ -4405,7 +5061,35 @@
         "search"
       ],
       "behavior": "emulsifyHeader",
-      "docs": "src/components/header/header.docs.js"
+      "docs": "src/components/header/header.docs.js",
+      "styling": {
+        "block": "header",
+        "elements": [
+          "header__bar",
+          "header__branding",
+          "header__drawer",
+          "header__navigation",
+          "header__search",
+          "header__skip-link"
+        ],
+        "modifiers": [],
+        "dataAttributes": {
+          "data-component-theme": []
+        },
+        "customProperties": {
+          "--header-background": "var(--clr-background)",
+          "--header-border": "var(--clr-border)"
+        },
+        "hooks": [
+          "js-header",
+          "js-header__bar",
+          "js-header__drawer",
+          "js-header__menu",
+          "js-header__nav-drawer",
+          "js-header__nav-home"
+        ],
+        "sharedClasses": []
+      }
     },
     {
       "name": "heading",
@@ -4554,7 +5238,30 @@
       ],
       "slots": [],
       "includes": [],
-      "docs": "src/components/heading/heading.docs.js"
+      "docs": "src/components/heading/heading.docs.js",
+      "styling": {
+        "block": "heading",
+        "elements": [
+          "heading__link"
+        ],
+        "modifiers": [],
+        "dataAttributes": {
+          "data-heading-style": [
+            "display",
+            "h1",
+            "h2",
+            "h3",
+            "h4",
+            "h5",
+            "h6"
+          ]
+        },
+        "customProperties": {
+          "--heading-color": "var(--clr-heading)"
+        },
+        "hooks": [],
+        "sharedClasses": []
+      }
     },
     {
       "name": "hero",
@@ -5118,7 +5825,38 @@
         "text",
         "video"
       ],
-      "docs": "src/components/hero/hero.docs.js"
+      "docs": "src/components/hero/hero.docs.js",
+      "styling": {
+        "block": "hero",
+        "elements": [
+          "hero__actions",
+          "hero__content",
+          "hero__media",
+          "hero__text"
+        ],
+        "modifiers": [],
+        "dataAttributes": {
+          "data-hero-background-video": [
+            "true"
+          ],
+          "data-hero-height": [
+            "auto",
+            "tall"
+          ],
+          "data-hero-media-alignment": [
+            "left",
+            "right"
+          ],
+          "data-hero-media-type": [
+            "image",
+            "none",
+            "video"
+          ]
+        },
+        "customProperties": {},
+        "hooks": [],
+        "sharedClasses": []
+      }
     },
     {
       "name": "icon",
@@ -5246,7 +5984,18 @@
       ],
       "slots": [],
       "includes": [],
-      "docs": "src/components/icon/icon.docs.js"
+      "docs": "src/components/icon/icon.docs.js",
+      "styling": {
+        "block": "icon",
+        "elements": [],
+        "modifiers": [],
+        "dataAttributes": {},
+        "customProperties": {
+          "--icon-size": "#{space(24)}"
+        },
+        "hooks": [],
+        "sharedClasses": []
+      }
     },
     {
       "name": "image",
@@ -5505,7 +6254,24 @@
         }
       ],
       "includes": [],
-      "docs": "src/components/image/image.docs.js"
+      "docs": "src/components/image/image.docs.js",
+      "styling": {
+        "block": "image",
+        "elements": [
+          "image__caption",
+          "image__caption-text",
+          "image__credit",
+          "image__figure",
+          "image__link",
+          "image__media",
+          "image__picture"
+        ],
+        "modifiers": [],
+        "dataAttributes": {},
+        "customProperties": {},
+        "hooks": [],
+        "sharedClasses": []
+      }
     },
     {
       "name": "link-group",
@@ -5771,7 +6537,27 @@
         "base",
         "cta"
       ],
-      "docs": "src/components/link-group/link-group.docs.js"
+      "docs": "src/components/link-group/link-group.docs.js",
+      "styling": {
+        "block": "link-group",
+        "elements": [
+          "link-group__item",
+          "link-group__link",
+          "link-group__list"
+        ],
+        "modifiers": [],
+        "dataAttributes": {
+          "data-link-group-display": [
+            "boxes",
+            "button"
+          ]
+        },
+        "customProperties": {
+          "--link-group-box-background": "var(--clr-background)"
+        },
+        "hooks": [],
+        "sharedClasses": []
+      }
     },
     {
       "name": "list",
@@ -5872,7 +6658,24 @@
         }
       ],
       "includes": [],
-      "docs": "src/components/list/list.docs.js"
+      "docs": "src/components/list/list.docs.js",
+      "styling": {
+        "block": "list",
+        "elements": [
+          "list__item"
+        ],
+        "modifiers": [],
+        "dataAttributes": {
+          "data-list-style": [
+            "default",
+            "inline",
+            "plain"
+          ]
+        },
+        "customProperties": {},
+        "hooks": [],
+        "sharedClasses": []
+      }
     },
     {
       "name": "logo",
@@ -5985,7 +6788,24 @@
       "includes": [
         "image"
       ],
-      "docs": "src/components/logo/logo.docs.js"
+      "docs": "src/components/logo/logo.docs.js",
+      "styling": {
+        "block": "logo",
+        "elements": [
+          "logo__image",
+          "logo__link"
+        ],
+        "modifiers": [
+          "logo--footer",
+          "logo--header"
+        ],
+        "dataAttributes": {},
+        "customProperties": {
+          "--logo-max-width": "100%"
+        },
+        "hooks": [],
+        "sharedClasses": []
+      }
     },
     {
       "name": "main",
@@ -6118,7 +6938,66 @@
         "base"
       ],
       "behavior": "emulsifyMainNav",
-      "docs": "src/components/navigation/main/main.docs.js"
+      "docs": "src/components/navigation/main/main.docs.js",
+      "styling": {
+        "block": "main-nav",
+        "elements": [
+          "main-nav__item",
+          "main-nav__item-label",
+          "main-nav__link",
+          "main-nav__menu-list",
+          "main-nav__menu-list-wrapper",
+          "main-nav__placeholder",
+          "main-nav__toggle"
+        ],
+        "modifiers": [
+          "main-nav__item--active-trail",
+          "main-nav__item--level-0",
+          "main-nav__menu-list-wrapper--level-0"
+        ],
+        "dataAttributes": {
+          "data-menu-collapse-on-overflow": [
+            "true"
+          ],
+          "data-menu-icon-only": [
+            "true"
+          ],
+          "data-menu-measuring": [
+            "true"
+          ],
+          "data-menu-mode": [
+            "compact",
+            "inline"
+          ],
+          "data-menu-toggle": [
+            "root",
+            "submenu"
+          ]
+        },
+        "customProperties": {
+          "--base-menu-toggle-background": "transparent",
+          "--main-nav-panel-background": "var(--clr-background)"
+        },
+        "hooks": [
+          "js-main-nav",
+          "js-menu",
+          "js-menu__fallback-label",
+          "js-menu__link",
+          "js-menu__list",
+          "js-menu__root-panel",
+          "js-menu__toggle"
+        ],
+        "sharedClasses": [
+          "base-menu",
+          "base-menu__item",
+          "base-menu__item-label",
+          "base-menu__label",
+          "base-menu__link",
+          "base-menu__list",
+          "base-menu__panel",
+          "base-menu__toggle"
+        ]
+      }
     },
     {
       "name": "media-box",
@@ -6745,7 +7624,21 @@
         "image",
         "video"
       ],
-      "docs": "src/components/media-box/media-box.docs.js"
+      "docs": "src/components/media-box/media-box.docs.js",
+      "styling": {
+        "block": "media-box",
+        "elements": [],
+        "modifiers": [],
+        "dataAttributes": {
+          "data-media-type": [
+            "image",
+            "video"
+          ]
+        },
+        "customProperties": {},
+        "hooks": [],
+        "sharedClasses": []
+      }
     },
     {
       "name": "offcanvas",
@@ -7039,7 +7932,57 @@
         "cta"
       ],
       "behavior": "emulsifyOffcanvas",
-      "docs": "src/components/offcanvas/offcanvas.docs.js"
+      "docs": "src/components/offcanvas/offcanvas.docs.js",
+      "styling": {
+        "block": "offcanvas",
+        "elements": [
+          "offcanvas__close",
+          "offcanvas__content",
+          "offcanvas__dialog",
+          "offcanvas__header",
+          "offcanvas__heading",
+          "offcanvas__suffix",
+          "offcanvas__trigger"
+        ],
+        "modifiers": [],
+        "dataAttributes": {
+          "data-component-theme": [],
+          "data-offcanvas-direction": [
+            "bottom",
+            "left",
+            "right",
+            "top"
+          ],
+          "data-offcanvas-ready": [
+            "true"
+          ],
+          "data-offcanvas-type": [
+            "modal",
+            "pane"
+          ],
+          "data-offcanvas-width": [
+            "content",
+            "full",
+            "narrow",
+            "wide"
+          ]
+        },
+        "customProperties": {
+          "--offcanvas-backdrop": "color-mix(in srgb, var(--clr-body) 45%, transparent)",
+          "--offcanvas-background": "var(--clr-background)",
+          "--offcanvas-modal-width": "48rem",
+          "--offcanvas-pane-width": "22.5rem"
+        },
+        "hooks": [
+          "js-offcanvas",
+          "js-offcanvas__close",
+          "js-offcanvas__dialog",
+          "js-offcanvas__trigger"
+        ],
+        "sharedClasses": [
+          "visually-hidden"
+        ]
+      }
     },
     {
       "name": "page-title",
@@ -7311,7 +8254,35 @@
         "cta",
         "heading"
       ],
-      "docs": "src/components/page-title/page-title.docs.js"
+      "docs": "src/components/page-title/page-title.docs.js",
+      "styling": {
+        "block": "page-title",
+        "elements": [
+          "page-title__actions",
+          "page-title__body",
+          "page-title__breadcrumbs",
+          "page-title__copy",
+          "page-title__description",
+          "page-title__heading",
+          "page-title__media",
+          "page-title__overline",
+          "page-title__subheading"
+        ],
+        "modifiers": [],
+        "dataAttributes": {
+          "data-media-alignment": [
+            "left",
+            "right"
+          ],
+          "data-page-title-layout": [
+            "inline",
+            "stacked"
+          ]
+        },
+        "customProperties": {},
+        "hooks": [],
+        "sharedClasses": []
+      }
     },
     {
       "name": "pager",
@@ -7508,7 +8479,36 @@
       "includes": [
         "base"
       ],
-      "docs": "src/components/navigation/pager/pager.docs.js"
+      "docs": "src/components/navigation/pager/pager.docs.js",
+      "styling": {
+        "block": "pager",
+        "elements": [
+          "pager__glyph",
+          "pager__item",
+          "pager__items",
+          "pager__link"
+        ],
+        "modifiers": [
+          "pager__item--ellipsis",
+          "pager__item--first",
+          "pager__item--last",
+          "pager__item--next",
+          "pager__item--pages",
+          "pager__item--previous",
+          "pager__link--current",
+          "pager__link--first",
+          "pager__link--last",
+          "pager__link--next",
+          "pager__link--pages",
+          "pager__link--previous"
+        ],
+        "dataAttributes": {},
+        "customProperties": {},
+        "hooks": [],
+        "sharedClasses": [
+          "visually-hidden"
+        ]
+      }
     },
     {
       "name": "pull-quote",
@@ -7827,7 +8827,34 @@
       "includes": [
         "image"
       ],
-      "docs": "src/components/pull-quote/pull-quote.docs.js"
+      "docs": "src/components/pull-quote/pull-quote.docs.js",
+      "styling": {
+        "block": "pull-quote",
+        "elements": [
+          "pull-quote__caption",
+          "pull-quote__image",
+          "pull-quote__name",
+          "pull-quote__quote",
+          "pull-quote__subtitle"
+        ],
+        "modifiers": [],
+        "dataAttributes": {
+          "data-pull-quote-image": [
+            "avatar",
+            "portrait"
+          ],
+          "data-pull-quote-style": [
+            "bar",
+            "quote-mark"
+          ]
+        },
+        "customProperties": {
+          "--pull-quote-accent-color": "var(--clr-primary)",
+          "--pull-quote-text-color": "var(--clr-heading)"
+        },
+        "hooks": [],
+        "sharedClasses": []
+      }
     },
     {
       "name": "resource-list",
@@ -8046,7 +9073,24 @@
       "includes": [
         "heading"
       ],
-      "docs": "src/components/resource-list/resource-list.docs.js"
+      "docs": "src/components/resource-list/resource-list.docs.js",
+      "styling": {
+        "block": "resource-list",
+        "elements": [
+          "resource-list__date",
+          "resource-list__heading",
+          "resource-list__item",
+          "resource-list__link",
+          "resource-list__list",
+          "resource-list__meta",
+          "resource-list__type"
+        ],
+        "modifiers": [],
+        "dataAttributes": {},
+        "customProperties": {},
+        "hooks": [],
+        "sharedClasses": []
+      }
     },
     {
       "name": "search",
@@ -8229,7 +9273,31 @@
         "cta"
       ],
       "behavior": "emulsifySearch",
-      "docs": "src/components/forms/search/search.docs.js"
+      "docs": "src/components/forms/search/search.docs.js",
+      "styling": {
+        "block": "search",
+        "elements": [
+          "search__field",
+          "search__form",
+          "search__input",
+          "search__label",
+          "search__panel",
+          "search__submit",
+          "search__toggle"
+        ],
+        "modifiers": [],
+        "dataAttributes": {},
+        "customProperties": {},
+        "hooks": [
+          "js-search",
+          "js-search__input",
+          "js-search__panel",
+          "js-search__toggle"
+        ],
+        "sharedClasses": [
+          "visually-hidden"
+        ]
+      }
     },
     {
       "name": "social",
@@ -8324,7 +9392,24 @@
         "base",
         "icon"
       ],
-      "docs": "src/components/navigation/social/social.docs.js"
+      "docs": "src/components/navigation/social/social.docs.js",
+      "styling": {
+        "block": "social-nav",
+        "elements": [
+          "social-nav__icon",
+          "social-nav__item",
+          "social-nav__link",
+          "social-nav__menu-list",
+          "social-nav__text"
+        ],
+        "modifiers": [],
+        "dataAttributes": {},
+        "customProperties": {},
+        "hooks": [],
+        "sharedClasses": [
+          "visually-hidden"
+        ]
+      }
     },
     {
       "name": "stats-group",
@@ -8588,7 +9673,29 @@
         }
       ],
       "includes": [],
-      "docs": "src/components/stats-group/stats-group.docs.js"
+      "docs": "src/components/stats-group/stats-group.docs.js",
+      "styling": {
+        "block": "stats-group",
+        "elements": [
+          "stats-group__description",
+          "stats-group__item",
+          "stats-group__metric"
+        ],
+        "modifiers": [],
+        "dataAttributes": {
+          "data-stats-group-animate": [
+            "false",
+            "true"
+          ]
+        },
+        "customProperties": {
+          "--stats-group-accent": "var(--clr-link)",
+          "--stats-group-background": "color-mix(in srgb, var(--clr-link) 6%, var(--clr-background))",
+          "--stats-group-metric": "var(--clr-heading)"
+        },
+        "hooks": [],
+        "sharedClasses": []
+      }
     },
     {
       "name": "status",
@@ -8755,7 +9862,36 @@
         "icon"
       ],
       "behavior": "emulsifyStatus",
-      "docs": "src/components/status/status.docs.js"
+      "docs": "src/components/status/status.docs.js",
+      "styling": {
+        "block": "status",
+        "elements": [
+          "status__content",
+          "status__dismiss",
+          "status__icon",
+          "status__label",
+          "status__list",
+          "status__message"
+        ],
+        "modifiers": [],
+        "dataAttributes": {
+          "data-status-type": [
+            "error",
+            "info",
+            "success",
+            "warning"
+          ]
+        },
+        "customProperties": {
+          "--status-background": "color-mix(in srgb, var(--status-accent) 10%, var(--clr-background))"
+        },
+        "hooks": [
+          "js-status",
+          "js-status__dismiss",
+          "js-status__message"
+        ],
+        "sharedClasses": []
+      }
     },
     {
       "name": "table",
@@ -8916,7 +10052,31 @@
       "slots": [],
       "includes": [],
       "behavior": "emulsifyTable",
-      "docs": "src/components/table/table.docs.js"
+      "docs": "src/components/table/table.docs.js",
+      "styling": {
+        "block": "table",
+        "elements": [
+          "table__cell",
+          "table__scroll"
+        ],
+        "modifiers": [
+          "table__cell--empty"
+        ],
+        "dataAttributes": {
+          "data-table-scroll-label": [
+            "Scrollable table"
+          ]
+        },
+        "customProperties": {
+          "--table-header-background": "color-mix(in srgb, var(--clr-primary) 12%, var(--clr-background))",
+          "--table-stripe-background": "color-mix(in srgb, var(--clr-primary) 6%, var(--clr-background))"
+        },
+        "hooks": [
+          "js-table__scroll",
+          "js-table__table"
+        ],
+        "sharedClasses": []
+      }
     },
     {
       "name": "tabs",
@@ -9188,7 +10348,36 @@
         "heading"
       ],
       "behavior": "emulsifyTabs",
-      "docs": "src/components/tabs/tabs.docs.js"
+      "docs": "src/components/tabs/tabs.docs.js",
+      "styling": {
+        "block": "tabs",
+        "elements": [
+          "tabs__heading",
+          "tabs__intro",
+          "tabs__item",
+          "tabs__nav",
+          "tabs__panel",
+          "tabs__panel-heading",
+          "tabs__panels",
+          "tabs__tab"
+        ],
+        "modifiers": [],
+        "dataAttributes": {
+          "data-tabs-display": [
+            "horizontal-plain"
+          ],
+          "data-tabs-enhanced": []
+        },
+        "customProperties": {},
+        "hooks": [
+          "js-tabs",
+          "js-tabs__nav",
+          "js-tabs__panel",
+          "js-tabs__panels",
+          "js-tabs__tab"
+        ],
+        "sharedClasses": []
+      }
     },
     {
       "name": "tags",
@@ -9270,7 +10459,33 @@
       ],
       "includes": [],
       "behavior": "emulsifyTags",
-      "docs": "src/components/tags/tags.docs.js"
+      "docs": "src/components/tags/tags.docs.js",
+      "styling": {
+        "block": "tags",
+        "elements": [
+          "tags__item",
+          "tags__link"
+        ],
+        "modifiers": [],
+        "dataAttributes": {
+          "data-tag-color": [
+            "dark",
+            "green",
+            "primary",
+            "yellow"
+          ],
+          "data-tag-custom-color": []
+        },
+        "customProperties": {
+          "--tags-background": "color-mix(in srgb, var(--tags-accent, var(--clr-background)) 16%, var(--clr-background))",
+          "--tags-border-color": "var(--clr-link)",
+          "--tags-foreground": "var(--clr-body)"
+        },
+        "hooks": [
+          "js-tags__link"
+        ],
+        "sharedClasses": []
+      }
     },
     {
       "name": "teaser",
@@ -9702,7 +10917,68 @@
         "image",
         "text"
       ],
-      "docs": "src/components/teaser/teaser.docs.js"
+      "docs": "src/components/teaser/teaser.docs.js",
+      "styling": {
+        "block": "teaser",
+        "elements": [
+          "teaser__content",
+          "teaser__heading-link",
+          "teaser__image",
+          "teaser__inner",
+          "teaser__labels",
+          "teaser__media",
+          "teaser__meta",
+          "teaser__meta-item",
+          "teaser__overline",
+          "teaser__subheading",
+          "teaser__summary",
+          "teaser__summary-wrapper"
+        ],
+        "modifiers": [],
+        "dataAttributes": {
+          "data-teaser-layout": [
+            "inline",
+            "stacked"
+          ],
+          "data-teaser-media-alignment": [
+            "left",
+            "right"
+          ],
+          "data-teaser-media-shape": [
+            "circle",
+            "landscape",
+            "portrait",
+            "square"
+          ],
+          "data-teaser-style": [
+            "card",
+            "framed",
+            "minimal",
+            "postcard",
+            "spotlight"
+          ]
+        },
+        "customProperties": {
+          "--teaser-accent-color": "var(--clr-link)",
+          "--teaser-background": [
+            "color-mix(in srgb, var(--clr-primary) 10%, var(--clr-background))",
+            "transparent"
+          ],
+          "--teaser-border-color": "var(--clr-border)",
+          "--teaser-color": "var(--clr-body)",
+          "--teaser-gap": [
+            "#{space(16)}",
+            "#{space(24)}"
+          ],
+          "--teaser-padding": [
+            "#{space(16)}",
+            "#{space(24)}"
+          ],
+          "--teaser-radius": "var(--r-md)"
+        },
+        "hooks": [],
+        "sharedClasses": []
+      }
     },
     {
       "name": "text",
@@ -9940,7 +11216,18 @@
         }
       ],
       "includes": [],
-      "docs": "src/components/text/text.docs.js"
+      "docs": "src/components/text/text.docs.js",
+      "styling": {
+        "block": "text",
+        "elements": [],
+        "modifiers": [],
+        "dataAttributes": {},
+        "customProperties": {
+          "--formatted-text-color": "var(--clr-body)"
+        },
+        "hooks": [],
+        "sharedClasses": []
+      }
     },
     {
       "name": "text-with-media",
@@ -10532,7 +11819,48 @@
         "text",
         "video"
       ],
-      "docs": "src/components/text-with-media/text-with-media.docs.js"
+      "docs": "src/components/text-with-media/text-with-media.docs.js",
+      "styling": {
+        "block": "text-with-media",
+        "elements": [
+          "text-with-media__actions",
+          "text-with-media__body",
+          "text-with-media__header",
+          "text-with-media__heading",
+          "text-with-media__media",
+          "text-with-media__overline",
+          "text-with-media__text"
+        ],
+        "modifiers": [],
+        "dataAttributes": {
+          "data-component-display": [
+            "side-by-side",
+            "spotlight",
+            "text-wrap"
+          ],
+          "data-component-focus": [
+            "equal",
+            "media",
+            "text"
+          ],
+          "data-media-alignment": [
+            "left",
+            "right"
+          ],
+          "data-media-type": [
+            "image",
+            "video"
+          ]
+        },
+        "customProperties": {
+          "--grid-spacing": "#{space(40)}",
+          "--text-with-media-spotlight-background": "var(--clr-background)",
+          "--text-with-media-spotlight-overlap": "var(--text-with-media-panel-size)",
+          "--text-with-media-spotlight-shadow": "0 #{space(8)} #{space(24)} color-mix(in srgb, var(--clr-body) 20%, transparent)"
+        },
+        "hooks": [],
+        "sharedClasses": []
+      }
     },
     {
       "name": "video",
@@ -10857,7 +12185,968 @@
         "image"
       ],
       "behavior": "emulsifyVideo",
-      "docs": "src/components/video/video.docs.js"
+      "docs": "src/components/video/video.docs.js",
+      "styling": {
+        "block": "video",
+        "elements": [
+          "video__caption",
+          "video__controls",
+          "video__credit",
+          "video__figcaption",
+          "video__media",
+          "video__placeholder",
+          "video__placeholder-artwork",
+          "video__play",
+          "video__play-icon",
+          "video__play-label",
+          "video__player",
+          "video__toggle"
+        ],
+        "modifiers": [
+          "video__media--slotted"
+        ],
+        "dataAttributes": {
+          "data-video-autoplay": [
+            "true"
+          ],
+          "data-video-decorative": [
+            "true"
+          ],
+          "data-video-dismissed": [],
+          "data-video-pause-label": [
+            "Pause video"
+          ],
+          "data-video-play-label": [
+            "Play video"
+          ],
+          "data-video-playing": [],
+          "data-video-ratio": [
+            "16:9",
+            "1:1",
+            "4:3",
+            "9:16"
+          ]
+        },
+        "customProperties": {
+          "--video-backdrop": "black"
+        },
+        "hooks": [
+          "js-video",
+          "js-video__media",
+          "js-video__placeholder",
+          "js-video__play",
+          "js-video__player",
+          "js-video__toggle"
+        ],
+        "sharedClasses": [
+          "visually-hidden"
+        ]
+      }
+    }
+  ],
+  "layouts": [
+    {
+      "name": "container",
+      "title": "Container",
+      "description": "Constrains section content and applies a theme and vertical spacing.",
+      "group": "Layout",
+      "status": "stable",
+      "path": "src/layout/container",
+      "props": [
+        {
+          "name": "container__additional_classes",
+          "type": [
+            "array",
+            "null"
+          ],
+          "title": "Wrapper classes",
+          "description": "Extra class names on the wrapper.",
+          "required": false
+        },
+        {
+          "name": "container__align_intro",
+          "type": [
+            "string",
+            "null"
+          ],
+          "title": "Intro alignment",
+          "description": "Text alignment inside the introduction.",
+          "required": false,
+          "enum": [
+            "left",
+            "center",
+            "right",
+            null
+          ],
+          "default": "left"
+        },
+        {
+          "name": "container__alignment",
+          "type": [
+            "string",
+            "null"
+          ],
+          "title": "Alignment",
+          "description": "Horizontal placement of the inner wrapper.",
+          "required": false,
+          "enum": [
+            "left",
+            "center",
+            "right",
+            null
+          ],
+          "default": "center"
+        },
+        {
+          "name": "container__attributes",
+          "type": [
+            "object",
+            "null"
+          ],
+          "title": "Wrapper attributes",
+          "description": "Additional HTML attributes on the outer wrapper.",
+          "required": false
+        },
+        {
+          "name": "container__base_class",
+          "type": [
+            "string",
+            "null"
+          ],
+          "title": "Base class",
+          "description": "Optional BEM base class for the component.",
+          "required": false,
+          "default": "container"
+        },
+        {
+          "name": "container__bg_color",
+          "type": [
+            "boolean",
+            "null"
+          ],
+          "title": "Background",
+          "description": "Paint the active theme background on the outer wrapper.",
+          "required": false,
+          "default": false
+        },
+        {
+          "name": "container__blockname",
+          "type": [
+            "string",
+            "null"
+          ],
+          "title": "Parent block",
+          "description": "Parent BEM block name for the wrapper class.",
+          "required": false
+        },
+        {
+          "name": "container__element",
+          "type": [
+            "string",
+            "null"
+          ],
+          "title": "Wrapper element",
+          "description": "Semantic HTML element for the outer wrapper.",
+          "required": false,
+          "enum": [
+            "div",
+            "section",
+            "article",
+            "aside",
+            "header",
+            "footer",
+            "main",
+            "nav",
+            null
+          ],
+          "default": "div"
+        },
+        {
+          "name": "container__heading",
+          "type": [
+            "string",
+            "object",
+            "null"
+          ],
+          "title": "Heading",
+          "description": "Heading text or a render array.",
+          "required": false
+        },
+        {
+          "name": "container__heading__additional_classes",
+          "type": [
+            "array",
+            "null"
+          ],
+          "title": "Heading classes",
+          "description": "Extra class names on the intro heading.",
+          "required": false
+        },
+        {
+          "name": "container__heading__modifiers",
+          "type": [
+            "array",
+            "null"
+          ],
+          "title": "Heading modifiers",
+          "description": "BEM modifier names for the intro heading.",
+          "required": false
+        },
+        {
+          "name": "container__heading_level",
+          "type": [
+            "integer",
+            "string",
+            "null"
+          ],
+          "title": "Heading level",
+          "description": "Level of the heading in the page outline.",
+          "required": false,
+          "enum": [
+            2,
+            3,
+            4,
+            5,
+            6,
+            "2",
+            "3",
+            "4",
+            "5",
+            "6",
+            null
+          ],
+          "default": 2
+        },
+        {
+          "name": "container__id",
+          "type": [
+            "string",
+            "integer",
+            "null"
+          ],
+          "title": "Anchor suffix",
+          "description": "Stable page-unique suffix for the section anchor.",
+          "required": false,
+          "default": null
+        },
+        {
+          "name": "container__inner__additional_classes",
+          "type": [
+            "array",
+            "null"
+          ],
+          "title": "Inner classes",
+          "description": "Extra class names on the inner wrapper.",
+          "required": false
+        },
+        {
+          "name": "container__inner__attributes",
+          "type": [
+            "object",
+            "null"
+          ],
+          "title": "Inner attributes",
+          "description": "Additional HTML attributes on the inner wrapper.",
+          "required": false
+        },
+        {
+          "name": "container__inner_modifiers",
+          "type": [
+            "array",
+            "null"
+          ],
+          "title": "Inner modifiers",
+          "description": "BEM modifier names for the inner wrapper.",
+          "required": false,
+          "default": []
+        },
+        {
+          "name": "container__intro__after",
+          "type": [
+            "boolean",
+            "null"
+          ],
+          "title": "Intro follows content",
+          "description": "Place the introduction after the main content in reading order.",
+          "required": false,
+          "default": false
+        },
+        {
+          "name": "container__layout",
+          "type": [
+            "string",
+            "null"
+          ],
+          "title": "Intro layout",
+          "description": "Stack the introduction and content or lay them out side by side at the medium container breakpoint.",
+          "required": false,
+          "enum": [
+            "stacked",
+            "inline",
+            null
+          ],
+          "default": "stacked"
+        },
+        {
+          "name": "container__link__content",
+          "type": [
+            "string",
+            "null"
+          ],
+          "title": "Intro link label",
+          "description": "Descriptive label for the optional introduction link.",
+          "required": false
+        },
+        {
+          "name": "container__link__url",
+          "type": [
+            "string",
+            "null"
+          ],
+          "title": "Intro link URL",
+          "description": "Destination for the optional introduction link.",
+          "required": false
+        },
+        {
+          "name": "container__modifiers",
+          "type": [
+            "array",
+            "null"
+          ],
+          "title": "Wrapper modifiers",
+          "description": "BEM modifier names for the container.",
+          "required": false
+        },
+        {
+          "name": "container__overline",
+          "type": [
+            "string",
+            "null"
+          ],
+          "title": "Overline",
+          "description": "Short lead-in above the heading.",
+          "required": false
+        },
+        {
+          "name": "container__placeholder_text",
+          "type": [
+            "string",
+            "null"
+          ],
+          "title": "Placeholder text",
+          "description": "Text displayed when the main content slot is empty.",
+          "required": false,
+          "default": "Placeholder content"
+        },
+        {
+          "name": "container__spacing",
+          "type": [
+            "string",
+            "null"
+          ],
+          "title": "Spacing",
+          "description": "Section padding multiplier. An edge variant applies that multiplier to the named edge, with normal padding on the opposite edge.",
+          "required": false,
+          "enum": [
+            "none",
+            "quarter",
+            "half",
+            "one",
+            "two",
+            "three",
+            "four",
+            "none-top",
+            "quarter-top",
+            "half-top",
+            "one-top",
+            "two-top",
+            "three-top",
+            "four-top",
+            "none-bottom",
+            "quarter-bottom",
+            "half-bottom",
+            "one-bottom",
+            "two-bottom",
+            "three-bottom",
+            "four-bottom",
+            null
+          ],
+          "default": "one"
+        },
+        {
+          "name": "container__style",
+          "type": [
+            "string",
+            "null"
+          ],
+          "title": "Style",
+          "description": "The contained style gives the inner wrapper a themed background and inset padding.",
+          "required": false,
+          "enum": [
+            "none",
+            "contained",
+            null
+          ],
+          "default": "none"
+        },
+        {
+          "name": "container__subheading",
+          "type": [
+            "string",
+            "object",
+            "null"
+          ],
+          "title": "Subheading",
+          "description": "Supporting text or a render array placed below the heading.",
+          "required": false
+        },
+        {
+          "name": "container__text",
+          "type": [
+            "string",
+            "object",
+            "null"
+          ],
+          "title": "Intro text",
+          "description": "Trusted rich text or a render array for the introduction.",
+          "required": false
+        },
+        {
+          "name": "container__texture",
+          "type": [
+            "string",
+            "null"
+          ],
+          "title": "Background texture",
+          "description": "Decorative pattern on the container's background surface.",
+          "required": false,
+          "enum": [
+            "none",
+            "waves",
+            "blueprint",
+            "dot-grid",
+            "contour",
+            null
+          ],
+          "default": "none"
+        },
+        {
+          "name": "container__theme",
+          "type": [
+            "string",
+            "null"
+          ],
+          "title": "Theme",
+          "description": "Named theme such as cast-iron, sea-salt, blue-plate, or pilot-light. Leaving both theme props unset inherits the surrounding theme.",
+          "required": false,
+          "default": null
+        },
+        {
+          "name": "container__theme__variation",
+          "type": [
+            "string",
+            "null"
+          ],
+          "title": "Theme variation",
+          "description": "Color variation for the chosen theme. A named theme defaults to light, and a variation alone uses Cast Iron.",
+          "required": false,
+          "enum": [
+            "light",
+            "dark",
+            null
+          ],
+          "default": null
+        },
+        {
+          "name": "container__width",
+          "type": [
+            "string",
+            "null"
+          ],
+          "title": "Width",
+          "description": "Maximum inline size of the inner wrapper.",
+          "required": false,
+          "enum": [
+            "narrow",
+            "content",
+            "wide",
+            "full",
+            null
+          ],
+          "default": "content"
+        }
+      ],
+      "slots": [
+        {
+          "name": "container__content",
+          "title": "Content",
+          "description": "Main content inside the inner wrapper."
+        },
+        {
+          "name": "container__intro__link",
+          "title": "Intro link",
+          "description": "Custom link markup inside the introduction."
+        },
+        {
+          "name": "container__prefix",
+          "title": "Prefix",
+          "description": "Content before the inner wrapper."
+        },
+        {
+          "name": "container__suffix",
+          "title": "Suffix",
+          "description": "Content after the inner wrapper."
+        }
+      ],
+      "includes": [],
+      "behavior": "emulsifyContainer",
+      "docs": "src/layout/container/container.docs.js",
+      "styling": {
+        "block": "container",
+        "elements": [
+          "container__heading",
+          "container__inner",
+          "container__intro",
+          "container__link",
+          "container__overline",
+          "container__subheading",
+          "container__text"
+        ],
+        "modifiers": [
+          "container--with-bg"
+        ],
+        "dataAttributes": {
+          "data-align-container-intro": [
+            "center",
+            "left",
+            "right"
+          ],
+          "data-component-alignment": [
+            "center",
+            "left",
+            "right"
+          ],
+          "data-component-bg": [
+            "true"
+          ],
+          "data-component-layout": [
+            "inline",
+            "stacked"
+          ],
+          "data-component-spacing": [
+            "four",
+            "four-bottom",
+            "four-top",
+            "half",
+            "half-bottom",
+            "half-top",
+            "none",
+            "none-bottom",
+            "none-top",
+            "one",
+            "one-bottom",
+            "one-top",
+            "quarter",
+            "quarter-bottom",
+            "quarter-top",
+            "three",
+            "three-bottom",
+            "three-top",
+            "two",
+            "two-bottom",
+            "two-top"
+          ],
+          "data-component-style": [
+            "contained",
+            "none"
+          ],
+          "data-component-texture": [
+            "blueprint",
+            "contour",
+            "dot-grid",
+            "waves"
+          ],
+          "data-component-theme": [],
+          "data-component-width": [
+            "content",
+            "full",
+            "narrow",
+            "wide"
+          ]
+        },
+        "customProperties": {
+          "--container-texture-color": "var(--clr-texture)",
+          "--content-width": "#{map.get($breakpoints, 'lg', 'min-width')}",
+          "--content-width-full": "100%",
+          "--content-width-narrow": "#{map.get($breakpoints, 'md', 'min-width')}",
+          "--content-width-wide": "#{map.get($breakpoints, 'xl', 'min-width')}"
+        },
+        "hooks": [
+          "js-container"
+        ],
+        "sharedClasses": []
+      }
+    },
+    {
+      "name": "grid",
+      "title": "Grid",
+      "description": "A responsive layout for collections of related items.",
+      "group": "Layout",
+      "status": "stable",
+      "path": "src/layout/grid",
+      "props": [
+        {
+          "name": "grid__additional_classes",
+          "type": [
+            "array",
+            "null"
+          ],
+          "title": "Additional classes",
+          "description": "Optional classes applied to the outer grid.",
+          "required": false
+        },
+        {
+          "name": "grid__alignment",
+          "type": "string",
+          "title": "Final row alignment",
+          "description": "Horizontal alignment of items in the incomplete final row.",
+          "required": false,
+          "enum": [
+            "left",
+            "center",
+            "right"
+          ],
+          "default": "left"
+        },
+        {
+          "name": "grid__attributes",
+          "type": [
+            "object",
+            "null"
+          ],
+          "title": "Wrapper attributes",
+          "description": "Additional HTML attributes on the outer grid.",
+          "required": false
+        },
+        {
+          "name": "grid__base_class",
+          "type": [
+            "string",
+            "null"
+          ],
+          "title": "Base class",
+          "description": "Optional BEM base class for the component.",
+          "required": false,
+          "default": "grid"
+        },
+        {
+          "name": "grid__blockname",
+          "type": [
+            "string",
+            "null"
+          ],
+          "title": "Parent block",
+          "description": "Optional parent block name for a BEM element class.",
+          "required": false
+        },
+        {
+          "name": "grid__column_focus",
+          "type": [
+            "integer",
+            "null"
+          ],
+          "title": "Focused column",
+          "description": "One-based position of the wider track in a focus grid.",
+          "required": false,
+          "enum": [
+            null,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "default": null
+        },
+        {
+          "name": "grid__columns",
+          "type": "integer",
+          "title": "Columns",
+          "description": "Maximum number of columns as the available width increases.",
+          "required": false,
+          "enum": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "default": 3
+        },
+        {
+          "name": "grid__inner__additional_classes",
+          "type": [
+            "array",
+            "null"
+          ],
+          "title": "Additional inner classes",
+          "description": "Optional classes applied to the inner grid.",
+          "required": false
+        },
+        {
+          "name": "grid__inner__attributes",
+          "type": [
+            "object",
+            "null"
+          ],
+          "title": "Inner attributes",
+          "description": "Additional HTML attributes on the inner grid.",
+          "required": false
+        },
+        {
+          "name": "grid__inner__content",
+          "type": [
+            "string",
+            "null"
+          ],
+          "title": "Rendered items",
+          "description": "Pre-rendered Twig markup for direct grid children.",
+          "required": false,
+          "default": null
+        },
+        {
+          "name": "grid__items",
+          "type": [
+            "array",
+            "null"
+          ],
+          "title": "Placeholder items",
+          "description": "Example labels for a grid preview.",
+          "required": false
+        },
+        {
+          "name": "grid__last_item_alignment",
+          "type": "string",
+          "title": "Last item alignment",
+          "description": "Use a directional value to give the last item its own row.",
+          "required": false,
+          "enum": [
+            "none",
+            "left",
+            "center",
+            "right"
+          ],
+          "default": "none"
+        },
+        {
+          "name": "grid__modifiers",
+          "type": [
+            "array",
+            "null"
+          ],
+          "title": "Modifiers",
+          "description": "BEM modifiers for the outer grid.",
+          "required": false
+        },
+        {
+          "name": "grid__spacing",
+          "type": "string",
+          "title": "Spacing",
+          "description": "Gap between grid items in both directions.",
+          "required": false,
+          "enum": [
+            "none",
+            "quarter",
+            "half",
+            "one",
+            "two",
+            "three",
+            "four"
+          ],
+          "default": "one"
+        },
+        {
+          "name": "grid__type",
+          "type": "string",
+          "title": "Track type",
+          "description": "Equal tracks or a single wider track at the column ceiling.",
+          "required": false,
+          "enum": [
+            "equal",
+            "focus"
+          ],
+          "default": "equal"
+        }
+      ],
+      "slots": [
+        {
+          "name": "grid__content",
+          "title": "Items",
+          "description": "The collection of direct grid children."
+        },
+        {
+          "name": "grid__heading",
+          "title": "Heading",
+          "description": "Rendered heading for the grid."
+        },
+        {
+          "name": "grid__prefix",
+          "title": "Prefix",
+          "description": "Markup above the item tracks."
+        },
+        {
+          "name": "grid__suffix",
+          "title": "Suffix",
+          "description": "Markup below the item tracks."
+        }
+      ],
+      "includes": [],
+      "docs": "src/layout/grid/grid.docs.js",
+      "styling": {
+        "block": "grid",
+        "elements": [
+          "grid__inner"
+        ],
+        "modifiers": [],
+        "dataAttributes": {
+          "data-grid-alignment": [
+            "center",
+            "left",
+            "right"
+          ],
+          "data-grid-column-focus": [
+            "1",
+            "2",
+            "3",
+            "4",
+            "5",
+            "6"
+          ],
+          "data-grid-columns": [
+            "1",
+            "2",
+            "3",
+            "4",
+            "5",
+            "6"
+          ],
+          "data-grid-last-item-alignment": [
+            "center",
+            "left",
+            "none",
+            "right"
+          ],
+          "data-grid-spacing": [
+            "four",
+            "half",
+            "none",
+            "one",
+            "quarter",
+            "three",
+            "two"
+          ],
+          "data-grid-type": [
+            "equal",
+            "focus"
+          ]
+        },
+        "customProperties": {
+          "--grid-spacing": [
+            "#{$gap}",
+            "#{space(40)}"
+          ]
+        },
+        "hooks": [],
+        "sharedClasses": []
+      }
+    },
+    {
+      "name": "placeholder",
+      "title": "Placeholder",
+      "description": "A labeled sample area for demonstrating a layout.",
+      "group": "Layout",
+      "status": "stable",
+      "path": "src/layout/placeholder",
+      "props": [
+        {
+          "name": "placeholder__additional_classes",
+          "type": [
+            "array",
+            "null"
+          ],
+          "title": "Additional classes",
+          "description": "CSS classes to add to the outer element.",
+          "required": false
+        },
+        {
+          "name": "placeholder__attributes",
+          "type": [
+            "object",
+            "null"
+          ],
+          "title": "Attributes",
+          "description": "HTML attributes to add to the outer element.",
+          "required": false
+        },
+        {
+          "name": "placeholder__base_class",
+          "type": [
+            "string",
+            "null"
+          ],
+          "title": "Base class",
+          "description": "Optional BEM base class for the component.",
+          "required": false,
+          "default": "placeholder"
+        },
+        {
+          "name": "placeholder__blockname",
+          "type": [
+            "string",
+            "null"
+          ],
+          "title": "Parent block",
+          "description": "Parent BEM block to nest the placeholder under.",
+          "required": false
+        },
+        {
+          "name": "placeholder__modifiers",
+          "type": [
+            "array",
+            "null"
+          ],
+          "title": "Modifiers",
+          "description": "BEM modifiers for the placeholder.",
+          "required": false
+        },
+        {
+          "name": "placeholder__text",
+          "type": [
+            "string",
+            "null"
+          ],
+          "title": "Text",
+          "description": "Visible label for the sample area.",
+          "required": false,
+          "default": "Placeholder"
+        }
+      ],
+      "slots": [],
+      "includes": [],
+      "docs": "src/layout/placeholder/placeholder.docs.js",
+      "styling": {
+        "block": "placeholder",
+        "elements": [
+          "placeholder__content"
+        ],
+        "modifiers": [],
+        "dataAttributes": {},
+        "customProperties": {},
+        "hooks": [],
+        "sharedClasses": []
+      }
     }
   ]
 }
