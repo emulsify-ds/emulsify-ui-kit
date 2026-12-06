@@ -268,6 +268,8 @@ Slots and props that accept rendered content leave formatting to their contents.
 
 Text applies formatting to both its prop and its slot. Pass prose to Text. For prose within an unformatted content area, use its dedicated rich-text prop or include Text with `text__spacing: 'none'` and `text__width: 'full'`. Document each markup input as either “Trusted rich text, formatted like Text” or “Rendered content, such as other components; not formatted”.
 
+Use [Process List](src/components/process-list/process-list.docs.js) to give numbered steps or dated milestones their own headings. Use [Summary Box](src/components/summary-box/summary-box.docs.js) to highlight key points in a named region within the main content. The rich-text props use Base prose formatting. Rendered items and body slots keep their own styles.
+
 Teaser places its primary destination on the heading. Use `teaser__file` and `teaser__links` for independent actions. Navigation is the only preset that stretches its heading link to the entire card, and its heading is its sole interactive element.
 
 Teaser styles work in both layouts. Postcard cuts plain photos on its inverse surface and Spotlight overlaps plain photos with its raised panel. Publication covers, captioned or credited images, and composed media retain their full edges. For events, pass a machine-readable `datetime` and a full localized `label` in `teaser__date`.
@@ -357,7 +359,7 @@ The global stylesheet establishes a root query container for standalone componen
 | `font-size($key)`, `font-family($key)`, `font-weight($key)`, `line-height($key)`, `letter-spacing($key)` | Use the keys from the generated maps. Each function returns the relevant custom property with a resolved fallback. |
 | `fluid-type($min-px, $max-px)` | Return a clamped size between two pixel values, interpolating from the `sm` to the `xl` viewport width. |
 | `typography($style)` | Emit the resolved declarations for a typography style from `$typography`. Set the color separately with a color role. |
-| `formatted-text` | Apply shared prose styles in `.text`, `.text-long`, `.ck-content`, `:where(.disclosure__text, .disclosure__excerpt)`, and `:where(.offcanvas__text)`. See the [content area contract](#shared-prop-contracts). |
+| `formatted-text` | Apply shared prose styles in `.text`, `.text-long`, `.ck-content`, and the scoped rich-text wrappers `.disclosure__text`, `.disclosure__excerpt`, `.offcanvas__text`, `.process-list__text`, and `.summary-box__text`. See the [content area contract](#shared-prop-contracts). |
 | `link-underline` | Apply the Base underline and its hover and focus treatment to a custom link style. |
 | `grid-tracks($tracks: 12)` | Set up a one-column grid that expands at the `md` container breakpoint, with a `--grid-spacing` gutter that falls back to `space(40)`. |
 | `grid-column($span, $start: auto, $from: 'md')` | Place an item on the tracks at the selected container breakpoint. Use `$from: none` for unconditional placement. |

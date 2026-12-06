@@ -24,6 +24,7 @@ Use Offcanvas when a button should open a named dialog as a pane or modal.
 ### When not to use
 
 - Show essential instructions in Text so readers can see them immediately.
+- Use Process List for a sequence of steps or dated milestones that should stay visible.
 - Use Disclosures for a few short sections without their own headings.
 - Use Tabs when readers should switch between one panel at a time.
 - Use Offcanvas when a button needs to open a named dialog.
