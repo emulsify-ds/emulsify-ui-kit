@@ -3048,7 +3048,7 @@
             "null"
           ],
           "title": "Content",
-          "description": "Trusted rich text or rendered content when the body slot is empty.",
+          "description": "Trusted rich text, formatted like Text.",
           "required": false
         },
         {
@@ -3059,7 +3059,7 @@
             "null"
           ],
           "title": "Excerpt",
-          "description": "Trusted rich text or rendered content that stays visible before a show-more control.",
+          "description": "Trusted rich text, formatted like Text, that stays visible before a show-more control.",
           "required": false
         },
         {
@@ -3155,7 +3155,7 @@
         {
           "name": "disclosure__body_content",
           "title": "Body content",
-          "description": "Content to display in place of the content prop."
+          "description": "Rendered content, such as other components; not formatted."
         }
       ],
       "includes": [
@@ -3172,7 +3172,8 @@
           "disclosure__icon",
           "disclosure__less",
           "disclosure__more",
-          "disclosure__summary"
+          "disclosure__summary",
+          "disclosure__text"
         ],
         "modifiers": [],
         "dataAttributes": {

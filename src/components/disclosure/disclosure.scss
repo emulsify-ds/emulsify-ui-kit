@@ -45,8 +45,7 @@
   @include visually-hidden;
 }
 
-.disclosure__body,
-.disclosure__excerpt {
+:where(.disclosure__text, .disclosure__excerpt) {
   @include formatted-text;
 }
 

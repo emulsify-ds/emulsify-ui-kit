@@ -35,7 +35,9 @@ test('renders a closed native disclosure with its summary first', () => {
   expect(icon.getAttribute('aria-hidden')).toBe('true');
   expect(icon.getAttribute('focusable')).toBe('false');
   expect(
-    details.querySelector('.disclosure__body a').getAttribute('href'),
+    details
+      .querySelector('.disclosure__body > .disclosure__text > p > a')
+      .getAttribute('href'),
   ).toBe('/help');
 });
 
@@ -127,6 +129,9 @@ test('renders the caller’s labels as text and takes composed body content from
     'sur <em>les frais</em>',
   );
   expect(summary.querySelector('em')).toBeNull();
-  expect(body.querySelector('#fees').textContent).toBe('Lisez les critères.');
+  expect(body.querySelector(':scope > #fees').textContent).toBe(
+    'Lisez les critères.',
+  );
+  expect(body.querySelector('.disclosure__text')).toBeNull();
   expect(body.querySelector('a')).toBeNull();
 });

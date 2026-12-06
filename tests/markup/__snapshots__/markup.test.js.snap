@@ -41165,7 +41165,11 @@ exports[`src/components/disclosure/disclosure.component.yml CMS attributes 1`] =
       <div
         class="disclosure__body"
       >
-        Full-time and part-time learners can apply. Bring proof of enrollment when you submit your request.
+        <div
+          class="disclosure__text"
+        >
+          Full-time and part-time learners can apply. Bring proof of enrollment when you submit your request.
+        </div>
       </div>
     </details>
   </div>
@@ -41201,7 +41205,11 @@ exports[`src/components/disclosure/disclosure.component.yml base_class = renamed
       <div
         class="renamed__body"
       >
-        Full-time and part-time learners can apply. Bring proof of enrollment when you submit your request.
+        <div
+          class="renamed__text"
+        >
+          Full-time and part-time learners can apply. Bring proof of enrollment when you submit your request.
+        </div>
       </div>
     </details>
   </div>
@@ -41237,7 +41245,11 @@ exports[`src/components/disclosure/disclosure.component.yml blockname = parent 1
       <div
         class="disclosure__body"
       >
-        Full-time and part-time learners can apply. Bring proof of enrollment when you submit your request.
+        <div
+          class="disclosure__text"
+        >
+          Full-time and part-time learners can apply. Bring proof of enrollment when you submit your request.
+        </div>
       </div>
     </details>
   </div>
@@ -41273,7 +41285,11 @@ exports[`src/components/disclosure/disclosure.component.yml disclosure__style = 
       <div
         class="disclosure__body"
       >
-        Full-time and part-time learners can apply. Bring proof of enrollment when you submit your request.
+        <div
+          class="disclosure__text"
+        >
+          Full-time and part-time learners can apply. Bring proof of enrollment when you submit your request.
+        </div>
       </div>
     </details>
   </div>
@@ -41326,7 +41342,11 @@ exports[`src/components/disclosure/disclosure.component.yml disclosure__style = 
       <div
         class="disclosure__body"
       >
-        Full-time and part-time learners can apply. Bring proof of enrollment when you submit your request.
+        <div
+          class="disclosure__text"
+        >
+          Full-time and part-time learners can apply. Bring proof of enrollment when you submit your request.
+        </div>
       </div>
     </details>
   </div>
@@ -41362,7 +41382,11 @@ exports[`src/components/disclosure/disclosure.component.yml disclosure__style = 
       <div
         class="disclosure__body"
       >
-        Full-time and part-time learners can apply. Bring proof of enrollment when you submit your request.
+        <div
+          class="disclosure__text"
+        >
+          Full-time and part-time learners can apply. Bring proof of enrollment when you submit your request.
+        </div>
       </div>
     </details>
   </div>
@@ -41398,7 +41422,11 @@ exports[`src/components/disclosure/disclosure.component.yml schema args 1`] = `
       <div
         class="disclosure__body"
       >
-        Full-time and part-time learners can apply. Bring proof of enrollment when you submit your request.
+        <div
+          class="disclosure__text"
+        >
+          Full-time and part-time learners can apply. Bring proof of enrollment when you submit your request.
+        </div>
       </div>
     </details>
   </div>

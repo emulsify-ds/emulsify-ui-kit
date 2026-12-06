@@ -15,7 +15,7 @@ props:
     disclosure__content:
       type: [string, object, 'null']
       title: Content
-      description: Trusted rich text or rendered content when the body slot is empty.
+      description: Trusted rich text, formatted like Text.
       examples:
         - Full-time and part-time learners can apply. Bring proof of enrollment when you submit your request.
     disclosure__open:
@@ -37,7 +37,7 @@ props:
     disclosure__excerpt:
       type: [string, object, 'null']
       title: Excerpt
-      description: Trusted rich text or rendered content that stays visible before a show-more control.
+      description: Trusted rich text, formatted like Text, that stays visible before a show-more control.
       examples:
         - You may qualify for a workshop fee waiver. Eligibility depends on your enrollment and the funding available for this session. Check the requirements before applying.
     disclosure__more_label:
@@ -93,4 +93,4 @@ props:
 slots:
   disclosure__body_content:
     title: Body content
-    description: Content to display in place of the content prop.
+    description: Rendered content, such as other components; not formatted.
