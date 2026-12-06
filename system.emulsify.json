@@ -291,6 +291,12 @@
           "description": "Icon - Arrow Right"
         },
         {
+          "name": "icon-arrow-up",
+          "path": "./assets/icons/arrow-up.svg",
+          "destinationPath": "./assets/icons/arrow-up.svg",
+          "description": "Icon - Arrow Up"
+        },
+        {
           "name": "icon-calendar",
           "path": "./assets/icons/calendar.svg",
           "destinationPath": "./assets/icons/calendar.svg",
@@ -427,6 +433,12 @@
           "path": "./assets/icons/call.svg",
           "destinationPath": "./assets/icons/call.svg",
           "description": "Icon - Call"
+        },
+        {
+          "name": "icon-language",
+          "path": "./assets/icons/language.svg",
+          "destinationPath": "./assets/icons/language.svg",
+          "description": "Icon - Language"
         },
         {
           "name": "icon-link",
@@ -604,6 +616,11 @@
           "name": "navigation/jump-menu",
           "structure": "components",
           "dependency": ["callout", "heading", "hero", "media-box", "navigation/base"]
+        },
+        {
+          "name": "navigation/language",
+          "structure": "components",
+          "dependency": ["navigation/base"]
         },
         {
           "name": "navigation/main",

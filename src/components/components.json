@@ -7261,6 +7261,155 @@
       }
     },
     {
+      "name": "language",
+      "title": "Language Navigation",
+      "description": "Links to available translations of the current page.",
+      "group": "Components/Navigation",
+      "status": "experimental",
+      "path": "src/components/navigation/language",
+      "props": [
+        {
+          "name": "language__additional_classes",
+          "type": [
+            "array",
+            "null"
+          ],
+          "title": "Additional classes",
+          "description": "Extra class names for the component.",
+          "required": false
+        },
+        {
+          "name": "language__attributes",
+          "type": [
+            "object",
+            "null"
+          ],
+          "title": "Attributes",
+          "description": "Plain map of caller attributes for the outermost element.",
+          "required": false
+        },
+        {
+          "name": "language__base_class",
+          "type": [
+            "string",
+            "null"
+          ],
+          "title": "Base class",
+          "description": "Replaces the component’s own BEM classes for theme styling.",
+          "required": false,
+          "default": "language"
+        },
+        {
+          "name": "language__blockname",
+          "type": [
+            "string",
+            "null"
+          ],
+          "title": "Parent block",
+          "description": "Nests the component under a parent BEM block and retains its base class.",
+          "required": false
+        },
+        {
+          "name": "language__display",
+          "type": [
+            "string",
+            "null"
+          ],
+          "title": "Display",
+          "description": "Show a list, a single alternate link for two languages, or a dropdown.",
+          "required": false,
+          "enum": [
+            "list",
+            "toggle",
+            "dropdown",
+            null
+          ],
+          "default": "list"
+        },
+        {
+          "name": "language__id",
+          "type": [
+            "string",
+            "null"
+          ],
+          "title": "Navigation ID",
+          "description": "Stable, page-unique identifier for the navigation landmark and dropdown panel.",
+          "required": false
+        },
+        {
+          "name": "language__items",
+          "type": [
+            "array",
+            "null"
+          ],
+          "title": "Languages",
+          "description": "Available translations of the current page. Mark the current language with current.",
+          "required": false,
+          "default": []
+        },
+        {
+          "name": "language__label",
+          "type": [
+            "string",
+            "null"
+          ],
+          "title": "Landmark label",
+          "description": "Accessible name for the navigation landmark.",
+          "required": false,
+          "default": "Languages"
+        },
+        {
+          "name": "language__modifiers",
+          "type": [
+            "array",
+            "null"
+          ],
+          "title": "Modifiers",
+          "description": "BEM modifiers for the component.",
+          "required": false
+        },
+        {
+          "name": "language__toggle_label",
+          "type": [
+            "string",
+            "null"
+          ],
+          "title": "Dropdown button label",
+          "description": "Visible disclosure label. Defaults to the current language name or the landmark label.",
+          "required": false,
+          "default": null
+        }
+      ],
+      "slots": [],
+      "includes": [
+        "base"
+      ],
+      "docs": "src/components/navigation/language/language.docs.js",
+      "styling": {
+        "block": "language",
+        "elements": [
+          "language__item",
+          "language__link",
+          "language__menu-list",
+          "language__menu-list-wrapper",
+          "language__toggle"
+        ],
+        "modifiers": [
+          "language__link--current"
+        ],
+        "dataAttributes": {
+          "data-language-display": [
+            "dropdown",
+            "list",
+            "toggle"
+          ]
+        },
+        "customProperties": {},
+        "hooks": [],
+        "sharedClasses": []
+      }
+    },
+    {
       "name": "link-group",
       "title": "Link Group",
       "description": "A list of related links with optional introductory content and a named navigation landmark.",

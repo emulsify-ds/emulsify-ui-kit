@@ -1,0 +1,70 @@
+{#
+ # Links to available translations of the current page.
+ #
+ # Props:
+ # - language__items: Available translations of the current page. Mark the current language with current.
+ # - language__label: Accessible name for the navigation landmark.
+ # - language__display: Show a list, a single alternate link for two languages, or a dropdown.
+ # - language__toggle_label: Visible disclosure label. Defaults to the current language name or the landmark label.
+ # - language__id: Stable, page-unique identifier for the navigation landmark and dropdown panel.
+ # - language__base_class: Replaces the component’s own BEM classes for theme styling.
+ # - language__blockname: Nests the component under a parent BEM block and retains its base class.
+ # - language__modifiers: BEM modifiers for the component.
+ # - language__additional_classes: Extra class names for the component.
+ # - language__attributes: Plain map of caller attributes for the outermost element.
+ #}
+{% import '@base/_url.twig' as urls %}
+
+{% set language__base_class = language__base_class|default('language') %}
+{% set language__attributes = language__attributes|default([]) %}
+{% set language__label = language__label|default('Languages') %}
+{% set items = language__items|default([]) %}
+{% set current_items = [] %}
+{% set alternate_items = [] %}
+{% for item in items %}
+  {% if item.current is same as(true) %}
+    {% set current_items = current_items|merge([item]) %}
+  {% else %}
+    {% set alternate_items = alternate_items|merge([item]) %}
+  {% endif %}
+{% endfor %}
+{% set current_item = current_items|first %}
+{% set alternate = alternate_items|first %}
+{% set can_toggle = items|length == 2 and current_items|length == 1 and urls.is_safe(alternate.url, ['http', 'https']) == 'safe' %}
+{% set display = language__display == 'dropdown' ? 'dropdown' : (language__display == 'toggle' and can_toggle ? 'toggle' : 'list') %}
+
+{% set rendered_items %}
+  {% for item in display == 'toggle' ? alternate_items : items %}
+    {% set current = item.current is same as(true) %}
+    {% set url = item.url|default('')|trim %}
+    {% set href = not current and urls.is_safe(url, ['http', 'https']) == 'safe' ? url : null %}
+    {% set element = href ? 'a' : 'span' %}
+    {% set language__item_attributes = {class: bem('item', [], language__base_class)} %}
+    <li {{ add_attributes(language__item_attributes) }}>
+      {% set language__link_attributes = {
+        class: bem('link', current ? ['current'] : [], language__base_class),
+        href: href,
+        lang: item.langcode,
+        hreflang: href ? item.langcode : null,
+        'aria-current': current ? 'true' : null,
+      } %}
+      <{{ element }} {{ add_attributes(language__link_attributes) }}>{{ item.title|e }}</{{ element }}>
+    </li>
+  {% endfor %}
+{% endset %}
+
+{% if rendered_items|trim %}
+  {% set language__attributes = language__attributes|merge({'data-language-display': display}) %}
+  {{ include('emulsify-ui-kit:base', {
+    base__id: language__attributes.id|default(language__id|default(display == 'dropdown' ? 'language-navigation' : null)),
+    base__base_class: language__base_class,
+    base__blockname: language__blockname,
+    base__modifiers: language__modifiers,
+    base__additional_classes: language__additional_classes,
+    base__attributes: language__attributes,
+    base__label: language__label,
+    base__items_content: rendered_items,
+    base__toggle: display == 'dropdown',
+    base__toggle_label: language__toggle_label|default(current_item.title|default(language__label)),
+  }, with_context: false) }}
+{% endif %}

@@ -1,0 +1,64 @@
+@use '../../../base' as *;
+
+.language__menu-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: space(4);
+}
+
+.language__link {
+  display: inline-flex;
+  align-items: center;
+  box-sizing: border-box;
+  max-inline-size: 100%;
+  min-block-size: space(40);
+  padding: space(4) space(8);
+  border-radius: var(--r-sm);
+  overflow-wrap: anywhere;
+}
+
+.language__link--current {
+  font-weight: font-weight('primary-bold');
+}
+
+.language[data-language-display='dropdown'] {
+  inline-size: fit-content;
+  max-inline-size: 100%;
+
+  > .language__toggle {
+    min-block-size: space(40);
+    padding-inline: space(8);
+
+    &::before {
+      content: '';
+      flex: none;
+      inline-size: space(20);
+      block-size: space(20);
+      background-color: currentcolor;
+      mask: url('../../../../assets/icons/language.svg') center / contain
+        no-repeat;
+
+      @media (forced-colors: active) {
+        forced-color-adjust: none;
+        background-color: ButtonText;
+      }
+    }
+
+    // Base supplies the disclosure and a decorative glyph. Use a globe here.
+    > .cta__icon {
+      display: none;
+    }
+  }
+
+  > .language__menu-list-wrapper {
+    @include layer-surface;
+
+    padding: space(4);
+    border: var(--bw-sm) solid var(--clr-border);
+    border-radius: var(--r-sm);
+  }
+
+  .language__menu-list {
+    flex-direction: column;
+  }
+}

@@ -88,6 +88,16 @@ const motionStory = 'base-motion--motion';
 const motionPreview = { variations: [null] };
 const motionPanelOpen = '.js-motion-panel[data-motion-state="open"]';
 const storyStates = {
+  'components-navigation-language--language': [
+    {
+      label: 'language dropdown open',
+      args: 'language__display:dropdown',
+      trigger: '.language .js-menu__toggle',
+      updated: expanded,
+      target: '.language .js-menu__root-panel',
+      visible: true,
+    },
+  ],
   [motionStory]: [
     { ...motionPreview, label: 'motion demos' },
     {
