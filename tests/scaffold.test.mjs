@@ -57,16 +57,33 @@ test('new components meet the contract after replacing scaffold placeholders', a
     'tests/contract.test.mjs',
     'tests/components-index.test.mjs',
   ];
-  for (const flag of ['', '--section', '--behavior']) {
-    const variant = flag.slice(2) || 'plain';
-    await t.test(variant, () => {
-      const component = `scaffold-${variant}`;
+  const variants = [
+    { component: 'scaffold-plain' },
+    { component: 'scaffold-section', flag: '--section' },
+    { component: 'scaffold-behavior', flag: '--behavior' },
+    {
+      component: 'scaffold-navigation',
+      parent: 'navigation',
+      group: 'Components/Navigation',
+      flag: '--behavior',
+    },
+    {
+      component: 'scaffold-form',
+      parent: 'forms',
+      group: 'Components/Forms',
+      flag: '--section',
+    },
+  ];
+  for (const { component, parent, group = 'Components', flag } of variants) {
+    const componentPath = parent ? `${parent}/${component}` : component;
+    await t.test(componentPath, () => {
       runNode(cwd, [
         'scripts/new-component.mjs',
-        component,
+        componentPath,
         ...(flag ? [flag] : []),
       ]);
-      const componentDirectory = join(cwd, 'src/components', component);
+      const componentDirectory = join(cwd, 'src/components', componentPath);
+      const tests = `tests/components/${componentPath}/${component}.test.js`;
       const files = new Set();
       for (const filename of readdirSync(componentDirectory)) {
         const path = join(componentDirectory, filename);
@@ -86,7 +103,7 @@ test('new components meet the contract after replacing scaffold placeholders', a
       const failures = runNode(cwd, contract, 1);
       assert.deepEqual(
         [...failures.matchAll(/^not ok \d+ - (.+)$/gm)].map(([, name]) => name),
-        [`component contract: ${component}`],
+        [`component contract: ${componentPath}`],
         failures,
       );
       const reportedFiles = [
@@ -104,6 +121,23 @@ test('new components meet the contract after replacing scaffold placeholders', a
       }
       runNode(cwd, ['scripts/components-index.mjs']);
       runNode(cwd, contract);
+      const index = JSON.parse(
+        readFileSync(join(cwd, 'src/components/components.json'), 'utf8'),
+      );
+      const entry = index.components.find(({ name }) => name === component);
+      assert.equal(entry.path, `src/components/${componentPath}`);
+      assert.equal(entry.group, group);
+      assert.deepEqual(entry.includes, parent === 'navigation' ? ['base'] : []);
+      const manifest = JSON.parse(
+        readFileSync(join(cwd, 'system.emulsify.json'), 'utf8'),
+      );
+      const installed = manifest.variants
+        .flatMap(({ components }) => components)
+        .find(({ name }) => name === componentPath);
+      assert.deepEqual(
+        installed.dependency,
+        parent === 'navigation' ? ['navigation/base'] : [],
+      );
       runNode(cwd, [
         '--experimental-vm-modules',
         'node_modules/jest/bin/jest.js',
@@ -112,8 +146,9 @@ test('new components meet the contract after replacing scaffold placeholders', a
         '--runInBand',
         '--runTestsByPath',
         'tests/util/story-conventions.test.js',
+        tests,
         '--testNamePattern',
-        `src/components/${component}/`,
+        `src/components/${componentPath}/|keeps caller attributes`,
       ]);
     });
   }
