@@ -88,6 +88,23 @@ const motionStory = 'base-motion--motion';
 const motionPreview = { variations: [null] };
 const motionPanelOpen = '.js-motion-panel[data-motion-state="open"]';
 const storyStates = {
+  'components-navigation-language--language': [
+    {
+      label: 'language dropdown open',
+      args: 'language__display:dropdown',
+      trigger: '.language .js-menu__toggle',
+      updated: expanded,
+      target: '.language .js-menu__root-panel',
+      visible: true,
+    },
+  ],
+  'components-back-to-top--back-to-top': [
+    {
+      label: 'back to top after scrolling',
+      scrollTop: 600,
+      ready: '.js-back-to-top',
+    },
+  ],
   [motionStory]: [
     { ...motionPreview, label: 'motion demos' },
     {
@@ -883,6 +900,12 @@ async function audit(browser, page, baseUrl, { id, theme, state }, signal) {
   ]);
   await page.goto(url.href, { waitUntil: 'networkidle2', timeout, signal });
   await page.waitForSelector(preview, { visible: true, timeout, signal });
+  if (state?.scrollTop) {
+    await page.evaluate(
+      (top) => window.scrollTo({ top, behavior: 'instant' }),
+      state.scrollTop,
+    );
+  }
   if (state?.ready) {
     await page.waitForSelector(state.ready, { visible: true, timeout, signal });
   }

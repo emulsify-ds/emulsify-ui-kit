@@ -291,6 +291,12 @@
           "description": "Icon - Arrow Right"
         },
         {
+          "name": "icon-arrow-up",
+          "path": "./assets/icons/arrow-up.svg",
+          "destinationPath": "./assets/icons/arrow-up.svg",
+          "description": "Icon - Arrow Up"
+        },
+        {
           "name": "icon-calendar",
           "path": "./assets/icons/calendar.svg",
           "destinationPath": "./assets/icons/calendar.svg",
@@ -429,6 +435,12 @@
           "description": "Icon - Call"
         },
         {
+          "name": "icon-language",
+          "path": "./assets/icons/language.svg",
+          "destinationPath": "./assets/icons/language.svg",
+          "description": "Icon - Language"
+        },
+        {
           "name": "icon-link",
           "path": "./assets/icons/link.svg",
           "destinationPath": "./assets/icons/link.svg",
@@ -474,6 +486,11 @@
           "structure": "components",
           "dependency": [],
           "npmDependencies": { "@arraypress/waveform-player": "^2.1.0" }
+        },
+        {
+          "name": "back-to-top",
+          "structure": "components",
+          "dependency": ["icon"]
         },
         {
           "name": "banner",
@@ -604,6 +621,11 @@
           "name": "navigation/jump-menu",
           "structure": "components",
           "dependency": ["callout", "heading", "hero", "media-box", "navigation/base"]
+        },
+        {
+          "name": "navigation/language",
+          "structure": "components",
+          "dependency": ["navigation/base"]
         },
         {
           "name": "navigation/main",
