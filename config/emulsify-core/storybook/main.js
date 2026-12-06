@@ -1,23 +1,47 @@
-// Pass an empty configOverrides by default.
-const configOverrides = {};
+/**
+ * @file Configures Storybook story discovery and documentation.
+ */
 
-// Uncomment the following section to override the default Emulsify Core configuration.
-// Doing so is a complete override so no configuration from Emulsify Core's main.js will be inherited.
-// See https://storybook.js.org/docs/7/configure for details.
-// const configOverrides = {
-//   stories: [
-//     '../../../../src/**/*.stories.@(js|jsx|ts|tsx)',
-//   ],
-//   addons: [
-//     '../../../@storybook/addon-a11y',
-//     '../../../@storybook/addon-links',
-//     '../../../@storybook/addon-essentials',
-//     '../../../@storybook/addon-themes',
-//     '../../../@storybook/addon-styling-webpack'
-//   ],
-//   docs: {
-//     autodocs: true,
-//   },
-// };
+import { fileURLToPath } from 'node:url';
 
-export { configOverrides };
+export default {
+  addons: ['@storybook/addon-docs'],
+};
+
+const sourcePath = fileURLToPath(
+  new URL('../../../src/', import.meta.url),
+).replaceAll('\\', '/');
+const orderedRoots = ['base/', 'layout/', 'components/', 'storybook/'];
+
+function storyRootOrder(glob) {
+  const index = orderedRoots.findIndex(
+    (directory) =>
+      typeof glob === 'string' && glob.startsWith(`${sourcePath}${directory}`),
+  );
+  return index === -1 ? orderedRoots.length : index;
+}
+
+export function extendConfig(config) {
+  return {
+    ...config,
+    staticDirs: [
+      ...(config.staticDirs ?? []),
+      {
+        from: `${sourcePath}components/components.json`,
+        to: '/components.json',
+      },
+    ],
+    previewAnnotations: [
+      ...(config.previewAnnotations ?? []),
+      fileURLToPath(new URL('./preview.js', import.meta.url)),
+    ],
+    stories: [
+      // Core's preview owns storySort. Discover Welcome and the guides before
+      // the ordered story roots so Welcome is the default entry.
+      `${sourcePath}storybook/**/*.mdx`,
+      ...config.stories.toSorted(
+        (a, b) => storyRootOrder(a) - storyRootOrder(b),
+      ),
+    ],
+  };
+}

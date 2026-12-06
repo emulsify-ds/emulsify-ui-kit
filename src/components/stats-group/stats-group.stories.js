@@ -1,108 +1,90 @@
-import statsTwig from './stats-group.twig';
-
-import { props } from './stats-group.component.yml';
-
-const statsData = props.properties;
-
 /**
- * Storybook Definition.
+ * @file Presents the Stats Group component controls in Storybook.
  */
+
+import { renderTwig } from '@emulsify/core/storybook';
+import { argsFromSchema } from '../../util/argsFromSchema.js';
+import {
+  createContainerThemeControls,
+  createContainerWidthControls,
+} from '../../util/storybookContainerControls.js';
+import schema from './stats-group.component.yml';
+import docs from './stats-group.docs.js';
+import template from './stats-group.twig';
+
+const widthControls = createContainerWidthControls({
+  componentName: 'Stats Group',
+  defaultWidth: schema.props.properties.stats_group__width.default,
+});
+const themeControls = createContainerThemeControls({
+  componentName: 'Stats Group',
+});
+const {
+  stats_group__grid_columns,
+  stats_group__alignment,
+  stats_group__animate,
+  ...fixture
+} = argsFromSchema(schema.props);
+
 export default {
   title: 'Components/Stats Group',
-  argTypes: {
-    heading: {
-      name: 'Intro Heading',
-      type: 'string',
-    },
-    headingLevel: {
-      name: 'Heading Level',
-      control: { type: 'select' },
-      options: ['1', '2', '3', '4', '5', '6'],
-    },
-    text: {
-      name: 'Intro Text',
-      type: 'string',
-    },
-    items: {
-      name: 'Statistics',
-      control: { type: 'object' },
-    },
-    gridColumns: {
-      name: 'Column Number',
-      control: { type: 'select' },
-      options: ['1', '2', '3', '4'],
-    },
-    motion: {
-      name: 'Motion',
-      control: {
-        type: 'boolean',
-      },
-    },
-    width: {
-      name: 'Container Width',
-      control: { type: 'select' },
-      options: {
-        Compact: 'compact',
-        Standard: 'standard',
-      },
-      table: {
-        category: 'Container Controls',
-      },
-    },
-    alignment: {
-      name: 'Container Alignment',
-      control: { type: 'select' },
-      options: {
-        Left: 'left',
-        Center: 'center',
-        Right: 'right',
-      },
-      table: {
-        category: 'Container Controls',
-      },
-    },
-    backgroundColor: {
-      name: 'Background Color',
-      control: {
-        type: 'boolean',
-      },
-      table: {
-        category: 'Container Controls',
-      },
+  tags: ['autodocs'],
+  parameters: {
+    docs,
+    percy: {
+      args: { width: 'wide' },
+      additionalSnapshots: [
+        {
+          name: 'Components/Stats Group: Dark',
+          args: { themeVariation: 'dark', width: 'wide' },
+        },
+      ],
     },
   },
+  render: renderTwig(({ width, theme, themeVariation, ...args }) =>
+    template({
+      ...fixture,
+      ...args,
+      stats_group__width: width,
+      stats_group__theme: theme,
+      stats_group__theme__variation: themeVariation,
+      stats_group__bg_color: true,
+    }),
+  ),
   args: {
-    items: statsData.stats_group__items.data,
-    heading: statsData.stats_group__heading.data,
-    headingLevel: statsData.stats_group__heading_level.data,
-    text: statsData.stats_group__content.data,
-    gridColumns: '3',
-    width: 'compact',
-    alignment: 'center',
-    backgroundColor: false,
-    motion: false,
+    ...widthControls.args,
+    ...themeControls.args,
+    stats_group__grid_columns,
+    stats_group__alignment,
+    stats_group__animate,
+  },
+  argTypes: {
+    ...widthControls.argTypes,
+    ...themeControls.argTypes,
+    stats_group__grid_columns: {
+      name: 'Stats Group Columns',
+      control: {
+        type: 'select',
+        labels: { 1: '1', 2: '2', 3: '3', 4: '4', 5: '5', 6: '6' },
+      },
+      options: [1, 2, 3, 4, 5, 6],
+      table: { category: 'Appearance' },
+    },
+    stats_group__alignment: {
+      name: 'Stats Group Alignment',
+      control: {
+        type: 'select',
+        labels: { left: 'Left', center: 'Center', right: 'Right' },
+      },
+      options: ['left', 'center', 'right'],
+      table: { category: 'Appearance' },
+    },
+    stats_group__animate: {
+      name: 'Animate Numbers',
+      control: 'boolean',
+      table: { category: 'Behavior' },
+    },
   },
 };
 
-export const statsGroup = ({
-  heading,
-  headingLevel,
-  text,
-  items,
-  gridColumns,
-  width,
-  alignment,
-  backgroundColor,
-  motion,
-}) =>
-  statsTwig({
-    stats_group__heading: heading,
-    stats_group__heading_level: headingLevel,
-    stats_group__content: text,
-    stats_group__items: items,
-    stats_group__bg_color: backgroundColor,
-    stats_group__motion: motion,
-    stats_group__grid_columns: gridColumns,
-    stats_group__width: width,
-    stats_group__alignment: alignment,
-  });
+export const StatsGroup = {};

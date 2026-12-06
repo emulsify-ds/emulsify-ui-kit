@@ -1,106 +1,127 @@
 {#
-/**
- * @file
- * Theme override to display a pager.
- *
- * Available variables:
- * - items: List of pager items.
- *   The list is keyed by the following elements:
- *   - first: Item for the first page; not present on the first page of results.
- *   - previous: Item for the previous page; not present on the first page
- *     of results.
- *   - next: Item for the next page; not present on the last page of results.
- *   - last: Item for the last page; not present on the last page of results.
- *   - pages: List of pages, keyed by page number.
- *   Sub-sub elements:
- *   items.first, items.previous, items.next, items.last, and each item inside
- *   items.pages contain the following elements:
- *   - href: URL with appropriate query parameters for the item.
- *   - attributes: A keyed list of HTML attributes for the item.
- *   - text: The visible text used for the item link, such as "‹ Previous"
- *     or "Next ›".
- * - current: The page number of the current page.
- * - ellipses: If there are more pages than the quantity allows, then an
- *   ellipsis before or after the listed pages may be present.
- *   - previous: Present if the currently visible list of pages does not start
- *     at the first page.
- *   - next: Present if the visible list of pages ends before the last page.
- *
- * @see template_preprocess_pager()
- */
-#}
-{% set pager__base_class = 'pager' %}
+ # An accessible full or mini pager with numbered pages and optional edge controls.
+ #
+ # Props:
+ # - pager__items: Pager links keyed by first, previous, next, last, or page number under pages. A mini pager can supply a nested current number.
+ # - pager__current: Current page number. Defaults to the nested current number for a mini pager.
+ # - pager__ellipses: Whether to show omitted pages before or after the listed pages.
+ # - pager__label: Landmark name. Choose a distinct name when several pagers share a page.
+ # - pager__fallback_label: Accessible name when no pager landmark name is set.
+ # - pager__first_label: Accessible label for navigation to the first page.
+ # - pager__previous_label: Accessible label for navigation to the previous page.
+ # - pager__next_label: Accessible label for navigation to the next page.
+ # - pager__last_label: Accessible label for navigation to the last page.
+ # - pager__page_label: Accessible label before each page number.
+ # - pager__more_previous_label: Accessible label for omitted page numbers before the visible range.
+ # - pager__more_next_label: Accessible label for omitted page numbers after the visible range.
+ # - pager__blockname: Optional BEM parent block.
+ # - pager__modifiers: BEM modifiers for the pager wrapper.
+ # - pager__additional_classes: Additional classes for the pager wrapper.
+ # - pager__base_class: Optional BEM base class for the component.
+ # - pager__attributes: HTML attributes for the pager wrapper.
+ #}
+{% import '@base/_url.twig' as urls %}
+{% set pager_items = pager__items ?? {} %}
+{% set pager_current = (pager__current ?? pager_items.current ?? '') ~ '' %}
+{% set pager_ellipses = pager__ellipses ?? {} %}
+{% set pages = pager_items.pages|default({}) %}
+{% set page_numbers = pages|keys %}
+{% if page_numbers is empty and pager_current != '' %}
+  {% set page_numbers = [pager_current] %}
+{% endif %}
+{% set controls = {
+  first: {glyph: '«', label: pager__first_label|default('First page')},
+  previous: {glyph: '‹', label: pager__previous_label|default('Previous page'), rel: 'prev'},
+  next: {glyph: '›', label: pager__next_label|default('Next page'), rel: 'next'},
+  last: {glyph: '»', label: pager__last_label|default('Last page')},
+} %}
+{% set control_urls = {} %}
+{% for position in controls|keys %}
+  {% set control_url = pager_items[position].href|default('')|trim %}
+  {% if urls.is_safe(control_url, ['http', 'https', 'mailto', 'tel']) == 'safe' %}
+    {% set control_urls = control_urls|merge({(position): control_url}) %}
+  {% endif %}
+{% endfor %}
 
-{% set pager__attributes = pager__attributes|default({
-  'class': bem(pager__base_class, pager__modifiers, pager__blockname),
-  'aria-label': pagination_id|default('Pagination'|t),
-  'role': 'navigation'
-}) %}
-
-{% if items %}
-  <nav {{ add_attributes(pager__attributes) }}>
-    <ul {{ bem('items', [], pager__base_class, ['js-pager__items']) }}>
-      {# Print first item. #}
-      {% if items.first %}
-        <li {{ bem('item', ['first'], pager__base_class) }}>
-          <a {{ bem('link', ['first'], pager__base_class) }} href="{{ items.first.href }}" title="{{ 'Go to first page'|t }}" {{ items.first.attributes|without('href', 'title', 'rel') }}>
-            <span {{ bem('visually-hidden') }}>{{ 'First page'|t }}</span>
-            <span aria-hidden="true">{{ items.first.text|default('First'|t) }}</span>
+{% if page_numbers is not empty or control_urls is not empty %}
+  {% set pager__base_class = pager__base_class|default('pager') %}
+  {% set rendered_items %}
+    {% for position in ['first', 'previous', 'pages', 'next', 'last'] %}
+      {% if position == 'pages' %}
+        {% if pager_ellipses.previous or pager_ellipses.prev %}
+          {% set pager__item_attributes = {class: bem('item', ['ellipsis'], pager__base_class)} %}
+          <li {{ add_attributes(pager__item_attributes) }}>
+            {% set pager__ellipsis_attributes = {class: bem(null, [], pager__base_class), 'aria-hidden': 'true'} %}
+            <span {{ add_attributes(pager__ellipsis_attributes) }}>…</span>
+            {% set pager__sr_attributes = {class: bem(null, [], pager__base_class, ['visually-hidden'])} %}
+            <span {{ add_attributes(pager__sr_attributes) }}>{{ pager__more_previous_label|default('More previous pages') }}</span>
+          </li>
+        {% endif %}
+        {% for number in page_numbers %}
+          {% set page = pages[number]|default({}) %}
+          {% set is_current = pager_current != '' and pager_current == number ~ '' %}
+          {% set page_url = page.href|default('')|trim %}
+          {% set page_url = not is_current and urls.is_safe(page_url, ['http', 'https', 'mailto', 'tel']) == 'safe' ? page_url : null %}
+          {% set pager__link_attributes = page['attributes']|default([]) %}
+          {% set item_classes = pager__link_attributes.class|default([]) %}
+          {% set item_classes = item_classes is iterable ? item_classes : [item_classes] %}
+          {% set pager__link_attributes = pager__link_attributes|merge({
+            class: bem('link', is_current ? ['current'] : [], pager__base_class, item_classes),
+            href: page_url,
+            'aria-current': is_current ? 'page' : null,
+          }) %}
+          {% set tag = page_url ? 'a' : 'span' %}
+          {% set pager__item_attributes = {class: bem('item', [], pager__base_class)} %}
+          <li {{ add_attributes(pager__item_attributes) }}>
+            <{{ tag }} {{ add_attributes(pager__link_attributes) }}>{% set pager__sr_attributes = {class: bem(null, [], pager__base_class, ['visually-hidden'])} %}<span {{ add_attributes(pager__sr_attributes) }}>{{ pager__page_label|default('Page') }} </span>{{ number }}</{{ tag }}>
+          </li>
+        {% endfor %}
+        {% if pager_ellipses.next %}
+          {% set pager__item_attributes = {class: bem('item', ['ellipsis'], pager__base_class)} %}
+          <li {{ add_attributes(pager__item_attributes) }}>
+            {% set pager__ellipsis_attributes = {class: bem(null, [], pager__base_class), 'aria-hidden': 'true'} %}
+            <span {{ add_attributes(pager__ellipsis_attributes) }}>…</span>
+            {% set pager__sr_attributes = {class: bem(null, [], pager__base_class, ['visually-hidden'])} %}
+            <span {{ add_attributes(pager__sr_attributes) }}>{{ pager__more_next_label|default('More next pages') }}</span>
+          </li>
+        {% endif %}
+      {% elseif control_urls[position] %}
+        {% set item = pager_items[position] %}
+        {% set control = controls[position] %}
+        {% set pager__link_attributes = item['attributes']|default([]) %}
+        {% set item_classes = pager__link_attributes.class|default([]) %}
+        {% set item_classes = item_classes is iterable ? item_classes : [item_classes] %}
+        {% set pager__link_attributes = pager__link_attributes|merge({
+          class: bem('link', [position], pager__base_class, item_classes),
+          href: control_urls[position],
+          rel: control.rel|default(pager__link_attributes.rel|default(null)),
+          'aria-current': null,
+        }) %}
+        {% set pager__item_attributes = {class: bem('item', [position], pager__base_class)} %}
+        <li {{ add_attributes(pager__item_attributes) }}>
+          <a {{ add_attributes(pager__link_attributes) }}>
+            {% if item.text %}
+              {% set pager__text_attributes = {class: bem(null, [], pager__base_class), 'aria-hidden': 'true'} %}
+              <span {{ add_attributes(pager__text_attributes) }}>{{ item.text }}</span>
+            {% else %}
+              {% set pager__glyph_attributes = {class: bem('glyph', [], pager__base_class), 'aria-hidden': 'true'} %}
+              <span {{ add_attributes(pager__glyph_attributes) }}>{{ control.glyph }}</span>
+            {% endif %}
+            {% set pager__sr_attributes = {class: bem(null, [], pager__base_class, ['visually-hidden'])} %}
+            <span {{ add_attributes(pager__sr_attributes) }}>{{ item.text|default(control.label) }}</span>
           </a>
         </li>
       {% endif %}
-      {# Print previous item if we are not on the first page. #}
-      {% if items.previous %}
-        <li {{ bem('item', ['prev'], pager__base_class) }}>
-          <a {{ bem('link', ['prev'], pager__base_class) }} href="{{ items.previous.href }}" title="{{ 'Go to previous page'|t }}" rel="prev"{{ items.previous.attributes|without('href', 'title', 'rel') }}>
-            <span {{ bem('visually-hidden') }}>{{ 'Previous page'|t }}</span>
-            <span aria-hidden="true">{{ items.previous.text|default('Previous'|t) }}</span>
-          </a>
-        </li>
-      {% endif %}
-      {# Add an ellipsis if there are further previous pages. #}
-      {% if ellipses.previous %}
-        <li {{ bem('item', ['ellipsis'], pager__base_class) }} role="presentation">
-          <span aria-hidden="true">&hellip;</span>
-          <span class="sr-only">Previous pages are hidden</span>
-        </li>
-      {% endif %}
-      {# Now generate the actual pager piece. #}
-      {% for key, item in items.pages %}
-        {% set current_class = current == key ? 'is-active' : '' %}
-        {% set aria_current = current == key ? 'aria-current="page"' : '' %}
-        <li {{ bem('item', [], pager__base_class, [current_class]) }}>
-          {% set title = current != key ? 'title="Go to page"' : '' %}
-          <a {{ bem('link', [], pager__base_class, [current_class]) }} href="{{ item.href }}" {{ title }} {{ item.attributes|without('href', 'title') }} {{ aria_current }}>
-            {{- key -}}
-          </a>
-        </li>
-      {% endfor %}
-      {# Add an ellipsis if there are further next pages. #}
-      {% if ellipses.next %}
-        <li {{ bem('item', ['ellipsis'], pager__base_class) }} role="presentation">
-          <span aria-hidden="true">&hellip;</span>
-          <span class="sr-only">Next pages are hidden</span>
-        </li>
-      {% endif %}
-      {# Print next item if we are not on the last page. #}
-      {% if items.next %}
-        <li {{ bem('item', ['next'], pager__base_class) }}>
-          <a {{ bem('link', ['next'], pager__base_class) }} href="{{ items.next.href }}" title="{{ 'Go to next page'|t }}" rel="next"{{ items.next.attributes|without('href', 'title', 'rel') }}>
-            <span {{ bem('visually-hidden') }}>{{ 'Next page'|t }}</span>
-            <span aria-hidden="true">{{ items.next.text|default('Next'|t) }}</span>
-          </a>
-        </li>
-      {% endif %}
-      {# Print last item. #}
-      {% if items.last %}
-        <li {{ bem('item', ['last'], pager__base_class) }}>
-          <a {{ bem('link', ['last'], pager__base_class) }} href="{{ items.last.href }}" title="{{ 'Go to last page'|t }}" {{ items.last.attributes|without('href', 'title', 'rel') }}>
-            <span {{ bem('visually-hidden') }}>{{ 'Last page'|t }}</span>
-            <span aria-hidden="true">{{ items.last.text|default('Last'|t) }}</span>
-          </a>
-        </li>
-      {% endif %}
-    </ul>
-  </nav>
+    {% endfor %}
+  {% endset %}
+  {{ include('emulsify-ui-kit:base', {
+    base__label: pager__label|default(pager__fallback_label|default('Pagination')),
+    base__base_class: pager__base_class,
+    base__blockname: pager__blockname,
+    base__modifiers: pager__modifiers,
+    base__additional_classes: pager__additional_classes,
+    base__attributes: pager__attributes,
+    base__list_attributes: { class: [pager__base_class|trim ~ '__items'] },
+    base__items_content: rendered_items,
+  }, with_context: false) }}
 {% endif %}

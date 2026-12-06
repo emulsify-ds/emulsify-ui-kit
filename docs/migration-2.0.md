@@ -1,0 +1,848 @@
+# Emulsify UI Kit 1.x → 2.0 migration guide
+
+## Requirements
+
+Use Node.js 24.13.0 or later and install the system with Emulsify CLI 2.5.1 or later. That release rewrites component IDs to the project's machine name. The CLI installs `@arraypress/waveform-player` when it installs Audio Player. If you copy source by hand, install `@arraypress/waveform-player@^2.1.0` in your theme before building. [CLI 2.5.1 release notes](https://github.com/emulsify-ds/emulsify-cli/releases/tag/v2.5.1) · [Component npm package guide](component-npm-packages.md)
+
+To rebuild tokens in an installed theme, add `style-dictionary` and `@tokens-studio/sd-transforms` as development dependencies. [Theme token setup](../README.md#rebuild-tokens-in-an-installed-theme)
+
+Emulsify UI Kit 2.0 is distributed under GPL-3.0-or-later. [License text](../LICENSE)
+
+## Paths and namespaces
+
+Move shared style imports from `src/foundation/` to `src/base/`. Use `@use '../../base' as *;` for the public Sass API and adjust the relative path to match the component's depth. The stylesheet entry is `src/base/base.scss`, which builds to `dist/css/src/base/base.css`.
+
+Change Twig includes from `@foundation/...` to `@base/...`. Update the project structure implementation and CLI system directory to `base` when adapting an existing theme configuration.
+
+Base leaves page sizing and scrolling to the browser. This removes `height`, `max-width`, `overflow`, `scroll-behavior`, and `scroll-snap-type` from `body`, and removes the `body[data-body-frozen]` rule. Update integrations that relied on these rules. Offcanvas contains wheel and touch scrolling at the dialog and backdrop.
+
+### Storybook
+
+Repository Jest suites that use Twig or other test tools now live under `tests/components/` and `tests/layout/`. Run them from the kit repository with `npm test`.
+
+Replace JSX decorators in `.stories.js` with Twig render callbacks. Sections map width and theme controls to their own props. For other components and layouts, pass a `withStorybookContainer()` callback to `renderTwig()` and map component args inside the callback. [Storybook conventions](../AGENTS.md#storybook-conventions)
+
+Move custom Welcome pages and examples from `src/components/docs/` to `src/storybook/`. Use the project's `examples` structure implementation and `@examples` Twig namespace for shared example templates. Example styles now build under `dist/storybook/`. Put standalone MDX documentation in `src/storybook/guides/` and load component docs from the adjacent `.docs.js`.
+
+Update bookmarks, embeds, and other links to renamed Storybook entries. Use labelled controls to reproduce previous views. Form Inputs has separate stories for each field family. The table includes IDs from 1.x and earlier 2.0 previews.
+
+| Previous entry ID or prefix | Current entry and control settings |
+| --- | --- |
+| `docs-cover--cover` | `welcome--docs` |
+| `pages-basic--basic` | `examples-basic--basic` |
+| `pages-home--home` | `examples-home--home` |
+| `tokens-*` | `base-*`. Use the rows below for merged token topics. |
+| `tokens-colors--colors`, `base-colors--colors`, `base-colors--light`, `base-colors--dark` | `base-colors--cast-iron` shows both variations. Each named theme has its own Base/Colors story. |
+| `tokens-type-faces--type-faces`, `tokens-type-scale--type-scale`, `tokens-line-height--line-height`, `base-type-faces--type-faces`, `base-type-scale--type-scale`, `base-line-height--line-height` | `base-typography--typography` |
+| `tokens-border-radius--border-radius`, `tokens-borders--borders`, `base-border-radius--border-radius`, `base-borders--borders` | `base-radius--radius` |
+| `tokens-sizes--sizes`, `base-sizes--sizes` | `base-spacing--spacing` |
+| `layout-container--contained` | `layout-container--container` with Container Style set to Contained |
+| `layout-grid--focus` | `layout-grid--grid` with Grid Type set to Focus |
+| `layout-place-holder--place-holder` | `layout-placeholder--placeholder` |
+| `components-accordion--bulk-controls` | `components-accordion--accordion` with Show Expand/Collapse Controls on |
+| `components-announcement--basic`, `components-announcement--light`, `components-announcement--dark`, `components-announcement--no-icon`, `components-announcement--dismissible` | `components-announcement--announcement`. Choose Announcement Type, theme, and dismissal for eligible notices. Each type supplies a fixed icon. |
+| `components-aside--default`, `components-aside--split-actions`, `components-aside--embedded` | `components-aside--aside`. Choose Split for Actions Placement or Div for Aside Element. For the embedded example, also turn off Show Label and Show Actions. |
+| `components-media-audio-player--audio-player`, `components-audio-player--with-transcript`, `components-audio-player--no-java-script` | `components-audio-player--audio-player`. Turn on Show Transcript Link or turn off Enhance With JavaScript. |
+| `components-banner--video`, `components-banner--copy-only` | `components-banner--banner` with Media Type set to Video or None |
+| `components-call-to-action--call-to-action`, `components-callout--single-action` | `components-callout--callout`. Turn off Show Secondary CTA to preview one action. |
+| `components-cards--card-vertical`, `components-card--card-vertical`, `components-teaser--card` | `components-teaser--teaser` with Teaser Style set to Card |
+| `components-cards--card-horizontal`, `components-card--card-horizontal`, `components-teaser--inline` | `components-teaser--teaser` with Teaser Layout set to Inline. The former 2.0 preview also used the Spotlight style. |
+| `components-teaser--without-media` | `components-teaser--teaser` with Show Media off |
+| `components-button--*`, `components-typography-links--*`, `components-cta--*` story IDs | `components-cta--cta`. Use CTA Style, CTA Icon, Icon Position, CTA Element, or Open in New Tab to preview an action. Base styles plain text anchors. See `components-cta--docs` for caller attributes. |
+| `components-detail-list--default`, `components-detail-list--dark` | `components-detail-list--detail-list` with Detail List Theme Variation set to Light or Dark |
+| `components-embed--map` | `components-embed--embed` with Embed Source set to Map and Aspect Ratio set to 4:3 |
+| `components-forms--forms`, `components-forms--textfields-examples` | `components-forms-kitchen-sink-form--kitchen-sink-form` shows a named form with all supported controls. Use `components-forms-form-inputs--textfield` for an isolated field. |
+| `components-forms--checkboxes` | `components-forms-form-inputs--checkbox` with Input Type set to Checkboxes |
+| `components-forms--radio-buttons` | `components-forms-form-inputs--radio` |
+| `components-forms--select-dropdowns` | `components-forms-form-inputs--select` |
+| `components-forms-form-input--form-input` | Choose a field family under `components-forms-form-inputs--*`. Use Input Type in Textfield, Checkbox, and Radio to select a variant. |
+| `components-header--compact` | `components-header--header` with Header Width set to Narrow |
+| `components-typography--headings`, `components-heading--display`, `components-heading--linked` | `components-heading--heading`. Choose Display for Heading Size or turn on Link Heading. |
+| `components-hero--background-video`, `components-hero--copy-only` | `components-hero--hero` with Media Type set to Video and Background Video on, or Media Type set to None |
+| `components-media-icons--icons`, `components-icons--icons`, `base-icons--library` | `components-icon--icon` lists the kit's SVGs. `guides-icon-browser--icon-browser` searches Google's Material Symbols. |
+| `components-icon--meaningful`, `components-icon--decorative` | `components-icon--icon`. See `components-icon--docs` for meaningful and decorative use. |
+| `components-media-image--image`, `components-image--figure`, `components-image--decorative` | `components-image--image`. Use Show Caption and Show Copyright for the figure. The Image docs and render tests cover decorative images. |
+| `components-link-group--boxes` | `components-link-group--link-group` with Link Group Display set to Boxes |
+| `components-typography-list--unordered`, `components-typography-list--ordered`, `components-list--unordered`, `components-list--ordered`, `components-list--inline` | `components-list--list`. Choose Unordered or Ordered for List Type, or choose Inline for List Style. |
+| `components-logo--linked` | `components-logo--logo` with Link to Home on |
+| `components-media-box--video` | `components-media-box--media-box` with Media Type set to Video |
+| `components-navigation-base--menu` | `components-navigation-main--main` (Base Navigation is internal) |
+| `components-navigation-main--compact` | `components-navigation-main--main` with Main Menu Width set to Narrow and Long Item Titles on |
+| `components-navigation-pager--basic`, `components-navigation-pager--with-next`, `components-navigation-pager--with-previous`, `components-navigation-pager--with-both`, `components-navigation-pager--with-first-and-last` | `components-navigation-pager--pager`. Use Show Next and Show Previous independently or together. Turn on Show First and Last to add both end links. |
+| `components-offcanvas--modal` | `components-offcanvas--offcanvas` with Offcanvas Type set to Modal |
+| `components-headers-page-title--*`, `components-page-title--with-breadcrumbs`, `components-page-title--with-media` | `components-page-title--page-title`. Use Show Breadcrumbs or Show Media, and tune the other content controls for the composition. |
+| `components-typography--blockquote`, `components-blockquote--bar-left`, `components-blockquote--bar-right`, `components-blockquote--quote-left` | `components-pull-quote--pull-quote` with Pull Quote Style set to Bar or Quote Mark |
+| `components-resource-list--links-only`, `components-resource-list--dark` | `components-resource-list--resource-list`. Turn off Show Item Details and Show Heading for links only, or choose Dark for Resource List Theme Variation. |
+| `component-search--search`, `components-search--search`, `components-search--disclosure` | `components-forms-search--search`. For the disclosure, turn on Show Toggle and turn off Show Label. |
+| `components-stats-group--dark` | `components-stats-group--stats-group` with Stats Group Theme Variation set to Dark |
+| `components-status--status-examples`, `components-status--dismissible` | `components-status--status` with Dismissible off or on |
+| `components-typography--tables`, `components-table--wide` | `components-table--table`. Turn on Wide Table to preview seven columns. |
+| `components-tabs--narrow` | `components-tabs--tabs` with Tabs Width set to Narrow, Show Heading off, and Active Tab set to Access |
+| `components-tags--color-accents` | `components-tags--tags` with Show Color Accents on |
+| `components-typography--random`, `components-text--inline-elements`, `components-text--single-element` | `components-text--text` with Text Example set to Inline Elements or Single Element |
+| `components-text-with-image--text-with-image`, `components-text-with-image--image-right` | `components-text-with-media--text-with-media`. Set Media Type to Image. Choose Right for Media Alignment and Media for Text with Media Focus to preview the former right-aligned composition. |
+| `components-typography--code`, `components-typography--preformatted` | `components-code--code` |
+| `components-media-video--video-embed`, `components-media-video--video-html-5`, `components-video--video-embed`, `components-video--video-html-5` | `components-video--video` with Video Type set to Embed or HTML5 |
+
+## Tokens
+
+Sync `src/tokens/figma.tokens.json` with Tokens Studio and regenerate Sass maps, theme properties, and preview data with `npm run tokens:build`. The former `tokens:transform` and `style-dictionary:build` commands are replaced by this command.
+
+Remove loads of the former `src/tokens/tokens.scss` or transitional `src/base/tokens/legacy-1x.scss` stylesheet. Load `src/base/base.scss` for the generated properties and update style references with the tables below.
+
+### Spacing
+
+The previous spacing values match these steps at a 16 px root font size.
+
+| 1.x property | 2.0 Sass API | 2.0 custom property |
+| --- | --- | --- |
+| `--spacing-xs` | `space(2)` | `--space-2` |
+| `--spacing-sm` | `space(4)` | `--space-4` |
+| `--spacing-md` | `space(8)` | `--space-8` |
+| `--spacing-lg` | `space(16)` | `--space-16` |
+| `--spacing-xl` | `space(32)` | `--space-32` |
+| `--spacing-2xl` | `space(64)` | `--space-64` |
+
+The former `--size-*` scale uses the same values and can follow the same mapping.
+
+### Color roles
+
+Use `var(--clr-<role>)` inside a wrapper such as `data-component-theme="cast-iron light"` or `data-component-theme="cast-iron dark"`. Cast Iron light is the root palette and paints an unthemed page white (`#ffffff`). The table shows the new Cast Iron light values.
+
+| 1.x property or use | 2.0 property | Light value |
+| --- | --- | --- |
+| `--color-text-body` | `--clr-body` | `#101618` |
+| `--color-text-heading` | `--clr-heading` | `#212c31` |
+| `--color-white` used as a background | `--clr-background` | `#ffffff` |
+| `--color-grays-200` used as a border | `--clr-border` | `#a9afb1` |
+| `--color-primary-default` | `--clr-primary` | `#009fe4` |
+| `--color-grays-600` used as a secondary color | `--clr-secondary` | `#29373d` |
+| `--color-link` | `--clr-link` | `#005f89` |
+| `--color-link-hover` | `--clr-link-hover` | `#00202e` |
+| `--color-primary-darkest` used as a focus indicator | `--clr-focus` | `#00405b` |
+| `--status-color-success-bg` used as a success accent | `--clr-success` | `#337b32` |
+| `--status-color-info-bg` used as an info accent | `--clr-info` | `#16bdde` |
+| `--status-color-warning-bg` used as a warning accent | `--clr-warning` | `#f6c40f` |
+| `--status-color-danger-bg` used as an error accent, or `--color-warning-default` used for a field error | `--clr-error` | `#bd1919` |
+| Decorative texture tint | `--clr-texture` | Primary at 20% opacity |
+
+Choose roles by purpose when replacing palette shades or variant colors. Use `color-mix()` for alpha and check the result in both theme modes.
+
+### Named themes and Tokens Studio
+
+Replace the `default` theme value in props and wrappers with `cast-iron`. Bare `light` and `dark` wrappers use the matching Cast Iron variation. Update schemas and theme selectors wherever a project had added its own uses of the previous value.
+
+| Theme label | Theme value | Light background | Dark background |
+| --- | --- | --- | --- |
+| Cast Iron | `cast-iron` | `#ffffff` | `#212c31` |
+| Sea Salt | `sea-salt` | `#e6f5fc` | `#00405b` |
+| Blue Plate | `blue-plate` | `#99d9f4` | `#005f89` |
+| Pilot Light | `pilot-light` | `#fff6e6` | `#00202e` |
+
+Before the next Figma sync, import the updated Tokens Studio source into the Figma file. The `Themes` group contains a `-light` and `-dark` set for each theme above. Switch existing references from `default-light` and `default-dark` to `cast-iron-light` and `cast-iron-dark`. The build checks that all theme sets define the same roles. The Emulsify website supplies the brand ramps, including the orange ramp used by Pilot Light. [Emulsify website theme source](https://github.com/emulsify-ds/emulsify-website/blob/main/tailwind.config.js)
+
+### Raised surfaces and fields
+
+Each theme and variation defines `--clr-layer-1` and `--clr-layer-2` for raised surfaces, and `--clr-field-1` and `--clr-field-2` for form fields. Add all four roles to each variation of a custom theme. Use `layer-surface` to paint a surface with `--clr-layer` and pass the second layer and field roles to its contents. Use `--clr-field` for field fills. Declaring a theme starts both contextual roles at step 1.
+
+Teaser's raised styles, Aside, contained Container, Offcanvas, Callout, Stats Group, Link Group boxes, Main Navigation flyouts, Text with Media Spotlight, and code blocks now use the layer colors. Forms and Search use contextual field fills. Choice tiles and pickers, the Search disclosure, and enhanced field popups use raised surfaces. Banner's Color Block panel uses the layer and field roles from its inverse variation.
+
+Component color overrides such as `--forms-control-border` and `--aside-background` still work. Review overrides against the new fills and stronger theme borders in light and dark. [Theming guide](../src/storybook/guides/Theming.mdx#use-layers-and-fields)
+
+### Typography and other properties
+
+| 1.x property | 2.0 property or Sass API |
+| --- | --- |
+| `--font-family-{key}` | `--ff-{key}` or `font-family($key)` |
+| `--font-size-{key}` | `--fs-{key}` or `font-size($key)` |
+| `--font-weight-{key}` | `--fw-{key}` or `font-weight($key)`. Weights use numeric CSS values. |
+| `--line-height-{key}` | `--lh-{key}` or `line-height($key)`. Line heights use unitless ratios. |
+| `--letter-spacing-{key}` | `--ls-{key}` or `letter-spacing($key)`. The `tight` value is a CSS length. |
+| `--font-primary-*`, `--font-secondary-*` composite properties | `@include typography($style)` with keys such as `primary-h1-bold` and `secondary-body-default`. Set color separately. |
+| `--radius-{sm,md,lg}` | `--r-{sm,md,lg}` |
+| `--border-{sm,md,lg}` | `--bw-{sm,md,lg}` |
+| `--opacity-{0…100}` | `--op-{0…100}`. Use decimal ratios in place of percentages. |
+
+The heading mixins use a CSS weight of `700`. The `h1` and `h2` styles use zero tracking, matching the earlier rendered result of their unitless tracking value.
+
+#### Motion
+
+`--mo-duration` changes from `0.3s` to `333ms`. `--mo-easing` changes from `ease-in-out` to `cubic-bezier(0.4, 0, 0.2, 1)`. Entrances use the new `--mo-easing-enter` token, `cubic-bezier(0, 0, 0.2, 1)`. Import these values into Tokens Studio before the next Figma sync.
+
+Use the Base `transition`, `transition-start` and `fade` mixins for state changes, `animate-show` and `animate-hidden` for visibility, `slide-in` and `expand-in` for entrances, and `interactive-scale` for hover and keyboard focus. Use the paired start-state mixins for entrances that wait for a trigger. With reduced motion enabled, movement and resizing are skipped and entrances show their final state. Color and opacity transitions still run. See [the Base API](../AGENTS.md#base-api).
+
+#### Secondary font
+
+Source Serif 4 replaces the bundled Sentinel fonts in 2.0. The secondary stack is `'Source Serif 4', Georgia, serif`. To use Sentinel under your own license, serve your font files and register their weights with `@font-face` in your theme. Override `--ff-secondary: 'Sentinel', Georgia, serif` after the Base stylesheet or change the secondary family token in `src/tokens/figma.tokens.json` and rebuild tokens.
+
+### Component tokens
+
+The Tokens Studio `components/*` and `storybook` sets remain available for design work. The pipeline emits shared tokens from `global`, `semantic`, and the named theme sets. Migrate component-specific global properties such as `--status-color-warning-bg`, `--radius-fieldset`, and `--button-primary-*` to the relevant component's local custom-property hooks. Find available hooks in each component's Storybook Theming section.
+
+## Breakpoints
+
+`breakpoint()` emits a container query by default. Existing UI Kit calls now query their nearest ancestor size container. The Base stylesheet provides a root fallback for standalone components. Use `@include breakpoint('md', $media: true)` for external rules that should continue to query the viewport.
+
+| 1.x name | 2.0 name | Previous cutoff | New cutoff |
+| --- | --- | ---: | ---: |
+| `xsmall-down` | `md-down` | 767 px | 768 px |
+| `small` | `md` | 767 px | 768 px |
+| `small-down` | `lg-down` | 1040 px | 1024 px |
+| `medium` | `lg` | 1040 px | 1024 px |
+| `medium-down` | `xl-down` | 1280 px | 1280 px |
+| `large` | `xl` | 1280 px | 1280 px |
+| `xlarge` | `xxl` | 1640 px | 1440 px |
+| `xxlarge` | `xxl` | 1920 px | 1440 px |
+| `xsmall` | `sm` or `md` | 610 px | 360 or 768 px |
+
+The cutoffs are rem equivalents at a 16 px base. A `-down` query caps the width 0.05rem below its cutoff. The UI Kit maps both legacy `xsmall` calls to `md` so the textfield label spacing and text-focused image sizing begin at 768 px.
+
+Use the named breakpoint API in place of the old Sass width variables. `_legacy-breakpoints.scss` was removed after the layout primitives moved to generated breakpoints.
+
+## Layout
+
+Include `@layout/container/container.twig`, `@layout/grid/grid.twig`, and `@layout/placeholder/placeholder.twig` by path. Pass captured markup as `container__content` or `grid__content`. The CLI installs all three with the `layout` directory.
+
+Container intro links drop URLs with unsupported schemes. Pass a relative link or use `http`, `https`, `mailto`, or `tel`.
+
+### Width and alignment
+
+Rename `container__component_width` to `container__width` and `container__component_alignment` to `container__alignment`. The inner container uses these named widths, subject to the available width of its parent. The width hooks can be set on an ancestor to change its local limits.
+
+| 1.x width | 2.0 width | 2.0 width hook |
+| --- | --- | --- |
+| `compressed`, `compact`, `narrow` | `narrow` | `--content-width-narrow`, derived from `md` |
+| `content`, `standard` | `content` | `--content-width`, derived from `lg` |
+| `extended`, `wide`, `max` | `wide` | `--content-width-wide`, derived from `xl` |
+| `page`, `full` | `full` | `--content-width-full`, defaults to 100% |
+
+### Spacing
+
+Set `container__spacing` for section padding and `grid__spacing` for the gap. For Page Title, set `page_title__spacing` in place of a spacing modifier. For an embedded Media Box, set `media_box__spacing` to `none` to omit section padding.
+
+| 1.x container class or grid spacing | 2.0 value |
+| --- | --- |
+| `container--no-spacing` or `no-spacing` | `none` |
+| `container--quarter-spacing` or `quarter-spacing` | `quarter` |
+| `container--half-spacing`, `grid--half-spacing`, or `half-spacing` | `half` |
+| `container--one-spacing`, `one-spacing`, or omitted spacing | `one` |
+| `container--two-spacing` or `two-spacing` | `two` |
+| `container--three-spacing` or `three-spacing` | `three` |
+| `container--four-spacing` or `four-spacing` | `four` |
+| `container--no-top` or `container--no-bottom` | `none-top` or `none-bottom` |
+| `container--spacing-top` or `container--spacing-bottom` | `one-top` or `one-bottom` |
+| `container--half-bottom` | `half-bottom` |
+| `container--two-spacing-top` or `container--two-spacing-bottom` | `two-top` or `two-bottom` |
+| `container--three-spacing-bottom` | `three-bottom` |
+
+The container's `-top` and `-bottom` variants set the named edge and keep one unit on the opposite edge. `three-bottom` applies three units to the bottom. Section padding and margin-gap mixins use `space(32)` as one unit at `md` and above and 80% of that below `md`. `margin-gap-bottom()` now applies to the last child as well. Scope `--grid-spacing` to override a grid's gap.
+
+### Classes and composition
+
+| 1.x class or markup hook | 2.0 class, prop, or block |
+| --- | --- |
+| `.container--*-spacing` | `[data-component-spacing]` on the container, set with `container__spacing` |
+| `.container--with-bg` | `container__bg_color: true` to paint the theme background |
+| `data-component-theme="inverse"` or `"standard"` | `container__theme: 'cast-iron'` with `container__theme__variation: 'dark'` or `'light'` |
+| `container__theme: 'default'` | `container__theme: 'cast-iron'`. Container still maps the old prop value to Cast Iron. |
+| `container__inner_additional_classes` | `container__inner__additional_classes` |
+| `container__prefix__intro` | Use `container__prefix` above the wrapper or `container__content` inside it |
+| `container__show_link` | Supply the link label and URL or fill `container__intro__link` |
+| `.container--layout-split`, `.container--embedded`, `.container--bordered`, or `.container--view-content` | Express the layout with width, alignment, spacing, or `container__style: 'contained'`. Add project-specific styling where needed. |
+| `data-grid-count-class` or `grid__item__count` | Pass `grid__columns` as a ceiling from 1 to 6. Grid handles the active item count. |
+| `grid__item__alignment` | `grid__alignment` for the final row and `grid__last_item_alignment` for a separate last row |
+| `grid__separators` or `data-grid-separators` | Use item-level borders or project-specific styling. |
+| `.place-holder` and `.place-holder__content` | `.placeholder` and `.placeholder__content` |
+| `place_holder` and `place_holder__modifiers` | `placeholder__text` and `placeholder__modifiers` |
+
+Keep grid items as direct children of `grid__content`. The heading, prefix, and suffix blocks render outside the tracks. Pass `grid__inner__attributes` for the inner element and `grid__attributes` for the outer element. The Grid Docs tab covers final-row alignment and the focus-column fallback.
+
+Set `container__texture` to `waves`, `blueprint`, `dot-grid`, or `contour` for a decorative background over the theme surface. The default is `none`. The CLI installs the texture files under `assets/textures/`. Copy the directory when migrating an installation by hand. The wave tile and blueprint grid are adapted from the Emulsify website. [Emulsify website texture source](https://github.com/emulsify-ds/emulsify-website/blob/main/src/styles/tailwind.css)
+
+Update Placeholder story links from `layout-place-holder--place-holder` to `layout-placeholder--placeholder`. Use the Base/Placement guide for `grid-tracks()` and `grid-column()` examples.
+
+The updated Emulsify system installs and registers `./src/base/` and `./src/layout/` as build roots. If you upgrade without running the CLI, update `structureImplementations` in your `project.emulsify.json` to keep the Base assets and layout templates discoverable.
+
+`withStorybookContainer()` now paints the active theme background. Pass `{ bgColor: false }` as its options to keep the story canvas background.
+
+## Components
+
+### Component IDs
+
+Replace includes and embeds of component main templates with quoted IDs. In the kit source, use `'emulsify-ui-kit:<name>'`, where `<name>` is the schema basename. For example, Navigation Main uses `'emulsify-ui-kit:main'`. The CLI rewrites these IDs on installation, so theme templates use IDs such as `'my_theme:main'`.
+
+Keep paths for layout primitives, partials such as `@components/forms/_input.twig`, and Storybook-only templates. Keep the context isolated with `with_context: false` or `only`. Drupal now validates props on nested component IDs. Supply each required prop with the type declared in the schema.
+
+With the Emulsify WordPress 2.0.0 parent theme, register `src/components/navigation` and `src/components/forms` as component roots so short IDs such as `'my_theme:main'`, `'my_theme:form-input'`, and `'my_theme:search'` resolve. [WordPress setup](../README.md#use-the-emulsify-cli)
+
+### Template inputs
+
+Main templates read their declared props and slots. Map variables from the integrating template explicitly.
+
+Every declared slot also accepts a variable with the slot's name. Pass custom markup in that variable when including a component. In a Drupal component render array, supply the slot in `#slots`. Drupal themes with `enforce_prop_schemas: true` can render the kit's components. Components composing other components should pass slot variables through `include()`, since Drupal treats blocks inside an `embed` as blocks on the outer component. Theme templates can still override slot blocks.
+
+| Component | Removed fallback input | Pass instead |
+| --- | --- | --- |
+| Header | `header__menu` | `header__items` |
+| Header | `search_form` | `header__search_form_content` |
+| Breadcrumbs | `breadcrumbs_items` or `breadcrumb` | `breadcrumbs__items` |
+| Pager | `items`, `current`, `ellipses` | `pager__items`, `pager__current`, `pager__ellipses` |
+| Pager | `pagination_id` as a landmark name | `pager__label` or `pager__fallback_label`. The English default is `Pagination`. |
+| Social Navigation | `items` | `social__items` |
+| Search | `search_form` | `search__form_content` |
+
+### New components
+
+- **Hero** presents a page introduction with optional media and up to two calls to action. [Hero props](#hero)
+- **Teaser** presents a single linked item in a grid or list, including a card variant. [Card migration](#card--teaser)
+- **Detail List** groups labels and values in a description list, with optional decorative icons. Pass facts in `detail_list__items` and follow-up content in `detail_list__suffix_content`. Use the shared container props for the section.
+- **Resource List** groups plain resource links and optional dates under a section heading. Set the heading level with `resource_list__heading_level`. File type and size are part of each link’s name.
+- **Aside** adds a compact list of supporting facts and up to two CTAs inside an existing layout. Set `aside__label` to distinguish complementary landmarks. Use `aside__list_content` to replace the list while keeping the CTAs.
+- **Gallery** is new in 2.0. It presents image collections as a grid with larger views or as a slider. The CLI installs `swiper` when Gallery is selected. Build `gallery.js` and load it as a module. [Gallery](../src/components/gallery/gallery.docs.js)
+- **Disclosure** is experimental in 2.0. Use its native `details` and `summary` for optional help, a Show More excerpt, or a few short sections without their own headings. A shared name lets one open at a time in supporting browsers. Pass trusted prose through `disclosure__content` and `disclosure__excerpt` for Text formatting. Pass rendered components through `disclosure__body_content` to preserve their styles. [Disclosure](../src/components/disclosure/disclosure.docs.js)
+- **Footer** is experimental in 2.0. Place it after the main landmark for site branding, grouped navigation, social links, legal information, and an optional parent organization. Use the row or columns layout and supply normalized link groups through `footer__menus`. Basic and Home now use Footer in place of their Storybook-only partial. [Footer](../src/components/footer/footer.docs.js)
+- **Section Navigation** is experimental in 2.0. Install `navigation/section` and pass a normalized tree in `section__items`. The landmark shows up to three levels, identifies the current page, and switches to a disclosure in narrow containers. The current branch starts open, and readers can expand other branches. [Section Navigation](../src/components/navigation/section/section.docs.js)
+- **Jump Menu** is experimental in 2.0. Install `navigation/jump-menu` to link to headings or sections and mark the current area as readers scroll. Use the default list for formatted text or set `jump_menu__layout: 'bar'` for a sticky row of short links. Use `jump_menu__targets: 'sections'` to scan section elements. Pass `jump_menu__items` for links that also work without JavaScript. [Jump Menu](../src/components/navigation/jump-menu/jump-menu.docs.js)
+- **Language Navigation** is experimental in 2.0. Install `navigation/language` for a list, two-language toggle, or dropdown of links to the current page’s translations. Supply endonyms and language tags through `language__items`. Each choice shows a badge with its primary language subtag. [Language Navigation](../src/components/navigation/language/language.docs.js)
+- **Back to Top** is experimental in 2.0. Install `back-to-top` and place the fragment link after long content. Add a focusable target before the page’s first keyboard control. Activation scrolls smoothly with JavaScript when the reader allows motion. [Back to Top](../src/components/back-to-top/back-to-top.docs.js)
+
+### Translatable labels
+
+Set the label or text props in the integration when a page uses a different language. Translate in Drupal with `|t` or in WordPress with `__()` and the theme's text domain. The shared templates supply the English defaults below.
+
+The component Docs tab now calls this section **Integration**. The **Drupal** and **WordPress** subsections cover data mapping, attributes, slots, and translated labels.
+
+#### New props
+
+| Prop | English default |
+| --- | --- |
+| `announcement__dismiss_label` | Dismiss announcement |
+| `announcement__emergency_label` | Emergency |
+| `announcement__important_label` | Important |
+| `aside__fallback_label` | Related information |
+| `audio_player__error_text` | Unable to load audio |
+| `audio_player__fallback_link_text` | Your browser does not support audio playback. Open the audio file. |
+| `audio_player__mute_label` | Mute |
+| `audio_player__pause_label` | Pause |
+| `audio_player__play_label` | Play |
+| `audio_player__seek_label` | Seek |
+| `audio_player__seek_value_label` | `%1$s of %2$s` |
+| `audio_player__unsupported_text` | Your browser does not support audio playback. |
+| `audio_player__volume_label` | Volume |
+| `banner__video__pause_label` | Pause video |
+| `banner__video__play_label` | Play video |
+| `banner__video__unsupported_text` | Your browser does not support HTML video. |
+| `base__submenu_label` | submenu |
+| `code__label` | Code sample |
+| `container__placeholder_text` | Placeholder content |
+| `cta__new_tab_label` | (opens in a new tab) |
+| `disclosure__less_label` | Show less |
+| `disclosure__more_label` | Show more |
+| `footer__identifier_label` | Parent organization |
+| `footer__nav_label` | Footer |
+| `footer__social_label` | Social media |
+| `forms__required_label` | (required) |
+| `header__close_label` | Close |
+| `header__search__landmark_label` | Site search |
+| `header__search__submit_label` | Search |
+| `header__search__toggle_label` | Search |
+| `header__submenu_label` | submenu |
+| `hero__background_video_label` | Background video |
+| `hero__video__pause_label` | Pause video |
+| `hero__video__play_label` | Play video |
+| `hero__video__unsupported_text` | Your browser does not support HTML video. |
+| `hero__video_label` | Hero video |
+| `jump_menu__heading` | On this page |
+| `main__submenu_label` | submenu |
+| `media_box__video__pause_label` | Pause video |
+| `media_box__video__play_label` | Play video |
+| `media_box__video__unsupported_text` | Your browser does not support HTML video. |
+| `offcanvas__close_label` | Close |
+| `offcanvas__heading_fallback_text` | Details |
+| `pager__fallback_label` | Pagination |
+| `pager__first_label` | First page |
+| `pager__last_label` | Last page |
+| `pager__more_next_label` | More next pages |
+| `pager__more_previous_label` | More previous pages |
+| `pager__next_label` | Next page |
+| `pager__page_label` | Page |
+| `pager__previous_label` | Previous page |
+| `section__label` | Section navigation |
+| `section__toggle_label` | In this section |
+| `status__dismiss_label` | Dismiss |
+| `status__error_label` | Error |
+| `status__info_label` | Information |
+| `status__landmark_label` | Status messages |
+| `status__success_label` | Success |
+| `status__warning_label` | Warning |
+| `table__scroll_fallback_label` | Scrollable table |
+| `video__pause_label` | Pause video |
+| `video__play_label` | Play video |
+| `video__unsupported_text` | Your browser does not support HTML video. |
+
+#### Existing props with English defaults
+
+| Prop | English default |
+| --- | --- |
+| `accordion__collapse_all_label` | Collapse all |
+| `accordion__controls_label` | Accordion controls |
+| `accordion__expand_all_label` | Expand all |
+| `audio_player__label` | Audio player |
+| `audio_player__transcript_label` | Read the transcript |
+| `banner__video__title` | Banner video |
+| `base__label` | Navigation |
+| `base__toggle_label` | Menu |
+| `breadcrumbs__label` | Breadcrumb |
+| `header__menu_label` | Menu |
+| `header__nav_label` | Main navigation |
+| `header__search__label` | Search this site |
+| `header__skip_label` | Skip to main content |
+| `main__label` | Main navigation |
+| `main__toggle_label` | Menu |
+| `media_box__video__title` | Video player |
+| `placeholder__text` | Placeholder |
+| `search__label` | Search this site |
+| `search__landmark_label` | Site search |
+| `search__submit_label` | Search |
+| `search__toggle_label` | Search |
+| `social__label` | Social media |
+| `tabs__label` | Tabbed content |
+| `video__title` | Video player |
+
+### Twig attributes and classes
+
+Pass plain attribute maps in the component's own `<block>__attributes` prop, including for nested items and form partials. A Drupal integration converts its Attribute object before including the component ID with an isolated context. WordPress and standalone Twig callers can supply ordinary arrays or maps.
+
+```twig
+{{ include('my_theme:offcanvas', {
+  offcanvas__attributes: attributes.toArray(),
+  offcanvas__heading: node.field_heading.value,
+}, with_context: false) }}
+```
+
+In a PHP component render array, put the map in `#props`.
+
+```php
+$build = [
+  '#type' => 'component',
+  '#component' => 'my_theme:offcanvas',
+  '#props' => [
+    'offcanvas__attributes' => $attributes->toArray(),
+    'offcanvas__heading' => $heading,
+  ],
+];
+```
+
+Container-based sections put these attributes on the container's outer element. Table puts them on its scroll wrapper. Image and Logo put them on whichever element is outermost in that variant. Update selectors that relied on caller attributes landing on an inner element. A caller-supplied outer ID takes precedence over the generated root ID. Keep component instance ID props unique when they key internal controls or labels.
+
+Set `<block>__blockname` to nest a component or layout primitive under a parent block. For example, `cta__blockname: 'card'` produces `card__cta` and keeps `cta` for the component's own styles. Use `<block>__additional_classes` to append classes without renaming the block.
+
+Set `<block>__base_class` to replace the component's root and element BEM names. Style the new names in the theme. Static `js-` hooks continue to work. Base Navigation adds the shared `base-menu` and `base-menu__*` classes to its extenders for structural styles.
+
+#### JavaScript hooks
+
+Use the new hooks in behaviors and in custom markup that replaces part of a component.
+
+| Component | Previous behavior selector | JavaScript hook |
+| --- | --- | --- |
+| Accordion | `[data-accordion]`, `[data-accordion-item]`, `[data-accordion-toggle]`, `[data-accordion-controls]`, `[data-accordion-static-heading]` | `.js-accordion`, `.js-accordion__item`, `.js-accordion__toggle`, `.js-accordion__controls`, `.js-accordion__static-heading` |
+| Accordion | `button[data-accordion-bulk]` | `.js-accordion__bulk` |
+| Announcement | `.announcement`, `[data-announcement-dismiss]` | `.js-announcement` on the outer section, `.js-announcement__dismiss` on the close button |
+| Container | `.container` | `.js-container` |
+| Header | `[data-header]`, `[data-header-bar]`, `[data-header-drawer]`, `[data-header-menu]`, `[data-header-nav-drawer]`, `[data-header-nav-home]` | `.js-header`, `.js-header__bar`, `.js-header__drawer`, `.js-header__menu`, `.js-header__nav-drawer`, `.js-header__nav-home` |
+| Navigation | `[data-menu]`, `[data-menu-root-panel]`, `[data-menu-fallback-label]` | `.js-menu`, `.js-menu__root-panel`, `.js-menu__fallback-label` |
+| Navigation | `button[data-menu-toggle]`, `[data-menu-collapse-on-overflow]`, `.base-menu__list`, links discovered by element | `.js-menu__toggle`, `.js-main-nav`, `.js-menu__list`, `.js-menu__link` |
+| Offcanvas | `[data-offcanvas]`, `[data-offcanvas-trigger]`, `[data-offcanvas-close]`, `dialog` | `.js-offcanvas`, `.js-offcanvas__trigger`, `.js-offcanvas__close`, `.js-offcanvas__dialog` |
+| Search | `[data-search]`, `[data-search-panel]`, `[data-search-toggle]`, inputs discovered by element | `.js-search`, `.js-search__panel`, `.js-search__toggle`, `.js-search__input` |
+| Status | `.status`, `.status__message`, `[data-status-dismiss]` | `.js-status`, `.js-status__message`, `.js-status__dismiss` |
+| Table | `[data-table-scroll-label]`, `table` | `.js-table__scroll`, `.js-table__table` |
+| Tabs | `.tabs[data-tabs-display]`, `.tabs__nav`, `[role="tab"]`, `.tabs__panels`, `[role="tabpanel"]` | `.js-tabs`, `.js-tabs__nav`, `.js-tabs__tab`, `.js-tabs__panels`, `.js-tabs__panel` |
+| Tags | `.tags__link[data-tag-custom-color]` | `.js-tags__link` |
+| Video | `[data-video-player]` | `.js-video` for the component root and `.js-video__player` for the focus fallback inside it. |
+| Video | `.video__media` | `.js-video__media` on the native video or iframe. |
+| Video | `[data-video-toggle]` | `.js-video__toggle` for the background play and pause control. Use `.js-video__placeholder` and `.js-video__play` for the optional foreground overlay and its play button. |
+
+BEM styling classes remain available. Keep the data attributes that supply behavior values or state, including `data-accordion-bulk`, `data-menu-toggle`, `data-menu-collapse-on-overflow`, `data-table-scroll-label`, `data-tabs-display`, and `data-tag-custom-color`. Where a data attribute served only to locate an element, use the corresponding class in the table.
+
+#### Behavior names and once keys
+
+Update references on `Drupal.behaviors` and calls such as `once.remove()` in themes that override or detach behaviors. The names below use the component's stock `js-` block, including when a theme sets `__base_class`.
+
+| Component | Previous behavior | 2.0 behavior | Previous once key | 2.0 once key |
+| --- | --- | --- | --- | --- |
+| Accordion | `accordion` | `emulsifyAccordion` | `accordion`, `accordion-fragment`, `accordion-toggle` | `emulsify-accordion`, `emulsify-accordion-fragment`, `emulsify-accordion-toggle` |
+| CTA disclosure | | `emulsifyCta` | | `emulsify-cta-toggle` |
+| Base Navigation | `menuToggle` | `emulsifyMenu` | `emulsify-menu`, `emulsify-menu-toggle` | `emulsify-menu` |
+| Main Navigation | `mainNav` | `emulsifyMainNav` | `emulsify-main-navigation` | `emulsify-main-nav` |
+| Search | `headerSearch` | `emulsifySearch` | `emulsify-search` | `emulsify-search` |
+| Tabs | `tabs` | `emulsifyTabs` | `emulsify-tabs` | `emulsify-tabs` |
+| Tags | `tags` | `emulsifyTags` | `emulsify-tag-color` | `emulsify-tags-color` |
+| Forms | New | `emulsifyForms` | New | `emulsify-forms` |
+| Form Input | New | `emulsifyFormInput` | New | `emulsify-form-input` |
+| Container | `containerViewportState` | `emulsifyContainer` | `container-viewport-state` | `emulsify-container` |
+
+Announcement, Header, Offcanvas, Status, Table, and Video keep their behavior names and once keys.
+
+### Button and Link → CTA
+
+The `cta` schema name is **Call to Action**.
+
+Use the CTA component ID for calls to action. Use a plain anchor for in-text links and let the Base stylesheet supply the themed underline, hover, and focus styles. Update Storybook links to Components → CTA.
+
+| Button or Link input | CTA input |
+| --- | --- |
+| `button__content`, `link__content` | `cta__text` for a text label. Override the `cta__content` block for a custom label. |
+| `button__href`, `button__attributes.href`, `link__url` | `cta__url` as a URL string. |
+| `button__element` | `cta__element` accepts `a`, `button`, or `span`. CTA defaults to `a`, so specify `button` for in-page actions. |
+| `button__type` | `cta__button_type` sets the native `type` attribute in place of `button-action`. Use `button`, `submit`, or `reset`. The default `button` does not submit the enclosing form. |
+| `button__style`, `button__modifiers`, `link__modifiers`, `link__style` | `cta__modifiers` accepts `primary`, `secondary`, `link`, and `clean` as appearance choices. Use `primary` for a filled button and `link` for a text-style CTA. |
+| `button__icon.name`, `button__icon.left`, `button__icon.right` | Pass the icon name to `cta__icon` and use `cta__icon_position: 'left'` or `'right'`. |
+| `button__external`, `link__external` | `cta__new_tab`. CTA adds the target, safe `rel` values, and an accessible new-tab notice. |
+| `button__blockname`, `link__blockname` | `cta__blockname` |
+| `button__additional_classes`, `link__additional_classes` | `cta__additional_classes`. Use it for any old base class needed by local code. |
+| `button__attributes`, `link__attributes`, standalone ARIA values | `cta__attributes`. Use `aria-label` to label an icon-only CTA. Use `disabled` for a disabled button. |
+
+Keep old style-only values such as `filled` out of `cta__button_type`. Set a CTA appearance modifier instead. Use `cta__attributes` for native and ARIA state and the `cta__content` slot for custom label markup. CTA uses the inherited light or dark color roles. Remove inverse or dark appearance modifiers when migrating.
+
+Pass relative URLs or HTTP, HTTPS, email, and telephone URLs in `cta__url`. The `cta__link` render-array prop is removed. Resolve the route, query, and fragment before passing `cta__url`. Pass the link title in `cta__text` and HTML options in the plain `cta__attributes` map. Apply access checks and preserve cache metadata in the Drupal integration. Include the new-tab notice in any accessible name you supply through `aria-label` or `aria-labelledby`. The CTA story that used a render array is now Caller Attributes.
+
+#### CTA disclosure buttons
+
+Pass a region ID in `cta__controls` on a CTA button. The `.js-cta` hook identifies the disclosure. Set `cta__expanded` to start open after enhancement, `cta__collapse` to `until-found` for findable collapsed content, or `cta__close_on_escape` to dismiss and return focus on Escape. The region remains visible before attachment.
+
+Accordion, Base Navigation, and Search use the shared `emulsifyCta` behavior. Add the built CTA script to custom asset lists that load those components outside Drupal. Use the `emulsify-cta-toggle` once key for shared disclosure state. Component-specific hooks and focus behavior remain available. Dispatch `emulsify:set-expanded` with `detail: { expanded }` on the CTA button when changing disclosure state, and listen to `emulsify:toggle` for the resulting state.
+
+### Heading, Text, Pull Quote, and Code
+
+| 1.x template or prop | 2.0 replacement |
+| --- | --- |
+| `@components/typography/heading/heading.twig` | `'emulsify-ui-kit:heading'` |
+| `heading`, `heading_url`, `heading_link_*` | `heading__content`, `heading__url`, and `heading__link_*` |
+| `@components/typography/text/text.twig` and `paragraph.twig` | `@components/text/_text.twig`. Pass `text__element: 'div'` for block markup or `p` for a paragraph. Map `paragraph_*` to the corresponding `text__*` props. |
+| `@components/text/text.twig` block `text_content` | `text__formatted_content`. Use processed Drupal markup or a render array in `text__content` for a whole formatted value. |
+| `text_field__heading`, `text_field__container_modifiers` | `text__heading`, `text__container__modifiers` |
+| `@components/typography/text/blockquote.twig`, `@components/blockquote/blockquote.twig` | `'emulsify-ui-kit:pull-quote'` |
+| `blockquote__content`, `blockquote__quote` | `pull_quote__quote` for the prop and `pull_quote__quote_content` for the slot. |
+| `blockquote__cite`, `blockquote__attribution` | `pull_quote__name` for a speaker or author. Use `pull_quote__attribution_content` for rendered attribution, including a work title in `<cite>`. |
+| `blockquote__style: 'bar-left'` or `'bar-right'` | `pull_quote__style: 'bar'`. The rule sits at the inline start. |
+| `blockquote__style: 'quote-left'` | `pull_quote__style: 'quote-mark'`, the new default. |
+| `blockquote__aria_label` | Pass `aria-label` through `pull_quote__attributes` when the section needs a name. |
+| `@components/typography/text/code.twig` | `'emulsify-ui-kit:code'` |
+| `code_content` | `code__content` for literal source and `code__snippet_content` for author-controlled markup. Pass raw source text so the escaping preserves HTML tags and indentation. |
+
+Use `heading__level` for the document outline and a modifier such as `h3` or `display` for visual size. Linked headings use the Base anchor treatment. The `typography` component directory and CLI group have been removed.
+
+The CLI installs Pull Quote as `pull-quote`. It owns a section with content width, one spacing unit, and an inherited theme by default. The caller's `pull_quote__attributes` go on the outer section, and the `.pull-quote` BEM block styles the figure. Pass a name and subtitle as `pull_quote__name` and `pull_quote__subtitle`. The optional image can be an avatar in the caption or a portrait beside the quotation. In Tokens Studio, sync the renamed `components/pullQuote` token set (formerly `components/blockQuote`).
+
+### Icon and List
+
+- Include the Icon component ID in place of the former `@components/icons/_icon.twig`. Icon inlines the SVG file from `assets/icons/`. Register `assets: assets` under `components.namespaces` in your theme's `.info.yml` if the namespace is missing.
+- For meaningful icons, set `icon__decorative: false` and supply a title. Set a distinct `icon__id` per rendered instance to derive stable title and description IDs. For decorative icons, use `icon__decorative: true`.
+- The kit's interface SVGs use Material Symbols artwork under their existing filenames. Review custom sizing against the redrawn symbols. The Video placeholder play icon and navigation submenu chevrons use 32 px SVG boxes to account for the artwork's padding. Find source and license information in [the icon provenance file](../assets/icons/README.md).
+- Change `@components/lists/list.twig` to the List component ID. Change `@components/lists/_list-item.twig` to `@components/list/_list-item.twig`. Rename `list__addition_classes` to `list__additional_classes`. `list__content` and `list__item__content` remain available for embeds.
+- Pass list entries as `{ content, children? }` objects. A nested list goes in `children` with its own `type`, `items`, and optional `modifiers`. Standalone lists show native markers by default. Scoped navigation lists retain their marker-free treatment.
+
+### Image and Video
+
+Image and Logo sources and Video sources, caption tracks, and posters now accept relative URLs or `http` and `https`. Replace values with other schemes with a supported URL.
+
+| 1.x input | 2.0 replacement |
+| --- | --- |
+| `responsive-image.twig`, `_responsive-image.twig`, `_image.twig`, `_picture.twig`, `_figure.twig` | Include the Image component ID. Import Storybook examples from `image.component.yml`. |
+| `output_image_tag`, `card__image__output_image_tag` | Pass `image__sources` for picture candidates. The Image template picks the appropriate element. |
+| `responsive_image_blockname` | `image__blockname` |
+| `image__show_caption` | `image__show_caption` controls whether the caption is shown. |
+| `image__show_copyright`, `image__copyright` | `image__show_credit`, `image__credit` |
+| `video__urls` | `video__sources`, an array of `{ src, type? }` objects. |
+| `video_content` HTML or slot, `video_embed` block | Pass a rendered player to `video__media_content`. Use `video__embed_url` and `video__title` to let Video generate the iframe instead. |
+| `video__show_placeholder`, `playback-button.twig` | Set `video__show_placeholder: true` for the built-in play overlay. Pass `video__placeholder_src` for its image or use `video__poster` as the fallback. |
+| `video__placeholder` block | Move rendered artwork to `video__placeholder_content`. Set `video__show_placeholder: true` and keep Video's built-in play control. |
+| `video_object__attributes` for autoplay and loop | Use the dedicated video props. Use `video__attributes` for the outer element. |
+| `video__show_caption`, `video__show_copyright`, `video__copyright` | Keep `video__show_caption`, rename `video__show_copyright` to `video__show_credit`, and pass `video__copyright` as `video__credit`. A show flag defaults to true. |
+| `video-html5.yml`, `video-embed.yml`, `playback.js`, `video-embed.js` | Use `video.component.yml` and `video.js`. |
+
+Supply `image__src` and `image__alt` when the component generates the image. An empty alternative requires `image__decorative: true`. Image fills its container and preserves its aspect ratio. Use `image__srcset` and `image__sizes` to supply candidates sized for the widest display. Give videos a descriptive title and supply caption tracks for meaningful audio.
+
+Use `image__fetchpriority` to set `high` or `low` on a generated image. A high-priority image always loads eagerly. Hero sets `hero__image__fetchpriority` to `high` by default. Set it to `auto` to let the browser choose the priority. Banner, Teaser, Media Box, and Text with Media forward their prefixed priority props when supplied.
+
+In 1.x, omitted image show flags hid caption and copyright text. In 2.0, both flags default to true. Set a flag to false to keep supplied text or slot content hidden. A shown caption or credit with content creates the figure.
+
+Use `image__media_content` for a trusted, rendered `<img>` or `<picture>` from the integration. The slot replaces the raw media props and may be used without `image__src` or `image__alt`. Image wraps the supplied markup in `image__media` and applies `image__attributes` to the outermost element. The integration owns the safe URLs and alternative text within the rendered markup. Use `image__caption_content` and `image__credit_content` to supply rendered markup in place of the default caption and credit spans. The corresponding show flags apply to both forms. Pass the slot values by name or override their blocks with Twig `embed`.
+
+Use Show Caption and Show Copyright in the Image story to preview its figure. The Image docs and render tests cover decorative images. The `image__decorative` option remains available in templates.
+
+`video__aspect_ratio` now sizes both HTML5 and embedded players and accepts `9:16` along with `16:9`, `4:3`, and `1:1`. Use `video__preload` to set the native player's preload hint and `video__tracks` for timed captions, subtitles, or descriptions. A shown caption or credit with text creates a figure. Update style overrides from `.video__wrap` to `.video__player` and use `.video__figcaption` for the caption and credit group.
+
+Use `video__media_content` for trusted markup from a CMS field formatter or template. Supply one playable `<video>` or `<iframe>` and include its accessible name and any controls or captions in the supplied markup. The slot replaces `video__sources` and `video__embed_url`. Use `video__placeholder_content` for rendered artwork when the foreground overlay is enabled. It replaces the generated preview image, while Video supplies the play button. Pass slot variables by name or override the two blocks with an isolated Twig `embed`. See [Video integration examples](../src/components/video/video.docs.js).
+
+Foreground video uses the player's own controls after the optional overlay is dismissed. Move any selectors for the old play and pause toggle to `.js-video__toggle` for background playback. The overlay now uses `.js-video__play` for one-time activation. The single Video story covers both player types through its Controls panel.
+
+### Card → Teaser
+
+Replace the `card` SDC or `@components/card/card.twig` include with the Teaser component ID. Set `teaser__style: 'card'`.
+
+| Card input | Teaser input |
+| --- | --- |
+| `card__heading`, `card__subheading` | `teaser__heading`, `teaser__subheading`. Set `teaser__heading_level` to match the page outline. |
+| `card__body` | `teaser__content` for plain text, or the `teaser__summary_content` slot for formatted copy. |
+| `card__heading__link`, `card__link__url` | `teaser__url`. Use the heading destination when both were set. |
+| `card__link__text` | `teaser__ctas: [{ content: 'Read more' }]` for a visible cue to the heading link. |
+| `card__image__src`, `card__image__alt`, responsive candidates | Use the matching `teaser__image__*` props. For decorative media, use `teaser__image__decorative: true` and an empty alt. |
+| `card__img` block | `teaser__media_content` slot. |
+| `horizontal` modifier | `teaser__layout: 'inline'`, with `teaser__media__alignment` to place the media. |
+| `card__blockname`, `card__modifiers`, `card__extra_classes` | `teaser__blockname`, `teaser__modifiers`, `teaser__additional_classes`. |
+
+The heading carries the destination. Move secondary destinations, including links from the old Card subheading, outside the teaser. Omit the media source or set `teaser__show_media: false` to hide the media. Replace custom Card element classes with Teaser selectors and its local theme properties.
+
+### Media Box
+
+Pass `media_box__heading_level` as an integer from 2 through 6 or null.
+
+- Rename the `media_box__media` slot to `media_box__media_content`. Use `media_box__image__src` and `media_box__image__alt` for images, or `media_box__video__sources` or `media_box__video__embed_url` with `media_box__video__title` for video. Supply real sources in place of the old demo placeholders. For built-in media, prefer `media_box__image__caption` and `media_box__image__credit` or the corresponding `__video__*` fields. Include attribution in custom slot markup when overriding the media.
+
+### Text with Image → Text with Media
+
+| 1.x input | 2.0 replacement |
+| --- | --- |
+| `text-with-image` ID or `@components/text-with-image/text-with-image.twig` | `'emulsify-ui-kit:text-with-media'` |
+| `text_with_image__*` props | Use the same suffix with `text_with_media__`. Pass `text_with_media__heading_level` as an integer from 2 through 6 or null. |
+| `text_with_image__image` slot | `text_with_media__media_content`, or supply `text_with_media__image__*` props. |
+| `text_with_image__caption` and `text_with_image__copyright` | `text_with_media__image__caption` and `text_with_media__image__credit`. Omit either value to hide it. |
+| `text_with_image__show_captions` | Pass only the caption and credit values you want to display. |
+| `text_with_image__position` | `text_with_media__media_alignment` with `left` or `right`. Update selectors to `data-media-alignment`. |
+| `text_with_image__focus: 'image'` | `text_with_media__focus: 'media'`. Values `equal` and `text` keep their meaning. |
+| `text_with_image__width` | Choose `narrow`, `content`, `wide`, or `full` with `text_with_media__width`. |
+| `text_with_image__link__content` and `text_with_image__link__url` | An item in `text_with_media__ctas` with `content` and `url`. |
+
+The component's default class is `text-with-media`. Update your block and element selectors. The `__header` and `__body` elements replace the former `__content` wrapper. Use the shared container props for width, theme, spacing, and the section anchor.
+
+The heading and overline come first, followed by the media, then body copy and actions. Review integrations that assumed body copy and action links would precede media in reading order and narrow layouts.
+
+Use `text_with_media__display` to choose `side-by-side` (the default), `text-wrap`, or `spotlight`. Use `text_with_media__media_type: 'video'` with `text_with_media__video__*` for a native or embedded video. Image remains the default media type. The `text_with_media__media_content` slot replaces either built-in media type.
+
+### Call to Action → Callout
+
+| Call to Action input | Callout input |
+| --- | --- |
+| `call-to-action` SDC, `@components/call-to-action/call-to-action.twig` | `'emulsify-ui-kit:callout'` |
+| `call_to_action__heading`, `call_to_action__overline`, `call_to_action__text` | Match the suffix under the `callout__` prefix. Set `callout__heading_level` to match the page outline. |
+| `call_to_action__button__text`, `call_to_action__button__url` | `callout__ctas[0].content` and `callout__ctas[0].url` |
+| `call_to_action__theme: 'white-bg'` or `'light-blue-bg'` | Use `callout__theme: 'cast-iron'` and `callout__theme__variation`, with `--callout-background` scoped to the panel for a custom fill. |
+| `call_to_action__blockname`, `call_to_action__modifiers` | `callout__blockname`, `callout__modifiers` |
+
+Callout forwards the shared container props and supports two CTAs. Its styles use the `.callout` BEM block. In Tokens Studio, sync the renamed `components/callout` token set (formerly `components/cta`).
+
+### Banner
+
+| 1.x input | 2.0 replacement |
+| --- | --- |
+| `banner__link_items` | `banner__ctas` with up to two items containing `content` and `url`, plus optional `icon` and `icon_position`. A single action uses the filled primary style. Two render as stacked links with their icons on the right. |
+| `banner__heading__level` | `banner__heading_level` as an integer from 2 to 6. Set it to 4 to keep the old default level. |
+| `banner__image` | `banner__image__src` with meaningful `banner__image__alt`, or `banner__image__decorative: true` for decorative images. Image is the default media type. |
+| `banner__video` | Use `banner__media_type: 'video'` and `banner__video__sources` with `{ src, type? }` objects. Supply `banner__video__title` and caption tracks for meaningful audio. |
+| `banner__media` and `banner__media_caption` blocks | `banner__media_content` and `banner__media_caption_content` slots. The media slot takes priority over the selected media type. |
+| `banner__container_modifiers` | `banner__container__modifiers` |
+| Default narrow width and dark theme | Set `banner__width: 'narrow'` and `banner__theme__variation: 'dark'` to preserve those defaults. The new default is wide and inherits the theme. |
+
+Select `image`, `video`, or `none` with `banner__media_type`. Integrations that previously relied on Banner choosing a video from the presence of sources must select `video` explicitly. In Color Block, video starts paused with native controls. Enable `banner__video__show_placeholder` for a play overlay that uses the poster when available.
+
+`banner__style` defaults to `color-block`. From the medium container breakpoint, media fills about two-thirds of the row to the left of a copy panel in the opposite variation of the same named theme. At narrower widths, the media sits above the copy. Remove `banner__media_alignment` from integrations drafted against earlier 2.0 prereleases. Use `banner__alignment` to align copy and actions and position the Overlay panel at wider widths. Spacing now defaults to `two`. Pass `banner__spacing: 'one'` for the former 2.0 spacing. Set `banner__texture: 'none'` to turn off the default Dot Grid texture.
+
+Set `banner__style: 'overlay'` with a valid image URL or native video source to fill the outer Container with decorative media. Overlay video loops muted, uses its poster as a fallback, and provides a play and pause control that respects reduced motion. The selected texture appears over the media. The copy panel and any caption stay within the configured inner width on solid backgrounds in the Container's palette. Custom media, no media, and missing or invalid sources use Color Block.
+
+Pass a unique `banner__id` for a stable `#section-{id}` anchor and, when a heading is present, its accessible section label. Use Banner’s Media Type control to preview Image, Video, or None.
+
+### Announcement
+
+- Replace `announcement__title` with `announcement__heading` and `announcement__heading__level` with the integer `announcement__heading_level`.
+- Replace `announcement__button_text` and `announcement__button_url` with the `content` and `url` fields in `announcement__ctas`. Replace `additional_attributes` with `announcement__attributes`.
+- Supply plain text in `announcement__content`. Set `announcement__type` to `normal`, `important`, or `emergency`. Remove `announcement__icon` and `announcement__show_icon`. The types use `circle-info`, `triangle-exclamation`, and `circle-exclamation` respectively.
+- Announcement is now a Container section with wide content (`announcement__width: 'wide'`), half spacing (`announcement__spacing: 'half'`), and a painted background (`announcement__bg_color: true`). For an existing light or dark notice, use `announcement__theme__variation` with the corresponding theme. Omit both theme props to inherit the surrounding theme.
+- Replace `announcement__variant` and `announcement__status` with the editorial type. Use Normal for former default and tinted notices and for informational notices that do not require extra emphasis. Choose Important by editorial priority, such as a deadline or service interruption. Move an existing emergency variant to `announcement__type: 'emergency'`.
+- Translate the visible `announcement__important_label` and `announcement__emergency_label`. Remove the old info, success, warning, and error label props. Use Status for platform messages, including Drupal's messages block.
+- Pass an optional, unique `announcement__id` for the `#section-{id}` anchor and a heading-labelled section. Use `announcement__container__modifiers` to add Container modifiers alongside `announcement`.
+- `announcement__attributes`, `.js-announcement`, `data-announcement-type`, and `data-announcement-dismissible` belong to the outer section. Switch selectors from `data-announcement-variant` or `data-announcement-status` to `data-announcement-type` and from `.announcement__status-label` to `.announcement__type-label`. The inner element carries the BEM block, its modifiers, and `announcement__additional_classes`.
+- Set `announcement__dismissible: true` for the icon-only close button on Normal or Important. Its accessible name joins `announcement__dismiss_label` with the heading. By default, dismissal lasts for the current page load. Focus moves to the next focusable element, or to the previous one when none follows.
+- To remember dismissal for Normal or Important, pass a unique `announcement__id` and set `announcement__remember_dismissal` to `session` or `local`. Change the ID when the message changes so the updated notice appears.
+- Emergency remains visible until a publisher removes it. Its foreground uses the generated `--clr-on-error` role. Publish a site-wide notice above the Header or place a page or section notice alongside the affected content. Manage publishing dates and scope in the CMS.
+
+### Stats Group
+
+- Use `stats_group__width` in place of `stats_group__container_width`. Set `stats_group__animate` to opt into motion. The old Twig input `stats_group__motion` is replaced.
+- The animated entrance uses the shared slide mixin with a 333ms duration and `--mo-easing-enter`, replacing the 350ms `ease-out` entrance. `--stats-group-duration` still overrides the duration.
+- Pass `stats_group__heading_level` and `stats_group__grid_columns` as integers. Each item's `description` is a plain-text label. Statistics now render as description-list terms and values. Use `stats_group__heading_level` for the section heading.
+- Switch the `stats_group__items__block` override to the `stats_group__items_content` slot. Supply complete statistic items in that slot in place of the old `_stats-group-item.twig` partial, and update CSS selectors to `.stats-group__description` and `.stats-group__metric`.
+
+### Tags
+
+- Rename `items` to `tags__items`, the `tags__items` block to `tags__items_content`, and `tags__addition_classes` to `tags__additional_classes`. Use `tags__base_class` to override the BEM block or `tags__additional_classes` to append classes.
+- Items keep `title`, `url`, and `color`. The color tints the background while text uses the active theme foreground. Use `.tags__link` for styling linked and static labels.
+- An item’s `status` takes precedence over `color`. Neutral has no icon or tint. Info, success, warning, and error use the shared icon and accent.
+
+### Status
+
+- Pass Drupal's `message_list` as `status__messages` and any translated `status_headings` as `status__labels`. Use an array of messages for each type. The `status` key maps to success and `danger` maps to error.
+- Pass wrapper attributes as `status__attributes`. The `presentational` prop is removed. Update variant selectors from `.status--{type}` to `[data-status-type='{type}']`.
+- To offer a dismiss button per group, set `status__dismissible: true` and attach the component behavior with Drupal once.
+- Success uses `circle-check` in place of `circle-info`. Error uses `circle-exclamation` in place of `triangle-exclamation`. Use the new filenames if you override these icons by name.
+
+### Table
+
+- Replace the `tables` SDC and `@components/tables/tables.twig` with the Table component ID.
+- Prefix `caption`, `header`, `rows`, `footer`, `empty`, `header_columns`, and `colgroups` with `table__`. Pass HTML attributes as `table__attributes` on the scroll wrapper. Use `table__base_class` to override the BEM block.
+- Use `tag: 'th'` for row headings. The template sets column scope in the header and row scope for other heading cells. Set `scope` explicitly for grouped headers. Use `.table__cell` for cell styling.
+- Attach the Table behavior with Drupal once to enable named keyboard scrolling when the table overflows. Its label defaults to the caption. Set `table__scroll_label` for a distinct name when the table has no caption.
+
+### Embed
+
+- Replace the `embed_content` prop with `embed__iframe` for trusted markup. Rename the `embed_content` slot to `embed__content`. Every iframe needs a descriptive, nonempty `title`; markup containing untitled iframes is omitted.
+- Use `embed__src` and `embed__title` to generate an iframe from a URL. Use `embed__container__modifiers` for Container modifiers and `embed__base_class` to override the BEM block.
+- Pass `embed__heading_level` as an integer from 2 to 6. Custom aspect ratios take a positive number or two positive numbers separated by a slash, such as `21 / 9`.
+
+### Audio Player
+
+- Rename `audio_content` to `audio_player__sources`. Pass media URLs or `{ src, type? }` objects in playback preference order.
+- Replace `preload`, `loop`, `muted`, and `no_download` with their `audio_player__` equivalents. Pass `additional_attributes` as `audio_player__attributes`. Remove `autoplay`; playback starts with the listener.
+- Add `audio_player__transcript_url` and an optional `audio_player__transcript_label` to point to the transcript.
+- Build the theme with Audio Player's npm dependency to enable the waveform controls. The component still renders a native `<audio controls>` player on the server. Use `audio_player__waveform_style` for its appearance and the `audio_player__show_*` props to control which parts are visible. Pass the title and credited artist for the info row and translate the new labels at the integration boundary.
+
+### Logo
+
+- Pass `logo__src` and `logo__alt` in place of `image_src` and `image_alt`. Both are required, including in Header branding overrides. Use `logo__base_class` to override the BEM block.
+- Supply `logo__url: '/'` to keep the former default home link. Omit the URL for a static logo. Logo renders its image directly through Image, and the image alt names the link when present.
+
+### Link Group
+
+- Rename the `link_group__items` slot to `link_group__items_content` and pass complete list items. The `link_group__items` prop remains available and becomes optional.
+- Both display variants use CTA anchors. Migrate custom button and link styling to CTA classes. The button variant with a background now uses the shared contained style.
+- Set `link_group__nav_label` when the group should be a named navigation landmark.
+
+### Accordion
+
+- Supply a unique `accordion__id` and an `id` for each entry. Replace the item keys `accordion__item__heading` and `accordion__item__content` with `heading` and `content`. Existing generated IDs change to `accordion-{accordion__id}--{item.id}`; use these IDs for item fragments.
+- Rename the `accordion__items` slot to `accordion__items_content`. For a custom item partial, pass both IDs and use its `accordion__item__body_content` slot. Replace `accordion__block_name` with `accordion__blockname`.
+- Set `accordion__show_controls: true` to retain the expand-all and collapse-all controls that 1.x enabled automatically for two or more items. Each bulk button stays focusable when its action is unavailable and signals that state with `aria-disabled`. Items start expanded in server output and collapse when the behavior attaches, except for the item referenced by the URL fragment and any panels containing it.
+- The default width is `content` and spacing is `two`. Pass `accordion__width: 'narrow'` and `accordion__spacing: 'one'` to retain the 1.x compact width and normal section spacing, which were also the defaults before the 2.0 redesign. Section and item heading levels are independent of the item headings' H5 visual size. To retain the 1.x heading hierarchy, select section level 2 and item level 3, or use the automatic item level 2 when there is no section heading.
+- Enable Show Expand/Collapse Controls in the Accordion story to preview the bulk buttons.
+- Use Accordion for related sections that each need a heading in the page outline. Use Disclosure for one or a few short sections without their own headings. Accordion leaves its panels unformatted. Pass a formatted text field or use Text with `text__spacing: 'none'` and `text__width: 'full'` for prose.
+
+| Previous selector | 2.0 selector |
+| --- | --- |
+| `.accordion-item` | `.accordion__item` inside the ruled `.accordion__items` list |
+| `.accordion-item__heading`, `.accordion__heading` | `.accordion__item__heading`, with `.accordion__item__heading--static` for the server-visible heading |
+| `.accordion-item__toggle`, `.accordion__toggle` | `.accordion__item__cta` |
+| `.accordion-item__icon` | `.accordion__item__cta .cta__icon` |
+| `.accordion-item__content`, `.accordion__panel` | `.accordion__item__panel`, with `.accordion__item__panel__inner` around `.accordion__item__panel__text` |
+| `.accordion__controls__item`, `.accordion__toggle-all` | `.accordion__controls__cta` within `.accordion__controls` |
+
+Override `--accordion-rule-color` on the Accordion to customize its item rules. Behavior hooks continue to use `.js-accordion__*`.
+
+### Tabs
+
+- Replace the `tabs` prop with `tabs__items` and map each `tab__label`, `tab__content`, and `tab__icon` item key to `label`, `content`, and `icon`. Add a unique `id` to each item and a page-unique `tabs__id` to the component.
+- Replace the `tab__content` slot with `tabs__panels_content`. Custom panels need the `js-tabs__panel` class, an ID of `tabs-{tabs__id}:panel:{id}`, and `aria-labelledby="tabs-{tabs__id}:tab:{id}"` to match their controls. Update existing tab fragments to the new panel IDs.
+- Replace `container__component_width` and `tab__component_theme` inputs with `tabs__width` and the shared Tabs theme props. Use the corrected `horizontal-plain` display name. Tabs wrap at narrow widths in place of the old overflow scroll controls. Use `.tabs__tab` and `.tabs__panel` for component styling.
+
+### Offcanvas
+
+- Keep `offcanvas__content` and `offcanvas__suffix` as props. Rename the old `offcanvas__content` and `offcanvas__suffix` slot overrides to `offcanvas__body_content` and `offcanvas__footer_content`. Rename the `offcanvas__trigger` slot to `offcanvas__trigger_content`.
+- Use `offcanvas__heading_level` in place of `offcanvas__heading__level`. Pass a distinct ID for each dialog. Use `offcanvas__theme__variation` to select light or dark.
+- Attach the Offcanvas Drupal behavior with Drupal once. The pane is non-modal and the modal type uses the browser's modal dialog. The trigger and close action use CTA styles.
+- Use `offcanvas__trigger__style` to choose a CTA style for the trigger. Existing triggers keep the `primary` default.
+- Pane triggers expose the disclosure state through `aria-expanded` and reference the pane with `aria-controls` when open. Use `.js-offcanvas__trigger` for behavior hooks. Only modal triggers carry `aria-haspopup="dialog"`.
+- Panes use the top layer and stay non-modal. Clicking the backdrop dismisses the pane. Left and right panes fill the viewport height. Top and bottom panes fill its width and grow with their content. Use `:popover-open` for the enhanced pane state and remove any `--offcanvas-pane-layer` override. Without JavaScript or the Popover API, the pane displays inline.
+- Set `offcanvas__width` to `narrow`, `content`, `wide`, or `full` for modals. Leave it null to use the local `--offcanvas-modal-width` or the 48rem default.
+- Pass trusted prose to `offcanvas__content` for Text formatting in `.offcanvas__text`. Move composed components from that prop to `offcanvas__body_content`, which leaves them unformatted. If a body slot relied on Offcanvas to format prose, move the prose to the prop or wrap it in Text with `text__spacing: 'none'` and `text__width: 'full'`. The body wrapper still handles scrolling and padding. Update local typography selectors to target the prose wrapper where needed.
+
+### Base Navigation
+
+- Use Jump Menu, Section Navigation, Main Navigation, Language Navigation, Breadcrumbs, Pager, Social Navigation or a labelled Link Group for navigation landmarks. The CLI still installs their internal `navigation/base` dependency. Base has no Storybook story and sets `noUi: true` for page builders that honor it.
+- Replace any include of `@components/navigation/base/menu.twig` with the Base component ID in a custom extender. Map `menu__name` to `base__label`, `menu__level_toggle` to `base__disclosures`, `menu__list__type` to `base__list_type`, and `menu__items` or `items` to `base__items`. Change the other `menu__*` arguments to the `base__*` prefix. Use `base__items_content` for complete list items and replace `menu_prefix` and `menu_suffix` with `base__prefix_content` and `base__suffix_content`.
+- The root panel renders only when `base__toggle` is enabled. Update selectors that assumed a wrapper around every list or an automatically generated landmark ID. Supply a stable `base__id` for disclosure IDs, and stable item keys or IDs to preserve submenu IDs.
+- Extenders can set `base__compact_width` for a root disclosure based on the landmark’s width, `base__submenu_start: 'active-trail'` to open the current branch and preserve submenu choices, and `base__max_levels` to limit the rendered tree depth.
+- The scripts and styles move from `menu-toggle/menu-toggle.js` and `menu.scss` to `base.js` and `base.scss`. Drupal attaches them when an extender includes Base by component ID. Update external script imports. The behavior name and once keys stay the same.
+- Base retains the shared list reset, hidden-state and toggle label styles. Main Navigation owns the menu’s visual styles and the `--base-menu-toggle-background` hook. Breadcrumbs, Pager, Social Navigation and labelled Link Group retain their original BEM classes. Their landmarks gain `base-menu` and `js-menu`, and their top-level lists gain `base-menu__list`, `js-menu__list` and the extender’s `__menu-list--level-0` modifier. Breadcrumbs, Pager and labelled Link Group also gain the extender’s `__menu-list` class.
+
+### Main Navigation
+
+- Pass `main__items` to the Navigation Main component ID. The legacy `items` alias also works. Supply a different `main__id` for each instance on a page, and set `main__label` when the page has multiple navigation landmarks. The shared menu toggle behavior is part of `navigation/base`.
+- Submenus open from separate disclosure buttons. Parent links keep their destinations, and the old repeated parent item is removed from the submenu. Escape closes the open submenu and returns focus to its button.
+- Main switches layouts when its links exceed the available width. Keep the menu in a shrinkable wrapper in a flex header. Use `data-menu-mode` to style the `inline` and `compact` states in place of fixed-breakpoint menu styles.
+
+### Breadcrumbs
+
+- Pass items as `breadcrumbs__items`. Set `breadcrumbs__label` to customize the navigation landmark name.
+- Breadcrumbs is in the `Components/Navigation` schema group. Item URLs with unsupported schemes are dropped. Pass relative links or use `http`, `https`, `mailto`, or `tel`.
+- The breadcrumb trail wraps and the last item is current-page text. Remove the old scroll behavior and custom styles tied to its scroll controls. Wrap the trail in Container at the call site when it needs a section width or theme.
+
+### Pager
+
+- Pass Drupal pager data as `pager__items`, `pager__current`, and `pager__ellipses`. Set `pager__label` to distinguish multiple pagination landmarks on a page.
+- Pager is in the `Components/Navigation` schema group. Pass relative links or use `http`, `https`, `mailto`, or `tel`. Page numbers with rejected URLs render as text, and directional controls with rejected URLs are omitted.
+- The current page renders as text with `aria-current="page"`. The directional controls have visually hidden names, which can be customized via the item's `label`. Import the Storybook examples from `pager.component.yml` in place of the four `pager-*.yml` files.
+
+### Social Navigation
+
+- Pass `social__items` with a title and a URL string per link. Resolve any URL object to a string in the integration. An empty URL displays the item's title without a link. Pass modifiers with `social__modifiers`. Override `social__items_content` with complete list items in place of extending `_social-list.twig` or overriding `menu_list__content`.
+- Icons are decorative. The item title names the link and remains visible when no icon is available. Set `social__label` to distinguish separate landmarks and scope the surrounding theme for contrast.
+
+### Search
+
+- Search moves to `src/components/forms/search` and the CLI name becomes `forms/search`. Update file imports and CLI commands. If a previously installed theme still has `src/components/search`, remove the superseded copy so Drupal discovers one Search SDC. The SDC ID stays `emulsify-ui-kit:search` in this repository and keeps the installed theme's namespace in projects.
+
+- Use `search__label` for the input label and `search__toggle_label` for the optional disclosure. The form is visible by default. Set `search__show_toggle: true` and a page-unique `search__id` to enable the disclosure, and use `search__show_label: false` for a visually hidden input label.
+- Set `search__action` and `search__input_name` to the route and query parameter used by your site. Pass a rendered Drupal form to `search__form_content` in place of overriding the old `header__search` block inside Search. Search keeps the form within its landmark at all widths.
+
+### Forms
+
+- Field and fieldset errors use the shared `circle-exclamation` icon. Advisory warnings keep `triangle-exclamation`.
+
+- `forms.component.yml` defines the Forms SDC. Use Kitchen Sink Form to preview all controls together and the Form Inputs stories to browse individual fields. Pass fields and actions through `forms__fields_content` when using the native wrapper. Keep the wrapper supplied by Drupal for Form API forms.
+- The installed Forms templates no longer include `forms/textfields/textfields.twig`. Kitchen Sink Form composes the same partials as the Drupal field overrides. Forward each template’s attributes as a plain array in its prefixed prop, such as `input__attributes: attributes.toArray()` for `_input.twig`. The Forms Integration section lists the partials and their props.
+- Remove imports of the old demo templates and data under `forms/checkbox`, `forms/radio`, and `forms/select`. Their Sass partials and the Drupal field partials stay at the same paths. Render individual fields through `emulsify-ui-kit:form-input` with the kit's source ID, or use the installed theme's namespace.
+- Forms and Search share compact outlines, subtly tinted fields, smaller labels, and a thicker validation edge. The visible required tag uses a theme-aware red accent. Compact checkbox, radio, and switch marks keep 44px targets and support forced colors. Date and time fields pass the active color scheme to the browser's native pickers. Single-select pickers and auto-growing textareas use progressive CSS enhancements. The shared solid keyboard focus ring appears immediately and eases outward on form controls when motion is allowed.
+- Compile `forms.scss` to include the five field style groups. Form API and the field partials use native labels, descriptions, required states, and errors. Keep each field's existing `aria-describedby` IDs and append the error ID when adding an inline error. Style theme variations through the inherited color roles.
+- Form Input adds CSV tags, opt-in searchable selects, and contact choices with a thumbnail, name, and description. Tags and searchable multiple selects have sortable chips. The native text input and datalist or select remain available without JavaScript. The CLI installs `@github/combobox-nav` with Forms and Form Input. On Drupal forms built from partials, attach the installed Form Input component library wherever you add `js-form-input__combobox`.
+- Attach the Forms component library where Form API templates use the range and file hooks from `_input.twig`. The Forms behavior updates range feedback and highlights file drags.
+- Form Input enhances Date, Time, and Date and Time with a themed picker in Chromium and WebKit. The same named native field handles typing, constraints, and submission. Firefox and pages without JavaScript use the native fields. Translate any supplied `form_input__picker_*_label` props.
+
+### Hero
+
+- Use the Hero component ID for a page introduction. Set `hero__heading_level: 1` when Hero owns the page title. Use levels 2–6 within a page that already has a title. Pass up to two `{ content, url, icon?, icon_position? }` items as `hero__ctas`.
+- Choose `hero__media_type: 'image'`, `'video'`, or `'none'`. Supply a text alternative for a meaningful image, or leave its alt text empty for decoration. Use `hero__media_content` for composed markup and the shared section props for width, spacing, and theme.
+- Use `hero__video__background: true` for decorative, muted looping video. Include the Video behavior to enable motion-aware playback and a visible pause button. Use a regular video with captions and a title for meaningful media.
+
+### Header
+
+| Earlier input | 2.0 input |
+| --- | --- |
+| `header__branding` slot | `header__branding_content` or the `header__logo__*` props. Supply an image source and a text alternative for the default Logo composition. |
+| `header__menu` slot | `header__navigation_content`. Pass the menu tree in `header__items`. |
+| `header__search` slot | `header__search_content` for the entire search region, or `header__search_form_content` for a rendered form inside Search. |
+| `additional_attributes` fallback | Pass `header__attributes: attributes.toArray()` explicitly. Use `header__id` for the instance ID. |
+| Custom selectors on `.header__menu` | Use `.header__navigation` for the inline placement. Offcanvas contains the same navigation at smaller container widths. |
+
+Load the Header, Main Navigation, Base Navigation, CTA, Offcanvas, and Search behaviors. Give each Header a stable `header__id`. To enable the skip link, point `header__skip_target` to the bare ID of a `<main>` with `tabindex="-1"`.
+
+Header passes its drawer wrapper through Offcanvas's `offcanvas__body_content` slot, so Main Navigation keeps its own styles in the drawer. Use that slot in custom Header templates that compose the drawer.
+
+### Page Title
+
+| Earlier input | 2.0 input |
+| --- | --- |
+| Primary and secondary `page_title__link_*` fields or blocks | Use up to two `page_title__ctas` items with `content`, `url`, and optional `icon` and `icon_position`. The first action uses the primary style and the second uses the secondary style. |
+| Tertiary CTA or `page_title__links` block | Move additional links into the page content. |
+| `page_title__description` | `page_title__description_content` slot. |
+| `page_title__media` block, `page_title__show_media`, separate image and video fields | Compose Image or Video in the `page_title__media_content` slot. Set caption and credit on that child component. Omit the slot for a title without media. |
+| `page_title__overline__link_attributes` | The optional overline link uses CTA link styling. Supply its destination with `page_title__overline__url`. |
+| `page_title__align_intro` | Use the shared alignment for the section and local styles for copy alignment. Set `page_title__media_alignment` for placement in the inline layout. |
+
+Supply one `page_title__heading` for the page's h1. Pass a rendered navigation trail through `page_title__breadcrumbs_content` when needed. Update styles targeting `.page-title__links`, `.page-title__overline-link`, or the automatic `.container--page-title` class to target the new action wrapper, overline CTA, or explicit Container modifiers.
+
+## Removed
+
+- Remove the old token-transformer output and direct imports of global component token properties. The shared Base build expands composite tokens and emits role properties. [Token migration tables](#tokens)
+- Remove the old private package registry settings from any copied `.npmrc`. The kit uses packages from the public npm registry.
+- Replace raw global `attributes` wiring and former JavaScript-only data selectors with explicit component props and static hook classes. [Twig and behavior migration](#twig-attributes-and-classes)
+- Replace the Button and Link SDCs, Twig includes, and Sass imports with CTA or the Base link styles. The Deprecated stories are removed. [CTA prop mappings](#button-and-link--cta)
+- Seed Storybook fixtures with `argsFromSchema()` and use `withStorybookContainer()` for previews that do not render their own section. These replace `mapDataToTwig()`, `controlData.yml`, and `withStorybookPadding()`.

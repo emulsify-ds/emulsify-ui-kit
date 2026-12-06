@@ -1,0 +1,96 @@
+$schema: https://git.drupalcode.org/project/drupal/-/raw/HEAD/core/assets/schemas/v1/metadata.schema.json
+name: Disclosure
+description: Reveals one optional section using a native details element.
+group: Components
+status: experimental
+props:
+  type: object
+  required: [disclosure__summary]
+  properties:
+    disclosure__summary:
+      type: string
+      title: Summary
+      description: Visible summary text or accessible context for the show-more label.
+      examples: [About eligibility]
+    disclosure__content:
+      type: [string, object, 'null']
+      title: Content
+      description: Trusted rich text, formatted like Text.
+      examples:
+        - Full-time and part-time learners can apply. Bring proof of enrollment when you submit your request.
+    disclosure__open:
+      type: [boolean, 'null']
+      title: Open
+      description: Shows the content on initial render.
+      default: false
+    disclosure__name:
+      type: [string, 'null']
+      title: Group name
+      description: Shared name for disclosures that open one at a time in supporting browsers.
+      default: null
+    disclosure__style:
+      type: [string, 'null']
+      title: Style
+      description: Uses a persistent summary or a show-more control after an excerpt.
+      enum: [default, show-more, null]
+      default: default
+    disclosure__excerpt:
+      type: [string, object, 'null']
+      title: Excerpt
+      description: Trusted rich text, formatted like Text, that stays visible before a show-more control.
+      examples:
+        - You may qualify for a workshop fee waiver. Eligibility depends on your enrollment and the funding available for this session. Check the requirements before applying.
+    disclosure__more_label:
+      type: [string, 'null']
+      title: Show more label
+      description: Visible show-more label while the disclosure is closed.
+      default: Show more
+    disclosure__less_label:
+      type: [string, 'null']
+      title: Show less label
+      description: Visible show-more label while the disclosure is open.
+      default: Show less
+    disclosure__id:
+      type: [string, 'null']
+      title: ID
+      description: Stable page-unique ID for the outer wrapper.
+      default: null
+    disclosure__base_class:
+      type:
+        - string
+        - 'null'
+      title: Base class
+      description: Replaces the component’s own BEM classes for theme styling.
+      default: disclosure
+    disclosure__blockname:
+      type:
+        - string
+        - 'null'
+      title: Parent block
+      description: Nests the component under a parent BEM block and retains its base class.
+    disclosure__modifiers:
+      type:
+        - array
+        - 'null'
+      title: Modifiers
+      description: BEM modifiers for the component.
+      items:
+        type: string
+    disclosure__additional_classes:
+      type:
+        - array
+        - 'null'
+      title: Additional classes
+      description: Extra class names for the component.
+      items:
+        type: string
+    disclosure__attributes:
+      type:
+        - object
+        - 'null'
+      title: Attributes
+      description: Plain map of caller attributes for the outermost element.
+slots:
+  disclosure__body_content:
+    title: Body content
+    description: Rendered content, such as other components; not formatted.

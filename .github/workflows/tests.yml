@@ -1,52 +1,314 @@
 name: Tests
 on:
   pull_request:
-    types: [ready_for_review]
+    types: [opened, synchronize, reopened, ready_for_review]
+permissions:
+  contents: read
+  pull-requests: read
 jobs:
   visual-regression:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
-        uses: actions/checkout@v2
+        uses: actions/checkout@v7.0.1
         # Check whether components were changed.
         # Then below, we can only run steps if there's something to test.
-      - uses: dorny/paths-filter@v2
+      - uses: dorny/paths-filter@v4.0.3
         id: component_changes
         with:
           filters: |
             components:
-              - 'components/**'
+              - 'src/**'
+              - 'assets/**'
+              - 'config/**'
+              - 'package*.json'
+              - '.nvmrc'
+              - '.github/workflows/tests.yml'
       - name: Setup Node
-        if: steps.component_changes.outputs.components == 'true'
-        uses: actions/setup-node@v2
+        uses: actions/setup-node@v7.1.0
         with:
-          node-version: 24
+          node-version-file: .nvmrc
+          cache: npm
       - name: Install dependencies
-        if: steps.component_changes.outputs.components == 'true'
         run: npm ci
+      - name: Validate
+        run: npm run validate
       - name: Build storybook
         if: steps.component_changes.outputs.components == 'true'
         run: npm run storybook-build
       - name: Run Percy Tests
         if: steps.component_changes.outputs.components == 'true'
-        run: npm run visreg-ci
+        run: |
+          if [ -z "$PERCY_TOKEN" ]; then
+            echo "::notice::PERCY_TOKEN is unavailable. Checking Storybook snapshot discovery only."
+            npm run visreg-ci -- --dry-run
+          else
+            npm run visreg-ci
+          fi
         env:
           PERCY_TOKEN: ${{ secrets.PERCY_TOKEN }}
-  cli-verification:
+  a11y:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
-        uses: actions/checkout@v2
+        uses: actions/checkout@v7.0.1
       - name: Setup Node
-        uses: actions/setup-node@v2
+        uses: actions/setup-node@v7.1.0
         with:
-          node-version: 24
+          node-version-file: .nvmrc
+          cache: npm
+      - name: Install dependencies
+        run: npm ci
+      - name: Check Storybook accessibility
+        run: npm run a11y
+        env:
+          PUPPETEER_EXECUTABLE_PATH: /usr/bin/google-chrome
+  cli-verification:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - platform: drupal
+            name: Emulsify Drupal Starter
+            directory: emulsify_drupal_starter
+          - platform: wordpress
+            name: Emulsify WordPress Starter
+            directory: emulsify-wordpress-starter
+          - platform: none
+            name: Emulsify Standalone Starter
+            directory: emulsify-standalone-starter
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7.0.1
+      - name: Setup Node
+        uses: actions/setup-node@v7.1.0
+        with:
+          node-version-file: .nvmrc
       - name: Install CLI
-        run: npm install -g @emulsify/cli
+        run: npm install -g @emulsify/cli@2.5.1
       - name: Install starter
-        run: emulsify init "Emulsify Drupal Starter" . --platform drupal
+        run: emulsify init "$STARTER_NAME" . --platform "$STARTER_PLATFORM" --yes
+        env:
+          STARTER_NAME: ${{ matrix.name }}
+          STARTER_PLATFORM: ${{ matrix.platform }}
       - name: Install system and all components
         run: |
-          cd emulsify_drupal_starter
-          emulsify system install --repository https://github.com/emulsify-ds/compound.git --checkout ${{ github.head_ref }}
-          emulsify component install --all
+          git branch emulsify-ci-system "$GITHUB_SHA"
+          cd "$STARTER_DIRECTORY"
+          emulsify system install --repository "$GITHUB_WORKSPACE" --checkout emulsify-ci-system --all --yes
+        env:
+          STARTER_DIRECTORY: ${{ matrix.directory }}
+      - name: Verify installed component index, textures, IDs and packages
+        working-directory: ${{ matrix.directory }}
+        env:
+          STARTER_PLATFORM: ${{ matrix.platform }}
+        run: |
+          node --input-type=module <<'NODE'
+          import { globSync, readFileSync, statSync } from 'node:fs';
+          import { join } from 'node:path';
+
+          const readJson = (path) => JSON.parse(readFileSync(path, 'utf8'));
+          const indexPath = 'src/components/components.json';
+          const sourceIndex = readFileSync(join(process.env.GITHUB_WORKSPACE, indexPath));
+          if (!readFileSync(indexPath).equals(sourceIndex)) {
+            throw new Error('Installed component index differs from ' + indexPath);
+          }
+          console.log('Verified installed component index at ' + indexPath);
+          for (const name of ['waves.png', 'dot-grid.svg', 'contour.webp']) {
+            const path = join('assets', 'textures', name);
+            if (!readFileSync(path).equals(readFileSync(join(process.env.GITHUB_WORKSPACE, path)))) {
+              throw new Error('Installed texture differs from ' + path);
+            }
+          }
+          console.log('Verified installed Container textures');
+          const system = readJson(join(process.env.GITHUB_WORKSPACE, 'system.emulsify.json'));
+          const variant = system.variants.find(({ platform }) =>
+            platform.split('||').some((name) => name.trim() === process.env.STARTER_PLATFORM),
+          );
+          const { project, variant: installed } = readJson('project.emulsify.json');
+          const { machineName } = project;
+          const roots = [
+            ...installed.structureImplementations.map(({ directory }) => directory),
+            ...[...variant.directories, ...variant.files].map(({ destinationPath }) => destinationPath),
+          ];
+          const files = new Set(roots.flatMap((path) => {
+            if (statSync(path).isFile()) return [path];
+            return globSync('**/*', { cwd: path, withFileTypes: true })
+              .filter((entry) => entry.isFile())
+              .map(({ parentPath, name }) => join(parentPath, name));
+          }));
+          const include = /(?:\{%-?\s*(?:include|embed)\s+|\binclude\s*\(\s*)(['"])([\w-]+):([\w-]+)\1/g;
+          let rewritten = 0;
+          for (const path of files) {
+            const source = readFileSync(path);
+            if (source.includes(system.name + ':')) {
+              throw new Error('Source component ID left in installed file: ' + path);
+            }
+            if (!path.endsWith('.twig')) continue;
+            for (const [, , prefix, name] of source.toString('utf8').matchAll(include)) {
+              if (prefix !== machineName) {
+                throw new Error(path + ': expected ' + machineName + ':' + name + ', got ' + prefix + ':' + name);
+              }
+              rewritten += 1;
+            }
+          }
+          if (!rewritten) throw new Error('No installed component ID includes found');
+          console.log('Verified ' + rewritten + ' Twig component ID includes for ' + machineName);
+
+          const { components } = variant;
+          const declared = new Set(
+            components.flatMap(({ npmDependencies }) => Object.keys(npmDependencies ?? {})),
+          );
+          const starter = readJson('package.json');
+          const dependencyFields = ['dependencies', 'devDependencies', 'optionalDependencies', 'peerDependencies'];
+          const missing = [...declared].filter((name) =>
+            dependencyFields.every((field) => !Object.hasOwn(starter[field] ?? {}, name)),
+          );
+          if (missing.length) {
+            throw new Error(`Starter package.json is missing declared packages: ${missing.join(', ')}`);
+          }
+          NODE
+      - name: Build installed starter
+        working-directory: ${{ matrix.directory }}
+        env:
+          STARTER_PLATFORM: ${{ matrix.platform }}
+        run: |
+          if [ ! -d node_modules ]; then
+            if [ -f package-lock.json ]; then
+              npm ci
+            else
+              npm install
+            fi
+          fi
+          if [ "$STARTER_PLATFORM" = none ]; then
+            npm run build --if-present
+          else
+            npm run build
+          fi
+          npm run storybook-build --if-present
+      - name: Package built Drupal starter
+        if: matrix.platform == 'drupal'
+        run: |
+          tar -czf "$RUNNER_TEMP/drupal-starter.tgz" \
+            --exclude=node_modules --exclude=.out --exclude=.git \
+            -C emulsify_drupal_starter .
+      - name: Share built Drupal starter
+        if: matrix.platform == 'drupal'
+        uses: actions/upload-artifact@v4
+        with:
+          name: drupal-render-starter
+          path: ${{ runner.temp }}/drupal-starter.tgz
+          if-no-files-found: error
+          retention-days: 1
+  drupal-render:
+    needs: cli-verification
+    # The independent WordPress starter can require separate GitHub access.
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      COMPOSER_CACHE_DIR: ${{ github.workspace }}/.composer-cache
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7.0.1
+      - name: Setup PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.4'
+          extensions: pdo_sqlite, gd, mbstring, dom
+          tools: composer:v2
+          coverage: none
+      - name: Cache Composer downloads
+        uses: actions/cache@v4
+        with:
+          path: ${{ env.COMPOSER_CACHE_DIR }}
+          key: ${{ runner.os }}-drupal-render-${{ hashFiles('tests/render/setup-drupal.sh') }}
+      - name: Setup Node
+        uses: actions/setup-node@v7.1.0
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - name: Download built Drupal starter
+        uses: actions/download-artifact@v4
+        with:
+          name: drupal-render-starter
+          path: ${{ runner.temp }}
+      - name: Install Drupal and enable strict SDC schemas
+        run: |
+          mkdir "$RUNNER_TEMP/drupal-starter"
+          tar -xzf "$RUNNER_TEMP/drupal-starter.tgz" -C "$RUNNER_TEMP/drupal-starter"
+          bash tests/render/setup-drupal.sh "$RUNNER_TEMP/drupal-site" "$RUNNER_TEMP/drupal-starter"
+      - name: Export Twig.js cases
+        run: |
+          npm ci
+          npm run test:render-cases -- "$RUNNER_TEMP/render-cases.json"
+      - name: Render components with schema validation
+        run: |
+          export DRUPAL_RENDER_CASES="$RUNNER_TEMP/render-cases.json"
+          export DRUPAL_RENDER_OUTPUT="$RUNNER_TEMP/drupal-render.json"
+          php -d zend.assertions=1 -d memory_limit=512M \
+            "$RUNNER_TEMP/drupal-site/vendor/drush/drush/drush.php" \
+            --root="$RUNNER_TEMP/drupal-site/web" \
+            php:script --script-path="$GITHUB_WORKSPACE/tests/render" drupal
+      - name: Compare with Twig.js
+        run: npm run test:compare-render -- "$RUNNER_TEMP/render-cases.json" "$RUNNER_TEMP/drupal-render.json"
+  wordpress-render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      COMPOSER_CACHE_DIR: ${{ github.workspace }}/.composer-cache
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7.0.1
+      - name: Checkout the starter's parent theme release
+        uses: actions/checkout@v7.0.1
+        with:
+          repository: emulsify-ds/emulsify-wordpress
+          ref: '2.0.0'
+          path: .render-runtime/emulsify-wordpress
+          persist-credentials: false
+      - name: Checkout WordPress URL and hook functions
+        uses: actions/checkout@v7.0.1
+        with:
+          repository: WordPress/WordPress
+          ref: '6.9'
+          path: .render-runtime/wordpress
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            wp-includes/class-wp-hook.php
+            wp-includes/functions.php
+            wp-includes/kses.php
+            wp-includes/option.php
+            wp-includes/plugin.php
+      - name: Setup PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.4'
+          tools: composer:v2
+          coverage: none
+      - name: Cache Composer downloads
+        uses: actions/cache@v4
+        with:
+          path: ${{ env.COMPOSER_CACHE_DIR }}
+          key: ${{ runner.os }}-wordpress-render-${{ hashFiles('.render-runtime/emulsify-wordpress/composer.lock') }}
+      - name: Install the parent theme runtime
+        working-directory: .render-runtime/emulsify-wordpress
+        run: composer install --no-dev --no-interaction --no-progress --prefer-dist
+      - name: Setup Node
+        uses: actions/setup-node@v7.1.0
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - name: Export Twig.js cases
+        run: |
+          npm ci
+          npm run test:render-cases -- "$RUNNER_TEMP/render-cases.json"
+      - name: Render with Emulsify WordPress
+        run: |
+          php tests/render/wordpress.php \
+            "$PWD/.render-runtime/emulsify-wordpress" "$PWD/.render-runtime/wordpress" "$PWD" \
+            "$RUNNER_TEMP/render-cases.json" "$RUNNER_TEMP/wordpress-render.json"
+      - name: Compare with Twig.js
+        run: npm run test:compare-render -- "$RUNNER_TEMP/render-cases.json" "$RUNNER_TEMP/wordpress-render.json"

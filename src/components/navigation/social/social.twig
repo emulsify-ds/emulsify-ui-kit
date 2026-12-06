@@ -1,8 +1,42 @@
-{% embed "@components/navigation/base/menu.twig" with {
-  menu__name: 'Social Navigation',
-  menu__base_class: 'social-nav',
-} %}
-  {% block menu_list__content %}
-    {% include "@components/navigation/social/_social-list.twig" %}
+{#
+ # A named list of links to social media profiles.
+ #
+ # Props:
+ # - social__items: Social media links with a title, a URL, and an optional icon name.
+ # - social__label: Accessible name for this navigation landmark.
+ # - social__blockname: Parent block name used to compose the navigation class.
+ # - social__modifiers: BEM modifiers applied to the navigation wrapper.
+ # - social__additional_classes: Additional CSS classes applied to the navigation wrapper.
+ # - social__base_class: Optional BEM base class for the component.
+ # - social__attributes: HTML attributes applied to the navigation wrapper.
+ #
+ # Slots:
+ # - social__items_content: Replace the rendered list items with accessible list items.
+ #}
+{% set social__base_class = social__base_class|default('social-nav') %}
+
+{% set default_items %}
+  {% for social_item in social__items ?? [] %}
+    {{ include('@components/navigation/social/_social-item.twig', {
+      item: social_item,
+      social__base_class: social__base_class,
+    }, with_context: false) }}
+  {% endfor %}
+{% endset %}
+{% set rendered_items %}
+  {% block social__items_content %}
+    {{ social__items_content ?? default_items }}
   {% endblock %}
-{% endembed %}
+{% endset %}
+
+{% if rendered_items|trim %}
+  {{ include('emulsify-ui-kit:base', {
+    base__label: social__label|default('Social media'),
+    base__base_class: social__base_class,
+    base__blockname: social__blockname,
+    base__modifiers: social__modifiers,
+    base__additional_classes: social__additional_classes,
+    base__attributes: social__attributes,
+    base__items_content: rendered_items,
+  }, with_context: false) }}
+{% endif %}

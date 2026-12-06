@@ -1,0 +1,107 @@
+/**
+ * @file Documents Media Box in Storybook.
+ */
+
+import { componentStyling } from '../../util/component-docs.js';
+
+export default {
+  description: {
+    component: `
+## Overview
+
+Media Box places media below an optional heading and introduction in the shared section container.
+
+Use Gallery for a collection of images with larger views or slide navigation.
+Use Teaser when one destination needs a linked heading and a short preview with optional media or metadata.
+Use Link Group when you need a flat list of CTA links with an optional navigation landmark.
+Use Text with Media when copy should sit alongside or wrap around a related image or video on wider containers.
+Use Callout when supporting copy leads to one or two prominent CTA links in a dedicated section.
+
+### When to use
+
+- Present an image or video on the page with an optional heading and introduction above it.
+- Give a media item a caption or credit that stays with it.
+- Present media supplied by a content field when it needs its own section.
+
+### When not to use
+
+- Use Image for a standalone picture that needs no section heading or introduction.
+- Use Gallery for a collection readers can browse or enlarge.
+- Use Text with Media when the copy should sit beside or wrap around the media.
+- Use Teaser when the heading and summary lead readers to another page.
+
+### Choose between Teaser, Media Box and Text with Media
+
+| Need | Component |
+| --- | --- |
+| Preview one linked destination with a heading and short summary. | Teaser |
+| Present media below an introduction in its own section. | Media Box |
+| Place formatted copy beside or around an image or video. | Text with Media |
+
+## Anatomy & composition
+
+Pass responsive image props, video props, or complete media markup in the \`media_box__media_content\` slot. Image and Video handle their own captions and credits. Include any caption or credit within composed slot markup.
+
+## Variants
+
+Select \`image\` or \`video\` with \`media_box__type\`. For video, choose \`html5\` for native sources or \`embed\` for a player URL.
+
+## Accessibility
+
+Provide meaningful alt text for images or mark them decorative. Choose a heading level that fits the page outline. Name videos and supply captions and a transcript when the content needs them. Check that any controls in composed media work with a keyboard and have visible focus.
+
+The description and actions are available before any media behavior attaches. Include a textual alternative for any essential information in a custom media slot. The embedded player or service determines its own control names and keyboard support.
+
+### Testing checklist
+
+- Use the keyboard to tab through any media controls and links, operate them, and confirm focus can leave the media.
+- With a screen reader, check the heading level, media names, and available alternatives.
+- At 400% zoom, verify the media, caption, and actions fit the enclosing layout.
+- Check contrast for text and focus indicators in light and dark themes, including any controls in the supplied slot.
+
+## Content guidelines
+
+Keep the introduction short. Use captions to explain how the media relates to the section and credits to identify the source.
+
+## Integration
+
+Pass slot variables by name when including this component (\`media_box__media_content\`). Drupal themes with \`enforce_prop_schemas: true\` can use these slots.
+
+### Drupal
+
+In a Drupal template, pass the CMS attributes as \`media_box__attributes: attributes.toArray()\` and isolate the component's context.
+
+\`\`\`twig
+{{ include('emulsify-ui-kit:media-box', {
+  media_box__heading: heading,
+  media_box__image__src: image_url,
+  media_box__image__alt: image_alt,
+  media_box__image__caption: caption,
+}, with_context: false) }}
+\`\`\`
+
+### WordPress
+
+Use the featured image and its metadata or put markup from a provider in the media slot.
+
+\`\`\`twig
+{{ include('emulsify-ui-kit:media-box', {
+  media_box__heading: post.title,
+  media_box__image__src: post.thumbnail.src,
+  media_box__image__alt: post.thumbnail.alt,
+  media_box__image__caption: post.thumbnail.caption,
+}, with_context: false) }}
+\`\`\`
+
+## Theming
+
+Set container width, spacing, background, theme, and theme variation with the shared section props. Supply a page-unique \`media_box__id\` for a stable section anchor.
+
+${componentStyling('media-box')}
+
+## Changes from 1.x
+
+Rename overrides of the \`media_box__media\` slot to \`media_box__media_content\`. Supply an image source or a video source explicitly. The old \`media_box__media\` prop can still supply an image URL.
+`,
+  },
+};

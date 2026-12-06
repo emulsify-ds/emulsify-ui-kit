@@ -1,0 +1,123 @@
+$schema: https://git.drupalcode.org/project/drupal/-/raw/HEAD/core/assets/schemas/v1/metadata.schema.json
+name: Base Navigation
+description: A named navigation list with optional parent and submenu disclosure controls.
+group: Components/Navigation
+status: stable
+noUi: true
+libraryOverrides:
+  dependencies: [core/drupal, core/once]
+props:
+  type: object
+  properties:
+    base__id:
+      type: [string, 'null']
+      title: Menu ID
+      description: Stable and unique identifier for the menu instance.
+      examples: ['library-resources']
+    base__label:
+      type: [string, 'null']
+      title: Landmark label
+      description: Name distinguishing the navigation landmark.
+      examples: ['Library resources']
+      default: Navigation
+    base__items:
+      type: [array, object, 'null']
+      title: Menu items
+      description: The navigation tree with title, a URL string or an empty URL, and optional child items in below.
+      examples:
+        - - id: catalog
+            title: Catalog
+            url: /catalog
+          - id: accounts
+            title: Accounts
+            below:
+              - id: renew
+                title: Renew loans
+                url: /loans/renew
+              - id: card
+                title: Get a library card
+                url: /card
+    base__toggle:
+      type: [boolean, 'null']
+      title: Menu toggle
+      description: Collapse the whole menu behind a disclosure button after attachment.
+      default: false
+    base__compact_width:
+      type: [integer, 'null']
+      title: Compact width
+      description: Show the root toggle below this width in CSS pixels. Null leaves the root toggle independent of width.
+      minimum: 1
+      default: null
+    base__toggle_label:
+      type: [string, 'null']
+      title: Toggle label
+      description: Visible text for the overall menu disclosure button.
+      default: Menu
+    base__submenu_label:
+      type: [string, 'null']
+      title: Submenu label suffix
+      description: Text after an item title in its submenu disclosure label. Override the complete label with an item's submenu_label.
+      default: submenu
+    base__disclosures:
+      type: [boolean, 'null']
+      title: Submenu disclosures
+      description: Collapse submenus behind their own disclosure buttons after attachment.
+      default: false
+    base__submenu_start:
+      type: [string, 'null']
+      title: Initial submenu state
+      description: Open the active trail on attachment and preserve reader choices in active-trail mode.
+      enum: [closed, active-trail, null]
+      default: closed
+    base__max_levels:
+      type: [integer, 'null']
+      title: Maximum list levels
+      description: Render up to this many levels from the item tree. Null renders the whole tree.
+      minimum: 1
+      default: null
+    base__list_type:
+      type: [string, 'null']
+      title: List type
+      description: Element used for the top-level list.
+      enum: [ul, ol, null]
+      default: ul
+    base__list_attributes:
+      type: [object, 'null']
+      title: List attributes
+      description: Additional attributes for the top-level list.
+      examples: [{ class: ['navigation__list'] }]
+    base__blockname:
+      type: [string, 'null']
+      title: BEM parent
+      description: Optional parent block for the navigation landmark.
+    base__modifiers:
+      type: [array, 'null']
+      title: Modifiers
+      description: Optional BEM modifiers for the navigation landmark.
+      items:
+        type: string
+    base__additional_classes:
+      type: [array, 'null']
+      title: Additional classes
+      description: Extra classes for the navigation landmark.
+      items:
+        type: string
+    base__base_class:
+      type: [string, 'null']
+      title: Base class
+      description: Optional BEM base class for the component.
+      default: menu
+    base__attributes:
+      type: [object, 'null']
+      title: HTML attributes
+      description: Additional attributes for the navigation landmark.
+slots:
+  base__items_content:
+    title: List items
+    description: Supply complete list items instead of rendering the menu item tree.
+  base__prefix_content:
+    title: Navigation prefix
+    description: Content inside the landmark before the disclosure controls and list.
+  base__suffix_content:
+    title: Navigation suffix
+    description: Content inside the landmark after the list.

@@ -1,0 +1,81 @@
+$texture-url: '/assets/textures';
+
+@mixin texture-surface($texture-selector: '[data-component-texture]') {
+  .container#{$texture-selector}:not([data-component-style='contained']),
+  .container#{$texture-selector}[data-component-style='contained']
+    > .container__inner {
+    @content;
+  }
+}
+
+@mixin styles {
+  @supports (mask-composite: intersect) {
+    @media screen {
+      @include texture-surface {
+        isolation: isolate;
+        position: relative;
+
+        &::before {
+          pointer-events: none;
+          content: '';
+          position: absolute;
+          z-index: -1;
+          inset: 0;
+          background-color: var(--container-texture-color, var(--clr-texture));
+        }
+      }
+
+      // Wave tile and blueprint grid from https://github.com/emulsify-ds/emulsify-website.
+      @include texture-surface("[data-component-texture='waves']") {
+        &::before {
+          mask-image:
+            url('#{$texture-url}/waves.png'),
+            linear-gradient(black, 100%, transparent);
+          mask-repeat: repeat, no-repeat;
+          mask-size:
+            400px,
+            100% 100%;
+          mask-composite: intersect;
+        }
+      }
+
+      @include texture-surface("[data-component-texture='blueprint']") {
+        &::before {
+          mask-image:
+            linear-gradient(black, transparent),
+            linear-gradient(to right, black 1px, transparent 1px),
+            linear-gradient(to bottom, black 1px, transparent 1px);
+          mask-repeat: no-repeat, repeat, repeat;
+          mask-size:
+            100% 100%,
+            20px 20px,
+            20px 20px;
+          mask-composite: intersect, add;
+        }
+      }
+
+      @include texture-surface("[data-component-texture='dot-grid']") {
+        &::before {
+          mask-image: url('#{$texture-url}/dot-grid.svg');
+        }
+      }
+
+      @include texture-surface("[data-component-texture='contour']") {
+        &::before {
+          mask-image: url('#{$texture-url}/contour.webp');
+          mask-repeat: no-repeat;
+          mask-position: center;
+          mask-size: cover;
+        }
+      }
+    }
+  }
+
+  @media (forced-colors: active) {
+    @include texture-surface {
+      &::before {
+        display: none;
+      }
+    }
+  }
+}

@@ -1,0 +1,155 @@
+/**
+ * @file Documents the internal Base Navigation component.
+ */
+
+import { componentStyling } from '../../../util/component-docs.js';
+
+export default {
+  description: {
+    component: `
+## Overview
+
+Base Navigation supplies the named landmark and list for Section Navigation, Main Navigation, Breadcrumbs, Pager, Social Navigation and labelled Link Group. It is hidden from Storybook and page builders that honor \`noUi\`. Place an extender on the page.
+
+### When to use
+
+- Extend Base Navigation when a component needs a named navigation landmark and an ordered or unordered list.
+- Extend it to build navigation with nested links that open through submenu buttons.
+
+### When not to use
+
+- Use Main Navigation for a ready-to-place site menu that adapts to the space available.
+- Use Section Navigation for a ready-to-place tree of pages within one section.
+- Use Breadcrumbs for a page's ancestor trail.
+- Use Pager for links between results pages.
+- Use List for related items that need list semantics without a navigation landmark.
+
+## Anatomy & composition
+
+Pass a tree in \`base__items\` or complete list items in \`base__items_content\`. Set \`base__max_levels\` to a positive integer to cap the rendered item tree. The top list counts as the first level. The default \`null\` renders all levels. Use \`base__prefix_content\` and \`base__suffix_content\` for markup before and after the list. The optional root disclosure wraps the list in its controlled panel.
+
+## Variants
+
+The top level can be ordered or unordered. Set \`base__toggle\` to add a root disclosure and \`base__disclosures\` to add submenu buttons. CTA owns each panel’s expanded state. With the default settings, Base closes disclosures when focus leaves the menu and resets descendant disclosures when their parent closes.
+
+- Set \`base__compact_width\` to a positive integer in CSS pixels to make the root toggle respond to the landmark’s own width. Below the threshold, the root starts closed. At or above it, Base keeps the list open and hides the root button. Enable \`base__toggle\` to use this option.
+- Set \`base__submenu_start\` to \`active-trail\` to open a branch when its parent item or a rendered descendant marks the current page or sets \`in_active_trail\`. This mode preserves submenu choices when focus leaves the landmark or a parent closes. The compact root still closes when focus leaves the landmark. The default \`closed\` starts each submenu closed and resets it with the default dismissal behavior.
+
+Section Navigation uses these options with a three-level limit. Main Navigation measures its inline links to decide when to switch layouts.
+
+## Accessibility
+
+Buttons use native Enter and Space activation. Escape closes the nearest open disclosure and returns focus to its button. Without JavaScript, the links and child lists remain visible. [WAI-ARIA Disclosure Navigation](https://www.w3.org/WAI/ARIA/apg/patterns/disclosure/examples/disclosure-navigation/)
+
+The named navigation landmark contains native lists, links, and disclosure buttons. Each button controls its own panel and reports its state with \`aria-expanded\`. Tab and Shift+Tab move through the visible links and buttons in order. Provide distinct labels and stable menu IDs when multiple instances appear on the page.
+
+### Testing checklist
+
+- Use the keyboard to tab through the root and submenu controls, activate them with Enter and Space, and verify focus returns to the controlling button on Escape.
+- When using a compact width, resize the landmark in both directions and check that focus moves to an available control if its previous target becomes hidden.
+- In active-trail mode, verify the current branch starts open and submenus retain their state after closing a parent or leaving the landmark.
+- With a screen reader, check the named navigation landmark, nested lists, disclosure states, and current page.
+- At 400% zoom, verify that labels wrap and that deeper links remain reachable.
+- Check contrast for links, disclosure icons, and focus indicators in light and dark themes.
+- Disable JavaScript and check that the destinations and child lists remain visible.
+
+## Content guidelines
+
+Choose a list name that helps users distinguish it from the other navigation landmarks. Use short labels and meaningful destinations.
+
+## Integration
+
+Include Base by ID from the extender’s Twig template and pass its BEM block and list content or data. Set \`base__label\` or point \`base__attributes['aria-labelledby']\` at a heading. Use a stable ID when enabling disclosures.
+
+### Drupal
+
+Drupal attaches \`base.css\` and \`base.js\` through Base and the shared disclosure script through each CTA include. An item’s ID or key stabilizes its submenu ID when its position changes.
+
+In the theme's menu preprocess hook, walk every level to convert Url objects and attributes. Treat non-link and button routes as empty destinations so the shared menu can still render the title and any submenu.
+
+\`\`\`php
+function my_theme_preprocess_menu(array &$variables): void {
+  $plainAttributes = static fn ($value): array =>
+    $value instanceof \\Drupal\\Core\\Template\\Attribute ? $value->toArray() : ($value ?? []);
+  $normalize = static function (array $items) use (&$normalize, $plainAttributes): array {
+    $result = [];
+    foreach ($items as $key => $item) {
+      $url = $item['url'] ?? '';
+      $linkAttributes = $plainAttributes($item['link_attributes'] ?? []);
+      if ($url instanceof \\Drupal\\Core\\Url) {
+        $linkAttributes += $plainAttributes($url->getOption('attributes'));
+        $url = $url->isRouted() && in_array($url->getRouteName(), ['<nolink>', '<button>'], true)
+          ? ''
+          : $url->toString();
+      }
+      $plain = array_intersect_key($item, array_flip([
+        'id', 'key', 'current', 'is_active', 'in_active_trail',
+        'aria_label', 'submenu_label', 'modifiers',
+      ]));
+      $plain['title'] = (string) ($item['title'] ?? $item['text'] ?? '');
+      $plain['url'] = (string) $url;
+      $plain['attributes'] = $plainAttributes($item['attributes'] ?? []);
+      $plain['link_attributes'] = $linkAttributes;
+      $plain['below'] = $normalize($item['below'] ?? $item['children'] ?? []);
+      $result[$key] = $plain;
+    }
+    return $result;
+  };
+  $variables['kit_menu_items'] = $normalize($variables['items']);
+}
+\`\`\`
+
+\`\`\`twig
+{{ include('emulsify-ui-kit:base', {
+  base__attributes: attributes.toArray(),
+  base__base_class: 'footer-nav',
+  base__id: 'footer-nav',
+  base__items: kit_menu_items,
+  base__label: 'Footer navigation'|t,
+  base__submenu_label: 'submenu'|t,
+}, with_context: false) }}
+\`\`\`
+
+### WordPress
+
+Include Base by its installed ID from the extender template. Load the built Base stylesheet after the kit’s Base stylesheet. Load the built CTA and Base scripts after the behavior shim. Map Timber menu items recursively in PHP before rendering. Read each item's title, link, and children as title, url, and below. Supply an empty URL for a menu grouping without a destination. [Load component behaviors in WordPress](https://github.com/emulsify-ds/emulsify-ui-kit#load-component-behaviors-outside-drupal)
+
+\`\`\`twig
+{{ include('emulsify-ui-kit:base', {
+  base__base_class: 'footer-nav',
+  base__id: 'footer-nav',
+  base__label: __('Footer navigation', 'textdomain'),
+  base__items: footer_items,
+}, with_context: false) }}
+\`\`\`
+
+\`\`\`php
+$mapMenu = static function ($items) use (&$mapMenu): array {
+  $result = [];
+  foreach ($items as $item) {
+    $result[] = [
+      'id' => (string) $item->id,
+      'title' => (string) $item->title(),
+      'url' => (string) $item->link(),
+      'current' => (bool) $item->current,
+      'below' => $mapMenu($item->children()),
+    ];
+  }
+  return $result;
+};
+$menu = \\Timber\\Timber::get_menu('footer');
+$context['footer_items'] = $menu ? $mapMenu($menu->items) : [];
+\`\`\`
+
+## Theming
+
+Base styles reset the list and hide collapsed disclosure panels and icon-only button labels. The shared \`base-menu\` and \`base-menu__*\` classes and \`js-menu\` hooks remain alongside the extender’s BEM classes. Put colors, spacing, type and motion in the extender’s stylesheet.
+
+${componentStyling('base')}
+
+## Changes from 1.x
+
+Include Base by component ID from an extender. Its toggles use CTA, native hidden state, and stable IDs derived from the menu and item paths. Move old prefix and suffix blocks to the declared slots.
+`,
+  },
+};

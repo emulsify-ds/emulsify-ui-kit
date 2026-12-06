@@ -1,0 +1,56 @@
+{% set example__base_class = example__base_class|default('example') %}
+{% set example__attributes = {
+  class: bem(example__base_class),
+  'data-component-theme': themeVariation ? 'cast-iron ' ~ themeVariation : null,
+} %}
+<div {{ add_attributes(example__attributes) }}>
+  {{ include('@examples/examples/assets/_header.twig', {menu_items: menu_items}, with_context: false) }}
+  {% set example__main_attributes = {
+    class: bem('', [], example__base_class),
+    id: 'main-content',
+    tabindex: '-1',
+  } %}
+  <main {{ add_attributes(example__main_attributes) }}>
+    {{ include('emulsify-ui-kit:hero', {
+      hero__heading: 'Future of Education',
+      hero__heading_level: 1,
+      hero__id: 'home-introduction',
+      hero__text: 'Innovative approaches for tomorrow’s learners.',
+      hero__ctas: [
+        { content: 'Meet the students', url: '#student-stories' },
+        { content: 'Plan a visit', url: '#section-plan-a-visit' },
+      ],
+      hero__media_type: 'image',
+      hero__image__src: 'assets/images/example/hero.jpg',
+      hero__theme__variation: 'dark',
+      hero__bg_color: true,
+      hero__width: 'wide',
+    }, with_context: false) }}
+    {% set example__student_stories_attributes = {
+      class: bem('', [], example__base_class),
+      id: 'student-stories',
+    } %}
+    <div {{ add_attributes(example__student_stories_attributes) }}>
+      {{ include('@components/teaser/examples/_teaser-grid.twig', {
+        heading: 'The Ones to Watch',
+        teasers: teasers,
+        columns: 3,
+        width: 'wide',
+      }, with_context: false) }}
+    </div>
+    {{ include('@components/teaser/examples/_teaser-grid.twig', {
+      heading: 'Celebrating Academic Excellence',
+      teasers: celebratingTeasers,
+      columns: 2,
+      width: 'wide',
+    }, with_context: false) }}
+    {{ include('emulsify-ui-kit:callout', {
+      callout__id: 'plan-a-visit',
+      callout__width: 'wide',
+      callout__heading: 'Plan a campus visit',
+      callout__text: 'Meet current students and see where you could study.',
+      callout__ctas: [{ content: 'Explore undergraduate courses', url: './?path=/story/examples-basic--basic' }],
+    }, with_context: false) }}
+  </main>
+  {{ include('emulsify-ui-kit:footer', footer, with_context: false) }}
+</div>

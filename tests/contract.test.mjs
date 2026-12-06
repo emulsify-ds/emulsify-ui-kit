@@ -1,0 +1,1193 @@
+/**
+ * @file Checks component and layout source against the kit contract.
+ */
+
+import assert from 'node:assert/strict';
+import { globSync, readdirSync, readFileSync } from 'node:fs';
+import {
+  basename,
+  dirname,
+  join,
+  posix,
+  relative,
+  resolve,
+  sep,
+} from 'node:path';
+import test from 'node:test';
+import { pathToFileURL } from 'node:url';
+import { load as parseYaml } from 'js-yaml';
+import scss from 'postcss-scss';
+import parseValue from 'postcss-value-parser';
+import { componentStyling } from '../src/util/component-docs.js';
+import {
+  checkBaseClass,
+  checkBehaviorIdentity,
+  checkBehaviorSelectors,
+  checkFormattedTextWrappers,
+  checkNavigationLandmarks,
+  checkTwigAttributes,
+} from './markup-contract.mjs';
+import {
+  docStrings,
+  javascriptPattern,
+  moduleSources,
+  parseJavaScript,
+  scanJavaScriptImports,
+  scanSassImports,
+  stylesheetPattern,
+  walkJavaScript,
+} from './npm-package-imports.mjs';
+import {
+  checkNpmPackagePolicy,
+  getComponentEntries,
+} from './npm-package-policy.mjs';
+import { checkTwigInputs } from './twig-inputs.mjs';
+import {
+  checkTwigIncludes,
+  checkTwigPortability,
+} from './twig-portability.mjs';
+import { checkTwigUrls } from './twig-urls.mjs';
+
+const root = resolve(import.meta.dirname, '..');
+const componentRoot = join(root, 'src/components');
+const layoutRoot = join(root, 'src/layout');
+const schemaSuffix = '.component.yml';
+const schemaUrl =
+  'https://git.drupalcode.org/project/drupal/-/raw/HEAD/core/assets/schemas/v1/metadata.schema.json';
+const docsHeadings = [
+  'Overview',
+  'Anatomy & composition',
+  'Variants',
+  'Accessibility',
+  'Content guidelines',
+  'Integration',
+  'Theming',
+  'Changes from 1.x',
+];
+const read = (path) => readFileSync(path, 'utf8');
+const readJson = (path) => JSON.parse(read(path));
+const legacyProperties = new Set(
+  readJson(join(import.meta.dirname, 'fixtures/1x-token-names.json')),
+);
+// Values defined by the SDC metadata schema.
+const componentStatuses = ['experimental', 'stable', 'deprecated', 'obsolete'];
+const minorTitleWords = new Set(
+  'a an and as at but by for in of on or so the to with'.split(' '),
+);
+
+const isMapping = (value) =>
+  value !== null && typeof value === 'object' && !Array.isArray(value);
+const isText = (value) => typeof value === 'string' && value.trim() !== '';
+const nonemptyArray = (value) => Array.isArray(value) && value.length > 0;
+const posixPath = (path) => path.split(sep).join('/');
+
+function isTitleCase(text) {
+  const words = text.trim().split(/[\s-]+/);
+  return words.every(
+    (word, index) =>
+      /^[\p{Lu}\p{N}]/u.test(word) ||
+      (index > 0 && index < words.length - 1 && minorTitleWords.has(word)),
+  );
+}
+
+function* yamlEntries(mapping, path = '', ancestors = new Set()) {
+  if (
+    mapping === null ||
+    typeof mapping !== 'object' ||
+    ancestors.has(mapping)
+  ) {
+    return;
+  }
+  ancestors.add(mapping);
+  for (const [key, value] of Object.entries(mapping)) {
+    const entryPath = path ? `${path}.${key}` : key;
+    yield { key, path: entryPath, value };
+    yield* yamlEntries(value, entryPath, ancestors);
+  }
+  ancestors.delete(mapping);
+}
+
+function checkSchemaMetadata(schema, file, issue) {
+  if (isText(schema.status) && !componentStatuses.includes(schema.status)) {
+    issue(`use an SDC status: ${componentStatuses.join(', ')}`);
+  }
+  if (
+    schema.status === 'deprecated' &&
+    !isText(schema.thirdPartySettings?.emulsify?.replacement)
+  ) {
+    issue('name the replacement in thirdPartySettings.emulsify.replacement');
+  }
+
+  let group = 'Components';
+  if (file.startsWith('src/layout/')) group = 'Layout';
+  else if (file.startsWith('src/components/navigation/'))
+    group = 'Components/Navigation';
+  else if (file.startsWith('src/components/forms/')) group = 'Components/Forms';
+  if (isText(schema.group) && schema.group !== group)
+    issue(`set group to ${group}`);
+
+  if (isText(schema.name) && !isTitleCase(schema.name))
+    issue('use title case for the schema name');
+  if (Object.hasOwn(schema, 'noUi') && typeof schema.noUi !== 'boolean')
+    issue('set noUi to a boolean');
+
+  for (const { key, path, value } of yamlEntries(schema)) {
+    if (
+      (key === 'title' || key === 'description' || path === 'name') &&
+      !/(?:^|\.)(?:examples|default|enum|const)(?:\.|$)/.test(path) &&
+      typeof value === 'string' &&
+      /\bdrupal\b/i.test(value)
+    ) {
+      issue(
+        `keep ${path} platform-neutral and move Drupal details into the Integration docs`,
+      );
+    }
+  }
+}
+
+function checkBehaviorLibraries(schema, issue) {
+  const dependencies = schema?.libraryOverrides?.dependencies;
+  const missing = ['core/drupal', 'core/once'].filter(
+    (library) =>
+      !Array.isArray(dependencies) || !dependencies.includes(library),
+  );
+  if (missing.length) {
+    issue(
+      `declare behavior libraries in libraryOverrides.dependencies: ${missing.join(', ')}`,
+    );
+  }
+}
+
+function checkSchema(source, block, file, issue, needsBehaviorLibraries) {
+  let schema;
+  const empty = { props: [], slots: [] };
+  try {
+    schema = parseYaml(source);
+  } catch (error) {
+    issue(`invalid YAML (${error.reason ?? error.message})`);
+    return empty;
+  }
+  if (!isMapping(schema)) {
+    issue('metadata must be a mapping');
+    return empty;
+  }
+  if (schema.$schema !== schemaUrl) issue(`set $schema to ${schemaUrl}`);
+  for (const field of ['name', 'description', 'group', 'status']) {
+    if (!isText(schema[field])) issue(`set ${field}`);
+  }
+  checkSchemaMetadata(schema, file, issue);
+
+  const props = schema.props?.properties ?? {};
+  const slots = schema.slots ?? {};
+  if (Object.hasOwn(schema, 'props') && !isMapping(schema.props)) {
+    issue('props must be a mapping');
+  }
+  if (!isMapping(props)) issue('props.properties must be a mapping');
+  if (!isMapping(slots)) issue('slots must be a mapping');
+  checkBaseClass(isMapping(props) ? props : {}, block, issue);
+  for (const [name, definition] of Object.entries(
+    isMapping(props) ? props : {},
+  )) {
+    const type = definition?.type;
+    if (!(isText(type) || (nonemptyArray(type) && type.every(isText)))) {
+      issue(`${name} needs a type`);
+    }
+    for (const field of ['title', 'description']) {
+      if (!isText(definition?.[field])) issue(`${name} needs a ${field}`);
+    }
+    if (
+      !/__(?:base_class|blockname|modifiers|additional_classes|attributes)$/.test(
+        name,
+      ) &&
+      !nonemptyArray(definition?.examples) &&
+      !nonemptyArray(definition?.enum) &&
+      !(isMapping(definition) && Object.hasOwn(definition, 'default'))
+    ) {
+      issue(`${name} needs examples, a default, or an enum`);
+    }
+    if (Object.hasOwn(slots, name)) issue(`${name} is both a prop and a slot`);
+  }
+  if (Object.hasOwn(schema.props ?? {}, 'required')) {
+    if (!Array.isArray(schema.props.required)) {
+      issue('props.required must be an array');
+    } else {
+      for (const name of schema.props.required) {
+        if (!isText(name) || !Object.hasOwn(props, name)) {
+          issue(`required entry ${JSON.stringify(name)} is not a defined prop`);
+        }
+      }
+    }
+  }
+  for (const entry of yamlEntries(schema)) {
+    if (entry.key === 'data') issue(`remove the data key at ${entry.path}`);
+  }
+  if (needsBehaviorLibraries) checkBehaviorLibraries(schema, issue);
+  return {
+    schema,
+    props: Object.keys(isMapping(props) ? props : {}),
+    slots: Object.keys(isMapping(slots) ? slots : {}),
+    baseClass: props[`${block}__base_class`]?.default,
+  };
+}
+
+function checkTwig(source, names, issue) {
+  if (names) {
+    const comment = /^\s*\{#([\s\S]*?)#\}/.exec(source)?.[1];
+    if (!comment) {
+      issue('start with a Twig doc comment');
+    } else {
+      const documented = new Set(
+        [...comment.matchAll(/^ # - ([^\s:]+):/gm)].map(([, name]) => name),
+      );
+      for (const name of new Set(names)) {
+        if (!documented.has(name))
+          issue(`document ${name} on its own line in the opening comment`);
+      }
+    }
+  }
+  const tags = source.matchAll(/\{#[\s\S]*?#\}|\{[{%]([\s\S]*?)[}%]\}/g);
+  for (const [, expression] of tags) {
+    const code = expression?.replace(
+      /"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'/gs,
+      '',
+    );
+    if (/(?<![\w.])random\s*\(/.test(code ?? '')) {
+      issue('use a stable ID instead of random()');
+      break;
+    }
+  }
+}
+
+function parseProgram(source, file, issue) {
+  try {
+    return parseJavaScript(source, file);
+  } catch (error) {
+    issue(`invalid JavaScript (${error.message})`);
+    return null;
+  }
+}
+
+function checkStories(program, docsFile, status, issue) {
+  const bindings = new Map();
+  const docImports = new Set();
+  for (const statement of program.body) {
+    const declaration = statement.declaration ?? statement;
+    if (declaration.type === 'VariableDeclaration') {
+      for (const { id, init } of declaration.declarations) {
+        if (id.type === 'Identifier') bindings.set(id.name, init);
+      }
+    }
+    if (
+      statement.type === 'ImportDeclaration' &&
+      [`./${docsFile}`, `./${docsFile.slice(0, -3)}`].includes(
+        statement.source.value,
+      )
+    ) {
+      for (const { local } of statement.specifiers) docImports.add(local.name);
+    }
+  }
+
+  const resolveBinding = (node, visited = new Set()) => {
+    if (node?.type !== 'Identifier' || !bindings.has(node.name)) return node;
+    if (visited.has(node.name)) return undefined;
+    visited.add(node.name);
+    return resolveBinding(bindings.get(node.name), visited);
+  };
+  const property = (node, name) => {
+    const object = resolveBinding(node);
+    if (object?.type !== 'ObjectExpression') return undefined;
+    return object.properties.findLast(
+      ({ type, key, computed }) =>
+        type === 'ObjectProperty' &&
+        (key.value === name || (!computed && key.name === name)),
+    )?.value;
+  };
+  const usesDocs = (expression, visited = new Set()) => {
+    for (const [node, parent] of walkJavaScript(expression)) {
+      if (node.type !== 'Identifier') continue;
+      if (
+        !parent?.computed &&
+        ((parent?.key === node && parent.type === 'ObjectProperty') ||
+          (parent?.property === node && parent.type === 'MemberExpression'))
+      )
+        continue;
+      if (docImports.has(node.name)) return true;
+      if (bindings.has(node.name) && !visited.has(node.name)) {
+        visited.add(node.name);
+        if (usesDocs(bindings.get(node.name), visited)) return true;
+      }
+    }
+    return false;
+  };
+
+  const meta = program.body.find(
+    ({ type }) => type === 'ExportDefaultDeclaration',
+  )?.declaration;
+  const tags = resolveBinding(property(meta, 'tags'));
+  if (
+    !tags?.elements?.some(
+      (element) => resolveBinding(element)?.value === 'autodocs',
+    )
+  ) {
+    issue("include 'autodocs' in the default Storybook tags");
+  }
+  const statusTag = (tag) =>
+    typeof tag === 'string' &&
+    componentStatuses.includes(tag.replace(/^!/, ''));
+  const statusTags = (tagArray) =>
+    tagArray?.elements
+      ?.map((element) => resolveBinding(element)?.value)
+      .filter(statusTag) ?? [];
+  const defaultStatusTags = statusTags(tags);
+  if (status === 'stable' && defaultStatusTags.length > 0) {
+    issue('omit status tags for stable components');
+  } else if (
+    componentStatuses.includes(status) &&
+    status !== 'stable' &&
+    defaultStatusTags.join(',') !== status
+  ) {
+    issue(`set the default Storybook status tag to '${status}'`);
+  }
+  for (const { type, declaration, specifiers } of program.body) {
+    if (type !== 'ExportNamedDeclaration') continue;
+    const stories = [
+      ...(declaration?.declarations ?? []).map(({ init }) => init),
+      ...specifiers.map(({ local }) => local),
+    ];
+    if (
+      stories.some(
+        (story) => statusTags(resolveBinding(property(story, 'tags'))).length,
+      )
+    ) {
+      issue('set maturity status tags on the component story default export');
+      break;
+    }
+  }
+  if (!usesDocs(property(property(meta, 'parameters'), 'docs'))) {
+    issue(`source parameters.docs from ${docsFile}`);
+  }
+  for (const [node] of walkJavaScript(program)) {
+    if (node.type === 'JSXElement' || node.type === 'JSXFragment') {
+      issue('render the Twig story without JSX');
+      break;
+    }
+  }
+}
+
+function checkStoryMain(program, issue) {
+  const property = (object, name) =>
+    object?.properties?.find(
+      ({ key, computed }) => !computed && (key?.name ?? key?.value) === name,
+    )?.value;
+  const ownsMain = (story) =>
+    property(property(story, 'parameters'), 'hasPageMain')?.value === true;
+  const meta = program.body.find(
+    ({ type }) => type === 'ExportDefaultDeclaration',
+  )?.declaration;
+  if (ownsMain(meta)) return;
+
+  for (const statement of program.body) {
+    const storyDeclarations = statement.declaration?.declarations ?? [];
+    const wrappers = [...walkJavaScript(statement)].filter(
+      ([node]) =>
+        node.type === 'CallExpression' &&
+        ['renderTwig', 'renderTwigHtml'].includes(node.callee.name) &&
+        [...walkJavaScript(property(node.arguments[1], 'wrapper'))].some(
+          ([value]) => value.type === 'StringLiteral' && value.value === 'main',
+        ),
+    );
+    for (const [wrapper] of wrappers) {
+      const story = storyDeclarations.find(
+        ({ start, end }) => start <= wrapper.start && wrapper.end <= end,
+      )?.init;
+      if (statement.type === 'ExportNamedDeclaration' && ownsMain(story))
+        continue;
+      issue(
+        'set parameters.hasPageMain: true when the story renders a main wrapper',
+      );
+    }
+  }
+}
+
+function checkStoryTitleCase(title, issue) {
+  for (const segment of title.split('/')) {
+    if (!isTitleCase(segment))
+      issue(`use title case for the story title segment "${segment}"`);
+  }
+}
+
+function checkStoryTitle(program, issue) {
+  const meta = program.body.find(
+    ({ type }) => type === 'ExportDefaultDeclaration',
+  )?.declaration;
+  const title = meta?.properties?.find(
+    ({ key, computed }) => !computed && (key?.name ?? key?.value) === 'title',
+  )?.value;
+  if (title?.type === 'StringLiteral') checkStoryTitleCase(title.value, issue);
+}
+
+function checkMdxTitle(source, issue) {
+  for (const [, , title] of source.matchAll(
+    /<Meta\s[^>]*?\btitle\s*=\s*(?:\{\s*)?(['"])([^'"]+)\1/g,
+  )) {
+    checkStoryTitleCase(title, issue);
+  }
+}
+
+function docMarkdown(program) {
+  return docStrings(program)
+    .sort((a, b) => a.start - b.start)
+    .map(({ text }) => text)
+    .join('\n');
+}
+
+function docSection(docs, heading) {
+  const headings = [...docs.matchAll(/^[ \t]*(#{1,2})[ \t]+(.+?)[ \t]*\r?$/gm)];
+  const index = headings.findIndex(
+    ([, level, name]) => level === '##' && name === heading,
+  );
+  if (index < 0) return undefined;
+  const { index: start, 0: line } = headings[index];
+  return docs.slice(start + line.length, headings[index + 1]?.index);
+}
+
+function checkOverviewAlternatives(docs, alternatives, issue) {
+  const overview = docSection(docs, 'Overview') ?? '';
+  if (
+    !alternatives.some((name) =>
+      new RegExp(`\\b${RegExp.escape(name)}\\b`, 'i').test(overview),
+    )
+  ) {
+    issue(`name an alternative in Overview (${alternatives.join(', ')})`);
+  }
+}
+
+function withoutCodeFences(docs) {
+  return docs.replace(
+    /^[ \t]*(`{3,}|~{3,})[^\n]*\n[\s\S]*?^[ \t]*\1[ \t]*\r?$/gm,
+    '',
+  );
+}
+
+function checkOverviewUsage(docs, issue) {
+  const overview = docSection(withoutCodeFences(docs), 'Overview') ?? '';
+  const headings = [...overview.matchAll(/^[ \t]*###[ \t]+(.+?)[ \t]*\r?$/gm)];
+  const required = ['When to use', 'When not to use'];
+  const usage = headings.filter(([, name]) => required.includes(name));
+  if (usage.map(([, name]) => name).join('\n') !== required.join('\n')) {
+    issue(
+      'include ### When to use and ### When not to use in order under ## Overview',
+    );
+    return;
+  }
+  for (const heading of usage) {
+    const next = headings[headings.indexOf(heading) + 1];
+    const section = overview.slice(
+      heading.index + heading[0].length,
+      next?.index,
+    );
+    if (!/^[ \t]*[-+*][ \t]+\S/m.test(section)) {
+      issue(`include a list item under ### ${heading[1]}`);
+    }
+  }
+}
+
+function checkIntegration(docs, issue) {
+  const headings = withoutCodeFences(docs);
+  const integration = docSection(headings, 'Integration');
+  if (integration === undefined) {
+    issue('include ## Integration in the component docs');
+    return;
+  }
+  for (const platform of ['Drupal', 'WordPress']) {
+    if (
+      !new RegExp(`^[ \\t]*###[ \\t]+${platform}[ \\t]*\\r?$`, 'm').test(
+        integration,
+      )
+    ) {
+      issue(`include ### ${platform} under ## Integration`);
+    }
+  }
+}
+
+function checkDocs(program, issue) {
+  const docs = docMarkdown(program);
+  checkOverviewUsage(docs, issue);
+  const headings = [...docs.matchAll(/^[ \t]*##[ \t]+(.+?)[ \t]*$/gm)].map(
+    (match) => match[1],
+  );
+  const relevant = headings.filter((heading) => docsHeadings.includes(heading));
+  if (relevant.join('\n') !== docsHeadings.join('\n')) {
+    issue(
+      `include these headings in order: ${docsHeadings.map((heading) => `## ${heading}`).join(', ')}`,
+    );
+  }
+  const accessibility = docSection(docs, 'Accessibility');
+  if (
+    !/^[ \t]*###[ \t]+Testing checklist[ \t]*\r?$/m.test(accessibility ?? '')
+  ) {
+    issue('include ### Testing checklist under ## Accessibility');
+  }
+  for (const source of moduleSources(program)) {
+    if (typeof source !== 'string') {
+      issue('use a literal module path so Twig imports can be checked');
+    } else if (/\.twig(?:[?#]|$)/.test(source)) {
+      issue(`remove the Twig import ${source}`);
+    }
+  }
+}
+
+function checkBehavior(program, baseClass, issue, options) {
+  const callsOnce = [...walkJavaScript(program)].some(([node]) => {
+    if (node.type !== 'CallExpression') return false;
+    const { callee } = node;
+    return (
+      callee.name === 'once' ||
+      (['window', 'globalThis'].includes(callee.object?.name) &&
+        callee.property?.name === 'once')
+    );
+  });
+  if (!callsOnce) issue('use once() to initialize behaviors');
+  checkBehaviorSelectors(program, issue, options);
+  checkBehaviorIdentity(program, baseClass, issue);
+}
+
+function checkScss(source, file, issue) {
+  let sheet;
+  try {
+    sheet = scss.parse(source, { from: file });
+  } catch (error) {
+    issue(`invalid SCSS (${error.reason ?? error.message})`);
+    return;
+  }
+  const colors = new Set();
+  const tokens = new Set();
+  const checkValue = (value) =>
+    parseValue(value).walk((node) => {
+      if (node.type === 'function' && node.value.toLowerCase() === 'url')
+        return false;
+      if (node.type !== 'word') return;
+      if (/^#(?:[\da-f]{3,4}|[\da-f]{6}|[\da-f]{8})$/i.test(node.value)) {
+        colors.add(node.value);
+      }
+      for (const token of node.value.match(/--[\w-]+/g) ?? []) {
+        if (legacyProperties.has(token)) tokens.add(token);
+      }
+    });
+  sheet.walkDecls(({ prop, value }) => {
+    if (legacyProperties.has(prop)) tokens.add(prop);
+    checkValue(value);
+  });
+  sheet.walkAtRules(({ params }) => checkValue(params));
+  if (colors.size) issue(`replace hex colors: ${[...colors].join(', ')}`);
+  if (tokens.size)
+    issue(`replace 1.x token properties: ${[...tokens].join(', ')}`);
+}
+
+function checkComponentFile(file, issue) {
+  if (/\.(?:md|markdown|mdx)$/i.test(file)) {
+    issue(
+      'put documentation in the component docs.js or the repository docs directory',
+    );
+  }
+}
+
+const storyFilePattern = /\.stories\.[cm]?[jt]sx?$/;
+const isBehaviorScript = (file) =>
+  javascriptPattern.test(file) &&
+  !/\.(?:stories|docs|test|spec)\.[^.]+$/.test(file);
+
+function checkStoryFiles(files, story, noUi, record) {
+  if (noUi) {
+    for (const file of files.filter((file) => storyFilePattern.test(file))) {
+      record(file, 'remove the story for the internal component (noUi: true)');
+    }
+  } else if (!files.includes(story)) {
+    record(story, 'missing required file');
+  }
+}
+
+function checkDrupalAssets(files, name, overrides, record) {
+  const styles = new Set(
+    Object.values(overrides?.css ?? {})
+      .flatMap((category) => Object.keys(category ?? {}))
+      .map((file) => posix.normalize(file)),
+  );
+  const scripts = new Set(
+    Object.keys(overrides?.js ?? {}).map((file) => posix.normalize(file)),
+  );
+  for (const file of files) {
+    if (
+      file.split('/').includes('examples') ||
+      basename(file).startsWith('sb-')
+    )
+      continue;
+
+    const isStyle =
+      stylesheetPattern.test(file) && !basename(file).startsWith('_');
+    if (!isStyle && !isBehaviorScript(file)) continue;
+
+    const extension = isStyle ? 'css' : 'js';
+    const compiled = file.replace(
+      isStyle ? /\.scss$/ : /\.jsx$/,
+      `.${extension}`,
+    );
+    const explicit = isStyle ? styles : scripts;
+    const discovered = `${name}.${extension}`;
+    // Drupal replaces an auto-discovered asset group when the metadata lists its own files.
+    if (explicit.size ? explicit.has(compiled) : compiled === discovered)
+      continue;
+
+    const rename = explicit.size ? '' : `Name it ${discovered} or `;
+    record(
+      file,
+      `Drupal will not attach ${compiled}. ${rename}list it in libraryOverrides.${extension}.`,
+    );
+  }
+}
+
+function checkComponent(path, schemas, expectedSchema, componentDirectories) {
+  const name = basename(path);
+  const issues = [];
+  const record = (file) => (message) =>
+    issues.push(`${posixPath(file)}: ${message}`);
+  const files = readdirSync(path, { recursive: true, withFileTypes: true })
+    .filter((entry) => entry.isFile())
+    .map((entry) => relative(path, join(entry.parentPath, entry.name)))
+    .filter((file) => {
+      let parent = dirname(file);
+      while (parent !== '.') {
+        if (componentDirectories.has(join(path, parent))) return false;
+        parent = dirname(parent);
+      }
+      return true;
+    })
+    .sort();
+
+  const expectedTwig = `${name}.twig`;
+  const docs = `${name}.docs.js`;
+  const stories = `${name}.stories.js`;
+  const isComponent = expectedSchema.endsWith(schemaSuffix);
+  const hasBehavior = files.some(isBehaviorScript);
+  for (const file of [expectedSchema, expectedTwig, docs]) {
+    if (!files.includes(file) && !schemas.includes(file))
+      record(file)('missing required file');
+  }
+
+  const names = [];
+  const slots = [];
+  const props = new Set();
+  let baseClass;
+  let metadata;
+  for (const schema of schemas) {
+    if (schema !== expectedSchema)
+      record(schema)(`metadata must be named ${expectedSchema}`);
+    const declared = checkSchema(
+      read(join(path, schema)),
+      name.replaceAll('-', '_'),
+      posixPath(relative(root, join(path, schema))),
+      record(schema),
+      schema === expectedSchema && isComponent && hasBehavior,
+    );
+    if (schema === expectedSchema) {
+      names.push(...declared.props, ...declared.slots);
+      for (const prop of declared.props) props.add(prop);
+      slots.push(...declared.slots);
+      baseClass = declared.baseClass;
+      metadata = declared.schema;
+    }
+  }
+  const recordFile = (file, message) => record(file)(message);
+  checkStoryFiles(
+    files,
+    stories,
+    isComponent && metadata?.noUi === true,
+    recordFile,
+  );
+  if (isComponent)
+    checkDrupalAssets(
+      files.map(posixPath),
+      name,
+      metadata?.libraryOverrides,
+      recordFile,
+    );
+
+  for (const file of files) {
+    const issue = record(file);
+    checkComponentFile(file, issue);
+    const source = read(join(path, file));
+    if (source.includes('TODO(scaffold)')) {
+      issue('replace TODO(scaffold) placeholder text');
+    }
+    if (file.endsWith('.twig')) {
+      checkTwig(source, file === expectedTwig ? names : null, issue);
+      if (file === expectedTwig) checkTwigInputs(source, names, issue, slots);
+      checkTwigAttributes(source, props, issue);
+      const isBaseNavigation =
+        path === join(componentRoot, 'navigation/base') &&
+        file === expectedTwig;
+      if (isComponent && !isBaseNavigation)
+        checkNavigationLandmarks(source, issue);
+    } else if (file.endsWith('.scss')) {
+      checkScss(source, join(path, file), issue);
+    } else if (file === stories || file === docs || isBehaviorScript(file)) {
+      const program = parseProgram(source, file, issue);
+      if (!program) continue;
+      if (file === stories)
+        checkStories(program, docs, metadata?.status, issue);
+      else if (file === docs) checkDocs(program, issue);
+      else
+        checkBehavior(program, baseClass, issue, {
+          allowJumpMenuSource:
+            path === join(componentRoot, 'navigation/jump-menu') &&
+            file === 'jump-menu.js',
+        });
+    }
+  }
+  return issues;
+}
+
+function checkGlobals(schemas, componentDirectories) {
+  const issues = [];
+  const schemaNames = new Map();
+  for (const file of schemas) {
+    const name = basename(file);
+    const first = schemaNames.get(name);
+    if (first)
+      issues.push(
+        `duplicate metadata basename ${name}: ${posixPath(first)} and ${posixPath(file)}`,
+      );
+    else schemaNames.set(name, file);
+  }
+
+  let manifest;
+  try {
+    manifest = readJson(join(root, 'system.emulsify.json'));
+  } catch (error) {
+    issues.push(`cannot read system.emulsify.json (${error.message})`);
+    return issues;
+  }
+  const drupal = Array.isArray(manifest?.variants)
+    ? manifest.variants.find(
+        (variant) =>
+          typeof variant?.platform === 'string' &&
+          variant.platform.split('||').some((name) => name.trim() === 'drupal'),
+      )
+    : undefined;
+  if (
+    !Array.isArray(drupal?.components) ||
+    !Array.isArray(drupal?.structureImplementations)
+  ) {
+    issues.push(
+      'system.emulsify.json requires Drupal components and structure implementations',
+    );
+    return issues;
+  }
+  const structures = new Map();
+  for (const structure of drupal.structureImplementations) {
+    if (!isText(structure?.name) || !isText(structure?.directory)) {
+      issues.push(
+        'system.emulsify.json has an invalid structure implementation',
+      );
+      continue;
+    }
+    structures.set(structure.name, structure.directory);
+  }
+  const names = new Set();
+  const listed = new Set();
+  for (const component of drupal.components) {
+    const directory = structures.get(component?.structure);
+    if (!isText(component?.name) || !isText(directory)) {
+      issues.push(
+        'system.emulsify.json has a component without a name or valid structure',
+      );
+      continue;
+    }
+    const path = relative(
+      componentRoot,
+      resolve(root, directory, component.name),
+    );
+    if (names.has(component.name) || listed.has(path)) {
+      issues.push(
+        `system.emulsify.json lists ${component.name} more than once`,
+      );
+    }
+    names.add(component.name);
+    listed.add(path);
+    if (!componentDirectories.has(path)) {
+      issues.push(
+        `system.emulsify.json lists ${posixPath(path)} without a component directory`,
+      );
+    }
+  }
+  for (const directory of componentDirectories) {
+    if (!listed.has(directory))
+      issues.push(`system.emulsify.json omits ${posixPath(directory)}`);
+  }
+  for (const component of drupal.components) {
+    const { name, dependency = [] } = component ?? {};
+    if (!Array.isArray(dependency)) {
+      issues.push(
+        `system.emulsify.json dependencies for ${name} must be an array`,
+      );
+      continue;
+    }
+    for (const target of dependency) {
+      if (!names.has(target))
+        issues.push(
+          `system.emulsify.json ${name} depends on missing ${target}`,
+        );
+    }
+  }
+  return issues;
+}
+
+function assertNoIssues(issues) {
+  assert.equal(issues.length, 0, issues.join('\n'));
+}
+
+function checkInstalledImports(manifest, packageJson) {
+  const directories = new Set(
+    manifest.variants
+      .flatMap((variant) => [
+        ...getComponentEntries(variant).map(({ directory }) => directory),
+        ...(variant.directories ?? []).map(({ path }) => path),
+      ])
+      .filter(isText),
+  );
+  const files = new Set();
+  const issues = [];
+  for (const directory of directories) {
+    const absolute = resolve(root, directory);
+    const local = posixPath(relative(root, absolute));
+    if (local === '..' || local.startsWith('../')) {
+      issues.push(
+        `${directory}: installed paths must stay within the repository`,
+      );
+      continue;
+    }
+    for (const file of globSync(
+      '**/*.{js,jsx,mjs,cjs,ts,tsx,mts,cts,scss,sass,css}',
+      {
+        cwd: absolute,
+        exclude: ['**/node_modules/**'],
+      },
+    )) {
+      files.add(posixPath(join(local, file)));
+    }
+  }
+
+  const imports = [];
+  const docsUsage = new Map();
+  for (const file of [...files].sort()) {
+    const source = read(join(root, file));
+    if (javascriptPattern.test(file)) {
+      const program = parseProgram(source, file, (issue) =>
+        issues.push(`${file}: ${issue}`),
+      );
+      if (!program) continue;
+      imports.push(...scanJavaScriptImports(program, file));
+      if (file.endsWith('.docs.js')) {
+        const integration = docSection(docMarkdown(program), 'Integration');
+        if (integration) docsUsage.set(file, integration);
+      }
+    } else if (stylesheetPattern.test(file)) {
+      try {
+        imports.push(...scanSassImports(source, file, { root }));
+      } catch (error) {
+        issues.push(
+          `${file}: invalid stylesheet (${error.reason ?? error.message})`,
+        );
+      }
+    }
+  }
+  return [
+    ...issues,
+    ...checkNpmPackagePolicy(manifest, packageJson, imports, { docsUsage }),
+  ];
+}
+
+const schemas = globSync(`**/*${schemaSuffix}`, { cwd: componentRoot }).sort();
+const components = Map.groupBy(schemas, (file) => dirname(file));
+const componentDirectories = new Set(components.keys());
+const layoutDirectories = globSync('*/', { cwd: layoutRoot }).sort();
+const contractDirectories = new Set([
+  ...[...componentDirectories].map((directory) =>
+    join(componentRoot, directory),
+  ),
+  ...layoutDirectories.map((directory) => join(layoutRoot, directory)),
+]);
+const layoutName = (directory) => `layout/${posixPath(directory)}`;
+const componentTemplates = new Map(
+  schemas.map((schema) => [
+    join(componentRoot, schema.replace(/\.component\.yml$/, '.twig')),
+    `emulsify-ui-kit:${basename(schema, schemaSuffix)}`,
+  ]),
+);
+const twigIncludes = {
+  componentTemplates,
+  componentIds: new Set(componentTemplates.values()),
+  layoutTemplates: new Map(
+    layoutDirectories.map((name) => [
+      join(layoutRoot, name, `${name}.twig`),
+      `@layout/${name}/${name}.twig`,
+    ]),
+  ),
+  namespaces: new Map(
+    readJson(
+      join(root, 'project.emulsify.json'),
+    ).variant.structureImplementations.map(({ name, directory }) => [
+      name,
+      resolve(root, directory),
+    ]),
+  ),
+  templates: new Set(
+    globSync('src/{base,components,layout,storybook,util}/**/*.twig', {
+      cwd: root,
+    }).map((file) => join(root, file)),
+  ),
+};
+
+for (const [directory, files] of components) {
+  const name = posixPath(directory);
+  test(`component contract: ${name}`, () => {
+    const issues = checkComponent(
+      join(componentRoot, directory),
+      files.map((file) => basename(file)),
+      `${basename(directory)}${schemaSuffix}`,
+      contractDirectories,
+    );
+    assertNoIssues(issues);
+  });
+}
+
+for (const directory of layoutDirectories) {
+  const name = layoutName(directory);
+  const path = join(layoutRoot, directory);
+  test(`layout contract: ${name}`, () => {
+    const issues = checkComponent(
+      path,
+      globSync('*.yml', { cwd: path }).sort(),
+      `${directory}.yml`,
+      contractDirectories,
+    );
+    assertNoIssues(issues);
+  });
+}
+
+test('global component contract', () => {
+  assertNoIssues(checkGlobals(schemas, componentDirectories));
+});
+
+test('component and layout Docs end Theming with the generated Styling API', async () => {
+  const issues = [];
+  for (const directory of [...contractDirectories].sort()) {
+    const name = basename(directory);
+    const file = join(directory, `${name}.docs.js`);
+    const path = posixPath(relative(root, file));
+    const group = directory.startsWith(`${layoutRoot}${sep}`)
+      ? 'layouts'
+      : 'components';
+    try {
+      const { default: docs } = await import(pathToFileURL(file).href);
+      const markdown = withoutCodeFences(docs?.description?.component ?? '');
+      const theming = docSection(markdown, 'Theming');
+      const headings = markdown.match(/^###[ \t]+Styling API[ \t]*\r?$/gm);
+      if (
+        headings?.length !== 1 ||
+        !theming?.trimEnd().endsWith(componentStyling(name, group))
+      ) {
+        issues.push(
+          `${path}: end ## Theming with the generated ### Styling API`,
+        );
+      }
+    } catch (error) {
+      issues.push(
+        `${path}: could not render the Styling API (${error.message})`,
+      );
+    }
+  }
+  assertNoIssues(issues);
+});
+
+test('component Overviews name alternatives from the reuse index', () => {
+  const reuseIndex = join(root, 'docs/design-decisions.md');
+  const table = docSection(read(reuseIndex), 'Reuse index');
+  assert.ok(table, 'include ## Reuse index in docs/design-decisions.md');
+  const issues = new Set();
+  for (const row of table.split('\n')) {
+    const [, , choices] = row.split('|');
+    if (!choices) continue;
+    const links = [...choices.matchAll(/\[([^\]]+)\]\(([^)]+)\)/g)];
+    if (links.length < 2) continue;
+    for (const link of links) {
+      const [, , target] = link;
+      if (!target.endsWith('.docs.js')) continue;
+      const file = resolve(dirname(reuseIndex), target);
+      const issue = (message) =>
+        issues.add(`${posixPath(relative(root, file))}: ${message}`);
+      const program = parseProgram(read(file), file, issue);
+      if (program) {
+        const neighbors = links
+          .filter((other) => other !== link)
+          .map(([, name]) => name);
+        checkOverviewAlternatives(docMarkdown(program), neighbors, issue);
+      }
+    }
+  }
+  assertNoIssues([...issues]);
+});
+
+test('Storybook titles and main wrappers follow the story contract', () => {
+  const issues = [];
+  for (const file of globSync('src/**/*.stories.js', { cwd: root }).sort()) {
+    const issue = (message) => issues.push(`${posixPath(file)}: ${message}`);
+    const program = parseProgram(read(join(root, file)), file, issue);
+    if (program) {
+      checkStoryMain(program, issue);
+      checkStoryTitle(program, issue);
+    }
+  }
+  for (const file of globSync('src/**/*.mdx', { cwd: root }).sort()) {
+    checkMdxTitle(read(join(root, file)), (message) =>
+      issues.push(`${posixPath(file)}: ${message}`),
+    );
+  }
+  assertNoIssues(issues);
+});
+
+test('Storybook templates follow the Twig attributes contract', () => {
+  const issues = [];
+  const files = globSync('src/{base,storybook,util}/**/*.twig', { cwd: root });
+  for (const file of files.sort()) {
+    checkTwigAttributes(read(join(root, file)), new Set(), (issue) =>
+      issues.push(`${posixPath(file)}: ${issue}`),
+    );
+  }
+  assertNoIssues(issues);
+});
+
+test('formatted text is limited to approved rich-text wrappers', () => {
+  const issues = [];
+  for (const file of globSync('src/**/*.scss', { cwd: root }).sort()) {
+    const path = join(root, file);
+    const source = read(path);
+    if (!/formatted[-_]text/.test(source)) continue;
+    checkFormattedTextWrappers(scss.parse(source, { from: path }), (issue) =>
+      issues.push(`${posixPath(file)}: ${issue}`),
+    );
+  }
+  assertNoIssues(issues);
+});
+
+test('templates and component integration docs follow the portability contract', () => {
+  const issues = [];
+  const files = globSync('src/**/*.{twig,docs.js}', { cwd: root });
+  for (const file of files.sort()) {
+    const issue = (message) => issues.push(`${posixPath(file)}: ${message}`);
+    const source = read(join(root, file));
+    if (file.endsWith('.twig')) {
+      checkTwigPortability(source, issue);
+      checkTwigIncludes(source, join(root, file), twigIncludes, issue);
+      checkTwigUrls(source, posixPath(file), issue);
+    } else {
+      const program = parseProgram(source, file, issue);
+      if (program) checkIntegration(docMarkdown(program), issue);
+    }
+  }
+  assertNoIssues(issues);
+});
+
+test('markup contract fixtures', async (context) => {
+  const fixtures = readJson(
+    join(import.meta.dirname, 'fixtures/markup-contract.json'),
+  );
+  const checks = {
+    componentFiles: ({ file }, record) => checkComponentFile(file, record),
+    storyFiles: ({ files, noUi }, record) =>
+      checkStoryFiles(files, 'example.stories.js', noUi, (file, issue) =>
+        record(`${file}: ${issue}`),
+      ),
+    drupalAssets: ({ files, overrides }, record) =>
+      checkDrupalAssets(files, 'example', overrides, (file, issue) =>
+        record(`${file}: ${issue}`),
+      ),
+    overview: ({ source, alternatives }, record) =>
+      checkOverviewAlternatives(source, alternatives, record),
+    overviewUsage: ({ source }, record) => checkOverviewUsage(source, record),
+    openingComments: ({ source, names }, record) =>
+      checkTwig(source, names, record),
+    twig: ({ source, props }, record) =>
+      checkTwigAttributes(source, new Set(props), record),
+    inputs: ({ source, names = [] }, record) =>
+      checkTwigInputs(source, names, record),
+    slots: ({ source, slots = [], names = [] }, record) =>
+      checkTwigInputs(source, [...names, ...slots], record, slots),
+    portability: ({ source }, record) => checkTwigPortability(source, record),
+    navigationLandmarks: ({ source }, record) =>
+      checkNavigationLandmarks(source, record),
+    formattedTextWrappers: ({ source }, record) =>
+      checkFormattedTextWrappers(scss.parse(source), record),
+    includeReferences: (
+      { source, file = 'src/components/cta/cta.twig' },
+      record,
+    ) => checkTwigIncludes(source, join(root, file), twigIncludes, record),
+    integration: ({ source }, record) => checkIntegration(source, record),
+    storyTitle: ({ source, mdx }, record) =>
+      mdx
+        ? checkMdxTitle(source, record)
+        : checkStoryTitle(
+            parseJavaScript(source, 'fixture.stories.js'),
+            record,
+          ),
+    storyMain: ({ source }, record) =>
+      checkStoryMain(parseJavaScript(source, 'fixture.stories.js'), record),
+    storyStatus: ({ source, status }, record) =>
+      checkStories(
+        parseJavaScript(source, 'fixture.stories.js'),
+        'fixture.docs.js',
+        status,
+        record,
+      ),
+    behavior: ({ source, allowJumpMenuSource }, record) =>
+      checkBehaviorSelectors(parseJavaScript(source, 'fixture.js'), record, {
+        allowJumpMenuSource,
+      }),
+    behaviorIdentity: ({ source, block = 'example' }, record) =>
+      checkBehaviorIdentity(
+        parseJavaScript(source, 'fixture.js'),
+        block,
+        record,
+      ),
+    baseClass: ({ props }, record) => checkBaseClass(props, 'example', record),
+    schemaMetadata: (
+      { schema, file = 'src/components/example/example.component.yml' },
+      record,
+    ) => checkSchemaMetadata(schema, file, record),
+    behaviorLibraries: ({ schema }, record) =>
+      checkBehaviorLibraries(schema, record),
+  };
+  for (const [group, cases] of Object.entries(fixtures)) {
+    for (const fixture of cases) {
+      await context.test(`${group}: ${fixture.name}`, () => {
+        const issues = [];
+        checks[group](fixture, (issue) => issues.push(issue));
+        if (fixture.issue) {
+          assert.equal(issues.length, 1, issues.join('\n'));
+          assert(issues[0].includes(fixture.issue), issues[0]);
+        } else {
+          assertNoIssues(issues);
+        }
+      });
+    }
+  }
+});
+
+test('npm package imports are portable across CLI installs', () => {
+  assertNoIssues(
+    checkInstalledImports(
+      readJson(join(root, 'system.emulsify.json')),
+      readJson(join(root, 'package.json')),
+    ),
+  );
+});

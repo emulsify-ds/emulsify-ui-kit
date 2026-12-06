@@ -1,0 +1,81 @@
+/**
+ * @file Documents Heading in Storybook.
+ */
+
+import { componentStyling } from '../../util/component-docs.js';
+
+export default {
+  description: {
+    component: `
+## Overview
+
+Heading provides a semantic section title with an optional link.
+
+### When to use
+
+- Name a section at the level that fits the page outline.
+- Give a section heading greater visual emphasis while keeping its semantic level.
+- Link a heading to its destination when the heading doubles as the link label.
+
+### When not to use
+
+- Use Page Title for the page's main heading with supporting copy or breadcrumbs.
+- Use Text for headings that belong inside a formatted field with paragraphs and lists.
+
+## Anatomy & composition
+
+Pass \`heading__content\` for the title and \`heading__url\` for its destination. Composed components can use \`heading__blockname\` to give the heading their own BEM class.
+
+## Variants
+
+Choose the HTML level with \`heading__level\`. The first \`h1\`–\`h6\` or \`display\` entry in \`heading__modifiers\` controls its appearance. The heading uses its semantic level's style by default.
+
+## Accessibility
+
+Set the level from the page structure. Use descriptive link text when the title navigates somewhere. The plain link inherits Base link and focus styles.
+
+The selected HTML level conveys the heading hierarchy with or without JavaScript. A plain heading adds no keyboard stop. Apply visual sizing separately from the heading level so readers can navigate the page outline.
+
+### Testing checklist
+
+- Use the keyboard to tab to any linked heading and activate it with Enter. Verify plain headings stay outside the tab order.
+- With a screen reader, use heading navigation to verify the level and the linked title’s name.
+- At 400% zoom, check long titles wrap and remain readable.
+- Check contrast for heading text and any link focus indicators in light and dark themes.
+
+## Content guidelines
+
+Use a concise, descriptive title. Use rendered phrasing content for emphasis inside the heading.
+
+## Integration
+
+### Drupal
+
+In a Drupal template, pass the CMS attributes as \`heading__attributes: attributes.toArray()\` and isolate the component's context.
+
+Include \`'emulsify-ui-kit:heading'\` and pass \`heading__content\` with the appropriate level. A link can receive additional anchor attributes through \`heading__link_attributes\`.
+
+### WordPress
+
+Use the content title and the heading level appropriate for the template. To link it, pass a URL string and optional anchor attribute map separately.
+
+\`\`\`twig
+{{ include('emulsify-ui-kit:heading', {
+  heading__content: post.title,
+  heading__level: 2,
+  heading__url: post.link,
+}, with_context: false) }}
+\`\`\`
+
+## Theming
+
+Heading and link colors follow the local theme. Set \`--heading-color\` on a heading or its wrapper to customize its text color.
+
+${componentStyling('heading')}
+
+## Changes from 1.x
+
+The template moved to \`heading/heading.twig\`. Rename \`heading\` and \`heading_url\` to \`heading__content\` and \`heading__url\`. The heading renders its own plain anchor and sets its visual style independently.
+`,
+  },
+};

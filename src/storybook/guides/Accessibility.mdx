@@ -1,0 +1,51 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+
+<Meta title="Guides/Accessibility" />
+
+# Accessibility
+
+The kit targets WCAG 2.2 AA. Use native HTML for headings, lists, links, and buttons. Follow the keyboard and ARIA patterns for interactive widgets. Keep content available with JavaScript disabled. Provide visible focus with at least 3:1 contrast and size component controls to at least 24 by 24 CSS pixels. With reduced motion enabled, skip movement and resizing and keep the final state available. Color changes and fades can still run. [WCAG 2.2](https://www.w3.org/TR/WCAG22/) · [ARIA Authoring Practices Guide](https://www.w3.org/WAI/ARIA/apg/)
+
+## Start in the component docs
+
+Open the component's Docs tab and find the Testing checklist under Accessibility. It lists the expected roles, names, keyboard commands, and content requirements. Exercise the component's variants and the combination of components in a page story. Use the browser's isolated story view or the Drupal page when testing focus and reflow.
+
+## Test with the browser and assistive technology
+
+1. Use Tab and Shift+Tab to follow the focus order. Check visible focus, activate controls with the keyboard, and use arrow keys or Escape where the component's pattern calls for them. Check where focus goes after closing a dialog or dismissing a message.
+2. Use a screen reader to check the heading outline, landmarks, link and button names, instructions, and state changes. Exercise controls with the same inputs you expect on the Drupal page.
+3. At 400% zoom, verify that content remains readable and usable. A viewport 1280 CSS pixels wide at 400% zoom is equivalent to 320 CSS pixels for reflow. Check clipped labels and page-level horizontal overflow. Purpose-built scroll regions such as a data table should remain operable. [Reflow](https://www.w3.org/WAI/WCAG22/Understanding/reflow.html)
+4. In light and dark, measure contrast for text, controls, and focus indicators. Check hover, selected, and disabled states. Confirm meaning is available through text, shape, or semantics when colors differ.
+5. Test reduced motion and JavaScript disabled. Check the available content and controls in the consuming Drupal theme, including attachments and AJAX behavior where relevant.
+
+## Run the automated checks
+
+Run `npm run a11y` from the kit to build Storybook and audit the stories with the project's WCAG 2.2 rules. The pull request workflow runs the same check. Combine automated findings with the manual checklist and record the results for the variants you tested.
+
+Pa11y checks the preview document and the iframe element. Review the embedded document and provider controls separately.
+
+## Show status without relying on color
+
+Choose a status based on the attention a message needs. Use words that describe the state. Draw the status icon in the body or heading color and pair it with a readable label. Use the accent role for a stripe, tint, or other decoration.
+
+| Status | Label | Icon | Accent role | Attention |
+| --- | --- | --- | --- | --- |
+| Neutral | Neutral | None | None | Low |
+| Info | Information | `circle-info` | `--clr-info` | Low |
+| Success | Success | `circle-check` | `--clr-success` | Low |
+| Warning | Warning | `triangle-exclamation` | `--clr-warning` | Medium |
+| Error | Error | `circle-exclamation` | `--clr-error` | High |
+
+Keep status indicators to five or six in one view. Check text at 4.5:1 and status icons at 3:1 against the surface they sit on.
+
+Use Status for platform messages, such as Drupal's messages block. Use `role="alert"` for warning or error feedback inserted after an action, when it needs immediate attention. Use `role="status"` for routine updates. Use Tags for states attached to content and Forms for feedback associated with a field.
+
+<a href="./?path=/docs/components-status--docs" target="_top">Status</a> · <a href="./?path=/docs/components-tags--docs" target="_top">Tags</a> · <a href="./?path=/docs/components-forms-kitchen-sink-form--docs" target="_top">Forms</a>
+
+## Publish editorial announcements
+
+Use Announcement for a scheduled or published notice about a time-sensitive change. Place it before the Header when it applies across the site, or beside the affected content when its scope is narrower. Keep it in the document reading order without a live region.
+
+Normal uses an information circle. Important uses a warning triangle and the visible Important label. Emergency uses an exclamation circle, the visible Emergency label, and `--clr-on-error` on `--clr-error`. Offer dismissal for Normal or Important when people can safely hide the message. Keep Emergency visible until it expires or an editor removes it.
+
+<a href="./?path=/docs/components-announcement--docs" target="_top">Announcement</a>

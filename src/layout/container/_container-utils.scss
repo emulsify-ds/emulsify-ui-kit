@@ -1,0 +1,39 @@
+@use 'sass:map';
+@use '../../base/spacing/spacing';
+@use '../../base/tokens/maps' as *;
+
+// Consumers can rescope these width limits on any ancestor.
+:root {
+  --content-width-narrow: #{map.get($breakpoints, 'md', 'min-width')};
+  --content-width: #{map.get($breakpoints, 'lg', 'min-width')};
+  --content-width-wide: #{map.get($breakpoints, 'xl', 'min-width')};
+  --content-width-full: 100%;
+}
+
+$container-spacings: (
+  'none': 0,
+  'quarter': 0.25,
+  'half': 0.5,
+  'one': 1,
+  'two': 2,
+  'three': 3,
+  'four': 4,
+);
+
+@mixin section-spacing {
+  @include spacing.section-padding;
+
+  @each $spacing, $multiplier in $container-spacings {
+    &[data-component-spacing='#{$spacing}'] {
+      @include spacing.section-padding($multiplier);
+    }
+
+    &[data-component-spacing='#{$spacing}-top'] {
+      @include spacing.section-padding-top($multiplier);
+    }
+
+    &[data-component-spacing='#{$spacing}-bottom'] {
+      @include spacing.section-padding-bottom($multiplier);
+    }
+  }
+}

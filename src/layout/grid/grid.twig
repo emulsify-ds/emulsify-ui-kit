@@ -1,38 +1,81 @@
-{% set grid__base_class = 'grid' %}
-{% set grid__modifiers = grid__modifiers|default([]) %}
-{% set grid__item__alignment = grid__item__alignment|default('standard') %}
-{% set grid__item__count = grid__item__count|default('even') %}
-{% set grid__separators = grid__separators|default(false) %}
-{% set grid__spacing = grid__spacing|default('') %}
+{#
+ # A responsive layout for collections of related items.
+ #
+ # Props:
+ # - grid__columns: Maximum number of columns as the available width increases.
+ # - grid__alignment: Horizontal alignment of items in the incomplete final row.
+ # - grid__last_item_alignment: Use a directional value to give the last item its own row.
+ # - grid__type: Equal tracks or a single wider track at the column ceiling.
+ # - grid__column_focus: One-based position of the wider track in a focus grid.
+ # - grid__spacing: Gap between grid items in both directions.
+ # - grid__items: Example labels for a grid preview.
+ # - grid__inner__content: Pre-rendered Twig markup for direct grid children.
+ # - grid__blockname: Optional parent block name for a BEM element class.
+ # - grid__modifiers: BEM modifiers for the outer grid.
+ # - grid__additional_classes: Optional classes applied to the outer grid.
+ # - grid__base_class: Optional BEM base class for the component.
+ # - grid__attributes: Additional HTML attributes on the outer grid.
+ # - grid__inner__additional_classes: Optional classes applied to the inner grid.
+ # - grid__inner__attributes: Additional HTML attributes on the inner grid.
+ #
+ # Slots:
+ # - grid__heading: Rendered heading for the grid.
+ # - grid__prefix: Markup above the item tracks.
+ # - grid__content: The collection of direct grid children.
+ # - grid__suffix: Markup below the item tracks.
+ #}
+
+{% set grid__base_class = grid__base_class|default('grid') %}
+{% set grid__columns = grid__columns|default(3) ~ '' %}
+{% set grid__columns = grid__columns in ['1', '2', '3', '4', '5', '6'] ? grid__columns : '3' %}
+{% set grid__column_focus = grid__column_focus|default('') ~ '' %}
+{% set grid__focus_active = grid__type|default('equal') == 'focus'
+  and grid__columns != '1'
+  and grid__column_focus in ['1', '2', '3', '4', '5', '6']
+  and grid__column_focus <= grid__columns %}
+
+{% set grid__blockname = grid__blockname|default('') %}
 {% set grid__attributes = grid__attributes|default([]) %}
-{% set grid__inner__attributes = grid__attributes|default([]) %}
+{% set grid__classes = grid__attributes.class|default([]) %}
+{% if grid__classes is not iterable %}
+  {% set grid__classes = [grid__classes] %}
+{% endif %}
+{% set grid__classes = grid__additional_classes|default([])|merge(grid__classes)|merge(grid__blockname ? [grid__base_class] : []) %}
 
 {% set grid__attributes = grid__attributes|merge({
-  'class': bem(grid__base_class, grid__modifiers, grid__blockname),
-  'data-grid-columns': grid__columns|default('3'),
-	'data-grid-count-class': grid__item__count,
-	'data-grid-spacing': grid__spacing|default(''),
+  class: bem(grid__base_class, grid__modifiers|default([]), grid__blockname, grid__classes),
+  'data-grid-columns': grid__columns,
+  'data-grid-alignment': grid__alignment|default('left'),
+  'data-grid-last-item-alignment': grid__last_item_alignment|default('none'),
+  'data-grid-type': grid__focus_active ? 'focus' : 'equal',
+  'data-grid-column-focus': grid__focus_active ? grid__column_focus : null,
+  'data-grid-spacing': grid__spacing|default('one'),
 }) %}
-
-{% set grid__inner__attributes = grid__inner__attributes|merge({
-  'class': bem('inner', [], grid__base_class, grid__inner__additional_classes),
-}) %}
-
-{% if grid__separators %}
-	{% set grid__attributes = grid__attributes|merge({
-		'data-grid-separators': 'true',
-	}) %}
-{% endif %}
 
 <div {{ add_attributes(grid__attributes) }}>
-	{% block grid__heading %}{% endblock %}
-	<div {{ add_attributes(grid__inner__attributes) }}>
-		{% block grid__prefix %}{% endblock %}
-		{% block grid__content %}
-			{% for item in grid__items %}
-				{% include "@layout/placeholder/placeholder.twig" with { place_holder: "Placeholder Content" } %}
-			{% endfor %}
-		{% endblock %}
-		{% block grid__suffix %}{% endblock %}
-	</div>
+  {% block grid__heading %}{{ grid__heading }}{% endblock %}
+  {% block grid__prefix %}{{ grid__prefix }}{% endblock %}
+  {% set grid__inner__attributes = grid__inner__attributes|default([]) %}
+  {% set grid__inner_classes = grid__inner__attributes.class|default([]) %}
+  {% if grid__inner_classes is not iterable %}
+    {% set grid__inner_classes = [grid__inner_classes] %}
+  {% endif %}
+  {% set grid__inner_classes = grid__inner__additional_classes|default([])|merge(grid__inner_classes) %}
+  {% set grid__inner_attributes = grid__inner__attributes|merge({
+    class: bem('inner', [], grid__base_class, grid__inner_classes),
+  }) %}
+  <div {{ add_attributes(grid__inner_attributes) }}>
+    {% block grid__content %}
+      {% if grid__content is not empty %}
+        {{ grid__content }}
+      {% elseif grid__inner__content is not empty %}
+        {{ grid__inner__content }}
+      {% else %}
+        {% for item in grid__items|default([]) %}
+          {% include '@layout/placeholder/placeholder.twig' with { placeholder__text: item } only %}
+        {% endfor %}
+      {% endif %}
+    {% endblock %}
+  </div>
+  {% block grid__suffix %}{{ grid__suffix }}{% endblock %}
 </div>

@@ -1,45 +1,127 @@
+/**
+ * @file Presents the Accordion story and its section and disclosure controls.
+ */
+
 import { renderTwig } from '@emulsify/core/storybook';
-import accordionData from './accordion.component.yml';
-import accordionTwig from './accordion.twig';
-import './accordion';
+
+import { argsFromSchema } from '../../util/argsFromSchema.js';
+import {
+  createContainerThemeControls,
+  createContainerWidthControls,
+} from '../../util/storybookContainerControls.js';
+import schema from './accordion.component.yml';
+import docs from './accordion.docs.js';
+import template from './accordion.twig';
+import '../cta/cta.js';
+import './accordion.js';
+
+const widthControls = createContainerWidthControls({
+  componentName: 'Accordion',
+});
+const themeControls = createContainerThemeControls({
+  componentName: 'Accordion',
+});
+const {
+  accordion__heading,
+  accordion__heading_level,
+  accordion__text,
+  accordion__items,
+  accordion__show_controls,
+  accordion__controls_label,
+  accordion__expand_all_label,
+  accordion__collapse_all_label,
+  ...accordionFixture
+} = argsFromSchema(schema.props);
+const maxItemCount = accordion__items.length;
 
 export default {
   title: 'Components/Accordion',
-  render: renderTwig(accordionTwig),
+  tags: ['autodocs'],
+  parameters: { docs },
+  args: {
+    ...widthControls.args,
+    ...themeControls.args,
+    accordion__heading,
+    accordion__heading_level,
+    accordion__text,
+    accordion__item__heading_level: 3,
+    itemCount: maxItemCount,
+    accordion__show_controls,
+    accordion__controls_label,
+    accordion__expand_all_label,
+    accordion__collapse_all_label,
+  },
   argTypes: {
-    width: {
-      name: 'Container Width',
-      control: { type: 'select' },
-      options: {
-        Small: 'compact',
-        Medium: 'standard',
-        Large: 'extended',
-        Max: 'max',
-        Full: 'full',
-      },
-    },
-    heading: {
-      name: 'Heading',
+    ...widthControls.argTypes,
+    ...themeControls.argTypes,
+    accordion__heading: {
+      name: 'Section Heading',
       control: 'text',
+      table: { category: 'Content' },
+    },
+    accordion__heading_level: {
+      name: 'Section Heading Level',
+      control: 'select',
+      options:
+        schema.props.properties.accordion__heading_level.enum.filter(Boolean),
+      table: { category: 'Content' },
     },
     accordion__text: {
-      name: 'Intro Text',
+      name: 'Introductory Text',
       control: 'text',
+      table: { category: 'Content' },
     },
-    accordion__items: {
-      table: {
-        disable: true,
-      },
+    accordion__item__heading_level: {
+      name: 'Item Heading Level',
+      description:
+        'Independent of the type size — item headings are set at the H5 size at every level.',
+      control: 'select',
+      options:
+        schema.props.properties.accordion__item__heading_level.enum.filter(
+          Boolean,
+        ),
+      table: { category: 'Content' },
+    },
+    itemCount: {
+      name: 'Accordion Items',
+      control: { type: 'range', min: 1, max: maxItemCount, step: 1 },
+      table: { category: 'Content' },
+    },
+    accordion__show_controls: {
+      name: 'Show Expand/Collapse Controls',
+      control: 'boolean',
+      table: { category: 'Behavior' },
+    },
+    accordion__controls_label: {
+      name: 'Controls Accessible Label',
+      control: 'text',
+      if: { arg: 'accordion__show_controls', truthy: true },
+      table: { category: 'Behavior' },
+    },
+    accordion__expand_all_label: {
+      name: 'Expand All Label',
+      control: 'text',
+      if: { arg: 'accordion__show_controls', truthy: true },
+      table: { category: 'Behavior' },
+    },
+    accordion__collapse_all_label: {
+      name: 'Collapse All Label',
+      control: 'text',
+      if: { arg: 'accordion__show_controls', truthy: true },
+      table: { category: 'Behavior' },
     },
   },
+  render: renderTwig(({ width, theme, themeVariation, itemCount, ...args }) =>
+    template({
+      ...accordionFixture,
+      ...args,
+      accordion__items: accordion__items.slice(0, itemCount),
+      accordion__width: width,
+      accordion__theme: theme,
+      accordion__theme__variation: themeVariation,
+      accordion__bg_color: true,
+    }),
+  ),
 };
 
-const { properties } = accordionData.props;
-
-export const accordion = {
-  args: {
-    accordion__heading: properties.accordion__heading.data,
-    accordion__text: properties.accordion__text.data,
-    accordion__items: properties.accordion__items.data,
-  },
-};
+export const Accordion = {};

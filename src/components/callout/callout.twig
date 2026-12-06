@@ -1,0 +1,91 @@
+{#
+ # A section for a prominent next step with up to two calls to action.
+ #
+ # Props:
+ # - callout__overline: Short label that appears above the heading.
+ # - callout__heading: The title that introduces the actions.
+ # - callout__heading_level: Semantic heading level in the surrounding page.
+ # - callout__text: Supporting copy or processed rich text.
+ # - callout__ctas: Up to two destinations, ordered by priority.
+ # - callout__width: Maximum width of the layout container.
+ # - callout__alignment: Placement of the layout container.
+ # - callout__theme: Named theme. Omit both theme props to inherit the surrounding theme.
+ # - callout__theme__variation: Container variation. Omit to inherit.
+ # - callout__bg_color: Paint the surrounding section with the active theme background.
+ # - callout__spacing: Spacing token for the layout container.
+ # - callout__id: Stable suffix for the section anchor.
+ # - callout__container__modifiers: BEM modifiers for the container.
+ # - callout__blockname: Optional parent BEM block name.
+ # - callout__modifiers: BEM modifiers for the callout panel.
+ # - callout__additional_classes: Additional classes for the callout panel.
+ # - callout__base_class: Optional BEM base class for the component.
+ # - callout__attributes: Additional HTML attributes for the outer container.
+ #}
+
+{% set callout__base_class = callout__base_class|default('callout') %}
+{% set callout__attributes = callout__attributes|default([]) %}
+
+{% set actions %}
+  {% set action_count = 0 %}
+  {% for action in callout__ctas|default([])|slice(0, 2) %}
+    {% if action.content|default('')|trim and action.url|default('')|trim %}
+      {{ include('emulsify-ui-kit:cta', {
+        cta__text: action.content,
+        cta__url: action.url,
+        cta__icon: action.icon,
+        cta__icon_position: action.icon_position,
+        cta__modifiers: [action_count == 0 ? 'primary' : 'secondary'],
+      }, with_context: false) }}
+      {% set action_count = action_count + 1 %}
+    {% endif %}
+  {% endfor %}
+{% endset %}
+
+{% set panel %}
+  {% set callout__inner_attributes = {
+    class: bem(callout__base_class, callout__modifiers, callout__blockname, callout__additional_classes|default([])|merge(callout__blockname ? [callout__base_class] : [])),
+  } %}
+  <div {{ add_attributes(callout__inner_attributes) }}>
+    {% if callout__overline or callout__heading or callout__text %}
+      {% set callout__copy_attributes = { class: bem('copy', [], callout__base_class) } %}
+      <div {{ add_attributes(callout__copy_attributes) }}>
+        {% if callout__overline %}
+          {% set callout__overline_attributes = { class: bem('overline', [], callout__base_class) } %}
+          <p {{ add_attributes(callout__overline_attributes) }}>{{ callout__overline }}</p>
+        {% endif %}
+        {% if callout__heading %}
+          {{ include('emulsify-ui-kit:heading', {
+            heading__content: callout__heading,
+            heading__level: callout__heading_level in [2, 3, 4, 5, 6] ? callout__heading_level : 2,
+            heading__blockname: callout__base_class,
+          }, with_context: false) }}
+        {% endif %}
+        {% if callout__text %}
+          {{ include('@components/text/_text.twig', {
+            text__element: 'div',
+            text__content: callout__text,
+            text__blockname: callout__base_class,
+          }, with_context: false) }}
+        {% endif %}
+      </div>
+    {% endif %}
+    {% if actions|trim %}
+      {% set callout__actions_attributes = { class: bem('actions', [], callout__base_class) } %}
+      <div {{ add_attributes(callout__actions_attributes) }}>{{ actions }}</div>
+    {% endif %}
+  </div>
+{% endset %}
+
+{{ include('@layout/container/container.twig', {
+  container__attributes: callout__attributes,
+  container__element: 'section',
+  container__width: callout__width,
+  container__alignment: callout__alignment,
+  container__theme: callout__theme,
+  container__theme__variation: callout__theme__variation,
+  container__bg_color: callout__bg_color,
+  container__spacing: callout__spacing,
+  container__id: callout__id,
+  container__modifiers: callout__container__modifiers,
+  container__content: panel,
+}, with_context: false) }}

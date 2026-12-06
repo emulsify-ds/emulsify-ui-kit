@@ -1,0 +1,1106 @@
+/**
+ * @file Audits Storybook defaults, dark previews, textures, and interactive states.
+ */
+
+import { once } from 'node:events';
+import { readFile } from 'node:fs/promises';
+import { join } from 'node:path';
+import pa11y from 'pa11y';
+import { launch } from 'puppeteer';
+import projectConfig from '../config/emulsify-core/a11y.config.js';
+import { auditStorybookInterface } from './a11y-storybook-interface.mjs';
+
+const corePackage = import.meta.resolve('@emulsify/core/package.json');
+const { default: coreConfig } = await import(
+  new URL('./config/a11y.config.js', corePackage)
+);
+const {
+  applyProjectA11yConfig,
+  issueIsValid,
+  lintReportAndExit,
+  resolvePa11yStoryIds,
+  resolveStorybookBuildDir,
+  startStorybookServer,
+} = await import(new URL('./scripts/a11y.js', corePackage));
+
+applyProjectA11yConfig(projectConfig);
+const options = {
+  includeNotices: true,
+  includeWarnings: true,
+  runners: ['axe'],
+  ...coreConfig.pa11y,
+  ...projectConfig.pa11y,
+};
+const landmarkRules = [
+  'landmark-no-duplicate-main',
+  'landmark-main-is-top-level',
+];
+const timeout = 60_000;
+const preview = '#storybook-root > *';
+const darkTheme = '#storybook-root [data-component-theme~="dark"]';
+const textureSurface = [
+  '#storybook-root .container[data-component-texture]:not([data-component-style="contained"])',
+  '#storybook-root .container[data-component-texture][data-component-style="contained"] > .container__inner',
+].join(', ');
+const compact = { width: 480, height: 800 };
+const dialog = {
+  trigger: '.js-offcanvas__trigger',
+  target: 'dialog:is([open], :popover-open)',
+  visible: true,
+};
+const expanded = '[aria-expanded="true"]';
+const themeNames = ['cast-iron', 'sea-salt', 'blue-plate', 'pilot-light'];
+const footerStory = 'components-footer--footer';
+const footerTextureStories = [
+  footerStory,
+  'examples-basic--basic',
+  'examples-home--home',
+];
+const footerTexture = {
+  selector:
+    '#storybook-root .footer > .container[data-component-texture="waves"]',
+  backdrop: '.footer',
+  layers: ['::before', '::after'],
+};
+const bannerStory = 'components-banner--banner';
+const bannerTexture =
+  '.container--banner[data-component-bg="true"][data-component-texture="dot-grid"]';
+const bannerPreview = { expected: bannerTexture, texture: true };
+const kitchenSinkStory =
+  'components-forms-kitchen-sink-form--kitchen-sink-form';
+const formInputSuggestions = {
+  trigger: '.js-form-input__editor',
+  target: '.form-input__combobox-options[role="listbox"]',
+  settled: '.form-input__combobox-options[role="listbox"]',
+  visible: true,
+};
+const formInputPicker = {
+  trigger: '.js-form-input__picker-trigger',
+  target: '.js-form-input__picker:modal',
+  visible: true,
+};
+const iconBrowserStory = 'guides-icon-browser--icon-browser';
+const iconBrowserReady = {
+  variations: [null],
+  ready: '.js-material-symbols-browser[data-ready]',
+};
+const motionStory = 'base-motion--motion';
+const motionPreview = { variations: [null] };
+const motionPanelOpen = '.js-motion-panel[data-motion-state="open"]';
+const storyStates = {
+  'components-navigation-language--language': [
+    {
+      label: 'language dropdown open',
+      args: 'language__display:dropdown',
+      trigger: '.language .js-menu__toggle',
+      updated: expanded,
+      target: '.language .js-menu__root-panel',
+      visible: true,
+    },
+  ],
+  'components-back-to-top--back-to-top': [
+    {
+      label: 'back to top after scrolling',
+      scrollTop: 600,
+      ready: '.js-back-to-top',
+    },
+  ],
+  [motionStory]: [
+    { ...motionPreview, label: 'motion demos' },
+    {
+      ...motionPreview,
+      label: 'panel opened',
+      trigger: '.js-motion-toggle',
+      target: motionPanelOpen,
+      settled: motionPanelOpen,
+    },
+    {
+      ...motionPreview,
+      label: 'entrance played',
+      trigger: '.js-motion-entrance-button',
+      target: '.js-motion-entrance[data-motion-played="true"]',
+    },
+  ],
+  [iconBrowserStory]: [
+    { ...iconBrowserReady, label: 'icon browser loaded' },
+    {
+      ...iconBrowserReady,
+      label: 'icon browser next page',
+      trigger: '.js-material-symbols-next',
+      target: '.js-material-symbols-browser[data-material-symbols-page="2"]',
+    },
+  ],
+  'layout-container--container': [
+    ...themeNames.map((themeName) => ({
+      label: `${themeName} blueprint`,
+      args: `theme:${themeName};container__show_texture:!true;container__texture:blueprint`,
+      expected: `[data-component-theme~="${themeName}"][data-component-bg="true"][data-component-texture="blueprint"]`,
+      texture: true,
+    })),
+    {
+      label: 'contained layout with blueprint',
+      args: 'theme:cast-iron;container__style:contained;container__layout:inline;width:wide;container__show_texture:!true;container__texture:blueprint',
+      expected:
+        '[data-component-style="contained"][data-component-layout="inline"][data-component-width="wide"][data-component-texture="blueprint"]',
+      texture: true,
+      variations: ['dark'],
+    },
+  ],
+  [bannerStory]: [
+    ...themeNames.flatMap((themeName) =>
+      ['color-block', 'overlay'].map((style) => ({
+        ...bannerPreview,
+        label: `${themeName} ${style}`,
+        args: `theme:${themeName};banner__texture:dot-grid;banner__style:${style}`,
+        expected: `${bannerTexture}[data-component-theme~="${themeName}"]:has(.banner[data-banner-style="${style}"])`,
+      })),
+    ),
+    ...themeNames.map((themeName) => ({
+      ...bannerPreview,
+      label: `${themeName} overlay video`,
+      args: `theme:${themeName};banner__style:overlay;banner__media_type:video`,
+      expected: `${bannerTexture}[data-component-theme~="${themeName}"]:has(> .banner__background .js-video__toggle:not([hidden]))`,
+    })),
+    {
+      ...bannerPreview,
+      label: 'video placeholder activated',
+      args: 'banner__media_type:video;banner__video__show_placeholder:!true',
+      trigger: '.js-video__play',
+      target: '.js-video__placeholder[data-video-dismissed]',
+    },
+  ],
+  'components-offcanvas--offcanvas': [
+    dialog,
+    ...['left', 'top'].map((direction) => ({
+      ...dialog,
+      label: `${direction} pane opened`,
+      args: `offcanvas__direction:${direction}`,
+    })),
+    {
+      label: 'modal',
+      args: 'offcanvas__type:modal',
+      expected: ':has(dialog[data-offcanvas-type="modal"])',
+    },
+    {
+      label: 'modal opened',
+      args: 'offcanvas__type:modal',
+      trigger: '.js-offcanvas__trigger',
+      target: 'dialog[open]',
+      visible: true,
+    },
+  ],
+  'components-audio-player--audio-player': [
+    {
+      label: 'with transcript',
+      args: 'showTranscriptLink:!true',
+      expected:
+        '.container:has(.audio-player__transcript[href="#chime-transcript"])',
+    },
+    {
+      label: 'native playback',
+      args: 'enhanceWithJavaScript:!false',
+      expected:
+        '.container:has(.audio-player:not(.js-audio-player) audio[controls])',
+    },
+  ],
+
+  'components-accordion--accordion': [
+    {
+      label: 'item opened',
+      trigger: '.js-accordion__toggle[aria-expanded="false"]',
+      updated: expanded,
+    },
+    {
+      label: 'bulk expanded',
+      args: 'accordion__show_controls:!true',
+      trigger: '.js-accordion__bulk[data-accordion-bulk="expand"]',
+      updated: '[aria-disabled="true"]',
+      target: `.js-accordion__toggle${expanded}`,
+    },
+  ],
+
+  'components-disclosure--disclosure': ['default', 'show-more'].map(
+    (style) => ({
+      label: `${style} opened`,
+      args: `disclosure__style:${style}`,
+      trigger: `.disclosure[data-disclosure-style="${style}"] > details:not([open]) > summary`,
+      target: `.disclosure[data-disclosure-style="${style}"] > details[open] > .disclosure__body`,
+      visible: true,
+    }),
+  ),
+
+  [footerStory]: themeNames.map((theme) => ({
+    label: `${theme} columns with identifier`,
+    args: `theme:${theme};footer__layout:columns;showIdentifier:!true`,
+    expected: '.footer[data-footer-layout="columns"]:has(.footer__identifier)',
+  })),
+
+  'components-navigation-main--main': [
+    {
+      trigger: '.js-main-nav button[aria-expanded="false"]:not([hidden])',
+      updated: expanded,
+    },
+    {
+      label: 'compact with long items',
+      args: 'width:narrow;longItemTitles:!true',
+      expected:
+        '[data-component-width="narrow"]:has(.js-main-nav[data-menu-mode="compact"])',
+    },
+    {
+      label: 'compact menu opened',
+      args: 'width:narrow;longItemTitles:!true',
+      trigger: '.js-menu__toggle[aria-expanded="false"]:not([hidden])',
+      updated: '[aria-expanded="true"]',
+      viewport: { width: 480, height: 800 },
+    },
+  ],
+
+  'components-navigation-jump-menu--jump-menu': [
+    {
+      label: 'bar with heading targets',
+      args: 'jump_menu__layout:bar',
+      ready: '.jump-menu[data-jump-menu-layout="bar"] [aria-current="true"]',
+    },
+    {
+      label: 'narrow bar with section targets',
+      args: 'jump_menu__layout:bar;jump_menu__targets:sections',
+      viewport: { width: 320, height: 800 },
+      ready: '.jump-menu[data-jump-menu-layout="bar"] [aria-current="true"]',
+    },
+  ],
+  'components-navigation-section--section': [
+    ...['collapsed', 'expanded'].map((label) => ({
+      label: `compact ${label}`,
+      args: 'width:narrow',
+      viewport: { width: 320, height: 800 },
+      ready:
+        '.section[data-menu-responsive-mode="compact"] button[data-menu-toggle="root"][aria-expanded="false"]:not([hidden])',
+      ...(label === 'expanded' && {
+        trigger:
+          '.section button[data-menu-toggle="root"][aria-expanded="false"]',
+        updated: '[aria-expanded="true"]',
+        target: '.section .js-menu__root-panel',
+        visible: true,
+      }),
+    })),
+    {
+      label: 'branch collapsed',
+      ready: '.section[data-menu-responsive-mode="wide"]',
+      trigger:
+        '.section button[data-menu-toggle="submenu"][aria-expanded="true"]',
+      updated: '[aria-expanded="false"]',
+    },
+    {
+      label: 'another branch opened',
+      ready: '.section[data-menu-responsive-mode="wide"]',
+      trigger:
+        '.section button[data-menu-toggle="submenu"][aria-expanded="false"]',
+      updated: '[aria-expanded="true"]',
+    },
+  ],
+
+  'components-tabs--tabs': [
+    {
+      trigger: '.js-tabs__tab[aria-selected="false"]',
+      updated: '[aria-selected="true"]',
+    },
+    {
+      label: 'narrow',
+      args: 'width:narrow;showHeading:!false;tabs__active:access',
+    },
+  ],
+  'components-video--video': {
+    trigger: '.js-video__play',
+    target: '.js-video__placeholder[data-video-dismissed]',
+  },
+  'components-pull-quote--pull-quote': {
+    label: 'portrait',
+    args: 'pull_quote__image_layout:portrait',
+    expected:
+      '.container--pull-quote:has(.pull-quote[data-pull-quote-image="portrait"] img)',
+  },
+
+  'components-announcement--announcement': [
+    ...themeNames.flatMap((themeName) =>
+      ['normal', 'important', 'emergency'].map((type) => ({
+        label: `${themeName} ${type}`,
+        args: `theme:${themeName};announcement__type:${type}`,
+        expected: `.js-announcement[data-announcement-type="${type}"][data-component-theme~="${themeName}"]${type === 'emergency' ? ':not(:has(.js-announcement__dismiss))' : ''}`,
+      })),
+    ),
+    {
+      label: 'dismissed',
+      trigger: '.js-announcement__dismiss',
+      target: '.js-announcement[hidden]',
+    },
+  ],
+  'components-aside--aside': [
+    { label: 'split actions', args: 'aside__ctas_placement:split' },
+    {
+      label: 'embedded',
+      args: 'aside__element:div;showLabel:!false;showActions:!false',
+    },
+  ],
+  'components-callout--callout': [
+    { label: 'single action', args: 'showSecondaryCta:!false' },
+  ],
+  'components-embed--embed': [
+    { label: 'map', args: 'embedSource:map;embed__ratio:4-3' },
+  ],
+  'components-hero--hero': [
+    {
+      label: 'background video',
+      args: 'hero__media_type:video;hero__height:tall;hero__media_alignment:left;hero__video__background:!true;showSecondaryCta:!false',
+    },
+    { label: 'copy only', args: 'hero__media_type:none;width:narrow' },
+  ],
+  'components-link-group--link-group': [
+    { label: 'boxes', args: 'link_group__display:boxes;width:wide' },
+  ],
+  'components-media-box--media-box': [
+    { label: 'video', args: 'media_box__type:video;width:narrow' },
+  ],
+  'components-gallery--gallery': [
+    {
+      label: 'inline slider with active-state pager',
+      args: 'gallery__type:slider;gallery__controls:inline;gallery__pager:active-state',
+      ready:
+        '.js-gallery__slider[data-gallery-ready] .js-gallery__dot[aria-current="true"]',
+    },
+    {
+      label: 'stacked slider with fraction pager',
+      args: 'gallery__type:slider;gallery__controls:stacked;gallery__pager:current-total',
+      ready:
+        '.js-gallery__slider[data-gallery-ready] .js-gallery__fraction-current',
+    },
+    {
+      label: 'slider without buttons',
+      args: 'gallery__type:slider;gallery__controls:none',
+      ready:
+        '.js-gallery__slider[data-gallery-ready] .js-gallery__viewport[data-gallery-keyboard-target]',
+    },
+    {
+      label: 'larger image opened',
+      trigger: '.js-gallery .js-offcanvas__trigger',
+      target: '.js-gallery dialog[open]',
+      visible: true,
+    },
+  ],
+  'components-page-title--page-title': [
+    {
+      label: 'with breadcrumbs',
+      args: 'showBreadcrumbs:!true;showOverline:!false;showSubheading:!false;showPrimaryCta:!false',
+    },
+    {
+      label: 'with media',
+      args: 'showMedia:!true;showOverline:!false;showPrimaryCta:!false',
+    },
+  ],
+  'components-resource-list--resource-list': [
+    { label: 'links only', args: 'showHeading:!false;showItemDetails:!false' },
+  ],
+  'layout-grid--grid': [
+    {
+      label: 'focus',
+      args: 'grid__type:focus;grid__column_focus:2;grid__alignment:center',
+    },
+  ],
+  'components-cta--cta': [
+    {
+      label: 'secondary CTA',
+      args: 'ctaStyle:secondary;ctaIcon:arrow-left;cta__icon_position:left;cta__text:Back to overview',
+      expected:
+        '.container:has(a.cta[data-cta-variant="secondary"] .cta__icon)',
+    },
+    {
+      label: 'link CTA',
+      args: 'ctaStyle:link;ctaIcon:arrow-right;cta__text:Explore the library',
+      expected: '.container:has(a.cta[data-cta-variant="link"] .cta__icon)',
+    },
+    {
+      label: 'clean CTA',
+      args: 'ctaStyle:clean;cta__text:Read more about the library',
+      expected: '.container:has(a.cta[data-cta-variant="clean"])',
+    },
+    {
+      label: 'CTA in a form',
+      args: 'cta__element:button;cta__text:Preview selection',
+      expected: '.container:has(form > button.cta)',
+    },
+    {
+      label: 'CTA opens a new tab',
+      args: 'ctaStyle:link;cta__new_tab:!true',
+      expected: '.container:has(a.cta[target="_blank"])',
+    },
+  ],
+  'components-heading--heading': [
+    {
+      label: 'display heading',
+      args: 'headingSize:display;heading__content:Explore the library;heading__level:2',
+      expected: '.container:has(h2.heading[data-heading-style="display"])',
+    },
+    {
+      label: 'linked heading',
+      args: 'linkHeading:!true;heading__content:Browse components;heading__level:2',
+      expected: '.container:has(h2.heading a[href="#components"])',
+    },
+  ],
+  'components-icon--icon': [
+    {
+      label: 'installed icon table',
+      expected: '.container:has(table tbody svg.icon[aria-hidden="true"])',
+    },
+  ],
+  'components-list--list': [
+    {
+      label: 'ordered list',
+      args: 'list__type:ol',
+      expected: '.container:has(ol.list)',
+    },
+    {
+      label: 'inline list',
+      args: 'listStyle:inline',
+      expected: '.container:has(.list[data-list-style="inline"])',
+    },
+  ],
+  'components-logo--logo': [
+    {
+      label: 'linked header logo',
+      args: 'logoStyle:header;linkToHome:!true',
+      expected: '.container:has(.logo--header a.logo__link[href="/"])',
+    },
+  ],
+  'components-tags--tags': [
+    {
+      label: 'color accents',
+      args: 'showColorAccents:!true',
+      expected: '.container:has(.tags [data-tag-color="primary"])',
+    },
+    {
+      label: 'statuses',
+      args: 'showStatuses:!true',
+      expected: '.container:has(.tags [data-tag-status="error"])',
+    },
+  ],
+  'components-teaser--teaser': [
+    {
+      label: 'card teaser',
+      args: 'teaser__style:card',
+      expected: '.container:has(.teaser[data-teaser-style="card"])',
+    },
+    {
+      label: 'inline spotlight teaser',
+      args: 'width:wide;teaser__layout:inline;teaser__style:spotlight;teaser__media__alignment:left;teaser__media__shape:square',
+      expected:
+        '.container:has(.teaser[data-teaser-layout="inline"][data-teaser-style="spotlight"][data-teaser-media-alignment="left"][data-teaser-media-shape="square"])',
+    },
+    {
+      label: 'teaser without media',
+      args: 'teaserExample:workspace;teaser__style:framed;teaser__show_media:!false;showMetadata:!false;showActions:!false',
+      expected:
+        '.container:has(.teaser[data-teaser-style="framed"]):not(:has(.teaser__media))',
+    },
+  ],
+  'components-text--text': [
+    {
+      label: 'inline text elements',
+      args: 'textExample:inline',
+      expected: '.container:has(.text kbd)',
+    },
+    {
+      label: 'single text element',
+      args: 'textExample:single',
+      expected: '.container:has(p.text)',
+    },
+  ],
+  'components-table--table': [
+    {
+      label: 'wide table',
+      args: 'wideTable:!true',
+      expected: '.container:has(.table thead th:nth-child(7))',
+    },
+  ],
+  'components-forms-form-inputs--checkbox': [
+    {
+      label: 'checkboxes',
+      args: 'inputType:checkboxes',
+      expected: ':has(fieldset input[type="checkbox"])',
+    },
+    {
+      label: 'switch',
+      args: 'inputType:switch',
+      expected: ':has(input[role="switch"])',
+    },
+    {
+      label: 'checkbox tiles',
+      args: 'inputType:checkbox-tiles',
+      expected: ':has(.form-item--tiles input[type="checkbox"])',
+    },
+  ],
+  'components-forms-form-inputs--radio': [
+    {
+      label: 'radio tiles',
+      args: 'inputType:radio-tiles',
+      expected: ':has(.form-item--tiles input[type="radio"])',
+    },
+  ],
+  'components-forms-form-inputs--textfield': [
+    ...['date', 'time', 'datetime-local'].map((type) => ({
+      ...formInputPicker,
+      label: `${type} picker open`,
+      args: `inputType:${type}`,
+    })),
+    {
+      ...formInputSuggestions,
+      label: 'tag suggestions open',
+      args: 'inputType:tags',
+    },
+    {
+      label: 'floating email label',
+      args: 'inputType:email;form_input__label_style:floating',
+      expected:
+        ':has(.form-input__control--floating > label + input[type="email"])',
+    },
+    {
+      label: 'contained date label',
+      args: 'inputType:date;form_input__label_style:contained',
+      expected:
+        ':has(.form-input__control--contained > label + input[type="date"])',
+    },
+    {
+      label: 'email with server error',
+      args: 'inputType:email;form_input__error:Enter a valid email address',
+      expected:
+        ':has(input[type="email"][aria-invalid="true"]):has(.form-item--error-message)',
+    },
+    {
+      label: 'disabled',
+      args: 'form_input__disabled:!true',
+      expected: ':has(input:disabled)',
+    },
+    {
+      label: 'read only',
+      args: 'form_input__readonly:!true',
+      expected: ':has(input[readonly])',
+    },
+  ],
+  'components-forms-form-inputs--textarea': [
+    {
+      label: 'floating textarea label',
+      args: 'form_input__label_style:floating',
+      expected: ':has(.form-input__control--floating textarea)',
+    },
+  ],
+  'components-forms-form-inputs--select': [
+    {
+      ...formInputSuggestions,
+      label: 'searchable select suggestions open',
+      args: 'form_input__searchable:!true',
+    },
+    {
+      ...formInputSuggestions,
+      label: 'searchable multiple select with sortable chips',
+      args: 'form_input__searchable:!true;form_input__multiple:!true',
+    },
+    {
+      ...formInputSuggestions,
+      label: 'searchable contact options open',
+      args: 'form_input__searchable:!true;contactOptions:!true',
+    },
+    {
+      label: 'select picker',
+      supports: '(appearance: base-select)',
+      trigger: '.form-item__select',
+      target: '.form-item__select:open option',
+      visible: true,
+    },
+    {
+      label: 'contained select label',
+      args: 'form_input__label_style:contained',
+      expected: ':has(.form-input__control--contained select)',
+    },
+  ],
+  'components-header--header': [
+    {
+      label: 'compact',
+      args: 'width:narrow',
+      expected: '[data-component-width="narrow"]:has(.js-header)',
+    },
+    {
+      label: 'compact menu opened',
+      args: 'width:narrow',
+      trigger: '.js-header .js-offcanvas__trigger',
+      target: 'dialog[open]',
+      visible: true,
+      viewport: { width: 480, height: 800 },
+    },
+  ],
+  'components-navigation-pager--pager': [
+    {
+      label: 'next',
+      args: 'showNext:!true',
+      expected: ':has(.pager__link--next)',
+    },
+    {
+      label: 'previous',
+      args: 'showPrevious:!true',
+      expected: ':has(.pager__link--previous)',
+    },
+    {
+      label: 'previous and next',
+      args: 'showPrevious:!true;showNext:!true',
+      expected: ':has(.pager__link--previous):has(.pager__link--next)',
+    },
+    {
+      label: 'first and last',
+      args: 'showPrevious:!true;showNext:!true;showFirstAndLast:!true',
+      expected: ':has(.pager__link--first):has(.pager__link--last)',
+    },
+  ],
+  'components-forms-search--search': [
+    {
+      label: 'disclosure',
+      args: 'search__show_toggle:!true;search__show_label:!false',
+      expected: ':has(.js-search__toggle)',
+    },
+    {
+      label: 'disclosure opened',
+      args: 'search__show_toggle:!true;search__show_label:!false',
+      trigger: '.js-search__toggle[aria-expanded="false"]',
+      updated: '[aria-expanded="true"]',
+      target: '.js-search__panel:not([hidden])',
+      visible: true,
+      settled: '.js-search__panel:not([hidden])',
+    },
+  ],
+  'components-status--status': [
+    {
+      label: 'dismissible',
+      args: 'status__dismissible:!true',
+      expected: ':has(.js-status__dismiss)',
+    },
+    {
+      label: 'dismissed',
+      args: 'status__dismissible:!true',
+      trigger: '.js-status__dismiss',
+      target: '.js-status__message[hidden]',
+    },
+  ],
+};
+
+const { entries } = JSON.parse(
+  await readFile(join(resolveStorybookBuildDir(), 'index.json'), 'utf8'),
+);
+const storyIds = Object.values(entries)
+  .filter(
+    ({ type, title }) =>
+      type === 'story' && /^(Components|Layout|Examples)\//u.test(title),
+  )
+  .map(({ id }) => id);
+for (const id of Object.keys(storyStates)) {
+  if (entries[id]?.type !== 'story') {
+    throw new Error(`No Storybook entry for variant audit: ${id}`);
+  }
+}
+
+const scans = [
+  { id: kitchenSinkStory },
+  ...footerTextureStories.map((id) => ({ id })),
+  {
+    id: bannerStory,
+    state: {
+      ...bannerPreview,
+      expected: `${bannerTexture}[data-component-theme~="sea-salt"][data-component-theme~="dark"]`,
+    },
+  },
+  ...storyIds.map((id) => ({
+    id,
+    theme: 'dark',
+    state: id === bannerStory ? bannerPreview : undefined,
+  })),
+  ...Object.entries(storyStates).flatMap(([id, states]) =>
+    [states].flat().flatMap((state) =>
+      (state.variations ?? ['light', 'dark']).map((theme) => ({
+        id,
+        theme,
+        state,
+      })),
+    ),
+  ),
+];
+
+async function reviewTextureContrast(
+  page,
+  issues,
+  { selector = textureSurface, backdrop, layers = ['::before'] } = {},
+) {
+  // Axe leaves masked backgrounds for manual review. Re-run its contrast rule
+  // against solid bounds of the actual texture blend to resolve these findings.
+  const candidates = issues.filter(
+    ({ code, runnerExtras }) =>
+      code === 'color-contrast' && runnerExtras?.needsFurtherReview,
+  );
+  if (!candidates.length) return issues;
+
+  const verified = await page.evaluate(
+    async (selector, backdrop, layers, candidates) => {
+      const scope = document.querySelector(selector);
+      if (!scope) throw new Error('Container texture surface is missing.');
+      const { backgroundColor } = getComputedStyle(
+        backdrop ? scope.closest(backdrop) : scope,
+      );
+      const masks = layers.map((layer) => getComputedStyle(scope, layer));
+      if (masks.some(({ maskImage }) => maskImage === 'none')) {
+        throw new Error('Container texture mask is missing.');
+      }
+
+      // Bound the colors at every combination of empty and fully painted masks.
+      const canvas = document.createElement('canvas');
+      canvas.width = 1;
+      canvas.height = 1;
+      const context = canvas.getContext('2d', { willReadFrequently: true });
+      const paint = (base, tint = base, opacity = 0) => {
+        context.clearRect(0, 0, 1, 1);
+        context.globalAlpha = 1;
+        context.fillStyle = base;
+        context.fillRect(0, 0, 1, 1);
+        context.globalAlpha = opacity;
+        context.fillStyle = tint;
+        context.fillRect(0, 0, 1, 1);
+        const [red, green, blue, alpha] = context.getImageData(0, 0, 1, 1).data;
+        if (alpha !== 255) throw new Error('Expected an opaque theme surface.');
+        return [red, green, blue];
+      };
+      const colors = [paint(backgroundColor)];
+      for (const mask of masks) {
+        colors.push(
+          ...colors.map((rgb) =>
+            paint(
+              `rgb(${rgb.join(' ')})`,
+              mask.backgroundColor,
+              Number(mask.opacity),
+            ),
+          ),
+        );
+      }
+
+      const style = document.createElement('style');
+      document.head.append(style);
+      try {
+        for (const bound of [Math.min, Math.max]) {
+          const surface = [0, 1, 2].map((i) =>
+            bound(...colors.map((rgb) => rgb[i])),
+          );
+          style.textContent = [
+            `${selector} { background-color: rgb(${surface.join(' ')}) !important; }`,
+            ...layers.map(
+              (layer) =>
+                `:is(${selector})${layer} { content: none !important; }`,
+            ),
+          ].join(' ');
+          const { violations, incomplete } = await window.axe.run(scope, {
+            runOnly: ['color-contrast'],
+          });
+          if (violations.length || incomplete.length) return [];
+        }
+        return candidates.filter((candidate) =>
+          scope.contains(document.querySelector(candidate)),
+        );
+      } finally {
+        style.remove();
+      }
+    },
+    selector,
+    backdrop,
+    layers,
+    candidates.map((issue) => issue.selector),
+  );
+
+  // Preserve original violations and findings from all other rules.
+  return issues.filter(
+    (issue) =>
+      !(candidates.includes(issue) && verified.includes(issue.selector)),
+  );
+}
+
+async function reviewNativeListboxContrast(page, issues) {
+  const review = issues.find(
+    ({ code, selector, runnerExtras }) =>
+      code === 'color-contrast' &&
+      selector === '#materials' &&
+      runnerExtras?.needsFurtherReview,
+  );
+  if (!review) return issues;
+
+  const verified = await page.$eval(review.selector, async (listbox) => {
+    // Axe samples the listbox center and finds one of the listbox's own options
+    // above it. Check the actual foreground and background of each option.
+    const { incomplete } = await window.axe.run(listbox, {
+      runOnly: ['color-contrast'],
+    });
+    const overlap = incomplete.some(({ nodes }) =>
+      nodes.some(
+        ({ target, any }) =>
+          target[0] === '#materials' &&
+          any.some(({ data }) => data?.messageKey === 'bgOverlap'),
+      ),
+    );
+    const { Color, flattenColors, getContrast } = window.axe.commons.color;
+    const color = (value) => new Color().parseString(value);
+    const options = Array.from(listbox.options);
+    if (
+      !overlap ||
+      !listbox.multiple ||
+      !options.some(({ selected }) => selected) ||
+      !options.some(({ selected }) => !selected)
+    ) {
+      return false;
+    }
+
+    function optionsMeetContrast() {
+      const tray = getComputedStyle(listbox);
+      const background = color(tray.backgroundColor);
+      if (tray.backgroundImage !== 'none' || background.alpha !== 1)
+        return false;
+      return options.every((option) => {
+        const style = getComputedStyle(option);
+        const surface = flattenColors(color(style.backgroundColor), background);
+        const text = flattenColors(color(style.color), surface);
+        return getContrast(surface, text) >= 4.5;
+      });
+    }
+
+    const blurred = optionsMeetContrast();
+    listbox.focus({ preventScroll: true });
+    try {
+      return (
+        blurred && listbox === document.activeElement && optionsMeetContrast()
+      );
+    } finally {
+      listbox.blur();
+    }
+  });
+  return verified ? issues.filter((issue) => issue !== review) : issues;
+}
+
+async function audit(browser, page, baseUrl, { id, theme, state }, signal) {
+  const url = new URL('/iframe.html', baseUrl);
+  url.search = new URLSearchParams({
+    id,
+    viewMode: 'story',
+    args: [theme && `themeVariation:${theme}`, state?.args]
+      .filter(Boolean)
+      .join(';'),
+  });
+  const viewport =
+    state?.viewport ?? options.viewport ?? pa11y.defaults.viewport;
+  await page.setViewport(viewport);
+  await page.emulateMediaFeatures([
+    { name: 'prefers-reduced-motion', value: 'reduce' },
+  ]);
+  await page.goto(url.href, { waitUntil: 'networkidle2', timeout, signal });
+  await page.waitForSelector(preview, { visible: true, timeout, signal });
+  if (state?.scrollTop) {
+    await page.evaluate(
+      (top) => window.scrollTo({ top, behavior: 'instant' }),
+      state.scrollTop,
+    );
+  }
+  if (state?.ready) {
+    await page.waitForSelector(state.ready, { visible: true, timeout, signal });
+  }
+
+  if (theme === 'dark' && !(await page.$(darkTheme))) {
+    return [
+      {
+        code: 'theme-variation',
+        selector: darkTheme,
+        message: 'The preview did not render a dark theme.',
+      },
+    ];
+  }
+
+  if (state?.expected) {
+    const variation = theme ? `[data-component-theme~="${theme}"]` : '';
+    const expected = `#storybook-root ${variation}${state.expected}`;
+    const rendered = await page.evaluate(
+      (selector, texture, surfaceSelector) => {
+        const container = document.querySelector(selector);
+        if (!container || !texture) return Boolean(container);
+
+        const surface = document.querySelector(surfaceSelector);
+        return (
+          surface &&
+          getComputedStyle(surface, '::before').maskImage !== 'none' &&
+          (surface === container ||
+            (surface.parentElement === container &&
+              getComputedStyle(container, '::before').maskImage === 'none'))
+        );
+      },
+      expected,
+      state.texture,
+      textureSurface,
+    );
+    if (!rendered) {
+      return [
+        {
+          code: 'preview-variant',
+          selector: expected,
+          message: 'The preview did not render the requested theme or texture.',
+        },
+      ];
+    }
+  }
+
+  const canOpen = state?.supports
+    ? await page.evaluate(
+        (condition) => CSS.supports(condition),
+        state.supports,
+      )
+    : true;
+  if (state?.trigger && canOpen) {
+    // Wait for behavior attachment before clicking, then verify the state changed.
+    const trigger = await page.waitForSelector(state.trigger, {
+      visible: true,
+      timeout,
+      signal,
+    });
+    await trigger.click();
+    if (state.updated) {
+      await page.waitForFunction(
+        (control, selector) => control.matches(selector),
+        { timeout, signal },
+        trigger,
+        state.updated,
+      );
+    }
+    if (state.target) {
+      await page.waitForSelector(state.target, {
+        visible: state.visible,
+        timeout,
+        signal,
+      });
+    }
+    if (state.settled) {
+      await page.$eval(state.settled, (element) =>
+        Promise.allSettled(
+          element.getAnimations().map((animation) => animation.finished),
+        ),
+      );
+    }
+  }
+
+  const { issues } = await pa11y(url.href, {
+    ...options,
+    browser,
+    page,
+    viewport,
+    timeout,
+    ignoreUrl: true,
+    actions: [],
+    rules: [...new Set([...(options.rules ?? []), ...landmarkRules])],
+    includeWarnings: true,
+    includeNotices: true,
+  });
+
+  // Axe reports these landmark rules at lower severities than Core retains.
+  let findings = issues;
+  if (footerTextureStories.includes(id)) {
+    findings = await reviewTextureContrast(page, issues, footerTexture);
+  } else if (state?.texture) {
+    findings = await reviewTextureContrast(page, issues);
+  }
+  if (id === kitchenSinkStory) {
+    findings = await reviewNativeListboxContrast(page, findings);
+  }
+  return findings
+    .filter(issueIsValid)
+    .filter(
+      ({ code, type }) =>
+        type === 'error' ||
+        landmarkRules.includes(code) ||
+        (type === 'warning' && options.includeWarnings) ||
+        (type === 'notice' && options.includeNotices),
+    );
+}
+
+const server = await startStorybookServer();
+let browser;
+try {
+  // Audit defaults with textured surfaces or native listboxes alongside their
+  // variants so axe can recheck their color contrast.
+  // The catalogue and motion demos have their own default and interactive scans.
+  await lintReportAndExit(
+    resolvePa11yStoryIds().filter(
+      (id) =>
+        ![
+          bannerStory,
+          kitchenSinkStory,
+          ...footerTextureStories,
+          iconBrowserStory,
+          motionStory,
+        ].includes(id),
+    ),
+    { baseUrl: `${server.baseUrl}/iframe.html` },
+  );
+  const started = performance.now();
+  browser = await launch({
+    ...(options.chromeLaunchConfig ?? pa11y.defaults.chromeLaunchConfig),
+  });
+  if (!(await auditStorybookInterface(browser, server.baseUrl))) {
+    process.exitCode = 1;
+  }
+  const results = new Array(scans.length);
+  let nextScan = 0;
+  async function worker() {
+    while (nextScan < scans.length) {
+      const index = nextScan;
+      nextScan += 1;
+      const scan = scans[index];
+      const stateLabel =
+        scan.state?.label ?? (scan.state?.trigger ? 'opened state' : null);
+      const label = `${scan.id} (${scan.theme ?? 'default'}${stateLabel ? `, ${stateLabel}` : ''})`;
+      let page;
+      try {
+        // Background tabs can give axe incomplete contrast results for clipped text.
+        page = await browser.newPage({ type: 'window' });
+        const signal = AbortSignal.timeout(timeout);
+        // Cap navigation, actions, and Pa11y's audit together.
+        const issues = await Promise.race([
+          audit(browser, page, server.baseUrl, scan, signal),
+          once(signal, 'abort').then(() => {
+            throw new Error(`Timed out after ${timeout / 1000} seconds`);
+          }),
+        ]);
+        results[index] = issues.map(
+          ({ code, selector, message }) =>
+            `${label} | ${code} | ${selector} | ${message}`,
+        );
+      } catch (error) {
+        results[index] = [
+          `${label} | audit-execution | ${scan.state?.trigger ?? preview} | ${error.message}`,
+        ];
+      } finally {
+        await page?.close();
+      }
+    }
+  }
+  await Promise.all(Array.from({ length: 4 }, worker));
+  for (const failure of results.flat()) console.error(failure);
+  const failed = results.filter((issues) => issues.length > 0).length;
+  const themed = scans.filter(
+    ({ state }) => state?.label && state.texture && !state.trigger,
+  ).length;
+  const opened = scans.filter(({ state }) => state?.trigger).length;
+  const seconds = ((performance.now() - started) / 1000).toFixed(1);
+  console.log(
+    `Accessibility variants: ${storyIds.length} dark stories, ${themed} textured previews, ${opened} opened states, and the default textured Banner. ${scans.length - failed} passed, ${failed} failed in ${seconds}s.`,
+  );
+  if (failed) process.exitCode = 1;
+} finally {
+  try {
+    await browser?.close();
+  } finally {
+    await server.close();
+  }
+}

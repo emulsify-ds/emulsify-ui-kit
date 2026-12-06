@@ -1,0 +1,25 @@
+@use '../motion/motion-mixins' as *;
+
+@mixin link-underline {
+  @include transition(text-decoration-thickness);
+
+  text-decoration: underline;
+  text-decoration-thickness: 0.08em;
+  text-underline-offset: 0.18em;
+
+  &:where(:hover, :focus-visible) {
+    text-decoration-thickness: 0.14em;
+  }
+}
+
+@mixin plain-link {
+  color: var(--clr-link);
+  overflow-wrap: anywhere;
+
+  // stylelint-disable-next-line order/order -- Keep the base link declarations before the mixin's nested rules.
+  @include link-underline;
+
+  &:where(:hover, :focus-visible) {
+    color: var(--clr-link-hover);
+  }
+}

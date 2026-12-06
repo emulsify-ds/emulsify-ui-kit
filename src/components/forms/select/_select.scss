@@ -1,79 +1,129 @@
-.form-item__dropdown {
-  border: var(--border-sm) solid clr(accent);
-  display: block;
-  position: relative;
+@use '../../../base' as *;
 
-  @media (prefers-color-scheme: dark) {
-    background-color: clr(background-inverse);
-  }
+:where(.form-item__select, .form-select, .form-item select) {
+  @include form-control;
 
-  &::after {
-    border-left: 5px solid transparent;
-    border-right: 5px solid transparent;
-    border-top: 9px solid var(--color-text-body);
-    content: ' ';
-    position: absolute;
-    top: 42%;
-    right: 1em;
-    z-index: 2;
+  &:where([multiple], [size]:not([size='1'])) {
+    padding: space(8);
 
-    /* These hacks make the select behind the arrow clickable in some browsers */
-    pointer-events: none;
-    display: none;
-  }
-
-  :hover {
-    background: var(--selectdropdown-color-button-fill-hover);
+    option {
+      padding: space(4) space(8);
+    }
   }
 }
 
-.form-item__select {
-  border: var(--border-sm) solid var(--selectdropdown-color-button-stroke);
-  border-radius: var(--selectdropdown-color-radius);
-  height: 41px; // set height required for discrepancy between .form-item__dropdown border and the select :focus border
-  font-size: 16px;
-  margin: 0;
-  outline: none;
-  padding: 0.6em 0.8em 0.5em;
-  width: 100%;
-  color: var(--selectdropdown-color-label);
-  background: var(--selectdropdown-color-button-fill);
+@supports (appearance: base-select) {
+  :where(.form-item__select, .form-select, .form-item select):where(
+    :not([multiple], [size])
+  ) {
+    gap: space(8);
+    align-items: center;
+    overflow-wrap: anywhere;
+    white-space: normal;
+    appearance: base-select;
 
-  :focus {
-    outline: none;
-    color: clr(accent);
-  }
-}
+    &::picker(select) {
+      @include transition(
+        (opacity, scale, display, overlay),
+        $allow-discrete: true
+      );
 
-@supports (-webkit-appearance: none) or (appearance: none) or
-  ((-moz-appearance: none) and (mask-type: alpha)) {
-  /* Show custom arrow */
-  .form-item__dropdown::after {
-    display: block;
-  }
+      transform-origin: top;
+      max-inline-size: calc(100vi - space(16));
+      margin-block: space(4);
+      padding: space(4);
+      border: var(--bw-sm) solid
+        var(--forms-control-border, var(--clr-secondary));
+      border-radius: var(--r-md);
+      color: var(--clr-body);
+      appearance: base-select;
+      color-scheme: var(--clr-scheme);
+      opacity: 0;
+      background-color: var(--clr-layer);
+      box-shadow: 0 space(8) space(24)
+        color-mix(in srgb, var(--clr-body) 22%, transparent);
 
-  /* Remove select styling */
-  .form-item__select {
-    padding-right: 2em;
+      @include motion-safe {
+        scale: 0.96;
+      }
+    }
 
-    /* Match-01 */
+    &:open::picker(select) {
+      @include transition-start($opacity: 0, $scale: 0.96);
 
-    /* inside @supports so that iOS <= 8 display the native arrow */
-    // background: none;
+      opacity: 1;
 
-    /* Match-04 */
+      @include motion-safe {
+        scale: 1;
+      }
+    }
 
-    /* inside @supports so that Android <= 4.3 display the native arrow */
-    // border: 1px solid transparent;
+    &::picker-icon {
+      @include transition((color, rotate));
 
-    /* Match-05 */
-    -webkit-appearance: none;
-    -moz-appearance: none;
-    appearance: none;
+      flex: none;
+      color: var(--clr-link);
+    }
 
-    &:focus {
-      border-color: clr(accent);
-      border-radius: 0;
+    &:open::picker-icon {
+      @include motion-safe {
+        rotate: 180deg;
+      }
+    }
+
+    optgroup:not(:first-child) {
+      margin-block-start: space(4);
+      padding-block-start: space(4);
+      border-block-start: var(--bw-sm) solid var(--clr-border);
+    }
+
+    option {
+      gap: space(8);
+      align-items: center;
+      box-sizing: border-box;
+      min-block-size: space(40);
+      margin-block: space(2);
+      padding: space(8) space(12);
+      border-inline-start: var(--bw-md) solid transparent;
+      border-radius: var(--r-sm);
+      color: var(--clr-body);
+      overflow-wrap: anywhere;
+      white-space: normal;
+
+      // stylelint-disable-next-line order/order -- Transition after the option declarations.
+      @include focus;
+      @include transition((background-color, border-color));
+
+      &:enabled:is(:hover, :focus-visible, :checked) {
+        border-inline-start-color: var(--clr-link);
+        background-color: color-mix(
+          in srgb,
+          var(--clr-primary) 14%,
+          var(--clr-layer)
+        );
+      }
+
+      &:disabled {
+        color: var(--clr-secondary);
+      }
+
+      &::checkmark {
+        flex: none;
+        order: 1;
+        margin-inline-start: auto;
+        font-weight: font-weight('primary-bold');
+        color: var(--clr-link);
+      }
+
+      @media (pointer: coarse) {
+        min-block-size: space(48);
+      }
+
+      @media (forced-colors: active) {
+        &:enabled:is(:hover, :focus-visible, :checked) {
+          border-inline-start-color: Highlight;
+        }
+      }
     }
   }
 }

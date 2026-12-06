@@ -1,0 +1,85 @@
+<style>
+  @font-face {
+    font-family: Inter;
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url('./assets/fonts/inter/Inter-Regular.woff2') format('woff2');
+  }
+
+  @font-face {
+    font-family: Inter;
+    font-style: normal;
+    font-weight: 600;
+    font-display: swap;
+    src: url('./assets/fonts/inter/Inter-SemiBold.woff2') format('woff2');
+  }
+
+  @font-face {
+    font-family: Inter;
+    font-style: normal;
+    font-weight: 700;
+    font-display: swap;
+    src: url('./assets/fonts/inter/Inter-Bold.woff2') format('woff2');
+  }
+
+  /* The kit's Twig stories are authored alongside their components. */
+  button[aria-label='Create a new story'] {
+    display: none;
+  }
+
+  /* Override the border colors set by Emulsify Core's manager styles. */
+  .sidebar-container .search-field input,
+  .sidebar-container .search-field input:active {
+    border-color: var(--colors-emulsify-blue-400);
+  }
+
+  .sidebar-header button[aria-label='Settings'],
+  .sidebar-header button[title='Shortcuts'],
+  .sidebar-header button[title='Shortcuts']:active {
+    border: 1px solid var(--colors-emulsify-blue-400);
+  }
+
+  /* Storybook assigns fixed hues to items according to their type. */
+  .sidebar-item:not([data-selected='true']) > :is(a, button) svg[viewBox='0 0 14 14'],
+  .search-result-item svg[viewBox='0 0 14 14'] {
+    color: var(--colors-emulsify-blue-200);
+  }
+
+  .search-result-item mark {
+    color: var(--colors-emulsify-blue-200);
+    font-weight: 700;
+  }
+
+  .sidebar-item[data-selected='true'] {
+    box-shadow: inset 3px 0 var(--colors-emulsify-blue-400);
+  }
+
+  /* The active count otherwise puts the focus color on the hover surface. */
+  [role='tab'][id$='-tab-addon-controls'] > div > div {
+    color: var(--colors-emulsify-blue-200);
+    background: var(--colors-emulsify-blue-800);
+  }
+
+  /* Storybook applies translucent text to control group headings and toggles. */
+  .docblock-argstable-body tr[title] td {
+    color: var(--colors-emulsify-blue-200);
+  }
+
+  .docblock-argstable label:has(> [role='switch']) {
+    box-shadow: 0 0 0 1px var(--colors-emulsify-blue-400) inset;
+  }
+
+  .docblock-argstable
+  :is([role='switch']:checked + span, [role='switch']:not(:checked) ~ span:last-of-type) {
+    color: var(--colors-emulsify-blue-200);
+  }
+
+  /* Keep the focus ring inside clipped rows and distinguish focused text fields. */
+  #storybook-explorer-menu:focus-visible,
+  .sidebar-item :is(a, button):focus-visible,
+  .docblock-argstable :is(button, input, select, textarea):not([role='switch']):focus-visible {
+    outline: 2px solid var(--colors-emulsify-blue-400);
+    outline-offset: -2px;
+  }
+</style>

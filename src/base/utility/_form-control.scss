@@ -1,0 +1,105 @@
+@use '../motion/motion-mixins' as *;
+@use '../spacing/space' as *;
+@use './accessibility' as *;
+
+// Paint the surface on the input or on a frame shared with its label.
+@mixin form-control-frame {
+  --forms-control-edge: var(--clr-border);
+  --forms-control-error: color-mix(
+    in srgb,
+    var(--clr-error) 36%,
+    var(--clr-body)
+  );
+  --forms-control-fill: var(--clr-field);
+  --forms-control-hover-fill: color-mix(
+    in srgb,
+    var(--clr-body) 4%,
+    var(--forms-control-fill)
+  );
+
+  border: var(--bw-sm) solid
+    var(--forms-control-border, var(--forms-control-edge));
+  border-radius: var(--r-sm);
+  color-scheme: var(--clr-scheme);
+  background-color: var(--forms-control-fill);
+  outline-offset: 0;
+
+  // stylelint-disable-next-line order/order -- Emit the transition after the frame declarations.
+  @include transition(
+    (background-color, border-color, box-shadow, outline-offset)
+  );
+
+  // Keep the error outline legible in both color schemes.
+  @supports (color: light-dark(black, white)) {
+    --forms-control-error: light-dark(
+      color-mix(in srgb, var(--clr-error) 36%, var(--clr-body)),
+      color-mix(in srgb, var(--clr-error) 24%, var(--clr-body))
+    );
+  }
+}
+
+// Shared outlined surface for text fields, textareas, and selects.
+@mixin form-control {
+  @include form-control-frame;
+
+  box-sizing: border-box;
+  inline-size: 100%;
+  min-inline-size: 0;
+  max-inline-size: 100%;
+  min-block-size: space(40);
+  padding: space(4) space(12);
+  font: inherit;
+  font-size: max(1rem, 1em);
+  color: var(--clr-body);
+
+  // stylelint-disable-next-line order/order -- Emit focus rules after the field declarations.
+  @include focus;
+
+  // Match the other fields' starting offset when Normalize insets search outlines.
+  &[type='search']:not(:focus-visible) {
+    outline-offset: 0;
+  }
+
+  &::placeholder {
+    color: var(--clr-secondary);
+    opacity: 1;
+  }
+
+  &:hover:enabled:not([readonly]) {
+    background-color: var(--forms-control-hover-fill);
+  }
+
+  &:focus {
+    border-color: var(--clr-link);
+  }
+
+  &[readonly] {
+    border-style: dashed;
+  }
+
+  &:disabled {
+    cursor: not-allowed;
+    color: var(--clr-secondary);
+    opacity: 1;
+    background-color: var(--clr-background);
+  }
+
+  &:is(:autofill, :-webkit-autofill) {
+    box-shadow: 0 0 0 var(--bw-md)
+      color-mix(in srgb, var(--clr-info) 48%, var(--clr-body));
+  }
+
+  &:is([aria-invalid='true'], .error, :user-invalid),
+  .form-item--error & {
+    border-color: var(--forms-control-error);
+    box-shadow: inset 0 0 0 var(--bw-sm) var(--forms-control-error);
+
+    @media (forced-colors: active) {
+      outline: var(--bw-sm) solid CanvasText;
+    }
+  }
+
+  @media (pointer: coarse) {
+    min-block-size: space(48);
+  }
+}

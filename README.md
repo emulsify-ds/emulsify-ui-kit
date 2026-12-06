@@ -1,34 +1,155 @@
 [![Emulsify Design System](https://user-images.githubusercontent.com/409903/170579210-327abcdd-2c98-4922-87bb-36446a4cc013.svg)](https://www.emulsify.info/)
 
-# Emulsify UI kit vision
+# Emulsify UI Kit 2.0
 
-The Emulsify UI Kit is a tool for designers and front-end engineers to build high-quality user interfaces effectively and efficiently while maintaining WCAG 2.2 AA standards and project performance goals.
+Build Drupal themes with Single Directory Components, a shared token system, and Storybook. The same Twig templates work in WordPress with Timber. Standalone Twig support is experimental in 2.0. The kit includes layout primitives, light and dark themes, and accessible components for content, navigation, and forms.
 
-The Emulsify UI Kit gives users access to a library of prebuilt tokens and components that follow accessibility best practices and are easy to customize. The components in the kit are fully responsive, carefully designed, and can be implemented for modification in every project.
-
-## The goals of the Emulsify UI Kit are to
-
-- Create efficiency in the user interface design process
-- Establish consistency in user interface design
-- Maintain high accessibility standards
-
-The Emulsify UI Kit has two distinct building blocks: the Figma and the code repo. These two items are kept in alignment for a seamless experience.
-
-## What the Emulsify UI Kit is not
-
-- Handcuffs. If using the kit is a barrier to a successful project, do what you need to for your project to be successful and provide feedback on why the kit was a barrier.
-- A "default" visual design. Your visual design work should be tailor-made for each of your clients.
-
-## There are two parts of this UI Kit
-
+- [Storybook](https://emulsify-ds.github.io/emulsify-ui-kit/)
 - [Figma UI Kit](https://www.figma.com/community/file/1141071510618977331)
-- [Storybook](emulsify-ds.github.io/emulsify-ui-kit/)
+- [Contributing and component contract](AGENTS.md)
+- [Design decisions](docs/design-decisions.md)
+- [Migrating from 1.x](docs/migration-2.0.md)
+- [Component npm package guide](docs/component-npm-packages.md)
 
-## Two ways to get started
+## Requirements
+
+- Node.js 24.13.0 or later. The repository selects Node 24 LTS in `.nvmrc`.
+- Browsers that support Baseline Widely available features. [Browser support policy](AGENTS.md#browser-support)
+- Emulsify CLI 2.5.1 or later to install this system and rewrite component IDs.
+
+## Get started
 
 ### Use the Emulsify CLI
 
-Instructions to come. TKTK
+Run these commands from the directory where you want to create a starter project. For Drupal:
+
+```sh
+npm install -g @emulsify/cli@2.5.1
+emulsify init "Emulsify Drupal Starter" . --platform drupal --yes
+cd emulsify_drupal_starter
+emulsify system install \
+  --repository https://github.com/emulsify-ds/emulsify-ui-kit.git \
+  --checkout 2.0.0 --all --yes
+```
+
+Pin a release tag to install the same version of the kit across environments.
+
+For WordPress, install the Emulsify parent theme and initialize a child theme under `wp-content/themes/`. [Emulsify WordPress](https://github.com/emulsify-ds/emulsify-wordpress)
+
+```sh
+npm install -g @emulsify/cli@2.5.1
+emulsify init "Emulsify WordPress Starter" . --platform wordpress --yes
+cd emulsify-wordpress-starter
+emulsify system install \
+  --repository https://github.com/emulsify-ds/emulsify-ui-kit.git \
+  --checkout 2.0.0 --all --yes
+npm run build
+```
+
+Activate the generated child theme. The system manifest supplies the Twig namespaces for components, layout, Base, and assets such as inline SVG icons.
+
+With the Emulsify WordPress 2.0.0 parent theme, register the Navigation and Forms directories as component roots in the child theme's `functions.php`. Its loader resolves short IDs such as `my_theme:main`, `my_theme:form-input`, and `my_theme:search` against the registered roots.
+
+```php
+add_filter('emulsify_theme_project_component_roots', static function (array $roots): array {
+    $roots[] = get_stylesheet_directory() . '/src/components/navigation';
+    $roots[] = get_stylesheet_directory() . '/src/components/forms';
+    return $roots;
+});
+```
+
+The installer rewrites a source ID such as `'emulsify-ui-kit:cta'` to the project's machine name, such as `'my_theme:cta'`. Use the installed ID in your own templates.
+
+```twig
+{{ include('my_theme:cta', {
+  cta__text: 'View events',
+  cta__url: '/events',
+}, with_context: false) }}
+```
+
+In an installed theme, read `src/components/components.json` to find components and their props, slots, and docs. The index lists the full kit. Check the theme's source to see which components it has installed. [Published component index](https://emulsify-ds.github.io/emulsify-ui-kit/components.json)
+
+Emulsify CLI installs the npm packages a component declares. Audio Player uses `@arraypress/waveform-player` for its waveform and keeps native audio controls available without JavaScript. [Component npm package guide](docs/component-npm-packages.md)
+
+### Standalone Twig
+
+Standalone Twig support is experimental in 2.0. Initialize the project with `emulsify init` and `--platform none`, then run the same system install command from the new project's directory. A reference loader is planned for 2.1. For 2.0, your project supplies the following.
+
+- Twig 3 and a loader with the `components`, `layout`, `base`, and `assets` namespaces pointing to `src/components`, `src/layout`, `src/base`, and `assets`, respectively.
+- Resolution of `<machine-name>:<name>` to `<name>.twig` beside `<name>.component.yml`, including nested component directories. For example, `my_theme:main` resolves to `src/components/navigation/main/main.twig`.
+- An Emulsify Core-compatible `bem()` that builds the base class or `block__element`, appends `--modifier` classes and caller-supplied extras, and returns attributes that can be passed as the `class` value to `add_attributes()`. Core normalizes and deduplicates the resulting class tokens. [Core's BEM helper](https://github.com/emulsify-ds/emulsify-core/blob/v4.5.2/src/extensions/twig/functions/bem.js)
+- An Emulsify Core-compatible `add_attributes()` that merges class values and serializes validated attribute names with escaped values. Core omits `null` attributes and empty class lists. For other attributes, `''` and `[]` serialize as empty quoted values. Return the resulting attribute markup as safe HTML so Twig does not escape it a second time. [Core's attribute helper](https://github.com/emulsify-ds/emulsify-core/blob/v4.5.2/src/extensions/twig/functions/add-attributes.js) · [Attribute serialization](https://github.com/emulsify-ds/emulsify-core/blob/v4.5.2/src/extensions/shared/attributes.js)
+- The kit's behavior shim in the head before any built component or layout scripts. [Loading component behaviors](#load-component-behaviors-outside-drupal)
+
+### Load component behaviors outside Drupal
+
+Interactive components register through `Drupal.behaviors` and `once()`. In WordPress and standalone Twig projects, load the kit's `src/util/behaviors.js` script before loading the component scripts.
+
+#### WordPress
+
+Enqueue the shim in the head from the child theme's `functions.php`. Emulsify WordPress loads the built component scripts from `dist/components`.
+
+```php
+add_action( 'wp_enqueue_scripts', static function (): void {
+  wp_enqueue_script(
+    'emulsify-ui-kit-behaviors',
+    get_stylesheet_directory_uri() . '/src/util/behaviors.js',
+    array(),
+    null,
+    array( 'in_footer' => false )
+  );
+}, 5 );
+```
+
+Emulsify Core's WordPress build can write assets to `dist/css` and `dist/js`. If your starter uses those directories, add this filter in the same file so the parent theme loads the built styles and scripts. [Emulsify WordPress asset loading](https://github.com/emulsify-ds/emulsify-wordpress/blob/2.0.0/docs/asset-loading.md)
+
+```php
+add_filter(
+  'emulsify_theme_asset_directories',
+  static function ( array $directories, string $directory ): array {
+    if ( 'dist/components' !== $directory ) {
+      return $directories;
+    }
+
+    foreach ( array( '/dist/css', '/dist/js' ) as $path ) {
+      $directories[] = array(
+        'path' => get_stylesheet_directory() . $path,
+        'uri' => get_stylesheet_directory_uri() . $path,
+        'source' => 'child',
+        'priority' => 0,
+      );
+    }
+
+    return $directories;
+  },
+  10,
+  2
+);
+```
+
+With the Emulsify WordPress 2.0.0 parent and Timber 2.x, add this filter so Timber reads the helpers' Twig options. This preserves Twig autoescaping and lets the helpers emit their already escaped attribute markup. [Parent theme's Twig registration](https://github.com/emulsify-ds/emulsify-wordpress/blob/2.0.0/includes/Runtime/Twig.php)
+
+```php
+add_filter( 'timber/twig/functions', static function ( array $functions ): array {
+  foreach ( array( 'bem', 'add_attributes' ) as $name ) {
+    foreach ( array( 'needs_context', 'is_safe' ) as $option ) {
+      if ( isset( $functions[ $name ][ $option ] ) ) {
+        $functions[ $name ]['options'][ $option ] ??= $functions[ $name ][ $option ];
+      }
+    }
+  }
+
+  return $functions;
+}, 20 );
+```
+
+#### On a standalone page
+
+Serve the shim and place its script tag in the head before any component script tags. Use the URL where your project serves the file.
+
+```html
+<script src="/src/util/behaviors.js"></script>
+```
 
 ### Deploy to Netlify
 
@@ -44,68 +165,63 @@ The strength of this UI kit leans on its connection with Figma via [Tokens Studi
 
 To connect the Figma file with your code, [see the instructions in the Tokens Studio documentation](https://docs.tokens.studio/sync/github).
 
-## Creating a component
+### Rebuild tokens in an installed theme
 
-A complete component meets the following criteria:
+The token directory's build script uses `style-dictionary` and `@tokens-studio/sd-transforms`. The CLI supports package declarations on components. For the shared token directory, install these development dependencies in the theme root.
 
-1. Design tokens are defined as their own set in Figma, in the Token Studio plugin, and they use references to values defined in `semantic` as much as possible.
-2. The component has an independent frame in Figma.
-3. The component's CSS file uses the generated design tokens as much as possible. See button example below.
-4. A component's story connects to the corresponding Figma frame, defined in `.storybook/configma.json`.
-5. The component passes WCAG 2 AA.
+```sh
+npm install -D 'style-dictionary@^5.8.0' '@tokens-studio/sd-transforms@^2.0.3'
+```
 
-## Example component
+Add `"tokens:build": "node ./src/tokens/build-tokens.mjs"` to `scripts` in the theme's `package.json`. Update `src/tokens/figma.tokens.json` and run `npm run tokens:build` to regenerate the Base token files.
 
-The [button component](https://emulsify-ds.github.io/emulsify-ui-kit/?path=/story/components-button--button) serves as an example of how variables are used to connect Figma with the code.
+### Use a licensed secondary font
+
+Source Serif 4 is the default secondary font. To use a font licensed for your site, serve its files from your theme, declare the available weights with `@font-face`, and set `--ff-secondary` after the Base stylesheet. This example uses a variable font that covers weights 500 and 700.
 
 ```css
-.button {
-  background-color: var(--button-color-bkg);
-  padding: var(--button-padding-y) var(--button-padding-x);
-  color: var(--button-color-label);
-  border-radius: var(--button-radius);
-  border: var(--button-border-width-border) solid var(--button-border-color);
-  font-size: var(--font-size-small);
-  font-weight: var(--button-font-weight-label);
-  text-transform: var(--button-text-case);
-  text-decoration: none;
+@font-face {
+  font-family: 'Theme Serif';
+  font-weight: 500 700;
+  font-display: swap;
+  src: url('/assets/fonts/theme-serif.woff2') format('woff2');
+}
 
-  &:hover,
-  &.button--hover {
-    background-color: var(--button-color-bkg-hover);
-    padding: var(--button-padding-y-hover) var(--button-padding-x-hover);
-    border: var(--button-border-width-border-hover) solid var(
-        --button-border-color-hover
-      );
-    color: var(--button-color-label-hover);
-    text-decoration: underline;
-    text-transform: var(--button-text-case);
-  }
-
-  &:focus,
-  &.button--focus {
-    padding: var(--button-padding-y-focus) var(--button-padding-x-focus);
-    color: var(--button-color-label-focus);
-    border: var(--button-border-width-border-focus) solid var(
-        --button-border-color-focus
-      );
-    outline: var(--button-border-width-outline-focus) solid var(
-        --button-color-outline-focus
-      );
-    text-transform: var(--button-text-case);
-  }
+:root {
+  --ff-secondary: 'Theme Serif', Georgia, serif;
 }
 ```
 
-### Naming tokens
+To change the generated default, set the secondary family in `src/tokens/figma.tokens.json` and run `npm run tokens:build`. Keep your licensed font files and `@font-face` rules in your theme.
 
-See [this whiteboard](https://www.figma.com/file/l6MIPQCewbIJoKvZpxhAwr/Token-Naming?node-id=0%3A1&t=5IaZF2ZNEoruxEld-1) that outlines the preferred naming convention for design tokens.
+## Creating a component
+
+Run `npm run new:component -- <name>` to create the source, schema, docs, story, test, and system manifest entry. Add `--section` for a component that uses Container for width, spacing, and theme. Add `--behavior` to scaffold a documented JavaScript behavior. Replace each `TODO(scaffold)` line with component-specific content before committing. The component contract rejects any remaining markers.
+
+Use Base design tokens and expose component custom properties for local overrides. When a Figma frame is available, link it in the story through `config/configma.json`. Follow the component contract and WCAG 2.2 AA baseline. [Contributor guide](AGENTS.md#component-contract)
+
+## Example component
+
+CTA inherits the active theme. Set its local properties on an ancestor to customize the actions within that section. [CTA documentation](https://emulsify-ds.github.io/emulsify-ui-kit/?path=/docs/components-cta--docs)
+
+```css
+.newsletter-actions {
+  --cta-background-color: var(--clr-body);
+  --cta-color: var(--clr-background);
+  --cta-background-color-hover: var(--clr-link);
+  --cta-color-hover: var(--clr-background);
+}
+```
+
+### Use design tokens
+
+Use the 2.0 token tables to look up current names and map 1.x tokens. Browse the Base stories in Storybook to preview token values and copy their CSS custom properties. [Token tables](docs/migration-2.0.md#tokens) · [Base color stories](https://emulsify-ds.github.io/emulsify-ui-kit/?path=/story/base-colors--cast-iron)
 
 ### Connecting a component's story to the corresponding Figma frame
 
 1. In Figma, select the frame to share and activate the Share button (in the upper right hand corner).
 2. In the share modal make sure that "Link to selected frame" is checked and activate "Copy link".
-3. Open `.storybook/configma.json` and confirm the following:
+3. Open `config/configma.json` and confirm the following:
 4. Using this example: `https://www.figma.com/file/[FIGMA_FILE_ID]/[FIGMA_FILE_NAME]?node-id=[NODE_ID]`
 5. Confirm that `url` has the correct `FIGMA_FILE_ID` and `FIGMA_FILE_NAME`.
 6. Add your component name to the file as a key with the `NODE_ID` being the value.
@@ -113,17 +229,75 @@ See [this whiteboard](https://www.figma.com/file/l6MIPQCewbIJoKvZpxhAwr/Token-Na
 8. In the parameters of your story, include `figma.$KEY` as shown below.
 
 ```js
-Button.parameters = {
+Spacing.parameters = {
   design: {
     type: 'figma',
-    url: figma.url + figma.button,
+    url: figma.url + figma.spacing,
   },
 };
 ```
 
 ## Contributing to this UI Kit
 
-To come. TKTK
+Use Node.js 24 LTS (`.nvmrc`), version 24.13.0 or newer, and install the locked dependencies:
+
+```sh
+nvm use
+npm ci
+npm run develop
+```
+
+| Command | Use |
+| --- | --- |
+| `npm run develop` | Watch assets and run Storybook together. |
+| `npm run build` | Build Drupal templates and assets. |
+| `npm run storybook` | Start Storybook locally. |
+| `npm run storybook-build` | Build Drupal assets and export static Storybook. |
+| `npm run validate` | Run lint, contract, release, Sass, and Jest checks. |
+| `npm run a11y` | Build Storybook and audit default stories, dark variants, and interactive states in both themes. |
+| `npm run components:index` | Regenerate the installed and published component index after changing component metadata or includes. |
+| `npm run tokens:build` | Regenerate Base tokens from Tokens Studio source. |
+
+Before opening a pull request, run `npm run validate`, `npm run storybook-build`, and `npm run a11y`.
+
+### Releases
+
+The Release workflow runs when changes are pushed or merged into `main`.
+Conventional commits determine the next version: `fix:` creates a patch,
+`feat:` creates a minor release, and `feat!:` or a `BREAKING CHANGE:` footer
+creates a major release. Other commit types do not create a release by themselves.
+For squash merges, use a conventional commit as the pull request title and keep
+any breaking change footer in the squash commit message.
+
+The `release-2.x` rollout intentionally creates `2.0.0`, regardless of its merge
+commit title. Its one-time release plugin requests a major release while the last
+tag is below 2.0.0 and verifies that the result is exactly `2.0.0`. Once that tag
+exists, subsequent releases follow conventional commits normally. The bootstrap
+plugin can then be removed from `release.config.cjs`.
+
+Before tagging, semantic-release updates `package.json` and `package-lock.json`
+and commits any version changes to `main` as `chore(release): VERSION [skip ci]`.
+The GitHub release, tag, and both package versions agree, including when the
+merged branch already contains the calculated version.
+This project publishes GitHub releases; npm registry publishing is disabled.
+
+Configure a repository Actions secret named `RELEASE_TOKEN` with repository
+contents, issues, and pull requests write access and permission to bypass `main`'s
+required pull request review. The existing branch protection exempts
+administrators, so a token owned
+by an administrator can push the version commit. The workflow uses this token
+for checkout, the version commit, tags, and the GitHub release; it falls back to
+`GITHUB_TOKEN` for repositories whose rules already permit the workflow token.
+
+## License
+
+Emulsify UI Kit is licensed under GPL-3.0-or-later. [License text](LICENSE)
+
+Inter is distributed under the SIL Open Font License 1.1. [Inter license](assets/fonts/inter/OFL.txt)
+
+Source Serif 4 is distributed under the SIL Open Font License 1.1. [Source Serif 4 license](assets/fonts/source-serif-4/OFL.txt)
+
+WaveformPlayer is distributed under the MIT License. Audio Player's built stylesheet includes its copyright and license notice. [WaveformPlayer license](https://github.com/WaveformPlayer/waveform-player/blob/main/LICENSE)
 
 ### Contributors
 

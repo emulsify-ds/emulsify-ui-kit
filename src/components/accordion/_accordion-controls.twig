@@ -1,62 +1,35 @@
 {#
- # Available Variables:
- # - none
+ # Renders the paired bulk actions, hidden until the behavior attaches.
+ # Props:
+ # - accordion__base_class: Base class for the controls group and its CTAs.
+ # - accordion__controls_label: Accessible name for the group.
+ # - accordion__expand_all_label: Label for the button that opens every panel.
+ # - accordion__collapse_all_label: Label for the button that closes every panel.
  #}
 
-{% set expand_button__content %}
-  {{'Expand all'}}
-  {% include "@components/icons/_icon.twig" with {
-    icon__name: 'angle-down',
-    icon__blockname: accordion__base_class,
-    icon__decorative: true,
-  } %}
-{% endset %}
-
-{% set collapse_button__content %}
-  {{'Collapse all'}}
-  {% include "@components/icons/_icon.twig" with {
-    icon__name: 'angle-down',
-    icon__blockname: accordion__base_class,
-    icon__decorative: true,
-  } %}
-{% endset %}
-
-{% embed "@components/lists/list.twig" with {
-  list__base_class: 'controls',
-  list__blockname: accordion__base_class,
-  list__addition_classes: ['js-accordion__controls'],
-  list__attributes: {'aria-label': 'Controls to Expand or Collapse all accordion items'},
-  } %}
-	{% block list__content %}
-		{% embed "@components/lists/_list-item.twig" with {
-      list__item__base_class: 'controls__item',
-      list__item__blockname: accordion__base_class,
-      }%}
-			{% block list__item__content %}
-				{% include "@components/button/button.twig" with {
-          button__content: expand_button__content,
-          button__base_class: 'toggle-all',
-          button__modifiers: ['expand'],
-          button__style: 'clean',
-          button__blockname: accordion__base_class,
-          button__additional_classes: ['button', 'js-accordion-item__toggle_all', 'js-accordion__toggle-all--expand'],
-          } %}
-			{% endblock %}
-		{% endembed %}
-		{% embed "@components/lists/_list-item.twig" with {
-      list__item__base_class: 'controls__item',
-      list__item__blockname: accordion__base_class,
-      }%}
-			{% block list__item__content %}
-				{% include "@components/button/button.twig" with {
-          button__content: collapse_button__content,
-          button__base_class: 'toggle-all',
-          button__modifiers: ['collapse'],
-          button__style: 'clean',
-          button__blockname: accordion__base_class,
-          button__additional_classes: ['button', 'js-accordion-item__toggle_all', 'js-accordion__toggle-all--collapse'],
-          } %}
-			{% endblock %}
-		{% endembed %}
-	{% endblock %}
-{% endembed %}
+{% set accordion__base_class = accordion__base_class|default('accordion') %}
+{% set accordion__controls_attributes = {
+  class: bem('controls', [], accordion__base_class, ['js-accordion__controls']),
+  role: 'group',
+  'aria-label': accordion__controls_label|default('Accordion controls'),
+} %}
+<div {{ add_attributes(accordion__controls_attributes) }} hidden>
+  {{ include('emulsify-ui-kit:cta', {
+    cta__element: 'button',
+    cta__button_type: 'button',
+    cta__text: accordion__expand_all_label|default('Expand all'),
+    cta__blockname: accordion__base_class ~ '__controls',
+    cta__modifiers: ['clean'],
+    cta__additional_classes: ['js-accordion__bulk'],
+    cta__attributes: { 'data-accordion-bulk': 'expand' },
+  }, with_context: false) }}
+  {{ include('emulsify-ui-kit:cta', {
+    cta__element: 'button',
+    cta__button_type: 'button',
+    cta__text: accordion__collapse_all_label|default('Collapse all'),
+    cta__blockname: accordion__base_class ~ '__controls',
+    cta__modifiers: ['clean'],
+    cta__additional_classes: ['js-accordion__bulk'],
+    cta__attributes: { 'data-accordion-bulk': 'collapse' },
+  }, with_context: false) }}
+</div>

@@ -1,0 +1,84 @@
+/**
+ * @file Documents Tags in Storybook.
+ */
+
+import { componentStyling } from '../../util/component-docs.js';
+
+export default {
+  description: {
+    component: `
+## Overview
+
+Tags label related topics or show a short state. A tag can also link to a page or filtered list for its topic.
+
+### When to use
+
+- Show the topics assigned to an article or event.
+- Link a topic label to a page that lists related content.
+- Show the state of an item, such as “Approved” or “Needs review.”
+
+### When not to use
+
+- Use Form Input when people need to enter or select their own tags.
+- Use Status for feedback after a task, such as a confirmation that an update was saved.
+- Use CTA for a next step that needs a prominent button or link.
+
+## Anatomy & composition
+
+The component renders an unordered list. Each item contains a text label or a link. Use the \`tags__items_content\` slot to supply composed list items.
+
+## Variants
+
+Tags have an outline by default. Set an item's \`color\` to \`primary\`, \`dark\`, \`yellow\`, or \`green\` for a theme tint. A CSS color also works as a custom tint when the Drupal behavior is attached.
+
+Set an item’s \`status\` to \`neutral\`, \`info\`, \`success\`, \`warning\`, or \`error\`. Status takes precedence over \`color\`. A non-neutral status adds a decorative icon before the title and a matching tint. Neutral keeps the title without a tint or icon. Use the Statuses story control to preview all five.
+
+## Accessibility
+
+Tags preserve list semantics with markers hidden. Links have a visible underline and focus indicator. Static labels stay outside the tab order. Labels use theme foreground colors, including when an accent is present.
+
+Links use their native keyboard behavior. Give each status tag a title that describes the state, such as “Payment overdue.” Its icon and tint support that label. The list, status icons, and valid links render without JavaScript. Check custom colors wherever they are configured.
+
+### Testing checklist
+
+- Use the keyboard to tab through linked tags and activate them with Enter. Check that static tags add no extra stops.
+- With a screen reader, confirm the list structure and the meaning of each link label.
+- At 400% zoom, verify the tags wrap and their labels and focus rings remain visible.
+- Check contrast for default and custom accents, text, links, and visible focus in light and dark themes.
+
+## Content guidelines
+
+Use short, specific topic names. Make the label describe the destination when the tag links somewhere.
+
+## Integration
+
+Pass slot variables by name when including this component (\`tags__items_content\`). Drupal themes with \`enforce_prop_schemas: true\` can use these slots.
+
+### Drupal
+
+In a Drupal template, pass the CMS attributes as \`tags__attributes: attributes.toArray()\` and isolate the component's context.
+
+Include \`'emulsify-ui-kit:tags'\` with an isolated context and pass \`tags__items\`. Set \`title\` for each item and include \`url\` for linked topics. Load the component's behavior and Drupal once for custom tints.
+
+### WordPress
+
+Map term names and links to title and URL pairs. Pass a rendered custom list through the items slot. [Load component behaviors in WordPress](https://github.com/emulsify-ds/emulsify-ui-kit#load-component-behaviors-outside-drupal)
+
+\`\`\`twig
+{{ include('emulsify-ui-kit:tags', {
+  tags__items: term_links,
+}, with_context: false) }}
+\`\`\`
+
+## Theming
+
+The component inherits the theme and uses its body, background, and focus roles. A status icon uses the same foreground ink as its text. For local adjustments, scope \`--tags-foreground\`, \`--tags-background\`, or \`--tags-border-color\`. Verify contrast when overriding these values.
+
+${componentStyling('tags')}
+
+## Changes from 1.x
+
+Rename \`items\` to \`tags__items\`, the \`tags__items\` block to \`tags__items_content\`, and \`tags__addition_classes\` to \`tags__additional_classes\`. Use \`tags__blockname\` or \`tags__additional_classes\` in place of \`tags__base_class\`. Color values tint the background while the theme controls the text color.
+`,
+  },
+};
