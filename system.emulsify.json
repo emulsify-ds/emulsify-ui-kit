@@ -608,19 +608,6 @@
           "dependency": []
         },
         {
-          "name": "listing",
-          "structure": "components",
-          "dependency": [
-            "cta",
-            "forms",
-            "forms/form-input",
-            "heading",
-            "navigation/pager",
-            "tags",
-            "teaser"
-          ]
-        },
-        {
           "name": "logo",
           "structure": "components",
           "dependency": ["image"]

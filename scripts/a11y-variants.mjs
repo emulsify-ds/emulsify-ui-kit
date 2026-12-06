@@ -466,29 +466,6 @@ const storyStates = {
       expected: '.container:has(.list[data-list-style="inline"])',
     },
   ],
-  'components-listing--listing': [
-    {
-      label: 'narrow listing with filters open',
-      viewport: { width: 375, height: 850 },
-      expected: '.container:has(.listing[data-listing-filters-mode="compact"])',
-      ready: '.js-listing__filters-toggle[aria-expanded="false"]',
-      trigger: '.js-listing__filters-toggle[aria-expanded="false"]',
-      updated: expanded,
-      target: '.js-listing__filters',
-      visible: true,
-    },
-    {
-      label: 'empty listing',
-      args: 'listingExample:empty',
-      expected: '.container:has(.listing__empty)',
-    },
-    {
-      label: 'filtered collection with side filters',
-      args: 'listingExample:collection;listingFiltersPosition:side',
-      expected:
-        '.container:has(.listing[data-listing-filters-position="side"])',
-    },
-  ],
   'components-logo--logo': [
     {
       label: 'linked header logo',
