@@ -43,6 +43,15 @@ const formInputStories = [
   'Textarea',
   'Textfield',
 ];
+const teaserExamplesFile =
+  'src/components/teaser/examples/teaser-examples.stories.js';
+const teaserExampleStories = [
+  'Event',
+  'Navigation',
+  'Profile',
+  'Publication',
+  'Result',
+];
 
 function isTitleCase(label) {
   return (
@@ -78,10 +87,13 @@ function variantArgs(args, argTypes, key, value) {
 const { templates } = createTwigTestRenderer();
 mockStoryModules(templates);
 
-const storyFiles = globSync('src/{components,layout}/**/*.stories.js', {
-  cwd: root,
-  exclude: ['**/examples/**'],
-}).sort();
+const storyFiles = [
+  ...globSync('src/{components,layout}/**/*.stories.js', {
+    cwd: root,
+    exclude: ['**/examples/**'],
+  }),
+  teaserExamplesFile,
+].sort();
 const internalComponents = globSync('src/components/**/*.component.yml', {
   cwd: root,
 })
@@ -100,17 +112,26 @@ test('internal components have no Storybook stories', () => {
 for (const file of storyFiles) {
   const { default: meta, ...stories } = await import(resolve(root, file));
   const segment = meta.title.split('/').at(-1);
+  const formInputs = file === formInputsFile;
+  const teaserExamples = file === teaserExamplesFile;
   const name = meta.title.startsWith('Components/Navigation/')
     ? (navigationNames[segment] ?? segment)
-    : segment;
-  const formInputs = file === formInputsFile;
+    : teaserExamples
+      ? 'Teaser'
+      : segment;
 
   test(`${file} exports its expected stories`, () => {
     const names = Object.entries(stories).map(
       ([exportName, story]) => story.name ?? storyNameFromExport(exportName),
     );
-    expect(names.sort()).toEqual(formInputs ? formInputStories : [segment]);
+    const expected = formInputs
+      ? formInputStories
+      : teaserExamples
+        ? teaserExampleStories
+        : [segment];
+    expect(names.sort()).toEqual(expected);
     if (formInputs) expect(meta.title).toBe('Components/Forms/Form Inputs');
+    if (teaserExamples) expect(meta.title).toBe('Components/Teaser/Examples');
   });
 
   describe.each(Object.entries(stories))(
@@ -158,6 +179,12 @@ for (const file of storyFiles) {
         expect(argTypes.theme.name).toBe(name + ' Theme');
         expect(argTypes.themeVariation.name).toBe(name + ' Theme Variation');
         if (argTypes.width) expect(argTypes.width.name).toBe(name + ' Width');
+        if (teaserExamples) {
+          expect(Object.keys(argTypes).sort()).toEqual([
+            'theme',
+            'themeVariation',
+          ]);
+        }
 
         if (formInputs) {
           if (['Checkbox', 'Radio', 'Textfield'].includes(storyName)) {
@@ -189,6 +216,15 @@ for (const file of storyFiles) {
         expect(markup).not.toContain(
           'An error occurred whilst rendering Twig story',
         );
+        if (teaserExamples) {
+          expect(markup).toContain(
+            `data-teaser-preset="${storyName.toLowerCase()}"`,
+          );
+          expect(markup).toContain('data-teaser-style="card"');
+          expect(markup).toContain(
+            `data-component-theme="${values.theme} ${values.themeVariation}"`,
+          );
+        }
       });
     },
   );

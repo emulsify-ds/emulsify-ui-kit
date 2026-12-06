@@ -500,16 +500,10 @@ const storyStates = {
       expected:
         '.container:has(.teaser[data-teaser-style="framed"]):not(:has(.teaser__media))',
     },
-    ...['event', 'publication', 'navigation', 'profile', 'result'].map(
-      (preset) => ({
-        label: `${preset} teaser`,
-        args: `teaserPreset:${preset};teaser__style:card`,
-        expected: `.container:has(.teaser[data-teaser-preset="${preset}"])`,
-      }),
-    ),
+  ],
+  'components-teaser-examples--navigation': [
     {
       label: 'navigation teaser keyboard focus',
-      args: 'teaserPreset:navigation;teaser__style:card',
       focus: '.teaser__heading-link--stretched',
     },
   ],

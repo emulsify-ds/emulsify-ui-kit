@@ -44,6 +44,8 @@ Stacked layouts put media above the content. Inline layouts put the media to the
 
 Use \`teaser__preset\` to set content and layout defaults. Choose any frame with \`teaser__style\`.
 
+In Storybook, find the presets under **Components → Teaser → Examples**. Each example uses the Card style and lets you change the theme and its light or dark variation.
+
 | Preset | When to use it |
 | --- | --- |
 | Event | Preview an event with a date badge and metadata for the time and place. Set \`teaser__date\` and use the optional \`icon\` on each \`teaser__meta\` item. |

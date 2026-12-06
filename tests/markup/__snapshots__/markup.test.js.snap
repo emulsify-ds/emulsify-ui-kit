@@ -10631,6 +10631,570 @@ exports[`Components/Forms/Kitchen Sink Form KitchenSinkForm 1`] = `
 </DocumentFragment>
 `;
 
+exports[`Components/Teaser/Examples Event 1`] = `
+<DocumentFragment>
+  <div
+    data-emulsify-twig-story=""
+  >
+    <div
+      class="container container--with-bg"
+      data-component-alignment="center"
+      data-component-bg="true"
+      data-component-spacing="one"
+      data-component-theme="cast-iron light"
+      data-component-width="narrow"
+    >
+      <div
+        class="container__inner"
+      >
+        <article
+          class="teaser"
+          data-teaser-layout="stacked"
+          data-teaser-media-alignment="right"
+          data-teaser-media-shape="landscape"
+          data-teaser-preset="event"
+          data-teaser-style="card"
+        >
+          <div
+            class="teaser__inner"
+          >
+            <div
+              class="teaser__media"
+            >
+              <img
+                alt="A satellite view of Mount St. Helens"
+                class="image teaser__image"
+                height="400"
+                loading="lazy"
+                src="assets/images/example/gallery/mount-st-helens-thumb.webp"
+                width="600"
+              />
+            </div>
+            <div
+              class="teaser__content"
+            >
+              <time
+                class="teaser__date"
+                datetime="2027-06-12"
+              >
+                <span
+                  aria-hidden="true"
+                  class="teaser__date-month"
+                >
+                  Jun
+                </span>
+                <span
+                  aria-hidden="true"
+                  class="teaser__date-day"
+                >
+                  12
+                </span>
+                <span
+                  class="teaser__date-label visually-hidden"
+                >
+                  June 12, 2027
+                </span>
+              </time>
+              <h3
+                class="heading teaser__heading teaser__heading--h4"
+                data-heading-style="h4"
+              >
+                 
+                <a
+                  class="teaser__heading-link"
+                  href="./?path=/story/examples-basic--basic"
+                >
+                  Volcano field workshop
+                </a>
+              </h3>
+              <div
+                class="teaser__summary-wrapper"
+              >
+                <p
+                  class="teaser__summary"
+                >
+                  Explore how the landscape recovers after an eruption.
+                </p>
+              </div>
+              <dl
+                class="teaser__meta"
+              >
+                <div
+                  class="teaser__meta-item"
+                >
+                  <dt>
+                    <svg
+                      aria-hidden="true"
+                      class="icon meta-icon teaser__meta-icon"
+                      focusable="false"
+                      viewBox="0 -960 960 960"
+                    >
+                      <path
+                        d="m612-292 56-56-148-148v-184h-80v216l172 172ZM480-80q-83 0-156-31.5T197-197q-54-54-85.5-127T80-480q0-83 31.5-156T197-763q54-54 127-85.5T480-880q83 0 156 31.5T763-763q54 54 85.5 127T880-480q0 83-31.5 156T763-197q-54 54-127 85.5T480-80Zm0-400Zm0 320q133 0 226.5-93.5T800-480q0-133-93.5-226.5T480-800q-133 0-226.5 93.5T160-480q0 133 93.5 226.5T480-160Z"
+                      />
+                    </svg>
+                     Time
+                  </dt>
+                  <dd>
+                    10:00 a.m.
+                  </dd>
+                </div>
+                <div
+                  class="teaser__meta-item"
+                >
+                  <dt>
+                    <svg
+                      aria-hidden="true"
+                      class="icon meta-icon teaser__meta-icon"
+                      focusable="false"
+                      viewBox="0 -960 960 960"
+                    >
+                      <path
+                        d="M480-480q33 0 56.5-23.5T560-560q0-33-23.5-56.5T480-640q-33 0-56.5 23.5T400-560q0 33 23.5 56.5T480-480Zm0 294q122-112 181-203.5T720-552q0-109-69.5-178.5T480-800q-101 0-170.5 69.5T240-552q0 71 59 162.5T480-186Zm0 106Q319-217 239.5-334.5T160-552q0-150 96.5-239T480-880q127 0 223.5 89T800-552q0 100-79.5 217.5T480-80Zm0-480Z"
+                      />
+                    </svg>
+                     Location
+                  </dt>
+                  <dd>
+                    Mount St. Helens
+                  </dd>
+                </div>
+              </dl>
+              <div
+                class="teaser__labels"
+              >
+                <span
+                  aria-hidden="true"
+                  class="cta teaser__cta teaser__cta--clean"
+                  data-cta-variant="clean"
+                >
+                  <span
+                    class="cta__label"
+                  >
+                    View workshop
+                  </span>
+                  <svg
+                    aria-hidden="true"
+                    class="cta__icon icon"
+                    focusable="false"
+                    viewBox="0 -960 960 960"
+                  >
+                    <path
+                      d="M647-440H160v-80h487L423-744l57-56 320 320-320 320-57-56 224-224Z"
+                    />
+                  </svg>
+                </span>
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </div>
+</DocumentFragment>
+`;
+
+exports[`Components/Teaser/Examples Navigation 1`] = `
+<DocumentFragment>
+  <div
+    data-emulsify-twig-story=""
+  >
+    <div
+      class="container container--with-bg"
+      data-component-alignment="center"
+      data-component-bg="true"
+      data-component-spacing="one"
+      data-component-theme="cast-iron light"
+      data-component-width="narrow"
+    >
+      <div
+        class="container__inner"
+      >
+        <article
+          class="teaser"
+          data-teaser-layout="stacked"
+          data-teaser-media-alignment="right"
+          data-teaser-media-shape="landscape"
+          data-teaser-preset="navigation"
+          data-teaser-style="card"
+        >
+          <div
+            class="teaser__inner"
+          >
+            <div
+              class="teaser__content"
+            >
+              <h3
+                class="heading teaser__heading teaser__heading--h4"
+                data-heading-style="h4"
+              >
+                 
+                <a
+                  class="teaser__heading-link teaser__heading-link--stretched"
+                  href="./?path=/story/guides-icon-browser--icon-browser"
+                >
+                  Browse the icon library 
+                  <svg
+                    aria-hidden="true"
+                    class="heading-arrow icon teaser__heading-arrow"
+                    focusable="false"
+                    viewBox="0 -960 960 960"
+                  >
+                    <path
+                      d="M647-440H160v-80h487L423-744l57-56 320 320-320 320-57-56 224-224Z"
+                    />
+                  </svg>
+                </a>
+              </h3>
+              <div
+                class="teaser__summary-wrapper"
+              >
+                <p
+                  class="teaser__summary"
+                >
+                  Find a Material Symbol for your next component.
+                </p>
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </div>
+</DocumentFragment>
+`;
+
+exports[`Components/Teaser/Examples Profile 1`] = `
+<DocumentFragment>
+  <div
+    data-emulsify-twig-story=""
+  >
+    <div
+      class="container container--with-bg"
+      data-component-alignment="center"
+      data-component-bg="true"
+      data-component-spacing="one"
+      data-component-theme="cast-iron light"
+      data-component-width="narrow"
+    >
+      <div
+        class="container__inner"
+      >
+        <article
+          class="teaser"
+          data-teaser-layout="inline"
+          data-teaser-media-alignment="right"
+          data-teaser-media-shape="circle"
+          data-teaser-preset="profile"
+          data-teaser-style="card"
+        >
+          <div
+            class="teaser__inner"
+          >
+            <div
+              class="teaser__media"
+            >
+              <img
+                alt=""
+                class="image teaser__image"
+                height="300"
+                loading="lazy"
+                src="assets/images/example/watch-Image.png"
+                width="300"
+              />
+            </div>
+            <div
+              class="teaser__content"
+            >
+              <h3
+                class="heading teaser__heading teaser__heading--h4"
+                data-heading-style="h4"
+              >
+                 
+                <a
+                  class="teaser__heading-link"
+                  href="./?path=/story/examples-home--home"
+                >
+                  Eara Mclusky
+                </a>
+              </h3>
+              <p
+                class="teaser__subheading"
+              >
+                Science outreach coordinator
+              </p>
+              <div
+                class="teaser__summary-wrapper"
+              >
+                <p
+                  class="teaser__summary"
+                >
+                  Eara runs workshops that make science easier to explore.
+                </p>
+              </div>
+              <ul
+                class="teaser__links"
+                role="list"
+              >
+                 
+                <li>
+                  <a
+                    class="teaser__link"
+                    href="mailto:eara@example.org"
+                  >
+                    <svg
+                      aria-hidden="true"
+                      class="icon link-icon teaser__link-icon"
+                      focusable="false"
+                      viewBox="0 -960 960 960"
+                    >
+                      <path
+                        d="M160-160q-33 0-56.5-23.5T80-240v-480q0-33 23.5-56.5T160-800h640q33 0 56.5 23.5T880-720v480q0 33-23.5 56.5T800-160H160Zm320-280L160-640v400h640v-400L480-440Zm0-80 320-200H160l320 200ZM160-640v-80 480-400Z"
+                      />
+                    </svg>
+                     Email
+                    <span
+                      class="teaser__link-context visually-hidden"
+                    >
+                       Eara Mclusky
+                    </span>
+                  </a>
+                </li>
+                <li>
+                  <a
+                    class="teaser__link"
+                    href="tel:+12025550123"
+                  >
+                    <svg
+                      aria-hidden="true"
+                      class="icon link-icon teaser__link-icon"
+                      focusable="false"
+                      viewBox="0 -960 960 960"
+                    >
+                      <path
+                        d="M798-120q-125 0-247-54.5T329-329Q229-429 174.5-551T120-798q0-18 12-30t30-12h162q14 0 25 9.5t13 22.5l26 140q2 16-1 27t-11 19l-97 98q20 37 47.5 71.5T387-386q31 31 65 57.5t72 48.5l94-94q9-9 23.5-13.5T670-390l138 28q14 4 23 14.5t9 23.5v162q0 18-12 30t-30 12ZM241-600l66-66-17-94h-89q5 41 14 81t26 79Zm358 358q39 17 79.5 27t81.5 13v-88l-94-19-67 67ZM241-600Zm358 358Z"
+                      />
+                    </svg>
+                     Call
+                    <span
+                      class="teaser__link-context visually-hidden"
+                    >
+                       Eara Mclusky
+                    </span>
+                  </a>
+                </li>
+                <li>
+                  <a
+                    class="teaser__link"
+                    href="./?path=/story/examples-basic--basic"
+                  >
+                    <svg
+                      aria-hidden="true"
+                      class="icon link-icon teaser__link-icon"
+                      focusable="false"
+                      viewBox="0 -960 960 960"
+                    >
+                      <path
+                        d="M440-280H280q-83 0-141.5-58.5T80-480q0-83 58.5-141.5T280-680h160v80H280q-50 0-85 35t-35 85q0 50 35 85t85 35h160v80ZM320-440v-80h320v80H320Zm200 160v-80h160q50 0 85-35t35-85q0-50-35-85t-85-35H520v-80h160q83 0 141.5 58.5T880-480q0 83-58.5 141.5T680-280H520Z"
+                      />
+                    </svg>
+                     Projects
+                    <span
+                      class="teaser__link-context visually-hidden"
+                    >
+                       Eara Mclusky
+                    </span>
+                  </a>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </div>
+</DocumentFragment>
+`;
+
+exports[`Components/Teaser/Examples Publication 1`] = `
+<DocumentFragment>
+  <div
+    data-emulsify-twig-story=""
+  >
+    <div
+      class="container container--with-bg"
+      data-component-alignment="center"
+      data-component-bg="true"
+      data-component-spacing="one"
+      data-component-theme="cast-iron light"
+      data-component-width="narrow"
+    >
+      <div
+        class="container__inner"
+      >
+        <article
+          class="teaser"
+          data-teaser-layout="stacked"
+          data-teaser-media-alignment="right"
+          data-teaser-media-shape="portrait"
+          data-teaser-preset="publication"
+          data-teaser-style="card"
+        >
+          <div
+            class="teaser__inner"
+          >
+            <div
+              class="teaser__media"
+            >
+              <img
+                alt="Ridges of sand across the Namib Desert"
+                class="image teaser__image"
+                height="400"
+                loading="lazy"
+                src="assets/images/example/gallery/namib-dunes-thumb.webp"
+                width="600"
+              />
+            </div>
+            <div
+              class="teaser__content"
+            >
+              <h3
+                class="heading teaser__heading teaser__heading--h4"
+                data-heading-style="h4"
+              >
+                 
+                <a
+                  class="teaser__heading-link"
+                  href="./?path=/story/components-gallery--gallery"
+                >
+                  Namib dunes satellite image
+                </a>
+              </h3>
+              <div
+                class="teaser__summary-wrapper"
+              >
+                <p
+                  class="teaser__summary"
+                >
+                  A downloadable image from the Earth photography collection.
+                </p>
+              </div>
+              <a
+                class="teaser__file"
+                href="assets/images/example/gallery/namib-dunes.webp"
+              >
+                <svg
+                  aria-hidden="true"
+                  class="file-icon icon teaser__file-icon"
+                  focusable="false"
+                  viewBox="0 -960 960 960"
+                >
+                  <path
+                    d="M480-320 280-520l56-58 104 104v-326h80v326l104-104 56 58-200 200ZM240-160q-33 0-56.5-23.5T160-240v-120h80v120h480v-120h80v120q0 33-23.5 56.5T720-160H240Z"
+                  />
+                </svg>
+                 Download Namib dunes satellite image (WebP, 169 KB)
+              </a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </div>
+</DocumentFragment>
+`;
+
+exports[`Components/Teaser/Examples Result 1`] = `
+<DocumentFragment>
+  <div
+    data-emulsify-twig-story=""
+  >
+    <div
+      class="container container--with-bg"
+      data-component-alignment="center"
+      data-component-bg="true"
+      data-component-spacing="one"
+      data-component-theme="cast-iron light"
+      data-component-width="narrow"
+    >
+      <div
+        class="container__inner"
+      >
+        <article
+          class="teaser"
+          data-teaser-layout="stacked"
+          data-teaser-media-alignment="right"
+          data-teaser-media-shape="landscape"
+          data-teaser-preset="result"
+          data-teaser-style="card"
+        >
+          <div
+            class="teaser__inner"
+          >
+            <div
+              class="teaser__content"
+            >
+              <h3
+                class="heading teaser__heading teaser__heading--h4"
+                data-heading-style="h4"
+              >
+                 
+                <a
+                  class="teaser__heading-link"
+                  href="./?path=/docs/guides-theming--docs"
+                >
+                  Style with theme tokens
+                </a>
+              </h3>
+              <p
+                class="teaser__display-url"
+              >
+                example.org › guides › theming
+              </p>
+              <div
+                class="teaser__summary-wrapper"
+              >
+                <p>
+                  Use 
+                  <mark>
+                    theme tokens
+                  </mark>
+                   to give components consistent colors and spacing.
+                </p>
+              </div>
+              <dl
+                class="teaser__meta"
+              >
+                <div
+                  class="teaser__meta-item"
+                >
+                  <dt>
+                    Type
+                  </dt>
+                  <dd>
+                    Guide
+                  </dd>
+                </div>
+                <div
+                  class="teaser__meta-item"
+                >
+                  <dt>
+                    Updated
+                  </dt>
+                  <dd>
+                    May 8, 2027
+                  </dd>
+                </div>
+              </dl>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </div>
+</DocumentFragment>
+`;
+
 exports[`Examples/Basic basic 1`] = `
 <DocumentFragment>
   <div
