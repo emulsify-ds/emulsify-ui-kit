@@ -447,7 +447,8 @@ Update references on `Drupal.behaviors` and calls such as `once.remove()` in the
 | Component | Previous behavior | 2.0 behavior | Previous once key | 2.0 once key |
 | --- | --- | --- | --- | --- |
 | Accordion | `accordion` | `emulsifyAccordion` | `accordion`, `accordion-fragment`, `accordion-toggle` | `emulsify-accordion`, `emulsify-accordion-fragment`, `emulsify-accordion-toggle` |
-| Base Navigation | `menuToggle` | `emulsifyMenu` | `emulsify-menu`, `emulsify-menu-toggle` | `emulsify-menu`, `emulsify-menu-toggle` |
+| CTA disclosure | | `emulsifyCta` | | `emulsify-cta-toggle` |
+| Base Navigation | `menuToggle` | `emulsifyMenu` | `emulsify-menu`, `emulsify-menu-toggle` | `emulsify-menu` |
 | Main Navigation | `mainNav` | `emulsifyMainNav` | `emulsify-main-navigation` | `emulsify-main-nav` |
 | Search | `headerSearch` | `emulsifySearch` | `emulsify-search` | `emulsify-search` |
 | Tabs | `tabs` | `emulsifyTabs` | `emulsify-tabs` | `emulsify-tabs` |
@@ -480,6 +481,12 @@ Use the CTA component ID for calls to action. Use a plain anchor for in-text lin
 Keep old style-only values such as `filled` out of `cta__button_type`. Set a CTA appearance modifier instead. Use `cta__attributes` for native and ARIA state and the `cta__content` slot for custom label markup. CTA uses the inherited light or dark color roles. Remove inverse or dark appearance modifiers when migrating.
 
 Pass relative URLs or HTTP, HTTPS, email, and telephone URLs in `cta__url`. The `cta__link` render-array prop is removed. Resolve the route, query, and fragment before passing `cta__url`. Pass the link title in `cta__text` and HTML options in the plain `cta__attributes` map. Apply access checks and preserve cache metadata in the Drupal integration. Include the new-tab notice in any accessible name you supply through `aria-label` or `aria-labelledby`. The CTA story that used a render array is now Caller Attributes.
+
+#### CTA disclosure buttons
+
+Pass a region ID in `cta__controls` on a CTA button. The `.js-cta` hook identifies the disclosure. Set `cta__expanded` to start open after enhancement, `cta__collapse` to `until-found` for findable collapsed content, or `cta__close_on_escape` to dismiss and return focus on Escape. The region remains visible before attachment.
+
+Accordion, Base Navigation, and Search use the shared `emulsifyCta` behavior. Add the built CTA script to custom asset lists that load those components outside Drupal. Use the `emulsify-cta-toggle` once key for shared disclosure state. Component-specific hooks and focus behavior remain available. Dispatch `emulsify:set-expanded` with `detail: { expanded }` on the CTA button when changing disclosure state, and listen to `emulsify:toggle` for the resulting state.
 
 ### Heading, Text, Pull Quote, and Code
 
@@ -781,7 +788,7 @@ Override `--accordion-rule-color` on the Accordion to customize its item rules. 
 | `additional_attributes` fallback | Pass `header__attributes: attributes.toArray()` explicitly. Use `header__id` for the instance ID. |
 | Custom selectors on `.header__menu` | Use `.header__navigation` for the inline placement. Offcanvas contains the same navigation at smaller container widths. |
 
-Load the Header, Main Navigation, shared menu toggle, Offcanvas, and Search behaviors. Give each Header a stable `header__id`. To enable the skip link, point `header__skip_target` to the bare ID of a `<main>` with `tabindex="-1"`.
+Load the Header, Main Navigation, Base Navigation, CTA, Offcanvas, and Search behaviors. Give each Header a stable `header__id`. To enable the skip link, point `header__skip_target` to the bare ID of a `<main>` with `tabindex="-1"`.
 
 ### Page Title
 

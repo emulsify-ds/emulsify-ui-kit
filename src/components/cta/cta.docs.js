@@ -19,11 +19,15 @@ Use \`cta__text\` for the label or fill the \`cta__content\` slot with custom la
 
 Set \`cta__modifiers\` to \`['primary']\` for the main filled action, \`['secondary']\` for an outlined supporting action, \`['link']\` for an underlined action, or \`['clean']\` for an unfilled action with an underline on hover and keyboard focus. Use the element that matches the behavior. An anchor goes to a URL, a button performs an action, and a span provides a non-interactive label.
 
+Set \`cta__element: 'button'\` and pass the controlled region’s ID in \`cta__controls\` for a disclosure. Render the region visible in the same document. The button appears when the behavior attaches and the region starts collapsed by default. Set \`cta__expanded: true\` to start open.
+
 ## Accessibility
 
 Give each CTA a descriptive label. A button uses \`type="button"\` by default. Pass \`cta__button_type\` as \`submit\` or \`reset\` when you intend to submit or reset a form. When \`cta__new_tab\` opens a link in a new tab, the accessible name includes “(opens in a new tab)” and the link protects the opener. Focus indicators and target sizes apply in both theme variations.
 
 Use a native anchor with an actual destination for navigation. Enter follows a link, and Enter and Space activate a button. HTML navigation and form submission work without JavaScript. If a button depends on a behavior, provide an equivalent path for the essential action. A presentational \`span\` stays outside the tab order.
+
+Disclosure buttons use \`aria-controls\` and \`aria-expanded\`. With \`cta__close_on_escape: true\`, Escape on the open disclosure’s button or inside its region closes it and returns focus to the button. Use \`cta__collapse: 'until-found'\` to let supporting browsers reveal collapsed content through Find in page or a text fragment. CTA synchronizes the button when the browser reveals the region. With JavaScript disabled, the region stays visible and the button stays hidden.
 
 ### Testing checklist
 
@@ -40,6 +44,8 @@ Use a short label that names the action or destination, such as “View event de
 ## Integration
 
 Pass slot variables by name when including this component (\`cta__content\`). Drupal themes with \`enforce_prop_schemas: true\` can use these slots.
+
+The \`emulsifyCta\` behavior uses the \`emulsify-cta-toggle\` once key and the \`.js-cta\` hook on disclosure buttons. On initialization and whenever the state changes, the button dispatches a bubbling \`emulsify:toggle\` event with \`detail: { expanded, region }\`. To request a change, dispatch \`emulsify:set-expanded\` on the button with \`detail: { expanded }\`, where \`expanded\` is a boolean. Use the notification to coordinate other behaviors that may attach before CTA. On unload CTA restores the server markup.
 
 ### Drupal
 
@@ -58,9 +64,13 @@ Convert the link field's title, Url, and link attributes in the theme. Pass the 
 
 For an editor-authored action, pass the field's title as \`cta__text\` and merge any desired link field attributes into the plain map before including CTA.
 
+Drupal attaches \`cta.js\` through the CTA component library when a template includes CTA by ID.
+
 ### WordPress
 
 Pass the link field's URL string and text. Translate a fixed action or new-tab notice in the theme.
+
+Load the behavior shim before the built \`dist/components/cta/cta.js\` script. [WordPress asset loading](https://github.com/emulsify-ds/emulsify-ui-kit#load-component-behaviors-outside-drupal)
 
 \`\`\`twig
 {{ include('emulsify-ui-kit:cta', {

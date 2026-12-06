@@ -15,7 +15,7 @@ Pass a tree in \`base__items\` or complete list items in \`base__items_content\`
 
 ## Variants
 
-The top level can be ordered or unordered. Enable either the menu toggle or submenu disclosures for nested navigation.
+The top level can be ordered or unordered. Enable the root toggle or submenu disclosures for nested navigation. CTA owns each panel’s expanded state. Base closes the nearest open disclosure on Escape, closes disclosures when focus leaves the menu, and resets descendant disclosures when their parent closes.
 
 ## Accessibility
 
@@ -41,7 +41,7 @@ Include Base by ID from the extender’s Twig template and pass its BEM block an
 
 ### Drupal
 
-The nested SDC include attaches \`base.css\` and \`base.js\` along with Drupal and Once. An item’s ID or key stabilizes its submenu ID when its position changes.
+Drupal attaches \`base.css\` and \`base.js\` through Base and the shared disclosure script through each CTA include. An item’s ID or key stabilizes its submenu ID when its position changes.
 
 In the theme's menu preprocess hook, walk every level to convert Url objects and attributes. Treat non-link and button routes as empty destinations so the shared menu can still render the title and any submenu.
 
@@ -90,7 +90,7 @@ function my_theme_preprocess_menu(array &$variables): void {
 
 ### WordPress
 
-Include Base by its installed ID from the extender template. Load the built Base stylesheet and script after the kit’s base stylesheet and behavior shim, respectively. Map Timber menu items recursively in PHP before rendering. Read each item's title, link, and children as title, url, and below. Supply an empty URL for a menu grouping without a destination. [Load component behaviors in WordPress](https://github.com/emulsify-ds/emulsify-ui-kit#load-component-behaviors-outside-drupal)
+Include Base by its installed ID from the extender template. Load the built Base stylesheet after the kit’s Base stylesheet. Load the built CTA and Base scripts after the behavior shim. Map Timber menu items recursively in PHP before rendering. Read each item's title, link, and children as title, url, and below. Supply an empty URL for a menu grouping without a destination. [Load component behaviors in WordPress](https://github.com/emulsify-ds/emulsify-ui-kit#load-component-behaviors-outside-drupal)
 
 \`\`\`twig
 {{ include('emulsify-ui-kit:base', {

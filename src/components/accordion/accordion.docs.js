@@ -14,7 +14,7 @@ Use Offcanvas when a button should open a named dialog as a pane or modal.
 
 ## Anatomy & composition
 
-The Container supplies the section heading, introduction, width, and theme. In the Accordion, an optional group of bulk actions sits above the ruled item list. Each item contains a static heading, a heading with its CTA toggle, and a panel. Server output shows the static heading and panel. JavaScript hides the static heading and reveals the interactive heading and its button.
+The Container supplies the section heading, introduction, width, and theme. In the Accordion, an optional group of bulk actions sits above the ruled item list. Each item contains a static heading, a heading with its CTA toggle, and a panel. Server output shows the static heading and panel. CTA reveals and controls each disclosure button. Accordion switches the visible headings, opens items linked by a URL fragment, and keeps the bulk actions in sync with CTA’s disclosure events.
 
 ## Variants
 
@@ -26,7 +26,7 @@ Set \`accordion__show_controls: true\` to offer Expand all and Collapse all butt
 
 Enter and Space toggle the focused disclosure or activate a bulk action. Tab and Shift+Tab follow the document order. Each toggle announces its current \`aria-expanded\` state and references the panel via \`aria-controls\`. Collapsed panels use \`hidden="until-found"\`. In supporting browsers, Find in page and text-fragment links can reveal a match and update the disclosure and bulk controls. Safari added support for findable panels in 26.2. In browsers without support, activate the disclosure or follow a link to the item ID. [Safari 26.2 release notes](https://webkit.org/blog/17640/webkit-features-for-safari-26-2/)
 
-When every disclosure already matches a bulk action, its button uses \`aria-disabled\` and remains focusable. Activating that action leaves the panels unchanged. Without JavaScript, the static headings and expanded panels are visible. The behavior collapses the panels on attachment and opens the item matched by the URL fragment, including any containing accordion items. [WAI-ARIA Accordion pattern](https://www.w3.org/WAI/ARIA/apg/patterns/accordion/)
+When every disclosure already matches a bulk action, its button uses \`aria-disabled\` and remains focusable. Activating that action leaves the panels unchanged. Without JavaScript, the static headings and expanded panels are visible. CTA collapses the panels on attachment. Accordion opens the item matched by the URL fragment, including any containing accordion items. [WAI-ARIA Accordion pattern](https://www.w3.org/WAI/ARIA/apg/patterns/accordion/)
 
 ### Testing checklist
 

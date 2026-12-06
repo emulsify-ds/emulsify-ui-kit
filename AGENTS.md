@@ -248,6 +248,10 @@ Register one `Drupal.behaviors.emulsify<Name>` per behavior file. Derive `<Name>
 
 Name a component’s stylesheet and behavior after its SDC ID, or list the built file paths in `libraryOverrides` so Drupal attaches them. In SDC metadata for a component with behavior scripts, list `core/drupal` and `core/once` in `libraryOverrides.dependencies` so Drupal loads both before the script.
 
+For a button-driven disclosure, include CTA by ID with `cta__element: 'button'` and the region ID in `cta__controls`. Render the region visible. CTA hides the button until attachment, then applies `cta__expanded` (closed by default) and the selected `cta__collapse` mode. Set `cta__close_on_escape` to dismiss on Escape and return focus.
+
+The `emulsifyCta` behavior attaches to `.js-cta` with `emulsify-cta-toggle`. It emits bubbling `emulsify:toggle` on the button after initialization and each state change, with `detail: { expanded, region }`. Other behaviors request state changes by dispatching `emulsify:set-expanded` on the button with `detail: { expanded }` using a boolean, and use the notification to handle either attachment order. CTA owns the button’s `aria-expanded` and the region’s `hidden` state.
+
 Forms adds `js-forms__range` and `js-forms__file` through its input partial. `emulsifyForms` adds range feedback and highlights file drags. `emulsifyFormInput` enhances opted-in text inputs and selects through `js-form-input__combobox`. Use the Form Input library for the combobox enhancement and keep site-provided autocomplete behavior on its own fields.
 
 Form Input can enhance native Date, Time, and Date and Time controls with a themed picker. Keep the native named input available for direct entry, constraint validation, and submission. The picker trigger appears only after the behavior attaches.
