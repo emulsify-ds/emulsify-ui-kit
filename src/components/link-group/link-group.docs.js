@@ -83,7 +83,7 @@ Map a link field or menu selection to label and URL pairs. The slot accepts comp
 
 ## Theming
 
-The container forwards width, alignment, spacing, anchor, and theme. A button group with its background enabled uses the shared contained style. Set \`--link-group-box-background\` on the list wrapper to override the box surface and check the resulting contrast.
+The container forwards width, alignment, spacing, anchor, and theme. A button group with its background enabled uses the shared contained style. Boxes use the current raised surface role. Set \`--link-group-box-background\` on the list wrapper to override that fill and check the resulting contrast.
 
 ${componentStyling('link-group')}
 

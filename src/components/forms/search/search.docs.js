@@ -83,7 +83,7 @@ Use the WordPress home URL as the action and set the query parameter to s. Trans
 
 ## Theming
 
-The input uses the same Base \`form-control\` outline as Forms. The disclosure fades and slides in when opened. Reduced motion keeps the fade and removes the slide.
+The input uses the contextual \`--clr-field\` fill and the same Base \`form-control\` outline as Forms. The disclosed panel paints \`--clr-layer\` and its input uses \`--clr-field-2\`. The disclosure fades and slides in when opened. Reduced motion keeps the fade and removes the slide.
 
 ${componentStyling('search')}
 

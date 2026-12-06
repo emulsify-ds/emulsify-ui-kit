@@ -141,6 +141,14 @@ Replace the `default` theme value in props and wrappers with `cast-iron`. Bare `
 
 Before the next Figma sync, import the updated Tokens Studio source into the Figma file. The `Themes` group contains a `-light` and `-dark` set for each theme above. Switch existing references from `default-light` and `default-dark` to `cast-iron-light` and `cast-iron-dark`. The build checks that all theme sets define the same roles. The Emulsify website supplies the brand ramps, including the orange ramp used by Pilot Light. [Emulsify website theme source](https://github.com/emulsify-ds/emulsify-website/blob/main/tailwind.config.js)
 
+### Raised surfaces and fields
+
+Each theme and variation defines `--clr-layer-1` and `--clr-layer-2` for raised surfaces, and `--clr-field-1` and `--clr-field-2` for form fields. Add all four roles to each variation of a custom theme. Use `layer-surface` to paint a surface with `--clr-layer` and pass the second layer and field roles to its contents. Use `--clr-field` for field fills. Declaring a theme starts both contextual roles at step 1.
+
+Teaser's raised styles, Aside, contained Container, Offcanvas, Callout, Stats Group, Link Group boxes, Main Navigation flyouts, Text with Media Spotlight, and code blocks now use the layer colors. Forms and Search use contextual field fills. Choice tiles and pickers, the Search disclosure, and enhanced field popups use raised surfaces. Banner's Color Block panel uses the layer and field roles from its inverse variation.
+
+Component color overrides such as `--forms-control-border` and `--aside-background` still work. Review overrides against the new fills and stronger theme borders in light and dark. [Theming guide](../src/storybook/guides/Theming.mdx#use-layers-and-fields)
+
 ### Typography and other properties
 
 | 1.x property | 2.0 property or Sass API |

@@ -106,7 +106,7 @@ Map a block's heading, processed copy, and image attachment URL, alternative tex
 The shared Container applies inherited color roles. Set \`--grid-spacing\` to customize the Side by Side gutter. Spotlight exposes these hooks on the wrapper or an ancestor.
 
 - \`--text-with-media-spotlight-overlap\` sets the shared width of the media and panel. It defaults to spacing steps 32, 48, and 64 at the medium, large, and extra-large container breakpoints and is capped at 12% of the content width.
-- \`--text-with-media-spotlight-background\` defaults to the theme's \`--clr-background\`.
+- \`--text-with-media-spotlight-background\` defaults to the current raised surface role, \`--clr-layer\`.
 - \`--text-with-media-spotlight-shadow\` defaults to a shadow mixed from the theme's \`--clr-body\`.
 
 Check the contrast of panel content after overriding the background.

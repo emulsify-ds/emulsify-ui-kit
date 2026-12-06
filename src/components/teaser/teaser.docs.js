@@ -40,7 +40,7 @@ The teaser contains optional media, an overline, a heading, a subheading, a shor
 
 ## Variants
 
-Stacked layouts put media above the content. Inline layouts put the media to the left or right at the medium container breakpoint. The styles are minimal (unframed), framed (bordered and inset), card (bordered with edge-to-edge media), postcard (accented top border), and spotlight (tinted background). Image shapes are landscape, portrait, square, and circle.
+Stacked layouts put media above the content. Inline layouts put the media to the left or right at the medium container breakpoint. The styles are minimal (unframed), framed (bordered and inset), card (bordered with edge-to-edge media), postcard (accented top border), and spotlight (a larger inset and gap). Image shapes are landscape, portrait, square, and circle.
 
 ## Accessibility
 
@@ -87,7 +87,7 @@ Map a queried post to its title, permalink, featured image, and processed summar
 
 ## Theming
 
-The teaser inherits the surrounding light or dark theme. Customize its surface and borders with \`--teaser-background\`, \`--teaser-border-color\`, \`--teaser-accent-color\`, and \`--teaser-radius\`. Set \`--teaser-color\`, \`--teaser-padding\`, or \`--teaser-gap\` to adjust the text, inset, or gap.
+The teaser inherits the surrounding light or dark theme. Framed, card, postcard, and spotlight use the current raised surface role. Minimal is transparent by default. Customize the surface and borders with \`--teaser-background\`, \`--teaser-border-color\`, \`--teaser-accent-color\`, and \`--teaser-radius\`. Set \`--teaser-color\`, \`--teaser-padding\`, or \`--teaser-gap\` to adjust the text, inset, or gap.
 
 ${componentStyling('teaser')}
 

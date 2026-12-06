@@ -81,7 +81,7 @@ Map the metric and its description from a repeater field or pass rendered list i
 
 ## Theming
 
-The section accepts the shared container props. Customize items with \`--stats-group-background\`, \`--stats-group-accent\`, and \`--stats-group-metric\`.
+The section accepts the shared container props. Each item paints the current raised surface role. Customize items with \`--stats-group-background\`, \`--stats-group-accent\`, and \`--stats-group-metric\`.
 
 ${componentStyling('stats-group')}
 
