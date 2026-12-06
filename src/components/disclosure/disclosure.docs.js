@@ -22,6 +22,14 @@ Disclosure wraps optional help in one native expandable section. Use Accordion t
 - Use Accordion for several related sections with Expand all.
 - Use Tabs to show one panel at a time while keeping every label visible.
 
+### Choose between Disclosure, Accordion, and Tabs
+
+| Need | Component |
+| --- | --- |
+| Expand one section using native browser controls that work without JavaScript. | Disclosure |
+| Expand several related sections independently and offer Expand all. | Accordion |
+| Show one related panel at a time while keeping every label visible. | Tabs |
+
 ## Anatomy & composition
 
 The native \`<details>\` holds a \`<summary>\` with a text label and decorative chevron, followed by the expandable body. Pass rich text in \`disclosure__content\` or supply rendered markup in \`disclosure__body_content\`. In Show More, the excerpt sits before the native disclosure and stays visible while the body opens and closes.

@@ -56,6 +56,23 @@ Use specific labels and concise help. Tell people which values are expected befo
 
 Pass slot variables by name when including this component (\`forms__fields_content\`). Drupal themes with \`enforce_prop_schemas: true\` can use these slots.
 
+Put extra help alongside the relevant field. Keep the field label and any instructions required to complete the field visible. [Disclosure](./?path=/docs/components-disclosure--docs)
+
+\`\`\`twig
+{% set fields_with_help %}
+  {{ reference_field }}
+  {{ include('emulsify-ui-kit:disclosure', {
+    disclosure__summary: reference_help_label,
+    disclosure__body_content: reference_help,
+  }, with_context: false) }}
+  {{ rendered_actions }}
+{% endset %}
+{{ include('emulsify-ui-kit:forms', {
+  forms__attributes: { method: 'post', action: form_action },
+  forms__fields_content: fields_with_help,
+}, with_context: false) }}
+\`\`\`
+
 The CMS supplies the message and decides when it appears. For an inline advisory, add \`form-item--warning-message\` to the field description in \`description.attributes.class\`, or render the class on your own message element. Give the message an ID and include it in the field’s \`aria-describedby\`. For a blocking error, pass the message as \`errors\` to the field partial or as \`form_input__error\` to Form Input.
 
 The CLI's default install copies Forms with its nested Form Input and Search directories and installs \`@github/combobox-nav\` for the nested Form Input behavior. The \`forms/form-input\` and \`forms/search\` entries also support individual install commands.
