@@ -238,21 +238,36 @@ const storyStates = {
     },
   ],
 
-  'components-navigation-section--section': ['collapsed', 'expanded'].map(
-    (label) => ({
+  'components-navigation-section--section': [
+    ...['collapsed', 'expanded'].map((label) => ({
       label: `compact ${label}`,
       args: 'width:narrow',
       viewport: { width: 320, height: 800 },
       ready:
-        '.js-section[data-section-mode="compact"] button[aria-expanded="false"]:not([hidden])',
+        '.section[data-menu-responsive-mode="compact"] button[data-menu-toggle="root"][aria-expanded="false"]:not([hidden])',
       ...(label === 'expanded' && {
-        trigger: '.js-section button[aria-expanded="false"]',
+        trigger:
+          '.section button[data-menu-toggle="root"][aria-expanded="false"]',
         updated: '[aria-expanded="true"]',
-        target: '.js-section .js-menu__root-panel',
+        target: '.section .js-menu__root-panel',
         visible: true,
       }),
-    }),
-  ),
+    })),
+    {
+      label: 'branch collapsed',
+      ready: '.section[data-menu-responsive-mode="wide"]',
+      trigger:
+        '.section button[data-menu-toggle="submenu"][aria-expanded="true"]',
+      updated: '[aria-expanded="false"]',
+    },
+    {
+      label: 'another branch opened',
+      ready: '.section[data-menu-responsive-mode="wide"]',
+      trigger:
+        '.section button[data-menu-toggle="submenu"][aria-expanded="false"]',
+      updated: '[aria-expanded="true"]',
+    },
+  ],
 
   'components-tabs--tabs': [
     {

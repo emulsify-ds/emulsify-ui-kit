@@ -1,10 +1,8 @@
 $schema: https://git.drupalcode.org/project/drupal/-/raw/HEAD/core/assets/schemas/v1/metadata.schema.json
 name: Section Navigation
-description: Lists the pages of one site section and expands the current branch.
+description: Lists the pages of one site section with expandable branches and a marked current page.
 group: Components/Navigation
 status: experimental
-libraryOverrides:
-  dependencies: [core/drupal, core/once]
 props:
   type: object
   properties:

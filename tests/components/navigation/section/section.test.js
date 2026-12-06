@@ -51,11 +51,13 @@ function render(props = {}) {
   return document.querySelector('nav');
 }
 
-test('uses Base lists and shows three levels on the active branch only', () => {
+test('renders branches to three levels and starts only the active trail open', () => {
   const nav = render();
   const lists = [...nav.querySelectorAll('ul')];
   expect(nav.classList.contains('base-menu')).toBe(true);
   expect(lists.map((list) => list.getAttribute('role'))).toEqual([
+    'list',
+    'list',
     'list',
     'list',
     'list',
@@ -68,13 +70,59 @@ test('uses Base lists and shows three levels on the active branch only', () => {
     'Opening hours',
     'Admission prices',
     'Getting here',
+    'Parking',
     'Explore',
+    'Collections',
   ]);
   expect(nav.querySelectorAll('.section__item--active-trail')).toHaveLength(3);
   const current = nav.querySelectorAll('[aria-current="page"]');
   expect(current).toHaveLength(1);
   expect(current[0].getAttribute('href')).toBe('/visit/plan/hours');
-  expect(nav.querySelectorAll('button')).toHaveLength(1);
+  const submenus = [
+    ...nav.querySelectorAll('button[data-menu-toggle="submenu"]'),
+  ];
+  expect(submenus).toHaveLength(4);
+  expect(submenus.map((toggle) => toggle.dataset.ctaExpanded)).toEqual([
+    'true',
+    'true',
+    'false',
+    'false',
+  ]);
+  for (const toggle of submenus) {
+    expect(toggle.hidden).toBe(true);
+    expect(
+      document.getElementById(toggle.getAttribute('aria-controls')).hidden,
+    ).toBe(false);
+  }
+});
+
+test('finds the current page without explicit active-trail flags', () => {
+  const nav = render({
+    section__items: [
+      {
+        title: 'First branch',
+        below: [{ title: 'Child page' }],
+      },
+      {
+        title: 'Second branch',
+        children: [
+          {
+            title: 'Group',
+            below: [{ title: 'Selected', url: '/selected', is_active: true }],
+          },
+        ],
+      },
+    ],
+  });
+  expect(nav.querySelector('[aria-current="page"]').textContent.trim()).toBe(
+    'Selected',
+  );
+  expect(
+    [...nav.querySelectorAll('[data-menu-toggle="submenu"]')].map(
+      (toggle) => toggle.dataset.ctaExpanded,
+    ),
+  ).toEqual(['false', 'true', 'true']);
+  expect(nav.querySelectorAll('.section__item--active-trail')).toHaveLength(2);
 });
 
 test('uses an accessible landmark label and shows the links before enhancement', () => {
@@ -103,8 +151,10 @@ test('labels the landmark with the linked heading and keeps caller attributes', 
   const heading = nav.querySelector('h3');
   expect(nav.id).toBe('my-menu');
   expect(nav.classList.contains('placed')).toBe(true);
-  expect(nav.classList.contains('js-section')).toBe(true);
+  expect(nav.classList.contains('js-menu')).toBe(true);
   expect(nav.classList.contains('side-navigation')).toBe(true);
+  expect(nav.dataset.menuCompactWidth).toBe('360');
+  expect(nav.getAttribute('tabindex')).toBe('-1');
   expect(nav.getAttribute('aria-label')).toBeNull();
   expect(nav.getAttribute('aria-labelledby')).toBe('my-menu--heading');
   expect(heading.id).toBe('my-menu--heading');

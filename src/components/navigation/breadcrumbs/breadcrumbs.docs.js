@@ -28,7 +28,7 @@ Use Pager for links between pages of search results or other ordered collections
 
 | Need | Component |
 | --- | --- |
-| Find a sibling or child page in the current section. | Section Navigation |
+| Browse pages and branches in the current section. | Section Navigation |
 | Reach primary destinations from across the site. | Main Navigation |
 | See the current page’s ancestors and return to them. | Breadcrumbs |
 

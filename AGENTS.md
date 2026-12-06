@@ -253,6 +253,8 @@ Include `'emulsify-ui-kit:cta'` for calls to action. Use an anchor for navigatio
 
 Build every component navigation landmark by including `'emulsify-ui-kit:base'` by ID. Pass the extender’s BEM block, its items or the items slot, and the prefix and suffix slots when needed. Keep visual styles in the extender. Base Navigation is internal (`noUi: true`) and has no Storybook story.
 
+Base Navigation offers `base__compact_width` for a responsive root disclosure, `base__submenu_start: 'active-trail'` to open the current branch and preserve submenu choices, and `base__max_levels` to limit a tree’s depth. Section Navigation uses those options for its compact layout and three-level tree.
+
 Place [Footer](src/components/footer/footer.docs.js) after the main landmark and outside sectioning elements so its native footer is exposed as contentinfo.
 
 Slots and props that accept rendered content leave formatting to their contents. Apply `formatted-text` only to a wrapper containing a trusted rich-text prop. Name the wrapper `<block>__text` or after its prop, as in `.disclosure__excerpt`, and use `:where()` so embedded components, including media inserted by CKEditor, keep their own styles.

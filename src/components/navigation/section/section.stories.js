@@ -1,11 +1,10 @@
 /**
- * @file Previews the current branch of a three-level section tree.
+ * @file Previews an expandable three-level section tree.
  */
 
 import { renderTwig } from '@emulsify/core/storybook';
 import '../../cta/cta.js';
 import '../base/base.js';
-import './section.js';
 import { argsFromSchema } from '../../../util/argsFromSchema.js';
 import { withStorybookContainer } from '../../../util/storybookContainer.js';
 import {
@@ -31,7 +30,7 @@ export default {
     docs,
     percy: {
       responsiveSnapshotCapture: true,
-      waitForSelector: '.js-section[data-section-mode]',
+      waitForSelector: '.section[data-menu-responsive-mode]',
       additionalSnapshots: [
         {
           name: 'Components/Navigation/Section: Narrow',

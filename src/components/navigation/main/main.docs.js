@@ -31,7 +31,7 @@ Use Social Navigation when the navigation landmark lists social profiles with te
 
 | Need | Component |
 | --- | --- |
-| Find a sibling or child page in the current section. | Section Navigation |
+| Browse pages and branches in the current section. | Section Navigation |
 | Reach primary destinations from across the site. | Main Navigation |
 | See the current page’s ancestors and return to them. | Breadcrumbs |
 

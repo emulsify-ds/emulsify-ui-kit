@@ -9,12 +9,12 @@ export default {
     component: `
 ## Overview
 
-Section Navigation helps readers move between pages within one part of a site. It keeps neighboring pages visible, opens the current branch, and marks the current page.
+Section Navigation helps readers move between pages within one part of a site. It shows up to three levels, opens the current branch, and lets readers expand other branches as needed.
 
 ### When to use
 
 - Give readers a way to move between related documentation, service, or department pages.
-- Show the current branch of a tree up to three levels deep next to the page content.
+- Show a tree up to three levels deep next to the page content.
 
 ### When not to use
 
@@ -25,15 +25,15 @@ Section Navigation helps readers move between pages within one part of a site. I
 
 | Need | Component |
 | --- | --- |
-| Find a sibling or child page in the current section. | Section Navigation |
+| Browse pages and branches in the current section. | Section Navigation |
 | Reach primary destinations from across the site. | Main Navigation |
 | See the current page’s ancestors and return to them. | Breadcrumbs |
 
 ## Anatomy & composition
 
-Section Navigation builds on Base Navigation for the named landmark, nested lists, and CTA disclosure. The optional \`section__heading\` appears above the controls and names the landmark. Pass \`section__heading_url\` to link that heading to the section landing page. Without a heading, \`section__label\` names the landmark.
+Section Navigation builds on Base Navigation for the named landmark, nested lists, and CTA disclosures. The optional \`section__heading\` appears above the controls and names the landmark. Pass \`section__heading_url\` to link that heading to the section landing page. Without a heading, \`section__label\` names the landmark.
 
-Pass a plain tree in \`section__items\`. Give each item a title and destination. Mark the current page with \`current: true\` and its ancestors with \`in_active_trail: true\`. Supply child items in \`below\`. The component keeps up to three levels and shows children only on the active branch.
+Pass a plain tree in \`section__items\`. Give each item a title and destination. Mark the current page with \`current: true\` and its ancestors with \`in_active_trail: true\`. Supply child items in \`below\`. Branches with visible children have a chevron button. A parent with a destination keeps a separate link.
 
 Place the navigation before the page content in a two-column layout. Grid can give the content the wider second track and stack the columns when space is limited. In this example, \`page_content\` holds the rendered page content.
 
@@ -59,31 +59,33 @@ Place the navigation before the page content in a two-column layout. Grid can gi
 
 ## Variants
 
-The list is always visible when the landmark has at least 360 CSS pixels of inline space. Below that width, the list starts closed behind the “In this section” button. An open list stays available until a reader closes it, leaves the landmark, or the layout changes. With JavaScript disabled, the list is visible at every width.
+The top-level list is always visible when the landmark has at least 360 CSS pixels of inline space. Below that width, it starts closed behind the “In this section” button and closes when focus leaves the landmark. Branches in the active trail start open. Other branches start closed and have their own buttons. Each branch keeps its state when a parent closes or focus leaves. With JavaScript disabled, all three levels are visible at every width.
 
 ## Accessibility
 
-The current page carries \`aria-current="page"\`, a start bar, and bold text. Keep visible focus on links and on the disclosure button. In the compact layout, Enter or Space toggles the list, and Escape closes it from the button or the list and returns focus to the button. Tab and Shift+Tab follow the visible links in source order.
+The current page carries \`aria-current="page"\`, a start bar, and bold text. Enter and Space activate the focused disclosure button. Escape closes the nearest open disclosure and returns focus to its button. Tab and Shift+Tab follow the visible links and buttons in source order.
 
 Set a stable \`section__id\` for each instance and distinguish its name from the site navigation and breadcrumb landmarks. Choose a \`section__heading_level\` that fits the page outline.
 
 ### Testing checklist
 
 - Confirm the landmark name comes from its heading or fallback label and the current page is announced as current.
-- Use Tab, Enter, Space, and Escape to open, browse, and close the compact list. Verify its expanded state and focus return.
+- Use Tab, Enter, Space, and Escape to open, browse, and close the compact list and each branch. Verify the expanded states and focus return.
+- Confirm the active branch starts open and the other branches open from their buttons.
+- Close a branch, then close and reopen one of its parents. Check that the branch stays closed.
 - Resize a narrow container with the list open and closed. Check where focus lands if the focused control becomes hidden.
 - Check 320 CSS pixels, 400% zoom, both theme variations, and forced colors. Confirm the current-page marker and focus indicators remain visible.
-- Disable JavaScript and verify the links in the active branch remain reachable.
+- Disable JavaScript and verify the links in every branch remain reachable.
 
 ## Content guidelines
 
-Use the section name as the heading and link it to its landing page when readers need that route. Use the published page titles for item labels. Keep the current page and its siblings in the supplied branch.
+Use the section name as the heading and link it to its landing page when readers need that route. Use the published page titles for item labels. Set an item’s \`submenu_label\` to provide the complete translated name of its separate branch button.
 
 ## Integration
 
 ### Drupal
 
-Place a menu block beside the page content. Configure its initial level to start at the section and its depth to three. Use the menu-tree preprocess in Base Navigation to convert URL objects and attributes to plain data. Preserve the menu's active trail. Set \`current\` on the item for the current page when preparing the tree. Drupal attaches Section, Base Navigation, and CTA through their component IDs.
+Place a menu block beside the page content. Configure its initial level to start at the section and its depth to three. Enable **Expand all menu links** so Drupal supplies every branch at those levels. Use the menu-tree preprocess in Base Navigation to convert URL objects and attributes to plain data. Preserve the menu's active trail. Set \`current\` on the item for the current page when preparing the tree. Drupal attaches the Section stylesheet and the Base Navigation and CTA behaviors through their component IDs.
 
 \`\`\`twig
 {{ include('emulsify-ui-kit:section', {
@@ -99,7 +101,7 @@ Place a menu block beside the page content. Configure its initial level to start
 
 ### WordPress
 
-Use the current section’s Timber menu subtree. Follow Base Navigation’s Timber mapping and set \`in_active_trail\` on ancestors of the current item. For a page tree, map the same hierarchy used by \`wp_list_pages()\` to item titles, URL strings, and children before rendering. Load the built CTA, Base, and Section scripts after the behavior shim. [Load component behaviors in WordPress](https://github.com/emulsify-ds/emulsify-ui-kit#load-component-behaviors-outside-drupal)
+Use the current section’s Timber menu subtree. Follow Base Navigation’s Timber mapping and set \`in_active_trail\` on ancestors of the current item. For a page tree, map the same hierarchy used by \`wp_list_pages()\` to item titles, URL strings, and children before rendering. Load the built CTA and Base Navigation scripts after the behavior shim. [Load component behaviors in WordPress](https://github.com/emulsify-ds/emulsify-ui-kit#load-component-behaviors-outside-drupal)
 
 \`\`\`twig
 {{ include('emulsify-ui-kit:section', {
@@ -114,7 +116,7 @@ Use the current section’s Timber menu subtree. Follow Base Navigation’s Timb
 
 ## Theming
 
-Section Navigation inherits the surrounding theme. Place it within a themed Container to change the palette. Indentation and rules show the list levels, and the current page has a contrasting start bar.
+Section Navigation inherits the surrounding theme. Place it within a themed Container to change the palette. Indentation and guide lines of different widths form an open rail, and a soft highlight and contrasting start bar mark the current page.
 
 ${componentStyling('section')}
 
