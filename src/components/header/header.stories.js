@@ -12,7 +12,7 @@ import {
 import schema from './header.component.yml';
 import docs from './header.docs.js';
 import template from './header.twig';
-import '../navigation/base/menu-toggle/menu-toggle.js';
+import '../navigation/base/base.js';
 import '../navigation/main/main.js';
 import '../offcanvas/offcanvas.js';
 import '../forms/search/search.js';

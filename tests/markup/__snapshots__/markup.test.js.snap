@@ -9520,6 +9520,7 @@ exports[`Examples/Basic basic 1`] = `
                    
                   <ul
                     class="base-menu__list js-menu__list main-nav__menu-list main-nav__menu-list--level-0"
+                    role="list"
                   >
                     <li
                       class="base-menu__item main-nav__item main-nav__item--level-0"
@@ -9561,6 +9562,7 @@ exports[`Examples/Basic basic 1`] = `
                       <ul
                         class="base-menu__list js-menu__list main-nav__menu-list main-nav__menu-list--level-1"
                         id="example-header-navigation--key-0--submenu"
+                        role="list"
                       >
                         <li
                           class="base-menu__item main-nav__item main-nav__item--level-1"
@@ -9616,6 +9618,7 @@ exports[`Examples/Basic basic 1`] = `
                           <ul
                             class="base-menu__list js-menu__list main-nav__menu-list main-nav__menu-list--level-2"
                             id="example-header-navigation--key-0--key-1--submenu"
+                            role="list"
                           >
                             <li
                               class="base-menu__item main-nav__item main-nav__item--level-2"
@@ -9717,6 +9720,7 @@ exports[`Examples/Basic basic 1`] = `
                       <ul
                         class="base-menu__list js-menu__list main-nav__menu-list main-nav__menu-list--level-1"
                         id="example-header-navigation--key-1--submenu"
+                        role="list"
                       >
                         <li
                           class="base-menu__item main-nav__item main-nav__item--level-1"
@@ -9802,6 +9806,7 @@ exports[`Examples/Basic basic 1`] = `
                       <ul
                         class="base-menu__list js-menu__list main-nav__menu-list main-nav__menu-list--level-1"
                         id="example-header-navigation--key-2--submenu"
+                        role="list"
                       >
                         <li
                           class="base-menu__item main-nav__item main-nav__item--level-1"
@@ -10573,6 +10578,7 @@ exports[`Examples/Home home 1`] = `
                    
                   <ul
                     class="base-menu__list js-menu__list main-nav__menu-list main-nav__menu-list--level-0"
+                    role="list"
                   >
                     <li
                       class="base-menu__item main-nav__item main-nav__item--level-0"
@@ -10614,6 +10620,7 @@ exports[`Examples/Home home 1`] = `
                       <ul
                         class="base-menu__list js-menu__list main-nav__menu-list main-nav__menu-list--level-1"
                         id="example-header-navigation--key-0--submenu"
+                        role="list"
                       >
                         <li
                           class="base-menu__item main-nav__item main-nav__item--level-1"
@@ -10669,6 +10676,7 @@ exports[`Examples/Home home 1`] = `
                           <ul
                             class="base-menu__list js-menu__list main-nav__menu-list main-nav__menu-list--level-2"
                             id="example-header-navigation--key-0--key-1--submenu"
+                            role="list"
                           >
                             <li
                               class="base-menu__item main-nav__item main-nav__item--level-2"
@@ -10770,6 +10778,7 @@ exports[`Examples/Home home 1`] = `
                       <ul
                         class="base-menu__list js-menu__list main-nav__menu-list main-nav__menu-list--level-1"
                         id="example-header-navigation--key-1--submenu"
+                        role="list"
                       >
                         <li
                           class="base-menu__item main-nav__item main-nav__item--level-1"
@@ -10855,6 +10864,7 @@ exports[`Examples/Home home 1`] = `
                       <ul
                         class="base-menu__list js-menu__list main-nav__menu-list main-nav__menu-list--level-1"
                         id="example-header-navigation--key-2--submenu"
+                        role="list"
                       >
                         <li
                           class="base-menu__item main-nav__item main-nav__item--level-1"
@@ -56268,6 +56278,7 @@ exports[`src/components/header/header.component.yml CMS attributes 1`] = `
                
               <ul
                 class="base-menu__list js-menu__list main-nav__menu-list main-nav__menu-list--level-0"
+                role="list"
               >
                 <li
                   class="base-menu__item main-nav__item main-nav__item--level-0"
@@ -56311,6 +56322,7 @@ exports[`src/components/header/header.component.yml CMS attributes 1`] = `
                   <ul
                     class="base-menu__list js-menu__list main-nav__menu-list main-nav__menu-list--level-1"
                     id="site-header-navigation--key-collections--submenu"
+                    role="list"
                   >
                     <li
                       class="base-menu__item main-nav__item main-nav__item--level-1"
@@ -56598,6 +56610,7 @@ exports[`src/components/header/header.component.yml base_class = renamed 1`] = `
                
               <ul
                 class="base-menu__list js-menu__list main-nav__menu-list main-nav__menu-list--level-0"
+                role="list"
               >
                 <li
                   class="base-menu__item main-nav__item main-nav__item--level-0"
@@ -56641,6 +56654,7 @@ exports[`src/components/header/header.component.yml base_class = renamed 1`] = `
                   <ul
                     class="base-menu__list js-menu__list main-nav__menu-list main-nav__menu-list--level-1"
                     id="site-header-navigation--key-collections--submenu"
+                    role="list"
                   >
                     <li
                       class="base-menu__item main-nav__item main-nav__item--level-1"
@@ -56928,6 +56942,7 @@ exports[`src/components/header/header.component.yml blockname = parent 1`] = `
                
               <ul
                 class="base-menu__list js-menu__list main-nav__menu-list main-nav__menu-list--level-0"
+                role="list"
               >
                 <li
                   class="base-menu__item main-nav__item main-nav__item--level-0"
@@ -56971,6 +56986,7 @@ exports[`src/components/header/header.component.yml blockname = parent 1`] = `
                   <ul
                     class="base-menu__list js-menu__list main-nav__menu-list main-nav__menu-list--level-1"
                     id="site-header-navigation--key-collections--submenu"
+                    role="list"
                   >
                     <li
                       class="base-menu__item main-nav__item main-nav__item--level-1"
@@ -57259,6 +57275,7 @@ exports[`src/components/header/header.component.yml header__theme = "blue-plate"
                
               <ul
                 class="base-menu__list js-menu__list main-nav__menu-list main-nav__menu-list--level-0"
+                role="list"
               >
                 <li
                   class="base-menu__item main-nav__item main-nav__item--level-0"
@@ -57302,6 +57319,7 @@ exports[`src/components/header/header.component.yml header__theme = "blue-plate"
                   <ul
                     class="base-menu__list js-menu__list main-nav__menu-list main-nav__menu-list--level-1"
                     id="site-header-navigation--key-collections--submenu"
+                    role="list"
                   >
                     <li
                       class="base-menu__item main-nav__item main-nav__item--level-1"
@@ -57590,6 +57608,7 @@ exports[`src/components/header/header.component.yml header__theme = "cast-iron" 
                
               <ul
                 class="base-menu__list js-menu__list main-nav__menu-list main-nav__menu-list--level-0"
+                role="list"
               >
                 <li
                   class="base-menu__item main-nav__item main-nav__item--level-0"
@@ -57633,6 +57652,7 @@ exports[`src/components/header/header.component.yml header__theme = "cast-iron" 
                   <ul
                     class="base-menu__list js-menu__list main-nav__menu-list main-nav__menu-list--level-1"
                     id="site-header-navigation--key-collections--submenu"
+                    role="list"
                   >
                     <li
                       class="base-menu__item main-nav__item main-nav__item--level-1"
@@ -57921,6 +57941,7 @@ exports[`src/components/header/header.component.yml header__theme = "pilot-light
                
               <ul
                 class="base-menu__list js-menu__list main-nav__menu-list main-nav__menu-list--level-0"
+                role="list"
               >
                 <li
                   class="base-menu__item main-nav__item main-nav__item--level-0"
@@ -57964,6 +57985,7 @@ exports[`src/components/header/header.component.yml header__theme = "pilot-light
                   <ul
                     class="base-menu__list js-menu__list main-nav__menu-list main-nav__menu-list--level-1"
                     id="site-header-navigation--key-collections--submenu"
+                    role="list"
                   >
                     <li
                       class="base-menu__item main-nav__item main-nav__item--level-1"
@@ -58252,6 +58274,7 @@ exports[`src/components/header/header.component.yml header__theme = "sea-salt" 1
                
               <ul
                 class="base-menu__list js-menu__list main-nav__menu-list main-nav__menu-list--level-0"
+                role="list"
               >
                 <li
                   class="base-menu__item main-nav__item main-nav__item--level-0"
@@ -58295,6 +58318,7 @@ exports[`src/components/header/header.component.yml header__theme = "sea-salt" 1
                   <ul
                     class="base-menu__list js-menu__list main-nav__menu-list main-nav__menu-list--level-1"
                     id="site-header-navigation--key-collections--submenu"
+                    role="list"
                   >
                     <li
                       class="base-menu__item main-nav__item main-nav__item--level-1"
@@ -58582,6 +58606,7 @@ exports[`src/components/header/header.component.yml header__theme = null 1`] = `
                
               <ul
                 class="base-menu__list js-menu__list main-nav__menu-list main-nav__menu-list--level-0"
+                role="list"
               >
                 <li
                   class="base-menu__item main-nav__item main-nav__item--level-0"
@@ -58625,6 +58650,7 @@ exports[`src/components/header/header.component.yml header__theme = null 1`] = `
                   <ul
                     class="base-menu__list js-menu__list main-nav__menu-list main-nav__menu-list--level-1"
                     id="site-header-navigation--key-collections--submenu"
+                    role="list"
                   >
                     <li
                       class="base-menu__item main-nav__item main-nav__item--level-1"
@@ -58913,6 +58939,7 @@ exports[`src/components/header/header.component.yml header__theme__variation = "
                
               <ul
                 class="base-menu__list js-menu__list main-nav__menu-list main-nav__menu-list--level-0"
+                role="list"
               >
                 <li
                   class="base-menu__item main-nav__item main-nav__item--level-0"
@@ -58956,6 +58983,7 @@ exports[`src/components/header/header.component.yml header__theme__variation = "
                   <ul
                     class="base-menu__list js-menu__list main-nav__menu-list main-nav__menu-list--level-1"
                     id="site-header-navigation--key-collections--submenu"
+                    role="list"
                   >
                     <li
                       class="base-menu__item main-nav__item main-nav__item--level-1"
@@ -59244,6 +59272,7 @@ exports[`src/components/header/header.component.yml header__theme__variation = "
                
               <ul
                 class="base-menu__list js-menu__list main-nav__menu-list main-nav__menu-list--level-0"
+                role="list"
               >
                 <li
                   class="base-menu__item main-nav__item main-nav__item--level-0"
@@ -59287,6 +59316,7 @@ exports[`src/components/header/header.component.yml header__theme__variation = "
                   <ul
                     class="base-menu__list js-menu__list main-nav__menu-list main-nav__menu-list--level-1"
                     id="site-header-navigation--key-collections--submenu"
+                    role="list"
                   >
                     <li
                       class="base-menu__item main-nav__item main-nav__item--level-1"
@@ -59574,6 +59604,7 @@ exports[`src/components/header/header.component.yml header__theme__variation = n
                
               <ul
                 class="base-menu__list js-menu__list main-nav__menu-list main-nav__menu-list--level-0"
+                role="list"
               >
                 <li
                   class="base-menu__item main-nav__item main-nav__item--level-0"
@@ -59617,6 +59648,7 @@ exports[`src/components/header/header.component.yml header__theme__variation = n
                   <ul
                     class="base-menu__list js-menu__list main-nav__menu-list main-nav__menu-list--level-1"
                     id="site-header-navigation--key-collections--submenu"
+                    role="list"
                   >
                     <li
                       class="base-menu__item main-nav__item main-nav__item--level-1"
@@ -59904,6 +59936,7 @@ exports[`src/components/header/header.component.yml schema args 1`] = `
                
               <ul
                 class="base-menu__list js-menu__list main-nav__menu-list main-nav__menu-list--level-0"
+                role="list"
               >
                 <li
                   class="base-menu__item main-nav__item main-nav__item--level-0"
@@ -59947,6 +59980,7 @@ exports[`src/components/header/header.component.yml schema args 1`] = `
                   <ul
                     class="base-menu__list js-menu__list main-nav__menu-list main-nav__menu-list--level-1"
                     id="site-header-navigation--key-collections--submenu"
+                    role="list"
                   >
                     <li
                       class="base-menu__item main-nav__item main-nav__item--level-1"
@@ -70260,75 +70294,71 @@ exports[`src/components/navigation/base/base.component.yml CMS attributes 1`] = 
     data-cms-region="provided"
     id="cms-region"
   >
-    <div
-      class="base-menu__panel js-menu__root-panel menu__menu-list-wrapper menu__menu-list-wrapper--level-0"
-      id="library-resources--panel"
+    <ul
+      class="base-menu__list js-menu__list menu__menu-list menu__menu-list--level-0 navigation__list"
+      role="list"
     >
-       
-      <ul
-        class="base-menu__list js-menu__list menu__menu-list menu__menu-list--level-0"
+      <li
+        class="base-menu__item menu__item menu__item--level-0"
       >
-        <li
-          class="base-menu__item menu__item menu__item--level-0"
+        <div
+          class="base-menu__item-label menu__item-label"
         >
-          <div
-            class="base-menu__item-label menu__item-label"
+          <a
+            class="base-menu__link js-menu__link menu__link"
+            href="/catalog"
           >
-            <a
-              class="base-menu__link js-menu__link menu__link"
-              href="/catalog"
-            >
-              Catalog
-            </a>
-          </div>
-        </li>
-        <li
-          class="base-menu__item menu__item menu__item--level-0"
+            Catalog
+          </a>
+        </div>
+      </li>
+      <li
+        class="base-menu__item menu__item menu__item--level-0"
+      >
+        <div
+          class="base-menu__item-label menu__item-label"
         >
-          <div
-            class="base-menu__item-label menu__item-label"
+          <span
+            class="base-menu__label js-menu__fallback-label menu__placeholder"
           >
-            <span
-              class="base-menu__label js-menu__fallback-label menu__placeholder"
-            >
-              Accounts
-            </span>
-          </div>
-          <ul
-            class="base-menu__list js-menu__list menu__menu-list menu__menu-list--level-1"
+            Accounts
+          </span>
+        </div>
+        <ul
+          class="base-menu__list js-menu__list menu__menu-list menu__menu-list--level-1"
+          role="list"
+        >
+          <li
+            class="base-menu__item menu__item menu__item--level-1"
           >
-            <li
-              class="base-menu__item menu__item menu__item--level-1"
+            <div
+              class="base-menu__item-label menu__item-label"
             >
-              <div
-                class="base-menu__item-label menu__item-label"
+              <a
+                class="base-menu__link js-menu__link menu__link"
+                href="/loans/renew"
               >
-                <a
-                  class="base-menu__link js-menu__link menu__link"
-                  href="/loans/renew"
-                >
-                  Renew loans
-                </a>
-              </div>
-            </li>
-            <li
-              class="base-menu__item menu__item menu__item--level-1"
+                Renew loans
+              </a>
+            </div>
+          </li>
+          <li
+            class="base-menu__item menu__item menu__item--level-1"
+          >
+            <div
+              class="base-menu__item-label menu__item-label"
             >
-              <div
-                class="base-menu__item-label menu__item-label"
+              <a
+                class="base-menu__link js-menu__link menu__link"
+                href="/card"
               >
-                <a
-                  class="base-menu__link js-menu__link menu__link"
-                  href="/card"
-                >
-                  Get a library card
-                </a>
-              </div>
-            </li>
-          </ul>
-        </li>
-      </ul>
-    </div>
+                Get a library card
+              </a>
+            </div>
+          </li>
+        </ul>
+      </li>
+    </ul>
   </nav>
 </DocumentFragment>
 `;
@@ -70340,75 +70370,71 @@ exports[`src/components/navigation/base/base.component.yml base__list_type = "ol
     class="base-menu js-menu menu"
     id="library-resources"
   >
-    <div
-      class="base-menu__panel js-menu__root-panel menu__menu-list-wrapper menu__menu-list-wrapper--level-0"
-      id="library-resources--panel"
+    <ol
+      class="base-menu__list js-menu__list menu__menu-list menu__menu-list--level-0 navigation__list"
+      role="list"
     >
-       
-      <ol
-        class="base-menu__list js-menu__list menu__menu-list menu__menu-list--level-0"
+      <li
+        class="base-menu__item menu__item menu__item--level-0"
       >
-        <li
-          class="base-menu__item menu__item menu__item--level-0"
+        <div
+          class="base-menu__item-label menu__item-label"
         >
-          <div
-            class="base-menu__item-label menu__item-label"
+          <a
+            class="base-menu__link js-menu__link menu__link"
+            href="/catalog"
           >
-            <a
-              class="base-menu__link js-menu__link menu__link"
-              href="/catalog"
-            >
-              Catalog
-            </a>
-          </div>
-        </li>
-        <li
-          class="base-menu__item menu__item menu__item--level-0"
+            Catalog
+          </a>
+        </div>
+      </li>
+      <li
+        class="base-menu__item menu__item menu__item--level-0"
+      >
+        <div
+          class="base-menu__item-label menu__item-label"
         >
-          <div
-            class="base-menu__item-label menu__item-label"
+          <span
+            class="base-menu__label js-menu__fallback-label menu__placeholder"
           >
-            <span
-              class="base-menu__label js-menu__fallback-label menu__placeholder"
-            >
-              Accounts
-            </span>
-          </div>
-          <ul
-            class="base-menu__list js-menu__list menu__menu-list menu__menu-list--level-1"
+            Accounts
+          </span>
+        </div>
+        <ul
+          class="base-menu__list js-menu__list menu__menu-list menu__menu-list--level-1"
+          role="list"
+        >
+          <li
+            class="base-menu__item menu__item menu__item--level-1"
           >
-            <li
-              class="base-menu__item menu__item menu__item--level-1"
+            <div
+              class="base-menu__item-label menu__item-label"
             >
-              <div
-                class="base-menu__item-label menu__item-label"
+              <a
+                class="base-menu__link js-menu__link menu__link"
+                href="/loans/renew"
               >
-                <a
-                  class="base-menu__link js-menu__link menu__link"
-                  href="/loans/renew"
-                >
-                  Renew loans
-                </a>
-              </div>
-            </li>
-            <li
-              class="base-menu__item menu__item menu__item--level-1"
+                Renew loans
+              </a>
+            </div>
+          </li>
+          <li
+            class="base-menu__item menu__item menu__item--level-1"
+          >
+            <div
+              class="base-menu__item-label menu__item-label"
             >
-              <div
-                class="base-menu__item-label menu__item-label"
+              <a
+                class="base-menu__link js-menu__link menu__link"
+                href="/card"
               >
-                <a
-                  class="base-menu__link js-menu__link menu__link"
-                  href="/card"
-                >
-                  Get a library card
-                </a>
-              </div>
-            </li>
-          </ul>
-        </li>
-      </ol>
-    </div>
+                Get a library card
+              </a>
+            </div>
+          </li>
+        </ul>
+      </li>
+    </ol>
   </nav>
 </DocumentFragment>
 `;
@@ -70420,75 +70446,71 @@ exports[`src/components/navigation/base/base.component.yml base__list_type = "ul
     class="base-menu js-menu menu"
     id="library-resources"
   >
-    <div
-      class="base-menu__panel js-menu__root-panel menu__menu-list-wrapper menu__menu-list-wrapper--level-0"
-      id="library-resources--panel"
+    <ul
+      class="base-menu__list js-menu__list menu__menu-list menu__menu-list--level-0 navigation__list"
+      role="list"
     >
-       
-      <ul
-        class="base-menu__list js-menu__list menu__menu-list menu__menu-list--level-0"
+      <li
+        class="base-menu__item menu__item menu__item--level-0"
       >
-        <li
-          class="base-menu__item menu__item menu__item--level-0"
+        <div
+          class="base-menu__item-label menu__item-label"
         >
-          <div
-            class="base-menu__item-label menu__item-label"
+          <a
+            class="base-menu__link js-menu__link menu__link"
+            href="/catalog"
           >
-            <a
-              class="base-menu__link js-menu__link menu__link"
-              href="/catalog"
-            >
-              Catalog
-            </a>
-          </div>
-        </li>
-        <li
-          class="base-menu__item menu__item menu__item--level-0"
+            Catalog
+          </a>
+        </div>
+      </li>
+      <li
+        class="base-menu__item menu__item menu__item--level-0"
+      >
+        <div
+          class="base-menu__item-label menu__item-label"
         >
-          <div
-            class="base-menu__item-label menu__item-label"
+          <span
+            class="base-menu__label js-menu__fallback-label menu__placeholder"
           >
-            <span
-              class="base-menu__label js-menu__fallback-label menu__placeholder"
-            >
-              Accounts
-            </span>
-          </div>
-          <ul
-            class="base-menu__list js-menu__list menu__menu-list menu__menu-list--level-1"
+            Accounts
+          </span>
+        </div>
+        <ul
+          class="base-menu__list js-menu__list menu__menu-list menu__menu-list--level-1"
+          role="list"
+        >
+          <li
+            class="base-menu__item menu__item menu__item--level-1"
           >
-            <li
-              class="base-menu__item menu__item menu__item--level-1"
+            <div
+              class="base-menu__item-label menu__item-label"
             >
-              <div
-                class="base-menu__item-label menu__item-label"
+              <a
+                class="base-menu__link js-menu__link menu__link"
+                href="/loans/renew"
               >
-                <a
-                  class="base-menu__link js-menu__link menu__link"
-                  href="/loans/renew"
-                >
-                  Renew loans
-                </a>
-              </div>
-            </li>
-            <li
-              class="base-menu__item menu__item menu__item--level-1"
+                Renew loans
+              </a>
+            </div>
+          </li>
+          <li
+            class="base-menu__item menu__item menu__item--level-1"
+          >
+            <div
+              class="base-menu__item-label menu__item-label"
             >
-              <div
-                class="base-menu__item-label menu__item-label"
+              <a
+                class="base-menu__link js-menu__link menu__link"
+                href="/card"
               >
-                <a
-                  class="base-menu__link js-menu__link menu__link"
-                  href="/card"
-                >
-                  Get a library card
-                </a>
-              </div>
-            </li>
-          </ul>
-        </li>
-      </ul>
-    </div>
+                Get a library card
+              </a>
+            </div>
+          </li>
+        </ul>
+      </li>
+    </ul>
   </nav>
 </DocumentFragment>
 `;
@@ -70500,75 +70522,71 @@ exports[`src/components/navigation/base/base.component.yml base__list_type = nul
     class="base-menu js-menu menu"
     id="library-resources"
   >
-    <div
-      class="base-menu__panel js-menu__root-panel menu__menu-list-wrapper menu__menu-list-wrapper--level-0"
-      id="library-resources--panel"
+    <ul
+      class="base-menu__list js-menu__list menu__menu-list menu__menu-list--level-0 navigation__list"
+      role="list"
     >
-       
-      <ul
-        class="base-menu__list js-menu__list menu__menu-list menu__menu-list--level-0"
+      <li
+        class="base-menu__item menu__item menu__item--level-0"
       >
-        <li
-          class="base-menu__item menu__item menu__item--level-0"
+        <div
+          class="base-menu__item-label menu__item-label"
         >
-          <div
-            class="base-menu__item-label menu__item-label"
+          <a
+            class="base-menu__link js-menu__link menu__link"
+            href="/catalog"
           >
-            <a
-              class="base-menu__link js-menu__link menu__link"
-              href="/catalog"
-            >
-              Catalog
-            </a>
-          </div>
-        </li>
-        <li
-          class="base-menu__item menu__item menu__item--level-0"
+            Catalog
+          </a>
+        </div>
+      </li>
+      <li
+        class="base-menu__item menu__item menu__item--level-0"
+      >
+        <div
+          class="base-menu__item-label menu__item-label"
         >
-          <div
-            class="base-menu__item-label menu__item-label"
+          <span
+            class="base-menu__label js-menu__fallback-label menu__placeholder"
           >
-            <span
-              class="base-menu__label js-menu__fallback-label menu__placeholder"
-            >
-              Accounts
-            </span>
-          </div>
-          <ul
-            class="base-menu__list js-menu__list menu__menu-list menu__menu-list--level-1"
+            Accounts
+          </span>
+        </div>
+        <ul
+          class="base-menu__list js-menu__list menu__menu-list menu__menu-list--level-1"
+          role="list"
+        >
+          <li
+            class="base-menu__item menu__item menu__item--level-1"
           >
-            <li
-              class="base-menu__item menu__item menu__item--level-1"
+            <div
+              class="base-menu__item-label menu__item-label"
             >
-              <div
-                class="base-menu__item-label menu__item-label"
+              <a
+                class="base-menu__link js-menu__link menu__link"
+                href="/loans/renew"
               >
-                <a
-                  class="base-menu__link js-menu__link menu__link"
-                  href="/loans/renew"
-                >
-                  Renew loans
-                </a>
-              </div>
-            </li>
-            <li
-              class="base-menu__item menu__item menu__item--level-1"
+                Renew loans
+              </a>
+            </div>
+          </li>
+          <li
+            class="base-menu__item menu__item menu__item--level-1"
+          >
+            <div
+              class="base-menu__item-label menu__item-label"
             >
-              <div
-                class="base-menu__item-label menu__item-label"
+              <a
+                class="base-menu__link js-menu__link menu__link"
+                href="/card"
               >
-                <a
-                  class="base-menu__link js-menu__link menu__link"
-                  href="/card"
-                >
-                  Get a library card
-                </a>
-              </div>
-            </li>
-          </ul>
-        </li>
-      </ul>
-    </div>
+                Get a library card
+              </a>
+            </div>
+          </li>
+        </ul>
+      </li>
+    </ul>
   </nav>
 </DocumentFragment>
 `;
@@ -70580,75 +70598,71 @@ exports[`src/components/navigation/base/base.component.yml base_class = renamed 
     class="base-menu js-menu renamed"
     id="library-resources"
   >
-    <div
-      class="base-menu__panel js-menu__root-panel renamed__menu-list-wrapper renamed__menu-list-wrapper--level-0"
-      id="library-resources--panel"
+    <ul
+      class="base-menu__list js-menu__list navigation__list renamed__menu-list renamed__menu-list--level-0"
+      role="list"
     >
-       
-      <ul
-        class="base-menu__list js-menu__list renamed__menu-list renamed__menu-list--level-0"
+      <li
+        class="base-menu__item renamed__item renamed__item--level-0"
       >
-        <li
-          class="base-menu__item renamed__item renamed__item--level-0"
+        <div
+          class="base-menu__item-label renamed__item-label"
         >
-          <div
-            class="base-menu__item-label renamed__item-label"
+          <a
+            class="base-menu__link js-menu__link renamed__link"
+            href="/catalog"
           >
-            <a
-              class="base-menu__link js-menu__link renamed__link"
-              href="/catalog"
-            >
-              Catalog
-            </a>
-          </div>
-        </li>
-        <li
-          class="base-menu__item renamed__item renamed__item--level-0"
+            Catalog
+          </a>
+        </div>
+      </li>
+      <li
+        class="base-menu__item renamed__item renamed__item--level-0"
+      >
+        <div
+          class="base-menu__item-label renamed__item-label"
         >
-          <div
-            class="base-menu__item-label renamed__item-label"
+          <span
+            class="base-menu__label js-menu__fallback-label renamed__placeholder"
           >
-            <span
-              class="base-menu__label js-menu__fallback-label renamed__placeholder"
-            >
-              Accounts
-            </span>
-          </div>
-          <ul
-            class="base-menu__list js-menu__list renamed__menu-list renamed__menu-list--level-1"
+            Accounts
+          </span>
+        </div>
+        <ul
+          class="base-menu__list js-menu__list renamed__menu-list renamed__menu-list--level-1"
+          role="list"
+        >
+          <li
+            class="base-menu__item renamed__item renamed__item--level-1"
           >
-            <li
-              class="base-menu__item renamed__item renamed__item--level-1"
+            <div
+              class="base-menu__item-label renamed__item-label"
             >
-              <div
-                class="base-menu__item-label renamed__item-label"
+              <a
+                class="base-menu__link js-menu__link renamed__link"
+                href="/loans/renew"
               >
-                <a
-                  class="base-menu__link js-menu__link renamed__link"
-                  href="/loans/renew"
-                >
-                  Renew loans
-                </a>
-              </div>
-            </li>
-            <li
-              class="base-menu__item renamed__item renamed__item--level-1"
+                Renew loans
+              </a>
+            </div>
+          </li>
+          <li
+            class="base-menu__item renamed__item renamed__item--level-1"
+          >
+            <div
+              class="base-menu__item-label renamed__item-label"
             >
-              <div
-                class="base-menu__item-label renamed__item-label"
+              <a
+                class="base-menu__link js-menu__link renamed__link"
+                href="/card"
               >
-                <a
-                  class="base-menu__link js-menu__link renamed__link"
-                  href="/card"
-                >
-                  Get a library card
-                </a>
-              </div>
-            </li>
-          </ul>
-        </li>
-      </ul>
-    </div>
+                Get a library card
+              </a>
+            </div>
+          </li>
+        </ul>
+      </li>
+    </ul>
   </nav>
 </DocumentFragment>
 `;
@@ -70660,75 +70674,71 @@ exports[`src/components/navigation/base/base.component.yml blockname = parent 1`
     class="base-menu js-menu menu parent__menu"
     id="library-resources"
   >
-    <div
-      class="base-menu__panel js-menu__root-panel menu__menu-list-wrapper menu__menu-list-wrapper--level-0"
-      id="library-resources--panel"
+    <ul
+      class="base-menu__list js-menu__list menu__menu-list menu__menu-list--level-0 navigation__list"
+      role="list"
     >
-       
-      <ul
-        class="base-menu__list js-menu__list menu__menu-list menu__menu-list--level-0"
+      <li
+        class="base-menu__item menu__item menu__item--level-0"
       >
-        <li
-          class="base-menu__item menu__item menu__item--level-0"
+        <div
+          class="base-menu__item-label menu__item-label"
         >
-          <div
-            class="base-menu__item-label menu__item-label"
+          <a
+            class="base-menu__link js-menu__link menu__link"
+            href="/catalog"
           >
-            <a
-              class="base-menu__link js-menu__link menu__link"
-              href="/catalog"
-            >
-              Catalog
-            </a>
-          </div>
-        </li>
-        <li
-          class="base-menu__item menu__item menu__item--level-0"
+            Catalog
+          </a>
+        </div>
+      </li>
+      <li
+        class="base-menu__item menu__item menu__item--level-0"
+      >
+        <div
+          class="base-menu__item-label menu__item-label"
         >
-          <div
-            class="base-menu__item-label menu__item-label"
+          <span
+            class="base-menu__label js-menu__fallback-label menu__placeholder"
           >
-            <span
-              class="base-menu__label js-menu__fallback-label menu__placeholder"
-            >
-              Accounts
-            </span>
-          </div>
-          <ul
-            class="base-menu__list js-menu__list menu__menu-list menu__menu-list--level-1"
+            Accounts
+          </span>
+        </div>
+        <ul
+          class="base-menu__list js-menu__list menu__menu-list menu__menu-list--level-1"
+          role="list"
+        >
+          <li
+            class="base-menu__item menu__item menu__item--level-1"
           >
-            <li
-              class="base-menu__item menu__item menu__item--level-1"
+            <div
+              class="base-menu__item-label menu__item-label"
             >
-              <div
-                class="base-menu__item-label menu__item-label"
+              <a
+                class="base-menu__link js-menu__link menu__link"
+                href="/loans/renew"
               >
-                <a
-                  class="base-menu__link js-menu__link menu__link"
-                  href="/loans/renew"
-                >
-                  Renew loans
-                </a>
-              </div>
-            </li>
-            <li
-              class="base-menu__item menu__item menu__item--level-1"
+                Renew loans
+              </a>
+            </div>
+          </li>
+          <li
+            class="base-menu__item menu__item menu__item--level-1"
+          >
+            <div
+              class="base-menu__item-label menu__item-label"
             >
-              <div
-                class="base-menu__item-label menu__item-label"
+              <a
+                class="base-menu__link js-menu__link menu__link"
+                href="/card"
               >
-                <a
-                  class="base-menu__link js-menu__link menu__link"
-                  href="/card"
-                >
-                  Get a library card
-                </a>
-              </div>
-            </li>
-          </ul>
-        </li>
-      </ul>
-    </div>
+                Get a library card
+              </a>
+            </div>
+          </li>
+        </ul>
+      </li>
+    </ul>
   </nav>
 </DocumentFragment>
 `;
@@ -70740,75 +70750,71 @@ exports[`src/components/navigation/base/base.component.yml schema args 1`] = `
     class="base-menu js-menu menu"
     id="library-resources"
   >
-    <div
-      class="base-menu__panel js-menu__root-panel menu__menu-list-wrapper menu__menu-list-wrapper--level-0"
-      id="library-resources--panel"
+    <ul
+      class="base-menu__list js-menu__list menu__menu-list menu__menu-list--level-0 navigation__list"
+      role="list"
     >
-       
-      <ul
-        class="base-menu__list js-menu__list menu__menu-list menu__menu-list--level-0"
+      <li
+        class="base-menu__item menu__item menu__item--level-0"
       >
-        <li
-          class="base-menu__item menu__item menu__item--level-0"
+        <div
+          class="base-menu__item-label menu__item-label"
         >
-          <div
-            class="base-menu__item-label menu__item-label"
+          <a
+            class="base-menu__link js-menu__link menu__link"
+            href="/catalog"
           >
-            <a
-              class="base-menu__link js-menu__link menu__link"
-              href="/catalog"
-            >
-              Catalog
-            </a>
-          </div>
-        </li>
-        <li
-          class="base-menu__item menu__item menu__item--level-0"
+            Catalog
+          </a>
+        </div>
+      </li>
+      <li
+        class="base-menu__item menu__item menu__item--level-0"
+      >
+        <div
+          class="base-menu__item-label menu__item-label"
         >
-          <div
-            class="base-menu__item-label menu__item-label"
+          <span
+            class="base-menu__label js-menu__fallback-label menu__placeholder"
           >
-            <span
-              class="base-menu__label js-menu__fallback-label menu__placeholder"
-            >
-              Accounts
-            </span>
-          </div>
-          <ul
-            class="base-menu__list js-menu__list menu__menu-list menu__menu-list--level-1"
+            Accounts
+          </span>
+        </div>
+        <ul
+          class="base-menu__list js-menu__list menu__menu-list menu__menu-list--level-1"
+          role="list"
+        >
+          <li
+            class="base-menu__item menu__item menu__item--level-1"
           >
-            <li
-              class="base-menu__item menu__item menu__item--level-1"
+            <div
+              class="base-menu__item-label menu__item-label"
             >
-              <div
-                class="base-menu__item-label menu__item-label"
+              <a
+                class="base-menu__link js-menu__link menu__link"
+                href="/loans/renew"
               >
-                <a
-                  class="base-menu__link js-menu__link menu__link"
-                  href="/loans/renew"
-                >
-                  Renew loans
-                </a>
-              </div>
-            </li>
-            <li
-              class="base-menu__item menu__item menu__item--level-1"
+                Renew loans
+              </a>
+            </div>
+          </li>
+          <li
+            class="base-menu__item menu__item menu__item--level-1"
+          >
+            <div
+              class="base-menu__item-label menu__item-label"
             >
-              <div
-                class="base-menu__item-label menu__item-label"
+              <a
+                class="base-menu__link js-menu__link menu__link"
+                href="/card"
               >
-                <a
-                  class="base-menu__link js-menu__link menu__link"
-                  href="/card"
-                >
-                  Get a library card
-                </a>
-              </div>
-            </li>
-          </ul>
-        </li>
-      </ul>
-    </div>
+                Get a library card
+              </a>
+            </div>
+          </li>
+        </ul>
+      </li>
+    </ul>
   </nav>
 </DocumentFragment>
 `;
@@ -71144,6 +71150,7 @@ exports[`src/components/navigation/main/main.component.yml CMS attributes 1`] = 
        
       <ul
         class="base-menu__list js-menu__list main-nav__menu-list main-nav__menu-list--level-0"
+        role="list"
       >
         <li
           class="base-menu__item main-nav__item main-nav__item--level-0"
@@ -71187,6 +71194,7 @@ exports[`src/components/navigation/main/main.component.yml CMS attributes 1`] = 
           <ul
             class="base-menu__list js-menu__list main-nav__menu-list main-nav__menu-list--level-1"
             id="main-nav--key-visit--submenu"
+            role="list"
           >
             <li
               class="base-menu__item main-nav__item main-nav__item--level-1"
@@ -71258,6 +71266,7 @@ exports[`src/components/navigation/main/main.component.yml CMS attributes 1`] = 
           <ul
             class="base-menu__list js-menu__list main-nav__menu-list main-nav__menu-list--level-1"
             id="main-nav--key-borrow--submenu"
+            role="list"
           >
             <li
               class="base-menu__item main-nav__item main-nav__item--level-1"
@@ -71315,6 +71324,7 @@ exports[`src/components/navigation/main/main.component.yml CMS attributes 1`] = 
               <ul
                 class="base-menu__list js-menu__list main-nav__menu-list main-nav__menu-list--level-2"
                 id="main-nav--key-borrow--key-renew--submenu"
+                role="list"
               >
                 <li
                   class="base-menu__item main-nav__item main-nav__item--level-2"
@@ -71408,6 +71418,7 @@ exports[`src/components/navigation/main/main.component.yml base_class = renamed 
        
       <ul
         class="base-menu__list js-menu__list renamed__menu-list renamed__menu-list--level-0"
+        role="list"
       >
         <li
           class="base-menu__item renamed__item renamed__item--level-0"
@@ -71451,6 +71462,7 @@ exports[`src/components/navigation/main/main.component.yml base_class = renamed 
           <ul
             class="base-menu__list js-menu__list renamed__menu-list renamed__menu-list--level-1"
             id="main-nav--key-visit--submenu"
+            role="list"
           >
             <li
               class="base-menu__item renamed__item renamed__item--level-1"
@@ -71522,6 +71534,7 @@ exports[`src/components/navigation/main/main.component.yml base_class = renamed 
           <ul
             class="base-menu__list js-menu__list renamed__menu-list renamed__menu-list--level-1"
             id="main-nav--key-borrow--submenu"
+            role="list"
           >
             <li
               class="base-menu__item renamed__item renamed__item--level-1"
@@ -71579,6 +71592,7 @@ exports[`src/components/navigation/main/main.component.yml base_class = renamed 
               <ul
                 class="base-menu__list js-menu__list renamed__menu-list renamed__menu-list--level-2"
                 id="main-nav--key-borrow--key-renew--submenu"
+                role="list"
               >
                 <li
                   class="base-menu__item renamed__item renamed__item--level-2"
@@ -71672,6 +71686,7 @@ exports[`src/components/navigation/main/main.component.yml blockname = parent 1`
        
       <ul
         class="base-menu__list js-menu__list main-nav__menu-list main-nav__menu-list--level-0"
+        role="list"
       >
         <li
           class="base-menu__item main-nav__item main-nav__item--level-0"
@@ -71715,6 +71730,7 @@ exports[`src/components/navigation/main/main.component.yml blockname = parent 1`
           <ul
             class="base-menu__list js-menu__list main-nav__menu-list main-nav__menu-list--level-1"
             id="main-nav--key-visit--submenu"
+            role="list"
           >
             <li
               class="base-menu__item main-nav__item main-nav__item--level-1"
@@ -71786,6 +71802,7 @@ exports[`src/components/navigation/main/main.component.yml blockname = parent 1`
           <ul
             class="base-menu__list js-menu__list main-nav__menu-list main-nav__menu-list--level-1"
             id="main-nav--key-borrow--submenu"
+            role="list"
           >
             <li
               class="base-menu__item main-nav__item main-nav__item--level-1"
@@ -71843,6 +71860,7 @@ exports[`src/components/navigation/main/main.component.yml blockname = parent 1`
               <ul
                 class="base-menu__list js-menu__list main-nav__menu-list main-nav__menu-list--level-2"
                 id="main-nav--key-borrow--key-renew--submenu"
+                role="list"
               >
                 <li
                   class="base-menu__item main-nav__item main-nav__item--level-2"
@@ -71936,6 +71954,7 @@ exports[`src/components/navigation/main/main.component.yml schema args 1`] = `
        
       <ul
         class="base-menu__list js-menu__list main-nav__menu-list main-nav__menu-list--level-0"
+        role="list"
       >
         <li
           class="base-menu__item main-nav__item main-nav__item--level-0"
@@ -71979,6 +71998,7 @@ exports[`src/components/navigation/main/main.component.yml schema args 1`] = `
           <ul
             class="base-menu__list js-menu__list main-nav__menu-list main-nav__menu-list--level-1"
             id="main-nav--key-visit--submenu"
+            role="list"
           >
             <li
               class="base-menu__item main-nav__item main-nav__item--level-1"
@@ -72050,6 +72070,7 @@ exports[`src/components/navigation/main/main.component.yml schema args 1`] = `
           <ul
             class="base-menu__list js-menu__list main-nav__menu-list main-nav__menu-list--level-1"
             id="main-nav--key-borrow--submenu"
+            role="list"
           >
             <li
               class="base-menu__item main-nav__item main-nav__item--level-1"
@@ -72107,6 +72128,7 @@ exports[`src/components/navigation/main/main.component.yml schema args 1`] = `
               <ul
                 class="base-menu__list js-menu__list main-nav__menu-list main-nav__menu-list--level-2"
                 id="main-nav--key-borrow--key-renew--submenu"
+                role="list"
               >
                 <li
                   class="base-menu__item main-nav__item main-nav__item--level-2"

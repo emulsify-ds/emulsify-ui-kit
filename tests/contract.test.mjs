@@ -4,7 +4,15 @@
 
 import assert from 'node:assert/strict';
 import { globSync, readdirSync, readFileSync } from 'node:fs';
-import { basename, dirname, join, relative, resolve, sep } from 'node:path';
+import {
+  basename,
+  dirname,
+  join,
+  posix,
+  relative,
+  resolve,
+  sep,
+} from 'node:path';
 import test from 'node:test';
 import { load as parseYaml } from 'js-yaml';
 import scss from 'postcss-scss';
@@ -110,6 +118,8 @@ function checkSchemaMetadata(schema, file, issue) {
 
   if (isText(schema.name) && !isTitleCase(schema.name))
     issue('use title case for the schema name');
+  if (Object.hasOwn(schema, 'noUi') && typeof schema.noUi !== 'boolean')
+    issue('set noUi to a boolean');
 
   for (const { key, path, value } of yamlEntries(schema)) {
     if (
@@ -203,6 +213,7 @@ function checkSchema(source, block, file, issue, needsBehaviorLibraries) {
   }
   if (needsBehaviorLibraries) checkBehaviorLibraries(schema, issue);
   return {
+    schema,
     props: Object.keys(isMapping(props) ? props : {}),
     slots: Object.keys(isMapping(slots) ? slots : {}),
     baseClass: props[`${block}__base_class`]?.default,
@@ -511,6 +522,60 @@ function checkComponentFile(file, issue) {
   }
 }
 
+const storyFilePattern = /\.stories\.[cm]?[jt]sx?$/;
+const isBehaviorScript = (file) =>
+  javascriptPattern.test(file) &&
+  !/\.(?:stories|docs|test|spec)\.[^.]+$/.test(file);
+
+function checkStoryFiles(files, story, noUi, record) {
+  if (noUi) {
+    for (const file of files.filter((file) => storyFilePattern.test(file))) {
+      record(file, 'remove the story for the internal component (noUi: true)');
+    }
+  } else if (!files.includes(story)) {
+    record(story, 'missing required file');
+  }
+}
+
+function checkDrupalAssets(files, name, overrides, record) {
+  const styles = new Set(
+    Object.values(overrides?.css ?? {})
+      .flatMap((category) => Object.keys(category ?? {}))
+      .map((file) => posix.normalize(file)),
+  );
+  const scripts = new Set(
+    Object.keys(overrides?.js ?? {}).map((file) => posix.normalize(file)),
+  );
+  for (const file of files) {
+    if (
+      file.split('/').includes('examples') ||
+      basename(file).startsWith('sb-')
+    )
+      continue;
+
+    const isStyle =
+      stylesheetPattern.test(file) && !basename(file).startsWith('_');
+    if (!isStyle && !isBehaviorScript(file)) continue;
+
+    const extension = isStyle ? 'css' : 'js';
+    const compiled = file.replace(
+      isStyle ? /\.scss$/ : /\.jsx$/,
+      `.${extension}`,
+    );
+    const explicit = isStyle ? styles : scripts;
+    const discovered = `${name}.${extension}`;
+    // Drupal replaces an auto-discovered asset group when the metadata lists its own files.
+    if (explicit.size ? explicit.has(compiled) : compiled === discovered)
+      continue;
+
+    const rename = explicit.size ? '' : `Name it ${discovered} or `;
+    record(
+      file,
+      `Drupal will not attach ${compiled}. ${rename}list it in libraryOverrides.${extension}.`,
+    );
+  }
+}
+
 function checkComponent(path, schemas, expectedSchema, componentDirectories) {
   const name = basename(path);
   const issues = [];
@@ -532,11 +597,9 @@ function checkComponent(path, schemas, expectedSchema, componentDirectories) {
   const expectedTwig = `${name}.twig`;
   const docs = `${name}.docs.js`;
   const stories = `${name}.stories.js`;
-  const isBehaviorScript = (file) =>
-    javascriptPattern.test(file) &&
-    !/\.(?:stories|docs|test|spec)\.[^.]+$/.test(file);
+  const isComponent = expectedSchema.endsWith(schemaSuffix);
   const hasBehavior = files.some(isBehaviorScript);
-  for (const file of [expectedSchema, expectedTwig, docs, stories]) {
+  for (const file of [expectedSchema, expectedTwig, docs]) {
     if (!files.includes(file) && !schemas.includes(file))
       record(file)('missing required file');
   }
@@ -545,6 +608,7 @@ function checkComponent(path, schemas, expectedSchema, componentDirectories) {
   const slots = [];
   const props = new Set();
   let baseClass;
+  let metadata;
   for (const schema of schemas) {
     if (schema !== expectedSchema)
       record(schema)(`metadata must be named ${expectedSchema}`);
@@ -553,15 +617,30 @@ function checkComponent(path, schemas, expectedSchema, componentDirectories) {
       name.replaceAll('-', '_'),
       posixPath(relative(root, join(path, schema))),
       record(schema),
-      schema === expectedSchema && schema.endsWith(schemaSuffix) && hasBehavior,
+      schema === expectedSchema && isComponent && hasBehavior,
     );
     if (schema === expectedSchema) {
       names.push(...declared.props, ...declared.slots);
       for (const prop of declared.props) props.add(prop);
       slots.push(...declared.slots);
       baseClass = declared.baseClass;
+      metadata = declared.schema;
     }
   }
+  const recordFile = (file, message) => record(file)(message);
+  checkStoryFiles(
+    files,
+    stories,
+    isComponent && metadata?.noUi === true,
+    recordFile,
+  );
+  if (isComponent)
+    checkDrupalAssets(
+      files.map(posixPath),
+      name,
+      metadata?.libraryOverrides,
+      recordFile,
+    );
 
   for (const file of files) {
     const issue = record(file);
@@ -900,6 +979,14 @@ test('markup contract fixtures', async (context) => {
   );
   const checks = {
     componentFiles: ({ file }, record) => checkComponentFile(file, record),
+    storyFiles: ({ files, noUi }, record) =>
+      checkStoryFiles(files, 'example.stories.js', noUi, (file, issue) =>
+        record(`${file}: ${issue}`),
+      ),
+    drupalAssets: ({ files, overrides }, record) =>
+      checkDrupalAssets(files, 'example', overrides, (file, issue) =>
+        record(`${file}: ${issue}`),
+      ),
     overview: ({ source, alternatives }, record) =>
       checkOverviewAlternatives(source, alternatives, record),
     openingComments: ({ source, names }, record) =>

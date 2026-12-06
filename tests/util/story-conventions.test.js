@@ -2,8 +2,9 @@
  * @file Verifies the controls and rendered variants of component and layout stories.
  */
 
-import { globSync } from 'node:fs';
-import { resolve } from 'node:path';
+import { globSync, readFileSync } from 'node:fs';
+import { dirname, resolve } from 'node:path';
+import { load as parseYaml } from 'js-yaml';
 import { storyNameFromExport, toId } from 'storybook/internal/csf';
 import {
   mockStoryModules,
@@ -26,7 +27,6 @@ const lowercaseWords = new Set([
   'with',
 ]);
 const navigationNames = {
-  Base: 'Base Menu',
   Main: 'Main Menu',
   Social: 'Social Navigation',
 };
@@ -80,6 +80,20 @@ const storyFiles = globSync('src/{components,layout}/**/*.stories.js', {
   cwd: root,
   exclude: ['**/examples/**'],
 }).sort();
+const internalComponents = globSync('src/components/**/*.component.yml', {
+  cwd: root,
+})
+  .filter(
+    (file) =>
+      parseYaml(readFileSync(resolve(root, file), 'utf8')).noUi === true,
+  )
+  .map((file) => dirname(file));
+
+test('internal components have no Storybook stories', () => {
+  expect(
+    storyFiles.filter((file) => internalComponents.includes(dirname(file))),
+  ).toEqual([]);
+});
 
 for (const file of storyFiles) {
   const { default: meta, ...stories } = await import(resolve(root, file));
