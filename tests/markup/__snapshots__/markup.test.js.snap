@@ -75449,17 +75449,20 @@ exports[`src/components/offcanvas/offcanvas.component.yml CMS attributes 1`] = `
       <div
         class="offcanvas__content"
       >
-        <p>
-          The workshop starts at 10 a.m. Bring a notebook.
-        </p>
-        <p>
-          <a
-            href="/workshops"
-          >
-            Browse other workshops
-          </a>
-        </p>
-         
+        <div
+          class="offcanvas__text"
+        >
+          <p>
+            The workshop starts at 10 a.m. Bring a notebook.
+          </p>
+          <p>
+            <a
+              href="/workshops"
+            >
+              Browse other workshops
+            </a>
+          </p>
+        </div>
       </div>
     </dialog>
   </div>
@@ -75528,17 +75531,20 @@ exports[`src/components/offcanvas/offcanvas.component.yml base_class = renamed 1
       <div
         class="renamed__content"
       >
-        <p>
-          The workshop starts at 10 a.m. Bring a notebook.
-        </p>
-        <p>
-          <a
-            href="/workshops"
-          >
-            Browse other workshops
-          </a>
-        </p>
-         
+        <div
+          class="renamed__text"
+        >
+          <p>
+            The workshop starts at 10 a.m. Bring a notebook.
+          </p>
+          <p>
+            <a
+              href="/workshops"
+            >
+              Browse other workshops
+            </a>
+          </p>
+        </div>
       </div>
     </dialog>
   </div>
@@ -75607,17 +75613,20 @@ exports[`src/components/offcanvas/offcanvas.component.yml blockname = parent 1`]
       <div
         class="offcanvas__content"
       >
-        <p>
-          The workshop starts at 10 a.m. Bring a notebook.
-        </p>
-        <p>
-          <a
-            href="/workshops"
-          >
-            Browse other workshops
-          </a>
-        </p>
-         
+        <div
+          class="offcanvas__text"
+        >
+          <p>
+            The workshop starts at 10 a.m. Bring a notebook.
+          </p>
+          <p>
+            <a
+              href="/workshops"
+            >
+              Browse other workshops
+            </a>
+          </p>
+        </div>
       </div>
     </dialog>
   </div>
@@ -75686,17 +75695,20 @@ exports[`src/components/offcanvas/offcanvas.component.yml offcanvas__direction =
       <div
         class="offcanvas__content"
       >
-        <p>
-          The workshop starts at 10 a.m. Bring a notebook.
-        </p>
-        <p>
-          <a
-            href="/workshops"
-          >
-            Browse other workshops
-          </a>
-        </p>
-         
+        <div
+          class="offcanvas__text"
+        >
+          <p>
+            The workshop starts at 10 a.m. Bring a notebook.
+          </p>
+          <p>
+            <a
+              href="/workshops"
+            >
+              Browse other workshops
+            </a>
+          </p>
+        </div>
       </div>
     </dialog>
   </div>
@@ -75765,17 +75777,20 @@ exports[`src/components/offcanvas/offcanvas.component.yml offcanvas__direction =
       <div
         class="offcanvas__content"
       >
-        <p>
-          The workshop starts at 10 a.m. Bring a notebook.
-        </p>
-        <p>
-          <a
-            href="/workshops"
-          >
-            Browse other workshops
-          </a>
-        </p>
-         
+        <div
+          class="offcanvas__text"
+        >
+          <p>
+            The workshop starts at 10 a.m. Bring a notebook.
+          </p>
+          <p>
+            <a
+              href="/workshops"
+            >
+              Browse other workshops
+            </a>
+          </p>
+        </div>
       </div>
     </dialog>
   </div>
@@ -75844,17 +75859,20 @@ exports[`src/components/offcanvas/offcanvas.component.yml offcanvas__direction =
       <div
         class="offcanvas__content"
       >
-        <p>
-          The workshop starts at 10 a.m. Bring a notebook.
-        </p>
-        <p>
-          <a
-            href="/workshops"
-          >
-            Browse other workshops
-          </a>
-        </p>
-         
+        <div
+          class="offcanvas__text"
+        >
+          <p>
+            The workshop starts at 10 a.m. Bring a notebook.
+          </p>
+          <p>
+            <a
+              href="/workshops"
+            >
+              Browse other workshops
+            </a>
+          </p>
+        </div>
       </div>
     </dialog>
   </div>
@@ -75923,17 +75941,20 @@ exports[`src/components/offcanvas/offcanvas.component.yml offcanvas__direction =
       <div
         class="offcanvas__content"
       >
-        <p>
-          The workshop starts at 10 a.m. Bring a notebook.
-        </p>
-        <p>
-          <a
-            href="/workshops"
-          >
-            Browse other workshops
-          </a>
-        </p>
-         
+        <div
+          class="offcanvas__text"
+        >
+          <p>
+            The workshop starts at 10 a.m. Bring a notebook.
+          </p>
+          <p>
+            <a
+              href="/workshops"
+            >
+              Browse other workshops
+            </a>
+          </p>
+        </div>
       </div>
     </dialog>
   </div>
@@ -76002,17 +76023,20 @@ exports[`src/components/offcanvas/offcanvas.component.yml offcanvas__direction =
       <div
         class="offcanvas__content"
       >
-        <p>
-          The workshop starts at 10 a.m. Bring a notebook.
-        </p>
-        <p>
-          <a
-            href="/workshops"
-          >
-            Browse other workshops
-          </a>
-        </p>
-         
+        <div
+          class="offcanvas__text"
+        >
+          <p>
+            The workshop starts at 10 a.m. Bring a notebook.
+          </p>
+          <p>
+            <a
+              href="/workshops"
+            >
+              Browse other workshops
+            </a>
+          </p>
+        </div>
       </div>
     </dialog>
   </div>
@@ -76081,17 +76105,20 @@ exports[`src/components/offcanvas/offcanvas.component.yml offcanvas__heading_lev
       <div
         class="offcanvas__content"
       >
-        <p>
-          The workshop starts at 10 a.m. Bring a notebook.
-        </p>
-        <p>
-          <a
-            href="/workshops"
-          >
-            Browse other workshops
-          </a>
-        </p>
-         
+        <div
+          class="offcanvas__text"
+        >
+          <p>
+            The workshop starts at 10 a.m. Bring a notebook.
+          </p>
+          <p>
+            <a
+              href="/workshops"
+            >
+              Browse other workshops
+            </a>
+          </p>
+        </div>
       </div>
     </dialog>
   </div>
@@ -76160,17 +76187,20 @@ exports[`src/components/offcanvas/offcanvas.component.yml offcanvas__heading_lev
       <div
         class="offcanvas__content"
       >
-        <p>
-          The workshop starts at 10 a.m. Bring a notebook.
-        </p>
-        <p>
-          <a
-            href="/workshops"
-          >
-            Browse other workshops
-          </a>
-        </p>
-         
+        <div
+          class="offcanvas__text"
+        >
+          <p>
+            The workshop starts at 10 a.m. Bring a notebook.
+          </p>
+          <p>
+            <a
+              href="/workshops"
+            >
+              Browse other workshops
+            </a>
+          </p>
+        </div>
       </div>
     </dialog>
   </div>
@@ -76239,17 +76269,20 @@ exports[`src/components/offcanvas/offcanvas.component.yml offcanvas__heading_lev
       <div
         class="offcanvas__content"
       >
-        <p>
-          The workshop starts at 10 a.m. Bring a notebook.
-        </p>
-        <p>
-          <a
-            href="/workshops"
-          >
-            Browse other workshops
-          </a>
-        </p>
-         
+        <div
+          class="offcanvas__text"
+        >
+          <p>
+            The workshop starts at 10 a.m. Bring a notebook.
+          </p>
+          <p>
+            <a
+              href="/workshops"
+            >
+              Browse other workshops
+            </a>
+          </p>
+        </div>
       </div>
     </dialog>
   </div>
@@ -76318,17 +76351,20 @@ exports[`src/components/offcanvas/offcanvas.component.yml offcanvas__heading_lev
       <div
         class="offcanvas__content"
       >
-        <p>
-          The workshop starts at 10 a.m. Bring a notebook.
-        </p>
-        <p>
-          <a
-            href="/workshops"
-          >
-            Browse other workshops
-          </a>
-        </p>
-         
+        <div
+          class="offcanvas__text"
+        >
+          <p>
+            The workshop starts at 10 a.m. Bring a notebook.
+          </p>
+          <p>
+            <a
+              href="/workshops"
+            >
+              Browse other workshops
+            </a>
+          </p>
+        </div>
       </div>
     </dialog>
   </div>
@@ -76397,17 +76433,20 @@ exports[`src/components/offcanvas/offcanvas.component.yml offcanvas__heading_lev
       <div
         class="offcanvas__content"
       >
-        <p>
-          The workshop starts at 10 a.m. Bring a notebook.
-        </p>
-        <p>
-          <a
-            href="/workshops"
-          >
-            Browse other workshops
-          </a>
-        </p>
-         
+        <div
+          class="offcanvas__text"
+        >
+          <p>
+            The workshop starts at 10 a.m. Bring a notebook.
+          </p>
+          <p>
+            <a
+              href="/workshops"
+            >
+              Browse other workshops
+            </a>
+          </p>
+        </div>
       </div>
     </dialog>
   </div>
@@ -76476,17 +76515,20 @@ exports[`src/components/offcanvas/offcanvas.component.yml offcanvas__heading_lev
       <div
         class="offcanvas__content"
       >
-        <p>
-          The workshop starts at 10 a.m. Bring a notebook.
-        </p>
-        <p>
-          <a
-            href="/workshops"
-          >
-            Browse other workshops
-          </a>
-        </p>
-         
+        <div
+          class="offcanvas__text"
+        >
+          <p>
+            The workshop starts at 10 a.m. Bring a notebook.
+          </p>
+          <p>
+            <a
+              href="/workshops"
+            >
+              Browse other workshops
+            </a>
+          </p>
+        </div>
       </div>
     </dialog>
   </div>
@@ -76556,17 +76598,20 @@ exports[`src/components/offcanvas/offcanvas.component.yml offcanvas__theme = "bl
       <div
         class="offcanvas__content"
       >
-        <p>
-          The workshop starts at 10 a.m. Bring a notebook.
-        </p>
-        <p>
-          <a
-            href="/workshops"
-          >
-            Browse other workshops
-          </a>
-        </p>
-         
+        <div
+          class="offcanvas__text"
+        >
+          <p>
+            The workshop starts at 10 a.m. Bring a notebook.
+          </p>
+          <p>
+            <a
+              href="/workshops"
+            >
+              Browse other workshops
+            </a>
+          </p>
+        </div>
       </div>
     </dialog>
   </div>
@@ -76636,17 +76681,20 @@ exports[`src/components/offcanvas/offcanvas.component.yml offcanvas__theme = "ca
       <div
         class="offcanvas__content"
       >
-        <p>
-          The workshop starts at 10 a.m. Bring a notebook.
-        </p>
-        <p>
-          <a
-            href="/workshops"
-          >
-            Browse other workshops
-          </a>
-        </p>
-         
+        <div
+          class="offcanvas__text"
+        >
+          <p>
+            The workshop starts at 10 a.m. Bring a notebook.
+          </p>
+          <p>
+            <a
+              href="/workshops"
+            >
+              Browse other workshops
+            </a>
+          </p>
+        </div>
       </div>
     </dialog>
   </div>
@@ -76716,17 +76764,20 @@ exports[`src/components/offcanvas/offcanvas.component.yml offcanvas__theme = "da
       <div
         class="offcanvas__content"
       >
-        <p>
-          The workshop starts at 10 a.m. Bring a notebook.
-        </p>
-        <p>
-          <a
-            href="/workshops"
-          >
-            Browse other workshops
-          </a>
-        </p>
-         
+        <div
+          class="offcanvas__text"
+        >
+          <p>
+            The workshop starts at 10 a.m. Bring a notebook.
+          </p>
+          <p>
+            <a
+              href="/workshops"
+            >
+              Browse other workshops
+            </a>
+          </p>
+        </div>
       </div>
     </dialog>
   </div>
@@ -76796,17 +76847,20 @@ exports[`src/components/offcanvas/offcanvas.component.yml offcanvas__theme = "li
       <div
         class="offcanvas__content"
       >
-        <p>
-          The workshop starts at 10 a.m. Bring a notebook.
-        </p>
-        <p>
-          <a
-            href="/workshops"
-          >
-            Browse other workshops
-          </a>
-        </p>
-         
+        <div
+          class="offcanvas__text"
+        >
+          <p>
+            The workshop starts at 10 a.m. Bring a notebook.
+          </p>
+          <p>
+            <a
+              href="/workshops"
+            >
+              Browse other workshops
+            </a>
+          </p>
+        </div>
       </div>
     </dialog>
   </div>
@@ -76876,17 +76930,20 @@ exports[`src/components/offcanvas/offcanvas.component.yml offcanvas__theme = "pi
       <div
         class="offcanvas__content"
       >
-        <p>
-          The workshop starts at 10 a.m. Bring a notebook.
-        </p>
-        <p>
-          <a
-            href="/workshops"
-          >
-            Browse other workshops
-          </a>
-        </p>
-         
+        <div
+          class="offcanvas__text"
+        >
+          <p>
+            The workshop starts at 10 a.m. Bring a notebook.
+          </p>
+          <p>
+            <a
+              href="/workshops"
+            >
+              Browse other workshops
+            </a>
+          </p>
+        </div>
       </div>
     </dialog>
   </div>
@@ -76956,17 +77013,20 @@ exports[`src/components/offcanvas/offcanvas.component.yml offcanvas__theme = "se
       <div
         class="offcanvas__content"
       >
-        <p>
-          The workshop starts at 10 a.m. Bring a notebook.
-        </p>
-        <p>
-          <a
-            href="/workshops"
-          >
-            Browse other workshops
-          </a>
-        </p>
-         
+        <div
+          class="offcanvas__text"
+        >
+          <p>
+            The workshop starts at 10 a.m. Bring a notebook.
+          </p>
+          <p>
+            <a
+              href="/workshops"
+            >
+              Browse other workshops
+            </a>
+          </p>
+        </div>
       </div>
     </dialog>
   </div>
@@ -77035,17 +77095,20 @@ exports[`src/components/offcanvas/offcanvas.component.yml offcanvas__theme = nul
       <div
         class="offcanvas__content"
       >
-        <p>
-          The workshop starts at 10 a.m. Bring a notebook.
-        </p>
-        <p>
-          <a
-            href="/workshops"
-          >
-            Browse other workshops
-          </a>
-        </p>
-         
+        <div
+          class="offcanvas__text"
+        >
+          <p>
+            The workshop starts at 10 a.m. Bring a notebook.
+          </p>
+          <p>
+            <a
+              href="/workshops"
+            >
+              Browse other workshops
+            </a>
+          </p>
+        </div>
       </div>
     </dialog>
   </div>
@@ -77115,17 +77178,20 @@ exports[`src/components/offcanvas/offcanvas.component.yml offcanvas__theme__vari
       <div
         class="offcanvas__content"
       >
-        <p>
-          The workshop starts at 10 a.m. Bring a notebook.
-        </p>
-        <p>
-          <a
-            href="/workshops"
-          >
-            Browse other workshops
-          </a>
-        </p>
-         
+        <div
+          class="offcanvas__text"
+        >
+          <p>
+            The workshop starts at 10 a.m. Bring a notebook.
+          </p>
+          <p>
+            <a
+              href="/workshops"
+            >
+              Browse other workshops
+            </a>
+          </p>
+        </div>
       </div>
     </dialog>
   </div>
@@ -77195,17 +77261,20 @@ exports[`src/components/offcanvas/offcanvas.component.yml offcanvas__theme__vari
       <div
         class="offcanvas__content"
       >
-        <p>
-          The workshop starts at 10 a.m. Bring a notebook.
-        </p>
-        <p>
-          <a
-            href="/workshops"
-          >
-            Browse other workshops
-          </a>
-        </p>
-         
+        <div
+          class="offcanvas__text"
+        >
+          <p>
+            The workshop starts at 10 a.m. Bring a notebook.
+          </p>
+          <p>
+            <a
+              href="/workshops"
+            >
+              Browse other workshops
+            </a>
+          </p>
+        </div>
       </div>
     </dialog>
   </div>
@@ -77274,17 +77343,20 @@ exports[`src/components/offcanvas/offcanvas.component.yml offcanvas__theme__vari
       <div
         class="offcanvas__content"
       >
-        <p>
-          The workshop starts at 10 a.m. Bring a notebook.
-        </p>
-        <p>
-          <a
-            href="/workshops"
-          >
-            Browse other workshops
-          </a>
-        </p>
-         
+        <div
+          class="offcanvas__text"
+        >
+          <p>
+            The workshop starts at 10 a.m. Bring a notebook.
+          </p>
+          <p>
+            <a
+              href="/workshops"
+            >
+              Browse other workshops
+            </a>
+          </p>
+        </div>
       </div>
     </dialog>
   </div>
@@ -77353,17 +77425,20 @@ exports[`src/components/offcanvas/offcanvas.component.yml offcanvas__trigger__st
       <div
         class="offcanvas__content"
       >
-        <p>
-          The workshop starts at 10 a.m. Bring a notebook.
-        </p>
-        <p>
-          <a
-            href="/workshops"
-          >
-            Browse other workshops
-          </a>
-        </p>
-         
+        <div
+          class="offcanvas__text"
+        >
+          <p>
+            The workshop starts at 10 a.m. Bring a notebook.
+          </p>
+          <p>
+            <a
+              href="/workshops"
+            >
+              Browse other workshops
+            </a>
+          </p>
+        </div>
       </div>
     </dialog>
   </div>
@@ -77432,17 +77507,20 @@ exports[`src/components/offcanvas/offcanvas.component.yml offcanvas__trigger__st
       <div
         class="offcanvas__content"
       >
-        <p>
-          The workshop starts at 10 a.m. Bring a notebook.
-        </p>
-        <p>
-          <a
-            href="/workshops"
-          >
-            Browse other workshops
-          </a>
-        </p>
-         
+        <div
+          class="offcanvas__text"
+        >
+          <p>
+            The workshop starts at 10 a.m. Bring a notebook.
+          </p>
+          <p>
+            <a
+              href="/workshops"
+            >
+              Browse other workshops
+            </a>
+          </p>
+        </div>
       </div>
     </dialog>
   </div>
@@ -77511,17 +77589,20 @@ exports[`src/components/offcanvas/offcanvas.component.yml offcanvas__trigger__st
       <div
         class="offcanvas__content"
       >
-        <p>
-          The workshop starts at 10 a.m. Bring a notebook.
-        </p>
-        <p>
-          <a
-            href="/workshops"
-          >
-            Browse other workshops
-          </a>
-        </p>
-         
+        <div
+          class="offcanvas__text"
+        >
+          <p>
+            The workshop starts at 10 a.m. Bring a notebook.
+          </p>
+          <p>
+            <a
+              href="/workshops"
+            >
+              Browse other workshops
+            </a>
+          </p>
+        </div>
       </div>
     </dialog>
   </div>
@@ -77590,17 +77671,20 @@ exports[`src/components/offcanvas/offcanvas.component.yml offcanvas__trigger__st
       <div
         class="offcanvas__content"
       >
-        <p>
-          The workshop starts at 10 a.m. Bring a notebook.
-        </p>
-        <p>
-          <a
-            href="/workshops"
-          >
-            Browse other workshops
-          </a>
-        </p>
-         
+        <div
+          class="offcanvas__text"
+        >
+          <p>
+            The workshop starts at 10 a.m. Bring a notebook.
+          </p>
+          <p>
+            <a
+              href="/workshops"
+            >
+              Browse other workshops
+            </a>
+          </p>
+        </div>
       </div>
     </dialog>
   </div>
@@ -77669,17 +77753,20 @@ exports[`src/components/offcanvas/offcanvas.component.yml offcanvas__trigger__st
       <div
         class="offcanvas__content"
       >
-        <p>
-          The workshop starts at 10 a.m. Bring a notebook.
-        </p>
-        <p>
-          <a
-            href="/workshops"
-          >
-            Browse other workshops
-          </a>
-        </p>
-         
+        <div
+          class="offcanvas__text"
+        >
+          <p>
+            The workshop starts at 10 a.m. Bring a notebook.
+          </p>
+          <p>
+            <a
+              href="/workshops"
+            >
+              Browse other workshops
+            </a>
+          </p>
+        </div>
       </div>
     </dialog>
   </div>
@@ -77749,17 +77836,20 @@ exports[`src/components/offcanvas/offcanvas.component.yml offcanvas__type = "mod
       <div
         class="offcanvas__content"
       >
-        <p>
-          The workshop starts at 10 a.m. Bring a notebook.
-        </p>
-        <p>
-          <a
-            href="/workshops"
-          >
-            Browse other workshops
-          </a>
-        </p>
-         
+        <div
+          class="offcanvas__text"
+        >
+          <p>
+            The workshop starts at 10 a.m. Bring a notebook.
+          </p>
+          <p>
+            <a
+              href="/workshops"
+            >
+              Browse other workshops
+            </a>
+          </p>
+        </div>
       </div>
     </dialog>
   </div>
@@ -77828,17 +77918,20 @@ exports[`src/components/offcanvas/offcanvas.component.yml offcanvas__type = "pan
       <div
         class="offcanvas__content"
       >
-        <p>
-          The workshop starts at 10 a.m. Bring a notebook.
-        </p>
-        <p>
-          <a
-            href="/workshops"
-          >
-            Browse other workshops
-          </a>
-        </p>
-         
+        <div
+          class="offcanvas__text"
+        >
+          <p>
+            The workshop starts at 10 a.m. Bring a notebook.
+          </p>
+          <p>
+            <a
+              href="/workshops"
+            >
+              Browse other workshops
+            </a>
+          </p>
+        </div>
       </div>
     </dialog>
   </div>
@@ -77907,17 +78000,20 @@ exports[`src/components/offcanvas/offcanvas.component.yml offcanvas__type = null
       <div
         class="offcanvas__content"
       >
-        <p>
-          The workshop starts at 10 a.m. Bring a notebook.
-        </p>
-        <p>
-          <a
-            href="/workshops"
-          >
-            Browse other workshops
-          </a>
-        </p>
-         
+        <div
+          class="offcanvas__text"
+        >
+          <p>
+            The workshop starts at 10 a.m. Bring a notebook.
+          </p>
+          <p>
+            <a
+              href="/workshops"
+            >
+              Browse other workshops
+            </a>
+          </p>
+        </div>
       </div>
     </dialog>
   </div>
@@ -77986,17 +78082,20 @@ exports[`src/components/offcanvas/offcanvas.component.yml offcanvas__width = "co
       <div
         class="offcanvas__content"
       >
-        <p>
-          The workshop starts at 10 a.m. Bring a notebook.
-        </p>
-        <p>
-          <a
-            href="/workshops"
-          >
-            Browse other workshops
-          </a>
-        </p>
-         
+        <div
+          class="offcanvas__text"
+        >
+          <p>
+            The workshop starts at 10 a.m. Bring a notebook.
+          </p>
+          <p>
+            <a
+              href="/workshops"
+            >
+              Browse other workshops
+            </a>
+          </p>
+        </div>
       </div>
     </dialog>
   </div>
@@ -78065,17 +78164,20 @@ exports[`src/components/offcanvas/offcanvas.component.yml offcanvas__width = "fu
       <div
         class="offcanvas__content"
       >
-        <p>
-          The workshop starts at 10 a.m. Bring a notebook.
-        </p>
-        <p>
-          <a
-            href="/workshops"
-          >
-            Browse other workshops
-          </a>
-        </p>
-         
+        <div
+          class="offcanvas__text"
+        >
+          <p>
+            The workshop starts at 10 a.m. Bring a notebook.
+          </p>
+          <p>
+            <a
+              href="/workshops"
+            >
+              Browse other workshops
+            </a>
+          </p>
+        </div>
       </div>
     </dialog>
   </div>
@@ -78144,17 +78246,20 @@ exports[`src/components/offcanvas/offcanvas.component.yml offcanvas__width = "na
       <div
         class="offcanvas__content"
       >
-        <p>
-          The workshop starts at 10 a.m. Bring a notebook.
-        </p>
-        <p>
-          <a
-            href="/workshops"
-          >
-            Browse other workshops
-          </a>
-        </p>
-         
+        <div
+          class="offcanvas__text"
+        >
+          <p>
+            The workshop starts at 10 a.m. Bring a notebook.
+          </p>
+          <p>
+            <a
+              href="/workshops"
+            >
+              Browse other workshops
+            </a>
+          </p>
+        </div>
       </div>
     </dialog>
   </div>
@@ -78223,17 +78328,20 @@ exports[`src/components/offcanvas/offcanvas.component.yml offcanvas__width = "wi
       <div
         class="offcanvas__content"
       >
-        <p>
-          The workshop starts at 10 a.m. Bring a notebook.
-        </p>
-        <p>
-          <a
-            href="/workshops"
-          >
-            Browse other workshops
-          </a>
-        </p>
-         
+        <div
+          class="offcanvas__text"
+        >
+          <p>
+            The workshop starts at 10 a.m. Bring a notebook.
+          </p>
+          <p>
+            <a
+              href="/workshops"
+            >
+              Browse other workshops
+            </a>
+          </p>
+        </div>
       </div>
     </dialog>
   </div>
@@ -78302,17 +78410,20 @@ exports[`src/components/offcanvas/offcanvas.component.yml offcanvas__width = nul
       <div
         class="offcanvas__content"
       >
-        <p>
-          The workshop starts at 10 a.m. Bring a notebook.
-        </p>
-        <p>
-          <a
-            href="/workshops"
-          >
-            Browse other workshops
-          </a>
-        </p>
-         
+        <div
+          class="offcanvas__text"
+        >
+          <p>
+            The workshop starts at 10 a.m. Bring a notebook.
+          </p>
+          <p>
+            <a
+              href="/workshops"
+            >
+              Browse other workshops
+            </a>
+          </p>
+        </div>
       </div>
     </dialog>
   </div>
@@ -78381,17 +78492,20 @@ exports[`src/components/offcanvas/offcanvas.component.yml schema args 1`] = `
       <div
         class="offcanvas__content"
       >
-        <p>
-          The workshop starts at 10 a.m. Bring a notebook.
-        </p>
-        <p>
-          <a
-            href="/workshops"
-          >
-            Browse other workshops
-          </a>
-        </p>
-         
+        <div
+          class="offcanvas__text"
+        >
+          <p>
+            The workshop starts at 10 a.m. Bring a notebook.
+          </p>
+          <p>
+            <a
+              href="/workshops"
+            >
+              Browse other workshops
+            </a>
+          </p>
+        </div>
       </div>
     </dialog>
   </div>

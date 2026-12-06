@@ -13,8 +13,8 @@
  # - offcanvas__theme__variation: Color variation for the dialog and trigger.
  # - offcanvas__trigger__text: Label of the trigger button. Defaults to the heading.
  # - offcanvas__trigger__style: Visual style of the CTA trigger button.
- # - offcanvas__content: Default text or renderable content in the dialog body.
- # - offcanvas__suffix: Optional text or renderable content after the dialog body.
+ # - offcanvas__content: Trusted rich text, formatted like Text.
+ # - offcanvas__suffix: Rendered content after the dialog body; not formatted.
  # - offcanvas__heading_fallback_text: Displayed heading when no dialog heading is supplied.
  # - offcanvas__close_label: Text on the dialog close button.
  # - offcanvas__blockname: Parent block name for the wrapper class.
@@ -25,8 +25,8 @@
  #
  # Slots:
  # - offcanvas__trigger_content: Inline content that names the CTA trigger.
- # - offcanvas__body_content: Content that replaces the default dialog body.
- # - offcanvas__footer_content: Content that replaces the default dialog footer.
+ # - offcanvas__body_content: Rendered content, such as other components; not formatted.
+ # - offcanvas__footer_content: Rendered content that replaces the default dialog footer; not formatted.
  #}
 {% set offcanvas__base_class = offcanvas__base_class|default('offcanvas') %}
 {% set heading = offcanvas__heading|default('')|trim|default(offcanvas__heading_fallback_text|default('Details')) %}
@@ -108,7 +108,14 @@
 
     {% set offcanvas__content_attributes = { class: bem('content', [], offcanvas__base_class) } %}
     <div {{ add_attributes(offcanvas__content_attributes) }}>
-      {% block offcanvas__body_content %}{{ offcanvas__body_content ?? offcanvas__content }}{% endblock %}
+      {%- block offcanvas__body_content -%}
+        {%- if offcanvas__body_content is defined and offcanvas__body_content is not null -%}
+          {{- offcanvas__body_content -}}
+        {%- elseif offcanvas__content is not empty -%}
+          {%- set offcanvas__text_attributes = { class: bem('text', [], offcanvas__base_class) } -%}
+          <div {{ add_attributes(offcanvas__text_attributes) }}>{{ offcanvas__content }}</div>
+        {%- endif -%}
+      {%- endblock -%}
     </div>
 
     {% set footer_content %}

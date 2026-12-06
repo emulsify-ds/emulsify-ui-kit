@@ -142,8 +142,7 @@
   padding: space(8);
 }
 
-// Keep component styles in the dialog ahead of the formatted body defaults.
-:where(.offcanvas__content) {
+:where(.offcanvas__text) {
   @include formatted-text;
 }
 

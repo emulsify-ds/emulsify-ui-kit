@@ -107,12 +107,12 @@
 {% endset %}
 
 {% set skip_target = header__skip_target|default('')|trim %}
-{% set drawer_content %}
+{% set drawer_content -%}
   {% set header__nav_drawer_attributes = {
     class: bem('', [], header__base_class, ['js-header__nav-drawer']),
-  } %}
+  } -%}
   <div {{ add_attributes(header__nav_drawer_attributes) }}></div>
-{% endset %}
+{%- endset %}
 <header {{ add_attributes(header__attributes) }}>
   {% if skip_target %}
     {{ include('emulsify-ui-kit:cta', {
@@ -151,7 +151,7 @@
         offcanvas__heading: menu_label,
         offcanvas__close_label: header__close_label|default('Close'),
         offcanvas__type: 'modal',
-        offcanvas__content: drawer_content,
+        offcanvas__body_content: drawer_content,
         offcanvas__additional_classes: [header__base_class ~ '__drawer', 'js-header__drawer'],
         offcanvas__attributes: {hidden: true},
       }, with_context: false) }}

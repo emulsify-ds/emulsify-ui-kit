@@ -7938,7 +7938,7 @@
             "null"
           ],
           "title": "Body",
-          "description": "Default text or renderable content in the dialog body.",
+          "description": "Trusted rich text, formatted like Text.",
           "required": false
         },
         {
@@ -8037,7 +8037,7 @@
             "null"
           ],
           "title": "Footer",
-          "description": "Optional text or renderable content after the dialog body.",
+          "description": "Rendered content after the dialog body; not formatted.",
           "required": false,
           "default": null
         },
@@ -8144,12 +8144,12 @@
         {
           "name": "offcanvas__body_content",
           "title": "Body content",
-          "description": "Content that replaces the default dialog body."
+          "description": "Rendered content, such as other components; not formatted."
         },
         {
           "name": "offcanvas__footer_content",
           "title": "Footer content",
-          "description": "Content that replaces the default dialog footer."
+          "description": "Rendered content that replaces the default dialog footer; not formatted."
         },
         {
           "name": "offcanvas__trigger_content",
@@ -8171,6 +8171,7 @@
           "offcanvas__header",
           "offcanvas__heading",
           "offcanvas__suffix",
+          "offcanvas__text",
           "offcanvas__trigger"
         ],
         "modifiers": [],
