@@ -129,3 +129,26 @@ $available-height: calc(
       min(var(--jump-menu-target-clearance), #{space(8)})
   );
 }
+
+:where([data-jump-menu-section-target]) {
+  position: relative;
+}
+
+[data-jump-menu-section-target]:focus-visible {
+  // Replace the Base outline with the local marker below.
+  outline: none !important;
+
+  &::after {
+    pointer-events: none;
+    content: '';
+    position: absolute;
+    inset-block-start: 0;
+    inset-inline-start: 0;
+    inline-size: space(40);
+    border-block-start: space(4) solid var(--clr-focus);
+
+    @media (forced-colors: active) {
+      border-block-start-color: Highlight;
+    }
+  }
+}

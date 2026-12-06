@@ -177,6 +177,140 @@ test('discovers visible source headings, preserves their IDs and nests their lin
   );
 });
 
+test('finds section targets in order and resolves label fallbacks as flat links', () => {
+  const nav = render(
+    {
+      jump_menu__targets: 'sections',
+      jump_menu__section_selector: '.destination',
+      jump_menu__source: '#article',
+      jump_menu__levels: 'h2',
+    },
+    `<section class="destination" aria-label="Outside the source"></section>
+    <article id="article">
+      <span id="first-label">Plan your</span><span id="second-label"> arrival </span>
+      <span id="check-in"></span>
+      <section class="destination" id="arrival" data-jump-menu-label=" Arrival   guide " aria-label="Wrong label">
+        <h2>Wrong heading</h2>
+      </section>
+      <section class="destination" aria-label="Check in" aria-labelledby="first-label second-label"></section>
+      <section class="destination" aria-labelledby="first-label missing second-label"><h2>Wrong heading</h2></section>
+      <section class="destination" aria-labelledby="missing"><h2 hidden>Hidden label</h2><h4>At your visit</h4></section>
+      <h3 class="destination" data-jump-menu-label="Heading selected as a section">Another heading</h3>
+      <section class="destination" aria-label="Hidden section" hidden></section>
+      <div style="display: none"><section class="destination" aria-label="Hidden ancestor"></section></div>
+      <div data-jump-menu-ignore><section class="destination" aria-label="Ignored section"></section></div>
+      <nav class="js-jump-menu"><section class="destination" aria-label="Inside a Jump Menu"></section></nav>
+      <section class="destination"><p>No available label.</p></section>
+    </article>`,
+  );
+
+  behavior.attach(nav);
+  const entries = links(nav);
+  const list = nav.querySelector('.js-jump-menu__list');
+  expect(nav.hidden).toBe(false);
+  expect(entries.map((link) => [link.hash, link.textContent])).toEqual([
+    ['#arrival', 'Arrival guide'],
+    ['#check-in-2', 'Check in'],
+    ['#plan-your-arrival', 'Plan your arrival'],
+    ['#at-your-visit', 'At your visit'],
+    ['#heading-selected-as-a-section', 'Heading selected as a section'],
+  ]);
+  expect(list.children).toHaveLength(5);
+  expect(list.querySelector('ul')).toBeNull();
+  const targets = observers[0].targets;
+  expect(targets.every((target) => target.tabIndex === -1)).toBe(true);
+  expect(
+    targets.every((target) => target.hasAttribute('data-jump-menu-target')),
+  ).toBe(true);
+  expect(
+    targets.every((target) =>
+      target.hasAttribute('data-jump-menu-section-target'),
+    ),
+  ).toBe(true);
+
+  window.history.replaceState(null, '', '#at-your-visit');
+  window.dispatchEvent(new HashChangeEvent('hashchange'));
+  expect(document.activeElement).toBe(targets[3]);
+
+  behavior.detach(nav, {}, 'unload');
+  expect(nav.hidden).toBe(true);
+  expect(links(nav)).toHaveLength(0);
+  expect(targets.map((target) => target.id)).toEqual([
+    'arrival',
+    '',
+    '',
+    '',
+    '',
+  ]);
+  expect(targets.every((target) => !target.hasAttribute('tabindex'))).toBe(
+    true,
+  );
+  expect(
+    targets.every(
+      (target) => !target.hasAttribute('data-jump-menu-section-target'),
+    ),
+  ).toBe(true);
+});
+
+test('uses only opted-in sections when no selector was supplied', () => {
+  const nav = render(
+    { jump_menu__targets: 'sections' },
+    `<section data-jump-menu-label="First"></section>
+    <section aria-label="Not opted in"></section>
+    <section data-jump-menu-label aria-label="Second"></section>`,
+  );
+  behavior.attach(nav);
+  expect(links(nav).map((link) => link.hash)).toEqual(['#first', '#second']);
+});
+
+test('leaves the landmark hidden when the section selector is invalid', () => {
+  const nav = render(
+    { jump_menu__targets: 'sections', jump_menu__section_selector: '[' },
+    '<section data-jump-menu-label="First"></section><section data-jump-menu-label="Second"></section>',
+  );
+  behavior.attach(nav);
+  expect(nav.hidden).toBe(true);
+  expect(links(nav)).toHaveLength(0);
+  expect(observers).toHaveLength(0);
+});
+
+test('retains authored links and restores section focus markers shared with another menu', () => {
+  const items = [
+    { title: 'First', url: '#first' },
+    { title: 'Second', url: '#second' },
+  ];
+  const nav = render(
+    { jump_menu__targets: 'sections', jump_menu__items: items },
+    `<section id="first" data-jump-menu-section-target="original">One</section>
+    <section id="second" tabindex="2">Two</section>
+    <section data-jump-menu-label="Unused generated link"></section>`,
+  );
+  document.body.insertAdjacentHTML(
+    'beforeend',
+    template.render({ jump_menu__id: 'other-menu', jump_menu__items: items }),
+  );
+  const other = document.getElementById('other-menu');
+  const authored = links(nav);
+  const first = document.getElementById('first');
+  const second = document.getElementById('second');
+
+  behavior.attach(document);
+  expect(links(nav)).toEqual(authored);
+  expect(first.getAttribute('data-jump-menu-section-target')).toBe('');
+  expect(second.hasAttribute('data-jump-menu-section-target')).toBe(true);
+
+  behavior.detach(nav, {}, 'unload');
+  expect(first.getAttribute('data-jump-menu-section-target')).toBe('original');
+  expect(second.hasAttribute('data-jump-menu-section-target')).toBe(false);
+  expect(second.hasAttribute('data-jump-menu-target')).toBe(true);
+  expect(second.tabIndex).toBe(-1);
+  expect(links(nav)).toEqual(authored);
+
+  behavior.detach(other, {}, 'unload');
+  expect(second.tabIndex).toBe(2);
+  expect(second.hasAttribute('data-jump-menu-target')).toBe(false);
+});
+
 test.each([
   [{ jump_menu__levels: 'h2' }, '<h2>First</h2><h3>Excluded</h3>'],
   [{ jump_menu__min_items: 4 }, '<h2>First</h2><h3>Second</h3><h2>Third</h2>'],

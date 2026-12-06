@@ -669,6 +669,22 @@
       "issue": "statically checkable js- class selector in querySelector()"
     },
     {
+      "name": "Jump Menu resolves configured section targets within its source",
+      "source": "source.querySelectorAll(nav.dataset.jumpMenuSectionSelector ?? '[data-jump-menu-label]');",
+      "allowJumpMenuSource": true
+    },
+    {
+      "name": "configured section selectors stay scoped to Jump Menu",
+      "source": "source.querySelectorAll(nav.dataset.jumpMenuSectionSelector ?? '[data-jump-menu-label]');",
+      "issue": "statically checkable js- class selector in querySelectorAll()"
+    },
+    {
+      "name": "Jump Menu cannot search the whole document for section targets",
+      "source": "document.querySelectorAll(nav.dataset.jumpMenuSectionSelector ?? '[data-jump-menu-label]');",
+      "allowJumpMenuSource": true,
+      "issue": "statically checkable js- class selector in querySelectorAll()"
+    },
+    {
       "name": "native popover state on an existing hook",
       "source": "element.matches('.js-example:popover-open');"
     },

@@ -6927,7 +6927,7 @@
     {
       "name": "jump-menu",
       "title": "Jump Menu",
-      "description": "Links to the headings on the current page and highlights the section in view.",
+      "description": "Links to headings or sections on the current page and highlights the area in view.",
       "group": "Components/Navigation",
       "status": "experimental",
       "path": "src/components/navigation/jump-menu",
@@ -7020,7 +7020,7 @@
             "null"
           ],
           "title": "Section links",
-          "description": "Optional list of headings with a title, fragment URL, and level. An empty list scans the source.",
+          "description": "Optional list of targets with a title, fragment URL, and optional heading level. An empty list scans the source.",
           "required": false,
           "default": []
         },
@@ -7078,15 +7078,42 @@
           "required": false
         },
         {
+          "name": "jump_menu__section_selector",
+          "type": [
+            "string",
+            "null"
+          ],
+          "title": "Section selector",
+          "description": "Selector for elements in the source region used as section targets.",
+          "required": false,
+          "default": "[data-jump-menu-label]"
+        },
+        {
           "name": "jump_menu__source",
           "type": [
             "string",
             "null"
           ],
-          "title": "Heading source",
-          "description": "Selector for the content region that contains the headings.",
+          "title": "Target source",
+          "description": "Selector for the content region that contains the targets.",
           "required": false,
           "default": "main"
+        },
+        {
+          "name": "jump_menu__targets",
+          "type": [
+            "string",
+            "null"
+          ],
+          "title": "Targets",
+          "description": "Build links from headings or from sections in the source region.",
+          "required": false,
+          "enum": [
+            "headings",
+            "sections",
+            null
+          ],
+          "default": "headings"
         }
       ],
       "slots": [],
@@ -7138,10 +7165,18 @@
             "fallback",
             "native"
           ],
+          "data-jump-menu-section-selector": [
+            "[data-jump-menu-label]"
+          ],
+          "data-jump-menu-section-target": [],
           "data-jump-menu-source": [
             "main"
           ],
           "data-jump-menu-target": [],
+          "data-jump-menu-targets": [
+            "headings",
+            "sections"
+          ],
           "data-menu-compact-width": [],
           "data-menu-icon-only": [
             "true"

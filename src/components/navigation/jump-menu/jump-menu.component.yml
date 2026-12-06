@@ -1,6 +1,6 @@
 $schema: https://git.drupalcode.org/project/drupal/-/raw/HEAD/core/assets/schemas/v1/metadata.schema.json
 name: Jump Menu
-description: Links to the headings on the current page and highlights the section in view.
+description: Links to headings or sections on the current page and highlights the area in view.
 group: Components/Navigation
 status: experimental
 libraryOverrides:
@@ -11,7 +11,7 @@ props:
     jump_menu__items:
       type: [array, 'null']
       title: Section links
-      description: Optional list of headings with a title, fragment URL, and level. An empty list scans the source.
+      description: Optional list of targets with a title, fragment URL, and optional heading level. An empty list scans the source.
       default: []
       examples:
         - - title: Plan your visit
@@ -25,7 +25,7 @@ props:
             level: 2
       items:
         type: object
-        required: [title, url, level]
+        required: [title, url]
         properties:
           title:
             type: string
@@ -35,11 +35,23 @@ props:
           level:
             type: integer
             enum: [2, 3]
+            default: 2
     jump_menu__source:
       type: [string, 'null']
-      title: Heading source
-      description: Selector for the content region that contains the headings.
+      title: Target source
+      description: Selector for the content region that contains the targets.
       default: main
+    jump_menu__targets:
+      type: [string, 'null']
+      title: Targets
+      description: Build links from headings or from sections in the source region.
+      enum: [headings, sections, null]
+      default: headings
+    jump_menu__section_selector:
+      type: [string, 'null']
+      title: Section selector
+      description: Selector for elements in the source region used as section targets.
+      default: '[data-jump-menu-label]'
     jump_menu__levels:
       type: [string, 'null']
       title: Heading levels

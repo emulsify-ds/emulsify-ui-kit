@@ -1,9 +1,11 @@
 {#
- # Links to the headings on the current page and highlights the section in view.
+ # Links to headings or sections on the current page and highlights the area in view.
  #
  # Props:
- # - jump_menu__items: Optional list of headings with a title, fragment URL, and level. An empty list scans the source.
- # - jump_menu__source: Selector for the content region that contains the headings.
+ # - jump_menu__items: Optional list of targets with a title, fragment URL, and optional heading level. An empty list scans the source.
+ # - jump_menu__source: Selector for the content region that contains the targets.
+ # - jump_menu__targets: Build links from headings or from sections in the source region.
+ # - jump_menu__section_selector: Selector for elements in the source region used as section targets.
  # - jump_menu__levels: Include level 2 headings alone or both level 2 and level 3 headings.
  # - jump_menu__heading: Visible heading that names the navigation landmark.
  # - jump_menu__heading_level: Semantic level of the navigation heading.
@@ -24,6 +26,7 @@
 {% set heading_id = nav_id ~ '--heading' %}
 {% set heading_level = jump_menu__heading_level in [2, 3, 4, 5, 6] ? jump_menu__heading_level : 2 %}
 {% set levels = jump_menu__levels == 'h2' ? 'h2' : 'h2-h3' %}
+{% set targets = jump_menu__targets == 'sections' ? 'sections' : 'headings' %}
 {% set min_items = jump_menu__min_items > 0 ? jump_menu__min_items : 2 %}
 {% set fragment_pattern %}/^#\S+$/{% endset %}
 
@@ -34,11 +37,12 @@
 {% for item in source_items %}
   {% set title = item.title|default('')|trim %}
   {% set url = item.url|default('')|trim %}
+  {% set level = item.level ?? 2 %}
   {% if title and url matches (fragment_pattern|trim) and urls.is_safe(url, []) == 'safe'
-    and (item.level == 2 or (item.level == 3 and levels == 'h2-h3')) %}
+    and (level == 2 or (level == 3 and levels == 'h2-h3')) %}
     {% set link = { title: title, url: url } %}
     {% set count = count + 1 %}
-    {% if item.level == 2 %}
+    {% if level == 2 %}
       {% if parent %}
         {% set items = items|merge([parent|merge({ below: children })]) %}
       {% endif %}
@@ -65,12 +69,14 @@
   }, with_context: false) }}
 {% endset %}
 {# Base requires slot content to emit an empty list for client-side population. #}
-{% set empty_list %}<!-- Heading links are generated after attachment. -->{% endset %}
+{% set empty_list %}<!-- Links are generated after attachment. -->{% endset %}
 {% set jump_menu__attributes = jump_menu__attributes|merge({
   'aria-labelledby': heading_id,
   'data-jump-menu-base-class': jump_menu__base_class,
   'data-jump-menu-generate': source_items is empty ? 'true' : null,
   'data-jump-menu-source': jump_menu__source|default('main'),
+  'data-jump-menu-targets': targets,
+  'data-jump-menu-section-selector': targets == 'sections' ? jump_menu__section_selector|default('[data-jump-menu-label]') : null,
   'data-jump-menu-levels': levels,
   'data-jump-menu-min-items': min_items,
   'data-jump-menu-layout': jump_menu__layout == 'horizontal' ? 'horizontal' : 'vertical',

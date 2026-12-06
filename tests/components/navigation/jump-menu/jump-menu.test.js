@@ -62,6 +62,42 @@ test('keeps the landmark and nested links unchanged in the horizontal layout', (
   expect(horizontal.innerHTML).toBe(vertical.innerHTML);
 });
 
+test('renders authored section links without levels and keeps an explicit nested link', () => {
+  const nav = render({
+    jump_menu__targets: 'sections',
+    jump_menu__section_selector: '.guide-part',
+    jump_menu__items: [
+      { title: 'Before you start', url: '#before' },
+      { title: 'Gather documents', url: '#documents', level: 3 },
+      { title: 'Apply online', url: '#apply' },
+    ],
+  });
+  const list = nav.querySelector('.js-jump-menu__list');
+
+  expect(nav.hidden).toBe(false);
+  expect(nav.dataset.jumpMenuGenerate).toBeUndefined();
+  expect(nav.dataset.jumpMenuTargets).toBe('sections');
+  expect(nav.dataset.jumpMenuSectionSelector).toBe('.guide-part');
+  expect(list.children).toHaveLength(2);
+  expect(list.firstElementChild.querySelector(':scope > ul a').hash).toBe(
+    '#documents',
+  );
+  expect(list.lastElementChild.querySelector('a').hash).toBe('#apply');
+});
+
+test('renders an initially hidden section scan with an independent layout', () => {
+  const nav = render({
+    jump_menu__targets: 'sections',
+    jump_menu__layout: 'horizontal',
+  });
+
+  expect(nav.hidden).toBe(true);
+  expect(nav.dataset.jumpMenuGenerate).toBe('true');
+  expect(nav.dataset.jumpMenuTargets).toBe('sections');
+  expect(nav.dataset.jumpMenuSectionSelector).toBe('[data-jump-menu-label]');
+  expect(nav.dataset.jumpMenuLayout).toBe('horizontal');
+});
+
 test('hides a server list that falls below the minimum after filtering', () => {
   const nav = render({
     jump_menu__items: items,
@@ -119,6 +155,8 @@ test('starts an empty list hidden and keeps caller attributes and behavior hooks
   expect(nav.hidden).toBe(true);
   expect(nav.dataset.jumpMenuGenerate).toBe('true');
   expect(nav.dataset.jumpMenuSource).toBe('main');
+  expect(nav.dataset.jumpMenuTargets).toBe('headings');
+  expect(nav.dataset.jumpMenuSectionSelector).toBeUndefined();
   expect(nav.dataset.jumpMenuLevels).toBe('h2-h3');
   expect(nav.dataset.jumpMenuMinItems).toBe('2');
   expect(nav.dataset.jumpMenuReady).toBeUndefined();

@@ -1,7 +1,7 @@
 /**
  * @file Builds and updates .js-jump-menu navigation with the
  * emulsifyJumpMenu behavior and the emulsify-jump-menu once key.
- * Reads the source, levels, minimum count and generation options on the nav.
+ * Reads the source, heading levels or section selector, and minimum link count.
  * Uses .js-jump-menu__list and Base's .js-menu__link hooks, marks jump targets
  * for native fragment focus, measures how far they must clear the sticky nav,
  * and syncs aria-current with the reading position. The data-jump-menu-overlap
@@ -11,6 +11,7 @@
 const selector = '.js-jump-menu';
 const onceKey = 'emulsify-jump-menu';
 const clearanceProperty = '--jump-menu-target-clearance';
+const sectionMarker = 'data-jump-menu-section-target';
 const cleanups = new WeakMap();
 const retainedTargets = new WeakMap();
 
@@ -40,19 +41,19 @@ function sourceFor(nav) {
 }
 
 /**
- * Checks whether a heading belongs in the generated list.
- * @param {HTMLElement} heading - Candidate content heading.
- * @returns {boolean} Whether the heading is visible and in scope.
+ * Checks whether a candidate belongs in the generated list.
+ * @param {HTMLElement} target - Candidate heading or section.
+ * @returns {boolean} Whether the candidate is visible and in scope.
  */
-function isListedHeading(heading) {
-  const win = heading.ownerDocument.defaultView;
-  if (heading.closest(selector)) return false;
-  if (heading.checkVisibility?.({ visibilityProperty: true }) === false)
+function isListedTarget(target) {
+  const win = target.ownerDocument.defaultView;
+  if (target.closest(selector)) return false;
+  if (target.checkVisibility?.({ visibilityProperty: true }) === false)
     return false;
-  for (let element = heading; element; element = element.parentElement) {
+  for (let element = target; element; element = element.parentElement) {
     if (element.hidden || element.hasAttribute('data-jump-menu-ignore'))
       return false;
-    if (!heading.checkVisibility) {
+    if (!target.checkVisibility) {
       const style = win.getComputedStyle(element);
       if (
         style.display === 'none' ||
@@ -66,37 +67,110 @@ function isListedHeading(heading) {
 }
 
 /**
- * Collects headings in reading order, leaving out headings with no text.
+ * Finds semantic headings in document order.
  * @param {Element} source - Content region to scan.
- * @param {boolean} includeSubheadings - Whether to include h3 headings.
- * @returns {Array<{target: HTMLElement, title: string}>} Heading targets and their labels.
+ * @yields {HTMLElement} Heading element.
  */
-function collectHeadings(source, includeSubheadings) {
-  const headings = [];
+function* headingsIn(source) {
   const walker = source.ownerDocument.createTreeWalker(
     source,
     NodeFilter.SHOW_ELEMENT,
   );
-  for (let target = walker.nextNode(); target; target = walker.nextNode()) {
+  for (let heading = walker.nextNode(); heading; heading = walker.nextNode()) {
+    if (/^H[1-6]$/.test(heading.tagName)) yield heading;
+  }
+}
+
+/**
+ * Normalizes whitespace in text used for a jump link.
+ * @param {string|null|undefined} value - Heading or label text.
+ * @returns {string} Clean link text, if present.
+ */
+function normalizeLabel(value) {
+  return value?.trim().replace(/\s+/g, ' ') ?? '';
+}
+
+/**
+ * Collects headings in reading order, leaving out headings with no text.
+ * @param {Element} source - Content region to scan.
+ * @param {boolean} includeSubheadings - Whether to include h3 headings.
+ * @returns {Array<{target: HTMLElement, title: string, level: number}>} Targets and link data.
+ */
+function collectHeadings(source, includeSubheadings) {
+  const headings = [];
+  for (const target of headingsIn(source)) {
     if (
       target.tagName !== 'H2' &&
       !(includeSubheadings && target.tagName === 'H3')
     )
       continue;
-    const title = target.textContent.trim().replace(/\s+/g, ' ');
-    if (title && isListedHeading(target)) headings.push({ target, title });
+    const title = normalizeLabel(target.textContent);
+    if (title && isListedTarget(target)) {
+      headings.push({ target, title, level: Number(target.tagName[1]) });
+    }
   }
   return headings;
 }
 
 /**
- * Derives a page-unique fragment from a heading, preserving existing IDs.
- * @param {HTMLElement} heading - Target that may already have an ID.
- * @param {string} title - Heading text to slug when there is no ID.
+ * Resolves a section's jump link label from its markup.
+ * @param {HTMLElement} target - Section element.
+ * @returns {string} Display label, if present.
+ */
+function sectionLabel(target) {
+  const explicit =
+    normalizeLabel(target.dataset.jumpMenuLabel) ||
+    normalizeLabel(target.getAttribute('aria-label'));
+  if (explicit) return explicit;
+
+  const document = target.ownerDocument;
+  const references = normalizeLabel(target.getAttribute('aria-labelledby'));
+  let label = '';
+  for (const id of references.split(' ')) {
+    const text = normalizeLabel(document.getElementById(id)?.textContent);
+    if (text) label = label ? `${label} ${text}` : text;
+  }
+  if (label) return label;
+
+  for (const heading of headingsIn(target)) {
+    const text = normalizeLabel(heading.textContent);
+    if (text && isListedTarget(heading)) return text;
+  }
+  return '';
+}
+
+/**
+ * Collects the labeled matches of the integration's section selector.
+ * @param {HTMLElement} nav - Navigation with the configured section selector.
+ * @param {Element} source - Content region to scan.
+ * @returns {Array<{target: HTMLElement, title: string, level: number}>} Targets and link data.
+ */
+function collectSections(nav, source) {
+  let matches;
+  try {
+    matches = source.querySelectorAll(
+      nav.dataset.jumpMenuSectionSelector ?? '[data-jump-menu-label]',
+    );
+  } catch {
+    return [];
+  }
+  const sections = [];
+  for (const target of matches) {
+    if (!isListedTarget(target)) continue;
+    const title = sectionLabel(target);
+    if (title) sections.push({ target, title, level: 2 });
+  }
+  return sections;
+}
+
+/**
+ * Derives a page-unique fragment from a target, preserving existing IDs.
+ * @param {HTMLElement} target - Destination that may already have an ID.
+ * @param {string} title - Link text to slug when there is no ID.
  * @returns {string} Existing or generated ID.
  */
-function headingId(heading, title) {
-  if (heading.id) return heading.id;
+function targetId(target, title) {
+  if (target.id) return target.id;
   const slug =
     title
       .normalize('NFKC')
@@ -104,7 +178,7 @@ function headingId(heading, title) {
       .replace(/[^\p{L}\p{M}\p{N}]+/gu, '-')
       .replace(/^-|-$/g, '') || 'section';
   let id = slug;
-  for (let suffix = 2; heading.ownerDocument.getElementById(id); suffix += 1) {
+  for (let suffix = 2; target.ownerDocument.getElementById(id); suffix += 1) {
     id = `${slug}-${suffix}`;
   }
   return id;
@@ -125,15 +199,18 @@ function restoreAttribute(element, name, value) {
  * Keeps a target's fragment and focus attributes until all navs using it unload.
  * @param {HTMLElement} target - Link destination.
  * @param {string} id - Fragment ID for this destination.
+ * @param {boolean} section - Whether this navigation treats it as a section.
  */
-function retainTarget(target, id) {
+function retainTarget(target, id, section) {
   let data = retainedTargets.get(target);
   if (!data) {
     data = {
       users: 0,
+      sectionUsers: 0,
       id: target.getAttribute('id'),
       tabIndex: target.getAttribute('tabindex'),
       marker: target.getAttribute('data-jump-menu-target'),
+      sectionMarker: target.getAttribute(sectionMarker),
       clearances: new Map(),
       originalClearance: target.style.getPropertyValue(clearanceProperty),
       originalPriority: target.style.getPropertyPriority(clearanceProperty),
@@ -145,14 +222,24 @@ function retainTarget(target, id) {
     target.setAttribute('data-jump-menu-target', '');
   }
   data.users += 1;
+  if (section) {
+    if (!data.sectionUsers) target.setAttribute(sectionMarker, '');
+    data.sectionUsers += 1;
+  }
 }
 
 /**
  * Restores the target after its last navigation instance unloads.
  * @param {HTMLElement} target - Link destination.
+ * @param {boolean} section - Whether this navigation used it as a section.
  */
-function releaseTarget(target) {
+function releaseTarget(target, section) {
   const data = retainedTargets.get(target);
+  if (section) {
+    data.sectionUsers -= 1;
+    if (!data.sectionUsers)
+      restoreAttribute(target, sectionMarker, data.sectionMarker);
+  }
   data.users -= 1;
   if (data.users) return;
   restoreAttribute(target, 'id', data.id);
@@ -276,20 +363,21 @@ function listElement(document, tag, classes) {
 }
 
 /**
- * Generates links in Base's list and groups h3 links under their preceding h2.
+ * Generates links in Base's list and groups level 3 links under their preceding level 2.
  * @param {HTMLElement} list - Base's top-level list.
  * @param {string} block - Navigation's effective BEM block.
- * @param {Array<{target: HTMLElement, title: string}>} headings - Heading targets and labels.
+ * @param {Array<{target: HTMLElement, title: string, level: number}>} targets - Targets and link data.
+ * @param {boolean} sections - Whether the links lead to section containers.
  * @returns {Array<{target: HTMLElement, link: HTMLAnchorElement}>} Links and destinations.
  */
-function buildList(list, block, headings) {
+function buildList(list, block, targets, sections) {
   const document = list.ownerDocument;
   const items = document.createDocumentFragment();
   const entries = [];
   let parent;
   let nestedList;
-  for (const { target, title } of headings) {
-    const nested = parent && target.tagName === 'H3';
+  for (const { target, title, level } of targets) {
+    const nested = parent && level === 3;
     if (nested && !nestedList) {
       nestedList = listElement(
         document,
@@ -299,11 +387,11 @@ function buildList(list, block, headings) {
       nestedList.setAttribute('role', 'list');
       parent.append(nestedList);
     }
-    const level = nested ? 1 : 0;
+    const depth = nested ? 1 : 0;
     const item = listElement(
       document,
       'li',
-      `${block}__item ${block}__item--level-${level} base-menu__item`,
+      `${block}__item ${block}__item--level-${depth} base-menu__item`,
     );
     const label = listElement(
       document,
@@ -315,15 +403,15 @@ function buildList(list, block, headings) {
       'a',
       `${block}__link base-menu__link js-menu__link`,
     );
-    const id = headingId(target, title);
-    retainTarget(target, id);
+    const id = targetId(target, title);
+    retainTarget(target, id, sections);
     link.href = `#${encodeURIComponent(id.toWellFormed())}`;
     link.textContent = title;
     label.append(link);
     item.append(label);
     (nested ? nestedList : items).append(item);
     entries.push({ target, link });
-    if (target.tagName === 'H2') {
+    if (level === 2) {
       parent = item;
       nestedList = null;
     }
@@ -354,9 +442,10 @@ function targetFor(document, fragment) {
 /**
  * Pairs authored fragment links with their targets without rewriting the links.
  * @param {HTMLElement} list - Base's top-level list.
+ * @param {boolean} sections - Whether the links lead to section containers.
  * @returns {Array<{target: HTMLElement, link: HTMLAnchorElement}>} Existing links and destinations.
  */
-function readList(list) {
+function readList(list, sections) {
   const entries = [];
   for (const link of list.querySelectorAll('.js-menu__link')) {
     const target = targetFor(
@@ -364,7 +453,7 @@ function readList(list) {
       link.getAttribute('href') ?? '',
     );
     if (target) {
-      retainTarget(target, target.id);
+      retainTarget(target, target.id, sections);
       entries.push({ link, target });
     }
   }
@@ -523,6 +612,7 @@ function attachNavigation(nav) {
   if (!list) return;
 
   const generates = nav.dataset.jumpMenuGenerate === 'true';
+  const sections = nav.dataset.jumpMenuTargets === 'sections';
   const originalItems = generates ? [...list.childNodes] : null;
   const originalHidden = nav.getAttribute('hidden');
   const originalReady = nav.getAttribute('data-jump-menu-ready');
@@ -532,24 +622,24 @@ function attachNavigation(nav) {
   if (generates) {
     const source = sourceFor(nav);
     if (!source) return;
-    const headings = collectHeadings(
-      source,
-      nav.dataset.jumpMenuLevels !== 'h2',
-    );
+    const targets = sections
+      ? collectSections(nav, source)
+      : collectHeadings(source, nav.dataset.jumpMenuLevels !== 'h2');
     if (
-      headings.length < Number(nav.dataset.jumpMenuMinItems ?? 2) ||
-      !headings.length
+      targets.length < Number(nav.dataset.jumpMenuMinItems ?? 2) ||
+      !targets.length
     )
       return;
     entries = buildList(
       list,
       nav.dataset.jumpMenuBaseClass ?? 'jump-menu',
-      headings,
+      targets,
+      sections,
     );
     nav.hidden = false;
   } else {
     if (nav.hidden) return;
-    entries = readList(list);
+    entries = readList(list, sections);
   }
   nav.dataset.jumpMenuReady = 'true';
   let stopTracking;
@@ -581,7 +671,7 @@ function attachNavigation(nav) {
   function cleanup() {
     stopTracking?.();
     stopMeasuring?.();
-    for (const { target } of entries) releaseTarget(target);
+    for (const { target } of entries) releaseTarget(target, sections);
     if (originalItems) list.replaceChildren(...originalItems);
     restoreAttribute(nav, 'hidden', originalHidden);
     restoreAttribute(nav, 'data-jump-menu-ready', originalReady);
