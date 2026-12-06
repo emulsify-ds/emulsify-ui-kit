@@ -14,6 +14,8 @@ Use Link Group when you need a flat list of CTA links with an optional navigatio
 
 ## Anatomy & composition
 
+Social Navigation supplies its profile link items to Base Navigation.
+
 A named navigation landmark contains a list of links. Each link combines a decorative icon with its text label.
 
 ## Variants
@@ -45,7 +47,7 @@ Pass slot variables by name when including this component (\`social__items_conte
 
 Pass the CMS attribute map with \`social__attributes: attributes.toArray()\` and isolate the component's context with \`with_context: false\`.
 
-Normalize core's \`items\` to records with a text title and URL string using the Navigation Base preprocess example. Pass the records as \`social__items\`. An empty URL renders the title as plain text. Supply an icon name when one is available. Use \`social__items_content\` for custom list items.
+Normalize core's \`items\` to records with a text title and URL string using the Base Navigation preprocess example. Pass the records as \`social__items\`. An empty URL renders the title as plain text. Supply an icon name when one is available. Use \`social__items_content\` for custom list items.
 
 \`\`\`twig
 {{ include('emulsify-ui-kit:social', {

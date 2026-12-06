@@ -14,6 +14,8 @@ Use Social Navigation when the navigation landmark lists social profiles with te
 
 ## Anatomy & composition
 
+Main Menu builds on Base Navigation for the landmark, list and disclosures.
+
 The navigation is a list of links. A parent with a destination keeps its link and has a separate submenu button. A parent without a destination displays its label in the submenu button.
 
 ## Variants
@@ -44,7 +46,7 @@ Choose short names that describe the destinations. Give each top-level category 
 
 Pass the CMS attribute map with \`main__attributes: attributes.toArray()\` and isolate the component's context with \`with_context: false\`.
 
-Pass a unique \`main__id\` when rendering multiple instances and set \`main__items\` to the plain menu tree from the preprocess example in Navigation Base. Supply an id or key for each item to keep its submenu ID stable when items are reordered. Include the shared menu toggle and main menu behaviors.
+Pass a unique \`main__id\` when rendering multiple instances and set \`main__items\` to the plain menu tree from the preprocess example in Base Navigation. Supply an id or key for each item to keep its submenu ID stable when items are reordered. Drupal attaches the Base and Main scripts and styles when Main renders by component ID.
 
 \`\`\`twig
 {{ include('emulsify-ui-kit:main', {
@@ -58,7 +60,7 @@ Pass a unique \`main__id\` when rendering multiple instances and set \`main__ite
 
 ### WordPress
 
-Prepare a nested menu tree using the same plain item shape as Navigation Base. Use a stable ID per submenu. [Load component behaviors in WordPress](https://github.com/emulsify-ds/emulsify-ui-kit#load-component-behaviors-outside-drupal)
+Prepare a nested menu tree using the same plain item shape as Base Navigation. Use a stable ID per submenu. [Load component behaviors in WordPress](https://github.com/emulsify-ds/emulsify-ui-kit#load-component-behaviors-outside-drupal)
 
 \`\`\`twig
 {{ include('emulsify-ui-kit:main', {

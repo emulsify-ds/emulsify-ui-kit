@@ -1,5 +1,5 @@
 /**
- * @file Documents Base in Storybook.
+ * @file Documents the internal Base Navigation component.
  */
 
 export default {
@@ -7,11 +7,11 @@ export default {
     component: `
 ## Overview
 
-Base Menu builds a named navigation landmark from a tree of links.
+Base Navigation supplies the named landmark and list for Main Navigation, Breadcrumbs, Pager, Social Navigation and labelled Link Group. It is hidden from Storybook and page builders that honor \`noUi\`. Place an extender on the page.
 
 ## Anatomy & composition
 
-The landmark contains a list of links and, when enabled, disclosure buttons. Use the item content slot to supply complete list items.
+Pass a tree in \`base__items\` or complete list items in \`base__items_content\`. Use \`base__prefix_content\` and \`base__suffix_content\` for markup before and after the list. The optional root disclosure wraps the list in its controlled panel.
 
 ## Variants
 
@@ -37,11 +37,11 @@ Choose a list name that helps users distinguish it from the other navigation lan
 
 ## Integration
 
-Pass slot variables by name when including this component (\`base__items_content\`). Drupal themes with \`enforce_prop_schemas: true\` can use these slots.
+Include Base by ID from the extender’s Twig template and pass its BEM block and list content or data. Set \`base__label\` or point \`base__attributes['aria-labelledby']\` at a heading. Use a stable ID when enabling disclosures.
 
 ### Drupal
 
-Supply a stable, page-unique ID for each menu. An item's id or key stabilizes its submenu ID when its position changes.
+The nested SDC include attaches \`base.css\` and \`base.js\` along with Drupal and Once. An item’s ID or key stabilizes its submenu ID when its position changes.
 
 In the theme's menu preprocess hook, walk every level to convert Url objects and attributes. Treat non-link and button routes as empty destinations so the shared menu can still render the title and any submenu.
 
@@ -80,6 +80,7 @@ function my_theme_preprocess_menu(array &$variables): void {
 \`\`\`twig
 {{ include('emulsify-ui-kit:base', {
   base__attributes: attributes.toArray(),
+  base__base_class: 'footer-nav',
   base__id: 'footer-nav',
   base__items: kit_menu_items,
   base__label: 'Footer navigation'|t,
@@ -89,10 +90,11 @@ function my_theme_preprocess_menu(array &$variables): void {
 
 ### WordPress
 
-Map Timber menu items recursively in PHP before rendering. Read each item's title, link, and children as title, url, and below. Supply an empty URL for a menu grouping without a destination. [Load component behaviors in WordPress](https://github.com/emulsify-ds/emulsify-ui-kit#load-component-behaviors-outside-drupal)
+Include Base by its installed ID from the extender template. Load the built Base stylesheet and script after the kit’s base stylesheet and behavior shim, respectively. Map Timber menu items recursively in PHP before rendering. Read each item's title, link, and children as title, url, and below. Supply an empty URL for a menu grouping without a destination. [Load component behaviors in WordPress](https://github.com/emulsify-ds/emulsify-ui-kit#load-component-behaviors-outside-drupal)
 
 \`\`\`twig
 {{ include('emulsify-ui-kit:base', {
+  base__base_class: 'footer-nav',
   base__id: 'footer-nav',
   base__label: __('Footer navigation', 'textdomain'),
   base__items: footer_items,
@@ -119,11 +121,11 @@ $context['footer_items'] = $menu ? $mapMenu($menu->items) : [];
 
 ## Theming
 
-Links and controls inherit the active theme. Set the local \`--base-menu-toggle-background\` to customize the toggle surface. Base Menu and Main Menu keep the shared \`base-menu\` and \`base-menu__*\` classes when you change the component's base class.
+Base styles reset the list and hide collapsed disclosure panels and icon-only button labels. The shared \`base-menu\` and \`base-menu__*\` classes and \`js-menu\` hooks remain alongside the extender’s BEM classes. Put colors, spacing, type and motion in the extender’s stylesheet.
 
 ## Changes from 1.x
 
-The shared menu remains available by Twig path. Its toggles use CTA, native hidden state, and stable IDs derived from the menu and item paths.
+Include Base by component ID from an extender. Its toggles use CTA, native hidden state, and stable IDs derived from the menu and item paths. Move old prefix and suffix blocks to the declared slots.
 `,
   },
 };

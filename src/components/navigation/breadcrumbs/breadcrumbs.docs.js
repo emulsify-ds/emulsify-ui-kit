@@ -9,7 +9,11 @@ export default {
 
 Breadcrumbs show the current page's location in the site hierarchy.
 
+Use Pager for links between pages of search results or other ordered collections.
+
 ## Anatomy & composition
+
+Breadcrumbs supplies its ordered list items to Base Navigation.
 
 An ordered list begins with the highest-level ancestor. The final item identifies the current page.
 
