@@ -500,6 +500,18 @@ const storyStates = {
       expected:
         '.container:has(.teaser[data-teaser-style="framed"]):not(:has(.teaser__media))',
     },
+    ...['event', 'publication', 'navigation', 'profile', 'result'].map(
+      (preset) => ({
+        label: `${preset} teaser`,
+        args: `teaserPreset:${preset};teaser__style:card`,
+        expected: `.container:has(.teaser[data-teaser-preset="${preset}"])`,
+      }),
+    ),
+    {
+      label: 'navigation teaser keyboard focus',
+      args: 'teaserPreset:navigation;teaser__style:card',
+      focus: '.teaser__heading-link--stretched',
+    },
   ],
   'components-text--text': [
     {
@@ -950,6 +962,15 @@ async function audit(browser, page, baseUrl, { id, theme, state }, signal) {
         },
       ];
     }
+  }
+
+  if (state?.focus) {
+    await page.waitForSelector(state.focus, { visible: true, timeout, signal });
+    await page.keyboard.press('Tab');
+    await page.waitForSelector(`${state.focus}:focus-visible`, {
+      timeout,
+      signal,
+    });
   }
 
   const canOpen = state?.supports

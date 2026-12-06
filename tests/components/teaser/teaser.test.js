@@ -136,3 +136,142 @@ test('accepts composed media and summary slots', () => {
   );
   expect(teaser.querySelector('em').textContent).toBe('creative');
 });
+
+test('renders an event date with one full date for assistive technology', () => {
+  const teaser = renderTeaser({
+    teaser__preset: 'event',
+    teaser__date: {
+      datetime: '2027-02-06',
+      month: 'Feb',
+      day: '6',
+      label: 'February 6, 2027',
+    },
+    teaser__meta: [{ label: 'Time', value: '10:00 am', icon: 'clock' }],
+  });
+
+  expect(teaser.dataset.teaserPreset).toBe('event');
+  const time = teaser.querySelector('time[datetime="2027-02-06"]');
+  expect(time).not.toBeNull();
+  expect(
+    Array.from(time.querySelectorAll('[aria-hidden="true"]'), (element) =>
+      element.textContent.trim(),
+    ).join(' '),
+  ).toMatch(/Feb\s+6/);
+  expect(time.textContent).toContain('February 6, 2027');
+  expect(teaser.querySelector('dt').textContent.trim()).toBe('Time');
+  expect(teaser.querySelector('dd').textContent.trim()).toBe('10:00 am');
+  expect(
+    teaser.querySelector('dl svg.icon[aria-hidden="true"]'),
+  ).not.toBeNull();
+});
+
+test('defaults publication media to portrait and keeps the download independent', () => {
+  const teaser = renderTeaser({
+    teaser__preset: 'publication',
+    teaser__style: 'postcard',
+    teaser__url: '/workshops',
+    teaser__image__src: '/report-cover.png',
+    teaser__image__alt: 'Workshop report cover',
+    teaser__file: { url: '/report.pdf', type: 'PDF', size: '2.3 MB' },
+  });
+
+  expect(teaser.dataset.teaserMediaShape).toBe('portrait');
+  expect(teaser.dataset.teaserStyle).toBe('postcard');
+  const links = Array.from(teaser.querySelectorAll('a[href]'));
+  expect(links.map((link) => link.getAttribute('href'))).toEqual([
+    '/workshops',
+    '/report.pdf',
+  ]);
+  expect(links[1].textContent.replace(/\s+/g, ' ').trim()).toBe(
+    'Download Workshop programs (PDF, 2.3 MB)',
+  );
+});
+
+test('navigation stretches only the heading link and excludes independent controls', () => {
+  const teaser = renderTeaser({
+    teaser__preset: 'navigation',
+    teaser__url: '/workshops',
+    teaser__file: { url: '/report.pdf' },
+    teaser__links: [{ content: 'Independent link', url: '/events' }],
+    teaser__ctas: [{ content: 'See workshops', url: '/workshops' }],
+    teaser__summary_content:
+      '<p>Learn more <a href="/faq">from the FAQ</a>.</p>',
+    teaser__media_content: '<button type="button">Play media</button>',
+  });
+
+  expect(teaser.tagName).toBe('ARTICLE');
+  expect(teaser.querySelectorAll('a[href], button')).toHaveLength(1);
+  expect(
+    teaser
+      .querySelector('h3 a.teaser__heading-link--stretched')
+      .getAttribute('href'),
+  ).toBe('/workshops');
+  expect(
+    teaser.querySelector('h3 svg.icon[aria-hidden="true"]'),
+  ).not.toBeNull();
+  expect(teaser.querySelector('.teaser__cta').getAttribute('aria-hidden')).toBe(
+    'true',
+  );
+});
+
+test('gives a profile contact link the person’s name and keeps supported URL schemes', () => {
+  const teaser = renderTeaser({
+    teaser__preset: 'profile',
+    teaser__heading: 'Ana Ruiz',
+    teaser__subheading: 'Program lead',
+    teaser__url: '/people/ana',
+    teaser__links: [
+      { content: 'Email', url: 'mailto:ana@example.org', icon: 'mail' },
+      { content: 'Call', url: 'tel:+15550100', icon: 'call' },
+      { content: 'Unsafe link', url: 'javascript:alert(1)' },
+    ],
+  });
+
+  expect(teaser.dataset.teaserMediaShape).toBe('circle');
+  expect(teaser.querySelector('.teaser__subheading').textContent).toBe(
+    'Program lead',
+  );
+  const links = Array.from(teaser.querySelectorAll('.teaser__links a[href]'));
+  expect(links.map((link) => link.getAttribute('href'))).toEqual([
+    'mailto:ana@example.org',
+    'tel:+15550100',
+  ]);
+  expect(
+    links.map((link) => link.textContent.replace(/\s+/g, ' ').trim()),
+  ).toEqual(['Email Ana Ruiz', 'Call Ana Ruiz']);
+});
+
+test('defaults a result to text only and preserves highlighted excerpt text', () => {
+  const props = {
+    teaser__preset: 'result',
+    teaser__url: '/workshops',
+    teaser__display_url: 'example.org › workshops',
+    teaser__image__src: '/camera.png',
+    teaser__image__alt: 'A camera',
+    teaser__summary_content: '<p>Explore <mark>workshops</mark>.</p>',
+  };
+  const teaser = renderTeaser(props);
+
+  expect(teaser.querySelector('img')).toBeNull();
+  expect(teaser.querySelector('.teaser__display-url').textContent.trim()).toBe(
+    'example.org › workshops',
+  );
+  expect(teaser.querySelector('mark').textContent).toBe('workshops');
+  expect(teaser.querySelectorAll('a[href]')).toHaveLength(1);
+  expect(
+    renderTeaser({ ...props, teaser__show_media: true }).querySelector('img'),
+  ).not.toBeNull();
+});
+
+test('supports independent links without a preset and rejects an unsafe file URL', () => {
+  const teaser = renderTeaser({
+    teaser__file: { url: 'javascript:alert(1)' },
+    teaser__links: [{ content: 'View schedule', url: '/schedule' }],
+  });
+
+  expect(teaser.hasAttribute('data-teaser-preset')).toBe(false);
+  expect(teaser.querySelector('.teaser__file')).toBeNull();
+  const link = teaser.querySelector('.teaser__links a');
+  expect(link.getAttribute('href')).toBe('/schedule');
+  expect(link.textContent.trim()).toBe('View schedule');
+});

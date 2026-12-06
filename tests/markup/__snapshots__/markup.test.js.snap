@@ -108426,6 +108426,597 @@ exports[`src/components/teaser/teaser.component.yml teaser__media__shape = null 
 </DocumentFragment>
 `;
 
+exports[`src/components/teaser/teaser.component.yml teaser__preset = "event" 1`] = `
+<DocumentFragment>
+  <article
+    class="teaser"
+    data-teaser-layout="stacked"
+    data-teaser-media-alignment="right"
+    data-teaser-media-shape="landscape"
+    data-teaser-preset="event"
+    data-teaser-style="minimal"
+  >
+    <div
+      class="teaser__inner"
+    >
+      <div
+        class="teaser__media"
+      >
+        <img
+          alt="A film camera on a tripod"
+          class="image teaser__image"
+          loading="lazy"
+          src="assets/images/example/basic-camera-image.png"
+        />
+      </div>
+      <div
+        class="teaser__content"
+      >
+        <p
+          class="teaser__overline"
+        >
+          Learning
+        </p>
+        <h3
+          class="heading teaser__heading teaser__heading--h4"
+          data-heading-style="h4"
+        >
+           
+          <a
+            class="teaser__heading-link"
+            href="#workshops"
+          >
+            Explore the workshop program
+          </a>
+        </h3>
+        <div
+          class="teaser__summary-wrapper"
+        >
+          <p
+            class="teaser__summary"
+          >
+            Find hands-on sessions for every experience level.
+          </p>
+        </div>
+        <dl
+          class="teaser__meta"
+        >
+          <div
+            class="teaser__meta-item"
+          >
+            <dt>
+              Format
+            </dt>
+            <dd>
+              In person
+            </dd>
+          </div>
+        </dl>
+        <div
+          class="teaser__labels"
+        >
+          <span
+            aria-hidden="true"
+            class="cta teaser__cta teaser__cta--clean"
+            data-cta-variant="clean"
+          >
+            <span
+              class="cta__label"
+            >
+              View workshops
+            </span>
+            <svg
+              aria-hidden="true"
+              class="cta__icon icon"
+              focusable="false"
+              viewBox="0 -960 960 960"
+            >
+              <path
+                d="M647-440H160v-80h487L423-744l57-56 320 320-320 320-57-56 224-224Z"
+              />
+            </svg>
+          </span>
+        </div>
+      </div>
+    </div>
+  </article>
+</DocumentFragment>
+`;
+
+exports[`src/components/teaser/teaser.component.yml teaser__preset = "navigation" 1`] = `
+<DocumentFragment>
+  <article
+    class="teaser"
+    data-teaser-layout="stacked"
+    data-teaser-media-alignment="right"
+    data-teaser-media-shape="landscape"
+    data-teaser-preset="navigation"
+    data-teaser-style="minimal"
+  >
+    <div
+      class="teaser__inner"
+    >
+      <div
+        class="teaser__media"
+      >
+        <img
+          alt="A film camera on a tripod"
+          class="image teaser__image"
+          loading="lazy"
+          src="assets/images/example/basic-camera-image.png"
+        />
+      </div>
+      <div
+        class="teaser__content"
+      >
+        <p
+          class="teaser__overline"
+        >
+          Learning
+        </p>
+        <h3
+          class="heading teaser__heading teaser__heading--h4"
+          data-heading-style="h4"
+        >
+           
+          <a
+            class="teaser__heading-link teaser__heading-link--stretched"
+            href="#workshops"
+          >
+            Explore the workshop program 
+            <svg
+              aria-hidden="true"
+              class="heading-arrow icon teaser__heading-arrow"
+              focusable="false"
+              viewBox="0 -960 960 960"
+            >
+              <path
+                d="M647-440H160v-80h487L423-744l57-56 320 320-320 320-57-56 224-224Z"
+              />
+            </svg>
+          </a>
+        </h3>
+        <div
+          class="teaser__summary-wrapper"
+        >
+          <p
+            class="teaser__summary"
+          >
+            Find hands-on sessions for every experience level.
+          </p>
+        </div>
+        <dl
+          class="teaser__meta"
+        >
+          <div
+            class="teaser__meta-item"
+          >
+            <dt>
+              Format
+            </dt>
+            <dd>
+              In person
+            </dd>
+          </div>
+        </dl>
+        <div
+          class="teaser__labels"
+        >
+          <span
+            aria-hidden="true"
+            class="cta teaser__cta teaser__cta--clean"
+            data-cta-variant="clean"
+          >
+            <span
+              class="cta__label"
+            >
+              View workshops
+            </span>
+            <svg
+              aria-hidden="true"
+              class="cta__icon icon"
+              focusable="false"
+              viewBox="0 -960 960 960"
+            >
+              <path
+                d="M647-440H160v-80h487L423-744l57-56 320 320-320 320-57-56 224-224Z"
+              />
+            </svg>
+          </span>
+        </div>
+      </div>
+    </div>
+  </article>
+</DocumentFragment>
+`;
+
+exports[`src/components/teaser/teaser.component.yml teaser__preset = "profile" 1`] = `
+<DocumentFragment>
+  <article
+    class="teaser"
+    data-teaser-layout="stacked"
+    data-teaser-media-alignment="right"
+    data-teaser-media-shape="landscape"
+    data-teaser-preset="profile"
+    data-teaser-style="minimal"
+  >
+    <div
+      class="teaser__inner"
+    >
+      <div
+        class="teaser__media"
+      >
+        <img
+          alt="A film camera on a tripod"
+          class="image teaser__image"
+          loading="lazy"
+          src="assets/images/example/basic-camera-image.png"
+        />
+      </div>
+      <div
+        class="teaser__content"
+      >
+        <p
+          class="teaser__overline"
+        >
+          Learning
+        </p>
+        <h3
+          class="heading teaser__heading teaser__heading--h4"
+          data-heading-style="h4"
+        >
+           
+          <a
+            class="teaser__heading-link"
+            href="#workshops"
+          >
+            Explore the workshop program
+          </a>
+        </h3>
+        <div
+          class="teaser__summary-wrapper"
+        >
+          <p
+            class="teaser__summary"
+          >
+            Find hands-on sessions for every experience level.
+          </p>
+        </div>
+        <dl
+          class="teaser__meta"
+        >
+          <div
+            class="teaser__meta-item"
+          >
+            <dt>
+              Format
+            </dt>
+            <dd>
+              In person
+            </dd>
+          </div>
+        </dl>
+        <div
+          class="teaser__labels"
+        >
+          <span
+            aria-hidden="true"
+            class="cta teaser__cta teaser__cta--clean"
+            data-cta-variant="clean"
+          >
+            <span
+              class="cta__label"
+            >
+              View workshops
+            </span>
+            <svg
+              aria-hidden="true"
+              class="cta__icon icon"
+              focusable="false"
+              viewBox="0 -960 960 960"
+            >
+              <path
+                d="M647-440H160v-80h487L423-744l57-56 320 320-320 320-57-56 224-224Z"
+              />
+            </svg>
+          </span>
+        </div>
+      </div>
+    </div>
+  </article>
+</DocumentFragment>
+`;
+
+exports[`src/components/teaser/teaser.component.yml teaser__preset = "publication" 1`] = `
+<DocumentFragment>
+  <article
+    class="teaser"
+    data-teaser-layout="stacked"
+    data-teaser-media-alignment="right"
+    data-teaser-media-shape="landscape"
+    data-teaser-preset="publication"
+    data-teaser-style="minimal"
+  >
+    <div
+      class="teaser__inner"
+    >
+      <div
+        class="teaser__media"
+      >
+        <img
+          alt="A film camera on a tripod"
+          class="image teaser__image"
+          loading="lazy"
+          src="assets/images/example/basic-camera-image.png"
+        />
+      </div>
+      <div
+        class="teaser__content"
+      >
+        <p
+          class="teaser__overline"
+        >
+          Learning
+        </p>
+        <h3
+          class="heading teaser__heading teaser__heading--h4"
+          data-heading-style="h4"
+        >
+           
+          <a
+            class="teaser__heading-link"
+            href="#workshops"
+          >
+            Explore the workshop program
+          </a>
+        </h3>
+        <div
+          class="teaser__summary-wrapper"
+        >
+          <p
+            class="teaser__summary"
+          >
+            Find hands-on sessions for every experience level.
+          </p>
+        </div>
+        <dl
+          class="teaser__meta"
+        >
+          <div
+            class="teaser__meta-item"
+          >
+            <dt>
+              Format
+            </dt>
+            <dd>
+              In person
+            </dd>
+          </div>
+        </dl>
+        <div
+          class="teaser__labels"
+        >
+          <span
+            aria-hidden="true"
+            class="cta teaser__cta teaser__cta--clean"
+            data-cta-variant="clean"
+          >
+            <span
+              class="cta__label"
+            >
+              View workshops
+            </span>
+            <svg
+              aria-hidden="true"
+              class="cta__icon icon"
+              focusable="false"
+              viewBox="0 -960 960 960"
+            >
+              <path
+                d="M647-440H160v-80h487L423-744l57-56 320 320-320 320-57-56 224-224Z"
+              />
+            </svg>
+          </span>
+        </div>
+      </div>
+    </div>
+  </article>
+</DocumentFragment>
+`;
+
+exports[`src/components/teaser/teaser.component.yml teaser__preset = "result" 1`] = `
+<DocumentFragment>
+  <article
+    class="teaser"
+    data-teaser-layout="stacked"
+    data-teaser-media-alignment="right"
+    data-teaser-media-shape="landscape"
+    data-teaser-preset="result"
+    data-teaser-style="minimal"
+  >
+    <div
+      class="teaser__inner"
+    >
+      <div
+        class="teaser__media"
+      >
+        <img
+          alt="A film camera on a tripod"
+          class="image teaser__image"
+          loading="lazy"
+          src="assets/images/example/basic-camera-image.png"
+        />
+      </div>
+      <div
+        class="teaser__content"
+      >
+        <p
+          class="teaser__overline"
+        >
+          Learning
+        </p>
+        <h3
+          class="heading teaser__heading teaser__heading--h4"
+          data-heading-style="h4"
+        >
+           
+          <a
+            class="teaser__heading-link"
+            href="#workshops"
+          >
+            Explore the workshop program
+          </a>
+        </h3>
+        <div
+          class="teaser__summary-wrapper"
+        >
+          <p
+            class="teaser__summary"
+          >
+            Find hands-on sessions for every experience level.
+          </p>
+        </div>
+        <dl
+          class="teaser__meta"
+        >
+          <div
+            class="teaser__meta-item"
+          >
+            <dt>
+              Format
+            </dt>
+            <dd>
+              In person
+            </dd>
+          </div>
+        </dl>
+        <div
+          class="teaser__labels"
+        >
+          <span
+            aria-hidden="true"
+            class="cta teaser__cta teaser__cta--clean"
+            data-cta-variant="clean"
+          >
+            <span
+              class="cta__label"
+            >
+              View workshops
+            </span>
+            <svg
+              aria-hidden="true"
+              class="cta__icon icon"
+              focusable="false"
+              viewBox="0 -960 960 960"
+            >
+              <path
+                d="M647-440H160v-80h487L423-744l57-56 320 320-320 320-57-56 224-224Z"
+              />
+            </svg>
+          </span>
+        </div>
+      </div>
+    </div>
+  </article>
+</DocumentFragment>
+`;
+
+exports[`src/components/teaser/teaser.component.yml teaser__preset = null 1`] = `
+<DocumentFragment>
+  <article
+    class="teaser"
+    data-teaser-layout="stacked"
+    data-teaser-media-alignment="right"
+    data-teaser-media-shape="landscape"
+    data-teaser-style="minimal"
+  >
+    <div
+      class="teaser__inner"
+    >
+      <div
+        class="teaser__media"
+      >
+        <img
+          alt="A film camera on a tripod"
+          class="image teaser__image"
+          loading="lazy"
+          src="assets/images/example/basic-camera-image.png"
+        />
+      </div>
+      <div
+        class="teaser__content"
+      >
+        <p
+          class="teaser__overline"
+        >
+          Learning
+        </p>
+        <h3
+          class="heading teaser__heading teaser__heading--h4"
+          data-heading-style="h4"
+        >
+           
+          <a
+            class="teaser__heading-link"
+            href="#workshops"
+          >
+            Explore the workshop program
+          </a>
+        </h3>
+        <div
+          class="teaser__summary-wrapper"
+        >
+          <p
+            class="teaser__summary"
+          >
+            Find hands-on sessions for every experience level.
+          </p>
+        </div>
+        <dl
+          class="teaser__meta"
+        >
+          <div
+            class="teaser__meta-item"
+          >
+            <dt>
+              Format
+            </dt>
+            <dd>
+              In person
+            </dd>
+          </div>
+        </dl>
+        <div
+          class="teaser__labels"
+        >
+          <span
+            aria-hidden="true"
+            class="cta teaser__cta teaser__cta--clean"
+            data-cta-variant="clean"
+          >
+            <span
+              class="cta__label"
+            >
+              View workshops
+            </span>
+            <svg
+              aria-hidden="true"
+              class="cta__icon icon"
+              focusable="false"
+              viewBox="0 -960 960 960"
+            >
+              <path
+                d="M647-440H160v-80h487L423-744l57-56 320 320-320 320-57-56 224-224Z"
+              />
+            </svg>
+          </span>
+        </div>
+      </div>
+    </div>
+  </article>
+</DocumentFragment>
+`;
+
 exports[`src/components/teaser/teaser.component.yml teaser__style = "card" 1`] = `
 <DocumentFragment>
   <article

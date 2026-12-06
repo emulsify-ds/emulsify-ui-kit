@@ -11953,7 +11953,7 @@
     {
       "name": "teaser",
       "title": "Teaser",
-      "description": "A compact summary that links to one destination from its heading.",
+      "description": "A compact summary with an optional heading link and related actions.",
       "group": "Components",
       "status": "stable",
       "path": "src/components/teaser",
@@ -12022,6 +12022,39 @@
           "default": []
         },
         {
+          "name": "teaser__date",
+          "type": [
+            "object",
+            "null"
+          ],
+          "title": "Event date",
+          "description": "Event date badge with a machine-readable date and reader-facing labels.",
+          "required": false,
+          "default": null
+        },
+        {
+          "name": "teaser__display_url",
+          "type": [
+            "string",
+            "null"
+          ],
+          "title": "Result address",
+          "description": "Address displayed as text in a search result.",
+          "required": false,
+          "default": null
+        },
+        {
+          "name": "teaser__download_label",
+          "type": [
+            "string",
+            "null"
+          ],
+          "title": "Download label",
+          "description": "Verb shown before the linked file name.",
+          "required": false,
+          "default": "Download"
+        },
+        {
           "name": "teaser__element",
           "type": [
             "string",
@@ -12036,6 +12069,17 @@
             null
           ],
           "default": "article"
+        },
+        {
+          "name": "teaser__file",
+          "type": [
+            "object",
+            "null"
+          ],
+          "title": "Download file",
+          "description": "Independent download link with an optional file type and size.",
+          "required": false,
+          "default": null
         },
         {
           "name": "teaser__heading",
@@ -12244,6 +12288,17 @@
           "default": "stacked"
         },
         {
+          "name": "teaser__links",
+          "type": [
+            "array",
+            "null"
+          ],
+          "title": "Related links",
+          "description": "Independent links with optional decorative icons.",
+          "required": false,
+          "default": []
+        },
+        {
           "name": "teaser__media__alignment",
           "type": [
             "string",
@@ -12284,7 +12339,7 @@
             "null"
           ],
           "title": "Metadata",
-          "description": "Pairs of descriptive labels and values.",
+          "description": "Pairs of descriptive labels and values with optional decorative icons.",
           "required": false,
           "default": []
         },
@@ -12307,6 +12362,25 @@
           "title": "Overline",
           "description": "Short category or label above the heading.",
           "required": false,
+          "default": null
+        },
+        {
+          "name": "teaser__preset",
+          "type": [
+            "string",
+            "null"
+          ],
+          "title": "Preset",
+          "description": "Content and layout defaults for common teaser uses.",
+          "required": false,
+          "enum": [
+            "event",
+            "publication",
+            "navigation",
+            "profile",
+            "result",
+            null
+          ],
           "default": null
         },
         {
@@ -12366,17 +12440,18 @@
         {
           "name": "teaser__media_content",
           "title": "Media",
-          "description": "Unlinked media that replaces the default image."
+          "description": "Rendered unlinked media that replaces the default image. Navigation presets use image props."
         },
         {
           "name": "teaser__summary_content",
           "title": "Summary",
-          "description": "Formatted content without additional links that replaces the default summary."
+          "description": "Rendered summary without links or controls. Navigation presets use the plain-text summary prop."
         }
       ],
       "includes": [
         "cta",
         "heading",
+        "icon",
         "image",
         "text"
       ],
@@ -12385,19 +12460,34 @@
         "block": "teaser",
         "elements": [
           "teaser__content",
+          "teaser__date",
+          "teaser__date-day",
+          "teaser__date-label",
+          "teaser__date-month",
+          "teaser__display-url",
+          "teaser__file",
+          "teaser__file-icon",
+          "teaser__heading-arrow",
           "teaser__heading-link",
           "teaser__image",
           "teaser__inner",
           "teaser__labels",
+          "teaser__link",
+          "teaser__link-context",
+          "teaser__link-icon",
+          "teaser__links",
           "teaser__media",
           "teaser__meta",
+          "teaser__meta-icon",
           "teaser__meta-item",
           "teaser__overline",
           "teaser__subheading",
           "teaser__summary",
           "teaser__summary-wrapper"
         ],
-        "modifiers": [],
+        "modifiers": [
+          "teaser__heading-link--stretched"
+        ],
         "dataAttributes": {
           "data-teaser-layout": [
             "inline",
@@ -12412,6 +12502,13 @@
             "landscape",
             "portrait",
             "square"
+          ],
+          "data-teaser-preset": [
+            "event",
+            "navigation",
+            "profile",
+            "publication",
+            "result"
           ],
           "data-teaser-style": [
             "card",
@@ -12440,7 +12537,10 @@
           "--teaser-radius": "var(--r-md)"
         },
         "hooks": [],
-        "sharedClasses": []
+        "sharedClasses": [
+          "icon",
+          "visually-hidden"
+        ]
       }
     },
     {

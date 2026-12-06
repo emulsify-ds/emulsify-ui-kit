@@ -435,6 +435,12 @@
           "description": "Icon - Call"
         },
         {
+          "name": "icon-download",
+          "path": "./assets/icons/download.svg",
+          "destinationPath": "./assets/icons/download.svg",
+          "description": "Icon - Download"
+        },
+        {
           "name": "icon-language",
           "path": "./assets/icons/language.svg",
           "destinationPath": "./assets/icons/language.svg",
@@ -445,6 +451,12 @@
           "path": "./assets/icons/link.svg",
           "destinationPath": "./assets/icons/link.svg",
           "description": "Icon - Link"
+        },
+        {
+          "name": "icon-location",
+          "path": "./assets/icons/location.svg",
+          "destinationPath": "./assets/icons/location.svg",
+          "description": "Icon - Location"
         },
         {
           "name": "icon-lock",
@@ -701,7 +713,7 @@
           "name": "teaser",
           "structure": "components",
           "required": true,
-          "dependency": ["cta", "heading", "image", "text"]
+          "dependency": ["cta", "heading", "icon", "image", "text"]
         },
         {
           "name": "text",
