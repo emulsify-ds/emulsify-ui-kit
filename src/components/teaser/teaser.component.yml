@@ -51,22 +51,16 @@ props:
     teaser__date:
       type: [object, 'null']
       title: Event date
-      description: Event date badge with a machine-readable date and reader-facing labels.
+      description: Event date with a machine-readable value and a visible localized label.
       default: null
       required: [datetime]
       properties:
         datetime:
           type: string
           description: Machine-readable date for the time element.
-        day:
-          type: [string, 'null']
-          description: Visible day in the date badge.
-        month:
-          type: [string, 'null']
-          description: Visible month in the date badge.
         label:
           type: [string, 'null']
-          description: Full localized date read by assistive technology.
+          description: Full localized date shown below the heading. Defaults to the datetime value.
     teaser__file:
       type: [object, 'null']
       title: Download file

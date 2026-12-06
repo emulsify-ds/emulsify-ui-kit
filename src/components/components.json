@@ -12028,7 +12028,7 @@
             "null"
           ],
           "title": "Event date",
-          "description": "Event date badge with a machine-readable date and reader-facing labels.",
+          "description": "Event date with a machine-readable value and a visible localized label.",
           "required": false,
           "default": null
         },
@@ -12462,9 +12462,6 @@
           "teaser__actions",
           "teaser__content",
           "teaser__date",
-          "teaser__date-day",
-          "teaser__date-label",
-          "teaser__date-month",
           "teaser__display-url",
           "teaser__file",
           "teaser__file-icon",

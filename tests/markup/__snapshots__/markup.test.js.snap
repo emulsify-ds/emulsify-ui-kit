@@ -10674,28 +10674,6 @@ exports[`Components/Teaser/Examples Event 1`] = `
             <div
               class="teaser__content"
             >
-              <time
-                class="teaser__date"
-                datetime="2027-06-12"
-              >
-                <span
-                  aria-hidden="true"
-                  class="teaser__date-month"
-                >
-                  Jun
-                </span>
-                <span
-                  aria-hidden="true"
-                  class="teaser__date-day"
-                >
-                  12
-                </span>
-                <span
-                  class="teaser__date-label visually-hidden"
-                >
-                  June 12, 2027
-                </span>
-              </time>
               <h3
                 class="heading teaser__heading teaser__heading--h4"
                 data-heading-style="h4"
@@ -10708,6 +10686,12 @@ exports[`Components/Teaser/Examples Event 1`] = `
                   Volcano field workshop
                 </a>
               </h3>
+              <time
+                class="teaser__date"
+                datetime="2027-06-12"
+              >
+                June 12, 2027
+              </time>
               <div
                 class="teaser__summary-wrapper"
               >

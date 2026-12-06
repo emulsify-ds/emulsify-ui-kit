@@ -163,26 +163,9 @@ $stretched-hover: ':has(.teaser__heading-link--stretched:hover)';
 }
 
 .teaser__date {
-  display: grid;
-  align-self: start;
-  justify-items: center;
-  min-inline-size: space(64);
-  max-inline-size: 100%;
-  padding: space(8) space(12);
-  border: var(--bw-sm) solid var(--clr-border);
-  border-block-start: var(--bw-lg) solid var(--clr-link);
-  border-radius: var(--r-sm);
+  font-size: font-size('small');
   font-weight: font-weight('primary-bold');
-  color: var(--clr-heading);
-  background-color: var(--clr-layer);
-}
-
-.teaser__date-month {
-  font-size: font-size('caption');
-}
-
-.teaser__date-day {
-  @include typography(h4);
+  color: var(--clr-link);
 }
 
 .teaser__meta-icon,

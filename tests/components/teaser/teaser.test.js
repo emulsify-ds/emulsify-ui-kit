@@ -158,32 +158,36 @@ test('distinguishes a captioned image from an image eligible for a cut or overla
   expect(teaser.querySelector('[data-teaser-media]')).toBeNull();
 });
 
-test('renders an event date with one full date for assistive technology', () => {
+test('shows the full event date directly below its heading', () => {
   const teaser = renderTeaser({
     teaser__preset: 'event',
+    teaser__overline: 'Workshop',
     teaser__date: {
       datetime: '2027-02-06',
-      month: 'Feb',
-      day: '6',
       label: 'February 6, 2027',
     },
     teaser__meta: [{ label: 'Time', value: '10:00 am', icon: 'clock' }],
   });
 
   expect(teaser.dataset.teaserPreset).toBe('event');
-  const time = teaser.querySelector('time[datetime="2027-02-06"]');
-  expect(time).not.toBeNull();
-  expect(
-    Array.from(time.querySelectorAll('[aria-hidden="true"]'), (element) =>
-      element.textContent.trim(),
-    ).join(' '),
-  ).toMatch(/Feb\s+6/);
-  expect(time.textContent).toContain('February 6, 2027');
+  const time = teaser.querySelector('h3 + time[datetime="2027-02-06"]');
+  expect(time.textContent).toBe('February 6, 2027');
+  expect(time.children).toHaveLength(0);
+  expect(time.hasAttribute('aria-hidden')).toBe(false);
   expect(teaser.querySelector('dt').textContent.trim()).toBe('Time');
   expect(teaser.querySelector('dd').textContent.trim()).toBe('10:00 am');
   expect(
     teaser.querySelector('dl svg.icon[aria-hidden="true"]'),
   ).not.toBeNull();
+});
+
+test('shows the datetime value when an event has no date label', () => {
+  const teaser = renderTeaser({
+    teaser__preset: 'event',
+    teaser__date: { datetime: '2027-02-06' },
+  });
+
+  expect(teaser.querySelector('time').textContent).toBe('2027-02-06');
 });
 
 test('defaults publication media to portrait and keeps the download independent', () => {

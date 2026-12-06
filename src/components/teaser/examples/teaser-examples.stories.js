@@ -44,8 +44,6 @@ export const Event = example('event', 'Event', {
   teaser__url: './?path=/story/examples-basic--basic',
   teaser__date: {
     datetime: '2027-06-12',
-    day: '12',
-    month: 'Jun',
     label: 'June 12, 2027',
   },
   teaser__meta: [

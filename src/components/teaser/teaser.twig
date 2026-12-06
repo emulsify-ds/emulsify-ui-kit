@@ -9,7 +9,7 @@
  # - teaser__subheading: Supporting text immediately below the heading.
  # - teaser__content: Plain-text summary of the destination.
  # - teaser__preset: Content and layout defaults for common teaser uses.
- # - teaser__date: Event date badge with a machine-readable date and reader-facing labels.
+ # - teaser__date: Event date with a machine-readable value and a visible localized label.
  # - teaser__file: Independent download link with an optional file type and size.
  # - teaser__download_label: Verb shown before the linked file name.
  # - teaser__links: Independent links with optional decorative icons.
@@ -207,26 +207,6 @@
     {% endif %}
     {% set teaser__content_attributes = { class: bem('content', [], teaser__base_class) } %}
     <div {{ add_attributes(teaser__content_attributes) }}>
-      {% if preset == 'event' and datetime %}
-        {% set teaser__date_attributes = { class: bem('date', [], teaser__base_class), datetime: datetime } %}
-        {% set full_date = teaser__date.label|default(datetime) %}
-        <time {{ add_attributes(teaser__date_attributes) }}>
-          {% if teaser__date.month or teaser__date.day %}
-            {% if teaser__date.month %}
-              {% set teaser__date_month_attributes = { class: bem('date-month', [], teaser__base_class), 'aria-hidden': 'true' } %}
-              <span {{ add_attributes(teaser__date_month_attributes) }}>{{ teaser__date.month|e('html', null, true) }}</span>
-            {% endif %}
-            {% if teaser__date.day %}
-              {% set teaser__date_day_attributes = { class: bem('date-day', [], teaser__base_class), 'aria-hidden': 'true' } %}
-              <span {{ add_attributes(teaser__date_day_attributes) }}>{{ teaser__date.day|e('html', null, true) }}</span>
-            {% endif %}
-            {% set teaser__date_label_attributes = { class: bem('date-label', [], teaser__base_class, ['visually-hidden']) } %}
-            <span {{ add_attributes(teaser__date_label_attributes) }}>{{ full_date|e('html', null, true) }}</span>
-          {% else %}
-            {{ full_date|e('html', null, true) }}
-          {% endif %}
-        </time>
-      {% endif %}
       {% if teaser__overline %}
         {% set teaser__overline_attributes = { class: bem('overline', [], teaser__base_class) } %}
         <p {{ add_attributes(teaser__overline_attributes) }}>{{ teaser__overline|e('html', null, true) }}</p>
@@ -241,6 +221,10 @@
         heading__link_modifiers: stretch_heading ? ['stretched'] : [],
         heading__modifiers: ['h4'],
       }, with_context: false) }}
+      {% if preset == 'event' and datetime %}
+        {% set teaser__date_attributes = { class: bem('date', [], teaser__base_class), datetime: datetime } %}
+        <time {{ add_attributes(teaser__date_attributes) }}>{{ teaser__date.label|default(datetime)|e('html', null, true) }}</time>
+      {% endif %}
       {% if teaser__subheading %}
         {% set teaser__subheading_attributes = { class: bem('subheading', [], teaser__base_class) } %}
         <p {{ add_attributes(teaser__subheading_attributes) }}>{{ teaser__subheading|e('html', null, true) }}</p>
