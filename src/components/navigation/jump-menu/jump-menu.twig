@@ -1,0 +1,90 @@
+{#
+ # Links to the headings on the current page and highlights the section in view.
+ #
+ # Props:
+ # - jump_menu__items: Optional list of headings with a title, fragment URL, and level. An empty list scans the source.
+ # - jump_menu__source: Selector for the content region that contains the headings.
+ # - jump_menu__levels: Include level 2 headings alone or both level 2 and level 3 headings.
+ # - jump_menu__heading: Visible heading that names the navigation landmark.
+ # - jump_menu__heading_level: Semantic level of the navigation heading.
+ # - jump_menu__min_items: Minimum number of links required to show the navigation.
+ # - jump_menu__layout: Stack sections vertically or arrange them in a wrapping horizontal list.
+ # - jump_menu__id: Stable, page-unique identifier for the landmark and its heading.
+ # - jump_menu__base_class: Replaces the component’s own BEM classes for theme styling.
+ # - jump_menu__blockname: Nests the component under a parent BEM block and retains its base class.
+ # - jump_menu__modifiers: BEM modifiers for the component.
+ # - jump_menu__additional_classes: Extra classes for the component.
+ # - jump_menu__attributes: Plain map of caller attributes for the navigation landmark.
+ #}
+{% import '@base/_url.twig' as urls %}
+{% set jump_menu__base_class = jump_menu__base_class|default('jump-menu') %}
+{% set jump_menu__attributes = jump_menu__attributes|default([]) %}
+{% set source_items = jump_menu__items|default([]) %}
+{% set nav_id = jump_menu__attributes.id|default(jump_menu__id|default('jump-menu')) %}
+{% set heading_id = nav_id ~ '--heading' %}
+{% set heading_level = jump_menu__heading_level in [2, 3, 4, 5, 6] ? jump_menu__heading_level : 2 %}
+{% set levels = jump_menu__levels == 'h2' ? 'h2' : 'h2-h3' %}
+{% set min_items = jump_menu__min_items > 0 ? jump_menu__min_items : 2 %}
+{% set fragment_pattern %}/^#\S+$/{% endset %}
+
+{% set items = [] %}
+{% set parent = null %}
+{% set children = [] %}
+{% set count = 0 %}
+{% for item in source_items %}
+  {% set title = item.title|default('')|trim %}
+  {% set url = item.url|default('')|trim %}
+  {% if title and url matches (fragment_pattern|trim) and urls.is_safe(url, []) == 'safe'
+    and (item.level == 2 or (item.level == 3 and levels == 'h2-h3')) %}
+    {% set link = { title: title, url: url } %}
+    {% set count = count + 1 %}
+    {% if item.level == 2 %}
+      {% if parent %}
+        {% set items = items|merge([parent|merge({ below: children })]) %}
+      {% endif %}
+      {% set parent = link %}
+      {% set children = [] %}
+    {% elseif parent %}
+      {% set children = children|merge([link]) %}
+    {% else %}
+      {% set items = items|merge([link]) %}
+    {% endif %}
+  {% endif %}
+{% endfor %}
+{% if parent %}
+  {% set items = items|merge([parent|merge({ below: children })]) %}
+{% endif %}
+
+{% set heading %}
+  {{ include('emulsify-ui-kit:heading', {
+    heading__content: jump_menu__heading|default('On this page')|e('html', null, true),
+    heading__level: heading_level,
+    heading__blockname: jump_menu__base_class,
+    heading__modifiers: ['h5'],
+    heading__attributes: { id: heading_id },
+  }, with_context: false) }}
+{% endset %}
+{# Base requires slot content to emit an empty list for client-side population. #}
+{% set empty_list %}<!-- Heading links are generated after attachment. -->{% endset %}
+{% set jump_menu__attributes = jump_menu__attributes|merge({
+  'aria-labelledby': heading_id,
+  'data-jump-menu-base-class': jump_menu__base_class,
+  'data-jump-menu-generate': source_items is empty ? 'true' : null,
+  'data-jump-menu-source': jump_menu__source|default('main'),
+  'data-jump-menu-levels': levels,
+  'data-jump-menu-min-items': min_items,
+  'data-jump-menu-layout': jump_menu__layout == 'horizontal' ? 'horizontal' : 'vertical',
+  hidden: count < min_items ? 'hidden' : jump_menu__attributes.hidden|default(null),
+}) %}
+{{ include('emulsify-ui-kit:base', {
+  base__id: nav_id,
+  base__items: items,
+  base__items_content: items is empty ? empty_list : null,
+  base__prefix_content: heading,
+  base__base_class: jump_menu__base_class,
+  base__blockname: jump_menu__blockname,
+  base__modifiers: jump_menu__modifiers,
+  base__additional_classes: jump_menu__additional_classes|default([])|merge(['js-jump-menu']),
+  base__attributes: jump_menu__attributes,
+  base__list_attributes: { class: ['js-jump-menu__list'] },
+}, with_context: false) }}

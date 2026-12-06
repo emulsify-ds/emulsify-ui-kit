@@ -1,16 +1,16 @@
 /**
- * @file Builds and updates .js-in-page navigation with the
- * emulsifyInPage behavior and the emulsify-in-page once key.
+ * @file Builds and updates .js-jump-menu navigation with the
+ * emulsifyJumpMenu behavior and the emulsify-jump-menu once key.
  * Reads the source, levels, minimum count and generation options on the nav.
- * Uses .js-in-page__list and Base's .js-menu__link hooks, marks jump targets
+ * Uses .js-jump-menu__list and Base's .js-menu__link hooks, marks jump targets
  * for native fragment focus, measures how far they must clear the sticky nav,
- * and syncs aria-current with the reading position. The data-in-page-overlap
+ * and syncs aria-current with the reading position. The data-jump-menu-overlap
  * state caps a nav above the content. Unload restores the server markup.
  */
 
-const selector = '.js-in-page';
-const onceKey = 'emulsify-in-page';
-const clearanceProperty = '--in-page-target-clearance';
+const selector = '.js-jump-menu';
+const onceKey = 'emulsify-jump-menu';
+const clearanceProperty = '--jump-menu-target-clearance';
 const cleanups = new WeakMap();
 const retainedTargets = new WeakMap();
 
@@ -33,7 +33,7 @@ function rootsIn(context) {
 function sourceFor(nav) {
   const document = nav.ownerDocument;
   try {
-    return document.querySelector(nav.dataset.inPageSource ?? 'main');
+    return document.querySelector(nav.dataset.jumpMenuSource ?? 'main');
   } catch {
     return null;
   }
@@ -50,7 +50,7 @@ function isListedHeading(heading) {
   if (heading.checkVisibility?.({ visibilityProperty: true }) === false)
     return false;
   for (let element = heading; element; element = element.parentElement) {
-    if (element.hidden || element.hasAttribute('data-in-page-ignore'))
+    if (element.hidden || element.hasAttribute('data-jump-menu-ignore'))
       return false;
     if (!heading.checkVisibility) {
       const style = win.getComputedStyle(element);
@@ -133,7 +133,7 @@ function retainTarget(target, id) {
       users: 0,
       id: target.getAttribute('id'),
       tabIndex: target.getAttribute('tabindex'),
-      marker: target.getAttribute('data-in-page-target'),
+      marker: target.getAttribute('data-jump-menu-target'),
       clearances: new Map(),
       originalClearance: target.style.getPropertyValue(clearanceProperty),
       originalPriority: target.style.getPropertyPriority(clearanceProperty),
@@ -142,7 +142,7 @@ function retainTarget(target, id) {
     retainedTargets.set(target, data);
     target.id = id;
     target.setAttribute('tabindex', '-1');
-    target.setAttribute('data-in-page-target', '');
+    target.setAttribute('data-jump-menu-target', '');
   }
   data.users += 1;
 }
@@ -157,7 +157,7 @@ function releaseTarget(target) {
   if (data.users) return;
   restoreAttribute(target, 'id', data.id);
   restoreAttribute(target, 'tabindex', data.tabIndex);
-  restoreAttribute(target, 'data-in-page-target', data.marker);
+  restoreAttribute(target, 'data-jump-menu-target', data.marker);
   retainedTargets.delete(target);
 }
 
@@ -199,7 +199,7 @@ function setTargetClearance(target, nav, size) {
  */
 function trackTargetClearance(nav, entries, updateScrollspy) {
   const win = nav.ownerDocument.defaultView;
-  const originalOverlap = nav.getAttribute('data-in-page-overlap');
+  const originalOverlap = nav.getAttribute('data-jump-menu-overlap');
   const targets = new Set();
   for (const { target } of entries) targets.add(target);
 
@@ -227,9 +227,9 @@ function trackTargetClearance(nav, entries, updateScrollspy) {
     }
 
     // A nav above the content has a smaller height cap than a sidebar.
-    const wasOverlapping = nav.hasAttribute('data-in-page-overlap');
+    const wasOverlapping = nav.hasAttribute('data-jump-menu-overlap');
     const isOverlapping = nav.toggleAttribute(
-      'data-in-page-overlap',
+      'data-jump-menu-overlap',
       overlappingTargets.size > 0,
     );
     const measuredRect =
@@ -258,7 +258,7 @@ function trackTargetClearance(nav, entries, updateScrollspy) {
     observer?.disconnect();
     win.removeEventListener('resize', measure);
     for (const target of targets) setTargetClearance(target, nav, 0);
-    restoreAttribute(nav, 'data-in-page-overlap', originalOverlap);
+    restoreAttribute(nav, 'data-jump-menu-overlap', originalOverlap);
   };
 }
 
@@ -385,7 +385,7 @@ function currentByPosition(nav, entries, win) {
   if (scrollY > 0 && scrollY + innerHeight >= scrollHeight - 1) {
     return entries.at(-1).link;
   }
-  const coveredUntil = nav.hasAttribute('data-in-page-overlap')
+  const coveredUntil = nav.hasAttribute('data-jump-menu-overlap')
     ? Math.min(nav.getBoundingClientRect().bottom, innerHeight)
     : 0;
   const readingLine = Math.max(innerHeight / 2, coveredUntil);
@@ -419,7 +419,7 @@ function trackCurrent(nav, entries, native, initial) {
   let jump;
   let frame = null;
   let observer;
-  nav.dataset.inPageScrollspy = native ? 'native' : 'fallback';
+  nav.dataset.jumpMenuScrollspy = native ? 'native' : 'fallback';
 
   /**
    * Syncs aria-current with native selection or the fallback reading position.
@@ -519,28 +519,31 @@ function trackCurrent(nav, entries, native, initial) {
  * @param {HTMLElement} nav - Navigation root to enhance.
  */
 function attachNavigation(nav) {
-  const list = nav.querySelector('.js-in-page__list');
+  const list = nav.querySelector('.js-jump-menu__list');
   if (!list) return;
 
-  const generates = nav.dataset.inPageGenerate === 'true';
+  const generates = nav.dataset.jumpMenuGenerate === 'true';
   const originalItems = generates ? [...list.childNodes] : null;
   const originalHidden = nav.getAttribute('hidden');
-  const originalReady = nav.getAttribute('data-in-page-ready');
-  const originalScrollspy = nav.getAttribute('data-in-page-scrollspy');
+  const originalReady = nav.getAttribute('data-jump-menu-ready');
+  const originalScrollspy = nav.getAttribute('data-jump-menu-scrollspy');
   let entries;
 
   if (generates) {
     const source = sourceFor(nav);
     if (!source) return;
-    const headings = collectHeadings(source, nav.dataset.inPageLevels !== 'h2');
+    const headings = collectHeadings(
+      source,
+      nav.dataset.jumpMenuLevels !== 'h2',
+    );
     if (
-      headings.length < Number(nav.dataset.inPageMinItems ?? 2) ||
+      headings.length < Number(nav.dataset.jumpMenuMinItems ?? 2) ||
       !headings.length
     )
       return;
     entries = buildList(
       list,
-      nav.dataset.inPageBaseClass ?? 'in-page',
+      nav.dataset.jumpMenuBaseClass ?? 'jump-menu',
       headings,
     );
     nav.hidden = false;
@@ -548,7 +551,7 @@ function attachNavigation(nav) {
     if (nav.hidden) return;
     entries = readList(list);
   }
-  nav.dataset.inPageReady = 'true';
+  nav.dataset.jumpMenuReady = 'true';
   let stopTracking;
 
   /**
@@ -558,10 +561,10 @@ function attachNavigation(nav) {
     const win = nav.ownerDocument.defaultView;
     // Native grouping does not account for the portion covered by a sticky nav.
     const native =
-      !nav.hasAttribute('data-in-page-overlap') &&
+      !nav.hasAttribute('data-jump-menu-overlap') &&
       Boolean(win.CSS?.supports('scroll-target-group: auto'));
     const mode = native ? 'native' : 'fallback';
-    if (stopTracking && nav.dataset.inPageScrollspy === mode) return;
+    if (stopTracking && nav.dataset.jumpMenuScrollspy === mode) return;
     const initial = !stopTracking;
     stopTracking?.();
     stopTracking = trackCurrent(nav, entries, native, initial);
@@ -581,13 +584,13 @@ function attachNavigation(nav) {
     for (const { target } of entries) releaseTarget(target);
     if (originalItems) list.replaceChildren(...originalItems);
     restoreAttribute(nav, 'hidden', originalHidden);
-    restoreAttribute(nav, 'data-in-page-ready', originalReady);
-    restoreAttribute(nav, 'data-in-page-scrollspy', originalScrollspy);
+    restoreAttribute(nav, 'data-jump-menu-ready', originalReady);
+    restoreAttribute(nav, 'data-jump-menu-scrollspy', originalScrollspy);
   }
   cleanups.set(nav, cleanup);
 }
 
-Drupal.behaviors.emulsifyInPage = {
+Drupal.behaviors.emulsifyJumpMenu = {
   /**
    * Enhances navigation instances once across Drupal attachment calls.
    * @param {Document|DocumentFragment|Element} context - Root of the attachment.

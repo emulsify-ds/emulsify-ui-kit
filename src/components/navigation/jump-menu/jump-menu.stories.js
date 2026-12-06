@@ -1,5 +1,5 @@
 /**
- * @file Previews In-Page Navigation alongside a museum visitor guide.
+ * @file Previews Jump Menu alongside a museum visitor guide.
  */
 
 import { renderTwig } from '@emulsify/core/storybook';
@@ -10,10 +10,10 @@ import {
   createContainerWidthControls,
 } from '../../../util/storybookContainerControls.js';
 import text from '../../text/text.twig';
-import schema from './in-page.component.yml';
-import docs from './in-page.docs.js';
-import template from './in-page.twig';
-import './in-page.js';
+import schema from './jump-menu.component.yml';
+import docs from './jump-menu.docs.js';
+import template from './jump-menu.twig';
+import './jump-menu.js';
 
 const widthControls = createContainerWidthControls({
   componentName: schema.name,
@@ -23,7 +23,7 @@ const themeControls = createContainerThemeControls({
   componentName: schema.name,
 });
 const fixture = argsFromSchema(schema.props);
-const { in_page__layout, in_page__levels } = fixture;
+const { jump_menu__layout, jump_menu__levels } = fixture;
 const guide = `
   <p>Spend a morning exploring the museum's collections, then take a break in the courtyard. This guide covers arrival, tickets, and services to help you plan your visit.</p>
   <h2 id="hours-and-admission">Hours and admission</h2>
@@ -81,24 +81,24 @@ const guide = `
 `;
 
 export default {
-  title: 'Components/Navigation/In-Page',
+  title: 'Components/Navigation/Jump Menu',
   tags: ['autodocs', 'experimental'],
   parameters: {
     docs,
     hasPageMain: true,
-    percy: { waitForSelector: '.js-in-page:not([hidden])' },
+    percy: { waitForSelector: '.js-jump-menu:not([hidden])' },
   },
   args: {
     ...widthControls.args,
     ...themeControls.args,
-    in_page__layout,
-    in_page__levels,
+    jump_menu__layout,
+    jump_menu__levels,
   },
   argTypes: {
     ...widthControls.argTypes,
     ...themeControls.argTypes,
-    in_page__layout: {
-      name: 'In-Page Navigation Layout',
+    jump_menu__layout: {
+      name: 'Jump Menu Layout',
       options: ['vertical', 'horizontal'],
       control: {
         type: 'select',
@@ -106,8 +106,8 @@ export default {
       },
       table: { category: 'Appearance' },
     },
-    in_page__levels: {
-      name: 'In-Page Navigation Levels',
+    jump_menu__levels: {
+      name: 'Jump Menu Levels',
       options: ['h2', 'h2-h3'],
       control: { type: 'select', labels: { h2: 'H2', 'h2-h3': 'H2 and H3' } },
       table: { category: 'Content' },
@@ -118,10 +118,10 @@ export default {
       (args) => {
         const nav = template({
           ...fixture,
-          in_page__items: [],
-          in_page__id: 'museum-contents',
-          in_page__layout: args.in_page__layout,
-          in_page__levels: args.in_page__levels,
+          jump_menu__items: [],
+          jump_menu__id: 'museum-contents',
+          jump_menu__layout: args.jump_menu__layout,
+          jump_menu__levels: args.jump_menu__levels,
         });
         const article = text({
           text__content: guide,
@@ -136,9 +136,9 @@ export default {
           </main>
         `;
       },
-      { innerClass: 'sb-in-page' },
+      { innerClass: 'sb-jump-menu' },
     ),
   ),
 };
 
-export const InPage = { name: 'In-Page' };
+export const JumpMenu = { name: 'Jump Menu' };

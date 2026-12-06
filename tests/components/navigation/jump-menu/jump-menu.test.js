@@ -1,11 +1,11 @@
 /**
- * @file Verifies the In-Page Navigation landmark and its server-rendered links.
+ * @file Verifies the Jump Menu landmark and its server-rendered links.
  */
 
 import { createTwigTestRenderer } from '../../../helpers/twig.js';
 
 const { loadTemplate } = createTwigTestRenderer();
-const template = loadTemplate('emulsify-ui-kit:in-page');
+const template = loadTemplate('emulsify-ui-kit:jump-menu');
 
 const items = [
   { title: 'Overview', url: '#overview', level: 2 },
@@ -20,20 +20,20 @@ function render(props = {}) {
 
 test('renders a named Base landmark with level 3 links nested under level 2', () => {
   const nav = render({
-    in_page__id: 'application',
-    in_page__heading: 'Application <guide>',
-    in_page__heading_level: 4,
-    in_page__items: items,
+    jump_menu__id: 'application',
+    jump_menu__heading: 'Application <guide>',
+    jump_menu__heading_level: 4,
+    jump_menu__items: items,
   });
   const heading = nav.querySelector('h4');
-  const list = nav.querySelector('.js-in-page__list');
+  const list = nav.querySelector('.js-jump-menu__list');
   const nested = list.querySelector('ul');
 
   expect(nav.id).toBe('application');
   expect(nav.classList.contains('base-menu')).toBe(true);
-  expect(nav.classList.contains('js-in-page')).toBe(true);
+  expect(nav.classList.contains('js-jump-menu')).toBe(true);
   expect(nav.getAttribute('aria-labelledby')).toBe('application--heading');
-  expect(nav.dataset.inPageLayout).toBe('vertical');
+  expect(nav.dataset.jumpMenuLayout).toBe('vertical');
   expect(heading.id).toBe('application--heading');
   expect(heading.textContent.trim()).toBe('Application <guide>');
   expect(nav.hidden).toBe(false);
@@ -49,13 +49,13 @@ test('renders a named Base landmark with level 3 links nested under level 2', ()
 });
 
 test('keeps the landmark and nested links unchanged in the horizontal layout', () => {
-  const vertical = render({ in_page__items: items });
+  const vertical = render({ jump_menu__items: items });
   const horizontal = render({
-    in_page__items: items,
-    in_page__layout: 'horizontal',
+    jump_menu__items: items,
+    jump_menu__layout: 'horizontal',
   });
 
-  expect(horizontal.dataset.inPageLayout).toBe('horizontal');
+  expect(horizontal.dataset.jumpMenuLayout).toBe('horizontal');
   expect(horizontal.getAttribute('aria-labelledby')).toBe(
     vertical.getAttribute('aria-labelledby'),
   );
@@ -64,13 +64,13 @@ test('keeps the landmark and nested links unchanged in the horizontal layout', (
 
 test('hides a server list that falls below the minimum after filtering', () => {
   const nav = render({
-    in_page__items: items,
-    in_page__levels: 'h2',
-    in_page__min_items: 3,
+    jump_menu__items: items,
+    jump_menu__levels: 'h2',
+    jump_menu__min_items: 3,
   });
 
   expect(nav.hidden).toBe(true);
-  expect(nav.dataset.inPageGenerate).toBeUndefined();
+  expect(nav.dataset.jumpMenuGenerate).toBeUndefined();
   expect([...nav.querySelectorAll('a')].map((link) => link.hash)).toEqual([
     '#overview',
     '#how-to-apply',
@@ -79,7 +79,7 @@ test('hides a server list that falls below the minimum after filtering', () => {
 
 test('rejects invalid links and preserves a leading level 3 link', () => {
   const nav = render({
-    in_page__items: [
+    jump_menu__items: [
       { title: 'Requirements', url: '#requirements', level: 3 },
       { title: 'Invalid scheme', url: 'javascript:void(0)', level: 2 },
       { title: 'Another path', url: '/apply#overview', level: 2 },
@@ -90,7 +90,7 @@ test('rejects invalid links and preserves a leading level 3 link', () => {
     ],
   });
 
-  const list = nav.querySelector('.js-in-page__list');
+  const list = nav.querySelector('.js-jump-menu__list');
   expect(nav.hidden).toBe(false);
   expect(list.children).toHaveLength(2);
   expect([...list.querySelectorAll('a')].map((link) => link.hash)).toEqual([
@@ -101,8 +101,8 @@ test('rejects invalid links and preserves a leading level 3 link', () => {
 
 test('starts an empty list hidden and keeps caller attributes and behavior hooks', () => {
   const nav = render({
-    in_page__base_class: 'article-outline',
-    in_page__attributes: {
+    jump_menu__base_class: 'article-outline',
+    jump_menu__attributes: {
       id: 'outline',
       class: 'placement',
       'data-example': 'value',
@@ -114,13 +114,13 @@ test('starts an empty list hidden and keeps caller attributes and behavior hooks
   expect(nav.querySelector('h2').textContent.trim()).toBe('On this page');
   expect(nav.classList.contains('placement')).toBe(true);
   expect(nav.classList.contains('article-outline')).toBe(true);
-  expect(nav.classList.contains('js-in-page')).toBe(true);
+  expect(nav.classList.contains('js-jump-menu')).toBe(true);
   expect(nav.dataset.example).toBe('value');
   expect(nav.hidden).toBe(true);
-  expect(nav.dataset.inPageGenerate).toBe('true');
-  expect(nav.dataset.inPageSource).toBe('main');
-  expect(nav.dataset.inPageLevels).toBe('h2-h3');
-  expect(nav.dataset.inPageMinItems).toBe('2');
-  expect(nav.dataset.inPageReady).toBeUndefined();
-  expect(nav.querySelector('.js-in-page__list').children).toHaveLength(0);
+  expect(nav.dataset.jumpMenuGenerate).toBe('true');
+  expect(nav.dataset.jumpMenuSource).toBe('main');
+  expect(nav.dataset.jumpMenuLevels).toBe('h2-h3');
+  expect(nav.dataset.jumpMenuMinItems).toBe('2');
+  expect(nav.dataset.jumpMenuReady).toBeUndefined();
+  expect(nav.querySelector('.js-jump-menu__list').children).toHaveLength(0);
 });

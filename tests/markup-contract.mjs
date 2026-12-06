@@ -254,7 +254,7 @@ function selectorCalls(program) {
 export function checkBehaviorSelectors(
   program,
   issue,
-  { allowInPageSource = false } = {},
+  { allowJumpMenuSource = false } = {},
 ) {
   const { calls, resolve } = selectorCalls(program);
   // Permit selector lists, normal CSS combinators, and :scope for a direct child.
@@ -271,17 +271,17 @@ export function checkBehaviorSelectors(
     // once.find() takes a key and context, with no selector argument.
     if (usesOnce === 'find') continue;
     if (!usesOnce && !selectorMethods.has(method)) continue;
-    // In-Page Navigation accepts a selector for content outside its landmark.
+    // Jump Menu accepts a selector for content outside its landmark.
     const source = args[0];
     if (
-      allowInPageSource &&
+      allowJumpMenuSource &&
       method === 'querySelector' &&
       callee.object?.name === 'document' &&
       source?.type === 'LogicalExpression' &&
       source.operator === '??' &&
       source.right.type === 'StringLiteral' &&
       source.right.value === 'main' &&
-      memberName(source.left) === 'inPageSource' &&
+      memberName(source.left) === 'jumpMenuSource' &&
       memberName(source.left.object) === 'dataset' &&
       source.left.object.object?.name === 'nav'
     )

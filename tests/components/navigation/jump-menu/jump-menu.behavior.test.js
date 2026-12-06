@@ -1,5 +1,5 @@
 /**
- * @file Tests In-Page Navigation generation, scrollspy and its Drupal lifecycle.
+ * @file Tests Jump Menu generation, scrollspy and its Drupal lifecycle.
  */
 
 import once from '../../../../node_modules/@drupal/once/src/once.js';
@@ -7,7 +7,7 @@ import { createTwigTestRenderer } from '../../../helpers/twig.js';
 
 const { jest } = import.meta;
 const { loadTemplate } = createTwigTestRenderer();
-const template = loadTemplate('emulsify-ui-kit:in-page');
+const template = loadTemplate('emulsify-ui-kit:jump-menu');
 const originalWindowProperties = {
   CSS: window.CSS,
   IntersectionObserver: window.IntersectionObserver,
@@ -21,7 +21,7 @@ let nativeCurrent;
 
 function render(props = {}, body = '') {
   document.body.innerHTML = `${template.render(props)}<main>${body}</main>`;
-  return document.querySelector('.js-in-page');
+  return document.querySelector('.js-jump-menu');
 }
 
 function links(nav) {
@@ -56,8 +56,8 @@ function moveHeading(id, top) {
 beforeAll(async () => {
   window.Drupal = { behaviors: {} };
   window.once = once;
-  await import('../../../../src/components/navigation/in-page/in-page.js');
-  behavior = window.Drupal.behaviors.emulsifyInPage;
+  await import('../../../../src/components/navigation/jump-menu/jump-menu.js');
+  behavior = window.Drupal.behaviors.emulsifyJumpMenu;
 });
 
 beforeEach(() => {
@@ -116,7 +116,7 @@ afterAll(() => {
 
 test('discovers visible source headings, preserves their IDs and nests their links', () => {
   const nav = render(
-    { in_page__source: '#article', in_page__base_class: 'section-index' },
+    { jump_menu__source: '#article', jump_menu__base_class: 'section-index' },
     `<h2>Outside the source</h2>
     <article id="article">
       <h3>Before an h2</h3>
@@ -128,8 +128,8 @@ test('discovers visible source headings, preserves their IDs and nests their lin
       <h2 hidden>Hidden heading</h2>
       <div hidden><h2>Hidden container</h2></div>
       <div style="display: none"><h2>Hidden by CSS</h2></div>
-      <div data-in-page-ignore><h3>Ignored heading</h3></div>
-      <nav class="js-in-page"><h2>Already navigation</h2></nav>
+      <div data-jump-menu-ignore><h3>Ignored heading</h3></div>
+      <nav class="js-jump-menu"><h2>Already navigation</h2></nav>
       <h2> </h2>
     </article>
     <div id="café-guide"></div>`,
@@ -140,7 +140,7 @@ test('discovers visible source headings, preserves their IDs and nests their lin
   behavior.attach(document);
 
   expect(nav.hidden).toBe(false);
-  expect(nav.dataset.inPageReady).toBe('true');
+  expect(nav.dataset.jumpMenuReady).toBe('true');
   expect(observers).toHaveLength(1);
   expect(links(nav).map((link) => link.getAttribute('href'))).toEqual([
     '#before-an-h2',
@@ -169,7 +169,7 @@ test('discovers visible source headings, preserves their IDs and nests their lin
   );
   expect(
     observers[0].targets.every((target) =>
-      target.hasAttribute('data-in-page-target'),
+      target.hasAttribute('data-jump-menu-target'),
     ),
   ).toBe(true);
   expect(document.getElementById('authored').nextElementSibling.id).toBe(
@@ -178,12 +178,12 @@ test('discovers visible source headings, preserves their IDs and nests their lin
 });
 
 test.each([
-  [{ in_page__levels: 'h2' }, '<h2>First</h2><h3>Excluded</h3>'],
-  [{ in_page__min_items: 4 }, '<h2>First</h2><h3>Second</h3><h2>Third</h2>'],
-  [{ in_page__source: '[' }, '<h2>First</h2><h2>Second</h2>'],
-  [{ in_page__source: '.missing' }, '<h2>First</h2><h2>Second</h2>'],
+  [{ jump_menu__levels: 'h2' }, '<h2>First</h2><h3>Excluded</h3>'],
+  [{ jump_menu__min_items: 4 }, '<h2>First</h2><h3>Second</h3><h2>Third</h2>'],
+  [{ jump_menu__source: '[' }, '<h2>First</h2><h2>Second</h2>'],
+  [{ jump_menu__source: '.missing' }, '<h2>First</h2><h2>Second</h2>'],
   [
-    { in_page__items: [{ title: 'One', level: 2, url: '#one' }] },
+    { jump_menu__items: [{ title: 'One', level: 2, url: '#one' }] },
     '<h2 id="one">First</h2><h2>Second</h2>',
   ],
 ])(
@@ -192,18 +192,20 @@ test.each([
     const nav = render(props, body);
     behavior.attach(document);
     expect(nav.hidden).toBe(true);
-    expect(nav.dataset.inPageReady).toBeUndefined();
+    expect(nav.dataset.jumpMenuReady).toBeUndefined();
     expect(observers).toHaveLength(0);
-    expect(document.querySelectorAll('[data-in-page-target]')).toHaveLength(0);
+    expect(document.querySelectorAll('[data-jump-menu-target]')).toHaveLength(
+      0,
+    );
   },
 );
 
 test('cleans up generated nodes and restores shared target attributes after the last unload', () => {
   const nav = render(
     {},
-    '<h2 tabindex="4">First</h2><h2 id="fixed" data-in-page-target="authored">Second</h2>',
+    '<h2 tabindex="4">First</h2><h2 id="fixed" data-jump-menu-target="authored">Second</h2>',
   );
-  const rootList = nav.querySelector('.js-in-page__list');
+  const rootList = nav.querySelector('.js-jump-menu__list');
   const original = [...rootList.childNodes];
   const another = nav.cloneNode(true);
   document.body.prepend(another);
@@ -219,8 +221,8 @@ test('cleans up generated nodes and restores shared target attributes after the 
 
   behavior.detach(nav, {}, 'unload');
   expect(nav.hidden).toBe(true);
-  expect(nav.dataset.inPageReady).toBeUndefined();
-  expect(nav.dataset.inPageScrollspy).toBeUndefined();
+  expect(nav.dataset.jumpMenuReady).toBeUndefined();
+  expect(nav.dataset.jumpMenuScrollspy).toBeUndefined();
   expect([...rootList.childNodes]).toEqual(original);
   expect(observers[1].disconnect).toHaveBeenCalledTimes(1);
   expect(document.getElementById('first').tabIndex).toBe(-1);
@@ -229,10 +231,10 @@ test('cleans up generated nodes and restores shared target attributes after the 
   const [first, fixed] = document.querySelectorAll('main > h2');
   expect(first.getAttribute('id')).toBeNull();
   expect(first.tabIndex).toBe(4);
-  expect(first.hasAttribute('data-in-page-target')).toBe(false);
+  expect(first.hasAttribute('data-jump-menu-target')).toBe(false);
   expect(fixed.id).toBe('fixed');
   expect(fixed.getAttribute('tabindex')).toBeNull();
-  expect(fixed.getAttribute('data-in-page-target')).toBe('authored');
+  expect(fixed.getAttribute('data-jump-menu-target')).toBe('authored');
 
   behavior.attach(nav);
   expect(nav.hidden).toBe(false);
@@ -246,7 +248,7 @@ test('tracks existing fragment links without replacing them or touching unrelate
     { title: 'Missing destination', level: 2, url: '#missing' },
   ];
   const nav = render(
-    { in_page__items: items },
+    { jump_menu__items: items },
     '<h2 id="first">First</h2><h3 id="café">Second</h3><h2>Not in the list</h2>',
   );
   const [first, second, missing] = links(nav);
@@ -275,7 +277,7 @@ test('tracks existing fragment links without replacing them or touching unrelate
 test('uses the center-line observer, preserves a fragment jump and recognizes the last section', async () => {
   const nav = render({}, '<h2>First</h2><h2>Second</h2><h2>Last</h2>');
   behavior.attach(document);
-  expect(nav.dataset.inPageScrollspy).toBe('fallback');
+  expect(nav.dataset.jumpMenuScrollspy).toBe('fallback');
   expect(observers[0].options.rootMargin).toBe('-50% 0px -50% 0px');
   moveHeading('first', 100);
   moveHeading('second', 650);
@@ -314,7 +316,7 @@ test('mirrors native target-current after scrollend without constructing an obse
   await nextFrame();
 
   expect(window.CSS.supports).toHaveBeenCalledWith('scroll-target-group: auto');
-  expect(nav.dataset.inPageScrollspy).toBe('native');
+  expect(nav.dataset.jumpMenuScrollspy).toBe('native');
   expect(observers).toHaveLength(0);
   expect(current(nav)).toEqual(['First']);
 
@@ -357,20 +359,20 @@ test('clears only covered targets and measures the nav after its cap applies', (
   );
   const first = document.getElementById('first');
   const second = document.getElementById('second');
-  const property = '--in-page-target-clearance';
+  const property = '--jump-menu-target-clearance';
   let height = 80.4;
   let left = 0;
   nav.style.position = 'sticky';
   nav.getBoundingClientRect = () => ({
     left,
     right: left + 400,
-    height: nav.hasAttribute('data-in-page-overlap') ? height : 600,
+    height: nav.hasAttribute('data-jump-menu-overlap') ? height : 600,
   });
   first.getBoundingClientRect = () => ({ left: 20, right: 600 });
   second.getBoundingClientRect = () => ({ left: 650, right: 850 });
 
   behavior.attach(nav);
-  expect(nav.hasAttribute('data-in-page-overlap')).toBe(true);
+  expect(nav.hasAttribute('data-jump-menu-overlap')).toBe(true);
   expect(first.style.getPropertyValue(property)).toBe('81px');
   expect(second.style.getPropertyValue(property)).toBe('');
   expect(
@@ -388,14 +390,14 @@ test('clears only covered targets and measures the nav after its cap applies', (
 
   nav.style.position = 'static';
   resizeObservers[0].measure();
-  expect(nav.hasAttribute('data-in-page-overlap')).toBe(false);
+  expect(nav.hasAttribute('data-jump-menu-overlap')).toBe(false);
   expect(second.hasAttribute('style')).toBe(false);
 
   nav.style.position = 'sticky';
   resizeObservers[0].measure();
-  expect(nav.hasAttribute('data-in-page-overlap')).toBe(true);
+  expect(nav.hasAttribute('data-jump-menu-overlap')).toBe(true);
   behavior.detach(nav, {}, 'unload');
-  expect(nav.hasAttribute('data-in-page-overlap')).toBe(false);
+  expect(nav.hasAttribute('data-jump-menu-overlap')).toBe(false);
   expect(second.hasAttribute('style')).toBe(false);
   expect(resizeObservers[0].disconnect).toHaveBeenCalledTimes(1);
 });
@@ -403,11 +405,11 @@ test('clears only covered targets and measures the nav after its cap applies', (
 test('keeps the largest shared clearance and restores authored styling after unload', () => {
   const nav = render(
     {},
-    '<h2 id="first" style="color: red; --in-page-target-clearance: 22px">First</h2><h2 id="second">Second</h2>',
+    '<h2 id="first" style="color: red; --jump-menu-target-clearance: 22px">First</h2><h2 id="second">Second</h2>',
   );
   const first = document.getElementById('first');
   const second = document.getElementById('second');
-  const property = '--in-page-target-clearance';
+  const property = '--jump-menu-target-clearance';
   const other = nav.cloneNode(true);
   document.body.prepend(other);
   for (const navigation of [nav, other]) navigation.style.position = 'sticky';
@@ -465,12 +467,12 @@ test('switches off native grouping when the sticky nav overlaps the content', as
   [nativeCurrent] = links(nav);
   await nextFrame();
   await nextFrame();
-  expect(nav.dataset.inPageScrollspy).toBe('native');
+  expect(nav.dataset.jumpMenuScrollspy).toBe('native');
   expect(current(nav)).toEqual(['First']);
 
   left = 400;
   resizeObservers[0].measure();
-  expect(nav.dataset.inPageScrollspy).toBe('fallback');
+  expect(nav.dataset.jumpMenuScrollspy).toBe('fallback');
   expect(observers).toHaveLength(1);
   window.history.replaceState(null, '', '#second');
   window.dispatchEvent(new HashChangeEvent('hashchange'));
@@ -480,7 +482,7 @@ test('switches off native grouping when the sticky nav overlaps the content', as
   left = 0;
   resizeObservers[0].measure();
   expect(observers[0].disconnect).toHaveBeenCalledTimes(1);
-  expect(nav.dataset.inPageScrollspy).toBe('native');
+  expect(nav.dataset.jumpMenuScrollspy).toBe('native');
   await nextFrame();
   await nextFrame();
   expect(current(nav)).toEqual(['First']);

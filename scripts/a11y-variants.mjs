@@ -238,12 +238,12 @@ const storyStates = {
     },
   ],
 
-  'components-navigation-in-page--in-page': [
+  'components-navigation-jump-menu--jump-menu': [
     {
       label: 'horizontal navigation',
-      args: 'in_page__layout:horizontal',
+      args: 'jump_menu__layout:horizontal',
       ready:
-        '.in-page[data-in-page-layout="horizontal"][data-in-page-ready="true"]',
+        '.jump-menu[data-jump-menu-layout="horizontal"][data-jump-menu-ready="true"]',
     },
   ],
   'components-navigation-section--section': [

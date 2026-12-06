@@ -80700,55 +80700,55 @@ exports[`src/components/navigation/breadcrumbs/breadcrumbs.component.yml schema 
 </DocumentFragment>
 `;
 
-exports[`src/components/navigation/in-page/in-page.component.yml CMS attributes 1`] = `
+exports[`src/components/navigation/jump-menu/jump-menu.component.yml CMS attributes 1`] = `
 <DocumentFragment>
   <nav
     aria-labelledby="cms-region--heading"
-    class="base-menu contextual-region in-page js-in-page js-menu"
+    class="base-menu contextual-region js-jump-menu js-menu jump-menu"
     data-cms-region="provided"
-    data-in-page-base-class="in-page"
-    data-in-page-layout="vertical"
-    data-in-page-levels="h2-h3"
-    data-in-page-min-items="2"
-    data-in-page-source="main"
+    data-jump-menu-base-class="jump-menu"
+    data-jump-menu-layout="vertical"
+    data-jump-menu-levels="h2-h3"
+    data-jump-menu-min-items="2"
+    data-jump-menu-source="main"
     id="cms-region"
   >
     <h2
-      class="heading in-page__heading in-page__heading--h5"
+      class="heading jump-menu__heading jump-menu__heading--h5"
       data-heading-style="h5"
       id="cms-region--heading"
     >
       On this page
     </h2>
     <ul
-      class="base-menu__list in-page__menu-list in-page__menu-list--level-0 js-in-page__list js-menu__list"
+      class="base-menu__list js-jump-menu__list js-menu__list jump-menu__menu-list jump-menu__menu-list--level-0"
       role="list"
     >
       <li
-        class="base-menu__item in-page__item in-page__item--level-0"
+        class="base-menu__item jump-menu__item jump-menu__item--level-0"
       >
         <div
-          class="base-menu__item-label in-page__item-label"
+          class="base-menu__item-label jump-menu__item-label"
         >
           <a
-            class="base-menu__link in-page__link js-menu__link"
+            class="base-menu__link js-menu__link jump-menu__link"
             href="#plan-your-visit"
           >
             Plan your visit
           </a>
         </div>
         <ul
-          class="base-menu__list in-page__menu-list in-page__menu-list--level-1 js-menu__list"
+          class="base-menu__list js-menu__list jump-menu__menu-list jump-menu__menu-list--level-1"
           role="list"
         >
           <li
-            class="base-menu__item in-page__item in-page__item--level-1"
+            class="base-menu__item jump-menu__item jump-menu__item--level-1"
           >
             <div
-              class="base-menu__item-label in-page__item-label"
+              class="base-menu__item-label jump-menu__item-label"
             >
               <a
-                class="base-menu__link in-page__link js-menu__link"
+                class="base-menu__link js-menu__link jump-menu__link"
                 href="#opening-hours"
               >
                 Opening hours
@@ -80758,13 +80758,13 @@ exports[`src/components/navigation/in-page/in-page.component.yml CMS attributes 
         </ul>
       </li>
       <li
-        class="base-menu__item in-page__item in-page__item--level-0"
+        class="base-menu__item jump-menu__item jump-menu__item--level-0"
       >
         <div
-          class="base-menu__item-label in-page__item-label"
+          class="base-menu__item-label jump-menu__item-label"
         >
           <a
-            class="base-menu__link in-page__link js-menu__link"
+            class="base-menu__link js-menu__link jump-menu__link"
             href="#getting-here"
           >
             Getting here
@@ -80776,16 +80776,16 @@ exports[`src/components/navigation/in-page/in-page.component.yml CMS attributes 
 </DocumentFragment>
 `;
 
-exports[`src/components/navigation/in-page/in-page.component.yml base_class = renamed 1`] = `
+exports[`src/components/navigation/jump-menu/jump-menu.component.yml base_class = renamed 1`] = `
 <DocumentFragment>
   <nav
     aria-labelledby="visit-on-this-page--heading"
-    class="base-menu js-in-page js-menu renamed"
-    data-in-page-base-class="renamed"
-    data-in-page-layout="vertical"
-    data-in-page-levels="h2-h3"
-    data-in-page-min-items="2"
-    data-in-page-source="main"
+    class="base-menu js-jump-menu js-menu renamed"
+    data-jump-menu-base-class="renamed"
+    data-jump-menu-layout="vertical"
+    data-jump-menu-levels="h2-h3"
+    data-jump-menu-min-items="2"
+    data-jump-menu-source="main"
     id="visit-on-this-page"
   >
     <h2
@@ -80796,7 +80796,7 @@ exports[`src/components/navigation/in-page/in-page.component.yml base_class = re
       On this page
     </h2>
     <ul
-      class="base-menu__list js-in-page__list js-menu__list renamed__menu-list renamed__menu-list--level-0"
+      class="base-menu__list js-jump-menu__list js-menu__list renamed__menu-list renamed__menu-list--level-0"
       role="list"
     >
       <li
@@ -80851,54 +80851,54 @@ exports[`src/components/navigation/in-page/in-page.component.yml base_class = re
 </DocumentFragment>
 `;
 
-exports[`src/components/navigation/in-page/in-page.component.yml blockname = parent 1`] = `
+exports[`src/components/navigation/jump-menu/jump-menu.component.yml blockname = parent 1`] = `
 <DocumentFragment>
   <nav
     aria-labelledby="visit-on-this-page--heading"
-    class="base-menu in-page js-in-page js-menu parent__in-page"
-    data-in-page-base-class="in-page"
-    data-in-page-layout="vertical"
-    data-in-page-levels="h2-h3"
-    data-in-page-min-items="2"
-    data-in-page-source="main"
+    class="base-menu js-jump-menu js-menu jump-menu parent__jump-menu"
+    data-jump-menu-base-class="jump-menu"
+    data-jump-menu-layout="vertical"
+    data-jump-menu-levels="h2-h3"
+    data-jump-menu-min-items="2"
+    data-jump-menu-source="main"
     id="visit-on-this-page"
   >
     <h2
-      class="heading in-page__heading in-page__heading--h5"
+      class="heading jump-menu__heading jump-menu__heading--h5"
       data-heading-style="h5"
       id="visit-on-this-page--heading"
     >
       On this page
     </h2>
     <ul
-      class="base-menu__list in-page__menu-list in-page__menu-list--level-0 js-in-page__list js-menu__list"
+      class="base-menu__list js-jump-menu__list js-menu__list jump-menu__menu-list jump-menu__menu-list--level-0"
       role="list"
     >
       <li
-        class="base-menu__item in-page__item in-page__item--level-0"
+        class="base-menu__item jump-menu__item jump-menu__item--level-0"
       >
         <div
-          class="base-menu__item-label in-page__item-label"
+          class="base-menu__item-label jump-menu__item-label"
         >
           <a
-            class="base-menu__link in-page__link js-menu__link"
+            class="base-menu__link js-menu__link jump-menu__link"
             href="#plan-your-visit"
           >
             Plan your visit
           </a>
         </div>
         <ul
-          class="base-menu__list in-page__menu-list in-page__menu-list--level-1 js-menu__list"
+          class="base-menu__list js-menu__list jump-menu__menu-list jump-menu__menu-list--level-1"
           role="list"
         >
           <li
-            class="base-menu__item in-page__item in-page__item--level-1"
+            class="base-menu__item jump-menu__item jump-menu__item--level-1"
           >
             <div
-              class="base-menu__item-label in-page__item-label"
+              class="base-menu__item-label jump-menu__item-label"
             >
               <a
-                class="base-menu__link in-page__link js-menu__link"
+                class="base-menu__link js-menu__link jump-menu__link"
                 href="#opening-hours"
               >
                 Opening hours
@@ -80908,13 +80908,13 @@ exports[`src/components/navigation/in-page/in-page.component.yml blockname = par
         </ul>
       </li>
       <li
-        class="base-menu__item in-page__item in-page__item--level-0"
+        class="base-menu__item jump-menu__item jump-menu__item--level-0"
       >
         <div
-          class="base-menu__item-label in-page__item-label"
+          class="base-menu__item-label jump-menu__item-label"
         >
           <a
-            class="base-menu__link in-page__link js-menu__link"
+            class="base-menu__link js-menu__link jump-menu__link"
             href="#getting-here"
           >
             Getting here
@@ -80926,54 +80926,54 @@ exports[`src/components/navigation/in-page/in-page.component.yml blockname = par
 </DocumentFragment>
 `;
 
-exports[`src/components/navigation/in-page/in-page.component.yml in_page__heading_level = 2 1`] = `
+exports[`src/components/navigation/jump-menu/jump-menu.component.yml jump_menu__heading_level = 2 1`] = `
 <DocumentFragment>
   <nav
     aria-labelledby="visit-on-this-page--heading"
-    class="base-menu in-page js-in-page js-menu"
-    data-in-page-base-class="in-page"
-    data-in-page-layout="vertical"
-    data-in-page-levels="h2-h3"
-    data-in-page-min-items="2"
-    data-in-page-source="main"
+    class="base-menu js-jump-menu js-menu jump-menu"
+    data-jump-menu-base-class="jump-menu"
+    data-jump-menu-layout="vertical"
+    data-jump-menu-levels="h2-h3"
+    data-jump-menu-min-items="2"
+    data-jump-menu-source="main"
     id="visit-on-this-page"
   >
     <h2
-      class="heading in-page__heading in-page__heading--h5"
+      class="heading jump-menu__heading jump-menu__heading--h5"
       data-heading-style="h5"
       id="visit-on-this-page--heading"
     >
       On this page
     </h2>
     <ul
-      class="base-menu__list in-page__menu-list in-page__menu-list--level-0 js-in-page__list js-menu__list"
+      class="base-menu__list js-jump-menu__list js-menu__list jump-menu__menu-list jump-menu__menu-list--level-0"
       role="list"
     >
       <li
-        class="base-menu__item in-page__item in-page__item--level-0"
+        class="base-menu__item jump-menu__item jump-menu__item--level-0"
       >
         <div
-          class="base-menu__item-label in-page__item-label"
+          class="base-menu__item-label jump-menu__item-label"
         >
           <a
-            class="base-menu__link in-page__link js-menu__link"
+            class="base-menu__link js-menu__link jump-menu__link"
             href="#plan-your-visit"
           >
             Plan your visit
           </a>
         </div>
         <ul
-          class="base-menu__list in-page__menu-list in-page__menu-list--level-1 js-menu__list"
+          class="base-menu__list js-menu__list jump-menu__menu-list jump-menu__menu-list--level-1"
           role="list"
         >
           <li
-            class="base-menu__item in-page__item in-page__item--level-1"
+            class="base-menu__item jump-menu__item jump-menu__item--level-1"
           >
             <div
-              class="base-menu__item-label in-page__item-label"
+              class="base-menu__item-label jump-menu__item-label"
             >
               <a
-                class="base-menu__link in-page__link js-menu__link"
+                class="base-menu__link js-menu__link jump-menu__link"
                 href="#opening-hours"
               >
                 Opening hours
@@ -80983,13 +80983,13 @@ exports[`src/components/navigation/in-page/in-page.component.yml in_page__headin
         </ul>
       </li>
       <li
-        class="base-menu__item in-page__item in-page__item--level-0"
+        class="base-menu__item jump-menu__item jump-menu__item--level-0"
       >
         <div
-          class="base-menu__item-label in-page__item-label"
+          class="base-menu__item-label jump-menu__item-label"
         >
           <a
-            class="base-menu__link in-page__link js-menu__link"
+            class="base-menu__link js-menu__link jump-menu__link"
             href="#getting-here"
           >
             Getting here
@@ -81001,54 +81001,54 @@ exports[`src/components/navigation/in-page/in-page.component.yml in_page__headin
 </DocumentFragment>
 `;
 
-exports[`src/components/navigation/in-page/in-page.component.yml in_page__heading_level = 3 1`] = `
+exports[`src/components/navigation/jump-menu/jump-menu.component.yml jump_menu__heading_level = 3 1`] = `
 <DocumentFragment>
   <nav
     aria-labelledby="visit-on-this-page--heading"
-    class="base-menu in-page js-in-page js-menu"
-    data-in-page-base-class="in-page"
-    data-in-page-layout="vertical"
-    data-in-page-levels="h2-h3"
-    data-in-page-min-items="2"
-    data-in-page-source="main"
+    class="base-menu js-jump-menu js-menu jump-menu"
+    data-jump-menu-base-class="jump-menu"
+    data-jump-menu-layout="vertical"
+    data-jump-menu-levels="h2-h3"
+    data-jump-menu-min-items="2"
+    data-jump-menu-source="main"
     id="visit-on-this-page"
   >
     <h3
-      class="heading in-page__heading in-page__heading--h5"
+      class="heading jump-menu__heading jump-menu__heading--h5"
       data-heading-style="h5"
       id="visit-on-this-page--heading"
     >
       On this page
     </h3>
     <ul
-      class="base-menu__list in-page__menu-list in-page__menu-list--level-0 js-in-page__list js-menu__list"
+      class="base-menu__list js-jump-menu__list js-menu__list jump-menu__menu-list jump-menu__menu-list--level-0"
       role="list"
     >
       <li
-        class="base-menu__item in-page__item in-page__item--level-0"
+        class="base-menu__item jump-menu__item jump-menu__item--level-0"
       >
         <div
-          class="base-menu__item-label in-page__item-label"
+          class="base-menu__item-label jump-menu__item-label"
         >
           <a
-            class="base-menu__link in-page__link js-menu__link"
+            class="base-menu__link js-menu__link jump-menu__link"
             href="#plan-your-visit"
           >
             Plan your visit
           </a>
         </div>
         <ul
-          class="base-menu__list in-page__menu-list in-page__menu-list--level-1 js-menu__list"
+          class="base-menu__list js-menu__list jump-menu__menu-list jump-menu__menu-list--level-1"
           role="list"
         >
           <li
-            class="base-menu__item in-page__item in-page__item--level-1"
+            class="base-menu__item jump-menu__item jump-menu__item--level-1"
           >
             <div
-              class="base-menu__item-label in-page__item-label"
+              class="base-menu__item-label jump-menu__item-label"
             >
               <a
-                class="base-menu__link in-page__link js-menu__link"
+                class="base-menu__link js-menu__link jump-menu__link"
                 href="#opening-hours"
               >
                 Opening hours
@@ -81058,13 +81058,13 @@ exports[`src/components/navigation/in-page/in-page.component.yml in_page__headin
         </ul>
       </li>
       <li
-        class="base-menu__item in-page__item in-page__item--level-0"
+        class="base-menu__item jump-menu__item jump-menu__item--level-0"
       >
         <div
-          class="base-menu__item-label in-page__item-label"
+          class="base-menu__item-label jump-menu__item-label"
         >
           <a
-            class="base-menu__link in-page__link js-menu__link"
+            class="base-menu__link js-menu__link jump-menu__link"
             href="#getting-here"
           >
             Getting here
@@ -81076,54 +81076,54 @@ exports[`src/components/navigation/in-page/in-page.component.yml in_page__headin
 </DocumentFragment>
 `;
 
-exports[`src/components/navigation/in-page/in-page.component.yml in_page__heading_level = 4 1`] = `
+exports[`src/components/navigation/jump-menu/jump-menu.component.yml jump_menu__heading_level = 4 1`] = `
 <DocumentFragment>
   <nav
     aria-labelledby="visit-on-this-page--heading"
-    class="base-menu in-page js-in-page js-menu"
-    data-in-page-base-class="in-page"
-    data-in-page-layout="vertical"
-    data-in-page-levels="h2-h3"
-    data-in-page-min-items="2"
-    data-in-page-source="main"
+    class="base-menu js-jump-menu js-menu jump-menu"
+    data-jump-menu-base-class="jump-menu"
+    data-jump-menu-layout="vertical"
+    data-jump-menu-levels="h2-h3"
+    data-jump-menu-min-items="2"
+    data-jump-menu-source="main"
     id="visit-on-this-page"
   >
     <h4
-      class="heading in-page__heading in-page__heading--h5"
+      class="heading jump-menu__heading jump-menu__heading--h5"
       data-heading-style="h5"
       id="visit-on-this-page--heading"
     >
       On this page
     </h4>
     <ul
-      class="base-menu__list in-page__menu-list in-page__menu-list--level-0 js-in-page__list js-menu__list"
+      class="base-menu__list js-jump-menu__list js-menu__list jump-menu__menu-list jump-menu__menu-list--level-0"
       role="list"
     >
       <li
-        class="base-menu__item in-page__item in-page__item--level-0"
+        class="base-menu__item jump-menu__item jump-menu__item--level-0"
       >
         <div
-          class="base-menu__item-label in-page__item-label"
+          class="base-menu__item-label jump-menu__item-label"
         >
           <a
-            class="base-menu__link in-page__link js-menu__link"
+            class="base-menu__link js-menu__link jump-menu__link"
             href="#plan-your-visit"
           >
             Plan your visit
           </a>
         </div>
         <ul
-          class="base-menu__list in-page__menu-list in-page__menu-list--level-1 js-menu__list"
+          class="base-menu__list js-menu__list jump-menu__menu-list jump-menu__menu-list--level-1"
           role="list"
         >
           <li
-            class="base-menu__item in-page__item in-page__item--level-1"
+            class="base-menu__item jump-menu__item jump-menu__item--level-1"
           >
             <div
-              class="base-menu__item-label in-page__item-label"
+              class="base-menu__item-label jump-menu__item-label"
             >
               <a
-                class="base-menu__link in-page__link js-menu__link"
+                class="base-menu__link js-menu__link jump-menu__link"
                 href="#opening-hours"
               >
                 Opening hours
@@ -81133,13 +81133,13 @@ exports[`src/components/navigation/in-page/in-page.component.yml in_page__headin
         </ul>
       </li>
       <li
-        class="base-menu__item in-page__item in-page__item--level-0"
+        class="base-menu__item jump-menu__item jump-menu__item--level-0"
       >
         <div
-          class="base-menu__item-label in-page__item-label"
+          class="base-menu__item-label jump-menu__item-label"
         >
           <a
-            class="base-menu__link in-page__link js-menu__link"
+            class="base-menu__link js-menu__link jump-menu__link"
             href="#getting-here"
           >
             Getting here
@@ -81151,54 +81151,54 @@ exports[`src/components/navigation/in-page/in-page.component.yml in_page__headin
 </DocumentFragment>
 `;
 
-exports[`src/components/navigation/in-page/in-page.component.yml in_page__heading_level = 5 1`] = `
+exports[`src/components/navigation/jump-menu/jump-menu.component.yml jump_menu__heading_level = 5 1`] = `
 <DocumentFragment>
   <nav
     aria-labelledby="visit-on-this-page--heading"
-    class="base-menu in-page js-in-page js-menu"
-    data-in-page-base-class="in-page"
-    data-in-page-layout="vertical"
-    data-in-page-levels="h2-h3"
-    data-in-page-min-items="2"
-    data-in-page-source="main"
+    class="base-menu js-jump-menu js-menu jump-menu"
+    data-jump-menu-base-class="jump-menu"
+    data-jump-menu-layout="vertical"
+    data-jump-menu-levels="h2-h3"
+    data-jump-menu-min-items="2"
+    data-jump-menu-source="main"
     id="visit-on-this-page"
   >
     <h5
-      class="heading in-page__heading in-page__heading--h5"
+      class="heading jump-menu__heading jump-menu__heading--h5"
       data-heading-style="h5"
       id="visit-on-this-page--heading"
     >
       On this page
     </h5>
     <ul
-      class="base-menu__list in-page__menu-list in-page__menu-list--level-0 js-in-page__list js-menu__list"
+      class="base-menu__list js-jump-menu__list js-menu__list jump-menu__menu-list jump-menu__menu-list--level-0"
       role="list"
     >
       <li
-        class="base-menu__item in-page__item in-page__item--level-0"
+        class="base-menu__item jump-menu__item jump-menu__item--level-0"
       >
         <div
-          class="base-menu__item-label in-page__item-label"
+          class="base-menu__item-label jump-menu__item-label"
         >
           <a
-            class="base-menu__link in-page__link js-menu__link"
+            class="base-menu__link js-menu__link jump-menu__link"
             href="#plan-your-visit"
           >
             Plan your visit
           </a>
         </div>
         <ul
-          class="base-menu__list in-page__menu-list in-page__menu-list--level-1 js-menu__list"
+          class="base-menu__list js-menu__list jump-menu__menu-list jump-menu__menu-list--level-1"
           role="list"
         >
           <li
-            class="base-menu__item in-page__item in-page__item--level-1"
+            class="base-menu__item jump-menu__item jump-menu__item--level-1"
           >
             <div
-              class="base-menu__item-label in-page__item-label"
+              class="base-menu__item-label jump-menu__item-label"
             >
               <a
-                class="base-menu__link in-page__link js-menu__link"
+                class="base-menu__link js-menu__link jump-menu__link"
                 href="#opening-hours"
               >
                 Opening hours
@@ -81208,13 +81208,13 @@ exports[`src/components/navigation/in-page/in-page.component.yml in_page__headin
         </ul>
       </li>
       <li
-        class="base-menu__item in-page__item in-page__item--level-0"
+        class="base-menu__item jump-menu__item jump-menu__item--level-0"
       >
         <div
-          class="base-menu__item-label in-page__item-label"
+          class="base-menu__item-label jump-menu__item-label"
         >
           <a
-            class="base-menu__link in-page__link js-menu__link"
+            class="base-menu__link js-menu__link jump-menu__link"
             href="#getting-here"
           >
             Getting here
@@ -81226,54 +81226,54 @@ exports[`src/components/navigation/in-page/in-page.component.yml in_page__headin
 </DocumentFragment>
 `;
 
-exports[`src/components/navigation/in-page/in-page.component.yml in_page__heading_level = 6 1`] = `
+exports[`src/components/navigation/jump-menu/jump-menu.component.yml jump_menu__heading_level = 6 1`] = `
 <DocumentFragment>
   <nav
     aria-labelledby="visit-on-this-page--heading"
-    class="base-menu in-page js-in-page js-menu"
-    data-in-page-base-class="in-page"
-    data-in-page-layout="vertical"
-    data-in-page-levels="h2-h3"
-    data-in-page-min-items="2"
-    data-in-page-source="main"
+    class="base-menu js-jump-menu js-menu jump-menu"
+    data-jump-menu-base-class="jump-menu"
+    data-jump-menu-layout="vertical"
+    data-jump-menu-levels="h2-h3"
+    data-jump-menu-min-items="2"
+    data-jump-menu-source="main"
     id="visit-on-this-page"
   >
     <h6
-      class="heading in-page__heading in-page__heading--h5"
+      class="heading jump-menu__heading jump-menu__heading--h5"
       data-heading-style="h5"
       id="visit-on-this-page--heading"
     >
       On this page
     </h6>
     <ul
-      class="base-menu__list in-page__menu-list in-page__menu-list--level-0 js-in-page__list js-menu__list"
+      class="base-menu__list js-jump-menu__list js-menu__list jump-menu__menu-list jump-menu__menu-list--level-0"
       role="list"
     >
       <li
-        class="base-menu__item in-page__item in-page__item--level-0"
+        class="base-menu__item jump-menu__item jump-menu__item--level-0"
       >
         <div
-          class="base-menu__item-label in-page__item-label"
+          class="base-menu__item-label jump-menu__item-label"
         >
           <a
-            class="base-menu__link in-page__link js-menu__link"
+            class="base-menu__link js-menu__link jump-menu__link"
             href="#plan-your-visit"
           >
             Plan your visit
           </a>
         </div>
         <ul
-          class="base-menu__list in-page__menu-list in-page__menu-list--level-1 js-menu__list"
+          class="base-menu__list js-menu__list jump-menu__menu-list jump-menu__menu-list--level-1"
           role="list"
         >
           <li
-            class="base-menu__item in-page__item in-page__item--level-1"
+            class="base-menu__item jump-menu__item jump-menu__item--level-1"
           >
             <div
-              class="base-menu__item-label in-page__item-label"
+              class="base-menu__item-label jump-menu__item-label"
             >
               <a
-                class="base-menu__link in-page__link js-menu__link"
+                class="base-menu__link js-menu__link jump-menu__link"
                 href="#opening-hours"
               >
                 Opening hours
@@ -81283,13 +81283,13 @@ exports[`src/components/navigation/in-page/in-page.component.yml in_page__headin
         </ul>
       </li>
       <li
-        class="base-menu__item in-page__item in-page__item--level-0"
+        class="base-menu__item jump-menu__item jump-menu__item--level-0"
       >
         <div
-          class="base-menu__item-label in-page__item-label"
+          class="base-menu__item-label jump-menu__item-label"
         >
           <a
-            class="base-menu__link in-page__link js-menu__link"
+            class="base-menu__link js-menu__link jump-menu__link"
             href="#getting-here"
           >
             Getting here
@@ -81301,54 +81301,54 @@ exports[`src/components/navigation/in-page/in-page.component.yml in_page__headin
 </DocumentFragment>
 `;
 
-exports[`src/components/navigation/in-page/in-page.component.yml in_page__heading_level = null 1`] = `
+exports[`src/components/navigation/jump-menu/jump-menu.component.yml jump_menu__heading_level = null 1`] = `
 <DocumentFragment>
   <nav
     aria-labelledby="visit-on-this-page--heading"
-    class="base-menu in-page js-in-page js-menu"
-    data-in-page-base-class="in-page"
-    data-in-page-layout="vertical"
-    data-in-page-levels="h2-h3"
-    data-in-page-min-items="2"
-    data-in-page-source="main"
+    class="base-menu js-jump-menu js-menu jump-menu"
+    data-jump-menu-base-class="jump-menu"
+    data-jump-menu-layout="vertical"
+    data-jump-menu-levels="h2-h3"
+    data-jump-menu-min-items="2"
+    data-jump-menu-source="main"
     id="visit-on-this-page"
   >
     <h2
-      class="heading in-page__heading in-page__heading--h5"
+      class="heading jump-menu__heading jump-menu__heading--h5"
       data-heading-style="h5"
       id="visit-on-this-page--heading"
     >
       On this page
     </h2>
     <ul
-      class="base-menu__list in-page__menu-list in-page__menu-list--level-0 js-in-page__list js-menu__list"
+      class="base-menu__list js-jump-menu__list js-menu__list jump-menu__menu-list jump-menu__menu-list--level-0"
       role="list"
     >
       <li
-        class="base-menu__item in-page__item in-page__item--level-0"
+        class="base-menu__item jump-menu__item jump-menu__item--level-0"
       >
         <div
-          class="base-menu__item-label in-page__item-label"
+          class="base-menu__item-label jump-menu__item-label"
         >
           <a
-            class="base-menu__link in-page__link js-menu__link"
+            class="base-menu__link js-menu__link jump-menu__link"
             href="#plan-your-visit"
           >
             Plan your visit
           </a>
         </div>
         <ul
-          class="base-menu__list in-page__menu-list in-page__menu-list--level-1 js-menu__list"
+          class="base-menu__list js-menu__list jump-menu__menu-list jump-menu__menu-list--level-1"
           role="list"
         >
           <li
-            class="base-menu__item in-page__item in-page__item--level-1"
+            class="base-menu__item jump-menu__item jump-menu__item--level-1"
           >
             <div
-              class="base-menu__item-label in-page__item-label"
+              class="base-menu__item-label jump-menu__item-label"
             >
               <a
-                class="base-menu__link in-page__link js-menu__link"
+                class="base-menu__link js-menu__link jump-menu__link"
                 href="#opening-hours"
               >
                 Opening hours
@@ -81358,13 +81358,13 @@ exports[`src/components/navigation/in-page/in-page.component.yml in_page__headin
         </ul>
       </li>
       <li
-        class="base-menu__item in-page__item in-page__item--level-0"
+        class="base-menu__item jump-menu__item jump-menu__item--level-0"
       >
         <div
-          class="base-menu__item-label in-page__item-label"
+          class="base-menu__item-label jump-menu__item-label"
         >
           <a
-            class="base-menu__link in-page__link js-menu__link"
+            class="base-menu__link js-menu__link jump-menu__link"
             href="#getting-here"
           >
             Getting here
@@ -81376,54 +81376,54 @@ exports[`src/components/navigation/in-page/in-page.component.yml in_page__headin
 </DocumentFragment>
 `;
 
-exports[`src/components/navigation/in-page/in-page.component.yml in_page__layout = "horizontal" 1`] = `
+exports[`src/components/navigation/jump-menu/jump-menu.component.yml jump_menu__layout = "horizontal" 1`] = `
 <DocumentFragment>
   <nav
     aria-labelledby="visit-on-this-page--heading"
-    class="base-menu in-page js-in-page js-menu"
-    data-in-page-base-class="in-page"
-    data-in-page-layout="horizontal"
-    data-in-page-levels="h2-h3"
-    data-in-page-min-items="2"
-    data-in-page-source="main"
+    class="base-menu js-jump-menu js-menu jump-menu"
+    data-jump-menu-base-class="jump-menu"
+    data-jump-menu-layout="horizontal"
+    data-jump-menu-levels="h2-h3"
+    data-jump-menu-min-items="2"
+    data-jump-menu-source="main"
     id="visit-on-this-page"
   >
     <h2
-      class="heading in-page__heading in-page__heading--h5"
+      class="heading jump-menu__heading jump-menu__heading--h5"
       data-heading-style="h5"
       id="visit-on-this-page--heading"
     >
       On this page
     </h2>
     <ul
-      class="base-menu__list in-page__menu-list in-page__menu-list--level-0 js-in-page__list js-menu__list"
+      class="base-menu__list js-jump-menu__list js-menu__list jump-menu__menu-list jump-menu__menu-list--level-0"
       role="list"
     >
       <li
-        class="base-menu__item in-page__item in-page__item--level-0"
+        class="base-menu__item jump-menu__item jump-menu__item--level-0"
       >
         <div
-          class="base-menu__item-label in-page__item-label"
+          class="base-menu__item-label jump-menu__item-label"
         >
           <a
-            class="base-menu__link in-page__link js-menu__link"
+            class="base-menu__link js-menu__link jump-menu__link"
             href="#plan-your-visit"
           >
             Plan your visit
           </a>
         </div>
         <ul
-          class="base-menu__list in-page__menu-list in-page__menu-list--level-1 js-menu__list"
+          class="base-menu__list js-menu__list jump-menu__menu-list jump-menu__menu-list--level-1"
           role="list"
         >
           <li
-            class="base-menu__item in-page__item in-page__item--level-1"
+            class="base-menu__item jump-menu__item jump-menu__item--level-1"
           >
             <div
-              class="base-menu__item-label in-page__item-label"
+              class="base-menu__item-label jump-menu__item-label"
             >
               <a
-                class="base-menu__link in-page__link js-menu__link"
+                class="base-menu__link js-menu__link jump-menu__link"
                 href="#opening-hours"
               >
                 Opening hours
@@ -81433,13 +81433,13 @@ exports[`src/components/navigation/in-page/in-page.component.yml in_page__layout
         </ul>
       </li>
       <li
-        class="base-menu__item in-page__item in-page__item--level-0"
+        class="base-menu__item jump-menu__item jump-menu__item--level-0"
       >
         <div
-          class="base-menu__item-label in-page__item-label"
+          class="base-menu__item-label jump-menu__item-label"
         >
           <a
-            class="base-menu__link in-page__link js-menu__link"
+            class="base-menu__link js-menu__link jump-menu__link"
             href="#getting-here"
           >
             Getting here
@@ -81451,54 +81451,54 @@ exports[`src/components/navigation/in-page/in-page.component.yml in_page__layout
 </DocumentFragment>
 `;
 
-exports[`src/components/navigation/in-page/in-page.component.yml in_page__layout = "vertical" 1`] = `
+exports[`src/components/navigation/jump-menu/jump-menu.component.yml jump_menu__layout = "vertical" 1`] = `
 <DocumentFragment>
   <nav
     aria-labelledby="visit-on-this-page--heading"
-    class="base-menu in-page js-in-page js-menu"
-    data-in-page-base-class="in-page"
-    data-in-page-layout="vertical"
-    data-in-page-levels="h2-h3"
-    data-in-page-min-items="2"
-    data-in-page-source="main"
+    class="base-menu js-jump-menu js-menu jump-menu"
+    data-jump-menu-base-class="jump-menu"
+    data-jump-menu-layout="vertical"
+    data-jump-menu-levels="h2-h3"
+    data-jump-menu-min-items="2"
+    data-jump-menu-source="main"
     id="visit-on-this-page"
   >
     <h2
-      class="heading in-page__heading in-page__heading--h5"
+      class="heading jump-menu__heading jump-menu__heading--h5"
       data-heading-style="h5"
       id="visit-on-this-page--heading"
     >
       On this page
     </h2>
     <ul
-      class="base-menu__list in-page__menu-list in-page__menu-list--level-0 js-in-page__list js-menu__list"
+      class="base-menu__list js-jump-menu__list js-menu__list jump-menu__menu-list jump-menu__menu-list--level-0"
       role="list"
     >
       <li
-        class="base-menu__item in-page__item in-page__item--level-0"
+        class="base-menu__item jump-menu__item jump-menu__item--level-0"
       >
         <div
-          class="base-menu__item-label in-page__item-label"
+          class="base-menu__item-label jump-menu__item-label"
         >
           <a
-            class="base-menu__link in-page__link js-menu__link"
+            class="base-menu__link js-menu__link jump-menu__link"
             href="#plan-your-visit"
           >
             Plan your visit
           </a>
         </div>
         <ul
-          class="base-menu__list in-page__menu-list in-page__menu-list--level-1 js-menu__list"
+          class="base-menu__list js-menu__list jump-menu__menu-list jump-menu__menu-list--level-1"
           role="list"
         >
           <li
-            class="base-menu__item in-page__item in-page__item--level-1"
+            class="base-menu__item jump-menu__item jump-menu__item--level-1"
           >
             <div
-              class="base-menu__item-label in-page__item-label"
+              class="base-menu__item-label jump-menu__item-label"
             >
               <a
-                class="base-menu__link in-page__link js-menu__link"
+                class="base-menu__link js-menu__link jump-menu__link"
                 href="#opening-hours"
               >
                 Opening hours
@@ -81508,13 +81508,13 @@ exports[`src/components/navigation/in-page/in-page.component.yml in_page__layout
         </ul>
       </li>
       <li
-        class="base-menu__item in-page__item in-page__item--level-0"
+        class="base-menu__item jump-menu__item jump-menu__item--level-0"
       >
         <div
-          class="base-menu__item-label in-page__item-label"
+          class="base-menu__item-label jump-menu__item-label"
         >
           <a
-            class="base-menu__link in-page__link js-menu__link"
+            class="base-menu__link js-menu__link jump-menu__link"
             href="#getting-here"
           >
             Getting here
@@ -81526,54 +81526,54 @@ exports[`src/components/navigation/in-page/in-page.component.yml in_page__layout
 </DocumentFragment>
 `;
 
-exports[`src/components/navigation/in-page/in-page.component.yml in_page__layout = null 1`] = `
+exports[`src/components/navigation/jump-menu/jump-menu.component.yml jump_menu__layout = null 1`] = `
 <DocumentFragment>
   <nav
     aria-labelledby="visit-on-this-page--heading"
-    class="base-menu in-page js-in-page js-menu"
-    data-in-page-base-class="in-page"
-    data-in-page-layout="vertical"
-    data-in-page-levels="h2-h3"
-    data-in-page-min-items="2"
-    data-in-page-source="main"
+    class="base-menu js-jump-menu js-menu jump-menu"
+    data-jump-menu-base-class="jump-menu"
+    data-jump-menu-layout="vertical"
+    data-jump-menu-levels="h2-h3"
+    data-jump-menu-min-items="2"
+    data-jump-menu-source="main"
     id="visit-on-this-page"
   >
     <h2
-      class="heading in-page__heading in-page__heading--h5"
+      class="heading jump-menu__heading jump-menu__heading--h5"
       data-heading-style="h5"
       id="visit-on-this-page--heading"
     >
       On this page
     </h2>
     <ul
-      class="base-menu__list in-page__menu-list in-page__menu-list--level-0 js-in-page__list js-menu__list"
+      class="base-menu__list js-jump-menu__list js-menu__list jump-menu__menu-list jump-menu__menu-list--level-0"
       role="list"
     >
       <li
-        class="base-menu__item in-page__item in-page__item--level-0"
+        class="base-menu__item jump-menu__item jump-menu__item--level-0"
       >
         <div
-          class="base-menu__item-label in-page__item-label"
+          class="base-menu__item-label jump-menu__item-label"
         >
           <a
-            class="base-menu__link in-page__link js-menu__link"
+            class="base-menu__link js-menu__link jump-menu__link"
             href="#plan-your-visit"
           >
             Plan your visit
           </a>
         </div>
         <ul
-          class="base-menu__list in-page__menu-list in-page__menu-list--level-1 js-menu__list"
+          class="base-menu__list js-menu__list jump-menu__menu-list jump-menu__menu-list--level-1"
           role="list"
         >
           <li
-            class="base-menu__item in-page__item in-page__item--level-1"
+            class="base-menu__item jump-menu__item jump-menu__item--level-1"
           >
             <div
-              class="base-menu__item-label in-page__item-label"
+              class="base-menu__item-label jump-menu__item-label"
             >
               <a
-                class="base-menu__link in-page__link js-menu__link"
+                class="base-menu__link js-menu__link jump-menu__link"
                 href="#opening-hours"
               >
                 Opening hours
@@ -81583,13 +81583,13 @@ exports[`src/components/navigation/in-page/in-page.component.yml in_page__layout
         </ul>
       </li>
       <li
-        class="base-menu__item in-page__item in-page__item--level-0"
+        class="base-menu__item jump-menu__item jump-menu__item--level-0"
       >
         <div
-          class="base-menu__item-label in-page__item-label"
+          class="base-menu__item-label jump-menu__item-label"
         >
           <a
-            class="base-menu__link in-page__link js-menu__link"
+            class="base-menu__link js-menu__link jump-menu__link"
             href="#getting-here"
           >
             Getting here
@@ -81601,37 +81601,37 @@ exports[`src/components/navigation/in-page/in-page.component.yml in_page__layout
 </DocumentFragment>
 `;
 
-exports[`src/components/navigation/in-page/in-page.component.yml in_page__levels = "h2" 1`] = `
+exports[`src/components/navigation/jump-menu/jump-menu.component.yml jump_menu__levels = "h2" 1`] = `
 <DocumentFragment>
   <nav
     aria-labelledby="visit-on-this-page--heading"
-    class="base-menu in-page js-in-page js-menu"
-    data-in-page-base-class="in-page"
-    data-in-page-layout="vertical"
-    data-in-page-levels="h2"
-    data-in-page-min-items="2"
-    data-in-page-source="main"
+    class="base-menu js-jump-menu js-menu jump-menu"
+    data-jump-menu-base-class="jump-menu"
+    data-jump-menu-layout="vertical"
+    data-jump-menu-levels="h2"
+    data-jump-menu-min-items="2"
+    data-jump-menu-source="main"
     id="visit-on-this-page"
   >
     <h2
-      class="heading in-page__heading in-page__heading--h5"
+      class="heading jump-menu__heading jump-menu__heading--h5"
       data-heading-style="h5"
       id="visit-on-this-page--heading"
     >
       On this page
     </h2>
     <ul
-      class="base-menu__list in-page__menu-list in-page__menu-list--level-0 js-in-page__list js-menu__list"
+      class="base-menu__list js-jump-menu__list js-menu__list jump-menu__menu-list jump-menu__menu-list--level-0"
       role="list"
     >
       <li
-        class="base-menu__item in-page__item in-page__item--level-0"
+        class="base-menu__item jump-menu__item jump-menu__item--level-0"
       >
         <div
-          class="base-menu__item-label in-page__item-label"
+          class="base-menu__item-label jump-menu__item-label"
         >
           <a
-            class="base-menu__link in-page__link js-menu__link"
+            class="base-menu__link js-menu__link jump-menu__link"
             href="#plan-your-visit"
           >
             Plan your visit
@@ -81639,13 +81639,13 @@ exports[`src/components/navigation/in-page/in-page.component.yml in_page__levels
         </div>
       </li>
       <li
-        class="base-menu__item in-page__item in-page__item--level-0"
+        class="base-menu__item jump-menu__item jump-menu__item--level-0"
       >
         <div
-          class="base-menu__item-label in-page__item-label"
+          class="base-menu__item-label jump-menu__item-label"
         >
           <a
-            class="base-menu__link in-page__link js-menu__link"
+            class="base-menu__link js-menu__link jump-menu__link"
             href="#getting-here"
           >
             Getting here
@@ -81657,54 +81657,54 @@ exports[`src/components/navigation/in-page/in-page.component.yml in_page__levels
 </DocumentFragment>
 `;
 
-exports[`src/components/navigation/in-page/in-page.component.yml in_page__levels = "h2-h3" 1`] = `
+exports[`src/components/navigation/jump-menu/jump-menu.component.yml jump_menu__levels = "h2-h3" 1`] = `
 <DocumentFragment>
   <nav
     aria-labelledby="visit-on-this-page--heading"
-    class="base-menu in-page js-in-page js-menu"
-    data-in-page-base-class="in-page"
-    data-in-page-layout="vertical"
-    data-in-page-levels="h2-h3"
-    data-in-page-min-items="2"
-    data-in-page-source="main"
+    class="base-menu js-jump-menu js-menu jump-menu"
+    data-jump-menu-base-class="jump-menu"
+    data-jump-menu-layout="vertical"
+    data-jump-menu-levels="h2-h3"
+    data-jump-menu-min-items="2"
+    data-jump-menu-source="main"
     id="visit-on-this-page"
   >
     <h2
-      class="heading in-page__heading in-page__heading--h5"
+      class="heading jump-menu__heading jump-menu__heading--h5"
       data-heading-style="h5"
       id="visit-on-this-page--heading"
     >
       On this page
     </h2>
     <ul
-      class="base-menu__list in-page__menu-list in-page__menu-list--level-0 js-in-page__list js-menu__list"
+      class="base-menu__list js-jump-menu__list js-menu__list jump-menu__menu-list jump-menu__menu-list--level-0"
       role="list"
     >
       <li
-        class="base-menu__item in-page__item in-page__item--level-0"
+        class="base-menu__item jump-menu__item jump-menu__item--level-0"
       >
         <div
-          class="base-menu__item-label in-page__item-label"
+          class="base-menu__item-label jump-menu__item-label"
         >
           <a
-            class="base-menu__link in-page__link js-menu__link"
+            class="base-menu__link js-menu__link jump-menu__link"
             href="#plan-your-visit"
           >
             Plan your visit
           </a>
         </div>
         <ul
-          class="base-menu__list in-page__menu-list in-page__menu-list--level-1 js-menu__list"
+          class="base-menu__list js-menu__list jump-menu__menu-list jump-menu__menu-list--level-1"
           role="list"
         >
           <li
-            class="base-menu__item in-page__item in-page__item--level-1"
+            class="base-menu__item jump-menu__item jump-menu__item--level-1"
           >
             <div
-              class="base-menu__item-label in-page__item-label"
+              class="base-menu__item-label jump-menu__item-label"
             >
               <a
-                class="base-menu__link in-page__link js-menu__link"
+                class="base-menu__link js-menu__link jump-menu__link"
                 href="#opening-hours"
               >
                 Opening hours
@@ -81714,13 +81714,13 @@ exports[`src/components/navigation/in-page/in-page.component.yml in_page__levels
         </ul>
       </li>
       <li
-        class="base-menu__item in-page__item in-page__item--level-0"
+        class="base-menu__item jump-menu__item jump-menu__item--level-0"
       >
         <div
-          class="base-menu__item-label in-page__item-label"
+          class="base-menu__item-label jump-menu__item-label"
         >
           <a
-            class="base-menu__link in-page__link js-menu__link"
+            class="base-menu__link js-menu__link jump-menu__link"
             href="#getting-here"
           >
             Getting here
@@ -81732,54 +81732,54 @@ exports[`src/components/navigation/in-page/in-page.component.yml in_page__levels
 </DocumentFragment>
 `;
 
-exports[`src/components/navigation/in-page/in-page.component.yml in_page__levels = null 1`] = `
+exports[`src/components/navigation/jump-menu/jump-menu.component.yml jump_menu__levels = null 1`] = `
 <DocumentFragment>
   <nav
     aria-labelledby="visit-on-this-page--heading"
-    class="base-menu in-page js-in-page js-menu"
-    data-in-page-base-class="in-page"
-    data-in-page-layout="vertical"
-    data-in-page-levels="h2-h3"
-    data-in-page-min-items="2"
-    data-in-page-source="main"
+    class="base-menu js-jump-menu js-menu jump-menu"
+    data-jump-menu-base-class="jump-menu"
+    data-jump-menu-layout="vertical"
+    data-jump-menu-levels="h2-h3"
+    data-jump-menu-min-items="2"
+    data-jump-menu-source="main"
     id="visit-on-this-page"
   >
     <h2
-      class="heading in-page__heading in-page__heading--h5"
+      class="heading jump-menu__heading jump-menu__heading--h5"
       data-heading-style="h5"
       id="visit-on-this-page--heading"
     >
       On this page
     </h2>
     <ul
-      class="base-menu__list in-page__menu-list in-page__menu-list--level-0 js-in-page__list js-menu__list"
+      class="base-menu__list js-jump-menu__list js-menu__list jump-menu__menu-list jump-menu__menu-list--level-0"
       role="list"
     >
       <li
-        class="base-menu__item in-page__item in-page__item--level-0"
+        class="base-menu__item jump-menu__item jump-menu__item--level-0"
       >
         <div
-          class="base-menu__item-label in-page__item-label"
+          class="base-menu__item-label jump-menu__item-label"
         >
           <a
-            class="base-menu__link in-page__link js-menu__link"
+            class="base-menu__link js-menu__link jump-menu__link"
             href="#plan-your-visit"
           >
             Plan your visit
           </a>
         </div>
         <ul
-          class="base-menu__list in-page__menu-list in-page__menu-list--level-1 js-menu__list"
+          class="base-menu__list js-menu__list jump-menu__menu-list jump-menu__menu-list--level-1"
           role="list"
         >
           <li
-            class="base-menu__item in-page__item in-page__item--level-1"
+            class="base-menu__item jump-menu__item jump-menu__item--level-1"
           >
             <div
-              class="base-menu__item-label in-page__item-label"
+              class="base-menu__item-label jump-menu__item-label"
             >
               <a
-                class="base-menu__link in-page__link js-menu__link"
+                class="base-menu__link js-menu__link jump-menu__link"
                 href="#opening-hours"
               >
                 Opening hours
@@ -81789,13 +81789,13 @@ exports[`src/components/navigation/in-page/in-page.component.yml in_page__levels
         </ul>
       </li>
       <li
-        class="base-menu__item in-page__item in-page__item--level-0"
+        class="base-menu__item jump-menu__item jump-menu__item--level-0"
       >
         <div
-          class="base-menu__item-label in-page__item-label"
+          class="base-menu__item-label jump-menu__item-label"
         >
           <a
-            class="base-menu__link in-page__link js-menu__link"
+            class="base-menu__link js-menu__link jump-menu__link"
             href="#getting-here"
           >
             Getting here
@@ -81807,54 +81807,54 @@ exports[`src/components/navigation/in-page/in-page.component.yml in_page__levels
 </DocumentFragment>
 `;
 
-exports[`src/components/navigation/in-page/in-page.component.yml schema args 1`] = `
+exports[`src/components/navigation/jump-menu/jump-menu.component.yml schema args 1`] = `
 <DocumentFragment>
   <nav
     aria-labelledby="visit-on-this-page--heading"
-    class="base-menu in-page js-in-page js-menu"
-    data-in-page-base-class="in-page"
-    data-in-page-layout="vertical"
-    data-in-page-levels="h2-h3"
-    data-in-page-min-items="2"
-    data-in-page-source="main"
+    class="base-menu js-jump-menu js-menu jump-menu"
+    data-jump-menu-base-class="jump-menu"
+    data-jump-menu-layout="vertical"
+    data-jump-menu-levels="h2-h3"
+    data-jump-menu-min-items="2"
+    data-jump-menu-source="main"
     id="visit-on-this-page"
   >
     <h2
-      class="heading in-page__heading in-page__heading--h5"
+      class="heading jump-menu__heading jump-menu__heading--h5"
       data-heading-style="h5"
       id="visit-on-this-page--heading"
     >
       On this page
     </h2>
     <ul
-      class="base-menu__list in-page__menu-list in-page__menu-list--level-0 js-in-page__list js-menu__list"
+      class="base-menu__list js-jump-menu__list js-menu__list jump-menu__menu-list jump-menu__menu-list--level-0"
       role="list"
     >
       <li
-        class="base-menu__item in-page__item in-page__item--level-0"
+        class="base-menu__item jump-menu__item jump-menu__item--level-0"
       >
         <div
-          class="base-menu__item-label in-page__item-label"
+          class="base-menu__item-label jump-menu__item-label"
         >
           <a
-            class="base-menu__link in-page__link js-menu__link"
+            class="base-menu__link js-menu__link jump-menu__link"
             href="#plan-your-visit"
           >
             Plan your visit
           </a>
         </div>
         <ul
-          class="base-menu__list in-page__menu-list in-page__menu-list--level-1 js-menu__list"
+          class="base-menu__list js-menu__list jump-menu__menu-list jump-menu__menu-list--level-1"
           role="list"
         >
           <li
-            class="base-menu__item in-page__item in-page__item--level-1"
+            class="base-menu__item jump-menu__item jump-menu__item--level-1"
           >
             <div
-              class="base-menu__item-label in-page__item-label"
+              class="base-menu__item-label jump-menu__item-label"
             >
               <a
-                class="base-menu__link in-page__link js-menu__link"
+                class="base-menu__link js-menu__link jump-menu__link"
                 href="#opening-hours"
               >
                 Opening hours
@@ -81864,13 +81864,13 @@ exports[`src/components/navigation/in-page/in-page.component.yml schema args 1`]
         </ul>
       </li>
       <li
-        class="base-menu__item in-page__item in-page__item--level-0"
+        class="base-menu__item jump-menu__item jump-menu__item--level-0"
       >
         <div
-          class="base-menu__item-label in-page__item-label"
+          class="base-menu__item-label jump-menu__item-label"
         >
           <a
-            class="base-menu__link in-page__link js-menu__link"
+            class="base-menu__link js-menu__link jump-menu__link"
             href="#getting-here"
           >
             Getting here
