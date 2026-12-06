@@ -23,17 +23,17 @@ Language Navigation links to versions of the current page in other languages.
 
 ## Anatomy & composition
 
-Base Navigation renders the named landmark and list. Supply each language as \`{ title, url, langcode, current }\` in \`language__items\`. The current language appears as text.
+Base Navigation renders the named landmark and list. Supply each language as \`{ title, url, langcode, current }\` in \`language__items\`. Each item pairs its endonym with a badge from the primary language code. The current language appears as text with a check mark.
 
 ## Variants
 
-- **List** shows all languages and marks the current one. It is the default.
-- **Toggle** offers one link to the other language when exactly two entries are supplied and one is current. Other sets use List.
-- **Dropdown** uses a disclosure button with a globe and the current language name. Supply \`language__toggle_label\` to change the text. If no language is current, the button uses the landmark name.
+- **List** shows all languages as wrapping pills and marks the current one. It is the default.
+- **Toggle** offers one pill with a directional chevron for the other language when exactly two entries are supplied and one is current. Other sets use List.
+- **Dropdown** uses a disclosure button with a globe, the current language name, and a chevron that turns when the list opens. Supply \`language__toggle_label\` to change the text. If no language is current, the button uses the landmark name.
 
 ## Accessibility
 
-Each translation link carries \`lang\` and \`hreflang\`. The current language is a span with \`lang\` and \`aria-current="true"\`. Use \`language__label\` to name the landmark and a distinct, stable \`language__id\` for each dropdown on the page.
+Each translation link carries \`lang\` and \`hreflang\`. The current language is a span with \`lang\` and \`aria-current="true"\`. The endonym remains the accessible label. The decorative badges are hidden from assistive technology. Use \`language__label\` to name the landmark and a distinct, stable \`language__id\` for each dropdown on the page.
 
 Tab reaches the disclosure button and the visible links. Open with Enter or Space. Escape closes the dropdown and returns focus to the button. Without JavaScript the dropdown displays the language list.
 
@@ -46,7 +46,7 @@ Tab reaches the disclosure button and the visible links. Open with Enter or Spac
 
 ## Content guidelines
 
-Give each language its own name, such as Español or Tiếng Việt. Use a valid language tag such as \`es\` or \`vi\`. Link to the matching translation and omit languages without one.
+Give each language its own name, such as Español or Tiếng Việt. Use a valid language tag such as \`es\` or \`vi\`. Include the region in the endonym when offering multiple regional versions of the same language. Link to the matching translation and omit languages without one.
 
 ## Integration
 

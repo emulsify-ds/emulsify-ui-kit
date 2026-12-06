@@ -48,7 +48,15 @@
         hreflang: href ? item.langcode : null,
         'aria-current': current ? 'true' : null,
       } %}
-      <{{ element }} {{ add_attributes(language__link_attributes) }}>{{ item.title|e }}</{{ element }}>
+      <{{ element }} {{ add_attributes(language__link_attributes) }}>
+        {% set language__code_attributes = {
+          class: bem('code', [], language__base_class),
+          'aria-hidden': 'true',
+        } %}
+        <span {{ add_attributes(language__code_attributes) }}>{{ item.langcode|split('-')|first|upper|e }}</span>
+        {% set language__name_attributes = {class: bem('name', [], language__base_class)} %}
+        <bdi {{ add_attributes(language__name_attributes) }}>{{ item.title|e }}</bdi>
+      </{{ element }}>
     </li>
   {% endfor %}
 {% endset %}

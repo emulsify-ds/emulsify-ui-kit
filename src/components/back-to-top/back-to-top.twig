@@ -28,10 +28,14 @@
 }) %}
 
 <a {{ add_attributes(back_to_top__attributes) }}>
-  {{ include('emulsify-ui-kit:icon', {
-    icon__name: 'arrow-up',
-    icon__base_class: 'arrow',
-    icon__blockname: back_to_top__base_class,
-  }, with_context: false) }}
-  {{- back_to_top__label|default('Back to top') -}}
+  {% set back_to_top__badge_attributes = { class: bem('badge', [], back_to_top__base_class) } %}
+  <span {{ add_attributes(back_to_top__badge_attributes) }}>
+    {{ include('emulsify-ui-kit:icon', {
+      icon__name: 'arrow-up',
+      icon__base_class: 'arrow',
+      icon__blockname: back_to_top__base_class,
+    }, with_context: false) }}
+  </span>
+  {% set back_to_top__label_attributes = { class: bem('label', [], back_to_top__base_class) } %}
+  <span {{ add_attributes(back_to_top__label_attributes) }}>{{ back_to_top__label|default('Back to top') }}</span>
 </a>

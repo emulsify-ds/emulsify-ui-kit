@@ -1,5 +1,5 @@
 /**
- * @file Verifies the visibility observer fallback and focus on a return to top.
+ * @file Verifies smooth activation, the visibility observer, and focus return.
  */
 
 import { jest } from '@jest/globals';
@@ -17,6 +17,7 @@ beforeAll(async () => {
 
 beforeEach(() => {
   window.CSS = { supports: jest.fn().mockReturnValue(false) };
+  window.matchMedia = jest.fn().mockReturnValue({ matches: true });
   window.IntersectionObserver = jest.fn().mockImplementation((update) => {
     const state = { update, observe: jest.fn(), disconnect: jest.fn() };
     observations.push(state);
@@ -28,9 +29,11 @@ beforeEach(() => {
 
 afterEach(() => {
   behavior.detach(document, {}, 'unload');
+  jest.useRealTimers();
   document.body.replaceChildren();
   observations.length = 0;
   delete window.CSS;
+  delete window.matchMedia;
   delete window.IntersectionObserver;
 });
 
@@ -43,7 +46,7 @@ test('runs no fallback if native scroll-state queries are supported', () => {
   window.CSS.supports.mockReturnValue(true);
   behavior.attach(document);
   expect(window.IntersectionObserver).not.toHaveBeenCalled();
-  expect(document.querySelector('[data-once]')).toBeNull();
+  expect(document.querySelector('[data-back-to-top-visible]')).toBeNull();
 });
 
 test('leaves the fragment link visible when no observer is available', () => {
@@ -90,4 +93,70 @@ test('disconnects on unload and can attach after insertion', () => {
 
   behavior.attach(link);
   expect(observations).toHaveLength(2);
+});
+
+function activate(link, options) {
+  const event = new MouseEvent('click', { cancelable: true, ...options });
+  link.dispatchEvent(event);
+  return event;
+}
+
+test('smooths native activation until scrolling starts, including with native visibility', () => {
+  window.CSS.supports.mockReturnValue(true);
+  const link = document.querySelector('.js-back-to-top');
+  const root = document.documentElement;
+  // Firefox can expose the document's base target when the link has none.
+  Object.defineProperty(link, 'target', { value: '_parent' });
+  behavior.attach(link);
+  const event = activate(link);
+
+  expect(window.matchMedia).toHaveBeenCalledWith(
+    '(prefers-reduced-motion: no-preference)',
+  );
+  expect(event.defaultPrevented).toBe(false);
+  expect(root.hasAttribute('data-back-to-top-smooth')).toBe(true);
+  window.dispatchEvent(new Event('scroll'));
+  expect(root.hasAttribute('data-back-to-top-smooth')).toBe(false);
+});
+
+test('also clears the smooth state when the page is already at the target or on unload', () => {
+  jest.useFakeTimers();
+  const link = document.querySelector('.js-back-to-top');
+  const root = document.documentElement;
+  behavior.attach(link);
+  activate(link);
+  expect(root.hasAttribute('data-back-to-top-smooth')).toBe(true);
+  jest.advanceTimersByTime(100);
+  expect(root.hasAttribute('data-back-to-top-smooth')).toBe(false);
+
+  activate(link);
+  expect(root.hasAttribute('data-back-to-top-smooth')).toBe(true);
+  behavior.detach(link, {}, 'unload');
+  expect(root.hasAttribute('data-back-to-top-smooth')).toBe(false);
+  activate(link);
+  expect(root.hasAttribute('data-back-to-top-smooth')).toBe(false);
+});
+
+test('keeps reduced-motion and alternate link activations native', () => {
+  const link = document.querySelector('.js-back-to-top');
+  const root = document.documentElement;
+  behavior.attach(link);
+
+  window.matchMedia.mockReturnValue({ matches: false });
+  expect(activate(link).defaultPrevented).toBe(false);
+  expect(root.hasAttribute('data-back-to-top-smooth')).toBe(false);
+  window.matchMedia.mockReturnValue({ matches: true });
+  for (const options of [
+    { altKey: true },
+    { ctrlKey: true },
+    { metaKey: true },
+    { shiftKey: true },
+    { button: 1 },
+  ]) {
+    expect(activate(link, options).defaultPrevented).toBe(false);
+    expect(root.hasAttribute('data-back-to-top-smooth')).toBe(false);
+  }
+  link.target = '_blank';
+  expect(activate(link).defaultPrevented).toBe(false);
+  expect(root.hasAttribute('data-back-to-top-smooth')).toBe(false);
 });

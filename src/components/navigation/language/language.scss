@@ -3,22 +3,107 @@
 .language__menu-list {
   display: flex;
   flex-wrap: wrap;
-  gap: space(4);
+  gap: space(8);
+}
+
+.language__item {
+  min-inline-size: 0;
+  max-inline-size: 100%;
 }
 
 .language__link {
+  @include focus;
+  @include transition((color, background-color, border-color));
+
   display: inline-flex;
+  gap: space(8);
   align-items: center;
   box-sizing: border-box;
   max-inline-size: 100%;
-  min-block-size: space(40);
-  padding: space(4) space(8);
+  min-block-size: space(48);
+  padding-block: space(4);
+  padding-inline: space(8) space(12);
+  border: var(--bw-sm) solid var(--clr-border);
+  border-radius: 100vmax;
+  color: var(--clr-link);
+  text-decoration: none;
+  background-color: var(--clr-background);
+
+  &[href]:is(:hover, :focus-visible) {
+    border-color: var(--clr-link);
+    color: var(--clr-link-hover);
+    background-color: var(--clr-layer);
+
+    .language__name {
+      text-decoration: underline;
+      text-underline-offset: 0.2em;
+    }
+  }
+}
+
+.language__code {
+  min-inline-size: space(32);
+  padding: space(4);
   border-radius: var(--r-sm);
+  font-size: font-size('x-small');
+  font-weight: font-weight('primary-bold');
+  color: var(--clr-link);
+  text-align: center;
+  background-color: var(--clr-layer);
+}
+
+.language__name {
+  flex: 1 1 auto;
+  min-inline-size: 0;
   overflow-wrap: anywhere;
 }
 
 .language__link--current {
+  border-color: var(--clr-link);
   font-weight: font-weight('primary-bold');
+  color: var(--clr-background);
+  background-color: var(--clr-link);
+
+  .language__code {
+    background-color: var(--clr-background);
+  }
+
+  &::after {
+    mask-image: url('../../../../assets/icons/circle-check.svg');
+  }
+}
+
+.language__link--current::after,
+.language[data-language-display='toggle'] .language__link::after,
+.language__toggle::after {
+  content: '';
+  flex: none;
+  inline-size: space(16);
+  block-size: space(16);
+  margin-inline-start: space(4);
+  background-color: currentcolor;
+  mask-repeat: no-repeat;
+  mask-position: center;
+  mask-size: contain;
+
+  @media (forced-colors: active) {
+    forced-color-adjust: none;
+    background-color: LinkText;
+  }
+}
+
+.language__link--current::after {
+  @media (forced-colors: active) {
+    background-color: CanvasText;
+  }
+}
+
+.language[data-language-display='toggle'] .language__link::after {
+  mask-image: url('../../../../assets/icons/chevron-right.svg');
+}
+
+.language[data-language-display='toggle']:dir(rtl) .language__link::after {
+  rotate: 180deg;
 }
 
 .language[data-language-display='dropdown'] {
@@ -26,8 +111,19 @@
   max-inline-size: 100%;
 
   > .language__toggle {
-    min-block-size: space(40);
-    padding-inline: space(8);
+    justify-content: space-between;
+    min-block-size: space(48);
+    padding: space(8) space(12);
+    border-color: var(--clr-border);
+    border-width: var(--bw-sm);
+    border-radius: 100vmax;
+    font-weight: font-weight('primary-bold');
+    background-color: var(--clr-background);
+
+    &:is(:hover, :focus-visible, [aria-expanded='true']) {
+      border-color: var(--clr-link);
+      background-color: var(--clr-layer);
+    }
 
     &::before {
       content: '';
@@ -48,17 +144,47 @@
     > .cta__icon {
       display: none;
     }
+
+    &::after {
+      @include transition(rotate);
+
+      mask-image: url('../../../../assets/icons/chevron-down.svg');
+
+      @media (forced-colors: active) {
+        background-color: ButtonText;
+      }
+    }
+
+    &[aria-expanded='true']::after {
+      rotate: 180deg;
+    }
+
+    &:not([hidden]) + .language__menu-list-wrapper {
+      margin-block-start: space(8);
+    }
   }
 
   > .language__menu-list-wrapper {
     @include layer-surface;
 
-    padding: space(4);
+    padding: space(8);
     border: var(--bw-sm) solid var(--clr-border);
-    border-radius: var(--r-sm);
+    border-radius: var(--r-md);
+    box-shadow: 0 space(8) space(20)
+      color-mix(in srgb, var(--clr-body) 12%, transparent);
   }
 
   .language__menu-list {
     flex-direction: column;
+    gap: space(4);
+  }
+
+  .language__link {
+    display: flex;
+    border-radius: var(--r-sm);
+
+    &[href]:not(:hover, :focus-visible) {
+      border-color: transparent;
+    }
   }
 }

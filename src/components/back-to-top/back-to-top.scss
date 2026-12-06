@@ -1,27 +1,46 @@
 @use '../../base' as *;
 
+@include motion-safe {
+  :root[data-back-to-top-smooth] {
+    scroll-behavior: smooth;
+  }
+}
+
 .back-to-top {
   @include body-s;
   @include focus;
-  @include transition(translate);
+  @include transition(
+    (color, background-color, border-color, box-shadow, translate)
+  );
 
   display: flex;
-  gap: space(8);
+  gap: space(12);
   align-items: center;
   box-sizing: border-box;
   inline-size: fit-content;
   max-inline-size: 100%;
-  min-block-size: space(40);
+  min-block-size: space(48);
   margin-block-start: space(24);
   margin-inline-start: auto;
-  padding: space(8) space(12);
+  padding: space(4) space(16) space(4) space(4);
   border: var(--bw-sm) solid var(--clr-border);
-  border-radius: var(--r-md);
+  border-radius: 100vmax;
+  font-weight: font-weight('primary-bold');
+  color: var(--clr-body);
+  text-decoration: none;
   overflow-wrap: anywhere;
   color-scheme: var(--clr-scheme);
   background-color: var(--clr-layer);
-  box-shadow: 0 space(2) space(8)
-    color-mix(in srgb, var(--clr-body) 12%, transparent);
+  box-shadow:
+    0 space(2) space(4) color-mix(in srgb, var(--clr-body) 10%, transparent),
+    0 space(8) space(20) color-mix(in srgb, var(--clr-body) 12%, transparent);
+
+  &:where(:hover, :focus-visible) {
+    border-color: var(--clr-link);
+    color: var(--clr-link-hover);
+    text-decoration: underline;
+    background-color: var(--clr-layer-2);
+  }
 
   @supports (container-type: scroll-state) {
     position: sticky;
@@ -66,11 +85,46 @@
   }
 }
 
-.back-to-top__arrow {
+.back-to-top__badge {
+  @include transition(background-color);
+
+  display: grid;
   flex: none;
-  inline-size: 1em;
-  block-size: 1em;
+  place-items: center;
+  box-sizing: border-box;
+  inline-size: space(40);
+  block-size: space(40);
+  border: var(--bw-sm) solid transparent;
+  border-radius: 50%;
+  color: var(--clr-background);
+  background-color: var(--clr-link);
+
+  .back-to-top:where(:hover, :focus-visible) & {
+    background-color: var(--clr-link-hover);
+  }
+
+  @media (forced-colors: active) {
+    border-color: LinkText;
+    color: LinkText;
+  }
+}
+
+.back-to-top__arrow {
+  @include transition(translate);
+
+  inline-size: space(20);
+  block-size: space(20);
   fill: currentcolor;
+
+  @include motion-safe {
+    .back-to-top:where(:hover, :focus-visible) & {
+      translate: 0 calc(-1 * space(2));
+    }
+  }
+}
+
+.back-to-top__label {
+  min-inline-size: 0;
 }
 
 // A page-top observation point in engines without scroll-state queries.

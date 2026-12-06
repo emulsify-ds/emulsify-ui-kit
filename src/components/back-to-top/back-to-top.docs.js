@@ -23,7 +23,7 @@ Back to Top gives readers a link to the start of a long page.
 
 ## Anatomy & composition
 
-The component renders a plain link with a decorative up arrow and visible text. It stays in flow at the end of its parent and can stick near the bottom inline-end edge while readers scroll.
+The component pairs a circular arrow badge with a visible label on a raised link. It stays in flow at the end of its parent and can stick near the bottom inline-end edge while readers scroll.
 
 ## Variants
 
@@ -31,7 +31,7 @@ The link appears after scrolling in browsers with scroll-state queries or the In
 
 ## Accessibility
 
-The link uses native fragment navigation and does not add smooth scrolling. Its default label is “Back to top” and its default fragment is \`#top\`. Give that ID to a target with \`tabindex="-1"\` before the first keyboard control. Activating the link moves focus to the target, and Tab then reaches the first control.
+The link uses native fragment navigation. It scrolls smoothly on activation when motion is allowed and uses an immediate jump with reduced motion or without JavaScript. Its default label is “Back to top” and its default fragment is \`#top\`. Give that ID to a target with \`tabindex="-1"\` before the first keyboard control. Activating the link moves focus to the target, and Tab then reaches the first control.
 
 The fallback moves focus to the target if the link hides while focused. Browsers with scroll-state queries keep a focused link visible until focus leaves it. The reveal can move when the reader allows motion.
 
@@ -40,7 +40,8 @@ The fallback moves focus to the target if the link hides while focused. Browsers
 - Scroll down, Tab to the link and activate it. Verify the target receives focus and the next Tab reaches the first control.
 - While the link has focus, press Home and confirm focus remains available.
 - At 320 CSS pixels and 400% zoom, check that the last controls and text remain reachable.
-- Check reduced motion, light and dark contrast, and forced colors.
+- Check that Back to Top scrolls smoothly with motion allowed and jumps immediately with reduced motion.
+- Check light and dark contrast and forced colors.
 - Disable JavaScript and confirm the fragment link still works.
 
 ## Content guidelines

@@ -257,9 +257,9 @@ Base Navigation offers `base__compact_width` for a responsive root disclosure, `
 
 Use [Jump Menu](src/components/navigation/jump-menu/jump-menu.docs.js) for links to headings or sections on the current page. The default list suits formatted text. Choose `jump_menu__layout: 'bar'` for a single row of short links on a page built from several components. Place one bar in a parent that contains all its destinations. Set `jump_menu__targets: 'sections'` to scan elements with `data-jump-menu-label`, or pass `jump_menu__items` for links that work without JavaScript. Set `--jump-menu-sticky-top` on the document root for a bar or a shared ancestor for a list, allowing room for any sticky header.
 
-Use [Language Navigation](src/components/navigation/language/language.docs.js) to link to translations of the current page. Supply names in their own languages with BCP 47 language tags and keep the current language unlinked. Set a distinct landmark label and ID when it appears in both Header and Footer.
+Use [Language Navigation](src/components/navigation/language/language.docs.js) to link to translations of the current page. Supply names in their own languages with BCP 47 language tags and keep the current language unlinked. The visual badges use the primary language subtag. Set a distinct landmark label and ID when it appears in both Header and Footer.
 
-Place [Back to Top](src/components/back-to-top/back-to-top.docs.js) after long content. Provide an explicit focusable fragment target such as `id="top" tabindex="-1"` before the page’s first keyboard control. Leave space at the content end for the link.
+Place [Back to Top](src/components/back-to-top/back-to-top.docs.js) after long content. Provide an explicit focusable fragment target such as `id="top" tabindex="-1"` before the page’s first keyboard control. Leave space at the content end for the link. Smooth scrolling applies to ordinary activation when the reader allows motion.
 
 Place [Footer](src/components/footer/footer.docs.js) after the main landmark and outside sectioning elements so its native footer is exposed as contentinfo.
 

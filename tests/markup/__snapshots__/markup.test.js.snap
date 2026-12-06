@@ -28324,17 +28324,25 @@ exports[`src/components/back-to-top/back-to-top.component.yml CMS attributes 1`]
     href="#top"
     id="cms-region"
   >
-    <svg
-      aria-hidden="true"
-      class="arrow back-to-top__arrow"
-      focusable="false"
-      viewBox="0 -960 960 960"
+    <span
+      class="back-to-top__badge"
     >
-      <path
-        d="M440-160v-487L216-423l-56-57 320-320 320 320-56 57-224-224v487h-80Z"
-      />
-    </svg>
-     Back to top
+      <svg
+        aria-hidden="true"
+        class="arrow back-to-top__arrow"
+        focusable="false"
+        viewBox="0 -960 960 960"
+      >
+        <path
+          d="M440-160v-487L216-423l-56-57 320-320 320 320-56 57-224-224v487h-80Z"
+        />
+      </svg>
+    </span>
+    <span
+      class="back-to-top__label"
+    >
+      Back to top
+    </span>
   </a>
 </DocumentFragment>
 `;
@@ -28345,17 +28353,25 @@ exports[`src/components/back-to-top/back-to-top.component.yml base_class = renam
     class="js-back-to-top renamed"
     href="#top"
   >
-    <svg
-      aria-hidden="true"
-      class="arrow renamed__arrow"
-      focusable="false"
-      viewBox="0 -960 960 960"
+    <span
+      class="renamed__badge"
     >
-      <path
-        d="M440-160v-487L216-423l-56-57 320-320 320 320-56 57-224-224v487h-80Z"
-      />
-    </svg>
-     Back to top
+      <svg
+        aria-hidden="true"
+        class="arrow renamed__arrow"
+        focusable="false"
+        viewBox="0 -960 960 960"
+      >
+        <path
+          d="M440-160v-487L216-423l-56-57 320-320 320 320-56 57-224-224v487h-80Z"
+        />
+      </svg>
+    </span>
+    <span
+      class="renamed__label"
+    >
+      Back to top
+    </span>
   </a>
 </DocumentFragment>
 `;
@@ -28366,17 +28382,25 @@ exports[`src/components/back-to-top/back-to-top.component.yml blockname = parent
     class="back-to-top js-back-to-top parent__back-to-top"
     href="#top"
   >
-    <svg
-      aria-hidden="true"
-      class="arrow back-to-top__arrow"
-      focusable="false"
-      viewBox="0 -960 960 960"
+    <span
+      class="back-to-top__badge"
     >
-      <path
-        d="M440-160v-487L216-423l-56-57 320-320 320 320-56 57-224-224v487h-80Z"
-      />
-    </svg>
-     Back to top
+      <svg
+        aria-hidden="true"
+        class="arrow back-to-top__arrow"
+        focusable="false"
+        viewBox="0 -960 960 960"
+      >
+        <path
+          d="M440-160v-487L216-423l-56-57 320-320 320 320-56 57-224-224v487h-80Z"
+        />
+      </svg>
+    </span>
+    <span
+      class="back-to-top__label"
+    >
+      Back to top
+    </span>
   </a>
 </DocumentFragment>
 `;
@@ -28387,17 +28411,25 @@ exports[`src/components/back-to-top/back-to-top.component.yml schema args 1`] = 
     class="back-to-top js-back-to-top"
     href="#top"
   >
-    <svg
-      aria-hidden="true"
-      class="arrow back-to-top__arrow"
-      focusable="false"
-      viewBox="0 -960 960 960"
+    <span
+      class="back-to-top__badge"
     >
-      <path
-        d="M440-160v-487L216-423l-56-57 320-320 320 320-56 57-224-224v487h-80Z"
-      />
-    </svg>
-     Back to top
+      <svg
+        aria-hidden="true"
+        class="arrow back-to-top__arrow"
+        focusable="false"
+        viewBox="0 -960 960 960"
+      >
+        <path
+          d="M440-160v-487L216-423l-56-57 320-320 320 320-56 57-224-224v487h-80Z"
+        />
+      </svg>
+    </span>
+    <span
+      class="back-to-top__label"
+    >
+      Back to top
+    </span>
   </a>
 </DocumentFragment>
 `;
@@ -82597,7 +82629,17 @@ exports[`src/components/navigation/language/language.component.yml CMS attribute
           class="language__link language__link--current"
           lang="en"
         >
-          English
+          <span
+            aria-hidden="true"
+            class="language__code"
+          >
+            EN
+          </span>
+          <bdi
+            class="language__name"
+          >
+            English
+          </bdi>
         </span>
       </li>
       <li
@@ -82609,7 +82651,17 @@ exports[`src/components/navigation/language/language.component.yml CMS attribute
           hreflang="es"
           lang="es"
         >
-          Español
+          <span
+            aria-hidden="true"
+            class="language__code"
+          >
+            ES
+          </span>
+          <bdi
+            class="language__name"
+          >
+            Español
+          </bdi>
         </a>
       </li>
       <li
@@ -82621,7 +82673,17 @@ exports[`src/components/navigation/language/language.component.yml CMS attribute
           hreflang="fr"
           lang="fr"
         >
-          Français
+          <span
+            aria-hidden="true"
+            class="language__code"
+          >
+            FR
+          </span>
+          <bdi
+            class="language__name"
+          >
+            Français
+          </bdi>
         </a>
       </li>
       <li
@@ -82633,7 +82695,17 @@ exports[`src/components/navigation/language/language.component.yml CMS attribute
           hreflang="vi"
           lang="vi"
         >
-          Tiếng Việt
+          <span
+            aria-hidden="true"
+            class="language__code"
+          >
+            VI
+          </span>
+          <bdi
+            class="language__name"
+          >
+            Tiếng Việt
+          </bdi>
         </a>
       </li>
     </ul>
@@ -82661,7 +82733,17 @@ exports[`src/components/navigation/language/language.component.yml base_class = 
           class="renamed__link renamed__link--current"
           lang="en"
         >
-          English
+          <span
+            aria-hidden="true"
+            class="renamed__code"
+          >
+            EN
+          </span>
+          <bdi
+            class="renamed__name"
+          >
+            English
+          </bdi>
         </span>
       </li>
       <li
@@ -82673,7 +82755,17 @@ exports[`src/components/navigation/language/language.component.yml base_class = 
           hreflang="es"
           lang="es"
         >
-          Español
+          <span
+            aria-hidden="true"
+            class="renamed__code"
+          >
+            ES
+          </span>
+          <bdi
+            class="renamed__name"
+          >
+            Español
+          </bdi>
         </a>
       </li>
       <li
@@ -82685,7 +82777,17 @@ exports[`src/components/navigation/language/language.component.yml base_class = 
           hreflang="fr"
           lang="fr"
         >
-          Français
+          <span
+            aria-hidden="true"
+            class="renamed__code"
+          >
+            FR
+          </span>
+          <bdi
+            class="renamed__name"
+          >
+            Français
+          </bdi>
         </a>
       </li>
       <li
@@ -82697,7 +82799,17 @@ exports[`src/components/navigation/language/language.component.yml base_class = 
           hreflang="vi"
           lang="vi"
         >
-          Tiếng Việt
+          <span
+            aria-hidden="true"
+            class="renamed__code"
+          >
+            VI
+          </span>
+          <bdi
+            class="renamed__name"
+          >
+            Tiếng Việt
+          </bdi>
         </a>
       </li>
     </ul>
@@ -82725,7 +82837,17 @@ exports[`src/components/navigation/language/language.component.yml blockname = p
           class="language__link language__link--current"
           lang="en"
         >
-          English
+          <span
+            aria-hidden="true"
+            class="language__code"
+          >
+            EN
+          </span>
+          <bdi
+            class="language__name"
+          >
+            English
+          </bdi>
         </span>
       </li>
       <li
@@ -82737,7 +82859,17 @@ exports[`src/components/navigation/language/language.component.yml blockname = p
           hreflang="es"
           lang="es"
         >
-          Español
+          <span
+            aria-hidden="true"
+            class="language__code"
+          >
+            ES
+          </span>
+          <bdi
+            class="language__name"
+          >
+            Español
+          </bdi>
         </a>
       </li>
       <li
@@ -82749,7 +82881,17 @@ exports[`src/components/navigation/language/language.component.yml blockname = p
           hreflang="fr"
           lang="fr"
         >
-          Français
+          <span
+            aria-hidden="true"
+            class="language__code"
+          >
+            FR
+          </span>
+          <bdi
+            class="language__name"
+          >
+            Français
+          </bdi>
         </a>
       </li>
       <li
@@ -82761,7 +82903,17 @@ exports[`src/components/navigation/language/language.component.yml blockname = p
           hreflang="vi"
           lang="vi"
         >
-          Tiếng Việt
+          <span
+            aria-hidden="true"
+            class="language__code"
+          >
+            VI
+          </span>
+          <bdi
+            class="language__name"
+          >
+            Tiếng Việt
+          </bdi>
         </a>
       </li>
     </ul>
@@ -82822,7 +82974,17 @@ exports[`src/components/navigation/language/language.component.yml language__dis
             class="language__link language__link--current"
             lang="en"
           >
-            English
+            <span
+              aria-hidden="true"
+              class="language__code"
+            >
+              EN
+            </span>
+            <bdi
+              class="language__name"
+            >
+              English
+            </bdi>
           </span>
         </li>
         <li
@@ -82834,7 +82996,17 @@ exports[`src/components/navigation/language/language.component.yml language__dis
             hreflang="es"
             lang="es"
           >
-            Español
+            <span
+              aria-hidden="true"
+              class="language__code"
+            >
+              ES
+            </span>
+            <bdi
+              class="language__name"
+            >
+              Español
+            </bdi>
           </a>
         </li>
         <li
@@ -82846,7 +83018,17 @@ exports[`src/components/navigation/language/language.component.yml language__dis
             hreflang="fr"
             lang="fr"
           >
-            Français
+            <span
+              aria-hidden="true"
+              class="language__code"
+            >
+              FR
+            </span>
+            <bdi
+              class="language__name"
+            >
+              Français
+            </bdi>
           </a>
         </li>
         <li
@@ -82858,7 +83040,17 @@ exports[`src/components/navigation/language/language.component.yml language__dis
             hreflang="vi"
             lang="vi"
           >
-            Tiếng Việt
+            <span
+              aria-hidden="true"
+              class="language__code"
+            >
+              VI
+            </span>
+            <bdi
+              class="language__name"
+            >
+              Tiếng Việt
+            </bdi>
           </a>
         </li>
       </ul>
@@ -82887,7 +83079,17 @@ exports[`src/components/navigation/language/language.component.yml language__dis
           class="language__link language__link--current"
           lang="en"
         >
-          English
+          <span
+            aria-hidden="true"
+            class="language__code"
+          >
+            EN
+          </span>
+          <bdi
+            class="language__name"
+          >
+            English
+          </bdi>
         </span>
       </li>
       <li
@@ -82899,7 +83101,17 @@ exports[`src/components/navigation/language/language.component.yml language__dis
           hreflang="es"
           lang="es"
         >
-          Español
+          <span
+            aria-hidden="true"
+            class="language__code"
+          >
+            ES
+          </span>
+          <bdi
+            class="language__name"
+          >
+            Español
+          </bdi>
         </a>
       </li>
       <li
@@ -82911,7 +83123,17 @@ exports[`src/components/navigation/language/language.component.yml language__dis
           hreflang="fr"
           lang="fr"
         >
-          Français
+          <span
+            aria-hidden="true"
+            class="language__code"
+          >
+            FR
+          </span>
+          <bdi
+            class="language__name"
+          >
+            Français
+          </bdi>
         </a>
       </li>
       <li
@@ -82923,7 +83145,17 @@ exports[`src/components/navigation/language/language.component.yml language__dis
           hreflang="vi"
           lang="vi"
         >
-          Tiếng Việt
+          <span
+            aria-hidden="true"
+            class="language__code"
+          >
+            VI
+          </span>
+          <bdi
+            class="language__name"
+          >
+            Tiếng Việt
+          </bdi>
         </a>
       </li>
     </ul>
@@ -82951,7 +83183,17 @@ exports[`src/components/navigation/language/language.component.yml language__dis
           class="language__link language__link--current"
           lang="en"
         >
-          English
+          <span
+            aria-hidden="true"
+            class="language__code"
+          >
+            EN
+          </span>
+          <bdi
+            class="language__name"
+          >
+            English
+          </bdi>
         </span>
       </li>
       <li
@@ -82963,7 +83205,17 @@ exports[`src/components/navigation/language/language.component.yml language__dis
           hreflang="es"
           lang="es"
         >
-          Español
+          <span
+            aria-hidden="true"
+            class="language__code"
+          >
+            ES
+          </span>
+          <bdi
+            class="language__name"
+          >
+            Español
+          </bdi>
         </a>
       </li>
       <li
@@ -82975,7 +83227,17 @@ exports[`src/components/navigation/language/language.component.yml language__dis
           hreflang="fr"
           lang="fr"
         >
-          Français
+          <span
+            aria-hidden="true"
+            class="language__code"
+          >
+            FR
+          </span>
+          <bdi
+            class="language__name"
+          >
+            Français
+          </bdi>
         </a>
       </li>
       <li
@@ -82987,7 +83249,17 @@ exports[`src/components/navigation/language/language.component.yml language__dis
           hreflang="vi"
           lang="vi"
         >
-          Tiếng Việt
+          <span
+            aria-hidden="true"
+            class="language__code"
+          >
+            VI
+          </span>
+          <bdi
+            class="language__name"
+          >
+            Tiếng Việt
+          </bdi>
         </a>
       </li>
     </ul>
@@ -83015,7 +83287,17 @@ exports[`src/components/navigation/language/language.component.yml language__dis
           class="language__link language__link--current"
           lang="en"
         >
-          English
+          <span
+            aria-hidden="true"
+            class="language__code"
+          >
+            EN
+          </span>
+          <bdi
+            class="language__name"
+          >
+            English
+          </bdi>
         </span>
       </li>
       <li
@@ -83027,7 +83309,17 @@ exports[`src/components/navigation/language/language.component.yml language__dis
           hreflang="es"
           lang="es"
         >
-          Español
+          <span
+            aria-hidden="true"
+            class="language__code"
+          >
+            ES
+          </span>
+          <bdi
+            class="language__name"
+          >
+            Español
+          </bdi>
         </a>
       </li>
       <li
@@ -83039,7 +83331,17 @@ exports[`src/components/navigation/language/language.component.yml language__dis
           hreflang="fr"
           lang="fr"
         >
-          Français
+          <span
+            aria-hidden="true"
+            class="language__code"
+          >
+            FR
+          </span>
+          <bdi
+            class="language__name"
+          >
+            Français
+          </bdi>
         </a>
       </li>
       <li
@@ -83051,7 +83353,17 @@ exports[`src/components/navigation/language/language.component.yml language__dis
           hreflang="vi"
           lang="vi"
         >
-          Tiếng Việt
+          <span
+            aria-hidden="true"
+            class="language__code"
+          >
+            VI
+          </span>
+          <bdi
+            class="language__name"
+          >
+            Tiếng Việt
+          </bdi>
         </a>
       </li>
     </ul>
@@ -83079,7 +83391,17 @@ exports[`src/components/navigation/language/language.component.yml schema args 1
           class="language__link language__link--current"
           lang="en"
         >
-          English
+          <span
+            aria-hidden="true"
+            class="language__code"
+          >
+            EN
+          </span>
+          <bdi
+            class="language__name"
+          >
+            English
+          </bdi>
         </span>
       </li>
       <li
@@ -83091,7 +83413,17 @@ exports[`src/components/navigation/language/language.component.yml schema args 1
           hreflang="es"
           lang="es"
         >
-          Español
+          <span
+            aria-hidden="true"
+            class="language__code"
+          >
+            ES
+          </span>
+          <bdi
+            class="language__name"
+          >
+            Español
+          </bdi>
         </a>
       </li>
       <li
@@ -83103,7 +83435,17 @@ exports[`src/components/navigation/language/language.component.yml schema args 1
           hreflang="fr"
           lang="fr"
         >
-          Français
+          <span
+            aria-hidden="true"
+            class="language__code"
+          >
+            FR
+          </span>
+          <bdi
+            class="language__name"
+          >
+            Français
+          </bdi>
         </a>
       </li>
       <li
@@ -83115,7 +83457,17 @@ exports[`src/components/navigation/language/language.component.yml schema args 1
           hreflang="vi"
           lang="vi"
         >
-          Tiếng Việt
+          <span
+            aria-hidden="true"
+            class="language__code"
+          >
+            VI
+          </span>
+          <bdi
+            class="language__name"
+          >
+            Tiếng Việt
+          </bdi>
         </a>
       </li>
     </ul>

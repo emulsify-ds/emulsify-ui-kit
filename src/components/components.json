@@ -1351,10 +1351,13 @@
         "block": "back-to-top",
         "elements": [
           "back-to-top__arrow",
+          "back-to-top__badge",
+          "back-to-top__label",
           "back-to-top__sentinel"
         ],
         "modifiers": [],
         "dataAttributes": {
+          "data-back-to-top-smooth": [],
           "data-back-to-top-visible": [
             "false"
           ]
@@ -7495,10 +7498,12 @@
       "styling": {
         "block": "language",
         "elements": [
+          "language__code",
           "language__item",
           "language__link",
           "language__menu-list",
           "language__menu-list-wrapper",
+          "language__name",
           "language__toggle"
         ],
         "modifiers": [

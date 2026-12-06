@@ -53,10 +53,10 @@ test('names a native list, keeps caller attributes, and labels each translation 
   const current = nav.querySelector('[aria-current="true"]');
   expect(current.tagName).toBe('SPAN');
   expect(current.lang).toBe('en');
-  expect(current.textContent).toBe('English');
+  expect(current.querySelector('bdi').textContent).toBe('English');
 
   const links = [...nav.querySelectorAll('a')].map((link) => [
-    link.textContent,
+    link.querySelector('bdi').textContent,
     link.getAttribute('href'),
     link.lang,
     link.hreflang,
@@ -68,6 +68,29 @@ test('names a native list, keeps caller attributes, and labels each translation 
   ]);
 });
 
+test('shows decorative primary-language badges and keeps regional language tags', () => {
+  const nav = render({
+    language__items: [
+      { title: 'Português', langcode: 'pt-BR', url: '/pt-br' },
+      ...items,
+    ],
+  });
+  const codes = [...nav.querySelectorAll('.language__code')];
+  expect(codes.map((code) => code.textContent)).toEqual([
+    'PT',
+    'EN',
+    'ES',
+    'FR',
+    'VI',
+  ]);
+  expect(
+    codes.every((code) => code.getAttribute('aria-hidden') === 'true'),
+  ).toBe(true);
+  const link = codes[0].closest('a');
+  expect(link.lang).toBe('pt-BR');
+  expect(link.hreflang).toBe('pt-BR');
+});
+
 test('renders only the alternate link in a valid two-language toggle', () => {
   const nav = render({
     language__display: 'toggle',
@@ -75,7 +98,7 @@ test('renders only the alternate link in a valid two-language toggle', () => {
   });
   expect(nav.dataset.languageDisplay).toBe('toggle');
   expect(nav.querySelectorAll('li')).toHaveLength(1);
-  expect(nav.querySelector('a[lang="es"][hreflang="es"]').textContent).toBe(
+  expect(nav.querySelector('a[lang="es"][hreflang="es"] bdi').textContent).toBe(
     'Español',
   );
   expect(nav.querySelector('[aria-current], button')).toBeNull();
@@ -96,7 +119,7 @@ test('does not render a navigation landmark without items or link to an unsafe U
     ],
   });
   expect(nav.querySelector('a')).toBeNull();
-  expect(nav.querySelector('span[lang="es"]').textContent).toBe('Español');
+  expect(nav.querySelector('span[lang="es"] bdi').textContent).toBe('Español');
 });
 
 test('leaves the dropdown links exposed before enhancement', () => {
