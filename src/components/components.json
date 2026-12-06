@@ -2992,6 +2992,201 @@
       }
     },
     {
+      "name": "disclosure",
+      "title": "Disclosure",
+      "description": "Reveals one optional section using a native details element.",
+      "group": "Components",
+      "status": "experimental",
+      "path": "src/components/disclosure",
+      "props": [
+        {
+          "name": "disclosure__additional_classes",
+          "type": [
+            "array",
+            "null"
+          ],
+          "title": "Additional classes",
+          "description": "Extra class names for the component.",
+          "required": false
+        },
+        {
+          "name": "disclosure__attributes",
+          "type": [
+            "object",
+            "null"
+          ],
+          "title": "Attributes",
+          "description": "Plain map of caller attributes for the outermost element.",
+          "required": false
+        },
+        {
+          "name": "disclosure__base_class",
+          "type": [
+            "string",
+            "null"
+          ],
+          "title": "Base class",
+          "description": "Replaces the component’s own BEM classes for theme styling.",
+          "required": false,
+          "default": "disclosure"
+        },
+        {
+          "name": "disclosure__blockname",
+          "type": [
+            "string",
+            "null"
+          ],
+          "title": "Parent block",
+          "description": "Nests the component under a parent BEM block and retains its base class.",
+          "required": false
+        },
+        {
+          "name": "disclosure__content",
+          "type": [
+            "string",
+            "object",
+            "null"
+          ],
+          "title": "Content",
+          "description": "Trusted rich text or rendered content when the body slot is empty.",
+          "required": false
+        },
+        {
+          "name": "disclosure__excerpt",
+          "type": [
+            "string",
+            "object",
+            "null"
+          ],
+          "title": "Excerpt",
+          "description": "Trusted rich text or rendered content that stays visible before a show-more control.",
+          "required": false
+        },
+        {
+          "name": "disclosure__id",
+          "type": [
+            "string",
+            "null"
+          ],
+          "title": "ID",
+          "description": "Stable page-unique ID for the outer wrapper.",
+          "required": false,
+          "default": null
+        },
+        {
+          "name": "disclosure__less_label",
+          "type": [
+            "string",
+            "null"
+          ],
+          "title": "Show less label",
+          "description": "Visible show-more label while the disclosure is open.",
+          "required": false,
+          "default": "Show less"
+        },
+        {
+          "name": "disclosure__modifiers",
+          "type": [
+            "array",
+            "null"
+          ],
+          "title": "Modifiers",
+          "description": "BEM modifiers for the component.",
+          "required": false
+        },
+        {
+          "name": "disclosure__more_label",
+          "type": [
+            "string",
+            "null"
+          ],
+          "title": "Show more label",
+          "description": "Visible show-more label while the disclosure is closed.",
+          "required": false,
+          "default": "Show more"
+        },
+        {
+          "name": "disclosure__name",
+          "type": [
+            "string",
+            "null"
+          ],
+          "title": "Group name",
+          "description": "Shared name for disclosures that open one at a time in supporting browsers.",
+          "required": false,
+          "default": null
+        },
+        {
+          "name": "disclosure__open",
+          "type": [
+            "boolean",
+            "null"
+          ],
+          "title": "Open",
+          "description": "Shows the content on initial render.",
+          "required": false,
+          "default": false
+        },
+        {
+          "name": "disclosure__style",
+          "type": [
+            "string",
+            "null"
+          ],
+          "title": "Style",
+          "description": "Uses a persistent summary or a show-more control after an excerpt.",
+          "required": false,
+          "enum": [
+            "default",
+            "show-more",
+            null
+          ],
+          "default": "default"
+        },
+        {
+          "name": "disclosure__summary",
+          "type": "string",
+          "title": "Summary",
+          "description": "Visible summary text or accessible context for the show-more label.",
+          "required": true
+        }
+      ],
+      "slots": [
+        {
+          "name": "disclosure__body_content",
+          "title": "Body content",
+          "description": "Content to display in place of the content prop."
+        }
+      ],
+      "includes": [
+        "icon"
+      ],
+      "docs": "src/components/disclosure/disclosure.docs.js",
+      "styling": {
+        "block": "disclosure",
+        "elements": [
+          "disclosure__body",
+          "disclosure__context",
+          "disclosure__details",
+          "disclosure__excerpt",
+          "disclosure__icon",
+          "disclosure__less",
+          "disclosure__more",
+          "disclosure__summary"
+        ],
+        "modifiers": [],
+        "dataAttributes": {
+          "data-disclosure-style": [
+            "default",
+            "show-more"
+          ]
+        },
+        "customProperties": {},
+        "hooks": [],
+        "sharedClasses": []
+      }
+    },
+    {
       "name": "embed",
       "title": "Embed",
       "description": "A responsive iframe or composed widget with optional introduction and caption.",

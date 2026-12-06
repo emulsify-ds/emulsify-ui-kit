@@ -501,6 +501,11 @@
           "dependency": ["icon"]
         },
         {
+          "name": "disclosure",
+          "structure": "components",
+          "dependency": ["icon"]
+        },
+        {
           "name": "embed",
           "structure": "components",
           "dependency": []
