@@ -592,7 +592,11 @@ Replace the `card` SDC or `@components/card/card.twig` include with the Teaser c
 | `horizontal` modifier | `teaser__layout: 'inline'`, with `teaser__media__alignment` to place the media. |
 | `card__blockname`, `card__modifiers`, `card__extra_classes` | `teaser__blockname`, `teaser__modifiers`, `teaser__additional_classes`. |
 
-The heading carries the destination. Move secondary destinations, including links from the old Card subheading, outside the teaser. Omit the media source or set `teaser__show_media: false` to hide the media. Replace custom Card element classes with Teaser selectors and its local theme properties.
+The heading carries the primary destination. Move secondary destinations from the old Card subheading to `teaser__links`, or use `teaser__file` for a download. Each adds a separate tab stop. Keep `teaser__ctas` for visual link cues. Omit the media source or set `teaser__show_media: false` to hide the media. Replace custom Card element classes with Teaser selectors and its local theme properties.
+
+Set `teaser__preset` to `event`, `publication`, `navigation`, `profile`, or `result` for content and layout defaults. An omitted preset keeps the standard Teaser. Use Navigation for a card whose whole surface opens one destination. It omits independent actions, uses the image props for media, and treats the summary as plain text. [Teaser presets](../src/components/teaser/teaser.docs.js)
+
+All five styles support both layouts. Inline can now place media beside the copy at 40 rem of teaser width. Spotlight uses the inverse variation of the surrounding theme.
 
 ### Media Box
 

@@ -170,7 +170,10 @@ test('the index describes Offcanvas and Teaser styling', () => {
     'spotlight',
   ]);
   assert.deepEqual(teaser.customProperties['--teaser-background'], [
+    'color-mix(in srgb, var(--clr-link) 6%, var(--clr-layer))',
     'transparent',
+    'var(--clr-background)',
+    'var(--clr-inverse-layer-1)',
     'var(--clr-layer)',
   ]);
   assert.ok(!('--teaser-media-ratio' in teaser.customProperties));

@@ -2,7 +2,7 @@
 
 ## Interface icons
 
-The interface artwork comes from Google's [Material Symbols Outlined SVGs at commit `10ecc147`](https://github.com/google/material-design-icons/tree/10ecc14790612ca8fd164e3f4ffe9c16fc50d5b7/symbols/web). The original set was downloaded December 3, 2026. The `call`, `link`, `lock`, `mail`, and `tag` icons were downloaded December 4, 2026. The `calendar`, `clock`, `circle-check`, and `circle-exclamation` icons were downloaded December 5, 2026. The `arrow-up` and `language` icons were downloaded December 6, 2026. All files in this table use the [Apache License 2.0](LICENSE-Material-Symbols.txt). The kit removes the SVG sizing attributes so the Icon component can set the size and color. The upstream view boxes and paths are unchanged.
+The interface artwork comes from Google's [Material Symbols Outlined SVGs at commit `10ecc147`](https://github.com/google/material-design-icons/tree/10ecc14790612ca8fd164e3f4ffe9c16fc50d5b7/symbols/web). The original set was downloaded December 3, 2026. The `call`, `link`, `lock`, `mail`, and `tag` icons were downloaded December 4, 2026. The `calendar`, `clock`, `circle-check`, and `circle-exclamation` icons were downloaded December 5, 2026. The `arrow-up`, `download`, `language`, and `location` icons were downloaded December 6, 2026. All files in this table use the [Apache License 2.0](LICENSE-Material-Symbols.txt). The kit removes the SVG sizing attributes so the Icon component can set the size and color. The upstream view boxes and paths are unchanged.
 
 | Kit file | Material Symbol | 24 px style |
 | --- | --- | --- |
@@ -20,8 +20,10 @@ The interface artwork comes from Google's [Material Symbols Outlined SVGs at com
 | `circle-info.svg` | `info` | Outlined |
 | `clock.svg` | `schedule` | Outlined |
 | `close.svg` | `cancel` | Outlined |
+| `download.svg` | `download` | Outlined |
 | `language.svg` | `language` | Outlined |
 | `link.svg` | `link` | Outlined |
+| `location.svg` | `location_on` | Outlined |
 | `lock.svg` | `lock` | Outlined |
 | `mail.svg` | `mail` | Outlined |
 | `menu.svg` | `menu` | Outlined |

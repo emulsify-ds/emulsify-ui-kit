@@ -489,6 +489,12 @@ const storyStates = {
       expected: '.container:has(.teaser[data-teaser-style="card"])',
     },
     {
+      label: 'inline postcard teaser',
+      args: 'teaser__layout:inline;teaser__style:postcard',
+      expected:
+        '.container:has(.teaser[data-teaser-layout="inline"][data-teaser-style="postcard"])',
+    },
+    {
       label: 'inline spotlight teaser',
       args: 'width:wide;teaser__layout:inline;teaser__style:spotlight;teaser__media__alignment:left;teaser__media__shape:square',
       expected:
@@ -499,6 +505,12 @@ const storyStates = {
       args: 'teaserExample:workspace;teaser__style:framed;teaser__show_media:!false;showMetadata:!false;showActions:!false',
       expected:
         '.container:has(.teaser[data-teaser-style="framed"]):not(:has(.teaser__media))',
+    },
+  ],
+  'components-teaser-examples--navigation': [
+    {
+      label: 'navigation teaser keyboard focus',
+      focus: '.teaser__heading-link--stretched',
     },
   ],
   'components-text--text': [
@@ -950,6 +962,15 @@ async function audit(browser, page, baseUrl, { id, theme, state }, signal) {
         },
       ];
     }
+  }
+
+  if (state?.focus) {
+    await page.waitForSelector(state.focus, { visible: true, timeout, signal });
+    await page.keyboard.press('Tab');
+    await page.waitForSelector(`${state.focus}:focus-visible`, {
+      timeout,
+      signal,
+    });
   }
 
   const canOpen = state?.supports

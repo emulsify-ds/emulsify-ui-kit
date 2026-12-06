@@ -137,6 +137,8 @@ export default {
     },
     teaser__layout: {
       name: 'Teaser Layout',
+      description:
+        'Inline places media beside the copy when the card has room.',
       control: {
         type: 'select',
         labels: { stacked: 'Stacked', inline: 'Inline' },
