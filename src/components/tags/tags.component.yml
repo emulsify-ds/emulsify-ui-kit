@@ -42,6 +42,17 @@ props:
             description: Semantic status that takes precedence over color. The title describes the state.
             enum: [neutral, info, success, warning, error, null]
         required: [title]
+    tags__style:
+      type: [string, 'null']
+      title: Style
+      description: Default tags show labels and links. Removable tags link to the updated results.
+      enum: [default, removable, null]
+      default: default
+    tags__remove_label:
+      type: [string, 'null']
+      title: Remove label
+      description: Accessible prefix before the visible title of each removable tag.
+      default: 'Remove filter:'
     tags__blockname:
       type: [string, 'null']
       title: Parent block
@@ -70,4 +81,4 @@ props:
 slots:
   tags__items_content:
     title: Composed list items
-    description: Replace the generated items with list-item markup.
+    description: Replace the generated items with list-item markup in the default style.

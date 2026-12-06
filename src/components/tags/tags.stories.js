@@ -1,5 +1,5 @@
 /**
- * @file Previews topic tags with optional accents and tags with statuses.
+ * @file Previews topic and status tags and removable filters.
  */
 
 import { renderTwig } from '@emulsify/core/storybook';
@@ -27,6 +27,10 @@ const statusItems = [
   { title: 'Warning', status: 'warning' },
   { title: 'Error', status: 'error' },
 ];
+const removableItems = [
+  { title: 'Health', url: '?topic=education', color: 'primary' },
+  { title: 'Education', url: '?topic=health', color: 'green' },
+];
 
 export default {
   title: 'Components/Tags',
@@ -43,24 +47,57 @@ export default {
           name: 'Components/Tags: Statuses',
           args: { showStatuses: true },
         },
+        {
+          name: 'Components/Tags: Removable',
+          args: {
+            tagsStyle: 'removable',
+            showColorAccents: false,
+            showStatuses: false,
+          },
+        },
       ],
     },
   },
   render: renderTwig(
-    withStorybookContainer(({ showColorAccents, showStatuses }) => {
+    withStorybookContainer(({ tagsStyle, showColorAccents, showStatuses }) => {
       const topicItems = showColorAccents ? accentedItems : fixture.tags__items;
+      const filterItems = showColorAccents
+        ? removableItems
+        : removableItems.map(({ title, url }) => ({ title, url }));
+
       return tagsTwig({
         ...fixture,
-        tags__items: showStatuses ? statusItems : topicItems,
+        tags__style: tagsStyle,
+        tags__items:
+          tagsStyle === 'removable'
+            ? filterItems
+            : showStatuses
+              ? statusItems
+              : topicItems,
       });
     }),
   ),
-  args: { ...themeControls.args, showColorAccents: false, showStatuses: false },
+  args: {
+    ...themeControls.args,
+    tagsStyle: fixture.tags__style,
+    showColorAccents: false,
+    showStatuses: false,
+  },
   argTypes: {
     ...themeControls.argTypes,
+    tagsStyle: {
+      name: 'Tags Style',
+      control: {
+        type: 'select',
+        labels: { default: 'Default', removable: 'Removable' },
+      },
+      options: ['default', 'removable'],
+      table: { category: 'Appearance' },
+    },
     showStatuses: {
       name: 'Show Statuses',
       control: 'boolean',
+      if: { arg: 'tagsStyle', eq: 'default' },
       table: { category: 'Content' },
     },
     showColorAccents: {

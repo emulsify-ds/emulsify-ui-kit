@@ -11901,13 +11901,40 @@
           "title": "Modifiers",
           "description": "BEM modifiers for the list.",
           "required": false
+        },
+        {
+          "name": "tags__remove_label",
+          "type": [
+            "string",
+            "null"
+          ],
+          "title": "Remove label",
+          "description": "Accessible prefix before the visible title of each removable tag.",
+          "required": false,
+          "default": "Remove filter:"
+        },
+        {
+          "name": "tags__style",
+          "type": [
+            "string",
+            "null"
+          ],
+          "title": "Style",
+          "description": "Default tags show labels and links. Removable tags link to the updated results.",
+          "required": false,
+          "enum": [
+            "default",
+            "removable",
+            null
+          ],
+          "default": "default"
         }
       ],
       "slots": [
         {
           "name": "tags__items_content",
           "title": "Composed list items",
-          "description": "Replace the generated items with list-item markup."
+          "description": "Replace the generated items with list-item markup in the default style."
         }
       ],
       "includes": [
@@ -11920,7 +11947,8 @@
         "elements": [
           "tags__icon",
           "tags__item",
-          "tags__link"
+          "tags__link",
+          "tags__remove-label"
         ],
         "modifiers": [],
         "dataAttributes": {
@@ -11937,6 +11965,9 @@
             "neutral",
             "success",
             "warning"
+          ],
+          "data-tags-style": [
+            "removable"
           ]
         },
         "customProperties": {
@@ -11947,7 +11978,9 @@
         "hooks": [
           "js-tags__link"
         ],
-        "sharedClasses": []
+        "sharedClasses": [
+          "visually-hidden"
+        ]
       }
     },
     {

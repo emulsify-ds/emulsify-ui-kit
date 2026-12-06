@@ -376,6 +376,7 @@ The component Docs tab now calls this section **Integration**. The **Drupal** an
 | `status__success_label` | Success |
 | `status__warning_label` | Warning |
 | `table__scroll_fallback_label` | Scrollable table |
+| `tags__remove_label` | Remove filter: |
 | `video__pause_label` | Pause video |
 | `video__play_label` | Play video |
 | `video__unsupported_text` | Your browser does not support HTML video. |
@@ -686,6 +687,7 @@ Pass a unique `banner__id` for a stable `#section-{id}` anchor and, when a headi
 - Rename `items` to `tags__items`, the `tags__items` block to `tags__items_content`, and `tags__addition_classes` to `tags__additional_classes`. Use `tags__base_class` to override the BEM block or `tags__additional_classes` to append classes.
 - Items keep `title`, `url`, and `color`. The color tints the background while text uses the active theme foreground. Use `.tags__link` for styling linked and static labels.
 - An item’s `status` takes precedence over `color`. Neutral has no icon or tint. Info, success, warning, and error use the shared icon and accent.
+- Set `tags__style: 'removable'` for applied filters. Pass each item’s removal URL and translate `tags__remove_label` for the accessible name. Existing tags use the default style.
 
 ### Status
 
