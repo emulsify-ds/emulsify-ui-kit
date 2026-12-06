@@ -20,6 +20,7 @@ Section Navigation helps readers move between pages within one part of a site. I
 
 - Use Main Navigation for primary destinations available from across the site.
 - Use Breadcrumbs to show the path back through the current page’s ancestors.
+- Use In-Page Navigation for a list of headings on the current page.
 
 ### Choose between Section Navigation, Main Navigation and Breadcrumbs
 
@@ -28,6 +29,13 @@ Section Navigation helps readers move between pages within one part of a site. I
 | Browse pages and branches in the current section. | Section Navigation |
 | Reach primary destinations from across the site. | Main Navigation |
 | See the current page’s ancestors and return to them. | Breadcrumbs |
+
+### Choose between In-Page Navigation and Section Navigation
+
+| Need | Component |
+| --- | --- |
+| Jump to headings on the current page. | In-Page Navigation |
+| Browse pages and branches in the current site section. | Section Navigation |
 
 ## Anatomy & composition
 
