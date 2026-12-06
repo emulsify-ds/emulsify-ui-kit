@@ -55,6 +55,7 @@ beforeAll(async () => {
     }
   };
 
+  await import('../../../src/components/cta/cta.js');
   await import('../../../src/components/navigation/base/base.js');
   await import('../../../src/components/navigation/main/main.js');
   await import('../../../src/components/offcanvas/offcanvas.js');
@@ -172,3 +173,37 @@ test('moves the same menu into the modal and restores focus across sizes', () =>
   expect(home.querySelector('nav')).toBe(navigation);
   expect(document.activeElement).toBe(firstLink);
 });
+
+test.each([true, false])(
+  'keeps the drawer menu usable when CTA attaches first: %s',
+  (ctaFirst) => {
+    const header = render();
+    const bar = header.querySelector('.js-header__bar');
+    const drawer = header.querySelector('.js-header__drawer');
+    const dialog = drawer.querySelector('.js-offcanvas__dialog');
+    dialog.showModal = () => {
+      dialog.open = true;
+    };
+    dialog.close = () => {
+      dialog.open = false;
+    };
+
+    bar.style.setProperty('--header-menu-mode', 'compact');
+    const { emulsifyCta, ...otherBehaviors } = Drupal.behaviors;
+    const order = ctaFirst
+      ? [emulsifyCta, ...Object.values(otherBehaviors)]
+      : [...Object.values(otherBehaviors), emulsifyCta];
+    for (const behavior of order) behavior.attach(header);
+
+    const rootToggle = drawer.querySelector('[data-menu-toggle="root"]');
+    const submenu = drawer.querySelector('[data-menu-toggle="submenu"]');
+    expect(rootToggle.hidden).toBe(true);
+    expect(rootToggle.getAttribute('aria-expanded')).toBe('true');
+    expect(drawer.querySelector('.js-menu__root-panel').hidden).toBe(false);
+    expect(submenu.hidden).toBe(false);
+    expect(submenu.getAttribute('aria-expanded')).toBe('false');
+    drawer.querySelector('.js-offcanvas__trigger').click();
+    submenu.click();
+    expect(submenu.getAttribute('aria-expanded')).toBe('true');
+  },
+);

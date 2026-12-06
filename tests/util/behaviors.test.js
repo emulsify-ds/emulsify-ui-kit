@@ -209,63 +209,84 @@ test('logs individual attach and detach errors and continues with the other beha
   expect(report.mock.calls.every((args) => args.includes(error))).toBe(true);
 });
 
-test('enhances rendered Accordion, Tabs, and Base Menu using only the shim', () => {
-  const accordion = loadTemplate('emulsify-ui-kit:accordion');
-  const tabs = loadTemplate('emulsify-ui-kit:tabs');
-  const menu = loadTemplate('emulsify-ui-kit:base');
+test.each([true, false])(
+  'enhances rendered disclosures through the shim with CTA first: %s',
+  (ctaFirst) => {
+    const accordion = loadTemplate('emulsify-ui-kit:accordion');
+    const tabs = loadTemplate('emulsify-ui-kit:tabs');
+    const menu = loadTemplate('emulsify-ui-kit:base');
+    const search = loadTemplate('emulsify-ui-kit:search');
 
-  document.body.innerHTML = [
-    accordion.render({
-      accordion__id: 'shim-accordion',
-      accordion__items: [
-        { id: 'hours', heading: 'Hours', content: 'Open weekdays.' },
-      ],
-    }),
-    tabs.render({
-      tabs__id: 'shim-tabs',
-      tabs__items: [
-        { id: 'services', label: 'Services', content: 'Ask a librarian.' },
-        { id: 'access', label: 'Access', content: 'Use the ramp.' },
-      ],
-    }),
-    menu.render({
-      base__id: 'shim-menu',
-      base__toggle: true,
-      base__items: [{ id: 'visit', title: 'Visit', url: '/visit' }],
-    }),
-  ].join('');
+    document.body.innerHTML = [
+      accordion.render({
+        accordion__id: 'shim-accordion',
+        accordion__items: [
+          { id: 'hours', heading: 'Hours', content: 'Open weekdays.' },
+        ],
+      }),
+      tabs.render({
+        tabs__id: 'shim-tabs',
+        tabs__items: [
+          { id: 'services', label: 'Services', content: 'Ask a librarian.' },
+          { id: 'access', label: 'Access', content: 'Use the ramp.' },
+        ],
+      }),
+      search.render({
+        search__id: 'shim-search',
+        search__show_toggle: true,
+      }),
+      menu.render({
+        base__id: 'shim-menu',
+        base__toggle: true,
+        base__items: [{ id: 'visit', title: 'Visit', url: '/visit' }],
+      }),
+    ].join('');
 
-  const accordionToggle = document.querySelector('.js-accordion__toggle');
-  const accordionHeading = accordionToggle.parentElement;
-  const staticHeading = document.querySelector('.js-accordion__static-heading');
-  const tabList = document.querySelector('.js-tabs__nav');
-  const secondTab = tabList.querySelectorAll('.js-tabs__tab')[1];
-  const menuToggle = document.querySelector('.js-menu__toggle');
-  expect(accordionToggle.hidden).toBe(true);
-  expect(accordionHeading.hidden).toBe(true);
-  expect(staticHeading.hidden).toBe(false);
-  expect(tabList.hidden).toBe(true);
-  expect(menuToggle.hidden).toBe(true);
+    const accordionToggle = document.querySelector('.js-accordion__toggle');
+    const accordionHeading = accordionToggle.parentElement;
+    const staticHeading = document.querySelector(
+      '.js-accordion__static-heading',
+    );
+    const tabList = document.querySelector('.js-tabs__nav');
+    const secondTab = tabList.querySelectorAll('.js-tabs__tab')[1];
+    const menuToggle = document.querySelector('.js-menu__toggle');
+    const searchToggle = document.querySelector('.js-search__toggle');
+    expect(accordionToggle.hidden).toBe(true);
+    expect(accordionHeading.hidden).toBe(true);
+    expect(staticHeading.hidden).toBe(false);
+    expect(tabList.hidden).toBe(true);
+    expect(menuToggle.hidden).toBe(true);
+    expect(searchToggle.hidden).toBe(true);
 
-  const report = jest.spyOn(console, 'error').mockImplementation(() => {});
-  loadShim();
-  loadScript('../../src/components/accordion/accordion.js');
-  loadScript('../../src/components/tabs/tabs.js');
-  loadScript('../../src/components/navigation/base/base.js');
-  finishLoading();
+    const report = jest.spyOn(console, 'error').mockImplementation(() => {});
+    loadShim();
+    if (ctaFirst) loadScript('../../src/components/cta/cta.js');
+    loadScript('../../src/components/forms/search/search.js');
+    loadScript('../../src/components/accordion/accordion.js');
+    loadScript('../../src/components/tabs/tabs.js');
+    loadScript('../../src/components/navigation/base/base.js');
+    if (!ctaFirst) loadScript('../../src/components/cta/cta.js');
+    finishLoading();
 
-  expect(accordionToggle.hidden).toBe(false);
-  expect(accordionHeading.hidden).toBe(false);
-  expect(staticHeading.hidden).toBe(true);
-  expect(tabList.hidden).toBe(false);
-  expect(menuToggle.hidden).toBe(false);
-  for (const control of [accordionToggle, secondTab, menuToggle]) {
-    const panel = panelFor(control);
-    expect(panel.hidden).toBe(true);
-    control.click();
-    expect(panel.hidden).toBe(false);
-  }
+    expect(accordionToggle.hidden).toBe(false);
+    expect(accordionHeading.hidden).toBe(false);
+    expect(staticHeading.hidden).toBe(true);
+    expect(tabList.hidden).toBe(false);
+    expect(menuToggle.hidden).toBe(false);
+    expect(searchToggle.hidden).toBe(false);
+    for (const control of [
+      accordionToggle,
+      secondTab,
+      menuToggle,
+      searchToggle,
+    ]) {
+      const panel = panelFor(control);
+      expect(panel.hidden).toBe(true);
+      control.click();
+      expect(panel.hidden).toBe(false);
+    }
 
-  window.Drupal.detachBehaviors();
-  expect(report).not.toHaveBeenCalled();
-});
+    window.Drupal.detachBehaviors();
+    expect(report).not.toHaveBeenCalled();
+  },
+);

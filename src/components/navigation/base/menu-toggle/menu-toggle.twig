@@ -6,6 +6,7 @@
 {{ include('emulsify-ui-kit:cta', {
   cta__element: 'button',
   cta__button_type: 'button',
+  cta__controls: menu_toggle__controls,
   cta__text: menu_toggle__label,
   cta__icon: menu_toggle__icon|default(null),
   cta__icon_position: menu_toggle__is_root ? 'left' : 'right',
@@ -16,10 +17,7 @@
     'js-menu__toggle',
   ],
   cta__attributes: {
-    'aria-controls': menu_toggle__controls,
-    'aria-expanded': 'true',
     'data-menu-toggle': menu_toggle__is_root ? 'root' : 'submenu',
     'data-menu-icon-only': menu_toggle__icon_only ? 'true' : null,
-    hidden: true,
   },
 }, with_context: false) }}

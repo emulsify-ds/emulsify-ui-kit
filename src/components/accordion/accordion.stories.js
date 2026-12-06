@@ -12,6 +12,7 @@ import {
 import schema from './accordion.component.yml';
 import docs from './accordion.docs.js';
 import template from './accordion.twig';
+import '../cta/cta.js';
 import './accordion.js';
 
 const widthControls = createContainerWidthControls({
