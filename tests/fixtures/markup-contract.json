@@ -644,6 +644,31 @@
   ],
   "behavior": [
     {
+      "name": "native scroll target state on an existing hook",
+      "source": "link.matches('.js-menu__link:target-current');"
+    },
+    {
+      "name": "scroll target state as a query qualifier",
+      "source": "element.querySelector('.js-menu__link:target-current');",
+      "issue": "js- class selectors in querySelector(): .js-menu__link:target-current"
+    },
+    {
+      "name": "in-page navigation resolves its caller-owned source",
+      "source": "document.querySelector(nav.dataset.inPageSource ?? 'main');",
+      "allowInPageSource": true
+    },
+    {
+      "name": "caller-owned in-page selector stays scoped to in-page navigation",
+      "source": "document.querySelector(nav.dataset.inPageSource ?? 'main');",
+      "issue": "statically checkable js- class selector in querySelector()"
+    },
+    {
+      "name": "in-page navigation cannot query other dynamic selectors",
+      "source": "document.querySelector(nav.dataset.inPageOther ?? 'main');",
+      "allowInPageSource": true,
+      "issue": "statically checkable js- class selector in querySelector()"
+    },
+    {
       "name": "native popover state on an existing hook",
       "source": "element.matches('.js-example:popover-open');"
     },

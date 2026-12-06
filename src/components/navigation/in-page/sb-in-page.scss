@@ -1,0 +1,17 @@
+@use '../../../base' as *;
+
+.sb-in-page {
+  display: grid;
+  gap: space(24);
+  align-items: start;
+
+  > main {
+    min-inline-size: 0;
+    max-inline-size: 72ch;
+  }
+
+  @include breakpoint('md') {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2.5fr);
+    gap: space(48);
+  }
+}

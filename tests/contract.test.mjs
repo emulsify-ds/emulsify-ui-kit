@@ -537,7 +537,7 @@ function checkDocs(program, issue) {
   }
 }
 
-function checkBehavior(program, baseClass, issue) {
+function checkBehavior(program, baseClass, issue, options) {
   const callsOnce = [...walkJavaScript(program)].some(([node]) => {
     if (node.type !== 'CallExpression') return false;
     const { callee } = node;
@@ -548,7 +548,7 @@ function checkBehavior(program, baseClass, issue) {
     );
   });
   if (!callsOnce) issue('use once() to initialize behaviors');
-  checkBehaviorSelectors(program, issue);
+  checkBehaviorSelectors(program, issue, options);
   checkBehaviorIdentity(program, baseClass, issue);
 }
 
@@ -736,7 +736,12 @@ function checkComponent(path, schemas, expectedSchema, componentDirectories) {
       if (file === stories)
         checkStories(program, docs, metadata?.status, issue);
       else if (file === docs) checkDocs(program, issue);
-      else checkBehavior(program, baseClass, issue);
+      else
+        checkBehavior(program, baseClass, issue, {
+          allowInPageSource:
+            path === join(componentRoot, 'navigation/in-page') &&
+            file === 'in-page.js',
+        });
     }
   }
   return issues;
@@ -1144,8 +1149,10 @@ test('markup contract fixtures', async (context) => {
         status,
         record,
       ),
-    behavior: ({ source }, record) =>
-      checkBehaviorSelectors(parseJavaScript(source, 'fixture.js'), record),
+    behavior: ({ source, allowInPageSource }, record) =>
+      checkBehaviorSelectors(parseJavaScript(source, 'fixture.js'), record, {
+        allowInPageSource,
+      }),
     behaviorIdentity: ({ source, block = 'example' }, record) =>
       checkBehaviorIdentity(
         parseJavaScript(source, 'fixture.js'),

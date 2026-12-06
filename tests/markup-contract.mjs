@@ -251,7 +251,11 @@ function selectorCalls(program) {
   return { calls, resolve };
 }
 
-export function checkBehaviorSelectors(program, issue) {
+export function checkBehaviorSelectors(
+  program,
+  issue,
+  { allowInPageSource = false } = {},
+) {
   const { calls, resolve } = selectorCalls(program);
   // Permit selector lists, normal CSS combinators, and :scope for a direct child.
   const hook = String.raw`(?:\.js-[a-z][a-z0-9_-]*)+`;
@@ -260,13 +264,28 @@ export function checkBehaviorSelectors(program, issue) {
     `^${scope}${hook}(?:(?:\\s*[>+~]\\s*|\\s+)${hook})*$`,
   );
   // Reading native state on an existing hook does not locate another element.
-  const popoverState = new RegExp(`^${hook}:popover-open$`);
+  const nativeState = new RegExp(`^${hook}:(?:popover-open|target-current)$`);
   for (const { callee, arguments: args, loc } of calls) {
     const method = memberName(callee);
     const usesOnce = onceMethod(callee);
     // once.find() takes a key and context, with no selector argument.
     if (usesOnce === 'find') continue;
     if (!usesOnce && !selectorMethods.has(method)) continue;
+    // In-Page Navigation accepts a selector for content outside its landmark.
+    const source = args[0];
+    if (
+      allowInPageSource &&
+      method === 'querySelector' &&
+      callee.object?.name === 'document' &&
+      source?.type === 'LogicalExpression' &&
+      source.operator === '??' &&
+      source.right.type === 'StringLiteral' &&
+      source.right.value === 'main' &&
+      memberName(source.left) === 'inPageSource' &&
+      memberName(source.left.object) === 'dataset' &&
+      source.left.object.object?.name === 'nav'
+    )
+      continue;
     const selectors = resolve(args[usesOnce ? 1 : 0]);
     // Drupal once can receive an element or a collection instead of a selector.
     for (const selector of new Set(selectors)) {
@@ -280,7 +299,7 @@ export function checkBehaviorSelectors(program, issue) {
           const value = part.trim();
           return (
             group.test(value) ||
-            (!usesOnce && method === 'matches' && popoverState.test(value))
+            (!usesOnce && method === 'matches' && nativeState.test(value))
           );
         })
       ) {

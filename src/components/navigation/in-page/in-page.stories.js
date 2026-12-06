@@ -1,0 +1,135 @@
+/**
+ * @file Previews In-Page Navigation alongside a museum visitor guide.
+ */
+
+import { renderTwig } from '@emulsify/core/storybook';
+import { argsFromSchema } from '../../../util/argsFromSchema.js';
+import { withStorybookContainer } from '../../../util/storybookContainer.js';
+import {
+  createContainerThemeControls,
+  createContainerWidthControls,
+} from '../../../util/storybookContainerControls.js';
+import text from '../../text/text.twig';
+import schema from './in-page.component.yml';
+import docs from './in-page.docs.js';
+import template from './in-page.twig';
+import './in-page.js';
+
+const widthControls = createContainerWidthControls({
+  componentName: schema.name,
+  defaultWidth: 'wide',
+});
+const themeControls = createContainerThemeControls({
+  componentName: schema.name,
+});
+const fixture = argsFromSchema(schema.props);
+const { in_page__levels, in_page__sticky } = fixture;
+const guide = `
+  <p>Spend a morning exploring the museum's collections, then take a break in the courtyard. This guide covers arrival, tickets, and services to help you plan your visit.</p>
+  <h2 id="hours-and-admission">Hours and admission</h2>
+  <p>The museum is open Tuesday through Sunday, from 10 a.m. to 5 p.m. The last entry is at 4:30 p.m. Weekday mornings are usually quieter than weekend afternoons.</p>
+  <p>Allow about two hours for a first visit. Begin with the galleries on the ground floor if you only have an hour. You can pick up a printed floor plan at the welcome desk.</p>
+  <p>Check the <a href="#getting-here">arrival information</a> if you are meeting someone at the entrance. The courtyard gates open half an hour before the galleries.</p>
+  <h3>Tickets and group visits</h3>
+  <p>General admission includes the permanent galleries. Reserve a timed ticket for special exhibitions. Members can collect their tickets at the welcome desk.</p>
+  <p>Schools and groups of ten or more can book a shared arrival time. Ask the visitor team about group access, quiet spaces, and room for packed lunches in the courtyard.</p>
+  <p>Keep your admission ticket with you if you plan to leave and return the same day. The welcome desk can advise which entrances are open for re-entry.</p>
+  <h2 id="getting-here">Getting here</h2>
+  <p>The main entrance faces Museum Square. The nearest bus stop is on the west side of the square. Bike racks are beside the courtyard gate.</p>
+  <p>Drivers can use the public garage behind the library. The pedestrian exit brings you to the square. Check the garage opening hours if you are attending an evening event.</p>
+  <p>For an indoor meeting spot, choose the benches across from the welcome desk. The <a href="#access-and-facilities">access and facilities information</a> describes the step-free entrance.</p>
+  <h3>Step-free arrival</h3>
+  <p>A ramp serves the courtyard entrance. The doors open automatically during visiting hours. From there, follow the signs to the welcome desk and the lift.</p>
+  <p>A drop-off point is available on Museum Lane. There is a covered place to wait beside the entrance, with seats and room to turn a wheelchair.</p>
+  <p>The welcome team can suggest a route through the galleries if you need a shorter walk or a lift between floors.</p>
+  <h2 id="galleries-and-exhibitions">Galleries and exhibitions</h2>
+  <p>Start in the ground-floor galleries to see objects from the permanent collection. The route follows the courtyard and returns to the welcome desk. Take the stairs or lift from there to reach the upper galleries.</p>
+  <p>Temporary exhibitions are on the upper floor. The entrance sign tells you if an exhibition needs a timed ticket. Reserve that ticket before you plan the rest of your route.</p>
+  <h3>Choose a route</h3>
+  <p>For a short visit, choose two galleries and leave time to look closely at a few objects in each. For a longer visit, pick up a collection map and pause at the seating areas between floors.</p>
+  <p>Gallery entrances share a level threshold. If a room is closed for installation, follow the signs back to the central corridor or ask a gallery attendant for another route.</p>
+  <h2 id="tours-and-programs">Tours and programs</h2>
+  <p>Check the daily board in the lobby for gallery talks, tours and workshops. It lists starting times, meeting points and which activities need a reservation.</p>
+  <p>Most short talks meet near the gallery entrance and last about 20 minutes. The welcome desk can tell you which talks have seating and where to wait if you arrive early.</p>
+  <h3>Visiting with children</h3>
+  <p>Ask for a family activity sheet at the welcome desk. Each sheet suggests a few objects to find and has space to sketch or write. Pencils are available to borrow.</p>
+  <p>The family room is off the ground-floor corridor. You can take a break there at any time during the visit, then return to the galleries when you are ready.</p>
+  <h2 id="access-and-facilities">Access and facilities</h2>
+  <p>Accessible toilets are on both gallery levels. The courtyard has shaded benches, and the family room on the ground floor is open throughout the day.</p>
+  <p>Large-print gallery guides are available at the welcome desk. Ear defenders and folding stools can be borrowed for the visit. Ask the team where to find quiet seating.</p>
+  <p>If you are planning a group visit, check <a href="#hours-and-admission">hours and admission</a> before choosing a time. Gallery staff can help you plan a route that suits your group.</p>
+  <h3>Quiet spaces</h3>
+  <p>The reading room on the upper floor has soft seating away from the main galleries. If it is booked, the welcome team can direct you to another quiet spot.</p>
+  <p>You can step out of an exhibition and return later. Tell the attendant if you are using a timed ticket so they can explain how to re-enter.</p>
+  <h2 id="food-and-courtyard">Food and the courtyard</h2>
+  <p>The courtyard has open-air tables near the café and shaded benches along the wall. The ground-floor water fountain is beside the door to the courtyard.</p>
+  <p>Use the courtyard or the lobby seating area for snacks. Keep food and drinks outside the galleries so staff can protect the collections.</p>
+  <h3>Take a break</h3>
+  <p>Check the café hours at the lobby desk if you are counting on a meal near closing time. When it is busy, take a seat in the courtyard while someone from your group orders.</p>
+  <p>Keep the ramp clear for people entering the courtyard. The covered seats beside the lobby make a good meeting point when the weather changes.</p>
+  <h2 id="shop-and-departure">Shop and departure</h2>
+  <p>The museum shop stocks collection guides, prints and stationery. Its entrance is in the lobby, so you can stop there on the way out without returning through the galleries.</p>
+  <p>Use the lobby to regroup before leaving. The square and courtyard exits lead to different sides of the building, so check which is closer to your next stop.</p>
+  <h3>Before you leave</h3>
+  <p>The shop is beside the main exit. If you left a bag at the welcome desk, collect it before going outside. Check the floor plan for the nearest exit from your last gallery.</p>
+  <p>Visitors can return to the courtyard until the gates close. Take a moment to check your route home and whether your usual bus stop is open.</p>
+  <p><a href="#hours-and-admission">Return to visiting information</a></p>
+`;
+
+export default {
+  title: 'Components/Navigation/In-Page',
+  tags: ['autodocs', 'experimental'],
+  parameters: {
+    docs,
+    hasPageMain: true,
+    percy: { waitForSelector: '.js-in-page:not([hidden])' },
+  },
+  args: {
+    ...widthControls.args,
+    ...themeControls.args,
+    in_page__levels,
+    in_page__sticky,
+  },
+  argTypes: {
+    ...widthControls.argTypes,
+    ...themeControls.argTypes,
+    in_page__levels: {
+      name: 'In-Page Navigation Levels',
+      options: ['h2', 'h2-h3'],
+      control: { type: 'select', labels: { h2: 'H2', 'h2-h3': 'H2 and H3' } },
+      table: { category: 'Content' },
+    },
+    in_page__sticky: {
+      name: 'In-Page Navigation Sticky',
+      control: 'boolean',
+      table: { category: 'Behavior' },
+    },
+  },
+  render: renderTwig(
+    withStorybookContainer((args) => {
+      const nav = template({
+        ...fixture,
+        in_page__items: [],
+        in_page__id: 'museum-contents',
+        in_page__levels: args.in_page__levels,
+        in_page__sticky: args.in_page__sticky,
+      });
+      const article = text({
+        text__content: guide,
+        text__width: 'full',
+        text__spacing: 'none',
+      });
+      return `
+        <div class="sb-in-page">
+          ${nav}
+          <main id="main-content" tabindex="-1">
+            <h1>Plan a museum visit</h1>
+            ${article}
+          </main>
+        </div>
+      `;
+    }),
+  ),
+};
+
+export const InPage = { name: 'In-Page' };

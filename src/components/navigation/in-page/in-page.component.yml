@@ -1,0 +1,100 @@
+$schema: https://git.drupalcode.org/project/drupal/-/raw/HEAD/core/assets/schemas/v1/metadata.schema.json
+name: In-Page Navigation
+description: Links to the headings on the current page and highlights the section in view.
+group: Components/Navigation
+status: experimental
+libraryOverrides:
+  dependencies: [core/drupal, core/once]
+props:
+  type: object
+  properties:
+    in_page__items:
+      type: [array, 'null']
+      title: Section links
+      description: Optional list of headings with a title, fragment URL, and level. An empty list scans the source.
+      default: []
+      examples:
+        - - title: Plan your visit
+            url: '#plan-your-visit'
+            level: 2
+          - title: Opening hours
+            url: '#opening-hours'
+            level: 3
+          - title: Getting here
+            url: '#getting-here'
+            level: 2
+      items:
+        type: object
+        required: [title, url, level]
+        properties:
+          title:
+            type: string
+          url:
+            type: string
+            pattern: '^#\S+$'
+          level:
+            type: integer
+            enum: [2, 3]
+    in_page__source:
+      type: [string, 'null']
+      title: Heading source
+      description: Selector for the content region that contains the headings.
+      default: main
+    in_page__levels:
+      type: [string, 'null']
+      title: Heading levels
+      description: Include level 2 headings alone or both level 2 and level 3 headings.
+      enum: [h2, h2-h3, null]
+      default: h2-h3
+    in_page__heading:
+      type: [string, 'null']
+      title: Heading
+      description: Visible heading that names the navigation landmark.
+      default: On this page
+    in_page__heading_level:
+      type: [integer, 'null']
+      title: Heading level
+      description: Semantic level of the navigation heading.
+      enum: [2, 3, 4, 5, 6, null]
+      default: 2
+    in_page__min_items:
+      type: [integer, 'null']
+      title: Minimum sections
+      description: Minimum number of links required to show the navigation.
+      minimum: 1
+      default: 2
+    in_page__sticky:
+      type: [boolean, 'null']
+      title: Sticky navigation
+      description: Keep the navigation beside the content while scrolling in wide containers.
+      default: true
+    in_page__id:
+      type: [string, 'null']
+      title: Navigation ID
+      description: Stable, page-unique identifier for the landmark and its heading.
+      examples: ['visit-on-this-page']
+    in_page__base_class:
+      type: [string, 'null']
+      title: Base class
+      description: Replaces the component’s own BEM classes for theme styling.
+      default: in-page
+    in_page__blockname:
+      type: [string, 'null']
+      title: Parent block
+      description: Nests the component under a parent BEM block and retains its base class.
+    in_page__modifiers:
+      type: [array, 'null']
+      title: Modifiers
+      description: BEM modifiers for the component.
+      items:
+        type: string
+    in_page__additional_classes:
+      type: [array, 'null']
+      title: Additional classes
+      description: Extra classes for the component.
+      items:
+        type: string
+    in_page__attributes:
+      type: [object, 'null']
+      title: Attributes
+      description: Plain map of caller attributes for the navigation landmark.
