@@ -1,0 +1,30 @@
+@use '../../../base' as *;
+
+.sb-in-page {
+  display: flex;
+  flex-wrap: wrap;
+  gap: space(24) space(40);
+  align-items: start;
+
+  > * {
+    flex-basis: 100%;
+  }
+
+  > .in-page[data-in-page-layout='vertical'] {
+    @include breakpoint('md') {
+      flex-basis: 24%;
+    }
+  }
+
+  > .in-page[data-in-page-layout='vertical']:not([hidden]) + main {
+    @include breakpoint('md') {
+      flex-basis: 65%;
+    }
+  }
+
+  > main {
+    flex-grow: 1;
+    min-inline-size: 0;
+    max-inline-size: 72ch;
+  }
+}

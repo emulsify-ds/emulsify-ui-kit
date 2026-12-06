@@ -302,6 +302,7 @@ Every declared slot also accepts a variable with the slot's name. Pass custom ma
 - **Disclosure** is experimental in 2.0. Use its native `details` and `summary` for optional help, a Show More excerpt, or a few short sections without their own headings. A shared name lets one open at a time in supporting browsers. Pass trusted prose through `disclosure__content` and `disclosure__excerpt` for Text formatting. Pass rendered components through `disclosure__body_content` to preserve their styles. [Disclosure](../src/components/disclosure/disclosure.docs.js)
 - **Footer** is experimental in 2.0. Place it after the main landmark for site branding, grouped navigation, social links, legal information, and an optional parent organization. Use the row or columns layout and supply normalized link groups through `footer__menus`. Basic and Home now use Footer in place of their Storybook-only partial. [Footer](../src/components/footer/footer.docs.js)
 - **Section Navigation** is experimental in 2.0. Install `navigation/section` and pass a normalized tree in `section__items`. The landmark shows up to three levels, identifies the current page, and switches to a disclosure in narrow containers. The current branch starts open, and readers can expand other branches. [Section Navigation](../src/components/navigation/section/section.docs.js)
+- **In-Page Navigation** is experimental in 2.0. Install `navigation/in-page` to list a page’s headings and mark the current section as readers scroll. Use the default vertical layout beside the content or set `in_page__layout: 'horizontal'` for a wrapping list above it. Both layouts are sticky after enhancement. Pass `in_page__items` for a list that also works without JavaScript. [In-Page Navigation](../src/components/navigation/in-page/in-page.docs.js)
 
 ### Translatable labels
 
@@ -349,6 +350,7 @@ The component Docs tab now calls this section **Integration**. The **Drupal** an
 | `hero__video__play_label` | Play video |
 | `hero__video__unsupported_text` | Your browser does not support HTML video. |
 | `hero__video_label` | Hero video |
+| `in_page__heading` | On this page |
 | `main__submenu_label` | submenu |
 | `media_box__video__pause_label` | Pause video |
 | `media_box__video__play_label` | Play video |
@@ -752,7 +754,7 @@ Override `--accordion-rule-color` on the Accordion to customize its item rules. 
 
 ### Base Navigation
 
-- Use Section Navigation, Main Navigation, Breadcrumbs, Pager, Social Navigation or a labelled Link Group for navigation landmarks. The CLI still installs their internal `navigation/base` dependency. Base has no Storybook story and sets `noUi: true` for page builders that honor it.
+- Use In-Page Navigation, Section Navigation, Main Navigation, Breadcrumbs, Pager, Social Navigation or a labelled Link Group for navigation landmarks. The CLI still installs their internal `navigation/base` dependency. Base has no Storybook story and sets `noUi: true` for page builders that honor it.
 - Replace any include of `@components/navigation/base/menu.twig` with the Base component ID in a custom extender. Map `menu__name` to `base__label`, `menu__level_toggle` to `base__disclosures`, `menu__list__type` to `base__list_type`, and `menu__items` or `items` to `base__items`. Change the other `menu__*` arguments to the `base__*` prefix. Use `base__items_content` for complete list items and replace `menu_prefix` and `menu_suffix` with `base__prefix_content` and `base__suffix_content`.
 - The root panel renders only when `base__toggle` is enabled. Update selectors that assumed a wrapper around every list or an automatically generated landmark ID. Supply a stable `base__id` for disclosure IDs, and stable item keys or IDs to preserve submenu IDs.
 - Extenders can set `base__compact_width` for a root disclosure based on the landmark’s width, `base__submenu_start: 'active-trail'` to open the current branch and preserve submenu choices, and `base__max_levels` to limit the rendered tree depth.

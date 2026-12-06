@@ -255,6 +255,8 @@ Build every component navigation landmark by including `'emulsify-ui-kit:base'` 
 
 Base Navigation offers `base__compact_width` for a responsive root disclosure, `base__submenu_start: 'active-trail'` to open the current branch and preserve submenu choices, and `base__max_levels` to limit a tree’s depth. Section Navigation uses those options for its compact layout and three-level tree.
 
+Use [In-Page Navigation](src/components/navigation/in-page/in-page.docs.js) for links to headings on the current page. Include it beside or before the existing main content. Set `in_page__layout` to `horizontal` for a wrapping list above the content. Point `in_page__source` at a specific region when needed or pass `in_page__items` for a list that works without JavaScript. Both layouts are sticky after enhancement. Set `--in-page-sticky-top` on an ancestor shared by the navigation and its targets so both leave room for a sticky header.
+
 Place [Footer](src/components/footer/footer.docs.js) after the main landmark and outside sectioning elements so its native footer is exposed as contentinfo.
 
 Slots and props that accept rendered content leave formatting to their contents. Apply `formatted-text` only to a wrapper containing a trusted rich-text prop. Name the wrapper `<block>__text` or after its prop, as in `.disclosure__excerpt`, and use `:where()` so embedded components, including media inserted by CKEditor, keep their own styles.
@@ -266,6 +268,8 @@ Text applies formatting to both its prop and its slot. Pass prose to Text. For p
 Begin each JavaScript file with a JSDoc `@file` block. In behavior files, name the static `js-` hooks, the data attributes read, and how the behavior handles keyboard input, focus, and ARIA state. Describe its `Drupal.behaviors` registration, `once()` keys, and cleanup.
 
 Register one `Drupal.behaviors.emulsify<Name>` per behavior file. Derive `<Name>` in PascalCase from the root `js-` block. For example, `js-main-nav` registers `emulsifyMainNav`. Use `emulsify-<block>` or `emulsify-<block>-<purpose>` keys in `once()` and its helper methods. Keep the root `js-` block and behavior name stable when a caller overrides `__base_class`.
+
+In-Page Navigation resolves the caller’s content region from `in_page__source`. It locates its own landmark, list, and links through static `js-` hooks.
 
 Name a component’s stylesheet and behavior after its SDC ID, or list the built file paths in `libraryOverrides` so Drupal attaches them. In SDC metadata for a component with behavior scripts, list `core/drupal` and `core/once` in `libraryOverrides.dependencies` so Drupal loads both before the script.
 

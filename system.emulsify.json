@@ -601,6 +601,11 @@
           "dependency": ["navigation/base"]
         },
         {
+          "name": "navigation/in-page",
+          "structure": "components",
+          "dependency": ["heading", "navigation/base"]
+        },
+        {
           "name": "navigation/main",
           "structure": "components",
           "required": true,

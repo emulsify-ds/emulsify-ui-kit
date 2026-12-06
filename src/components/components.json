@@ -6925,6 +6925,261 @@
       }
     },
     {
+      "name": "in-page",
+      "title": "In-Page Navigation",
+      "description": "Links to the headings on the current page and highlights the section in view.",
+      "group": "Components/Navigation",
+      "status": "experimental",
+      "path": "src/components/navigation/in-page",
+      "props": [
+        {
+          "name": "in_page__additional_classes",
+          "type": [
+            "array",
+            "null"
+          ],
+          "title": "Additional classes",
+          "description": "Extra classes for the component.",
+          "required": false
+        },
+        {
+          "name": "in_page__attributes",
+          "type": [
+            "object",
+            "null"
+          ],
+          "title": "Attributes",
+          "description": "Plain map of caller attributes for the navigation landmark.",
+          "required": false
+        },
+        {
+          "name": "in_page__base_class",
+          "type": [
+            "string",
+            "null"
+          ],
+          "title": "Base class",
+          "description": "Replaces the component’s own BEM classes for theme styling.",
+          "required": false,
+          "default": "in-page"
+        },
+        {
+          "name": "in_page__blockname",
+          "type": [
+            "string",
+            "null"
+          ],
+          "title": "Parent block",
+          "description": "Nests the component under a parent BEM block and retains its base class.",
+          "required": false
+        },
+        {
+          "name": "in_page__heading",
+          "type": [
+            "string",
+            "null"
+          ],
+          "title": "Heading",
+          "description": "Visible heading that names the navigation landmark.",
+          "required": false,
+          "default": "On this page"
+        },
+        {
+          "name": "in_page__heading_level",
+          "type": [
+            "integer",
+            "null"
+          ],
+          "title": "Heading level",
+          "description": "Semantic level of the navigation heading.",
+          "required": false,
+          "enum": [
+            2,
+            3,
+            4,
+            5,
+            6,
+            null
+          ],
+          "default": 2
+        },
+        {
+          "name": "in_page__id",
+          "type": [
+            "string",
+            "null"
+          ],
+          "title": "Navigation ID",
+          "description": "Stable, page-unique identifier for the landmark and its heading.",
+          "required": false
+        },
+        {
+          "name": "in_page__items",
+          "type": [
+            "array",
+            "null"
+          ],
+          "title": "Section links",
+          "description": "Optional list of headings with a title, fragment URL, and level. An empty list scans the source.",
+          "required": false,
+          "default": []
+        },
+        {
+          "name": "in_page__layout",
+          "type": [
+            "string",
+            "null"
+          ],
+          "title": "Layout",
+          "description": "Stack sections vertically or arrange them in a wrapping horizontal list.",
+          "required": false,
+          "enum": [
+            "vertical",
+            "horizontal",
+            null
+          ],
+          "default": "vertical"
+        },
+        {
+          "name": "in_page__levels",
+          "type": [
+            "string",
+            "null"
+          ],
+          "title": "Heading levels",
+          "description": "Include level 2 headings alone or both level 2 and level 3 headings.",
+          "required": false,
+          "enum": [
+            "h2",
+            "h2-h3",
+            null
+          ],
+          "default": "h2-h3"
+        },
+        {
+          "name": "in_page__min_items",
+          "type": [
+            "integer",
+            "null"
+          ],
+          "title": "Minimum sections",
+          "description": "Minimum number of links required to show the navigation.",
+          "required": false,
+          "default": 2
+        },
+        {
+          "name": "in_page__modifiers",
+          "type": [
+            "array",
+            "null"
+          ],
+          "title": "Modifiers",
+          "description": "BEM modifiers for the component.",
+          "required": false
+        },
+        {
+          "name": "in_page__source",
+          "type": [
+            "string",
+            "null"
+          ],
+          "title": "Heading source",
+          "description": "Selector for the content region that contains the headings.",
+          "required": false,
+          "default": "main"
+        }
+      ],
+      "slots": [],
+      "includes": [
+        "base",
+        "heading"
+      ],
+      "behavior": "emulsifyInPage",
+      "docs": "src/components/navigation/in-page/in-page.docs.js",
+      "styling": {
+        "block": "in-page",
+        "elements": [
+          "in-page__heading",
+          "in-page__item",
+          "in-page__item-label",
+          "in-page__link",
+          "in-page__menu-list",
+          "in-page__menu-list-wrapper",
+          "in-page__placeholder",
+          "in-page__toggle"
+        ],
+        "modifiers": [
+          "in-page__item--active-trail",
+          "in-page__menu-list--level-0",
+          "in-page__menu-list--level-1",
+          "in-page__menu-list-wrapper--level-0"
+        ],
+        "dataAttributes": {
+          "data-in-page-base-class": [],
+          "data-in-page-generate": [
+            "true"
+          ],
+          "data-in-page-layout": [
+            "horizontal",
+            "vertical"
+          ],
+          "data-in-page-levels": [
+            "h2",
+            "h2-h3"
+          ],
+          "data-in-page-min-items": [
+            "2"
+          ],
+          "data-in-page-overlap": [],
+          "data-in-page-ready": [
+            "true"
+          ],
+          "data-in-page-scrollspy": [
+            "fallback",
+            "native"
+          ],
+          "data-in-page-source": [
+            "main"
+          ],
+          "data-in-page-target": [],
+          "data-menu-compact-width": [],
+          "data-menu-icon-only": [
+            "true"
+          ],
+          "data-menu-submenu-start": [
+            "active-trail"
+          ],
+          "data-menu-toggle": [
+            "root",
+            "submenu"
+          ]
+        },
+        "customProperties": {
+          "--in-page-sticky-top": "#{space(16)}"
+        },
+        "hooks": [
+          "js-in-page",
+          "js-in-page__list",
+          "js-menu",
+          "js-menu__fallback-label",
+          "js-menu__link",
+          "js-menu__list",
+          "js-menu__root-panel",
+          "js-menu__toggle"
+        ],
+        "sharedClasses": [
+          "base-menu",
+          "base-menu__item",
+          "base-menu__item-label",
+          "base-menu__label",
+          "base-menu__link",
+          "base-menu__list",
+          "base-menu__panel",
+          "base-menu__toggle"
+        ]
+      }
+    },
+    {
       "name": "link-group",
       "title": "Link Group",
       "description": "A list of related links with optional introductory content and a named navigation landmark.",
