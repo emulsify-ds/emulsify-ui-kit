@@ -34723,6 +34723,84 @@ exports[`src/components/cta/cta.component.yml cta__button_type = null 1`] = `
 </DocumentFragment>
 `;
 
+exports[`src/components/cta/cta.component.yml cta__collapse = "hidden" 1`] = `
+<DocumentFragment>
+  <a
+    class="cta cta--primary"
+    data-cta-variant="primary"
+    href="/events"
+  >
+    <span
+      class="cta__label"
+    >
+      View event details
+    </span>
+    <svg
+      aria-hidden="true"
+      class="cta__icon icon"
+      focusable="false"
+      viewBox="0 -960 960 960"
+    >
+      <path
+        d="M647-440H160v-80h487L423-744l57-56 320 320-320 320-57-56 224-224Z"
+      />
+    </svg>
+  </a>
+</DocumentFragment>
+`;
+
+exports[`src/components/cta/cta.component.yml cta__collapse = "until-found" 1`] = `
+<DocumentFragment>
+  <a
+    class="cta cta--primary"
+    data-cta-variant="primary"
+    href="/events"
+  >
+    <span
+      class="cta__label"
+    >
+      View event details
+    </span>
+    <svg
+      aria-hidden="true"
+      class="cta__icon icon"
+      focusable="false"
+      viewBox="0 -960 960 960"
+    >
+      <path
+        d="M647-440H160v-80h487L423-744l57-56 320 320-320 320-57-56 224-224Z"
+      />
+    </svg>
+  </a>
+</DocumentFragment>
+`;
+
+exports[`src/components/cta/cta.component.yml cta__collapse = null 1`] = `
+<DocumentFragment>
+  <a
+    class="cta cta--primary"
+    data-cta-variant="primary"
+    href="/events"
+  >
+    <span
+      class="cta__label"
+    >
+      View event details
+    </span>
+    <svg
+      aria-hidden="true"
+      class="cta__icon icon"
+      focusable="false"
+      viewBox="0 -960 960 960"
+    >
+      <path
+        d="M647-440H160v-80h487L423-744l57-56 320 320-320 320-57-56 224-224Z"
+      />
+    </svg>
+  </a>
+</DocumentFragment>
+`;
+
 exports[`src/components/cta/cta.component.yml cta__element = "a" 1`] = `
 <DocumentFragment>
   <a
