@@ -9,6 +9,17 @@ export default {
 
 Heading provides a semantic section title with an optional link.
 
+### When to use
+
+- Name a section at the level that fits the page outline.
+- Give a section heading greater visual emphasis while keeping its semantic level.
+- Link a heading to its destination when the heading doubles as the link label.
+
+### When not to use
+
+- Use Page Title for the page's main heading with supporting copy or breadcrumbs.
+- Use Text for headings that belong inside a formatted field with paragraphs and lists.
+
 ## Anatomy & composition
 
 Pass \`heading__content\` for the title and \`heading__url\` for its destination. Composed components can use \`heading__blockname\` to give the heading their own BEM class.

@@ -9,6 +9,16 @@ export default {
 
 Code displays a literal snippet and preserves line breaks and indentation.
 
+### When to use
+
+- Show a command that someone can copy, including its arguments and flags.
+- Show a configuration example where newlines and indentation matter.
+
+### When not to use
+
+- Use Text for a sentence with a short inline command or filename.
+- Use Table for a reference that compares commands and their options in rows and columns.
+
 ## Anatomy & composition
 
 The panel contains a native preformatted element and a code element. Pass

@@ -1,4 +1,25 @@
 {
+  "overviewUsage": [
+    {
+      "name": "accepts ordered usage subsections followed by a comparison",
+      "source": "## Overview\n\n### When to use\n\n- Choose an option.\n\n### When not to use\n\n- Use a link for navigation.\n\n### Choose between options\n\n| Need | Component |\n\n## Anatomy & composition"
+    },
+    {
+      "name": "rejects guidance in the wrong order",
+      "source": "## Overview\n\n### When not to use\n\n- Use a link for navigation.\n\n### When to use\n\n- Choose an option.",
+      "issue": "include ### When to use and ### When not to use in order under ## Overview"
+    },
+    {
+      "name": "rejects guidance outside Overview",
+      "source": "## Overview\n\n### When to use\n\n- Choose an option.\n\n## Variants\n\n### When not to use\n\n- Use a link for navigation.",
+      "issue": "include ### When to use and ### When not to use in order under ## Overview"
+    },
+    {
+      "name": "requires a bullet in each subsection and ignores code fences",
+      "source": "## Overview\n\n### When to use\n\n- Choose an option.\n\n### When not to use\n\n```text\n- This is code.\n```\n\n### Choose between options\n\n- Use a link for navigation.",
+      "issue": "include a list item under ### When not to use"
+    }
+  ],
   "storyFiles": [
     {
       "name": "allows an internal component without a story",
@@ -170,6 +191,20 @@
       "name": "rejects an unknown SDC status",
       "schema": { "name": "Example", "group": "Components", "status": "ready" },
       "issue": "use an SDC status"
+    },
+    {
+      "name": "requires a deprecated component to name its replacement",
+      "schema": { "name": "Example", "group": "Components", "status": "deprecated" },
+      "issue": "name the replacement in thirdPartySettings.emulsify.replacement"
+    },
+    {
+      "name": "accepts a deprecated component with a replacement",
+      "schema": {
+        "name": "Example",
+        "group": "Components",
+        "status": "deprecated",
+        "thirdPartySettings": { "emulsify": { "replacement": "Heading" } }
+      }
     },
     {
       "name": "requires the navigation group for nested navigation components",
@@ -706,6 +741,42 @@
     {
       "name": "allows a BEM name and a nav reference in comments",
       "source": "{# <nav> #}<!-- <nav> -->{% set classes = bem('nav', [], 'tabs') %}{% set element = 'div' %}<{{ element }} {{ add_attributes(tabs__attributes) }}></{{ element }}>"
+    }
+  ],
+  "storyStatus": [
+    {
+      "name": "accepts the experimental status tag",
+      "source": "import docs from './fixture.docs.js'; export default { tags: ['autodocs', 'experimental'], parameters: { docs } };",
+      "status": "experimental"
+    },
+    {
+      "name": "accepts the deprecated status tag",
+      "source": "import docs from './fixture.docs.js'; export default { tags: ['autodocs', 'deprecated'], parameters: { docs } };",
+      "status": "deprecated"
+    },
+    {
+      "name": "rejects a missing experimental status tag",
+      "source": "import docs from './fixture.docs.js'; export default { tags: ['autodocs'], parameters: { docs } };",
+      "status": "experimental",
+      "issue": "set the default Storybook status tag to 'experimental'"
+    },
+    {
+      "name": "rejects the wrong status tag",
+      "source": "import docs from './fixture.docs.js'; export default { tags: ['autodocs', 'experimental'], parameters: { docs } };",
+      "status": "deprecated",
+      "issue": "set the default Storybook status tag to 'deprecated'"
+    },
+    {
+      "name": "rejects a status tag on a stable component",
+      "source": "import docs from './fixture.docs.js'; export default { tags: ['autodocs', 'stable'], parameters: { docs } };",
+      "status": "stable",
+      "issue": "omit status tags for stable components"
+    },
+    {
+      "name": "rejects a story-level status override",
+      "source": "import docs from './fixture.docs.js'; export default { tags: ['autodocs', 'experimental'], parameters: { docs } }; export const Example = { tags: ['!experimental'] };",
+      "status": "experimental",
+      "issue": "set maturity status tags on the component story default export"
     }
   ],
   "baseClass": [

@@ -10,6 +10,18 @@ export default {
 
 Header renders the page banner with branding, primary navigation, and optional site search.
 
+### When to use
+
+- Place the site's brand and primary navigation in a consistent banner across pages.
+- Keep the same primary links available in a drawer when the banner is narrow.
+- Include a site search alongside the primary navigation when readers need both.
+
+### When not to use
+
+- Use Page Title for the title and context of the current page.
+- Use Logo for a brand mark in a footer.
+- Use Main Navigation to add a primary menu to an existing header.
+
 ## Anatomy & composition
 
 Logo supplies the default branding, Main Navigation renders the links, and Search provides an optional form. Offcanvas presents the same navigation when the header becomes compact. The named slots can replace the branding or navigation, supply a search form, or replace Search altogether.

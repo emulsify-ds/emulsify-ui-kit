@@ -12,6 +12,18 @@ Video plays native HTML video, displays a titled embed, or wraps a video player 
 Use Embed when a third-party widget needs a responsive titled iframe or trusted composed markup with an optional caption.
 Use Audio Player for an audio recording with a waveform, native audio fallback, and an optional transcript link.
 
+### When to use
+
+- Play a recording with native controls and captions.
+- Present an embedded or supplied video player behind a still preview that readers can activate.
+- Present a recording with a caption or production credit below the player.
+
+### When not to use
+
+- Use Audio Player for an audio-only recording with an optional transcript.
+- Use Embed for a third-party widget such as an interactive map.
+- Use Media Box to give a video its own section heading and introduction.
+
 ## Anatomy & composition
 
 The responsive player contains either native video with ordered sources and optional WebVTT tracks or a titled iframe. Use \`video__media_content\` when your integration renders the player markup. A foreground preview adds a native play button over the player. Use \`video__placeholder_content\` to supply the preview artwork while keeping Video's play button. A visible caption or credit adds a figure caption below the player.

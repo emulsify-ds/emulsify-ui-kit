@@ -54,10 +54,10 @@ In an installed theme, read `src/components/components.json` to choose a compone
 | Area | Rule |
 | --- | --- |
 | Files | A directory under `src/components/` with a `*.component.yml` is a component. Name `<name>.component.yml`, `<name>.twig`, `<name>.docs.js`, and `<name>.stories.js` after that directory. The layout primitives follow the same contract with `<name>.yml` in `src/layout/<name>/`. `<name>.scss`, `<name>.js`, `<name>.test.js`, and `_partials` are optional. |
-| Schema | Set `$schema` to `https://git.drupalcode.org/project/drupal/-/raw/HEAD/core/assets/schemas/v1/metadata.schema.json`. Set a title-case `name`, a platform-neutral `description`, and the `group` for the directory. Use `Components/Navigation` for Navigation, `Components/Forms` for Forms and its children, `Components` for other components, and `Layout` for layout primitives. Released 2.0 components are `stable`. The scaffold starts new components at `experimental`. Give every prop `type`, `title`, and `description`. Provide `examples`, `default`, or `enum` for each prop except `*__base_class`, `*__blockname`, `*__modifiers`, `*__additional_classes`, and `*__attributes`. Omit `data:` keys. Use distinct prop and slot names and declare a prop for each entry in `required`. |
+| Schema | Set `$schema` to `https://git.drupalcode.org/project/drupal/-/raw/HEAD/core/assets/schemas/v1/metadata.schema.json`. Set a title-case `name`, a platform-neutral `description`, and the `group` for the directory. Use `Components/Navigation` for Navigation, `Components/Forms` for Forms and its children, `Components` for other components, and `Layout` for layout primitives. Set maturity using the [component status policy](#component-status). Give every prop `type`, `title`, and `description`. Provide `examples`, `default`, or `enum` for each prop except `*__base_class`, `*__blockname`, `*__modifiers`, `*__additional_classes`, and `*__attributes`. Omit `data:` keys. Use distinct prop and slot names and declare a prop for each entry in `required`. |
 | Twig | Start with a `{# … #}` comment containing a one-line summary and a `Props:` section. Add `Slots:` when the schema declares slots. Give each prop and slot its own ` # - <name>: <description>` line using the schema description. Use stable IDs, plain data, Twig 3 core syntax, `bem()`, and `add_attributes()`. Keep CMS references in integration docs. |
-| Stories | Include the `autodocs` tag and set `parameters.docs` from the sibling `.docs.js` module. Omit the story for components marked `noUi: true`. Write stories without JSX. Set `parameters.hasPageMain: true` if a story supplies its own main landmark. |
-| Docs | Use this heading order. `## Overview`, `## Anatomy & composition`, `## Variants`, `## Accessibility`, `## Content guidelines`, `## Integration`, `## Theming`, `## Changes from 1.x`. Include `### Testing checklist` under Accessibility and `### Drupal` and `### WordPress` under Integration. Put component documentation in `.docs.js` and repository guides in `docs/`. Keep Twig imports out of `.docs.js`. |
+| Stories | Include the `autodocs` tag and set `parameters.docs` from the sibling `.docs.js` module. Add the YAML status as a tag when it differs from `stable`. Omit the story for components marked `noUi: true`. Write stories without JSX. Set `parameters.hasPageMain: true` if a story supplies its own main landmark. |
+| Docs | Use this heading order. `## Overview`, `## Anatomy & composition`, `## Variants`, `## Accessibility`, `## Content guidelines`, `## Integration`, `## Theming`, `## Changes from 1.x`. Include bulleted `### When to use` and `### When not to use` guidance under Overview, in that order. Include `### Testing checklist` under Accessibility and `### Drupal` and `### WordPress` under Integration. Put component documentation in `.docs.js` and repository guides in `docs/`. Keep Twig imports out of `.docs.js`. |
 | Behavior JS | Register a single `Drupal.behaviors.emulsify<Name>` per behavior file. Use `emulsify-` once keys and select elements by static `js-` classes. Declare each npm import in `npmDependencies` on every manifest entry whose install directory contains the file. |
 | SCSS | Use color roles and omit hex colors and 1.x token custom properties. Declare package imports using the same rules as behavior JavaScript. |
 | Global | Each `*.component.yml` has a unique basename. `system.emulsify.json` lists exactly the component directories and their actual include dependencies. Keep `src/components/components.json` in sync with the source. |
@@ -65,6 +65,19 @@ In an installed theme, read `src/components/components.json` to choose a compone
 `npm run test:contract` enforces every component and layout contract, including global metadata and manifest checks. The fixture at `tests/fixtures/1x-token-names.json` preserves the removed property names for the SCSS check.
 
 Link each alternative in the [reuse index](docs/design-decisions.md#reuse-index). In each linked component's Overview, name an alternative and explain when its markup or interaction fits better.
+
+## Component status
+
+The existing components stay `stable`. New components ship as `experimental`, which is the scaffold default. Promote a component to `stable` in a minor release after it has been used in a project, and record the promotion in the component’s docs.
+
+| Status | Promise |
+| --- | --- |
+| `experimental` | A new component. Its props, markup, and styles can change in a minor release. Call out those changes in the release notes. |
+| `stable` | Follows semantic versioning. Breaking changes require a major release and migration notes. |
+| `deprecated` | Still works. Name its replacement in the docs and remove the component in the next major release. |
+| `obsolete` | Removed. Reserved for components that have left the kit. |
+
+Storybook reads maturity from the generated component index and shows a Docs notice and a sidebar filter tag for non-stable components. For a deprecation, set `thirdPartySettings.emulsify.replacement` in the component YAML to the replacement’s name and explain the transition in the docs.
 
 ## Refining a component
 
@@ -93,7 +106,7 @@ Start new components with `npm run new:component -- <name>`. Replace each `TODO(
 - Use title case for each Storybook title segment, including MDX page titles.
 - The standalone Storybook canvas supplies a main landmark. Set `parameters.hasPageMain: true` for a full-page story that renders its own main landmark.
 - Build Base token previews from `src/base/tokens/tokens.json` and use the copy controls in `src/util/_copy-usage.twig` for token examples.
-- Use `tags: ['autodocs']` and source `parameters.docs` from the sibling `.docs.js` file. Put standalone MDX pages under `src/storybook/` and prefix their stylesheets with `sb-` for Storybook-only output.
+- Use the `autodocs` tag and source `parameters.docs` from the sibling `.docs.js` file. Match any status tag to the component’s YAML. Put standalone MDX pages under `src/storybook/` and prefix their stylesheets with `sb-` for Storybook-only output.
 - Export one story per component or layout. Match its displayed name and ID suffix to the title’s final segment. Use the controls to show display options. Base, Examples, and the Form Inputs catalog can have multiple stories.
 - Under Components → Forms, use Kitchen Sink Form to preview the whole form, Form Inputs for individual controls and states, and Search for the standalone search landmark and disclosure. Form Inputs groups related native variants with an Input Type control on Textfield, Checkbox, and Radio.
 - Preview enhanced text tags in Textfield using Tags, and searchable native options and contact details in Select. Keep the native named input or select as the source of form values.

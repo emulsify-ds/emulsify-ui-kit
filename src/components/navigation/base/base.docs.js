@@ -9,6 +9,18 @@ export default {
 
 Base Navigation supplies the named landmark and list for Main Navigation, Breadcrumbs, Pager, Social Navigation and labelled Link Group. It is hidden from Storybook and page builders that honor \`noUi\`. Place an extender on the page.
 
+### When to use
+
+- Extend Base Navigation when a component needs a named navigation landmark and an ordered or unordered list.
+- Extend it to build navigation with nested links that open through submenu buttons.
+
+### When not to use
+
+- Use Main Navigation for a ready-to-place site menu that adapts to the space available.
+- Use Breadcrumbs for a page's ancestor trail.
+- Use Pager for links between results pages.
+- Use List for related items that need list semantics without a navigation landmark.
+
 ## Anatomy & composition
 
 Pass a tree in \`base__items\` or complete list items in \`base__items_content\`. Use \`base__prefix_content\` and \`base__suffix_content\` for markup before and after the list. The optional root disclosure wraps the list in its controlled panel.

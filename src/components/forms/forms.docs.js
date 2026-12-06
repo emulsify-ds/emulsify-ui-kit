@@ -9,6 +9,16 @@ export default {
 
 Forms supplies a native wrapper and shared control styles. The Kitchen Sink Form story demonstrates the controls together in a named form. Use Form Input to render an individual field or choice group. Use Search for a dedicated search landmark.
 
+### When to use
+
+- Group fields and a submit button for a task such as registering for an event.
+- Wrap an existing set of labelled controls that need the kit's shared form styling.
+
+### When not to use
+
+- Use Form Input to add one field or choice group to an existing form.
+- Use Search for a dedicated query form with a named search landmark.
+
 ## Anatomy & composition
 
 The form wraps existing fields and actions in the \`forms__fields_content\` slot. Use a fieldset with a legend for related controls and a CTA with the submit type for the primary action.

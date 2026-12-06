@@ -12,6 +12,16 @@ Use Stats Group to present a small set of related measurements.
 Use Table when readers compare data across rows and columns with headers.
 Use Detail List when facts belong in a main content section as a description list with one or more values per label.
 
+### When to use
+
+- Highlight a small set of related figures, such as attendance, locations, and hours served.
+- Put key measurements next to their labels in a grid that adapts to the available space.
+
+### When not to use
+
+- Use Table to compare values across periods, locations, or other shared columns.
+- Use Detail List for a mix of descriptive facts, such as capacity, address, and opening hours.
+
 ## Anatomy & composition
 
 The section has an optional heading and introduction. Each grid item is a description list with the label as its term and the metric as its value.

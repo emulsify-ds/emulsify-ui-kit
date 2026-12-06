@@ -12,6 +12,18 @@ Use an Aside for supporting information such as admission details, office hours,
 Use Detail List when facts belong in a main content section as a description list with one or more values per label.
 Use Resource List when each entry links to a resource and can display a date or file details.
 
+### When to use
+
+- Place supporting facts, such as admission fees or opening hours, near the main content they relate to.
+- Group practical contact details with a link to the next step, such as getting directions.
+- Place a small set of related facts in a labelled complementary landmark when it helps readers find them.
+
+### When not to use
+
+- Use Detail List when the facts belong in the main content.
+- Use Resource List when each entry is a link to a resource with optional dates or file details.
+- Use Callout when the main purpose is to highlight an action.
+
 ## Anatomy & composition
 
 The panel presents labels and values in a compact description list. Pass multiple values for a single label when each value belongs on its own line. The \`aside__list_content\` slot replaces the list while preserving the actions around it.

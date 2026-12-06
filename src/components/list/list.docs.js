@@ -9,6 +9,17 @@ export default {
 
 List groups related items in a semantic ordered or unordered list.
 
+### When to use
+
+- Mark a set of related items as an unordered list, such as things to bring to an appointment.
+- Number steps when readers must complete them in order.
+- Place short, parallel items in a row that wraps when space runs out.
+
+### When not to use
+
+- Use Detail List for labelled facts such as hours, address, and phone number.
+- Use Table when readers compare items against the same set of column headings.
+
 ## Anatomy & composition
 
 Pass strings or item objects containing content. An item can supply a list of children under its \`children.items\` key. Use the \`list__content\` slot for composed list items.

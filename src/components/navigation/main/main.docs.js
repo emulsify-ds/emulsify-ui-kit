@@ -12,6 +12,18 @@ Main Menu presents the primary destinations in a named navigation landmark.
 Use Link Group when you need a flat list of CTA links with an optional navigation landmark.
 Use Social Navigation when the navigation landmark lists social profiles with text labels and decorative icons.
 
+### When to use
+
+- List the primary destinations that readers need across the site.
+- Group related destinations under submenu controls that can open when someone needs them.
+- Keep a navigation menu usable when its links outgrow the available width.
+
+### When not to use
+
+- Use Link Group for a short set of related destinations within a page section.
+- Use Social Navigation for links to an organization's social profiles.
+- Use Breadcrumbs to show the route back through the page's parent sections.
+
 ## Anatomy & composition
 
 Main Menu builds on Base Navigation for the landmark, list and disclosures.

@@ -12,6 +12,26 @@ Use a Callout to highlight a useful next step in a page.
 Use Text with Media when copy should sit alongside or wrap around a related image or video on wider containers.
 Use Media Box when a heading and introduction should sit above an image, video, or composed media.
 
+### When to use
+
+- Give a next step, such as booking a visit, its own section.
+- Use a heading and a short explanation to help readers decide whether to act.
+- Offer a secondary link when it gives readers a distinct option, such as checking eligibility before applying.
+
+### When not to use
+
+- Use a plain link for a reference within a sentence.
+- Use Announcement for a temporary editorial notice, such as a service change.
+- Use Status for feedback after someone takes an action.
+
+### Choose between Announcement, Status and Callout
+
+| Need | Component |
+| --- | --- |
+| Tell visitors about an editorial update, such as a service change. | Announcement |
+| Report the result of an operation, such as a save confirmation or an error. | Status |
+| Give readers a clear next step with one or two prominent links. | Callout |
+
 ## Anatomy & composition
 
 The section places an optional overline, heading, and supporting text before up to two CTAs.

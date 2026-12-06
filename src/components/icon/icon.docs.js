@@ -9,6 +9,16 @@ export default {
 
 Icon renders an SVG glyph from the UI Kit's icon assets. The Icon story lists every SVG in \`assets/icons/\` with a preview in the selected theme's link color and a button that copies its Twig include.
 
+### When to use
+
+- Add a familiar symbol beside visible text, such as an arrow beside a next step.
+- Represent a simple concept with a glyph that has its own accessible name.
+
+### When not to use
+
+- Use Image for photos, diagrams, and illustrations that need alternative text or a caption.
+- Use CTA for an action or destination. Include an icon as part of its label treatment.
+
 ## Anatomy & composition
 
 Use the SVG on its own for a meaningful symbol or within a labeled control for decoration.

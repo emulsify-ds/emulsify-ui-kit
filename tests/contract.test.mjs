@@ -108,6 +108,12 @@ function checkSchemaMetadata(schema, file, issue) {
   if (isText(schema.status) && !componentStatuses.includes(schema.status)) {
     issue(`use an SDC status: ${componentStatuses.join(', ')}`);
   }
+  if (
+    schema.status === 'deprecated' &&
+    !isText(schema.thirdPartySettings?.emulsify?.replacement)
+  ) {
+    issue('name the replacement in thirdPartySettings.emulsify.replacement');
+  }
 
   let group = 'Components';
   if (file.startsWith('src/layout/')) group = 'Layout';
@@ -258,7 +264,7 @@ function parseProgram(source, file, issue) {
   }
 }
 
-function checkStories(program, docsFile, issue) {
+function checkStories(program, docsFile, status, issue) {
   const bindings = new Map();
   const docImports = new Set();
   for (const statement of program.body) {
@@ -321,6 +327,38 @@ function checkStories(program, docsFile, issue) {
     )
   ) {
     issue("include 'autodocs' in the default Storybook tags");
+  }
+  const statusTag = (tag) =>
+    typeof tag === 'string' &&
+    componentStatuses.includes(tag.replace(/^!/, ''));
+  const statusTags = (tagArray) =>
+    tagArray?.elements
+      ?.map((element) => resolveBinding(element)?.value)
+      .filter(statusTag) ?? [];
+  const defaultStatusTags = statusTags(tags);
+  if (status === 'stable' && defaultStatusTags.length > 0) {
+    issue('omit status tags for stable components');
+  } else if (
+    componentStatuses.includes(status) &&
+    status !== 'stable' &&
+    defaultStatusTags.join(',') !== status
+  ) {
+    issue(`set the default Storybook status tag to '${status}'`);
+  }
+  for (const { type, declaration, specifiers } of program.body) {
+    if (type !== 'ExportNamedDeclaration') continue;
+    const stories = [
+      ...(declaration?.declarations ?? []).map(({ init }) => init),
+      ...specifiers.map(({ local }) => local),
+    ];
+    if (
+      stories.some(
+        (story) => statusTags(resolveBinding(property(story, 'tags'))).length,
+      )
+    ) {
+      issue('set maturity status tags on the component story default export');
+      break;
+    }
   }
   if (!usesDocs(property(property(meta, 'parameters'), 'docs'))) {
     issue(`source parameters.docs from ${docsFile}`);
@@ -421,11 +459,38 @@ function checkOverviewAlternatives(docs, alternatives, issue) {
   }
 }
 
-function checkIntegration(docs, issue) {
-  const headings = docs.replace(
+function withoutCodeFences(docs) {
+  return docs.replace(
     /^[ \t]*(`{3,}|~{3,})[^\n]*\n[\s\S]*?^[ \t]*\1[ \t]*\r?$/gm,
     '',
   );
+}
+
+function checkOverviewUsage(docs, issue) {
+  const overview = docSection(withoutCodeFences(docs), 'Overview') ?? '';
+  const headings = [...overview.matchAll(/^[ \t]*###[ \t]+(.+?)[ \t]*\r?$/gm)];
+  const required = ['When to use', 'When not to use'];
+  const usage = headings.filter(([, name]) => required.includes(name));
+  if (usage.map(([, name]) => name).join('\n') !== required.join('\n')) {
+    issue(
+      'include ### When to use and ### When not to use in order under ## Overview',
+    );
+    return;
+  }
+  for (const heading of usage) {
+    const next = headings[headings.indexOf(heading) + 1];
+    const section = overview.slice(
+      heading.index + heading[0].length,
+      next?.index,
+    );
+    if (!/^[ \t]*[-+*][ \t]+\S/m.test(section)) {
+      issue(`include a list item under ### ${heading[1]}`);
+    }
+  }
+}
+
+function checkIntegration(docs, issue) {
+  const headings = withoutCodeFences(docs);
   const integration = docSection(headings, 'Integration');
   if (integration === undefined) {
     issue('include ## Integration in the component docs');
@@ -444,6 +509,7 @@ function checkIntegration(docs, issue) {
 
 function checkDocs(program, issue) {
   const docs = docMarkdown(program);
+  checkOverviewUsage(docs, issue);
   const headings = [...docs.matchAll(/^[ \t]*##[ \t]+(.+?)[ \t]*$/gm)].map(
     (match) => match[1],
   );
@@ -664,7 +730,8 @@ function checkComponent(path, schemas, expectedSchema, componentDirectories) {
     } else if (file === stories || file === docs || isBehaviorScript(file)) {
       const program = parseProgram(source, file, issue);
       if (!program) continue;
-      if (file === stories) checkStories(program, docs, issue);
+      if (file === stories)
+        checkStories(program, docs, metadata?.status, issue);
       else if (file === docs) checkDocs(program, issue);
       else checkBehavior(program, baseClass, issue);
     }
@@ -995,6 +1062,7 @@ test('markup contract fixtures', async (context) => {
       ),
     overview: ({ source, alternatives }, record) =>
       checkOverviewAlternatives(source, alternatives, record),
+    overviewUsage: ({ source }, record) => checkOverviewUsage(source, record),
     openingComments: ({ source, names }, record) =>
       checkTwig(source, names, record),
     twig: ({ source, props }, record) =>
@@ -1020,6 +1088,13 @@ test('markup contract fixtures', async (context) => {
           ),
     storyMain: ({ source }, record) =>
       checkStoryMain(parseJavaScript(source, 'fixture.stories.js'), record),
+    storyStatus: ({ source, status }, record) =>
+      checkStories(
+        parseJavaScript(source, 'fixture.stories.js'),
+        'fixture.docs.js',
+        status,
+        record,
+      ),
     behavior: ({ source }, record) =>
       checkBehaviorSelectors(parseJavaScript(source, 'fixture.js'), record),
     behaviorIdentity: ({ source, block = 'example' }, record) =>

@@ -12,6 +12,25 @@ Use Accordion for related content that readers can expand independently, such as
 Use Tabs when a tablist should select one panel at a time within the same content region.
 Use Offcanvas when a button should open a named dialog as a pane or modal.
 
+### When to use
+
+- Group related questions and answers under headings readers can scan.
+- Let readers open several sections at once, such as borrowing and renewal instructions.
+- Offer Expand all and Collapse all when readers may need to read a longer set together.
+
+### When not to use
+
+- Show essential instructions in Text so readers can see them immediately.
+- Use Tabs when readers should switch between one panel at a time.
+- Use Offcanvas when a button needs to open a named dialog.
+
+### Choose between Accordion and Tabs
+
+| Need | Component |
+| --- | --- |
+| Open or close related sections independently, with more than one open at a time. | Accordion |
+| Switch between related panels in the same region, with one visible at a time. | Tabs |
+
 ## Anatomy & composition
 
 The Container supplies the section heading, introduction, width, and theme. In the Accordion, an optional group of bulk actions sits above the ruled item list. Each item contains a static heading, a heading with its CTA toggle, and a panel. Server output shows the static heading and panel. CTA reveals and controls each disclosure button. Accordion switches the visible headings, opens items linked by a URL fragment, and keeps the bulk actions in sync with CTA’s disclosure events.

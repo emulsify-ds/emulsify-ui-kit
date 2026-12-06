@@ -12,6 +12,17 @@ Hero introduces a page or major section with a display heading, supporting copy,
 Use Page Title when the page needs its primary \`h1\` with a place for optional breadcrumbs above it.
 Use Banner when a section introduction needs independent copy alignment and a slot for a caption below its media.
 
+### When to use
+
+- Introduce a landing page with one prominent heading and a short summary.
+- Pair an opening message with one or two next steps, such as exploring a collection or booking a visit.
+- Use a tall opening section when a photograph or a silent video helps establish the subject.
+
+### When not to use
+
+- Use Page Title for a standard page heading with optional breadcrumbs.
+- Use Banner when an editorial feature needs independently aligned copy or uses a contrasting copy panel.
+
 ## Anatomy & composition
 
 A section Container wraps the copy and optional media. The copy stays first in the reading order. Use the media slot for composed markup or use the built-in Image and Video props.

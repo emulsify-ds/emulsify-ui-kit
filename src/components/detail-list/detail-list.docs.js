@@ -14,6 +14,18 @@ Use Aside when supporting facts belong in a labeled complementary landmark with 
 Use Table when readers compare data across rows and columns with headers.
 Use Stats Group when a responsive grid should present several related metrics, each with its own label.
 
+### When to use
+
+- Group practical facts people may scan together, such as an event's date, time, and venue.
+- Pair labels with their values, such as a location with several opening times.
+- Link a value when it leads to supporting information, such as directions to a venue.
+
+### When not to use
+
+- Use Table when readers compare information across columns or rows.
+- Use Aside for supporting facts in a complementary landmark with optional actions.
+- Use Resource List when the entries are resources readers need to open or download.
+
 ## Anatomy & composition
 
 Each row in the description list pairs a label with one or more values. The label may include a decorative icon. Place optional follow-up content in the \`detail_list__suffix_content\` slot after the list.

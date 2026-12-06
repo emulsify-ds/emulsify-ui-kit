@@ -12,6 +12,18 @@ Display a responsive iframe or a composed widget within a section.
 Use Video when viewers need native video controls and optional caption tracks or a dedicated embedded video player.
 Use Audio Player when the content is a recording with native audio controls and an optional transcript link.
 
+### When to use
+
+- Show a trusted third-party widget, such as an interactive map, within a page section.
+- Keep an iframe at a responsive aspect ratio as the page width changes.
+- Introduce a widget or explain its coverage with a heading, description, or caption.
+
+### When not to use
+
+- Use Video when a video needs its own player controls or caption tracks.
+- Use Audio Player for a standalone audio recording with native playback and an optional transcript.
+- Provide a direct link or accessible equivalent when an embedded service creates a barrier.
+
 ## Anatomy & composition
 
 Container supplies an optional heading and introduction. The media box sizes the iframe, and an optional caption appears below it.

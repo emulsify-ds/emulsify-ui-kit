@@ -11,6 +11,16 @@ Pager helps users move through a list of results spread across several pages.
 
 Use Breadcrumbs when the links describe the current page’s location in the site hierarchy.
 
+### When to use
+
+- Help readers jump among numbered pages of an ordered collection, such as search results.
+- Provide previous and next links when the result set only supplies adjacent pages.
+
+### When not to use
+
+- Use Breadcrumbs to show where the current page sits in the site hierarchy.
+- Use Gallery controls to move through the images within one gallery.
+
 ## Anatomy & composition
 
 Pager supplies its page links and controls to Base Navigation.

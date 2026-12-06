@@ -12,6 +12,18 @@ Use Offcanvas for supporting content that opens from a button. The body is avail
 Use Accordion when several heading buttons should independently expand their panels.
 Use Tabs when a tablist should select one panel at a time within the same content region.
 
+### When to use
+
+- Open supporting controls, such as filters, in a pane from a labelled button.
+- Use a modal when readers need to focus on a choice before continuing on the page.
+- Open a larger view of an image from a thumbnail when the view needs a named dialog.
+
+### When not to use
+
+- Use Accordion when readers can expand several panels in the page flow.
+- Use Tabs when readers should switch among panels in one content area.
+- Keep the content on the page when readers need it without opening a dialog.
+
 ## Anatomy & composition
 
 The component contains a CTA trigger and a native dialog. The heading names the dialog and wraps beside the close button, which stays at the top inline end. The formatted body scrolls between the header and an optional footer. In left and right panes, the footer sits at the bottom of the viewport.
