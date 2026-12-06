@@ -198,8 +198,16 @@
           "value": "#e6f5fc",
           "type": "color"
         },
+        "175": {
+          "value": "#d3effb",
+          "type": "color"
+        },
         "200": {
           "value": "#ccecfa",
+          "type": "color"
+        },
+        "225": {
+          "value": "#c4e8f9",
           "type": "color"
         },
         "300": {
@@ -226,8 +234,24 @@
           "value": "#005f89",
           "type": "color"
         },
+        "850": {
+          "value": "#005885",
+          "type": "color"
+        },
+        "875": {
+          "value": "#005073",
+          "type": "color"
+        },
+        "885": {
+          "value": "#004969",
+          "type": "color"
+        },
         "900": {
           "value": "#00405b",
+          "type": "color"
+        },
+        "950": {
+          "value": "#003046",
           "type": "color"
         },
         "1000": {
@@ -279,8 +303,16 @@
         }
       },
       "grays": {
+        "75": {
+          "value": "#f0f1f2",
+          "type": "color"
+        },
         "100": {
           "value": "#eaebec",
+          "type": "color"
+        },
+        "125": {
+          "value": "#e4e5e6",
           "type": "color"
         },
         "200": {
@@ -297,6 +329,14 @@
         },
         "500": {
           "value": "#545f64",
+          "type": "color"
+        },
+        "550": {
+          "value": "#3e525b",
+          "type": "color"
+        },
+        "575": {
+          "value": "#33444c",
           "type": "color"
         },
         "600": {
@@ -1695,7 +1735,7 @@
         "type": "color"
       },
       "border": {
-        "value": "{color.grays.300}",
+        "value": "{color.grays.500}",
         "type": "color"
       },
       "primary": {
@@ -1861,6 +1901,22 @@
         "value": "{color-role.background}",
         "type": "color"
       },
+      "layer-1": {
+        "value": "{color.grays.75}",
+        "type": "color"
+      },
+      "layer-2": {
+        "value": "{color.grays.125}",
+        "type": "color"
+      },
+      "field-1": {
+        "value": "{color.grays.100}",
+        "type": "color"
+      },
+      "field-2": {
+        "value": "{color.white}",
+        "type": "color"
+      },
       "border": {
         "value": "{color-role.border}",
         "type": "color"
@@ -1934,8 +1990,24 @@
         "value": "{color.grays.700}",
         "type": "color"
       },
+      "layer-1": {
+        "value": "{color.grays.600}",
+        "type": "color"
+      },
+      "layer-2": {
+        "value": "{color.grays.575}",
+        "type": "color"
+      },
+      "field-1": {
+        "value": "{color.grays.600}",
+        "type": "color"
+      },
+      "field-2": {
+        "value": "{color.grays.550}",
+        "type": "color"
+      },
       "border": {
-        "value": "{color.grays.400}",
+        "value": "{color.grays.300}",
         "type": "color"
       },
       "primary": {
@@ -2007,8 +2079,24 @@
         "value": "{color.EmulsifyBlue.100}",
         "type": "color"
       },
+      "layer-1": {
+        "value": "{color.EmulsifyBlue.175}",
+        "type": "color"
+      },
+      "layer-2": {
+        "value": "{color.EmulsifyBlue.225}",
+        "type": "color"
+      },
+      "field-1": {
+        "value": "{color.white}",
+        "type": "color"
+      },
+      "field-2": {
+        "value": "{color.EmulsifyBlue.100}",
+        "type": "color"
+      },
       "border": {
-        "value": "{color.EmulsifyBlue.300}",
+        "value": "{color.EmulsifyBlue.800}",
         "type": "color"
       },
       "primary": {
@@ -2080,8 +2168,24 @@
         "value": "{color.EmulsifyBlue.900}",
         "type": "color"
       },
+      "layer-1": {
+        "value": "{color.EmulsifyBlue.885}",
+        "type": "color"
+      },
+      "layer-2": {
+        "value": "{color.EmulsifyBlue.875}",
+        "type": "color"
+      },
+      "field-1": {
+        "value": "{color.EmulsifyBlue.885}",
+        "type": "color"
+      },
+      "field-2": {
+        "value": "{color.EmulsifyBlue.850}",
+        "type": "color"
+      },
       "border": {
-        "value": "{color.EmulsifyBlue.700}",
+        "value": "{color.EmulsifyBlue.400}",
         "type": "color"
       },
       "primary": {
@@ -2151,6 +2255,22 @@
       },
       "background": {
         "value": "{color.EmulsifyBlue.300}",
+        "type": "color"
+      },
+      "layer-1": {
+        "value": "{color.EmulsifyBlue.200}",
+        "type": "color"
+      },
+      "layer-2": {
+        "value": "{color.EmulsifyBlue.100}",
+        "type": "color"
+      },
+      "field-1": {
+        "value": "{color.EmulsifyBlue.100}",
+        "type": "color"
+      },
+      "field-2": {
+        "value": "{color.white}",
         "type": "color"
       },
       "border": {
@@ -2226,8 +2346,24 @@
         "value": "{color.EmulsifyBlue.800}",
         "type": "color"
       },
+      "layer-1": {
+        "value": "{color.EmulsifyBlue.900}",
+        "type": "color"
+      },
+      "layer-2": {
+        "value": "{color.EmulsifyBlue.1000}",
+        "type": "color"
+      },
+      "field-1": {
+        "value": "{color.EmulsifyBlue.900}",
+        "type": "color"
+      },
+      "field-2": {
+        "value": "{color.EmulsifyBlue.950}",
+        "type": "color"
+      },
       "border": {
-        "value": "{color.EmulsifyBlue.500}",
+        "value": "{color.EmulsifyBlue.400}",
         "type": "color"
       },
       "primary": {
@@ -2299,8 +2435,24 @@
         "value": "{color.EmulsifyOrange.100}",
         "type": "color"
       },
-      "border": {
+      "layer-1": {
+        "value": "{color.EmulsifyOrange.200}",
+        "type": "color"
+      },
+      "layer-2": {
         "value": "{color.EmulsifyOrange.300}",
+        "type": "color"
+      },
+      "field-1": {
+        "value": "{color.white}",
+        "type": "color"
+      },
+      "field-2": {
+        "value": "{color.EmulsifyOrange.100}",
+        "type": "color"
+      },
+      "border": {
+        "value": "{color.EmulsifyOrange.800}",
         "type": "color"
       },
       "primary": {
@@ -2372,8 +2524,24 @@
         "value": "{color.EmulsifyBlue.1000}",
         "type": "color"
       },
+      "layer-1": {
+        "value": "{color.EmulsifyBlue.950}",
+        "type": "color"
+      },
+      "layer-2": {
+        "value": "{color.EmulsifyBlue.900}",
+        "type": "color"
+      },
+      "field-1": {
+        "value": "{color.EmulsifyBlue.900}",
+        "type": "color"
+      },
+      "field-2": {
+        "value": "{color.EmulsifyBlue.875}",
+        "type": "color"
+      },
       "border": {
-        "value": "{color.EmulsifyBlue.800}",
+        "value": "{color.EmulsifyBlue.500}",
         "type": "color"
       },
       "primary": {
