@@ -23,7 +23,6 @@ Tags label related topics or show a short state. A tag can also link to a page o
 - Use Form Input when people need to enter or select their own tags.
 - Use Status for feedback after a task, such as a confirmation that an update was saved.
 - Use CTA for a next step that needs a prominent button or link.
-- Use Listing to compose applied filters with a results toolbar, results and pagination.
 
 ## Anatomy & composition
 

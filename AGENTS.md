@@ -272,7 +272,7 @@ Teaser places its primary destination on the heading. Use `teaser__file` and `te
 
 Teaser styles work in both layouts. Postcard cuts plain photos on its inverse surface and Spotlight overlaps plain photos with its raised panel. Publication covers, captioned or credited images, and composed media retain their full edges. For events, pass a machine-readable `datetime` and a full localized `label` in `teaser__date`.
 
-Use [Listing](src/components/listing/listing.docs.js) for search results and filtered collections. Pass complete forms and results through slots and give the filter disclosure a stable section ID. Keep an explicit Apply button for filters and sort. Build each removal URL in the integration and announce the new count after AJAX replaces the results.
+Compose search results and filtered collections with a filter form that has an explicit Apply button, Tags in its removable style for applied filters, results such as a Grid of Teasers, and Pager. Build each removal URL in the integration and announce the new count after AJAX replaces the results.
 
 ## JavaScript documentation
 
