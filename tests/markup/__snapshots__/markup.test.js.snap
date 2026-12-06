@@ -28316,6 +28316,92 @@ exports[`src/components/audio-player/audio-player.component.yml schema args 1`] 
 </DocumentFragment>
 `;
 
+exports[`src/components/back-to-top/back-to-top.component.yml CMS attributes 1`] = `
+<DocumentFragment>
+  <a
+    class="back-to-top contextual-region js-back-to-top"
+    data-cms-region="provided"
+    href="#top"
+    id="cms-region"
+  >
+    <svg
+      aria-hidden="true"
+      class="arrow back-to-top__arrow"
+      focusable="false"
+      viewBox="0 -960 960 960"
+    >
+      <path
+        d="M440-160v-487L216-423l-56-57 320-320 320 320-56 57-224-224v487h-80Z"
+      />
+    </svg>
+     Back to top
+  </a>
+</DocumentFragment>
+`;
+
+exports[`src/components/back-to-top/back-to-top.component.yml base_class = renamed 1`] = `
+<DocumentFragment>
+  <a
+    class="js-back-to-top renamed"
+    href="#top"
+  >
+    <svg
+      aria-hidden="true"
+      class="arrow renamed__arrow"
+      focusable="false"
+      viewBox="0 -960 960 960"
+    >
+      <path
+        d="M440-160v-487L216-423l-56-57 320-320 320 320-56 57-224-224v487h-80Z"
+      />
+    </svg>
+     Back to top
+  </a>
+</DocumentFragment>
+`;
+
+exports[`src/components/back-to-top/back-to-top.component.yml blockname = parent 1`] = `
+<DocumentFragment>
+  <a
+    class="back-to-top js-back-to-top parent__back-to-top"
+    href="#top"
+  >
+    <svg
+      aria-hidden="true"
+      class="arrow back-to-top__arrow"
+      focusable="false"
+      viewBox="0 -960 960 960"
+    >
+      <path
+        d="M440-160v-487L216-423l-56-57 320-320 320 320-56 57-224-224v487h-80Z"
+      />
+    </svg>
+     Back to top
+  </a>
+</DocumentFragment>
+`;
+
+exports[`src/components/back-to-top/back-to-top.component.yml schema args 1`] = `
+<DocumentFragment>
+  <a
+    class="back-to-top js-back-to-top"
+    href="#top"
+  >
+    <svg
+      aria-hidden="true"
+      class="arrow back-to-top__arrow"
+      focusable="false"
+      viewBox="0 -960 960 960"
+    >
+      <path
+        d="M440-160v-487L216-423l-56-57 320-320 320 320-56 57-224-224v487h-80Z"
+      />
+    </svg>
+     Back to top
+  </a>
+</DocumentFragment>
+`;
+
 exports[`src/components/banner/banner.component.yml CMS attributes 1`] = `
 <DocumentFragment>
   <section

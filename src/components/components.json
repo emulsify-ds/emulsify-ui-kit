@@ -1260,6 +1260,113 @@
       }
     },
     {
+      "name": "back-to-top",
+      "title": "Back to Top",
+      "description": "Returns readers to the top of the current page.",
+      "group": "Components",
+      "status": "experimental",
+      "path": "src/components/back-to-top",
+      "props": [
+        {
+          "name": "back_to_top__additional_classes",
+          "type": [
+            "array",
+            "null"
+          ],
+          "title": "Additional classes",
+          "description": "Extra class names for the component.",
+          "required": false
+        },
+        {
+          "name": "back_to_top__attributes",
+          "type": [
+            "object",
+            "null"
+          ],
+          "title": "Attributes",
+          "description": "Plain map of caller attributes for the outermost element.",
+          "required": false
+        },
+        {
+          "name": "back_to_top__base_class",
+          "type": [
+            "string",
+            "null"
+          ],
+          "title": "Base class",
+          "description": "Replaces the component’s own BEM classes for theme styling.",
+          "required": false,
+          "default": "back-to-top"
+        },
+        {
+          "name": "back_to_top__blockname",
+          "type": [
+            "string",
+            "null"
+          ],
+          "title": "Parent block",
+          "description": "Nests the component under a parent BEM block and retains its base class.",
+          "required": false
+        },
+        {
+          "name": "back_to_top__label",
+          "type": [
+            "string",
+            "null"
+          ],
+          "title": "Label",
+          "description": "Visible text of the return link.",
+          "required": false,
+          "default": "Back to top"
+        },
+        {
+          "name": "back_to_top__modifiers",
+          "type": [
+            "array",
+            "null"
+          ],
+          "title": "Modifiers",
+          "description": "BEM modifiers for the component.",
+          "required": false
+        },
+        {
+          "name": "back_to_top__target",
+          "type": [
+            "string",
+            "null"
+          ],
+          "title": "Target",
+          "description": "ID of the page-top target, without a hash.",
+          "required": false,
+          "default": "top"
+        }
+      ],
+      "slots": [],
+      "includes": [
+        "icon"
+      ],
+      "behavior": "emulsifyBackToTop",
+      "docs": "src/components/back-to-top/back-to-top.docs.js",
+      "styling": {
+        "block": "back-to-top",
+        "elements": [
+          "back-to-top__arrow",
+          "back-to-top__sentinel"
+        ],
+        "modifiers": [],
+        "dataAttributes": {
+          "data-back-to-top-visible": [
+            "false"
+          ]
+        },
+        "customProperties": {},
+        "hooks": [
+          "js-back-to-top"
+        ],
+        "sharedClasses": []
+      }
+    },
+    {
       "name": "banner",
       "title": "Banner",
       "description": "Pairs copy and actions with media beside a contrasting panel or behind it.",

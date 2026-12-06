@@ -14,6 +14,8 @@
 
 :root {
   container-type: inline-size;
+  /* stylelint-disable-next-line declaration-block-no-duplicate-properties -- Preserve width queries in browsers without scroll-state containers. */
+  container-type: inline-size scroll-state;
   color-scheme: var(--clr-scheme);
 }
 

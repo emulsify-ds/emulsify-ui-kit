@@ -488,6 +488,11 @@
           "npmDependencies": { "@arraypress/waveform-player": "^2.1.0" }
         },
         {
+          "name": "back-to-top",
+          "structure": "components",
+          "dependency": ["icon"]
+        },
+        {
           "name": "banner",
           "structure": "components",
           "dependency": ["cta", "heading", "image", "text", "video"]
