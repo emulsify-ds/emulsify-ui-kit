@@ -56,6 +56,7 @@ function key(element, value) {
 beforeAll(async () => {
   globalThis.Drupal = { behaviors: {} };
   globalThis.once = once;
+  await import('../../../../src/components/cta/cta.js');
   await import('../../../../src/components/navigation/base/base.js');
   await import('../../../../src/components/navigation/main/main.js');
 });
@@ -63,6 +64,7 @@ beforeAll(async () => {
 afterEach(() => {
   Drupal.behaviors.emulsifyMainNav.detach(document, {}, 'unload');
   Drupal.behaviors.emulsifyMenu.detach(document, {}, 'unload');
+  Drupal.behaviors.emulsifyCta.detach(document, {}, 'unload');
   document.body.replaceChildren();
 });
 
@@ -94,6 +96,7 @@ test('uses independent native buttons and returns focus from the nearest submenu
   const [toggle, nested] = toggles(menu);
   Drupal.behaviors.emulsifyMenu.attach(menu);
   Drupal.behaviors.emulsifyMenu.attach(menu);
+  Drupal.behaviors.emulsifyCta.attach(menu);
 
   expect(toggle.hidden).toBe(false);
   expect(toggle.getAttribute('aria-expanded')).toBe('false');
@@ -115,58 +118,88 @@ test('uses independent native buttons and returns focus from the nearest submenu
   expect(panelFor(toggle).hidden).toBe(true);
 });
 
-test('compacts only when inline links exceed available width and preserves operable focus across changes', () => {
-  const menu = render();
-  const list = menu.querySelector('.js-menu__root-panel > .js-menu__list');
-  const panel = list.parentElement;
-  const toggle = menu.querySelector(':scope > .js-menu__toggle');
-  const oldResizeObserver = globalThis.ResizeObserver;
-  let available = 1200;
-  let resize;
-  const started = [];
+test.each([
+  [true, 1200],
+  [false, 1200],
+  [false, 310],
+])(
+  'fits the menu and preserves focus with CTA first: %s, initial width: %d',
+  (ctaFirst, width) => {
+    const menu = render();
+    const list = menu.querySelector('.js-menu__root-panel > .js-menu__list');
+    const panel = list.parentElement;
+    const toggle = menu.querySelector(':scope > .js-menu__toggle');
+    const serverHidden = toggle.getAttribute('hidden');
+    const oldResizeObserver = globalThis.ResizeObserver;
+    let available = width;
+    let resize;
+    const started = [];
 
-  globalThis.ResizeObserver = class {
-    constructor(callback) {
-      resize = callback;
+    globalThis.ResizeObserver = class {
+      constructor(callback) {
+        resize = callback;
+      }
+      observe(node) {
+        started.push(node);
+      }
+      disconnect() {}
+    };
+    Object.defineProperty(menu, 'clientWidth', { get: () => available });
+    list.getBoundingClientRect = () => ({
+      width: menu.dataset.menuMeasuring === 'true' ? 500 : 0,
+    });
+
+    try {
+      const { emulsifyCta, emulsifyMenu, emulsifyMainNav } = Drupal.behaviors;
+      const order = ctaFirst
+        ? [emulsifyCta, emulsifyMenu, emulsifyMainNav]
+        : [emulsifyMenu, emulsifyMainNav, emulsifyCta];
+      for (const behavior of order) {
+        if (behavior === emulsifyCta) {
+          expect(toggle.getAttribute('hidden')).toBe(serverHidden);
+          expect(panel.hidden).toBe(false);
+        }
+        behavior.attach(menu);
+      }
+      Drupal.behaviors.emulsifyMainNav.attach(menu);
+      expect(started).toEqual([menu]);
+      expect(toggle.hidden).toBe(width >= 500);
+      expect(panel.hidden).toBe(width < 500);
+      available = 1200;
+      resize();
+      expect(menu.dataset.menuMode).toBe('inline');
+      expect(toggle.hidden).toBe(true);
+      expect(panel.hidden).toBe(false);
+
+      const [submenu] = toggles(menu);
+      submenu.click();
+      list.querySelector('a').focus();
+      available = 310;
+      resize();
+      expect(menu.dataset.menuMode).toBe('compact');
+      expect(document.activeElement).toBe(toggle);
+      expect(toggle.getAttribute('aria-expanded')).toBe('false');
+      expect(panel.hidden).toBe(true);
+      toggle.click();
+      expect(panel.hidden).toBe(false);
+      expect(panelFor(submenu).hidden).toBe(false);
+
+      key(toggle, 'Escape');
+      expect(panel.hidden).toBe(true);
+      expect(panelFor(submenu).hidden).toBe(true);
+      available = 600;
+      resize();
+      expect(toggle.hidden).toBe(true);
+      expect(panel.hidden).toBe(false);
+      expect(document.activeElement).toBe(list.querySelector('a'));
+      expect(menu.hasAttribute('data-menu-measuring')).toBe(false);
+
+      for (const behavior of order) behavior.detach(menu, {}, 'unload');
+      expect(toggle.getAttribute('hidden')).toBe(serverHidden);
+      expect(toggle.getAttribute('aria-expanded')).toBe('true');
+      expect(panel.hidden).toBe(false);
+    } finally {
+      globalThis.ResizeObserver = oldResizeObserver;
     }
-    observe(node) {
-      started.push(node);
-    }
-    disconnect() {}
-  };
-  Object.defineProperty(menu, 'clientWidth', { get: () => available });
-  list.getBoundingClientRect = () => ({
-    width: menu.dataset.menuMeasuring === 'true' ? 500 : 0,
-  });
-
-  try {
-    Drupal.behaviors.emulsifyMenu.attach(menu);
-    Drupal.behaviors.emulsifyMainNav.attach(menu);
-    Drupal.behaviors.emulsifyMainNav.attach(menu);
-    expect(started).toEqual([menu]);
-    expect(menu.dataset.menuMode).toBe('inline');
-    expect(toggle.hidden).toBe(true);
-    expect(panel.hidden).toBe(false);
-
-    list.querySelector('a').focus();
-    available = 310;
-    resize();
-    expect(menu.dataset.menuMode).toBe('compact');
-    expect(document.activeElement).toBe(toggle);
-    expect(toggle.getAttribute('aria-expanded')).toBe('false');
-    expect(panel.hidden).toBe(true);
-    toggle.click();
-    expect(panel.hidden).toBe(false);
-
-    key(toggle, 'Escape');
-    expect(panel.hidden).toBe(true);
-    available = 600;
-    resize();
-    expect(toggle.hidden).toBe(true);
-    expect(panel.hidden).toBe(false);
-    expect(document.activeElement).toBe(list.querySelector('a'));
-    expect(menu.hasAttribute('data-menu-measuring')).toBe(false);
-  } finally {
-    globalThis.ResizeObserver = oldResizeObserver;
-  }
-});
+  },
+);

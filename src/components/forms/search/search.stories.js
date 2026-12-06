@@ -12,6 +12,7 @@ import {
 import schema from './search.component.yml';
 import docs from './search.docs.js';
 import template from './search.twig';
+import '../../cta/cta.js';
 import './search.js';
 
 const widthControls = createContainerWidthControls({ componentName: 'Search' });

@@ -6,6 +6,10 @@
  # - cta__url: URL string for an anchor.
  # - cta__element: Use an anchor for navigation, a button for an action, or a span for presentational content.
  # - cta__button_type: Native type attribute for buttons. Defaults to button to prevent accidental form submission.
+ # - cta__controls: ID of the region that a disclosure button shows and hides.
+ # - cta__expanded: Open the controlled region when the disclosure behavior attaches.
+ # - cta__collapse: Hide the controlled region or keep it available to Find in page.
+ # - cta__close_on_escape: Close the controlled region on Escape and return focus to the button.
  # - cta__modifiers: BEM modifiers. The first primary, secondary, link, or clean modifier selects the visual style.
  # - cta__icon: Name of a decorative icon from the sprite.
  # - cta__icon_position: Position of the icon relative to the label.
@@ -36,6 +40,19 @@
 {% set cta__classes = cta__attributes.class|default([]) %}
 {% set cta__classes = cta__classes is iterable ? cta__classes : [cta__classes] %}
 {% set cta__extra_classes = cta__additional_classes|default([])|merge(cta__blockname ? [cta__base_class] : [])|merge(cta__classes) %}
+
+{% set cta__controls = cta__controls|default('')|trim %}
+{% if cta__element == 'button' and cta__controls is not same as('') %}
+  {% set cta__extra_classes = cta__extra_classes|merge(['js-cta']) %}
+  {% set cta__attributes = cta__attributes|merge({
+    'aria-controls': cta__controls,
+    'aria-expanded': 'true',
+    hidden: cta__attributes.hidden|default(true),
+    'data-cta-expanded': cta__expanded is same as(true) ? 'true' : 'false',
+    'data-cta-collapse': cta__collapse == 'until-found' ? 'until-found' : 'hidden',
+    'data-cta-close-on-escape': cta__close_on_escape is same as(true) ? 'true' : 'false',
+  }) %}
+{% endif %}
 
 {% set cta__href = null %}
 {% if cta__element == 'a' %}

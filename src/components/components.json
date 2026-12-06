@@ -2246,6 +2246,44 @@
           "default": "button"
         },
         {
+          "name": "cta__close_on_escape",
+          "type": [
+            "boolean",
+            "null"
+          ],
+          "title": "Close on Escape",
+          "description": "Close the controlled region on Escape and return focus to the button.",
+          "required": false,
+          "default": false
+        },
+        {
+          "name": "cta__collapse",
+          "type": [
+            "string",
+            "null"
+          ],
+          "title": "Collapse mode",
+          "description": "Hide the controlled region or keep it available to Find in page.",
+          "required": false,
+          "enum": [
+            "hidden",
+            "until-found",
+            null
+          ],
+          "default": "hidden"
+        },
+        {
+          "name": "cta__controls",
+          "type": [
+            "string",
+            "null"
+          ],
+          "title": "Controlled region",
+          "description": "ID of the region that a disclosure button shows and hides.",
+          "required": false,
+          "default": null
+        },
+        {
           "name": "cta__element",
           "type": [
             "string",
@@ -2261,6 +2299,17 @@
             null
           ],
           "default": "a"
+        },
+        {
+          "name": "cta__expanded",
+          "type": [
+            "boolean",
+            "null"
+          ],
+          "title": "Initially expanded",
+          "description": "Open the controlled region when the disclosure behavior attaches.",
+          "required": false,
+          "default": false
         },
         {
           "name": "cta__icon",
@@ -2354,6 +2403,7 @@
       "includes": [
         "icon"
       ],
+      "behavior": "emulsifyCta",
       "docs": "src/components/cta/cta.docs.js"
     },
     {

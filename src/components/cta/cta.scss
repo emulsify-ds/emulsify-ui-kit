@@ -94,3 +94,7 @@
   block-size: space(20);
   fill: currentColor;
 }
+
+.js-cta[hidden] {
+  display: none;
+}

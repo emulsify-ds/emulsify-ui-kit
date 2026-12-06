@@ -114,6 +114,54 @@ test('leaves the new-tab attributes off native buttons', () => {
   expect(action.textContent.trim()).toBe('Apply');
 });
 
+test('renders a hidden disclosure button with an initially readable region', () => {
+  const action = renderCTA({
+    cta__element: 'button',
+    cta__text: 'Details',
+    cta__controls: ' details ',
+    cta__expanded: true,
+    cta__collapse: 'until-found',
+    cta__close_on_escape: true,
+    cta__base_class: 'disclosure',
+    cta__attributes: {
+      class: 'custom',
+      hidden: 'hidden',
+      'aria-expanded': 'false',
+    },
+  });
+
+  expect(action.classList).toContain('js-cta');
+  expect(action.classList).toContain('disclosure');
+  expect(action.classList).toContain('custom');
+  expect(action.getAttribute('hidden')).toBe('hidden');
+  expect(action.getAttribute('aria-controls')).toBe('details');
+  expect(action.getAttribute('aria-expanded')).toBe('true');
+  expect(action.dataset.ctaExpanded).toBe('true');
+  expect(action.dataset.ctaCollapse).toBe('until-found');
+  expect(action.dataset.ctaCloseOnEscape).toBe('true');
+});
+
+test.each([
+  ['a', 'details'],
+  ['span', 'details'],
+  ['button', ' '],
+])('leaves disclosure markup off %s with controls %s', (element, controls) => {
+  const action = renderCTA({
+    cta__element: element,
+    cta__controls: controls,
+    cta__expanded: true,
+    cta__collapse: 'until-found',
+    cta__close_on_escape: true,
+    cta__attributes: { 'aria-controls': 'external' },
+  });
+
+  expect(action.classList).not.toContain('js-cta');
+  expect(action.getAttribute('aria-controls')).toBe('external');
+  expect(action.hasAttribute('aria-expanded')).toBe(false);
+  expect(action.hasAttribute('hidden')).toBe(false);
+  expect(action.dataset.ctaExpanded).toBeUndefined();
+});
+
 test('uses the content slot variable in place of the action label', () => {
   const action = renderCTA({
     cta__text: 'Fallback label',

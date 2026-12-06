@@ -9,7 +9,8 @@ import { createTwigTestRenderer } from '../../../helpers/twig.js';
 const { loadTemplate } = createTwigTestRenderer();
 const template = loadTemplate('emulsify-ui-kit:search');
 
-let behavior;
+let searchBehavior;
+let ctaBehavior;
 
 function render(props = {}) {
   document.body.innerHTML = template.render(props);
@@ -20,7 +21,9 @@ beforeAll(async () => {
   globalThis.Drupal = { behaviors: {} };
   globalThis.once = once;
   await import('../../../../src/components/forms/search/search.js');
-  behavior = globalThis.Drupal.behaviors.emulsifySearch;
+  await import('../../../../src/components/cta/cta.js');
+  searchBehavior = Drupal.behaviors.emulsifySearch;
+  ctaBehavior = Drupal.behaviors.emulsifyCta;
 });
 
 afterAll(() => {
@@ -63,38 +66,79 @@ test('allows a visually hidden label and a Drupal form override', () => {
   );
 });
 
-test('keeps the form in its landmark and restores focus on Escape', () => {
-  const search = render({ search__id: 'catalog', search__show_toggle: true });
-  const panel = search.querySelector('search');
-  const toggle = search.querySelector('.js-search__toggle');
-  const field = panel.querySelector('.js-search__input');
+describe.each(['CTA first', 'Search first'])('%s', (order) => {
+  const behaviors = () =>
+    order === 'CTA first'
+      ? [ctaBehavior, searchBehavior]
+      : [searchBehavior, ctaBehavior];
+  const attach = (context) => {
+    for (const behavior of behaviors()) behavior.attach(context);
+  };
+  const detach = (context) => {
+    for (const behavior of behaviors()) behavior.detach(context, {}, 'unload');
+  };
 
-  expect(toggle.hidden).toBe(true);
-  expect(panel.hidden).toBe(false);
-  expect(toggle.getAttribute('aria-controls')).toBe(panel.id);
-  behavior.attach(document);
-  behavior.attach(search);
-  expect(toggle.hidden).toBe(false);
-  expect(panel.hidden).toBe(true);
+  afterEach(() => detach(document));
 
-  toggle.click();
-  expect(toggle.getAttribute('aria-expanded')).toBe('true');
-  expect(panel.hidden).toBe(false);
-  expect(document.activeElement).toBe(field);
+  test('keeps the form in its landmark and restores focus on Escape', () => {
+    const search = render({ search__id: 'catalog', search__show_toggle: true });
+    const panel = search.querySelector('search');
+    const toggle = search.querySelector('.js-search__toggle');
+    const field = panel.querySelector('.js-search__input');
 
-  field.dispatchEvent(
-    new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }),
-  );
-  expect(toggle.getAttribute('aria-expanded')).toBe('false');
-  expect(panel.hidden).toBe(true);
-  expect(document.activeElement).toBe(toggle);
+    expect(toggle.hidden).toBe(true);
+    expect(panel.hidden).toBe(false);
+    expect(toggle.getAttribute('aria-controls')).toBe(panel.id);
+    attach(document);
+    attach(search);
+    expect(toggle.hidden).toBe(false);
+    expect(panel.hidden).toBe(true);
 
-  behavior.detach(search, {}, 'unload');
-  expect(toggle.hidden).toBe(true);
-  expect(panel.hidden).toBe(false);
-  behavior.attach(search);
-  toggle.click();
-  expect(panel.hidden).toBe(false);
+    toggle.click();
+    expect(toggle.getAttribute('aria-expanded')).toBe('true');
+    expect(panel.hidden).toBe(false);
+    expect(document.activeElement).toBe(field);
+
+    const escape = new KeyboardEvent('keydown', {
+      key: 'Escape',
+      bubbles: true,
+      cancelable: true,
+    });
+    let escaped = false;
+    const enclosingKeydown = () => {
+      escaped = true;
+    };
+    document.body.addEventListener('keydown', enclosingKeydown);
+    try {
+      field.dispatchEvent(escape);
+      expect(escape.defaultPrevented).toBe(true);
+      expect(escaped).toBe(false);
+    } finally {
+      document.body.removeEventListener('keydown', enclosingKeydown);
+    }
+    expect(toggle.getAttribute('aria-expanded')).toBe('false');
+    expect(panel.hidden).toBe(true);
+    expect(document.activeElement).toBe(toggle);
+
+    detach(search);
+    expect(toggle.hidden).toBe(true);
+    expect(panel.hidden).toBe(false);
+    attach(search);
+    toggle.click();
+    expect(panel.hidden).toBe(false);
+  });
+
+  test('focuses a search field in caller-supplied markup', () => {
+    const search = render({
+      search__id: 'catalog',
+      search__show_toggle: true,
+      search__form_content:
+        '<form><label>Catalog <input type="search"></label></form>',
+    });
+    attach(search);
+    search.querySelector('.js-search__toggle').click();
+    expect(document.activeElement).toBe(search.querySelector('input'));
+  });
 });
 
 test('does not render a disclosure without a stable panel ID', () => {

@@ -4,8 +4,9 @@
  * Menus opt in with data-menu-collapse-on-overflow. The behavior measures
  * .js-menu__list within .js-menu__root-panel and updates .js-menu__toggle.
  * It writes data-menu-measuring during measurement and data-menu-mode on
- * a layout change. It updates aria-expanded and keeps keyboard focus on a
- * visible control while Menu Toggle handles disclosure events.
+ * a layout change. It asks CTA to set the root panel state with
+ * emulsify:set-expanded and keeps keyboard focus on a visible control.
+ * The emulsify:toggle listener hides the inline root button if CTA attaches later.
  * Drupal.behaviors.emulsifyMainNav uses once() to own one observer per menu.
  */
 
@@ -42,6 +43,28 @@ Drupal.behaviors.emulsifyMainNav = (
     }
 
     /**
+     * Shows the root button in compact mode and asks CTA to fit the panel to the mode.
+     *
+     * @param {HTMLElement} toggle - The button controlling the root panel.
+     * @param {boolean} inline - Whether the menu fits inline.
+     */
+    function syncRootToggle(toggle, inline) {
+      // A close caused by resizing keeps its submenus open while the root is hidden.
+      if (inline && !toggle.hidden) toggle.hidden = true;
+      if (toggle.getAttribute('aria-expanded') !== String(inline)) {
+        toggle.dispatchEvent(
+          new CustomEvent('emulsify:set-expanded', {
+            detail: { expanded: inline },
+          }),
+        );
+      }
+      // Leave the server fallback alone when CTA has yet to apply the request.
+      if (!inline && toggle.getAttribute('aria-expanded') === 'false') {
+        toggle.hidden = false;
+      }
+    }
+
+    /**
      * Fits a menu to its container while retaining usable keyboard focus.
      *
      * @param {HTMLElement} menu - The navigation instance to measure.
@@ -63,9 +86,7 @@ Drupal.behaviors.emulsifyMainNav = (
 
       const active = menu.ownerDocument.activeElement;
       menu.dataset.menuMode = mode;
-      toggle.hidden = mode === 'inline';
-      toggle.setAttribute('aria-expanded', String(mode === 'inline'));
-      panel.hidden = mode === 'compact';
+      syncRootToggle(toggle, mode === 'inline');
 
       // Move focus when the active control is about to leave the tab sequence.
       if (mode === 'compact' && panel.contains(active)) {
@@ -101,6 +122,23 @@ Drupal.behaviors.emulsifyMainNav = (
            * @param {Element} menu - The newly processed navigation instance.
            */
           (menu) => {
+            /**
+             * Keeps an inline root panel open when CTA attaches after Main.
+             *
+             * @param {CustomEvent} event - A notification from CTA.
+             */
+            const keepInlinePanelOpen = (event) => {
+              const toggle = event.target;
+              if (
+                menu.dataset.menuMode !== 'inline' ||
+                toggle.parentElement !== menu ||
+                !toggle.matches('.js-menu__toggle')
+              ) {
+                return;
+              }
+              syncRootToggle(toggle, true);
+            };
+            menu.addEventListener('emulsify:toggle', keepInlinePanelOpen);
             const observer = new ResizeObserver(
               /**
                * Refits navigation when its available width changes.
@@ -126,6 +164,10 @@ Drupal.behaviors.emulsifyMainNav = (
               () => {
                 observer.disconnect();
                 fonts?.removeEventListener?.('loadingdone', onFontsLoaded);
+                menu.removeEventListener(
+                  'emulsify:toggle',
+                  keepInlinePanelOpen,
+                );
               },
             );
           },

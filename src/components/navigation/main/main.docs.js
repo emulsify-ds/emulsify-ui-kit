@@ -20,7 +20,7 @@ The navigation is a list of links. A parent with a destination keeps its link an
 
 ## Variants
 
-The menu measures its inline links against its available width. When the links cannot fit, it switches to a compact layout behind a Menu button.
+The menu measures its inline links against its available width. When the links cannot fit, it switches to a compact layout behind a Menu button. Main Navigation requests the root panel’s state through CTA’s disclosure events when the layout changes.
 
 ## Accessibility
 
@@ -46,7 +46,7 @@ Choose short names that describe the destinations. Give each top-level category 
 
 Pass the CMS attribute map with \`main__attributes: attributes.toArray()\` and isolate the component's context with \`with_context: false\`.
 
-Pass a unique \`main__id\` when rendering multiple instances and set \`main__items\` to the plain menu tree from the preprocess example in Base Navigation. Supply an id or key for each item to keep its submenu ID stable when items are reordered. Drupal attaches the Base and Main scripts and styles when Main renders by component ID.
+Pass a unique \`main__id\` when rendering multiple instances and set \`main__items\` to the plain menu tree from the preprocess example in Base Navigation. Supply an id or key for each item to keep its submenu ID stable when items are reordered. Drupal attaches the Base, Main, and CTA libraries through their component IDs.
 
 \`\`\`twig
 {{ include('emulsify-ui-kit:main', {
@@ -60,7 +60,7 @@ Pass a unique \`main__id\` when rendering multiple instances and set \`main__ite
 
 ### WordPress
 
-Prepare a nested menu tree using the same plain item shape as Base Navigation. Use a stable ID per submenu. [Load component behaviors in WordPress](https://github.com/emulsify-ds/emulsify-ui-kit#load-component-behaviors-outside-drupal)
+Prepare a nested menu tree using the same plain item shape as Base Navigation. Use a stable ID per submenu. Load the built CTA, Base, and Main scripts after the behavior shim. [Load component behaviors in WordPress](https://github.com/emulsify-ds/emulsify-ui-kit#load-component-behaviors-outside-drupal)
 
 \`\`\`twig
 {{ include('emulsify-ui-kit:main', {

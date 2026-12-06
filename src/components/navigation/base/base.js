@@ -1,16 +1,17 @@
 /**
- * @file Manages .js-menu disclosures and their .js-menu__toggle buttons.
+ * @file Coordinates CTA disclosures in .js-menu navigation.
  *
- * Native buttons drive aria-expanded and the panel identified by aria-controls.
+ * The .js-menu__toggle hooks identify disclosures owned by this menu.
  * Escape closes the nearest open disclosure and returns focus to its button.
- * data-menu-toggle distinguishes root and submenu actions, while
- * data-menu-collapse-on-overflow hands the root control to Main Navigation.
- * Drupal.behaviors.emulsifyMenu uses separate once() keys for menus and toggles.
+ * Leaving the menu clears open panels, and closing a branch resets its
+ * descendants through emulsify:set-expanded. The emulsify:toggle event keeps
+ * .js-menu__fallback-label in sync when CTA attaches. Drupal.behaviors.emulsifyMenu
+ * uses the emulsify-menu once key and restores fallback labels on unload.
  */
 
 Drupal.behaviors.emulsifyMenu = (
   /**
-   * Creates the menu disclosure behavior and its listener registry.
+   * Creates the behavior and keeps listener cleanup private.
    *
    * @returns {object} The Drupal attachment and cleanup methods.
    */
@@ -18,7 +19,6 @@ Drupal.behaviors.emulsifyMenu = (
     const menuSelector = '.js-menu';
     const toggleSelector = '.js-menu__toggle';
     const behaviorId = 'emulsify-menu';
-    const toggleId = 'emulsify-menu-toggle';
     const listeners = new WeakMap();
 
     /**
@@ -67,48 +67,28 @@ Drupal.behaviors.emulsifyMenu = (
     }
 
     /**
-     * Synchronizes the disclosure button and its panel.
+     * Requests that CTA close a disclosure.
      *
-     * @param {Element} menu - The owning menu.
-     * @param {Element} toggle - The button whose panel should change.
-     * @param {boolean} expanded - Whether to show the panel.
+     * @param {HTMLElement} toggle - The disclosure button.
      */
-    function setExpanded(menu, toggle, expanded) {
-      const panel = panelFor(menu, toggle);
-      if (!panel) return;
-
-      toggle.setAttribute('aria-expanded', String(expanded));
-      panel.hidden = !expanded;
-      if (!expanded) {
-        // Reset descendant disclosures so they start closed when reopened.
-        for (const child of togglesFor(menu)) {
-          if (panel.contains(child)) {
-            child.setAttribute('aria-expanded', 'false');
-            const childPanel = panelFor(menu, child);
-            if (childPanel) childPanel.hidden = true;
-          }
-        }
-      }
+    function close(toggle) {
+      toggle.dispatchEvent(
+        new CustomEvent('emulsify:set-expanded', {
+          detail: { expanded: false },
+        }),
+      );
     }
 
     /**
-     * Prepares a callback for one level of disclosure.
+     * Finds the label that serves as the unenhanced alternative to a toggle.
      *
-     * @param {Element} menu - The menu whose panel may need closing.
-     * @param {string} type - The data-menu-toggle value to close.
-     * @returns {Function} A callback that closes a matching button's panel.
+     * @param {Element} toggle - The enhanced disclosure button.
+     * @returns {Element|null} The fallback label when the markup supplies one.
      */
-    function close(menu, type) {
-      /**
-       * Closes an available toggle at the requested level.
-       *
-       * @param {HTMLElement} toggle - A candidate disclosure button.
-       */
-      return (toggle) => {
-        if (toggle.dataset.menuToggle === type && !toggle.hidden) {
-          setExpanded(menu, toggle, false);
-        }
-      };
+    function fallbackLabelFor(toggle) {
+      return toggle.parentElement.querySelector(
+        ':scope > .js-menu__fallback-label',
+      );
     }
 
     /**
@@ -121,27 +101,35 @@ Drupal.behaviors.emulsifyMenu = (
       listeners.set(menu, controller);
       const options = { signal: controller.signal };
 
+      // CTA may attach either before or after this behavior.
+      for (const toggle of togglesFor(menu)) {
+        const label = fallbackLabelFor(toggle);
+        if (label && !toggle.hidden) label.hidden = true;
+      }
       menu.addEventListener(
-        'click',
+        'emulsify:toggle',
         /**
-         * Handles native button activation even when it starts on an icon.
+         * Hides the fallback label and resets branches of a closed panel.
          *
-         * @param {MouseEvent} event - A click that reached the menu.
+         * @param {CustomEvent} event - The notification from CTA.
          */
         (event) => {
-          const toggle = event.target.closest?.(toggleSelector);
+          const toggle = event.target;
           if (
-            !toggle ||
-            toggle.hidden ||
-            toggle.closest(menuSelector) !== menu
+            !toggle.matches?.(toggleSelector) ||
+            toggle.closest(menuSelector) !== menu ||
+            toggle.hidden
           ) {
             return;
           }
-          setExpanded(
-            menu,
-            toggle,
-            toggle.getAttribute('aria-expanded') !== 'true',
-          );
+          const label = fallbackLabelFor(toggle);
+          if (label) label.hidden = true;
+          const { expanded, region } = event.detail;
+          if (!expanded) {
+            for (const child of togglesFor(menu).reverse()) {
+              if (region.contains(child)) close(child);
+            }
+          }
         },
         options,
       );
@@ -165,27 +153,20 @@ Drupal.behaviors.emulsifyMenu = (
                * Locates an open toggle that owns the focused control.
                *
                * @param {HTMLElement} toggle - A candidate disclosure button.
-               * @returns {boolean|undefined} Whether focus is on the toggle or within its panel.
+               * @returns {boolean} Whether focus is on the toggle or within its panel.
                */
-              (toggle) => {
-                if (
-                  toggle.hidden ||
-                  toggle.getAttribute('aria-expanded') !== 'true'
-                ) {
-                  return false;
-                }
-                return (
-                  toggle === event.target ||
-                  panelFor(menu, toggle)?.contains(event.target)
-                );
-              },
+              (toggle) =>
+                !toggle.hidden &&
+                toggle.getAttribute('aria-expanded') === 'true' &&
+                (toggle === event.target ||
+                  panelFor(menu, toggle)?.contains(event.target)),
             );
           if (!openToggle) return;
 
           event.preventDefault();
           // Leave ancestor handlers alone so one key closes one disclosure.
           event.stopPropagation();
-          setExpanded(menu, openToggle, false);
+          close(openToggle);
           openToggle.focus();
         },
         options,
@@ -201,66 +182,26 @@ Drupal.behaviors.emulsifyMenu = (
         (event) => {
           if (!event.relatedTarget || menu.contains(event.relatedTarget))
             return;
-          const toggles = togglesFor(menu);
-          toggles.forEach(close(menu, 'submenu'));
-          toggles.forEach(close(menu, 'root'));
+          for (const toggle of togglesFor(menu).reverse()) {
+            if (!toggle.hidden) close(toggle);
+          }
         },
         options,
       );
     }
 
-    /**
-     * Finds the label that serves as the unenhanced alternative to a toggle.
-     *
-     * @param {Element} toggle - The enhanced disclosure button.
-     * @returns {Element|null} The fallback label when the markup supplies one.
-     */
-    function fallbackLabelFor(toggle) {
-      return toggle.parentElement.querySelector('.js-menu__fallback-label');
-    }
-
     return {
       /**
-       * Initializes each menu and each newly added toggle exactly once.
+       * Adds delegated listeners once per menu.
        *
        * @param {Document|DocumentFragment|Element} context - The Drupal attachment subtree.
        */
       attach(context) {
-        menusIn(context).forEach(
-          /**
-           * Attaches shared listeners and processes unseen controls.
-           *
-           * @param {Element} menu - The affected menu.
-           */
-          (menu) => {
-            once(behaviorId, [menu]).forEach(attachListeners);
-            once(toggleId, togglesFor(menu)).forEach(
-              /**
-               * Activates a toggle after confirming it owns a panel.
-               *
-               * @param {HTMLElement} toggle - The newly processed button.
-               */
-              (toggle) => {
-                if (!panelFor(menu, toggle)) return;
-                // Leave the responsive root toggle to the overflow behavior.
-                if (
-                  toggle.dataset.menuToggle === 'root' &&
-                  menu.hasAttribute('data-menu-collapse-on-overflow')
-                ) {
-                  return;
-                }
-                setExpanded(menu, toggle, false);
-                toggle.hidden = false;
-                const label = fallbackLabelFor(toggle);
-                if (label) label.hidden = true;
-              },
-            );
-          },
-        );
+        once(behaviorId, [...menusIn(context)]).forEach(attachListeners);
       },
 
       /**
-       * Restores the static menu when Drupal unloads its markup.
+       * Restores static labels when Drupal unloads a menu.
        *
        * @param {Document|DocumentFragment|Element} context - The subtree being detached.
        * @param {object} settings - The Drupal settings supplied with detach.
@@ -279,26 +220,17 @@ Drupal.behaviors.emulsifyMenu = (
         );
         once.remove(behaviorId, menus).forEach(
           /**
-           * Removes delegated listeners and clears toggle initialization markers.
+           * Removes delegated listeners and exposes fallback labels.
            *
            * @param {Element} menu - An enhanced menu being unloaded.
            */
           (menu) => {
             listeners.get(menu)?.abort();
             listeners.delete(menu);
-            once.remove(toggleId, togglesFor(menu)).forEach(
-              /**
-               * Reveals the static content so a later attachment can start fresh.
-               *
-               * @param {HTMLElement} toggle - The enhanced toggle being unloaded.
-               */
-              (toggle) => {
-                setExpanded(menu, toggle, true);
-                toggle.hidden = true;
-                const label = fallbackLabelFor(toggle);
-                if (label) label.hidden = false;
-              },
-            );
+            for (const toggle of togglesFor(menu)) {
+              const label = fallbackLabelFor(toggle);
+              if (label) label.hidden = false;
+            }
           },
         );
       },

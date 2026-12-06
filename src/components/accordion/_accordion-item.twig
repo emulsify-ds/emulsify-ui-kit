@@ -45,11 +45,9 @@
         cta__icon: 'chevron-down',
         cta__icon_position: 'right',
         cta__additional_classes: ['js-accordion__toggle'],
-        cta__attributes: {
-          'aria-controls': panel_id,
-          'aria-expanded': 'true',
-          hidden: 'hidden',
-        },
+        cta__controls: panel_id,
+        cta__collapse: 'until-found',
+        cta__attributes: { hidden: 'hidden' },
       }, with_context: false) }}
     {% endset %}
     {{ include('emulsify-ui-kit:heading', {

@@ -3,9 +3,9 @@
  * .js-header__nav-drawer in a .js-header. Reads --header-menu-mode from
  * .js-header__bar and waits for data-offcanvas-ready on .js-header__drawer.
  * Coordinates .js-offcanvas__dialog and .js-offcanvas__trigger with the
- * .js-main-nav disclosure, including .js-menu__root-panel and
- * .js-menu__toggle, to preserve keyboard focus and ARIA state on layout
- * changes. Drupal.behaviors and once() give each header one observer pair
+ * .js-main-nav disclosure via its .js-menu__toggle and the emulsify:toggle
+ * and emulsify:set-expanded events to preserve keyboard focus and ARIA state
+ * on layout changes. Drupal.behaviors and once() give each header one observer pair
  * and an unload callback.
  */
 
@@ -50,7 +50,6 @@ Drupal.behaviors.emulsifyHeader =
         return;
 
       const primary = menu.querySelector('.js-main-nav');
-      const panel = primary?.querySelector(':scope > .js-menu__root-panel');
       const toggle = primary?.querySelector(':scope > .js-menu__toggle');
 
       /**
@@ -78,17 +77,40 @@ Drupal.behaviors.emulsifyHeader =
       }
 
       /**
+       * Keeps the root panel open behind the drawer's own disclosure button.
+       */
+      function openDrawerMenu() {
+        if (!toggle.hidden) toggle.hidden = true;
+        if (toggle.getAttribute('aria-expanded') !== 'true') {
+          toggle.dispatchEvent(
+            new CustomEvent('emulsify:set-expanded', {
+              detail: { expanded: true },
+            }),
+          );
+        }
+      }
+
+      /**
+       * Keeps the drawer's root panel open when CTA attaches after Header.
+       *
+       * @param {CustomEvent} event - A notification from CTA.
+       */
+      function keepDrawerMenuOpen(event) {
+        if (event.target === toggle && menu.parentElement === target) {
+          openDrawerMenu();
+        }
+      }
+
+      /**
        * Gives the drawer the live menu while preserving child disclosures.
        */
       function moveToDrawer() {
-        if (primary && panel && toggle) {
+        if (primary && toggle) {
           // The dialog supplies its own Menu button. Keep child disclosures.
           Drupal.behaviors.emulsifyMainNav?.detach(primary, {}, 'unload');
           delete primary.dataset.menuCollapseOnOverflow;
           delete primary.dataset.menuMode;
-          panel.hidden = false;
-          toggle.hidden = true;
-          toggle.setAttribute('aria-expanded', 'true');
+          openDrawerMenu();
         }
 
         // Move the existing nodes to retain submenu state and handlers.
@@ -157,6 +179,7 @@ Drupal.behaviors.emulsifyHeader =
       resize.observe(header);
       const readiness = new MutationObserver(update);
       readiness.observe(drawer, { attributeFilter: ['data-offcanvas-ready'] });
+      header.addEventListener('emulsify:toggle', keepDrawerMenuOpen);
       update();
 
       cleanups.set(
@@ -165,6 +188,7 @@ Drupal.behaviors.emulsifyHeader =
         () => {
           resize.disconnect();
           readiness.disconnect();
+          header.removeEventListener('emulsify:toggle', keepDrawerMenuOpen);
           // Skip reattaching Main Navigation while Drupal is unloading the header.
           if (menu.parentElement === target) moveHome(false);
         },

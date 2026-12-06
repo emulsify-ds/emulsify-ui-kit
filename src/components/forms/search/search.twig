@@ -72,11 +72,8 @@
       cta__icon: 'search',
       cta__modifiers: ['clean'],
       cta__additional_classes: [search__base_class ~ '__toggle', 'js-search__toggle'],
-      cta__attributes: {
-        'aria-controls': search__id,
-        'aria-expanded': 'true',
-        hidden: true,
-      },
+      cta__controls: search__id,
+      cta__close_on_escape: true,
     }, with_context: false) }}
   {% endif %}
   {% set search__panel_attributes = {

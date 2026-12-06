@@ -39,11 +39,13 @@ function render() {
 beforeAll(async () => {
   globalThis.Drupal = { behaviors: {} };
   globalThis.once = once;
+  await import('../../../../src/components/cta/cta.js');
   await import('../../../../src/components/navigation/base/base.js');
 });
 
 afterEach(() => {
   Drupal.behaviors.emulsifyMenu.detach(document, {}, 'unload');
+  Drupal.behaviors.emulsifyCta.detach(document, {}, 'unload');
   document.body.replaceChildren();
 });
 
@@ -124,46 +126,67 @@ test('identifies an unlinked current page and keeps the active trail', () => {
   ).toBe('Current page');
 });
 
-test('isolates root and submenu state and restores the readable fallback on unload', () => {
-  const menu = render();
-  const rootToggle = menu.querySelector('[data-menu-toggle="root"]');
-  const submenuToggle = menu.querySelector('[data-menu-toggle="submenu"]');
-  const rootPanel = panelFor(rootToggle);
-  const submenu = panelFor(submenuToggle);
-  const fallbackLabel = menu.querySelector('.js-menu__fallback-label');
-  const behavior = Drupal.behaviors.emulsifyMenu;
+test.each([true, false])(
+  'isolates root and submenu state and restores the fallback with CTA first: %s',
+  (ctaFirst) => {
+    const menu = render();
+    const rootToggle = menu.querySelector('[data-menu-toggle="root"]');
+    const submenuToggle = menu.querySelector('[data-menu-toggle="submenu"]');
+    const rootPanel = panelFor(rootToggle);
+    const submenu = panelFor(submenuToggle);
+    const fallbackLabel = menu.querySelector('.js-menu__fallback-label');
+    const behavior = Drupal.behaviors.emulsifyMenu;
+    const cta = Drupal.behaviors.emulsifyCta;
 
-  behavior.attach(menu);
-  behavior.attach(menu);
-  expect(rootToggle.hidden).toBe(false);
-  expect(rootToggle.getAttribute('aria-expanded')).toBe('false');
-  expect(rootPanel.hidden).toBe(true);
-  expect(fallbackLabel.hidden).toBe(true);
+    const order = ctaFirst ? [cta, behavior] : [behavior, cta];
+    for (const instance of order) {
+      instance.attach(menu);
+      instance.attach(menu);
+    }
+    expect(rootToggle.hidden).toBe(false);
+    expect(rootToggle.getAttribute('aria-expanded')).toBe('false');
+    expect(rootPanel.hidden).toBe(true);
+    expect(fallbackLabel.hidden).toBe(true);
 
-  rootToggle.click();
-  submenuToggle.click();
-  expect(rootToggle.getAttribute('aria-expanded')).toBe('true');
-  expect(submenuToggle.getAttribute('aria-expanded')).toBe('true');
-  expect(rootPanel.hidden).toBe(false);
-  expect(submenu.hidden).toBe(false);
+    rootToggle.click();
+    submenuToggle.click();
+    expect(rootToggle.getAttribute('aria-expanded')).toBe('true');
+    expect(submenuToggle.getAttribute('aria-expanded')).toBe('true');
+    expect(rootPanel.hidden).toBe(false);
+    expect(submenu.hidden).toBe(false);
 
-  const childLink = submenu.querySelector('a');
-  childLink.focus();
-  const escape = new KeyboardEvent('keydown', {
-    key: 'Escape',
-    bubbles: true,
-    cancelable: true,
-  });
-  childLink.dispatchEvent(escape);
-  expect(escape.defaultPrevented).toBe(true);
-  expect(document.activeElement).toBe(submenuToggle);
-  expect(submenu.hidden).toBe(true);
-  expect(rootPanel.hidden).toBe(false);
+    const childLink = submenu.querySelector('a');
+    childLink.focus();
+    const escape = new KeyboardEvent('keydown', {
+      key: 'Escape',
+      bubbles: true,
+      cancelable: true,
+    });
+    childLink.dispatchEvent(escape);
+    expect(escape.defaultPrevented).toBe(true);
+    expect(document.activeElement).toBe(submenuToggle);
+    expect(submenu.hidden).toBe(true);
+    expect(rootPanel.hidden).toBe(false);
 
-  behavior.detach(menu, {}, 'unload');
-  expect(rootToggle.hidden).toBe(true);
-  expect(submenuToggle.hidden).toBe(true);
-  expect(fallbackLabel.hidden).toBe(false);
-  expect(rootPanel.hidden).toBe(false);
-  expect(submenu.hidden).toBe(false);
-});
+    submenuToggle.click();
+    rootToggle.click();
+    expect(rootPanel.hidden).toBe(true);
+    expect(submenu.hidden).toBe(true);
+    rootToggle.click();
+    expect(rootPanel.hidden).toBe(false);
+    expect(submenu.hidden).toBe(true);
+
+    const outside = document.createElement('button');
+    document.body.append(outside);
+    rootToggle.focus();
+    outside.focus();
+    expect(rootPanel.hidden).toBe(true);
+
+    for (const instance of order) instance.detach(menu, {}, 'unload');
+    expect(rootToggle.hidden).toBe(true);
+    expect(submenuToggle.hidden).toBe(true);
+    expect(fallbackLabel.hidden).toBe(false);
+    expect(rootPanel.hidden).toBe(false);
+    expect(submenu.hidden).toBe(false);
+  },
+);

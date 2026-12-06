@@ -19,7 +19,7 @@ The form is visible by default. Set \`search__show_toggle\` with a unique \`sear
 
 ## Accessibility
 
-A native label names the input, including when the label is visually hidden. The disclosure moves focus to the input on open. Escape closes the form and restores focus to the disclosure button. The form remains usable without JavaScript.
+A native label names the input, including when the label is visually hidden. CTA opens and closes the disclosure. Search focuses the input when CTA opens the panel. Escape closes the form and restores focus to the disclosure button. The form remains usable without JavaScript.
 
 Give each search landmark a distinct name when using several on one page. When present, the disclosure uses \`aria-expanded\` and points to its pane with \`aria-controls\`. The native search input and submit control remain in normal keyboard order. Keep the search endpoint available without the disclosure enhancement.
 
