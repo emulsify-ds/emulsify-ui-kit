@@ -511,6 +511,11 @@
           "dependency": []
         },
         {
+          "name": "footer",
+          "structure": "components",
+          "dependency": ["logo", "navigation/base", "navigation/social"]
+        },
+        {
           "name": "forms",
           "structure": "components",
           "required": true,

@@ -1,0 +1,136 @@
+@use '../../base' as *;
+
+.footer {
+  border-block-start: var(--bw-sm) solid var(--clr-border);
+  color: var(--clr-body);
+  overflow-wrap: anywhere;
+  color-scheme: var(--clr-scheme);
+  background-color: var(--clr-background);
+}
+
+.footer__inner {
+  display: grid;
+  gap: space(24);
+
+  .container[data-component-width='full'] > & {
+    padding-inline: space(16);
+  }
+}
+
+.footer__primary,
+.footer__navigation-group,
+.footer__menus,
+.footer__link-list,
+.footer__legal,
+.footer__identifier {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+}
+
+.footer__primary,
+.footer__navigation-group {
+  gap: space(24);
+}
+
+.footer__primary,
+.footer__legal,
+.footer__identifier {
+  justify-content: space-between;
+}
+
+.footer__branding,
+.footer__navigation-group {
+  min-inline-size: 0;
+}
+
+.footer__navigation-group > * {
+  min-inline-size: 0;
+}
+
+.footer__branding {
+  display: grid;
+  gap: space(12);
+  max-inline-size: 32ch;
+}
+
+.footer__menus {
+  gap: space(16);
+}
+
+.footer__menu {
+  min-inline-size: 0;
+}
+
+.footer__link-list {
+  gap: space(4) space(16);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.footer__link {
+  display: inline-block;
+  min-inline-size: space(24);
+  max-inline-size: 100%;
+  min-block-size: space(24);
+}
+
+.footer__legal,
+.footer__identifier {
+  @include typography(body-s);
+
+  gap: space(8) space(24);
+  align-items: center;
+  padding-block-start: space(16);
+  border-block-start: var(--bw-sm) solid var(--clr-border);
+}
+
+.footer__description,
+.footer__legal > p,
+.footer__identifier > p {
+  margin: 0;
+}
+
+.footer[data-footer-layout='row'] .footer__menu-heading {
+  @include visually-hidden;
+}
+
+.footer[data-footer-layout='columns'] {
+  .footer__primary {
+    @include grid-tracks(3);
+  }
+
+  .footer__primary > :only-child {
+    grid-column: 1 / -1;
+  }
+
+  .footer__navigation-group {
+    @include grid-column(2);
+
+    display: grid;
+  }
+
+  .footer__menus {
+    display: grid;
+    gap: space(24);
+
+    @include breakpoint('md') {
+      grid-template-columns: repeat(
+        auto-fit,
+        minmax(min(100%, space(120)), 1fr)
+      );
+    }
+  }
+
+  .footer__menu-heading {
+    @include typography(h5);
+
+    margin: 0 0 space(8);
+    color: var(--clr-heading);
+  }
+
+  .footer__menu .footer__link-list {
+    display: grid;
+  }
+}

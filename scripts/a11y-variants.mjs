@@ -200,6 +200,13 @@ const storyStates = {
     }),
   ),
 
+  'components-footer--footer': {
+    label: 'columns with identifier',
+    args: 'footer__layout:columns;showIdentifier:!true',
+    variations: ['dark'],
+    expected: '.footer[data-footer-layout="columns"]:has(.footer__identifier)',
+  },
+
   'components-navigation-main--main': [
     {
       trigger: '.js-main-nav button[aria-expanded="false"]:not([hidden])',

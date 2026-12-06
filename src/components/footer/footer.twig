@@ -1,0 +1,195 @@
+{#
+ # Site branding, navigation, and policy information in a page footer.
+ #
+ # Props:
+ # - footer__layout: Arrange the branding and links in a row or in menu columns.
+ # - footer__logo__src: Public image URL for the site logo.
+ # - footer__logo__alt: Brand name for a static logo or destination name for a linked logo.
+ # - footer__logo__url: URL of the page the logo links to.
+ # - footer__logo__width: Intrinsic logo width in pixels.
+ # - footer__logo__height: Intrinsic logo height in pixels.
+ # - footer__text: Short plain-text description or address.
+ # - footer__menus: Link groups with headings, in reading order.
+ # - footer__nav_label: Accessible name for the footer menu landmark.
+ # - footer__menu_heading_level: Heading level for each menu in the page outline.
+ # - footer__social_items: Social media links with a title, a URL, and an optional icon name.
+ # - footer__social_label: Accessible name for the social navigation landmark.
+ # - footer__legal_text: Plain text for copyright or licensing information.
+ # - footer__legal_links: Links to site-wide policies and legal information.
+ # - footer__identifier_text: Plain text identifying the parent organization.
+ # - footer__identifier_url: Optional URL for the parent organization.
+ # - footer__identifier_links: Related policy or resource links for the parent organization.
+ # - footer__identifier_label: Accessible name for the identifier section.
+ # - footer__theme: Named theme for the footer. Omit both theme props to inherit.
+ # - footer__theme__variation: Color variation for the chosen theme. A variation alone uses Cast Iron.
+ # - footer__width: Maximum width of the content inside the footer.
+ # - footer__id: Optional stable page-unique ID for the footer.
+ # - footer__base_class: Replaces the component’s own BEM classes for theme styling.
+ # - footer__blockname: Nests the component under a parent BEM block and retains its base class.
+ # - footer__modifiers: BEM modifiers for the component.
+ # - footer__additional_classes: Extra class names for the component.
+ # - footer__attributes: Plain map of caller attributes for the outermost element.
+ #
+ # Slots:
+ # - footer__branding_content: Rendered replacement for Logo. The footer applies no prose formatting.
+ # - footer__navigation_content: Rendered replacement for the menu landmark. The footer applies no prose formatting.
+ # - footer__suffix_content: Rendered content after the footer rows. The footer applies no prose formatting.
+ #}
+{% import '@base/_url.twig' as urls %}
+
+{% set footer__base_class = footer__base_class|default('footer') %}
+{% set footer__attributes = footer__attributes|default([]) %}
+{% set footer__classes = footer__attributes.class|default([]) %}
+{% if footer__classes is not iterable %}
+  {% set footer__classes = [footer__classes] %}
+{% endif %}
+{% set footer__classes = footer__additional_classes|default([])|merge(footer__classes)|merge(footer__blockname ? [footer__base_class] : []) %}
+{% set footer__layout = footer__layout == 'columns' ? 'columns' : 'row' %}
+{% set footer__attributes = footer__attributes|merge({
+  class: bem(footer__base_class, footer__modifiers, footer__blockname, footer__classes),
+  id: footer__attributes.id|default(footer__id|default(null)),
+  'data-footer-layout': footer__layout,
+}) %}
+{% if footer__theme or footer__theme__variation %}
+  {% set footer__attributes = footer__attributes|merge({
+    'data-component-theme': footer__theme|default('cast-iron') ~ ' ' ~ (footer__theme__variation == 'dark' ? 'dark' : 'light'),
+  }) %}
+{% endif %}
+
+{% set logo %}
+  {% if footer__logo__src and footer__logo__alt %}
+    {{ include('emulsify-ui-kit:logo', {
+      logo__src: footer__logo__src,
+      logo__alt: footer__logo__alt,
+      logo__url: footer__logo__url|default(null),
+      logo__width: footer__logo__width|default(null),
+      logo__height: footer__logo__height|default(null),
+      logo__modifiers: ['footer'],
+    }, with_context: false) }}
+  {% endif %}
+{% endset %}
+{% set branding %}
+  {% block footer__branding_content %}{{ footer__branding_content ?? logo }}{% endblock %}
+{% endset %}
+
+{% set level = footer__menu_heading_level in [2, 3, 4, 5, 6] ? footer__menu_heading_level : 2 %}
+{% set menus %}
+  {% for menu in footer__menus ?? [] %}
+    {% set menu_links %}
+      {{ include('@components/footer/_footer-links.twig', {
+        footer__base_class: footer__base_class,
+        footer__link_items: menu.items|default([]),
+      }, with_context: false) }}
+    {% endset %}
+    {% if menu_links|trim %}
+      {% set footer__menu_attributes = { class: bem('menu', [], footer__base_class) } %}
+      <li {{ add_attributes(footer__menu_attributes) }}>
+        {% if menu.heading|default('')|trim %}
+          {% set footer__menu_heading_attributes = { class: bem('menu-heading', [], footer__base_class) } %}
+          <h{{ level }} {{ add_attributes(footer__menu_heading_attributes) }}>{{ menu.heading|e('html', null, true) }}</h{{ level }}>
+        {% endif %}
+        {{ menu_links }}
+      </li>
+    {% endif %}
+  {% endfor %}
+{% endset %}
+{% set menu_navigation %}
+  {% if menus|trim %}
+    {{ include('emulsify-ui-kit:base', {
+      base__label: footer__nav_label|default('Footer'),
+      base__base_class: footer__base_class ~ '__navigation',
+      base__list_attributes: { class: [footer__base_class ~ '__menus'] },
+      base__items_content: menus,
+    }, with_context: false) }}
+  {% endif %}
+{% endset %}
+{% set navigation %}
+  {% block footer__navigation_content %}{{ footer__navigation_content ?? menu_navigation }}{% endblock %}
+{% endset %}
+{% set social_links %}
+  {% if footer__social_items %}
+    {{ include('emulsify-ui-kit:social', {
+      social__label: footer__social_label|default('Social media'),
+      social__items: footer__social_items,
+    }, with_context: false) }}
+  {% endif %}
+{% endset %}
+
+{% set legal_links %}
+  {{ include('@components/footer/_footer-links.twig', {
+    footer__base_class: footer__base_class,
+    footer__link_items: footer__legal_links|default([]),
+  }, with_context: false) }}
+{% endset %}
+{% set identifier_url = footer__identifier_url|default('')|trim %}
+{% set suffix_content %}
+  {% block footer__suffix_content %}{{ footer__suffix_content }}{% endblock %}
+{% endset %}
+
+{% set content %}
+  {% if branding|trim or footer__text|default('')|trim or navigation|trim or social_links|trim %}
+    {% set footer__primary_attributes = { class: bem('primary', [], footer__base_class) } %}
+    <div {{ add_attributes(footer__primary_attributes) }}>
+      {% if branding|trim or footer__text|default('')|trim %}
+        {% set footer__branding_attributes = { class: bem('branding', [], footer__base_class) } %}
+        <div {{ add_attributes(footer__branding_attributes) }}>
+          {{ branding }}
+          {% if footer__text|default('')|trim %}
+            {% set footer__description_attributes = { class: bem('description', [], footer__base_class) } %}
+            <p {{ add_attributes(footer__description_attributes) }}>{{ footer__text|e('html', null, true) }}</p>
+          {% endif %}
+        </div>
+      {% endif %}
+      {% if navigation|trim or social_links|trim %}
+        {% set footer__navigation_group_attributes = { class: bem('navigation-group', [], footer__base_class) } %}
+        <div {{ add_attributes(footer__navigation_group_attributes) }}>
+          {{ navigation }}
+          {{ social_links }}
+        </div>
+      {% endif %}
+    </div>
+  {% endif %}
+  {% if footer__legal_text|default('')|trim or legal_links|trim %}
+    {% set footer__legal_attributes = { class: bem('legal', [], footer__base_class) } %}
+    <div {{ add_attributes(footer__legal_attributes) }}>
+      {% if footer__legal_text|default('')|trim %}<p>{{ footer__legal_text|e('html', null, true) }}</p>{% endif %}
+      {{ legal_links }}
+    </div>
+  {% endif %}
+  {% if footer__identifier_text|default('')|trim %}
+    {% set footer__identifier_attributes = {
+      class: bem('identifier', [], footer__base_class),
+      'aria-label': footer__identifier_label|default('Parent organization'),
+    } %}
+    <section {{ add_attributes(footer__identifier_attributes) }}>
+      <p>
+        {% if urls.is_safe(identifier_url, ['http', 'https']) == 'safe' %}
+          {% set footer__identifier_link_attributes = {
+            class: bem('link', [], footer__base_class),
+            href: identifier_url,
+          } %}
+          <a {{ add_attributes(footer__identifier_link_attributes) }}>{{ footer__identifier_text|e('html', null, true) }}</a>
+        {% else %}
+          {{ footer__identifier_text|e('html', null, true) }}
+        {% endif %}
+      </p>
+      {{ include('@components/footer/_footer-links.twig', {
+        footer__base_class: footer__base_class,
+        footer__link_items: footer__identifier_links|default([]),
+      }, with_context: false) }}
+    </section>
+  {% endif %}
+  {% if suffix_content|trim %}
+    {% set footer__suffix_attributes = { class: bem('suffix', [], footer__base_class) } %}
+    <div {{ add_attributes(footer__suffix_attributes) }}>{{ suffix_content }}</div>
+  {% endif %}
+{% endset %}
+
+<footer {{ add_attributes(footer__attributes) }}>
+  {{ include('@layout/container/container.twig', {
+    container__element: 'div',
+    container__width: footer__width in ['narrow', 'content', 'wide', 'full'] ? footer__width : 'wide',
+    container__inner__additional_classes: [footer__base_class ~ '__inner'],
+    container__content: content,
+  }, with_context: false) }}
+</footer>
