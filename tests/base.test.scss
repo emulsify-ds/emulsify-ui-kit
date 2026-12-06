@@ -3,6 +3,28 @@
 );
 @use '../src/base' as base;
 
+@include test.describe('status-accent()') {
+  @include test.it('uses the Base vocabulary and sets the named property') {
+    @include test.assert {
+      @include test.output {
+        @include base.status-accent('neutral', '--neutral');
+        @include base.status-accent('info', '--info');
+        @include base.status-accent('success', '--success');
+        @include base.status-accent('warning', '--warning');
+        @include base.status-accent('error', '--error');
+      }
+
+      @include test.expect {
+        --neutral: transparent;
+        --info: var(--clr-info);
+        --success: var(--clr-success);
+        --warning: var(--clr-warning);
+        --error: var(--clr-error);
+      }
+    }
+  }
+}
+
 @include test.describe('space()') {
   @include test.it('uses the spacing property with a rem fallback') {
     @include test.assert-equal(base.space(2), var(--space-2, 0.125rem));

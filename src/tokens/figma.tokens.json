@@ -1733,6 +1733,10 @@
       "error": {
         "value": "{color.role-palette.error}",
         "type": "color"
+      },
+      "on-error": {
+        "value": "{color.white}",
+        "type": "color"
       }
     },
     "typography": {
@@ -1897,6 +1901,10 @@
         "value": "{color-role.error}",
         "type": "color"
       },
+      "on-error": {
+        "value": "{color-role.on-error}",
+        "type": "color"
+      },
       "texture": {
         "value": "{theme-color.primary}",
         "type": "color",
@@ -1964,6 +1972,10 @@
       },
       "error": {
         "value": "{color.role-palette.error-dark}",
+        "type": "color"
+      },
+      "on-error": {
+        "value": "{color.white}",
         "type": "color"
       },
       "texture": {
@@ -2035,6 +2047,10 @@
         "value": "{color.role-palette.error}",
         "type": "color"
       },
+      "on-error": {
+        "value": "{color.white}",
+        "type": "color"
+      },
       "texture": {
         "value": "{theme-color.primary}",
         "type": "color",
@@ -2102,6 +2118,10 @@
       },
       "error": {
         "value": "{color.role-palette.error-dark}",
+        "type": "color"
+      },
+      "on-error": {
+        "value": "{color.white}",
         "type": "color"
       },
       "texture": {
@@ -2173,6 +2193,10 @@
         "value": "{color.role-palette.error}",
         "type": "color"
       },
+      "on-error": {
+        "value": "{color.white}",
+        "type": "color"
+      },
       "texture": {
         "value": "{theme-color.primary}",
         "type": "color",
@@ -2240,6 +2264,10 @@
       },
       "error": {
         "value": "{color.role-palette.error-dark}",
+        "type": "color"
+      },
+      "on-error": {
+        "value": "{color.white}",
         "type": "color"
       },
       "texture": {
@@ -2311,6 +2339,10 @@
         "value": "{color.role-palette.error}",
         "type": "color"
       },
+      "on-error": {
+        "value": "{color.white}",
+        "type": "color"
+      },
       "texture": {
         "value": "{theme-color.primary}",
         "type": "color",
@@ -2378,6 +2410,10 @@
       },
       "error": {
         "value": "{color.role-palette.error-dark}",
+        "type": "color"
+      },
+      "on-error": {
+        "value": "{color.white}",
         "type": "color"
       },
       "texture": {

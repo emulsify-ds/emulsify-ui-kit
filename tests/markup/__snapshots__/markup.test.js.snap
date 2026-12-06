@@ -615,6 +615,36 @@ exports[`Base/Colors BluePlate 1`] = `
           class="sb-token-card"
         >
           <strong>
+            on-error
+          </strong>
+          <code>
+            #ffffff
+          </code>
+          <span
+            aria-hidden="true"
+            class="sb-token-preview sb-token-preview--color"
+            style="--sb-token-value: var(--clr-on-error)"
+          />
+          <span>
+            1.55:1 contrast
+          </span>
+          <button
+            aria-label="Copy var(--clr-on-error)"
+            class="js-copy-trigger sb-copy-trigger"
+            data-usage="var(--clr-on-error)"
+            type="button"
+          >
+            <code
+              class="sb-custom-property-name"
+            >
+              var(--clr-on-error)
+            </code>
+          </button>
+        </li>
+        <li
+          class="sb-token-card"
+        >
+          <strong>
             texture
           </strong>
           <code>
@@ -1034,6 +1064,36 @@ exports[`Base/Colors BluePlate 1`] = `
               class="sb-custom-property-name"
             >
               var(--clr-error)
+            </code>
+          </button>
+        </li>
+        <li
+          class="sb-token-card"
+        >
+          <strong>
+            on-error
+          </strong>
+          <code>
+            #ffffff
+          </code>
+          <span
+            aria-hidden="true"
+            class="sb-token-preview sb-token-preview--color"
+            style="--sb-token-value: var(--clr-on-error)"
+          />
+          <span>
+            7.00:1 contrast
+          </span>
+          <button
+            aria-label="Copy var(--clr-on-error)"
+            class="js-copy-trigger sb-copy-trigger"
+            data-usage="var(--clr-on-error)"
+            type="button"
+          >
+            <code
+              class="sb-custom-property-name"
+            >
+              var(--clr-on-error)
             </code>
           </button>
         </li>
@@ -1487,6 +1547,36 @@ exports[`Base/Colors CastIron 1`] = `
           class="sb-token-card"
         >
           <strong>
+            on-error
+          </strong>
+          <code>
+            #ffffff
+          </code>
+          <span
+            aria-hidden="true"
+            class="sb-token-preview sb-token-preview--color"
+            style="--sb-token-value: var(--clr-on-error)"
+          />
+          <span>
+            1.00:1 contrast
+          </span>
+          <button
+            aria-label="Copy var(--clr-on-error)"
+            class="js-copy-trigger sb-copy-trigger"
+            data-usage="var(--clr-on-error)"
+            type="button"
+          >
+            <code
+              class="sb-custom-property-name"
+            >
+              var(--clr-on-error)
+            </code>
+          </button>
+        </li>
+        <li
+          class="sb-token-card"
+        >
+          <strong>
             texture
           </strong>
           <code>
@@ -1906,6 +1996,36 @@ exports[`Base/Colors CastIron 1`] = `
               class="sb-custom-property-name"
             >
               var(--clr-error)
+            </code>
+          </button>
+        </li>
+        <li
+          class="sb-token-card"
+        >
+          <strong>
+            on-error
+          </strong>
+          <code>
+            #ffffff
+          </code>
+          <span
+            aria-hidden="true"
+            class="sb-token-preview sb-token-preview--color"
+            style="--sb-token-value: var(--clr-on-error)"
+          />
+          <span>
+            14.29:1 contrast
+          </span>
+          <button
+            aria-label="Copy var(--clr-on-error)"
+            class="js-copy-trigger sb-copy-trigger"
+            data-usage="var(--clr-on-error)"
+            type="button"
+          >
+            <code
+              class="sb-custom-property-name"
+            >
+              var(--clr-on-error)
             </code>
           </button>
         </li>
@@ -2359,6 +2479,36 @@ exports[`Base/Colors PilotLight 1`] = `
           class="sb-token-card"
         >
           <strong>
+            on-error
+          </strong>
+          <code>
+            #ffffff
+          </code>
+          <span
+            aria-hidden="true"
+            class="sb-token-preview sb-token-preview--color"
+            style="--sb-token-value: var(--clr-on-error)"
+          />
+          <span>
+            1.07:1 contrast
+          </span>
+          <button
+            aria-label="Copy var(--clr-on-error)"
+            class="js-copy-trigger sb-copy-trigger"
+            data-usage="var(--clr-on-error)"
+            type="button"
+          >
+            <code
+              class="sb-custom-property-name"
+            >
+              var(--clr-on-error)
+            </code>
+          </button>
+        </li>
+        <li
+          class="sb-token-card"
+        >
+          <strong>
             texture
           </strong>
           <code>
@@ -2778,6 +2928,36 @@ exports[`Base/Colors PilotLight 1`] = `
               class="sb-custom-property-name"
             >
               var(--clr-error)
+            </code>
+          </button>
+        </li>
+        <li
+          class="sb-token-card"
+        >
+          <strong>
+            on-error
+          </strong>
+          <code>
+            #ffffff
+          </code>
+          <span
+            aria-hidden="true"
+            class="sb-token-preview sb-token-preview--color"
+            style="--sb-token-value: var(--clr-on-error)"
+          />
+          <span>
+            16.85:1 contrast
+          </span>
+          <button
+            aria-label="Copy var(--clr-on-error)"
+            class="js-copy-trigger sb-copy-trigger"
+            data-usage="var(--clr-on-error)"
+            type="button"
+          >
+            <code
+              class="sb-custom-property-name"
+            >
+              var(--clr-on-error)
             </code>
           </button>
         </li>
@@ -3231,6 +3411,36 @@ exports[`Base/Colors SeaSalt 1`] = `
           class="sb-token-card"
         >
           <strong>
+            on-error
+          </strong>
+          <code>
+            #ffffff
+          </code>
+          <span
+            aria-hidden="true"
+            class="sb-token-preview sb-token-preview--color"
+            style="--sb-token-value: var(--clr-on-error)"
+          />
+          <span>
+            1.12:1 contrast
+          </span>
+          <button
+            aria-label="Copy var(--clr-on-error)"
+            class="js-copy-trigger sb-copy-trigger"
+            data-usage="var(--clr-on-error)"
+            type="button"
+          >
+            <code
+              class="sb-custom-property-name"
+            >
+              var(--clr-on-error)
+            </code>
+          </button>
+        </li>
+        <li
+          class="sb-token-card"
+        >
+          <strong>
             texture
           </strong>
           <code>
@@ -3650,6 +3860,36 @@ exports[`Base/Colors SeaSalt 1`] = `
               class="sb-custom-property-name"
             >
               var(--clr-error)
+            </code>
+          </button>
+        </li>
+        <li
+          class="sb-token-card"
+        >
+          <strong>
+            on-error
+          </strong>
+          <code>
+            #ffffff
+          </code>
+          <span
+            aria-hidden="true"
+            class="sb-token-preview sb-token-preview--color"
+            style="--sb-token-value: var(--clr-on-error)"
+          />
+          <span>
+            11.14:1 contrast
+          </span>
+          <button
+            aria-label="Copy var(--clr-on-error)"
+            class="js-copy-trigger sb-copy-trigger"
+            data-usage="var(--clr-on-error)"
+            type="button"
+          >
+            <code
+              class="sb-custom-property-name"
+            >
+              var(--clr-on-error)
             </code>
           </button>
         </li>
