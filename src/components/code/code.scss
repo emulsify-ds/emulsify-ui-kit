@@ -1,6 +1,8 @@
 @use '../../base' as *;
 
 .code {
+  @include layer-surface;
+
   overflow-x: auto;
   max-inline-size: 100%;
   margin-block: 0;
@@ -9,11 +11,6 @@
   border-radius: var(--r-sm);
   line-height: line-height('normal');
   color: var(--clr-body);
-  background-color: color-mix(
-    in srgb,
-    var(--clr-border) 20%,
-    var(--clr-background)
-  );
 
   // stylelint-disable-next-line order/order -- Keep generated focus selectors after the base code rule.
   @include focus;

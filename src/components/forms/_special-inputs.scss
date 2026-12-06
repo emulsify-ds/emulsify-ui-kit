@@ -3,13 +3,9 @@
 @mixin range-track {
   box-sizing: border-box;
   block-size: space(8);
-  border: var(--bw-sm) solid var(--forms-control-border, var(--clr-secondary));
+  border: var(--bw-sm) solid var(--forms-control-border, var(--clr-border));
   border-radius: var(--r-lg);
-  background-color: color-mix(
-    in srgb,
-    var(--clr-primary) 14%,
-    var(--clr-background)
-  );
+  background-color: var(--clr-field);
 }
 
 @mixin range-thumb {
@@ -18,7 +14,7 @@
   block-size: space(24);
   border: var(--bw-md) solid var(--clr-link);
   border-radius: 50%;
-  background-color: var(--clr-background);
+  background-color: var(--clr-field);
 
   // stylelint-disable-next-line order/order -- Preserve the separate motion query.
   @include transition((background-color, border-color, scale));
@@ -138,17 +134,13 @@
   max-inline-size: 100%;
   min-block-size: space(48);
   padding: space(8);
-  border: var(--bw-md) dashed var(--forms-control-border, var(--clr-secondary));
+  border: var(--bw-md) dashed var(--forms-control-border, var(--clr-border));
   border-radius: var(--r-md);
   font: inherit;
   font-size: max(1rem, 1em);
   color: var(--clr-body);
   color-scheme: var(--clr-scheme);
-  background-color: color-mix(
-    in srgb,
-    var(--clr-primary) 8%,
-    var(--clr-background)
-  );
+  background-color: var(--clr-field);
 
   // stylelint-disable-next-line order/order -- Emit focus rules after the control declarations.
   @include focus;
@@ -158,7 +150,7 @@
     background-color: color-mix(
       in srgb,
       var(--clr-primary) 14%,
-      var(--clr-background)
+      var(--clr-field)
     );
   }
 
@@ -168,7 +160,7 @@
     background-color: color-mix(
       in srgb,
       var(--clr-primary) 18%,
-      var(--clr-background)
+      var(--clr-field)
     );
   }
 
@@ -226,13 +218,13 @@
   inline-size: space(48);
   block-size: space(48);
   padding: space(4);
-  border: var(--bw-md) solid var(--forms-control-border, var(--clr-secondary));
+  border: var(--bw-md) solid var(--forms-control-border, var(--clr-border));
   border-radius: 50%;
   font: inherit;
   font-size: max(1rem, 1em);
   appearance: none;
   color-scheme: var(--clr-scheme);
-  background-color: var(--clr-background);
+  background-color: var(--clr-field);
 
   // stylelint-disable-next-line order/order -- Emit focus rules after the swatch declarations.
   @include focus;

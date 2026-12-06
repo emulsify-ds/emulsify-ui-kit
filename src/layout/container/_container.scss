@@ -50,9 +50,10 @@
   }
 
   .container[data-component-style='contained'] > & {
+    @include layer-surface;
+
     padding: space(16);
-    color-scheme: var(--clr-scheme);
-    background-color: var(--clr-background);
+    border: var(--bw-sm) solid var(--clr-border);
 
     @include breakpoint('md') {
       padding: space(40);

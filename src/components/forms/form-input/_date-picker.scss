@@ -45,11 +45,7 @@
   outline-offset: calc(-1 * #{space(2)});
 
   &:is(:hover, :focus-visible) {
-    background-color: color-mix(
-      in srgb,
-      var(--clr-link) 12%,
-      var(--clr-background)
-    );
+    background-color: color-mix(in srgb, var(--clr-link) 12%, var(--clr-field));
   }
 
   .form-input__control--contained & {
@@ -62,6 +58,14 @@
 }
 
 .form-input__picker {
+  --form-input-picker-hover: color-mix(
+    in srgb,
+    var(--clr-link) 12%,
+    var(--clr-layer)
+  );
+
+  @include layer-surface;
+
   position: fixed;
   inset: auto;
   top: var(--form-input-picker-top);
@@ -79,8 +83,6 @@
   border: var(--bw-sm) solid var(--clr-secondary);
   border-radius: var(--r-md);
   color: var(--clr-body);
-  color-scheme: var(--clr-scheme);
-  background-color: var(--clr-background);
   box-shadow: 0 space(8) space(24)
     color-mix(in srgb, var(--clr-body) 22%, transparent);
 
@@ -128,11 +130,7 @@
   outline-offset: 0;
 
   &:is(:hover, :focus-visible):not([aria-disabled='true'], :disabled) {
-    background-color: color-mix(
-      in srgb,
-      var(--clr-link) 12%,
-      var(--clr-background)
-    );
+    background-color: var(--form-input-picker-hover);
   }
 
   &:is([aria-disabled='true'], :disabled) {

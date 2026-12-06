@@ -11,6 +11,8 @@
   &[data-teaser-style='card'],
   &[data-teaser-style='postcard'],
   &[data-teaser-style='spotlight'] {
+    @include layer-surface(var(--teaser-background, var(--clr-layer)));
+
     border: var(--bw-sm) solid var(--teaser-border-color, var(--clr-border));
     border-radius: var(--teaser-radius, var(--r-md));
   }
@@ -28,10 +30,6 @@
 
   &[data-teaser-style='spotlight'] {
     padding: var(--teaser-padding, #{space(24)});
-    background-color: var(
-      --teaser-background,
-      color-mix(in srgb, var(--clr-primary) 10%, var(--clr-background))
-    );
   }
 }
 

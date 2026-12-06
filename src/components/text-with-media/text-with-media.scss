@@ -104,7 +104,7 @@
     --text-with-media-panel-size: #{space(16)};
     --text-with-media-panel-background: var(
       --text-with-media-spotlight-background,
-      var(--clr-background)
+      var(--clr-layer)
     );
     --text-with-media-panel-shadow: var(
       --text-with-media-spotlight-shadow,
@@ -117,8 +117,9 @@
     row-gap: space(16);
 
     > .text-with-media__body {
+      @include layer-surface(var(--text-with-media-panel-background));
+
       padding: var(--text-with-media-panel-size);
-      background-color: var(--text-with-media-panel-background);
       box-shadow: var(--text-with-media-panel-shadow);
     }
 

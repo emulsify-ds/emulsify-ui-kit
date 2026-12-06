@@ -2,6 +2,8 @@
 @use '../detail-list/detail-list-list' as *;
 
 .aside {
+  @include layer-surface(var(--aside-background, var(--clr-layer)));
+
   display: grid;
   gap: var(--aside-gap, #{space(24)});
   min-inline-size: 0;
@@ -10,10 +12,6 @@
   border-radius: var(--r-md);
   color: var(--clr-body);
   overflow-wrap: anywhere;
-  background-color: var(
-    --aside-background,
-    color-mix(in srgb, var(--clr-link) 5%, var(--clr-background))
-  );
 
   // stylelint-disable-next-line order/order -- Keep generated descendant rules after the aside declarations.
   @include detail-list-list;

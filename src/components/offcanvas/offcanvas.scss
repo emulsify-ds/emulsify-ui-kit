@@ -8,6 +8,8 @@
 .offcanvas__dialog {
   --offcanvas-enter-transform: scale(0.98);
 
+  @include layer-surface(var(--offcanvas-background, var(--clr-layer)));
+
   position: static;
   box-sizing: border-box;
   inline-size: 100%;
@@ -18,8 +20,6 @@
   border-radius: var(--r-md);
   color: var(--clr-body);
   overflow-wrap: anywhere;
-  color-scheme: var(--clr-scheme);
-  background-color: var(--offcanvas-background, var(--clr-background));
 
   &:modal {
     overscroll-behavior: contain;

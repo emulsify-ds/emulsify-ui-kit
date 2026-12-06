@@ -4,7 +4,7 @@
   --form-input-value-fill: color-mix(
     in srgb,
     var(--clr-primary) 17%,
-    var(--clr-background)
+    var(--clr-field)
   );
 
   position: relative;
@@ -244,6 +244,14 @@
 }
 
 .form-input__combobox-options {
+  --form-input-option-fill: color-mix(
+    in srgb,
+    var(--clr-primary) 17%,
+    var(--clr-layer)
+  );
+
+  @include layer-surface;
+
   position: absolute;
   z-index: 2;
   inset-block-start: calc(100% + space(4));
@@ -264,8 +272,6 @@
   font-size: font-size('small');
   color: var(--clr-body);
   list-style: none;
-  color-scheme: var(--clr-scheme);
-  background-color: var(--clr-background);
   box-shadow: 0 space(8) space(24)
     color-mix(in srgb, var(--clr-body) 22%, transparent);
 
@@ -307,7 +313,7 @@
 
   &:not([aria-disabled='true']):is(:hover, [aria-selected='true']) {
     border-inline-start-color: var(--clr-link);
-    background-color: var(--form-input-value-fill);
+    background-color: var(--form-input-option-fill);
 
     @media (forced-colors: active) {
       border-inline-start-color: Highlight;

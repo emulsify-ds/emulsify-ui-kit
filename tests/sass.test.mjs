@@ -35,14 +35,6 @@ describe('form-control()', () => {
     assert.match(css, /color-scheme: var\(--clr-scheme\)/u);
     assert.match(
       css,
-      /--forms-control-fill: color-mix\(in srgb, var\(--clr-body\) 6%/u,
-    );
-    assert.match(
-      css,
-      /--forms-control-hover-fill: color-mix\(\s*in srgb,\s*var\(--clr-body\) 8%/u,
-    );
-    assert.match(
-      css,
       /\.field:disabled\s*\{[^}]+background-color: var\(--clr-background\)/u,
     );
     assert.match(
@@ -51,15 +43,12 @@ describe('form-control()', () => {
     );
   });
 
-  it('uses a stronger tint inside dark field frames', () => {
-    assert.match(css, /@supports \(color: light-dark\(black, white\)\)/u);
+  it('uses contextual fields for the frame and its hover tint', () => {
+    assert.match(css, /--forms-control-edge: var\(--clr-border\)/u);
+    assert.match(css, /--forms-control-fill: var\(--clr-field\)/u);
     assert.match(
       css,
-      /--forms-control-fill: light-dark\([^;]+var\(--clr-body\) 11%/u,
-    );
-    assert.match(
-      css,
-      /--forms-control-hover-fill: light-dark\([^;]+var\(--clr-body\) 13%/u,
+      /--forms-control-hover-fill: color-mix\(\s*in srgb,\s*var\(--clr-body\) 4%,\s*var\(--forms-control-fill\)\s*\)/u,
     );
   });
 
