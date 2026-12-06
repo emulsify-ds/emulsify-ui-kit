@@ -305,6 +305,7 @@ Every declared slot also accepts a variable with the slot's name. Pass custom ma
 - **Jump Menu** is experimental in 2.0. Install `navigation/jump-menu` to link to headings or sections and mark the current area as readers scroll. Use the default list for formatted text or set `jump_menu__layout: 'bar'` for a sticky row of short links. Use `jump_menu__targets: 'sections'` to scan section elements. Pass `jump_menu__items` for links that also work without JavaScript. [Jump Menu](../src/components/navigation/jump-menu/jump-menu.docs.js)
 - **Language Navigation** is experimental in 2.0. Install `navigation/language` for a list, two-language toggle, or dropdown of links to the current page’s translations. Supply endonyms and language tags through `language__items`. Each choice shows a badge with its primary language subtag. [Language Navigation](../src/components/navigation/language/language.docs.js)
 - **Back to Top** is experimental in 2.0. Install `back-to-top` and place the fragment link after long content. Add a focusable target before the page’s first keyboard control. Activation scrolls smoothly with JavaScript when the reader allows motion. [Back to Top](../src/components/back-to-top/back-to-top.docs.js)
+- **Listing** is experimental in 2.0. Use it to compose search results or a filtered collection with a result count, forms, removable filters, pagination and an empty state. [Listing](../src/components/listing/listing.docs.js)
 
 ### Translatable labels
 
@@ -353,6 +354,12 @@ The component Docs tab now calls this section **Integration**. The **Drupal** an
 | `hero__video__unsupported_text` | Your browser does not support HTML video. |
 | `hero__video_label` | Hero video |
 | `jump_menu__heading` | On this page |
+| `listing__chips_label` | Applied filters |
+| `listing__clear_label` | Clear all |
+| `listing__empty_heading` | No results |
+| `listing__empty_text` | Try changing your search or clearing a filter. |
+| `listing__filters_label` | Filters |
+| `listing__remove_label` | Remove filter: |
 | `main__submenu_label` | submenu |
 | `media_box__video__pause_label` | Pause video |
 | `media_box__video__play_label` | Play video |
@@ -376,6 +383,7 @@ The component Docs tab now calls this section **Integration**. The **Drupal** an
 | `status__success_label` | Success |
 | `status__warning_label` | Warning |
 | `table__scroll_fallback_label` | Scrollable table |
+| `tags__remove_label` | Remove filter: |
 | `video__pause_label` | Pause video |
 | `video__play_label` | Play video |
 | `video__unsupported_text` | Your browser does not support HTML video. |
@@ -686,6 +694,7 @@ Pass a unique `banner__id` for a stable `#section-{id}` anchor and, when a headi
 - Rename `items` to `tags__items`, the `tags__items` block to `tags__items_content`, and `tags__addition_classes` to `tags__additional_classes`. Use `tags__base_class` to override the BEM block or `tags__additional_classes` to append classes.
 - Items keep `title`, `url`, and `color`. The color tints the background while text uses the active theme foreground. Use `.tags__link` for styling linked and static labels.
 - An item’s `status` takes precedence over `color`. Neutral has no icon or tint. Info, success, warning, and error use the shared icon and accent.
+- Set `tags__style: 'removable'` for applied filters. Pass each item’s removal URL and translate `tags__remove_label` for the accessible name. Existing tags use the default style.
 
 ### Status
 

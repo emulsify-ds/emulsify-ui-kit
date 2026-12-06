@@ -22,6 +22,7 @@ Use Breadcrumbs when the links describe the current page’s location in the sit
 
 - Use Breadcrumbs to show where the current page sits in the site hierarchy.
 - Use Gallery controls to move through the images within one gallery.
+- Use Listing to compose pagination with filters, results and an empty state.
 
 ## Anatomy & composition
 
