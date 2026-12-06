@@ -52,28 +52,118 @@ Give each language its own name, such as Español or Tiếng Việt. Use a valid
 
 Pass a plain array of language items from the integration. Set \`current\` on the active language. Translate fixed labels in the template or caller.
 
-### Drupal
-
-Use the core Language switcher block to obtain the current route’s language links. Map the links in block preprocess to \`language__items\` and retain their URL options and cache metadata.
+To place the switcher in Header, pass both primary navigation and the language landmark through \`header__navigation_content\`. Header moves the composed content into its compact drawer.
 
 \`\`\`twig
-{{ include('emulsify-ui-kit:language', {
-  language__id: 'site-languages',
-  language__items: language_items,
-  language__label: 'Languages'|t,
+{% set header_navigation %}
+  {{ include('emulsify-ui-kit:main', {
+    main__id: 'header-primary',
+    main__items: primary_items,
+  }, with_context: false) }}
+  {{ include('emulsify-ui-kit:language', {
+    language__id: 'header-languages',
+    language__items: language_items,
+    language__display: 'dropdown',
+    language__label: languages_label,
+  }, with_context: false) }}
+{% endset %}
+{{ include('emulsify-ui-kit:header', {
+  header__navigation_content: header_navigation,
 }, with_context: false) }}
+\`\`\`
+
+For Footer, pass the switcher through \`footer__suffix_content\`. Set a distinct landmark name and ID if Header and Footer both include it.
+
+\`\`\`twig
+{% set footer_languages %}
+  {{ include('emulsify-ui-kit:language', {
+    language__id: 'footer-languages',
+    language__items: language_items,
+    language__label: footer_languages_label,
+  }, with_context: false) }}
+{% endset %}
+{{ include('emulsify-ui-kit:footer', {
+  footer__menus: footer_menus,
+  footer__suffix_content: footer_languages,
+}, with_context: false) }}
+\`\`\`
+
+### Drupal
+
+Enable core’s Language module and place its Language switcher block. In theme preprocess, map the block’s links to the component and keep the block’s wrapper, access decisions and cache metadata. The example keeps query and language options during URL generation and adds URL cacheability to the rendered component. [Drupal Language switcher block](https://api.drupal.org/api/drupal/core!modules!language!src!Plugin!Block!LanguageBlock.php/function/LanguageBlock::build/11.x)
+
+\`\`\`php
+function my_theme_preprocess_block(array &$variables): void {
+  $switcher = $variables['content'];
+  if ($variables['base_plugin_id'] !== 'language_block' || empty($switcher['#links'])) {
+    return;
+  }
+
+  $current = \\Drupal::languageManager()
+    ->getCurrentLanguage($variables['derivative_plugin_id'])->getId();
+  $cacheability = \\Drupal\\Core\\Render\\BubbleableMetadata::createFromRenderArray($switcher);
+  $items = [];
+  foreach ($switcher['#links'] as $code => $link) {
+    if (!(($link['url'] ?? NULL) instanceof \\Drupal\\Core\\Url)) {
+      continue;
+    }
+    $url = clone $link['url'];
+    $langcode = isset($link['language']) ? $link['language']->getId() : (string) $code;
+    $url->mergeOptions(array_intersect_key($link, array_flip(['language', 'query', 'fragment'])));
+    $generated = $url->toString(TRUE);
+    $cacheability = $cacheability->merge($generated);
+    $items[] = [
+      'title' => (string) $link['title'],
+      'url' => $generated->getGeneratedUrl(),
+      'langcode' => $langcode,
+      'current' => $langcode === $current,
+    ];
+  }
+
+  $variables['content'] = [
+    '#type' => 'component',
+    '#component' => 'my_theme:language',
+    '#props' => [
+      'language__id' => (string) ($variables['attributes']['id'] ?? 'language-switcher') . '-languages',
+      'language__items' => $items,
+      'language__label' => (string) t('Languages'),
+    ],
+  ];
+  $cacheability->applyTo($variables['content']);
+}
 \`\`\`
 
 ### WordPress
 
-Prepare the same item shape in PHP from Polylang or WPML, then pass it to Twig as \`language_items\`.
+Build the list on the front end after WordPress resolves the current page. With Polylang, request raw output and skip languages without translations. Use the installed language’s name and locale. With WPML, use the corresponding alternate URL returned by the filter. [Polylang function reference](https://polylang.pro/documentation/support/developers/function-reference/#pll_the_languages) · [WPML active languages filter](https://wpml.org/wpml-hook/wpml_active_languages/)
 
-\`\`\`twig
-{{ include('emulsify-ui-kit:language', {
-  language__items: language_items,
-  language__label: __('Languages', 'textdomain'),
-}, with_context: false) }}
+\`\`\`php
+$context['language_items'] = [];
+if (function_exists('pll_the_languages')) {
+  $languages = pll_the_languages(['raw' => true, 'hide_if_no_translation' => true]);
+  foreach ($languages as $language) {
+    $context['language_items'][] = [
+      'title' => (string) $language['name'],
+      'url' => (string) $language['url'],
+      'langcode' => str_replace('_', '-', $language['locale']),
+      'current' => (bool) ($language['is_current'] ?? $language['current_lang'] ?? false),
+    ];
+  }
+} else {
+  $languages = apply_filters('wpml_active_languages', null, ['skip_missing' => 1]) ?? [];
+  foreach ($languages as $language) {
+    $context['language_items'][] = [
+      'title' => (string) $language['native_name'],
+      'url' => (string) $language['url'],
+      'langcode' => (string) $language['language_code'],
+      'current' => (bool) $language['active'],
+    ];
+  }
+}
+$context['languages_label'] = __('Languages', 'textdomain');
 \`\`\`
+
+Render the data with the component include above. If using Dropdown, load the built Base Navigation and CTA behaviors after the behavior shim. [Load component behaviors in WordPress](https://github.com/emulsify-ds/emulsify-ui-kit#load-component-behaviors-outside-drupal)
 
 ## Theming
 

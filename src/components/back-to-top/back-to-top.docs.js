@@ -49,27 +49,36 @@ Keep the label short and describe the destination. Pass \`back_to_top__target\` 
 
 ## Integration
 
-Place the link after the last main content or pass it to Footer through \`footer__suffix_content\`. Provide room at the bottom of the content so readers can scroll the last item clear of the link.
+Place the link inside the parent it should stick within, after the main content. Allow enough scrolling room for the last content to clear the link. Supply an existing focusable target before the page’s first control. This gives the browser a definite place to resume sequential navigation, even if its built-in \`#top\` destination only moves the viewport.
 
 ### Drupal
 
-Place a focusable target before the page’s first control in the page template. Translate the link label in the theme.
+Place the destination before Header in the page template and render Back to Top after the page body. Drupal attaches the fallback behavior through the component library.
 
 \`\`\`twig
 <div id="top" tabindex="-1"></div>
-{# Render Header and main content here. #}
-{{ include('emulsify-ui-kit:back-to-top', {
-  back_to_top__label: 'Back to top'|t,
-}, with_context: false) }}
+{{ page.header }}
+<main id="main-content" tabindex="-1">
+  {{ page.content }}
+  {{ include('emulsify-ui-kit:back-to-top', {
+    back_to_top__label: 'Back to top'|t,
+  }, with_context: false) }}
+</main>
 \`\`\`
 
 ### WordPress
 
-Add the same target in the Timber layout and translate the label with the theme’s text domain.
+Add the same focusable destination before Header in the Timber layout. To pair the link with Footer, pass its rendered markup through \`footer__suffix_content\`. A link in that slot stays within Footer’s bounds. Load the built Back to Top behavior after the behavior shim. [Load component behaviors in WordPress](https://github.com/emulsify-ds/emulsify-ui-kit#load-component-behaviors-outside-drupal)
 
 \`\`\`twig
-{{ include('emulsify-ui-kit:back-to-top', {
-  back_to_top__label: __('Back to top', 'textdomain'),
+{% set back_to_top %}
+  {{ include('emulsify-ui-kit:back-to-top', {
+    back_to_top__label: __('Back to top', 'textdomain'),
+  }, with_context: false) }}
+{% endset %}
+{{ include('emulsify-ui-kit:footer', {
+  footer__menus: footer_menus,
+  footer__suffix_content: back_to_top,
 }, with_context: false) }}
 \`\`\`
 
