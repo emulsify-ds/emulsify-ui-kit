@@ -489,6 +489,12 @@ const storyStates = {
       expected: '.container:has(.teaser[data-teaser-style="card"])',
     },
     {
+      label: 'inline postcard teaser',
+      args: 'teaser__layout:inline;teaser__style:postcard',
+      expected:
+        '.container:has(.teaser[data-teaser-layout="inline"][data-teaser-style="postcard"])',
+    },
+    {
       label: 'inline spotlight teaser',
       args: 'width:wide;teaser__layout:inline;teaser__style:spotlight;teaser__media__alignment:left;teaser__media__shape:square',
       expected:

@@ -596,6 +596,8 @@ The heading carries the primary destination. Move secondary destinations from th
 
 Set `teaser__preset` to `event`, `publication`, `navigation`, `profile`, or `result` for content and layout defaults. An omitted preset keeps the standard Teaser. Use Navigation for a card whose whole surface opens one destination. It omits independent actions, uses the image props for media, and treats the summary as plain text. [Teaser presets](../src/components/teaser/teaser.docs.js)
 
+All five styles support both layouts. Inline can now place media beside the copy at 40 rem of teaser width. Spotlight uses the inverse variation of the surrounding theme.
+
 ### Media Box
 
 Pass `media_box__heading_level` as an integer from 2 through 6 or null.

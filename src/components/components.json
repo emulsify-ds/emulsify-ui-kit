@@ -12467,6 +12467,7 @@
           "teaser__display-url",
           "teaser__file",
           "teaser__file-icon",
+          "teaser__heading",
           "teaser__heading-arrow",
           "teaser__heading-link",
           "teaser__image",
@@ -12521,20 +12522,31 @@
         "customProperties": {
           "--teaser-accent-color": "var(--clr-link)",
           "--teaser-background": [
+            "color-mix(in srgb, var(--clr-link) 6%, var(--clr-layer))",
             "transparent",
+            "var(--clr-background)",
+            "var(--clr-inverse-layer-1)",
             "var(--clr-layer)"
           ],
-          "--teaser-border-color": "var(--clr-border)",
+          "--teaser-border-color": [
+            "var(--clr-border)",
+            "var(--clr-inverse-border)"
+          ],
           "--teaser-color": "var(--clr-body)",
           "--teaser-gap": [
             "#{space(16)}",
-            "#{space(24)}"
+            "#{space(32)}"
           ],
           "--teaser-padding": [
             "#{space(16)}",
+            "#{space(20)}",
             "#{space(24)}"
           ],
-          "--teaser-radius": "var(--r-md)"
+          "--teaser-radius": [
+            "var(--r-lg)",
+            "var(--r-md)",
+            "var(--r-sm)"
+          ]
         },
         "hooks": [],
         "sharedClasses": [

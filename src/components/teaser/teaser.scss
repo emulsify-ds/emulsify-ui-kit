@@ -17,19 +17,29 @@
     border-radius: var(--teaser-radius, var(--r-md));
   }
 
-  &[data-teaser-style='framed'],
-  &[data-teaser-style='postcard'],
-  &[data-teaser-style='spotlight'] {
-    padding: var(--teaser-padding, #{space(16)});
+  &[data-teaser-style='framed'] {
+    background-color: var(--teaser-background, var(--clr-background));
+  }
+
+  &[data-teaser-style='card'] {
+    box-shadow: 0 space(4) space(16)
+      color-mix(in srgb, var(--clr-body) 12%, transparent);
   }
 
   &[data-teaser-style='postcard'] {
-    border-block-start: var(--bw-lg) solid
+    border-block-start: space(8) solid
       var(--teaser-accent-color, var(--clr-link));
+    border-radius: var(--teaser-radius, var(--r-sm));
+    background-color: var(
+      --teaser-background,
+      color-mix(in srgb, var(--clr-link) 6%, var(--clr-layer))
+    );
   }
 
   &[data-teaser-style='spotlight'] {
-    padding: var(--teaser-padding, #{space(24)});
+    border-color: var(--teaser-border-color, var(--clr-inverse-border));
+    border-radius: var(--teaser-radius, var(--r-lg));
+    background-color: var(--teaser-background, var(--clr-inverse-layer-1));
   }
 }
 
@@ -39,12 +49,35 @@
   gap: var(--teaser-gap, #{space(16)});
   align-content: start;
 
+  .teaser[data-teaser-style='framed'] > &,
+  .teaser[data-teaser-style='postcard'] > & {
+    padding: var(--teaser-padding, #{space(16)});
+  }
+
   .teaser[data-teaser-style='spotlight'] > & {
-    gap: var(--teaser-gap, #{space(24)});
+    // Leave the outer focus ring on the surrounding theme's focus role.
+    --clr-background: var(--clr-inverse-background);
+    --clr-body: var(--clr-inverse-body);
+    --clr-border: var(--clr-inverse-border);
+    --clr-focus: var(--clr-inverse-focus);
+    --clr-heading: var(--clr-inverse-heading);
+    --clr-layer-2: var(--clr-inverse-layer-2);
+    --clr-link: var(--clr-inverse-link);
+    --clr-link-hover: var(--clr-inverse-link-hover);
+    --clr-scheme: var(--clr-inverse-scheme);
+
+    gap: var(--teaser-gap, #{space(32)});
+    padding: var(--teaser-padding, #{space(24)});
+    color: var(--teaser-color, var(--clr-body));
+    color-scheme: var(--clr-scheme);
+
+    > .teaser__media {
+      overflow: clip;
+      border-radius: var(--r-md);
+    }
   }
 
   .teaser[data-teaser-style='card'] > & {
-    grid-template-rows: auto 1fr;
     gap: 0;
 
     > .teaser__media {
@@ -54,19 +87,18 @@
     }
 
     > .teaser__content {
-      grid-row: 2;
-      padding: var(--teaser-padding, #{space(16)});
+      padding: var(--teaser-padding, #{space(20)});
     }
   }
 
-  @include breakpoint('md') {
+  // Measure the card before its visual treatment's inset padding is applied.
+  @container (inline-size >= 40rem) {
     .teaser[data-teaser-layout='inline'] > &:has(> .teaser__media) {
       grid-template: 'media content' auto / minmax(0, 2fr) minmax(0, 3fr);
       align-items: center;
 
       > .teaser__media {
         grid-area: media;
-        border-radius: 0;
       }
 
       > .teaser__content {
@@ -82,6 +114,39 @@
     .teaser[data-teaser-layout='inline'][data-teaser-style='card']
       > &:has(> .teaser__media) {
       align-items: stretch;
+
+      > .teaser__media {
+        border-radius: 0;
+      }
+    }
+
+    .teaser[data-teaser-layout='inline'][data-teaser-style='card']:not(
+        [data-teaser-media-alignment='right']
+      )
+      > &
+      > .teaser__media {
+      border-start-start-radius: var(--teaser-radius, var(--r-md));
+      border-end-start-radius: var(--teaser-radius, var(--r-md));
+    }
+
+    .teaser[data-teaser-layout='inline'][data-teaser-style='card'][data-teaser-media-alignment='right']
+      > &
+      > .teaser__media {
+      border-start-end-radius: var(--teaser-radius, var(--r-md));
+      border-end-end-radius: var(--teaser-radius, var(--r-md));
+    }
+
+    // Fill a flush media column without changing figures or circular portraits.
+    .teaser[data-teaser-layout='inline'][data-teaser-style='card']:not(
+        [data-teaser-media-shape='circle']
+      )
+      > &
+      > .teaser__media {
+      > .teaser__image,
+      > picture:has(> .teaser__image),
+      > picture > .teaser__image {
+        block-size: 100%;
+      }
     }
   }
 }
@@ -132,6 +197,16 @@
 .teaser__meta,
 .teaser__labels {
   font-size: font-size('caption');
+}
+
+.teaser[data-teaser-style='postcard'] .teaser__overline {
+  @include overline;
+
+  color: var(--clr-link);
+}
+
+.teaser[data-teaser-style='spotlight'] .teaser__heading {
+  @include typography(h3);
 }
 
 .teaser__subheading,

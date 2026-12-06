@@ -40,7 +40,15 @@ The teaser contains optional media, an overline, a heading, a subheading, a shor
 
 ## Variants
 
-Stacked layouts put media above the content. Inline layouts put the media to the left or right at the medium container breakpoint. The styles are minimal (unframed), framed (bordered and inset), card (bordered with edge-to-edge media), postcard (accented top border), and spotlight (a larger inset and gap). Image shapes are landscape, portrait, square, and circle.
+Every style works with both layouts. Stacked puts media above the copy. Inline puts media beside the copy when the teaser has at least 40 rem of room. Below that width, it stacks to keep the copy readable. Teasers without media use a single column in either layout. Image shapes are landscape, portrait, square, and circle.
+
+| Style | Treatment |
+| --- | --- |
+| Minimal | A transparent preview with no frame. |
+| Framed | A quiet outline with inset media and copy. |
+| Card | A raised surface with a soft shadow and media flush to its outer edges. |
+| Postcard | A tinted surface with a thick top accent, tighter corners, and an emphasized overline. |
+| Spotlight | An inverse-theme surface with a larger heading, inset media, and more space between the regions. |
 
 Use \`teaser__preset\` to set content and layout defaults. Choose any frame with \`teaser__style\`.
 
@@ -114,7 +122,7 @@ Format an event timestamp in PHP with \`wp_date()\` in the event's time zone. Us
 
 ## Theming
 
-The teaser inherits the surrounding light or dark theme. Framed, card, postcard, and spotlight use the current raised surface role. Minimal is transparent by default. Customize the surface and borders with \`--teaser-background\`, \`--teaser-border-color\`, \`--teaser-accent-color\`, and \`--teaser-radius\`. Set \`--teaser-color\`, \`--teaser-padding\`, or \`--teaser-gap\` to adjust the text, inset, or gap.
+The teaser uses the surrounding theme. Minimal is transparent, Framed uses the section background, Card uses a raised layer, and Postcard tints that layer. Spotlight uses the opposite variation of the same theme. Its outer focus ring uses the surrounding focus color. Customize the surface and borders with \`--teaser-background\`, \`--teaser-border-color\`, \`--teaser-accent-color\`, and \`--teaser-radius\`. Set \`--teaser-color\`, \`--teaser-padding\`, or \`--teaser-gap\` to adjust the text, inset, or gap.
 
 ${componentStyling('teaser')}
 
