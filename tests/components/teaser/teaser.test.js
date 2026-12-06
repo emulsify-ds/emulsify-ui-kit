@@ -49,6 +49,9 @@ test('uses the heading as the only link, with an unlinked image and presentation
   ).toBe('low');
   expect(teaser.querySelector('dl dt').textContent).toBe('Format');
   expect(teaser.querySelector('dl dd').textContent).toBe('In person');
+  expect(
+    teaser.querySelector('.teaser__meta + .teaser__actions'),
+  ).not.toBeNull();
   const labels = teaser.querySelectorAll('.teaser__labels > span');
   expect(labels).toHaveLength(1);
   expect(labels[0].getAttribute('aria-hidden')).toBe('true');
@@ -91,7 +94,9 @@ test('renders a heading without a link or labels when no URL is supplied', () =>
   expect(teaser.querySelector('h3').textContent.trim()).toBe(
     'Workshop programs',
   );
-  expect(teaser.querySelector('a, .teaser__media, .teaser__labels')).toBeNull();
+  expect(
+    teaser.querySelector('a, .teaser__media, .teaser__actions'),
+  ).toBeNull();
 });
 
 test('preserves wrapper attributes and keeps DOM order when media alignment changes', () => {
@@ -119,6 +124,7 @@ test('preserves wrapper attributes and keeps DOM order when media alignment chan
   expect(teaser.dataset.teaserMediaShape).toBe('square');
   const inner = teaser.querySelector('.teaser__inner');
   expect(inner.firstElementChild.className).toBe('teaser__media');
+  expect(inner.firstElementChild.dataset.teaserMedia).toBe('plain-image');
   expect(teaser.querySelector('img').getAttribute('alt')).toBe('');
   expect(inner.lastElementChild.className).toBe('teaser__content');
 });
@@ -127,7 +133,8 @@ test('accepts composed media and summary slots', () => {
   const teaser = renderTeaser({
     teaser__image__src: '/camera.png',
     teaser__image__alt: 'A film camera',
-    teaser__media_content: '<img src="/illustration.svg" alt="">',
+    teaser__media_content:
+      '<img class="teaser__image" src="/illustration.svg" alt="">',
     teaser__summary_content: '<p>Explore <em>creative</em> classes.</p>',
   });
 
@@ -135,6 +142,20 @@ test('accepts composed media and summary slots', () => {
     '/illustration.svg',
   );
   expect(teaser.querySelector('em').textContent).toBe('creative');
+  expect(teaser.querySelector('[data-teaser-media]')).toBeNull();
+});
+
+test('distinguishes a captioned image from an image eligible for a cut or overlap', () => {
+  const teaser = renderTeaser({
+    teaser__image__src: '/camera.png',
+    teaser__image__alt: 'A film camera',
+    teaser__image__caption: 'A camera from the workshop',
+  });
+
+  expect(teaser.querySelector('figcaption').textContent).toContain(
+    'A camera from the workshop',
+  );
+  expect(teaser.querySelector('[data-teaser-media]')).toBeNull();
 });
 
 test('renders an event date with one full date for assistive technology', () => {
@@ -271,7 +292,35 @@ test('supports independent links without a preset and rejects an unsafe file URL
 
   expect(teaser.hasAttribute('data-teaser-preset')).toBe(false);
   expect(teaser.querySelector('.teaser__file')).toBeNull();
-  const link = teaser.querySelector('.teaser__links a');
+  const link = teaser.querySelector('.teaser__actions > .teaser__links a');
   expect(link.getAttribute('href')).toBe('/schedule');
   expect(link.textContent.trim()).toBe('View schedule');
+});
+
+test('groups rendered action labels, downloads, and links in source order', () => {
+  const teaser = renderTeaser({
+    teaser__url: '/workshops',
+    teaser__ctas: [{ content: 'See workshops' }],
+    teaser__file: { url: '/guide.pdf' },
+    teaser__links: [{ content: 'View schedule', url: '/schedule' }],
+  });
+
+  const actions = teaser.querySelectorAll('.teaser__actions');
+  expect(actions).toHaveLength(1);
+  expect(Array.from(actions[0].children, (child) => child.className)).toEqual([
+    'teaser__labels',
+    'teaser__file',
+    'teaser__links',
+  ]);
+});
+
+test('omits the action group when every supplied action is filtered out', () => {
+  const teaser = renderTeaser({
+    teaser__url: '/workshops',
+    teaser__ctas: [{ content: 'See workshops', url: '/events' }],
+    teaser__file: { url: 'javascript:alert(1)' },
+    teaser__links: [{ content: 'View schedule', url: '' }],
+  });
+
+  expect(teaser.querySelector('.teaser__actions')).toBeNull();
 });

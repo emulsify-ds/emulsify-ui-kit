@@ -87,6 +87,9 @@ const iconBrowserReady = {
 const motionStory = 'base-motion--motion';
 const motionPreview = { variations: [null] };
 const motionPanelOpen = '.js-motion-panel[data-motion-state="open"]';
+const teaserStory = 'components-teaser--teaser';
+const teaserResourcesStory = 'examples-teaser-grid--resources';
+const teaserStyles = ['minimal', 'framed', 'card', 'postcard', 'spotlight'];
 const storyStates = {
   'components-navigation-language--language': [
     {
@@ -482,27 +485,32 @@ const storyStates = {
       expected: '.container:has(.tags [data-tag-status="error"])',
     },
   ],
-  'components-teaser--teaser': [
+  [teaserStory]: [
+    ...teaserStyles.map((style) => ({
+      label: `${style} teaser stacked`,
+      args: `teaserStyle:${style};teaserLayout:stacked`,
+      expected: `.container:has(.teaser[data-teaser-style="${style}"][data-teaser-layout="stacked"] .teaser__media)`,
+    })),
+    ...teaserStyles.map((style) => ({
+      label: `${style} teaser inline`,
+      args: `width:wide;teaserStyle:${style};teaserLayout:inline`,
+      expected: `.container:has(.teaser[data-teaser-style="${style}"][data-teaser-layout="inline"] .teaser__media)`,
+    })),
     {
-      label: 'card teaser',
-      args: 'teaser__style:card',
-      expected: '.container:has(.teaser[data-teaser-style="card"])',
-    },
-    {
-      label: 'inline postcard teaser',
-      args: 'teaser__layout:inline;teaser__style:postcard',
+      label: 'postcard teaser with circle media',
+      args: 'teaserStyle:postcard;teaserMediaShape:circle',
       expected:
-        '.container:has(.teaser[data-teaser-layout="inline"][data-teaser-style="postcard"])',
+        '.container:has(.teaser[data-teaser-style="postcard"][data-teaser-media-shape="circle"] .teaser__media)',
     },
     {
       label: 'inline spotlight teaser',
-      args: 'width:wide;teaser__layout:inline;teaser__style:spotlight;teaser__media__alignment:left;teaser__media__shape:square',
+      args: 'width:wide;teaserLayout:inline;teaserStyle:spotlight;teaserMediaAlignment:left;teaserMediaShape:square',
       expected:
         '.container:has(.teaser[data-teaser-layout="inline"][data-teaser-style="spotlight"][data-teaser-media-alignment="left"][data-teaser-media-shape="square"])',
     },
     {
       label: 'teaser without media',
-      args: 'teaserExample:workspace;teaser__style:framed;teaser__show_media:!false;showMetadata:!false;showActions:!false',
+      args: 'teaserExample:workspace;teaserStyle:framed;teaserShowMedia:!false;showMetadata:!false;showActions:!false',
       expected:
         '.container:has(.teaser[data-teaser-style="framed"]):not(:has(.teaser__media))',
     },
@@ -717,6 +725,7 @@ for (const id of Object.keys(storyStates)) {
 
 const scans = [
   { id: kitchenSinkStory },
+  { id: teaserResourcesStory },
   ...footerTextureStories.map((id) => ({ id })),
   {
     id: bannerStory,
@@ -895,6 +904,158 @@ async function reviewNativeListboxContrast(page, issues) {
   return verified ? issues.filter((issue) => issue !== review) : issues;
 }
 
+async function reviewTeaserGlowContrast(page, issues) {
+  const candidates = issues.filter(
+    ({ code, runnerExtras }) =>
+      code === 'color-contrast' && runnerExtras?.needsFurtherReview,
+  );
+  if (!candidates.length) return issues;
+
+  const verified = await page.evaluate(
+    async (selectors) => {
+      const surfaceSelector = [
+        '.teaser[data-teaser-style="postcard"] > .teaser__inner',
+        '.teaser[data-teaser-style="spotlight"] > .teaser__inner > .teaser__content',
+      ].join(', ');
+      const axeOptions = { runOnly: ['color-contrast'] };
+      const { Color } = window.axe.commons.color;
+      const luminance = (color) =>
+        new Color().parseString(color).getRelativeLuminance();
+      const element = (target) =>
+        target.length === 1 ? document.querySelector(target[0]) : null;
+      const scopes = new Map();
+      for (const selector of selectors) {
+        const target = document.querySelector(selector);
+        const scope = target?.closest(surfaceSelector);
+        if (!scope) continue;
+        if (!scopes.has(scope)) scopes.set(scope, []);
+        scopes.get(scope).push({ selector, target });
+      }
+      const canvas = document.createElement('canvas');
+      canvas.width = 1;
+      canvas.height = 1;
+      const context = canvas.getContext('2d', { willReadFrequently: true });
+      if (!context) return [];
+
+      const findings = [];
+      for (const [scope, targets] of scopes) {
+        const {
+          backgroundColor,
+          backgroundImage,
+          backgroundBlendMode,
+          mixBlendMode,
+          opacity,
+          filter,
+        } = getComputedStyle(scope);
+        // Audit the recognized two-stop glow. Other gradient shapes and colors
+        // need their own review.
+        const stop =
+          /^radial-gradient\(at (?:0|100)% 0%, ((?:oklab|rgba?)\([^()]+\)), rgba\(0, 0, 0, 0\) 60%\)$/u.exec(
+            backgroundImage,
+          )?.[1];
+        if (
+          !stop ||
+          backgroundBlendMode !== 'normal' ||
+          mixBlendMode !== 'normal' ||
+          opacity !== '1' ||
+          filter !== 'none'
+        )
+          continue;
+
+        context.clearRect(0, 0, 1, 1);
+        context.fillStyle = backgroundColor;
+        context.fillRect(0, 0, 1, 1);
+        const base = context.getImageData(0, 0, 1, 1).data;
+        if (base[3] !== 255) continue;
+        context.fillStyle = stop;
+        context.fillRect(0, 0, 1, 1);
+        const peak = context.getImageData(0, 0, 1, 1).data;
+
+        // Only resolve Axe's explicit gradient findings on this very surface.
+        const { incomplete } = await window.axe.run(scope, axeOptions);
+        const gradientTargets = new Set(
+          incomplete
+            .flatMap(({ nodes }) => nodes)
+            .filter(
+              ({ any }) =>
+                any.length &&
+                any.every(
+                  ({ data, relatedNodes }) =>
+                    data?.messageKey === 'bgGradient' &&
+                    relatedNodes.length === 1 &&
+                    element(relatedNodes[0].target) === scope,
+                ),
+            )
+            .map(({ target }) => element(target)),
+        );
+        if (!gradientTargets.size) continue;
+
+        const originalStyle = scope.getAttribute('style');
+        const passesAtBounds = [];
+        try {
+          // A constant color fading to transparency stays inside these opaque
+          // RGB bounds. Add one channel value to cover canvas rounding.
+          scope.style.setProperty('background-image', 'none', 'important');
+          for (const [bound, delta] of [
+            [Math.min, -1],
+            [Math.max, 1],
+          ]) {
+            const rgb = [0, 1, 2].map((i) =>
+              Math.max(0, Math.min(255, bound(base[i], peak[i]) + delta)),
+            );
+            scope.style.setProperty(
+              'background-color',
+              `rgb(${rgb.join(' ')})`,
+              'important',
+            );
+            const result = await window.axe.run(scope, axeOptions);
+            if (result.violations.length || result.incomplete.length) break;
+            const passed = new Map();
+            for (const { nodes } of result.passes) {
+              for (const { target, any } of nodes) {
+                const data = any.find(
+                  ({ data }) => data?.fgColor && data?.bgColor,
+                )?.data;
+                if (!data) continue;
+                const side = Math.sign(
+                  luminance(data.fgColor) - luminance(data.bgColor),
+                );
+                passed.set(element(target), `${data.fgColor}:${side}`);
+              }
+            }
+            passesAtBounds.push(passed);
+          }
+        } finally {
+          if (originalStyle === null) scope.removeAttribute('style');
+          else scope.setAttribute('style', originalStyle);
+        }
+
+        // The ink must remain constant and on the same side of the background
+        // luminance, or both endpoints could pass while an interior stop fails.
+        if (passesAtBounds.length !== 2) continue;
+        const [low, high] = passesAtBounds;
+        findings.push(
+          ...targets
+            .filter(
+              ({ target }) =>
+                gradientTargets.has(target) &&
+                low.has(target) &&
+                low.get(target) === high.get(target),
+            )
+            .map(({ selector }) => selector),
+        );
+      }
+      return findings;
+    },
+    candidates.map(({ selector }) => selector),
+  );
+
+  return issues.filter(
+    (issue) =>
+      !(candidates.includes(issue) && verified.includes(issue.selector)),
+  );
+}
+
 async function audit(browser, page, baseUrl, { id, theme, state }, signal) {
   const url = new URL('/iframe.html', baseUrl);
   url.search = new URLSearchParams({
@@ -1034,6 +1195,9 @@ async function audit(browser, page, baseUrl, { id, theme, state }, signal) {
   if (id === kitchenSinkStory) {
     findings = await reviewNativeListboxContrast(page, findings);
   }
+  if (id === teaserStory || id === teaserResourcesStory) {
+    findings = await reviewTeaserGlowContrast(page, findings);
+  }
   return findings
     .filter(issueIsValid)
     .filter(
@@ -1048,8 +1212,8 @@ async function audit(browser, page, baseUrl, { id, theme, state }, signal) {
 const server = await startStorybookServer();
 let browser;
 try {
-  // Audit defaults with textured surfaces or native listboxes alongside their
-  // variants so axe can recheck their color contrast.
+  // Audit defaults with textured surfaces, teaser glows, or native listboxes
+  // alongside their variants so axe can recheck their color contrast.
   // The catalogue and motion demos have their own default and interactive scans.
   await lintReportAndExit(
     resolvePa11yStoryIds().filter(
@@ -1057,6 +1221,7 @@ try {
         ![
           bannerStory,
           kitchenSinkStory,
+          teaserResourcesStory,
           ...footerTextureStories,
           iconBrowserStory,
           motionStory,

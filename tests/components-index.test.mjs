@@ -162,6 +162,8 @@ test('the index describes Offcanvas and Teaser styling', () => {
 
   const { styling: teaser } = components.find(({ name }) => name === 'teaser');
   assert.ok(teaser.elements.includes('teaser__heading-link'));
+  assert.ok(teaser.elements.includes('teaser__actions'));
+  assert.deepEqual(teaser.dataAttributes['data-teaser-media'], ['plain-image']);
   assert.deepEqual(teaser.dataAttributes['data-teaser-style'], [
     'card',
     'framed',
@@ -170,12 +172,14 @@ test('the index describes Offcanvas and Teaser styling', () => {
     'spotlight',
   ]);
   assert.deepEqual(teaser.customProperties['--teaser-background'], [
-    'color-mix(in srgb, var(--clr-link) 6%, var(--clr-layer))',
     'transparent',
     'var(--clr-background)',
-    'var(--clr-inverse-layer-1)',
     'var(--clr-layer)',
   ]);
+  assert.equal(
+    teaser.customProperties['--teaser-glow'],
+    'var(--local-teaser-glow-image)',
+  );
   assert.ok(!('--teaser-media-ratio' in teaser.customProperties));
 });
 
