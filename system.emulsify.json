@@ -653,7 +653,7 @@
         {
           "name": "tags",
           "structure": "components",
-          "dependency": []
+          "dependency": ["icon"]
         },
         {
           "name": "teaser",

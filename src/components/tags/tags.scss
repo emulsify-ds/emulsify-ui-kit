@@ -51,7 +51,21 @@
     --tags-accent: var(--clr-success);
   }
 
+  &[data-tag-status] {
+    gap: space(4);
+  }
+
+  @each $type, $role in $status-accents {
+    &[data-tag-status='#{$type}'] {
+      @include status-accent($type, '--tags-accent');
+    }
+  }
+
   &:is(a) {
     @include link-underline;
   }
+}
+
+.tags__icon {
+  --icon-size: #{space(16)};
 }

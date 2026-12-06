@@ -1,8 +1,8 @@
 {#
- # A short list of topic labels and links to related content.
+ # A short list of topic or status labels with optional links.
  #
  # Props:
- # - tags__items: Tags in reading order, with optional destinations and color accents.
+ # - tags__items: Tags in reading order, with optional destinations, accents, and statuses.
  # - tags__blockname: Optional parent BEM block name.
  # - tags__modifiers: BEM modifiers for the list.
  # - tags__additional_classes: Additional classes for the list.
@@ -13,6 +13,7 @@
  # - tags__items_content: Replace the generated items with list-item markup.
  #}
 {% import '@base/_url.twig' as urls %}
+{% import '@base/_status.twig' as statuses %}
 {% set tags__base_class = tags__base_class|default('tags') %}
 {% set tags_rendered_items %}
   {% block tags__items_content %}
@@ -26,18 +27,32 @@
           {% if urls.is_safe(tag_url, ['http', 'https', 'mailto', 'tel']) != 'safe' %}
             {% set tag_url = null %}
           {% endif %}
-          {% set tag_color = item.color|default('')|trim %}
+          {% set item_status = item.status|default(null) %}
+          {% set tag_status = item_status in ['neutral', 'info', 'success', 'warning', 'error'] ? item_status : null %}
+          {% set tag_color = tag_status ? '' : item.color|default('')|trim %}
+          {% set tag_icon = statuses.icon(tag_status)|trim %}
           {% set is_palette_color = tag_color in ['primary', 'dark', 'yellow', 'green'] %}
           {% set tag_element = tag_url ? 'a' : 'span' %}
           {% set tags__item_attributes = { class: bem('item', [], tags__base_class) } %}
           <li {{ add_attributes(tags__item_attributes) }}>
             {% set tags__link_attributes = {
               class: bem('link', [], tags__base_class, ['js-tags__link']),
+              'data-tag-status': tag_status,
               'data-tag-color': is_palette_color ? tag_color : null,
               'data-tag-custom-color': is_palette_color ? null : tag_color ?: null,
               href: tag_url ?: null,
             } %}
-            <{{ tag_element }} {{ add_attributes(tags__link_attributes) }}>{{ tag_label|e('html', null, true) }}</{{ tag_element }}>
+            <{{ tag_element }} {{ add_attributes(tags__link_attributes) }}>
+              {%- if tag_icon -%}
+                {{ include('emulsify-ui-kit:icon', {
+                  icon__name: tag_icon,
+                  icon__base_class: 'icon',
+                  icon__blockname: tags__base_class,
+                  icon__decorative: true,
+                }, with_context: false) }}
+              {%- endif -%}
+              {{- tag_label|e('html', null, true) -}}
+            </{{ tag_element }}>
           </li>
         {% endif %}
       {% endfor %}

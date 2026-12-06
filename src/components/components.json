@@ -10494,7 +10494,7 @@
     {
       "name": "tags",
       "title": "Tags",
-      "description": "A short list of topic labels and links to related content.",
+      "description": "A short list of topic or status labels with optional links.",
       "group": "Components",
       "status": "stable",
       "path": "src/components/tags",
@@ -10547,7 +10547,7 @@
             "null"
           ],
           "title": "Tags",
-          "description": "Tags in reading order, with optional destinations and color accents.",
+          "description": "Tags in reading order, with optional destinations, accents, and statuses.",
           "required": false,
           "default": []
         },
@@ -10569,12 +10569,15 @@
           "description": "Replace the generated items with list-item markup."
         }
       ],
-      "includes": [],
+      "includes": [
+        "icon"
+      ],
       "behavior": "emulsifyTags",
       "docs": "src/components/tags/tags.docs.js",
       "styling": {
         "block": "tags",
         "elements": [
+          "tags__icon",
           "tags__item",
           "tags__link"
         ],
@@ -10586,7 +10589,14 @@
             "primary",
             "yellow"
           ],
-          "data-tag-custom-color": []
+          "data-tag-custom-color": [],
+          "data-tag-status": [
+            "error",
+            "info",
+            "neutral",
+            "success",
+            "warning"
+          ]
         },
         "customProperties": {
           "--tags-background": "color-mix(in srgb, var(--tags-accent, var(--clr-background)) 16%, var(--clr-background))",

@@ -9,6 +9,7 @@ import { createTwigTestRenderer } from '../../helpers/twig.js';
 const { jest } = import.meta;
 const { loadTemplate } = createTwigTestRenderer();
 const template = loadTemplate('emulsify-ui-kit:tags');
+const iconTemplate = loadTemplate('emulsify-ui-kit:icon');
 
 function render(props) {
   document.body.innerHTML = template.render(props);
@@ -37,6 +38,56 @@ test('renders a list with static labels and accessible links', () => {
   expect(linkedTag.textContent).toBe('Outdoors');
   expect(linkedTag.getAttribute('href')).toBe('/topics/outdoors');
   expect(linkedTag.dataset.tagColor).toBe('green');
+});
+
+test.each([
+  ['neutral', 'Pending', ''],
+  ['info', 'Information', 'circle-info'],
+  ['success', 'Complete', 'circle-check'],
+  ['warning', 'Needs review', 'triangle-exclamation'],
+  ['error', 'Failed', 'circle-exclamation'],
+])(
+  'renders %s tags with their visible label and shared icon',
+  (status, title, iconName) => {
+    const list = render({
+      tags__items: [
+        { title, status, color: 'green' },
+        { title, status, color: 'teal', url: '/status' },
+      ],
+    });
+    const tags = [...list.querySelectorAll('.tags__link')];
+    expect(tags.map((tag) => tag.tagName)).toEqual(['SPAN', 'A']);
+    expect(tags[1].getAttribute('href')).toBe('/status');
+    for (const tag of tags) {
+      expect(tag.dataset.tagStatus).toBe(status);
+      expect(tag.dataset.tagColor).toBeUndefined();
+      expect(tag.dataset.tagCustomColor).toBeUndefined();
+      expect(tag.textContent.trim()).toBe(title);
+      const icon = tag.querySelector('.tags__icon');
+      if (iconName) {
+        const expected = document.createElement('div');
+        expected.innerHTML = iconTemplate.render({ icon__name: iconName });
+        expect(icon).toBe(tag.firstElementChild);
+        expect(icon.getAttribute('aria-hidden')).toBe('true');
+        expect(icon.querySelector('path').getAttribute('d')).toBe(
+          expected.querySelector('path').getAttribute('d'),
+        );
+      } else {
+        expect(icon).toBeNull();
+      }
+    }
+  },
+);
+
+test('keeps the color of a tag with an unsupported status', () => {
+  const list = render({
+    tags__items: [{ title: 'Outdoors', status: 'future', color: 'green' }],
+  });
+
+  const tag = list.querySelector('.tags__link');
+  expect(tag.dataset.tagColor).toBe('green');
+  expect(tag.dataset.tagStatus).toBeUndefined();
+  expect(tag.querySelector('svg')).toBeNull();
 });
 
 test('skips blank labels, escapes text, and renders unsupported URLs as static labels', () => {
