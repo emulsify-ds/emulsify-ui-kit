@@ -339,6 +339,7 @@ The global stylesheet establishes a root query container for standalone componen
 | `str-replace($string, $search, $replace: '')` | Replace all occurrences of a substring. |
 | `safe-map-get($map, $key, $label: 'value', $fn-name: 'safe-map-get')` | Look up a Sass map entry and raise a Sass error for a missing key or invalid map. |
 | `focus`, `focus-styles`, `visually-hidden` | Apply the shared solid focus outline, reuse its outline declarations, or hide content visually while keeping it available to assistive technology. |
+| `layer-surface($background: var(--clr-layer))` | Paint a raised surface with the current layer or a component hook. Its contents use the second layer and field roles until a new theme starts. |
 | `form-control`, `form-control-frame` | Style text fields, textareas, and selects. Use the frame mixin for an integrated label and its field to share the same fill, boundary, and outline transition. Use `--forms-control-border` to tune the boundary. |
 | `status-accent($type, $property)`, `$status-accents` | Assign a status accent to a component custom property. Use neutral, info, success, warning, and error. Neutral uses a transparent accent. |
 | `@base/_status.twig` → `icon(type)` | Resolve a status icon in Twig. Info uses `circle-info`, success `circle-check`, warning `triangle-exclamation`, and error `circle-exclamation`. Neutral emits an empty string. |
@@ -355,6 +356,8 @@ The global stylesheet establishes a root query container for standalone componen
 | `interactive-scale($scale: 1.1, $duration, $delay)` | Scale on hover and keyboard focus when motion is allowed. |
 
 Motion timing defaults to `var(--mo-duration)` and a zero delay. `--mo-easing` supplies the standard curve and `--mo-easing-enter` supplies the entrance curve. Waiting entrance states apply only when motion is allowed.
+
+Each theme defines `--clr-layer-1`, `--clr-layer-2`, `--clr-field-1`, and `--clr-field-2`. Use `layer-surface` to paint raised surfaces and `--clr-field` to paint form fields. The contextual roles start at step 1 on the page root and at each explicit theme, and stop at step 2 inside raised surfaces. Use the body and heading roles for text and keep a visible border where a surface or control needs one.
 
 Use the status vocabulary for platform messages, Tags, and form feedback. Pair status icons with readable text, keep labels translatable through component props, and draw the icon and text with the body or heading role. Use the status accent for decoration. [Status vocabulary](src/storybook/guides/Accessibility.mdx#show-status-without-relying-on-color)
 

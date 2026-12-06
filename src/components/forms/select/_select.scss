@@ -39,7 +39,7 @@
       appearance: base-select;
       color-scheme: var(--clr-scheme);
       opacity: 0;
-      background-color: var(--clr-background);
+      background-color: var(--clr-layer);
       box-shadow: 0 space(8) space(24)
         color-mix(in srgb, var(--clr-body) 22%, transparent);
 
@@ -99,7 +99,7 @@
         background-color: color-mix(
           in srgb,
           var(--clr-primary) 14%,
-          var(--clr-background)
+          var(--clr-layer)
         );
       }
 

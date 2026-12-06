@@ -88,7 +88,7 @@ Prepare a nested menu tree using the same plain item shape as Base Navigation. U
 
 ## Theming
 
-The menu inherits the active theme. Use \`--main-nav-panel-background\` to set the inline submenu surface. Changing \`main__base_class\` replaces the \`main-nav\` block and its element classes. The shared \`base-menu\` and \`base-menu__*\` classes still provide the common navigation styles.
+The menu inherits the active theme. Inline submenu panels use the current raised surface role. Use \`--main-nav-panel-background\` to override that fill. Changing \`main__base_class\` replaces the \`main-nav\` block and its element classes. The shared \`base-menu\` and \`base-menu__*\` classes still provide the common navigation styles.
 
 ${componentStyling('main')}
 

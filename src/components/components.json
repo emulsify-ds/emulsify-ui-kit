@@ -836,7 +836,7 @@
         "modifiers": [],
         "dataAttributes": {},
         "customProperties": {
-          "--aside-background": "color-mix(in srgb, var(--clr-link) 5%, var(--clr-background))",
+          "--aside-background": "var(--clr-layer)",
           "--aside-border-color": "var(--clr-border)",
           "--aside-gap": "#{space(24)}",
           "--aside-padding": "#{space(24)}"
@@ -2385,7 +2385,7 @@
         "modifiers": [],
         "dataAttributes": {},
         "customProperties": {
-          "--callout-background": "color-mix(in srgb, var(--clr-link) 5%, var(--clr-background))",
+          "--callout-background": "var(--clr-layer)",
           "--callout-radius": "var(--r-md)"
         },
         "hooks": [],
@@ -4102,7 +4102,7 @@
         },
         "customProperties": {
           "--forms-control-border": [
-            "color-mix(in srgb, var(--clr-secondary) 70%, var(--clr-background))",
+            "var(--clr-border)",
             "var(--clr-secondary)"
           ]
         },
@@ -6586,7 +6586,7 @@
           ]
         },
         "customProperties": {
-          "--link-group-box-background": "var(--clr-background)"
+          "--link-group-box-background": "var(--clr-layer)"
         },
         "hooks": [],
         "sharedClasses": []
@@ -7009,7 +7009,7 @@
         },
         "customProperties": {
           "--base-menu-toggle-background": "transparent",
-          "--main-nav-panel-background": "var(--clr-background)"
+          "--main-nav-panel-background": "var(--clr-layer)"
         },
         "hooks": [
           "js-main-nav",
@@ -8002,7 +8002,7 @@
         },
         "customProperties": {
           "--offcanvas-backdrop": "color-mix(in srgb, var(--clr-body) 45%, transparent)",
-          "--offcanvas-background": "var(--clr-background)",
+          "--offcanvas-background": "var(--clr-layer)",
           "--offcanvas-modal-width": "48rem",
           "--offcanvas-pane-width": "22.5rem"
         },
@@ -9723,7 +9723,7 @@
         },
         "customProperties": {
           "--stats-group-accent": "var(--clr-link)",
-          "--stats-group-background": "color-mix(in srgb, var(--clr-link) 6%, var(--clr-background))",
+          "--stats-group-background": "var(--clr-layer)",
           "--stats-group-metric": "var(--clr-heading)"
         },
         "hooks": [],
@@ -11004,8 +11004,8 @@
         "customProperties": {
           "--teaser-accent-color": "var(--clr-link)",
           "--teaser-background": [
-            "color-mix(in srgb, var(--clr-primary) 10%, var(--clr-background))",
-            "transparent"
+            "transparent",
+            "var(--clr-layer)"
           ],
           "--teaser-border-color": "var(--clr-border)",
           "--teaser-color": "var(--clr-body)",
@@ -11897,7 +11897,7 @@
         },
         "customProperties": {
           "--grid-spacing": "#{space(40)}",
-          "--text-with-media-spotlight-background": "var(--clr-background)",
+          "--text-with-media-spotlight-background": "var(--clr-layer)",
           "--text-with-media-spotlight-overlap": "var(--text-with-media-panel-size)",
           "--text-with-media-spotlight-shadow": "0 #{space(8)} #{space(24)} color-mix(in srgb, var(--clr-body) 20%, transparent)"
         },

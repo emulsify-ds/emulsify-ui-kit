@@ -1,16 +1,15 @@
 @use '../../base' as *;
 
 .callout {
+  @include layer-surface($background-color: null);
+
   display: flex;
   flex-direction: column;
   gap: space(24);
   padding: space(24);
   border-radius: var(--callout-radius, var(--r-md));
   color: var(--clr-body);
-  background: var(
-    --callout-background,
-    color-mix(in srgb, var(--clr-link) 5%, var(--clr-background))
-  );
+  background: var(--callout-background, var(--clr-layer));
 
   @include breakpoint('md') {
     flex-flow: row wrap;

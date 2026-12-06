@@ -84,7 +84,7 @@ Pass the source as plain text. The component escapes it for display.
 
 ## Theming
 
-The foreground, border, and panel background use the surrounding color roles.
+The foreground and border use the surrounding color roles. The panel paints the current raised surface role.
 Pass an additional class when a particular panel needs local styling.
 
 ${componentStyling('code')}

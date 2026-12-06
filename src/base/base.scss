@@ -6,6 +6,12 @@
 @use './typography/links' as *;
 @use './motion/motion-keyframes';
 
+:root,
+[data-component-theme] {
+  --clr-layer: var(--clr-layer-1);
+  --clr-field: var(--clr-field-1);
+}
+
 :root {
   container-type: inline-size;
   color-scheme: var(--clr-scheme);

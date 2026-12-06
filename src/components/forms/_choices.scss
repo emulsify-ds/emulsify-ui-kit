@@ -7,21 +7,18 @@
   input.form-checkbox,
   input.form-radio
 ) {
-  --forms-choice-edge: var(
-    --forms-control-border,
-    color-mix(in srgb, var(--clr-secondary) 70%, var(--clr-background))
-  );
+  --forms-choice-edge: var(--forms-control-border, var(--clr-border));
   --forms-choice-accent: var(--clr-link);
-  --forms-choice-surface: var(--clr-background);
+  --forms-choice-surface: var(--clr-field);
   --forms-choice-fill: color-mix(
     in srgb,
     var(--clr-primary) 20%,
-    var(--clr-background)
+    var(--clr-field)
   );
   --forms-choice-hover: color-mix(
     in srgb,
     var(--clr-primary) 8%,
-    var(--clr-background)
+    var(--clr-field)
   );
   --forms-choice-mark: var(--clr-body);
   --forms-choice-error: color-mix(
@@ -172,14 +169,13 @@
   padding: space(8);
   border: var(--bw-sm) solid var(--forms-control-border, var(--clr-secondary));
   border-radius: var(--r-md);
-  color-scheme: var(--clr-scheme);
-  background-color: var(--clr-background);
   outline-offset: 0;
 
   // stylelint-disable-next-line order/order -- Transitions follow the tile declarations.
   @include transition(
     (background-color, border-color, box-shadow, outline-offset, translate)
   );
+  @include layer-surface;
 
   > label:not(.visually-hidden) {
     padding-block: space(4);
@@ -208,7 +204,7 @@
     background-color: color-mix(
       in srgb,
       var(--clr-primary) 12%,
-      var(--clr-background)
+      var(--clr-layer)
     );
   }
 

@@ -91,7 +91,7 @@ Map an editor's heading, copy, and CTA destination. The section's attributes app
 
 ## Theming
 
-Inherit the surrounding theme or set \`callout__theme\` and \`callout__theme__variation\`. Use the local \`--callout-background\` and \`--callout-radius\` properties to customize the panel.
+Inherit the surrounding theme or set \`callout__theme\` and \`callout__theme__variation\`. The panel paints the current raised surface role. Use the local \`--callout-background\` and \`--callout-radius\` properties to customize it.
 
 ${componentStyling('callout')}
 

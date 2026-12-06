@@ -8,6 +8,8 @@ import tokens from '../../src/base/tokens/tokens.json' with { type: 'json' };
 import { contrastRatio } from '../../src/util/token-story.js';
 
 const textRoles = ['body', 'heading', 'link', 'link-hover', 'secondary'];
+const layers = ['layer-1', 'layer-2'];
+const raisedSurfaces = [...layers, 'field-1', 'field-2'];
 const palettes = Object.values(tokens.themes).flatMap(
   ({ label, light, dark }) => [
     [label, 'light', light],
@@ -104,6 +106,50 @@ test.each(palettes)(
         ratio >= minimum,
         `${name} has ${ratio.toFixed(3)}:1 contrast, below ${minimum}:1.`,
       );
+    }
+  },
+);
+
+test.each(palettes)(
+  '%s %s preserves text, focus, and boundary contrast on layers and fields',
+  (_theme, _variation, palette) => {
+    const checks = [
+      ...raisedSurfaces.flatMap((surface) => [
+        ...textRoles.map((role) => [role, surface, 4.5]),
+        ['focus', surface, 3],
+        ['border', surface, 3],
+      ]),
+      ['border', 'background', 3],
+    ];
+
+    for (const [role, surface, minimum] of checks) {
+      const ratio = contrastRatio(palette[role], palette[surface]);
+      assert.ok(
+        ratio >= minimum,
+        `${role} on ${surface} has ${ratio.toFixed(3)}:1 contrast, below ${minimum}:1.`,
+      );
+    }
+  },
+);
+
+test.each(palettes)(
+  '%s %s preserves contrast on textured layers',
+  (_theme, _variation, palette) => {
+    for (const layer of layers) {
+      const surface = blendTexture(palette[layer], palette.texture);
+      const checks = [
+        ...textRoles.map((role) => [role, 4.5]),
+        ['focus', 3],
+        ['border', 3],
+      ];
+
+      for (const [role, minimum] of checks) {
+        const ratio = contrastRatio(palette[role], surface);
+        assert.ok(
+          ratio >= minimum,
+          `${role} on textured ${layer} has ${ratio.toFixed(3)}:1 contrast, below ${minimum}:1.`,
+        );
+      }
     }
   },
 );

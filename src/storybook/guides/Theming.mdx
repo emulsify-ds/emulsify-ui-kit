@@ -1,4 +1,8 @@
-import { Meta } from '@storybook/addon-docs/blocks';
+import { TwigStory } from '@emulsify/core/storybook';
+import { Meta, Unstyled } from '@storybook/addon-docs/blocks';
+import tokens from '../../base/tokens/tokens.json';
+import '../../components/offcanvas/offcanvas.js';
+import layersPreview from './layers-preview.twig';
 
 <Meta title="Guides/Theming" />
 
@@ -16,6 +20,28 @@ The dark variation changes the same role properties that the light variation use
 
 Base generates `--clr-scheme` from each theme's variation. Surfaces that paint the theme background apply `color-scheme: var(--clr-scheme)` so native controls and scrollbars match. A transparent theme wrapper inherits its ancestor's scheme.
 
+## Use layers and fields
+
+Use `--clr-background` for the page or section. Use `layer-surface` for a raised surface such as a card or dialog and `--clr-field` for an input's fill. At the theme boundary, `--clr-layer` and `--clr-field` start at `--clr-layer-1` and `--clr-field-1`. The mixin paints the current layer and gives its contents the second layer and field roles. Further nesting stays at step 2. A new theme starts at step 1.
+
+Use `--clr-body` and `--clr-heading` for text. Keep an edge such as a `--clr-border` border on a control or surface that needs a visible boundary.
+
+```scss
+.contact-card {
+  @include layer-surface;
+  border: var(--bw-sm) solid var(--clr-border);
+}
+```
+
+Open a theme variation to compare a Teaser card, a text field, and an Offcanvas dialog on its background and inside a contained Container.
+
+<Unstyled>
+  <TwigStory
+    template={layersPreview}
+    args={{ themes: Object.entries(tokens.themes).map(([name, { label }]) => ({ name, label })) }}
+  />
+</Unstyled>
+
 ## Add a named theme
 
 Define the named theme's roles in a consuming-theme stylesheet loaded after Base. Base supplies the light and dark variations of the four built-in themes. Keep theme-specific overrides in the consuming theme.
@@ -24,15 +50,23 @@ Define the named theme's roles in a consuming-theme stylesheet loaded after Base
 [data-component-theme~='studio'][data-component-theme~='light'] {
   --clr-link: var(--studio-link-light);
   --clr-link-hover: var(--studio-link-hover-light);
+  --clr-layer-1: var(--studio-layer-1-light);
+  --clr-layer-2: var(--studio-layer-2-light);
+  --clr-field-1: var(--studio-field-1-light);
+  --clr-field-2: var(--studio-field-2-light);
 }
 
 [data-component-theme~='studio'][data-component-theme~='dark'] {
   --clr-link: var(--studio-link-dark);
   --clr-link-hover: var(--studio-link-hover-dark);
+  --clr-layer-1: var(--studio-layer-1-dark);
+  --clr-layer-2: var(--studio-layer-2-dark);
+  --clr-field-1: var(--studio-field-1-dark);
+  --clr-field-2: var(--studio-field-2-dark);
 }
 ```
 
-Define the `--studio-*` values in your theme's tokens. Set `data-component-theme="studio dark"` on the containing element and let the component inherit. Extend the schema and Storybook theme control choices if your theme exposes a new name as a component prop. Verify text, focus, and control contrast in both variations.
+Define the `--studio-*` values in your theme's tokens. Set `data-component-theme="studio dark"` on the containing element and let the component inherit. Extend the schema and Storybook theme control choices if your theme exposes a new name as a component prop. Check body and heading text at 4.5:1 on both layers and fields, field borders at 3:1, and focus indicators at 3:1 on both layers.
 
 ## Override one component
 

@@ -1,6 +1,8 @@
 @use '../../base' as *;
 
 .stats-group__item {
+  @include layer-surface($background-color: null);
+
   display: grid;
   gap: space(8);
   align-content: start;
@@ -12,10 +14,7 @@
   color: var(--clr-body);
   text-align: center;
   overflow-wrap: anywhere;
-  background: var(
-    --stats-group-background,
-    color-mix(in srgb, var(--clr-link) 6%, var(--clr-background))
-  );
+  background: var(--stats-group-background, var(--clr-layer));
 
   .stats-group[data-stats-group-animate='true'] & {
     @include slide-in(

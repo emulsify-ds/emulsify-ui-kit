@@ -3,6 +3,52 @@
 );
 @use '../src/base' as base;
 
+@include test.describe('layer-surface()') {
+  @include test.it('paints the current layer and advances unthemed children') {
+    @include test.assert {
+      @include test.output {
+        .surface {
+          @include base.layer-surface;
+        }
+      }
+
+      @include test.expect {
+        .surface {
+          color-scheme: var(--clr-scheme);
+          background-color: var(--clr-layer);
+
+          > :where(:not([data-component-theme])) {
+            --clr-layer: var(--clr-layer-2);
+            --clr-field: var(--clr-field-2);
+          }
+        }
+      }
+    }
+  }
+
+  @include test.it('accepts a local fill override without changing child roles') {
+    @include test.assert {
+      @include test.output {
+        .surface {
+          @include base.layer-surface(var(--surface-fill, var(--clr-layer)));
+        }
+      }
+
+      @include test.expect {
+        .surface {
+          color-scheme: var(--clr-scheme);
+          background-color: var(--surface-fill, var(--clr-layer));
+
+          > :where(:not([data-component-theme])) {
+            --clr-layer: var(--clr-layer-2);
+            --clr-field: var(--clr-field-2);
+          }
+        }
+      }
+    }
+  }
+}
+
 @include test.describe('status-accent()') {
   @include test.it('uses the Base vocabulary and sets the named property') {
     @include test.assert {

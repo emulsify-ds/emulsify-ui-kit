@@ -103,6 +103,7 @@ root.dataset.fixtureState = 'closed';
   height: var(--fixture-height, 0);
   color: var(--fixture-ink, var(--clr-body));
   background: var(--fixture-fill, color-mix(in srgb, currentcolor 10%, transparent));
+  @include layer-surface(var(--fixture-surface, var(--clr-layer)));
 
   &--compact { padding: 0; }
   &[data-fixture-state='open'] { color: var(--clr-link); }
@@ -135,6 +136,7 @@ Set \`--fixture-inset\` on the root to change the inset.
       '--fixture-fill': 'color-mix(in srgb, currentcolor 10%, transparent)',
       '--fixture-ink': 'var(--clr-body)',
       '--fixture-inset': '1rem',
+      '--fixture-surface': 'var(--clr-layer)',
     },
     hooks: ['js-fixture', 'js-fixture__body'],
     sharedClasses: ['shared-surface'],
@@ -153,6 +155,10 @@ test('the index describes Offcanvas and Teaser styling', () => {
     'pane',
   ]);
   assert.equal(offcanvas.customProperties['--offcanvas-modal-width'], '48rem');
+  assert.equal(
+    offcanvas.customProperties['--offcanvas-background'],
+    'var(--clr-layer)',
+  );
 
   const { styling: teaser } = components.find(({ name }) => name === 'teaser');
   assert.ok(teaser.elements.includes('teaser__heading-link'));
@@ -163,9 +169,10 @@ test('the index describes Offcanvas and Teaser styling', () => {
     'postcard',
     'spotlight',
   ]);
-  assert.ok(
-    teaser.customProperties['--teaser-background'].includes('transparent'),
-  );
+  assert.deepEqual(teaser.customProperties['--teaser-background'], [
+    'transparent',
+    'var(--clr-layer)',
+  ]);
   assert.ok(!('--teaser-media-ratio' in teaser.customProperties));
 });
 

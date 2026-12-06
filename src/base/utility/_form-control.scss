@@ -2,21 +2,20 @@
 @use '../spacing/space' as *;
 @use './accessibility' as *;
 
-@function -field-tint($color, $strength, $surface: var(--clr-background)) {
-  @return color-mix(in srgb, $color $strength, $surface);
-}
-
 // Paint the surface on the input or on a frame shared with its label.
 @mixin form-control-frame {
-  $edge: -field-tint(var(--clr-secondary), 70%);
-  $error: -field-tint(var(--clr-error), 36%, var(--clr-body));
-  $fill: -field-tint(var(--clr-body), 6%);
-  $hover-fill: -field-tint(var(--clr-body), 8%);
-
-  --forms-control-edge: #{$edge};
-  --forms-control-error: #{$error};
-  --forms-control-fill: #{$fill};
-  --forms-control-hover-fill: #{$hover-fill};
+  --forms-control-edge: var(--clr-border);
+  --forms-control-error: color-mix(
+    in srgb,
+    var(--clr-error) 36%,
+    var(--clr-body)
+  );
+  --forms-control-fill: var(--clr-field);
+  --forms-control-hover-fill: color-mix(
+    in srgb,
+    var(--clr-body) 4%,
+    var(--forms-control-fill)
+  );
 
   border: var(--bw-sm) solid
     var(--forms-control-border, var(--forms-control-edge));
@@ -30,23 +29,11 @@
     (background-color, border-color, box-shadow, outline-offset)
   );
 
-  // Strengthen dark outlines alongside the fill to preserve edge contrast.
+  // Keep the error outline legible in both color schemes.
   @supports (color: light-dark(black, white)) {
-    --forms-control-edge: light-dark(
-      #{$edge},
-      #{-field-tint(var(--clr-secondary), 80%)}
-    );
     --forms-control-error: light-dark(
-      #{$error},
-      #{-field-tint(var(--clr-error), 24%, var(--clr-body))}
-    );
-    --forms-control-fill: light-dark(
-      #{$fill},
-      #{-field-tint(var(--clr-body), 11%)}
-    );
-    --forms-control-hover-fill: light-dark(
-      #{$hover-fill},
-      #{-field-tint(var(--clr-body), 13%)}
+      color-mix(in srgb, var(--clr-error) 36%, var(--clr-body)),
+      color-mix(in srgb, var(--clr-error) 24%, var(--clr-body))
     );
   }
 }

@@ -211,7 +211,7 @@ exports[`Base/Colors BluePlate 1`] = `
         Blue Plate
       </h1>
       <p>
-        Each ratio compares the role with its variation’s background. The texture swatch shows the translucent role over that background.
+        Each ratio compares the role with its variation’s background. Layer and Field rows show the two fills used for each. The texture swatch shows the translucent role over the background.
       </p>
       <h2>
         Light · #99d9f4
@@ -308,6 +308,126 @@ exports[`Base/Colors BluePlate 1`] = `
               class="sb-custom-property-name"
             >
               var(--clr-background)
+            </code>
+          </button>
+        </li>
+        <li
+          class="sb-token-card"
+        >
+          <strong>
+            layer-1
+          </strong>
+          <code>
+            #ccecfa
+          </code>
+          <span
+            aria-hidden="true"
+            class="sb-token-preview sb-token-preview--color"
+            style="--sb-token-value: var(--clr-layer-1)"
+          />
+          <span>
+            1.25:1 contrast
+          </span>
+          <button
+            aria-label="Copy var(--clr-layer-1)"
+            class="js-copy-trigger sb-copy-trigger"
+            data-usage="var(--clr-layer-1)"
+            type="button"
+          >
+            <code
+              class="sb-custom-property-name"
+            >
+              var(--clr-layer-1)
+            </code>
+          </button>
+        </li>
+        <li
+          class="sb-token-card"
+        >
+          <strong>
+            layer-2
+          </strong>
+          <code>
+            #e6f5fc
+          </code>
+          <span
+            aria-hidden="true"
+            class="sb-token-preview sb-token-preview--color"
+            style="--sb-token-value: var(--clr-layer-2)"
+          />
+          <span>
+            1.39:1 contrast
+          </span>
+          <button
+            aria-label="Copy var(--clr-layer-2)"
+            class="js-copy-trigger sb-copy-trigger"
+            data-usage="var(--clr-layer-2)"
+            type="button"
+          >
+            <code
+              class="sb-custom-property-name"
+            >
+              var(--clr-layer-2)
+            </code>
+          </button>
+        </li>
+        <li
+          class="sb-token-card"
+        >
+          <strong>
+            field-1
+          </strong>
+          <code>
+            #e6f5fc
+          </code>
+          <span
+            aria-hidden="true"
+            class="sb-token-preview sb-token-preview--color"
+            style="--sb-token-value: var(--clr-field-1)"
+          />
+          <span>
+            1.39:1 contrast
+          </span>
+          <button
+            aria-label="Copy var(--clr-field-1)"
+            class="js-copy-trigger sb-copy-trigger"
+            data-usage="var(--clr-field-1)"
+            type="button"
+          >
+            <code
+              class="sb-custom-property-name"
+            >
+              var(--clr-field-1)
+            </code>
+          </button>
+        </li>
+        <li
+          class="sb-token-card"
+        >
+          <strong>
+            field-2
+          </strong>
+          <code>
+            #ffffff
+          </code>
+          <span
+            aria-hidden="true"
+            class="sb-token-preview sb-token-preview--color"
+            style="--sb-token-value: var(--clr-field-2)"
+          />
+          <span>
+            1.55:1 contrast
+          </span>
+          <button
+            aria-label="Copy var(--clr-field-2)"
+            class="js-copy-trigger sb-copy-trigger"
+            data-usage="var(--clr-field-2)"
+            type="button"
+          >
+            <code
+              class="sb-custom-property-name"
+            >
+              var(--clr-field-2)
             </code>
           </button>
         </li>
@@ -771,10 +891,130 @@ exports[`Base/Colors BluePlate 1`] = `
           class="sb-token-card"
         >
           <strong>
+            layer-1
+          </strong>
+          <code>
+            #00405b
+          </code>
+          <span
+            aria-hidden="true"
+            class="sb-token-preview sb-token-preview--color"
+            style="--sb-token-value: var(--clr-layer-1)"
+          />
+          <span>
+            1.59:1 contrast
+          </span>
+          <button
+            aria-label="Copy var(--clr-layer-1)"
+            class="js-copy-trigger sb-copy-trigger"
+            data-usage="var(--clr-layer-1)"
+            type="button"
+          >
+            <code
+              class="sb-custom-property-name"
+            >
+              var(--clr-layer-1)
+            </code>
+          </button>
+        </li>
+        <li
+          class="sb-token-card"
+        >
+          <strong>
+            layer-2
+          </strong>
+          <code>
+            #00202e
+          </code>
+          <span
+            aria-hidden="true"
+            class="sb-token-preview sb-token-preview--color"
+            style="--sb-token-value: var(--clr-layer-2)"
+          />
+          <span>
+            2.41:1 contrast
+          </span>
+          <button
+            aria-label="Copy var(--clr-layer-2)"
+            class="js-copy-trigger sb-copy-trigger"
+            data-usage="var(--clr-layer-2)"
+            type="button"
+          >
+            <code
+              class="sb-custom-property-name"
+            >
+              var(--clr-layer-2)
+            </code>
+          </button>
+        </li>
+        <li
+          class="sb-token-card"
+        >
+          <strong>
+            field-1
+          </strong>
+          <code>
+            #00405b
+          </code>
+          <span
+            aria-hidden="true"
+            class="sb-token-preview sb-token-preview--color"
+            style="--sb-token-value: var(--clr-field-1)"
+          />
+          <span>
+            1.59:1 contrast
+          </span>
+          <button
+            aria-label="Copy var(--clr-field-1)"
+            class="js-copy-trigger sb-copy-trigger"
+            data-usage="var(--clr-field-1)"
+            type="button"
+          >
+            <code
+              class="sb-custom-property-name"
+            >
+              var(--clr-field-1)
+            </code>
+          </button>
+        </li>
+        <li
+          class="sb-token-card"
+        >
+          <strong>
+            field-2
+          </strong>
+          <code>
+            #003046
+          </code>
+          <span
+            aria-hidden="true"
+            class="sb-token-preview sb-token-preview--color"
+            style="--sb-token-value: var(--clr-field-2)"
+          />
+          <span>
+            1.98:1 contrast
+          </span>
+          <button
+            aria-label="Copy var(--clr-field-2)"
+            class="js-copy-trigger sb-copy-trigger"
+            data-usage="var(--clr-field-2)"
+            type="button"
+          >
+            <code
+              class="sb-custom-property-name"
+            >
+              var(--clr-field-2)
+            </code>
+          </button>
+        </li>
+        <li
+          class="sb-token-card"
+        >
+          <strong>
             border
           </strong>
           <code>
-            #33b2e9
+            #66c5ef
           </code>
           <span
             aria-hidden="true"
@@ -782,7 +1022,7 @@ exports[`Base/Colors BluePlate 1`] = `
             style="--sb-token-value: var(--clr-border)"
           />
           <span>
-            2.90:1 contrast
+            3.60:1 contrast
           </span>
           <button
             aria-label="Copy var(--clr-border)"
@@ -1143,7 +1383,7 @@ exports[`Base/Colors CastIron 1`] = `
         Cast Iron
       </h1>
       <p>
-        Each ratio compares the role with its variation’s background. The texture swatch shows the translucent role over that background.
+        Each ratio compares the role with its variation’s background. Layer and Field rows show the two fills used for each. The texture swatch shows the translucent role over the background.
       </p>
       <h2>
         Light · #ffffff
@@ -1247,10 +1487,130 @@ exports[`Base/Colors CastIron 1`] = `
           class="sb-token-card"
         >
           <strong>
+            layer-1
+          </strong>
+          <code>
+            #f0f1f2
+          </code>
+          <span
+            aria-hidden="true"
+            class="sb-token-preview sb-token-preview--color"
+            style="--sb-token-value: var(--clr-layer-1)"
+          />
+          <span>
+            1.13:1 contrast
+          </span>
+          <button
+            aria-label="Copy var(--clr-layer-1)"
+            class="js-copy-trigger sb-copy-trigger"
+            data-usage="var(--clr-layer-1)"
+            type="button"
+          >
+            <code
+              class="sb-custom-property-name"
+            >
+              var(--clr-layer-1)
+            </code>
+          </button>
+        </li>
+        <li
+          class="sb-token-card"
+        >
+          <strong>
+            layer-2
+          </strong>
+          <code>
+            #e4e5e6
+          </code>
+          <span
+            aria-hidden="true"
+            class="sb-token-preview sb-token-preview--color"
+            style="--sb-token-value: var(--clr-layer-2)"
+          />
+          <span>
+            1.26:1 contrast
+          </span>
+          <button
+            aria-label="Copy var(--clr-layer-2)"
+            class="js-copy-trigger sb-copy-trigger"
+            data-usage="var(--clr-layer-2)"
+            type="button"
+          >
+            <code
+              class="sb-custom-property-name"
+            >
+              var(--clr-layer-2)
+            </code>
+          </button>
+        </li>
+        <li
+          class="sb-token-card"
+        >
+          <strong>
+            field-1
+          </strong>
+          <code>
+            #eaebec
+          </code>
+          <span
+            aria-hidden="true"
+            class="sb-token-preview sb-token-preview--color"
+            style="--sb-token-value: var(--clr-field-1)"
+          />
+          <span>
+            1.19:1 contrast
+          </span>
+          <button
+            aria-label="Copy var(--clr-field-1)"
+            class="js-copy-trigger sb-copy-trigger"
+            data-usage="var(--clr-field-1)"
+            type="button"
+          >
+            <code
+              class="sb-custom-property-name"
+            >
+              var(--clr-field-1)
+            </code>
+          </button>
+        </li>
+        <li
+          class="sb-token-card"
+        >
+          <strong>
+            field-2
+          </strong>
+          <code>
+            #ffffff
+          </code>
+          <span
+            aria-hidden="true"
+            class="sb-token-preview sb-token-preview--color"
+            style="--sb-token-value: var(--clr-field-2)"
+          />
+          <span>
+            1.00:1 contrast
+          </span>
+          <button
+            aria-label="Copy var(--clr-field-2)"
+            class="js-copy-trigger sb-copy-trigger"
+            data-usage="var(--clr-field-2)"
+            type="button"
+          >
+            <code
+              class="sb-custom-property-name"
+            >
+              var(--clr-field-2)
+            </code>
+          </button>
+        </li>
+        <li
+          class="sb-token-card"
+        >
+          <strong>
             border
           </strong>
           <code>
-            #a9afb1
+            #545f64
           </code>
           <span
             aria-hidden="true"
@@ -1258,7 +1618,7 @@ exports[`Base/Colors CastIron 1`] = `
             style="--sb-token-value: var(--clr-border)"
           />
           <span>
-            2.22:1 contrast
+            6.57:1 contrast
           </span>
           <button
             aria-label="Copy var(--clr-border)"
@@ -1703,10 +2063,130 @@ exports[`Base/Colors CastIron 1`] = `
           class="sb-token-card"
         >
           <strong>
+            layer-1
+          </strong>
+          <code>
+            #29373d
+          </code>
+          <span
+            aria-hidden="true"
+            class="sb-token-preview sb-token-preview--color"
+            style="--sb-token-value: var(--clr-layer-1)"
+          />
+          <span>
+            1.16:1 contrast
+          </span>
+          <button
+            aria-label="Copy var(--clr-layer-1)"
+            class="js-copy-trigger sb-copy-trigger"
+            data-usage="var(--clr-layer-1)"
+            type="button"
+          >
+            <code
+              class="sb-custom-property-name"
+            >
+              var(--clr-layer-1)
+            </code>
+          </button>
+        </li>
+        <li
+          class="sb-token-card"
+        >
+          <strong>
+            layer-2
+          </strong>
+          <code>
+            #33444c
+          </code>
+          <span
+            aria-hidden="true"
+            class="sb-token-preview sb-token-preview--color"
+            style="--sb-token-value: var(--clr-layer-2)"
+          />
+          <span>
+            1.41:1 contrast
+          </span>
+          <button
+            aria-label="Copy var(--clr-layer-2)"
+            class="js-copy-trigger sb-copy-trigger"
+            data-usage="var(--clr-layer-2)"
+            type="button"
+          >
+            <code
+              class="sb-custom-property-name"
+            >
+              var(--clr-layer-2)
+            </code>
+          </button>
+        </li>
+        <li
+          class="sb-token-card"
+        >
+          <strong>
+            field-1
+          </strong>
+          <code>
+            #29373d
+          </code>
+          <span
+            aria-hidden="true"
+            class="sb-token-preview sb-token-preview--color"
+            style="--sb-token-value: var(--clr-field-1)"
+          />
+          <span>
+            1.16:1 contrast
+          </span>
+          <button
+            aria-label="Copy var(--clr-field-1)"
+            class="js-copy-trigger sb-copy-trigger"
+            data-usage="var(--clr-field-1)"
+            type="button"
+          >
+            <code
+              class="sb-custom-property-name"
+            >
+              var(--clr-field-1)
+            </code>
+          </button>
+        </li>
+        <li
+          class="sb-token-card"
+        >
+          <strong>
+            field-2
+          </strong>
+          <code>
+            #3e525b
+          </code>
+          <span
+            aria-hidden="true"
+            class="sb-token-preview sb-token-preview--color"
+            style="--sb-token-value: var(--clr-field-2)"
+          />
+          <span>
+            1.74:1 contrast
+          </span>
+          <button
+            aria-label="Copy var(--clr-field-2)"
+            class="js-copy-trigger sb-copy-trigger"
+            data-usage="var(--clr-field-2)"
+            type="button"
+          >
+            <code
+              class="sb-custom-property-name"
+            >
+              var(--clr-field-2)
+            </code>
+          </button>
+        </li>
+        <li
+          class="sb-token-card"
+        >
+          <strong>
             border
           </strong>
           <code>
-            #7f878b
+            #a9afb1
           </code>
           <span
             aria-hidden="true"
@@ -1714,7 +2194,7 @@ exports[`Base/Colors CastIron 1`] = `
             style="--sb-token-value: var(--clr-border)"
           />
           <span>
-            3.91:1 contrast
+            6.43:1 contrast
           </span>
           <button
             aria-label="Copy var(--clr-border)"
@@ -2075,7 +2555,7 @@ exports[`Base/Colors PilotLight 1`] = `
         Pilot Light
       </h1>
       <p>
-        Each ratio compares the role with its variation’s background. The texture swatch shows the translucent role over that background.
+        Each ratio compares the role with its variation’s background. Layer and Field rows show the two fills used for each. The texture swatch shows the translucent role over the background.
       </p>
       <h2>
         Light · #fff6e6
@@ -2179,7 +2659,37 @@ exports[`Base/Colors PilotLight 1`] = `
           class="sb-token-card"
         >
           <strong>
-            border
+            layer-1
+          </strong>
+          <code>
+            #ffedcd
+          </code>
+          <span
+            aria-hidden="true"
+            class="sb-token-preview sb-token-preview--color"
+            style="--sb-token-value: var(--clr-layer-1)"
+          />
+          <span>
+            1.07:1 contrast
+          </span>
+          <button
+            aria-label="Copy var(--clr-layer-1)"
+            class="js-copy-trigger sb-copy-trigger"
+            data-usage="var(--clr-layer-1)"
+            type="button"
+          >
+            <code
+              class="sb-custom-property-name"
+            >
+              var(--clr-layer-1)
+            </code>
+          </button>
+        </li>
+        <li
+          class="sb-token-card"
+        >
+          <strong>
+            layer-2
           </strong>
           <code>
             #ffdc9b
@@ -2187,10 +2697,100 @@ exports[`Base/Colors PilotLight 1`] = `
           <span
             aria-hidden="true"
             class="sb-token-preview sb-token-preview--color"
-            style="--sb-token-value: var(--clr-border)"
+            style="--sb-token-value: var(--clr-layer-2)"
           />
           <span>
             1.23:1 contrast
+          </span>
+          <button
+            aria-label="Copy var(--clr-layer-2)"
+            class="js-copy-trigger sb-copy-trigger"
+            data-usage="var(--clr-layer-2)"
+            type="button"
+          >
+            <code
+              class="sb-custom-property-name"
+            >
+              var(--clr-layer-2)
+            </code>
+          </button>
+        </li>
+        <li
+          class="sb-token-card"
+        >
+          <strong>
+            field-1
+          </strong>
+          <code>
+            #ffffff
+          </code>
+          <span
+            aria-hidden="true"
+            class="sb-token-preview sb-token-preview--color"
+            style="--sb-token-value: var(--clr-field-1)"
+          />
+          <span>
+            1.07:1 contrast
+          </span>
+          <button
+            aria-label="Copy var(--clr-field-1)"
+            class="js-copy-trigger sb-copy-trigger"
+            data-usage="var(--clr-field-1)"
+            type="button"
+          >
+            <code
+              class="sb-custom-property-name"
+            >
+              var(--clr-field-1)
+            </code>
+          </button>
+        </li>
+        <li
+          class="sb-token-card"
+        >
+          <strong>
+            field-2
+          </strong>
+          <code>
+            #fff6e6
+          </code>
+          <span
+            aria-hidden="true"
+            class="sb-token-preview sb-token-preview--color"
+            style="--sb-token-value: var(--clr-field-2)"
+          />
+          <span>
+            1.00:1 contrast
+          </span>
+          <button
+            aria-label="Copy var(--clr-field-2)"
+            class="js-copy-trigger sb-copy-trigger"
+            data-usage="var(--clr-field-2)"
+            type="button"
+          >
+            <code
+              class="sb-custom-property-name"
+            >
+              var(--clr-field-2)
+            </code>
+          </button>
+        </li>
+        <li
+          class="sb-token-card"
+        >
+          <strong>
+            border
+          </strong>
+          <code>
+            #996403
+          </code>
+          <span
+            aria-hidden="true"
+            class="sb-token-preview sb-token-preview--color"
+            style="--sb-token-value: var(--clr-border)"
+          />
+          <span>
+            4.68:1 contrast
           </span>
           <button
             aria-label="Copy var(--clr-border)"
@@ -2635,10 +3235,130 @@ exports[`Base/Colors PilotLight 1`] = `
           class="sb-token-card"
         >
           <strong>
+            layer-1
+          </strong>
+          <code>
+            #003046
+          </code>
+          <span
+            aria-hidden="true"
+            class="sb-token-preview sb-token-preview--color"
+            style="--sb-token-value: var(--clr-layer-1)"
+          />
+          <span>
+            1.21:1 contrast
+          </span>
+          <button
+            aria-label="Copy var(--clr-layer-1)"
+            class="js-copy-trigger sb-copy-trigger"
+            data-usage="var(--clr-layer-1)"
+            type="button"
+          >
+            <code
+              class="sb-custom-property-name"
+            >
+              var(--clr-layer-1)
+            </code>
+          </button>
+        </li>
+        <li
+          class="sb-token-card"
+        >
+          <strong>
+            layer-2
+          </strong>
+          <code>
+            #00405b
+          </code>
+          <span
+            aria-hidden="true"
+            class="sb-token-preview sb-token-preview--color"
+            style="--sb-token-value: var(--clr-layer-2)"
+          />
+          <span>
+            1.51:1 contrast
+          </span>
+          <button
+            aria-label="Copy var(--clr-layer-2)"
+            class="js-copy-trigger sb-copy-trigger"
+            data-usage="var(--clr-layer-2)"
+            type="button"
+          >
+            <code
+              class="sb-custom-property-name"
+            >
+              var(--clr-layer-2)
+            </code>
+          </button>
+        </li>
+        <li
+          class="sb-token-card"
+        >
+          <strong>
+            field-1
+          </strong>
+          <code>
+            #00405b
+          </code>
+          <span
+            aria-hidden="true"
+            class="sb-token-preview sb-token-preview--color"
+            style="--sb-token-value: var(--clr-field-1)"
+          />
+          <span>
+            1.51:1 contrast
+          </span>
+          <button
+            aria-label="Copy var(--clr-field-1)"
+            class="js-copy-trigger sb-copy-trigger"
+            data-usage="var(--clr-field-1)"
+            type="button"
+          >
+            <code
+              class="sb-custom-property-name"
+            >
+              var(--clr-field-1)
+            </code>
+          </button>
+        </li>
+        <li
+          class="sb-token-card"
+        >
+          <strong>
+            field-2
+          </strong>
+          <code>
+            #005073
+          </code>
+          <span
+            aria-hidden="true"
+            class="sb-token-preview sb-token-preview--color"
+            style="--sb-token-value: var(--clr-field-2)"
+          />
+          <span>
+            1.92:1 contrast
+          </span>
+          <button
+            aria-label="Copy var(--clr-field-2)"
+            class="js-copy-trigger sb-copy-trigger"
+            data-usage="var(--clr-field-2)"
+            type="button"
+          >
+            <code
+              class="sb-custom-property-name"
+            >
+              var(--clr-field-2)
+            </code>
+          </button>
+        </li>
+        <li
+          class="sb-token-card"
+        >
+          <strong>
             border
           </strong>
           <code>
-            #005f89
+            #33b2e9
           </code>
           <span
             aria-hidden="true"
@@ -2646,7 +3366,7 @@ exports[`Base/Colors PilotLight 1`] = `
             style="--sb-token-value: var(--clr-border)"
           />
           <span>
-            2.41:1 contrast
+            6.97:1 contrast
           </span>
           <button
             aria-label="Copy var(--clr-border)"
@@ -3007,7 +3727,7 @@ exports[`Base/Colors SeaSalt 1`] = `
         Sea Salt
       </h1>
       <p>
-        Each ratio compares the role with its variation’s background. The texture swatch shows the translucent role over that background.
+        Each ratio compares the role with its variation’s background. Layer and Field rows show the two fills used for each. The texture swatch shows the translucent role over the background.
       </p>
       <h2>
         Light · #e6f5fc
@@ -3111,10 +3831,130 @@ exports[`Base/Colors SeaSalt 1`] = `
           class="sb-token-card"
         >
           <strong>
+            layer-1
+          </strong>
+          <code>
+            #d3effb
+          </code>
+          <span
+            aria-hidden="true"
+            class="sb-token-preview sb-token-preview--color"
+            style="--sb-token-value: var(--clr-layer-1)"
+          />
+          <span>
+            1.08:1 contrast
+          </span>
+          <button
+            aria-label="Copy var(--clr-layer-1)"
+            class="js-copy-trigger sb-copy-trigger"
+            data-usage="var(--clr-layer-1)"
+            type="button"
+          >
+            <code
+              class="sb-custom-property-name"
+            >
+              var(--clr-layer-1)
+            </code>
+          </button>
+        </li>
+        <li
+          class="sb-token-card"
+        >
+          <strong>
+            layer-2
+          </strong>
+          <code>
+            #c4e8f9
+          </code>
+          <span
+            aria-hidden="true"
+            class="sb-token-preview sb-token-preview--color"
+            style="--sb-token-value: var(--clr-layer-2)"
+          />
+          <span>
+            1.16:1 contrast
+          </span>
+          <button
+            aria-label="Copy var(--clr-layer-2)"
+            class="js-copy-trigger sb-copy-trigger"
+            data-usage="var(--clr-layer-2)"
+            type="button"
+          >
+            <code
+              class="sb-custom-property-name"
+            >
+              var(--clr-layer-2)
+            </code>
+          </button>
+        </li>
+        <li
+          class="sb-token-card"
+        >
+          <strong>
+            field-1
+          </strong>
+          <code>
+            #ffffff
+          </code>
+          <span
+            aria-hidden="true"
+            class="sb-token-preview sb-token-preview--color"
+            style="--sb-token-value: var(--clr-field-1)"
+          />
+          <span>
+            1.12:1 contrast
+          </span>
+          <button
+            aria-label="Copy var(--clr-field-1)"
+            class="js-copy-trigger sb-copy-trigger"
+            data-usage="var(--clr-field-1)"
+            type="button"
+          >
+            <code
+              class="sb-custom-property-name"
+            >
+              var(--clr-field-1)
+            </code>
+          </button>
+        </li>
+        <li
+          class="sb-token-card"
+        >
+          <strong>
+            field-2
+          </strong>
+          <code>
+            #e6f5fc
+          </code>
+          <span
+            aria-hidden="true"
+            class="sb-token-preview sb-token-preview--color"
+            style="--sb-token-value: var(--clr-field-2)"
+          />
+          <span>
+            1.00:1 contrast
+          </span>
+          <button
+            aria-label="Copy var(--clr-field-2)"
+            class="js-copy-trigger sb-copy-trigger"
+            data-usage="var(--clr-field-2)"
+            type="button"
+          >
+            <code
+              class="sb-custom-property-name"
+            >
+              var(--clr-field-2)
+            </code>
+          </button>
+        </li>
+        <li
+          class="sb-token-card"
+        >
+          <strong>
             border
           </strong>
           <code>
-            #99d9f4
+            #005f89
           </code>
           <span
             aria-hidden="true"
@@ -3122,7 +3962,7 @@ exports[`Base/Colors SeaSalt 1`] = `
             style="--sb-token-value: var(--clr-border)"
           />
           <span>
-            1.39:1 contrast
+            6.28:1 contrast
           </span>
           <button
             aria-label="Copy var(--clr-border)"
@@ -3567,10 +4407,130 @@ exports[`Base/Colors SeaSalt 1`] = `
           class="sb-token-card"
         >
           <strong>
+            layer-1
+          </strong>
+          <code>
+            #004969
+          </code>
+          <span
+            aria-hidden="true"
+            class="sb-token-preview sb-token-preview--color"
+            style="--sb-token-value: var(--clr-layer-1)"
+          />
+          <span>
+            1.14:1 contrast
+          </span>
+          <button
+            aria-label="Copy var(--clr-layer-1)"
+            class="js-copy-trigger sb-copy-trigger"
+            data-usage="var(--clr-layer-1)"
+            type="button"
+          >
+            <code
+              class="sb-custom-property-name"
+            >
+              var(--clr-layer-1)
+            </code>
+          </button>
+        </li>
+        <li
+          class="sb-token-card"
+        >
+          <strong>
+            layer-2
+          </strong>
+          <code>
+            #005073
+          </code>
+          <span
+            aria-hidden="true"
+            class="sb-token-preview sb-token-preview--color"
+            style="--sb-token-value: var(--clr-layer-2)"
+          />
+          <span>
+            1.27:1 contrast
+          </span>
+          <button
+            aria-label="Copy var(--clr-layer-2)"
+            class="js-copy-trigger sb-copy-trigger"
+            data-usage="var(--clr-layer-2)"
+            type="button"
+          >
+            <code
+              class="sb-custom-property-name"
+            >
+              var(--clr-layer-2)
+            </code>
+          </button>
+        </li>
+        <li
+          class="sb-token-card"
+        >
+          <strong>
+            field-1
+          </strong>
+          <code>
+            #004969
+          </code>
+          <span
+            aria-hidden="true"
+            class="sb-token-preview sb-token-preview--color"
+            style="--sb-token-value: var(--clr-field-1)"
+          />
+          <span>
+            1.14:1 contrast
+          </span>
+          <button
+            aria-label="Copy var(--clr-field-1)"
+            class="js-copy-trigger sb-copy-trigger"
+            data-usage="var(--clr-field-1)"
+            type="button"
+          >
+            <code
+              class="sb-custom-property-name"
+            >
+              var(--clr-field-1)
+            </code>
+          </button>
+        </li>
+        <li
+          class="sb-token-card"
+        >
+          <strong>
+            field-2
+          </strong>
+          <code>
+            #005885
+          </code>
+          <span
+            aria-hidden="true"
+            class="sb-token-preview sb-token-preview--color"
+            style="--sb-token-value: var(--clr-field-2)"
+          />
+          <span>
+            1.45:1 contrast
+          </span>
+          <button
+            aria-label="Copy var(--clr-field-2)"
+            class="js-copy-trigger sb-copy-trigger"
+            data-usage="var(--clr-field-2)"
+            type="button"
+          >
+            <code
+              class="sb-custom-property-name"
+            >
+              var(--clr-field-2)
+            </code>
+          </button>
+        </li>
+        <li
+          class="sb-token-card"
+        >
+          <strong>
             border
           </strong>
           <code>
-            #007fb6
+            #66c5ef
           </code>
           <span
             aria-hidden="true"
@@ -3578,7 +4538,7 @@ exports[`Base/Colors SeaSalt 1`] = `
             style="--sb-token-value: var(--clr-border)"
           />
           <span>
-            2.50:1 contrast
+            5.73:1 contrast
           </span>
           <button
             aria-label="Copy var(--clr-border)"

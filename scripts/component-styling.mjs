@@ -296,10 +296,15 @@ function cssValue(source) {
 }
 
 function stylesheetProperties(root, declarations, fallbacks) {
-  root.walkDecls(({ prop, value }) => {
-    if (customPropertyName.test(prop))
+  root.walk(({ type, name, params, prop, value }) => {
+    const surface =
+      type === 'atrule' &&
+      name === 'include' &&
+      /^layer-surface\s*\(/.test(params);
+    if (type !== 'decl' && !surface) return;
+    if (type === 'decl' && customPropertyName.test(prop))
       add(declarations, prop, [cssValue(value)]);
-    parseValue(value).walk((node) => {
+    parseValue(surface ? params : value).walk((node) => {
       if (node.type !== 'function' || node.value !== 'var') return;
       const comma = node.nodes.findIndex(
         ({ type, value }) => type === 'div' && value === ',',

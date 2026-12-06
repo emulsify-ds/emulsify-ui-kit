@@ -19,7 +19,7 @@ function colorStory(theme) {
     args: {
       heading: label,
       description:
-        'Each ratio compares the role with its variation’s background. The texture swatch shows the translucent role over that background.',
+        'Each ratio compares the role with its variation’s background. Layer and Field rows show the two fills used for each. The texture swatch shows the translucent role over the background.',
       sections: [
         ['Light', light],
         ['Dark', dark],
