@@ -48,6 +48,8 @@ const guide = `
   <h3>Choose a route</h3>
   <p>For a short visit, choose two galleries and leave time to look closely at a few objects in each. For a longer visit, pick up a collection map and pause at the seating areas between floors.</p>
   <p>Gallery entrances share a level threshold. If a room is closed for installation, follow the signs back to the central corridor or ask a gallery attendant for another route.</p>
+  <h3>Sketching in the galleries</h3>
+  <p>Bring a small sketchbook and a pencil. Choose a seat or stand to the side of a display so other visitors can pass. The welcome desk can point you to objects with benches nearby.</p>
   <h2 id="tours-and-programs">Tours and programs</h2>
   <p>Check the daily board in the lobby for gallery talks, tours and workshops. It lists starting times, meeting points and which activities need a reservation.</p>
   <p>Most short talks meet near the gallery entrance and last about 20 minutes. The welcome desk can tell you which talks have seating and where to wait if you arrive early.</p>
@@ -61,6 +63,8 @@ const guide = `
   <h3>Quiet spaces</h3>
   <p>The reading room on the upper floor has soft seating away from the main galleries. If it is booked, the welcome team can direct you to another quiet spot.</p>
   <p>You can step out of an exhibition and return later. Tell the attendant if you are using a timed ticket so they can explain how to re-enter.</p>
+  <h3>Borrowing a mobility aid</h3>
+  <p>Ask at the welcome desk for a loan wheelchair or a folding stool. Staff can show you the route to the lift and tell you where to return borrowed equipment before you leave.</p>
   <h2 id="food-and-courtyard">Food and the courtyard</h2>
   <p>The courtyard has open-air tables near the café and shaded benches along the wall. The ground-floor water fountain is beside the door to the courtyard.</p>
   <p>Use the courtyard or the lobby seating area for snacks. Keep food and drinks outside the galleries so staff can protect the collections.</p>
