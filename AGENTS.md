@@ -253,6 +253,10 @@ Include `'emulsify-ui-kit:cta'` for calls to action. Use an anchor for navigatio
 
 Build every component navigation landmark by including `'emulsify-ui-kit:base'` by ID. Pass the extender’s BEM block, its items or the items slot, and the prefix and suffix slots when needed. Keep visual styles in the extender. Base Navigation is internal (`noUi: true`) and has no Storybook story.
 
+Slots and props that accept rendered content leave formatting to their contents. Apply `formatted-text` only to a wrapper containing a trusted rich-text prop. Name the wrapper `<block>__text` or after its prop, as in `.disclosure__excerpt`, and use `:where()` so embedded components, including media inserted by CKEditor, keep their own styles.
+
+Text applies formatting to both its prop and its slot. Pass prose to Text. For prose within an unformatted content area, use its dedicated rich-text prop or include Text with `text__spacing: 'none'` and `text__width: 'full'`. Document each markup input as either “Trusted rich text, formatted like Text” or “Rendered content, such as other components; not formatted”.
+
 ## JavaScript documentation
 
 Begin each JavaScript file with a JSDoc `@file` block. In behavior files, name the static `js-` hooks, the data attributes read, and how the behavior handles keyboard input, focus, and ARIA state. Describe its `Drupal.behaviors` registration, `once()` keys, and cleanup.
@@ -334,7 +338,7 @@ The global stylesheet establishes a root query container for standalone componen
 | `font-size($key)`, `font-family($key)`, `font-weight($key)`, `line-height($key)`, `letter-spacing($key)` | Use the keys from the generated maps. Each function returns the relevant custom property with a resolved fallback. |
 | `fluid-type($min-px, $max-px)` | Return a clamped size between two pixel values, interpolating from the `sm` to the `xl` viewport width. |
 | `typography($style)` | Emit the resolved declarations for a typography style from `$typography`. Set the color separately with a color role. |
-| `formatted-text` | Apply the shared rich-text styles to headings, lists, links, and native blocks. Text, Disclosure, and Offcanvas use it for their formatted bodies. |
+| `formatted-text` | Apply shared prose styles in `.text`, `.text-long`, `.ck-content`, `:where(.disclosure__text, .disclosure__excerpt)`, and `:where(.offcanvas__text)`. See the [content area contract](#shared-prop-contracts). |
 | `link-underline` | Apply the Base underline and its hover and focus treatment to a custom link style. |
 | `grid-tracks($tracks: 12)` | Set up a one-column grid that expands at the `md` container breakpoint, with a `--grid-spacing` gutter that falls back to `space(40)`. |
 | `grid-column($span, $start: auto, $from: 'md')` | Place an item on the tracks at the selected container breakpoint. Use `$from: none` for unconditional placement. |

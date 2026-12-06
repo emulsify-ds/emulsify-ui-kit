@@ -49,6 +49,7 @@ props:
           content:
             type: [string, array, object, 'null']
             title: Panel content
+            description: Rendered content, such as other components or a formatted text field; the panel doesn't format it.
       default: []
       examples:
         - - id: library-card

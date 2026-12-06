@@ -18,6 +18,8 @@ Column content such as Teaser and Aside inherits the surrounding theme and place
 
 A component renders the heading that names its content and exposes its semantic level. This keeps the heading next to the content it describes and lets the component use the heading ID for its accessible name. Reuse Heading to choose the semantic level and visual type style independently. Page Title owns the page's `h1` when used as the page title. Choose a subordinate level for Hero and other sections on the same page. [Heading](../src/components/heading/heading.docs.js) · [Page Title](../src/components/page-title/page-title.docs.js)
 
+Accordion places each item’s toggle inside a semantic heading so the item appears in the page outline. JAWS and TalkBack expose `summary` as a button and drop a heading inside it. Use native Disclosure for one or a few short expandable sections whose labels can stand on their own without headings.
+
 ## Reuse index
 
 | Need | Component or primitive | How to choose |
@@ -40,7 +42,7 @@ A component renders the heading that names its content and exposes its semantic 
 | Data, facts, or metrics | [Table](../src/components/table/table.docs.js), [Detail List](../src/components/detail-list/detail-list.docs.js), [Stats Group](../src/components/stats-group/stats-group.docs.js) | Table compares data cells using row and column headers. Detail List associates values with labels. Stats Group arranges prominent labeled metrics in a responsive grid. |
 | Labels or topics attached to content | Tags | Group topic labels with optional links to related content. |
 | A time-sensitive notice, platform feedback, or a next step | [Announcement](../src/components/announcement/announcement.docs.js), [Status](../src/components/status/status.docs.js), [Callout](../src/components/callout/callout.docs.js) | Use Announcement for published editorial notices across the site or beside affected content. Put a site-wide notice before the Header. Use Emergency for immediate action or safety information. Use Status for messages from the CMS or another platform, such as Drupal save confirmations or errors. Use Callout to give readers a clear next step with one or two prominent links. |
-| Content controllable by the reader | [Disclosure](../src/components/disclosure/disclosure.docs.js), [Accordion](../src/components/accordion/accordion.docs.js), [Tabs](../src/components/tabs/tabs.docs.js), [Offcanvas](../src/components/offcanvas/offcanvas.docs.js) | Use Disclosure for one section with native browser controls that work without JavaScript. Use Accordion to expand several related sections independently and offer Expand all. Use Tabs to show one related panel at a time while keeping every label visible. Use Offcanvas to open a named dialog as a pane or modal. |
+| Content controllable by the reader | [Disclosure](../src/components/disclosure/disclosure.docs.js), [Accordion](../src/components/accordion/accordion.docs.js), [Tabs](../src/components/tabs/tabs.docs.js), [Offcanvas](../src/components/offcanvas/offcanvas.docs.js) | Use Disclosure for one or a few short sections without their own headings, with native controls that work without JavaScript. A shared name lets one open at a time in supporting browsers. Use Accordion for several related sections that each need a heading in the page outline, such as FAQs or reference pages, with Expand all. Use Tabs to show one related panel at a time while keeping every label visible. Use Offcanvas to open a named dialog as a pane or modal. |
 
 For content previews that used Card in 1.x, choose Teaser's `card` style. [Migration guide](migration-2.0.md#card--teaser)
 
@@ -57,6 +59,12 @@ Use a snake_case block prefix so required inputs, attributes, and slots remain s
 | `<block>__width`, `<block>__theme`, `<block>__theme__variation`, `<block>__bg_color`, `<block>__spacing`, `<block>__id` | Pass section layout and theme choices to Container. Omitting the theme and variation inherits the enclosing theme. |
 | `<block>__container__modifiers` | Pass outer modifiers to `container__modifiers`. |
 | `<block>__base_class`, `<block>__blockname`, `<block>__modifiers`, `<block>__additional_classes`, `<block>__attributes` | Expose a stable map for classes and caller attributes. Prefix slot names and give them an ending such as `_content` to keep them distinct from props. |
+
+### Keep content areas unformatted
+
+Slots and props that accept rendered content preserve the styles of their children. Apply `formatted-text` to wrappers that contain only a trusted rich-text prop. Name the wrapper `<block>__text` or after the prop it contains, such as `.disclosure__excerpt`. Use `:where()` so component rules win when an editor embeds media through CKEditor. Document each markup input as “Trusted rich text, formatted like Text” or “Rendered content, such as other components; not formatted”.
+
+Text formats its prop and slot. Supply prose to Text. To format prose in a component’s body, use its trusted rich-text prop or include Text with `text__spacing: 'none'` and `text__width: 'full'`. [Shared prop contracts](../AGENTS.md#shared-prop-contracts)
 
 ## Style with tokens
 

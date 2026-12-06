@@ -9,7 +9,7 @@ export default {
     component: `
 ## Overview
 
-Disclosure wraps optional help in one native expandable section. Use Accordion to group several related sections. Use Tabs to switch between panels while keeping every label visible.
+Disclosure wraps optional help in one native expandable section. Use Accordion when several related sections each need a heading in the page outline. Use Tabs to switch between panels while keeping every label visible.
 
 ### When to use
 
@@ -19,20 +19,20 @@ Disclosure wraps optional help in one native expandable section. Use Accordion t
 ### When not to use
 
 - Keep required instructions visible in Text or next to the relevant form field.
-- Use Accordion for several related sections with Expand all.
+- Use Accordion for sections that each need their own heading.
 - Use Tabs to show one panel at a time while keeping every label visible.
 
 ### Choose between Disclosure, Accordion, and Tabs
 
 | Need | Component |
 | --- | --- |
-| Expand one section using native browser controls that work without JavaScript. | Disclosure |
-| Expand several related sections independently and offer Expand all. | Accordion |
+| Expand one or a few short sections without their own headings, using native controls that work without JavaScript. A shared name lets one open at a time in supporting browsers. | Disclosure |
+| Expand several related sections that each need a heading in the page outline, such as FAQs or reference pages. Offer Expand all when readers need it. | Accordion |
 | Show one related panel at a time while keeping every label visible. | Tabs |
 
 ## Anatomy & composition
 
-The native \`<details>\` holds a \`<summary>\` with a text label and decorative chevron, followed by the expandable body. Pass rich text in \`disclosure__content\` or supply rendered markup in \`disclosure__body_content\`. In Show More, the excerpt sits before the native disclosure and stays visible while the body opens and closes.
+The native \`<details>\` holds a \`<summary>\` with a text label and decorative chevron, followed by the expandable body. The body formats trusted rich text from \`disclosure__content\` like Text. Content supplied through \`disclosure__body_content\` keeps its own styling. In Show More, the excerpt sits before the native disclosure and stays visible while the body opens and closes.
 
 ## Variants
 
@@ -62,26 +62,26 @@ Describe what the reader will reveal, such as “Where to find your reference nu
 
 ## Integration
 
-Pass composed markup in \`disclosure__body_content\` or override the slot block in the integrating template. Provide a page-unique \`disclosure__id\` when linking to this instance. Give any fragment target inside the body its own ID in the rendered content.
+Pass trusted rich text in \`disclosure__content\` and, for Show More, in \`disclosure__excerpt\`. To supply composed markup, use \`disclosure__body_content\` or override the slot block in the integrating template. Provide a page-unique \`disclosure__id\` when linking to this instance. Give any fragment target inside the body its own ID in the rendered content.
 
 ### Drupal
 
-Convert caller attributes to a plain map and translate supplied labels in the theme. Render the component beside its related field when adding optional form help.
+Convert caller attributes to a plain map and translate supplied labels in the theme. Pass the processed text of a formatted field as the content prop. Render the component beside its related field when adding optional form help.
 
 \`\`\`twig
 {{ include('emulsify-ui-kit:disclosure', {
   disclosure__attributes: attributes.toArray(),
   disclosure__id: 'reference-number-help',
   disclosure__summary: 'Where to find your reference number'|t,
-  disclosure__body_content: reference_help,
+  disclosure__content: node.field_reference_help.processed,
 }, with_context: false) }}
 \`\`\`
 
-For an SDC render array, pass \`$attributes->toArray()\` in \`#props['disclosure__attributes']\` and the rendered help in \`#slots['disclosure__body_content']\`.
+For an SDC render array, pass \`$attributes->toArray()\` in \`#props['disclosure__attributes']\` and the field's processed text as a string in \`#props['disclosure__content']\`. To compose other components inside Disclosure, pass their render arrays in \`#slots['disclosure__body_content']\`.
 
 ### WordPress
 
-Pass a plain map for HTML attributes. Translate fixed text with the theme's text domain.
+Pass a plain map for HTML attributes. Translate fixed text with the theme's text domain. Put processed post content or a WYSIWYG field in \`disclosure__content\`. Put rendered components in \`disclosure__body_content\`.
 
 \`\`\`twig
 {% include 'emulsify-ui-kit:disclosure' with {
@@ -91,13 +91,13 @@ Pass a plain map for HTML attributes. Translate fixed text with the theme's text
   disclosure__more_label: __('Show more', 'textdomain'),
   disclosure__less_label: __('Show less', 'textdomain'),
   disclosure__excerpt: eligibility_intro,
-  disclosure__body_content: eligibility_details,
+  disclosure__content: post.content,
 } only %}
 \`\`\`
 
 ## Theming
 
-Disclosure inherits the surrounding theme. The summary uses the link color and Base focus treatment. The body uses Base formatting and an inset border in the theme’s border color. Opening animates only when the browser supports both \`::details-content\` and \`interpolate-size: allow-keywords\` and the reader allows motion.
+Disclosure inherits the surrounding theme. The summary uses the link color and Base focus treatment. The body has an inset border in the theme’s border color. The content and excerpt props use Base prose formatting. Opening animates only when the browser supports both \`::details-content\` and \`interpolate-size: allow-keywords\` and the reader allows motion.
 
 ${componentStyling('disclosure')}
 
