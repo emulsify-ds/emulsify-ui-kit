@@ -10649,17 +10649,18 @@ exports[`Components/Teaser/Examples Event 1`] = `
       >
         <article
           class="teaser"
-          data-teaser-layout="stacked"
-          data-teaser-media-alignment="right"
-          data-teaser-media-shape="landscape"
+          data-teaser-layout="inline"
+          data-teaser-media-alignment="left"
+          data-teaser-media-shape="square"
           data-teaser-preset="event"
-          data-teaser-style="card"
+          data-teaser-style="minimal"
         >
           <div
             class="teaser__inner"
           >
             <div
               class="teaser__media"
+              data-teaser-media="plain-image"
             >
               <img
                 alt="A satellite view of Mount St. Helens"
@@ -10673,28 +10674,6 @@ exports[`Components/Teaser/Examples Event 1`] = `
             <div
               class="teaser__content"
             >
-              <time
-                class="teaser__date"
-                datetime="2027-06-12"
-              >
-                <span
-                  aria-hidden="true"
-                  class="teaser__date-month"
-                >
-                  Jun
-                </span>
-                <span
-                  aria-hidden="true"
-                  class="teaser__date-day"
-                >
-                  12
-                </span>
-                <span
-                  class="teaser__date-label visually-hidden"
-                >
-                  June 12, 2027
-                </span>
-              </time>
               <h3
                 class="heading teaser__heading teaser__heading--h4"
                 data-heading-style="h4"
@@ -10704,16 +10683,22 @@ exports[`Components/Teaser/Examples Event 1`] = `
                   class="teaser__heading-link"
                   href="./?path=/story/examples-basic--basic"
                 >
-                  Volcano field workshop
+                  Mount St. Helens field workshop
                 </a>
               </h3>
+              <time
+                class="teaser__date"
+                datetime="2027-06-12"
+              >
+                June 12, 2027
+              </time>
               <div
                 class="teaser__summary-wrapper"
               >
                 <p
                   class="teaser__summary"
                 >
-                  Explore how the landscape recovers after an eruption.
+                  Join a guided walk to learn how plants and wildlife return after an eruption.
                 </p>
               </div>
               <dl
@@ -10761,29 +10746,33 @@ exports[`Components/Teaser/Examples Event 1`] = `
                 </div>
               </dl>
               <div
-                class="teaser__labels"
+                class="teaser__actions"
               >
-                <span
-                  aria-hidden="true"
-                  class="cta teaser__cta teaser__cta--clean"
-                  data-cta-variant="clean"
+                <div
+                  class="teaser__labels"
                 >
                   <span
-                    class="cta__label"
-                  >
-                    View workshop
-                  </span>
-                  <svg
                     aria-hidden="true"
-                    class="cta__icon icon"
-                    focusable="false"
-                    viewBox="0 -960 960 960"
+                    class="cta teaser__cta teaser__cta--clean"
+                    data-cta-variant="clean"
                   >
-                    <path
-                      d="M647-440H160v-80h487L423-744l57-56 320 320-320 320-57-56 224-224Z"
-                    />
-                  </svg>
-                </span>
+                    <span
+                      class="cta__label"
+                    >
+                      View workshop
+                    </span>
+                    <svg
+                      aria-hidden="true"
+                      class="cta__icon icon"
+                      focusable="false"
+                      viewBox="0 -960 960 960"
+                    >
+                      <path
+                        d="M647-440H160v-80h487L423-744l57-56 320 320-320 320-57-56 224-224Z"
+                      />
+                    </svg>
+                  </span>
+                </div>
               </div>
             </div>
           </div>
@@ -10794,7 +10783,7 @@ exports[`Components/Teaser/Examples Event 1`] = `
 </DocumentFragment>
 `;
 
-exports[`Components/Teaser/Examples Navigation 1`] = `
+exports[`Components/Teaser/Examples NewsPost 1`] = `
 <DocumentFragment>
   <div
     data-emulsify-twig-story=""
@@ -10815,35 +10804,42 @@ exports[`Components/Teaser/Examples Navigation 1`] = `
           data-teaser-layout="stacked"
           data-teaser-media-alignment="right"
           data-teaser-media-shape="landscape"
-          data-teaser-preset="navigation"
-          data-teaser-style="card"
+          data-teaser-style="postcard"
         >
           <div
             class="teaser__inner"
           >
             <div
+              class="teaser__media"
+              data-teaser-media="plain-image"
+            >
+              <img
+                alt="Glacial lakes below the Patagonian ice field"
+                class="image teaser__image"
+                height="400"
+                loading="lazy"
+                src="assets/images/example/gallery/patagonia-thumb.webp"
+                width="600"
+              />
+            </div>
+            <div
               class="teaser__content"
             >
+              <p
+                class="teaser__overline"
+              >
+                News
+              </p>
               <h3
                 class="heading teaser__heading teaser__heading--h4"
                 data-heading-style="h4"
               >
                  
                 <a
-                  class="teaser__heading-link teaser__heading-link--stretched"
-                  href="./?path=/story/guides-icon-browser--icon-browser"
+                  class="teaser__heading-link"
+                  href="./?path=/story/components-gallery--gallery"
                 >
-                  Browse the icon library 
-                  <svg
-                    aria-hidden="true"
-                    class="heading-arrow icon teaser__heading-arrow"
-                    focusable="false"
-                    viewBox="0 -960 960 960"
-                  >
-                    <path
-                      d="M647-440H160v-80h487L423-744l57-56 320 320-320 320-57-56 224-224Z"
-                    />
-                  </svg>
+                  A new look at Patagonia’s glacial lakes
                 </a>
               </h3>
               <div
@@ -10852,8 +10848,37 @@ exports[`Components/Teaser/Examples Navigation 1`] = `
                 <p
                   class="teaser__summary"
                 >
-                  Find a Material Symbol for your next component.
+                  A photograph taken from the International Space Station shows meltwater lakes along the ice field’s eastern edge.
                 </p>
+              </div>
+              <div
+                class="teaser__actions"
+              >
+                <div
+                  class="teaser__labels"
+                >
+                  <span
+                    aria-hidden="true"
+                    class="cta teaser__cta teaser__cta--clean"
+                    data-cta-variant="clean"
+                  >
+                    <span
+                      class="cta__label"
+                    >
+                      View the photo gallery
+                    </span>
+                    <svg
+                      aria-hidden="true"
+                      class="cta__icon icon"
+                      focusable="false"
+                      viewBox="0 -960 960 960"
+                    >
+                      <path
+                        d="M647-440H160v-80h487L423-744l57-56 320 320-320 320-57-56 224-224Z"
+                      />
+                    </svg>
+                  </span>
+                </div>
               </div>
             </div>
           </div>
@@ -10893,6 +10918,7 @@ exports[`Components/Teaser/Examples Profile 1`] = `
           >
             <div
               class="teaser__media"
+              data-teaser-media="plain-image"
             >
               <img
                 alt=""
@@ -10932,81 +10958,84 @@ exports[`Components/Teaser/Examples Profile 1`] = `
                   Eara runs workshops that make science easier to explore.
                 </p>
               </div>
-              <ul
-                class="teaser__links"
-                role="list"
+              <div
+                class="teaser__actions"
               >
-                 
-                <li>
-                  <a
-                    class="teaser__link"
-                    href="mailto:eara@example.org"
-                  >
-                    <svg
-                      aria-hidden="true"
-                      class="icon link-icon teaser__link-icon"
-                      focusable="false"
-                      viewBox="0 -960 960 960"
+                <ul
+                  class="teaser__links"
+                  role="list"
+                >
+                  <li>
+                    <a
+                      class="teaser__link"
+                      href="mailto:eara@example.org"
                     >
-                      <path
-                        d="M160-160q-33 0-56.5-23.5T80-240v-480q0-33 23.5-56.5T160-800h640q33 0 56.5 23.5T880-720v480q0 33-23.5 56.5T800-160H160Zm320-280L160-640v400h640v-400L480-440Zm0-80 320-200H160l320 200ZM160-640v-80 480-400Z"
-                      />
-                    </svg>
-                     Email
-                    <span
-                      class="teaser__link-context visually-hidden"
+                      <svg
+                        aria-hidden="true"
+                        class="icon link-icon teaser__link-icon"
+                        focusable="false"
+                        viewBox="0 -960 960 960"
+                      >
+                        <path
+                          d="M160-160q-33 0-56.5-23.5T80-240v-480q0-33 23.5-56.5T160-800h640q33 0 56.5 23.5T880-720v480q0 33-23.5 56.5T800-160H160Zm320-280L160-640v400h640v-400L480-440Zm0-80 320-200H160l320 200ZM160-640v-80 480-400Z"
+                        />
+                      </svg>
+                       Email
+                      <span
+                        class="teaser__link-context visually-hidden"
+                      >
+                         Eara Mclusky
+                      </span>
+                    </a>
+                  </li>
+                  <li>
+                    <a
+                      class="teaser__link"
+                      href="tel:+12025550123"
                     >
-                       Eara Mclusky
-                    </span>
-                  </a>
-                </li>
-                <li>
-                  <a
-                    class="teaser__link"
-                    href="tel:+12025550123"
-                  >
-                    <svg
-                      aria-hidden="true"
-                      class="icon link-icon teaser__link-icon"
-                      focusable="false"
-                      viewBox="0 -960 960 960"
+                      <svg
+                        aria-hidden="true"
+                        class="icon link-icon teaser__link-icon"
+                        focusable="false"
+                        viewBox="0 -960 960 960"
+                      >
+                        <path
+                          d="M798-120q-125 0-247-54.5T329-329Q229-429 174.5-551T120-798q0-18 12-30t30-12h162q14 0 25 9.5t13 22.5l26 140q2 16-1 27t-11 19l-97 98q20 37 47.5 71.5T387-386q31 31 65 57.5t72 48.5l94-94q9-9 23.5-13.5T670-390l138 28q14 4 23 14.5t9 23.5v162q0 18-12 30t-30 12ZM241-600l66-66-17-94h-89q5 41 14 81t26 79Zm358 358q39 17 79.5 27t81.5 13v-88l-94-19-67 67ZM241-600Zm358 358Z"
+                        />
+                      </svg>
+                       Call
+                      <span
+                        class="teaser__link-context visually-hidden"
+                      >
+                         Eara Mclusky
+                      </span>
+                    </a>
+                  </li>
+                  <li>
+                    <a
+                      class="teaser__link"
+                      href="./?path=/story/examples-basic--basic"
                     >
-                      <path
-                        d="M798-120q-125 0-247-54.5T329-329Q229-429 174.5-551T120-798q0-18 12-30t30-12h162q14 0 25 9.5t13 22.5l26 140q2 16-1 27t-11 19l-97 98q20 37 47.5 71.5T387-386q31 31 65 57.5t72 48.5l94-94q9-9 23.5-13.5T670-390l138 28q14 4 23 14.5t9 23.5v162q0 18-12 30t-30 12ZM241-600l66-66-17-94h-89q5 41 14 81t26 79Zm358 358q39 17 79.5 27t81.5 13v-88l-94-19-67 67ZM241-600Zm358 358Z"
-                      />
-                    </svg>
-                     Call
-                    <span
-                      class="teaser__link-context visually-hidden"
-                    >
-                       Eara Mclusky
-                    </span>
-                  </a>
-                </li>
-                <li>
-                  <a
-                    class="teaser__link"
-                    href="./?path=/story/examples-basic--basic"
-                  >
-                    <svg
-                      aria-hidden="true"
-                      class="icon link-icon teaser__link-icon"
-                      focusable="false"
-                      viewBox="0 -960 960 960"
-                    >
-                      <path
-                        d="M440-280H280q-83 0-141.5-58.5T80-480q0-83 58.5-141.5T280-680h160v80H280q-50 0-85 35t-35 85q0 50 35 85t85 35h160v80ZM320-440v-80h320v80H320Zm200 160v-80h160q50 0 85-35t35-85q0-50-35-85t-85-35H520v-80h160q83 0 141.5 58.5T880-480q0 83-58.5 141.5T680-280H520Z"
-                      />
-                    </svg>
-                     Projects
-                    <span
-                      class="teaser__link-context visually-hidden"
-                    >
-                       Eara Mclusky
-                    </span>
-                  </a>
-                </li>
-              </ul>
+                      <svg
+                        aria-hidden="true"
+                        class="icon link-icon teaser__link-icon"
+                        focusable="false"
+                        viewBox="0 -960 960 960"
+                      >
+                        <path
+                          d="M440-280H280q-83 0-141.5-58.5T80-480q0-83 58.5-141.5T280-680h160v80H280q-50 0-85 35t-35 85q0 50 35 85t85 35h160v80ZM320-440v-80h320v80H320Zm200 160v-80h160q50 0 85-35t35-85q0-50-35-85t-85-35H520v-80h160q83 0 141.5 58.5T880-480q0 83-58.5 141.5T680-280H520Z"
+                        />
+                      </svg>
+                       Projects
+                      <span
+                        class="teaser__link-context visually-hidden"
+                      >
+                         Eara Mclusky
+                      </span>
+                    </a>
+                  </li>
+                </ul>
+              </div>
             </div>
           </div>
         </article>
@@ -11016,7 +11045,7 @@ exports[`Components/Teaser/Examples Profile 1`] = `
 </DocumentFragment>
 `;
 
-exports[`Components/Teaser/Examples Publication 1`] = `
+exports[`Components/Teaser/Examples Resource 1`] = `
 <DocumentFragment>
   <div
     data-emulsify-twig-story=""
@@ -11037,17 +11066,17 @@ exports[`Components/Teaser/Examples Publication 1`] = `
           data-teaser-layout="stacked"
           data-teaser-media-alignment="right"
           data-teaser-media-shape="portrait"
-          data-teaser-preset="publication"
-          data-teaser-style="card"
+          data-teaser-style="framed"
         >
           <div
             class="teaser__inner"
           >
             <div
               class="teaser__media"
+              data-teaser-media="plain-image"
             >
               <img
-                alt="Ridges of sand across the Namib Desert"
+                alt="Parallel sand dunes in the Namib Desert"
                 class="image teaser__image"
                 height="400"
                 loading="lazy"
@@ -11062,13 +11091,7 @@ exports[`Components/Teaser/Examples Publication 1`] = `
                 class="heading teaser__heading teaser__heading--h4"
                 data-heading-style="h4"
               >
-                 
-                <a
-                  class="teaser__heading-link"
-                  href="./?path=/story/components-gallery--gallery"
-                >
-                  Namib dunes satellite image
-                </a>
+                Namib Sand Sea imagery
               </h3>
               <div
                 class="teaser__summary-wrapper"
@@ -11076,25 +11099,29 @@ exports[`Components/Teaser/Examples Publication 1`] = `
                 <p
                   class="teaser__summary"
                 >
-                  A downloadable image from the Earth photography collection.
+                  Download a high-resolution photograph of the dunes for lessons on desert landforms.
                 </p>
               </div>
-              <a
-                class="teaser__file"
-                href="assets/images/example/gallery/namib-dunes.webp"
+              <div
+                class="teaser__actions"
               >
-                <svg
-                  aria-hidden="true"
-                  class="file-icon icon teaser__file-icon"
-                  focusable="false"
-                  viewBox="0 -960 960 960"
+                <a
+                  class="teaser__file"
+                  href="assets/images/example/gallery/namib-dunes.webp"
                 >
-                  <path
-                    d="M480-320 280-520l56-58 104 104v-326h80v326l104-104 56 58-200 200ZM240-160q-33 0-56.5-23.5T160-240v-120h80v120h480v-120h80v120q0 33-23.5 56.5T720-160H240Z"
-                  />
-                </svg>
-                 Download Namib dunes satellite image (WebP, 169 KB)
-              </a>
+                  <svg
+                    aria-hidden="true"
+                    class="file-icon icon teaser__file-icon"
+                    focusable="false"
+                    viewBox="0 -960 960 960"
+                  >
+                    <path
+                      d="M480-320 280-520l56-58 104 104v-326h80v326l104-104 56 58-200 200ZM240-160q-33 0-56.5-23.5T160-240v-120h80v120h480v-120h80v120q0 33-23.5 56.5T720-160H240Z"
+                    />
+                  </svg>
+                   Download Namib Sand Sea imagery (WebP, 169 KB)
+                </a>
+              </div>
             </div>
           </div>
         </article>
@@ -11104,7 +11131,7 @@ exports[`Components/Teaser/Examples Publication 1`] = `
 </DocumentFragment>
 `;
 
-exports[`Components/Teaser/Examples Result 1`] = `
+exports[`Components/Teaser/Examples SearchResult 1`] = `
 <DocumentFragment>
   <div
     data-emulsify-twig-story=""
@@ -11122,15 +11149,28 @@ exports[`Components/Teaser/Examples Result 1`] = `
       >
         <article
           class="teaser"
-          data-teaser-layout="stacked"
+          data-teaser-layout="inline"
           data-teaser-media-alignment="right"
-          data-teaser-media-shape="landscape"
+          data-teaser-media-shape="square"
           data-teaser-preset="result"
-          data-teaser-style="card"
+          data-teaser-style="minimal"
         >
           <div
             class="teaser__inner"
           >
+            <div
+              class="teaser__media"
+              data-teaser-media="plain-image"
+            >
+              <img
+                alt="A green aurora above Earth’s horizon"
+                class="image teaser__image"
+                height="400"
+                loading="lazy"
+                src="assets/images/example/gallery/aurora-thumb.webp"
+                width="600"
+              />
+            </div>
             <div
               class="teaser__content"
             >
@@ -11141,25 +11181,24 @@ exports[`Components/Teaser/Examples Result 1`] = `
                  
                 <a
                   class="teaser__heading-link"
-                  href="./?path=/docs/guides-theming--docs"
+                  href="./?path=/story/components-gallery--gallery"
                 >
-                  Style with theme tokens
+                  Aurora photography from the space station
                 </a>
               </h3>
               <p
                 class="teaser__display-url"
               >
-                example.org › guides › theming
+                example.org › galleries › earth-from-orbit
               </p>
               <div
                 class="teaser__summary-wrapper"
               >
                 <p>
-                  Use 
                   <mark>
-                    theme tokens
+                    Aurora
                   </mark>
-                   to give components consistent colors and spacing.
+                   photographs show glowing bands of light above Earth’s horizon.
                 </p>
               </div>
               <dl
@@ -11172,7 +11211,7 @@ exports[`Components/Teaser/Examples Result 1`] = `
                     Type
                   </dt>
                   <dd>
-                    Guide
+                    Gallery
                   </dd>
                 </div>
                 <div
@@ -13108,6 +13147,7 @@ exports[`Examples/Home home 1`] = `
                     >
                       <div
                         class="teaser__media"
+                        data-teaser-media="plain-image"
                       >
                         <img
                           alt=""
@@ -13146,19 +13186,23 @@ exports[`Examples/Home home 1`] = `
                           </p>
                         </div>
                         <div
-                          class="teaser__labels"
+                          class="teaser__actions"
                         >
-                          <span
-                            aria-hidden="true"
-                            class="cta teaser__cta teaser__cta--clean"
-                            data-cta-variant="clean"
+                          <div
+                            class="teaser__labels"
                           >
                             <span
-                              class="cta__label"
+                              aria-hidden="true"
+                              class="cta teaser__cta teaser__cta--clean"
+                              data-cta-variant="clean"
                             >
-                              Read profile
+                              <span
+                                class="cta__label"
+                              >
+                                Read profile
+                              </span>
                             </span>
-                          </span>
+                          </div>
                         </div>
                       </div>
                     </div>
@@ -13175,6 +13219,7 @@ exports[`Examples/Home home 1`] = `
                     >
                       <div
                         class="teaser__media"
+                        data-teaser-media="plain-image"
                       >
                         <img
                           alt=""
@@ -13213,19 +13258,23 @@ exports[`Examples/Home home 1`] = `
                           </p>
                         </div>
                         <div
-                          class="teaser__labels"
+                          class="teaser__actions"
                         >
-                          <span
-                            aria-hidden="true"
-                            class="cta teaser__cta teaser__cta--clean"
-                            data-cta-variant="clean"
+                          <div
+                            class="teaser__labels"
                           >
                             <span
-                              class="cta__label"
+                              aria-hidden="true"
+                              class="cta teaser__cta teaser__cta--clean"
+                              data-cta-variant="clean"
                             >
-                              Read profile
+                              <span
+                                class="cta__label"
+                              >
+                                Read profile
+                              </span>
                             </span>
-                          </span>
+                          </div>
                         </div>
                       </div>
                     </div>
@@ -13242,6 +13291,7 @@ exports[`Examples/Home home 1`] = `
                     >
                       <div
                         class="teaser__media"
+                        data-teaser-media="plain-image"
                       >
                         <img
                           alt=""
@@ -13280,19 +13330,23 @@ exports[`Examples/Home home 1`] = `
                           </p>
                         </div>
                         <div
-                          class="teaser__labels"
+                          class="teaser__actions"
                         >
-                          <span
-                            aria-hidden="true"
-                            class="cta teaser__cta teaser__cta--clean"
-                            data-cta-variant="clean"
+                          <div
+                            class="teaser__labels"
                           >
                             <span
-                              class="cta__label"
+                              aria-hidden="true"
+                              class="cta teaser__cta teaser__cta--clean"
+                              data-cta-variant="clean"
                             >
-                              Read profile
+                              <span
+                                class="cta__label"
+                              >
+                                Read profile
+                              </span>
                             </span>
-                          </span>
+                          </div>
                         </div>
                       </div>
                     </div>
@@ -13347,6 +13401,7 @@ exports[`Examples/Home home 1`] = `
                   >
                     <div
                       class="teaser__media"
+                      data-teaser-media="plain-image"
                     >
                       <img
                         alt=""
@@ -13393,6 +13448,7 @@ exports[`Examples/Home home 1`] = `
                   >
                     <div
                       class="teaser__media"
+                      data-teaser-media="plain-image"
                     >
                       <img
                         alt=""
@@ -13439,6 +13495,7 @@ exports[`Examples/Home home 1`] = `
                   >
                     <div
                       class="teaser__media"
+                      data-teaser-media="plain-image"
                     >
                       <img
                         alt=""
@@ -13485,6 +13542,7 @@ exports[`Examples/Home home 1`] = `
                   >
                     <div
                       class="teaser__media"
+                      data-teaser-media="plain-image"
                     >
                       <img
                         alt=""
@@ -13995,6 +14053,7 @@ exports[`Examples/Teaser Grid Workshops 1`] = `
               >
                 <div
                   class="teaser__media"
+                  data-teaser-media="plain-image"
                 >
                   <img
                     alt="A film camera on a tripod"
@@ -14047,29 +14106,33 @@ exports[`Examples/Teaser Grid Workshops 1`] = `
                     </div>
                   </dl>
                   <div
-                    class="teaser__labels"
+                    class="teaser__actions"
                   >
-                    <span
-                      aria-hidden="true"
-                      class="cta teaser__cta teaser__cta--clean"
-                      data-cta-variant="clean"
+                    <div
+                      class="teaser__labels"
                     >
                       <span
-                        class="cta__label"
-                      >
-                        See workshop details
-                      </span>
-                      <svg
                         aria-hidden="true"
-                        class="cta__icon icon"
-                        focusable="false"
-                        viewBox="0 -960 960 960"
+                        class="cta teaser__cta teaser__cta--clean"
+                        data-cta-variant="clean"
                       >
-                        <path
-                          d="M647-440H160v-80h487L423-744l57-56 320 320-320 320-57-56 224-224Z"
-                        />
-                      </svg>
-                    </span>
+                        <span
+                          class="cta__label"
+                        >
+                          See workshop details
+                        </span>
+                        <svg
+                          aria-hidden="true"
+                          class="cta__icon icon"
+                          focusable="false"
+                          viewBox="0 -960 960 960"
+                        >
+                          <path
+                            d="M647-440H160v-80h487L423-744l57-56 320 320-320 320-57-56 224-224Z"
+                          />
+                        </svg>
+                      </span>
+                    </div>
                   </div>
                 </div>
               </div>
@@ -14128,29 +14191,33 @@ exports[`Examples/Teaser Grid Workshops 1`] = `
                     </div>
                   </dl>
                   <div
-                    class="teaser__labels"
+                    class="teaser__actions"
                   >
-                    <span
-                      aria-hidden="true"
-                      class="cta teaser__cta teaser__cta--clean"
-                      data-cta-variant="clean"
+                    <div
+                      class="teaser__labels"
                     >
                       <span
-                        class="cta__label"
-                      >
-                        See workshop details
-                      </span>
-                      <svg
                         aria-hidden="true"
-                        class="cta__icon icon"
-                        focusable="false"
-                        viewBox="0 -960 960 960"
+                        class="cta teaser__cta teaser__cta--clean"
+                        data-cta-variant="clean"
                       >
-                        <path
-                          d="M647-440H160v-80h487L423-744l57-56 320 320-320 320-57-56 224-224Z"
-                        />
-                      </svg>
-                    </span>
+                        <span
+                          class="cta__label"
+                        >
+                          See workshop details
+                        </span>
+                        <svg
+                          aria-hidden="true"
+                          class="cta__icon icon"
+                          focusable="false"
+                          viewBox="0 -960 960 960"
+                        >
+                          <path
+                            d="M647-440H160v-80h487L423-744l57-56 320 320-320 320-57-56 224-224Z"
+                          />
+                        </svg>
+                      </span>
+                    </div>
                   </div>
                 </div>
               </div>
@@ -14209,29 +14276,33 @@ exports[`Examples/Teaser Grid Workshops 1`] = `
                     </div>
                   </dl>
                   <div
-                    class="teaser__labels"
+                    class="teaser__actions"
                   >
-                    <span
-                      aria-hidden="true"
-                      class="cta teaser__cta teaser__cta--clean"
-                      data-cta-variant="clean"
+                    <div
+                      class="teaser__labels"
                     >
                       <span
-                        class="cta__label"
-                      >
-                        See workshop details
-                      </span>
-                      <svg
                         aria-hidden="true"
-                        class="cta__icon icon"
-                        focusable="false"
-                        viewBox="0 -960 960 960"
+                        class="cta teaser__cta teaser__cta--clean"
+                        data-cta-variant="clean"
                       >
-                        <path
-                          d="M647-440H160v-80h487L423-744l57-56 320 320-320 320-57-56 224-224Z"
-                        />
-                      </svg>
-                    </span>
+                        <span
+                          class="cta__label"
+                        >
+                          See workshop details
+                        </span>
+                        <svg
+                          aria-hidden="true"
+                          class="cta__icon icon"
+                          focusable="false"
+                          viewBox="0 -960 960 960"
+                        >
+                          <path
+                            d="M647-440H160v-80h487L423-744l57-56 320 320-320 320-57-56 224-224Z"
+                          />
+                        </svg>
+                      </span>
+                    </div>
                   </div>
                 </div>
               </div>
@@ -106026,6 +106097,7 @@ exports[`src/components/teaser/teaser.component.yml CMS attributes 1`] = `
     >
       <div
         class="teaser__media"
+        data-teaser-media="plain-image"
       >
         <img
           alt="A film camera on a tripod"
@@ -106078,29 +106150,33 @@ exports[`src/components/teaser/teaser.component.yml CMS attributes 1`] = `
           </div>
         </dl>
         <div
-          class="teaser__labels"
+          class="teaser__actions"
         >
-          <span
-            aria-hidden="true"
-            class="cta teaser__cta teaser__cta--clean"
-            data-cta-variant="clean"
+          <div
+            class="teaser__labels"
           >
             <span
-              class="cta__label"
-            >
-              View workshops
-            </span>
-            <svg
               aria-hidden="true"
-              class="cta__icon icon"
-              focusable="false"
-              viewBox="0 -960 960 960"
+              class="cta teaser__cta teaser__cta--clean"
+              data-cta-variant="clean"
             >
-              <path
-                d="M647-440H160v-80h487L423-744l57-56 320 320-320 320-57-56 224-224Z"
-              />
-            </svg>
-          </span>
+              <span
+                class="cta__label"
+              >
+                View workshops
+              </span>
+              <svg
+                aria-hidden="true"
+                class="cta__icon icon"
+                focusable="false"
+                viewBox="0 -960 960 960"
+              >
+                <path
+                  d="M647-440H160v-80h487L423-744l57-56 320 320-320 320-57-56 224-224Z"
+                />
+              </svg>
+            </span>
+          </div>
         </div>
       </div>
     </div>
@@ -106122,6 +106198,7 @@ exports[`src/components/teaser/teaser.component.yml base_class = renamed 1`] = `
     >
       <div
         class="renamed__media"
+        data-teaser-media="plain-image"
       >
         <img
           alt="A film camera on a tripod"
@@ -106174,29 +106251,33 @@ exports[`src/components/teaser/teaser.component.yml base_class = renamed 1`] = `
           </div>
         </dl>
         <div
-          class="renamed__labels"
+          class="renamed__actions"
         >
-          <span
-            aria-hidden="true"
-            class="cta renamed__cta renamed__cta--clean"
-            data-cta-variant="clean"
+          <div
+            class="renamed__labels"
           >
             <span
-              class="cta__label"
-            >
-              View workshops
-            </span>
-            <svg
               aria-hidden="true"
-              class="cta__icon icon"
-              focusable="false"
-              viewBox="0 -960 960 960"
+              class="cta renamed__cta renamed__cta--clean"
+              data-cta-variant="clean"
             >
-              <path
-                d="M647-440H160v-80h487L423-744l57-56 320 320-320 320-57-56 224-224Z"
-              />
-            </svg>
-          </span>
+              <span
+                class="cta__label"
+              >
+                View workshops
+              </span>
+              <svg
+                aria-hidden="true"
+                class="cta__icon icon"
+                focusable="false"
+                viewBox="0 -960 960 960"
+              >
+                <path
+                  d="M647-440H160v-80h487L423-744l57-56 320 320-320 320-57-56 224-224Z"
+                />
+              </svg>
+            </span>
+          </div>
         </div>
       </div>
     </div>
@@ -106218,6 +106299,7 @@ exports[`src/components/teaser/teaser.component.yml blockname = parent 1`] = `
     >
       <div
         class="teaser__media"
+        data-teaser-media="plain-image"
       >
         <img
           alt="A film camera on a tripod"
@@ -106270,29 +106352,33 @@ exports[`src/components/teaser/teaser.component.yml blockname = parent 1`] = `
           </div>
         </dl>
         <div
-          class="teaser__labels"
+          class="teaser__actions"
         >
-          <span
-            aria-hidden="true"
-            class="cta teaser__cta teaser__cta--clean"
-            data-cta-variant="clean"
+          <div
+            class="teaser__labels"
           >
             <span
-              class="cta__label"
-            >
-              View workshops
-            </span>
-            <svg
               aria-hidden="true"
-              class="cta__icon icon"
-              focusable="false"
-              viewBox="0 -960 960 960"
+              class="cta teaser__cta teaser__cta--clean"
+              data-cta-variant="clean"
             >
-              <path
-                d="M647-440H160v-80h487L423-744l57-56 320 320-320 320-57-56 224-224Z"
-              />
-            </svg>
-          </span>
+              <span
+                class="cta__label"
+              >
+                View workshops
+              </span>
+              <svg
+                aria-hidden="true"
+                class="cta__icon icon"
+                focusable="false"
+                viewBox="0 -960 960 960"
+              >
+                <path
+                  d="M647-440H160v-80h487L423-744l57-56 320 320-320 320-57-56 224-224Z"
+                />
+              </svg>
+            </span>
+          </div>
         </div>
       </div>
     </div>
@@ -106314,6 +106400,7 @@ exports[`src/components/teaser/teaser.component.yml schema args 1`] = `
     >
       <div
         class="teaser__media"
+        data-teaser-media="plain-image"
       >
         <img
           alt="A film camera on a tripod"
@@ -106366,29 +106453,33 @@ exports[`src/components/teaser/teaser.component.yml schema args 1`] = `
           </div>
         </dl>
         <div
-          class="teaser__labels"
+          class="teaser__actions"
         >
-          <span
-            aria-hidden="true"
-            class="cta teaser__cta teaser__cta--clean"
-            data-cta-variant="clean"
+          <div
+            class="teaser__labels"
           >
             <span
-              class="cta__label"
-            >
-              View workshops
-            </span>
-            <svg
               aria-hidden="true"
-              class="cta__icon icon"
-              focusable="false"
-              viewBox="0 -960 960 960"
+              class="cta teaser__cta teaser__cta--clean"
+              data-cta-variant="clean"
             >
-              <path
-                d="M647-440H160v-80h487L423-744l57-56 320 320-320 320-57-56 224-224Z"
-              />
-            </svg>
-          </span>
+              <span
+                class="cta__label"
+              >
+                View workshops
+              </span>
+              <svg
+                aria-hidden="true"
+                class="cta__icon icon"
+                focusable="false"
+                viewBox="0 -960 960 960"
+              >
+                <path
+                  d="M647-440H160v-80h487L423-744l57-56 320 320-320 320-57-56 224-224Z"
+                />
+              </svg>
+            </span>
+          </div>
         </div>
       </div>
     </div>
@@ -106410,6 +106501,7 @@ exports[`src/components/teaser/teaser.component.yml teaser__element = "article" 
     >
       <div
         class="teaser__media"
+        data-teaser-media="plain-image"
       >
         <img
           alt="A film camera on a tripod"
@@ -106462,29 +106554,33 @@ exports[`src/components/teaser/teaser.component.yml teaser__element = "article" 
           </div>
         </dl>
         <div
-          class="teaser__labels"
+          class="teaser__actions"
         >
-          <span
-            aria-hidden="true"
-            class="cta teaser__cta teaser__cta--clean"
-            data-cta-variant="clean"
+          <div
+            class="teaser__labels"
           >
             <span
-              class="cta__label"
-            >
-              View workshops
-            </span>
-            <svg
               aria-hidden="true"
-              class="cta__icon icon"
-              focusable="false"
-              viewBox="0 -960 960 960"
+              class="cta teaser__cta teaser__cta--clean"
+              data-cta-variant="clean"
             >
-              <path
-                d="M647-440H160v-80h487L423-744l57-56 320 320-320 320-57-56 224-224Z"
-              />
-            </svg>
-          </span>
+              <span
+                class="cta__label"
+              >
+                View workshops
+              </span>
+              <svg
+                aria-hidden="true"
+                class="cta__icon icon"
+                focusable="false"
+                viewBox="0 -960 960 960"
+              >
+                <path
+                  d="M647-440H160v-80h487L423-744l57-56 320 320-320 320-57-56 224-224Z"
+                />
+              </svg>
+            </span>
+          </div>
         </div>
       </div>
     </div>
@@ -106506,6 +106602,7 @@ exports[`src/components/teaser/teaser.component.yml teaser__element = "div" 1`] 
     >
       <div
         class="teaser__media"
+        data-teaser-media="plain-image"
       >
         <img
           alt="A film camera on a tripod"
@@ -106558,29 +106655,33 @@ exports[`src/components/teaser/teaser.component.yml teaser__element = "div" 1`] 
           </div>
         </dl>
         <div
-          class="teaser__labels"
+          class="teaser__actions"
         >
-          <span
-            aria-hidden="true"
-            class="cta teaser__cta teaser__cta--clean"
-            data-cta-variant="clean"
+          <div
+            class="teaser__labels"
           >
             <span
-              class="cta__label"
-            >
-              View workshops
-            </span>
-            <svg
               aria-hidden="true"
-              class="cta__icon icon"
-              focusable="false"
-              viewBox="0 -960 960 960"
+              class="cta teaser__cta teaser__cta--clean"
+              data-cta-variant="clean"
             >
-              <path
-                d="M647-440H160v-80h487L423-744l57-56 320 320-320 320-57-56 224-224Z"
-              />
-            </svg>
-          </span>
+              <span
+                class="cta__label"
+              >
+                View workshops
+              </span>
+              <svg
+                aria-hidden="true"
+                class="cta__icon icon"
+                focusable="false"
+                viewBox="0 -960 960 960"
+              >
+                <path
+                  d="M647-440H160v-80h487L423-744l57-56 320 320-320 320-57-56 224-224Z"
+                />
+              </svg>
+            </span>
+          </div>
         </div>
       </div>
     </div>
@@ -106602,6 +106703,7 @@ exports[`src/components/teaser/teaser.component.yml teaser__element = null 1`] =
     >
       <div
         class="teaser__media"
+        data-teaser-media="plain-image"
       >
         <img
           alt="A film camera on a tripod"
@@ -106654,29 +106756,33 @@ exports[`src/components/teaser/teaser.component.yml teaser__element = null 1`] =
           </div>
         </dl>
         <div
-          class="teaser__labels"
+          class="teaser__actions"
         >
-          <span
-            aria-hidden="true"
-            class="cta teaser__cta teaser__cta--clean"
-            data-cta-variant="clean"
+          <div
+            class="teaser__labels"
           >
             <span
-              class="cta__label"
-            >
-              View workshops
-            </span>
-            <svg
               aria-hidden="true"
-              class="cta__icon icon"
-              focusable="false"
-              viewBox="0 -960 960 960"
+              class="cta teaser__cta teaser__cta--clean"
+              data-cta-variant="clean"
             >
-              <path
-                d="M647-440H160v-80h487L423-744l57-56 320 320-320 320-57-56 224-224Z"
-              />
-            </svg>
-          </span>
+              <span
+                class="cta__label"
+              >
+                View workshops
+              </span>
+              <svg
+                aria-hidden="true"
+                class="cta__icon icon"
+                focusable="false"
+                viewBox="0 -960 960 960"
+              >
+                <path
+                  d="M647-440H160v-80h487L423-744l57-56 320 320-320 320-57-56 224-224Z"
+                />
+              </svg>
+            </span>
+          </div>
         </div>
       </div>
     </div>
@@ -106698,6 +106804,7 @@ exports[`src/components/teaser/teaser.component.yml teaser__heading_level = 2 1`
     >
       <div
         class="teaser__media"
+        data-teaser-media="plain-image"
       >
         <img
           alt="A film camera on a tripod"
@@ -106750,29 +106857,33 @@ exports[`src/components/teaser/teaser.component.yml teaser__heading_level = 2 1`
           </div>
         </dl>
         <div
-          class="teaser__labels"
+          class="teaser__actions"
         >
-          <span
-            aria-hidden="true"
-            class="cta teaser__cta teaser__cta--clean"
-            data-cta-variant="clean"
+          <div
+            class="teaser__labels"
           >
             <span
-              class="cta__label"
-            >
-              View workshops
-            </span>
-            <svg
               aria-hidden="true"
-              class="cta__icon icon"
-              focusable="false"
-              viewBox="0 -960 960 960"
+              class="cta teaser__cta teaser__cta--clean"
+              data-cta-variant="clean"
             >
-              <path
-                d="M647-440H160v-80h487L423-744l57-56 320 320-320 320-57-56 224-224Z"
-              />
-            </svg>
-          </span>
+              <span
+                class="cta__label"
+              >
+                View workshops
+              </span>
+              <svg
+                aria-hidden="true"
+                class="cta__icon icon"
+                focusable="false"
+                viewBox="0 -960 960 960"
+              >
+                <path
+                  d="M647-440H160v-80h487L423-744l57-56 320 320-320 320-57-56 224-224Z"
+                />
+              </svg>
+            </span>
+          </div>
         </div>
       </div>
     </div>
@@ -106794,6 +106905,7 @@ exports[`src/components/teaser/teaser.component.yml teaser__heading_level = 3 1`
     >
       <div
         class="teaser__media"
+        data-teaser-media="plain-image"
       >
         <img
           alt="A film camera on a tripod"
@@ -106846,29 +106958,33 @@ exports[`src/components/teaser/teaser.component.yml teaser__heading_level = 3 1`
           </div>
         </dl>
         <div
-          class="teaser__labels"
+          class="teaser__actions"
         >
-          <span
-            aria-hidden="true"
-            class="cta teaser__cta teaser__cta--clean"
-            data-cta-variant="clean"
+          <div
+            class="teaser__labels"
           >
             <span
-              class="cta__label"
-            >
-              View workshops
-            </span>
-            <svg
               aria-hidden="true"
-              class="cta__icon icon"
-              focusable="false"
-              viewBox="0 -960 960 960"
+              class="cta teaser__cta teaser__cta--clean"
+              data-cta-variant="clean"
             >
-              <path
-                d="M647-440H160v-80h487L423-744l57-56 320 320-320 320-57-56 224-224Z"
-              />
-            </svg>
-          </span>
+              <span
+                class="cta__label"
+              >
+                View workshops
+              </span>
+              <svg
+                aria-hidden="true"
+                class="cta__icon icon"
+                focusable="false"
+                viewBox="0 -960 960 960"
+              >
+                <path
+                  d="M647-440H160v-80h487L423-744l57-56 320 320-320 320-57-56 224-224Z"
+                />
+              </svg>
+            </span>
+          </div>
         </div>
       </div>
     </div>
@@ -106890,6 +107006,7 @@ exports[`src/components/teaser/teaser.component.yml teaser__heading_level = 4 1`
     >
       <div
         class="teaser__media"
+        data-teaser-media="plain-image"
       >
         <img
           alt="A film camera on a tripod"
@@ -106942,29 +107059,33 @@ exports[`src/components/teaser/teaser.component.yml teaser__heading_level = 4 1`
           </div>
         </dl>
         <div
-          class="teaser__labels"
+          class="teaser__actions"
         >
-          <span
-            aria-hidden="true"
-            class="cta teaser__cta teaser__cta--clean"
-            data-cta-variant="clean"
+          <div
+            class="teaser__labels"
           >
             <span
-              class="cta__label"
-            >
-              View workshops
-            </span>
-            <svg
               aria-hidden="true"
-              class="cta__icon icon"
-              focusable="false"
-              viewBox="0 -960 960 960"
+              class="cta teaser__cta teaser__cta--clean"
+              data-cta-variant="clean"
             >
-              <path
-                d="M647-440H160v-80h487L423-744l57-56 320 320-320 320-57-56 224-224Z"
-              />
-            </svg>
-          </span>
+              <span
+                class="cta__label"
+              >
+                View workshops
+              </span>
+              <svg
+                aria-hidden="true"
+                class="cta__icon icon"
+                focusable="false"
+                viewBox="0 -960 960 960"
+              >
+                <path
+                  d="M647-440H160v-80h487L423-744l57-56 320 320-320 320-57-56 224-224Z"
+                />
+              </svg>
+            </span>
+          </div>
         </div>
       </div>
     </div>
@@ -106986,6 +107107,7 @@ exports[`src/components/teaser/teaser.component.yml teaser__heading_level = 5 1`
     >
       <div
         class="teaser__media"
+        data-teaser-media="plain-image"
       >
         <img
           alt="A film camera on a tripod"
@@ -107038,29 +107160,33 @@ exports[`src/components/teaser/teaser.component.yml teaser__heading_level = 5 1`
           </div>
         </dl>
         <div
-          class="teaser__labels"
+          class="teaser__actions"
         >
-          <span
-            aria-hidden="true"
-            class="cta teaser__cta teaser__cta--clean"
-            data-cta-variant="clean"
+          <div
+            class="teaser__labels"
           >
             <span
-              class="cta__label"
-            >
-              View workshops
-            </span>
-            <svg
               aria-hidden="true"
-              class="cta__icon icon"
-              focusable="false"
-              viewBox="0 -960 960 960"
+              class="cta teaser__cta teaser__cta--clean"
+              data-cta-variant="clean"
             >
-              <path
-                d="M647-440H160v-80h487L423-744l57-56 320 320-320 320-57-56 224-224Z"
-              />
-            </svg>
-          </span>
+              <span
+                class="cta__label"
+              >
+                View workshops
+              </span>
+              <svg
+                aria-hidden="true"
+                class="cta__icon icon"
+                focusable="false"
+                viewBox="0 -960 960 960"
+              >
+                <path
+                  d="M647-440H160v-80h487L423-744l57-56 320 320-320 320-57-56 224-224Z"
+                />
+              </svg>
+            </span>
+          </div>
         </div>
       </div>
     </div>
@@ -107082,6 +107208,7 @@ exports[`src/components/teaser/teaser.component.yml teaser__heading_level = 6 1`
     >
       <div
         class="teaser__media"
+        data-teaser-media="plain-image"
       >
         <img
           alt="A film camera on a tripod"
@@ -107134,29 +107261,33 @@ exports[`src/components/teaser/teaser.component.yml teaser__heading_level = 6 1`
           </div>
         </dl>
         <div
-          class="teaser__labels"
+          class="teaser__actions"
         >
-          <span
-            aria-hidden="true"
-            class="cta teaser__cta teaser__cta--clean"
-            data-cta-variant="clean"
+          <div
+            class="teaser__labels"
           >
             <span
-              class="cta__label"
-            >
-              View workshops
-            </span>
-            <svg
               aria-hidden="true"
-              class="cta__icon icon"
-              focusable="false"
-              viewBox="0 -960 960 960"
+              class="cta teaser__cta teaser__cta--clean"
+              data-cta-variant="clean"
             >
-              <path
-                d="M647-440H160v-80h487L423-744l57-56 320 320-320 320-57-56 224-224Z"
-              />
-            </svg>
-          </span>
+              <span
+                class="cta__label"
+              >
+                View workshops
+              </span>
+              <svg
+                aria-hidden="true"
+                class="cta__icon icon"
+                focusable="false"
+                viewBox="0 -960 960 960"
+              >
+                <path
+                  d="M647-440H160v-80h487L423-744l57-56 320 320-320 320-57-56 224-224Z"
+                />
+              </svg>
+            </span>
+          </div>
         </div>
       </div>
     </div>
@@ -107178,6 +107309,7 @@ exports[`src/components/teaser/teaser.component.yml teaser__heading_level = null
     >
       <div
         class="teaser__media"
+        data-teaser-media="plain-image"
       >
         <img
           alt="A film camera on a tripod"
@@ -107230,29 +107362,33 @@ exports[`src/components/teaser/teaser.component.yml teaser__heading_level = null
           </div>
         </dl>
         <div
-          class="teaser__labels"
+          class="teaser__actions"
         >
-          <span
-            aria-hidden="true"
-            class="cta teaser__cta teaser__cta--clean"
-            data-cta-variant="clean"
+          <div
+            class="teaser__labels"
           >
             <span
-              class="cta__label"
-            >
-              View workshops
-            </span>
-            <svg
               aria-hidden="true"
-              class="cta__icon icon"
-              focusable="false"
-              viewBox="0 -960 960 960"
+              class="cta teaser__cta teaser__cta--clean"
+              data-cta-variant="clean"
             >
-              <path
-                d="M647-440H160v-80h487L423-744l57-56 320 320-320 320-57-56 224-224Z"
-              />
-            </svg>
-          </span>
+              <span
+                class="cta__label"
+              >
+                View workshops
+              </span>
+              <svg
+                aria-hidden="true"
+                class="cta__icon icon"
+                focusable="false"
+                viewBox="0 -960 960 960"
+              >
+                <path
+                  d="M647-440H160v-80h487L423-744l57-56 320 320-320 320-57-56 224-224Z"
+                />
+              </svg>
+            </span>
+          </div>
         </div>
       </div>
     </div>
@@ -107274,6 +107410,7 @@ exports[`src/components/teaser/teaser.component.yml teaser__image__fetchpriority
     >
       <div
         class="teaser__media"
+        data-teaser-media="plain-image"
       >
         <img
           alt="A film camera on a tripod"
@@ -107326,29 +107463,33 @@ exports[`src/components/teaser/teaser.component.yml teaser__image__fetchpriority
           </div>
         </dl>
         <div
-          class="teaser__labels"
+          class="teaser__actions"
         >
-          <span
-            aria-hidden="true"
-            class="cta teaser__cta teaser__cta--clean"
-            data-cta-variant="clean"
+          <div
+            class="teaser__labels"
           >
             <span
-              class="cta__label"
-            >
-              View workshops
-            </span>
-            <svg
               aria-hidden="true"
-              class="cta__icon icon"
-              focusable="false"
-              viewBox="0 -960 960 960"
+              class="cta teaser__cta teaser__cta--clean"
+              data-cta-variant="clean"
             >
-              <path
-                d="M647-440H160v-80h487L423-744l57-56 320 320-320 320-57-56 224-224Z"
-              />
-            </svg>
-          </span>
+              <span
+                class="cta__label"
+              >
+                View workshops
+              </span>
+              <svg
+                aria-hidden="true"
+                class="cta__icon icon"
+                focusable="false"
+                viewBox="0 -960 960 960"
+              >
+                <path
+                  d="M647-440H160v-80h487L423-744l57-56 320 320-320 320-57-56 224-224Z"
+                />
+              </svg>
+            </span>
+          </div>
         </div>
       </div>
     </div>
@@ -107370,6 +107511,7 @@ exports[`src/components/teaser/teaser.component.yml teaser__image__fetchpriority
     >
       <div
         class="teaser__media"
+        data-teaser-media="plain-image"
       >
         <img
           alt="A film camera on a tripod"
@@ -107423,29 +107565,33 @@ exports[`src/components/teaser/teaser.component.yml teaser__image__fetchpriority
           </div>
         </dl>
         <div
-          class="teaser__labels"
+          class="teaser__actions"
         >
-          <span
-            aria-hidden="true"
-            class="cta teaser__cta teaser__cta--clean"
-            data-cta-variant="clean"
+          <div
+            class="teaser__labels"
           >
             <span
-              class="cta__label"
-            >
-              View workshops
-            </span>
-            <svg
               aria-hidden="true"
-              class="cta__icon icon"
-              focusable="false"
-              viewBox="0 -960 960 960"
+              class="cta teaser__cta teaser__cta--clean"
+              data-cta-variant="clean"
             >
-              <path
-                d="M647-440H160v-80h487L423-744l57-56 320 320-320 320-57-56 224-224Z"
-              />
-            </svg>
-          </span>
+              <span
+                class="cta__label"
+              >
+                View workshops
+              </span>
+              <svg
+                aria-hidden="true"
+                class="cta__icon icon"
+                focusable="false"
+                viewBox="0 -960 960 960"
+              >
+                <path
+                  d="M647-440H160v-80h487L423-744l57-56 320 320-320 320-57-56 224-224Z"
+                />
+              </svg>
+            </span>
+          </div>
         </div>
       </div>
     </div>
@@ -107467,6 +107613,7 @@ exports[`src/components/teaser/teaser.component.yml teaser__image__fetchpriority
     >
       <div
         class="teaser__media"
+        data-teaser-media="plain-image"
       >
         <img
           alt="A film camera on a tripod"
@@ -107520,29 +107667,33 @@ exports[`src/components/teaser/teaser.component.yml teaser__image__fetchpriority
           </div>
         </dl>
         <div
-          class="teaser__labels"
+          class="teaser__actions"
         >
-          <span
-            aria-hidden="true"
-            class="cta teaser__cta teaser__cta--clean"
-            data-cta-variant="clean"
+          <div
+            class="teaser__labels"
           >
             <span
-              class="cta__label"
-            >
-              View workshops
-            </span>
-            <svg
               aria-hidden="true"
-              class="cta__icon icon"
-              focusable="false"
-              viewBox="0 -960 960 960"
+              class="cta teaser__cta teaser__cta--clean"
+              data-cta-variant="clean"
             >
-              <path
-                d="M647-440H160v-80h487L423-744l57-56 320 320-320 320-57-56 224-224Z"
-              />
-            </svg>
-          </span>
+              <span
+                class="cta__label"
+              >
+                View workshops
+              </span>
+              <svg
+                aria-hidden="true"
+                class="cta__icon icon"
+                focusable="false"
+                viewBox="0 -960 960 960"
+              >
+                <path
+                  d="M647-440H160v-80h487L423-744l57-56 320 320-320 320-57-56 224-224Z"
+                />
+              </svg>
+            </span>
+          </div>
         </div>
       </div>
     </div>
@@ -107564,6 +107715,7 @@ exports[`src/components/teaser/teaser.component.yml teaser__image__fetchpriority
     >
       <div
         class="teaser__media"
+        data-teaser-media="plain-image"
       >
         <img
           alt="A film camera on a tripod"
@@ -107616,29 +107768,33 @@ exports[`src/components/teaser/teaser.component.yml teaser__image__fetchpriority
           </div>
         </dl>
         <div
-          class="teaser__labels"
+          class="teaser__actions"
         >
-          <span
-            aria-hidden="true"
-            class="cta teaser__cta teaser__cta--clean"
-            data-cta-variant="clean"
+          <div
+            class="teaser__labels"
           >
             <span
-              class="cta__label"
-            >
-              View workshops
-            </span>
-            <svg
               aria-hidden="true"
-              class="cta__icon icon"
-              focusable="false"
-              viewBox="0 -960 960 960"
+              class="cta teaser__cta teaser__cta--clean"
+              data-cta-variant="clean"
             >
-              <path
-                d="M647-440H160v-80h487L423-744l57-56 320 320-320 320-57-56 224-224Z"
-              />
-            </svg>
-          </span>
+              <span
+                class="cta__label"
+              >
+                View workshops
+              </span>
+              <svg
+                aria-hidden="true"
+                class="cta__icon icon"
+                focusable="false"
+                viewBox="0 -960 960 960"
+              >
+                <path
+                  d="M647-440H160v-80h487L423-744l57-56 320 320-320 320-57-56 224-224Z"
+                />
+              </svg>
+            </span>
+          </div>
         </div>
       </div>
     </div>
@@ -107660,6 +107816,7 @@ exports[`src/components/teaser/teaser.component.yml teaser__image__loading = "ea
     >
       <div
         class="teaser__media"
+        data-teaser-media="plain-image"
       >
         <img
           alt="A film camera on a tripod"
@@ -107712,29 +107869,33 @@ exports[`src/components/teaser/teaser.component.yml teaser__image__loading = "ea
           </div>
         </dl>
         <div
-          class="teaser__labels"
+          class="teaser__actions"
         >
-          <span
-            aria-hidden="true"
-            class="cta teaser__cta teaser__cta--clean"
-            data-cta-variant="clean"
+          <div
+            class="teaser__labels"
           >
             <span
-              class="cta__label"
-            >
-              View workshops
-            </span>
-            <svg
               aria-hidden="true"
-              class="cta__icon icon"
-              focusable="false"
-              viewBox="0 -960 960 960"
+              class="cta teaser__cta teaser__cta--clean"
+              data-cta-variant="clean"
             >
-              <path
-                d="M647-440H160v-80h487L423-744l57-56 320 320-320 320-57-56 224-224Z"
-              />
-            </svg>
-          </span>
+              <span
+                class="cta__label"
+              >
+                View workshops
+              </span>
+              <svg
+                aria-hidden="true"
+                class="cta__icon icon"
+                focusable="false"
+                viewBox="0 -960 960 960"
+              >
+                <path
+                  d="M647-440H160v-80h487L423-744l57-56 320 320-320 320-57-56 224-224Z"
+                />
+              </svg>
+            </span>
+          </div>
         </div>
       </div>
     </div>
@@ -107756,6 +107917,7 @@ exports[`src/components/teaser/teaser.component.yml teaser__image__loading = "la
     >
       <div
         class="teaser__media"
+        data-teaser-media="plain-image"
       >
         <img
           alt="A film camera on a tripod"
@@ -107808,29 +107970,33 @@ exports[`src/components/teaser/teaser.component.yml teaser__image__loading = "la
           </div>
         </dl>
         <div
-          class="teaser__labels"
+          class="teaser__actions"
         >
-          <span
-            aria-hidden="true"
-            class="cta teaser__cta teaser__cta--clean"
-            data-cta-variant="clean"
+          <div
+            class="teaser__labels"
           >
             <span
-              class="cta__label"
-            >
-              View workshops
-            </span>
-            <svg
               aria-hidden="true"
-              class="cta__icon icon"
-              focusable="false"
-              viewBox="0 -960 960 960"
+              class="cta teaser__cta teaser__cta--clean"
+              data-cta-variant="clean"
             >
-              <path
-                d="M647-440H160v-80h487L423-744l57-56 320 320-320 320-57-56 224-224Z"
-              />
-            </svg>
-          </span>
+              <span
+                class="cta__label"
+              >
+                View workshops
+              </span>
+              <svg
+                aria-hidden="true"
+                class="cta__icon icon"
+                focusable="false"
+                viewBox="0 -960 960 960"
+              >
+                <path
+                  d="M647-440H160v-80h487L423-744l57-56 320 320-320 320-57-56 224-224Z"
+                />
+              </svg>
+            </span>
+          </div>
         </div>
       </div>
     </div>
@@ -107852,6 +108018,7 @@ exports[`src/components/teaser/teaser.component.yml teaser__image__loading = nul
     >
       <div
         class="teaser__media"
+        data-teaser-media="plain-image"
       >
         <img
           alt="A film camera on a tripod"
@@ -107904,29 +108071,33 @@ exports[`src/components/teaser/teaser.component.yml teaser__image__loading = nul
           </div>
         </dl>
         <div
-          class="teaser__labels"
+          class="teaser__actions"
         >
-          <span
-            aria-hidden="true"
-            class="cta teaser__cta teaser__cta--clean"
-            data-cta-variant="clean"
+          <div
+            class="teaser__labels"
           >
             <span
-              class="cta__label"
-            >
-              View workshops
-            </span>
-            <svg
               aria-hidden="true"
-              class="cta__icon icon"
-              focusable="false"
-              viewBox="0 -960 960 960"
+              class="cta teaser__cta teaser__cta--clean"
+              data-cta-variant="clean"
             >
-              <path
-                d="M647-440H160v-80h487L423-744l57-56 320 320-320 320-57-56 224-224Z"
-              />
-            </svg>
-          </span>
+              <span
+                class="cta__label"
+              >
+                View workshops
+              </span>
+              <svg
+                aria-hidden="true"
+                class="cta__icon icon"
+                focusable="false"
+                viewBox="0 -960 960 960"
+              >
+                <path
+                  d="M647-440H160v-80h487L423-744l57-56 320 320-320 320-57-56 224-224Z"
+                />
+              </svg>
+            </span>
+          </div>
         </div>
       </div>
     </div>
@@ -107948,6 +108119,7 @@ exports[`src/components/teaser/teaser.component.yml teaser__layout = "inline" 1`
     >
       <div
         class="teaser__media"
+        data-teaser-media="plain-image"
       >
         <img
           alt="A film camera on a tripod"
@@ -108000,29 +108172,33 @@ exports[`src/components/teaser/teaser.component.yml teaser__layout = "inline" 1`
           </div>
         </dl>
         <div
-          class="teaser__labels"
+          class="teaser__actions"
         >
-          <span
-            aria-hidden="true"
-            class="cta teaser__cta teaser__cta--clean"
-            data-cta-variant="clean"
+          <div
+            class="teaser__labels"
           >
             <span
-              class="cta__label"
-            >
-              View workshops
-            </span>
-            <svg
               aria-hidden="true"
-              class="cta__icon icon"
-              focusable="false"
-              viewBox="0 -960 960 960"
+              class="cta teaser__cta teaser__cta--clean"
+              data-cta-variant="clean"
             >
-              <path
-                d="M647-440H160v-80h487L423-744l57-56 320 320-320 320-57-56 224-224Z"
-              />
-            </svg>
-          </span>
+              <span
+                class="cta__label"
+              >
+                View workshops
+              </span>
+              <svg
+                aria-hidden="true"
+                class="cta__icon icon"
+                focusable="false"
+                viewBox="0 -960 960 960"
+              >
+                <path
+                  d="M647-440H160v-80h487L423-744l57-56 320 320-320 320-57-56 224-224Z"
+                />
+              </svg>
+            </span>
+          </div>
         </div>
       </div>
     </div>
@@ -108044,6 +108220,7 @@ exports[`src/components/teaser/teaser.component.yml teaser__layout = "stacked" 1
     >
       <div
         class="teaser__media"
+        data-teaser-media="plain-image"
       >
         <img
           alt="A film camera on a tripod"
@@ -108096,29 +108273,33 @@ exports[`src/components/teaser/teaser.component.yml teaser__layout = "stacked" 1
           </div>
         </dl>
         <div
-          class="teaser__labels"
+          class="teaser__actions"
         >
-          <span
-            aria-hidden="true"
-            class="cta teaser__cta teaser__cta--clean"
-            data-cta-variant="clean"
+          <div
+            class="teaser__labels"
           >
             <span
-              class="cta__label"
-            >
-              View workshops
-            </span>
-            <svg
               aria-hidden="true"
-              class="cta__icon icon"
-              focusable="false"
-              viewBox="0 -960 960 960"
+              class="cta teaser__cta teaser__cta--clean"
+              data-cta-variant="clean"
             >
-              <path
-                d="M647-440H160v-80h487L423-744l57-56 320 320-320 320-57-56 224-224Z"
-              />
-            </svg>
-          </span>
+              <span
+                class="cta__label"
+              >
+                View workshops
+              </span>
+              <svg
+                aria-hidden="true"
+                class="cta__icon icon"
+                focusable="false"
+                viewBox="0 -960 960 960"
+              >
+                <path
+                  d="M647-440H160v-80h487L423-744l57-56 320 320-320 320-57-56 224-224Z"
+                />
+              </svg>
+            </span>
+          </div>
         </div>
       </div>
     </div>
@@ -108140,6 +108321,7 @@ exports[`src/components/teaser/teaser.component.yml teaser__layout = null 1`] = 
     >
       <div
         class="teaser__media"
+        data-teaser-media="plain-image"
       >
         <img
           alt="A film camera on a tripod"
@@ -108192,29 +108374,33 @@ exports[`src/components/teaser/teaser.component.yml teaser__layout = null 1`] = 
           </div>
         </dl>
         <div
-          class="teaser__labels"
+          class="teaser__actions"
         >
-          <span
-            aria-hidden="true"
-            class="cta teaser__cta teaser__cta--clean"
-            data-cta-variant="clean"
+          <div
+            class="teaser__labels"
           >
             <span
-              class="cta__label"
-            >
-              View workshops
-            </span>
-            <svg
               aria-hidden="true"
-              class="cta__icon icon"
-              focusable="false"
-              viewBox="0 -960 960 960"
+              class="cta teaser__cta teaser__cta--clean"
+              data-cta-variant="clean"
             >
-              <path
-                d="M647-440H160v-80h487L423-744l57-56 320 320-320 320-57-56 224-224Z"
-              />
-            </svg>
-          </span>
+              <span
+                class="cta__label"
+              >
+                View workshops
+              </span>
+              <svg
+                aria-hidden="true"
+                class="cta__icon icon"
+                focusable="false"
+                viewBox="0 -960 960 960"
+              >
+                <path
+                  d="M647-440H160v-80h487L423-744l57-56 320 320-320 320-57-56 224-224Z"
+                />
+              </svg>
+            </span>
+          </div>
         </div>
       </div>
     </div>
@@ -108236,6 +108422,7 @@ exports[`src/components/teaser/teaser.component.yml teaser__media__alignment = "
     >
       <div
         class="teaser__media"
+        data-teaser-media="plain-image"
       >
         <img
           alt="A film camera on a tripod"
@@ -108288,29 +108475,33 @@ exports[`src/components/teaser/teaser.component.yml teaser__media__alignment = "
           </div>
         </dl>
         <div
-          class="teaser__labels"
+          class="teaser__actions"
         >
-          <span
-            aria-hidden="true"
-            class="cta teaser__cta teaser__cta--clean"
-            data-cta-variant="clean"
+          <div
+            class="teaser__labels"
           >
             <span
-              class="cta__label"
-            >
-              View workshops
-            </span>
-            <svg
               aria-hidden="true"
-              class="cta__icon icon"
-              focusable="false"
-              viewBox="0 -960 960 960"
+              class="cta teaser__cta teaser__cta--clean"
+              data-cta-variant="clean"
             >
-              <path
-                d="M647-440H160v-80h487L423-744l57-56 320 320-320 320-57-56 224-224Z"
-              />
-            </svg>
-          </span>
+              <span
+                class="cta__label"
+              >
+                View workshops
+              </span>
+              <svg
+                aria-hidden="true"
+                class="cta__icon icon"
+                focusable="false"
+                viewBox="0 -960 960 960"
+              >
+                <path
+                  d="M647-440H160v-80h487L423-744l57-56 320 320-320 320-57-56 224-224Z"
+                />
+              </svg>
+            </span>
+          </div>
         </div>
       </div>
     </div>
@@ -108332,6 +108523,7 @@ exports[`src/components/teaser/teaser.component.yml teaser__media__alignment = "
     >
       <div
         class="teaser__media"
+        data-teaser-media="plain-image"
       >
         <img
           alt="A film camera on a tripod"
@@ -108384,29 +108576,33 @@ exports[`src/components/teaser/teaser.component.yml teaser__media__alignment = "
           </div>
         </dl>
         <div
-          class="teaser__labels"
+          class="teaser__actions"
         >
-          <span
-            aria-hidden="true"
-            class="cta teaser__cta teaser__cta--clean"
-            data-cta-variant="clean"
+          <div
+            class="teaser__labels"
           >
             <span
-              class="cta__label"
-            >
-              View workshops
-            </span>
-            <svg
               aria-hidden="true"
-              class="cta__icon icon"
-              focusable="false"
-              viewBox="0 -960 960 960"
+              class="cta teaser__cta teaser__cta--clean"
+              data-cta-variant="clean"
             >
-              <path
-                d="M647-440H160v-80h487L423-744l57-56 320 320-320 320-57-56 224-224Z"
-              />
-            </svg>
-          </span>
+              <span
+                class="cta__label"
+              >
+                View workshops
+              </span>
+              <svg
+                aria-hidden="true"
+                class="cta__icon icon"
+                focusable="false"
+                viewBox="0 -960 960 960"
+              >
+                <path
+                  d="M647-440H160v-80h487L423-744l57-56 320 320-320 320-57-56 224-224Z"
+                />
+              </svg>
+            </span>
+          </div>
         </div>
       </div>
     </div>
@@ -108428,6 +108624,7 @@ exports[`src/components/teaser/teaser.component.yml teaser__media__alignment = n
     >
       <div
         class="teaser__media"
+        data-teaser-media="plain-image"
       >
         <img
           alt="A film camera on a tripod"
@@ -108480,29 +108677,33 @@ exports[`src/components/teaser/teaser.component.yml teaser__media__alignment = n
           </div>
         </dl>
         <div
-          class="teaser__labels"
+          class="teaser__actions"
         >
-          <span
-            aria-hidden="true"
-            class="cta teaser__cta teaser__cta--clean"
-            data-cta-variant="clean"
+          <div
+            class="teaser__labels"
           >
             <span
-              class="cta__label"
-            >
-              View workshops
-            </span>
-            <svg
               aria-hidden="true"
-              class="cta__icon icon"
-              focusable="false"
-              viewBox="0 -960 960 960"
+              class="cta teaser__cta teaser__cta--clean"
+              data-cta-variant="clean"
             >
-              <path
-                d="M647-440H160v-80h487L423-744l57-56 320 320-320 320-57-56 224-224Z"
-              />
-            </svg>
-          </span>
+              <span
+                class="cta__label"
+              >
+                View workshops
+              </span>
+              <svg
+                aria-hidden="true"
+                class="cta__icon icon"
+                focusable="false"
+                viewBox="0 -960 960 960"
+              >
+                <path
+                  d="M647-440H160v-80h487L423-744l57-56 320 320-320 320-57-56 224-224Z"
+                />
+              </svg>
+            </span>
+          </div>
         </div>
       </div>
     </div>
@@ -108524,6 +108725,7 @@ exports[`src/components/teaser/teaser.component.yml teaser__media__shape = "circ
     >
       <div
         class="teaser__media"
+        data-teaser-media="plain-image"
       >
         <img
           alt="A film camera on a tripod"
@@ -108576,29 +108778,33 @@ exports[`src/components/teaser/teaser.component.yml teaser__media__shape = "circ
           </div>
         </dl>
         <div
-          class="teaser__labels"
+          class="teaser__actions"
         >
-          <span
-            aria-hidden="true"
-            class="cta teaser__cta teaser__cta--clean"
-            data-cta-variant="clean"
+          <div
+            class="teaser__labels"
           >
             <span
-              class="cta__label"
-            >
-              View workshops
-            </span>
-            <svg
               aria-hidden="true"
-              class="cta__icon icon"
-              focusable="false"
-              viewBox="0 -960 960 960"
+              class="cta teaser__cta teaser__cta--clean"
+              data-cta-variant="clean"
             >
-              <path
-                d="M647-440H160v-80h487L423-744l57-56 320 320-320 320-57-56 224-224Z"
-              />
-            </svg>
-          </span>
+              <span
+                class="cta__label"
+              >
+                View workshops
+              </span>
+              <svg
+                aria-hidden="true"
+                class="cta__icon icon"
+                focusable="false"
+                viewBox="0 -960 960 960"
+              >
+                <path
+                  d="M647-440H160v-80h487L423-744l57-56 320 320-320 320-57-56 224-224Z"
+                />
+              </svg>
+            </span>
+          </div>
         </div>
       </div>
     </div>
@@ -108620,6 +108826,7 @@ exports[`src/components/teaser/teaser.component.yml teaser__media__shape = "land
     >
       <div
         class="teaser__media"
+        data-teaser-media="plain-image"
       >
         <img
           alt="A film camera on a tripod"
@@ -108672,29 +108879,33 @@ exports[`src/components/teaser/teaser.component.yml teaser__media__shape = "land
           </div>
         </dl>
         <div
-          class="teaser__labels"
+          class="teaser__actions"
         >
-          <span
-            aria-hidden="true"
-            class="cta teaser__cta teaser__cta--clean"
-            data-cta-variant="clean"
+          <div
+            class="teaser__labels"
           >
             <span
-              class="cta__label"
-            >
-              View workshops
-            </span>
-            <svg
               aria-hidden="true"
-              class="cta__icon icon"
-              focusable="false"
-              viewBox="0 -960 960 960"
+              class="cta teaser__cta teaser__cta--clean"
+              data-cta-variant="clean"
             >
-              <path
-                d="M647-440H160v-80h487L423-744l57-56 320 320-320 320-57-56 224-224Z"
-              />
-            </svg>
-          </span>
+              <span
+                class="cta__label"
+              >
+                View workshops
+              </span>
+              <svg
+                aria-hidden="true"
+                class="cta__icon icon"
+                focusable="false"
+                viewBox="0 -960 960 960"
+              >
+                <path
+                  d="M647-440H160v-80h487L423-744l57-56 320 320-320 320-57-56 224-224Z"
+                />
+              </svg>
+            </span>
+          </div>
         </div>
       </div>
     </div>
@@ -108716,6 +108927,7 @@ exports[`src/components/teaser/teaser.component.yml teaser__media__shape = "port
     >
       <div
         class="teaser__media"
+        data-teaser-media="plain-image"
       >
         <img
           alt="A film camera on a tripod"
@@ -108768,29 +108980,33 @@ exports[`src/components/teaser/teaser.component.yml teaser__media__shape = "port
           </div>
         </dl>
         <div
-          class="teaser__labels"
+          class="teaser__actions"
         >
-          <span
-            aria-hidden="true"
-            class="cta teaser__cta teaser__cta--clean"
-            data-cta-variant="clean"
+          <div
+            class="teaser__labels"
           >
             <span
-              class="cta__label"
-            >
-              View workshops
-            </span>
-            <svg
               aria-hidden="true"
-              class="cta__icon icon"
-              focusable="false"
-              viewBox="0 -960 960 960"
+              class="cta teaser__cta teaser__cta--clean"
+              data-cta-variant="clean"
             >
-              <path
-                d="M647-440H160v-80h487L423-744l57-56 320 320-320 320-57-56 224-224Z"
-              />
-            </svg>
-          </span>
+              <span
+                class="cta__label"
+              >
+                View workshops
+              </span>
+              <svg
+                aria-hidden="true"
+                class="cta__icon icon"
+                focusable="false"
+                viewBox="0 -960 960 960"
+              >
+                <path
+                  d="M647-440H160v-80h487L423-744l57-56 320 320-320 320-57-56 224-224Z"
+                />
+              </svg>
+            </span>
+          </div>
         </div>
       </div>
     </div>
@@ -108812,6 +109028,7 @@ exports[`src/components/teaser/teaser.component.yml teaser__media__shape = "squa
     >
       <div
         class="teaser__media"
+        data-teaser-media="plain-image"
       >
         <img
           alt="A film camera on a tripod"
@@ -108864,29 +109081,33 @@ exports[`src/components/teaser/teaser.component.yml teaser__media__shape = "squa
           </div>
         </dl>
         <div
-          class="teaser__labels"
+          class="teaser__actions"
         >
-          <span
-            aria-hidden="true"
-            class="cta teaser__cta teaser__cta--clean"
-            data-cta-variant="clean"
+          <div
+            class="teaser__labels"
           >
             <span
-              class="cta__label"
-            >
-              View workshops
-            </span>
-            <svg
               aria-hidden="true"
-              class="cta__icon icon"
-              focusable="false"
-              viewBox="0 -960 960 960"
+              class="cta teaser__cta teaser__cta--clean"
+              data-cta-variant="clean"
             >
-              <path
-                d="M647-440H160v-80h487L423-744l57-56 320 320-320 320-57-56 224-224Z"
-              />
-            </svg>
-          </span>
+              <span
+                class="cta__label"
+              >
+                View workshops
+              </span>
+              <svg
+                aria-hidden="true"
+                class="cta__icon icon"
+                focusable="false"
+                viewBox="0 -960 960 960"
+              >
+                <path
+                  d="M647-440H160v-80h487L423-744l57-56 320 320-320 320-57-56 224-224Z"
+                />
+              </svg>
+            </span>
+          </div>
         </div>
       </div>
     </div>
@@ -108908,6 +109129,7 @@ exports[`src/components/teaser/teaser.component.yml teaser__media__shape = null 
     >
       <div
         class="teaser__media"
+        data-teaser-media="plain-image"
       >
         <img
           alt="A film camera on a tripod"
@@ -108960,29 +109182,33 @@ exports[`src/components/teaser/teaser.component.yml teaser__media__shape = null 
           </div>
         </dl>
         <div
-          class="teaser__labels"
+          class="teaser__actions"
         >
-          <span
-            aria-hidden="true"
-            class="cta teaser__cta teaser__cta--clean"
-            data-cta-variant="clean"
+          <div
+            class="teaser__labels"
           >
             <span
-              class="cta__label"
-            >
-              View workshops
-            </span>
-            <svg
               aria-hidden="true"
-              class="cta__icon icon"
-              focusable="false"
-              viewBox="0 -960 960 960"
+              class="cta teaser__cta teaser__cta--clean"
+              data-cta-variant="clean"
             >
-              <path
-                d="M647-440H160v-80h487L423-744l57-56 320 320-320 320-57-56 224-224Z"
-              />
-            </svg>
-          </span>
+              <span
+                class="cta__label"
+              >
+                View workshops
+              </span>
+              <svg
+                aria-hidden="true"
+                class="cta__icon icon"
+                focusable="false"
+                viewBox="0 -960 960 960"
+              >
+                <path
+                  d="M647-440H160v-80h487L423-744l57-56 320 320-320 320-57-56 224-224Z"
+                />
+              </svg>
+            </span>
+          </div>
         </div>
       </div>
     </div>
@@ -109005,6 +109231,7 @@ exports[`src/components/teaser/teaser.component.yml teaser__preset = "event" 1`]
     >
       <div
         class="teaser__media"
+        data-teaser-media="plain-image"
       >
         <img
           alt="A film camera on a tripod"
@@ -109057,29 +109284,33 @@ exports[`src/components/teaser/teaser.component.yml teaser__preset = "event" 1`]
           </div>
         </dl>
         <div
-          class="teaser__labels"
+          class="teaser__actions"
         >
-          <span
-            aria-hidden="true"
-            class="cta teaser__cta teaser__cta--clean"
-            data-cta-variant="clean"
+          <div
+            class="teaser__labels"
           >
             <span
-              class="cta__label"
-            >
-              View workshops
-            </span>
-            <svg
               aria-hidden="true"
-              class="cta__icon icon"
-              focusable="false"
-              viewBox="0 -960 960 960"
+              class="cta teaser__cta teaser__cta--clean"
+              data-cta-variant="clean"
             >
-              <path
-                d="M647-440H160v-80h487L423-744l57-56 320 320-320 320-57-56 224-224Z"
-              />
-            </svg>
-          </span>
+              <span
+                class="cta__label"
+              >
+                View workshops
+              </span>
+              <svg
+                aria-hidden="true"
+                class="cta__icon icon"
+                focusable="false"
+                viewBox="0 -960 960 960"
+              >
+                <path
+                  d="M647-440H160v-80h487L423-744l57-56 320 320-320 320-57-56 224-224Z"
+                />
+              </svg>
+            </span>
+          </div>
         </div>
       </div>
     </div>
@@ -109102,6 +109333,7 @@ exports[`src/components/teaser/teaser.component.yml teaser__preset = "navigation
     >
       <div
         class="teaser__media"
+        data-teaser-media="plain-image"
       >
         <img
           alt="A film camera on a tripod"
@@ -109164,29 +109396,33 @@ exports[`src/components/teaser/teaser.component.yml teaser__preset = "navigation
           </div>
         </dl>
         <div
-          class="teaser__labels"
+          class="teaser__actions"
         >
-          <span
-            aria-hidden="true"
-            class="cta teaser__cta teaser__cta--clean"
-            data-cta-variant="clean"
+          <div
+            class="teaser__labels"
           >
             <span
-              class="cta__label"
-            >
-              View workshops
-            </span>
-            <svg
               aria-hidden="true"
-              class="cta__icon icon"
-              focusable="false"
-              viewBox="0 -960 960 960"
+              class="cta teaser__cta teaser__cta--clean"
+              data-cta-variant="clean"
             >
-              <path
-                d="M647-440H160v-80h487L423-744l57-56 320 320-320 320-57-56 224-224Z"
-              />
-            </svg>
-          </span>
+              <span
+                class="cta__label"
+              >
+                View workshops
+              </span>
+              <svg
+                aria-hidden="true"
+                class="cta__icon icon"
+                focusable="false"
+                viewBox="0 -960 960 960"
+              >
+                <path
+                  d="M647-440H160v-80h487L423-744l57-56 320 320-320 320-57-56 224-224Z"
+                />
+              </svg>
+            </span>
+          </div>
         </div>
       </div>
     </div>
@@ -109209,6 +109445,7 @@ exports[`src/components/teaser/teaser.component.yml teaser__preset = "profile" 1
     >
       <div
         class="teaser__media"
+        data-teaser-media="plain-image"
       >
         <img
           alt="A film camera on a tripod"
@@ -109261,29 +109498,33 @@ exports[`src/components/teaser/teaser.component.yml teaser__preset = "profile" 1
           </div>
         </dl>
         <div
-          class="teaser__labels"
+          class="teaser__actions"
         >
-          <span
-            aria-hidden="true"
-            class="cta teaser__cta teaser__cta--clean"
-            data-cta-variant="clean"
+          <div
+            class="teaser__labels"
           >
             <span
-              class="cta__label"
-            >
-              View workshops
-            </span>
-            <svg
               aria-hidden="true"
-              class="cta__icon icon"
-              focusable="false"
-              viewBox="0 -960 960 960"
+              class="cta teaser__cta teaser__cta--clean"
+              data-cta-variant="clean"
             >
-              <path
-                d="M647-440H160v-80h487L423-744l57-56 320 320-320 320-57-56 224-224Z"
-              />
-            </svg>
-          </span>
+              <span
+                class="cta__label"
+              >
+                View workshops
+              </span>
+              <svg
+                aria-hidden="true"
+                class="cta__icon icon"
+                focusable="false"
+                viewBox="0 -960 960 960"
+              >
+                <path
+                  d="M647-440H160v-80h487L423-744l57-56 320 320-320 320-57-56 224-224Z"
+                />
+              </svg>
+            </span>
+          </div>
         </div>
       </div>
     </div>
@@ -109306,6 +109547,7 @@ exports[`src/components/teaser/teaser.component.yml teaser__preset = "publicatio
     >
       <div
         class="teaser__media"
+        data-teaser-media="plain-image"
       >
         <img
           alt="A film camera on a tripod"
@@ -109358,29 +109600,33 @@ exports[`src/components/teaser/teaser.component.yml teaser__preset = "publicatio
           </div>
         </dl>
         <div
-          class="teaser__labels"
+          class="teaser__actions"
         >
-          <span
-            aria-hidden="true"
-            class="cta teaser__cta teaser__cta--clean"
-            data-cta-variant="clean"
+          <div
+            class="teaser__labels"
           >
             <span
-              class="cta__label"
-            >
-              View workshops
-            </span>
-            <svg
               aria-hidden="true"
-              class="cta__icon icon"
-              focusable="false"
-              viewBox="0 -960 960 960"
+              class="cta teaser__cta teaser__cta--clean"
+              data-cta-variant="clean"
             >
-              <path
-                d="M647-440H160v-80h487L423-744l57-56 320 320-320 320-57-56 224-224Z"
-              />
-            </svg>
-          </span>
+              <span
+                class="cta__label"
+              >
+                View workshops
+              </span>
+              <svg
+                aria-hidden="true"
+                class="cta__icon icon"
+                focusable="false"
+                viewBox="0 -960 960 960"
+              >
+                <path
+                  d="M647-440H160v-80h487L423-744l57-56 320 320-320 320-57-56 224-224Z"
+                />
+              </svg>
+            </span>
+          </div>
         </div>
       </div>
     </div>
@@ -109403,6 +109649,7 @@ exports[`src/components/teaser/teaser.component.yml teaser__preset = "result" 1`
     >
       <div
         class="teaser__media"
+        data-teaser-media="plain-image"
       >
         <img
           alt="A film camera on a tripod"
@@ -109455,29 +109702,33 @@ exports[`src/components/teaser/teaser.component.yml teaser__preset = "result" 1`
           </div>
         </dl>
         <div
-          class="teaser__labels"
+          class="teaser__actions"
         >
-          <span
-            aria-hidden="true"
-            class="cta teaser__cta teaser__cta--clean"
-            data-cta-variant="clean"
+          <div
+            class="teaser__labels"
           >
             <span
-              class="cta__label"
-            >
-              View workshops
-            </span>
-            <svg
               aria-hidden="true"
-              class="cta__icon icon"
-              focusable="false"
-              viewBox="0 -960 960 960"
+              class="cta teaser__cta teaser__cta--clean"
+              data-cta-variant="clean"
             >
-              <path
-                d="M647-440H160v-80h487L423-744l57-56 320 320-320 320-57-56 224-224Z"
-              />
-            </svg>
-          </span>
+              <span
+                class="cta__label"
+              >
+                View workshops
+              </span>
+              <svg
+                aria-hidden="true"
+                class="cta__icon icon"
+                focusable="false"
+                viewBox="0 -960 960 960"
+              >
+                <path
+                  d="M647-440H160v-80h487L423-744l57-56 320 320-320 320-57-56 224-224Z"
+                />
+              </svg>
+            </span>
+          </div>
         </div>
       </div>
     </div>
@@ -109499,6 +109750,7 @@ exports[`src/components/teaser/teaser.component.yml teaser__preset = null 1`] = 
     >
       <div
         class="teaser__media"
+        data-teaser-media="plain-image"
       >
         <img
           alt="A film camera on a tripod"
@@ -109551,29 +109803,33 @@ exports[`src/components/teaser/teaser.component.yml teaser__preset = null 1`] = 
           </div>
         </dl>
         <div
-          class="teaser__labels"
+          class="teaser__actions"
         >
-          <span
-            aria-hidden="true"
-            class="cta teaser__cta teaser__cta--clean"
-            data-cta-variant="clean"
+          <div
+            class="teaser__labels"
           >
             <span
-              class="cta__label"
-            >
-              View workshops
-            </span>
-            <svg
               aria-hidden="true"
-              class="cta__icon icon"
-              focusable="false"
-              viewBox="0 -960 960 960"
+              class="cta teaser__cta teaser__cta--clean"
+              data-cta-variant="clean"
             >
-              <path
-                d="M647-440H160v-80h487L423-744l57-56 320 320-320 320-57-56 224-224Z"
-              />
-            </svg>
-          </span>
+              <span
+                class="cta__label"
+              >
+                View workshops
+              </span>
+              <svg
+                aria-hidden="true"
+                class="cta__icon icon"
+                focusable="false"
+                viewBox="0 -960 960 960"
+              >
+                <path
+                  d="M647-440H160v-80h487L423-744l57-56 320 320-320 320-57-56 224-224Z"
+                />
+              </svg>
+            </span>
+          </div>
         </div>
       </div>
     </div>
@@ -109595,6 +109851,7 @@ exports[`src/components/teaser/teaser.component.yml teaser__style = "card" 1`] =
     >
       <div
         class="teaser__media"
+        data-teaser-media="plain-image"
       >
         <img
           alt="A film camera on a tripod"
@@ -109647,29 +109904,33 @@ exports[`src/components/teaser/teaser.component.yml teaser__style = "card" 1`] =
           </div>
         </dl>
         <div
-          class="teaser__labels"
+          class="teaser__actions"
         >
-          <span
-            aria-hidden="true"
-            class="cta teaser__cta teaser__cta--clean"
-            data-cta-variant="clean"
+          <div
+            class="teaser__labels"
           >
             <span
-              class="cta__label"
-            >
-              View workshops
-            </span>
-            <svg
               aria-hidden="true"
-              class="cta__icon icon"
-              focusable="false"
-              viewBox="0 -960 960 960"
+              class="cta teaser__cta teaser__cta--clean"
+              data-cta-variant="clean"
             >
-              <path
-                d="M647-440H160v-80h487L423-744l57-56 320 320-320 320-57-56 224-224Z"
-              />
-            </svg>
-          </span>
+              <span
+                class="cta__label"
+              >
+                View workshops
+              </span>
+              <svg
+                aria-hidden="true"
+                class="cta__icon icon"
+                focusable="false"
+                viewBox="0 -960 960 960"
+              >
+                <path
+                  d="M647-440H160v-80h487L423-744l57-56 320 320-320 320-57-56 224-224Z"
+                />
+              </svg>
+            </span>
+          </div>
         </div>
       </div>
     </div>
@@ -109691,6 +109952,7 @@ exports[`src/components/teaser/teaser.component.yml teaser__style = "framed" 1`]
     >
       <div
         class="teaser__media"
+        data-teaser-media="plain-image"
       >
         <img
           alt="A film camera on a tripod"
@@ -109743,29 +110005,33 @@ exports[`src/components/teaser/teaser.component.yml teaser__style = "framed" 1`]
           </div>
         </dl>
         <div
-          class="teaser__labels"
+          class="teaser__actions"
         >
-          <span
-            aria-hidden="true"
-            class="cta teaser__cta teaser__cta--clean"
-            data-cta-variant="clean"
+          <div
+            class="teaser__labels"
           >
             <span
-              class="cta__label"
-            >
-              View workshops
-            </span>
-            <svg
               aria-hidden="true"
-              class="cta__icon icon"
-              focusable="false"
-              viewBox="0 -960 960 960"
+              class="cta teaser__cta teaser__cta--clean"
+              data-cta-variant="clean"
             >
-              <path
-                d="M647-440H160v-80h487L423-744l57-56 320 320-320 320-57-56 224-224Z"
-              />
-            </svg>
-          </span>
+              <span
+                class="cta__label"
+              >
+                View workshops
+              </span>
+              <svg
+                aria-hidden="true"
+                class="cta__icon icon"
+                focusable="false"
+                viewBox="0 -960 960 960"
+              >
+                <path
+                  d="M647-440H160v-80h487L423-744l57-56 320 320-320 320-57-56 224-224Z"
+                />
+              </svg>
+            </span>
+          </div>
         </div>
       </div>
     </div>
@@ -109787,6 +110053,7 @@ exports[`src/components/teaser/teaser.component.yml teaser__style = "minimal" 1`
     >
       <div
         class="teaser__media"
+        data-teaser-media="plain-image"
       >
         <img
           alt="A film camera on a tripod"
@@ -109839,29 +110106,33 @@ exports[`src/components/teaser/teaser.component.yml teaser__style = "minimal" 1`
           </div>
         </dl>
         <div
-          class="teaser__labels"
+          class="teaser__actions"
         >
-          <span
-            aria-hidden="true"
-            class="cta teaser__cta teaser__cta--clean"
-            data-cta-variant="clean"
+          <div
+            class="teaser__labels"
           >
             <span
-              class="cta__label"
-            >
-              View workshops
-            </span>
-            <svg
               aria-hidden="true"
-              class="cta__icon icon"
-              focusable="false"
-              viewBox="0 -960 960 960"
+              class="cta teaser__cta teaser__cta--clean"
+              data-cta-variant="clean"
             >
-              <path
-                d="M647-440H160v-80h487L423-744l57-56 320 320-320 320-57-56 224-224Z"
-              />
-            </svg>
-          </span>
+              <span
+                class="cta__label"
+              >
+                View workshops
+              </span>
+              <svg
+                aria-hidden="true"
+                class="cta__icon icon"
+                focusable="false"
+                viewBox="0 -960 960 960"
+              >
+                <path
+                  d="M647-440H160v-80h487L423-744l57-56 320 320-320 320-57-56 224-224Z"
+                />
+              </svg>
+            </span>
+          </div>
         </div>
       </div>
     </div>
@@ -109883,6 +110154,7 @@ exports[`src/components/teaser/teaser.component.yml teaser__style = "postcard" 1
     >
       <div
         class="teaser__media"
+        data-teaser-media="plain-image"
       >
         <img
           alt="A film camera on a tripod"
@@ -109935,29 +110207,33 @@ exports[`src/components/teaser/teaser.component.yml teaser__style = "postcard" 1
           </div>
         </dl>
         <div
-          class="teaser__labels"
+          class="teaser__actions"
         >
-          <span
-            aria-hidden="true"
-            class="cta teaser__cta teaser__cta--clean"
-            data-cta-variant="clean"
+          <div
+            class="teaser__labels"
           >
             <span
-              class="cta__label"
-            >
-              View workshops
-            </span>
-            <svg
               aria-hidden="true"
-              class="cta__icon icon"
-              focusable="false"
-              viewBox="0 -960 960 960"
+              class="cta teaser__cta teaser__cta--clean"
+              data-cta-variant="clean"
             >
-              <path
-                d="M647-440H160v-80h487L423-744l57-56 320 320-320 320-57-56 224-224Z"
-              />
-            </svg>
-          </span>
+              <span
+                class="cta__label"
+              >
+                View workshops
+              </span>
+              <svg
+                aria-hidden="true"
+                class="cta__icon icon"
+                focusable="false"
+                viewBox="0 -960 960 960"
+              >
+                <path
+                  d="M647-440H160v-80h487L423-744l57-56 320 320-320 320-57-56 224-224Z"
+                />
+              </svg>
+            </span>
+          </div>
         </div>
       </div>
     </div>
@@ -109979,6 +110255,7 @@ exports[`src/components/teaser/teaser.component.yml teaser__style = "spotlight" 
     >
       <div
         class="teaser__media"
+        data-teaser-media="plain-image"
       >
         <img
           alt="A film camera on a tripod"
@@ -110031,29 +110308,33 @@ exports[`src/components/teaser/teaser.component.yml teaser__style = "spotlight" 
           </div>
         </dl>
         <div
-          class="teaser__labels"
+          class="teaser__actions"
         >
-          <span
-            aria-hidden="true"
-            class="cta teaser__cta teaser__cta--clean"
-            data-cta-variant="clean"
+          <div
+            class="teaser__labels"
           >
             <span
-              class="cta__label"
-            >
-              View workshops
-            </span>
-            <svg
               aria-hidden="true"
-              class="cta__icon icon"
-              focusable="false"
-              viewBox="0 -960 960 960"
+              class="cta teaser__cta teaser__cta--clean"
+              data-cta-variant="clean"
             >
-              <path
-                d="M647-440H160v-80h487L423-744l57-56 320 320-320 320-57-56 224-224Z"
-              />
-            </svg>
-          </span>
+              <span
+                class="cta__label"
+              >
+                View workshops
+              </span>
+              <svg
+                aria-hidden="true"
+                class="cta__icon icon"
+                focusable="false"
+                viewBox="0 -960 960 960"
+              >
+                <path
+                  d="M647-440H160v-80h487L423-744l57-56 320 320-320 320-57-56 224-224Z"
+                />
+              </svg>
+            </span>
+          </div>
         </div>
       </div>
     </div>
@@ -110075,6 +110356,7 @@ exports[`src/components/teaser/teaser.component.yml teaser__style = null 1`] = `
     >
       <div
         class="teaser__media"
+        data-teaser-media="plain-image"
       >
         <img
           alt="A film camera on a tripod"
@@ -110127,29 +110409,33 @@ exports[`src/components/teaser/teaser.component.yml teaser__style = null 1`] = `
           </div>
         </dl>
         <div
-          class="teaser__labels"
+          class="teaser__actions"
         >
-          <span
-            aria-hidden="true"
-            class="cta teaser__cta teaser__cta--clean"
-            data-cta-variant="clean"
+          <div
+            class="teaser__labels"
           >
             <span
-              class="cta__label"
-            >
-              View workshops
-            </span>
-            <svg
               aria-hidden="true"
-              class="cta__icon icon"
-              focusable="false"
-              viewBox="0 -960 960 960"
+              class="cta teaser__cta teaser__cta--clean"
+              data-cta-variant="clean"
             >
-              <path
-                d="M647-440H160v-80h487L423-744l57-56 320 320-320 320-57-56 224-224Z"
-              />
-            </svg>
-          </span>
+              <span
+                class="cta__label"
+              >
+                View workshops
+              </span>
+              <svg
+                aria-hidden="true"
+                class="cta__icon icon"
+                focusable="false"
+                viewBox="0 -960 960 960"
+              >
+                <path
+                  d="M647-440H160v-80h487L423-744l57-56 320 320-320 320-57-56 224-224Z"
+                />
+              </svg>
+            </span>
+          </div>
         </div>
       </div>
     </div>

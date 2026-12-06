@@ -19,11 +19,11 @@ const widthControls = createContainerWidthControls({
   defaultWidth: 'narrow',
 });
 const {
-  teaser__style,
-  teaser__layout,
-  teaser__media__alignment,
-  teaser__media__shape,
-  teaser__show_media,
+  teaser__style: teaserStyle,
+  teaser__layout: teaserLayout,
+  teaser__media__alignment: teaserMediaAlignment,
+  teaser__media__shape: teaserMediaShape,
+  teaser__show_media: teaserShowMedia,
   teaser__meta: metadata,
   teaser__ctas: actions,
   ...fixture
@@ -51,7 +51,19 @@ const shapeLabels = {
 };
 const appearance = { category: 'Appearance' };
 const content = { category: 'Content' };
-const withMedia = { arg: 'teaser__show_media', truthy: true };
+const withMedia = { arg: 'teaserShowMedia', truthy: true };
+const previewArgs = {
+  ...widthControls.args,
+  ...themeControls.args,
+  teaserStyle,
+  teaserLayout,
+  teaserMediaAlignment,
+  teaserMediaShape,
+  teaserExample: 'workshop',
+  teaserShowMedia,
+  showMetadata: true,
+  showActions: true,
+};
 
 export default {
   title: 'Components/Teaser',
@@ -60,39 +72,57 @@ export default {
     docs,
     percy: {
       additionalSnapshots: [
-        { name: 'Components/Teaser: Card', args: { teaser__style: 'card' } },
+        { name: 'Components/Teaser: Card', args: { teaserStyle: 'card' } },
         {
           name: 'Components/Teaser: Inline',
           args: {
             width: 'wide',
-            teaser__layout: 'inline',
-            teaser__style: 'spotlight',
-            teaser__media__alignment: 'left',
-            teaser__media__shape: 'square',
+            teaserLayout: 'inline',
+            teaserStyle: 'spotlight',
+            teaserMediaAlignment: 'left',
+            teaserMediaShape: 'square',
           },
         },
         {
           name: 'Components/Teaser: Without Media',
           args: {
             teaserExample: 'workspace',
-            teaser__style: 'framed',
-            teaser__show_media: false,
+            teaserStyle: 'framed',
+            teaserShowMedia: false,
             showMetadata: false,
             showActions: false,
           },
         },
-      ],
+        // The default, Card, and Inline snapshots already cover Minimal
+        // stacked, Card stacked, and Spotlight inline, respectively.
+        ...['framed', 'postcard', 'spotlight'].map((style) => ({
+          name: `Components/Teaser: ${styleLabels[style]} Stacked`,
+          args: { teaserStyle: style, teaserLayout: 'stacked' },
+        })),
+        ...['minimal', 'framed', 'card', 'postcard'].map((style) => ({
+          name: `Components/Teaser: ${styleLabels[style]} Inline`,
+          args: {
+            width: 'wide',
+            teaserStyle: style,
+            teaserLayout: 'inline',
+          },
+        })),
+      ].map((snapshot) => ({
+        ...snapshot,
+        // Percy reuses the preview and merges new args into the previous state.
+        args: { ...previewArgs, ...snapshot.args },
+      })),
     },
   },
   render: renderTwig(
     withStorybookContainer(
       ({
         teaserExample,
-        teaser__style,
-        teaser__layout,
-        teaser__media__alignment,
-        teaser__media__shape,
-        teaser__show_media,
+        teaserStyle,
+        teaserLayout,
+        teaserMediaAlignment,
+        teaserMediaShape,
+        teaserShowMedia,
         showMetadata,
         showActions,
       }) => {
@@ -101,11 +131,11 @@ export default {
         return teaserTwig({
           ...fixture,
           ...(workspace ? workspaceFixture : {}),
-          teaser__style,
-          teaser__layout,
-          teaser__media__alignment,
-          teaser__media__shape,
-          teaser__show_media,
+          teaser__style: teaserStyle,
+          teaser__layout: teaserLayout,
+          teaser__media__alignment: teaserMediaAlignment,
+          teaser__media__shape: teaserMediaShape,
+          teaser__show_media: teaserShowMedia,
           teaser__meta: showMetadata ? metadata : [],
           teaser__ctas: showActions ? currentActions : [],
           teaser__image__width: 847,
@@ -114,28 +144,17 @@ export default {
       },
     ),
   ),
-  args: {
-    ...widthControls.args,
-    ...themeControls.args,
-    teaser__style,
-    teaser__layout,
-    teaser__media__alignment,
-    teaser__media__shape,
-    teaserExample: 'workshop',
-    teaser__show_media,
-    showMetadata: true,
-    showActions: true,
-  },
+  args: previewArgs,
   argTypes: {
     ...widthControls.argTypes,
     ...themeControls.argTypes,
-    teaser__style: {
+    teaserStyle: {
       name: 'Teaser Style',
       control: { type: 'select', labels: styleLabels },
       options: Object.keys(styleLabels),
       table: appearance,
     },
-    teaser__layout: {
+    teaserLayout: {
       name: 'Teaser Layout',
       description:
         'Inline places media beside the copy when the card has room.',
@@ -146,7 +165,7 @@ export default {
       options: ['stacked', 'inline'],
       table: appearance,
     },
-    teaser__media__alignment: {
+    teaserMediaAlignment: {
       name: 'Media Alignment',
       description: 'Places the media at the start or end of the inline layout.',
       control: { type: 'select', labels: { left: 'Left', right: 'Right' } },
@@ -154,7 +173,7 @@ export default {
       if: withMedia,
       table: appearance,
     },
-    teaser__media__shape: {
+    teaserMediaShape: {
       name: 'Media Shape',
       control: { type: 'select', labels: shapeLabels },
       options: Object.keys(shapeLabels),
@@ -173,7 +192,7 @@ export default {
       options: ['workshop', 'workspace'],
       table: content,
     },
-    teaser__show_media: {
+    teaserShowMedia: {
       name: 'Show Media',
       control: 'boolean',
       table: content,

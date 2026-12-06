@@ -1,5 +1,5 @@
 /**
- * @file Previews each Teaser preset with fixed content and style.
+ * @file Previews Teaser examples with fixed content and appearance.
  */
 
 import { renderTwig } from '@emulsify/core/storybook';
@@ -16,36 +16,33 @@ export default {
 /**
  * Creates a themed preview with no content or style controls.
  *
- * @param {string} preset - Teaser preset slug.
- * @param {string} name - Name used by the existing Percy baseline.
+ * @param {string} snapshotName - Name used for the Percy snapshot.
  * @param {object} props - Fixed example content.
- * @returns {object} The preset story.
+ * @returns {object} The example story.
  */
-function example(preset, name, props) {
+function example(snapshotName, props) {
   return {
-    parameters: { percy: { name: `Components/Teaser: ${name}` } },
+    parameters: { percy: { name: `Components/Teaser: ${snapshotName}` } },
     render: renderTwig(
-      withStorybookContainer(
-        () =>
-          teaserTwig({
-            ...props,
-            teaser__preset: preset,
-            teaser__style: 'card',
-          }),
-        { componentWidth: 'narrow' },
-      ),
+      withStorybookContainer(() => teaserTwig(props), {
+        componentWidth: 'narrow',
+      }),
     ),
   };
 }
 
-export const Event = example('event', 'Event', {
-  teaser__heading: 'Volcano field workshop',
-  teaser__content: 'Explore how the landscape recovers after an eruption.',
+export const Event = example('Event', {
+  teaser__preset: 'event',
+  teaser__style: 'minimal',
+  teaser__layout: 'inline',
+  teaser__media__shape: 'square',
+  teaser__media__alignment: 'left',
+  teaser__heading: 'Mount St. Helens field workshop',
+  teaser__content:
+    'Join a guided walk to learn how plants and wildlife return after an eruption.',
   teaser__url: './?path=/story/examples-basic--basic',
   teaser__date: {
     datetime: '2027-06-12',
-    day: '12',
-    month: 'Jun',
     label: 'June 12, 2027',
   },
   teaser__meta: [
@@ -60,29 +57,26 @@ export const Event = example('event', 'Event', {
   teaser__image__height: 400,
 });
 
-export const Publication = example('publication', 'Publication', {
-  teaser__heading: 'Namib dunes satellite image',
+// Keep the Percy baseline for the renamed Publication story.
+export const NewsPost = example('Publication', {
+  teaser__style: 'postcard',
+  teaser__layout: 'stacked',
+  teaser__media__shape: 'landscape',
+  teaser__overline: 'News',
+  teaser__heading: 'A new look at Patagonia’s glacial lakes',
   teaser__content:
-    'A downloadable image from the Earth photography collection.',
+    'A photograph taken from the International Space Station shows meltwater lakes along the ice field’s eastern edge.',
   teaser__url: './?path=/story/components-gallery--gallery',
-  teaser__image__src: 'assets/images/example/gallery/namib-dunes-thumb.webp',
-  teaser__image__alt: 'Ridges of sand across the Namib Desert',
+  teaser__ctas: [{ content: 'View the photo gallery', icon: 'arrow-right' }],
+  teaser__image__src: 'assets/images/example/gallery/patagonia-thumb.webp',
+  teaser__image__alt: 'Glacial lakes below the Patagonian ice field',
   teaser__image__width: 600,
   teaser__image__height: 400,
-  teaser__file: {
-    url: 'assets/images/example/gallery/namib-dunes.webp',
-    type: 'WebP',
-    size: '169 KB',
-  },
 });
 
-export const Navigation = example('navigation', 'Navigation', {
-  teaser__heading: 'Browse the icon library',
-  teaser__content: 'Find a Material Symbol for your next component.',
-  teaser__url: './?path=/story/guides-icon-browser--icon-browser',
-});
-
-export const Profile = example('profile', 'Profile', {
+export const Profile = example('Profile', {
+  teaser__preset: 'profile',
+  teaser__style: 'card',
   teaser__heading: 'Eara Mclusky',
   teaser__subheading: 'Science outreach coordinator',
   teaser__content: 'Eara runs workshops that make science easier to explore.',
@@ -103,14 +97,43 @@ export const Profile = example('profile', 'Profile', {
   ],
 });
 
-export const Result = example('result', 'Result', {
-  teaser__heading: 'Style with theme tokens',
+// Keep the Percy baseline for the renamed Result story.
+export const SearchResult = example('Result', {
+  teaser__preset: 'result',
+  teaser__style: 'minimal',
+  teaser__layout: 'inline',
+  teaser__media__shape: 'square',
+  teaser__media__alignment: 'right',
+  teaser__show_media: true,
+  teaser__heading: 'Aurora photography from the space station',
   teaser__summary_content:
-    '<p>Use <mark>theme tokens</mark> to give components consistent colors and spacing.</p>',
-  teaser__url: './?path=/docs/guides-theming--docs',
-  teaser__display_url: 'example.org › guides › theming',
+    '<p><mark>Aurora</mark> photographs show glowing bands of light above Earth’s horizon.</p>',
+  teaser__url: './?path=/story/components-gallery--gallery',
+  teaser__display_url: 'example.org › galleries › earth-from-orbit',
+  teaser__image__src: 'assets/images/example/gallery/aurora-thumb.webp',
+  teaser__image__alt: 'A green aurora above Earth’s horizon',
+  teaser__image__width: 600,
+  teaser__image__height: 400,
   teaser__meta: [
-    { label: 'Type', value: 'Guide' },
+    { label: 'Type', value: 'Gallery' },
     { label: 'Updated', value: 'May 8, 2027' },
   ],
+});
+
+export const Resource = example('Resource', {
+  teaser__style: 'framed',
+  teaser__layout: 'stacked',
+  teaser__media__shape: 'portrait',
+  teaser__heading: 'Namib Sand Sea imagery',
+  teaser__content:
+    'Download a high-resolution photograph of the dunes for lessons on desert landforms.',
+  teaser__image__src: 'assets/images/example/gallery/namib-dunes-thumb.webp',
+  teaser__image__alt: 'Parallel sand dunes in the Namib Desert',
+  teaser__image__width: 600,
+  teaser__image__height: 400,
+  teaser__file: {
+    url: 'assets/images/example/gallery/namib-dunes.webp',
+    type: 'WebP',
+    size: '169 KB',
+  },
 });

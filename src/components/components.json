@@ -12028,7 +12028,7 @@
             "null"
           ],
           "title": "Event date",
-          "description": "Event date badge with a machine-readable date and reader-facing labels.",
+          "description": "Event date with a machine-readable value and a visible localized label.",
           "required": false,
           "default": null
         },
@@ -12459,11 +12459,9 @@
       "styling": {
         "block": "teaser",
         "elements": [
+          "teaser__actions",
           "teaser__content",
           "teaser__date",
-          "teaser__date-day",
-          "teaser__date-label",
-          "teaser__date-month",
           "teaser__display-url",
           "teaser__file",
           "teaser__file-icon",
@@ -12494,6 +12492,9 @@
             "inline",
             "stacked"
           ],
+          "data-teaser-media": [
+            "plain-image"
+          ],
           "data-teaser-media-alignment": [
             "left",
             "right"
@@ -12522,25 +12523,26 @@
         "customProperties": {
           "--teaser-accent-color": "var(--clr-link)",
           "--teaser-background": [
-            "color-mix(in srgb, var(--clr-link) 6%, var(--clr-layer))",
             "transparent",
             "var(--clr-background)",
-            "var(--clr-inverse-layer-1)",
             "var(--clr-layer)"
           ],
           "--teaser-border-color": [
+            "transparent",
             "var(--clr-border)",
-            "var(--clr-inverse-border)"
+            "var(--clr-heading)"
           ],
           "--teaser-color": "var(--clr-body)",
           "--teaser-gap": [
-            "#{space(16)}",
-            "#{space(32)}"
-          ],
-          "--teaser-padding": [
-            "#{space(16)}",
             "#{space(20)}",
-            "#{space(24)}"
+            "#{space(24)}",
+            "0"
+          ],
+          "--teaser-glow": "var(--local-teaser-glow-image)",
+          "--teaser-padding": [
+            "#{space(20)}",
+            "#{space(24)}",
+            "#{space(8)}"
           ],
           "--teaser-radius": [
             "var(--r-lg)",

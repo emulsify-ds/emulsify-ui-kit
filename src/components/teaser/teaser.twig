@@ -9,7 +9,7 @@
  # - teaser__subheading: Supporting text immediately below the heading.
  # - teaser__content: Plain-text summary of the destination.
  # - teaser__preset: Content and layout defaults for common teaser uses.
- # - teaser__date: Event date badge with a machine-readable date and reader-facing labels.
+ # - teaser__date: Event date with a machine-readable value and a visible localized label.
  # - teaser__file: Independent download link with an optional file type and size.
  # - teaser__download_label: Verb shown before the linked file name.
  # - teaser__links: Independent links with optional decorative icons.
@@ -158,11 +158,11 @@
   {%- endif -%}
 {% endset %}
 {% set links %}
-  {% if not navigation %}
-    {% for item in teaser__links|default([]) %}
-      {% set link_url = item.url|default('')|trim %}
-      {% set link_text = item.content|default('')|trim %}
-      {% if link_text and urls.is_safe(link_url, ['http', 'https', 'mailto', 'tel']) == 'safe' %}
+  {%- if not navigation -%}
+    {%- for item in teaser__links|default([]) -%}
+      {%- set link_url = item.url|default('')|trim -%}
+      {%- set link_text = item.content|default('')|trim -%}
+      {%- if link_text and urls.is_safe(link_url, ['http', 'https', 'mailto', 'tel']) == 'safe' -%}
         <li>
           {% set teaser__link_attributes = {
             class: bem('link', [], teaser__base_class),
@@ -187,40 +187,26 @@
             {%- endif -%}
           </a>
         </li>
-      {% endif %}
-    {% endfor %}
-  {% endif %}
+      {%- endif -%}
+    {%- endfor -%}
+  {%- endif -%}
 {% endset %}
 
 <{{ element }} {{ add_attributes(teaser__attributes) }}>
   {% set teaser__inner_attributes = { class: bem('inner', [], teaser__base_class) } %}
   <div {{ add_attributes(teaser__inner_attributes) }}>
     {% if media|trim %}
-      {% set teaser__media_attributes = { class: bem('media', [], teaser__base_class) } %}
+      {% set plain_image = media == image
+        and teaser__image__caption|default('')|trim is empty
+        and teaser__image__credit|default('')|trim is empty %}
+      {% set teaser__media_attributes = {
+        class: bem('media', [], teaser__base_class),
+        'data-teaser-media': plain_image ? 'plain-image' : null,
+      } %}
       <div {{ add_attributes(teaser__media_attributes) }}>{{ media }}</div>
     {% endif %}
     {% set teaser__content_attributes = { class: bem('content', [], teaser__base_class) } %}
     <div {{ add_attributes(teaser__content_attributes) }}>
-      {% if preset == 'event' and datetime %}
-        {% set teaser__date_attributes = { class: bem('date', [], teaser__base_class), datetime: datetime } %}
-        {% set full_date = teaser__date.label|default(datetime) %}
-        <time {{ add_attributes(teaser__date_attributes) }}>
-          {% if teaser__date.month or teaser__date.day %}
-            {% if teaser__date.month %}
-              {% set teaser__date_month_attributes = { class: bem('date-month', [], teaser__base_class), 'aria-hidden': 'true' } %}
-              <span {{ add_attributes(teaser__date_month_attributes) }}>{{ teaser__date.month|e('html', null, true) }}</span>
-            {% endif %}
-            {% if teaser__date.day %}
-              {% set teaser__date_day_attributes = { class: bem('date-day', [], teaser__base_class), 'aria-hidden': 'true' } %}
-              <span {{ add_attributes(teaser__date_day_attributes) }}>{{ teaser__date.day|e('html', null, true) }}</span>
-            {% endif %}
-            {% set teaser__date_label_attributes = { class: bem('date-label', [], teaser__base_class, ['visually-hidden']) } %}
-            <span {{ add_attributes(teaser__date_label_attributes) }}>{{ full_date|e('html', null, true) }}</span>
-          {% else %}
-            {{ full_date|e('html', null, true) }}
-          {% endif %}
-        </time>
-      {% endif %}
       {% if teaser__overline %}
         {% set teaser__overline_attributes = { class: bem('overline', [], teaser__base_class) } %}
         <p {{ add_attributes(teaser__overline_attributes) }}>{{ teaser__overline|e('html', null, true) }}</p>
@@ -235,6 +221,10 @@
         heading__link_modifiers: stretch_heading ? ['stretched'] : [],
         heading__modifiers: ['h4'],
       }, with_context: false) }}
+      {% if preset == 'event' and datetime %}
+        {% set teaser__date_attributes = { class: bem('date', [], teaser__base_class), datetime: datetime } %}
+        <time {{ add_attributes(teaser__date_attributes) }}>{{ teaser__date.label|default(datetime)|e('html', null, true) }}</time>
+      {% endif %}
       {% if teaser__subheading %}
         {% set teaser__subheading_attributes = { class: bem('subheading', [], teaser__base_class) } %}
         <p {{ add_attributes(teaser__subheading_attributes) }}>{{ teaser__subheading|e('html', null, true) }}</p>
@@ -270,35 +260,41 @@
           {% endfor %}
         </dl>
       {% endif %}
-      {% if labels|trim %}
-        {% set teaser__labels_attributes = { class: bem('labels', [], teaser__base_class) } %}
-        <div {{ add_attributes(teaser__labels_attributes) }}>{{ labels }}</div>
-      {% endif %}
       {% set file_url = teaser__file.url|default('')|trim %}
-      {% if not navigation and urls.is_safe(file_url, ['http', 'https']) == 'safe' %}
-        {% set file_details = [] %}
-        {% for detail in [teaser__file.type|default('')|trim, teaser__file.size|default('')|trim] %}
-          {% if detail %}
-            {% set file_details = file_details|merge([detail]) %}
+      {% set has_file = not navigation and urls.is_safe(file_url, ['http', 'https']) == 'safe' %}
+      {% if labels|trim or has_file or links|trim %}
+        {% set teaser__actions_attributes = { class: bem('actions', [], teaser__base_class) } %}
+        <div {{ add_attributes(teaser__actions_attributes) }}>
+          {% if labels|trim %}
+            {% set teaser__labels_attributes = { class: bem('labels', [], teaser__base_class) } %}
+            <div {{ add_attributes(teaser__labels_attributes) }}>{{ labels }}</div>
           {% endif %}
-        {% endfor %}
-        {% set download_label = teaser__download_label|default('Download') %}
-        {% set file_label = download_label ~ ' ' ~ teaser__heading ~ (file_details ? ' (' ~ file_details|join(', ') ~ ')' : '') %}
-        {% set teaser__file_attributes = { class: bem('file', [], teaser__base_class), href: file_url } %}
-        <a {{ add_attributes(teaser__file_attributes) }}>
-          {{- include('emulsify-ui-kit:icon', {
-            icon__base_class: 'file-icon',
-            icon__blockname: teaser__base_class,
-            icon__additional_classes: ['icon'],
-            icon__name: 'download',
-            icon__decorative: true,
-          }, with_context: false) -}}
-          {{- file_label|e('html', null, true) -}}
-        </a>
-      {% endif %}
-      {% if links|trim %}
-        {% set teaser__links_attributes = { class: bem('links', [], teaser__base_class), role: 'list' } %}
-        <ul {{ add_attributes(teaser__links_attributes) }}>{{ links }}</ul>
+          {% if has_file %}
+            {% set file_details = [] %}
+            {% for detail in [teaser__file.type|default('')|trim, teaser__file.size|default('')|trim] %}
+              {% if detail %}
+                {% set file_details = file_details|merge([detail]) %}
+              {% endif %}
+            {% endfor %}
+            {% set download_label = teaser__download_label|default('Download') %}
+            {% set file_label = download_label ~ ' ' ~ teaser__heading ~ (file_details ? ' (' ~ file_details|join(', ') ~ ')' : '') %}
+            {% set teaser__file_attributes = { class: bem('file', [], teaser__base_class), href: file_url } %}
+            <a {{ add_attributes(teaser__file_attributes) }}>
+              {{- include('emulsify-ui-kit:icon', {
+                icon__base_class: 'file-icon',
+                icon__blockname: teaser__base_class,
+                icon__additional_classes: ['icon'],
+                icon__name: 'download',
+                icon__decorative: true,
+              }, with_context: false) -}}
+              {{- file_label|e('html', null, true) -}}
+            </a>
+          {% endif %}
+          {% if links|trim %}
+            {% set teaser__links_attributes = { class: bem('links', [], teaser__base_class), role: 'list' } %}
+            <ul {{ add_attributes(teaser__links_attributes) }}>{{ links }}</ul>
+          {% endif %}
+        </div>
       {% endif %}
     </div>
   </div>
