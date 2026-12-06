@@ -112,6 +112,7 @@ const formattedTextWrappers = new Set([
   '.ck-content',
   ':where(.disclosure__text, .disclosure__excerpt)',
   ':where(.offcanvas__text)',
+  ':where(.process-list__text)',
 ]);
 
 export function checkFormattedTextWrappers(sheet, issue) {

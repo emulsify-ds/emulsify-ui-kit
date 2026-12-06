@@ -673,6 +673,11 @@
           "dependency": ["cta", "heading", "image", "navigation/breadcrumbs"]
         },
         {
+          "name": "process-list",
+          "structure": "components",
+          "dependency": ["heading"]
+        },
+        {
           "name": "pull-quote",
           "structure": "components",
           "dependency": ["image"]

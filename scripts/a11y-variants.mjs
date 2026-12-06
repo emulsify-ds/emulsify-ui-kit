@@ -473,6 +473,13 @@ const storyStates = {
       expected: '.container:has(.logo--header a.logo__link[href="/"])',
     },
   ],
+  'components-process-list--process-list': [
+    {
+      label: 'process timeline',
+      args: 'processListStyle:timeline',
+      expected: '.container:has(.process-list time[datetime])',
+    },
+  ],
   'components-tags--tags': [
     {
       label: 'color accents',
