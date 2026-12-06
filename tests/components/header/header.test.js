@@ -88,6 +88,10 @@ test('renders a skip link, logo, and one inline navigation without JavaScript', 
     header.querySelector('[href="/archive"]').closest('[hidden]'),
   ).toBeNull();
   expect(header.querySelector('.js-header__drawer').hidden).toBe(true);
+  expect(
+    header.querySelector('.offcanvas__content > .js-header__nav-drawer'),
+  ).not.toBeNull();
+  expect(header.querySelector('.offcanvas__text')).toBeNull();
   expect(header.querySelector('search').id).toBe('library-header-search');
   expect(header.querySelector('search').hidden).toBe(false);
 });

@@ -25,7 +25,7 @@ Text presents a complete formatted field inside a section container.
 
 ## Anatomy & composition
 
-Pass processed markup through \`text__content\` or fill \`text__formatted_content\`. The wrapper supports ordinary headings, paragraphs, lists, quotations, and other HTML text elements.
+Pass processed prose through \`text__content\` or \`text__formatted_content\`. The wrapper formats everything in the prop or slot, including headings, paragraphs, lists, and quotations. Place components in an unformatted content area so they keep their own styles.
 
 ## Variants
 
@@ -50,7 +50,7 @@ Break longer content into short sections with descriptive headings. Use a divide
 
 ## Integration
 
-Pass slot variables by name when including this component (\`text__formatted_content\`). Drupal themes with \`enforce_prop_schemas: true\` can use these slots.
+Pass slot variables by name when including this component (\`text__formatted_content\`). Drupal themes with \`enforce_prop_schemas: true\` can use these slots. When placing Text inside another component, use \`text__spacing: 'none'\` and \`text__width: 'full'\` to use the surrounding content area’s spacing and width.
 
 ### Drupal
 

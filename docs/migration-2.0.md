@@ -299,7 +299,7 @@ Every declared slot also accepts a variable with the slot's name. Pass custom ma
 - **Resource List** groups plain resource links and optional dates under a section heading. Set the heading level with `resource_list__heading_level`. File type and size are part of each link’s name.
 - **Aside** adds a compact list of supporting facts and up to two CTAs inside an existing layout. Set `aside__label` to distinguish complementary landmarks. Use `aside__list_content` to replace the list while keeping the CTAs.
 - **Gallery** is new in 2.0. It presents image collections as a grid with larger views or as a slider. The CLI installs `swiper` when Gallery is selected. Build `gallery.js` and load it as a module. [Gallery](../src/components/gallery/gallery.docs.js)
-- **Disclosure** is experimental in 2.0. It uses native `details` and `summary` for one expandable section. Use it for optional help or a Show More excerpt. [Disclosure](../src/components/disclosure/disclosure.docs.js)
+- **Disclosure** is experimental in 2.0. Use its native `details` and `summary` for optional help, a Show More excerpt, or a few short sections without their own headings. A shared name lets one open at a time in supporting browsers. Pass trusted prose through `disclosure__content` and `disclosure__excerpt` for Text formatting. Pass rendered components through `disclosure__body_content` to preserve their styles. [Disclosure](../src/components/disclosure/disclosure.docs.js)
 
 ### Translatable labels
 
@@ -713,6 +713,7 @@ Pass a unique `banner__id` for a stable `#section-{id}` anchor and, when a headi
 - Set `accordion__show_controls: true` to retain the expand-all and collapse-all controls that 1.x enabled automatically for two or more items. Each bulk button stays focusable when its action is unavailable and signals that state with `aria-disabled`. Items start expanded in server output and collapse when the behavior attaches, except for the item referenced by the URL fragment and any panels containing it.
 - The default width is `content` and spacing is `two`. Pass `accordion__width: 'narrow'` and `accordion__spacing: 'one'` to retain the 1.x compact width and normal section spacing, which were also the defaults before the 2.0 redesign. Section and item heading levels are independent of the item headings' H5 visual size. To retain the 1.x heading hierarchy, select section level 2 and item level 3, or use the automatic item level 2 when there is no section heading.
 - Enable Show Expand/Collapse Controls in the Accordion story to preview the bulk buttons.
+- Use Accordion for related sections that each need a heading in the page outline. Use Disclosure for one or a few short sections without their own headings. Accordion leaves its panels unformatted. Pass a formatted text field or use Text with `text__spacing: 'none'` and `text__width: 'full'` for prose.
 
 | Previous selector | 2.0 selector |
 | --- | --- |
@@ -740,7 +741,7 @@ Override `--accordion-rule-color` on the Accordion to customize its item rules. 
 - Pane triggers expose the disclosure state through `aria-expanded` and reference the pane with `aria-controls` when open. Use `.js-offcanvas__trigger` for behavior hooks. Only modal triggers carry `aria-haspopup="dialog"`.
 - Panes use the top layer and stay non-modal. Clicking the backdrop dismisses the pane. Left and right panes fill the viewport height. Top and bottom panes fill its width and grow with their content. Use `:popover-open` for the enhanced pane state and remove any `--offcanvas-pane-layer` override. Without JavaScript or the Popover API, the pane displays inline.
 - Set `offcanvas__width` to `narrow`, `content`, `wide`, or `full` for modals. Leave it null to use the local `--offcanvas-modal-width` or the 48rem default.
-- The dialog body formats headings, lists, and links through the same Base styles as Text. Check any local body typography overrides, especially where a slot already wraps the body in Text.
+- Pass trusted prose to `offcanvas__content` for Text formatting in `.offcanvas__text`. Move composed components from that prop to `offcanvas__body_content`, which leaves them unformatted. If a body slot relied on Offcanvas to format prose, move the prose to the prop or wrap it in Text with `text__spacing: 'none'` and `text__width: 'full'`. The body wrapper still handles scrolling and padding. Update local typography selectors to target the prose wrapper where needed.
 
 ### Base Navigation
 
@@ -810,6 +811,8 @@ Override `--accordion-rule-color` on the Accordion to customize its item rules. 
 | Custom selectors on `.header__menu` | Use `.header__navigation` for the inline placement. Offcanvas contains the same navigation at smaller container widths. |
 
 Load the Header, Main Navigation, Base Navigation, CTA, Offcanvas, and Search behaviors. Give each Header a stable `header__id`. To enable the skip link, point `header__skip_target` to the bare ID of a `<main>` with `tabindex="-1"`.
+
+Header passes its drawer wrapper through Offcanvas's `offcanvas__body_content` slot, so Main Navigation keeps its own styles in the drawer. Use that slot in custom Header templates that compose the drawer.
 
 ### Page Title
 

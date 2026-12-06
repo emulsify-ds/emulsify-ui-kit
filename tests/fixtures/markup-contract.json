@@ -743,6 +743,22 @@
       "source": "{# <nav> #}<!-- <nav> -->{% set classes = bem('nav', [], 'tabs') %}{% set element = 'div' %}<{{ element }} {{ add_attributes(tabs__attributes) }}></{{ element }}>"
     }
   ],
+  "formattedTextWrappers": [
+    {
+      "name": "allows Text and the named rich-text wrappers",
+      "source": ".text,\n.text-long,\n.ck-content { @include formatted-text; } :where(.disclosure__text,\n.disclosure__excerpt) { @include base.formatted_text(); } :where(.offcanvas__text) { @include formatted-text; }"
+    },
+    {
+      "name": "rejects a body slot selector grouped with a rich-text wrapper",
+      "source": ":where(.offcanvas__text), .offcanvas__content { @include formatted-text; }",
+      "issue": "found :where(.offcanvas__text), .offcanvas__content). See AGENTS.md#shared-prop-contracts"
+    },
+    {
+      "name": "rejects a wrapper applied to a different nested selector",
+      "source": ".text { .example__content { @include formatted-text; } }",
+      "issue": "found .example__content inside .text"
+    }
+  ],
   "storyStatus": [
     {
       "name": "accepts the experimental status tag",

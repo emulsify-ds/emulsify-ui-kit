@@ -11,6 +11,8 @@ export default {
 
 Use Offcanvas for supporting content that opens from a button. The body is available inline before JavaScript initializes.
 
+The body formats trusted rich text from \`offcanvas__content\` like Text. Render other components through \`offcanvas__body_content\` to keep their own styles. The footer leaves its contents unformatted.
+
 Use Accordion when several heading buttons should independently expand their panels.
 Use Tabs when a tablist should select one panel at a time within the same content region.
 
@@ -28,7 +30,7 @@ Use Tabs when a tablist should select one panel at a time within the same conten
 
 ## Anatomy & composition
 
-The component contains a CTA trigger and a native dialog. The heading names the dialog and wraps beside the close button, which stays at the top inline end. The formatted body scrolls between the header and an optional footer. In left and right panes, the footer sits at the bottom of the viewport.
+The component contains a CTA trigger and a native dialog. The heading names the dialog and wraps beside the close button, which stays at the top inline end. The body scrolls between the header and an optional footer. In left and right panes, the footer sits at the bottom of the viewport.
 
 ## Variants
 
@@ -64,41 +66,67 @@ Pass slot variables by name when including this component (\`offcanvas__trigger_
 
 In a Drupal template, pass the CMS attributes as \`offcanvas__attributes: attributes.toArray()\` and isolate the component's context.
 
-Supply a heading and body content. Set a unique \`offcanvas__id\` for each instance when headings repeat. Use \`offcanvas__body_content\` and \`offcanvas__footer_content\` to override the body and footer. Inline trigger content can use \`offcanvas__trigger_content\`. Attach Drupal behaviors to enable the dialog controls.
+Supply a heading and body content. Set a unique \`offcanvas__id\` for each instance when headings repeat. Use \`offcanvas__footer_content\` for a composed footer and \`offcanvas__trigger_content\` for inline trigger content. Attach Drupal behaviors to enable the dialog controls.
+
+Pass a rendered formatted text field for prose.
 
 \`\`\`twig
+{% set event_details %}{{ content.field_event_details }}{% endset %}
 {{ include('emulsify-ui-kit:offcanvas', {
   offcanvas__attributes: attributes.toArray(),
   offcanvas__id: 'event-details',
   offcanvas__heading: 'Event details'|t,
   offcanvas__close_label: 'Close'|t,
-  offcanvas__body_content: rendered_details,
+  offcanvas__content: event_details,
+}, with_context: false) }}
+\`\`\`
+
+Pass a render array with other components in the body slot.
+
+\`\`\`twig
+{{ include('emulsify-ui-kit:offcanvas', {
+  offcanvas__id: 'event-resources',
+  offcanvas__heading: 'Event resources'|t,
+  offcanvas__body_content: event_components,
 }, with_context: false) }}
 \`\`\`
 
 ### WordPress
 
-Use a stable ID, localized trigger text and close label, and rendered content. [Load component behaviors in WordPress](https://github.com/emulsify-ds/emulsify-ui-kit#load-component-behaviors-outside-drupal)
+Use a stable ID and localized labels. Render and sanitize post content before passing it as prose. [Load component behaviors in WordPress](https://github.com/emulsify-ds/emulsify-ui-kit#load-component-behaviors-outside-drupal)
 
 \`\`\`twig
+{% set event_details %}{{ post.content|raw }}{% endset %}
 {{ include('emulsify-ui-kit:offcanvas', {
   offcanvas__id: 'event-details',
   offcanvas__heading: __('Event details', 'textdomain'),
   offcanvas__trigger__text: __('Show event details', 'textdomain'),
   offcanvas__close_label: __('Close', 'textdomain'),
-  offcanvas__body_content: rendered_details,
+  offcanvas__content: event_details,
+}, with_context: false) }}
+\`\`\`
+
+Pass captured component markup in the body slot.
+
+\`\`\`twig
+{{ include('emulsify-ui-kit:offcanvas', {
+  offcanvas__id: 'event-resources',
+  offcanvas__heading: __('Event resources', 'textdomain'),
+  offcanvas__body_content: event_components,
 }, with_context: false) }}
 \`\`\`
 
 ## Theming
 
-Dialogs inherit the surrounding theme, paint its current raised surface role, and apply its color scheme to native controls. Set \`offcanvas__theme__variation\` to choose light or dark. Use \`offcanvas__width\` with \`narrow\`, \`content\`, \`wide\`, or \`full\` for a modal. The width is capped at the viewport minus its gutters. Leave the prop null to use an inherited \`--offcanvas-modal-width\` or the 48rem default. Change \`--offcanvas-pane-width\` to size a left or right pane. Use \`--offcanvas-backdrop\` for pane and modal backdrops and a \`--offcanvas-background\` that suits the active color scheme. Opening motion respects reduced-motion preferences.
+Dialogs inherit the surrounding theme, paint its current raised surface role, and apply its color scheme to native controls. Set \`offcanvas__theme__variation\` to choose light or dark. Use \`offcanvas__width\` with \`narrow\`, \`content\`, \`wide\`, or \`full\` for a modal. The width is capped at the viewport minus its gutters. Leave the prop null to use an inherited \`--offcanvas-modal-width\` or the 48rem default. Change \`--offcanvas-pane-width\` to size a left or right pane, and use \`--offcanvas-background\` to override the dialog surface.
+
+The backdrop uses the active theme’s \`--clr-background\` at 45% opacity and blurs the page behind it by 3px. Use \`--offcanvas-backdrop\` to override its color. The dialog’s shadow uses the same theme role at 40% opacity. The blur animates on opening when the reader allows motion and is applied immediately with reduced motion.
 
 ${componentStyling('offcanvas')}
 
 ## Changes from 1.x
 
-The body and footer props are \`offcanvas__content\` and \`offcanvas__suffix\`. Override the new slot names to supply custom markup. Use \`offcanvas__heading_level\` to set the heading level. Panes open non-modally in the top layer and size to the viewport. Test pane state with \`:popover-open\` and remove any \`--offcanvas-pane-layer\` override. Modal dialogs use the \`open\` attribute.
+Pass prose through \`offcanvas__content\` and move rendered components to \`offcanvas__body_content\`. To keep prose formatting inside a mixed body slot, wrap the prose in Text with \`text__spacing: 'none'\` and \`text__width: 'full'\`. Use \`offcanvas__suffix\` or \`offcanvas__footer_content\` for footer content. Use \`offcanvas__heading_level\` to set the heading level. Panes open non-modally in the top layer and size to the viewport. Test pane state with \`:popover-open\` and remove any \`--offcanvas-pane-layer\` override. Modal dialogs use the \`open\` attribute.
 `,
   },
 };

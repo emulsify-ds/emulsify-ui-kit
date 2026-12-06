@@ -9,9 +9,9 @@ export default {
     component: `
 ## Overview
 
-Use Accordion for related content that readers can expand independently, such as questions and answers. The introductory heading and text are optional.
+Use Accordion when readers can expand related sections independently and each needs a heading in the page outline, such as questions and answers. The introductory heading and text are optional.
 
-Use Disclosure for one expandable section with native browser controls.
+Use Disclosure for one or a few short sections without their own headings.
 Use Tabs when a tablist should select one panel at a time within the same content region.
 Use Offcanvas when a button should open a named dialog as a pane or modal.
 
@@ -24,7 +24,7 @@ Use Offcanvas when a button should open a named dialog as a pane or modal.
 ### When not to use
 
 - Show essential instructions in Text so readers can see them immediately.
-- Use Disclosure for one optional help section.
+- Use Disclosures for a few short sections without their own headings.
 - Use Tabs when readers should switch between one panel at a time.
 - Use Offcanvas when a button needs to open a named dialog.
 
@@ -32,8 +32,8 @@ Use Offcanvas when a button should open a named dialog as a pane or modal.
 
 | Need | Component |
 | --- | --- |
-| Expand one section using native browser controls that work without JavaScript. | Disclosure |
-| Expand several related sections independently and offer Expand all. | Accordion |
+| Expand one or a few short sections without their own headings, using native controls that work without JavaScript. A shared name lets one open at a time in supporting browsers. | Disclosure |
+| Expand several related sections that each need a heading in the page outline, such as FAQs or reference pages. Offer Expand all when readers need it. | Accordion |
 | Show one related panel at a time while keeping every label visible. | Tabs |
 
 ## Anatomy & composition
@@ -67,7 +67,7 @@ Write a concise question or topic for each item heading. Add an introduction whe
 
 ## Integration
 
-Pass a page-unique \`accordion__id\` and supply \`id\`, \`heading\`, and \`content\` for each item. Use identifiers with letters and digits separated by single hyphens or underscores. Link to an item using \`#accordion-{accordion__id}--{item.id}\`.
+Pass a page-unique \`accordion__id\` and supply \`id\`, \`heading\`, and \`content\` for each item. Use identifiers with letters and digits separated by single hyphens or underscores. Link to an item using \`#accordion-{accordion__id}--{item.id}\`. The panel leaves its contents unformatted. Supply prose as a formatted text field or a Text component. Pass other rendered components directly. Use \`text__spacing: 'none'\` and \`text__width: 'full'\` for nested Text.
 
 To compose the items, pass rendered content in \`accordion__items_content\`. The slot can include \`@components/accordion/_accordion-item.twig\` with the accordion ID, a distinct item ID, and the intended level. Supply structured panel markup through that partial's \`accordion__item__body_content\` slot. Drupal themes with \`enforce_prop_schemas: true\` can use these slots.
 
@@ -108,7 +108,7 @@ Map editor fields to a list of stable IDs, headings, and rendered panel content.
 
 Use the shared Container props to set width, spacing, and theme. Accordion defaults to \`content\` width and \`two\` spacing. Override \`--accordion-rule-color\` on \`.accordion\` to customize the rules above and between items. It defaults to the primary theme color mixed with transparency.
 
-Target \`.accordion__items\` for the item group, \`.accordion__item__heading\` for both heading states, and \`.accordion__item__heading--static\` for the heading shown without JavaScript. Disclosure buttons use \`.accordion__item__cta\`. Use \`.accordion__item__panel\` for the collapsible panel, \`.accordion__item__panel__inner\` for its layout wrapper, and \`.accordion__item__panel__text\` for its formatted content. Bulk buttons use \`.accordion__controls__cta\`.
+Target \`.accordion__items\` for the item group, \`.accordion__item__heading\` for both heading states, and \`.accordion__item__heading--static\` for the heading shown without JavaScript. Disclosure buttons use \`.accordion__item__cta\`. Use \`.accordion__item__panel\` for the collapsible panel, \`.accordion__item__panel__inner\` for its layout wrapper, and \`.accordion__item__panel__text\` for the content wrapper. Bulk buttons use \`.accordion__controls__cta\`.
 
 ${componentStyling('accordion')}
 

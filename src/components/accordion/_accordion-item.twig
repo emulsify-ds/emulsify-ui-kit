@@ -6,9 +6,9 @@
  # - accordion__item__id: ID unique among items in the accordion.
  # - accordion__item__heading: Plain text used for both headings.
  # - accordion__item__heading_level: Semantic heading level. The visual size is h5.
- # - accordion__item__content: Default panel content.
+ # - accordion__item__content: Rendered content, such as other components or a formatted text field; the panel doesn't format it.
  # Slots:
- # - accordion__item__body_content: Rendered content that replaces the default panel content.
+ # - accordion__item__body_content: Rendered content, such as other components; not formatted.
  #}
 
 {% set accordion__base_class = accordion__base_class|default('accordion') %}

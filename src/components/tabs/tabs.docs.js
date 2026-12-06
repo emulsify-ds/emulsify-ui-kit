@@ -11,7 +11,7 @@ export default {
 
 Tabs group related content and show one panel at a time when JavaScript is available.
 
-Use Disclosure for one expandable section with native browser controls.
+Use Disclosure for one or a few short sections without their own headings.
 Use Accordion when several heading buttons should independently expand their panels.
 Use Offcanvas when a button should open a named dialog as a pane or modal.
 
@@ -24,7 +24,7 @@ Use Offcanvas when a button should open a named dialog as a pane or modal.
 ### When not to use
 
 - Use Accordion when readers may want several panels open at once.
-- Use Disclosure to reveal one optional section.
+- Use Disclosure to reveal one or a few short optional sections without their own headings.
 - Use Text with headings when readers need to follow steps in order.
 - Use navigation links when each view leads to a separate page.
 
@@ -32,8 +32,8 @@ Use Offcanvas when a button should open a named dialog as a pane or modal.
 
 | Need | Component |
 | --- | --- |
-| Expand one section using native browser controls that work without JavaScript. | Disclosure |
-| Expand several related sections independently and offer Expand all. | Accordion |
+| Expand one or a few short sections without their own headings, using native controls that work without JavaScript. A shared name lets one open at a time in supporting browsers. | Disclosure |
+| Expand several related sections that each need a heading in the page outline, such as FAQs or reference pages. Offer Expand all when readers need it. | Accordion |
 | Show one related panel at a time while keeping every label visible. | Tabs |
 
 ## Anatomy & composition
@@ -67,7 +67,7 @@ Use concise, distinct labels. Keep all panel content local so keyboard selection
 
 ## Integration
 
-Pass slot variables by name when including this component (\`tabs__panels_content\`). Drupal themes with \`enforce_prop_schemas: true\` can use these slots.
+Pass slot variables by name when including this component (\`tabs__panels_content\`). Drupal themes with \`enforce_prop_schemas: true\` can use these slots. Panels leave their contents unformatted. Supply prose as a formatted text field or a Text component. Pass other rendered components directly. Use \`text__spacing: 'none'\` and \`text__width: 'full'\` for nested Text.
 
 ### Drupal
 

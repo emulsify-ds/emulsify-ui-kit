@@ -76,13 +76,13 @@ props:
     offcanvas__content:
       type: [string, array, object, 'null']
       title: Body
-      description: Default text or renderable content in the dialog body.
+      description: Trusted rich text, formatted like Text.
       examples:
         - '<p>The workshop starts at 10 a.m. Bring a notebook.</p><p><a href="/workshops">Browse other workshops</a></p>'
     offcanvas__suffix:
       type: [string, array, object, 'null']
       title: Footer
-      description: Optional text or renderable content after the dialog body.
+      description: Rendered content after the dialog body; not formatted.
       default: null
     offcanvas__heading_fallback_text:
       type: [string, 'null']
@@ -125,7 +125,7 @@ slots:
     description: Inline content that names the CTA trigger.
   offcanvas__body_content:
     title: Body content
-    description: Content that replaces the default dialog body.
+    description: Rendered content, such as other components; not formatted.
   offcanvas__footer_content:
     title: Footer content
-    description: Content that replaces the default dialog footer.
+    description: Rendered content that replaces the default dialog footer; not formatted.

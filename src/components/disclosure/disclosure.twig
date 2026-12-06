@@ -3,11 +3,11 @@
  #
  # Props:
  # - disclosure__summary: Visible summary text or accessible context for the show-more label.
- # - disclosure__content: Trusted rich text or rendered content when the body slot is empty.
+ # - disclosure__content: Trusted rich text, formatted like Text.
  # - disclosure__open: Shows the content on initial render.
  # - disclosure__name: Shared name for disclosures that open one at a time in supporting browsers.
  # - disclosure__style: Uses a persistent summary or a show-more control after an excerpt.
- # - disclosure__excerpt: Trusted rich text or rendered content that stays visible before a show-more control.
+ # - disclosure__excerpt: Trusted rich text, formatted like Text, that stays visible before a show-more control.
  # - disclosure__more_label: Visible show-more label while the disclosure is closed.
  # - disclosure__less_label: Visible show-more label while the disclosure is open.
  # - disclosure__id: Stable page-unique ID for the outer wrapper.
@@ -18,7 +18,7 @@
  # - disclosure__attributes: Plain map of caller attributes for the outermost element.
  #
  # Slots:
- # - disclosure__body_content: Content to display in place of the content prop.
+ # - disclosure__body_content: Rendered content, such as other components; not formatted.
  #}
 
 {% set disclosure__base_class = disclosure__base_class|default('disclosure') %}
@@ -68,7 +68,12 @@
     {% set disclosure__body_attributes = { class: bem('body', [], disclosure__base_class) } %}
     <div {{ add_attributes(disclosure__body_attributes) }}>
       {%- block disclosure__body_content -%}
-        {{- disclosure__body_content|default(disclosure__content)|raw -}}
+        {%- if disclosure__body_content is not empty -%}
+          {{- disclosure__body_content|raw -}}
+        {%- elseif disclosure__content is not empty -%}
+          {%- set disclosure__text_attributes = { class: bem('text', [], disclosure__base_class) } -%}
+          <div {{ add_attributes(disclosure__text_attributes) }}>{{ disclosure__content|raw }}</div>
+        {%- endif -%}
       {%- endblock -%}
     </div>
   </details>

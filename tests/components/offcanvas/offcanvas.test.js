@@ -123,7 +123,16 @@ test('serves a labelled inline dialog and hides both CTA controls before enhance
   expect(close.hidden).toBe(true);
 });
 
-test('renders custom trigger, body and footer slots', () => {
+test('wraps the rich-text prop in the formatted body element', () => {
+  const { dialog } = render({ offcanvas__content: '<p>Workshop notes.</p>' });
+
+  expect(
+    dialog.querySelector('.offcanvas__content > .offcanvas__text > p')
+      .textContent,
+  ).toBe('Workshop notes.');
+});
+
+test('renders custom trigger, unformatted body and footer slots', () => {
   const { dialog, trigger } = render({
     offcanvas__trigger_content: '<span>Read the details</span>',
     offcanvas__body_content: '<p>Custom notes.</p>',
@@ -134,9 +143,10 @@ test('renders custom trigger, body and footer slots', () => {
   expect(trigger.querySelector('.cta__label > span').textContent).toBe(
     'Read the details',
   );
-  expect(dialog.querySelector('.offcanvas__content').textContent.trim()).toBe(
+  expect(dialog.querySelector('.offcanvas__content > p').textContent).toBe(
     'Custom notes.',
   );
+  expect(dialog.querySelector('.offcanvas__text')).toBeNull();
   expect(dialog.querySelector('footer').textContent.trim()).toBe(
     'Custom footer.',
   );
