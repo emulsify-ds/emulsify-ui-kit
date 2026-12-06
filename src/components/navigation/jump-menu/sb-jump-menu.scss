@@ -10,13 +10,13 @@
     flex-basis: 100%;
   }
 
-  > .jump-menu[data-jump-menu-layout='vertical'] {
+  > .jump-menu[data-jump-menu-layout='list'] {
     @include breakpoint('md') {
       flex-basis: 24%;
     }
   }
 
-  > .jump-menu[data-jump-menu-layout='vertical']:not([hidden]) + main {
+  > .jump-menu[data-jump-menu-layout='list']:not([hidden]) + main {
     @include breakpoint('md') {
       flex-basis: 65%;
     }

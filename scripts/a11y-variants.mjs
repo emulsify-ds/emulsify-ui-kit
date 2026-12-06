@@ -240,10 +240,15 @@ const storyStates = {
 
   'components-navigation-jump-menu--jump-menu': [
     {
-      label: 'horizontal navigation',
-      args: 'jump_menu__layout:horizontal',
-      ready:
-        '.jump-menu[data-jump-menu-layout="horizontal"][data-jump-menu-ready="true"]',
+      label: 'bar with heading targets',
+      args: 'jump_menu__layout:bar',
+      ready: '.jump-menu[data-jump-menu-layout="bar"] [aria-current="true"]',
+    },
+    {
+      label: 'narrow bar with section targets',
+      args: 'jump_menu__layout:bar;jump_menu__targets:sections',
+      viewport: { width: 320, height: 800 },
+      ready: '.jump-menu[data-jump-menu-layout="bar"] [aria-current="true"]',
     },
   ],
   'components-navigation-section--section': [

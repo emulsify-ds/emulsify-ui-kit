@@ -7031,14 +7031,14 @@
             "null"
           ],
           "title": "Layout",
-          "description": "Stack sections vertically or arrange them in a wrapping horizontal list.",
+          "description": "Show a vertical list or a full-width bar with a single scrolling row.",
           "required": false,
           "enum": [
-            "vertical",
-            "horizontal",
+            "list",
+            "bar",
             null
           ],
-          "default": "vertical"
+          "default": "list"
         },
         {
           "name": "jump_menu__levels",
@@ -7047,7 +7047,7 @@
             "null"
           ],
           "title": "Heading levels",
-          "description": "Include level 2 headings alone or both level 2 and level 3 headings.",
+          "description": "In the list layout, include level 2 headings alone or both level 2 and level 3 headings.",
           "required": false,
           "enum": [
             "h2",
@@ -7100,6 +7100,17 @@
           "default": "main"
         },
         {
+          "name": "jump_menu__sticky",
+          "type": [
+            "boolean",
+            "null"
+          ],
+          "title": "Sticky bar",
+          "description": "Keep the bar visible while scrolling when the viewport is tall enough.",
+          "required": false,
+          "default": true
+        },
+        {
           "name": "jump_menu__targets",
           "type": [
             "string",
@@ -7114,6 +7125,24 @@
             null
           ],
           "default": "headings"
+        },
+        {
+          "name": "jump_menu__width",
+          "type": [
+            "string",
+            "null"
+          ],
+          "title": "Bar width",
+          "description": "Maximum width of the bar’s heading and links.",
+          "required": false,
+          "enum": [
+            "narrow",
+            "content",
+            "wide",
+            "full",
+            null
+          ],
+          "default": "wide"
         }
       ],
       "slots": [],
@@ -7142,13 +7171,14 @@
           "jump-menu__menu-list-wrapper--level-0"
         ],
         "dataAttributes": {
+          "data-jump-menu-bar-target": [],
           "data-jump-menu-base-class": [],
           "data-jump-menu-generate": [
             "true"
           ],
           "data-jump-menu-layout": [
-            "horizontal",
-            "vertical"
+            "bar",
+            "list"
           ],
           "data-jump-menu-levels": [
             "h2",
@@ -7172,10 +7202,20 @@
           "data-jump-menu-source": [
             "main"
           ],
+          "data-jump-menu-sticky": [
+            "false",
+            "true"
+          ],
           "data-jump-menu-target": [],
           "data-jump-menu-targets": [
             "headings",
             "sections"
+          ],
+          "data-jump-menu-width": [
+            "content",
+            "full",
+            "narrow",
+            "wide"
           ],
           "data-menu-compact-width": [],
           "data-menu-icon-only": [
@@ -7190,7 +7230,13 @@
           ]
         },
         "customProperties": {
-          "--jump-menu-sticky-top": "#{space(16)}"
+          "--jump-menu-bar-block-size": "#{space(96)}",
+          "--jump-menu-bar-z-index": "1",
+          "--jump-menu-sticky-top": [
+            "#{space(16)}",
+            "0",
+            "0px"
+          ]
         },
         "hooks": [
           "js-jump-menu",

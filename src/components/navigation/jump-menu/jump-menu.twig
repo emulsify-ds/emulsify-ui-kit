@@ -6,11 +6,13 @@
  # - jump_menu__source: Selector for the content region that contains the targets.
  # - jump_menu__targets: Build links from headings or from sections in the source region.
  # - jump_menu__section_selector: Selector for elements in the source region used as section targets.
- # - jump_menu__levels: Include level 2 headings alone or both level 2 and level 3 headings.
+ # - jump_menu__levels: In the list layout, include level 2 headings alone or both level 2 and level 3 headings.
  # - jump_menu__heading: Visible heading that names the navigation landmark.
  # - jump_menu__heading_level: Semantic level of the navigation heading.
  # - jump_menu__min_items: Minimum number of links required to show the navigation.
- # - jump_menu__layout: Stack sections vertically or arrange them in a wrapping horizontal list.
+ # - jump_menu__layout: Show a vertical list or a full-width bar with a single scrolling row.
+ # - jump_menu__sticky: Keep the bar visible while scrolling when the viewport is tall enough.
+ # - jump_menu__width: Maximum width of the bar’s heading and links.
  # - jump_menu__id: Stable, page-unique identifier for the landmark and its heading.
  # - jump_menu__base_class: Replaces the component’s own BEM classes for theme styling.
  # - jump_menu__blockname: Nests the component under a parent BEM block and retains its base class.
@@ -25,7 +27,9 @@
 {% set nav_id = jump_menu__attributes.id|default(jump_menu__id|default('jump-menu')) %}
 {% set heading_id = nav_id ~ '--heading' %}
 {% set heading_level = jump_menu__heading_level in [2, 3, 4, 5, 6] ? jump_menu__heading_level : 2 %}
-{% set levels = jump_menu__levels == 'h2' ? 'h2' : 'h2-h3' %}
+{% set bar = jump_menu__layout == 'bar' %}
+{% set bar_width = jump_menu__width in ['narrow', 'content', 'full'] ? jump_menu__width : 'wide' %}
+{% set levels = (bar or jump_menu__levels == 'h2') ? 'h2' : 'h2-h3' %}
 {% set targets = jump_menu__targets == 'sections' ? 'sections' : 'headings' %}
 {% set min_items = jump_menu__min_items > 0 ? jump_menu__min_items : 2 %}
 {% set fragment_pattern %}/^#\S+$/{% endset %}
@@ -79,7 +83,9 @@
   'data-jump-menu-section-selector': targets == 'sections' ? jump_menu__section_selector|default('[data-jump-menu-label]') : null,
   'data-jump-menu-levels': levels,
   'data-jump-menu-min-items': min_items,
-  'data-jump-menu-layout': jump_menu__layout == 'horizontal' ? 'horizontal' : 'vertical',
+  'data-jump-menu-layout': bar ? 'bar' : 'list',
+  'data-jump-menu-sticky': bar ? (jump_menu__sticky is same as(false) ? 'false' : 'true') : null,
+  'data-jump-menu-width': bar ? bar_width : null,
   hidden: count < min_items ? 'hidden' : jump_menu__attributes.hidden|default(null),
 }) %}
 {{ include('emulsify-ui-kit:base', {

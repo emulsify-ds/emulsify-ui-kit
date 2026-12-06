@@ -55,7 +55,7 @@ props:
     jump_menu__levels:
       type: [string, 'null']
       title: Heading levels
-      description: Include level 2 headings alone or both level 2 and level 3 headings.
+      description: In the list layout, include level 2 headings alone or both level 2 and level 3 headings.
       enum: [h2, h2-h3, null]
       default: h2-h3
     jump_menu__heading:
@@ -78,9 +78,20 @@ props:
     jump_menu__layout:
       type: [string, 'null']
       title: Layout
-      description: Stack sections vertically or arrange them in a wrapping horizontal list.
-      enum: [vertical, horizontal, null]
-      default: vertical
+      description: Show a vertical list or a full-width bar with a single scrolling row.
+      enum: [list, bar, null]
+      default: list
+    jump_menu__sticky:
+      type: [boolean, 'null']
+      title: Sticky bar
+      description: Keep the bar visible while scrolling when the viewport is tall enough.
+      default: true
+    jump_menu__width:
+      type: [string, 'null']
+      title: Bar width
+      description: Maximum width of the bar’s heading and links.
+      enum: [narrow, content, wide, full, null]
+      default: wide
     jump_menu__id:
       type: [string, 'null']
       title: Navigation ID

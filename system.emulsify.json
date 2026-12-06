@@ -603,7 +603,7 @@
         {
           "name": "navigation/jump-menu",
           "structure": "components",
-          "dependency": ["heading", "navigation/base"]
+          "dependency": ["callout", "heading", "hero", "media-box", "navigation/base"]
         },
         {
           "name": "navigation/main",

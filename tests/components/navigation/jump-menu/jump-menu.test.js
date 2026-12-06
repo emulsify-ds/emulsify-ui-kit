@@ -33,7 +33,9 @@ test('renders a named Base landmark with level 3 links nested under level 2', ()
   expect(nav.classList.contains('base-menu')).toBe(true);
   expect(nav.classList.contains('js-jump-menu')).toBe(true);
   expect(nav.getAttribute('aria-labelledby')).toBe('application--heading');
-  expect(nav.dataset.jumpMenuLayout).toBe('vertical');
+  expect(nav.dataset.jumpMenuLayout).toBe('list');
+  expect(nav.dataset.jumpMenuSticky).toBeUndefined();
+  expect(nav.dataset.jumpMenuWidth).toBeUndefined();
   expect(heading.id).toBe('application--heading');
   expect(heading.textContent.trim()).toBe('Application <guide>');
   expect(nav.hidden).toBe(false);
@@ -48,18 +50,41 @@ test('renders a named Base landmark with level 3 links nested under level 2', ()
   ]);
 });
 
-test('keeps the landmark and nested links unchanged in the horizontal layout', () => {
-  const vertical = render({ jump_menu__items: items });
-  const horizontal = render({
+test.each(['headings', 'sections'])(
+  'renders a named bar with only top-level authored %s links',
+  (targets) => {
+    const nav = render({
+      jump_menu__items: items,
+      jump_menu__layout: 'bar',
+      jump_menu__targets: targets,
+      jump_menu__levels: 'h2-h3',
+    });
+    const list = nav.querySelector('.js-jump-menu__list');
+
+    expect(nav.hidden).toBe(false);
+    expect(nav.getAttribute('aria-labelledby')).toBe('jump-menu--heading');
+    expect(nav.dataset.jumpMenuLayout).toBe('bar');
+    expect(nav.dataset.jumpMenuLevels).toBe('h2');
+    expect(nav.dataset.jumpMenuSticky).toBe('true');
+    expect(nav.dataset.jumpMenuWidth).toBe('wide');
+    expect(list.querySelector('ul')).toBeNull();
+    expect([...list.querySelectorAll('a')].map((link) => link.hash)).toEqual([
+      '#overview',
+      '#how-to-apply',
+    ]);
+  },
+);
+
+test('passes the bar width and preserves a sticky opt-out', () => {
+  const nav = render({
     jump_menu__items: items,
-    jump_menu__layout: 'horizontal',
+    jump_menu__layout: 'bar',
+    jump_menu__sticky: false,
+    jump_menu__width: 'narrow',
   });
 
-  expect(horizontal.dataset.jumpMenuLayout).toBe('horizontal');
-  expect(horizontal.getAttribute('aria-labelledby')).toBe(
-    vertical.getAttribute('aria-labelledby'),
-  );
-  expect(horizontal.innerHTML).toBe(vertical.innerHTML);
+  expect(nav.dataset.jumpMenuSticky).toBe('false');
+  expect(nav.dataset.jumpMenuWidth).toBe('narrow');
 });
 
 test('renders authored section links without levels and keeps an explicit nested link', () => {
@@ -88,14 +113,15 @@ test('renders authored section links without levels and keeps an explicit nested
 test('renders an initially hidden section scan with an independent layout', () => {
   const nav = render({
     jump_menu__targets: 'sections',
-    jump_menu__layout: 'horizontal',
+    jump_menu__layout: 'bar',
   });
 
   expect(nav.hidden).toBe(true);
   expect(nav.dataset.jumpMenuGenerate).toBe('true');
   expect(nav.dataset.jumpMenuTargets).toBe('sections');
   expect(nav.dataset.jumpMenuSectionSelector).toBe('[data-jump-menu-label]');
-  expect(nav.dataset.jumpMenuLayout).toBe('horizontal');
+  expect(nav.dataset.jumpMenuLayout).toBe('bar');
+  expect(nav.dataset.jumpMenuLevels).toBe('h2');
 });
 
 test('hides a server list that falls below the minimum after filtering', () => {

@@ -5,15 +5,19 @@
  * Uses .js-jump-menu__list and Base's .js-menu__link hooks, marks jump targets
  * for native fragment focus, measures how far they must clear the sticky nav,
  * and syncs aria-current with the reading position. The data-jump-menu-overlap
- * state caps a nav above the content. Unload restores the server markup.
+ * state caps a list above the content. The bar measures page scroll padding
+ * and reveals its current link inside the row. Unload restores the server markup.
  */
 
 const selector = '.js-jump-menu';
 const onceKey = 'emulsify-jump-menu';
 const clearanceProperty = '--jump-menu-target-clearance';
 const sectionMarker = 'data-jump-menu-section-target';
+const barSizeProperty = '--jump-menu-bar-block-size';
+const barTargetMarker = 'data-jump-menu-bar-target';
 const cleanups = new WeakMap();
 const retainedTargets = new WeakMap();
+const warnedBars = new WeakSet();
 
 /**
  * Finds component roots within a lifecycle update.
@@ -350,6 +354,109 @@ function trackTargetClearance(nav, entries, updateScrollspy) {
 }
 
 /**
+ * Measures the sticky bar and reports placement that prevents it from sticking.
+ * @param {HTMLElement} nav - Jump Menu bar.
+ * @param {Array<{target: HTMLElement, link: HTMLAnchorElement}>} entries - Links and destinations.
+ * @returns {Function|null} Restores the root property and target attributes on unload.
+ */
+function trackBar(nav, entries) {
+  const document = nav.ownerDocument;
+  const win = document.defaultView;
+  for (const { target } of entries) {
+    if (warnedBars.has(nav)) break;
+    if (nav.parentElement?.contains(target)) continue;
+    const labelId = nav.getAttribute('aria-labelledby');
+    const name =
+      (labelId && document.getElementById(labelId)?.textContent.trim()) ||
+      nav.getAttribute('aria-label') ||
+      nav.id;
+    console.warn(
+      `Jump Menu "${name}" needs a parent that contains every linked target.`,
+    );
+    warnedBars.add(nav);
+  }
+  if (nav.dataset.jumpMenuSticky === 'false') return null;
+
+  const targets = new Map();
+  for (const { target } of entries) {
+    if (!targets.has(target)) {
+      targets.set(target, target.getAttribute(barTargetMarker));
+      target.setAttribute(barTargetMarker, '');
+    }
+  }
+
+  const root = document.documentElement;
+  const originalSize = root.style.getPropertyValue(barSizeProperty);
+  const originalPriority = root.style.getPropertyPriority(barSizeProperty);
+  const hadInlineStyle = root.hasAttribute('style');
+
+  /** Measures the bar's border box for the page scroll padding. */
+  function measure() {
+    const { height } = nav.getBoundingClientRect();
+    root.style.setProperty(barSizeProperty, `${Math.ceil(height)}px`);
+  }
+
+  measure();
+  const observer = win.ResizeObserver ? new win.ResizeObserver(measure) : null;
+  observer?.observe(nav, { box: 'border-box' });
+
+  /** Releases the measurement and restores authored attributes. */
+  return () => {
+    observer?.disconnect();
+    if (originalSize)
+      root.style.setProperty(barSizeProperty, originalSize, originalPriority);
+    else root.style.removeProperty(barSizeProperty);
+    if (!hadInlineStyle && !root.style.length) root.removeAttribute('style');
+    for (const [target, value] of targets)
+      restoreAttribute(target, barTargetMarker, value);
+  };
+}
+
+/**
+ * Replays a native fragment when client-rendered content missed the initial jump.
+ * @param {Document} document - Page containing the bar.
+ * @param {Array<{target: HTMLElement, link: HTMLAnchorElement}>} entries - Links and destinations.
+ */
+function restoreBarFragment(document, entries) {
+  const win = document.defaultView;
+  const { hash } = win.location;
+  if (!hash || win.scrollY || document.activeElement !== document.body) return;
+  const destination = targetFor(document, hash);
+  for (const { target } of entries) {
+    if (target !== destination) continue;
+    win.location.replace(hash);
+    return;
+  }
+}
+
+/**
+ * Keeps the current bar link within the visible part of the horizontal row.
+ * @param {HTMLElement} row - Scrollable top-level list in the bar.
+ * @param {HTMLAnchorElement} link - Link representing the current target.
+ */
+function revealBarLink(row, link) {
+  const win = row.ownerDocument.defaultView;
+  const rowRect = row.getBoundingClientRect();
+  const linkRect = link.getBoundingClientRect();
+  const style = win.getComputedStyle(row);
+  const left = rowRect.left + (Number.parseFloat(style.scrollPaddingLeft) || 0);
+  const right =
+    rowRect.right - (Number.parseFloat(style.scrollPaddingRight) || 0);
+  const distance =
+    linkRect.left < left
+      ? linkRect.left - left
+      : Math.max(0, linkRect.right - right);
+  if (!distance) return;
+
+  row.scrollBy({
+    left: distance,
+    behavior: win.matchMedia('(prefers-reduced-motion: reduce)').matches
+      ? 'instant'
+      : 'smooth',
+  });
+}
+
+/**
  * Creates a navigation element with the same classes as the Twig renderer.
  * @param {Document} document - Document owning the component.
  * @param {string} tag - Element name.
@@ -496,9 +603,10 @@ function currentByPosition(nav, entries, win) {
  * @param {Array<{target: HTMLElement, link: HTMLAnchorElement}>} entries - Links and targets.
  * @param {boolean} native - Whether to use native grouping for this layout.
  * @param {boolean} initial - Whether to honor the fragment on first attach.
+ * @param {HTMLElement|null} row - Horizontal scroll row when using the bar layout.
  * @returns {Function} Function that stops observing and restores link attributes.
  */
-function trackCurrent(nav, entries, native, initial) {
+function trackCurrent(nav, entries, native, initial, row) {
   const document = nav.ownerDocument;
   const win = document.defaultView;
   const controller = new AbortController();
@@ -528,7 +636,10 @@ function trackCurrent(nav, entries, native, initial) {
       : (jump?.link ?? currentByPosition(nav, entries, win));
     if (next === current) return;
     if (current) current.removeAttribute('aria-current');
-    if (next) next.setAttribute('aria-current', 'true');
+    if (next) {
+      next.setAttribute('aria-current', 'true');
+      if (row) revealBarLink(row, next);
+    }
     current = next;
   }
 
@@ -611,6 +722,7 @@ function attachNavigation(nav) {
   const list = nav.querySelector('.js-jump-menu__list');
   if (!list) return;
 
+  const bar = nav.dataset.jumpMenuLayout === 'bar';
   const generates = nav.dataset.jumpMenuGenerate === 'true';
   const sections = nav.dataset.jumpMenuTargets === 'sections';
   const originalItems = generates ? [...list.childNodes] : null;
@@ -624,7 +736,7 @@ function attachNavigation(nav) {
     if (!source) return;
     const targets = sections
       ? collectSections(nav, source)
-      : collectHeadings(source, nav.dataset.jumpMenuLevels !== 'h2');
+      : collectHeadings(source, !bar && nav.dataset.jumpMenuLevels !== 'h2');
     if (
       targets.length < Number(nav.dataset.jumpMenuMinItems ?? 2) ||
       !targets.length
@@ -649,20 +761,31 @@ function attachNavigation(nav) {
    */
   function updateScrollspy() {
     const win = nav.ownerDocument.defaultView;
-    // Native grouping does not account for the portion covered by a sticky nav.
+    // The bar pads the page scrollport. An overlapping list instead clears
+    // its own targets with scroll margins, which native grouping can miss.
     const native =
-      !nav.hasAttribute('data-jump-menu-overlap') &&
+      (bar || !nav.hasAttribute('data-jump-menu-overlap')) &&
       Boolean(win.CSS?.supports('scroll-target-group: auto'));
     const mode = native ? 'native' : 'fallback';
     if (stopTracking && nav.dataset.jumpMenuScrollspy === mode) return;
     const initial = !stopTracking;
     stopTracking?.();
-    stopTracking = trackCurrent(nav, entries, native, initial);
+    stopTracking = trackCurrent(
+      nav,
+      entries,
+      native,
+      initial,
+      bar ? list : null,
+    );
   }
 
-  const stopMeasuring = entries.length
-    ? trackTargetClearance(nav, entries, updateScrollspy)
-    : null;
+  let stopMeasuring;
+  if (bar) {
+    stopMeasuring = trackBar(nav, entries);
+    restoreBarFragment(nav.ownerDocument, entries);
+  } else if (entries.length) {
+    stopMeasuring = trackTargetClearance(nav, entries, updateScrollspy);
+  }
   if (entries.length) updateScrollspy();
 
   /**

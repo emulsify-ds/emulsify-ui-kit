@@ -80707,7 +80707,7 @@ exports[`src/components/navigation/jump-menu/jump-menu.component.yml CMS attribu
     class="base-menu contextual-region js-jump-menu js-menu jump-menu"
     data-cms-region="provided"
     data-jump-menu-base-class="jump-menu"
-    data-jump-menu-layout="vertical"
+    data-jump-menu-layout="list"
     data-jump-menu-levels="h2-h3"
     data-jump-menu-min-items="2"
     data-jump-menu-source="main"
@@ -80783,7 +80783,7 @@ exports[`src/components/navigation/jump-menu/jump-menu.component.yml base_class 
     aria-labelledby="visit-on-this-page--heading"
     class="base-menu js-jump-menu js-menu renamed"
     data-jump-menu-base-class="renamed"
-    data-jump-menu-layout="vertical"
+    data-jump-menu-layout="list"
     data-jump-menu-levels="h2-h3"
     data-jump-menu-min-items="2"
     data-jump-menu-source="main"
@@ -80859,7 +80859,7 @@ exports[`src/components/navigation/jump-menu/jump-menu.component.yml blockname =
     aria-labelledby="visit-on-this-page--heading"
     class="base-menu js-jump-menu js-menu jump-menu parent__jump-menu"
     data-jump-menu-base-class="jump-menu"
-    data-jump-menu-layout="vertical"
+    data-jump-menu-layout="list"
     data-jump-menu-levels="h2-h3"
     data-jump-menu-min-items="2"
     data-jump-menu-source="main"
@@ -80935,7 +80935,7 @@ exports[`src/components/navigation/jump-menu/jump-menu.component.yml jump_menu__
     aria-labelledby="visit-on-this-page--heading"
     class="base-menu js-jump-menu js-menu jump-menu"
     data-jump-menu-base-class="jump-menu"
-    data-jump-menu-layout="vertical"
+    data-jump-menu-layout="list"
     data-jump-menu-levels="h2-h3"
     data-jump-menu-min-items="2"
     data-jump-menu-source="main"
@@ -81011,7 +81011,7 @@ exports[`src/components/navigation/jump-menu/jump-menu.component.yml jump_menu__
     aria-labelledby="visit-on-this-page--heading"
     class="base-menu js-jump-menu js-menu jump-menu"
     data-jump-menu-base-class="jump-menu"
-    data-jump-menu-layout="vertical"
+    data-jump-menu-layout="list"
     data-jump-menu-levels="h2-h3"
     data-jump-menu-min-items="2"
     data-jump-menu-source="main"
@@ -81087,7 +81087,7 @@ exports[`src/components/navigation/jump-menu/jump-menu.component.yml jump_menu__
     aria-labelledby="visit-on-this-page--heading"
     class="base-menu js-jump-menu js-menu jump-menu"
     data-jump-menu-base-class="jump-menu"
-    data-jump-menu-layout="vertical"
+    data-jump-menu-layout="list"
     data-jump-menu-levels="h2-h3"
     data-jump-menu-min-items="2"
     data-jump-menu-source="main"
@@ -81163,7 +81163,7 @@ exports[`src/components/navigation/jump-menu/jump-menu.component.yml jump_menu__
     aria-labelledby="visit-on-this-page--heading"
     class="base-menu js-jump-menu js-menu jump-menu"
     data-jump-menu-base-class="jump-menu"
-    data-jump-menu-layout="vertical"
+    data-jump-menu-layout="list"
     data-jump-menu-levels="h2-h3"
     data-jump-menu-min-items="2"
     data-jump-menu-source="main"
@@ -81239,7 +81239,7 @@ exports[`src/components/navigation/jump-menu/jump-menu.component.yml jump_menu__
     aria-labelledby="visit-on-this-page--heading"
     class="base-menu js-jump-menu js-menu jump-menu"
     data-jump-menu-base-class="jump-menu"
-    data-jump-menu-layout="vertical"
+    data-jump-menu-layout="list"
     data-jump-menu-levels="h2-h3"
     data-jump-menu-min-items="2"
     data-jump-menu-source="main"
@@ -81315,7 +81315,7 @@ exports[`src/components/navigation/jump-menu/jump-menu.component.yml jump_menu__
     aria-labelledby="visit-on-this-page--heading"
     class="base-menu js-jump-menu js-menu jump-menu"
     data-jump-menu-base-class="jump-menu"
-    data-jump-menu-layout="vertical"
+    data-jump-menu-layout="list"
     data-jump-menu-levels="h2-h3"
     data-jump-menu-min-items="2"
     data-jump-menu-source="main"
@@ -81385,17 +81385,19 @@ exports[`src/components/navigation/jump-menu/jump-menu.component.yml jump_menu__
 </DocumentFragment>
 `;
 
-exports[`src/components/navigation/jump-menu/jump-menu.component.yml jump_menu__layout = "horizontal" 1`] = `
+exports[`src/components/navigation/jump-menu/jump-menu.component.yml jump_menu__layout = "bar" 1`] = `
 <DocumentFragment>
   <nav
     aria-labelledby="visit-on-this-page--heading"
     class="base-menu js-jump-menu js-menu jump-menu"
     data-jump-menu-base-class="jump-menu"
-    data-jump-menu-layout="horizontal"
-    data-jump-menu-levels="h2-h3"
+    data-jump-menu-layout="bar"
+    data-jump-menu-levels="h2"
     data-jump-menu-min-items="2"
     data-jump-menu-source="main"
+    data-jump-menu-sticky="true"
     data-jump-menu-targets="headings"
+    data-jump-menu-width="wide"
     id="visit-on-this-page"
   >
     <h2
@@ -81422,25 +81424,6 @@ exports[`src/components/navigation/jump-menu/jump-menu.component.yml jump_menu__
             Plan your visit
           </a>
         </div>
-        <ul
-          class="base-menu__list js-menu__list jump-menu__menu-list jump-menu__menu-list--level-1"
-          role="list"
-        >
-          <li
-            class="base-menu__item jump-menu__item jump-menu__item--level-1"
-          >
-            <div
-              class="base-menu__item-label jump-menu__item-label"
-            >
-              <a
-                class="base-menu__link js-menu__link jump-menu__link"
-                href="#opening-hours"
-              >
-                Opening hours
-              </a>
-            </div>
-          </li>
-        </ul>
       </li>
       <li
         class="base-menu__item jump-menu__item jump-menu__item--level-0"
@@ -81461,13 +81444,13 @@ exports[`src/components/navigation/jump-menu/jump-menu.component.yml jump_menu__
 </DocumentFragment>
 `;
 
-exports[`src/components/navigation/jump-menu/jump-menu.component.yml jump_menu__layout = "vertical" 1`] = `
+exports[`src/components/navigation/jump-menu/jump-menu.component.yml jump_menu__layout = "list" 1`] = `
 <DocumentFragment>
   <nav
     aria-labelledby="visit-on-this-page--heading"
     class="base-menu js-jump-menu js-menu jump-menu"
     data-jump-menu-base-class="jump-menu"
-    data-jump-menu-layout="vertical"
+    data-jump-menu-layout="list"
     data-jump-menu-levels="h2-h3"
     data-jump-menu-min-items="2"
     data-jump-menu-source="main"
@@ -81543,7 +81526,7 @@ exports[`src/components/navigation/jump-menu/jump-menu.component.yml jump_menu__
     aria-labelledby="visit-on-this-page--heading"
     class="base-menu js-jump-menu js-menu jump-menu"
     data-jump-menu-base-class="jump-menu"
-    data-jump-menu-layout="vertical"
+    data-jump-menu-layout="list"
     data-jump-menu-levels="h2-h3"
     data-jump-menu-min-items="2"
     data-jump-menu-source="main"
@@ -81619,7 +81602,7 @@ exports[`src/components/navigation/jump-menu/jump-menu.component.yml jump_menu__
     aria-labelledby="visit-on-this-page--heading"
     class="base-menu js-jump-menu js-menu jump-menu"
     data-jump-menu-base-class="jump-menu"
-    data-jump-menu-layout="vertical"
+    data-jump-menu-layout="list"
     data-jump-menu-levels="h2"
     data-jump-menu-min-items="2"
     data-jump-menu-source="main"
@@ -81676,7 +81659,7 @@ exports[`src/components/navigation/jump-menu/jump-menu.component.yml jump_menu__
     aria-labelledby="visit-on-this-page--heading"
     class="base-menu js-jump-menu js-menu jump-menu"
     data-jump-menu-base-class="jump-menu"
-    data-jump-menu-layout="vertical"
+    data-jump-menu-layout="list"
     data-jump-menu-levels="h2-h3"
     data-jump-menu-min-items="2"
     data-jump-menu-source="main"
@@ -81752,7 +81735,7 @@ exports[`src/components/navigation/jump-menu/jump-menu.component.yml jump_menu__
     aria-labelledby="visit-on-this-page--heading"
     class="base-menu js-jump-menu js-menu jump-menu"
     data-jump-menu-base-class="jump-menu"
-    data-jump-menu-layout="vertical"
+    data-jump-menu-layout="list"
     data-jump-menu-levels="h2-h3"
     data-jump-menu-min-items="2"
     data-jump-menu-source="main"
@@ -81828,7 +81811,7 @@ exports[`src/components/navigation/jump-menu/jump-menu.component.yml jump_menu__
     aria-labelledby="visit-on-this-page--heading"
     class="base-menu js-jump-menu js-menu jump-menu"
     data-jump-menu-base-class="jump-menu"
-    data-jump-menu-layout="vertical"
+    data-jump-menu-layout="list"
     data-jump-menu-levels="h2-h3"
     data-jump-menu-min-items="2"
     data-jump-menu-source="main"
@@ -81904,7 +81887,7 @@ exports[`src/components/navigation/jump-menu/jump-menu.component.yml jump_menu__
     aria-labelledby="visit-on-this-page--heading"
     class="base-menu js-jump-menu js-menu jump-menu"
     data-jump-menu-base-class="jump-menu"
-    data-jump-menu-layout="vertical"
+    data-jump-menu-layout="list"
     data-jump-menu-levels="h2-h3"
     data-jump-menu-min-items="2"
     data-jump-menu-section-selector="[data-jump-menu-label]"
@@ -81981,7 +81964,387 @@ exports[`src/components/navigation/jump-menu/jump-menu.component.yml jump_menu__
     aria-labelledby="visit-on-this-page--heading"
     class="base-menu js-jump-menu js-menu jump-menu"
     data-jump-menu-base-class="jump-menu"
-    data-jump-menu-layout="vertical"
+    data-jump-menu-layout="list"
+    data-jump-menu-levels="h2-h3"
+    data-jump-menu-min-items="2"
+    data-jump-menu-source="main"
+    data-jump-menu-targets="headings"
+    id="visit-on-this-page"
+  >
+    <h2
+      class="heading jump-menu__heading jump-menu__heading--h5"
+      data-heading-style="h5"
+      id="visit-on-this-page--heading"
+    >
+      On this page
+    </h2>
+    <ul
+      class="base-menu__list js-jump-menu__list js-menu__list jump-menu__menu-list jump-menu__menu-list--level-0"
+      role="list"
+    >
+      <li
+        class="base-menu__item jump-menu__item jump-menu__item--level-0"
+      >
+        <div
+          class="base-menu__item-label jump-menu__item-label"
+        >
+          <a
+            class="base-menu__link js-menu__link jump-menu__link"
+            href="#plan-your-visit"
+          >
+            Plan your visit
+          </a>
+        </div>
+        <ul
+          class="base-menu__list js-menu__list jump-menu__menu-list jump-menu__menu-list--level-1"
+          role="list"
+        >
+          <li
+            class="base-menu__item jump-menu__item jump-menu__item--level-1"
+          >
+            <div
+              class="base-menu__item-label jump-menu__item-label"
+            >
+              <a
+                class="base-menu__link js-menu__link jump-menu__link"
+                href="#opening-hours"
+              >
+                Opening hours
+              </a>
+            </div>
+          </li>
+        </ul>
+      </li>
+      <li
+        class="base-menu__item jump-menu__item jump-menu__item--level-0"
+      >
+        <div
+          class="base-menu__item-label jump-menu__item-label"
+        >
+          <a
+            class="base-menu__link js-menu__link jump-menu__link"
+            href="#getting-here"
+          >
+            Getting here
+          </a>
+        </div>
+      </li>
+    </ul>
+  </nav>
+</DocumentFragment>
+`;
+
+exports[`src/components/navigation/jump-menu/jump-menu.component.yml jump_menu__width = "content" 1`] = `
+<DocumentFragment>
+  <nav
+    aria-labelledby="visit-on-this-page--heading"
+    class="base-menu js-jump-menu js-menu jump-menu"
+    data-jump-menu-base-class="jump-menu"
+    data-jump-menu-layout="list"
+    data-jump-menu-levels="h2-h3"
+    data-jump-menu-min-items="2"
+    data-jump-menu-source="main"
+    data-jump-menu-targets="headings"
+    id="visit-on-this-page"
+  >
+    <h2
+      class="heading jump-menu__heading jump-menu__heading--h5"
+      data-heading-style="h5"
+      id="visit-on-this-page--heading"
+    >
+      On this page
+    </h2>
+    <ul
+      class="base-menu__list js-jump-menu__list js-menu__list jump-menu__menu-list jump-menu__menu-list--level-0"
+      role="list"
+    >
+      <li
+        class="base-menu__item jump-menu__item jump-menu__item--level-0"
+      >
+        <div
+          class="base-menu__item-label jump-menu__item-label"
+        >
+          <a
+            class="base-menu__link js-menu__link jump-menu__link"
+            href="#plan-your-visit"
+          >
+            Plan your visit
+          </a>
+        </div>
+        <ul
+          class="base-menu__list js-menu__list jump-menu__menu-list jump-menu__menu-list--level-1"
+          role="list"
+        >
+          <li
+            class="base-menu__item jump-menu__item jump-menu__item--level-1"
+          >
+            <div
+              class="base-menu__item-label jump-menu__item-label"
+            >
+              <a
+                class="base-menu__link js-menu__link jump-menu__link"
+                href="#opening-hours"
+              >
+                Opening hours
+              </a>
+            </div>
+          </li>
+        </ul>
+      </li>
+      <li
+        class="base-menu__item jump-menu__item jump-menu__item--level-0"
+      >
+        <div
+          class="base-menu__item-label jump-menu__item-label"
+        >
+          <a
+            class="base-menu__link js-menu__link jump-menu__link"
+            href="#getting-here"
+          >
+            Getting here
+          </a>
+        </div>
+      </li>
+    </ul>
+  </nav>
+</DocumentFragment>
+`;
+
+exports[`src/components/navigation/jump-menu/jump-menu.component.yml jump_menu__width = "full" 1`] = `
+<DocumentFragment>
+  <nav
+    aria-labelledby="visit-on-this-page--heading"
+    class="base-menu js-jump-menu js-menu jump-menu"
+    data-jump-menu-base-class="jump-menu"
+    data-jump-menu-layout="list"
+    data-jump-menu-levels="h2-h3"
+    data-jump-menu-min-items="2"
+    data-jump-menu-source="main"
+    data-jump-menu-targets="headings"
+    id="visit-on-this-page"
+  >
+    <h2
+      class="heading jump-menu__heading jump-menu__heading--h5"
+      data-heading-style="h5"
+      id="visit-on-this-page--heading"
+    >
+      On this page
+    </h2>
+    <ul
+      class="base-menu__list js-jump-menu__list js-menu__list jump-menu__menu-list jump-menu__menu-list--level-0"
+      role="list"
+    >
+      <li
+        class="base-menu__item jump-menu__item jump-menu__item--level-0"
+      >
+        <div
+          class="base-menu__item-label jump-menu__item-label"
+        >
+          <a
+            class="base-menu__link js-menu__link jump-menu__link"
+            href="#plan-your-visit"
+          >
+            Plan your visit
+          </a>
+        </div>
+        <ul
+          class="base-menu__list js-menu__list jump-menu__menu-list jump-menu__menu-list--level-1"
+          role="list"
+        >
+          <li
+            class="base-menu__item jump-menu__item jump-menu__item--level-1"
+          >
+            <div
+              class="base-menu__item-label jump-menu__item-label"
+            >
+              <a
+                class="base-menu__link js-menu__link jump-menu__link"
+                href="#opening-hours"
+              >
+                Opening hours
+              </a>
+            </div>
+          </li>
+        </ul>
+      </li>
+      <li
+        class="base-menu__item jump-menu__item jump-menu__item--level-0"
+      >
+        <div
+          class="base-menu__item-label jump-menu__item-label"
+        >
+          <a
+            class="base-menu__link js-menu__link jump-menu__link"
+            href="#getting-here"
+          >
+            Getting here
+          </a>
+        </div>
+      </li>
+    </ul>
+  </nav>
+</DocumentFragment>
+`;
+
+exports[`src/components/navigation/jump-menu/jump-menu.component.yml jump_menu__width = "narrow" 1`] = `
+<DocumentFragment>
+  <nav
+    aria-labelledby="visit-on-this-page--heading"
+    class="base-menu js-jump-menu js-menu jump-menu"
+    data-jump-menu-base-class="jump-menu"
+    data-jump-menu-layout="list"
+    data-jump-menu-levels="h2-h3"
+    data-jump-menu-min-items="2"
+    data-jump-menu-source="main"
+    data-jump-menu-targets="headings"
+    id="visit-on-this-page"
+  >
+    <h2
+      class="heading jump-menu__heading jump-menu__heading--h5"
+      data-heading-style="h5"
+      id="visit-on-this-page--heading"
+    >
+      On this page
+    </h2>
+    <ul
+      class="base-menu__list js-jump-menu__list js-menu__list jump-menu__menu-list jump-menu__menu-list--level-0"
+      role="list"
+    >
+      <li
+        class="base-menu__item jump-menu__item jump-menu__item--level-0"
+      >
+        <div
+          class="base-menu__item-label jump-menu__item-label"
+        >
+          <a
+            class="base-menu__link js-menu__link jump-menu__link"
+            href="#plan-your-visit"
+          >
+            Plan your visit
+          </a>
+        </div>
+        <ul
+          class="base-menu__list js-menu__list jump-menu__menu-list jump-menu__menu-list--level-1"
+          role="list"
+        >
+          <li
+            class="base-menu__item jump-menu__item jump-menu__item--level-1"
+          >
+            <div
+              class="base-menu__item-label jump-menu__item-label"
+            >
+              <a
+                class="base-menu__link js-menu__link jump-menu__link"
+                href="#opening-hours"
+              >
+                Opening hours
+              </a>
+            </div>
+          </li>
+        </ul>
+      </li>
+      <li
+        class="base-menu__item jump-menu__item jump-menu__item--level-0"
+      >
+        <div
+          class="base-menu__item-label jump-menu__item-label"
+        >
+          <a
+            class="base-menu__link js-menu__link jump-menu__link"
+            href="#getting-here"
+          >
+            Getting here
+          </a>
+        </div>
+      </li>
+    </ul>
+  </nav>
+</DocumentFragment>
+`;
+
+exports[`src/components/navigation/jump-menu/jump-menu.component.yml jump_menu__width = "wide" 1`] = `
+<DocumentFragment>
+  <nav
+    aria-labelledby="visit-on-this-page--heading"
+    class="base-menu js-jump-menu js-menu jump-menu"
+    data-jump-menu-base-class="jump-menu"
+    data-jump-menu-layout="list"
+    data-jump-menu-levels="h2-h3"
+    data-jump-menu-min-items="2"
+    data-jump-menu-source="main"
+    data-jump-menu-targets="headings"
+    id="visit-on-this-page"
+  >
+    <h2
+      class="heading jump-menu__heading jump-menu__heading--h5"
+      data-heading-style="h5"
+      id="visit-on-this-page--heading"
+    >
+      On this page
+    </h2>
+    <ul
+      class="base-menu__list js-jump-menu__list js-menu__list jump-menu__menu-list jump-menu__menu-list--level-0"
+      role="list"
+    >
+      <li
+        class="base-menu__item jump-menu__item jump-menu__item--level-0"
+      >
+        <div
+          class="base-menu__item-label jump-menu__item-label"
+        >
+          <a
+            class="base-menu__link js-menu__link jump-menu__link"
+            href="#plan-your-visit"
+          >
+            Plan your visit
+          </a>
+        </div>
+        <ul
+          class="base-menu__list js-menu__list jump-menu__menu-list jump-menu__menu-list--level-1"
+          role="list"
+        >
+          <li
+            class="base-menu__item jump-menu__item jump-menu__item--level-1"
+          >
+            <div
+              class="base-menu__item-label jump-menu__item-label"
+            >
+              <a
+                class="base-menu__link js-menu__link jump-menu__link"
+                href="#opening-hours"
+              >
+                Opening hours
+              </a>
+            </div>
+          </li>
+        </ul>
+      </li>
+      <li
+        class="base-menu__item jump-menu__item jump-menu__item--level-0"
+      >
+        <div
+          class="base-menu__item-label jump-menu__item-label"
+        >
+          <a
+            class="base-menu__link js-menu__link jump-menu__link"
+            href="#getting-here"
+          >
+            Getting here
+          </a>
+        </div>
+      </li>
+    </ul>
+  </nav>
+</DocumentFragment>
+`;
+
+exports[`src/components/navigation/jump-menu/jump-menu.component.yml jump_menu__width = null 1`] = `
+<DocumentFragment>
+  <nav
+    aria-labelledby="visit-on-this-page--heading"
+    class="base-menu js-jump-menu js-menu jump-menu"
+    data-jump-menu-base-class="jump-menu"
+    data-jump-menu-layout="list"
     data-jump-menu-levels="h2-h3"
     data-jump-menu-min-items="2"
     data-jump-menu-source="main"
@@ -82057,7 +82420,7 @@ exports[`src/components/navigation/jump-menu/jump-menu.component.yml schema args
     aria-labelledby="visit-on-this-page--heading"
     class="base-menu js-jump-menu js-menu jump-menu"
     data-jump-menu-base-class="jump-menu"
-    data-jump-menu-layout="vertical"
+    data-jump-menu-layout="list"
     data-jump-menu-levels="h2-h3"
     data-jump-menu-min-items="2"
     data-jump-menu-source="main"

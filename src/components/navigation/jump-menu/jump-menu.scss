@@ -9,7 +9,7 @@ $available-height: calc(
   color: var(--clr-body);
   overflow-wrap: anywhere;
 
-  &[data-jump-menu-ready='true'] {
+  &[data-jump-menu-layout='list'][data-jump-menu-ready='true'] {
     scroll-padding: space(4);
     position: sticky;
     z-index: 1;
@@ -21,22 +21,11 @@ $available-height: calc(
     color-scheme: var(--clr-scheme);
     background-color: var(--clr-background);
 
-    &[data-jump-menu-layout='vertical']:not([data-jump-menu-overlap]) {
+    &:not([data-jump-menu-overlap]) {
       @include breakpoint('md') {
         align-self: start;
         max-block-size: $available-height;
       }
-    }
-  }
-
-  &[data-jump-menu-layout='horizontal'] > .jump-menu__menu-list--level-0 {
-    flex-flow: row wrap;
-    gap: space(12) space(20);
-    align-items: flex-start;
-
-    > .jump-menu__item {
-      min-inline-size: 0;
-      max-inline-size: 100%;
     }
   }
 }
@@ -150,5 +139,200 @@ $available-height: calc(
     @media (forced-colors: active) {
       border-block-start-color: Highlight;
     }
+  }
+}
+
+.jump-menu[data-jump-menu-layout='bar']:not([hidden]) {
+  --jump-menu-bar-content-width: var(--content-width-wide, 80rem);
+
+  container-name: jump-menu-bar;
+  container-type: inline-size;
+  display: flex;
+  flex-flow: row wrap;
+  gap: space(2) space(16);
+  align-items: center;
+  box-sizing: border-box;
+  inline-size: 100%;
+  padding-block: space(4);
+  padding-inline: max(4%, (100% - var(--jump-menu-bar-content-width)) / 2);
+  border-block-end: var(--bw-sm) solid var(--clr-border);
+  color-scheme: var(--clr-scheme);
+  background-color: var(--clr-background);
+
+  &[data-jump-menu-width='narrow'] {
+    --jump-menu-bar-content-width: var(--content-width-narrow, 48rem);
+  }
+
+  &[data-jump-menu-width='content'] {
+    --jump-menu-bar-content-width: var(--content-width, 64rem);
+  }
+
+  &[data-jump-menu-width='full'] {
+    --jump-menu-bar-content-width: var(--content-width-full, 100%);
+
+    padding-inline: max(0px, (100% - var(--jump-menu-bar-content-width)) / 2);
+  }
+
+  > .jump-menu__heading {
+    @include body-s;
+
+    flex: 1 0 100%;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    font-weight: font-weight('primary-bold');
+
+    @container jump-menu-bar (min-width: 48rem) {
+      flex: 0 1 auto;
+      max-inline-size: 35%;
+    }
+  }
+
+  > .jump-menu__menu-list--level-0 {
+    --jump-menu-bar-fade-size: #{space(16)};
+
+    scroll-padding-inline: var(--jump-menu-bar-fade-size);
+    overflow-x: auto;
+    overscroll-behavior-inline: contain;
+    display: flex;
+    flex: 1 1 100%;
+    flex-direction: row;
+    min-inline-size: 0;
+    padding: space(4);
+    background-color: var(--clr-background);
+
+    @container jump-menu-bar (min-width: 48rem) {
+      flex-basis: 0;
+    }
+  }
+
+  .jump-menu__link {
+    min-block-size: space(32);
+    padding-block: space(4);
+    border-block-end: space(4) solid transparent;
+    white-space: nowrap;
+
+    /* stylelint-disable-next-line selector-pseudo-class-no-unknown -- :target-current is the native scroll marker. */
+    &:is(:target-current, [aria-current='true']) {
+      padding-inline-start: space(12);
+      border-block-end-color: var(--clr-link);
+      border-inline-start-width: 0;
+
+      @media (forced-colors: active) {
+        border-block-end-color: Highlight;
+      }
+    }
+  }
+
+  @media (min-height: 32rem) {
+    &[data-jump-menu-sticky='true'] {
+      position: sticky;
+      z-index: var(--jump-menu-bar-z-index, 1);
+      inset-block-start: var(--jump-menu-sticky-top, 0);
+
+      @supports (container-type: inline-size scroll-state) {
+        container-type: inline-size scroll-state;
+
+        &::after {
+          @include transition(opacity);
+
+          pointer-events: none;
+          content: '';
+          position: absolute;
+          inset-block-start: 100%;
+          inset-inline: 0;
+          block-size: space(8);
+          opacity: 0;
+          box-shadow: inset 0 space(4) space(8)
+            color-mix(in srgb, var(--clr-body) 18%, transparent);
+
+          @container jump-menu-bar scroll-state(stuck: block-start) {
+            opacity: 1;
+          }
+        }
+      }
+    }
+  }
+}
+
+@media (min-height: 32rem) {
+  :root:has(
+    .jump-menu[data-jump-menu-layout='bar'][data-jump-menu-sticky='true']:not(
+        [hidden]
+      )
+  ) {
+    scroll-padding-block-start: calc(
+      var(--jump-menu-sticky-top, 0px) +
+        var(--jump-menu-bar-block-size, #{space(96)})
+    );
+
+    [data-jump-menu-bar-target] {
+      scroll-margin-block-start: 0;
+    }
+  }
+}
+
+@property --jump-menu-bar-fade-start {
+  inherits: false;
+  initial-value: 0;
+  syntax: '<length>';
+}
+
+@property --jump-menu-bar-fade-end {
+  inherits: false;
+  initial-value: 0;
+  syntax: '<length>';
+}
+
+@supports (animation-timeline: scroll(self inline)) {
+  @media (forced-colors: none) {
+    .jump-menu[data-jump-menu-layout='bar'] > .jump-menu__menu-list--level-0 {
+      --jump-menu-bar-fade-direction: right;
+      --jump-menu-bar-fade-start-position: 0;
+      --jump-menu-bar-fade-end-position: 100%;
+
+      mask:
+        linear-gradient(black, black) no-clip subtract,
+        linear-gradient(
+            to var(--jump-menu-bar-fade-direction),
+            black,
+            transparent
+          )
+          var(--jump-menu-bar-fade-start-position) 0 /
+          var(--jump-menu-bar-fade-start) 100% no-repeat no-clip,
+        linear-gradient(
+            to var(--jump-menu-bar-fade-direction),
+            transparent,
+            black
+          )
+          var(--jump-menu-bar-fade-end-position) 0 /
+          var(--jump-menu-bar-fade-end) 100% no-repeat no-clip;
+      animation:
+        jump-menu-bar-reveal-start linear both,
+        jump-menu-bar-hide-end linear both;
+      animation-duration: auto;
+      animation-timeline: scroll(self inline);
+      animation-range:
+        0 var(--jump-menu-bar-fade-size),
+        calc(100% - var(--jump-menu-bar-fade-size)) 100%;
+
+      &:dir(rtl) {
+        --jump-menu-bar-fade-direction: left;
+        --jump-menu-bar-fade-start-position: 100%;
+        --jump-menu-bar-fade-end-position: 0;
+      }
+    }
+  }
+}
+
+@keyframes jump-menu-bar-reveal-start {
+  to {
+    --jump-menu-bar-fade-start: var(--jump-menu-bar-fade-size);
+  }
+}
+
+@keyframes jump-menu-bar-hide-end {
+  from {
+    --jump-menu-bar-fade-end: var(--jump-menu-bar-fade-size);
   }
 }

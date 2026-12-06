@@ -12,6 +12,7 @@ const originalWindowProperties = {
   CSS: window.CSS,
   IntersectionObserver: window.IntersectionObserver,
   ResizeObserver: window.ResizeObserver,
+  matchMedia: window.matchMedia,
 };
 const originalScrollY = Object.getOwnPropertyDescriptor(window, 'scrollY');
 const observers = [];
@@ -620,4 +621,90 @@ test('switches off native grouping when the sticky nav overlaps the content', as
   await nextFrame();
   await nextFrame();
   expect(current(nav)).toEqual(['First']);
+});
+
+test('measures the sticky bar and removes its root scroll-padding input on unload', () => {
+  const nav = render(
+    { jump_menu__layout: 'bar' },
+    '<h2>First</h2><h3>Skipped subsection</h3><h2>Second</h2>',
+  );
+  const root = document.documentElement;
+  const property = '--jump-menu-bar-block-size';
+  let height = 64;
+  nav.getBoundingClientRect = () => ({ height });
+  behavior.attach(nav);
+
+  expect(links(nav).map((link) => link.textContent)).toEqual([
+    'First',
+    'Second',
+  ]);
+  expect(root.style.getPropertyValue(property)).toBe('64px');
+  expect(resizeObservers[0].observe).toHaveBeenCalledWith(nav, {
+    box: 'border-box',
+  });
+  height = 88;
+  resizeObservers[0].measure();
+  expect(root.style.getPropertyValue(property)).toBe('88px');
+
+  behavior.detach(nav, {}, 'unload');
+  expect(resizeObservers[0].disconnect).toHaveBeenCalledTimes(1);
+  expect(root.style.getPropertyValue(property)).toBe('');
+});
+
+test('reveals an offscreen current bar link by scrolling just the row', async () => {
+  window.CSS.supports.mockReturnValue(true);
+  window.matchMedia = jest.fn(() => ({ matches: true }));
+  const scrollWindow = jest
+    .spyOn(window, 'scrollBy')
+    .mockImplementation(() => {});
+  const scrollWindowTo = jest
+    .spyOn(window, 'scrollTo')
+    .mockImplementation(() => {});
+  const nav = render(
+    { jump_menu__layout: 'bar' },
+    '<h2>First</h2><h2>Second</h2>',
+  );
+  const row = nav.querySelector('.js-jump-menu__list');
+  row.getBoundingClientRect = () => ({ left: 0, right: 200 });
+  row.style.scrollPaddingRight = '16px';
+  row.scrollBy = jest.fn();
+  behavior.attach(nav);
+  const [first, second] = links(nav);
+  first.getBoundingClientRect = () => ({ left: 20, right: 96 });
+  second.getBoundingClientRect = () => ({ left: 184, right: 264 });
+  second.scrollIntoView = jest.fn();
+  nativeCurrent = first;
+  await nextFrame();
+  await nextFrame();
+  expect(row.scrollBy).not.toHaveBeenCalled();
+  expect(nav.dataset.jumpMenuScrollspy).toBe('native');
+
+  nativeCurrent = second;
+  document.dispatchEvent(new Event('scrollend'));
+  await nextFrame();
+  await nextFrame();
+  expect(current(nav)).toEqual(['Second']);
+  expect(row.scrollBy).toHaveBeenCalledWith({ left: 80, behavior: 'instant' });
+  expect(scrollWindow).not.toHaveBeenCalled();
+  expect(scrollWindowTo).not.toHaveBeenCalled();
+  expect(second.scrollIntoView).not.toHaveBeenCalled();
+});
+
+test('warns once with the name of a bar placed outside its targets’ parent', () => {
+  const warn = jest.spyOn(console, 'warn').mockImplementation(() => {});
+  const nav = render(
+    { jump_menu__layout: 'bar', jump_menu__heading: 'Locations' },
+    '<h2>First</h2><h2>Second</h2>',
+  );
+  const wrapper = document.createElement('div');
+  nav.before(wrapper);
+  wrapper.append(nav);
+
+  behavior.attach(document);
+  behavior.attach(document);
+  behavior.detach(nav, {}, 'unload');
+  behavior.attach(nav);
+
+  expect(warn).toHaveBeenCalledTimes(1);
+  expect(warn).toHaveBeenCalledWith(expect.stringContaining('Locations'));
 });
