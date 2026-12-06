@@ -9,14 +9,15 @@ export default {
     component: `
 ## Overview
 
-Status displays feedback such as confirmations, warnings, and errors.
+Status displays platform-generated messages, such as Drupal save confirmations, warnings, and errors.
 
-Use Announcement when an editorial notice needs a heading, optional dismissal, and up to two CTA links.
+Use Announcement for time-sensitive information that editors publish across the site or alongside affected content.
 
 ### When to use
 
 - Confirm that an operation finished, such as saving a preference.
 - Explain what went wrong when an operation fails and give a next step.
+- Render message groups supplied by the CMS messages block.
 - Announce a message that appears or changes while someone uses the page.
 
 ### When not to use
@@ -29,9 +30,9 @@ Use Announcement when an editorial notice needs a heading, optional dismissal, a
 
 | Need | Component |
 | --- | --- |
-| Tell visitors about an editorial update, such as a service change. | Announcement |
-| Show a site alert across the site. | Announcement before the Header. Use Emergency for an urgent alert. |
-| Report the result of an operation, such as a save confirmation or an error. | Status |
+| Publish a time-sensitive editorial notice for a page or section. | Announcement |
+| Publish a notice across the site. | Announcement before the Header. Use Emergency for immediate action or safety information. |
+| Display platform messages, such as Drupal save confirmations or errors. | Status |
 | Give readers a clear next step with one or two prominent links. | Callout |
 
 ## Anatomy & composition
@@ -64,7 +65,7 @@ Explain what happened and include a specific next step when a problem needs to b
 
 ### Drupal
 
-In a Drupal template, pass the CMS attributes as \`status__attributes: attributes.toArray()\` and isolate the component's context.
+Use Status in Drupal's messages block or its status messages template. Pass the block attributes as \`status__attributes: attributes.toArray()\` and isolate the component's context.
 
 Map each message to plain text or rendered markup and pass the list as \`status__messages\` and translated status headings as \`status__labels\` when needed. Set \`status__dismissible\` for feedback people can dismiss.
 

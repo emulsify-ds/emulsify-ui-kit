@@ -32,7 +32,7 @@ test('forwards section attributes and keeps Announcement classes on the inner bl
     announcement__heading_level: 2,
     announcement__content: 'Hours < 12/day',
     announcement__id: 'hours',
-    announcement__variant: 'tint',
+    announcement__type: 'normal',
     announcement__theme: 'sea-salt',
     announcement__theme__variation: 'dark',
     announcement__container__modifiers: ['site-notice'],
@@ -63,7 +63,7 @@ test('forwards section attributes and keeps Announcement classes on the inner bl
     'announcement-heading-hours',
   );
   expect(announcement.dataset).toMatchObject({
-    announcementVariant: 'tint',
+    announcementType: 'normal',
     componentWidth: 'wide',
     componentSpacing: 'half',
     componentBg: 'true',
@@ -103,79 +103,67 @@ test('omits incomplete actions and uses the default heading level', () => {
 });
 
 test.each([
-  [undefined, 'circle-info'],
-  ['triangle-exclamation', 'triangle-exclamation'],
-])('renders the decorative icon tile for %s', (icon, expected) => {
-  const announcement = renderAnnouncement({ announcement__icon: icon });
-  expect(source).toHaveBeenCalledWith(`@assets/icons/${expected}.svg`, true);
-  expect(
-    announcement
-      .querySelector('.announcement__icon-tile svg')
-      .getAttribute('aria-hidden'),
-  ).toBe('true');
-});
+  ['normal', null, 'circle-info'],
+  ['important', 'Important', 'triangle-exclamation'],
+  ['emergency', 'Emergency', 'circle-exclamation'],
+])(
+  'renders the fixed label and decorative icon for %s',
+  (type, label, icon) => {
+    const announcement = renderAnnouncement({ announcement__type: type });
+    const typeLabel = announcement.querySelector('.announcement__type-label');
+    expect(announcement.dataset.announcementType).toBe(type);
+    expect(typeLabel?.textContent ?? null).toBe(label);
+    if (label) expect(typeLabel.nextElementSibling.tagName).toBe('H4');
+    expect(source).toHaveBeenCalledWith(`@assets/icons/${icon}.svg`, true);
+    expect(
+      announcement
+        .querySelector('.announcement__icon-tile svg')
+        .getAttribute('aria-hidden'),
+    ).toBe('true');
+  },
+);
 
-test('can omit the icon tile even with a selected icon', () => {
+test('defaults to normal without an explicit type', () => {
   const announcement = renderAnnouncement({
-    announcement__icon: 'star-solid',
-    announcement__show_icon: false,
+    announcement__type: null,
   });
-  expect(announcement.querySelector('.announcement__icon-tile')).toBeNull();
-  expect(source).not.toHaveBeenCalled();
+  expect(announcement.dataset.announcementType).toBe('normal');
+  expect(source).toHaveBeenCalledWith('@assets/icons/circle-info.svg', true);
 });
 
-test.each([
-  ['info', 'Information', 'circle-info'],
-  ['success', 'Success', 'circle-check'],
-  ['warning', 'Warning', 'triangle-exclamation'],
-  ['error', 'Error', 'circle-exclamation'],
-])('shows the label and shared icon for %s', (status, label, icon) => {
-  const announcement = renderAnnouncement({ announcement__status: status });
-  const statusLabel = announcement.querySelector('.announcement__status-label');
-  expect(announcement.dataset.announcementStatus).toBe(status);
-  expect(statusLabel.textContent).toBe(label);
-  expect(statusLabel.nextElementSibling.tagName).toBe('H4');
-  expect(source).toHaveBeenCalledWith(`@assets/icons/${icon}.svg`, true);
-});
-
-test('supports a translated status label and a custom icon', () => {
+test('supports a translated important label', () => {
   const announcement = renderAnnouncement({
-    announcement__status: 'warning',
-    announcement__warning_label: 'Attention',
-    announcement__icon: 'star-solid',
+    announcement__type: 'important',
+    announcement__important_label: 'Attention',
   });
   expect(
-    announcement.querySelector('.announcement__status-label').textContent,
+    announcement.querySelector('.announcement__type-label').textContent,
   ).toBe('Attention');
-  expect(source).toHaveBeenCalledWith('@assets/icons/star-solid.svg', true);
 });
 
-test('renders emergency as static content with the error icon and session memory at most', () => {
+test('renders localized emergency content without dismissal or live-region attributes', () => {
   const announcement = renderAnnouncement({
-    announcement__variant: 'emergency',
-    announcement__status: 'success',
+    announcement__type: 'emergency',
     announcement__emergency_label: 'Urgence',
-    announcement__icon: 'star-solid',
-    announcement__show_icon: false,
     announcement__id: 'evacuation',
     announcement__dismissible: true,
     announcement__remember_dismissal: 'local',
+    announcement__attributes: {
+      'data-announcement-dismissible': 'true',
+      'data-announcement-remember-dismissal': 'local',
+      'data-announcement-id': 'evacuation',
+    },
   });
-  expect(announcement.dataset).toMatchObject({
-    announcementVariant: 'emergency',
-    announcementRememberDismissal: 'session',
-    announcementId: 'evacuation',
-  });
-  expect(announcement.hasAttribute('data-announcement-status')).toBe(false);
+  expect(announcement.id).toBe('section-evacuation');
+  expect(announcement.dataset.announcementType).toBe('emergency');
+  expect(announcement.dataset.announcementDismissible).toBeUndefined();
+  expect(announcement.dataset.announcementRememberDismissal).toBeUndefined();
+  expect(announcement.dataset.announcementId).toBeUndefined();
+  expect(announcement.querySelector('.js-announcement__dismiss')).toBeNull();
   expect(
-    announcement.querySelector('.announcement__status-label').textContent,
+    announcement.querySelector('.announcement__type-label').textContent,
   ).toBe('Urgence');
   expect(announcement.matches('[role="alert"], [aria-live]')).toBe(false);
-  expect(source).toHaveBeenCalledWith(
-    '@assets/icons/circle-exclamation.svg',
-    true,
-  );
-  expect(source).not.toHaveBeenCalledWith('@assets/icons/star-solid.svg', true);
 });
 
 describe('announcement dismissal', () => {
@@ -194,9 +182,14 @@ describe('announcement dismissal', () => {
     jest.restoreAllMocks();
   });
 
-  test.each(['session', 'local'])(
-    'remembers dismissal in %s storage for the same ID',
-    (mode) => {
+  test.each([
+    ['normal', 'session'],
+    ['normal', 'local'],
+    ['important', 'session'],
+    ['important', 'local'],
+  ])(
+    'remembers a %s dismissal in %s storage and ignores it for emergency',
+    (type, mode) => {
       const values = new Map();
       const storage = {
         getItem: jest.fn((key) => values.get(key)),
@@ -204,6 +197,7 @@ describe('announcement dismissal', () => {
       };
       jest.spyOn(window, `${mode}Storage`, 'get').mockReturnValue(storage);
       const props = {
+        announcement__type: type,
         announcement__id: 'hours',
         announcement__dismissible: true,
         announcement__remember_dismissal: mode,
@@ -229,8 +223,36 @@ describe('announcement dismissal', () => {
       expect(same.hidden).toBe(true);
       expect(same.querySelector('button').hidden).toBe(true);
       expect(changed.hidden).toBe(false);
+
+      storage.getItem.mockClear();
+      storage.setItem.mockClear();
+      const emergency = renderAnnouncement({
+        ...props,
+        announcement__type: 'emergency',
+      });
+      behavior.attach(emergency);
+      expect(emergency.hidden).toBe(false);
+      expect(emergency.querySelector('button')).toBeNull();
+      expect(storage.getItem).not.toHaveBeenCalled();
+      expect(storage.setItem).not.toHaveBeenCalled();
     },
   );
+
+  test('ignores stale emergency dismissal controls', () => {
+    const storage = jest.spyOn(window, 'localStorage', 'get');
+    document.body.innerHTML = `
+      <section class="js-announcement" data-announcement-type="emergency"
+        data-announcement-remember-dismissal="local" data-announcement-id="hours">
+        <button class="js-announcement__dismiss" hidden>Dismiss</button>
+      </section>`;
+    const announcement = document.querySelector('.js-announcement');
+    const button = announcement.querySelector('button');
+    Drupal.behaviors.emulsifyAnnouncement.attach(announcement);
+    expect(button.hidden).toBe(true);
+    button.click();
+    expect(announcement.hidden).toBe(false);
+    expect(storage).not.toHaveBeenCalled();
+  });
 
   test('dismisses without touching storage when memory has no ID', () => {
     const storage = jest.spyOn(window, 'localStorage', 'get');

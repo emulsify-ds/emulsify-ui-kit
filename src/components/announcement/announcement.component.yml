@@ -24,48 +24,17 @@ props:
       title: Content
       description: The plain text of the notice.
       examples: ['Starting Monday, the library will close at 6 p.m.']
-    announcement__show_icon:
-      type: [boolean, 'null']
-      title: Show icon
-      description: Show the decorative icon tile before the notice text.
-      default: true
-    announcement__icon:
+    announcement__type:
       type: [string, 'null']
-      title: Icon
-      description: Optional decorative icon override for a non-emergency announcement.
-      default: null
-    announcement__variant:
+      title: Type
+      description: Normal notice, important notice with a warning tint, or an emergency alert on the error surface.
+      enum: [normal, important, emergency, null]
+      default: normal
+    announcement__important_label:
       type: [string, 'null']
-      title: Variant
-      description: The theme background, a tint, or an emergency alert on the error surface.
-      enum: [default, tint, emergency, null]
-      default: default
-    announcement__status:
-      type: [string, 'null']
-      title: Status
-      description: Optional status that adds a visible label, icon, and accent to a non-emergency announcement.
-      enum: [info, success, warning, error, null]
-      default: null
-    announcement__info_label:
-      type: [string, 'null']
-      title: Information label
-      description: Visible label for an information announcement.
-      default: Information
-    announcement__success_label:
-      type: [string, 'null']
-      title: Success label
-      description: Visible label for a success announcement.
-      default: Success
-    announcement__warning_label:
-      type: [string, 'null']
-      title: Warning label
-      description: Visible label for a warning announcement.
-      default: Warning
-    announcement__error_label:
-      type: [string, 'null']
-      title: Error label
-      description: Visible label for an error announcement.
-      default: Error
+      title: Important label
+      description: Visible label for an important announcement.
+      default: Important
     announcement__emergency_label:
       type: [string, 'null']
       title: Emergency label
@@ -106,7 +75,7 @@ props:
     announcement__dismissible:
       type: [boolean, 'null']
       title: Dismissible
-      description: Offer a close button that hides the entire section when JavaScript is available.
+      description: Offer a close button for a normal or important announcement when JavaScript is available.
       default: false
     announcement__dismiss_label:
       type: [string, 'null']
@@ -116,7 +85,7 @@ props:
     announcement__remember_dismissal:
       type: [string, 'null']
       title: Remember dismissal
-      description: Store dismissal for the session or across visits. Requires an announcement ID. Emergency alerts use session storage at most.
+      description: Store dismissal of a normal or important announcement for the session or across visits. Requires an announcement ID.
       enum: [none, session, local, null]
       default: none
     announcement__width:
@@ -140,7 +109,7 @@ props:
     announcement__bg_color:
       type: [boolean, 'null']
       title: Background
-      description: Paint the active theme background on the section in the default surface style.
+      description: Paint the active theme background on a normal announcement.
       default: true
     announcement__spacing:
       type: [string, 'null']

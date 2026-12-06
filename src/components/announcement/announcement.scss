@@ -1,43 +1,34 @@
 @use '../../base' as *;
 
-.container.container--announcement[data-announcement-variant] {
+.container.container--announcement[data-announcement-type] {
   border-block-end: var(--bw-sm) solid var(--clr-border);
 
-  &[data-component-bg='true'][data-announcement-variant='default'] {
+  &[data-component-bg='true'][data-announcement-type='normal'] {
     color-scheme: var(--clr-scheme);
     background-color: var(--announcement-background, var(--clr-background));
   }
 
-  &[data-announcement-variant='tint'] {
+  &[data-announcement-type='important'] {
+    @include status-accent('warning', '--announcement-accent');
+
+    border-block-start: var(--bw-lg) solid var(--announcement-accent);
     color-scheme: var(--clr-scheme);
     background-color: var(
       --announcement-background,
-      color-mix(
-        in srgb,
-        var(--announcement-tint-accent, var(--clr-link)) 8%,
-        var(--clr-background)
-      )
+      color-mix(in srgb, var(--announcement-accent) 8%, var(--clr-background))
     );
-  }
 
-  @each $type in (info, success, warning, error) {
-    &[data-announcement-status='#{$type}'] {
-      --announcement-tint-accent: var(--announcement-accent);
-
-      @include status-accent($type, '--announcement-accent');
+    .announcement__icon-tile {
+      color: var(--announcement-icon-color, var(--clr-body));
+      background-color: color-mix(
+        in srgb,
+        var(--announcement-accent) 20%,
+        var(--clr-background)
+      );
     }
   }
 
-  &[data-announcement-status] .announcement__icon-tile {
-    color: var(--announcement-icon-color, var(--clr-body));
-    background-color: color-mix(
-      in srgb,
-      var(--announcement-accent) 20%,
-      var(--clr-background)
-    );
-  }
-
-  &[data-announcement-variant='emergency'] {
+  &[data-announcement-type='emergency'] {
     --clr-body: var(--clr-on-error);
     --clr-heading: var(--clr-on-error);
     --clr-link: var(--clr-on-error);
@@ -129,7 +120,7 @@
   margin: 0;
 }
 
-.announcement__status-label {
+.announcement__type-label {
   margin: 0;
   font-size: font-size('caption');
   font-weight: font-weight('primary-bold');

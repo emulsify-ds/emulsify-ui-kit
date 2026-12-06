@@ -24,10 +24,7 @@ const themeControls = createContainerThemeControls({
 const {
   announcement__heading,
   announcement__content,
-  announcement__variant,
-  announcement__status,
-  announcement__show_icon,
-  announcement__icon,
+  announcement__type,
   announcement__dismiss_label,
   announcement__remember_dismissal,
   announcement__ctas: actions,
@@ -36,13 +33,7 @@ const {
 const appearance = { category: 'Appearance' };
 const content = { category: 'Content' };
 const behavior = { category: 'Behavior' };
-const iconLabels = {
-  'circle-info': 'Info',
-  'circle-check': 'Success',
-  'triangle-exclamation': 'Warning',
-  'circle-exclamation': 'Error',
-  'star-solid': 'Star',
-};
+const canDismiss = { arg: 'announcement__type', neq: 'emergency' };
 
 export default {
   title: 'Components/Announcement',
@@ -52,13 +43,13 @@ export default {
     percy: {
       additionalSnapshots: [
         {
-          name: 'Components/Announcement: Warning',
-          args: { announcement__status: 'warning' },
+          name: 'Components/Announcement: Important',
+          args: { announcement__type: 'important' },
         },
         {
           name: 'Components/Announcement: Emergency',
           args: {
-            announcement__variant: 'emergency',
+            announcement__type: 'emergency',
             announcement__heading: 'Leave the library now',
             announcement__content:
               'Use the nearest marked exit and follow instructions from staff.',
@@ -96,10 +87,7 @@ export default {
     ...widthControls.args,
     ...themeControls.args,
     theme: 'pilot-light',
-    announcement__variant,
-    announcement__status,
-    announcement__show_icon,
-    announcement__icon,
+    announcement__type,
     announcement__heading,
     announcement__content,
     showPrimaryCta: true,
@@ -111,42 +99,17 @@ export default {
   argTypes: {
     ...widthControls.argTypes,
     ...themeControls.argTypes,
-    announcement__variant: {
-      name: 'Announcement Variant',
-      control: {
-        type: 'select',
-        labels: { default: 'Default', tint: 'Tint', emergency: 'Emergency' },
-      },
-      options: properties.announcement__variant.enum.filter(Boolean),
-      table: appearance,
-    },
-    announcement__status: {
-      name: 'Announcement Status',
+    announcement__type: {
+      name: 'Announcement Type',
       control: {
         type: 'select',
         labels: {
-          null: 'None',
-          info: 'Information',
-          success: 'Success',
-          warning: 'Warning',
-          error: 'Error',
+          normal: 'Normal',
+          important: 'Important',
+          emergency: 'Emergency',
         },
       },
-      options: properties.announcement__status.enum,
-      if: { arg: 'announcement__variant', neq: 'emergency' },
-      table: appearance,
-    },
-    announcement__show_icon: {
-      name: 'Show Icon',
-      control: 'boolean',
-      if: { arg: 'announcement__variant', neq: 'emergency' },
-      table: appearance,
-    },
-    announcement__icon: {
-      name: 'Icon',
-      control: { type: 'select', labels: { null: 'Automatic', ...iconLabels } },
-      options: [null, ...Object.keys(iconLabels)],
-      if: { arg: 'announcement__show_icon', truthy: true },
+      options: properties.announcement__type.enum.filter(Boolean),
       table: appearance,
     },
     announcement__heading: {
@@ -173,12 +136,13 @@ export default {
     announcement__dismissible: {
       name: 'Dismissible',
       control: 'boolean',
+      if: canDismiss,
       table: behavior,
     },
     announcement__dismiss_label: {
       name: 'Dismiss Label',
       control: 'text',
-      if: { arg: 'announcement__dismissible', truthy: true },
+      if: canDismiss,
       table: behavior,
     },
     announcement__remember_dismissal: {
@@ -188,7 +152,7 @@ export default {
         labels: { none: 'None', session: 'Session', local: 'Across Visits' },
       },
       options: properties.announcement__remember_dismissal.enum.filter(Boolean),
-      if: { arg: 'announcement__dismissible', truthy: true },
+      if: canDismiss,
       table: behavior,
     },
   },

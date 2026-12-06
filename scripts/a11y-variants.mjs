@@ -232,23 +232,13 @@ const storyStates = {
   },
 
   'components-announcement--announcement': [
-    ...themeNames.map((themeName) => ({
-      label: `${themeName} tint`,
-      args: `theme:${themeName};announcement__variant:tint`,
-      expected: `.js-announcement[data-announcement-variant="tint"][data-component-theme~="${themeName}"]`,
-    })),
-    ...themeNames.flatMap((themeName) => [
-      {
-        label: `${themeName} warning`,
-        args: `theme:${themeName};announcement__status:warning`,
-        expected: `.js-announcement[data-announcement-status="warning"][data-component-theme~="${themeName}"]`,
-      },
-      {
-        label: `${themeName} emergency`,
-        args: `theme:${themeName};announcement__variant:emergency`,
-        expected: `.js-announcement[data-announcement-variant="emergency"][data-component-theme~="${themeName}"]`,
-      },
-    ]),
+    ...themeNames.flatMap((themeName) =>
+      ['normal', 'important', 'emergency'].map((type) => ({
+        label: `${themeName} ${type}`,
+        args: `theme:${themeName};announcement__type:${type}`,
+        expected: `.js-announcement[data-announcement-type="${type}"][data-component-theme~="${themeName}"]${type === 'emergency' ? ':not(:has(.js-announcement__dismiss))' : ''}`,
+      })),
+    ),
     {
       label: 'dismissed',
       trigger: '.js-announcement__dismiss',

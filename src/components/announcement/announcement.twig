@@ -5,23 +5,17 @@
  # - announcement__heading: The title of the announcement.
  # - announcement__heading_level: The level in the surrounding document outline.
  # - announcement__content: The plain text of the notice.
- # - announcement__show_icon: Show the decorative icon tile before the notice text.
- # - announcement__icon: Optional decorative icon override for a non-emergency announcement.
- # - announcement__variant: The theme background, a tint, or an emergency alert on the error surface.
- # - announcement__status: Optional status that adds a visible label, icon, and accent to a non-emergency announcement.
- # - announcement__info_label: Visible label for an information announcement.
- # - announcement__success_label: Visible label for a success announcement.
- # - announcement__warning_label: Visible label for a warning announcement.
- # - announcement__error_label: Visible label for an error announcement.
+ # - announcement__type: Normal notice, important notice with a warning tint, or an emergency alert on the error surface.
+ # - announcement__important_label: Visible label for an important announcement.
  # - announcement__emergency_label: Visible label for an emergency announcement.
  # - announcement__ctas: Up to two calls to action in priority order.
- # - announcement__dismissible: Offer a close button that hides the entire section when JavaScript is available.
+ # - announcement__dismissible: Offer a close button for a normal or important announcement when JavaScript is available.
  # - announcement__dismiss_label: Accessible close button label, followed by the announcement heading.
- # - announcement__remember_dismissal: Store dismissal for the session or across visits. Requires an announcement ID. Emergency alerts use session storage at most.
+ # - announcement__remember_dismissal: Store dismissal of a normal or important announcement for the session or across visits. Requires an announcement ID.
  # - announcement__width: Maximum inline size of the inner wrapper.
  # - announcement__theme: Named theme. Omit both theme props to inherit the surrounding theme.
  # - announcement__theme__variation: Color variation for the chosen theme. A named theme defaults to light, and a variation alone uses Cast Iron.
- # - announcement__bg_color: Paint the active theme background on the section in the default surface style.
+ # - announcement__bg_color: Paint the active theme background on a normal announcement.
  # - announcement__spacing: Section spacing preset from Container.
  # - announcement__id: Unique stable suffix for the section and heading IDs.
  # - announcement__container__modifiers: Additional BEM modifiers applied to the section alongside the announcement modifier.
@@ -33,23 +27,14 @@
  #}
 
 {% import '@base/_status.twig' as status %}
-{% set variant = announcement__variant in ['tint', 'emergency'] ? announcement__variant : 'default' %}
-{% set emergency = variant == 'emergency' %}
-{% set status_labels = {
-  info: announcement__info_label|default('Information'),
-  success: announcement__success_label|default('Success'),
-  warning: announcement__warning_label|default('Warning'),
-  error: announcement__error_label|default('Error'),
+{% set type = announcement__type in ['important', 'emergency'] ? announcement__type : 'normal' %}
+{% set type_labels = {
+  important: announcement__important_label|default('Important'),
+  emergency: announcement__emergency_label|default('Emergency'),
 } %}
-{% set announcement_status = not emergency and announcement__status in ['info', 'success', 'warning', 'error'] ? announcement__status : null %}
-{% set status_label = emergency ? announcement__emergency_label|default('Emergency') : status_labels[announcement_status]|default(null) %}
-{% set status_icon = status.icon(emergency ? 'error' : announcement_status)|trim %}
-{% set icon = emergency ? status_icon : announcement__icon|default(status_icon|default('circle-info')) %}
-{% set dismissible = announcement__dismissible is same as(true) %}
+{% set icon_types = { normal: 'info', important: 'warning', emergency: 'error' } %}
+{% set dismissible = type != 'emergency' and announcement__dismissible is same as(true) %}
 {% set remember_dismissal = dismissible and announcement__id is not empty and announcement__remember_dismissal in ['session', 'local'] ? announcement__remember_dismissal : null %}
-{% if emergency and remember_dismissal == 'local' %}
-  {% set remember_dismissal = 'session' %}
-{% endif %}
 {% set announcement__base_class = announcement__base_class|default('announcement') %}
 {% set announcement__attributes = announcement__attributes|default([]) %}
 {% set announcement__classes = announcement__attributes.class|default([]) %}
@@ -58,8 +43,7 @@
 {% endif %}
 {% set announcement__attributes = announcement__attributes|merge({
   class: announcement__classes|merge(['js-announcement']),
-  'data-announcement-variant': variant,
-  'data-announcement-status': announcement_status,
+  'data-announcement-type': type,
   'data-announcement-dismissible': dismissible ? 'true' : null,
   'data-announcement-remember-dismissal': remember_dismissal,
   'data-announcement-id': remember_dismissal ? announcement__id : null,
@@ -91,21 +75,19 @@
     class: bem(announcement__base_class, announcement__modifiers, announcement__blockname, announcement__additional_classes|default([])|merge(announcement__blockname ? [announcement__base_class] : [])),
   } %}
   <div {{ add_attributes(announcement__inner_attributes) }}>
-    {% if emergency or announcement__show_icon is not same as(false) %}
-      {% set announcement__icon_tile_attributes = { class: bem('icon-tile', [], announcement__base_class) } %}
-      <div {{ add_attributes(announcement__icon_tile_attributes) }}>
-        {{ include('emulsify-ui-kit:icon', {
-          icon__name: icon,
-          icon__blockname: announcement__base_class,
-          icon__decorative: true,
-        }, with_context: false) }}
-      </div>
-    {% endif %}
+    {% set announcement__icon_tile_attributes = { class: bem('icon-tile', [], announcement__base_class) } %}
+    <div {{ add_attributes(announcement__icon_tile_attributes) }}>
+      {{ include('emulsify-ui-kit:icon', {
+        icon__name: status.icon(icon_types[type])|trim,
+        icon__blockname: announcement__base_class,
+        icon__decorative: true,
+      }, with_context: false) }}
+    </div>
     {% set announcement__text_attributes = { class: bem('text', [], announcement__base_class) } %}
     <div {{ add_attributes(announcement__text_attributes) }}>
-      {% if status_label %}
-        {% set announcement__status_label_attributes = { class: bem('status-label', [], announcement__base_class) } %}
-        <p {{ add_attributes(announcement__status_label_attributes) }}>{{ status_label|e('html', null, true) }}</p>
+      {% if type != 'normal' %}
+        {% set announcement__type_label_attributes = { class: bem('type-label', [], announcement__base_class) } %}
+        <p {{ add_attributes(announcement__type_label_attributes) }}>{{ type_labels[type]|e('html', null, true) }}</p>
       {% endif %}
       {{ include('emulsify-ui-kit:heading', {
         heading__level: heading_level,

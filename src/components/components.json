@@ -383,7 +383,7 @@
             "null"
           ],
           "title": "Background",
-          "description": "Paint the active theme background on the section in the default surface style.",
+          "description": "Paint the active theme background on a normal announcement.",
           "required": false,
           "default": true
         },
@@ -444,7 +444,7 @@
             "null"
           ],
           "title": "Dismissible",
-          "description": "Offer a close button that hides the entire section when JavaScript is available.",
+          "description": "Offer a close button for a normal or important announcement when JavaScript is available.",
           "required": false,
           "default": false
         },
@@ -458,17 +458,6 @@
           "description": "Visible label for an emergency announcement.",
           "required": false,
           "default": "Emergency"
-        },
-        {
-          "name": "announcement__error_label",
-          "type": [
-            "string",
-            "null"
-          ],
-          "title": "Error label",
-          "description": "Visible label for an error announcement.",
-          "required": false,
-          "default": "Error"
         },
         {
           "name": "announcement__heading",
@@ -497,17 +486,6 @@
           "default": 4
         },
         {
-          "name": "announcement__icon",
-          "type": [
-            "string",
-            "null"
-          ],
-          "title": "Icon",
-          "description": "Optional decorative icon override for a non-emergency announcement.",
-          "required": false,
-          "default": null
-        },
-        {
           "name": "announcement__id",
           "type": [
             "string",
@@ -520,15 +498,15 @@
           "default": null
         },
         {
-          "name": "announcement__info_label",
+          "name": "announcement__important_label",
           "type": [
             "string",
             "null"
           ],
-          "title": "Information label",
-          "description": "Visible label for an information announcement.",
+          "title": "Important label",
+          "description": "Visible label for an important announcement.",
           "required": false,
-          "default": "Information"
+          "default": "Important"
         },
         {
           "name": "announcement__modifiers",
@@ -547,7 +525,7 @@
             "null"
           ],
           "title": "Remember dismissal",
-          "description": "Store dismissal for the session or across visits. Requires an announcement ID. Emergency alerts use session storage at most.",
+          "description": "Store dismissal of a normal or important announcement for the session or across visits. Requires an announcement ID.",
           "required": false,
           "enum": [
             "none",
@@ -556,17 +534,6 @@
             null
           ],
           "default": "none"
-        },
-        {
-          "name": "announcement__show_icon",
-          "type": [
-            "boolean",
-            "null"
-          ],
-          "title": "Show icon",
-          "description": "Show the decorative icon tile before the notice text.",
-          "required": false,
-          "default": true
         },
         {
           "name": "announcement__spacing",
@@ -578,35 +545,6 @@
           "description": "Section spacing preset from Container.",
           "required": false,
           "default": "half"
-        },
-        {
-          "name": "announcement__status",
-          "type": [
-            "string",
-            "null"
-          ],
-          "title": "Status",
-          "description": "Optional status that adds a visible label, icon, and accent to a non-emergency announcement.",
-          "required": false,
-          "enum": [
-            "info",
-            "success",
-            "warning",
-            "error",
-            null
-          ],
-          "default": null
-        },
-        {
-          "name": "announcement__success_label",
-          "type": [
-            "string",
-            "null"
-          ],
-          "title": "Success label",
-          "description": "Visible label for a success announcement.",
-          "required": false,
-          "default": "Success"
         },
         {
           "name": "announcement__theme",
@@ -643,32 +581,21 @@
           "default": null
         },
         {
-          "name": "announcement__variant",
+          "name": "announcement__type",
           "type": [
             "string",
             "null"
           ],
-          "title": "Variant",
-          "description": "The theme background, a tint, or an emergency alert on the error surface.",
+          "title": "Type",
+          "description": "Normal notice, important notice with a warning tint, or an emergency alert on the error surface.",
           "required": false,
           "enum": [
-            "default",
-            "tint",
+            "normal",
+            "important",
             "emergency",
             null
           ],
-          "default": "default"
-        },
-        {
-          "name": "announcement__warning_label",
-          "type": [
-            "string",
-            "null"
-          ],
-          "title": "Warning label",
-          "description": "Visible label for a warning announcement.",
-          "required": false,
-          "default": "Warning"
+          "default": "normal"
         },
         {
           "name": "announcement__width",
@@ -705,8 +632,8 @@
           "announcement__content",
           "announcement__heading",
           "announcement__icon-tile",
-          "announcement__status-label",
-          "announcement__text"
+          "announcement__text",
+          "announcement__type-label"
         ],
         "modifiers": [],
         "dataAttributes": {
@@ -719,16 +646,10 @@
             "none",
             "session"
           ],
-          "data-announcement-status": [
-            "error",
-            "info",
-            "success",
-            "warning"
-          ],
-          "data-announcement-variant": [
-            "default",
+          "data-announcement-type": [
             "emergency",
-            "tint"
+            "important",
+            "normal"
           ],
           "data-component-bg": [
             "true"
@@ -741,7 +662,7 @@
         "customProperties": {
           "--announcement-accent": "var(--clr-link)",
           "--announcement-background": [
-            "color-mix(in srgb, var(--announcement-tint-accent, var(--clr-link)) 8%, var(--clr-background))",
+            "color-mix(in srgb, var(--announcement-accent) 8%, var(--clr-background))",
             "var(--clr-background)"
           ],
           "--announcement-icon-color": [

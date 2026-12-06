@@ -4,7 +4,8 @@
  * .js-announcement__dismiss controls and bind Enter, Space, and pointer
  * activation through native clicks. Dismissal hides the section from the
  * page and moves focus to an available control. The data-announcement-id and
- * data-announcement-remember-dismissal attributes opt in to storage. Unload
+ * data-announcement-remember-dismissal attributes opt in to storage.
+ * Sections with data-announcement-type="emergency" stay visible. Unload
  * releases each button.
  */
 
@@ -98,7 +99,12 @@ Drupal.behaviors.emulsifyAnnouncement =
      */
     function dismissAnnouncement(event) {
       const announcement = event.currentTarget.closest('.js-announcement');
-      if (!announcement || !dismissalMemory(announcement, true)) return;
+      if (
+        !announcement ||
+        announcement.dataset.announcementType === 'emergency' ||
+        !dismissalMemory(announcement, true)
+      )
+        return;
       announcement.hidden = true;
       if (!announcement.isConnected) return;
 
@@ -133,7 +139,12 @@ Drupal.behaviors.emulsifyAnnouncement =
       attach(context) {
         for (const button of once(behaviorId, buttonsIn(context))) {
           const announcement = button.closest('.js-announcement');
-          if (!announcement) continue;
+          if (
+            !announcement ||
+            announcement.dataset.announcementType === 'emergency'
+          ) {
+            continue;
+          }
           if (dismissalMemory(announcement)) {
             announcement.hidden = true;
             continue;

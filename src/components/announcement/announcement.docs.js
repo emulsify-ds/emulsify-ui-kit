@@ -9,20 +9,20 @@ export default {
     component: `
 ## Overview
 
-Use Announcement for a short editorial notice such as a schedule change or temporary service update. The band spans the available width and can offer links and an optional close button.
+Use Announcement for time-sensitive information that editors publish, such as a schedule change, service interruption, or emergency. Place it across the site, on a page, or beside the section it affects. The publishing system controls where and when the notice appears.
 
-Use Status when feedback from an operation belongs in a \`status\` or \`alert\` live region.
+Use Status for platform messages such as a save confirmation or an error from the CMS.
 
 ### When to use
 
 - Tell visitors about a short-term change, such as a library closing early.
-- Give an editorial notice its own heading and a link to more details.
+- Schedule a notice for the pages or section affected by a temporary change.
 - Put one site alert before the Header for an update that affects the whole site.
-- Offer a close button when visitors can safely dismiss the message for their current visit.
+- Offer a close button on a Normal or Important notice when visitors can safely dismiss it.
 
 ### When not to use
 
-- Use Status to report whether an action succeeded or failed.
+- Use Status to report feedback from the CMS or another platform after an action.
 - Use Callout for an ongoing action, such as applying for a library card.
 - Keep permanent instructions in Text so visitors can find them again.
 
@@ -30,9 +30,9 @@ Use Status when feedback from an operation belongs in a \`status\` or \`alert\` 
 
 | Need | Component |
 | --- | --- |
-| Tell visitors about an editorial update, such as a service change. | Announcement |
-| Show a site alert across the site. | Announcement before the Header. Use Emergency for an urgent alert. |
-| Report the result of an operation, such as a save confirmation or an error. | Status |
+| Publish a time-sensitive editorial notice for a page or section. | Announcement |
+| Publish a notice across the site. | Announcement before the Header. Use Emergency for immediate action or safety information. |
+| Display platform messages, such as Drupal save confirmations or errors. | Status |
 | Give readers a clear next step with one or two prominent links. | Callout |
 
 ## Anatomy & composition
@@ -43,15 +43,19 @@ On narrow sections the icon and close button share the top row, with the copy an
 
 ## Variants
 
-The band defaults to wide content, half spacing, and a painted background. It inherits the enclosing theme when both theme props are unset. Choose \`announcement__variant: 'tint'\` to mix 8% of the link color into the theme background. Tint paints the band even when \`announcement__bg_color\` is false.
+The band defaults to wide content, half spacing, and a painted background. It inherits the enclosing theme when both theme props are unset. Choose the type with \`announcement__type\`.
 
-The Info icon appears by default. Set \`announcement__status\` to \`info\`, \`success\`, \`warning\`, or \`error\` for a visible status label, matching icon, and accent. Translate the label with the corresponding \`announcement__info_label\`, \`announcement__success_label\`, \`announcement__warning_label\`, or \`announcement__error_label\` prop. Use \`announcement__icon\` to choose a different icon or \`announcement__show_icon: false\` to omit an ordinary notice’s tile.
+| Type | Use | Icon and label |
+| --- | --- | --- |
+| Normal | A routine change that people need to know about. | Information circle. The heading identifies the notice. |
+| Important | A disruption or deadline that needs extra attention. | Warning triangle and the visible \`announcement__important_label\` (Important). |
+| Emergency | A safety issue or urgent disruption that needs immediate attention. | Exclamation circle and the visible \`announcement__emergency_label\` (Emergency). |
 
-Choose \`announcement__variant: 'emergency'\` for an urgent site alert. The error surface displays the error icon and \`announcement__emergency_label\` instead of the regular status.
+Normal is the default. Each type supplies its own decorative icon. Translate the Important and Emergency labels in the consuming theme.
 
-Set \`announcement__dismissible: true\` to enable a close button. Set \`announcement__remember_dismissal\` to \`session\` to remember dismissal in the same tab, or \`local\` to remember it across visits on the same browser and site. The default, \`none\`, hides the notice until the next page load. Memory requires \`announcement__id\` and uses the storage key \`emulsify-announcement:<id>\`. Give revised notices a new ID so visitors see the new message. Emergency caps memory at session.
+Set \`announcement__dismissible: true\` to enable a close button for Normal or Important. Use \`announcement__remember_dismissal: 'session'\` to remember it in the same tab, or \`'local'\` to remember it across visits on the same browser and site. The default, \`none\`, hides the notice until the next page load. Memory requires \`announcement__id\` and uses the storage key \`emulsify-announcement:<id>\`. Give revised notices a new ID so visitors see the new message. Emergency stays visible until the publisher removes it.
 
-The Storybook example starts in Pilot Light light with the default surface, the Info icon, one primary CTA, and dismissal enabled. The controls also preview the status label, Emergency, and both memory modes.
+The Storybook example starts in Pilot Light light with a Normal notice, one primary CTA, and dismissal enabled. Use Announcement Type to preview Important and Emergency. Dismissible and memory controls appear for eligible types.
 
 ## Accessibility
 
@@ -59,34 +63,34 @@ Choose a heading level that fits the page. Pass a unique \`announcement__id\` to
 
 Dismissal hides the entire band. Focus moves to the first available focusable element after the section, or to the last available one before it when none follows. The behavior skips hidden, inert, and disabled elements.
 
-Place a site alert in reading order before the Header. Leave it in the regular document flow on load and reserve live regions for dynamic operation feedback. A remembered notice can shift the page once as the behavior hides it during attachment. Prefer session memory for an alert at the top of the page, and keep the announcement visible if storage is unavailable.
+Place a site alert in reading order before the Header. Place page or section notices with their affected content. These notices are part of the document on load. Reserve live regions for platform feedback that changes during an interaction. A remembered notice can shift the page once as the behavior hides it during attachment. Prefer session memory for a dismissible alert at the top of the page. If storage is unavailable, the notice stays visible.
 
 ### Testing checklist
 
 - Tab to the links and then to the close button. On separate visits, activate it with Enter and Space. Confirm the band disappears, its controls leave the tab order, and focus lands on the next available control on the page. Check the previous control fallback when the notice is last.
 - With a screen reader, check the section label when an anchor is supplied, the heading and link labels, and the close button name. Confirm the tile and close icons are skipped as decorative.
 - At 400% zoom, check that the copy and actions wrap without horizontal scrolling and the close button remains reachable. In forced colors, check that both icons and the focus indicator are visible.
-- Check contrast for text, links, the icon tile, and focus indicators on the default and tinted surfaces in light and dark themes.
-- Check that the emergency label, icon, text, and actions stay readable on the error surface and in forced colors.
-- Dismiss and reload using each memory mode. Try an ID change and a browser that blocks storage.
+- Check contrast for text, links, icon tiles, and focus indicators in Normal, Important, and Emergency in light and dark themes.
+- Confirm Emergency stays visible without a close button, including when an earlier notice with the same ID was dismissed.
+- Dismiss Normal and Important, then reload using each memory mode. Try an ID change and a browser that blocks storage.
 - Disable JavaScript and confirm the notice and its links remain available.
 
 ## Content guidelines
 
-Explain what changed and when. Give each notice a distinct heading to help readers identify its close button. Keep action labels short and descriptive. Show only one site alert at a time, and offer dismissal when readers can safely hide it. Publish critical information somewhere readers can find it again.
+Explain what changed, who it affects, and what people should do. Give the notice a clear start and expiry in the publishing system. Show one site alert at a time. Give each notice a distinct heading and keep action labels short. Publish critical information somewhere readers can find it again.
 
 ## Integration
 
 Use \`announcement__id\` for a stable \`#section-{id}\` anchor and section label. Set width, spacing, theme, and theme variation through the corresponding section props. Supply up to two \`{ content, url, icon?, icon_position? }\` objects in \`announcement__ctas\`.
 
-In the page template, render the site alert immediately before the Header.
+Select a published notice that applies to the current page and is within its publication window. Render a site-wide alert immediately before the Header. Render a page or section notice in the affected content.
 
 \`\`\`twig
 {{ include('emulsify-ui-kit:announcement', {
   announcement__id: site_alert.id,
   announcement__heading: site_alert.heading,
   announcement__content: site_alert.message,
-  announcement__variant: 'emergency',
+  announcement__type: 'emergency',
   announcement__emergency_label: emergency_label,
 }, with_context: false) }}
 {{ site_header }}
@@ -94,7 +98,7 @@ In the page template, render the site alert immediately before the Header.
 
 ### Drupal
 
-Render \`announcement\` with the consuming theme's SDC prefix. Pass the CMS attributes as \`announcement__attributes: attributes.toArray()\` and isolate the component's context. The section receives the caller's attributes and supplies the anchor if the caller has not set an HTML ID.
+Render \`announcement\` with the consuming theme's SDC prefix from editorial content, such as a block or an entity. Use the CMS to control publishing dates and placement. Pass its attributes as \`announcement__attributes: attributes.toArray()\` and isolate the component's context. The section supplies the anchor if the caller has not set an HTML ID.
 
 \`\`\`twig
 {{ include('emulsify-ui-kit:announcement', {
@@ -102,6 +106,8 @@ Render \`announcement\` with the consuming theme's SDC prefix. Pass the CMS attr
   announcement__id: notice_id,
   announcement__heading: notice_title,
   announcement__content: notice_text,
+  announcement__type: 'important',
+  announcement__important_label: 'Important'|t,
   announcement__width: 'wide',
   announcement__spacing: 'half',
   announcement__theme: 'sea-salt',
@@ -113,13 +119,14 @@ Render \`announcement\` with the consuming theme's SDC prefix. Pass the CMS attr
 
 ### WordPress
 
-Supply the notice title and message from the editor and translate the dismiss action in the theme. [Load component behaviors in WordPress](https://github.com/emulsify-ds/emulsify-ui-kit#load-component-behaviors-outside-drupal)
+Supply the notice title and message from a published post or block. Resolve scheduling and page scope before rendering and translate labels in the theme. [Load component behaviors in WordPress](https://github.com/emulsify-ds/emulsify-ui-kit#load-component-behaviors-outside-drupal)
 
 \`\`\`twig
 {{ include('emulsify-ui-kit:announcement', {
   announcement__heading: notice.title,
   announcement__content: notice.message,
   announcement__id: notice.id,
+  announcement__type: 'normal',
   announcement__width: 'wide',
   announcement__spacing: 'half',
   announcement__theme: 'pilot-light',
@@ -131,17 +138,15 @@ Supply the notice title and message from the editor and translate the dismiss ac
 
 ## Theming
 
-Scope \`--announcement-background\` to the section to override the fill when the default background is enabled or when the variant is Tint. Each painted surface uses the active theme's color scheme. The icon tile uses \`--announcement-accent\` for its fill and \`--announcement-icon-color\` for its icon. A notice without a status uses the theme’s link and background roles. Verify text, icon, and focus contrast when overriding colors.
+Normal uses the active theme's background when \`announcement__bg_color\` is enabled. Important paints a warning tint and adds a stripe. Scope \`--announcement-background\` to the section to override either painted surface. The Normal and Important icon tiles use \`--announcement-accent\` and \`--announcement-icon-color\`. Emergency uses \`--clr-error\` for its surface and \`--clr-on-error\` for text and icons. Verify text, icon, and focus contrast when overriding colors. Keep the fixed icon shapes and descriptive labels.
 
-Status uses a tint of its accent role and draws the tile icon in a foreground role. Emergency uses \`--clr-error\` with \`--clr-on-error\` for text and icons. Keep the shared icon shapes and descriptive labels when changing the colors.
-
-Container merges \`announcement\` with the values in \`announcement__container__modifiers\`. The outer section carries \`.js-announcement\`, \`data-announcement-variant\`, and \`data-announcement-dismissible="true"\` when dismissal is enabled. The close button carries \`.js-announcement__dismiss\`. Keep styling on the Container modifier or the inner Announcement BEM classes.
+Container merges \`announcement\` with the values in \`announcement__container__modifiers\`. The outer section carries \`.js-announcement\`, \`data-announcement-type\`, and \`data-announcement-dismissible="true"\` when dismissal is enabled. The close button carries \`.js-announcement__dismiss\`. Keep styling on the Container modifier or the inner Announcement BEM classes.
 
 ${componentStyling('announcement')}
 
 ## Changes from 1.x
 
-Move the title to \`announcement__heading\` and navigation actions to \`announcement__ctas\`. For a tinted light or dark notice, use the tint variant with the appropriate theme props. The full-width section now receives \`announcement__attributes\` and the dismissal hook. Use \`announcement__show_icon: false\` to render a notice without the default Info tile. The dismiss action is now an icon-only close button with a name that includes the heading.
+Move the title to \`announcement__heading\` and navigation actions to \`announcement__ctas\`. Use \`announcement__type\` in place of the variant, status, or icon controls. For an existing light or dark notice, start with Normal and select the matching theme variation. Important is for editorial priority. Emergency is for urgent notices that must stay visible. The full-width section receives \`announcement__attributes\` and the behavior hook. A dismissible notice has an icon-only close button with a name that includes its heading.
 `,
   },
 };

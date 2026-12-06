@@ -36,8 +36,16 @@ Choose a status based on the attention a message needs. Use words that describe 
 | Warning | Warning | `triangle-exclamation` | `--clr-warning` | Medium |
 | Error | Error | `circle-exclamation` | `--clr-error` | High |
 
-Keep status indicators to five or six in one view. Check text at 4.5:1 and status icons at 3:1 against the surface they sit on. Emergency notices use `--clr-on-error` on `--clr-error`.
+Keep status indicators to five or six in one view. Check text at 4.5:1 and status icons at 3:1 against the surface they sit on.
 
-Use `role="alert"` for warning or error feedback inserted after an action, when it needs immediate attention. Use `role="status"` for routine updates. Put a site-wide notice in an Announcement before the Header so it is available in reading order on load. Use Tags for states attached to content and Forms for feedback associated with a field.
+Use Status for platform messages, such as Drupal's messages block. Use `role="alert"` for warning or error feedback inserted after an action, when it needs immediate attention. Use `role="status"` for routine updates. Use Tags for states attached to content and Forms for feedback associated with a field.
 
-<a href="./?path=/docs/components-status--docs" target="_top">Status</a> · <a href="./?path=/docs/components-announcement--docs" target="_top">Announcement</a> · <a href="./?path=/docs/components-tags--docs" target="_top">Tags</a> · <a href="./?path=/docs/components-forms-kitchen-sink-form--docs" target="_top">Forms</a>
+<a href="./?path=/docs/components-status--docs" target="_top">Status</a> · <a href="./?path=/docs/components-tags--docs" target="_top">Tags</a> · <a href="./?path=/docs/components-forms-kitchen-sink-form--docs" target="_top">Forms</a>
+
+## Publish editorial announcements
+
+Use Announcement for a scheduled or published notice about a time-sensitive change. Place it before the Header when it applies across the site, or beside the affected content when its scope is narrower. Keep it in the document reading order without a live region.
+
+Normal uses an information circle. Important uses a warning triangle and the visible Important label. Emergency uses an exclamation circle, the visible Emergency label, and `--clr-on-error` on `--clr-error`. Offer dismissal for Normal or Important when people can safely hide the message. Keep Emergency visible until it expires or an editor removes it.
+
+<a href="./?path=/docs/components-announcement--docs" target="_top">Announcement</a>
