@@ -9,12 +9,13 @@ export default {
     component: `
 ## Overview
 
-Tags label related topics. A tag can also link to a page or filtered list for its topic.
+Tags label related topics or show a short state. A tag can also link to a page or filtered list for its topic.
 
 ### When to use
 
 - Show the topics assigned to an article or event.
 - Link a topic label to a page that lists related content.
+- Show the state of an item, such as “Approved” or “Needs review.”
 
 ### When not to use
 
@@ -30,11 +31,13 @@ The component renders an unordered list. Each item contains a text label or a li
 
 Tags have an outline by default. Set an item's \`color\` to \`primary\`, \`dark\`, \`yellow\`, or \`green\` for a theme tint. A CSS color also works as a custom tint when the Drupal behavior is attached.
 
+Set an item’s \`status\` to \`neutral\`, \`info\`, \`success\`, \`warning\`, or \`error\`. Status takes precedence over \`color\`. A non-neutral status adds a decorative icon before the title and a matching tint. Neutral keeps the title without a tint or icon. Use the Statuses story control to preview all five.
+
 ## Accessibility
 
 Tags preserve list semantics with markers hidden. Links have a visible underline and focus indicator. Static labels stay outside the tab order. Labels use theme foreground colors, including when an accent is present.
 
-Links use their native keyboard behavior. Keep the text meaningful on its own because color accents are decorative. The list and valid links render without JavaScript. Theme-specific custom colors also need a contrast check wherever they are configured.
+Links use their native keyboard behavior. Give each status tag a title that describes the state, such as “Payment overdue.” Its icon and tint support that label. The list, status icons, and valid links render without JavaScript. Check custom colors wherever they are configured.
 
 ### Testing checklist
 
@@ -69,7 +72,7 @@ Map term names and links to title and URL pairs. Pass a rendered custom list thr
 
 ## Theming
 
-The component inherits the theme and uses its body, background, and focus roles. For local adjustments, scope \`--tags-foreground\`, \`--tags-background\`, or \`--tags-border-color\`. Verify contrast when overriding these values.
+The component inherits the theme and uses its body, background, and focus roles. A status icon uses the same foreground ink as its text. For local adjustments, scope \`--tags-foreground\`, \`--tags-background\`, or \`--tags-border-color\`. Verify contrast when overriding these values.
 
 ${componentStyling('tags')}
 

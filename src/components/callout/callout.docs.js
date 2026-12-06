@@ -31,6 +31,7 @@ Use Media Box when a heading and introduction should sit above an image, video, 
 | Need | Component |
 | --- | --- |
 | Tell visitors about an editorial update, such as a service change. | Announcement |
+| Show a site alert across the site. | Announcement before the Header. Use Emergency for an urgent alert. |
 | Report the result of an operation, such as a save confirmation or an error. | Status |
 | Give readers a clear next step with one or two prominent links. | Callout |
 

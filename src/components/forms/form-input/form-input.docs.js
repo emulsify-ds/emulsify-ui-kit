@@ -66,7 +66,7 @@ In the date picker, arrow keys move by day or week, Home and End move within the
 
 ## Content guidelines
 
-Use a short label and explain requirements in help text. Tell people how to correct each error.
+Use a short label and explain requirements in help text. Tell people how to correct each error. A decorative circle-exclamation icon marks the error message, and the message text supplies the meaning.
 
 ## Integration
 

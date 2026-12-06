@@ -30,6 +30,7 @@ Use Announcement when an editorial notice needs a heading, optional dismissal, a
 | Need | Component |
 | --- | --- |
 | Tell visitors about an editorial update, such as a service change. | Announcement |
+| Show a site alert across the site. | Announcement before the Header. Use Emergency for an urgent alert. |
 | Report the result of an operation, such as a save confirmation or an error. | Status |
 | Give readers a clear next step with one or two prominent links. | Callout |
 
@@ -39,7 +40,7 @@ Each group contains a visible type label, a decorative icon, and one or more mes
 
 ## Variants
 
-Choose \`info\`, \`success\`, \`warning\`, or \`error\`. The Drupal \`status\` key uses the success variant and \`danger\` uses error.
+Choose \`info\`, \`success\`, \`warning\`, or \`error\`. Each has a distinct icon and a visible label. Success uses a check in a circle, and error uses an exclamation mark in a circle. The Drupal \`status\` key uses the success variant and \`danger\` uses error.
 
 ## Accessibility
 
@@ -90,7 +91,7 @@ Organize outcome messages by type in PHP and pass localized labels from your the
 
 ## Theming
 
-Status inherits the surrounding light or dark theme. Override \`--status-background\` on the wrapper to customize its fill.
+Status inherits the surrounding light or dark theme. The accent colors the stripe and tint. The message and icon use the body color. Override \`--status-background\` on the wrapper to customize its fill.
 
 ${componentStyling('status')}
 

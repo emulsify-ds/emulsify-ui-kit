@@ -23,3 +23,21 @@ Open the component's Docs tab and find the Testing checklist under Accessibility
 Run `npm run a11y` from the kit to build Storybook and audit the stories with the project's WCAG 2.2 rules. The pull request workflow runs the same check. Combine automated findings with the manual checklist and record the results for the variants you tested.
 
 Pa11y checks the preview document and the iframe element. Review the embedded document and provider controls separately.
+
+## Show status without relying on color
+
+Choose a status based on the attention a message needs. Use words that describe the state. Draw the status icon in the body or heading color and pair it with a readable label. Use the accent role for a stripe, tint, or other decoration.
+
+| Status | Label | Icon | Accent role | Attention |
+| --- | --- | --- | --- | --- |
+| Neutral | Neutral | None | None | Low |
+| Info | Information | `circle-info` | `--clr-info` | Low |
+| Success | Success | `circle-check` | `--clr-success` | Low |
+| Warning | Warning | `triangle-exclamation` | `--clr-warning` | Medium |
+| Error | Error | `circle-exclamation` | `--clr-error` | High |
+
+Keep status indicators to five or six in one view. Check text at 4.5:1 and status icons at 3:1 against the surface they sit on. Emergency notices use `--clr-on-error` on `--clr-error`.
+
+Use `role="alert"` for warning or error feedback inserted after an action, when it needs immediate attention. Use `role="status"` for routine updates. Put a site-wide notice in an Announcement before the Header so it is available in reading order on load. Use Tags for states attached to content and Forms for feedback associated with a field.
+
+<a href="./?path=/docs/components-status--docs" target="_top">Status</a> · <a href="./?path=/docs/components-announcement--docs" target="_top">Announcement</a> · <a href="./?path=/docs/components-tags--docs" target="_top">Tags</a> · <a href="./?path=/docs/components-forms-kitchen-sink-form--docs" target="_top">Forms</a>

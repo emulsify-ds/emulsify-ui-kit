@@ -37,7 +37,7 @@ Connect each label to its field with matching \`for\` and \`id\` values. Mark re
 
 Keep DOM order aligned with the visual layout. Tab moves between controls and the browser implements keys for native controls. Use a fieldset and legend to name a related group. When enhanced validation is unavailable, submit to a server route that returns the entered values, validates the request, and explains each error.
 
-After someone changes and leaves an invalid field, the browser can apply an error color and a thicker inset border through \`:user-invalid\`. Server error states use the same cue with a warning icon beside the message. Use an advisory warning for an accepted value that could be improved, and include the word “warning” in its text. Associate it through \`aria-describedby\` and reserve \`aria-invalid\` for actual errors.
+After someone changes and leaves an invalid field, the browser can apply an error color and a thicker inset border through \`:user-invalid\`. Server errors use the shared circle-exclamation icon beside the message. Advisory warnings keep the triangle icon and describe an accepted value that could be improved. Associate the message through \`aria-describedby\` and reserve \`aria-invalid\` for errors.
 
 ### Testing checklist
 

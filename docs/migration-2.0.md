@@ -636,7 +636,9 @@ Pass a unique `banner__id` for a stable `#section-{id}` anchor and, when a headi
 - Announcement is now a Container section with wide content (`announcement__width: 'wide'`), half spacing (`announcement__spacing: 'half'`), and a painted background (`announcement__bg_color: true`). Use `announcement__theme` and `announcement__theme__variation` to choose a theme or omit both to inherit the surrounding theme. Replace the `light` or `dark` variant with `announcement__variant: 'tint'` and the corresponding theme variation. Tint paints the section even when the background prop is false.
 - Pass an optional, unique `announcement__id` for the `#section-{id}` anchor and a heading-labelled section. Use `announcement__container__modifiers` to add Container modifiers alongside `announcement`.
 - `announcement__attributes`, `.js-announcement`, `data-announcement-variant`, and `data-announcement-dismissible` now belong to the outer section. Update selectors that previously expected the dismissal hook or data attributes on the same element as the `.announcement` BEM block. The inner element carries the BEM block, its modifiers, and `announcement__additional_classes`.
-- Set `announcement__dismissible: true` for the icon-only close button. Its accessible name joins `announcement__dismiss_label` with the heading. Dismissing hides the section for the current visit and moves focus to the next focusable element, or to the previous one when none follows.
+- Set `announcement__dismissible: true` for the icon-only close button. Its accessible name joins `announcement__dismiss_label` with the heading. By default, dismissal lasts for the current page load. Focus moves to the next focusable element, or to the previous one when none follows.
+- Use `announcement__status` for a labelled info, success, warning, or error notice. Translate the corresponding `announcement__info_label`, `announcement__success_label`, `announcement__warning_label`, and `announcement__error_label` props. Use the `emergency` variant and `announcement__emergency_label` for an urgent site alert above the Header. Its foreground uses the generated `--clr-on-error` role.
+- To remember dismissal, pass a unique `announcement__id` and set `announcement__remember_dismissal` to `session` or `local`. Emergency uses session at most. Change the ID when the message changes so the updated alert appears.
 
 ### Stats Group
 
@@ -649,12 +651,14 @@ Pass a unique `banner__id` for a stable `#section-{id}` anchor and, when a headi
 
 - Rename `items` to `tags__items`, the `tags__items` block to `tags__items_content`, and `tags__addition_classes` to `tags__additional_classes`. Use `tags__base_class` to override the BEM block or `tags__additional_classes` to append classes.
 - Items keep `title`, `url`, and `color`. The color tints the background while text uses the active theme foreground. Use `.tags__link` for styling linked and static labels.
+- An item’s `status` takes precedence over `color`. Neutral has no icon or tint. Info, success, warning, and error use the shared icon and accent.
 
 ### Status
 
 - Pass Drupal's `message_list` as `status__messages` and any translated `status_headings` as `status__labels`. Use an array of messages for each type. The `status` key maps to success and `danger` maps to error.
 - Pass wrapper attributes as `status__attributes`. The `presentational` prop is removed. Update variant selectors from `.status--{type}` to `[data-status-type='{type}']`.
 - To offer a dismiss button per group, set `status__dismissible: true` and attach the component behavior with Drupal once.
+- Success uses `circle-check` in place of `circle-info`. Error uses `circle-exclamation` in place of `triangle-exclamation`. Use the new filenames if you override these icons by name.
 
 ### Table
 
@@ -762,6 +766,8 @@ Override `--accordion-rule-color` on the Accordion to customize its item rules. 
 - Set `search__action` and `search__input_name` to the route and query parameter used by your site. Pass a rendered Drupal form to `search__form_content` in place of overriding the old `header__search` block inside Search. Search keeps the form within its landmark at all widths.
 
 ### Forms
+
+- Field and fieldset errors use the shared `circle-exclamation` icon. Advisory warnings keep `triangle-exclamation`.
 
 - `forms.component.yml` defines the Forms SDC. Use Kitchen Sink Form to preview all controls together and the Form Inputs stories to browse individual fields. Pass fields and actions through `forms__fields_content` when using the native wrapper. Keep the wrapper supplied by Drupal for Form API forms.
 - The installed Forms templates no longer include `forms/textfields/textfields.twig`. Kitchen Sink Form composes the same partials as the Drupal field overrides. Forward each template’s attributes as a plain array in its prefixed prop, such as `input__attributes: attributes.toArray()` for `_input.twig`. The Forms Integration section lists the partials and their props.
