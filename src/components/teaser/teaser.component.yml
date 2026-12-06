@@ -1,6 +1,6 @@
 $schema: https://git.drupalcode.org/project/drupal/-/raw/HEAD/core/assets/schemas/v1/metadata.schema.json
 name: Teaser
-description: A compact summary that links to one destination from its heading.
+description: A compact summary with an optional heading link and related actions.
 group: Components
 status: stable
 props:
@@ -42,10 +42,73 @@ props:
       description: Plain-text summary of the destination.
       default: null
       examples: ['Find hands-on sessions for every experience level.']
+    teaser__preset:
+      type: [string, 'null']
+      title: Preset
+      description: Content and layout defaults for common teaser uses.
+      enum: [event, publication, navigation, profile, result, null]
+      default: null
+    teaser__date:
+      type: [object, 'null']
+      title: Event date
+      description: Event date badge with a machine-readable date and reader-facing labels.
+      default: null
+      required: [datetime]
+      properties:
+        datetime:
+          type: string
+          description: Machine-readable date for the time element.
+        day:
+          type: [string, 'null']
+          description: Visible day in the date badge.
+        month:
+          type: [string, 'null']
+          description: Visible month in the date badge.
+        label:
+          type: [string, 'null']
+          description: Full localized date read by assistive technology.
+    teaser__file:
+      type: [object, 'null']
+      title: Download file
+      description: Independent download link with an optional file type and size.
+      default: null
+      required: [url]
+      properties:
+        url:
+          type: string
+        type:
+          type: [string, 'null']
+        size:
+          type: [string, 'null']
+    teaser__download_label:
+      type: [string, 'null']
+      title: Download label
+      description: Verb shown before the linked file name.
+      default: Download
+    teaser__links:
+      type: [array, 'null']
+      title: Related links
+      description: Independent links with optional decorative icons.
+      default: []
+      items:
+        type: object
+        required: [content, url]
+        properties:
+          content:
+            type: string
+          url:
+            type: string
+          icon:
+            type: [string, 'null']
+    teaser__display_url:
+      type: [string, 'null']
+      title: Result address
+      description: Address displayed as text in a search result.
+      default: null
     teaser__meta:
       type: [array, 'null']
       title: Metadata
-      description: Pairs of descriptive labels and values.
+      description: Pairs of descriptive labels and values with optional decorative icons.
       default: []
       items:
         type: object
@@ -55,6 +118,8 @@ props:
             type: string
           value:
             type: string
+          icon:
+            type: [string, 'null']
       examples:
         - - label: 'Format'
             value: 'In person'
@@ -231,7 +296,7 @@ props:
 slots:
   teaser__media_content:
     title: Media
-    description: Unlinked media that replaces the default image.
+    description: Rendered unlinked media that replaces the default image. Navigation presets use image props.
   teaser__summary_content:
     title: Summary
-    description: Formatted content without additional links that replaces the default summary.
+    description: Rendered summary without links or controls. Navigation presets use the plain-text summary prop.
