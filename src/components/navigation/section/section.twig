@@ -1,0 +1,71 @@
+{#
+ # Lists the pages of one site section and expands the current branch.
+ #
+ # Props:
+ # - section__items: Base Navigation items with titles, URLs, an active trail, and up to three visible levels.
+ # - section__label: Accessible name for the navigation landmark when it has no heading.
+ # - section__heading: Optional visible heading that names the navigation landmark.
+ # - section__heading_url: Optional URL of the section landing page.
+ # - section__heading_level: Semantic heading level for the navigation heading.
+ # - section__toggle_label: Visible label for the button that expands the section links.
+ # - section__id: Stable, page-unique identifier for the landmark, heading, and panel.
+ # - section__base_class: Optional BEM base class for the component.
+ # - section__blockname: Optional parent block for the navigation landmark.
+ # - section__modifiers: Optional BEM modifiers for the navigation landmark.
+ # - section__additional_classes: Extra classes for the navigation landmark.
+ # - section__attributes: Additional attributes for the navigation landmark.
+ #}
+{% set section__base_class = section__base_class|default('section') %}
+{% set section__attributes = section__attributes|default([]) %}
+{% set nav_id = section__attributes.id|default(section__id|default('section-navigation')) %}
+{% set heading_id = section__heading|default('')|trim ? nav_id ~ '--heading' : null %}
+{% set heading_level = section__heading_level in [2, 3, 4, 5, 6] ? section__heading_level : 2 %}
+{% set section__attributes = section__attributes|merge({
+  'aria-labelledby': heading_id|default(section__attributes['aria-labelledby']|default(null)),
+  tabindex: '-1',
+}) %}
+
+{% set heading %}
+  {% if heading_id %}
+    {{ include('emulsify-ui-kit:heading', {
+      heading__content: section__heading|e('html', null, true),
+      heading__level: heading_level,
+      heading__url: section__heading_url|default(null),
+      heading__blockname: section__base_class,
+      heading__modifiers: ['h4'],
+      heading__attributes: {id: heading_id},
+    }, with_context: false) }}
+  {% endif %}
+{% endset %}
+
+{# Retain Base's item data and remove child trees outside the active trail. #}
+{% set items = [] %}
+{% for item in section__items|default([]) %}
+  {% set children = [] %}
+  {% if item.in_active_trail %}
+    {% for child in item.children|default(item.below|default([])) %}
+      {% set grandchildren = [] %}
+      {% if child.in_active_trail %}
+        {% for grandchild in child.children|default(child.below|default([])) %}
+          {% set grandchildren = grandchildren|merge([grandchild|merge({ children: [], below: [] })]) %}
+        {% endfor %}
+      {% endif %}
+      {% set children = children|merge([child|merge({ children: grandchildren, below: [] })]) %}
+    {% endfor %}
+  {% endif %}
+  {% set items = items|merge([item|merge({ children: children, below: [] })]) %}
+{% endfor %}
+
+{{ include('emulsify-ui-kit:base', {
+  base__id: nav_id,
+  base__label: section__label|default('Section navigation'),
+  base__items: items,
+  base__toggle: true,
+  base__toggle_label: section__toggle_label|default('In this section'),
+  base__base_class: section__base_class,
+  base__blockname: section__blockname,
+  base__modifiers: section__modifiers,
+  base__additional_classes: section__additional_classes|default([])|merge(['js-section']),
+  base__attributes: section__attributes,
+  base__prefix_content: heading,
+}, with_context: false) }}

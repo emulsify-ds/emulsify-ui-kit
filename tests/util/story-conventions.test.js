@@ -28,6 +28,7 @@ const lowercaseWords = new Set([
 ]);
 const navigationNames = {
   Main: 'Main Menu',
+  Section: 'Section Navigation',
   Social: 'Social Navigation',
 };
 const formInputsFile = 'src/components/forms/form-input/form-input.stories.js';

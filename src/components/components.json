@@ -9910,6 +9910,203 @@
       }
     },
     {
+      "name": "section",
+      "title": "Section Navigation",
+      "description": "Lists the pages of one site section and expands the current branch.",
+      "group": "Components/Navigation",
+      "status": "experimental",
+      "path": "src/components/navigation/section",
+      "props": [
+        {
+          "name": "section__additional_classes",
+          "type": [
+            "array",
+            "null"
+          ],
+          "title": "Additional classes",
+          "description": "Extra classes for the navigation landmark.",
+          "required": false
+        },
+        {
+          "name": "section__attributes",
+          "type": [
+            "object",
+            "null"
+          ],
+          "title": "HTML attributes",
+          "description": "Additional attributes for the navigation landmark.",
+          "required": false
+        },
+        {
+          "name": "section__base_class",
+          "type": [
+            "string",
+            "null"
+          ],
+          "title": "Base class",
+          "description": "Optional BEM base class for the component.",
+          "required": false,
+          "default": "section"
+        },
+        {
+          "name": "section__blockname",
+          "type": [
+            "string",
+            "null"
+          ],
+          "title": "BEM parent",
+          "description": "Optional parent block for the navigation landmark.",
+          "required": false
+        },
+        {
+          "name": "section__heading",
+          "type": [
+            "string",
+            "null"
+          ],
+          "title": "Section heading",
+          "description": "Optional visible heading that names the navigation landmark.",
+          "required": false
+        },
+        {
+          "name": "section__heading_level",
+          "type": [
+            "integer",
+            "null"
+          ],
+          "title": "Heading level",
+          "description": "Semantic heading level for the navigation heading.",
+          "required": false,
+          "enum": [
+            2,
+            3,
+            4,
+            5,
+            6,
+            null
+          ],
+          "default": 2
+        },
+        {
+          "name": "section__heading_url",
+          "type": [
+            "string",
+            "null"
+          ],
+          "title": "Section heading link",
+          "description": "Optional URL of the section landing page.",
+          "required": false
+        },
+        {
+          "name": "section__id",
+          "type": [
+            "string",
+            "null"
+          ],
+          "title": "Section ID",
+          "description": "Stable, page-unique identifier for the landmark, heading, and panel.",
+          "required": false
+        },
+        {
+          "name": "section__items",
+          "type": [
+            "array",
+            "object",
+            "null"
+          ],
+          "title": "Section links",
+          "description": "Base Navigation items with titles, URLs, an active trail, and up to three visible levels.",
+          "required": false
+        },
+        {
+          "name": "section__label",
+          "type": [
+            "string",
+            "null"
+          ],
+          "title": "Landmark name",
+          "description": "Accessible name for the navigation landmark when it has no heading.",
+          "required": false,
+          "default": "Section navigation"
+        },
+        {
+          "name": "section__modifiers",
+          "type": [
+            "array",
+            "null"
+          ],
+          "title": "Modifiers",
+          "description": "Optional BEM modifiers for the navigation landmark.",
+          "required": false
+        },
+        {
+          "name": "section__toggle_label",
+          "type": [
+            "string",
+            "null"
+          ],
+          "title": "Compact toggle label",
+          "description": "Visible label for the button that expands the section links.",
+          "required": false,
+          "default": "In this section"
+        }
+      ],
+      "slots": [],
+      "includes": [
+        "base",
+        "heading"
+      ],
+      "behavior": "emulsifySection",
+      "docs": "src/components/navigation/section/section.docs.js",
+      "styling": {
+        "block": "section",
+        "elements": [
+          "section__heading",
+          "section__item",
+          "section__item-label",
+          "section__link",
+          "section__menu-list",
+          "section__menu-list-wrapper",
+          "section__placeholder",
+          "section__toggle"
+        ],
+        "modifiers": [
+          "section__item--active-trail",
+          "section__menu-list--level-0",
+          "section__menu-list-wrapper--level-0"
+        ],
+        "dataAttributes": {
+          "data-menu-icon-only": [
+            "true"
+          ],
+          "data-menu-toggle": [
+            "root",
+            "submenu"
+          ]
+        },
+        "customProperties": {},
+        "hooks": [
+          "js-menu",
+          "js-menu__fallback-label",
+          "js-menu__link",
+          "js-menu__list",
+          "js-menu__root-panel",
+          "js-menu__toggle",
+          "js-section"
+        ],
+        "sharedClasses": [
+          "base-menu",
+          "base-menu__item",
+          "base-menu__item-label",
+          "base-menu__label",
+          "base-menu__link",
+          "base-menu__list",
+          "base-menu__panel",
+          "base-menu__toggle"
+        ]
+      }
+    },
+    {
       "name": "social",
       "title": "Social Navigation",
       "description": "A named list of links to social media profiles.",

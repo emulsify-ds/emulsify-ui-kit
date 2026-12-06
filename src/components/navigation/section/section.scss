@@ -1,0 +1,60 @@
+@use '../../../base' as *;
+
+.section {
+  min-inline-size: 0;
+  color: var(--clr-body);
+  overflow-wrap: anywhere;
+}
+
+.section__heading {
+  margin-block-end: space(12);
+
+  > a {
+    display: inline-block;
+    min-inline-size: space(24);
+    min-block-size: space(24);
+  }
+}
+
+.section__menu-list {
+  display: grid;
+  gap: space(2);
+}
+
+.section__menu-list:not(.section__menu-list--level-0) {
+  margin-inline-start: space(12);
+  padding-inline-start: space(8);
+  border-inline-start: var(--bw-sm) solid var(--clr-border);
+}
+
+.section__link,
+.section__placeholder {
+  display: flex;
+  align-items: center;
+  min-inline-size: space(24);
+  min-block-size: space(24);
+  padding-block: space(4);
+  padding-inline: calc(#{space(8)} + var(--bw-md)) space(8);
+
+  &[aria-current='page'] {
+    padding-inline-start: space(8);
+    border-inline-start: var(--bw-md) solid var(--clr-link);
+    font-weight: font-weight('primary-bold');
+    color: var(--clr-heading);
+  }
+}
+
+.section__item--active-trail
+  > .section__item-label
+  > .section__link:where(:not([aria-current='page'], :hover, :focus-visible)) {
+  color: var(--clr-body);
+}
+
+.section__toggle.cta {
+  justify-content: flex-start;
+  min-inline-size: space(24);
+  min-block-size: space(24);
+  margin-block-end: space(8);
+  padding: space(8);
+  border-block-end: var(--bw-sm) solid var(--clr-border);
+}

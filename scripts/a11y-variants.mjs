@@ -238,6 +238,22 @@ const storyStates = {
     },
   ],
 
+  'components-navigation-section--section': ['collapsed', 'expanded'].map(
+    (label) => ({
+      label: `compact ${label}`,
+      args: 'width:narrow',
+      viewport: { width: 320, height: 800 },
+      ready:
+        '.js-section[data-section-mode="compact"] button[aria-expanded="false"]:not([hidden])',
+      ...(label === 'expanded' && {
+        trigger: '.js-section button[aria-expanded="false"]',
+        updated: '[aria-expanded="true"]',
+        target: '.js-section .js-menu__root-panel',
+        visible: true,
+      }),
+    }),
+  ),
+
   'components-tabs--tabs': [
     {
       trigger: '.js-tabs__tab[aria-selected="false"]',
