@@ -25,9 +25,11 @@ const {
   announcement__heading,
   announcement__content,
   announcement__variant,
+  announcement__status,
   announcement__show_icon,
   announcement__icon,
   announcement__dismiss_label,
+  announcement__remember_dismissal,
   announcement__ctas: actions,
   ...fixture
 } = argsFromSchema(schema.props);
@@ -36,14 +38,36 @@ const content = { category: 'Content' };
 const behavior = { category: 'Behavior' };
 const iconLabels = {
   'circle-info': 'Info',
+  'circle-check': 'Success',
   'triangle-exclamation': 'Warning',
+  'circle-exclamation': 'Error',
   'star-solid': 'Star',
 };
 
 export default {
   title: 'Components/Announcement',
   tags: ['autodocs'],
-  parameters: { docs },
+  parameters: {
+    docs,
+    percy: {
+      additionalSnapshots: [
+        {
+          name: 'Components/Announcement: Warning',
+          args: { announcement__status: 'warning' },
+        },
+        {
+          name: 'Components/Announcement: Emergency',
+          args: {
+            announcement__variant: 'emergency',
+            announcement__heading: 'Leave the library now',
+            announcement__content:
+              'Use the nearest marked exit and follow instructions from staff.',
+            showPrimaryCta: false,
+          },
+        },
+      ],
+    },
+  },
   render: renderTwig(
     ({
       width,
@@ -59,6 +83,10 @@ export default {
         announcement__width: width,
         announcement__theme: theme,
         announcement__theme__variation: themeVariation,
+        announcement__id:
+          args.announcement__remember_dismissal === 'none'
+            ? fixture.announcement__id
+            : 'storybook-announcement',
         announcement__ctas: showPrimaryCta
           ? actions.slice(0, showSecondaryCta ? 2 : 1)
           : [],
@@ -69,6 +97,7 @@ export default {
     ...themeControls.args,
     theme: 'pilot-light',
     announcement__variant,
+    announcement__status,
     announcement__show_icon,
     announcement__icon,
     announcement__heading,
@@ -77,25 +106,46 @@ export default {
     showSecondaryCta: false,
     announcement__dismissible: true,
     announcement__dismiss_label,
+    announcement__remember_dismissal,
   },
   argTypes: {
     ...widthControls.argTypes,
     ...themeControls.argTypes,
     announcement__variant: {
-      name: 'Announcement Surface',
-      control: { type: 'select', labels: { default: 'Default', tint: 'Tint' } },
+      name: 'Announcement Variant',
+      control: {
+        type: 'select',
+        labels: { default: 'Default', tint: 'Tint', emergency: 'Emergency' },
+      },
       options: properties.announcement__variant.enum.filter(Boolean),
+      table: appearance,
+    },
+    announcement__status: {
+      name: 'Announcement Status',
+      control: {
+        type: 'select',
+        labels: {
+          null: 'None',
+          info: 'Information',
+          success: 'Success',
+          warning: 'Warning',
+          error: 'Error',
+        },
+      },
+      options: properties.announcement__status.enum,
+      if: { arg: 'announcement__variant', neq: 'emergency' },
       table: appearance,
     },
     announcement__show_icon: {
       name: 'Show Icon',
       control: 'boolean',
+      if: { arg: 'announcement__variant', neq: 'emergency' },
       table: appearance,
     },
     announcement__icon: {
       name: 'Icon',
-      control: { type: 'select', labels: iconLabels },
-      options: Object.keys(iconLabels),
+      control: { type: 'select', labels: { null: 'Automatic', ...iconLabels } },
+      options: [null, ...Object.keys(iconLabels)],
       if: { arg: 'announcement__show_icon', truthy: true },
       table: appearance,
     },
@@ -128,6 +178,16 @@ export default {
     announcement__dismiss_label: {
       name: 'Dismiss Label',
       control: 'text',
+      if: { arg: 'announcement__dismissible', truthy: true },
+      table: behavior,
+    },
+    announcement__remember_dismissal: {
+      name: 'Announcement Remember Dismissal',
+      control: {
+        type: 'select',
+        labels: { none: 'None', session: 'Session', local: 'Across Visits' },
+      },
+      options: properties.announcement__remember_dismissal.enum.filter(Boolean),
       if: { arg: 'announcement__dismissible', truthy: true },
       table: behavior,
     },

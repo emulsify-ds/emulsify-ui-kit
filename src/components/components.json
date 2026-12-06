@@ -449,6 +449,28 @@
           "default": false
         },
         {
+          "name": "announcement__emergency_label",
+          "type": [
+            "string",
+            "null"
+          ],
+          "title": "Emergency label",
+          "description": "Visible label for an emergency announcement.",
+          "required": false,
+          "default": "Emergency"
+        },
+        {
+          "name": "announcement__error_label",
+          "type": [
+            "string",
+            "null"
+          ],
+          "title": "Error label",
+          "description": "Visible label for an error announcement.",
+          "required": false,
+          "default": "Error"
+        },
+        {
           "name": "announcement__heading",
           "type": "string",
           "title": "Heading",
@@ -481,9 +503,9 @@
             "null"
           ],
           "title": "Icon",
-          "description": "Decorative icon from the icon library, shown in the tile.",
+          "description": "Optional decorative icon override for a non-emergency announcement.",
           "required": false,
-          "default": "circle-info"
+          "default": null
         },
         {
           "name": "announcement__id",
@@ -498,6 +520,17 @@
           "default": null
         },
         {
+          "name": "announcement__info_label",
+          "type": [
+            "string",
+            "null"
+          ],
+          "title": "Information label",
+          "description": "Visible label for an information announcement.",
+          "required": false,
+          "default": "Information"
+        },
+        {
           "name": "announcement__modifiers",
           "type": [
             "array",
@@ -506,6 +539,23 @@
           "title": "Modifiers",
           "description": "BEM modifiers on the inner announcement block.",
           "required": false
+        },
+        {
+          "name": "announcement__remember_dismissal",
+          "type": [
+            "string",
+            "null"
+          ],
+          "title": "Remember dismissal",
+          "description": "Store dismissal for the session or across visits. Requires an announcement ID. Emergency alerts use session storage at most.",
+          "required": false,
+          "enum": [
+            "none",
+            "session",
+            "local",
+            null
+          ],
+          "default": "none"
         },
         {
           "name": "announcement__show_icon",
@@ -528,6 +578,35 @@
           "description": "Section spacing preset from Container.",
           "required": false,
           "default": "half"
+        },
+        {
+          "name": "announcement__status",
+          "type": [
+            "string",
+            "null"
+          ],
+          "title": "Status",
+          "description": "Optional status that adds a visible label, icon, and accent to a non-emergency announcement.",
+          "required": false,
+          "enum": [
+            "info",
+            "success",
+            "warning",
+            "error",
+            null
+          ],
+          "default": null
+        },
+        {
+          "name": "announcement__success_label",
+          "type": [
+            "string",
+            "null"
+          ],
+          "title": "Success label",
+          "description": "Visible label for a success announcement.",
+          "required": false,
+          "default": "Success"
         },
         {
           "name": "announcement__theme",
@@ -570,14 +649,26 @@
             "null"
           ],
           "title": "Variant",
-          "description": "The theme background or a tint mixed with the theme link color.",
+          "description": "The theme background, a tint, or an emergency alert on the error surface.",
           "required": false,
           "enum": [
             "default",
             "tint",
+            "emergency",
             null
           ],
           "default": "default"
+        },
+        {
+          "name": "announcement__warning_label",
+          "type": [
+            "string",
+            "null"
+          ],
+          "title": "Warning label",
+          "description": "Visible label for a warning announcement.",
+          "required": false,
+          "default": "Warning"
         },
         {
           "name": "announcement__width",
@@ -614,6 +705,7 @@
           "announcement__content",
           "announcement__heading",
           "announcement__icon-tile",
+          "announcement__status-label",
           "announcement__text"
         ],
         "modifiers": [],
@@ -621,21 +713,41 @@
           "data-announcement-dismissible": [
             "true"
           ],
+          "data-announcement-id": [],
+          "data-announcement-remember-dismissal": [
+            "local",
+            "none",
+            "session"
+          ],
+          "data-announcement-status": [
+            "error",
+            "info",
+            "success",
+            "warning"
+          ],
           "data-announcement-variant": [
             "default",
+            "emergency",
             "tint"
           ],
           "data-component-bg": [
             "true"
+          ],
+          "data-cta-variant": [
+            "primary",
+            "secondary"
           ]
         },
         "customProperties": {
           "--announcement-accent": "var(--clr-link)",
           "--announcement-background": [
-            "color-mix(in srgb, var(--clr-link) 8%, var(--clr-background))",
+            "color-mix(in srgb, var(--announcement-tint-accent, var(--clr-link)) 8%, var(--clr-background))",
             "var(--clr-background)"
           ],
-          "--announcement-icon-color": "var(--clr-background)"
+          "--announcement-icon-color": [
+            "var(--clr-background)",
+            "var(--clr-body)"
+          ]
         },
         "hooks": [
           "js-announcement",

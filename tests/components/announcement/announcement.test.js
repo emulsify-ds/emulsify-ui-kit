@@ -124,6 +124,60 @@ test('can omit the icon tile even with a selected icon', () => {
   expect(source).not.toHaveBeenCalled();
 });
 
+test.each([
+  ['info', 'Information', 'circle-info'],
+  ['success', 'Success', 'circle-check'],
+  ['warning', 'Warning', 'triangle-exclamation'],
+  ['error', 'Error', 'circle-exclamation'],
+])('shows the label and shared icon for %s', (status, label, icon) => {
+  const announcement = renderAnnouncement({ announcement__status: status });
+  const statusLabel = announcement.querySelector('.announcement__status-label');
+  expect(announcement.dataset.announcementStatus).toBe(status);
+  expect(statusLabel.textContent).toBe(label);
+  expect(statusLabel.nextElementSibling.tagName).toBe('H4');
+  expect(source).toHaveBeenCalledWith(`@assets/icons/${icon}.svg`, true);
+});
+
+test('supports a translated status label and a custom icon', () => {
+  const announcement = renderAnnouncement({
+    announcement__status: 'warning',
+    announcement__warning_label: 'Attention',
+    announcement__icon: 'star-solid',
+  });
+  expect(
+    announcement.querySelector('.announcement__status-label').textContent,
+  ).toBe('Attention');
+  expect(source).toHaveBeenCalledWith('@assets/icons/star-solid.svg', true);
+});
+
+test('renders emergency as static content with the error icon and session memory at most', () => {
+  const announcement = renderAnnouncement({
+    announcement__variant: 'emergency',
+    announcement__status: 'success',
+    announcement__emergency_label: 'Urgence',
+    announcement__icon: 'star-solid',
+    announcement__show_icon: false,
+    announcement__id: 'evacuation',
+    announcement__dismissible: true,
+    announcement__remember_dismissal: 'local',
+  });
+  expect(announcement.dataset).toMatchObject({
+    announcementVariant: 'emergency',
+    announcementRememberDismissal: 'session',
+    announcementId: 'evacuation',
+  });
+  expect(announcement.hasAttribute('data-announcement-status')).toBe(false);
+  expect(
+    announcement.querySelector('.announcement__status-label').textContent,
+  ).toBe('Urgence');
+  expect(announcement.matches('[role="alert"], [aria-live]')).toBe(false);
+  expect(source).toHaveBeenCalledWith(
+    '@assets/icons/circle-exclamation.svg',
+    true,
+  );
+  expect(source).not.toHaveBeenCalledWith('@assets/icons/star-solid.svg', true);
+});
+
 describe('announcement dismissal', () => {
   beforeAll(async () => {
     globalThis.once = once;
@@ -134,6 +188,97 @@ describe('announcement dismissal', () => {
   afterAll(() => {
     delete globalThis.once;
     delete globalThis.Drupal;
+  });
+
+  afterEach(() => {
+    jest.restoreAllMocks();
+  });
+
+  test.each(['session', 'local'])(
+    'remembers dismissal in %s storage for the same ID',
+    (mode) => {
+      const values = new Map();
+      const storage = {
+        getItem: jest.fn((key) => values.get(key)),
+        setItem: jest.fn((key, value) => values.set(key, value)),
+      };
+      jest.spyOn(window, `${mode}Storage`, 'get').mockReturnValue(storage);
+      const props = {
+        announcement__id: 'hours',
+        announcement__dismissible: true,
+        announcement__remember_dismissal: mode,
+      };
+      const behavior = Drupal.behaviors.emulsifyAnnouncement;
+      const announcement = renderAnnouncement(props);
+      behavior.attach(announcement);
+      expect(announcement.hidden).toBe(false);
+      announcement.querySelector('button').click();
+      expect(announcement.hidden).toBe(true);
+      expect(storage.setItem).toHaveBeenCalledWith(
+        'emulsify-announcement:hours',
+        'true',
+      );
+
+      document.body.replaceChildren();
+      const same = renderAnnouncement(props);
+      const changed = renderAnnouncement({
+        ...props,
+        announcement__id: 'new-hours',
+      });
+      behavior.attach(document);
+      expect(same.hidden).toBe(true);
+      expect(same.querySelector('button').hidden).toBe(true);
+      expect(changed.hidden).toBe(false);
+    },
+  );
+
+  test('dismisses without touching storage when memory has no ID', () => {
+    const storage = jest.spyOn(window, 'localStorage', 'get');
+    const announcement = renderAnnouncement({
+      announcement__dismissible: true,
+      announcement__remember_dismissal: 'local',
+    });
+    Drupal.behaviors.emulsifyAnnouncement.attach(announcement);
+    announcement.querySelector('button').click();
+    expect(storage).not.toHaveBeenCalled();
+    expect(announcement.hidden).toBe(true);
+  });
+
+  test('leaves the section visible when storage access throws', () => {
+    jest.spyOn(window, 'localStorage', 'get').mockImplementation(() => {
+      throw new DOMException('Storage unavailable', 'SecurityError');
+    });
+    const announcement = renderAnnouncement({
+      announcement__id: 'hours',
+      announcement__dismissible: true,
+      announcement__remember_dismissal: 'local',
+    });
+    Drupal.behaviors.emulsifyAnnouncement.attach(announcement);
+    expect(announcement.hidden).toBe(false);
+    announcement.querySelector('button').click();
+    expect(announcement.hidden).toBe(false);
+  });
+
+  test('does not hide the section when the storage write throws', () => {
+    const storage = {
+      getItem: jest.fn(() => null),
+      setItem: jest.fn(() => {
+        throw new DOMException('Storage full', 'QuotaExceededError');
+      }),
+    };
+    jest.spyOn(window, 'sessionStorage', 'get').mockReturnValue(storage);
+    const announcement = renderAnnouncement({
+      announcement__id: 'hours',
+      announcement__dismissible: true,
+      announcement__remember_dismissal: 'session',
+    });
+    Drupal.behaviors.emulsifyAnnouncement.attach(announcement);
+    announcement.querySelector('button').click();
+    expect(storage.setItem).toHaveBeenCalledWith(
+      'emulsify-announcement:hours',
+      'true',
+    );
+    expect(announcement.hidden).toBe(false);
   });
 
   test('reveals the named native close button once and dismisses only its section', () => {

@@ -12,8 +12,62 @@
     color-scheme: var(--clr-scheme);
     background-color: var(
       --announcement-background,
-      color-mix(in srgb, var(--clr-link) 8%, var(--clr-background))
+      color-mix(
+        in srgb,
+        var(--announcement-tint-accent, var(--clr-link)) 8%,
+        var(--clr-background)
+      )
     );
+  }
+
+  @each $type in (info, success, warning, error) {
+    &[data-announcement-status='#{$type}'] {
+      --announcement-tint-accent: var(--announcement-accent);
+
+      @include status-accent($type, '--announcement-accent');
+    }
+  }
+
+  &[data-announcement-status] .announcement__icon-tile {
+    color: var(--announcement-icon-color, var(--clr-body));
+    background-color: color-mix(
+      in srgb,
+      var(--announcement-accent) 20%,
+      var(--clr-background)
+    );
+  }
+
+  &[data-announcement-variant='emergency'] {
+    --clr-body: var(--clr-on-error);
+    --clr-heading: var(--clr-on-error);
+    --clr-link: var(--clr-on-error);
+    --clr-link-hover: var(--clr-on-error);
+    --clr-focus: var(--clr-on-error);
+
+    border-block-end-color: var(--clr-on-error);
+    color-scheme: var(--clr-scheme);
+    background-color: var(--clr-error);
+
+    .announcement__icon-tile {
+      border: var(--bw-sm) solid currentcolor;
+      color: var(--clr-on-error);
+      background-color: transparent;
+    }
+
+    .cta[data-cta-variant='primary'] {
+      --cta-color: var(--clr-error);
+      --cta-background-color: var(--clr-on-error);
+      --cta-color-hover: var(--clr-on-error);
+      --cta-background-color-hover: var(--clr-error);
+
+      border-color: var(--clr-on-error);
+    }
+
+    .cta[data-cta-variant='secondary'] {
+      --cta-color: var(--clr-on-error);
+      --cta-color-hover: var(--clr-error);
+      --cta-background-color-hover: var(--clr-on-error);
+    }
   }
 
   &[hidden] {
@@ -73,6 +127,13 @@
 .announcement__heading,
 .announcement__content {
   margin: 0;
+}
+
+.announcement__status-label {
+  margin: 0;
+  font-size: font-size('caption');
+  font-weight: font-weight('primary-bold');
+  color: var(--clr-body);
 }
 
 .announcement__actions {

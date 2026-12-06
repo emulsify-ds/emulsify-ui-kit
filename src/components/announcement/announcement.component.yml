@@ -32,15 +32,45 @@ props:
     announcement__icon:
       type: [string, 'null']
       title: Icon
-      description: Decorative icon from the icon library, shown in the tile.
-      default: circle-info
-      examples: [circle-info]
+      description: Optional decorative icon override for a non-emergency announcement.
+      default: null
     announcement__variant:
       type: [string, 'null']
       title: Variant
-      description: The theme background or a tint mixed with the theme link color.
-      enum: [default, tint, null]
+      description: The theme background, a tint, or an emergency alert on the error surface.
+      enum: [default, tint, emergency, null]
       default: default
+    announcement__status:
+      type: [string, 'null']
+      title: Status
+      description: Optional status that adds a visible label, icon, and accent to a non-emergency announcement.
+      enum: [info, success, warning, error, null]
+      default: null
+    announcement__info_label:
+      type: [string, 'null']
+      title: Information label
+      description: Visible label for an information announcement.
+      default: Information
+    announcement__success_label:
+      type: [string, 'null']
+      title: Success label
+      description: Visible label for a success announcement.
+      default: Success
+    announcement__warning_label:
+      type: [string, 'null']
+      title: Warning label
+      description: Visible label for a warning announcement.
+      default: Warning
+    announcement__error_label:
+      type: [string, 'null']
+      title: Error label
+      description: Visible label for an error announcement.
+      default: Error
+    announcement__emergency_label:
+      type: [string, 'null']
+      title: Emergency label
+      description: Visible label for an emergency announcement.
+      default: Emergency
     announcement__ctas:
       type: [array, 'null']
       title: Actions
@@ -83,6 +113,12 @@ props:
       title: Dismiss label
       description: Accessible close button label, followed by the announcement heading.
       default: 'Dismiss announcement'
+    announcement__remember_dismissal:
+      type: [string, 'null']
+      title: Remember dismissal
+      description: Store dismissal for the session or across visits. Requires an announcement ID. Emergency alerts use session storage at most.
+      enum: [none, session, local, null]
+      default: none
     announcement__width:
       type: [string, 'null']
       title: Width
