@@ -267,6 +267,8 @@ Slots and props that accept rendered content leave formatting to their contents.
 
 Text applies formatting to both its prop and its slot. Pass prose to Text. For prose within an unformatted content area, use its dedicated rich-text prop or include Text with `text__spacing: 'none'` and `text__width: 'full'`. Document each markup input as either “Trusted rich text, formatted like Text” or “Rendered content, such as other components; not formatted”.
 
+Teaser places its primary destination on the heading. Use `teaser__file` and `teaser__links` for independent actions. Navigation is the only preset that stretches its heading link to the entire card, and its heading is its sole interactive element.
+
 ## JavaScript documentation
 
 Begin each JavaScript file with a JSDoc `@file` block. In behavior files, name the static `js-` hooks, the data attributes read, and how the behavior handles keyboard input, focus, and ARIA state. Describe its `Drupal.behaviors` registration, `once()` keys, and cleanup.
