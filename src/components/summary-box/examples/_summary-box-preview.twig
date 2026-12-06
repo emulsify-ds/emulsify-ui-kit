@@ -1,0 +1,12 @@
+{# Previews a Summary Box with optional Tags in its body slot. #}
+{% set summary_box_body %}
+  {% if tags %}
+    {{ include('emulsify-ui-kit:tags', {
+      tags__items: tags,
+    }, with_context: false) }}
+  {% endif %}
+{% endset %}
+
+{{ include('emulsify-ui-kit:summary-box', summary_box|merge({
+  summary_box__body_content: summary_box_body,
+}), with_context: false) }}

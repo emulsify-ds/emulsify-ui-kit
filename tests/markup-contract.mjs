@@ -113,6 +113,7 @@ const formattedTextWrappers = new Set([
   ':where(.disclosure__text, .disclosure__excerpt)',
   ':where(.offcanvas__text)',
   ':where(.process-list__text)',
+  ':where(.summary-box__text)',
 ]);
 
 export function checkFormattedTextWrappers(sheet, issue) {

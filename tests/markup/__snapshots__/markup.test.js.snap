@@ -106999,6 +106999,319 @@ exports[`src/components/status/status.component.yml schema args 1`] = `
 </DocumentFragment>
 `;
 
+exports[`src/components/summary-box/summary-box.component.yml CMS attributes 1`] = `
+<DocumentFragment>
+  <section
+    aria-labelledby="cms-region-heading"
+    class="contextual-region summary-box"
+    data-cms-region="provided"
+    id="cms-region"
+  >
+    <h2
+      class="heading summary-box__heading summary-box__heading--h3"
+      data-heading-style="h3"
+      id="cms-region-heading"
+    >
+      Before you borrow
+    </h2>
+    <div
+      class="summary-box__text"
+    >
+      <ul>
+        <li>
+          Bring your library card and photo ID.
+        </li>
+        <li>
+          Pick up your kit at the branch you selected.
+        </li>
+        <li>
+          Return the kit within seven days.
+        </li>
+      </ul>
+    </div>
+  </section>
+</DocumentFragment>
+`;
+
+exports[`src/components/summary-box/summary-box.component.yml base_class = renamed 1`] = `
+<DocumentFragment>
+  <section
+    aria-label="Before you borrow"
+    class="renamed"
+  >
+    <h2
+      class="heading renamed__heading renamed__heading--h3"
+      data-heading-style="h3"
+    >
+      Before you borrow
+    </h2>
+    <div
+      class="renamed__text"
+    >
+      <ul>
+        <li>
+          Bring your library card and photo ID.
+        </li>
+        <li>
+          Pick up your kit at the branch you selected.
+        </li>
+        <li>
+          Return the kit within seven days.
+        </li>
+      </ul>
+    </div>
+  </section>
+</DocumentFragment>
+`;
+
+exports[`src/components/summary-box/summary-box.component.yml blockname = parent 1`] = `
+<DocumentFragment>
+  <section
+    aria-label="Before you borrow"
+    class="parent__summary-box summary-box"
+  >
+    <h2
+      class="heading summary-box__heading summary-box__heading--h3"
+      data-heading-style="h3"
+    >
+      Before you borrow
+    </h2>
+    <div
+      class="summary-box__text"
+    >
+      <ul>
+        <li>
+          Bring your library card and photo ID.
+        </li>
+        <li>
+          Pick up your kit at the branch you selected.
+        </li>
+        <li>
+          Return the kit within seven days.
+        </li>
+      </ul>
+    </div>
+  </section>
+</DocumentFragment>
+`;
+
+exports[`src/components/summary-box/summary-box.component.yml schema args 1`] = `
+<DocumentFragment>
+  <section
+    aria-label="Before you borrow"
+    class="summary-box"
+  >
+    <h2
+      class="heading summary-box__heading summary-box__heading--h3"
+      data-heading-style="h3"
+    >
+      Before you borrow
+    </h2>
+    <div
+      class="summary-box__text"
+    >
+      <ul>
+        <li>
+          Bring your library card and photo ID.
+        </li>
+        <li>
+          Pick up your kit at the branch you selected.
+        </li>
+        <li>
+          Return the kit within seven days.
+        </li>
+      </ul>
+    </div>
+  </section>
+</DocumentFragment>
+`;
+
+exports[`src/components/summary-box/summary-box.component.yml summary_box__heading_level = 2 1`] = `
+<DocumentFragment>
+  <section
+    aria-label="Before you borrow"
+    class="summary-box"
+  >
+    <h2
+      class="heading summary-box__heading summary-box__heading--h3"
+      data-heading-style="h3"
+    >
+      Before you borrow
+    </h2>
+    <div
+      class="summary-box__text"
+    >
+      <ul>
+        <li>
+          Bring your library card and photo ID.
+        </li>
+        <li>
+          Pick up your kit at the branch you selected.
+        </li>
+        <li>
+          Return the kit within seven days.
+        </li>
+      </ul>
+    </div>
+  </section>
+</DocumentFragment>
+`;
+
+exports[`src/components/summary-box/summary-box.component.yml summary_box__heading_level = 3 1`] = `
+<DocumentFragment>
+  <section
+    aria-label="Before you borrow"
+    class="summary-box"
+  >
+    <h3
+      class="heading summary-box__heading summary-box__heading--h3"
+      data-heading-style="h3"
+    >
+      Before you borrow
+    </h3>
+    <div
+      class="summary-box__text"
+    >
+      <ul>
+        <li>
+          Bring your library card and photo ID.
+        </li>
+        <li>
+          Pick up your kit at the branch you selected.
+        </li>
+        <li>
+          Return the kit within seven days.
+        </li>
+      </ul>
+    </div>
+  </section>
+</DocumentFragment>
+`;
+
+exports[`src/components/summary-box/summary-box.component.yml summary_box__heading_level = 4 1`] = `
+<DocumentFragment>
+  <section
+    aria-label="Before you borrow"
+    class="summary-box"
+  >
+    <h4
+      class="heading summary-box__heading summary-box__heading--h3"
+      data-heading-style="h3"
+    >
+      Before you borrow
+    </h4>
+    <div
+      class="summary-box__text"
+    >
+      <ul>
+        <li>
+          Bring your library card and photo ID.
+        </li>
+        <li>
+          Pick up your kit at the branch you selected.
+        </li>
+        <li>
+          Return the kit within seven days.
+        </li>
+      </ul>
+    </div>
+  </section>
+</DocumentFragment>
+`;
+
+exports[`src/components/summary-box/summary-box.component.yml summary_box__heading_level = 5 1`] = `
+<DocumentFragment>
+  <section
+    aria-label="Before you borrow"
+    class="summary-box"
+  >
+    <h5
+      class="heading summary-box__heading summary-box__heading--h3"
+      data-heading-style="h3"
+    >
+      Before you borrow
+    </h5>
+    <div
+      class="summary-box__text"
+    >
+      <ul>
+        <li>
+          Bring your library card and photo ID.
+        </li>
+        <li>
+          Pick up your kit at the branch you selected.
+        </li>
+        <li>
+          Return the kit within seven days.
+        </li>
+      </ul>
+    </div>
+  </section>
+</DocumentFragment>
+`;
+
+exports[`src/components/summary-box/summary-box.component.yml summary_box__heading_level = 6 1`] = `
+<DocumentFragment>
+  <section
+    aria-label="Before you borrow"
+    class="summary-box"
+  >
+    <h6
+      class="heading summary-box__heading summary-box__heading--h3"
+      data-heading-style="h3"
+    >
+      Before you borrow
+    </h6>
+    <div
+      class="summary-box__text"
+    >
+      <ul>
+        <li>
+          Bring your library card and photo ID.
+        </li>
+        <li>
+          Pick up your kit at the branch you selected.
+        </li>
+        <li>
+          Return the kit within seven days.
+        </li>
+      </ul>
+    </div>
+  </section>
+</DocumentFragment>
+`;
+
+exports[`src/components/summary-box/summary-box.component.yml summary_box__heading_level = null 1`] = `
+<DocumentFragment>
+  <section
+    aria-label="Before you borrow"
+    class="summary-box"
+  >
+    <h2
+      class="heading summary-box__heading summary-box__heading--h3"
+      data-heading-style="h3"
+    >
+      Before you borrow
+    </h2>
+    <div
+      class="summary-box__text"
+    >
+      <ul>
+        <li>
+          Bring your library card and photo ID.
+        </li>
+        <li>
+          Pick up your kit at the branch you selected.
+        </li>
+        <li>
+          Return the kit within seven days.
+        </li>
+      </ul>
+    </div>
+  </section>
+</DocumentFragment>
+`;
+
 exports[`src/components/table/table.component.yml CMS attributes 1`] = `
 <DocumentFragment>
   <div

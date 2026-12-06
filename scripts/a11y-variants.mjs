@@ -480,6 +480,13 @@ const storyStates = {
       expected: '.container:has(.process-list time[datetime])',
     },
   ],
+  'components-summary-box--summary-box': [
+    {
+      label: 'summary next steps',
+      args: 'summaryBoxExample:next-steps',
+      expected: '.container:has(.summary-box .tags)',
+    },
+  ],
   'components-tags--tags': [
     {
       label: 'color accents',

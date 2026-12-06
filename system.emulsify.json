@@ -699,6 +699,11 @@
           "dependency": ["cta", "icon"]
         },
         {
+          "name": "summary-box",
+          "structure": "components",
+          "dependency": ["heading", "tags"]
+        },
+        {
           "name": "table",
           "structure": "components",
           "required": true,
