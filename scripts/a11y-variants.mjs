@@ -50,6 +50,18 @@ const dialog = {
 };
 const expanded = '[aria-expanded="true"]';
 const themeNames = ['cast-iron', 'sea-salt', 'blue-plate', 'pilot-light'];
+const footerStory = 'components-footer--footer';
+const footerTextureStories = [
+  footerStory,
+  'examples-basic--basic',
+  'examples-home--home',
+];
+const footerTexture = {
+  selector:
+    '#storybook-root .footer > .container[data-component-texture="waves"]',
+  backdrop: '.footer',
+  layers: ['::before', '::after'],
+};
 const bannerStory = 'components-banner--banner';
 const bannerTexture =
   '.container--banner[data-component-bg="true"][data-component-texture="dot-grid"]';
@@ -200,12 +212,11 @@ const storyStates = {
     }),
   ),
 
-  'components-footer--footer': {
-    label: 'columns with identifier',
-    args: 'footer__layout:columns;showIdentifier:!true',
-    variations: ['dark'],
+  [footerStory]: themeNames.map((theme) => ({
+    label: `${theme} columns with identifier`,
+    args: `theme:${theme};footer__layout:columns;showIdentifier:!true`,
     expected: '.footer[data-footer-layout="columns"]:has(.footer__identifier)',
-  },
+  })),
 
   'components-navigation-main--main': [
     {
@@ -633,6 +644,7 @@ for (const id of Object.keys(storyStates)) {
 
 const scans = [
   { id: kitchenSinkStory },
+  ...footerTextureStories.map((id) => ({ id })),
   {
     id: bannerStory,
     state: {
@@ -656,60 +668,98 @@ const scans = [
   ),
 ];
 
-async function reviewTextureContrast(page, issues) {
+async function reviewTextureContrast(
+  page,
+  issues,
+  { selector = textureSurface, backdrop, layers = ['::before'] } = {},
+) {
   // Axe leaves masked backgrounds for manual review. Re-run its contrast rule
   // against solid bounds of the actual texture blend to resolve these findings.
-  const reviews = issues.filter(
+  const candidates = issues.filter(
     ({ code, runnerExtras }) =>
       code === 'color-contrast' && runnerExtras?.needsFurtherReview,
   );
-  if (!reviews.length) return issues;
+  if (!candidates.length) return issues;
 
-  const verified = await page.evaluate(async (selector) => {
-    const scope = document.querySelector(selector);
-    const { backgroundColor } = getComputedStyle(scope);
-    const mask = getComputedStyle(scope, '::before');
-    if (mask.maskImage === 'none') {
-      throw new Error('Container texture mask is missing.');
-    }
-
-    // Use the browser's sRGB compositing before bounding all mask opacities.
-    const canvas = document.createElement('canvas');
-    canvas.width = 1;
-    canvas.height = 1;
-    const context = canvas.getContext('2d', { willReadFrequently: true });
-    const paint = (color) => {
-      context.fillStyle = color;
-      context.fillRect(0, 0, 1, 1);
-      return context.getImageData(0, 0, 1, 1).data;
-    };
-    const [red, green, blue, alpha] = paint(backgroundColor);
-    if (alpha !== 255) throw new Error('Expected an opaque theme surface.');
-    const plain = [red, green, blue];
-    const blended = paint(mask.backgroundColor);
-
-    const style = document.createElement('style');
-    document.head.append(style);
-    try {
-      for (const bound of [Math.min, Math.max]) {
-        const surface = plain.map((channel, i) => bound(channel, blended[i]));
-        style.textContent = [
-          `${selector} { background-color: rgb(${surface.join(' ')}) !important; }`,
-          `:is(${selector})::before { content: none !important; }`,
-        ].join(' ');
-        const { violations, incomplete } = await window.axe.run({
-          runOnly: ['color-contrast'],
-        });
-        if (violations.length || incomplete.length) return false;
+  const verified = await page.evaluate(
+    async (selector, backdrop, layers, candidates) => {
+      const scope = document.querySelector(selector);
+      if (!scope) throw new Error('Container texture surface is missing.');
+      const { backgroundColor } = getComputedStyle(
+        backdrop ? scope.closest(backdrop) : scope,
+      );
+      const masks = layers.map((layer) => getComputedStyle(scope, layer));
+      if (masks.some(({ maskImage }) => maskImage === 'none')) {
+        throw new Error('Container texture mask is missing.');
       }
-      return true;
-    } finally {
-      style.remove();
-    }
-  }, textureSurface);
+
+      // Bound the colors at every combination of empty and fully painted masks.
+      const canvas = document.createElement('canvas');
+      canvas.width = 1;
+      canvas.height = 1;
+      const context = canvas.getContext('2d', { willReadFrequently: true });
+      const paint = (base, tint = base, opacity = 0) => {
+        context.clearRect(0, 0, 1, 1);
+        context.globalAlpha = 1;
+        context.fillStyle = base;
+        context.fillRect(0, 0, 1, 1);
+        context.globalAlpha = opacity;
+        context.fillStyle = tint;
+        context.fillRect(0, 0, 1, 1);
+        const [red, green, blue, alpha] = context.getImageData(0, 0, 1, 1).data;
+        if (alpha !== 255) throw new Error('Expected an opaque theme surface.');
+        return [red, green, blue];
+      };
+      const colors = [paint(backgroundColor)];
+      for (const mask of masks) {
+        colors.push(
+          ...colors.map((rgb) =>
+            paint(
+              `rgb(${rgb.join(' ')})`,
+              mask.backgroundColor,
+              Number(mask.opacity),
+            ),
+          ),
+        );
+      }
+
+      const style = document.createElement('style');
+      document.head.append(style);
+      try {
+        for (const bound of [Math.min, Math.max]) {
+          const surface = [0, 1, 2].map((i) =>
+            bound(...colors.map((rgb) => rgb[i])),
+          );
+          style.textContent = [
+            `${selector} { background-color: rgb(${surface.join(' ')}) !important; }`,
+            ...layers.map(
+              (layer) =>
+                `:is(${selector})${layer} { content: none !important; }`,
+            ),
+          ].join(' ');
+          const { violations, incomplete } = await window.axe.run(scope, {
+            runOnly: ['color-contrast'],
+          });
+          if (violations.length || incomplete.length) return [];
+        }
+        return candidates.filter((candidate) =>
+          scope.contains(document.querySelector(candidate)),
+        );
+      } finally {
+        style.remove();
+      }
+    },
+    selector,
+    backdrop,
+    layers,
+    candidates.map((issue) => issue.selector),
+  );
 
   // Preserve original violations and findings from all other rules.
-  return verified ? issues.filter((issue) => !reviews.includes(issue)) : issues;
+  return issues.filter(
+    (issue) =>
+      !(candidates.includes(issue) && verified.includes(issue.selector)),
+  );
 }
 
 async function reviewNativeListboxContrast(page, issues) {
@@ -887,9 +937,12 @@ async function audit(browser, page, baseUrl, { id, theme, state }, signal) {
   });
 
   // Axe reports these landmark rules at lower severities than Core retains.
-  let findings = state?.texture
-    ? await reviewTextureContrast(page, issues)
-    : issues;
+  let findings = issues;
+  if (footerTextureStories.includes(id)) {
+    findings = await reviewTextureContrast(page, issues, footerTexture);
+  } else if (state?.texture) {
+    findings = await reviewTextureContrast(page, issues);
+  }
   if (id === kitchenSinkStory) {
     findings = await reviewNativeListboxContrast(page, findings);
   }
@@ -907,8 +960,8 @@ async function audit(browser, page, baseUrl, { id, theme, state }, signal) {
 const server = await startStorybookServer();
 let browser;
 try {
-  // Banner and Kitchen Sink use the same contrast checks for their default
-  // views as their dark variants.
+  // Audit defaults with textured surfaces or native listboxes alongside their
+  // variants so axe can recheck their color contrast.
   // The catalogue and motion demos have their own default and interactive scans.
   await lintReportAndExit(
     resolvePa11yStoryIds().filter(
@@ -916,6 +969,7 @@ try {
         ![
           bannerStory,
           kitchenSinkStory,
+          ...footerTextureStories,
           iconBrowserStory,
           motionStory,
         ].includes(id),

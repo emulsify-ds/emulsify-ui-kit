@@ -3871,6 +3871,9 @@
         ],
         "modifiers": [],
         "dataAttributes": {
+          "data-component-texture": [
+            "waves"
+          ],
           "data-component-theme": [],
           "data-component-width": [
             "full"

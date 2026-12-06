@@ -189,6 +189,7 @@
   {{ include('@layout/container/container.twig', {
     container__element: 'div',
     container__width: footer__width in ['narrow', 'content', 'wide', 'full'] ? footer__width : 'wide',
+    container__texture: 'waves',
     container__inner__additional_classes: [footer__base_class ~ '__inner'],
     container__content: content,
   }, with_context: false) }}

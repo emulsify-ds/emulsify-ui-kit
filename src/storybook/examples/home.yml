@@ -107,10 +107,11 @@ footer:
   footer__layout: columns
   footer__theme: cast-iron
   footer__theme__variation: dark
-  footer__logo__src: assets/images/logo.svg
+  footer__logo__src: assets/images/logo-text-white.svg
   footer__logo__alt: Emulsify UI Kit home
   footer__logo__url: './?path=/story/examples-home--home'
-  footer__logo__width: 48
+  footer__logo__width: 140
+  footer__logo__height: 48
   footer__nav_label: Quick links and resources
   footer__menus:
     - heading: About the site

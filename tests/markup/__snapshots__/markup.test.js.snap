@@ -11556,6 +11556,7 @@ exports[`Examples/Basic basic 1`] = `
           data-component-layout="stacked"
           data-component-spacing="one"
           data-component-style="none"
+          data-component-texture="waves"
           data-component-width="wide"
         >
           <div
@@ -11577,9 +11578,10 @@ exports[`Examples/Basic basic 1`] = `
                     <img
                       alt="Emulsify UI Kit home"
                       class="image logo__image"
+                      height="48"
                       loading="eager"
-                      src="assets/images/logo.svg"
-                      width="48"
+                      src="assets/images/logo-text-white.svg"
+                      width="140"
                     />
                   </a>
                 </div>
@@ -13020,6 +13022,7 @@ exports[`Examples/Home home 1`] = `
           data-component-layout="stacked"
           data-component-spacing="one"
           data-component-style="none"
+          data-component-texture="waves"
           data-component-width="wide"
         >
           <div
@@ -13041,9 +13044,10 @@ exports[`Examples/Home home 1`] = `
                     <img
                       alt="Emulsify UI Kit home"
                       class="image logo__image"
+                      height="48"
                       loading="eager"
-                      src="assets/images/logo.svg"
-                      width="48"
+                      src="assets/images/logo-text-white.svg"
+                      width="140"
                     />
                   </a>
                 </div>
@@ -43353,6 +43357,7 @@ exports[`src/components/footer/footer.component.yml CMS attributes 1`] = `
       data-component-layout="stacked"
       data-component-spacing="one"
       data-component-style="none"
+      data-component-texture="waves"
       data-component-width="wide"
     >
       <div
@@ -43608,6 +43613,7 @@ exports[`src/components/footer/footer.component.yml base_class = renamed 1`] = `
       data-component-layout="stacked"
       data-component-spacing="one"
       data-component-style="none"
+      data-component-texture="waves"
       data-component-width="wide"
     >
       <div
@@ -43863,6 +43869,7 @@ exports[`src/components/footer/footer.component.yml blockname = parent 1`] = `
       data-component-layout="stacked"
       data-component-spacing="one"
       data-component-style="none"
+      data-component-texture="waves"
       data-component-width="wide"
     >
       <div
@@ -44118,6 +44125,7 @@ exports[`src/components/footer/footer.component.yml footer__layout = "columns" 1
       data-component-layout="stacked"
       data-component-spacing="one"
       data-component-style="none"
+      data-component-texture="waves"
       data-component-width="wide"
     >
       <div
@@ -44373,6 +44381,7 @@ exports[`src/components/footer/footer.component.yml footer__layout = "row" 1`] =
       data-component-layout="stacked"
       data-component-spacing="one"
       data-component-style="none"
+      data-component-texture="waves"
       data-component-width="wide"
     >
       <div
@@ -44628,6 +44637,7 @@ exports[`src/components/footer/footer.component.yml footer__layout = null 1`] = 
       data-component-layout="stacked"
       data-component-spacing="one"
       data-component-style="none"
+      data-component-texture="waves"
       data-component-width="wide"
     >
       <div
@@ -44883,6 +44893,7 @@ exports[`src/components/footer/footer.component.yml footer__menu_heading_level =
       data-component-layout="stacked"
       data-component-spacing="one"
       data-component-style="none"
+      data-component-texture="waves"
       data-component-width="wide"
     >
       <div
@@ -45138,6 +45149,7 @@ exports[`src/components/footer/footer.component.yml footer__menu_heading_level =
       data-component-layout="stacked"
       data-component-spacing="one"
       data-component-style="none"
+      data-component-texture="waves"
       data-component-width="wide"
     >
       <div
@@ -45393,6 +45405,7 @@ exports[`src/components/footer/footer.component.yml footer__menu_heading_level =
       data-component-layout="stacked"
       data-component-spacing="one"
       data-component-style="none"
+      data-component-texture="waves"
       data-component-width="wide"
     >
       <div
@@ -45648,6 +45661,7 @@ exports[`src/components/footer/footer.component.yml footer__menu_heading_level =
       data-component-layout="stacked"
       data-component-spacing="one"
       data-component-style="none"
+      data-component-texture="waves"
       data-component-width="wide"
     >
       <div
@@ -45903,6 +45917,7 @@ exports[`src/components/footer/footer.component.yml footer__menu_heading_level =
       data-component-layout="stacked"
       data-component-spacing="one"
       data-component-style="none"
+      data-component-texture="waves"
       data-component-width="wide"
     >
       <div
@@ -46158,6 +46173,7 @@ exports[`src/components/footer/footer.component.yml footer__menu_heading_level =
       data-component-layout="stacked"
       data-component-spacing="one"
       data-component-style="none"
+      data-component-texture="waves"
       data-component-width="wide"
     >
       <div
@@ -46414,6 +46430,7 @@ exports[`src/components/footer/footer.component.yml footer__theme = "blue-plate"
       data-component-layout="stacked"
       data-component-spacing="one"
       data-component-style="none"
+      data-component-texture="waves"
       data-component-width="wide"
     >
       <div
@@ -46670,6 +46687,7 @@ exports[`src/components/footer/footer.component.yml footer__theme = "cast-iron" 
       data-component-layout="stacked"
       data-component-spacing="one"
       data-component-style="none"
+      data-component-texture="waves"
       data-component-width="wide"
     >
       <div
@@ -46926,6 +46944,7 @@ exports[`src/components/footer/footer.component.yml footer__theme = "pilot-light
       data-component-layout="stacked"
       data-component-spacing="one"
       data-component-style="none"
+      data-component-texture="waves"
       data-component-width="wide"
     >
       <div
@@ -47182,6 +47201,7 @@ exports[`src/components/footer/footer.component.yml footer__theme = "sea-salt" 1
       data-component-layout="stacked"
       data-component-spacing="one"
       data-component-style="none"
+      data-component-texture="waves"
       data-component-width="wide"
     >
       <div
@@ -47437,6 +47457,7 @@ exports[`src/components/footer/footer.component.yml footer__theme = null 1`] = `
       data-component-layout="stacked"
       data-component-spacing="one"
       data-component-style="none"
+      data-component-texture="waves"
       data-component-width="wide"
     >
       <div
@@ -47693,6 +47714,7 @@ exports[`src/components/footer/footer.component.yml footer__theme__variation = "
       data-component-layout="stacked"
       data-component-spacing="one"
       data-component-style="none"
+      data-component-texture="waves"
       data-component-width="wide"
     >
       <div
@@ -47949,6 +47971,7 @@ exports[`src/components/footer/footer.component.yml footer__theme__variation = "
       data-component-layout="stacked"
       data-component-spacing="one"
       data-component-style="none"
+      data-component-texture="waves"
       data-component-width="wide"
     >
       <div
@@ -48204,6 +48227,7 @@ exports[`src/components/footer/footer.component.yml footer__theme__variation = n
       data-component-layout="stacked"
       data-component-spacing="one"
       data-component-style="none"
+      data-component-texture="waves"
       data-component-width="wide"
     >
       <div
@@ -48459,6 +48483,7 @@ exports[`src/components/footer/footer.component.yml footer__width = "content" 1`
       data-component-layout="stacked"
       data-component-spacing="one"
       data-component-style="none"
+      data-component-texture="waves"
       data-component-width="content"
     >
       <div
@@ -48714,6 +48739,7 @@ exports[`src/components/footer/footer.component.yml footer__width = "full" 1`] =
       data-component-layout="stacked"
       data-component-spacing="one"
       data-component-style="none"
+      data-component-texture="waves"
       data-component-width="full"
     >
       <div
@@ -48969,6 +48995,7 @@ exports[`src/components/footer/footer.component.yml footer__width = "narrow" 1`]
       data-component-layout="stacked"
       data-component-spacing="one"
       data-component-style="none"
+      data-component-texture="waves"
       data-component-width="narrow"
     >
       <div
@@ -49224,6 +49251,7 @@ exports[`src/components/footer/footer.component.yml footer__width = "wide" 1`] =
       data-component-layout="stacked"
       data-component-spacing="one"
       data-component-style="none"
+      data-component-texture="waves"
       data-component-width="wide"
     >
       <div
@@ -49479,6 +49507,7 @@ exports[`src/components/footer/footer.component.yml footer__width = null 1`] = `
       data-component-layout="stacked"
       data-component-spacing="one"
       data-component-style="none"
+      data-component-texture="waves"
       data-component-width="wide"
     >
       <div
@@ -49734,6 +49763,7 @@ exports[`src/components/footer/footer.component.yml schema args 1`] = `
       data-component-layout="stacked"
       data-component-spacing="one"
       data-component-style="none"
+      data-component-texture="waves"
       data-component-width="wide"
     >
       <div
