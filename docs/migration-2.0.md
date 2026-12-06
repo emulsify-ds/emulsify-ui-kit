@@ -300,6 +300,7 @@ Every declared slot also accepts a variable with the slot's name. Pass custom ma
 - **Aside** adds a compact list of supporting facts and up to two CTAs inside an existing layout. Set `aside__label` to distinguish complementary landmarks. Use `aside__list_content` to replace the list while keeping the CTAs.
 - **Gallery** is new in 2.0. It presents image collections as a grid with larger views or as a slider. The CLI installs `swiper` when Gallery is selected. Build `gallery.js` and load it as a module. [Gallery](../src/components/gallery/gallery.docs.js)
 - **Disclosure** is experimental in 2.0. Use its native `details` and `summary` for optional help, a Show More excerpt, or a few short sections without their own headings. A shared name lets one open at a time in supporting browsers. Pass trusted prose through `disclosure__content` and `disclosure__excerpt` for Text formatting. Pass rendered components through `disclosure__body_content` to preserve their styles. [Disclosure](../src/components/disclosure/disclosure.docs.js)
+- **Footer** is experimental in 2.0. Place it after the main landmark for site branding, grouped navigation, social links, legal information, and an optional parent organization. Use the row or columns layout and supply normalized link groups through `footer__menus`. Basic and Home now use Footer in place of their Storybook-only partial. [Footer](../src/components/footer/footer.docs.js)
 
 ### Translatable labels
 
@@ -333,6 +334,9 @@ The component Docs tab now calls this section **Integration**. The **Drupal** an
 | `cta__new_tab_label` | (opens in a new tab) |
 | `disclosure__less_label` | Show less |
 | `disclosure__more_label` | Show more |
+| `footer__identifier_label` | Parent organization |
+| `footer__nav_label` | Footer |
+| `footer__social_label` | Social media |
 | `forms__required_label` | (required) |
 | `header__close_label` | Close |
 | `header__search__landmark_label` | Site search |

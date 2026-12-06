@@ -47,15 +47,75 @@ Use concise menu and link labels, meaningful logo alternative text, and a short 
 
 ## Integration
 
-Supply menu groups as \`{ heading, items: [{ title, url }] }\` objects. The \`footer__branding_content\`, \`footer__navigation_content\`, and \`footer__suffix_content\` slots accept rendered markup and leave its formatting in place.
+Supply menu groups as \`{ heading, items: [{ title, url }] }\` objects. Pass the \`footer__logo__*\` values to place a Logo, and set \`footer__text\` for plain text such as an address. Pass \`footer__social_items\` as \`{ title, url, icon }\` objects and legal or identifier links as \`{ title, url }\` objects. An identifier URL links the identifier text to the parent organization.
+
+Pass rendered markup through the \`footer__branding_content\`, \`footer__navigation_content\`, or \`footer__suffix_content\` slot. These slots preserve the supplied formatting. When replacing the menu, supply a complete named navigation component built on Base Navigation.
 
 ### Drupal
 
-Prepare the footer region's menu groups with the menu-tree preprocess in Base Navigation. Pass the footer block headings and normalized link data to \`footer__menus\`. Supply social links from a menu or theme settings. Convert attributes to a plain map and translate landmark labels in the theme.
+In theme preprocess, collect each visible footer menu block's title and accessible links into a group. Use the [menu-tree preprocess in Base Navigation](https://github.com/emulsify-ds/emulsify-ui-kit/blob/release-2.x/src/components/navigation/base/base.docs.js) to turn the links into strings. Preserve the source blocks' access checks and cache metadata on the assembled render array. Prepare social links from a menu or theme settings. [Drupal menu-tree builder](https://api.drupal.org/api/drupal/core%21lib%21Drupal%21Core%21Menu%21MenuLinkTree.php/11.x)
+
+Pass the groups and social links from preprocess to the page template. Convert caller attributes to a plain map and translate fixed text in the theme.
+
+\`\`\`twig
+{{ include('emulsify-ui-kit:footer', {
+  footer__attributes: attributes.toArray(),
+  footer__id: 'site-footer',
+  footer__layout: 'columns',
+  footer__logo__src: site_logo_url,
+  footer__logo__alt: site_logo_link_label,
+  footer__logo__url: path('<front>'),
+  footer__menus: footer_menu_groups,
+  footer__nav_label: 'Footer'|t,
+  footer__social_items: footer_social_items,
+  footer__social_label: 'Social media'|t,
+  footer__legal_text: footer_copyright,
+  footer__legal_links: footer_legal_links,
+}, with_context: false) }}
+\`\`\`
 
 ### WordPress
 
-Map Timber menus by location to footer menu groups and pass the plain data from the view context. Translate fixed labels in the theme's text domain.
+Register menu locations for each group. In PHP, look up each assigned Timber menu by location and pass its first level into the view context. [Timber menus](https://timber.github.io/docs/v2/guides/menus/)
+
+\`\`\`php
+$locations = [
+  'footer-explore' => __('Explore', 'textdomain'),
+  'footer-resources' => __('Resources', 'textdomain'),
+];
+$context['footer_menu_groups'] = [];
+foreach ($locations as $location => $heading) {
+  $menu = \\Timber\\Timber::get_menu_by('location', $location, ['depth' => 1]);
+  if (!$menu || !$menu->items) {
+    continue;
+  }
+  $context['footer_menu_groups'][] = [
+    'heading' => $heading,
+    'items' => array_map(static fn ($item) => [
+      'title' => (string) $item->title(),
+      'url' => (string) $item->link(),
+    ], $menu->items),
+  ];
+}
+\`\`\`
+
+Render the Footer outside the page's main element. Pass the logo and other optional content from the theme context.
+
+\`\`\`twig
+{% include 'emulsify-ui-kit:footer' with {
+  footer__id: 'site-footer',
+  footer__layout: 'columns',
+  footer__logo__src: site_logo_url,
+  footer__logo__alt: site_logo_link_label,
+  footer__logo__url: site.url,
+  footer__menus: footer_menu_groups,
+  footer__nav_label: __('Footer', 'textdomain'),
+  footer__social_items: footer_social_items,
+  footer__social_label: __('Social media', 'textdomain'),
+  footer__legal_text: footer_copyright,
+  footer__legal_links: footer_legal_links,
+} only %}
+\`\`\`
 
 ## Theming
 
