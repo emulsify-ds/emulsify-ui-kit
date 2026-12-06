@@ -27,7 +27,6 @@ const lowercaseWords = new Set([
   'with',
 ]);
 const navigationNames = {
-  'In-Page': 'In-Page Navigation',
   Main: 'Main Menu',
   Section: 'Section Navigation',
   Social: 'Social Navigation',

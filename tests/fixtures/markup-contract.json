@@ -653,20 +653,36 @@
       "issue": "js- class selectors in querySelector(): .js-menu__link:target-current"
     },
     {
-      "name": "in-page navigation resolves its caller-owned source",
-      "source": "document.querySelector(nav.dataset.inPageSource ?? 'main');",
-      "allowInPageSource": true
+      "name": "jump-menu navigation resolves its caller-owned source",
+      "source": "document.querySelector(nav.dataset.jumpMenuSource ?? 'main');",
+      "allowJumpMenuSource": true
     },
     {
-      "name": "caller-owned in-page selector stays scoped to in-page navigation",
-      "source": "document.querySelector(nav.dataset.inPageSource ?? 'main');",
+      "name": "caller-owned jump-menu selector stays scoped to jump-menu navigation",
+      "source": "document.querySelector(nav.dataset.jumpMenuSource ?? 'main');",
       "issue": "statically checkable js- class selector in querySelector()"
     },
     {
-      "name": "in-page navigation cannot query other dynamic selectors",
-      "source": "document.querySelector(nav.dataset.inPageOther ?? 'main');",
-      "allowInPageSource": true,
+      "name": "jump-menu navigation cannot query other dynamic selectors",
+      "source": "document.querySelector(nav.dataset.jumpMenuOther ?? 'main');",
+      "allowJumpMenuSource": true,
       "issue": "statically checkable js- class selector in querySelector()"
+    },
+    {
+      "name": "Jump Menu resolves configured section targets within its source",
+      "source": "source.querySelectorAll(nav.dataset.jumpMenuSectionSelector ?? '[data-jump-menu-label]');",
+      "allowJumpMenuSource": true
+    },
+    {
+      "name": "configured section selectors stay scoped to Jump Menu",
+      "source": "source.querySelectorAll(nav.dataset.jumpMenuSectionSelector ?? '[data-jump-menu-label]');",
+      "issue": "statically checkable js- class selector in querySelectorAll()"
+    },
+    {
+      "name": "Jump Menu cannot search the whole document for section targets",
+      "source": "document.querySelectorAll(nav.dataset.jumpMenuSectionSelector ?? '[data-jump-menu-label]');",
+      "allowJumpMenuSource": true,
+      "issue": "statically checkable js- class selector in querySelectorAll()"
     },
     {
       "name": "native popover state on an existing hook",

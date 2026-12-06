@@ -738,9 +738,9 @@ function checkComponent(path, schemas, expectedSchema, componentDirectories) {
       else if (file === docs) checkDocs(program, issue);
       else
         checkBehavior(program, baseClass, issue, {
-          allowInPageSource:
-            path === join(componentRoot, 'navigation/in-page') &&
-            file === 'in-page.js',
+          allowJumpMenuSource:
+            path === join(componentRoot, 'navigation/jump-menu') &&
+            file === 'jump-menu.js',
         });
     }
   }
@@ -1149,9 +1149,9 @@ test('markup contract fixtures', async (context) => {
         status,
         record,
       ),
-    behavior: ({ source, allowInPageSource }, record) =>
+    behavior: ({ source, allowJumpMenuSource }, record) =>
       checkBehaviorSelectors(parseJavaScript(source, 'fixture.js'), record, {
-        allowInPageSource,
+        allowJumpMenuSource,
       }),
     behaviorIdentity: ({ source, block = 'example' }, record) =>
       checkBehaviorIdentity(

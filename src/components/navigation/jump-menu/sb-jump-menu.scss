@@ -1,6 +1,6 @@
 @use '../../../base' as *;
 
-.sb-in-page {
+.sb-jump-menu {
   display: flex;
   flex-wrap: wrap;
   gap: space(24) space(40);
@@ -10,13 +10,13 @@
     flex-basis: 100%;
   }
 
-  > .in-page[data-in-page-layout='vertical'] {
+  > .jump-menu[data-jump-menu-layout='list'] {
     @include breakpoint('md') {
       flex-basis: 24%;
     }
   }
 
-  > .in-page[data-in-page-layout='vertical']:not([hidden]) + main {
+  > .jump-menu[data-jump-menu-layout='list']:not([hidden]) + main {
     @include breakpoint('md') {
       flex-basis: 65%;
     }

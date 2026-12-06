@@ -1,5 +1,5 @@
 /**
- * @file Previews In-Page Navigation alongside a museum visitor guide.
+ * @file Previews Jump Menu with formatted headings and component sections.
  */
 
 import { renderTwig } from '@emulsify/core/storybook';
@@ -9,11 +9,14 @@ import {
   createContainerThemeControls,
   createContainerWidthControls,
 } from '../../../util/storybookContainerControls.js';
+import callout from '../../callout/callout.twig';
+import hero from '../../hero/hero.twig';
+import mediaBox from '../../media-box/media-box.twig';
 import text from '../../text/text.twig';
-import schema from './in-page.component.yml';
-import docs from './in-page.docs.js';
-import template from './in-page.twig';
-import './in-page.js';
+import schema from './jump-menu.component.yml';
+import docs from './jump-menu.docs.js';
+import template from './jump-menu.twig';
+import './jump-menu.js';
 
 const widthControls = createContainerWidthControls({
   componentName: schema.name,
@@ -23,7 +26,7 @@ const themeControls = createContainerThemeControls({
   componentName: schema.name,
 });
 const fixture = argsFromSchema(schema.props);
-const { in_page__layout, in_page__levels } = fixture;
+const { jump_menu__layout, jump_menu__levels, jump_menu__targets } = fixture;
 const guide = `
   <p>Spend a morning exploring the museum's collections, then take a break in the courtyard. This guide covers arrival, tickets, and services to help you plan your visit.</p>
   <h2 id="hours-and-admission">Hours and admission</h2>
@@ -80,65 +83,177 @@ const guide = `
   <p><a href="#hours-and-admission">Return to visiting information</a></p>
 `;
 
+const locations = [
+  {
+    id: 'mount-st-helens',
+    title: 'Mount St. Helens',
+    imageHeight: 1067,
+    alt: 'A horseshoe-shaped volcanic crater with pale deposits along its flanks',
+    description: 'The crater opens toward the forests north of the volcano.',
+    source: 'mount-st-helens-october-2008-36298',
+  },
+  {
+    id: 'coatepeque',
+    title: 'Lake Coatepeque',
+    imageHeight: 1116,
+    alt: 'A blue lake in a circular caldera, surrounded by green hills',
+    description: 'A lake fills this caldera in western El Salvador.',
+    source: 'lake-coatepeque',
+  },
+  {
+    id: 'patagonia',
+    title: 'Patagonia',
+    imageHeight: 1065,
+    alt: 'A broad ice field feeds glaciers in valleys between dark mountain ridges',
+    description: 'Glaciers flow out of the Southern Patagonia Ice Field.',
+    source: 'southern-patagonia-ice-field-83249',
+  },
+  {
+    id: 'namib-dunes',
+    title: 'Namib Dunes',
+    imageHeight: 1065,
+    alt: 'Long, parallel ridges of orange sand in the Namib Sand Sea',
+    description: 'Long dune crests run through the Namib Sand Sea.',
+    source: 'linear-dunes-namib-sand-sea-89136',
+  },
+];
+
+const renderHeadings = withStorybookContainer(
+  (args) => {
+    const navigation = template({
+      ...fixture,
+      jump_menu__items: [],
+      jump_menu__id: 'museum-contents',
+      jump_menu__layout: args.jump_menu__layout,
+      jump_menu__levels: args.jump_menu__levels,
+      jump_menu__width: args.width,
+    });
+    const article = text({
+      text__content: guide,
+      text__width: 'full',
+      text__spacing: 'none',
+    });
+    return `
+      ${navigation}
+      <main id="main-content" tabindex="-1">
+        <h1>Plan a museum visit</h1>
+        ${article}
+      </main>
+    `;
+  },
+  { innerClass: 'sb-jump-menu' },
+);
+
+const renderSections = withStorybookContainer(
+  (args) => {
+    const intro = hero({
+      hero__heading: 'Four landscapes from orbit',
+      hero__heading_level: 1,
+      hero__text:
+        'Explore places photographed from the International Space Station.',
+      hero__media_type: 'none',
+      hero__width: args.width,
+    });
+    const navigation = template({
+      ...fixture,
+      jump_menu__id: 'locations-menu',
+      jump_menu__layout: args.jump_menu__layout,
+      jump_menu__targets: 'sections',
+      jump_menu__width: args.width,
+      jump_menu__items: locations.map(({ id, title }) => ({
+        title,
+        url: `#section-${id}`,
+      })),
+    });
+    const sections = locations.map(
+      ({ id, title, imageHeight, alt, description, source }) =>
+        mediaBox({
+          media_box__id: id,
+          media_box__heading: title,
+          media_box__heading_level: 2,
+          media_box__width: args.width,
+          media_box__attributes: { 'data-jump-menu-label': title },
+          media_box__text: `<p>${description} <a href="https://science.nasa.gov/earth/earth-observatory/${source}/">View the ${title} image record</a>.</p>`,
+          media_box__image__src: `assets/images/example/gallery/${id}.webp`,
+          media_box__image__width: 1600,
+          media_box__image__height: imageHeight,
+          media_box__image__alt: alt,
+          media_box__image__credit:
+            'Earth Science and Remote Sensing Unit, NASA Johnson Space Center',
+        }),
+    );
+    const next = callout({
+      callout__heading: 'Explore more astronaut photography',
+      callout__width: args.width,
+      callout__ctas: [
+        {
+          content: 'Browse NASA Earth Observatory',
+          url: 'https://science.nasa.gov/earth/earth-observatory/',
+        },
+      ],
+    });
+    return `<main id="main-content" tabindex="-1">${intro}${navigation}${sections.join('')}${next}</main>`;
+  },
+  { componentWidth: 'full', spacing: 'none' },
+);
+
 export default {
-  title: 'Components/Navigation/In-Page',
+  title: 'Components/Navigation/Jump Menu',
   tags: ['autodocs', 'experimental'],
   parameters: {
     docs,
     hasPageMain: true,
-    percy: { waitForSelector: '.js-in-page:not([hidden])' },
+    percy: {
+      waitForSelector: '.js-jump-menu [aria-current="true"]',
+      additionalSnapshots: [
+        {
+          name: 'Components/Navigation/Jump Menu: Bar',
+          args: { jump_menu__layout: 'bar', jump_menu__targets: 'sections' },
+        },
+      ],
+    },
   },
   args: {
     ...widthControls.args,
     ...themeControls.args,
-    in_page__layout,
-    in_page__levels,
+    jump_menu__layout,
+    jump_menu__targets,
+    jump_menu__levels,
   },
   argTypes: {
     ...widthControls.argTypes,
     ...themeControls.argTypes,
-    in_page__layout: {
-      name: 'In-Page Navigation Layout',
-      options: ['vertical', 'horizontal'],
+    jump_menu__layout: {
+      name: 'Jump Menu Layout',
+      options: ['list', 'bar'],
       control: {
         type: 'select',
-        labels: { vertical: 'Vertical', horizontal: 'Horizontal' },
+        labels: { list: 'List', bar: 'Bar' },
       },
       table: { category: 'Appearance' },
     },
-    in_page__levels: {
-      name: 'In-Page Navigation Levels',
+    jump_menu__targets: {
+      name: 'Jump Menu Targets',
+      options: ['headings', 'sections'],
+      control: {
+        type: 'select',
+        labels: { headings: 'Headings', sections: 'Sections' },
+      },
+      table: { category: 'Content' },
+    },
+    jump_menu__levels: {
+      name: 'Jump Menu Levels',
       options: ['h2', 'h2-h3'],
       control: { type: 'select', labels: { h2: 'H2', 'h2-h3': 'H2 and H3' } },
+      if: { arg: 'jump_menu__targets', eq: 'headings' },
       table: { category: 'Content' },
     },
   },
-  render: renderTwig(
-    withStorybookContainer(
-      (args) => {
-        const nav = template({
-          ...fixture,
-          in_page__items: [],
-          in_page__id: 'museum-contents',
-          in_page__layout: args.in_page__layout,
-          in_page__levels: args.in_page__levels,
-        });
-        const article = text({
-          text__content: guide,
-          text__width: 'full',
-          text__spacing: 'none',
-        });
-        return `
-          ${nav}
-          <main id="main-content" tabindex="-1">
-            <h1>Plan a museum visit</h1>
-            ${article}
-          </main>
-        `;
-      },
-      { innerClass: 'sb-in-page' },
-    ),
+  render: renderTwig((args) =>
+    args.jump_menu__targets === 'sections'
+      ? renderSections(args)
+      : renderHeadings(args),
   ),
 };
 
-export const InPage = { name: 'In-Page' };
+export const JumpMenu = { name: 'Jump Menu' };

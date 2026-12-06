@@ -1,6 +1,6 @@
 $schema: https://git.drupalcode.org/project/drupal/-/raw/HEAD/core/assets/schemas/v1/metadata.schema.json
-name: In-Page Navigation
-description: Links to the headings on the current page and highlights the section in view.
+name: Jump Menu
+description: Links to headings or sections on the current page and highlights the area in view.
 group: Components/Navigation
 status: experimental
 libraryOverrides:
@@ -8,10 +8,10 @@ libraryOverrides:
 props:
   type: object
   properties:
-    in_page__items:
+    jump_menu__items:
       type: [array, 'null']
       title: Section links
-      description: Optional list of headings with a title, fragment URL, and level. An empty list scans the source.
+      description: Optional list of targets with a title, fragment URL, and optional heading level. An empty list scans the source.
       default: []
       examples:
         - - title: Plan your visit
@@ -25,7 +25,7 @@ props:
             level: 2
       items:
         type: object
-        required: [title, url, level]
+        required: [title, url]
         properties:
           title:
             type: string
@@ -35,67 +35,90 @@ props:
           level:
             type: integer
             enum: [2, 3]
-    in_page__source:
+            default: 2
+    jump_menu__source:
       type: [string, 'null']
-      title: Heading source
-      description: Selector for the content region that contains the headings.
+      title: Target source
+      description: Selector for the content region that contains the targets.
       default: main
-    in_page__levels:
+    jump_menu__targets:
+      type: [string, 'null']
+      title: Targets
+      description: Build links from headings or from sections in the source region.
+      enum: [headings, sections, null]
+      default: headings
+    jump_menu__section_selector:
+      type: [string, 'null']
+      title: Section selector
+      description: Selector for elements in the source region used as section targets.
+      default: '[data-jump-menu-label]'
+    jump_menu__levels:
       type: [string, 'null']
       title: Heading levels
-      description: Include level 2 headings alone or both level 2 and level 3 headings.
+      description: In the list layout, include level 2 headings alone or both level 2 and level 3 headings.
       enum: [h2, h2-h3, null]
       default: h2-h3
-    in_page__heading:
+    jump_menu__heading:
       type: [string, 'null']
       title: Heading
       description: Visible heading that names the navigation landmark.
       default: On this page
-    in_page__heading_level:
+    jump_menu__heading_level:
       type: [integer, 'null']
       title: Heading level
       description: Semantic level of the navigation heading.
       enum: [2, 3, 4, 5, 6, null]
       default: 2
-    in_page__min_items:
+    jump_menu__min_items:
       type: [integer, 'null']
       title: Minimum sections
       description: Minimum number of links required to show the navigation.
       minimum: 1
       default: 2
-    in_page__layout:
+    jump_menu__layout:
       type: [string, 'null']
       title: Layout
-      description: Stack sections vertically or arrange them in a wrapping horizontal list.
-      enum: [vertical, horizontal, null]
-      default: vertical
-    in_page__id:
+      description: Show a vertical list or a full-width bar with a single scrolling row.
+      enum: [list, bar, null]
+      default: list
+    jump_menu__sticky:
+      type: [boolean, 'null']
+      title: Sticky bar
+      description: Keep the bar visible while scrolling when the viewport is tall enough.
+      default: true
+    jump_menu__width:
+      type: [string, 'null']
+      title: Bar width
+      description: Maximum width of the bar’s heading and links.
+      enum: [narrow, content, wide, full, null]
+      default: wide
+    jump_menu__id:
       type: [string, 'null']
       title: Navigation ID
       description: Stable, page-unique identifier for the landmark and its heading.
       examples: ['visit-on-this-page']
-    in_page__base_class:
+    jump_menu__base_class:
       type: [string, 'null']
       title: Base class
       description: Replaces the component’s own BEM classes for theme styling.
-      default: in-page
-    in_page__blockname:
+      default: jump-menu
+    jump_menu__blockname:
       type: [string, 'null']
       title: Parent block
       description: Nests the component under a parent BEM block and retains its base class.
-    in_page__modifiers:
+    jump_menu__modifiers:
       type: [array, 'null']
       title: Modifiers
       description: BEM modifiers for the component.
       items:
         type: string
-    in_page__additional_classes:
+    jump_menu__additional_classes:
       type: [array, 'null']
       title: Additional classes
       description: Extra classes for the component.
       items:
         type: string
-    in_page__attributes:
+    jump_menu__attributes:
       type: [object, 'null']
       title: Attributes
       description: Plain map of caller attributes for the navigation landmark.

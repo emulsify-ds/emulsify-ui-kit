@@ -238,12 +238,17 @@ const storyStates = {
     },
   ],
 
-  'components-navigation-in-page--in-page': [
+  'components-navigation-jump-menu--jump-menu': [
     {
-      label: 'horizontal navigation',
-      args: 'in_page__layout:horizontal',
-      ready:
-        '.in-page[data-in-page-layout="horizontal"][data-in-page-ready="true"]',
+      label: 'bar with heading targets',
+      args: 'jump_menu__layout:bar',
+      ready: '.jump-menu[data-jump-menu-layout="bar"] [aria-current="true"]',
+    },
+    {
+      label: 'narrow bar with section targets',
+      args: 'jump_menu__layout:bar;jump_menu__targets:sections',
+      viewport: { width: 320, height: 800 },
+      ready: '.jump-menu[data-jump-menu-layout="bar"] [aria-current="true"]',
     },
   ],
   'components-navigation-section--section': [

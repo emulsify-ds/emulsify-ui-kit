@@ -6925,15 +6925,15 @@
       }
     },
     {
-      "name": "in-page",
-      "title": "In-Page Navigation",
-      "description": "Links to the headings on the current page and highlights the section in view.",
+      "name": "jump-menu",
+      "title": "Jump Menu",
+      "description": "Links to headings or sections on the current page and highlights the area in view.",
       "group": "Components/Navigation",
       "status": "experimental",
-      "path": "src/components/navigation/in-page",
+      "path": "src/components/navigation/jump-menu",
       "props": [
         {
-          "name": "in_page__additional_classes",
+          "name": "jump_menu__additional_classes",
           "type": [
             "array",
             "null"
@@ -6943,7 +6943,7 @@
           "required": false
         },
         {
-          "name": "in_page__attributes",
+          "name": "jump_menu__attributes",
           "type": [
             "object",
             "null"
@@ -6953,7 +6953,7 @@
           "required": false
         },
         {
-          "name": "in_page__base_class",
+          "name": "jump_menu__base_class",
           "type": [
             "string",
             "null"
@@ -6961,10 +6961,10 @@
           "title": "Base class",
           "description": "Replaces the component’s own BEM classes for theme styling.",
           "required": false,
-          "default": "in-page"
+          "default": "jump-menu"
         },
         {
-          "name": "in_page__blockname",
+          "name": "jump_menu__blockname",
           "type": [
             "string",
             "null"
@@ -6974,7 +6974,7 @@
           "required": false
         },
         {
-          "name": "in_page__heading",
+          "name": "jump_menu__heading",
           "type": [
             "string",
             "null"
@@ -6985,7 +6985,7 @@
           "default": "On this page"
         },
         {
-          "name": "in_page__heading_level",
+          "name": "jump_menu__heading_level",
           "type": [
             "integer",
             "null"
@@ -7004,7 +7004,7 @@
           "default": 2
         },
         {
-          "name": "in_page__id",
+          "name": "jump_menu__id",
           "type": [
             "string",
             "null"
@@ -7014,40 +7014,40 @@
           "required": false
         },
         {
-          "name": "in_page__items",
+          "name": "jump_menu__items",
           "type": [
             "array",
             "null"
           ],
           "title": "Section links",
-          "description": "Optional list of headings with a title, fragment URL, and level. An empty list scans the source.",
+          "description": "Optional list of targets with a title, fragment URL, and optional heading level. An empty list scans the source.",
           "required": false,
           "default": []
         },
         {
-          "name": "in_page__layout",
+          "name": "jump_menu__layout",
           "type": [
             "string",
             "null"
           ],
           "title": "Layout",
-          "description": "Stack sections vertically or arrange them in a wrapping horizontal list.",
+          "description": "Show a vertical list or a full-width bar with a single scrolling row.",
           "required": false,
           "enum": [
-            "vertical",
-            "horizontal",
+            "list",
+            "bar",
             null
           ],
-          "default": "vertical"
+          "default": "list"
         },
         {
-          "name": "in_page__levels",
+          "name": "jump_menu__levels",
           "type": [
             "string",
             "null"
           ],
           "title": "Heading levels",
-          "description": "Include level 2 headings alone or both level 2 and level 3 headings.",
+          "description": "In the list layout, include level 2 headings alone or both level 2 and level 3 headings.",
           "required": false,
           "enum": [
             "h2",
@@ -7057,7 +7057,7 @@
           "default": "h2-h3"
         },
         {
-          "name": "in_page__min_items",
+          "name": "jump_menu__min_items",
           "type": [
             "integer",
             "null"
@@ -7068,7 +7068,7 @@
           "default": 2
         },
         {
-          "name": "in_page__modifiers",
+          "name": "jump_menu__modifiers",
           "type": [
             "array",
             "null"
@@ -7078,15 +7078,71 @@
           "required": false
         },
         {
-          "name": "in_page__source",
+          "name": "jump_menu__section_selector",
           "type": [
             "string",
             "null"
           ],
-          "title": "Heading source",
-          "description": "Selector for the content region that contains the headings.",
+          "title": "Section selector",
+          "description": "Selector for elements in the source region used as section targets.",
+          "required": false,
+          "default": "[data-jump-menu-label]"
+        },
+        {
+          "name": "jump_menu__source",
+          "type": [
+            "string",
+            "null"
+          ],
+          "title": "Target source",
+          "description": "Selector for the content region that contains the targets.",
           "required": false,
           "default": "main"
+        },
+        {
+          "name": "jump_menu__sticky",
+          "type": [
+            "boolean",
+            "null"
+          ],
+          "title": "Sticky bar",
+          "description": "Keep the bar visible while scrolling when the viewport is tall enough.",
+          "required": false,
+          "default": true
+        },
+        {
+          "name": "jump_menu__targets",
+          "type": [
+            "string",
+            "null"
+          ],
+          "title": "Targets",
+          "description": "Build links from headings or from sections in the source region.",
+          "required": false,
+          "enum": [
+            "headings",
+            "sections",
+            null
+          ],
+          "default": "headings"
+        },
+        {
+          "name": "jump_menu__width",
+          "type": [
+            "string",
+            "null"
+          ],
+          "title": "Bar width",
+          "description": "Maximum width of the bar’s heading and links.",
+          "required": false,
+          "enum": [
+            "narrow",
+            "content",
+            "wide",
+            "full",
+            null
+          ],
+          "default": "wide"
         }
       ],
       "slots": [],
@@ -7094,54 +7150,73 @@
         "base",
         "heading"
       ],
-      "behavior": "emulsifyInPage",
-      "docs": "src/components/navigation/in-page/in-page.docs.js",
+      "behavior": "emulsifyJumpMenu",
+      "docs": "src/components/navigation/jump-menu/jump-menu.docs.js",
       "styling": {
-        "block": "in-page",
+        "block": "jump-menu",
         "elements": [
-          "in-page__heading",
-          "in-page__item",
-          "in-page__item-label",
-          "in-page__link",
-          "in-page__menu-list",
-          "in-page__menu-list-wrapper",
-          "in-page__placeholder",
-          "in-page__toggle"
+          "jump-menu__heading",
+          "jump-menu__item",
+          "jump-menu__item-label",
+          "jump-menu__link",
+          "jump-menu__menu-list",
+          "jump-menu__menu-list-wrapper",
+          "jump-menu__placeholder",
+          "jump-menu__toggle"
         ],
         "modifiers": [
-          "in-page__item--active-trail",
-          "in-page__menu-list--level-0",
-          "in-page__menu-list--level-1",
-          "in-page__menu-list-wrapper--level-0"
+          "jump-menu__item--active-trail",
+          "jump-menu__menu-list--level-0",
+          "jump-menu__menu-list--level-1",
+          "jump-menu__menu-list-wrapper--level-0"
         ],
         "dataAttributes": {
-          "data-in-page-base-class": [],
-          "data-in-page-generate": [
+          "data-jump-menu-bar-target": [],
+          "data-jump-menu-base-class": [],
+          "data-jump-menu-generate": [
             "true"
           ],
-          "data-in-page-layout": [
-            "horizontal",
-            "vertical"
+          "data-jump-menu-layout": [
+            "bar",
+            "list"
           ],
-          "data-in-page-levels": [
+          "data-jump-menu-levels": [
             "h2",
             "h2-h3"
           ],
-          "data-in-page-min-items": [
+          "data-jump-menu-min-items": [
             "2"
           ],
-          "data-in-page-overlap": [],
-          "data-in-page-ready": [
+          "data-jump-menu-overlap": [],
+          "data-jump-menu-ready": [
             "true"
           ],
-          "data-in-page-scrollspy": [
+          "data-jump-menu-scrollspy": [
             "fallback",
             "native"
           ],
-          "data-in-page-source": [
+          "data-jump-menu-section-selector": [
+            "[data-jump-menu-label]"
+          ],
+          "data-jump-menu-section-target": [],
+          "data-jump-menu-source": [
             "main"
           ],
-          "data-in-page-target": [],
+          "data-jump-menu-sticky": [
+            "false",
+            "true"
+          ],
+          "data-jump-menu-target": [],
+          "data-jump-menu-targets": [
+            "headings",
+            "sections"
+          ],
+          "data-jump-menu-width": [
+            "content",
+            "full",
+            "narrow",
+            "wide"
+          ],
           "data-menu-compact-width": [],
           "data-menu-icon-only": [
             "true"
@@ -7155,11 +7230,17 @@
           ]
         },
         "customProperties": {
-          "--in-page-sticky-top": "#{space(16)}"
+          "--jump-menu-bar-block-size": "#{space(96)}",
+          "--jump-menu-bar-z-index": "1",
+          "--jump-menu-sticky-top": [
+            "#{space(16)}",
+            "0",
+            "0px"
+          ]
         },
         "hooks": [
-          "js-in-page",
-          "js-in-page__list",
+          "js-jump-menu",
+          "js-jump-menu__list",
           "js-menu",
           "js-menu__fallback-label",
           "js-menu__link",
