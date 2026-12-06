@@ -10,6 +10,7 @@
  # - children: Rendered field controls.
  # - prefix, suffix: Optional content before and after the fields.
  #}
+{% import '@base/_status.twig' as status_vocabulary %}
 {% set fieldset__attributes = fieldset__attributes|default([]) %}
 {% set fieldset__classes = fieldset__attributes.class|default([]) %}
 {% if fieldset__classes is not iterable %}
@@ -34,7 +35,7 @@
   {% if errors %}
     {% set fieldset__error_attributes = {class: bem('form-item--error-message')} %}
     <div {{ add_attributes(fieldset__error_attributes) }}>
-      {{ include('emulsify-ui-kit:icon', {icon__name: 'triangle-exclamation', icon__decorative: true}, with_context: false) }}
+      {{ include('emulsify-ui-kit:icon', {icon__name: status_vocabulary.icon('error')|trim, icon__decorative: true}, with_context: false) }}
       <div>{{ errors }}</div>
     </div>
   {% endif %}

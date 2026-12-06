@@ -4,7 +4,7 @@
 
 import once from '../../../node_modules/@drupal/once/src/once.js';
 
-import { createTwigTestRenderer } from '../../helpers/twig.js';
+import { createTwigTestRenderer, readTwigAsset } from '../../helpers/twig.js';
 
 const { loadTemplate } = createTwigTestRenderer();
 const template = loadTemplate('emulsify-ui-kit:status');
@@ -43,6 +43,18 @@ test('renders visible labels and the correct live-region roles', () => {
   expect(
     groups.every((group) => group.querySelector('svg[aria-hidden="true"]')),
   ).toBe(true);
+  const pathFor = (name) =>
+    readTwigAsset(`@assets/icons/${name}.svg`).match(/<path d="([^"]+)"/u)[1];
+  expect(
+    groups.map((group) => group.querySelector('svg path').getAttribute('d')),
+  ).toEqual(
+    [
+      'circle-info',
+      'circle-check',
+      'triangle-exclamation',
+      'circle-exclamation',
+    ].map(pathFor),
+  );
   expect(status.querySelector('button')).toBeNull();
 });
 
