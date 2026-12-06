@@ -23,6 +23,7 @@ import {
   checkBaseClass,
   checkBehaviorIdentity,
   checkBehaviorSelectors,
+  checkFormattedTextWrappers,
   checkNavigationLandmarks,
   checkTwigAttributes,
 } from './markup-contract.mjs';
@@ -1061,6 +1062,19 @@ test('Storybook templates follow the Twig attributes contract', () => {
   assertNoIssues(issues);
 });
 
+test('formatted text is limited to approved rich-text wrappers', () => {
+  const issues = [];
+  for (const file of globSync('src/**/*.scss', { cwd: root }).sort()) {
+    const path = join(root, file);
+    const source = read(path);
+    if (!/formatted[-_]text/.test(source)) continue;
+    checkFormattedTextWrappers(scss.parse(source, { from: path }), (issue) =>
+      issues.push(`${posixPath(file)}: ${issue}`),
+    );
+  }
+  assertNoIssues(issues);
+});
+
 test('templates and component integration docs follow the portability contract', () => {
   const issues = [];
   const files = globSync('src/**/*.{twig,docs.js}', { cwd: root });
@@ -1107,6 +1121,8 @@ test('markup contract fixtures', async (context) => {
     portability: ({ source }, record) => checkTwigPortability(source, record),
     navigationLandmarks: ({ source }, record) =>
       checkNavigationLandmarks(source, record),
+    formattedTextWrappers: ({ source }, record) =>
+      checkFormattedTextWrappers(scss.parse(source), record),
     includeReferences: (
       { source, file = 'src/components/cta/cta.twig' },
       record,

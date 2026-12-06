@@ -106,6 +106,35 @@ export function checkNavigationLandmarks(source, issue) {
   }
 }
 
+const formattedTextWrappers = new Set([
+  '.text',
+  '.text-long',
+  '.ck-content',
+  ':where(.disclosure__text, .disclosure__excerpt)',
+  ':where(.offcanvas__text)',
+]);
+
+export function checkFormattedTextWrappers(sheet, issue) {
+  sheet.walkAtRules('include', (include) => {
+    if (!/^(?:[^.\s(]+\.)?formatted[-_]text(?=[\s(]|$)/.test(include.params))
+      return;
+
+    const rules = [];
+    for (let parent = include.parent; parent; parent = parent.parent) {
+      if (parent.type === 'rule') rules.push(parent);
+    }
+    const allowed = rules[0]?.selectors.every((selector) =>
+      formattedTextWrappers.has(selector.replace(/\s*,\s*/g, ', ')),
+    );
+    if (rules.length === 1 && allowed) return;
+
+    const wrapper = rules.map(({ selector }) => selector).join(' inside ');
+    issue(
+      `line ${include.source.start.line}: use formatted-text only on approved rich-text wrappers (found ${wrapper || 'no selector'}). See AGENTS.md#shared-prop-contracts`,
+    );
+  });
+}
+
 export function checkBaseClass(props, block, issue) {
   const name = `${block}__base_class`;
   const prop = props[name];
