@@ -8198,7 +8198,7 @@
           ]
         },
         "customProperties": {
-          "--offcanvas-backdrop": "color-mix(in srgb, var(--clr-body) 45%, transparent)",
+          "--offcanvas-backdrop": "color-mix(in srgb, var(--clr-background) 45%, transparent)",
           "--offcanvas-background": "var(--clr-layer)",
           "--offcanvas-modal-width": "48rem",
           "--offcanvas-pane-width": "22.5rem"

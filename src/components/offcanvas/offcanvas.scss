@@ -30,8 +30,14 @@
     overscroll-behavior: contain;
     background-color: var(
       --offcanvas-backdrop,
-      color-mix(in srgb, var(--clr-body) 45%, transparent)
+      color-mix(in srgb, var(--clr-background) 45%, transparent)
     );
+    backdrop-filter: blur(3px);
+
+    @include motion-safe {
+      animation: offcanvas-backdrop-enter var(--mo-duration)
+        var(--mo-easing-enter);
+    }
   }
 }
 
@@ -42,7 +48,7 @@
   flex-direction: column;
   max-block-size: calc(100dvh - #{space(32)});
   box-shadow: 0 space(8) space(24)
-    color-mix(in srgb, var(--clr-body) 20%, transparent);
+    color-mix(in srgb, var(--clr-background) 40%, transparent);
 
   @include motion-safe {
     animation: offcanvas-enter var(--mo-duration) var(--mo-easing-enter);
@@ -167,5 +173,11 @@
   from {
     transform: var(--offcanvas-enter-transform);
     opacity: 0;
+  }
+}
+
+@keyframes offcanvas-backdrop-enter {
+  from {
+    backdrop-filter: blur(0);
   }
 }
