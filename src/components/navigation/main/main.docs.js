@@ -25,6 +25,15 @@ Use Social Navigation when the navigation landmark lists social profiles with te
 - Use Link Group for a short set of related destinations within a page section.
 - Use Social Navigation for links to an organization's social profiles.
 - Use Breadcrumbs to show the route back through the page's parent sections.
+- Use Section Navigation for sibling or child pages within one section.
+
+### Choose between Section Navigation, Main Navigation and Breadcrumbs
+
+| Need | Component |
+| --- | --- |
+| Find a sibling or child page in the current section. | Section Navigation |
+| Reach primary destinations from across the site. | Main Navigation |
+| See the current page’s ancestors and return to them. | Breadcrumbs |
 
 ## Anatomy & composition
 
