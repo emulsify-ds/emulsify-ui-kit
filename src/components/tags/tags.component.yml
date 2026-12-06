@@ -1,6 +1,6 @@
 $schema: https://git.drupalcode.org/project/drupal/-/raw/HEAD/core/assets/schemas/v1/metadata.schema.json
 name: Tags
-description: A short list of topic labels and links to related content.
+description: A short list of topic or status labels with optional links.
 group: Components
 status: stable
 libraryOverrides:
@@ -11,7 +11,7 @@ props:
     tags__items:
       type: [array, 'null']
       title: Tags
-      description: Tags in reading order, with optional destinations and color accents.
+      description: Tags in reading order, with optional destinations, accents, and statuses.
       default: []
       examples:
         - - title: Community
@@ -36,6 +36,11 @@ props:
             type: [string, 'null']
             title: Color accent
             description: One of primary, dark, yellow, green, or a CSS color for a custom tint.
+          status:
+            type: [string, 'null']
+            title: Status
+            description: Semantic status that takes precedence over color. The title describes the state.
+            enum: [neutral, info, success, warning, error, null]
         required: [title]
     tags__blockname:
       type: [string, 'null']

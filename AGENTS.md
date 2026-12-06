@@ -340,6 +340,8 @@ The global stylesheet establishes a root query container for standalone componen
 | `safe-map-get($map, $key, $label: 'value', $fn-name: 'safe-map-get')` | Look up a Sass map entry and raise a Sass error for a missing key or invalid map. |
 | `focus`, `focus-styles`, `visually-hidden` | Apply the shared solid focus outline, reuse its outline declarations, or hide content visually while keeping it available to assistive technology. |
 | `form-control`, `form-control-frame` | Style text fields, textareas, and selects. Use the frame mixin for an integrated label and its field to share the same fill, boundary, and outline transition. Use `--forms-control-border` to tune the boundary. |
+| `status-accent($type, $property)`, `$status-accents` | Assign a status accent to a component custom property. Use neutral, info, success, warning, and error. Neutral uses a transparent accent. |
+| `@base/_status.twig` → `icon(type)` | Resolve a status icon in Twig. Info uses `circle-info`, success `circle-check`, warning `triangle-exclamation`, and error `circle-exclamation`. Neutral emits an empty string. |
 | `motion-safe` | Apply movement or resizing only when the user expresses no reduced-motion preference. |
 | `transition($properties, $duration, $delay, $allow-discrete: false)` | Transition the listed properties with the standard curve. Only the properties that change geometry are gated by `motion-safe`. |
 | `transition-start($opacity: null, $translate: null, $scale: null)` | Set the first frame with `@starting-style`. Translation and scaling are gated by `motion-safe`. |
@@ -353,6 +355,10 @@ The global stylesheet establishes a root query container for standalone componen
 | `interactive-scale($scale: 1.1, $duration, $delay)` | Scale on hover and keyboard focus when motion is allowed. |
 
 Motion timing defaults to `var(--mo-duration)` and a zero delay. `--mo-easing` supplies the standard curve and `--mo-easing-enter` supplies the entrance curve. Waiting entrance states apply only when motion is allowed.
+
+Use the status vocabulary for platform messages, Tags, and form feedback. Pair status icons with readable text, keep labels translatable through component props, and draw the icon and text with the body or heading role. Use the status accent for decoration. [Status vocabulary](src/storybook/guides/Accessibility.mdx#show-status-without-relying-on-color)
+
+Use Announcement for published editorial notices. Normal, Important, and Emergency have fixed icons. Important and Emergency display translatable labels. Use `--clr-on-error` for text and icons on the Emergency surface. Emergency stays visible until the publisher removes it. [Announcement guidance](src/storybook/guides/Accessibility.mdx#publish-editorial-announcements)
 
 The generated token maps supply spacing, breakpoints, and typography. The global focus treatment uses `--clr-focus`. Container and Grid establish query containers on their outer and inner wrappers. Set `--content-width-narrow`, `--content-width`, `--content-width-wide`, or `--content-width-full` on a wrapper to scope Container's width. Scope `--grid-spacing` for a custom gap. [Base/Placement guide](src/storybook/guides/Placement.mdx)
 
@@ -416,7 +422,7 @@ Meet WCAG 2.2 AA and follow the WAI-ARIA Authoring Practices for interactive pat
 - Size interactive targets to at least 24 × 24 CSS pixels.
 - Keep content readable without JavaScript.
 - Use the Testing checklist under Accessibility in each component's Docs tab. Check keyboard operation, screen-reader names and states, reflow at 400% zoom, and contrast in light and dark.
-- Run `npm run a11y` to check the Storybook stories. The variants audit checks the dark variation of Components, Layout, and Examples stories, selected control configurations and interactive states in light and dark, and both variations of every named theme for textured Container and Banner and tinted Announcement. Keep `themeVariation` available as a story arg. Exercise interactive states and Drupal integrations with manual tests as well.
+- Run `npm run a11y` to check the Storybook stories. The variants audit checks the dark variation of Components, Layout, and Examples stories, selected control configurations and interactive states in light and dark, and both variations of every named theme for textured Container and Banner and Announcement's Important and Emergency types. Keep `themeVariation` available as a story arg. Exercise interactive states and Drupal integrations with manual tests as well.
 
 ## Browser support
 

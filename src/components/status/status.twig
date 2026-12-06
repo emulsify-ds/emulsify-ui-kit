@@ -17,6 +17,7 @@
  # - status__base_class: Optional BEM base class for the component.
  # - status__attributes: Attributes for the message wrapper.
  #}
+{% import '@base/_status.twig' as status_vocabulary %}
 {% set status__base_class = status__base_class|default('status') %}
 {% set type_labels = {
   info: status__info_label|default('Information'),
@@ -44,7 +45,7 @@
           {% set status__label_attributes = { class: bem('label', [], status__base_class) } %}
           <p {{ add_attributes(status__label_attributes) }}>
             {{ include('emulsify-ui-kit:icon', {
-              icon__name: urgent ? 'triangle-exclamation' : 'circle-info',
+              icon__name: status_vocabulary.icon(variant)|trim,
               icon__decorative: true,
               icon__blockname: status__base_class,
             }, with_context: false) }}

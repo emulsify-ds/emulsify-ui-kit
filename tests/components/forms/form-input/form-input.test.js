@@ -2,7 +2,10 @@
  * @file Tests the native markup and accessibility of Form Input.
  */
 
-import { createTwigTestRenderer } from '../../../helpers/twig.js';
+import {
+  createTwigTestRenderer,
+  readTwigAsset,
+} from '../../../helpers/twig.js';
 
 const { loadTemplate } = createTwigTestRenderer();
 const formInput = loadTemplate('emulsify-ui-kit:form-input');
@@ -51,6 +54,26 @@ test('names a field and connects its state, help, and error to the control', () 
     'Enter a complete email address.',
   ]);
 });
+
+test.each(['text', 'radios'])(
+  'renders the shared, decorative error symbol for a %s field',
+  (type) => {
+    const field = render({
+      form_input__type: type,
+      form_input__error: 'Choose an available option.',
+      form_input__options: [{ label: 'First', value: 'first' }],
+    });
+    const error = field.querySelector('.form-item--error-message');
+    const icon = error.querySelector('svg');
+    const path = readTwigAsset('@assets/icons/circle-exclamation.svg').match(
+      /<path d="([^"]+)"/u,
+    )[1];
+
+    expect(error.textContent.trim()).toBe('Choose an available option.');
+    expect(icon.getAttribute('aria-hidden')).toBe('true');
+    expect(icon.querySelector('path').getAttribute('d')).toBe(path);
+  },
+);
 
 test('adds decorative icons to semantic text, date, and time fields', () => {
   for (const type of [

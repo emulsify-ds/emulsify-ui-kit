@@ -24,26 +24,41 @@ const themeControls = createContainerThemeControls({
 const {
   announcement__heading,
   announcement__content,
-  announcement__variant,
-  announcement__show_icon,
-  announcement__icon,
+  announcement__type,
   announcement__dismiss_label,
+  announcement__remember_dismissal,
   announcement__ctas: actions,
   ...fixture
 } = argsFromSchema(schema.props);
 const appearance = { category: 'Appearance' };
 const content = { category: 'Content' };
 const behavior = { category: 'Behavior' };
-const iconLabels = {
-  'circle-info': 'Info',
-  'triangle-exclamation': 'Warning',
-  'star-solid': 'Star',
-};
+const canDismiss = { arg: 'announcement__type', neq: 'emergency' };
 
 export default {
   title: 'Components/Announcement',
   tags: ['autodocs'],
-  parameters: { docs },
+  parameters: {
+    docs,
+    percy: {
+      additionalSnapshots: [
+        {
+          name: 'Components/Announcement: Important',
+          args: { announcement__type: 'important' },
+        },
+        {
+          name: 'Components/Announcement: Emergency',
+          args: {
+            announcement__type: 'emergency',
+            announcement__heading: 'Leave the library now',
+            announcement__content:
+              'Use the nearest marked exit and follow instructions from staff.',
+            showPrimaryCta: false,
+          },
+        },
+      ],
+    },
+  },
   render: renderTwig(
     ({
       width,
@@ -59,6 +74,10 @@ export default {
         announcement__width: width,
         announcement__theme: theme,
         announcement__theme__variation: themeVariation,
+        announcement__id:
+          args.announcement__remember_dismissal === 'none'
+            ? fixture.announcement__id
+            : 'storybook-announcement',
         announcement__ctas: showPrimaryCta
           ? actions.slice(0, showSecondaryCta ? 2 : 1)
           : [],
@@ -68,35 +87,29 @@ export default {
     ...widthControls.args,
     ...themeControls.args,
     theme: 'pilot-light',
-    announcement__variant,
-    announcement__show_icon,
-    announcement__icon,
+    announcement__type,
     announcement__heading,
     announcement__content,
     showPrimaryCta: true,
     showSecondaryCta: false,
     announcement__dismissible: true,
     announcement__dismiss_label,
+    announcement__remember_dismissal,
   },
   argTypes: {
     ...widthControls.argTypes,
     ...themeControls.argTypes,
-    announcement__variant: {
-      name: 'Announcement Surface',
-      control: { type: 'select', labels: { default: 'Default', tint: 'Tint' } },
-      options: properties.announcement__variant.enum.filter(Boolean),
-      table: appearance,
-    },
-    announcement__show_icon: {
-      name: 'Show Icon',
-      control: 'boolean',
-      table: appearance,
-    },
-    announcement__icon: {
-      name: 'Icon',
-      control: { type: 'select', labels: iconLabels },
-      options: Object.keys(iconLabels),
-      if: { arg: 'announcement__show_icon', truthy: true },
+    announcement__type: {
+      name: 'Announcement Type',
+      control: {
+        type: 'select',
+        labels: {
+          normal: 'Normal',
+          important: 'Important',
+          emergency: 'Emergency',
+        },
+      },
+      options: properties.announcement__type.enum.filter(Boolean),
       table: appearance,
     },
     announcement__heading: {
@@ -123,12 +136,23 @@ export default {
     announcement__dismissible: {
       name: 'Dismissible',
       control: 'boolean',
+      if: canDismiss,
       table: behavior,
     },
     announcement__dismiss_label: {
       name: 'Dismiss Label',
       control: 'text',
-      if: { arg: 'announcement__dismissible', truthy: true },
+      if: canDismiss,
+      table: behavior,
+    },
+    announcement__remember_dismissal: {
+      name: 'Announcement Remember Dismissal',
+      control: {
+        type: 'select',
+        labels: { none: 'None', session: 'Session', local: 'Across Visits' },
+      },
+      options: properties.announcement__remember_dismissal.enum.filter(Boolean),
+      if: canDismiss,
       table: behavior,
     },
   },

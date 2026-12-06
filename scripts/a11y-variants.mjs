@@ -232,11 +232,13 @@ const storyStates = {
   },
 
   'components-announcement--announcement': [
-    ...themeNames.map((themeName) => ({
-      label: `${themeName} tint`,
-      args: `theme:${themeName};announcement__variant:tint`,
-      expected: `.js-announcement[data-announcement-variant="tint"][data-component-theme~="${themeName}"]`,
-    })),
+    ...themeNames.flatMap((themeName) =>
+      ['normal', 'important', 'emergency'].map((type) => ({
+        label: `${themeName} ${type}`,
+        args: `theme:${themeName};announcement__type:${type}`,
+        expected: `.js-announcement[data-announcement-type="${type}"][data-component-theme~="${themeName}"]${type === 'emergency' ? ':not(:has(.js-announcement__dismiss))' : ''}`,
+      })),
+    ),
     {
       label: 'dismissed',
       trigger: '.js-announcement__dismiss',
@@ -384,6 +386,11 @@ const storyStates = {
       label: 'color accents',
       args: 'showColorAccents:!true',
       expected: '.container:has(.tags [data-tag-color="primary"])',
+    },
+    {
+      label: 'statuses',
+      args: 'showStatuses:!true',
+      expected: '.container:has(.tags [data-tag-status="error"])',
     },
   ],
   'components-teaser--teaser': [

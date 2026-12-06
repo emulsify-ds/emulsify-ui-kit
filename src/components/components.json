@@ -383,7 +383,7 @@
             "null"
           ],
           "title": "Background",
-          "description": "Paint the active theme background on the section in the default surface style.",
+          "description": "Paint the active theme background on a normal announcement.",
           "required": false,
           "default": true
         },
@@ -444,9 +444,20 @@
             "null"
           ],
           "title": "Dismissible",
-          "description": "Offer a close button that hides the entire section when JavaScript is available.",
+          "description": "Offer a close button for a normal or important announcement when JavaScript is available.",
           "required": false,
           "default": false
+        },
+        {
+          "name": "announcement__emergency_label",
+          "type": [
+            "string",
+            "null"
+          ],
+          "title": "Emergency label",
+          "description": "Visible label for an emergency announcement.",
+          "required": false,
+          "default": "Emergency"
         },
         {
           "name": "announcement__heading",
@@ -475,17 +486,6 @@
           "default": 4
         },
         {
-          "name": "announcement__icon",
-          "type": [
-            "string",
-            "null"
-          ],
-          "title": "Icon",
-          "description": "Decorative icon from the icon library, shown in the tile.",
-          "required": false,
-          "default": "circle-info"
-        },
-        {
           "name": "announcement__id",
           "type": [
             "string",
@@ -498,6 +498,17 @@
           "default": null
         },
         {
+          "name": "announcement__important_label",
+          "type": [
+            "string",
+            "null"
+          ],
+          "title": "Important label",
+          "description": "Visible label for an important announcement.",
+          "required": false,
+          "default": "Important"
+        },
+        {
           "name": "announcement__modifiers",
           "type": [
             "array",
@@ -508,15 +519,21 @@
           "required": false
         },
         {
-          "name": "announcement__show_icon",
+          "name": "announcement__remember_dismissal",
           "type": [
-            "boolean",
+            "string",
             "null"
           ],
-          "title": "Show icon",
-          "description": "Show the decorative icon tile before the notice text.",
+          "title": "Remember dismissal",
+          "description": "Store dismissal of a normal or important announcement for the session or across visits. Requires an announcement ID.",
           "required": false,
-          "default": true
+          "enum": [
+            "none",
+            "session",
+            "local",
+            null
+          ],
+          "default": "none"
         },
         {
           "name": "announcement__spacing",
@@ -564,20 +581,21 @@
           "default": null
         },
         {
-          "name": "announcement__variant",
+          "name": "announcement__type",
           "type": [
             "string",
             "null"
           ],
-          "title": "Variant",
-          "description": "The theme background or a tint mixed with the theme link color.",
+          "title": "Type",
+          "description": "Normal notice, important notice with a warning tint, or an emergency alert on the error surface.",
           "required": false,
           "enum": [
-            "default",
-            "tint",
+            "normal",
+            "important",
+            "emergency",
             null
           ],
-          "default": "default"
+          "default": "normal"
         },
         {
           "name": "announcement__width",
@@ -614,28 +632,43 @@
           "announcement__content",
           "announcement__heading",
           "announcement__icon-tile",
-          "announcement__text"
+          "announcement__text",
+          "announcement__type-label"
         ],
         "modifiers": [],
         "dataAttributes": {
           "data-announcement-dismissible": [
             "true"
           ],
-          "data-announcement-variant": [
-            "default",
-            "tint"
+          "data-announcement-id": [],
+          "data-announcement-remember-dismissal": [
+            "local",
+            "none",
+            "session"
+          ],
+          "data-announcement-type": [
+            "emergency",
+            "important",
+            "normal"
           ],
           "data-component-bg": [
             "true"
+          ],
+          "data-cta-variant": [
+            "primary",
+            "secondary"
           ]
         },
         "customProperties": {
           "--announcement-accent": "var(--clr-link)",
           "--announcement-background": [
-            "color-mix(in srgb, var(--clr-link) 8%, var(--clr-background))",
+            "color-mix(in srgb, var(--announcement-accent) 8%, var(--clr-background))",
             "var(--clr-background)"
           ],
-          "--announcement-icon-color": "var(--clr-background)"
+          "--announcement-icon-color": [
+            "var(--clr-background)",
+            "var(--clr-body)"
+          ]
         },
         "hooks": [
           "js-announcement",
@@ -10382,7 +10415,7 @@
     {
       "name": "tags",
       "title": "Tags",
-      "description": "A short list of topic labels and links to related content.",
+      "description": "A short list of topic or status labels with optional links.",
       "group": "Components",
       "status": "stable",
       "path": "src/components/tags",
@@ -10435,7 +10468,7 @@
             "null"
           ],
           "title": "Tags",
-          "description": "Tags in reading order, with optional destinations and color accents.",
+          "description": "Tags in reading order, with optional destinations, accents, and statuses.",
           "required": false,
           "default": []
         },
@@ -10457,12 +10490,15 @@
           "description": "Replace the generated items with list-item markup."
         }
       ],
-      "includes": [],
+      "includes": [
+        "icon"
+      ],
       "behavior": "emulsifyTags",
       "docs": "src/components/tags/tags.docs.js",
       "styling": {
         "block": "tags",
         "elements": [
+          "tags__icon",
           "tags__item",
           "tags__link"
         ],
@@ -10474,7 +10510,14 @@
             "primary",
             "yellow"
           ],
-          "data-tag-custom-color": []
+          "data-tag-custom-color": [],
+          "data-tag-status": [
+            "error",
+            "info",
+            "neutral",
+            "success",
+            "warning"
+          ]
         },
         "customProperties": {
           "--tags-background": "color-mix(in srgb, var(--tags-accent, var(--clr-background)) 16%, var(--clr-background))",

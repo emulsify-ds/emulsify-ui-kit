@@ -40,7 +40,7 @@ Update bookmarks, embeds, and other links to renamed Storybook entries. Use labe
 | `layout-grid--focus` | `layout-grid--grid` with Grid Type set to Focus |
 | `layout-place-holder--place-holder` | `layout-placeholder--placeholder` |
 | `components-accordion--bulk-controls` | `components-accordion--accordion` with Show Expand/Collapse Controls on |
-| `components-announcement--basic`, `components-announcement--light`, `components-announcement--dark`, `components-announcement--no-icon`, `components-announcement--dismissible` | `components-announcement--announcement`. Use the theme, surface, icon, and Dismissible controls to select the view. |
+| `components-announcement--basic`, `components-announcement--light`, `components-announcement--dark`, `components-announcement--no-icon`, `components-announcement--dismissible` | `components-announcement--announcement`. Choose Announcement Type, theme, and dismissal for eligible notices. Each type supplies a fixed icon. |
 | `components-aside--default`, `components-aside--split-actions`, `components-aside--embedded` | `components-aside--aside`. Choose Split for Actions Placement or Div for Aside Element. For the embedded example, also turn off Show Label and Show Actions. |
 | `components-media-audio-player--audio-player`, `components-audio-player--with-transcript`, `components-audio-player--no-java-script` | `components-audio-player--audio-player`. Turn on Show Transcript Link or turn off Enhance With JavaScript. |
 | `components-banner--video`, `components-banner--copy-only` | `components-banner--banner` with Media Type set to Video or None |
@@ -303,6 +303,8 @@ The component Docs tab now calls this section **Integration**. The **Drupal** an
 | Prop | English default |
 | --- | --- |
 | `announcement__dismiss_label` | Dismiss announcement |
+| `announcement__emergency_label` | Emergency |
+| `announcement__important_label` | Important |
 | `aside__fallback_label` | Related information |
 | `audio_player__error_text` | Unable to load audio |
 | `audio_player__fallback_link_text` | Your browser does not support audio playback. Open the audio file. |
@@ -632,11 +634,15 @@ Pass a unique `banner__id` for a stable `#section-{id}` anchor and, when a headi
 
 - Replace `announcement__title` with `announcement__heading` and `announcement__heading__level` with the integer `announcement__heading_level`.
 - Replace `announcement__button_text` and `announcement__button_url` with the `content` and `url` fields in `announcement__ctas`. Replace `additional_attributes` with `announcement__attributes`.
-- Supply plain text in `announcement__content`. The decorative icon tile shows `circle-info` by default. Set `announcement__icon` to a different icon name or set `announcement__show_icon: false` to omit the tile.
-- Announcement is now a Container section with wide content (`announcement__width: 'wide'`), half spacing (`announcement__spacing: 'half'`), and a painted background (`announcement__bg_color: true`). Use `announcement__theme` and `announcement__theme__variation` to choose a theme or omit both to inherit the surrounding theme. Replace the `light` or `dark` variant with `announcement__variant: 'tint'` and the corresponding theme variation. Tint paints the section even when the background prop is false.
+- Supply plain text in `announcement__content`. Set `announcement__type` to `normal`, `important`, or `emergency`. Remove `announcement__icon` and `announcement__show_icon`. The types use `circle-info`, `triangle-exclamation`, and `circle-exclamation` respectively.
+- Announcement is now a Container section with wide content (`announcement__width: 'wide'`), half spacing (`announcement__spacing: 'half'`), and a painted background (`announcement__bg_color: true`). For an existing light or dark notice, use `announcement__theme__variation` with the corresponding theme. Omit both theme props to inherit the surrounding theme.
+- Replace `announcement__variant` and `announcement__status` with the editorial type. Use Normal for former default and tinted notices and for informational notices that do not require extra emphasis. Choose Important by editorial priority, such as a deadline or service interruption. Move an existing emergency variant to `announcement__type: 'emergency'`.
+- Translate the visible `announcement__important_label` and `announcement__emergency_label`. Remove the old info, success, warning, and error label props. Use Status for platform messages, including Drupal's messages block.
 - Pass an optional, unique `announcement__id` for the `#section-{id}` anchor and a heading-labelled section. Use `announcement__container__modifiers` to add Container modifiers alongside `announcement`.
-- `announcement__attributes`, `.js-announcement`, `data-announcement-variant`, and `data-announcement-dismissible` now belong to the outer section. Update selectors that previously expected the dismissal hook or data attributes on the same element as the `.announcement` BEM block. The inner element carries the BEM block, its modifiers, and `announcement__additional_classes`.
-- Set `announcement__dismissible: true` for the icon-only close button. Its accessible name joins `announcement__dismiss_label` with the heading. Dismissing hides the section for the current visit and moves focus to the next focusable element, or to the previous one when none follows.
+- `announcement__attributes`, `.js-announcement`, `data-announcement-type`, and `data-announcement-dismissible` belong to the outer section. Switch selectors from `data-announcement-variant` or `data-announcement-status` to `data-announcement-type` and from `.announcement__status-label` to `.announcement__type-label`. The inner element carries the BEM block, its modifiers, and `announcement__additional_classes`.
+- Set `announcement__dismissible: true` for the icon-only close button on Normal or Important. Its accessible name joins `announcement__dismiss_label` with the heading. By default, dismissal lasts for the current page load. Focus moves to the next focusable element, or to the previous one when none follows.
+- To remember dismissal for Normal or Important, pass a unique `announcement__id` and set `announcement__remember_dismissal` to `session` or `local`. Change the ID when the message changes so the updated notice appears.
+- Emergency remains visible until a publisher removes it. Its foreground uses the generated `--clr-on-error` role. Publish a site-wide notice above the Header or place a page or section notice alongside the affected content. Manage publishing dates and scope in the CMS.
 
 ### Stats Group
 
@@ -649,12 +655,14 @@ Pass a unique `banner__id` for a stable `#section-{id}` anchor and, when a headi
 
 - Rename `items` to `tags__items`, the `tags__items` block to `tags__items_content`, and `tags__addition_classes` to `tags__additional_classes`. Use `tags__base_class` to override the BEM block or `tags__additional_classes` to append classes.
 - Items keep `title`, `url`, and `color`. The color tints the background while text uses the active theme foreground. Use `.tags__link` for styling linked and static labels.
+- An item’s `status` takes precedence over `color`. Neutral has no icon or tint. Info, success, warning, and error use the shared icon and accent.
 
 ### Status
 
 - Pass Drupal's `message_list` as `status__messages` and any translated `status_headings` as `status__labels`. Use an array of messages for each type. The `status` key maps to success and `danger` maps to error.
 - Pass wrapper attributes as `status__attributes`. The `presentational` prop is removed. Update variant selectors from `.status--{type}` to `[data-status-type='{type}']`.
 - To offer a dismiss button per group, set `status__dismissible: true` and attach the component behavior with Drupal once.
+- Success uses `circle-check` in place of `circle-info`. Error uses `circle-exclamation` in place of `triangle-exclamation`. Use the new filenames if you override these icons by name.
 
 ### Table
 
@@ -762,6 +770,8 @@ Override `--accordion-rule-color` on the Accordion to customize its item rules. 
 - Set `search__action` and `search__input_name` to the route and query parameter used by your site. Pass a rendered Drupal form to `search__form_content` in place of overriding the old `header__search` block inside Search. Search keeps the form within its landmark at all widths.
 
 ### Forms
+
+- Field and fieldset errors use the shared `circle-exclamation` icon. Advisory warnings keep `triangle-exclamation`.
 
 - `forms.component.yml` defines the Forms SDC. Use Kitchen Sink Form to preview all controls together and the Form Inputs stories to browse individual fields. Pass fields and actions through `forms__fields_content` when using the native wrapper. Keep the wrapper supplied by Drupal for Form API forms.
 - The installed Forms templates no longer include `forms/textfields/textfields.twig`. Kitchen Sink Form composes the same partials as the Drupal field overrides. Forward each template’s attributes as a plain array in its prefixed prop, such as `input__attributes: attributes.toArray()` for `_input.twig`. The Forms Integration section lists the partials and their props.

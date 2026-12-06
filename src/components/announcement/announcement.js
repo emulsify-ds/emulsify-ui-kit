@@ -3,7 +3,10 @@
  * Drupal.behaviors uses the emulsify-announcement-dismiss once key to reveal
  * .js-announcement__dismiss controls and bind Enter, Space, and pointer
  * activation through native clicks. Dismissal hides the section from the
- * page and moves focus to an available control. Unload releases each button.
+ * page and moves focus to an available control. The data-announcement-id and
+ * data-announcement-remember-dismissal attributes opt in to storage.
+ * Sections with data-announcement-type="emergency" stay visible. Unload
+ * releases each button.
  */
 
 Drupal.behaviors.emulsifyAnnouncement =
@@ -66,13 +69,42 @@ Drupal.behaviors.emulsifyAnnouncement =
     }
 
     /**
+     * Checks remembered dismissal or records it when the visitor dismisses.
+     *
+     * @param {HTMLElement} announcement - Section configured for dismissal.
+     * @param {boolean} [write] - Whether to record dismissal instead of reading it.
+     * @returns {boolean} Whether storage remembers the dismissal or the click can hide the section.
+     */
+    function dismissalMemory(announcement, write = false) {
+      const { announcementId: id, announcementRememberDismissal: mode } =
+        announcement.dataset;
+      if (!id || (mode !== 'session' && mode !== 'local')) return write;
+
+      try {
+        const storage =
+          announcement.ownerDocument.defaultView[`${mode}Storage`];
+        const key = `emulsify-announcement:${id}`;
+        if (!write) return storage.getItem(key) === 'true';
+        storage.setItem(key, 'true');
+        return true;
+      } catch {
+        return false;
+      }
+    }
+
+    /**
      * Hides the announcement and restores the reader's place in the page.
      *
      * @param {MouseEvent} event - Native click from the dismiss button.
      */
     function dismissAnnouncement(event) {
       const announcement = event.currentTarget.closest('.js-announcement');
-      if (!announcement) return;
+      if (
+        !announcement ||
+        announcement.dataset.announcementType === 'emergency' ||
+        !dismissalMemory(announcement, true)
+      )
+        return;
       announcement.hidden = true;
       if (!announcement.isConnected) return;
 
@@ -106,7 +138,17 @@ Drupal.behaviors.emulsifyAnnouncement =
        */
       attach(context) {
         for (const button of once(behaviorId, buttonsIn(context))) {
-          if (!button.closest('.js-announcement')) continue;
+          const announcement = button.closest('.js-announcement');
+          if (
+            !announcement ||
+            announcement.dataset.announcementType === 'emergency'
+          ) {
+            continue;
+          }
+          if (dismissalMemory(announcement)) {
+            announcement.hidden = true;
+            continue;
+          }
           button.addEventListener('click', dismissAnnouncement);
           button.hidden = false;
         }

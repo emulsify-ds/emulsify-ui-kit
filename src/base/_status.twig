@@ -1,0 +1,10 @@
+{# Status symbols pair with visible, localized labels in the calling component. #}
+{%- macro icon(type) -%}
+  {%- set icons = {
+    info: 'circle-info',
+    success: 'circle-check',
+    warning: 'triangle-exclamation',
+    error: 'circle-exclamation',
+  } -%}
+  {{- icons[type]|default('') -}}
+{%- endmacro -%}

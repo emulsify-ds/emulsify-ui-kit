@@ -74,6 +74,17 @@ test('emits the scheme of every generated theme variation', () => {
 });
 
 test.each(palettes)(
+  '%s %s provides readable text on the emergency surface',
+  (_theme, _variation, palette) => {
+    const ratio = contrastRatio(palette['on-error'], palette.error);
+    assert.ok(
+      ratio >= 4.5,
+      `Text on error has ${ratio.toFixed(3)}:1 contrast.`,
+    );
+  },
+);
+
+test.each(palettes)(
   '%s %s preserves contrast on the plain and textured background',
   (_theme, _variation, palette) => {
     const { background, texture, link, focus } = palette;

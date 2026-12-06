@@ -315,6 +315,18 @@
           "description": "Icon - Chevron Right"
         },
         {
+          "name": "icon-circle-check",
+          "path": "./assets/icons/circle-check.svg",
+          "destinationPath": "./assets/icons/circle-check.svg",
+          "description": "Icon - Circle Check"
+        },
+        {
+          "name": "icon-circle-exclamation",
+          "path": "./assets/icons/circle-exclamation.svg",
+          "destinationPath": "./assets/icons/circle-exclamation.svg",
+          "description": "Icon - Circle Exclamation"
+        },
+        {
           "name": "icon-circle-info",
           "path": "./assets/icons/circle-info.svg",
           "destinationPath": "./assets/icons/circle-info.svg",
@@ -641,7 +653,7 @@
         {
           "name": "tags",
           "structure": "components",
-          "dependency": []
+          "dependency": ["icon"]
         },
         {
           "name": "teaser",

@@ -11,6 +11,8 @@ export default {
 
 Use a Callout to highlight a useful next step in a page.
 
+Use Announcement for time-sensitive editorial notices and Status for messages from the CMS or another platform.
+
 Use Text with Media when copy should sit alongside or wrap around a related image or video on wider containers.
 Use Media Box when a heading and introduction should sit above an image, video, or composed media.
 
@@ -23,15 +25,16 @@ Use Media Box when a heading and introduction should sit above an image, video, 
 ### When not to use
 
 - Use a plain link for a reference within a sentence.
-- Use Announcement for a temporary editorial notice, such as a service change.
-- Use Status for feedback after someone takes an action.
+- Use Announcement for a published notice about a temporary change, such as disrupted service.
+- Use Status for platform feedback after someone takes an action.
 
 ### Choose between Announcement, Status and Callout
 
 | Need | Component |
 | --- | --- |
-| Tell visitors about an editorial update, such as a service change. | Announcement |
-| Report the result of an operation, such as a save confirmation or an error. | Status |
+| Publish a time-sensitive editorial notice for a page or section. | Announcement |
+| Publish a notice across the site. | Announcement before the Header. Use Emergency for immediate action or safety information. |
+| Display platform messages, such as Drupal save confirmations or errors. | Status |
 | Give readers a clear next step with one or two prominent links. | Callout |
 
 ## Anatomy & composition

@@ -615,6 +615,36 @@ exports[`Base/Colors BluePlate 1`] = `
           class="sb-token-card"
         >
           <strong>
+            on-error
+          </strong>
+          <code>
+            #ffffff
+          </code>
+          <span
+            aria-hidden="true"
+            class="sb-token-preview sb-token-preview--color"
+            style="--sb-token-value: var(--clr-on-error)"
+          />
+          <span>
+            1.55:1 contrast
+          </span>
+          <button
+            aria-label="Copy var(--clr-on-error)"
+            class="js-copy-trigger sb-copy-trigger"
+            data-usage="var(--clr-on-error)"
+            type="button"
+          >
+            <code
+              class="sb-custom-property-name"
+            >
+              var(--clr-on-error)
+            </code>
+          </button>
+        </li>
+        <li
+          class="sb-token-card"
+        >
+          <strong>
             texture
           </strong>
           <code>
@@ -1034,6 +1064,36 @@ exports[`Base/Colors BluePlate 1`] = `
               class="sb-custom-property-name"
             >
               var(--clr-error)
+            </code>
+          </button>
+        </li>
+        <li
+          class="sb-token-card"
+        >
+          <strong>
+            on-error
+          </strong>
+          <code>
+            #ffffff
+          </code>
+          <span
+            aria-hidden="true"
+            class="sb-token-preview sb-token-preview--color"
+            style="--sb-token-value: var(--clr-on-error)"
+          />
+          <span>
+            7.00:1 contrast
+          </span>
+          <button
+            aria-label="Copy var(--clr-on-error)"
+            class="js-copy-trigger sb-copy-trigger"
+            data-usage="var(--clr-on-error)"
+            type="button"
+          >
+            <code
+              class="sb-custom-property-name"
+            >
+              var(--clr-on-error)
             </code>
           </button>
         </li>
@@ -1487,6 +1547,36 @@ exports[`Base/Colors CastIron 1`] = `
           class="sb-token-card"
         >
           <strong>
+            on-error
+          </strong>
+          <code>
+            #ffffff
+          </code>
+          <span
+            aria-hidden="true"
+            class="sb-token-preview sb-token-preview--color"
+            style="--sb-token-value: var(--clr-on-error)"
+          />
+          <span>
+            1.00:1 contrast
+          </span>
+          <button
+            aria-label="Copy var(--clr-on-error)"
+            class="js-copy-trigger sb-copy-trigger"
+            data-usage="var(--clr-on-error)"
+            type="button"
+          >
+            <code
+              class="sb-custom-property-name"
+            >
+              var(--clr-on-error)
+            </code>
+          </button>
+        </li>
+        <li
+          class="sb-token-card"
+        >
+          <strong>
             texture
           </strong>
           <code>
@@ -1906,6 +1996,36 @@ exports[`Base/Colors CastIron 1`] = `
               class="sb-custom-property-name"
             >
               var(--clr-error)
+            </code>
+          </button>
+        </li>
+        <li
+          class="sb-token-card"
+        >
+          <strong>
+            on-error
+          </strong>
+          <code>
+            #ffffff
+          </code>
+          <span
+            aria-hidden="true"
+            class="sb-token-preview sb-token-preview--color"
+            style="--sb-token-value: var(--clr-on-error)"
+          />
+          <span>
+            14.29:1 contrast
+          </span>
+          <button
+            aria-label="Copy var(--clr-on-error)"
+            class="js-copy-trigger sb-copy-trigger"
+            data-usage="var(--clr-on-error)"
+            type="button"
+          >
+            <code
+              class="sb-custom-property-name"
+            >
+              var(--clr-on-error)
             </code>
           </button>
         </li>
@@ -2359,6 +2479,36 @@ exports[`Base/Colors PilotLight 1`] = `
           class="sb-token-card"
         >
           <strong>
+            on-error
+          </strong>
+          <code>
+            #ffffff
+          </code>
+          <span
+            aria-hidden="true"
+            class="sb-token-preview sb-token-preview--color"
+            style="--sb-token-value: var(--clr-on-error)"
+          />
+          <span>
+            1.07:1 contrast
+          </span>
+          <button
+            aria-label="Copy var(--clr-on-error)"
+            class="js-copy-trigger sb-copy-trigger"
+            data-usage="var(--clr-on-error)"
+            type="button"
+          >
+            <code
+              class="sb-custom-property-name"
+            >
+              var(--clr-on-error)
+            </code>
+          </button>
+        </li>
+        <li
+          class="sb-token-card"
+        >
+          <strong>
             texture
           </strong>
           <code>
@@ -2778,6 +2928,36 @@ exports[`Base/Colors PilotLight 1`] = `
               class="sb-custom-property-name"
             >
               var(--clr-error)
+            </code>
+          </button>
+        </li>
+        <li
+          class="sb-token-card"
+        >
+          <strong>
+            on-error
+          </strong>
+          <code>
+            #ffffff
+          </code>
+          <span
+            aria-hidden="true"
+            class="sb-token-preview sb-token-preview--color"
+            style="--sb-token-value: var(--clr-on-error)"
+          />
+          <span>
+            16.85:1 contrast
+          </span>
+          <button
+            aria-label="Copy var(--clr-on-error)"
+            class="js-copy-trigger sb-copy-trigger"
+            data-usage="var(--clr-on-error)"
+            type="button"
+          >
+            <code
+              class="sb-custom-property-name"
+            >
+              var(--clr-on-error)
             </code>
           </button>
         </li>
@@ -3231,6 +3411,36 @@ exports[`Base/Colors SeaSalt 1`] = `
           class="sb-token-card"
         >
           <strong>
+            on-error
+          </strong>
+          <code>
+            #ffffff
+          </code>
+          <span
+            aria-hidden="true"
+            class="sb-token-preview sb-token-preview--color"
+            style="--sb-token-value: var(--clr-on-error)"
+          />
+          <span>
+            1.12:1 contrast
+          </span>
+          <button
+            aria-label="Copy var(--clr-on-error)"
+            class="js-copy-trigger sb-copy-trigger"
+            data-usage="var(--clr-on-error)"
+            type="button"
+          >
+            <code
+              class="sb-custom-property-name"
+            >
+              var(--clr-on-error)
+            </code>
+          </button>
+        </li>
+        <li
+          class="sb-token-card"
+        >
+          <strong>
             texture
           </strong>
           <code>
@@ -3650,6 +3860,36 @@ exports[`Base/Colors SeaSalt 1`] = `
               class="sb-custom-property-name"
             >
               var(--clr-error)
+            </code>
+          </button>
+        </li>
+        <li
+          class="sb-token-card"
+        >
+          <strong>
+            on-error
+          </strong>
+          <code>
+            #ffffff
+          </code>
+          <span
+            aria-hidden="true"
+            class="sb-token-preview sb-token-preview--color"
+            style="--sb-token-value: var(--clr-on-error)"
+          />
+          <span>
+            11.14:1 contrast
+          </span>
+          <button
+            aria-label="Copy var(--clr-on-error)"
+            class="js-copy-trigger sb-copy-trigger"
+            data-usage="var(--clr-on-error)"
+            type="button"
+          >
+            <code
+              class="sb-custom-property-name"
+            >
+              var(--clr-on-error)
             </code>
           </button>
         </li>
@@ -9302,7 +9542,7 @@ exports[`Components/Forms/Kitchen Sink Form KitchenSinkForm 1`] = `
                     viewBox="0 -960 960 960"
                   >
                     <path
-                      d="m40-120 440-760 440 760H40Zm138-80h604L480-720 178-200Zm302-40q17 0 28.5-11.5T520-280q0-17-11.5-28.5T480-320q-17 0-28.5 11.5T440-280q0 17 11.5 28.5T480-240Zm-40-120h80v-200h-80v200Zm40-100Z"
+                      d="M480-280q17 0 28.5-11.5T520-320q0-17-11.5-28.5T480-360q-17 0-28.5 11.5T440-320q0 17 11.5 28.5T480-280Zm-40-160h80v-240h-80v240Zm40 360q-83 0-156-31.5T197-197q-54-54-85.5-127T80-480q0-83 31.5-156T197-763q54-54 127-85.5T480-880q83 0 156 31.5T763-763q54 54 85.5 127T880-480q0 83-31.5 156T763-197q-54 54-127 85.5T480-80Zm0-80q134 0 227-93t93-227q0-134-93-227t-227-93q-134 0-227 93t-93 227q0 134 93 227t227 93Zm0-320Z"
                     />
                   </svg>
                   <div>
@@ -9357,7 +9597,7 @@ exports[`Components/Forms/Kitchen Sink Form KitchenSinkForm 1`] = `
                     viewBox="0 -960 960 960"
                   >
                     <path
-                      d="m40-120 440-760 440 760H40Zm138-80h604L480-720 178-200Zm302-40q17 0 28.5-11.5T520-280q0-17-11.5-28.5T480-320q-17 0-28.5 11.5T440-280q0 17 11.5 28.5T480-240Zm-40-120h80v-200h-80v200Zm40-100Z"
+                      d="M480-280q17 0 28.5-11.5T520-320q0-17-11.5-28.5T480-360q-17 0-28.5 11.5T440-320q0 17 11.5 28.5T480-280Zm-40-160h80v-240h-80v240Zm40 360q-83 0-156-31.5T197-197q-54-54-85.5-127T80-480q0-83 31.5-156T197-763q54-54 127-85.5T480-880q83 0 156 31.5T763-763q54 54 85.5 127T880-480q0 83-31.5 156T763-197q-54 54-127 85.5T480-80Zm0-80q134 0 227-93t93-227q0-134-93-227t-227-93q-134 0-227 93t-93 227q0 134 93 227t227 93Zm0-320Z"
                     />
                   </svg>
                   <div>
@@ -22759,7 +22999,7 @@ exports[`src/components/announcement/announcement.component.yml CMS attributes 1
   <section
     class="container container--announcement container--with-bg contextual-region js-announcement js-container"
     data-align-container-intro="left"
-    data-announcement-variant="default"
+    data-announcement-type="normal"
     data-cms-region="provided"
     data-component-alignment="center"
     data-component-bg="true"
@@ -22841,7 +23081,7 @@ exports[`src/components/announcement/announcement.component.yml announcement__he
   <section
     class="container container--announcement container--with-bg js-announcement js-container"
     data-align-container-intro="left"
-    data-announcement-variant="default"
+    data-announcement-type="normal"
     data-component-alignment="center"
     data-component-bg="true"
     data-component-layout="stacked"
@@ -22921,7 +23161,7 @@ exports[`src/components/announcement/announcement.component.yml announcement__he
   <section
     class="container container--announcement container--with-bg js-announcement js-container"
     data-align-container-intro="left"
-    data-announcement-variant="default"
+    data-announcement-type="normal"
     data-component-alignment="center"
     data-component-bg="true"
     data-component-layout="stacked"
@@ -23001,7 +23241,7 @@ exports[`src/components/announcement/announcement.component.yml announcement__he
   <section
     class="container container--announcement container--with-bg js-announcement js-container"
     data-align-container-intro="left"
-    data-announcement-variant="default"
+    data-announcement-type="normal"
     data-component-alignment="center"
     data-component-bg="true"
     data-component-layout="stacked"
@@ -23081,7 +23321,7 @@ exports[`src/components/announcement/announcement.component.yml announcement__he
   <section
     class="container container--announcement container--with-bg js-announcement js-container"
     data-align-container-intro="left"
-    data-announcement-variant="default"
+    data-announcement-type="normal"
     data-component-alignment="center"
     data-component-bg="true"
     data-component-layout="stacked"
@@ -23161,7 +23401,7 @@ exports[`src/components/announcement/announcement.component.yml announcement__he
   <section
     class="container container--announcement container--with-bg js-announcement js-container"
     data-align-container-intro="left"
-    data-announcement-variant="default"
+    data-announcement-type="normal"
     data-component-alignment="center"
     data-component-bg="true"
     data-component-layout="stacked"
@@ -23241,7 +23481,327 @@ exports[`src/components/announcement/announcement.component.yml announcement__he
   <section
     class="container container--announcement container--with-bg js-announcement js-container"
     data-align-container-intro="left"
-    data-announcement-variant="default"
+    data-announcement-type="normal"
+    data-component-alignment="center"
+    data-component-bg="true"
+    data-component-layout="stacked"
+    data-component-spacing="half"
+    data-component-style="none"
+    data-component-width="wide"
+  >
+    <div
+      class="container__inner"
+    >
+      <div
+        class="announcement"
+      >
+        <div
+          class="announcement__icon-tile"
+        >
+          <svg
+            aria-hidden="true"
+            class="announcement__icon icon"
+            focusable="false"
+            viewBox="0 -960 960 960"
+          >
+            <path
+              d="M440-280h80v-240h-80v240Zm40-320q17 0 28.5-11.5T520-640q0-17-11.5-28.5T480-680q-17 0-28.5 11.5T440-640q0 17 11.5 28.5T480-600Zm0 520q-83 0-156-31.5T197-197q-54-54-85.5-127T80-480q0-83 31.5-156T197-763q54-54 127-85.5T480-880q83 0 156 31.5T763-763q54 54 85.5 127T880-480q0 83-31.5 156T763-197q-54 54-127 85.5T480-80Zm0-80q134 0 227-93t93-227q0-134-93-227t-227-93q-134 0-227 93t-93 227q0 134 93 227t227 93Zm0-320Z"
+            />
+          </svg>
+        </div>
+        <div
+          class="announcement__text"
+        >
+          <h4
+            class="announcement__heading announcement__heading--h4 heading"
+            data-heading-style="h4"
+          >
+            Library hours are changing
+          </h4>
+          <p
+            class="announcement__content"
+          >
+            Starting Monday, the library will close at 6 p.m.
+          </p>
+        </div>
+        <div
+          class="announcement__actions"
+        >
+          <a
+            class="cta cta--primary"
+            data-cta-variant="primary"
+            href="/library/hours"
+          >
+            <span
+              class="cta__label"
+            >
+              Check opening hours
+            </span>
+          </a>
+          <a
+            class="cta cta--secondary"
+            data-cta-variant="secondary"
+            href="/library/contact"
+          >
+            <span
+              class="cta__label"
+            >
+              Contact the library
+            </span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+</DocumentFragment>
+`;
+
+exports[`src/components/announcement/announcement.component.yml announcement__remember_dismissal = "local" 1`] = `
+<DocumentFragment>
+  <section
+    class="container container--announcement container--with-bg js-announcement js-container"
+    data-align-container-intro="left"
+    data-announcement-type="normal"
+    data-component-alignment="center"
+    data-component-bg="true"
+    data-component-layout="stacked"
+    data-component-spacing="half"
+    data-component-style="none"
+    data-component-width="wide"
+  >
+    <div
+      class="container__inner"
+    >
+      <div
+        class="announcement"
+      >
+        <div
+          class="announcement__icon-tile"
+        >
+          <svg
+            aria-hidden="true"
+            class="announcement__icon icon"
+            focusable="false"
+            viewBox="0 -960 960 960"
+          >
+            <path
+              d="M440-280h80v-240h-80v240Zm40-320q17 0 28.5-11.5T520-640q0-17-11.5-28.5T480-680q-17 0-28.5 11.5T440-640q0 17 11.5 28.5T480-600Zm0 520q-83 0-156-31.5T197-197q-54-54-85.5-127T80-480q0-83 31.5-156T197-763q54-54 127-85.5T480-880q83 0 156 31.5T763-763q54 54 85.5 127T880-480q0 83-31.5 156T763-197q-54 54-127 85.5T480-80Zm0-80q134 0 227-93t93-227q0-134-93-227t-227-93q-134 0-227 93t-93 227q0 134 93 227t227 93Zm0-320Z"
+            />
+          </svg>
+        </div>
+        <div
+          class="announcement__text"
+        >
+          <h4
+            class="announcement__heading announcement__heading--h4 heading"
+            data-heading-style="h4"
+          >
+            Library hours are changing
+          </h4>
+          <p
+            class="announcement__content"
+          >
+            Starting Monday, the library will close at 6 p.m.
+          </p>
+        </div>
+        <div
+          class="announcement__actions"
+        >
+          <a
+            class="cta cta--primary"
+            data-cta-variant="primary"
+            href="/library/hours"
+          >
+            <span
+              class="cta__label"
+            >
+              Check opening hours
+            </span>
+          </a>
+          <a
+            class="cta cta--secondary"
+            data-cta-variant="secondary"
+            href="/library/contact"
+          >
+            <span
+              class="cta__label"
+            >
+              Contact the library
+            </span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+</DocumentFragment>
+`;
+
+exports[`src/components/announcement/announcement.component.yml announcement__remember_dismissal = "none" 1`] = `
+<DocumentFragment>
+  <section
+    class="container container--announcement container--with-bg js-announcement js-container"
+    data-align-container-intro="left"
+    data-announcement-type="normal"
+    data-component-alignment="center"
+    data-component-bg="true"
+    data-component-layout="stacked"
+    data-component-spacing="half"
+    data-component-style="none"
+    data-component-width="wide"
+  >
+    <div
+      class="container__inner"
+    >
+      <div
+        class="announcement"
+      >
+        <div
+          class="announcement__icon-tile"
+        >
+          <svg
+            aria-hidden="true"
+            class="announcement__icon icon"
+            focusable="false"
+            viewBox="0 -960 960 960"
+          >
+            <path
+              d="M440-280h80v-240h-80v240Zm40-320q17 0 28.5-11.5T520-640q0-17-11.5-28.5T480-680q-17 0-28.5 11.5T440-640q0 17 11.5 28.5T480-600Zm0 520q-83 0-156-31.5T197-197q-54-54-85.5-127T80-480q0-83 31.5-156T197-763q54-54 127-85.5T480-880q83 0 156 31.5T763-763q54 54 85.5 127T880-480q0 83-31.5 156T763-197q-54 54-127 85.5T480-80Zm0-80q134 0 227-93t93-227q0-134-93-227t-227-93q-134 0-227 93t-93 227q0 134 93 227t227 93Zm0-320Z"
+            />
+          </svg>
+        </div>
+        <div
+          class="announcement__text"
+        >
+          <h4
+            class="announcement__heading announcement__heading--h4 heading"
+            data-heading-style="h4"
+          >
+            Library hours are changing
+          </h4>
+          <p
+            class="announcement__content"
+          >
+            Starting Monday, the library will close at 6 p.m.
+          </p>
+        </div>
+        <div
+          class="announcement__actions"
+        >
+          <a
+            class="cta cta--primary"
+            data-cta-variant="primary"
+            href="/library/hours"
+          >
+            <span
+              class="cta__label"
+            >
+              Check opening hours
+            </span>
+          </a>
+          <a
+            class="cta cta--secondary"
+            data-cta-variant="secondary"
+            href="/library/contact"
+          >
+            <span
+              class="cta__label"
+            >
+              Contact the library
+            </span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+</DocumentFragment>
+`;
+
+exports[`src/components/announcement/announcement.component.yml announcement__remember_dismissal = "session" 1`] = `
+<DocumentFragment>
+  <section
+    class="container container--announcement container--with-bg js-announcement js-container"
+    data-align-container-intro="left"
+    data-announcement-type="normal"
+    data-component-alignment="center"
+    data-component-bg="true"
+    data-component-layout="stacked"
+    data-component-spacing="half"
+    data-component-style="none"
+    data-component-width="wide"
+  >
+    <div
+      class="container__inner"
+    >
+      <div
+        class="announcement"
+      >
+        <div
+          class="announcement__icon-tile"
+        >
+          <svg
+            aria-hidden="true"
+            class="announcement__icon icon"
+            focusable="false"
+            viewBox="0 -960 960 960"
+          >
+            <path
+              d="M440-280h80v-240h-80v240Zm40-320q17 0 28.5-11.5T520-640q0-17-11.5-28.5T480-680q-17 0-28.5 11.5T440-640q0 17 11.5 28.5T480-600Zm0 520q-83 0-156-31.5T197-197q-54-54-85.5-127T80-480q0-83 31.5-156T197-763q54-54 127-85.5T480-880q83 0 156 31.5T763-763q54 54 85.5 127T880-480q0 83-31.5 156T763-197q-54 54-127 85.5T480-80Zm0-80q134 0 227-93t93-227q0-134-93-227t-227-93q-134 0-227 93t-93 227q0 134 93 227t227 93Zm0-320Z"
+            />
+          </svg>
+        </div>
+        <div
+          class="announcement__text"
+        >
+          <h4
+            class="announcement__heading announcement__heading--h4 heading"
+            data-heading-style="h4"
+          >
+            Library hours are changing
+          </h4>
+          <p
+            class="announcement__content"
+          >
+            Starting Monday, the library will close at 6 p.m.
+          </p>
+        </div>
+        <div
+          class="announcement__actions"
+        >
+          <a
+            class="cta cta--primary"
+            data-cta-variant="primary"
+            href="/library/hours"
+          >
+            <span
+              class="cta__label"
+            >
+              Check opening hours
+            </span>
+          </a>
+          <a
+            class="cta cta--secondary"
+            data-cta-variant="secondary"
+            href="/library/contact"
+          >
+            <span
+              class="cta__label"
+            >
+              Contact the library
+            </span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+</DocumentFragment>
+`;
+
+exports[`src/components/announcement/announcement.component.yml announcement__remember_dismissal = null 1`] = `
+<DocumentFragment>
+  <section
+    class="container container--announcement container--with-bg js-announcement js-container"
+    data-align-container-intro="left"
+    data-announcement-type="normal"
     data-component-alignment="center"
     data-component-bg="true"
     data-component-layout="stacked"
@@ -23321,7 +23881,7 @@ exports[`src/components/announcement/announcement.component.yml announcement__th
   <section
     class="container container--announcement container--with-bg js-announcement js-container"
     data-align-container-intro="left"
-    data-announcement-variant="default"
+    data-announcement-type="normal"
     data-component-alignment="center"
     data-component-bg="true"
     data-component-layout="stacked"
@@ -23402,7 +23962,7 @@ exports[`src/components/announcement/announcement.component.yml announcement__th
   <section
     class="container container--announcement container--with-bg js-announcement js-container"
     data-align-container-intro="left"
-    data-announcement-variant="default"
+    data-announcement-type="normal"
     data-component-alignment="center"
     data-component-bg="true"
     data-component-layout="stacked"
@@ -23483,7 +24043,7 @@ exports[`src/components/announcement/announcement.component.yml announcement__th
   <section
     class="container container--announcement container--with-bg js-announcement js-container"
     data-align-container-intro="left"
-    data-announcement-variant="default"
+    data-announcement-type="normal"
     data-component-alignment="center"
     data-component-bg="true"
     data-component-layout="stacked"
@@ -23564,7 +24124,7 @@ exports[`src/components/announcement/announcement.component.yml announcement__th
   <section
     class="container container--announcement container--with-bg js-announcement js-container"
     data-align-container-intro="left"
-    data-announcement-variant="default"
+    data-announcement-type="normal"
     data-component-alignment="center"
     data-component-bg="true"
     data-component-layout="stacked"
@@ -23645,7 +24205,7 @@ exports[`src/components/announcement/announcement.component.yml announcement__th
   <section
     class="container container--announcement container--with-bg js-announcement js-container"
     data-align-container-intro="left"
-    data-announcement-variant="default"
+    data-announcement-type="normal"
     data-component-alignment="center"
     data-component-bg="true"
     data-component-layout="stacked"
@@ -23725,7 +24285,7 @@ exports[`src/components/announcement/announcement.component.yml announcement__th
   <section
     class="container container--announcement container--with-bg js-announcement js-container"
     data-align-container-intro="left"
-    data-announcement-variant="default"
+    data-announcement-type="normal"
     data-component-alignment="center"
     data-component-bg="true"
     data-component-layout="stacked"
@@ -23806,7 +24366,7 @@ exports[`src/components/announcement/announcement.component.yml announcement__th
   <section
     class="container container--announcement container--with-bg js-announcement js-container"
     data-align-container-intro="left"
-    data-announcement-variant="default"
+    data-announcement-type="normal"
     data-component-alignment="center"
     data-component-bg="true"
     data-component-layout="stacked"
@@ -23887,7 +24447,7 @@ exports[`src/components/announcement/announcement.component.yml announcement__th
   <section
     class="container container--announcement container--with-bg js-announcement js-container"
     data-align-container-intro="left"
-    data-announcement-variant="default"
+    data-announcement-type="normal"
     data-component-alignment="center"
     data-component-bg="true"
     data-component-layout="stacked"
@@ -23962,12 +24522,182 @@ exports[`src/components/announcement/announcement.component.yml announcement__th
 </DocumentFragment>
 `;
 
-exports[`src/components/announcement/announcement.component.yml announcement__variant = "default" 1`] = `
+exports[`src/components/announcement/announcement.component.yml announcement__type = "emergency" 1`] = `
 <DocumentFragment>
   <section
     class="container container--announcement container--with-bg js-announcement js-container"
     data-align-container-intro="left"
-    data-announcement-variant="default"
+    data-announcement-type="emergency"
+    data-component-alignment="center"
+    data-component-bg="true"
+    data-component-layout="stacked"
+    data-component-spacing="half"
+    data-component-style="none"
+    data-component-width="wide"
+  >
+    <div
+      class="container__inner"
+    >
+      <div
+        class="announcement"
+      >
+        <div
+          class="announcement__icon-tile"
+        >
+          <svg
+            aria-hidden="true"
+            class="announcement__icon icon"
+            focusable="false"
+            viewBox="0 -960 960 960"
+          >
+            <path
+              d="M480-280q17 0 28.5-11.5T520-320q0-17-11.5-28.5T480-360q-17 0-28.5 11.5T440-320q0 17 11.5 28.5T480-280Zm-40-160h80v-240h-80v240Zm40 360q-83 0-156-31.5T197-197q-54-54-85.5-127T80-480q0-83 31.5-156T197-763q54-54 127-85.5T480-880q83 0 156 31.5T763-763q54 54 85.5 127T880-480q0 83-31.5 156T763-197q-54 54-127 85.5T480-80Zm0-80q134 0 227-93t93-227q0-134-93-227t-227-93q-134 0-227 93t-93 227q0 134 93 227t227 93Zm0-320Z"
+            />
+          </svg>
+        </div>
+        <div
+          class="announcement__text"
+        >
+          <p
+            class="announcement__type-label"
+          >
+            Emergency
+          </p>
+          <h4
+            class="announcement__heading announcement__heading--h4 heading"
+            data-heading-style="h4"
+          >
+            Library hours are changing
+          </h4>
+          <p
+            class="announcement__content"
+          >
+            Starting Monday, the library will close at 6 p.m.
+          </p>
+        </div>
+        <div
+          class="announcement__actions"
+        >
+          <a
+            class="cta cta--primary"
+            data-cta-variant="primary"
+            href="/library/hours"
+          >
+            <span
+              class="cta__label"
+            >
+              Check opening hours
+            </span>
+          </a>
+          <a
+            class="cta cta--secondary"
+            data-cta-variant="secondary"
+            href="/library/contact"
+          >
+            <span
+              class="cta__label"
+            >
+              Contact the library
+            </span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+</DocumentFragment>
+`;
+
+exports[`src/components/announcement/announcement.component.yml announcement__type = "important" 1`] = `
+<DocumentFragment>
+  <section
+    class="container container--announcement container--with-bg js-announcement js-container"
+    data-align-container-intro="left"
+    data-announcement-type="important"
+    data-component-alignment="center"
+    data-component-bg="true"
+    data-component-layout="stacked"
+    data-component-spacing="half"
+    data-component-style="none"
+    data-component-width="wide"
+  >
+    <div
+      class="container__inner"
+    >
+      <div
+        class="announcement"
+      >
+        <div
+          class="announcement__icon-tile"
+        >
+          <svg
+            aria-hidden="true"
+            class="announcement__icon icon"
+            focusable="false"
+            viewBox="0 -960 960 960"
+          >
+            <path
+              d="m40-120 440-760 440 760H40Zm138-80h604L480-720 178-200Zm302-40q17 0 28.5-11.5T520-280q0-17-11.5-28.5T480-320q-17 0-28.5 11.5T440-280q0 17 11.5 28.5T480-240Zm-40-120h80v-200h-80v200Zm40-100Z"
+            />
+          </svg>
+        </div>
+        <div
+          class="announcement__text"
+        >
+          <p
+            class="announcement__type-label"
+          >
+            Important
+          </p>
+          <h4
+            class="announcement__heading announcement__heading--h4 heading"
+            data-heading-style="h4"
+          >
+            Library hours are changing
+          </h4>
+          <p
+            class="announcement__content"
+          >
+            Starting Monday, the library will close at 6 p.m.
+          </p>
+        </div>
+        <div
+          class="announcement__actions"
+        >
+          <a
+            class="cta cta--primary"
+            data-cta-variant="primary"
+            href="/library/hours"
+          >
+            <span
+              class="cta__label"
+            >
+              Check opening hours
+            </span>
+          </a>
+          <a
+            class="cta cta--secondary"
+            data-cta-variant="secondary"
+            href="/library/contact"
+          >
+            <span
+              class="cta__label"
+            >
+              Contact the library
+            </span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+</DocumentFragment>
+`;
+
+exports[`src/components/announcement/announcement.component.yml announcement__type = "normal" 1`] = `
+<DocumentFragment>
+  <section
+    class="container container--announcement container--with-bg js-announcement js-container"
+    data-align-container-intro="left"
+    data-announcement-type="normal"
     data-component-alignment="center"
     data-component-bg="true"
     data-component-layout="stacked"
@@ -24042,92 +24772,12 @@ exports[`src/components/announcement/announcement.component.yml announcement__va
 </DocumentFragment>
 `;
 
-exports[`src/components/announcement/announcement.component.yml announcement__variant = "tint" 1`] = `
+exports[`src/components/announcement/announcement.component.yml announcement__type = null 1`] = `
 <DocumentFragment>
   <section
     class="container container--announcement container--with-bg js-announcement js-container"
     data-align-container-intro="left"
-    data-announcement-variant="tint"
-    data-component-alignment="center"
-    data-component-bg="true"
-    data-component-layout="stacked"
-    data-component-spacing="half"
-    data-component-style="none"
-    data-component-width="wide"
-  >
-    <div
-      class="container__inner"
-    >
-      <div
-        class="announcement"
-      >
-        <div
-          class="announcement__icon-tile"
-        >
-          <svg
-            aria-hidden="true"
-            class="announcement__icon icon"
-            focusable="false"
-            viewBox="0 -960 960 960"
-          >
-            <path
-              d="M440-280h80v-240h-80v240Zm40-320q17 0 28.5-11.5T520-640q0-17-11.5-28.5T480-680q-17 0-28.5 11.5T440-640q0 17 11.5 28.5T480-600Zm0 520q-83 0-156-31.5T197-197q-54-54-85.5-127T80-480q0-83 31.5-156T197-763q54-54 127-85.5T480-880q83 0 156 31.5T763-763q54 54 85.5 127T880-480q0 83-31.5 156T763-197q-54 54-127 85.5T480-80Zm0-80q134 0 227-93t93-227q0-134-93-227t-227-93q-134 0-227 93t-93 227q0 134 93 227t227 93Zm0-320Z"
-            />
-          </svg>
-        </div>
-        <div
-          class="announcement__text"
-        >
-          <h4
-            class="announcement__heading announcement__heading--h4 heading"
-            data-heading-style="h4"
-          >
-            Library hours are changing
-          </h4>
-          <p
-            class="announcement__content"
-          >
-            Starting Monday, the library will close at 6 p.m.
-          </p>
-        </div>
-        <div
-          class="announcement__actions"
-        >
-          <a
-            class="cta cta--primary"
-            data-cta-variant="primary"
-            href="/library/hours"
-          >
-            <span
-              class="cta__label"
-            >
-              Check opening hours
-            </span>
-          </a>
-          <a
-            class="cta cta--secondary"
-            data-cta-variant="secondary"
-            href="/library/contact"
-          >
-            <span
-              class="cta__label"
-            >
-              Contact the library
-            </span>
-          </a>
-        </div>
-      </div>
-    </div>
-  </section>
-</DocumentFragment>
-`;
-
-exports[`src/components/announcement/announcement.component.yml announcement__variant = null 1`] = `
-<DocumentFragment>
-  <section
-    class="container container--announcement container--with-bg js-announcement js-container"
-    data-align-container-intro="left"
-    data-announcement-variant="default"
+    data-announcement-type="normal"
     data-component-alignment="center"
     data-component-bg="true"
     data-component-layout="stacked"
@@ -24207,7 +24857,7 @@ exports[`src/components/announcement/announcement.component.yml announcement__wi
   <section
     class="container container--announcement container--with-bg js-announcement js-container"
     data-align-container-intro="left"
-    data-announcement-variant="default"
+    data-announcement-type="normal"
     data-component-alignment="center"
     data-component-bg="true"
     data-component-layout="stacked"
@@ -24287,7 +24937,7 @@ exports[`src/components/announcement/announcement.component.yml announcement__wi
   <section
     class="container container--announcement container--with-bg js-announcement js-container"
     data-align-container-intro="left"
-    data-announcement-variant="default"
+    data-announcement-type="normal"
     data-component-alignment="center"
     data-component-bg="true"
     data-component-layout="stacked"
@@ -24367,7 +25017,7 @@ exports[`src/components/announcement/announcement.component.yml announcement__wi
   <section
     class="container container--announcement container--with-bg js-announcement js-container"
     data-align-container-intro="left"
-    data-announcement-variant="default"
+    data-announcement-type="normal"
     data-component-alignment="center"
     data-component-bg="true"
     data-component-layout="stacked"
@@ -24447,7 +25097,7 @@ exports[`src/components/announcement/announcement.component.yml announcement__wi
   <section
     class="container container--announcement container--with-bg js-announcement js-container"
     data-align-container-intro="left"
-    data-announcement-variant="default"
+    data-announcement-type="normal"
     data-component-alignment="center"
     data-component-bg="true"
     data-component-layout="stacked"
@@ -24527,7 +25177,7 @@ exports[`src/components/announcement/announcement.component.yml announcement__wi
   <section
     class="container container--announcement container--with-bg js-announcement js-container"
     data-align-container-intro="left"
-    data-announcement-variant="default"
+    data-announcement-type="normal"
     data-component-alignment="center"
     data-component-bg="true"
     data-component-layout="stacked"
@@ -24607,7 +25257,7 @@ exports[`src/components/announcement/announcement.component.yml base_class = ren
   <section
     class="container container--announcement container--with-bg js-announcement js-container"
     data-align-container-intro="left"
-    data-announcement-variant="default"
+    data-announcement-type="normal"
     data-component-alignment="center"
     data-component-bg="true"
     data-component-layout="stacked"
@@ -24687,7 +25337,7 @@ exports[`src/components/announcement/announcement.component.yml blockname = pare
   <section
     class="container container--announcement container--with-bg js-announcement js-container"
     data-align-container-intro="left"
-    data-announcement-variant="default"
+    data-announcement-type="normal"
     data-component-alignment="center"
     data-component-bg="true"
     data-component-layout="stacked"
@@ -24767,7 +25417,7 @@ exports[`src/components/announcement/announcement.component.yml schema args 1`] 
   <section
     class="container container--announcement container--with-bg js-announcement js-container"
     data-align-container-intro="left"
-    data-announcement-variant="default"
+    data-announcement-type="normal"
     data-component-alignment="center"
     data-component-bg="true"
     data-component-layout="stacked"
@@ -85460,7 +86110,7 @@ exports[`src/components/status/status.component.yml CMS attributes 1`] = `
             viewBox="0 -960 960 960"
           >
             <path
-              d="M440-280h80v-240h-80v240Zm40-320q17 0 28.5-11.5T520-640q0-17-11.5-28.5T480-680q-17 0-28.5 11.5T440-640q0 17 11.5 28.5T480-600Zm0 520q-83 0-156-31.5T197-197q-54-54-85.5-127T80-480q0-83 31.5-156T197-763q54-54 127-85.5T480-880q83 0 156 31.5T763-763q54 54 85.5 127T880-480q0 83-31.5 156T763-197q-54 54-127 85.5T480-80Zm0-80q134 0 227-93t93-227q0-134-93-227t-227-93q-134 0-227 93t-93 227q0 134 93 227t227 93Zm0-320Z"
+              d="m424-296 282-282-56-56-226 226-114-114-56 56 170 170Zm56 216q-83 0-156-31.5T197-197q-54-54-85.5-127T80-480q0-83 31.5-156T197-763q54-54 127-85.5T480-880q83 0 156 31.5T763-763q54 54 85.5 127T880-480q0 83-31.5 156T763-197q-54 54-127 85.5T480-80Zm0-80q134 0 227-93t93-227q0-134-93-227t-227-93q-134 0-227 93t-93 227q0 134 93 227t227 93Zm0-320Z"
             />
           </svg>
            Success 
@@ -85516,7 +86166,7 @@ exports[`src/components/status/status.component.yml CMS attributes 1`] = `
             viewBox="0 -960 960 960"
           >
             <path
-              d="m40-120 440-760 440 760H40Zm138-80h604L480-720 178-200Zm302-40q17 0 28.5-11.5T520-280q0-17-11.5-28.5T480-320q-17 0-28.5 11.5T440-280q0 17 11.5 28.5T480-240Zm-40-120h80v-200h-80v200Zm40-100Z"
+              d="M480-280q17 0 28.5-11.5T520-320q0-17-11.5-28.5T480-360q-17 0-28.5 11.5T440-320q0 17 11.5 28.5T480-280Zm-40-160h80v-240h-80v240Zm40 360q-83 0-156-31.5T197-197q-54-54-85.5-127T80-480q0-83 31.5-156T197-763q54-54 127-85.5T480-880q83 0 156 31.5T763-763q54 54 85.5 127T880-480q0 83-31.5 156T763-197q-54 54-127 85.5T480-80Zm0-80q134 0 227-93t93-227q0-134-93-227t-227-93q-134 0-227 93t-93 227q0 134 93 227t227 93Zm0-320Z"
             />
           </svg>
            Error 
@@ -85584,7 +86234,7 @@ exports[`src/components/status/status.component.yml base_class = renamed 1`] = `
             viewBox="0 -960 960 960"
           >
             <path
-              d="M440-280h80v-240h-80v240Zm40-320q17 0 28.5-11.5T520-640q0-17-11.5-28.5T480-680q-17 0-28.5 11.5T440-640q0 17 11.5 28.5T480-600Zm0 520q-83 0-156-31.5T197-197q-54-54-85.5-127T80-480q0-83 31.5-156T197-763q54-54 127-85.5T480-880q83 0 156 31.5T763-763q54 54 85.5 127T880-480q0 83-31.5 156T763-197q-54 54-127 85.5T480-80Zm0-80q134 0 227-93t93-227q0-134-93-227t-227-93q-134 0-227 93t-93 227q0 134 93 227t227 93Zm0-320Z"
+              d="m424-296 282-282-56-56-226 226-114-114-56 56 170 170Zm56 216q-83 0-156-31.5T197-197q-54-54-85.5-127T80-480q0-83 31.5-156T197-763q54-54 127-85.5T480-880q83 0 156 31.5T763-763q54 54 85.5 127T880-480q0 83-31.5 156T763-197q-54 54-127 85.5T480-80Zm0-80q134 0 227-93t93-227q0-134-93-227t-227-93q-134 0-227 93t-93 227q0 134 93 227t227 93Zm0-320Z"
             />
           </svg>
            Success 
@@ -85640,7 +86290,7 @@ exports[`src/components/status/status.component.yml base_class = renamed 1`] = `
             viewBox="0 -960 960 960"
           >
             <path
-              d="m40-120 440-760 440 760H40Zm138-80h604L480-720 178-200Zm302-40q17 0 28.5-11.5T520-280q0-17-11.5-28.5T480-320q-17 0-28.5 11.5T440-280q0 17 11.5 28.5T480-240Zm-40-120h80v-200h-80v200Zm40-100Z"
+              d="M480-280q17 0 28.5-11.5T520-320q0-17-11.5-28.5T480-360q-17 0-28.5 11.5T440-320q0 17 11.5 28.5T480-280Zm-40-160h80v-240h-80v240Zm40 360q-83 0-156-31.5T197-197q-54-54-85.5-127T80-480q0-83 31.5-156T197-763q54-54 127-85.5T480-880q83 0 156 31.5T763-763q54 54 85.5 127T880-480q0 83-31.5 156T763-197q-54 54-127 85.5T480-80Zm0-80q134 0 227-93t93-227q0-134-93-227t-227-93q-134 0-227 93t-93 227q0 134 93 227t227 93Zm0-320Z"
             />
           </svg>
            Error 
@@ -85708,7 +86358,7 @@ exports[`src/components/status/status.component.yml blockname = parent 1`] = `
             viewBox="0 -960 960 960"
           >
             <path
-              d="M440-280h80v-240h-80v240Zm40-320q17 0 28.5-11.5T520-640q0-17-11.5-28.5T480-680q-17 0-28.5 11.5T440-640q0 17 11.5 28.5T480-600Zm0 520q-83 0-156-31.5T197-197q-54-54-85.5-127T80-480q0-83 31.5-156T197-763q54-54 127-85.5T480-880q83 0 156 31.5T763-763q54 54 85.5 127T880-480q0 83-31.5 156T763-197q-54 54-127 85.5T480-80Zm0-80q134 0 227-93t93-227q0-134-93-227t-227-93q-134 0-227 93t-93 227q0 134 93 227t227 93Zm0-320Z"
+              d="m424-296 282-282-56-56-226 226-114-114-56 56 170 170Zm56 216q-83 0-156-31.5T197-197q-54-54-85.5-127T80-480q0-83 31.5-156T197-763q54-54 127-85.5T480-880q83 0 156 31.5T763-763q54 54 85.5 127T880-480q0 83-31.5 156T763-197q-54 54-127 85.5T480-80Zm0-80q134 0 227-93t93-227q0-134-93-227t-227-93q-134 0-227 93t-93 227q0 134 93 227t227 93Zm0-320Z"
             />
           </svg>
            Success 
@@ -85764,7 +86414,7 @@ exports[`src/components/status/status.component.yml blockname = parent 1`] = `
             viewBox="0 -960 960 960"
           >
             <path
-              d="m40-120 440-760 440 760H40Zm138-80h604L480-720 178-200Zm302-40q17 0 28.5-11.5T520-280q0-17-11.5-28.5T480-320q-17 0-28.5 11.5T440-280q0 17 11.5 28.5T480-240Zm-40-120h80v-200h-80v200Zm40-100Z"
+              d="M480-280q17 0 28.5-11.5T520-320q0-17-11.5-28.5T480-360q-17 0-28.5 11.5T440-320q0 17 11.5 28.5T480-280Zm-40-160h80v-240h-80v240Zm40 360q-83 0-156-31.5T197-197q-54-54-85.5-127T80-480q0-83 31.5-156T197-763q54-54 127-85.5T480-880q83 0 156 31.5T763-763q54 54 85.5 127T880-480q0 83-31.5 156T763-197q-54 54-127 85.5T480-80Zm0-80q134 0 227-93t93-227q0-134-93-227t-227-93q-134 0-227 93t-93 227q0 134 93 227t227 93Zm0-320Z"
             />
           </svg>
            Error 
@@ -85832,7 +86482,7 @@ exports[`src/components/status/status.component.yml schema args 1`] = `
             viewBox="0 -960 960 960"
           >
             <path
-              d="M440-280h80v-240h-80v240Zm40-320q17 0 28.5-11.5T520-640q0-17-11.5-28.5T480-680q-17 0-28.5 11.5T440-640q0 17 11.5 28.5T480-600Zm0 520q-83 0-156-31.5T197-197q-54-54-85.5-127T80-480q0-83 31.5-156T197-763q54-54 127-85.5T480-880q83 0 156 31.5T763-763q54 54 85.5 127T880-480q0 83-31.5 156T763-197q-54 54-127 85.5T480-80Zm0-80q134 0 227-93t93-227q0-134-93-227t-227-93q-134 0-227 93t-93 227q0 134 93 227t227 93Zm0-320Z"
+              d="m424-296 282-282-56-56-226 226-114-114-56 56 170 170Zm56 216q-83 0-156-31.5T197-197q-54-54-85.5-127T80-480q0-83 31.5-156T197-763q54-54 127-85.5T480-880q83 0 156 31.5T763-763q54 54 85.5 127T880-480q0 83-31.5 156T763-197q-54 54-127 85.5T480-80Zm0-80q134 0 227-93t93-227q0-134-93-227t-227-93q-134 0-227 93t-93 227q0 134 93 227t227 93Zm0-320Z"
             />
           </svg>
            Success 
@@ -85888,7 +86538,7 @@ exports[`src/components/status/status.component.yml schema args 1`] = `
             viewBox="0 -960 960 960"
           >
             <path
-              d="m40-120 440-760 440 760H40Zm138-80h604L480-720 178-200Zm302-40q17 0 28.5-11.5T520-280q0-17-11.5-28.5T480-320q-17 0-28.5 11.5T440-280q0 17 11.5 28.5T480-240Zm-40-120h80v-200h-80v200Zm40-100Z"
+              d="M480-280q17 0 28.5-11.5T520-320q0-17-11.5-28.5T480-360q-17 0-28.5 11.5T440-320q0 17 11.5 28.5T480-280Zm-40-160h80v-240h-80v240Zm40 360q-83 0-156-31.5T197-197q-54-54-85.5-127T80-480q0-83 31.5-156T197-763q54-54 127-85.5T480-880q83 0 156 31.5T763-763q54 54 85.5 127T880-480q0 83-31.5 156T763-197q-54 54-127 85.5T480-80Zm0-80q134 0 227-93t93-227q0-134-93-227t-227-93q-134 0-227 93t-93 227q0 134 93 227t227 93Zm0-320Z"
             />
           </svg>
            Error 

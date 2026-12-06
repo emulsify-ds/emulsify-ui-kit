@@ -13,6 +13,7 @@
  # - description_display: before, after, or invisible. The invisible position
  #   follows the control and stays available to assistive technology.
  #}
+{% import '@base/_status.twig' as status_vocabulary %}
 {% set form_element__attributes = form_element__attributes|default([]) %}
 {% set form_element__classes = form_element__attributes.class|default([]) %}
 {% if form_element__classes is not iterable %}
@@ -54,7 +55,7 @@
     {% endif %}
     {% set form_element__error_attributes = form_element__error_attributes|merge({class: bem('form-item--error-message', [], null, form_element__error_classes)}) %}
     <div {{ add_attributes(form_element__error_attributes) }}>
-      {{ include('emulsify-ui-kit:icon', {icon__name: 'triangle-exclamation', icon__decorative: true}, with_context: false) }}
+      {{ include('emulsify-ui-kit:icon', {icon__name: status_vocabulary.icon('error')|trim, icon__decorative: true}, with_context: false) }}
       <div>{{ errors }}</div>
     </div>
   {% endif %}
