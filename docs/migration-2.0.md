@@ -712,6 +712,9 @@ Override `--accordion-rule-color` on the Accordion to customize its item rules. 
 - Attach the Offcanvas Drupal behavior with Drupal once. The pane is non-modal and the modal type uses the browser's modal dialog. The trigger and close action use CTA styles.
 - Use `offcanvas__trigger__style` to choose a CTA style for the trigger. Existing triggers keep the `primary` default.
 - Pane triggers expose the disclosure state through `aria-expanded` and reference the pane with `aria-controls` when open. Use `.js-offcanvas__trigger` for behavior hooks. Only modal triggers carry `aria-haspopup="dialog"`.
+- Panes use the top layer and stay non-modal. Clicking the backdrop dismisses the pane. Left and right panes fill the viewport height. Top and bottom panes fill its width and grow with their content. Use `:popover-open` for the enhanced pane state and remove any `--offcanvas-pane-layer` override. Without JavaScript or the Popover API, the pane displays inline.
+- Set `offcanvas__width` to `narrow`, `content`, `wide`, or `full` for modals. Leave it null to use the local `--offcanvas-modal-width` or the 48rem default.
+- The dialog body formats headings, lists, and links through the same Base styles as Text. Check any local body typography overrides, especially where a slot already wraps the body in Text.
 
 ### Navigation Base
 
@@ -759,6 +762,7 @@ Override `--accordion-rule-color` on the Accordion to customize its item rules. 
 - Compile `forms.scss` to include the five field style groups. Form API and the field partials use native labels, descriptions, required states, and errors. Keep each field's existing `aria-describedby` IDs and append the error ID when adding an inline error. Style theme variations through the inherited color roles.
 - Form Input adds CSV tags, opt-in searchable selects, and contact choices with a thumbnail, name, and description. Tags and searchable multiple selects have sortable chips. The native text input and datalist or select remain available without JavaScript. The CLI installs `@github/combobox-nav` with Forms and Form Input. On Drupal forms built from partials, attach the installed Form Input component library wherever you add `js-form-input__combobox`.
 - Attach the Forms component library where Form API templates use the range and file hooks from `_input.twig`. The Forms behavior updates range feedback and highlights file drags.
+- Form Input enhances Date, Time, and Date and Time with a themed picker in Chromium and WebKit. The same named native field handles typing, constraints, and submission. Firefox and pages without JavaScript use the native fields. Translate any supplied `form_input__picker_*_label` props.
 
 ### Hero
 

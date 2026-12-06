@@ -237,6 +237,51 @@ props:
       title: Accepted files
       description: File extensions and media types accepted by a file input.
       default: null
+    form_input__picker_label:
+      type: [string, 'null']
+      title: Date and time picker label
+      description: Name of the picker trigger and dialog. Use @label for the field label.
+      default: 'Choose @label'
+    form_input__picker_previous_label:
+      type: [string, 'null']
+      title: Previous month label
+      description: Name of the previous-month button.
+      default: Previous month
+    form_input__picker_next_label:
+      type: [string, 'null']
+      title: Next month label
+      description: Name of the next-month button.
+      default: Next month
+    form_input__picker_hour_label:
+      type: [string, 'null']
+      title: Hour label
+      description: Label for the 24-hour time field.
+      default: Hour (0–23)
+    form_input__picker_minute_label:
+      type: [string, 'null']
+      title: Minute label
+      description: Label for the minute field.
+      default: Minute
+    form_input__picker_second_label:
+      type: [string, 'null']
+      title: Second label
+      description: Label for the second field.
+      default: Second
+    form_input__picker_apply_label:
+      type: [string, 'null']
+      title: Apply label
+      description: Label for the button that applies the selected value.
+      default: Apply
+    form_input__picker_cancel_label:
+      type: [string, 'null']
+      title: Cancel label
+      description: Label for the button that closes the picker.
+      default: Cancel
+    form_input__picker_invalid_label:
+      type: [string, 'null']
+      title: Invalid selection message
+      description: Message shown when the selected value does not meet the field constraints.
+      default: Choose a value within the allowed range and interval.
     form_input__required_label:
       type: [string, 'null']
       title: Required field label

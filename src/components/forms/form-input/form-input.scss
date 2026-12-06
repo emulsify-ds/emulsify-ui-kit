@@ -1,5 +1,6 @@
 @use '../../../base' as *;
 @use 'combobox';
+@use 'date-picker';
 
 :where(.form-input__control) {
   --form-input-icon-inset: #{space(12)};

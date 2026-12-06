@@ -250,6 +250,8 @@ In SDC metadata for a component with behavior scripts, list `core/drupal` and `c
 
 Forms adds `js-forms__range` and `js-forms__file` through its input partial. `emulsifyForms` adds range feedback and highlights file drags. `emulsifyFormInput` enhances opted-in text inputs and selects through `js-form-input__combobox`. Use the Form Input library for the combobox enhancement and keep site-provided autocomplete behavior on its own fields.
 
+Form Input can enhance native Date, Time, and Date and Time controls with a themed picker. Keep the native named input available for direct entry, constraint validation, and submission. The picker trigger appears only after the behavior attaches.
+
 For WordPress and standalone Twig, load `src/util/behaviors.js` before the component scripts. [Loading component behaviors](README.md#load-component-behaviors-outside-drupal)
 
 Document every function in behavior and helper files, including inner callbacks and lifecycle methods. Describe its purpose, add a typed and described `@param` for each input, and add `@returns` for functions that produce a value. Use inline comments for reasons such as sharing a delegated listener or keeping a disclosure's focus target available. Stories, docs, and tests use a short file overview.
@@ -311,6 +313,7 @@ The global stylesheet establishes a root query container for standalone componen
 | `font-size($key)`, `font-family($key)`, `font-weight($key)`, `line-height($key)`, `letter-spacing($key)` | Use the keys from the generated maps. Each function returns the relevant custom property with a resolved fallback. |
 | `fluid-type($min-px, $max-px)` | Return a clamped size between two pixel values, interpolating from the `sm` to the `xl` viewport width. |
 | `typography($style)` | Emit the resolved declarations for a typography style from `$typography`. Set the color separately with a color role. |
+| `formatted-text` | Apply the shared rich-text styles to headings, lists, links, and native blocks. Text and Offcanvas use it for their formatted bodies. |
 | `link-underline` | Apply the Base underline and its hover and focus treatment to a custom link style. |
 | `grid-tracks($tracks: 12)` | Set up a one-column grid that expands at the `md` container breakpoint, with a `--grid-spacing` gutter that falls back to `space(40)`. |
 | `grid-column($span, $start: auto, $from: 'md')` | Place an item on the tracks at the selected container breakpoint. Use `$from: none` for unconditional placement. |

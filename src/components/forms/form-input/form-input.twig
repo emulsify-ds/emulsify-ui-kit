@@ -34,6 +34,15 @@
  # - form_input__step: Step increment or any for an input that supports steps.
  # - form_input__rows: Initial height of a textarea in lines.
  # - form_input__accept: File extensions and media types accepted by a file input.
+ # - form_input__picker_label: Name of the picker trigger and dialog. Use @label for the field label.
+ # - form_input__picker_previous_label: Name of the previous-month button.
+ # - form_input__picker_next_label: Name of the next-month button.
+ # - form_input__picker_hour_label: Label for the 24-hour time field.
+ # - form_input__picker_minute_label: Label for the minute field.
+ # - form_input__picker_second_label: Label for the second field.
+ # - form_input__picker_apply_label: Label for the button that applies the selected value.
+ # - form_input__picker_cancel_label: Label for the button that closes the picker.
+ # - form_input__picker_invalid_label: Message shown when the selected value does not meet the field constraints.
  # - form_input__required_label: Text appended to the label or legend when the field is required.
  # - form_input__blockname: An optional BEM parent block.
  # - form_input__modifiers: BEM modifiers applied to the field wrapper.
@@ -51,6 +60,7 @@
 {% set tags = type == 'tags' %}
 {% set searchable = type == 'select' and form_input__searchable %}
 {% set combobox = tags or searchable %}
+{% set picker = type in ['date', 'time', 'datetime-local'] %}
 {% set native_type = tags ? 'text' : (type == 'switch' ? 'checkbox' : type) %}
 {% set tiles = group and form_input__style == 'tiles' %}
 {% set show_label = form_input__show_label is not same as(false) %}
@@ -135,6 +145,9 @@
         'data-form-input-moved-label': tags ? form_input__moved_label|default('@value moved to position @position of @total.') : null,
       }) %}
     {% endif %}
+    {% if picker %}
+      {% set control_attributes = control_attributes|merge({class: ['js-form-input__picker-source']}) %}
+    {% endif %}
     {% if type == 'textarea' %}
       {% set control -%}
         {% include '@components/forms/_textarea.twig' with {
@@ -215,7 +228,7 @@
     {% if icon or integrated_label %}
       {% set framed_control -%}
         {% set form_input__control_attributes = {
-          class: bem('control', integrated_label ? [label_style] : [], form_input__base_class),
+          class: bem('control', integrated_label ? [label_style] : [], form_input__base_class, picker ? ['js-form-input__picker-field'] : []),
           dir: type == 'tel' ? 'ltr' : null,
         } %}
         <div {{ add_attributes(form_input__control_attributes) }}>
@@ -225,6 +238,22 @@
             {{ include('emulsify-ui-kit:icon', {
               icon__name: icon,
               icon__decorative: true,
+            }, with_context: false) }}
+          {% endif %}
+          {% if picker %}
+            {{ include('@components/forms/form-input/_date-picker.twig', {
+              field_id: field_id,
+              type: type,
+              icon: icon,
+              label: form_input__picker_label|default('Choose @label')|replace({'@label': form_input__label}),
+              previous_label: form_input__picker_previous_label|default('Previous month'),
+              next_label: form_input__picker_next_label|default('Next month'),
+              hour_label: form_input__picker_hour_label|default('Hour (0–23)'),
+              minute_label: form_input__picker_minute_label|default('Minute'),
+              second_label: form_input__picker_second_label|default('Second'),
+              apply_label: form_input__picker_apply_label|default('Apply'),
+              cancel_label: form_input__picker_cancel_label|default('Cancel'),
+              invalid_label: form_input__picker_invalid_label|default('Choose a value within the allowed range and interval.'),
             }, with_context: false) }}
           {% endif %}
         </div>

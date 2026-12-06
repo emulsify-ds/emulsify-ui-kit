@@ -44,6 +44,12 @@ props:
       description: Viewport edge where the pane opens.
       enum: [top, right, bottom, left, null]
       default: right
+    offcanvas__width:
+      type: [string, 'null']
+      title: Modal width
+      description: Width of a modal. Null uses the inherited dialog width or the default 48rem.
+      enum: [narrow, content, wide, full, null]
+      default: null
     offcanvas__theme:
       type: [string, 'null']
       title: Theme

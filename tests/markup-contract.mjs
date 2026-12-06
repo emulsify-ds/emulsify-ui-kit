@@ -182,6 +182,8 @@ export function checkBehaviorSelectors(program, issue) {
   const group = new RegExp(
     `^${scope}${hook}(?:(?:\\s*[>+~]\\s*|\\s+)${hook})*$`,
   );
+  // Reading native state on an existing hook does not locate another element.
+  const popoverState = new RegExp(`^${hook}:popover-open$`);
   for (const { callee, arguments: args, loc } of calls) {
     const method = memberName(callee);
     const usesOnce = onceMethod(callee);
@@ -197,7 +199,13 @@ export function checkBehaviorSelectors(program, issue) {
             `line ${loc.start.line}: use a statically checkable js- class selector in ${method}()`,
           );
       } else if (
-        !selector.split(',').every((part) => group.test(part.trim()))
+        !selector.split(',').every((part) => {
+          const value = part.trim();
+          return (
+            group.test(value) ||
+            (!usesOnce && method === 'matches' && popoverState.test(value))
+          );
+        })
       ) {
         issue(
           `line ${loc.start.line}: use only js- class selectors in ${usesOnce ? 'once' : method}(): ${selector}`,

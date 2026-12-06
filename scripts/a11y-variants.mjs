@@ -45,7 +45,7 @@ const textureSurface = [
 const compact = { width: 480, height: 800 };
 const dialog = {
   trigger: '.js-offcanvas__trigger',
-  target: 'dialog[open]',
+  target: 'dialog:is([open], :popover-open)',
   visible: true,
 };
 const expanded = '[aria-expanded="true"]';
@@ -60,6 +60,11 @@ const formInputSuggestions = {
   trigger: '.js-form-input__editor',
   target: '.form-input__combobox-options[role="listbox"]',
   settled: '.form-input__combobox-options[role="listbox"]',
+  visible: true,
+};
+const formInputPicker = {
+  trigger: '.js-form-input__picker-trigger',
+  target: '.js-form-input__picker:modal',
   visible: true,
 };
 const iconBrowserStory = 'guides-icon-browser--icon-browser';
@@ -137,6 +142,11 @@ const storyStates = {
   ],
   'components-offcanvas--offcanvas': [
     dialog,
+    ...['left', 'top'].map((direction) => ({
+      ...dialog,
+      label: `${direction} pane opened`,
+      args: `offcanvas__direction:${direction}`,
+    })),
     {
       label: 'modal',
       args: 'offcanvas__type:modal',
@@ -439,6 +449,11 @@ const storyStates = {
     },
   ],
   'components-forms-form-inputs--textfield': [
+    ...['date', 'time', 'datetime-local'].map((type) => ({
+      ...formInputPicker,
+      label: `${type} picker open`,
+      args: `inputType:${type}`,
+    })),
     {
       ...formInputSuggestions,
       label: 'tag suggestions open',

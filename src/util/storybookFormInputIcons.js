@@ -13,6 +13,8 @@ export async function loadFormInputIcons() {
   const paths = [
     '@assets/icons/calendar.svg',
     '@assets/icons/call.svg',
+    '@assets/icons/chevron-left.svg',
+    '@assets/icons/chevron-right.svg',
     '@assets/icons/clock.svg',
     '@assets/icons/link.svg',
     '@assets/icons/lock.svg',
