@@ -2,6 +2,8 @@
  * @file Documents Embed in Storybook.
  */
 
+import { componentStyling } from '../../util/component-docs.js';
+
 export default {
   description: {
     component: `
@@ -97,6 +99,8 @@ Pass a provider URL and a descriptive title. Use the content slot for trusted pr
 ## Theming
 
 Set the shared container width, spacing, background, and theme props. Captions use the active body color and the caption type scale.
+
+${componentStyling('embed')}
 
 ## Changes from 1.x
 

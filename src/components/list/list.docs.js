@@ -2,6 +2,8 @@
  * @file Documents List in Storybook.
  */
 
+import { componentStyling } from '../../util/component-docs.js';
+
 export default {
   description: {
     component: `
@@ -68,6 +70,8 @@ Pass a plain list or render the items separately into the content slot.
 ## Theming
 
 Default lists use the body color role and shared spacing scale. Set \`list__blockname\` to nest a marker-free list within a parent block. Set \`list__base_class\` to rename the list and its nested items and style them in your theme.
+
+${componentStyling('list')}
 
 ## Changes from 1.x
 

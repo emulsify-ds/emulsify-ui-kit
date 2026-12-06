@@ -2,6 +2,8 @@
  * @file Documents Stats Group in Storybook.
  */
 
+import { componentStyling } from '../../util/component-docs.js';
+
 export default {
   description: {
     component: `
@@ -80,6 +82,8 @@ Map the metric and its description from a repeater field or pass rendered list i
 ## Theming
 
 The section accepts the shared container props. Customize items with \`--stats-group-background\`, \`--stats-group-accent\`, and \`--stats-group-metric\`.
+
+${componentStyling('stats-group')}
 
 ## Changes from 1.x
 

@@ -2,6 +2,8 @@
  * @file Documents Pull Quote in Storybook.
  */
 
+import { componentStyling } from '../../util/component-docs.js';
+
 export default {
   description: {
     component: `
@@ -87,6 +89,8 @@ With Timber, pass plain values for the quote and attribution. Pass a sanitized c
 ## Theming
 
 Scope \`--pull-quote-text-color\` and \`--pull-quote-accent-color\` to the figure or a wrapper. They default to \`--clr-heading\` and \`--clr-primary\`. The name uses the body color and the subtitle uses the secondary color. Use the shared Container props to set the section's width, theme, background, spacing, and anchor. Keep the accent decorative and verify text contrast when overriding color roles.
+
+${componentStyling('pull-quote')}
 
 ## Changes from 1.x
 

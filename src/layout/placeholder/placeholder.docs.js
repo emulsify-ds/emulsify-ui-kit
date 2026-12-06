@@ -2,6 +2,8 @@
  * @file Documents Placeholder in Storybook.
  */
 
+import { componentStyling } from '../../util/component-docs.js';
+
 export default {
   description: {
     component: `
@@ -73,6 +75,8 @@ Include the layout primitive by path and translate the placeholder copy in the t
 ## Theming
 
 Placeholder uses the active theme's body color for its label and dashed border.
+
+${componentStyling('placeholder', 'layouts')}
 
 ## Changes from 1.x
 

@@ -2,6 +2,8 @@
  * @file Documents Tabs in Storybook.
  */
 
+import { componentStyling } from '../../util/component-docs.js';
+
 export default {
   description: {
     component: `
@@ -94,6 +96,8 @@ Prepare the panels as items with stable IDs, labels, and rendered content, or fi
 ## Theming
 
 Tabs inherit the active light or dark theme. The shared Container props set the width, alignment, theme, and spacing.
+
+${componentStyling('tabs')}
 
 ## Changes from 1.x
 

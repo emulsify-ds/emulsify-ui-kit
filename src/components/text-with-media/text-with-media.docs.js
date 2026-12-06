@@ -2,6 +2,8 @@
  * @file Documents Text with Media in Storybook.
  */
 
+import { componentStyling } from '../../util/component-docs.js';
+
 export default {
   description: {
     component: `
@@ -108,6 +110,8 @@ The shared Container applies inherited color roles. Set \`--grid-spacing\` to cu
 - \`--text-with-media-spotlight-shadow\` defaults to a shadow mixed from the theme's \`--clr-body\`.
 
 Check the contrast of panel content after overriding the background.
+
+${componentStyling('text-with-media')}
 
 ## Changes from 1.x
 

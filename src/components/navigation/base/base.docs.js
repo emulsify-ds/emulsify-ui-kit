@@ -2,6 +2,8 @@
  * @file Documents the internal Base Navigation component.
  */
 
+import { componentStyling } from '../../../util/component-docs.js';
+
 export default {
   description: {
     component: `
@@ -134,6 +136,8 @@ $context['footer_items'] = $menu ? $mapMenu($menu->items) : [];
 ## Theming
 
 Base styles reset the list and hide collapsed disclosure panels and icon-only button labels. The shared \`base-menu\` and \`base-menu__*\` classes and \`js-menu\` hooks remain alongside the extender’s BEM classes. Put colors, spacing, type and motion in the extender’s stylesheet.
+
+${componentStyling('base')}
 
 ## Changes from 1.x
 

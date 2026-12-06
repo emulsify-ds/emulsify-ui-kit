@@ -2,6 +2,8 @@
  * @file Documents Media Box in Storybook.
  */
 
+import { componentStyling } from '../../util/component-docs.js';
+
 export default {
   description: {
     component: `
@@ -94,6 +96,8 @@ Use the featured image and its metadata or put markup from a provider in the med
 ## Theming
 
 Set container width, spacing, background, theme, and theme variation with the shared section props. Supply a page-unique \`media_box__id\` for a stable section anchor.
+
+${componentStyling('media-box')}
 
 ## Changes from 1.x
 

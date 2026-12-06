@@ -2,6 +2,8 @@
  * @file Documents Announcement in Storybook.
  */
 
+import { componentStyling } from '../../util/component-docs.js';
+
 export default {
   description: {
     component: `
@@ -109,6 +111,8 @@ Supply the notice title and message from the editor and translate the dismiss ac
 Scope \`--announcement-background\` to the section to override the fill when the default background is enabled or when the variant is Tint. Each painted surface uses the active theme's color scheme. The icon tile uses \`--announcement-accent\` for its fill and \`--announcement-icon-color\` for its icon. They default to \`--clr-link\` and \`--clr-background\` respectively. Verify text, icon, and focus contrast when overriding colors.
 
 Container merges \`announcement\` with the values in \`announcement__container__modifiers\`. The outer section carries \`.js-announcement\`, \`data-announcement-variant\`, and \`data-announcement-dismissible="true"\` when dismissal is enabled. The close button carries \`.js-announcement__dismiss\`. Keep styling on the Container modifier or the inner Announcement BEM classes.
+
+${componentStyling('announcement')}
 
 ## Changes from 1.x
 

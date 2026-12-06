@@ -2,6 +2,8 @@
  * @file Documents Video in Storybook.
  */
 
+import { componentStyling } from '../../util/component-docs.js';
+
 export default {
   description: {
     component: `
@@ -126,6 +128,8 @@ Pass the attachment URL, MIME type, and caption track records as plain data to T
 ## Theming
 
 Use the parent block and additional classes for placement. Scope \`--video-backdrop\` to change the player backdrop from its default black. The playback control and focus indicator use inherited theme roles.
+
+${componentStyling('video')}
 
 ## Changes from 1.x
 

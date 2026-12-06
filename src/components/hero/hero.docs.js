@@ -2,6 +2,8 @@
  * @file Documents Hero in Storybook.
  */
 
+import { componentStyling } from '../../util/component-docs.js';
+
 export default {
   description: {
     component: `
@@ -88,6 +90,8 @@ Map the post title and featured image to props. Use the media slot when another 
 ## Theming
 
 Pass the shared Container width, spacing, and theme props. The copy and controls use inherited theme roles.
+
+${componentStyling('hero')}
 
 ## Changes from 1.x
 

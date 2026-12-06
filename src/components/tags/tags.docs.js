@@ -2,6 +2,8 @@
  * @file Documents Tags in Storybook.
  */
 
+import { componentStyling } from '../../util/component-docs.js';
+
 export default {
   description: {
     component: `
@@ -68,6 +70,8 @@ Map term names and links to title and URL pairs. Pass a rendered custom list thr
 ## Theming
 
 The component inherits the theme and uses its body, background, and focus roles. For local adjustments, scope \`--tags-foreground\`, \`--tags-background\`, or \`--tags-border-color\`. Verify contrast when overriding these values.
+
+${componentStyling('tags')}
 
 ## Changes from 1.x
 

@@ -2,6 +2,8 @@
  * @file Documents Icon in Storybook.
  */
 
+import { componentStyling } from '../../util/component-docs.js';
+
 export default {
   description: {
     component: `
@@ -87,6 +89,8 @@ Expose the kit artwork as Twig's assets namespace in the child theme. Pass the i
 ## Theming
 
 The SVG inherits its text color. Set \`--icon-size\` on the icon or its context to change the default size.
+
+${componentStyling('icon')}
 
 ## Changes from 1.x
 

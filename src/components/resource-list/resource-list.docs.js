@@ -2,6 +2,8 @@
  * @file Documents Resource List in Storybook.
  */
 
+import { componentStyling } from '../../util/component-docs.js';
+
 export default {
   description: {
     component: `
@@ -81,6 +83,8 @@ Map each media or link field to a resource record with at least title and URL.
 ## Theming
 
 The section inherits its surrounding theme by default. Supply the shared theme props to choose a named theme and its light or dark variation. The Base stylesheet provides link underline and focus styles.
+
+${componentStyling('resource-list')}
 
 ## Changes from 1.x
 

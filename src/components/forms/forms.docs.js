@@ -2,6 +2,8 @@
  * @file Documents Forms in Storybook.
  */
 
+import { componentStyling } from '../../util/component-docs.js';
+
 export default {
   description: {
     component: `
@@ -143,6 +145,8 @@ Text fields, textareas, and selects use the Base \`form-control\` outline and a 
 Date and time fields use the active Container palette for their surface and the controls the browser exposes to CSS. They pass the theme's light or dark scheme to the browser, which determines the native popup's appearance. Single selects get a themed picker with padded options, group dividers, and trailing checkmarks where \`appearance: base-select\` is supported. Sized and multiple selects remain native with their own list spacing.
 
 The tint deepens on hover. Dark themes use a stronger fill and brighter borders to separate fields from the surrounding surface. Errors have a thicker validation edge. Keyboard focus shows a solid ring immediately. Its offset eases outward when motion is allowed and reaches its final position immediately under reduced motion. Choice marks, switch thumb, tiles, picker, and range thumb follow the same preference. The stylesheet recognizes Drupal's \`.form-item\`, \`.description\`, and error classes.
+
+${componentStyling('forms')}
 
 ## Changes from 1.x
 

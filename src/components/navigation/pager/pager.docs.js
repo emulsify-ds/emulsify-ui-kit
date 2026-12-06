@@ -2,6 +2,8 @@
  * @file Documents Pager in Storybook.
  */
 
+import { componentStyling } from '../../../util/component-docs.js';
+
 export default {
   description: {
     component: `
@@ -83,6 +85,8 @@ Map your query's pagination to a current page and a page-number-to-link map. Map
 ## Theming
 
 Pager uses the active theme's text, link, and focus roles. The links wrap at narrow widths.
+
+${componentStyling('pager')}
 
 ## Changes from 1.x
 

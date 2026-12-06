@@ -2,6 +2,8 @@
  * @file Documents Table in Storybook.
  */
 
+import { componentStyling } from '../../util/component-docs.js';
+
 export default {
   description: {
     component: `
@@ -81,6 +83,8 @@ Map table field data to columns and rows. Supply a descriptive caption and use a
 ## Theming
 
 The table inherits the surrounding theme. Override \`--table-header-background\` and \`--table-stripe-background\` to change the surfaces.
+
+${componentStyling('table')}
 
 ## Changes from 1.x
 

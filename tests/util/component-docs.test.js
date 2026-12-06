@@ -1,8 +1,11 @@
 /**
- * @file Verifies maturity notices using a fixture shaped like the generated index.
+ * @file Verifies the generated component documentation.
  */
 
-import { componentStatusNotice } from '../../src/util/component-docs.js';
+import {
+  componentStatusNotice,
+  componentStyling,
+} from '../../src/util/component-docs.js';
 
 const components = [
   {
@@ -70,4 +73,29 @@ test.each([
   './src/base/example/example.stories.js',
 ])('omits the notice for stable or unrelated stories in %s', (storyFile) => {
   expect(componentStatusNotice(components, storyFile)).toBeNull();
+});
+
+test('groups the Offcanvas selectors, defaults, and fixed hooks', () => {
+  const markdown = componentStyling('offcanvas');
+  expect(markdown).toMatch(/^### Styling API\n/);
+  expect(markdown).toContain('`offcanvas__base_class`');
+  expect(markdown).toContain('| Block class | `.offcanvas` |');
+  expect(markdown).toContain('| Element class | `.offcanvas__dialog` |');
+  expect(markdown).toContain(
+    '| Data attribute | `data-offcanvas-type` | `modal`, `pane` |',
+  );
+  expect(markdown).toContain(
+    '| Custom property | `--offcanvas-modal-width` | `48rem`',
+  );
+  expect(markdown).toContain('| Behavior hook | `.js-offcanvas__dialog` |');
+  expect(markdown.indexOf('| Custom property')).toBeLessThan(
+    markdown.indexOf('| Behavior hook'),
+  );
+});
+
+test('reads shared classes from internal components and styling for layouts', () => {
+  expect(componentStyling('base')).toContain('| Shared class | `.base-menu` |');
+  expect(componentStyling('container', 'layouts')).toContain(
+    '| Block class | `.container` |',
+  );
 });

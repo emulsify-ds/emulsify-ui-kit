@@ -2,6 +2,8 @@
  * @file Documents Logo in Storybook.
  */
 
+import { componentStyling } from '../../util/component-docs.js';
+
 export default {
   description: {
     component: `
@@ -67,6 +69,8 @@ Prepare the custom logo URL and alternative text in the context. Use the site's 
 ## Theming
 
 Use \`--logo-max-width\` to constrain the mark. The link focus indicator uses the active theme.
+
+${componentStyling('logo')}
 
 ## Changes from 1.x
 

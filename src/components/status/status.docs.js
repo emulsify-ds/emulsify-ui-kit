@@ -2,6 +2,8 @@
  * @file Documents Status in Storybook.
  */
 
+import { componentStyling } from '../../util/component-docs.js';
+
 export default {
   description: {
     component: `
@@ -89,6 +91,8 @@ Organize outcome messages by type in PHP and pass localized labels from your the
 ## Theming
 
 Status inherits the surrounding light or dark theme. Override \`--status-background\` on the wrapper to customize its fill.
+
+${componentStyling('status')}
 
 ## Changes from 1.x
 

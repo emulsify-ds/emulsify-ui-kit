@@ -4,4 +4,10 @@
   :is([role='switch']:checked + span, [role='switch']:not(:checked) ~ span:last-of-type) {
     color: inherit;
   }
+
+  /* Keep long selectors and defaults inside the Styling API table on narrow pages. */
+  .sbdocs #styling-api + p + table code {
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
 </style>

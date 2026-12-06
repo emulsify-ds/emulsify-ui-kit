@@ -2,6 +2,8 @@
  * @file Documents Detail List in Storybook.
  */
 
+import { componentStyling } from '../../util/component-docs.js';
+
 export default {
   description: {
     component: `
@@ -83,6 +85,8 @@ Map the event fields to list terms and values. Use the suffix slot for a rendere
 ## Theming
 
 Rows inherit the enclosing theme when the theme props are empty. Set \`--detail-list-rule\` on the containing element to override the rule color.
+
+${componentStyling('detail-list')}
 
 ## Changes from 1.x
 

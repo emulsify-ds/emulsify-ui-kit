@@ -2,6 +2,8 @@
  * @file Documents Text in Storybook.
  */
 
+import { componentStyling } from '../../util/component-docs.js';
+
 export default {
   description: {
     component: `
@@ -70,6 +72,8 @@ Use the formatted content slot for processed post content. Mark the content safe
 ## Theming
 
 The wrapper uses theme roles for body text and headings. The Base stylesheet supplies plain link styles. Set \`--formatted-text-color\` to customize the wrapper's body text color.
+
+${componentStyling('text')}
 
 ## Changes from 1.x
 
