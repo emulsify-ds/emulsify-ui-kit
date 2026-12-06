@@ -253,6 +253,8 @@ Include `'emulsify-ui-kit:cta'` for calls to action. Use an anchor for navigatio
 
 Build every component navigation landmark by including `'emulsify-ui-kit:base'` by ID. Pass the extender’s BEM block, its items or the items slot, and the prefix and suffix slots when needed. Keep visual styles in the extender. Base Navigation is internal (`noUi: true`) and has no Storybook story.
 
+Place [Footer](src/components/footer/footer.docs.js) after the main landmark and outside sectioning elements so its native footer is exposed as contentinfo.
+
 Slots and props that accept rendered content leave formatting to their contents. Apply `formatted-text` only to a wrapper containing a trusted rich-text prop. Name the wrapper `<block>__text` or after its prop, as in `.disclosure__excerpt`, and use `:where()` so embedded components, including media inserted by CKEditor, keep their own styles.
 
 Text applies formatting to both its prop and its slot. Pass prose to Text. For prose within an unformatted content area, use its dedicated rich-text prop or include Text with `text__spacing: 'none'` and `text__width: 'full'`. Document each markup input as either “Trusted rich text, formatted like Text” or “Rendered content, such as other components; not formatted”.

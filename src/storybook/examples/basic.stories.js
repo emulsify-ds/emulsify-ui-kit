@@ -7,7 +7,7 @@ import { createContainerThemeControls } from '../../util/storybookContainerContr
 import docs from './basic.docs.js';
 import template from './basic.twig';
 import data from './basic.yml';
-import { menu_items, social_menu_items } from './home.yml';
+import { footer, menu_items } from './home.yml';
 import '../../components/cta/cta.js';
 import '../../components/navigation/base/base.js';
 import '../../components/navigation/main/main.js';
@@ -32,5 +32,5 @@ export default {
 };
 
 export const basic = {
-  args: { ...data, menu_items, social_menu_items },
+  args: { ...data, menu_items, footer },
 };

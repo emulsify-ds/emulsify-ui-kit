@@ -3509,6 +3509,386 @@
       }
     },
     {
+      "name": "footer",
+      "title": "Footer",
+      "description": "Site branding, navigation, and policy information in a page footer.",
+      "group": "Components",
+      "status": "experimental",
+      "path": "src/components/footer",
+      "props": [
+        {
+          "name": "footer__additional_classes",
+          "type": [
+            "array",
+            "null"
+          ],
+          "title": "Additional classes",
+          "description": "Extra class names for the component.",
+          "required": false
+        },
+        {
+          "name": "footer__attributes",
+          "type": [
+            "object",
+            "null"
+          ],
+          "title": "Attributes",
+          "description": "Plain map of caller attributes for the outermost element.",
+          "required": false
+        },
+        {
+          "name": "footer__base_class",
+          "type": [
+            "string",
+            "null"
+          ],
+          "title": "Base class",
+          "description": "Replaces the component’s own BEM classes for theme styling.",
+          "required": false,
+          "default": "footer"
+        },
+        {
+          "name": "footer__blockname",
+          "type": [
+            "string",
+            "null"
+          ],
+          "title": "Parent block",
+          "description": "Nests the component under a parent BEM block and retains its base class.",
+          "required": false
+        },
+        {
+          "name": "footer__id",
+          "type": [
+            "string",
+            "null"
+          ],
+          "title": "ID",
+          "description": "Optional stable page-unique ID for the footer.",
+          "required": false,
+          "default": null
+        },
+        {
+          "name": "footer__identifier_label",
+          "type": [
+            "string",
+            "null"
+          ],
+          "title": "Parent organization label",
+          "description": "Accessible name for the identifier section.",
+          "required": false,
+          "default": "Parent organization"
+        },
+        {
+          "name": "footer__identifier_links",
+          "type": [
+            "array",
+            "null"
+          ],
+          "title": "Parent organization links",
+          "description": "Related policy or resource links for the parent organization.",
+          "required": false
+        },
+        {
+          "name": "footer__identifier_text",
+          "type": [
+            "string",
+            "null"
+          ],
+          "title": "Parent organization text",
+          "description": "Plain text identifying the parent organization.",
+          "required": false
+        },
+        {
+          "name": "footer__identifier_url",
+          "type": [
+            "string",
+            "null"
+          ],
+          "title": "Parent organization destination",
+          "description": "Optional URL for the parent organization.",
+          "required": false
+        },
+        {
+          "name": "footer__layout",
+          "type": [
+            "string",
+            "null"
+          ],
+          "title": "Layout",
+          "description": "Arrange the branding and links in a row or in menu columns.",
+          "required": false,
+          "enum": [
+            "row",
+            "columns",
+            null
+          ],
+          "default": "row"
+        },
+        {
+          "name": "footer__legal_links",
+          "type": [
+            "array",
+            "null"
+          ],
+          "title": "Legal links",
+          "description": "Links to site-wide policies and legal information.",
+          "required": false
+        },
+        {
+          "name": "footer__legal_text",
+          "type": [
+            "string",
+            "null"
+          ],
+          "title": "Legal text",
+          "description": "Plain text for copyright or licensing information.",
+          "required": false
+        },
+        {
+          "name": "footer__logo__alt",
+          "type": [
+            "string",
+            "null"
+          ],
+          "title": "Logo alternative text",
+          "description": "Brand name for a static logo or destination name for a linked logo.",
+          "required": false
+        },
+        {
+          "name": "footer__logo__height",
+          "type": [
+            "integer",
+            "null"
+          ],
+          "title": "Logo height",
+          "description": "Intrinsic logo height in pixels.",
+          "required": false
+        },
+        {
+          "name": "footer__logo__src",
+          "type": [
+            "string",
+            "null"
+          ],
+          "title": "Logo image",
+          "description": "Public image URL for the site logo.",
+          "required": false
+        },
+        {
+          "name": "footer__logo__url",
+          "type": [
+            "string",
+            "null"
+          ],
+          "title": "Logo destination",
+          "description": "URL of the page the logo links to.",
+          "required": false
+        },
+        {
+          "name": "footer__logo__width",
+          "type": [
+            "integer",
+            "null"
+          ],
+          "title": "Logo width",
+          "description": "Intrinsic logo width in pixels.",
+          "required": false
+        },
+        {
+          "name": "footer__menu_heading_level",
+          "type": [
+            "integer",
+            "null"
+          ],
+          "title": "Menu heading level",
+          "description": "Heading level for each menu in the page outline.",
+          "required": false,
+          "enum": [
+            2,
+            3,
+            4,
+            5,
+            6,
+            null
+          ],
+          "default": 2
+        },
+        {
+          "name": "footer__menus",
+          "type": [
+            "array",
+            "null"
+          ],
+          "title": "Menus",
+          "description": "Link groups with headings, in reading order.",
+          "required": false
+        },
+        {
+          "name": "footer__modifiers",
+          "type": [
+            "array",
+            "null"
+          ],
+          "title": "BEM modifiers",
+          "description": "BEM modifiers for the component.",
+          "required": false
+        },
+        {
+          "name": "footer__nav_label",
+          "type": [
+            "string",
+            "null"
+          ],
+          "title": "Navigation label",
+          "description": "Accessible name for the footer menu landmark.",
+          "required": false,
+          "default": "Footer"
+        },
+        {
+          "name": "footer__social_items",
+          "type": [
+            "array",
+            "null"
+          ],
+          "title": "Social links",
+          "description": "Social media links with a title, a URL, and an optional icon name.",
+          "required": false
+        },
+        {
+          "name": "footer__social_label",
+          "type": [
+            "string",
+            "null"
+          ],
+          "title": "Social links label",
+          "description": "Accessible name for the social navigation landmark.",
+          "required": false,
+          "default": "Social media"
+        },
+        {
+          "name": "footer__text",
+          "type": [
+            "string",
+            "null"
+          ],
+          "title": "Description",
+          "description": "Short plain-text description or address.",
+          "required": false
+        },
+        {
+          "name": "footer__theme",
+          "type": [
+            "string",
+            "null"
+          ],
+          "title": "Theme",
+          "description": "Named theme for the footer. Omit both theme props to inherit.",
+          "required": false,
+          "enum": [
+            "cast-iron",
+            "sea-salt",
+            "blue-plate",
+            "pilot-light",
+            null
+          ],
+          "default": null
+        },
+        {
+          "name": "footer__theme__variation",
+          "type": [
+            "string",
+            "null"
+          ],
+          "title": "Theme variation",
+          "description": "Color variation for the chosen theme. A variation alone uses Cast Iron.",
+          "required": false,
+          "enum": [
+            "light",
+            "dark",
+            null
+          ],
+          "default": null
+        },
+        {
+          "name": "footer__width",
+          "type": [
+            "string",
+            "null"
+          ],
+          "title": "Width",
+          "description": "Maximum width of the content inside the footer.",
+          "required": false,
+          "enum": [
+            "narrow",
+            "content",
+            "wide",
+            "full",
+            null
+          ],
+          "default": "wide"
+        }
+      ],
+      "slots": [
+        {
+          "name": "footer__branding_content",
+          "title": "Branding content",
+          "description": "Rendered replacement for Logo. The footer applies no prose formatting."
+        },
+        {
+          "name": "footer__navigation_content",
+          "title": "Navigation content",
+          "description": "Rendered replacement for the menu landmark. The footer applies no prose formatting."
+        },
+        {
+          "name": "footer__suffix_content",
+          "title": "Suffix content",
+          "description": "Rendered content after the footer rows. The footer applies no prose formatting."
+        }
+      ],
+      "includes": [
+        "base",
+        "logo",
+        "social"
+      ],
+      "docs": "src/components/footer/footer.docs.js",
+      "styling": {
+        "block": "footer",
+        "elements": [
+          "footer__branding",
+          "footer__description",
+          "footer__identifier",
+          "footer__inner",
+          "footer__legal",
+          "footer__link",
+          "footer__link-list",
+          "footer__menu",
+          "footer__menu-heading",
+          "footer__menus",
+          "footer__navigation-group",
+          "footer__primary",
+          "footer__suffix"
+        ],
+        "modifiers": [],
+        "dataAttributes": {
+          "data-component-texture": [
+            "waves"
+          ],
+          "data-component-theme": [],
+          "data-component-width": [
+            "full"
+          ],
+          "data-footer-layout": [
+            "columns",
+            "row"
+          ]
+        },
+        "customProperties": {},
+        "hooks": [],
+        "sharedClasses": []
+      }
+    },
+    {
       "name": "form-input",
       "title": "Form Input",
       "description": "A labeled native form control or choice group with optional help and validation.",
