@@ -283,7 +283,7 @@ const { ${prop('text')}, ...fixture } = argsFromSchema(schema.props);
 
 export default {
   title: 'Components/${title}',
-  tags: ['autodocs'],
+  tags: ['autodocs', 'experimental'],
   parameters: { docs },
   render: renderTwig(${
     section
