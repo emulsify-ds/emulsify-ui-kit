@@ -190,6 +190,16 @@ const storyStates = {
     },
   ],
 
+  'components-disclosure--disclosure': ['default', 'show-more'].map(
+    (style) => ({
+      label: `${style} opened`,
+      args: `disclosure__style:${style}`,
+      trigger: `.disclosure[data-disclosure-style="${style}"] > details:not([open]) > summary`,
+      target: `.disclosure[data-disclosure-style="${style}"] > details[open] > .disclosure__body`,
+      visible: true,
+    }),
+  ),
+
   'components-navigation-main--main': [
     {
       trigger: '.js-main-nav button[aria-expanded="false"]:not([hidden])',

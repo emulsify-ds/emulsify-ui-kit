@@ -299,6 +299,7 @@ Every declared slot also accepts a variable with the slot's name. Pass custom ma
 - **Resource List** groups plain resource links and optional dates under a section heading. Set the heading level with `resource_list__heading_level`. File type and size are part of each link’s name.
 - **Aside** adds a compact list of supporting facts and up to two CTAs inside an existing layout. Set `aside__label` to distinguish complementary landmarks. Use `aside__list_content` to replace the list while keeping the CTAs.
 - **Gallery** is new in 2.0. It presents image collections as a grid with larger views or as a slider. The CLI installs `swiper` when Gallery is selected. Build `gallery.js` and load it as a module. [Gallery](../src/components/gallery/gallery.docs.js)
+- **Disclosure** is experimental in 2.0. It uses native `details` and `summary` for one expandable section. Use it for optional help or a Show More excerpt. [Disclosure](../src/components/disclosure/disclosure.docs.js)
 
 ### Translatable labels
 
@@ -330,6 +331,8 @@ The component Docs tab now calls this section **Integration**. The **Drupal** an
 | `code__label` | Code sample |
 | `container__placeholder_text` | Placeholder content |
 | `cta__new_tab_label` | (opens in a new tab) |
+| `disclosure__less_label` | Show less |
+| `disclosure__more_label` | Show more |
 | `forms__required_label` | (required) |
 | `header__close_label` | Close |
 | `header__search__landmark_label` | Site search |

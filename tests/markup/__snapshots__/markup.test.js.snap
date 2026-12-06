@@ -41134,6 +41134,277 @@ exports[`src/components/detail-list/detail-list.component.yml schema args 1`] = 
 </DocumentFragment>
 `;
 
+exports[`src/components/disclosure/disclosure.component.yml CMS attributes 1`] = `
+<DocumentFragment>
+  <div
+    class="contextual-region disclosure"
+    data-cms-region="provided"
+    data-disclosure-style="default"
+    id="cms-region"
+  >
+    <details
+      class="disclosure__details"
+    >
+      <summary
+        class="disclosure__summary"
+      >
+        <span>
+          About eligibility
+        </span>
+        <svg
+          aria-hidden="true"
+          class="disclosure__icon icon"
+          focusable="false"
+          viewBox="0 -960 960 960"
+        >
+          <path
+            d="M480-345 240-585l56-56 184 184 184-184 56 56-240 240Z"
+          />
+        </svg>
+      </summary>
+      <div
+        class="disclosure__body"
+      >
+        Full-time and part-time learners can apply. Bring proof of enrollment when you submit your request.
+      </div>
+    </details>
+  </div>
+</DocumentFragment>
+`;
+
+exports[`src/components/disclosure/disclosure.component.yml base_class = renamed 1`] = `
+<DocumentFragment>
+  <div
+    class="renamed"
+    data-disclosure-style="default"
+  >
+    <details
+      class="renamed__details"
+    >
+      <summary
+        class="renamed__summary"
+      >
+        <span>
+          About eligibility
+        </span>
+        <svg
+          aria-hidden="true"
+          class="icon renamed__icon"
+          focusable="false"
+          viewBox="0 -960 960 960"
+        >
+          <path
+            d="M480-345 240-585l56-56 184 184 184-184 56 56-240 240Z"
+          />
+        </svg>
+      </summary>
+      <div
+        class="renamed__body"
+      >
+        Full-time and part-time learners can apply. Bring proof of enrollment when you submit your request.
+      </div>
+    </details>
+  </div>
+</DocumentFragment>
+`;
+
+exports[`src/components/disclosure/disclosure.component.yml blockname = parent 1`] = `
+<DocumentFragment>
+  <div
+    class="disclosure parent__disclosure"
+    data-disclosure-style="default"
+  >
+    <details
+      class="disclosure__details"
+    >
+      <summary
+        class="disclosure__summary"
+      >
+        <span>
+          About eligibility
+        </span>
+        <svg
+          aria-hidden="true"
+          class="disclosure__icon icon"
+          focusable="false"
+          viewBox="0 -960 960 960"
+        >
+          <path
+            d="M480-345 240-585l56-56 184 184 184-184 56 56-240 240Z"
+          />
+        </svg>
+      </summary>
+      <div
+        class="disclosure__body"
+      >
+        Full-time and part-time learners can apply. Bring proof of enrollment when you submit your request.
+      </div>
+    </details>
+  </div>
+</DocumentFragment>
+`;
+
+exports[`src/components/disclosure/disclosure.component.yml disclosure__style = "default" 1`] = `
+<DocumentFragment>
+  <div
+    class="disclosure"
+    data-disclosure-style="default"
+  >
+    <details
+      class="disclosure__details"
+    >
+      <summary
+        class="disclosure__summary"
+      >
+        <span>
+          About eligibility
+        </span>
+        <svg
+          aria-hidden="true"
+          class="disclosure__icon icon"
+          focusable="false"
+          viewBox="0 -960 960 960"
+        >
+          <path
+            d="M480-345 240-585l56-56 184 184 184-184 56 56-240 240Z"
+          />
+        </svg>
+      </summary>
+      <div
+        class="disclosure__body"
+      >
+        Full-time and part-time learners can apply. Bring proof of enrollment when you submit your request.
+      </div>
+    </details>
+  </div>
+</DocumentFragment>
+`;
+
+exports[`src/components/disclosure/disclosure.component.yml disclosure__style = "show-more" 1`] = `
+<DocumentFragment>
+  <div
+    class="disclosure"
+    data-disclosure-style="show-more"
+  >
+    <div
+      class="disclosure__excerpt"
+    >
+      You may qualify for a workshop fee waiver. Eligibility depends on your enrollment and the funding available for this session. Check the requirements before applying.
+    </div>
+    <details
+      class="disclosure__details"
+    >
+      <summary
+        class="disclosure__summary"
+      >
+        <span
+          class="disclosure__more"
+        >
+          Show more
+        </span>
+        <span
+          class="disclosure__less"
+        >
+          Show less
+        </span>
+        <span
+          class="disclosure__context"
+        >
+          About eligibility
+        </span>
+        <svg
+          aria-hidden="true"
+          class="disclosure__icon icon"
+          focusable="false"
+          viewBox="0 -960 960 960"
+        >
+          <path
+            d="M480-345 240-585l56-56 184 184 184-184 56 56-240 240Z"
+          />
+        </svg>
+      </summary>
+      <div
+        class="disclosure__body"
+      >
+        Full-time and part-time learners can apply. Bring proof of enrollment when you submit your request.
+      </div>
+    </details>
+  </div>
+</DocumentFragment>
+`;
+
+exports[`src/components/disclosure/disclosure.component.yml disclosure__style = null 1`] = `
+<DocumentFragment>
+  <div
+    class="disclosure"
+    data-disclosure-style="default"
+  >
+    <details
+      class="disclosure__details"
+    >
+      <summary
+        class="disclosure__summary"
+      >
+        <span>
+          About eligibility
+        </span>
+        <svg
+          aria-hidden="true"
+          class="disclosure__icon icon"
+          focusable="false"
+          viewBox="0 -960 960 960"
+        >
+          <path
+            d="M480-345 240-585l56-56 184 184 184-184 56 56-240 240Z"
+          />
+        </svg>
+      </summary>
+      <div
+        class="disclosure__body"
+      >
+        Full-time and part-time learners can apply. Bring proof of enrollment when you submit your request.
+      </div>
+    </details>
+  </div>
+</DocumentFragment>
+`;
+
+exports[`src/components/disclosure/disclosure.component.yml schema args 1`] = `
+<DocumentFragment>
+  <div
+    class="disclosure"
+    data-disclosure-style="default"
+  >
+    <details
+      class="disclosure__details"
+    >
+      <summary
+        class="disclosure__summary"
+      >
+        <span>
+          About eligibility
+        </span>
+        <svg
+          aria-hidden="true"
+          class="disclosure__icon icon"
+          focusable="false"
+          viewBox="0 -960 960 960"
+        >
+          <path
+            d="M480-345 240-585l56-56 184 184 184-184 56 56-240 240Z"
+          />
+        </svg>
+      </summary>
+      <div
+        class="disclosure__body"
+      >
+        Full-time and part-time learners can apply. Bring proof of enrollment when you submit your request.
+      </div>
+    </details>
+  </div>
+</DocumentFragment>
+`;
+
 exports[`src/components/embed/embed.component.yml CMS attributes 1`] = `
 <DocumentFragment>
   <section

@@ -11,6 +11,7 @@ export default {
 
 Tabs group related content and show one panel at a time when JavaScript is available.
 
+Use Disclosure for one expandable section with native browser controls.
 Use Accordion when several heading buttons should independently expand their panels.
 Use Offcanvas when a button should open a named dialog as a pane or modal.
 
@@ -23,15 +24,17 @@ Use Offcanvas when a button should open a named dialog as a pane or modal.
 ### When not to use
 
 - Use Accordion when readers may want several panels open at once.
+- Use Disclosure to reveal one optional section.
 - Use Text with headings when readers need to follow steps in order.
 - Use navigation links when each view leads to a separate page.
 
-### Choose between Accordion and Tabs
+### Choose between Disclosure, Accordion, and Tabs
 
 | Need | Component |
 | --- | --- |
-| Open or close related sections independently, with more than one open at a time. | Accordion |
-| Switch between related panels in the same region, with one visible at a time. | Tabs |
+| Expand one section using native browser controls that work without JavaScript. | Disclosure |
+| Expand several related sections independently and offer Expand all. | Accordion |
+| Show one related panel at a time while keeping every label visible. | Tabs |
 
 ## Anatomy & composition
 

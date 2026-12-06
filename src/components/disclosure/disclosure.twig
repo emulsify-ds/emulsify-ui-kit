@@ -1,0 +1,75 @@
+{#
+ # Reveals one optional section using a native details element.
+ #
+ # Props:
+ # - disclosure__summary: Visible summary text or accessible context for the show-more label.
+ # - disclosure__content: Trusted rich text or rendered content when the body slot is empty.
+ # - disclosure__open: Shows the content on initial render.
+ # - disclosure__name: Shared name for disclosures that open one at a time in supporting browsers.
+ # - disclosure__style: Uses a persistent summary or a show-more control after an excerpt.
+ # - disclosure__excerpt: Trusted rich text or rendered content that stays visible before a show-more control.
+ # - disclosure__more_label: Visible show-more label while the disclosure is closed.
+ # - disclosure__less_label: Visible show-more label while the disclosure is open.
+ # - disclosure__id: Stable page-unique ID for the outer wrapper.
+ # - disclosure__base_class: Replaces the component’s own BEM classes for theme styling.
+ # - disclosure__blockname: Nests the component under a parent BEM block and retains its base class.
+ # - disclosure__modifiers: BEM modifiers for the component.
+ # - disclosure__additional_classes: Extra class names for the component.
+ # - disclosure__attributes: Plain map of caller attributes for the outermost element.
+ #
+ # Slots:
+ # - disclosure__body_content: Content to display in place of the content prop.
+ #}
+
+{% set disclosure__base_class = disclosure__base_class|default('disclosure') %}
+{% set disclosure__attributes = disclosure__attributes|default([]) %}
+{% set disclosure__style = disclosure__style == 'show-more' ? 'show-more' : 'default' %}
+
+{% set disclosure__classes = disclosure__attributes.class|default([]) %}
+{% if disclosure__classes is not iterable %}
+  {% set disclosure__classes = [disclosure__classes] %}
+{% endif %}
+{% set disclosure__classes = disclosure__additional_classes|default([])|merge(disclosure__classes)|merge(disclosure__blockname ? [disclosure__base_class] : []) %}
+{% set disclosure__attributes = disclosure__attributes|merge({
+  class: bem(disclosure__base_class, disclosure__modifiers, disclosure__blockname, disclosure__classes),
+  id: disclosure__attributes.id|default(disclosure__id|default(null)),
+  'data-disclosure-style': disclosure__style,
+}) %}
+
+<div {{ add_attributes(disclosure__attributes) }}>
+  {% if disclosure__style == 'show-more' and disclosure__excerpt is not empty %}
+    {% set disclosure__excerpt_attributes = { class: bem('excerpt', [], disclosure__base_class) } %}
+    <div {{ add_attributes(disclosure__excerpt_attributes) }}>{{ disclosure__excerpt|raw }}</div>
+  {% endif %}
+  {% set disclosure__details_attributes = {
+    class: bem('details', [], disclosure__base_class),
+    open: disclosure__open is same as(true) ? true : null,
+    name: disclosure__name|default(null),
+  } %}
+  <details {{ add_attributes(disclosure__details_attributes) }}>
+    {% set disclosure__summary_attributes = { class: bem('summary', [], disclosure__base_class) } %}
+    <summary {{ add_attributes(disclosure__summary_attributes) }}>
+      {% if disclosure__style == 'show-more' %}
+        {% set disclosure__more_attributes = { class: bem('more', [], disclosure__base_class) } %}
+        <span {{ add_attributes(disclosure__more_attributes) }}>{{ disclosure__more_label|default('Show more')|e('html', null, true) }}</span>
+        {% set disclosure__less_attributes = { class: bem('less', [], disclosure__base_class) } %}
+        <span {{ add_attributes(disclosure__less_attributes) }}>{{ disclosure__less_label|default('Show less')|e('html', null, true) }}</span>
+        {% set disclosure__context_attributes = { class: bem('context', [], disclosure__base_class) } %}
+        <span {{ add_attributes(disclosure__context_attributes) }}>{{ disclosure__summary|e('html', null, true) }}</span>
+      {% else %}
+        <span>{{ disclosure__summary|e('html', null, true) }}</span>
+      {% endif %}
+      {{ include('emulsify-ui-kit:icon', {
+        icon__name: 'chevron-down',
+        icon__decorative: true,
+        icon__blockname: disclosure__base_class,
+      }, with_context: false) }}
+    </summary>
+    {% set disclosure__body_attributes = { class: bem('body', [], disclosure__base_class) } %}
+    <div {{ add_attributes(disclosure__body_attributes) }}>
+      {%- block disclosure__body_content -%}
+        {{- disclosure__body_content|default(disclosure__content)|raw -}}
+      {%- endblock -%}
+    </div>
+  </details>
+</div>

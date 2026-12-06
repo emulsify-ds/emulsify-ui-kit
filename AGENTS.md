@@ -261,6 +261,8 @@ Register one `Drupal.behaviors.emulsify<Name>` per behavior file. Derive `<Name>
 
 Name a component’s stylesheet and behavior after its SDC ID, or list the built file paths in `libraryOverrides` so Drupal attaches them. In SDC metadata for a component with behavior scripts, list `core/drupal` and `core/once` in `libraryOverrides.dependencies` so Drupal loads both before the script.
 
+Use [Disclosure](src/components/disclosure/disclosure.docs.js) for a single expandable section within body content or a form. Its native `details` and `summary` handle the interaction.
+
 For a button-driven disclosure, include CTA by ID with `cta__element: 'button'` and the region ID in `cta__controls`. Render the region visible. CTA hides the button until attachment, then applies `cta__expanded` (closed by default) and the selected `cta__collapse` mode. Set `cta__close_on_escape` to dismiss on Escape and return focus.
 
 The `emulsifyCta` behavior attaches to `.js-cta` with `emulsify-cta-toggle`. It emits bubbling `emulsify:toggle` on the button after initialization and each state change, with `detail: { expanded, region }`. Other behaviors request state changes by dispatching `emulsify:set-expanded` on the button with `detail: { expanded }` using a boolean, and use the notification to handle either attachment order. CTA owns the button’s `aria-expanded` and the region’s `hidden` state.
@@ -332,7 +334,7 @@ The global stylesheet establishes a root query container for standalone componen
 | `font-size($key)`, `font-family($key)`, `font-weight($key)`, `line-height($key)`, `letter-spacing($key)` | Use the keys from the generated maps. Each function returns the relevant custom property with a resolved fallback. |
 | `fluid-type($min-px, $max-px)` | Return a clamped size between two pixel values, interpolating from the `sm` to the `xl` viewport width. |
 | `typography($style)` | Emit the resolved declarations for a typography style from `$typography`. Set the color separately with a color role. |
-| `formatted-text` | Apply the shared rich-text styles to headings, lists, links, and native blocks. Text and Offcanvas use it for their formatted bodies. |
+| `formatted-text` | Apply the shared rich-text styles to headings, lists, links, and native blocks. Text, Disclosure, and Offcanvas use it for their formatted bodies. |
 | `link-underline` | Apply the Base underline and its hover and focus treatment to a custom link style. |
 | `grid-tracks($tracks: 12)` | Set up a one-column grid that expands at the `md` container breakpoint, with a `--grid-spacing` gutter that falls back to `space(40)`. |
 | `grid-column($span, $start: auto, $from: 'md')` | Place an item on the tracks at the selected container breakpoint. Use `$from: none` for unconditional placement. |
