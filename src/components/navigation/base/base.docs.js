@@ -9,7 +9,7 @@ export default {
     component: `
 ## Overview
 
-Base Navigation supplies the named landmark and list for Main Navigation, Breadcrumbs, Pager, Social Navigation and labelled Link Group. It is hidden from Storybook and page builders that honor \`noUi\`. Place an extender on the page.
+Base Navigation supplies the named landmark and list for Section Navigation, Main Navigation, Breadcrumbs, Pager, Social Navigation and labelled Link Group. It is hidden from Storybook and page builders that honor \`noUi\`. Place an extender on the page.
 
 ### When to use
 
@@ -19,17 +19,23 @@ Base Navigation supplies the named landmark and list for Main Navigation, Breadc
 ### When not to use
 
 - Use Main Navigation for a ready-to-place site menu that adapts to the space available.
+- Use Section Navigation for a ready-to-place tree of pages within one section.
 - Use Breadcrumbs for a page's ancestor trail.
 - Use Pager for links between results pages.
 - Use List for related items that need list semantics without a navigation landmark.
 
 ## Anatomy & composition
 
-Pass a tree in \`base__items\` or complete list items in \`base__items_content\`. Use \`base__prefix_content\` and \`base__suffix_content\` for markup before and after the list. The optional root disclosure wraps the list in its controlled panel.
+Pass a tree in \`base__items\` or complete list items in \`base__items_content\`. Set \`base__max_levels\` to a positive integer to cap the rendered item tree. The top list counts as the first level. The default \`null\` renders all levels. Use \`base__prefix_content\` and \`base__suffix_content\` for markup before and after the list. The optional root disclosure wraps the list in its controlled panel.
 
 ## Variants
 
-The top level can be ordered or unordered. Enable the root toggle or submenu disclosures for nested navigation. CTA owns each panel’s expanded state. Base closes the nearest open disclosure on Escape, closes disclosures when focus leaves the menu, and resets descendant disclosures when their parent closes.
+The top level can be ordered or unordered. Set \`base__toggle\` to add a root disclosure and \`base__disclosures\` to add submenu buttons. CTA owns each panel’s expanded state. With the default settings, Base closes disclosures when focus leaves the menu and resets descendant disclosures when their parent closes.
+
+- Set \`base__compact_width\` to a positive integer in CSS pixels to make the root toggle respond to the landmark’s own width. Below the threshold, the root starts closed. At or above it, Base keeps the list open and hides the root button. Enable \`base__toggle\` to use this option.
+- Set \`base__submenu_start\` to \`active-trail\` to open a branch when its parent item or a rendered descendant marks the current page or sets \`in_active_trail\`. This mode preserves submenu choices when focus leaves the landmark or a parent closes. The compact root still closes when focus leaves the landmark. The default \`closed\` starts each submenu closed and resets it with the default dismissal behavior.
+
+Section Navigation uses these options with a three-level limit. Main Navigation measures its inline links to decide when to switch layouts.
 
 ## Accessibility
 
@@ -40,6 +46,8 @@ The named navigation landmark contains native lists, links, and disclosure butto
 ### Testing checklist
 
 - Use the keyboard to tab through the root and submenu controls, activate them with Enter and Space, and verify focus returns to the controlling button on Escape.
+- When using a compact width, resize the landmark in both directions and check that focus moves to an available control if its previous target becomes hidden.
+- In active-trail mode, verify the current branch starts open and submenus retain their state after closing a parent or leaving the landmark.
 - With a screen reader, check the named navigation landmark, nested lists, disclosure states, and current page.
 - At 400% zoom, verify that labels wrap and that deeper links remain reachable.
 - Check contrast for links, disclosure icons, and focus indicators in light and dark themes.

@@ -238,6 +238,37 @@ const storyStates = {
     },
   ],
 
+  'components-navigation-section--section': [
+    ...['collapsed', 'expanded'].map((label) => ({
+      label: `compact ${label}`,
+      args: 'width:narrow',
+      viewport: { width: 320, height: 800 },
+      ready:
+        '.section[data-menu-responsive-mode="compact"] button[data-menu-toggle="root"][aria-expanded="false"]:not([hidden])',
+      ...(label === 'expanded' && {
+        trigger:
+          '.section button[data-menu-toggle="root"][aria-expanded="false"]',
+        updated: '[aria-expanded="true"]',
+        target: '.section .js-menu__root-panel',
+        visible: true,
+      }),
+    })),
+    {
+      label: 'branch collapsed',
+      ready: '.section[data-menu-responsive-mode="wide"]',
+      trigger:
+        '.section button[data-menu-toggle="submenu"][aria-expanded="true"]',
+      updated: '[aria-expanded="false"]',
+    },
+    {
+      label: 'another branch opened',
+      ready: '.section[data-menu-responsive-mode="wide"]',
+      trigger:
+        '.section button[data-menu-toggle="submenu"][aria-expanded="false"]',
+      updated: '[aria-expanded="true"]',
+    },
+  ],
+
   'components-tabs--tabs': [
     {
       trigger: '.js-tabs__tab[aria-selected="false"]',

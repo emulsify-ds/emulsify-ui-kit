@@ -22,6 +22,15 @@ Use Pager for links between pages of search results or other ordered collections
 
 - Use Pager for movement between pages of search results.
 - Use Main Navigation to link to the site's main areas from across the site.
+- Use Section Navigation when readers need to browse sibling or child pages in the current section.
+
+### Choose between Section Navigation, Main Navigation and Breadcrumbs
+
+| Need | Component |
+| --- | --- |
+| Browse pages and branches in the current section. | Section Navigation |
+| Reach primary destinations from across the site. | Main Navigation |
+| See the current page’s ancestors and return to them. | Breadcrumbs |
 
 ## Anatomy & composition
 

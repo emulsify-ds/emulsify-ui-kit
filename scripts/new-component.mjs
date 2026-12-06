@@ -35,7 +35,9 @@ const sectionPropNames = [
   'container__modifiers',
 ];
 
-function scaffold(name, section, behavior) {
+function scaffold({ name, group, section, behavior }) {
+  const navigation = group === 'Navigation';
+  const sourcePath = group ? '../../..' : '../..';
   const block = name.replaceAll('-', '_');
   const title = name
     .split('-')
@@ -56,13 +58,26 @@ function scaffold(name, section, behavior) {
     `bem(${baseClass}, ${prop('modifiers')}, ${prop('blockname')}, ${extraClasses})`;
   const slot = prop('body_content');
   const slotDescription = 'Content to display in place of the text prop.';
-  const properties = {
-    [prop('text')]: {
-      type: ['string', 'object', 'array', 'null'],
-      title: 'Text',
-      description: 'Text to display when the body slot is empty.',
-      examples: [`Example ${title.toLowerCase()} content.`],
-    },
+  const content = prop(navigation ? 'label' : 'text');
+  const textExample = `Example ${title.toLowerCase()} content.`;
+  const properties = navigation
+    ? {}
+    : {
+        [content]: {
+          type: ['string', 'object', 'array', 'null'],
+          title: 'Text',
+          description: 'Text to display when the body slot is empty.',
+          examples: [textExample],
+        },
+      };
+  if (navigation) {
+    const base = load(
+      readFileSync('src/components/navigation/base/base.component.yml', 'utf8'),
+    );
+    properties[content] = base.props.properties.base__label;
+    properties[prop('items')] = base.props.properties.base__items;
+  }
+  Object.assign(properties, {
     [baseClass]: {
       type: ['string', 'null'],
       title: 'Base class',
@@ -93,7 +108,7 @@ function scaffold(name, section, behavior) {
       title: 'Attributes',
       description: 'Plain map of caller attributes for the outermost element.',
     },
-  };
+  });
   const containerKey = (key) =>
     `container__${key === 'container__modifiers' ? 'modifiers' : key}`;
   if (section) {
@@ -109,27 +124,43 @@ function scaffold(name, section, behavior) {
       $schema: schemaUrl,
       name: title,
       description,
-      group: 'Components',
+      group: group ? `Components/${group}` : 'Components',
       status: 'experimental',
       ...(behavior && {
         libraryOverrides: { dependencies: ['core/drupal', 'core/once'] },
       }),
       props: { type: 'object', properties },
-      slots: {
-        [slot]: {
-          title: 'Body content',
-          description: slotDescription,
+      ...(!navigation && {
+        slots: {
+          [slot]: {
+            title: 'Body content',
+            description: slotDescription,
+          },
         },
-      },
+      }),
     },
     { noRefs: true },
   );
-  const body = `
+  const body = navigation
+    ? `
+{{ include('emulsify-ui-kit:base', {
+  base__base_class: ${baseClass},
+  base__blockname: ${prop('blockname')},
+  base__modifiers: ${prop('modifiers')},
+  base__additional_classes: ${additionalClasses}|default([])${behaviorClass},
+  base__attributes: ${section ? 'null' : attributes},
+  base__label: ${content}|default('Navigation'),
+  base__items: ${prop('items')},
+}, with_context: false) }}
+`
+    : `
 <div {{ add_attributes(${section ? innerAttributes : attributes}) }}>
-  {% block ${slot} %}{{ ${slot}|default(${prop('text')}) }}{% endblock %}
+  {% block ${slot} %}{{ ${slot}|default(${content}) }}{% endblock %}
 </div>
 `;
-  const rootMarkup = `
+  const rootMarkup = navigation
+    ? body
+    : `
 {% set ${classes} = ${attributes}.class|default([]) %}
 {% if ${classes} is not iterable %}
   {% set ${classes} = [${classes}] %}
@@ -141,14 +172,18 @@ function scaffold(name, section, behavior) {
 ${body}`;
   const sectionMarkup = `
 {% set ${prop('body_markup')} %}
-  {% set ${innerAttributes} = {
+${
+  navigation
+    ? ''
+    : `  {% set ${innerAttributes} = {
     class: ${bem(`${additionalClasses}|default([])${nestedClass}${behaviorClass}`)},
   } %}
-${body
-  .trim()
-  .split('\n')
-  .map((line) => `  ${line}`)
-  .join('\n')}
+`
+}${body
+    .trim()
+    .split('\n')
+    .map((line) => `  ${line}`)
+    .join('\n')}
 {% endset %}
 
 {{ include('@layout/container/container.twig', {
@@ -164,10 +199,14 @@ ${sectionPropNames.map((key) => `  ${containerKey(key)}: ${prop(key)},`).join('\
  # Props:
 ${Object.entries(properties)
   .map(([key, definition]) => ` # - ${key}: ${definition.description}`)
-  .join('\n')}
+  .join('\n')}${
+    navigation
+      ? ''
+      : `
  #
  # Slots:
- # - ${slot}: ${slotDescription}
+ # - ${slot}: ${slotDescription}`
+  }
  #}
 
 {% set ${baseClass} = ${baseClass}|default('${name}') %}
@@ -187,7 +226,7 @@ ${description}
 
 ## Anatomy & composition
 
-${placeholder(`Pass text through \`${prop('text')}\` or render body markup in \`${slot}\`.`)}
+${placeholder(navigation ? `Provide \`${prop('items')}\` to build the links and \`${content}\` to name the landmark.` : `Pass text through \`${content}\` or render body markup in \`${slot}\`.`)}
 
 ## Variants
 
@@ -210,7 +249,7 @@ ${placeholder('Use concise text and choose semantic markup for composed content.
 
 ## Integration
 
-Pass composed markup as the \`${slot}\` variable, or override the declared slot block in an integrating template.
+${navigation ? 'Supply a menu tree as plain data. Base Navigation renders the landmark and its links.' : `Pass composed markup as the \`${slot}\` variable, or override the declared slot block in an integrating template.`}
 
 ### Drupal
 
@@ -219,7 +258,7 @@ Convert caller attributes to a plain map and translate fixed text in the theme. 
 \`\`\`twig
 {{ include('emulsify-ui-kit:${name}', {
   ${attributes}: attributes.toArray(),
-  ${prop('text')}: 'Example ${title.toLowerCase()} content.'|t,
+  ${content}: '${navigation ? title : textExample}'|t,${navigation ? `\n  ${prop('items')}: menu_items,` : ''}
 }, with_context: false) }}
 \`\`\`
 
@@ -232,7 +271,7 @@ Pass a plain map for HTML attributes. Translate fixed text with the theme's text
 \`\`\`twig
 {% include 'emulsify-ui-kit:${name}' with {
   ${attributes}: { id: 'example-${name}' },
-  ${prop('text')}: __('Example ${title.toLowerCase()} content.', 'textdomain'),
+  ${content}: __('${navigation ? title : textExample}', 'textdomain'),${navigation ? `\n  ${prop('items')}: menu_items,` : ''}
 } only %}
 \`\`\`
 
@@ -249,7 +288,7 @@ ${placeholder('This component is new in 2.0.')}`;
  * @file Documents ${title} in Storybook.
  */
 
-import { componentStyling } from '../../util/component-docs.js';
+import { componentStyling } from '${sourcePath}/util/component-docs.js';
 
 export default {
   description: {
@@ -265,16 +304,16 @@ ${docsText.replaceAll('`', '\\`')}
 
 import { renderTwig } from '@emulsify/core/storybook';
 
-import { argsFromSchema } from '../../util/argsFromSchema.js';
+import { argsFromSchema } from '${sourcePath}/util/argsFromSchema.js';
 ${
   section
     ? ''
-    : `import { withStorybookContainer } from '../../util/storybookContainer.js';
+    : `import { withStorybookContainer } from '${sourcePath}/util/storybookContainer.js';
 `
 }import {
   createContainerThemeControls,
   createContainerWidthControls,
-} from '../../util/storybookContainerControls.js';
+} from '${sourcePath}/util/storybookContainerControls.js';
 import schema from './${name}.component.yml';
 import docs from './${name}.docs.js';
 import template from './${name}.twig';
@@ -283,10 +322,10 @@ const width = createContainerWidthControls({
   componentName: '${title}',
 ${section ? `  defaultWidth: schema.props.properties.${prop('width')}.default,\n` : ''}});
 const theme = createContainerThemeControls({ componentName: '${title}' });
-const { ${prop('text')}, ...fixture } = argsFromSchema(schema.props);
+const { ${content}, ...fixture } = argsFromSchema(schema.props);
 
 export default {
-  title: 'Components/${title}',
+  title: 'Components/${group ? `${group}/` : ''}${title}',
   tags: ['autodocs', 'experimental'],
   parameters: { docs },
   render: renderTwig(${
@@ -305,13 +344,13 @@ export default {
   args: {
     ...width.args,
     ...theme.args,
-    ${prop('text')},
+    ${content},
   },
   argTypes: {
     ...width.argTypes,
     ...theme.argTypes,
-    ${prop('text')}: {
-      name: 'Text',
+    ${content}: {
+      name: '${navigation ? 'Landmark Label' : 'Text'}',
       control: 'text',
       table: { category: 'Content' },
     },
@@ -324,14 +363,14 @@ export const ${title.replaceAll(' ', '')} = { name: '${title}' };
  * @file Verifies ${title} rendering and caller attributes.
  */
 
-import { createTwigTestRenderer } from '../../helpers/twig.js';
+import { createTwigTestRenderer } from '${sourcePath}/helpers/twig.js';
 
 const { loadTemplate } = createTwigTestRenderer();
 const template = loadTemplate('emulsify-ui-kit:${name}');
 
 test('renders content and keeps caller attributes on the outermost element', () => {
   document.body.innerHTML = template.render({
-    ${prop('text')}: 'Example content',
+    ${navigation ? `${prop('items')}: [{ title: 'Example content', url: '/example' }]` : `${content}: 'Example content'`},
     ${attributes}: {
       id: 'example-component',
       class: 'contextual-region',
@@ -398,7 +437,7 @@ Drupal.behaviors.${behaviorName} = {
     files: {
       [`${name}.component.yml`]: metadata,
       [`${name}.twig`]: template,
-      [`${name}.scss`]: `@use '../../base' as *;
+      [`${name}.scss`]: `@use '${sourcePath}/base' as *;
 `,
       [`${name}.docs.js`]: docs,
       [`${name}.stories.js`]: story,
@@ -408,11 +447,15 @@ Drupal.behaviors.${behaviorName} = {
   };
 }
 
-function writeScaffold(name, section, behavior) {
+function writeScaffold(componentPath, section, behavior) {
+  const [parent, name] = componentPath.includes('/')
+    ? componentPath.split('/')
+    : [null, componentPath];
+  const group = parent ? parent[0].toUpperCase() + parent.slice(1) : null;
   const manifestPath = resolve('system.emulsify.json');
   const componentRoot = resolve('src/components');
-  const componentDirectory = join(componentRoot, name);
-  const testDirectory = resolve('tests/components', name);
+  const componentDirectory = join(componentRoot, componentPath);
+  const testDirectory = resolve('tests/components', componentPath);
   const lock = resolve('.new-component.lock');
   const created = [];
 
@@ -424,19 +467,21 @@ function writeScaffold(name, section, behavior) {
       platform.split('||').some((name) => name.trim() === 'drupal'),
     );
     if (
-      components.some((entry) => entry.name === name) ||
+      components.some((entry) => entry.name === componentPath) ||
       existsSync(componentDirectory) ||
       existsSync(testDirectory) ||
       globSync('**/*.component.yml', { cwd: componentRoot }).some(
         (file) => basename(file) === `${name}.component.yml`,
       )
     ) {
-      throw new Error(`A component or test named "${name}" already exists.`);
+      throw new Error(
+        `A component or test named "${componentPath}" already exists.`,
+      );
     }
 
-    const { files, test } = scaffold(name, section, behavior);
+    const { files, test } = scaffold({ name, group, section, behavior });
     for (const directory of [componentDirectory, testDirectory]) {
-      mkdirSync(directory);
+      mkdirSync(directory, { recursive: Boolean(parent) });
       created.push(directory);
     }
     for (const [filename, source] of Object.entries(files)) {
@@ -444,7 +489,11 @@ function writeScaffold(name, section, behavior) {
     }
     writeFileSync(join(testDirectory, `${name}.test.js`), test);
 
-    components.push({ name, structure: 'components', dependency: [] });
+    components.push({
+      name: componentPath,
+      structure: 'components',
+      dependency: parent === 'navigation' ? ['navigation/base'] : [],
+    });
     components.sort((a, b) => a.name.localeCompare(b.name));
     const pendingManifest = join(lock, 'system.emulsify.json');
     writeFileSync(pendingManifest, `${JSON.stringify(manifest, null, 2)}\n`);
@@ -477,17 +526,21 @@ try {
       behavior: { type: 'boolean' },
     },
   });
-  const [name] = positionals;
+  const [componentPath] = positionals;
   if (
     positionals.length !== 1 ||
-    !/^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$/.test(name)
+    !/^(?:(?:navigation|forms)\/)?[a-z][a-z0-9]*(?:-[a-z0-9]+)*$/.test(
+      componentPath,
+    )
   ) {
     throw new Error(
-      'Usage: npm run new:component -- <lowercase-kebab-case-name> [--section] [--behavior]',
+      'Usage: npm run new:component -- [navigation/|forms/]<lowercase-kebab-case-name> [--section] [--behavior]',
     );
   }
-  writeScaffold(name, values.section, values.behavior);
-  console.log(`Created src/components/${name} and tests/components/${name}.`);
+  writeScaffold(componentPath, values.section, values.behavior);
+  console.log(
+    `Created src/components/${componentPath} and tests/components/${componentPath}.`,
+  );
 } catch (error) {
   console.error(error.message);
   process.exitCode = 1;

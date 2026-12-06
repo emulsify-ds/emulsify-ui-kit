@@ -79954,6 +79954,234 @@ exports[`src/components/navigation/base/base.component.yml base__list_type = nul
 </DocumentFragment>
 `;
 
+exports[`src/components/navigation/base/base.component.yml base__submenu_start = "active-trail" 1`] = `
+<DocumentFragment>
+  <nav
+    aria-label="Library resources"
+    class="base-menu js-menu menu"
+    id="library-resources"
+  >
+    <ul
+      class="base-menu__list js-menu__list menu__menu-list menu__menu-list--level-0 navigation__list"
+      role="list"
+    >
+      <li
+        class="base-menu__item menu__item menu__item--level-0"
+      >
+        <div
+          class="base-menu__item-label menu__item-label"
+        >
+          <a
+            class="base-menu__link js-menu__link menu__link"
+            href="/catalog"
+          >
+            Catalog
+          </a>
+        </div>
+      </li>
+      <li
+        class="base-menu__item menu__item menu__item--level-0"
+      >
+        <div
+          class="base-menu__item-label menu__item-label"
+        >
+          <span
+            class="base-menu__label js-menu__fallback-label menu__placeholder"
+          >
+            Accounts
+          </span>
+        </div>
+        <ul
+          class="base-menu__list js-menu__list menu__menu-list menu__menu-list--level-1"
+          role="list"
+        >
+          <li
+            class="base-menu__item menu__item menu__item--level-1"
+          >
+            <div
+              class="base-menu__item-label menu__item-label"
+            >
+              <a
+                class="base-menu__link js-menu__link menu__link"
+                href="/loans/renew"
+              >
+                Renew loans
+              </a>
+            </div>
+          </li>
+          <li
+            class="base-menu__item menu__item menu__item--level-1"
+          >
+            <div
+              class="base-menu__item-label menu__item-label"
+            >
+              <a
+                class="base-menu__link js-menu__link menu__link"
+                href="/card"
+              >
+                Get a library card
+              </a>
+            </div>
+          </li>
+        </ul>
+      </li>
+    </ul>
+  </nav>
+</DocumentFragment>
+`;
+
+exports[`src/components/navigation/base/base.component.yml base__submenu_start = "closed" 1`] = `
+<DocumentFragment>
+  <nav
+    aria-label="Library resources"
+    class="base-menu js-menu menu"
+    id="library-resources"
+  >
+    <ul
+      class="base-menu__list js-menu__list menu__menu-list menu__menu-list--level-0 navigation__list"
+      role="list"
+    >
+      <li
+        class="base-menu__item menu__item menu__item--level-0"
+      >
+        <div
+          class="base-menu__item-label menu__item-label"
+        >
+          <a
+            class="base-menu__link js-menu__link menu__link"
+            href="/catalog"
+          >
+            Catalog
+          </a>
+        </div>
+      </li>
+      <li
+        class="base-menu__item menu__item menu__item--level-0"
+      >
+        <div
+          class="base-menu__item-label menu__item-label"
+        >
+          <span
+            class="base-menu__label js-menu__fallback-label menu__placeholder"
+          >
+            Accounts
+          </span>
+        </div>
+        <ul
+          class="base-menu__list js-menu__list menu__menu-list menu__menu-list--level-1"
+          role="list"
+        >
+          <li
+            class="base-menu__item menu__item menu__item--level-1"
+          >
+            <div
+              class="base-menu__item-label menu__item-label"
+            >
+              <a
+                class="base-menu__link js-menu__link menu__link"
+                href="/loans/renew"
+              >
+                Renew loans
+              </a>
+            </div>
+          </li>
+          <li
+            class="base-menu__item menu__item menu__item--level-1"
+          >
+            <div
+              class="base-menu__item-label menu__item-label"
+            >
+              <a
+                class="base-menu__link js-menu__link menu__link"
+                href="/card"
+              >
+                Get a library card
+              </a>
+            </div>
+          </li>
+        </ul>
+      </li>
+    </ul>
+  </nav>
+</DocumentFragment>
+`;
+
+exports[`src/components/navigation/base/base.component.yml base__submenu_start = null 1`] = `
+<DocumentFragment>
+  <nav
+    aria-label="Library resources"
+    class="base-menu js-menu menu"
+    id="library-resources"
+  >
+    <ul
+      class="base-menu__list js-menu__list menu__menu-list menu__menu-list--level-0 navigation__list"
+      role="list"
+    >
+      <li
+        class="base-menu__item menu__item menu__item--level-0"
+      >
+        <div
+          class="base-menu__item-label menu__item-label"
+        >
+          <a
+            class="base-menu__link js-menu__link menu__link"
+            href="/catalog"
+          >
+            Catalog
+          </a>
+        </div>
+      </li>
+      <li
+        class="base-menu__item menu__item menu__item--level-0"
+      >
+        <div
+          class="base-menu__item-label menu__item-label"
+        >
+          <span
+            class="base-menu__label js-menu__fallback-label menu__placeholder"
+          >
+            Accounts
+          </span>
+        </div>
+        <ul
+          class="base-menu__list js-menu__list menu__menu-list menu__menu-list--level-1"
+          role="list"
+        >
+          <li
+            class="base-menu__item menu__item menu__item--level-1"
+          >
+            <div
+              class="base-menu__item-label menu__item-label"
+            >
+              <a
+                class="base-menu__link js-menu__link menu__link"
+                href="/loans/renew"
+              >
+                Renew loans
+              </a>
+            </div>
+          </li>
+          <li
+            class="base-menu__item menu__item menu__item--level-1"
+          >
+            <div
+              class="base-menu__item-label menu__item-label"
+            >
+              <a
+                class="base-menu__link js-menu__link menu__link"
+                href="/card"
+              >
+                Get a library card
+              </a>
+            </div>
+          </li>
+        </ul>
+      </li>
+    </ul>
+  </nav>
+</DocumentFragment>
+`;
+
 exports[`src/components/navigation/base/base.component.yml base_class = renamed 1`] = `
 <DocumentFragment>
   <nav
@@ -81951,6 +82179,2847 @@ exports[`src/components/navigation/pager/pager.component.yml schema args 1`] = `
         </a>
       </li>
     </ul>
+  </nav>
+</DocumentFragment>
+`;
+
+exports[`src/components/navigation/section/section.component.yml CMS attributes 1`] = `
+<DocumentFragment>
+  <nav
+    aria-labelledby="cms-region--heading"
+    class="base-menu contextual-region js-menu section"
+    data-cms-region="provided"
+    data-menu-compact-width="360"
+    data-menu-submenu-start="active-trail"
+    id="cms-region"
+    tabindex="-1"
+  >
+    <h2
+      class="heading section__heading section__heading--h5"
+      data-heading-style="h5"
+      id="cms-region--heading"
+    >
+       
+      <a
+        class="section__heading__link"
+        href="/visit"
+      >
+        Visit the museum
+      </a>
+    </h2>
+    <button
+      aria-controls="cms-region--panel"
+      aria-expanded="true"
+      class="base-menu__toggle cta cta--clean js-cta js-menu__toggle section__toggle"
+      data-cta-close-on-escape="false"
+      data-cta-collapse="hidden"
+      data-cta-expanded="false"
+      data-cta-variant="clean"
+      data-menu-toggle="root"
+      hidden=""
+      type="button"
+    >
+      <svg
+        aria-hidden="true"
+        class="cta__icon icon"
+        focusable="false"
+        viewBox="0 -960 960 960"
+      >
+        <path
+          d="M120-240v-80h720v80H120Zm0-200v-80h720v80H120Zm0-200v-80h720v80H120Z"
+        />
+      </svg>
+      <span
+        class="cta__label"
+      >
+        In this section
+      </span>
+    </button>
+    <div
+      class="base-menu__panel js-menu__root-panel section__menu-list-wrapper section__menu-list-wrapper--level-0"
+      id="cms-region--panel"
+    >
+       
+      <ul
+        class="base-menu__list js-menu__list section__menu-list section__menu-list--level-0"
+        role="list"
+      >
+        <li
+          class="base-menu__item section__item section__item--level-0"
+        >
+          <div
+            class="base-menu__item-label section__item-label"
+          >
+            <a
+              class="base-menu__link js-menu__link section__link"
+              href="/visit/overview"
+            >
+              Overview
+            </a>
+          </div>
+        </li>
+        <li
+          class="base-menu__item section__item section__item--active-trail section__item--level-0"
+        >
+          <div
+            class="base-menu__item-label section__item-label"
+          >
+            <a
+              class="base-menu__link js-menu__link section__link"
+              href="/visit/plan"
+            >
+              Plan your visit
+            </a>
+            <button
+              aria-controls="cms-region--key-1--submenu"
+              aria-expanded="true"
+              class="base-menu__toggle cta cta--clean js-cta js-menu__toggle section__toggle"
+              data-cta-close-on-escape="false"
+              data-cta-collapse="hidden"
+              data-cta-expanded="true"
+              data-cta-variant="clean"
+              data-menu-icon-only="true"
+              data-menu-toggle="submenu"
+              hidden=""
+              type="button"
+            >
+              <span
+                class="cta__label"
+              >
+                Plan your visit submenu
+              </span>
+              <svg
+                aria-hidden="true"
+                class="cta__icon icon"
+                focusable="false"
+                viewBox="0 -960 960 960"
+              >
+                <path
+                  d="M480-345 240-585l56-56 184 184 184-184 56 56-240 240Z"
+                />
+              </svg>
+            </button>
+          </div>
+          <ul
+            class="base-menu__list js-menu__list section__menu-list section__menu-list--level-1"
+            id="cms-region--key-1--submenu"
+            role="list"
+          >
+            <li
+              class="base-menu__item section__item section__item--active-trail section__item--level-1"
+            >
+              <div
+                class="base-menu__item-label section__item-label"
+              >
+                <a
+                  class="base-menu__link js-menu__link section__link"
+                  href="/visit/plan/hours"
+                >
+                  Hours and admission
+                </a>
+                <button
+                  aria-controls="cms-region--key-1--key-0--submenu"
+                  aria-expanded="true"
+                  class="base-menu__toggle cta cta--clean js-cta js-menu__toggle section__toggle"
+                  data-cta-close-on-escape="false"
+                  data-cta-collapse="hidden"
+                  data-cta-expanded="true"
+                  data-cta-variant="clean"
+                  data-menu-icon-only="true"
+                  data-menu-toggle="submenu"
+                  hidden=""
+                  type="button"
+                >
+                  <span
+                    class="cta__label"
+                  >
+                    Hours and admission submenu
+                  </span>
+                  <svg
+                    aria-hidden="true"
+                    class="cta__icon icon"
+                    focusable="false"
+                    viewBox="0 -960 960 960"
+                  >
+                    <path
+                      d="M480-345 240-585l56-56 184 184 184-184 56 56-240 240Z"
+                    />
+                  </svg>
+                </button>
+              </div>
+              <ul
+                class="base-menu__list js-menu__list section__menu-list section__menu-list--level-2"
+                id="cms-region--key-1--key-0--submenu"
+                role="list"
+              >
+                <li
+                  class="base-menu__item section__item section__item--active-trail section__item--level-2"
+                >
+                  <div
+                    class="base-menu__item-label section__item-label"
+                  >
+                    <a
+                      aria-current="page"
+                      class="base-menu__link js-menu__link section__link"
+                      href="/visit/plan/hours/opening"
+                    >
+                      Opening hours
+                    </a>
+                  </div>
+                </li>
+                <li
+                  class="base-menu__item section__item section__item--level-2"
+                >
+                  <div
+                    class="base-menu__item-label section__item-label"
+                  >
+                    <a
+                      class="base-menu__link js-menu__link section__link"
+                      href="/visit/plan/hours/prices"
+                    >
+                      Admission prices
+                    </a>
+                  </div>
+                </li>
+              </ul>
+            </li>
+            <li
+              class="base-menu__item section__item section__item--level-1"
+            >
+              <div
+                class="base-menu__item-label section__item-label"
+              >
+                <a
+                  class="base-menu__link js-menu__link section__link"
+                  href="/visit/plan/getting-here"
+                >
+                  Getting here
+                </a>
+              </div>
+            </li>
+          </ul>
+        </li>
+        <li
+          class="base-menu__item section__item section__item--level-0"
+        >
+          <div
+            class="base-menu__item-label section__item-label"
+          >
+            <a
+              class="base-menu__link js-menu__link section__link"
+              href="/visit/things-to-do"
+            >
+              Things to do
+            </a>
+            <button
+              aria-controls="cms-region--key-2--submenu"
+              aria-expanded="true"
+              class="base-menu__toggle cta cta--clean js-cta js-menu__toggle section__toggle"
+              data-cta-close-on-escape="false"
+              data-cta-collapse="hidden"
+              data-cta-expanded="false"
+              data-cta-variant="clean"
+              data-menu-icon-only="true"
+              data-menu-toggle="submenu"
+              hidden=""
+              type="button"
+            >
+              <span
+                class="cta__label"
+              >
+                Things to do submenu
+              </span>
+              <svg
+                aria-hidden="true"
+                class="cta__icon icon"
+                focusable="false"
+                viewBox="0 -960 960 960"
+              >
+                <path
+                  d="M480-345 240-585l56-56 184 184 184-184 56 56-240 240Z"
+                />
+              </svg>
+            </button>
+          </div>
+          <ul
+            class="base-menu__list js-menu__list section__menu-list section__menu-list--level-1"
+            id="cms-region--key-2--submenu"
+            role="list"
+          >
+            <li
+              class="base-menu__item section__item section__item--level-1"
+            >
+              <div
+                class="base-menu__item-label section__item-label"
+              >
+                <a
+                  class="base-menu__link js-menu__link section__link"
+                  href="/visit/things-to-do/exhibitions"
+                >
+                  Exhibitions
+                </a>
+              </div>
+            </li>
+          </ul>
+        </li>
+      </ul>
+    </div>
+  </nav>
+</DocumentFragment>
+`;
+
+exports[`src/components/navigation/section/section.component.yml base_class = renamed 1`] = `
+<DocumentFragment>
+  <nav
+    aria-labelledby="visit-navigation--heading"
+    class="base-menu js-menu renamed"
+    data-menu-compact-width="360"
+    data-menu-submenu-start="active-trail"
+    id="visit-navigation"
+    tabindex="-1"
+  >
+    <h2
+      class="heading renamed__heading renamed__heading--h5"
+      data-heading-style="h5"
+      id="visit-navigation--heading"
+    >
+       
+      <a
+        class="renamed__heading__link"
+        href="/visit"
+      >
+        Visit the museum
+      </a>
+    </h2>
+    <button
+      aria-controls="visit-navigation--panel"
+      aria-expanded="true"
+      class="base-menu__toggle cta cta--clean js-cta js-menu__toggle renamed__toggle"
+      data-cta-close-on-escape="false"
+      data-cta-collapse="hidden"
+      data-cta-expanded="false"
+      data-cta-variant="clean"
+      data-menu-toggle="root"
+      hidden=""
+      type="button"
+    >
+      <svg
+        aria-hidden="true"
+        class="cta__icon icon"
+        focusable="false"
+        viewBox="0 -960 960 960"
+      >
+        <path
+          d="M120-240v-80h720v80H120Zm0-200v-80h720v80H120Zm0-200v-80h720v80H120Z"
+        />
+      </svg>
+      <span
+        class="cta__label"
+      >
+        In this section
+      </span>
+    </button>
+    <div
+      class="base-menu__panel js-menu__root-panel renamed__menu-list-wrapper renamed__menu-list-wrapper--level-0"
+      id="visit-navigation--panel"
+    >
+       
+      <ul
+        class="base-menu__list js-menu__list renamed__menu-list renamed__menu-list--level-0"
+        role="list"
+      >
+        <li
+          class="base-menu__item renamed__item renamed__item--level-0"
+        >
+          <div
+            class="base-menu__item-label renamed__item-label"
+          >
+            <a
+              class="base-menu__link js-menu__link renamed__link"
+              href="/visit/overview"
+            >
+              Overview
+            </a>
+          </div>
+        </li>
+        <li
+          class="base-menu__item renamed__item renamed__item--active-trail renamed__item--level-0"
+        >
+          <div
+            class="base-menu__item-label renamed__item-label"
+          >
+            <a
+              class="base-menu__link js-menu__link renamed__link"
+              href="/visit/plan"
+            >
+              Plan your visit
+            </a>
+            <button
+              aria-controls="visit-navigation--key-1--submenu"
+              aria-expanded="true"
+              class="base-menu__toggle cta cta--clean js-cta js-menu__toggle renamed__toggle"
+              data-cta-close-on-escape="false"
+              data-cta-collapse="hidden"
+              data-cta-expanded="true"
+              data-cta-variant="clean"
+              data-menu-icon-only="true"
+              data-menu-toggle="submenu"
+              hidden=""
+              type="button"
+            >
+              <span
+                class="cta__label"
+              >
+                Plan your visit submenu
+              </span>
+              <svg
+                aria-hidden="true"
+                class="cta__icon icon"
+                focusable="false"
+                viewBox="0 -960 960 960"
+              >
+                <path
+                  d="M480-345 240-585l56-56 184 184 184-184 56 56-240 240Z"
+                />
+              </svg>
+            </button>
+          </div>
+          <ul
+            class="base-menu__list js-menu__list renamed__menu-list renamed__menu-list--level-1"
+            id="visit-navigation--key-1--submenu"
+            role="list"
+          >
+            <li
+              class="base-menu__item renamed__item renamed__item--active-trail renamed__item--level-1"
+            >
+              <div
+                class="base-menu__item-label renamed__item-label"
+              >
+                <a
+                  class="base-menu__link js-menu__link renamed__link"
+                  href="/visit/plan/hours"
+                >
+                  Hours and admission
+                </a>
+                <button
+                  aria-controls="visit-navigation--key-1--key-0--submenu"
+                  aria-expanded="true"
+                  class="base-menu__toggle cta cta--clean js-cta js-menu__toggle renamed__toggle"
+                  data-cta-close-on-escape="false"
+                  data-cta-collapse="hidden"
+                  data-cta-expanded="true"
+                  data-cta-variant="clean"
+                  data-menu-icon-only="true"
+                  data-menu-toggle="submenu"
+                  hidden=""
+                  type="button"
+                >
+                  <span
+                    class="cta__label"
+                  >
+                    Hours and admission submenu
+                  </span>
+                  <svg
+                    aria-hidden="true"
+                    class="cta__icon icon"
+                    focusable="false"
+                    viewBox="0 -960 960 960"
+                  >
+                    <path
+                      d="M480-345 240-585l56-56 184 184 184-184 56 56-240 240Z"
+                    />
+                  </svg>
+                </button>
+              </div>
+              <ul
+                class="base-menu__list js-menu__list renamed__menu-list renamed__menu-list--level-2"
+                id="visit-navigation--key-1--key-0--submenu"
+                role="list"
+              >
+                <li
+                  class="base-menu__item renamed__item renamed__item--active-trail renamed__item--level-2"
+                >
+                  <div
+                    class="base-menu__item-label renamed__item-label"
+                  >
+                    <a
+                      aria-current="page"
+                      class="base-menu__link js-menu__link renamed__link"
+                      href="/visit/plan/hours/opening"
+                    >
+                      Opening hours
+                    </a>
+                  </div>
+                </li>
+                <li
+                  class="base-menu__item renamed__item renamed__item--level-2"
+                >
+                  <div
+                    class="base-menu__item-label renamed__item-label"
+                  >
+                    <a
+                      class="base-menu__link js-menu__link renamed__link"
+                      href="/visit/plan/hours/prices"
+                    >
+                      Admission prices
+                    </a>
+                  </div>
+                </li>
+              </ul>
+            </li>
+            <li
+              class="base-menu__item renamed__item renamed__item--level-1"
+            >
+              <div
+                class="base-menu__item-label renamed__item-label"
+              >
+                <a
+                  class="base-menu__link js-menu__link renamed__link"
+                  href="/visit/plan/getting-here"
+                >
+                  Getting here
+                </a>
+              </div>
+            </li>
+          </ul>
+        </li>
+        <li
+          class="base-menu__item renamed__item renamed__item--level-0"
+        >
+          <div
+            class="base-menu__item-label renamed__item-label"
+          >
+            <a
+              class="base-menu__link js-menu__link renamed__link"
+              href="/visit/things-to-do"
+            >
+              Things to do
+            </a>
+            <button
+              aria-controls="visit-navigation--key-2--submenu"
+              aria-expanded="true"
+              class="base-menu__toggle cta cta--clean js-cta js-menu__toggle renamed__toggle"
+              data-cta-close-on-escape="false"
+              data-cta-collapse="hidden"
+              data-cta-expanded="false"
+              data-cta-variant="clean"
+              data-menu-icon-only="true"
+              data-menu-toggle="submenu"
+              hidden=""
+              type="button"
+            >
+              <span
+                class="cta__label"
+              >
+                Things to do submenu
+              </span>
+              <svg
+                aria-hidden="true"
+                class="cta__icon icon"
+                focusable="false"
+                viewBox="0 -960 960 960"
+              >
+                <path
+                  d="M480-345 240-585l56-56 184 184 184-184 56 56-240 240Z"
+                />
+              </svg>
+            </button>
+          </div>
+          <ul
+            class="base-menu__list js-menu__list renamed__menu-list renamed__menu-list--level-1"
+            id="visit-navigation--key-2--submenu"
+            role="list"
+          >
+            <li
+              class="base-menu__item renamed__item renamed__item--level-1"
+            >
+              <div
+                class="base-menu__item-label renamed__item-label"
+              >
+                <a
+                  class="base-menu__link js-menu__link renamed__link"
+                  href="/visit/things-to-do/exhibitions"
+                >
+                  Exhibitions
+                </a>
+              </div>
+            </li>
+          </ul>
+        </li>
+      </ul>
+    </div>
+  </nav>
+</DocumentFragment>
+`;
+
+exports[`src/components/navigation/section/section.component.yml blockname = parent 1`] = `
+<DocumentFragment>
+  <nav
+    aria-labelledby="visit-navigation--heading"
+    class="base-menu js-menu parent__section section"
+    data-menu-compact-width="360"
+    data-menu-submenu-start="active-trail"
+    id="visit-navigation"
+    tabindex="-1"
+  >
+    <h2
+      class="heading section__heading section__heading--h5"
+      data-heading-style="h5"
+      id="visit-navigation--heading"
+    >
+       
+      <a
+        class="section__heading__link"
+        href="/visit"
+      >
+        Visit the museum
+      </a>
+    </h2>
+    <button
+      aria-controls="visit-navigation--panel"
+      aria-expanded="true"
+      class="base-menu__toggle cta cta--clean js-cta js-menu__toggle section__toggle"
+      data-cta-close-on-escape="false"
+      data-cta-collapse="hidden"
+      data-cta-expanded="false"
+      data-cta-variant="clean"
+      data-menu-toggle="root"
+      hidden=""
+      type="button"
+    >
+      <svg
+        aria-hidden="true"
+        class="cta__icon icon"
+        focusable="false"
+        viewBox="0 -960 960 960"
+      >
+        <path
+          d="M120-240v-80h720v80H120Zm0-200v-80h720v80H120Zm0-200v-80h720v80H120Z"
+        />
+      </svg>
+      <span
+        class="cta__label"
+      >
+        In this section
+      </span>
+    </button>
+    <div
+      class="base-menu__panel js-menu__root-panel section__menu-list-wrapper section__menu-list-wrapper--level-0"
+      id="visit-navigation--panel"
+    >
+       
+      <ul
+        class="base-menu__list js-menu__list section__menu-list section__menu-list--level-0"
+        role="list"
+      >
+        <li
+          class="base-menu__item section__item section__item--level-0"
+        >
+          <div
+            class="base-menu__item-label section__item-label"
+          >
+            <a
+              class="base-menu__link js-menu__link section__link"
+              href="/visit/overview"
+            >
+              Overview
+            </a>
+          </div>
+        </li>
+        <li
+          class="base-menu__item section__item section__item--active-trail section__item--level-0"
+        >
+          <div
+            class="base-menu__item-label section__item-label"
+          >
+            <a
+              class="base-menu__link js-menu__link section__link"
+              href="/visit/plan"
+            >
+              Plan your visit
+            </a>
+            <button
+              aria-controls="visit-navigation--key-1--submenu"
+              aria-expanded="true"
+              class="base-menu__toggle cta cta--clean js-cta js-menu__toggle section__toggle"
+              data-cta-close-on-escape="false"
+              data-cta-collapse="hidden"
+              data-cta-expanded="true"
+              data-cta-variant="clean"
+              data-menu-icon-only="true"
+              data-menu-toggle="submenu"
+              hidden=""
+              type="button"
+            >
+              <span
+                class="cta__label"
+              >
+                Plan your visit submenu
+              </span>
+              <svg
+                aria-hidden="true"
+                class="cta__icon icon"
+                focusable="false"
+                viewBox="0 -960 960 960"
+              >
+                <path
+                  d="M480-345 240-585l56-56 184 184 184-184 56 56-240 240Z"
+                />
+              </svg>
+            </button>
+          </div>
+          <ul
+            class="base-menu__list js-menu__list section__menu-list section__menu-list--level-1"
+            id="visit-navigation--key-1--submenu"
+            role="list"
+          >
+            <li
+              class="base-menu__item section__item section__item--active-trail section__item--level-1"
+            >
+              <div
+                class="base-menu__item-label section__item-label"
+              >
+                <a
+                  class="base-menu__link js-menu__link section__link"
+                  href="/visit/plan/hours"
+                >
+                  Hours and admission
+                </a>
+                <button
+                  aria-controls="visit-navigation--key-1--key-0--submenu"
+                  aria-expanded="true"
+                  class="base-menu__toggle cta cta--clean js-cta js-menu__toggle section__toggle"
+                  data-cta-close-on-escape="false"
+                  data-cta-collapse="hidden"
+                  data-cta-expanded="true"
+                  data-cta-variant="clean"
+                  data-menu-icon-only="true"
+                  data-menu-toggle="submenu"
+                  hidden=""
+                  type="button"
+                >
+                  <span
+                    class="cta__label"
+                  >
+                    Hours and admission submenu
+                  </span>
+                  <svg
+                    aria-hidden="true"
+                    class="cta__icon icon"
+                    focusable="false"
+                    viewBox="0 -960 960 960"
+                  >
+                    <path
+                      d="M480-345 240-585l56-56 184 184 184-184 56 56-240 240Z"
+                    />
+                  </svg>
+                </button>
+              </div>
+              <ul
+                class="base-menu__list js-menu__list section__menu-list section__menu-list--level-2"
+                id="visit-navigation--key-1--key-0--submenu"
+                role="list"
+              >
+                <li
+                  class="base-menu__item section__item section__item--active-trail section__item--level-2"
+                >
+                  <div
+                    class="base-menu__item-label section__item-label"
+                  >
+                    <a
+                      aria-current="page"
+                      class="base-menu__link js-menu__link section__link"
+                      href="/visit/plan/hours/opening"
+                    >
+                      Opening hours
+                    </a>
+                  </div>
+                </li>
+                <li
+                  class="base-menu__item section__item section__item--level-2"
+                >
+                  <div
+                    class="base-menu__item-label section__item-label"
+                  >
+                    <a
+                      class="base-menu__link js-menu__link section__link"
+                      href="/visit/plan/hours/prices"
+                    >
+                      Admission prices
+                    </a>
+                  </div>
+                </li>
+              </ul>
+            </li>
+            <li
+              class="base-menu__item section__item section__item--level-1"
+            >
+              <div
+                class="base-menu__item-label section__item-label"
+              >
+                <a
+                  class="base-menu__link js-menu__link section__link"
+                  href="/visit/plan/getting-here"
+                >
+                  Getting here
+                </a>
+              </div>
+            </li>
+          </ul>
+        </li>
+        <li
+          class="base-menu__item section__item section__item--level-0"
+        >
+          <div
+            class="base-menu__item-label section__item-label"
+          >
+            <a
+              class="base-menu__link js-menu__link section__link"
+              href="/visit/things-to-do"
+            >
+              Things to do
+            </a>
+            <button
+              aria-controls="visit-navigation--key-2--submenu"
+              aria-expanded="true"
+              class="base-menu__toggle cta cta--clean js-cta js-menu__toggle section__toggle"
+              data-cta-close-on-escape="false"
+              data-cta-collapse="hidden"
+              data-cta-expanded="false"
+              data-cta-variant="clean"
+              data-menu-icon-only="true"
+              data-menu-toggle="submenu"
+              hidden=""
+              type="button"
+            >
+              <span
+                class="cta__label"
+              >
+                Things to do submenu
+              </span>
+              <svg
+                aria-hidden="true"
+                class="cta__icon icon"
+                focusable="false"
+                viewBox="0 -960 960 960"
+              >
+                <path
+                  d="M480-345 240-585l56-56 184 184 184-184 56 56-240 240Z"
+                />
+              </svg>
+            </button>
+          </div>
+          <ul
+            class="base-menu__list js-menu__list section__menu-list section__menu-list--level-1"
+            id="visit-navigation--key-2--submenu"
+            role="list"
+          >
+            <li
+              class="base-menu__item section__item section__item--level-1"
+            >
+              <div
+                class="base-menu__item-label section__item-label"
+              >
+                <a
+                  class="base-menu__link js-menu__link section__link"
+                  href="/visit/things-to-do/exhibitions"
+                >
+                  Exhibitions
+                </a>
+              </div>
+            </li>
+          </ul>
+        </li>
+      </ul>
+    </div>
+  </nav>
+</DocumentFragment>
+`;
+
+exports[`src/components/navigation/section/section.component.yml schema args 1`] = `
+<DocumentFragment>
+  <nav
+    aria-labelledby="visit-navigation--heading"
+    class="base-menu js-menu section"
+    data-menu-compact-width="360"
+    data-menu-submenu-start="active-trail"
+    id="visit-navigation"
+    tabindex="-1"
+  >
+    <h2
+      class="heading section__heading section__heading--h5"
+      data-heading-style="h5"
+      id="visit-navigation--heading"
+    >
+       
+      <a
+        class="section__heading__link"
+        href="/visit"
+      >
+        Visit the museum
+      </a>
+    </h2>
+    <button
+      aria-controls="visit-navigation--panel"
+      aria-expanded="true"
+      class="base-menu__toggle cta cta--clean js-cta js-menu__toggle section__toggle"
+      data-cta-close-on-escape="false"
+      data-cta-collapse="hidden"
+      data-cta-expanded="false"
+      data-cta-variant="clean"
+      data-menu-toggle="root"
+      hidden=""
+      type="button"
+    >
+      <svg
+        aria-hidden="true"
+        class="cta__icon icon"
+        focusable="false"
+        viewBox="0 -960 960 960"
+      >
+        <path
+          d="M120-240v-80h720v80H120Zm0-200v-80h720v80H120Zm0-200v-80h720v80H120Z"
+        />
+      </svg>
+      <span
+        class="cta__label"
+      >
+        In this section
+      </span>
+    </button>
+    <div
+      class="base-menu__panel js-menu__root-panel section__menu-list-wrapper section__menu-list-wrapper--level-0"
+      id="visit-navigation--panel"
+    >
+       
+      <ul
+        class="base-menu__list js-menu__list section__menu-list section__menu-list--level-0"
+        role="list"
+      >
+        <li
+          class="base-menu__item section__item section__item--level-0"
+        >
+          <div
+            class="base-menu__item-label section__item-label"
+          >
+            <a
+              class="base-menu__link js-menu__link section__link"
+              href="/visit/overview"
+            >
+              Overview
+            </a>
+          </div>
+        </li>
+        <li
+          class="base-menu__item section__item section__item--active-trail section__item--level-0"
+        >
+          <div
+            class="base-menu__item-label section__item-label"
+          >
+            <a
+              class="base-menu__link js-menu__link section__link"
+              href="/visit/plan"
+            >
+              Plan your visit
+            </a>
+            <button
+              aria-controls="visit-navigation--key-1--submenu"
+              aria-expanded="true"
+              class="base-menu__toggle cta cta--clean js-cta js-menu__toggle section__toggle"
+              data-cta-close-on-escape="false"
+              data-cta-collapse="hidden"
+              data-cta-expanded="true"
+              data-cta-variant="clean"
+              data-menu-icon-only="true"
+              data-menu-toggle="submenu"
+              hidden=""
+              type="button"
+            >
+              <span
+                class="cta__label"
+              >
+                Plan your visit submenu
+              </span>
+              <svg
+                aria-hidden="true"
+                class="cta__icon icon"
+                focusable="false"
+                viewBox="0 -960 960 960"
+              >
+                <path
+                  d="M480-345 240-585l56-56 184 184 184-184 56 56-240 240Z"
+                />
+              </svg>
+            </button>
+          </div>
+          <ul
+            class="base-menu__list js-menu__list section__menu-list section__menu-list--level-1"
+            id="visit-navigation--key-1--submenu"
+            role="list"
+          >
+            <li
+              class="base-menu__item section__item section__item--active-trail section__item--level-1"
+            >
+              <div
+                class="base-menu__item-label section__item-label"
+              >
+                <a
+                  class="base-menu__link js-menu__link section__link"
+                  href="/visit/plan/hours"
+                >
+                  Hours and admission
+                </a>
+                <button
+                  aria-controls="visit-navigation--key-1--key-0--submenu"
+                  aria-expanded="true"
+                  class="base-menu__toggle cta cta--clean js-cta js-menu__toggle section__toggle"
+                  data-cta-close-on-escape="false"
+                  data-cta-collapse="hidden"
+                  data-cta-expanded="true"
+                  data-cta-variant="clean"
+                  data-menu-icon-only="true"
+                  data-menu-toggle="submenu"
+                  hidden=""
+                  type="button"
+                >
+                  <span
+                    class="cta__label"
+                  >
+                    Hours and admission submenu
+                  </span>
+                  <svg
+                    aria-hidden="true"
+                    class="cta__icon icon"
+                    focusable="false"
+                    viewBox="0 -960 960 960"
+                  >
+                    <path
+                      d="M480-345 240-585l56-56 184 184 184-184 56 56-240 240Z"
+                    />
+                  </svg>
+                </button>
+              </div>
+              <ul
+                class="base-menu__list js-menu__list section__menu-list section__menu-list--level-2"
+                id="visit-navigation--key-1--key-0--submenu"
+                role="list"
+              >
+                <li
+                  class="base-menu__item section__item section__item--active-trail section__item--level-2"
+                >
+                  <div
+                    class="base-menu__item-label section__item-label"
+                  >
+                    <a
+                      aria-current="page"
+                      class="base-menu__link js-menu__link section__link"
+                      href="/visit/plan/hours/opening"
+                    >
+                      Opening hours
+                    </a>
+                  </div>
+                </li>
+                <li
+                  class="base-menu__item section__item section__item--level-2"
+                >
+                  <div
+                    class="base-menu__item-label section__item-label"
+                  >
+                    <a
+                      class="base-menu__link js-menu__link section__link"
+                      href="/visit/plan/hours/prices"
+                    >
+                      Admission prices
+                    </a>
+                  </div>
+                </li>
+              </ul>
+            </li>
+            <li
+              class="base-menu__item section__item section__item--level-1"
+            >
+              <div
+                class="base-menu__item-label section__item-label"
+              >
+                <a
+                  class="base-menu__link js-menu__link section__link"
+                  href="/visit/plan/getting-here"
+                >
+                  Getting here
+                </a>
+              </div>
+            </li>
+          </ul>
+        </li>
+        <li
+          class="base-menu__item section__item section__item--level-0"
+        >
+          <div
+            class="base-menu__item-label section__item-label"
+          >
+            <a
+              class="base-menu__link js-menu__link section__link"
+              href="/visit/things-to-do"
+            >
+              Things to do
+            </a>
+            <button
+              aria-controls="visit-navigation--key-2--submenu"
+              aria-expanded="true"
+              class="base-menu__toggle cta cta--clean js-cta js-menu__toggle section__toggle"
+              data-cta-close-on-escape="false"
+              data-cta-collapse="hidden"
+              data-cta-expanded="false"
+              data-cta-variant="clean"
+              data-menu-icon-only="true"
+              data-menu-toggle="submenu"
+              hidden=""
+              type="button"
+            >
+              <span
+                class="cta__label"
+              >
+                Things to do submenu
+              </span>
+              <svg
+                aria-hidden="true"
+                class="cta__icon icon"
+                focusable="false"
+                viewBox="0 -960 960 960"
+              >
+                <path
+                  d="M480-345 240-585l56-56 184 184 184-184 56 56-240 240Z"
+                />
+              </svg>
+            </button>
+          </div>
+          <ul
+            class="base-menu__list js-menu__list section__menu-list section__menu-list--level-1"
+            id="visit-navigation--key-2--submenu"
+            role="list"
+          >
+            <li
+              class="base-menu__item section__item section__item--level-1"
+            >
+              <div
+                class="base-menu__item-label section__item-label"
+              >
+                <a
+                  class="base-menu__link js-menu__link section__link"
+                  href="/visit/things-to-do/exhibitions"
+                >
+                  Exhibitions
+                </a>
+              </div>
+            </li>
+          </ul>
+        </li>
+      </ul>
+    </div>
+  </nav>
+</DocumentFragment>
+`;
+
+exports[`src/components/navigation/section/section.component.yml section__heading_level = 2 1`] = `
+<DocumentFragment>
+  <nav
+    aria-labelledby="visit-navigation--heading"
+    class="base-menu js-menu section"
+    data-menu-compact-width="360"
+    data-menu-submenu-start="active-trail"
+    id="visit-navigation"
+    tabindex="-1"
+  >
+    <h2
+      class="heading section__heading section__heading--h5"
+      data-heading-style="h5"
+      id="visit-navigation--heading"
+    >
+       
+      <a
+        class="section__heading__link"
+        href="/visit"
+      >
+        Visit the museum
+      </a>
+    </h2>
+    <button
+      aria-controls="visit-navigation--panel"
+      aria-expanded="true"
+      class="base-menu__toggle cta cta--clean js-cta js-menu__toggle section__toggle"
+      data-cta-close-on-escape="false"
+      data-cta-collapse="hidden"
+      data-cta-expanded="false"
+      data-cta-variant="clean"
+      data-menu-toggle="root"
+      hidden=""
+      type="button"
+    >
+      <svg
+        aria-hidden="true"
+        class="cta__icon icon"
+        focusable="false"
+        viewBox="0 -960 960 960"
+      >
+        <path
+          d="M120-240v-80h720v80H120Zm0-200v-80h720v80H120Zm0-200v-80h720v80H120Z"
+        />
+      </svg>
+      <span
+        class="cta__label"
+      >
+        In this section
+      </span>
+    </button>
+    <div
+      class="base-menu__panel js-menu__root-panel section__menu-list-wrapper section__menu-list-wrapper--level-0"
+      id="visit-navigation--panel"
+    >
+       
+      <ul
+        class="base-menu__list js-menu__list section__menu-list section__menu-list--level-0"
+        role="list"
+      >
+        <li
+          class="base-menu__item section__item section__item--level-0"
+        >
+          <div
+            class="base-menu__item-label section__item-label"
+          >
+            <a
+              class="base-menu__link js-menu__link section__link"
+              href="/visit/overview"
+            >
+              Overview
+            </a>
+          </div>
+        </li>
+        <li
+          class="base-menu__item section__item section__item--active-trail section__item--level-0"
+        >
+          <div
+            class="base-menu__item-label section__item-label"
+          >
+            <a
+              class="base-menu__link js-menu__link section__link"
+              href="/visit/plan"
+            >
+              Plan your visit
+            </a>
+            <button
+              aria-controls="visit-navigation--key-1--submenu"
+              aria-expanded="true"
+              class="base-menu__toggle cta cta--clean js-cta js-menu__toggle section__toggle"
+              data-cta-close-on-escape="false"
+              data-cta-collapse="hidden"
+              data-cta-expanded="true"
+              data-cta-variant="clean"
+              data-menu-icon-only="true"
+              data-menu-toggle="submenu"
+              hidden=""
+              type="button"
+            >
+              <span
+                class="cta__label"
+              >
+                Plan your visit submenu
+              </span>
+              <svg
+                aria-hidden="true"
+                class="cta__icon icon"
+                focusable="false"
+                viewBox="0 -960 960 960"
+              >
+                <path
+                  d="M480-345 240-585l56-56 184 184 184-184 56 56-240 240Z"
+                />
+              </svg>
+            </button>
+          </div>
+          <ul
+            class="base-menu__list js-menu__list section__menu-list section__menu-list--level-1"
+            id="visit-navigation--key-1--submenu"
+            role="list"
+          >
+            <li
+              class="base-menu__item section__item section__item--active-trail section__item--level-1"
+            >
+              <div
+                class="base-menu__item-label section__item-label"
+              >
+                <a
+                  class="base-menu__link js-menu__link section__link"
+                  href="/visit/plan/hours"
+                >
+                  Hours and admission
+                </a>
+                <button
+                  aria-controls="visit-navigation--key-1--key-0--submenu"
+                  aria-expanded="true"
+                  class="base-menu__toggle cta cta--clean js-cta js-menu__toggle section__toggle"
+                  data-cta-close-on-escape="false"
+                  data-cta-collapse="hidden"
+                  data-cta-expanded="true"
+                  data-cta-variant="clean"
+                  data-menu-icon-only="true"
+                  data-menu-toggle="submenu"
+                  hidden=""
+                  type="button"
+                >
+                  <span
+                    class="cta__label"
+                  >
+                    Hours and admission submenu
+                  </span>
+                  <svg
+                    aria-hidden="true"
+                    class="cta__icon icon"
+                    focusable="false"
+                    viewBox="0 -960 960 960"
+                  >
+                    <path
+                      d="M480-345 240-585l56-56 184 184 184-184 56 56-240 240Z"
+                    />
+                  </svg>
+                </button>
+              </div>
+              <ul
+                class="base-menu__list js-menu__list section__menu-list section__menu-list--level-2"
+                id="visit-navigation--key-1--key-0--submenu"
+                role="list"
+              >
+                <li
+                  class="base-menu__item section__item section__item--active-trail section__item--level-2"
+                >
+                  <div
+                    class="base-menu__item-label section__item-label"
+                  >
+                    <a
+                      aria-current="page"
+                      class="base-menu__link js-menu__link section__link"
+                      href="/visit/plan/hours/opening"
+                    >
+                      Opening hours
+                    </a>
+                  </div>
+                </li>
+                <li
+                  class="base-menu__item section__item section__item--level-2"
+                >
+                  <div
+                    class="base-menu__item-label section__item-label"
+                  >
+                    <a
+                      class="base-menu__link js-menu__link section__link"
+                      href="/visit/plan/hours/prices"
+                    >
+                      Admission prices
+                    </a>
+                  </div>
+                </li>
+              </ul>
+            </li>
+            <li
+              class="base-menu__item section__item section__item--level-1"
+            >
+              <div
+                class="base-menu__item-label section__item-label"
+              >
+                <a
+                  class="base-menu__link js-menu__link section__link"
+                  href="/visit/plan/getting-here"
+                >
+                  Getting here
+                </a>
+              </div>
+            </li>
+          </ul>
+        </li>
+        <li
+          class="base-menu__item section__item section__item--level-0"
+        >
+          <div
+            class="base-menu__item-label section__item-label"
+          >
+            <a
+              class="base-menu__link js-menu__link section__link"
+              href="/visit/things-to-do"
+            >
+              Things to do
+            </a>
+            <button
+              aria-controls="visit-navigation--key-2--submenu"
+              aria-expanded="true"
+              class="base-menu__toggle cta cta--clean js-cta js-menu__toggle section__toggle"
+              data-cta-close-on-escape="false"
+              data-cta-collapse="hidden"
+              data-cta-expanded="false"
+              data-cta-variant="clean"
+              data-menu-icon-only="true"
+              data-menu-toggle="submenu"
+              hidden=""
+              type="button"
+            >
+              <span
+                class="cta__label"
+              >
+                Things to do submenu
+              </span>
+              <svg
+                aria-hidden="true"
+                class="cta__icon icon"
+                focusable="false"
+                viewBox="0 -960 960 960"
+              >
+                <path
+                  d="M480-345 240-585l56-56 184 184 184-184 56 56-240 240Z"
+                />
+              </svg>
+            </button>
+          </div>
+          <ul
+            class="base-menu__list js-menu__list section__menu-list section__menu-list--level-1"
+            id="visit-navigation--key-2--submenu"
+            role="list"
+          >
+            <li
+              class="base-menu__item section__item section__item--level-1"
+            >
+              <div
+                class="base-menu__item-label section__item-label"
+              >
+                <a
+                  class="base-menu__link js-menu__link section__link"
+                  href="/visit/things-to-do/exhibitions"
+                >
+                  Exhibitions
+                </a>
+              </div>
+            </li>
+          </ul>
+        </li>
+      </ul>
+    </div>
+  </nav>
+</DocumentFragment>
+`;
+
+exports[`src/components/navigation/section/section.component.yml section__heading_level = 3 1`] = `
+<DocumentFragment>
+  <nav
+    aria-labelledby="visit-navigation--heading"
+    class="base-menu js-menu section"
+    data-menu-compact-width="360"
+    data-menu-submenu-start="active-trail"
+    id="visit-navigation"
+    tabindex="-1"
+  >
+    <h3
+      class="heading section__heading section__heading--h5"
+      data-heading-style="h5"
+      id="visit-navigation--heading"
+    >
+       
+      <a
+        class="section__heading__link"
+        href="/visit"
+      >
+        Visit the museum
+      </a>
+    </h3>
+    <button
+      aria-controls="visit-navigation--panel"
+      aria-expanded="true"
+      class="base-menu__toggle cta cta--clean js-cta js-menu__toggle section__toggle"
+      data-cta-close-on-escape="false"
+      data-cta-collapse="hidden"
+      data-cta-expanded="false"
+      data-cta-variant="clean"
+      data-menu-toggle="root"
+      hidden=""
+      type="button"
+    >
+      <svg
+        aria-hidden="true"
+        class="cta__icon icon"
+        focusable="false"
+        viewBox="0 -960 960 960"
+      >
+        <path
+          d="M120-240v-80h720v80H120Zm0-200v-80h720v80H120Zm0-200v-80h720v80H120Z"
+        />
+      </svg>
+      <span
+        class="cta__label"
+      >
+        In this section
+      </span>
+    </button>
+    <div
+      class="base-menu__panel js-menu__root-panel section__menu-list-wrapper section__menu-list-wrapper--level-0"
+      id="visit-navigation--panel"
+    >
+       
+      <ul
+        class="base-menu__list js-menu__list section__menu-list section__menu-list--level-0"
+        role="list"
+      >
+        <li
+          class="base-menu__item section__item section__item--level-0"
+        >
+          <div
+            class="base-menu__item-label section__item-label"
+          >
+            <a
+              class="base-menu__link js-menu__link section__link"
+              href="/visit/overview"
+            >
+              Overview
+            </a>
+          </div>
+        </li>
+        <li
+          class="base-menu__item section__item section__item--active-trail section__item--level-0"
+        >
+          <div
+            class="base-menu__item-label section__item-label"
+          >
+            <a
+              class="base-menu__link js-menu__link section__link"
+              href="/visit/plan"
+            >
+              Plan your visit
+            </a>
+            <button
+              aria-controls="visit-navigation--key-1--submenu"
+              aria-expanded="true"
+              class="base-menu__toggle cta cta--clean js-cta js-menu__toggle section__toggle"
+              data-cta-close-on-escape="false"
+              data-cta-collapse="hidden"
+              data-cta-expanded="true"
+              data-cta-variant="clean"
+              data-menu-icon-only="true"
+              data-menu-toggle="submenu"
+              hidden=""
+              type="button"
+            >
+              <span
+                class="cta__label"
+              >
+                Plan your visit submenu
+              </span>
+              <svg
+                aria-hidden="true"
+                class="cta__icon icon"
+                focusable="false"
+                viewBox="0 -960 960 960"
+              >
+                <path
+                  d="M480-345 240-585l56-56 184 184 184-184 56 56-240 240Z"
+                />
+              </svg>
+            </button>
+          </div>
+          <ul
+            class="base-menu__list js-menu__list section__menu-list section__menu-list--level-1"
+            id="visit-navigation--key-1--submenu"
+            role="list"
+          >
+            <li
+              class="base-menu__item section__item section__item--active-trail section__item--level-1"
+            >
+              <div
+                class="base-menu__item-label section__item-label"
+              >
+                <a
+                  class="base-menu__link js-menu__link section__link"
+                  href="/visit/plan/hours"
+                >
+                  Hours and admission
+                </a>
+                <button
+                  aria-controls="visit-navigation--key-1--key-0--submenu"
+                  aria-expanded="true"
+                  class="base-menu__toggle cta cta--clean js-cta js-menu__toggle section__toggle"
+                  data-cta-close-on-escape="false"
+                  data-cta-collapse="hidden"
+                  data-cta-expanded="true"
+                  data-cta-variant="clean"
+                  data-menu-icon-only="true"
+                  data-menu-toggle="submenu"
+                  hidden=""
+                  type="button"
+                >
+                  <span
+                    class="cta__label"
+                  >
+                    Hours and admission submenu
+                  </span>
+                  <svg
+                    aria-hidden="true"
+                    class="cta__icon icon"
+                    focusable="false"
+                    viewBox="0 -960 960 960"
+                  >
+                    <path
+                      d="M480-345 240-585l56-56 184 184 184-184 56 56-240 240Z"
+                    />
+                  </svg>
+                </button>
+              </div>
+              <ul
+                class="base-menu__list js-menu__list section__menu-list section__menu-list--level-2"
+                id="visit-navigation--key-1--key-0--submenu"
+                role="list"
+              >
+                <li
+                  class="base-menu__item section__item section__item--active-trail section__item--level-2"
+                >
+                  <div
+                    class="base-menu__item-label section__item-label"
+                  >
+                    <a
+                      aria-current="page"
+                      class="base-menu__link js-menu__link section__link"
+                      href="/visit/plan/hours/opening"
+                    >
+                      Opening hours
+                    </a>
+                  </div>
+                </li>
+                <li
+                  class="base-menu__item section__item section__item--level-2"
+                >
+                  <div
+                    class="base-menu__item-label section__item-label"
+                  >
+                    <a
+                      class="base-menu__link js-menu__link section__link"
+                      href="/visit/plan/hours/prices"
+                    >
+                      Admission prices
+                    </a>
+                  </div>
+                </li>
+              </ul>
+            </li>
+            <li
+              class="base-menu__item section__item section__item--level-1"
+            >
+              <div
+                class="base-menu__item-label section__item-label"
+              >
+                <a
+                  class="base-menu__link js-menu__link section__link"
+                  href="/visit/plan/getting-here"
+                >
+                  Getting here
+                </a>
+              </div>
+            </li>
+          </ul>
+        </li>
+        <li
+          class="base-menu__item section__item section__item--level-0"
+        >
+          <div
+            class="base-menu__item-label section__item-label"
+          >
+            <a
+              class="base-menu__link js-menu__link section__link"
+              href="/visit/things-to-do"
+            >
+              Things to do
+            </a>
+            <button
+              aria-controls="visit-navigation--key-2--submenu"
+              aria-expanded="true"
+              class="base-menu__toggle cta cta--clean js-cta js-menu__toggle section__toggle"
+              data-cta-close-on-escape="false"
+              data-cta-collapse="hidden"
+              data-cta-expanded="false"
+              data-cta-variant="clean"
+              data-menu-icon-only="true"
+              data-menu-toggle="submenu"
+              hidden=""
+              type="button"
+            >
+              <span
+                class="cta__label"
+              >
+                Things to do submenu
+              </span>
+              <svg
+                aria-hidden="true"
+                class="cta__icon icon"
+                focusable="false"
+                viewBox="0 -960 960 960"
+              >
+                <path
+                  d="M480-345 240-585l56-56 184 184 184-184 56 56-240 240Z"
+                />
+              </svg>
+            </button>
+          </div>
+          <ul
+            class="base-menu__list js-menu__list section__menu-list section__menu-list--level-1"
+            id="visit-navigation--key-2--submenu"
+            role="list"
+          >
+            <li
+              class="base-menu__item section__item section__item--level-1"
+            >
+              <div
+                class="base-menu__item-label section__item-label"
+              >
+                <a
+                  class="base-menu__link js-menu__link section__link"
+                  href="/visit/things-to-do/exhibitions"
+                >
+                  Exhibitions
+                </a>
+              </div>
+            </li>
+          </ul>
+        </li>
+      </ul>
+    </div>
+  </nav>
+</DocumentFragment>
+`;
+
+exports[`src/components/navigation/section/section.component.yml section__heading_level = 4 1`] = `
+<DocumentFragment>
+  <nav
+    aria-labelledby="visit-navigation--heading"
+    class="base-menu js-menu section"
+    data-menu-compact-width="360"
+    data-menu-submenu-start="active-trail"
+    id="visit-navigation"
+    tabindex="-1"
+  >
+    <h4
+      class="heading section__heading section__heading--h5"
+      data-heading-style="h5"
+      id="visit-navigation--heading"
+    >
+       
+      <a
+        class="section__heading__link"
+        href="/visit"
+      >
+        Visit the museum
+      </a>
+    </h4>
+    <button
+      aria-controls="visit-navigation--panel"
+      aria-expanded="true"
+      class="base-menu__toggle cta cta--clean js-cta js-menu__toggle section__toggle"
+      data-cta-close-on-escape="false"
+      data-cta-collapse="hidden"
+      data-cta-expanded="false"
+      data-cta-variant="clean"
+      data-menu-toggle="root"
+      hidden=""
+      type="button"
+    >
+      <svg
+        aria-hidden="true"
+        class="cta__icon icon"
+        focusable="false"
+        viewBox="0 -960 960 960"
+      >
+        <path
+          d="M120-240v-80h720v80H120Zm0-200v-80h720v80H120Zm0-200v-80h720v80H120Z"
+        />
+      </svg>
+      <span
+        class="cta__label"
+      >
+        In this section
+      </span>
+    </button>
+    <div
+      class="base-menu__panel js-menu__root-panel section__menu-list-wrapper section__menu-list-wrapper--level-0"
+      id="visit-navigation--panel"
+    >
+       
+      <ul
+        class="base-menu__list js-menu__list section__menu-list section__menu-list--level-0"
+        role="list"
+      >
+        <li
+          class="base-menu__item section__item section__item--level-0"
+        >
+          <div
+            class="base-menu__item-label section__item-label"
+          >
+            <a
+              class="base-menu__link js-menu__link section__link"
+              href="/visit/overview"
+            >
+              Overview
+            </a>
+          </div>
+        </li>
+        <li
+          class="base-menu__item section__item section__item--active-trail section__item--level-0"
+        >
+          <div
+            class="base-menu__item-label section__item-label"
+          >
+            <a
+              class="base-menu__link js-menu__link section__link"
+              href="/visit/plan"
+            >
+              Plan your visit
+            </a>
+            <button
+              aria-controls="visit-navigation--key-1--submenu"
+              aria-expanded="true"
+              class="base-menu__toggle cta cta--clean js-cta js-menu__toggle section__toggle"
+              data-cta-close-on-escape="false"
+              data-cta-collapse="hidden"
+              data-cta-expanded="true"
+              data-cta-variant="clean"
+              data-menu-icon-only="true"
+              data-menu-toggle="submenu"
+              hidden=""
+              type="button"
+            >
+              <span
+                class="cta__label"
+              >
+                Plan your visit submenu
+              </span>
+              <svg
+                aria-hidden="true"
+                class="cta__icon icon"
+                focusable="false"
+                viewBox="0 -960 960 960"
+              >
+                <path
+                  d="M480-345 240-585l56-56 184 184 184-184 56 56-240 240Z"
+                />
+              </svg>
+            </button>
+          </div>
+          <ul
+            class="base-menu__list js-menu__list section__menu-list section__menu-list--level-1"
+            id="visit-navigation--key-1--submenu"
+            role="list"
+          >
+            <li
+              class="base-menu__item section__item section__item--active-trail section__item--level-1"
+            >
+              <div
+                class="base-menu__item-label section__item-label"
+              >
+                <a
+                  class="base-menu__link js-menu__link section__link"
+                  href="/visit/plan/hours"
+                >
+                  Hours and admission
+                </a>
+                <button
+                  aria-controls="visit-navigation--key-1--key-0--submenu"
+                  aria-expanded="true"
+                  class="base-menu__toggle cta cta--clean js-cta js-menu__toggle section__toggle"
+                  data-cta-close-on-escape="false"
+                  data-cta-collapse="hidden"
+                  data-cta-expanded="true"
+                  data-cta-variant="clean"
+                  data-menu-icon-only="true"
+                  data-menu-toggle="submenu"
+                  hidden=""
+                  type="button"
+                >
+                  <span
+                    class="cta__label"
+                  >
+                    Hours and admission submenu
+                  </span>
+                  <svg
+                    aria-hidden="true"
+                    class="cta__icon icon"
+                    focusable="false"
+                    viewBox="0 -960 960 960"
+                  >
+                    <path
+                      d="M480-345 240-585l56-56 184 184 184-184 56 56-240 240Z"
+                    />
+                  </svg>
+                </button>
+              </div>
+              <ul
+                class="base-menu__list js-menu__list section__menu-list section__menu-list--level-2"
+                id="visit-navigation--key-1--key-0--submenu"
+                role="list"
+              >
+                <li
+                  class="base-menu__item section__item section__item--active-trail section__item--level-2"
+                >
+                  <div
+                    class="base-menu__item-label section__item-label"
+                  >
+                    <a
+                      aria-current="page"
+                      class="base-menu__link js-menu__link section__link"
+                      href="/visit/plan/hours/opening"
+                    >
+                      Opening hours
+                    </a>
+                  </div>
+                </li>
+                <li
+                  class="base-menu__item section__item section__item--level-2"
+                >
+                  <div
+                    class="base-menu__item-label section__item-label"
+                  >
+                    <a
+                      class="base-menu__link js-menu__link section__link"
+                      href="/visit/plan/hours/prices"
+                    >
+                      Admission prices
+                    </a>
+                  </div>
+                </li>
+              </ul>
+            </li>
+            <li
+              class="base-menu__item section__item section__item--level-1"
+            >
+              <div
+                class="base-menu__item-label section__item-label"
+              >
+                <a
+                  class="base-menu__link js-menu__link section__link"
+                  href="/visit/plan/getting-here"
+                >
+                  Getting here
+                </a>
+              </div>
+            </li>
+          </ul>
+        </li>
+        <li
+          class="base-menu__item section__item section__item--level-0"
+        >
+          <div
+            class="base-menu__item-label section__item-label"
+          >
+            <a
+              class="base-menu__link js-menu__link section__link"
+              href="/visit/things-to-do"
+            >
+              Things to do
+            </a>
+            <button
+              aria-controls="visit-navigation--key-2--submenu"
+              aria-expanded="true"
+              class="base-menu__toggle cta cta--clean js-cta js-menu__toggle section__toggle"
+              data-cta-close-on-escape="false"
+              data-cta-collapse="hidden"
+              data-cta-expanded="false"
+              data-cta-variant="clean"
+              data-menu-icon-only="true"
+              data-menu-toggle="submenu"
+              hidden=""
+              type="button"
+            >
+              <span
+                class="cta__label"
+              >
+                Things to do submenu
+              </span>
+              <svg
+                aria-hidden="true"
+                class="cta__icon icon"
+                focusable="false"
+                viewBox="0 -960 960 960"
+              >
+                <path
+                  d="M480-345 240-585l56-56 184 184 184-184 56 56-240 240Z"
+                />
+              </svg>
+            </button>
+          </div>
+          <ul
+            class="base-menu__list js-menu__list section__menu-list section__menu-list--level-1"
+            id="visit-navigation--key-2--submenu"
+            role="list"
+          >
+            <li
+              class="base-menu__item section__item section__item--level-1"
+            >
+              <div
+                class="base-menu__item-label section__item-label"
+              >
+                <a
+                  class="base-menu__link js-menu__link section__link"
+                  href="/visit/things-to-do/exhibitions"
+                >
+                  Exhibitions
+                </a>
+              </div>
+            </li>
+          </ul>
+        </li>
+      </ul>
+    </div>
+  </nav>
+</DocumentFragment>
+`;
+
+exports[`src/components/navigation/section/section.component.yml section__heading_level = 5 1`] = `
+<DocumentFragment>
+  <nav
+    aria-labelledby="visit-navigation--heading"
+    class="base-menu js-menu section"
+    data-menu-compact-width="360"
+    data-menu-submenu-start="active-trail"
+    id="visit-navigation"
+    tabindex="-1"
+  >
+    <h5
+      class="heading section__heading section__heading--h5"
+      data-heading-style="h5"
+      id="visit-navigation--heading"
+    >
+       
+      <a
+        class="section__heading__link"
+        href="/visit"
+      >
+        Visit the museum
+      </a>
+    </h5>
+    <button
+      aria-controls="visit-navigation--panel"
+      aria-expanded="true"
+      class="base-menu__toggle cta cta--clean js-cta js-menu__toggle section__toggle"
+      data-cta-close-on-escape="false"
+      data-cta-collapse="hidden"
+      data-cta-expanded="false"
+      data-cta-variant="clean"
+      data-menu-toggle="root"
+      hidden=""
+      type="button"
+    >
+      <svg
+        aria-hidden="true"
+        class="cta__icon icon"
+        focusable="false"
+        viewBox="0 -960 960 960"
+      >
+        <path
+          d="M120-240v-80h720v80H120Zm0-200v-80h720v80H120Zm0-200v-80h720v80H120Z"
+        />
+      </svg>
+      <span
+        class="cta__label"
+      >
+        In this section
+      </span>
+    </button>
+    <div
+      class="base-menu__panel js-menu__root-panel section__menu-list-wrapper section__menu-list-wrapper--level-0"
+      id="visit-navigation--panel"
+    >
+       
+      <ul
+        class="base-menu__list js-menu__list section__menu-list section__menu-list--level-0"
+        role="list"
+      >
+        <li
+          class="base-menu__item section__item section__item--level-0"
+        >
+          <div
+            class="base-menu__item-label section__item-label"
+          >
+            <a
+              class="base-menu__link js-menu__link section__link"
+              href="/visit/overview"
+            >
+              Overview
+            </a>
+          </div>
+        </li>
+        <li
+          class="base-menu__item section__item section__item--active-trail section__item--level-0"
+        >
+          <div
+            class="base-menu__item-label section__item-label"
+          >
+            <a
+              class="base-menu__link js-menu__link section__link"
+              href="/visit/plan"
+            >
+              Plan your visit
+            </a>
+            <button
+              aria-controls="visit-navigation--key-1--submenu"
+              aria-expanded="true"
+              class="base-menu__toggle cta cta--clean js-cta js-menu__toggle section__toggle"
+              data-cta-close-on-escape="false"
+              data-cta-collapse="hidden"
+              data-cta-expanded="true"
+              data-cta-variant="clean"
+              data-menu-icon-only="true"
+              data-menu-toggle="submenu"
+              hidden=""
+              type="button"
+            >
+              <span
+                class="cta__label"
+              >
+                Plan your visit submenu
+              </span>
+              <svg
+                aria-hidden="true"
+                class="cta__icon icon"
+                focusable="false"
+                viewBox="0 -960 960 960"
+              >
+                <path
+                  d="M480-345 240-585l56-56 184 184 184-184 56 56-240 240Z"
+                />
+              </svg>
+            </button>
+          </div>
+          <ul
+            class="base-menu__list js-menu__list section__menu-list section__menu-list--level-1"
+            id="visit-navigation--key-1--submenu"
+            role="list"
+          >
+            <li
+              class="base-menu__item section__item section__item--active-trail section__item--level-1"
+            >
+              <div
+                class="base-menu__item-label section__item-label"
+              >
+                <a
+                  class="base-menu__link js-menu__link section__link"
+                  href="/visit/plan/hours"
+                >
+                  Hours and admission
+                </a>
+                <button
+                  aria-controls="visit-navigation--key-1--key-0--submenu"
+                  aria-expanded="true"
+                  class="base-menu__toggle cta cta--clean js-cta js-menu__toggle section__toggle"
+                  data-cta-close-on-escape="false"
+                  data-cta-collapse="hidden"
+                  data-cta-expanded="true"
+                  data-cta-variant="clean"
+                  data-menu-icon-only="true"
+                  data-menu-toggle="submenu"
+                  hidden=""
+                  type="button"
+                >
+                  <span
+                    class="cta__label"
+                  >
+                    Hours and admission submenu
+                  </span>
+                  <svg
+                    aria-hidden="true"
+                    class="cta__icon icon"
+                    focusable="false"
+                    viewBox="0 -960 960 960"
+                  >
+                    <path
+                      d="M480-345 240-585l56-56 184 184 184-184 56 56-240 240Z"
+                    />
+                  </svg>
+                </button>
+              </div>
+              <ul
+                class="base-menu__list js-menu__list section__menu-list section__menu-list--level-2"
+                id="visit-navigation--key-1--key-0--submenu"
+                role="list"
+              >
+                <li
+                  class="base-menu__item section__item section__item--active-trail section__item--level-2"
+                >
+                  <div
+                    class="base-menu__item-label section__item-label"
+                  >
+                    <a
+                      aria-current="page"
+                      class="base-menu__link js-menu__link section__link"
+                      href="/visit/plan/hours/opening"
+                    >
+                      Opening hours
+                    </a>
+                  </div>
+                </li>
+                <li
+                  class="base-menu__item section__item section__item--level-2"
+                >
+                  <div
+                    class="base-menu__item-label section__item-label"
+                  >
+                    <a
+                      class="base-menu__link js-menu__link section__link"
+                      href="/visit/plan/hours/prices"
+                    >
+                      Admission prices
+                    </a>
+                  </div>
+                </li>
+              </ul>
+            </li>
+            <li
+              class="base-menu__item section__item section__item--level-1"
+            >
+              <div
+                class="base-menu__item-label section__item-label"
+              >
+                <a
+                  class="base-menu__link js-menu__link section__link"
+                  href="/visit/plan/getting-here"
+                >
+                  Getting here
+                </a>
+              </div>
+            </li>
+          </ul>
+        </li>
+        <li
+          class="base-menu__item section__item section__item--level-0"
+        >
+          <div
+            class="base-menu__item-label section__item-label"
+          >
+            <a
+              class="base-menu__link js-menu__link section__link"
+              href="/visit/things-to-do"
+            >
+              Things to do
+            </a>
+            <button
+              aria-controls="visit-navigation--key-2--submenu"
+              aria-expanded="true"
+              class="base-menu__toggle cta cta--clean js-cta js-menu__toggle section__toggle"
+              data-cta-close-on-escape="false"
+              data-cta-collapse="hidden"
+              data-cta-expanded="false"
+              data-cta-variant="clean"
+              data-menu-icon-only="true"
+              data-menu-toggle="submenu"
+              hidden=""
+              type="button"
+            >
+              <span
+                class="cta__label"
+              >
+                Things to do submenu
+              </span>
+              <svg
+                aria-hidden="true"
+                class="cta__icon icon"
+                focusable="false"
+                viewBox="0 -960 960 960"
+              >
+                <path
+                  d="M480-345 240-585l56-56 184 184 184-184 56 56-240 240Z"
+                />
+              </svg>
+            </button>
+          </div>
+          <ul
+            class="base-menu__list js-menu__list section__menu-list section__menu-list--level-1"
+            id="visit-navigation--key-2--submenu"
+            role="list"
+          >
+            <li
+              class="base-menu__item section__item section__item--level-1"
+            >
+              <div
+                class="base-menu__item-label section__item-label"
+              >
+                <a
+                  class="base-menu__link js-menu__link section__link"
+                  href="/visit/things-to-do/exhibitions"
+                >
+                  Exhibitions
+                </a>
+              </div>
+            </li>
+          </ul>
+        </li>
+      </ul>
+    </div>
+  </nav>
+</DocumentFragment>
+`;
+
+exports[`src/components/navigation/section/section.component.yml section__heading_level = 6 1`] = `
+<DocumentFragment>
+  <nav
+    aria-labelledby="visit-navigation--heading"
+    class="base-menu js-menu section"
+    data-menu-compact-width="360"
+    data-menu-submenu-start="active-trail"
+    id="visit-navigation"
+    tabindex="-1"
+  >
+    <h6
+      class="heading section__heading section__heading--h5"
+      data-heading-style="h5"
+      id="visit-navigation--heading"
+    >
+       
+      <a
+        class="section__heading__link"
+        href="/visit"
+      >
+        Visit the museum
+      </a>
+    </h6>
+    <button
+      aria-controls="visit-navigation--panel"
+      aria-expanded="true"
+      class="base-menu__toggle cta cta--clean js-cta js-menu__toggle section__toggle"
+      data-cta-close-on-escape="false"
+      data-cta-collapse="hidden"
+      data-cta-expanded="false"
+      data-cta-variant="clean"
+      data-menu-toggle="root"
+      hidden=""
+      type="button"
+    >
+      <svg
+        aria-hidden="true"
+        class="cta__icon icon"
+        focusable="false"
+        viewBox="0 -960 960 960"
+      >
+        <path
+          d="M120-240v-80h720v80H120Zm0-200v-80h720v80H120Zm0-200v-80h720v80H120Z"
+        />
+      </svg>
+      <span
+        class="cta__label"
+      >
+        In this section
+      </span>
+    </button>
+    <div
+      class="base-menu__panel js-menu__root-panel section__menu-list-wrapper section__menu-list-wrapper--level-0"
+      id="visit-navigation--panel"
+    >
+       
+      <ul
+        class="base-menu__list js-menu__list section__menu-list section__menu-list--level-0"
+        role="list"
+      >
+        <li
+          class="base-menu__item section__item section__item--level-0"
+        >
+          <div
+            class="base-menu__item-label section__item-label"
+          >
+            <a
+              class="base-menu__link js-menu__link section__link"
+              href="/visit/overview"
+            >
+              Overview
+            </a>
+          </div>
+        </li>
+        <li
+          class="base-menu__item section__item section__item--active-trail section__item--level-0"
+        >
+          <div
+            class="base-menu__item-label section__item-label"
+          >
+            <a
+              class="base-menu__link js-menu__link section__link"
+              href="/visit/plan"
+            >
+              Plan your visit
+            </a>
+            <button
+              aria-controls="visit-navigation--key-1--submenu"
+              aria-expanded="true"
+              class="base-menu__toggle cta cta--clean js-cta js-menu__toggle section__toggle"
+              data-cta-close-on-escape="false"
+              data-cta-collapse="hidden"
+              data-cta-expanded="true"
+              data-cta-variant="clean"
+              data-menu-icon-only="true"
+              data-menu-toggle="submenu"
+              hidden=""
+              type="button"
+            >
+              <span
+                class="cta__label"
+              >
+                Plan your visit submenu
+              </span>
+              <svg
+                aria-hidden="true"
+                class="cta__icon icon"
+                focusable="false"
+                viewBox="0 -960 960 960"
+              >
+                <path
+                  d="M480-345 240-585l56-56 184 184 184-184 56 56-240 240Z"
+                />
+              </svg>
+            </button>
+          </div>
+          <ul
+            class="base-menu__list js-menu__list section__menu-list section__menu-list--level-1"
+            id="visit-navigation--key-1--submenu"
+            role="list"
+          >
+            <li
+              class="base-menu__item section__item section__item--active-trail section__item--level-1"
+            >
+              <div
+                class="base-menu__item-label section__item-label"
+              >
+                <a
+                  class="base-menu__link js-menu__link section__link"
+                  href="/visit/plan/hours"
+                >
+                  Hours and admission
+                </a>
+                <button
+                  aria-controls="visit-navigation--key-1--key-0--submenu"
+                  aria-expanded="true"
+                  class="base-menu__toggle cta cta--clean js-cta js-menu__toggle section__toggle"
+                  data-cta-close-on-escape="false"
+                  data-cta-collapse="hidden"
+                  data-cta-expanded="true"
+                  data-cta-variant="clean"
+                  data-menu-icon-only="true"
+                  data-menu-toggle="submenu"
+                  hidden=""
+                  type="button"
+                >
+                  <span
+                    class="cta__label"
+                  >
+                    Hours and admission submenu
+                  </span>
+                  <svg
+                    aria-hidden="true"
+                    class="cta__icon icon"
+                    focusable="false"
+                    viewBox="0 -960 960 960"
+                  >
+                    <path
+                      d="M480-345 240-585l56-56 184 184 184-184 56 56-240 240Z"
+                    />
+                  </svg>
+                </button>
+              </div>
+              <ul
+                class="base-menu__list js-menu__list section__menu-list section__menu-list--level-2"
+                id="visit-navigation--key-1--key-0--submenu"
+                role="list"
+              >
+                <li
+                  class="base-menu__item section__item section__item--active-trail section__item--level-2"
+                >
+                  <div
+                    class="base-menu__item-label section__item-label"
+                  >
+                    <a
+                      aria-current="page"
+                      class="base-menu__link js-menu__link section__link"
+                      href="/visit/plan/hours/opening"
+                    >
+                      Opening hours
+                    </a>
+                  </div>
+                </li>
+                <li
+                  class="base-menu__item section__item section__item--level-2"
+                >
+                  <div
+                    class="base-menu__item-label section__item-label"
+                  >
+                    <a
+                      class="base-menu__link js-menu__link section__link"
+                      href="/visit/plan/hours/prices"
+                    >
+                      Admission prices
+                    </a>
+                  </div>
+                </li>
+              </ul>
+            </li>
+            <li
+              class="base-menu__item section__item section__item--level-1"
+            >
+              <div
+                class="base-menu__item-label section__item-label"
+              >
+                <a
+                  class="base-menu__link js-menu__link section__link"
+                  href="/visit/plan/getting-here"
+                >
+                  Getting here
+                </a>
+              </div>
+            </li>
+          </ul>
+        </li>
+        <li
+          class="base-menu__item section__item section__item--level-0"
+        >
+          <div
+            class="base-menu__item-label section__item-label"
+          >
+            <a
+              class="base-menu__link js-menu__link section__link"
+              href="/visit/things-to-do"
+            >
+              Things to do
+            </a>
+            <button
+              aria-controls="visit-navigation--key-2--submenu"
+              aria-expanded="true"
+              class="base-menu__toggle cta cta--clean js-cta js-menu__toggle section__toggle"
+              data-cta-close-on-escape="false"
+              data-cta-collapse="hidden"
+              data-cta-expanded="false"
+              data-cta-variant="clean"
+              data-menu-icon-only="true"
+              data-menu-toggle="submenu"
+              hidden=""
+              type="button"
+            >
+              <span
+                class="cta__label"
+              >
+                Things to do submenu
+              </span>
+              <svg
+                aria-hidden="true"
+                class="cta__icon icon"
+                focusable="false"
+                viewBox="0 -960 960 960"
+              >
+                <path
+                  d="M480-345 240-585l56-56 184 184 184-184 56 56-240 240Z"
+                />
+              </svg>
+            </button>
+          </div>
+          <ul
+            class="base-menu__list js-menu__list section__menu-list section__menu-list--level-1"
+            id="visit-navigation--key-2--submenu"
+            role="list"
+          >
+            <li
+              class="base-menu__item section__item section__item--level-1"
+            >
+              <div
+                class="base-menu__item-label section__item-label"
+              >
+                <a
+                  class="base-menu__link js-menu__link section__link"
+                  href="/visit/things-to-do/exhibitions"
+                >
+                  Exhibitions
+                </a>
+              </div>
+            </li>
+          </ul>
+        </li>
+      </ul>
+    </div>
+  </nav>
+</DocumentFragment>
+`;
+
+exports[`src/components/navigation/section/section.component.yml section__heading_level = null 1`] = `
+<DocumentFragment>
+  <nav
+    aria-labelledby="visit-navigation--heading"
+    class="base-menu js-menu section"
+    data-menu-compact-width="360"
+    data-menu-submenu-start="active-trail"
+    id="visit-navigation"
+    tabindex="-1"
+  >
+    <h2
+      class="heading section__heading section__heading--h5"
+      data-heading-style="h5"
+      id="visit-navigation--heading"
+    >
+       
+      <a
+        class="section__heading__link"
+        href="/visit"
+      >
+        Visit the museum
+      </a>
+    </h2>
+    <button
+      aria-controls="visit-navigation--panel"
+      aria-expanded="true"
+      class="base-menu__toggle cta cta--clean js-cta js-menu__toggle section__toggle"
+      data-cta-close-on-escape="false"
+      data-cta-collapse="hidden"
+      data-cta-expanded="false"
+      data-cta-variant="clean"
+      data-menu-toggle="root"
+      hidden=""
+      type="button"
+    >
+      <svg
+        aria-hidden="true"
+        class="cta__icon icon"
+        focusable="false"
+        viewBox="0 -960 960 960"
+      >
+        <path
+          d="M120-240v-80h720v80H120Zm0-200v-80h720v80H120Zm0-200v-80h720v80H120Z"
+        />
+      </svg>
+      <span
+        class="cta__label"
+      >
+        In this section
+      </span>
+    </button>
+    <div
+      class="base-menu__panel js-menu__root-panel section__menu-list-wrapper section__menu-list-wrapper--level-0"
+      id="visit-navigation--panel"
+    >
+       
+      <ul
+        class="base-menu__list js-menu__list section__menu-list section__menu-list--level-0"
+        role="list"
+      >
+        <li
+          class="base-menu__item section__item section__item--level-0"
+        >
+          <div
+            class="base-menu__item-label section__item-label"
+          >
+            <a
+              class="base-menu__link js-menu__link section__link"
+              href="/visit/overview"
+            >
+              Overview
+            </a>
+          </div>
+        </li>
+        <li
+          class="base-menu__item section__item section__item--active-trail section__item--level-0"
+        >
+          <div
+            class="base-menu__item-label section__item-label"
+          >
+            <a
+              class="base-menu__link js-menu__link section__link"
+              href="/visit/plan"
+            >
+              Plan your visit
+            </a>
+            <button
+              aria-controls="visit-navigation--key-1--submenu"
+              aria-expanded="true"
+              class="base-menu__toggle cta cta--clean js-cta js-menu__toggle section__toggle"
+              data-cta-close-on-escape="false"
+              data-cta-collapse="hidden"
+              data-cta-expanded="true"
+              data-cta-variant="clean"
+              data-menu-icon-only="true"
+              data-menu-toggle="submenu"
+              hidden=""
+              type="button"
+            >
+              <span
+                class="cta__label"
+              >
+                Plan your visit submenu
+              </span>
+              <svg
+                aria-hidden="true"
+                class="cta__icon icon"
+                focusable="false"
+                viewBox="0 -960 960 960"
+              >
+                <path
+                  d="M480-345 240-585l56-56 184 184 184-184 56 56-240 240Z"
+                />
+              </svg>
+            </button>
+          </div>
+          <ul
+            class="base-menu__list js-menu__list section__menu-list section__menu-list--level-1"
+            id="visit-navigation--key-1--submenu"
+            role="list"
+          >
+            <li
+              class="base-menu__item section__item section__item--active-trail section__item--level-1"
+            >
+              <div
+                class="base-menu__item-label section__item-label"
+              >
+                <a
+                  class="base-menu__link js-menu__link section__link"
+                  href="/visit/plan/hours"
+                >
+                  Hours and admission
+                </a>
+                <button
+                  aria-controls="visit-navigation--key-1--key-0--submenu"
+                  aria-expanded="true"
+                  class="base-menu__toggle cta cta--clean js-cta js-menu__toggle section__toggle"
+                  data-cta-close-on-escape="false"
+                  data-cta-collapse="hidden"
+                  data-cta-expanded="true"
+                  data-cta-variant="clean"
+                  data-menu-icon-only="true"
+                  data-menu-toggle="submenu"
+                  hidden=""
+                  type="button"
+                >
+                  <span
+                    class="cta__label"
+                  >
+                    Hours and admission submenu
+                  </span>
+                  <svg
+                    aria-hidden="true"
+                    class="cta__icon icon"
+                    focusable="false"
+                    viewBox="0 -960 960 960"
+                  >
+                    <path
+                      d="M480-345 240-585l56-56 184 184 184-184 56 56-240 240Z"
+                    />
+                  </svg>
+                </button>
+              </div>
+              <ul
+                class="base-menu__list js-menu__list section__menu-list section__menu-list--level-2"
+                id="visit-navigation--key-1--key-0--submenu"
+                role="list"
+              >
+                <li
+                  class="base-menu__item section__item section__item--active-trail section__item--level-2"
+                >
+                  <div
+                    class="base-menu__item-label section__item-label"
+                  >
+                    <a
+                      aria-current="page"
+                      class="base-menu__link js-menu__link section__link"
+                      href="/visit/plan/hours/opening"
+                    >
+                      Opening hours
+                    </a>
+                  </div>
+                </li>
+                <li
+                  class="base-menu__item section__item section__item--level-2"
+                >
+                  <div
+                    class="base-menu__item-label section__item-label"
+                  >
+                    <a
+                      class="base-menu__link js-menu__link section__link"
+                      href="/visit/plan/hours/prices"
+                    >
+                      Admission prices
+                    </a>
+                  </div>
+                </li>
+              </ul>
+            </li>
+            <li
+              class="base-menu__item section__item section__item--level-1"
+            >
+              <div
+                class="base-menu__item-label section__item-label"
+              >
+                <a
+                  class="base-menu__link js-menu__link section__link"
+                  href="/visit/plan/getting-here"
+                >
+                  Getting here
+                </a>
+              </div>
+            </li>
+          </ul>
+        </li>
+        <li
+          class="base-menu__item section__item section__item--level-0"
+        >
+          <div
+            class="base-menu__item-label section__item-label"
+          >
+            <a
+              class="base-menu__link js-menu__link section__link"
+              href="/visit/things-to-do"
+            >
+              Things to do
+            </a>
+            <button
+              aria-controls="visit-navigation--key-2--submenu"
+              aria-expanded="true"
+              class="base-menu__toggle cta cta--clean js-cta js-menu__toggle section__toggle"
+              data-cta-close-on-escape="false"
+              data-cta-collapse="hidden"
+              data-cta-expanded="false"
+              data-cta-variant="clean"
+              data-menu-icon-only="true"
+              data-menu-toggle="submenu"
+              hidden=""
+              type="button"
+            >
+              <span
+                class="cta__label"
+              >
+                Things to do submenu
+              </span>
+              <svg
+                aria-hidden="true"
+                class="cta__icon icon"
+                focusable="false"
+                viewBox="0 -960 960 960"
+              >
+                <path
+                  d="M480-345 240-585l56-56 184 184 184-184 56 56-240 240Z"
+                />
+              </svg>
+            </button>
+          </div>
+          <ul
+            class="base-menu__list js-menu__list section__menu-list section__menu-list--level-1"
+            id="visit-navigation--key-2--submenu"
+            role="list"
+          >
+            <li
+              class="base-menu__item section__item section__item--level-1"
+            >
+              <div
+                class="base-menu__item-label section__item-label"
+              >
+                <a
+                  class="base-menu__link js-menu__link section__link"
+                  href="/visit/things-to-do/exhibitions"
+                >
+                  Exhibitions
+                </a>
+              </div>
+            </li>
+          </ul>
+        </li>
+      </ul>
+    </div>
   </nav>
 </DocumentFragment>
 `;

@@ -4,9 +4,13 @@
  * The .js-menu__toggle hooks identify disclosures owned by this menu.
  * Escape closes the nearest open disclosure and returns focus to its button.
  * Leaving the menu clears open panels, and closing a branch resets its
- * descendants through emulsify:set-expanded. The emulsify:toggle event keeps
- * .js-menu__fallback-label in sync when CTA attaches. Drupal.behaviors.emulsifyMenu
- * uses the emulsify-menu once key and restores fallback labels on unload.
+ * descendants unless data-menu-submenu-start="active-trail" keeps branch state.
+ * A menu with data-menu-compact-width observes its available width, reports
+ * data-menu-responsive-mode, and moves focus before or after hiding a control.
+ * CTA owns aria-expanded and panel visibility through emulsify:set-expanded.
+ * The emulsify:toggle event keeps .js-menu__fallback-label and responsive
+ * state in sync when CTA attaches. Drupal.behaviors.emulsifyMenu uses the
+ * emulsify-menu once key, releases observers and restores fallback labels.
  */
 
 Drupal.behaviors.emulsifyMenu = (
@@ -67,14 +71,15 @@ Drupal.behaviors.emulsifyMenu = (
     }
 
     /**
-     * Requests that CTA close a disclosure.
+     * Asks CTA to update a disclosure and its accessible state.
      *
      * @param {HTMLElement} toggle - The disclosure button.
+     * @param {boolean} expanded - Whether to show its panel.
      */
-    function close(toggle) {
+    function requestExpanded(toggle, expanded) {
       toggle.dispatchEvent(
         new CustomEvent('emulsify:set-expanded', {
-          detail: { expanded: false },
+          detail: { expanded },
         }),
       );
     }
@@ -92,6 +97,101 @@ Drupal.behaviors.emulsifyMenu = (
     }
 
     /**
+     * Finds a focus destination in the part of the tree that is still open.
+     * @param {HTMLElement} menu - The menu gaining focus.
+     * @param {HTMLElement} panel - The root panel that just became permanent.
+     * @returns {HTMLElement} The current link, first visible link, or landmark.
+     */
+    function focusTargetFor(menu, panel) {
+      let firstLink;
+      for (const link of panel.querySelectorAll('.js-menu__link')) {
+        let ancestor = link;
+        while (ancestor !== panel && !ancestor.hidden) {
+          ancestor = ancestor.parentElement;
+        }
+        if (ancestor !== panel) continue;
+        if (link.getAttribute('aria-current') === 'page') return link;
+        firstLink ??= link;
+      }
+      return firstLink ?? menu;
+    }
+
+    /**
+     * Makes the root panel responsive when the template opts in.
+     * @param {HTMLElement} menu - The menu whose assigned width is observed.
+     * @param {AbortSignal} signal - Signal fired when this menu unloads.
+     */
+    function observeResponsiveMenu(menu, signal) {
+      const compactWidth = Number(menu.dataset.menuCompactWidth);
+      if (!Number.isInteger(compactWidth) || compactWidth < 1) return;
+
+      const toggle = menu.querySelector(`:scope > ${toggleSelector}`);
+      const panel = menu.querySelector(':scope > .js-menu__root-panel');
+      if (!toggle || !panel) return;
+
+      let ctaReady = !toggle.hidden;
+
+      /** Makes links available and takes the root toggle out of the tab order. */
+      function showWideMenu() {
+        const focusWasOnToggle = menu.ownerDocument.activeElement === toggle;
+        toggle.hidden = true;
+        if (panel.hidden) requestExpanded(toggle, true);
+        if (focusWasOnToggle) {
+          focusTargetFor(menu, panel).focus({ preventScroll: true });
+        }
+      }
+
+      /**
+       * Keeps wide links exposed if CTA initializes after Base.
+       * @param {CustomEvent} event - The root CTA state notification.
+       */
+      function handleToggle(event) {
+        if (event.detail?.region !== panel) return;
+        ctaReady = true;
+        if (menu.dataset.menuResponsiveMode === 'wide') showWideMenu();
+      }
+
+      /** Changes disclosure state only when crossing the compact boundary. */
+      function updateMode() {
+        const width = menu.clientWidth;
+        if (observer && !width) return;
+        const mode = observer && width < compactWidth ? 'compact' : 'wide';
+        if (menu.dataset.menuResponsiveMode === mode) return;
+        menu.dataset.menuResponsiveMode = mode;
+
+        // CTA's first notification confirms that state requests are live.
+        if (!ctaReady) return;
+        if (mode === 'wide') {
+          showWideMenu();
+          return;
+        }
+
+        toggle.hidden = false;
+        if (panel.contains(menu.ownerDocument.activeElement)) {
+          toggle.focus({ preventScroll: true });
+        }
+        requestExpanded(toggle, false);
+      }
+
+      toggle.addEventListener('emulsify:toggle', handleToggle, { signal });
+      const observer =
+        typeof ResizeObserver === 'undefined'
+          ? null
+          : new ResizeObserver(updateMode);
+      observer?.observe(menu);
+      updateMode();
+      signal.addEventListener(
+        'abort',
+        /** Releases width observation. CTA restores the fallback panel markup. */
+        () => {
+          observer?.disconnect();
+          delete menu.dataset.menuResponsiveMode;
+        },
+        { once: true },
+      );
+    }
+
+    /**
      * Delegates menu events through one controller for unload cleanup.
      *
      * @param {Element} menu - The menu that owns these listeners.
@@ -100,6 +200,7 @@ Drupal.behaviors.emulsifyMenu = (
       const controller = new AbortController();
       listeners.set(menu, controller);
       const options = { signal: controller.signal };
+      const preserveSubmenus = menu.dataset.menuSubmenuStart === 'active-trail';
 
       // CTA may attach either before or after this behavior.
       for (const toggle of togglesFor(menu)) {
@@ -125,9 +226,9 @@ Drupal.behaviors.emulsifyMenu = (
           const label = fallbackLabelFor(toggle);
           if (label) label.hidden = true;
           const { expanded, region } = event.detail;
-          if (!expanded) {
+          if (!expanded && !preserveSubmenus) {
             for (const child of togglesFor(menu).reverse()) {
-              if (region.contains(child)) close(child);
+              if (region.contains(child)) requestExpanded(child, false);
             }
           }
         },
@@ -166,7 +267,7 @@ Drupal.behaviors.emulsifyMenu = (
           event.preventDefault();
           // Leave ancestor handlers alone so one key closes one disclosure.
           event.stopPropagation();
-          close(openToggle);
+          requestExpanded(openToggle, false);
           openToggle.focus();
         },
         options,
@@ -183,11 +284,17 @@ Drupal.behaviors.emulsifyMenu = (
           if (!event.relatedTarget || menu.contains(event.relatedTarget))
             return;
           for (const toggle of togglesFor(menu).reverse()) {
-            if (!toggle.hidden) close(toggle);
+            if (
+              !toggle.hidden &&
+              (!preserveSubmenus || toggle.dataset.menuToggle === 'root')
+            ) {
+              requestExpanded(toggle, false);
+            }
           }
         },
         options,
       );
+      observeResponsiveMenu(menu, controller.signal);
     }
 
     return {

@@ -46,6 +46,7 @@
       {{ include('@components/navigation/base/menu-toggle/menu-toggle.twig', {
         menu_toggle__label: has_destination ? menu_item.submenu_label|default(item_label ~ ' ' ~ menu__submenu_label|default('submenu')) : item_label,
         menu_toggle__controls: menu_item__submenu_id,
+        menu_toggle__expanded: menu_item__submenu_expanded,
         menu_toggle__icon: 'chevron-down',
         menu_toggle__icon_only: has_destination,
         menu__base_class: menu__base_class,

@@ -1,4 +1,19 @@
 {# Recursive list renderer. Each sibling key contributes to its submenu path. #}
+{% macro active_path(items, levels) %}
+  {%- import _self as lists -%}
+  {%- set active = false -%}
+  {%- for item in items -%}
+    {%- if not active -%}
+      {%- set active = item.in_active_trail or item.current|default(item.is_active|default(false)) -%}
+      {%- if not active and (levels is null or levels > 1) -%}
+        {%- set children = item.children|default(item.below|default([])) -%}
+        {%- set active = lists.active_path(children, levels is null ? null : levels - 1)|trim == '1' -%}
+      {%- endif -%}
+    {%- endif -%}
+  {%- endfor -%}
+  {{- active ? '1' : '' -}}
+{% endmacro %}
+
 {% macro render(items, options, path, level, panel_id = null) %}
   {% import _self as lists %}
   {% set items_content = level == 0 ? options.items_content : null %}
@@ -23,15 +38,18 @@
           {% set stable_key = item_key matches '/^[A-Za-z0-9]+(?:[-_][A-Za-z0-9]+)*$/' and item_key not in used_keys %}
           {% set used_keys = used_keys|merge([item_key]) %}
           {% set item_path = path ~ '--' ~ (stable_key ? 'key-' ~ item_key : 'index-' ~ loop.index) %}
-          {% set children = item.children|default(item.below|default([])) %}
+          {% set children = options.max_levels and level + 1 >= options.max_levels ? [] : item.children|default(item.below|default([])) %}
           {% set submenu_id = children and options.disclosures ? item_path ~ '--submenu' : null %}
+          {% set levels = options.max_levels ? options.max_levels - level : null %}
+          {% set submenu_expanded = submenu_id and options.start_on_trail and lists.active_path([item], levels)|trim == '1' %}
           {% set submenu %}
             {{ lists.render(children, options, item_path, level + 1, submenu_id) }}
           {% endset %}
           {{ include('@components/navigation/base/_menu-item.twig', {
-            menu_item: item,
+            menu_item: submenu_expanded ? item|merge({ in_active_trail: true }) : item,
             menu_item__submenu_id: submenu_id,
             menu_item__children_content: submenu,
+            menu_item__submenu_expanded: submenu_expanded,
             menu__submenu_label: options.submenu_label,
             menu__base_class: menu__base_class,
             menu__level: level,

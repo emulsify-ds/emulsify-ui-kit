@@ -25,7 +25,7 @@ Install the kit with Emulsify CLI 2.5.1 or later. [Installation commands](README
 | `npm run components:index` | Regenerate the installed component index. |
 | `npm run a11y` | Build Storybook and audit stories, light and dark variants, and contrast in the manager and Docs. |
 | `npm run tokens:build` | Transform Figma tokens and rebuild the generated token files. |
-| `npm run new:component -- <name>` | Scaffold a component, its render test, and its manifest entry. Add `--section` for a Container wrapper or `--behavior` for a documented behavior stub. |
+| `npm run new:component -- <name>` | Scaffold a component, its render test, and its manifest entry. Use `navigation/<name>` or `forms/<name>` for a nested component. Add `--section` for a Container wrapper or `--behavior` for a documented behavior stub. |
 
 The Tests workflow runs validation, the WCAG 2.2 accessibility audit, and CLI install checks for Drupal, WordPress, and standalone projects on pull requests. It builds starters with asset build scripts and renders the same component cases with Drupal's strict schema validation and with the Emulsify WordPress Twig runtime. It builds Storybook for Percy when the workflow detects relevant changes. GitHub Pages runs `npm run storybook-build`. Create tokens runs `npm run tokens:build`, and Release runs `npm run test:release`.
 
@@ -90,7 +90,7 @@ Storybook reads maturity from the generated component index and shows a Docs not
 7. Update `system.emulsify.json` and [the migration guide](docs/migration-2.0.md) for the change.
 8. Run `npm run components:index` and `npm run test:contract`. Include any index changes in the component's commit.
 
-Start new components with `npm run new:component -- <name>`. Replace each `TODO(scaffold)` line with component-specific text before committing. The contract rejects this marker in any component file.
+Start new components with `npm run new:component -- <name>`. Nested names such as `navigation/section` and `forms/<name>` set the component group, manifest path, and matching test directory. The SDC ID uses the last path segment. A navigation scaffold includes Base Navigation by ID and declares `navigation/base` in the manifest. Replace each `TODO(scaffold)` line with component-specific text before committing. The contract rejects this marker in any component file.
 
 ## Components with npm packages
 
@@ -252,6 +252,8 @@ Include `@layout/container/container.twig` for sections and forward the shared p
 Include `'emulsify-ui-kit:cta'` for calls to action. Use an anchor for navigation, a button for actions, and a span for a presentational label inside a linked composite. Use a plain anchor for text links. The Base stylesheet provides their color, underline, and focus styles.
 
 Build every component navigation landmark by including `'emulsify-ui-kit:base'` by ID. Pass the extender’s BEM block, its items or the items slot, and the prefix and suffix slots when needed. Keep visual styles in the extender. Base Navigation is internal (`noUi: true`) and has no Storybook story.
+
+Base Navigation offers `base__compact_width` for a responsive root disclosure, `base__submenu_start: 'active-trail'` to open the current branch and preserve submenu choices, and `base__max_levels` to limit a tree’s depth. Section Navigation uses those options for its compact layout and three-level tree.
 
 Place [Footer](src/components/footer/footer.docs.js) after the main landmark and outside sectioning elements so its native footer is exposed as contentinfo.
 

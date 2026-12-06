@@ -1,12 +1,13 @@
 {#
  # Disclosure button shared by the compact menu and submenu controls.
  # Pass menu_toggle__label, menu_toggle__controls, optional menu_toggle__icon,
- # menu_toggle__icon_only, menu_toggle__is_root, and menu__base_class.
+ # menu_toggle__expanded, menu_toggle__icon_only, menu_toggle__is_root, and menu__base_class.
  #}
 {{ include('emulsify-ui-kit:cta', {
   cta__element: 'button',
   cta__button_type: 'button',
   cta__controls: menu_toggle__controls,
+  cta__expanded: menu_toggle__expanded is same as(true),
   cta__text: menu_toggle__label,
   cta__icon: menu_toggle__icon|default(null),
   cta__icon_position: menu_toggle__is_root ? 'left' : 'right',
