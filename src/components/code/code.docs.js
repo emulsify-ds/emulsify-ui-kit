@@ -2,6 +2,8 @@
  * @file Documents Code in Storybook.
  */
 
+import { componentStyling } from '../../util/component-docs.js';
+
 export default {
   description: {
     component: `
@@ -84,6 +86,8 @@ Pass the source as plain text. The component escapes it for display.
 
 The foreground, border, and panel background use the surrounding color roles.
 Pass an additional class when a particular panel needs local styling.
+
+${componentStyling('code')}
 
 ## Changes from 1.x
 

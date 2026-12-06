@@ -240,12 +240,16 @@ Pass a plain map for HTML attributes. Translate fixed text with the theme's text
 
 ${placeholder('Describe the surrounding color roles and local style hooks the component uses.')}
 
+\${componentStyling('${name}')}
+
 ## Changes from 1.x
 
 ${placeholder('This component is new in 2.0.')}`;
   const docs = `/**
  * @file Documents ${title} in Storybook.
  */
+
+import { componentStyling } from '../../util/component-docs.js';
 
 export default {
   description: {

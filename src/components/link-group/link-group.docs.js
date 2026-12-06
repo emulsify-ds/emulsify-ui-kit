@@ -2,6 +2,8 @@
  * @file Documents Link Group in Storybook.
  */
 
+import { componentStyling } from '../../util/component-docs.js';
+
 export default {
   description: {
     component: `
@@ -82,6 +84,8 @@ Map a link field or menu selection to label and URL pairs. The slot accepts comp
 ## Theming
 
 The container forwards width, alignment, spacing, anchor, and theme. A button group with its background enabled uses the shared contained style. Set \`--link-group-box-background\` on the list wrapper to override the box surface and check the resulting contrast.
+
+${componentStyling('link-group')}
 
 ## Changes from 1.x
 

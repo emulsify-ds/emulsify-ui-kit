@@ -2,6 +2,8 @@
  * @file Documents the Gallery section in Storybook.
  */
 
+import { componentStyling } from '../../util/component-docs.js';
+
 export default {
   description: {
     component: `
@@ -85,6 +87,8 @@ Prepare the same item maps in PHP from the media attachments and pass them to Ti
 ## Theming
 
 Use the section width, spacing, background, theme, and variation props to place the gallery. Set \`--offcanvas-modal-width\` locally to adjust the larger view, or \`--gallery-gap\` to change the spacing between slides.
+
+${componentStyling('gallery')}
 
 ## Changes from 1.x
 

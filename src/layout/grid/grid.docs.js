@@ -88,12 +88,16 @@ Spacing defaults to \`one\` (40 px). The gap choices are \`none\`, \`quarter\`,
 \`half\`, \`one\`, \`two\`, \`three\`, and \`four\`. Scope \`--grid-spacing\` on a
 grid or its ancestor to override the gap.
 
+${componentStyling('grid', 'layouts')}
+
 ## Changes from 1.x
 
 Use the spacing names without the \`-spacing\` suffix. Set final row and last
 item alignment with the grid props. The heading, prefix, and suffix are
 outside the CSS Grid tracks. Set wrapper and inner attributes independently.
 `;
+
+import { componentStyling } from '../../util/component-docs.js';
 
 export default {
   description: { component: description },

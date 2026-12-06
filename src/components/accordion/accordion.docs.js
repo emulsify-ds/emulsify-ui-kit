@@ -2,6 +2,8 @@
  * @file Documents Accordion in Storybook.
  */
 
+import { componentStyling } from '../../util/component-docs.js';
+
 export default {
   description: {
     component: `
@@ -104,6 +106,8 @@ Map editor fields to a list of stable IDs, headings, and rendered panel content.
 Use the shared Container props to set width, spacing, and theme. Accordion defaults to \`content\` width and \`two\` spacing. Override \`--accordion-rule-color\` on \`.accordion\` to customize the rules above and between items. It defaults to the primary theme color mixed with transparency.
 
 Target \`.accordion__items\` for the item group, \`.accordion__item__heading\` for both heading states, and \`.accordion__item__heading--static\` for the heading shown without JavaScript. Disclosure buttons use \`.accordion__item__cta\`. Use \`.accordion__item__panel\` for the collapsible panel, \`.accordion__item__panel__inner\` for its layout wrapper, and \`.accordion__item__panel__text\` for its formatted content. Bulk buttons use \`.accordion__controls__cta\`.
+
+${componentStyling('accordion')}
 
 ## Changes from 1.x
 

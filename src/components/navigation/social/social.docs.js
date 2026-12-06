@@ -2,6 +2,8 @@
  * @file Documents Social in Storybook.
  */
 
+import { componentStyling } from '../../../util/component-docs.js';
+
 export default {
   description: {
     component: `
@@ -81,6 +83,8 @@ Create a plain list of profile titles and URL strings from theme options. Pass a
 ## Theming
 
 Social Navigation inherits the active theme's link, background, and focus roles.
+
+${componentStyling('social')}
 
 ## Changes from 1.x
 

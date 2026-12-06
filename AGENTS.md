@@ -47,7 +47,7 @@ The Tests workflow runs validation, the WCAG 2.2 accessibility audit, and CLI in
 
 Edit source files and regenerate output with the appropriate build. Leave `components/` and the generated `dist/` and `.out/` directories untouched by hand. Edit `src/tokens/figma.tokens.json` and run `npm run tokens:build` to update `_maps.scss`, `_custom-properties.scss`, and `tokens.json` in `src/base/tokens/`.
 
-In an installed theme, read `src/components/components.json` to choose a component and look up its props, slots, and docs. Check that the component is installed locally. Form its ID as `<theme machine name>:<name>`.
+In an installed theme, read `src/components/components.json` to choose a component and look up its props, slots, styling API, and docs. The index also lists the layout primitives under `layouts`. Check that the component is installed locally. Form its ID as `<theme machine name>:<name>`.
 
 ## Component contract
 
@@ -57,7 +57,7 @@ In an installed theme, read `src/components/components.json` to choose a compone
 | Schema | Set `$schema` to `https://git.drupalcode.org/project/drupal/-/raw/HEAD/core/assets/schemas/v1/metadata.schema.json`. Set a title-case `name`, a platform-neutral `description`, and the `group` for the directory. Use `Components/Navigation` for Navigation, `Components/Forms` for Forms and its children, `Components` for other components, and `Layout` for layout primitives. Set maturity using the [component status policy](#component-status). Give every prop `type`, `title`, and `description`. Provide `examples`, `default`, or `enum` for each prop except `*__base_class`, `*__blockname`, `*__modifiers`, `*__additional_classes`, and `*__attributes`. Omit `data:` keys. Use distinct prop and slot names and declare a prop for each entry in `required`. |
 | Twig | Start with a `{# … #}` comment containing a one-line summary and a `Props:` section. Add `Slots:` when the schema declares slots. Give each prop and slot its own ` # - <name>: <description>` line using the schema description. Use stable IDs, plain data, Twig 3 core syntax, `bem()`, and `add_attributes()`. Keep CMS references in integration docs. |
 | Stories | Include the `autodocs` tag and set `parameters.docs` from the sibling `.docs.js` module. Add the YAML status as a tag when it differs from `stable`. Omit the story for components marked `noUi: true`. Write stories without JSX. Set `parameters.hasPageMain: true` if a story supplies its own main landmark. |
-| Docs | Use this heading order. `## Overview`, `## Anatomy & composition`, `## Variants`, `## Accessibility`, `## Content guidelines`, `## Integration`, `## Theming`, `## Changes from 1.x`. Include bulleted `### When to use` and `### When not to use` guidance under Overview, in that order. Include `### Testing checklist` under Accessibility and `### Drupal` and `### WordPress` under Integration. Put component documentation in `.docs.js` and repository guides in `docs/`. Keep Twig imports out of `.docs.js`. |
+| Docs | Use this heading order. `## Overview`, `## Anatomy & composition`, `## Variants`, `## Accessibility`, `## Content guidelines`, `## Integration`, `## Theming`, `## Changes from 1.x`. Include bulleted `### When to use` and `### When not to use` guidance under Overview, in that order. Include `### Testing checklist` under Accessibility and `### Drupal` and `### WordPress` under Integration. End Theming with the generated `### Styling API` from `componentStyling()`. Put component documentation in `.docs.js` and repository guides in `docs/`. Keep Twig imports out of `.docs.js`. |
 | Behavior JS | Register a single `Drupal.behaviors.emulsify<Name>` per behavior file. Use `emulsify-` once keys and select elements by static `js-` classes. Declare each npm import in `npmDependencies` on every manifest entry whose install directory contains the file. |
 | SCSS | Use color roles and omit hex colors and 1.x token custom properties. Declare package imports using the same rules as behavior JavaScript. |
 | Global | Each `*.component.yml` has a unique basename. `system.emulsify.json` lists exactly the component directories and their actual include dependencies. Keep `src/components/components.json` in sync with the source. |
@@ -294,6 +294,8 @@ function panelFor(button) {
 Run `npm run lint` to check documentation. Use `npm run new:component -- <name> --behavior` to scaffold the file overview, lifecycle JSDoc, and static behavior hook.
 
 ## Styling
+
+The classes, modifiers, data attributes, and custom properties in a component's **Styling API** are its public selectors and theme hooks. Find them at the end of Theming in Storybook Docs or under `styling` in `src/components/components.json`. For stable components and layout primitives, removing or renaming any of these requires a major release and migration notes. Keep `js-` behavior hooks intact and style through the documented CSS API. Run `npm run components:index` after changing these sources.
 
 - For 2.0 component styles, load the shared Sass API with `@use '../../base' as *;`.
 - Set colors with `var(--clr-*)` and use `color-mix()` for alpha. Avoid hex and 1.x token names.

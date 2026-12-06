@@ -2,6 +2,8 @@
  * @file Documents Teaser in Storybook.
  */
 
+import { componentStyling } from '../../util/component-docs.js';
+
 export default {
   description: {
     component: `
@@ -86,6 +88,8 @@ Map a queried post to its title, permalink, featured image, and processed summar
 ## Theming
 
 The teaser inherits the surrounding light or dark theme. Customize its surface and borders with \`--teaser-background\`, \`--teaser-border-color\`, \`--teaser-accent-color\`, and \`--teaser-radius\`. Set \`--teaser-color\`, \`--teaser-padding\`, or \`--teaser-gap\` to adjust the text, inset, or gap.
+
+${componentStyling('teaser')}
 
 ## Changes from 1.x
 

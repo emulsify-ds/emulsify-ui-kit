@@ -2,6 +2,8 @@
  * @file Documents CTA in Storybook.
  */
 
+import { componentStyling } from '../../util/component-docs.js';
+
 export default {
   description: {
     component: `
@@ -96,6 +98,8 @@ Load the behavior shim before the built \`dist/components/cta/cta.js\` script. [
 ## Theming
 
 CTA inherits colors from its surrounding \`data-component-theme\`. To customize a particular instance, scope \`--cta-color\`, \`--cta-background-color\`, \`--cta-color-hover\`, and \`--cta-background-color-hover\` on that instance or on its wrapper. Check text, border, and focus contrast after changing these properties.
+
+${componentStyling('cta')}
 
 ## Changes from 1.x
 

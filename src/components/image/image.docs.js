@@ -2,6 +2,8 @@
  * @file Documents Image in Storybook.
  */
 
+import { componentStyling } from '../../util/component-docs.js';
+
 export default {
   description: {
     component: `
@@ -91,6 +93,8 @@ Capture the rendered thumbnail markup with Twig. Pass the capture to the slot al
 ## Theming
 
 Use the parent block and additional classes for placement. The figcaption inherits the theme's body color. The \`image__caption-text\` and \`image__credit\` classes apply to the default text spans.
+
+${componentStyling('image')}
 
 ## Changes from 1.x
 

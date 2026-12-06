@@ -2,6 +2,8 @@
  * @file Documents Main in Storybook.
  */
 
+import { componentStyling } from '../../../util/component-docs.js';
+
 export default {
   description: {
     component: `
@@ -87,6 +89,8 @@ Prepare a nested menu tree using the same plain item shape as Base Navigation. U
 ## Theming
 
 The menu inherits the active theme. Use \`--main-nav-panel-background\` to set the inline submenu surface. Changing \`main__base_class\` replaces the \`main-nav\` block and its element classes. The shared \`base-menu\` and \`base-menu__*\` classes still provide the common navigation styles.
+
+${componentStyling('main')}
 
 ## Changes from 1.x
 

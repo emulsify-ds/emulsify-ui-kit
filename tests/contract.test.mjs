@@ -14,9 +14,11 @@ import {
   sep,
 } from 'node:path';
 import test from 'node:test';
+import { pathToFileURL } from 'node:url';
 import { load as parseYaml } from 'js-yaml';
 import scss from 'postcss-scss';
 import parseValue from 'postcss-value-parser';
+import { componentStyling } from '../src/util/component-docs.js';
 import {
   checkBaseClass,
   checkBehaviorIdentity,
@@ -969,6 +971,37 @@ for (const directory of layoutDirectories) {
 
 test('global component contract', () => {
   assertNoIssues(checkGlobals(schemas, componentDirectories));
+});
+
+test('component and layout Docs end Theming with the generated Styling API', async () => {
+  const issues = [];
+  for (const directory of [...contractDirectories].sort()) {
+    const name = basename(directory);
+    const file = join(directory, `${name}.docs.js`);
+    const path = posixPath(relative(root, file));
+    const group = directory.startsWith(`${layoutRoot}${sep}`)
+      ? 'layouts'
+      : 'components';
+    try {
+      const { default: docs } = await import(pathToFileURL(file).href);
+      const markdown = withoutCodeFences(docs?.description?.component ?? '');
+      const theming = docSection(markdown, 'Theming');
+      const headings = markdown.match(/^###[ \t]+Styling API[ \t]*\r?$/gm);
+      if (
+        headings?.length !== 1 ||
+        !theming?.trimEnd().endsWith(componentStyling(name, group))
+      ) {
+        issues.push(
+          `${path}: end ## Theming with the generated ### Styling API`,
+        );
+      }
+    } catch (error) {
+      issues.push(
+        `${path}: could not render the Styling API (${error.message})`,
+      );
+    }
+  }
+  assertNoIssues(issues);
 });
 
 test('component Overviews name alternatives from the reuse index', () => {

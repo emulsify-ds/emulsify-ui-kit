@@ -2,6 +2,8 @@
  * @file Documents Page Title in Storybook.
  */
 
+import { componentStyling } from '../../util/component-docs.js';
+
 export default {
   description: {
     component: `
@@ -72,6 +74,8 @@ Use the queried post title and optional rendered breadcrumb and description slot
 ## Theming
 
 Page Title uses the active theme's body and heading roles. Set the shared Container props for section width, spacing, theme variation, and background.
+
+${componentStyling('page-title')}
 
 ## Changes from 1.x
 

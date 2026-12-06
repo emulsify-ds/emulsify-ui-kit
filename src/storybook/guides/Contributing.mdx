@@ -23,6 +23,10 @@ Use Conventional Commits and run Husky's commit hooks. Include the updated stori
 
 Check newer platform features against the kit's browser support policy. [Browser support](https://github.com/emulsify-ds/emulsify-ui-kit/blob/main/AGENTS.md#browser-support)
 
+## Maintain the styling API
+
+After changing a component’s or layout’s classes, variants, custom properties, or behavior hooks, run `npm run components:index` and review the index diff. The **Styling API** section at the end of Theming uses those generated entries. Describe theme hooks that have a default declaration in the Theming prose so they are included. Removing or renaming a public styling entry for a stable component requires a major release and migration notes. Keep the listed behavior hooks available for JavaScript. [Styling conventions](https://github.com/emulsify-ds/emulsify-ui-kit/blob/main/AGENTS.md#styling)
+
 ## Component status
 
 - **Experimental** is the starting status for new components. Props, markup, and styles can change in a minor release. List those changes in the release notes.

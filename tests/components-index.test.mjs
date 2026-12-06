@@ -3,7 +3,14 @@
  */
 
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import {
+  mkdirSync,
+  mkdtempSync,
+  readFileSync,
+  rmSync,
+  writeFileSync,
+} from 'node:fs';
+import { tmpdir } from 'node:os';
 import { resolve } from 'node:path';
 import { test } from 'node:test';
 
@@ -16,7 +23,7 @@ import { getComponentEntries } from './npm-package-policy.mjs';
 const root = resolve(import.meta.dirname, '..');
 const read = (file) => readFileSync(resolve(root, file), 'utf8');
 const generated = generateComponentIndex(root);
-const { components } = JSON.parse(generated);
+const { components, layouts } = JSON.parse(generated);
 const manifest = JSON.parse(read('system.emulsify.json'));
 
 function missingDependencies(variant) {
@@ -48,6 +55,133 @@ test('the component index matches the source', () => {
     read(componentIndexPath) === generated,
     'Run npm run components:index to refresh the component index.',
   );
+});
+
+test('the index extracts a fixture component’s styling API from its source', (t) => {
+  const fixtureRoot = mkdtempSync(resolve(tmpdir(), 'component-styling-'));
+  t.after(() => rmSync(fixtureRoot, { recursive: true }));
+  const directory = 'src/components/fixture';
+  mkdirSync(resolve(fixtureRoot, directory), { recursive: true });
+  const files = {
+    'package.json': '{"version":"2.0.0"}',
+    [`${directory}/fixture.component.yml`]: `name: Fixture
+group: Components
+status: experimental
+props:
+  properties:
+    fixture__tone:
+      type: string
+      enum: [quiet, loud]
+`,
+    [`${directory}/fixture.twig`]: `
+{% set fixture__base_class = fixture__base_class|default('fixture') %}
+{% set classes = fixture__additional_classes|default([])|merge(['js-fixture', 'shared-surface']) %}
+{% set fixture__attributes = {
+  class: bem(fixture__base_class, [], '', classes),
+  'data-fixture-tone': fixture__tone,
+  'data-fixture-present': 'true',
+} %}
+<div {{ add_attributes(fixture__attributes) }}>
+  {{ include('@components/fixture/_body.twig', { fixture__base_class: fixture__base_class }, with_context: false) }}
+</div>
+`,
+    [`${directory}/_body.twig`]: `
+{% set body_attributes = { class: bem('body', [], fixture__base_class, ['js-fixture__body']) } %}
+<div {{ add_attributes(body_attributes) }}></div>
+`,
+    [`${directory}/fixture.js`]: `
+const root = document.querySelector('.js-fixture');
+root.style.setProperty('--fixture-height', '24px');
+root.dataset.fixtureState = 'closed';
+`,
+    [`${directory}/fixture.scss`]: `
+.fixture {
+  --fixture-inset: 1rem;
+  --fixture-internal: 4px;
+  padding: var(--fixture-inset);
+  gap: var(--fixture-internal, 0);
+  height: var(--fixture-height, 0);
+  color: var(--fixture-ink, var(--clr-body));
+  background: var(--fixture-fill, color-mix(in srgb, currentcolor 10%, transparent));
+
+  &--compact { padding: 0; }
+  &[data-fixture-state='open'] { color: var(--clr-link); }
+}
+`,
+    [`${directory}/fixture.docs.js`]: `
+## Theming
+
+Set \`--fixture-inset\` on the root to change the inset.
+
+## Changes from 1.x
+`,
+  };
+  for (const [path, source] of Object.entries(files))
+    writeFileSync(resolve(fixtureRoot, path), source);
+
+  const { components: fixture } = JSON.parse(
+    generateComponentIndex(fixtureRoot),
+  );
+  assert.deepEqual(fixture[0].styling, {
+    block: 'fixture',
+    elements: ['fixture__body'],
+    modifiers: ['fixture--compact'],
+    dataAttributes: {
+      'data-fixture-present': ['true'],
+      'data-fixture-state': ['closed', 'open'],
+      'data-fixture-tone': ['loud', 'quiet'],
+    },
+    customProperties: {
+      '--fixture-fill': 'color-mix(in srgb, currentcolor 10%, transparent)',
+      '--fixture-ink': 'var(--clr-body)',
+      '--fixture-inset': '1rem',
+    },
+    hooks: ['js-fixture', 'js-fixture__body'],
+    sharedClasses: ['shared-surface'],
+  });
+});
+
+test('the index describes Offcanvas and Teaser styling', () => {
+  const { styling: offcanvas } = components.find(
+    ({ name }) => name === 'offcanvas',
+  );
+  assert.equal(offcanvas.block, 'offcanvas');
+  assert.ok(offcanvas.elements.includes('offcanvas__dialog'));
+  assert.ok(offcanvas.hooks.includes('js-offcanvas__trigger'));
+  assert.deepEqual(offcanvas.dataAttributes['data-offcanvas-type'], [
+    'modal',
+    'pane',
+  ]);
+  assert.equal(offcanvas.customProperties['--offcanvas-modal-width'], '48rem');
+
+  const { styling: teaser } = components.find(({ name }) => name === 'teaser');
+  assert.ok(teaser.elements.includes('teaser__heading-link'));
+  assert.deepEqual(teaser.dataAttributes['data-teaser-style'], [
+    'card',
+    'framed',
+    'minimal',
+    'postcard',
+    'spotlight',
+  ]);
+  assert.ok(
+    teaser.customProperties['--teaser-background'].includes('transparent'),
+  );
+  assert.ok(!('--teaser-media-ratio' in teaser.customProperties));
+});
+
+test('the index includes styling for layout primitives', () => {
+  assert.deepEqual(
+    layouts.map(({ name }) => name),
+    ['container', 'grid', 'placeholder'],
+  );
+  const { styling: container } = layouts[0];
+  assert.equal(container.block, 'container');
+  assert.ok(container.elements.includes('container__inner'));
+  assert.ok(container.dataAttributes['data-component-width'].includes('wide'));
+  assert.ok(
+    container.dataAttributes['data-component-texture'].includes('waves'),
+  );
+  assert.ok('--content-width-wide' in container.customProperties);
 });
 
 test('component template includes are declared as system dependencies', () => {

@@ -2,6 +2,8 @@
  * @file Documents Offcanvas in Storybook.
  */
 
+import { componentStyling } from '../../util/component-docs.js';
+
 export default {
   description: {
     component: `
@@ -91,6 +93,8 @@ Use a stable ID, localized trigger text and close label, and rendered content. [
 ## Theming
 
 Dialogs inherit the surrounding theme and apply its color scheme to native controls. Set \`offcanvas__theme__variation\` to choose light or dark. Use \`offcanvas__width\` with \`narrow\`, \`content\`, \`wide\`, or \`full\` for a modal. The width is capped at the viewport minus its gutters. Leave the prop null to use an inherited \`--offcanvas-modal-width\` or the 48rem default. Change \`--offcanvas-pane-width\` to size a left or right pane. Use \`--offcanvas-backdrop\` for pane and modal backdrops and a \`--offcanvas-background\` that suits the active color scheme. Opening motion respects reduced-motion preferences.
+
+${componentStyling('offcanvas')}
 
 ## Changes from 1.x
 

@@ -1,6 +1,8 @@
 /**
- * @file Resolves a component's documentation notice from the generated index.
+ * @file Builds component documentation from the generated index.
  */
+
+import componentIndex from '../components/components.json' with { type: 'json' };
 
 /**
  * Describes the maturity of the component that owns a Storybook story file.
@@ -43,4 +45,72 @@ export function componentStatusNotice(components, storyFile) {
     default:
       return null;
   }
+}
+
+/**
+ * Wraps a selector or a value in inline code for a Markdown table cell.
+ *
+ * @param {string} value - Text to display as code.
+ * @returns {string} Code span with table separators escaped.
+ */
+function tableCode(value) {
+  const text = value.replace(/[ \t]*\r?\n[ \t]*/g, ' ');
+  return `\`${(text || '""').replaceAll('|', '\\|')}\``;
+}
+
+/**
+ * Lists the source-defined styling API in a component or layout Docs module.
+ *
+ * @param {string} name - Local component or layout name.
+ * @param {'components'|'layouts'} [group] - Index group to read.
+ * @returns {string} Markdown subsection for the end of Theming.
+ */
+export function componentStyling(name, group = 'components') {
+  /**
+   * Finds the entry that owns the Docs module.
+   *
+   * @param {object} entry - Generated index entry.
+   * @returns {boolean} Whether the entry belongs to the module.
+   */
+  const matchesName = (entry) => entry.name === name;
+  const styling = componentIndex[group]?.find(matchesName)?.styling;
+  if (!styling) {
+    throw new Error(
+      `Missing styling API for ${group}/${name}. Run npm run components:index.`,
+    );
+  }
+
+  const lines = [
+    '### Styling API',
+    '',
+    `Set \`${name.replaceAll('-', '_')}__base_class\` to rename the BEM classes. The \`js-\` hooks stay fixed. Reserve them for JavaScript and keep them unchanged. Style the component with its classes, data attributes, and custom properties.`,
+    '',
+    '| Kind | Name | Values or default |',
+    '| --- | --- | --- |',
+  ];
+  const classGroups = [
+    ['Block class', styling.block ? [styling.block] : []],
+    ['Element class', styling.elements],
+    ['Shared class', styling.sharedClasses],
+    ['Modifier class', styling.modifiers],
+  ];
+  for (const [kind, classes] of classGroups) {
+    for (const className of classes) {
+      lines.push(`| ${kind} | ${tableCode(`.${className}`)} | |`);
+    }
+  }
+  for (const [attribute, values] of Object.entries(styling.dataAttributes)) {
+    const value = values.length
+      ? values.map(tableCode).join(', ')
+      : 'No fixed value';
+    lines.push(`| Data attribute | ${tableCode(attribute)} | ${value} |`);
+  }
+  for (const [property, defaults] of Object.entries(styling.customProperties)) {
+    const value = [defaults].flat().map(tableCode).join(', ');
+    lines.push(`| Custom property | ${tableCode(property)} | ${value} |`);
+  }
+  for (const hook of styling.hooks) {
+    lines.push(`| Behavior hook | ${tableCode(`.${hook}`)} | |`);
+  }
+  return lines.join('\n');
 }

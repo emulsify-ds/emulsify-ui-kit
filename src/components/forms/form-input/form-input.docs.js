@@ -2,6 +2,8 @@
  * @file Documents Form Input in Storybook.
  */
 
+import { componentStyling } from '../../../util/component-docs.js';
+
 export default {
   description: {
     component: `
@@ -97,6 +99,8 @@ Load the behavior shim first, then enqueue the built Form Input script as a modu
 ## Theming
 
 The field inherits color roles, color scheme, and \`--forms-control-border\` from Forms. The combobox uses the same fill and focus outline as a text field. The suggestions use the themed picker surface, including inside a dialog. Reduced motion keeps the final states, colors, and fades.
+
+${componentStyling('form-input')}
 
 ## Changes from 1.x
 

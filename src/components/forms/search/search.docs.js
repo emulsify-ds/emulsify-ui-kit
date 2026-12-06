@@ -2,6 +2,8 @@
  * @file Documents Search in Storybook.
  */
 
+import { componentStyling } from '../../../util/component-docs.js';
+
 export default {
   description: {
     component: `
@@ -82,6 +84,8 @@ Use the WordPress home URL as the action and set the query parameter to s. Trans
 ## Theming
 
 The input uses the same Base \`form-control\` outline as Forms. The disclosure fades and slides in when opened. Reduced motion keeps the fade and removes the slide.
+
+${componentStyling('search')}
 
 ## Changes from 1.x
 

@@ -2,6 +2,8 @@
  * @file Documents Breadcrumbs in Storybook.
  */
 
+import { componentStyling } from '../../../util/component-docs.js';
+
 export default {
   description: {
     component: `
@@ -81,6 +83,8 @@ Build a plain list of ancestors with text and optional URL strings. Include the 
 ## Theming
 
 The trail inherits text, link, and focus colors from the active theme. Use a shared Container around it when the page needs a width or background.
+
+${componentStyling('breadcrumbs')}
 
 ## Changes from 1.x
 

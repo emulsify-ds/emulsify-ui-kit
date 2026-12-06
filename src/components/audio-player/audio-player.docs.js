@@ -2,6 +2,8 @@
  * @file Documents Audio Player in Storybook.
  */
 
+import { componentStyling } from '../../util/component-docs.js';
+
 export default {
   description: {
     component: `
@@ -116,6 +118,8 @@ Set the hooks on the player to override its theme defaults.
 - \`--audio-player-control-color\` defaults to \`--clr-heading\`.
 
 The info row uses \`--clr-body\` for the title and \`--clr-secondary\` for the artist and time. The tooltip pairs \`--clr-background\` text with \`--clr-heading\`. Focus uses \`--clr-focus\`. The native controls follow the browser's appearance, and the transcript link inherits the theme's link styles.
+
+${componentStyling('audio-player')}
 
 ## Changes from 1.x
 

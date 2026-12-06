@@ -2,6 +2,8 @@
  * @file Documents Callout in Storybook.
  */
 
+import { componentStyling } from '../../util/component-docs.js';
+
 export default {
   description: {
     component: `
@@ -87,6 +89,8 @@ Map an editor's heading, copy, and CTA destination. The section's attributes app
 ## Theming
 
 Inherit the surrounding theme or set \`callout__theme\` and \`callout__theme__variation\`. Use the local \`--callout-background\` and \`--callout-radius\` properties to customize the panel.
+
+${componentStyling('callout')}
 
 ## Changes from 1.x
 

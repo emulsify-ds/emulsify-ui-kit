@@ -2,6 +2,8 @@
  * @file Documents Aside in Storybook.
  */
 
+import { componentStyling } from '../../util/component-docs.js';
+
 export default {
   description: {
     component: `
@@ -80,6 +82,8 @@ Map a custom fields group to plain items with a label and a list of values. Use 
 ## Theming
 
 The panel inherits the enclosing container's color roles. Set \`--aside-background\`, \`--aside-border-color\`, \`--aside-gap\`, or \`--aside-padding\` to adjust the panel.
+
+${componentStyling('aside')}
 
 ## Changes from 1.x
 
