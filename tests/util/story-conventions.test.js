@@ -45,13 +45,34 @@ const formInputStories = [
 ];
 const teaserExamplesFile =
   'src/components/teaser/examples/teaser-examples.stories.js';
-const teaserExampleStories = [
-  'Event',
-  'Navigation',
-  'Profile',
-  'Publication',
-  'Result',
-];
+const teaserExampleTreatments = {
+  Event: {
+    preset: 'event',
+    style: 'minimal',
+    layout: 'inline',
+    'media-shape': 'square',
+    'media-alignment': 'left',
+  },
+  'News Post': {
+    style: 'postcard',
+    layout: 'stacked',
+    'media-shape': 'landscape',
+  },
+  Profile: {
+    preset: 'profile',
+    style: 'card',
+    layout: 'inline',
+    'media-shape': 'circle',
+  },
+  Resource: { style: 'framed', layout: 'stacked', 'media-shape': 'portrait' },
+  'Search Result': {
+    preset: 'result',
+    style: 'minimal',
+    layout: 'inline',
+    'media-shape': 'square',
+    'media-alignment': 'right',
+  },
+};
 
 function isTitleCase(label) {
   return (
@@ -127,7 +148,7 @@ for (const file of storyFiles) {
     const expected = formInputs
       ? formInputStories
       : teaserExamples
-        ? teaserExampleStories
+        ? Object.keys(teaserExampleTreatments)
         : [segment];
     expect(names.sort()).toEqual(expected);
     if (formInputs) expect(meta.title).toBe('Components/Forms/Form Inputs');
@@ -217,10 +238,12 @@ for (const file of storyFiles) {
           'An error occurred whilst rendering Twig story',
         );
         if (teaserExamples) {
-          expect(markup).toContain(
-            `data-teaser-preset="${storyName.toLowerCase()}"`,
-          );
-          expect(markup).toContain('data-teaser-style="card"');
+          const treatment = teaserExampleTreatments[storyName];
+          for (const [attribute, value] of Object.entries(treatment)) {
+            expect(markup).toContain(`data-teaser-${attribute}="${value}"`);
+          }
+          expect(markup).toContain('<img ');
+          expect(markup).toContain('data-component-width="narrow"');
           expect(markup).toContain(
             `data-component-theme="${values.theme} ${values.themeVariation}"`,
           );

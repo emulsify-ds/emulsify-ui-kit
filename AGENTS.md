@@ -108,7 +108,7 @@ Start new components with `npm run new:component -- <name>`. Nested names such a
 - Build Base token previews from `src/base/tokens/tokens.json` and use the copy controls in `src/util/_copy-usage.twig` for token examples.
 - Use the `autodocs` tag and source `parameters.docs` from the sibling `.docs.js` file. Match any status tag to the component’s YAML. Put standalone MDX pages under `src/storybook/` and prefix their stylesheets with `sb-` for Storybook-only output.
 - Export one story per component or layout. Match its displayed name and ID suffix to the title’s final segment. Use the controls to show display options. Base, Examples, and the Form Inputs catalog can have multiple stories.
-- Teaser keeps its configurable story and groups fixed preset previews under Teaser → Examples. Each preset preview exposes only the theme and theme variation controls.
+- Teaser keeps its configurable story and groups fixed content and layout examples under Teaser → Examples. Each example exposes only the theme and theme variation controls.
 - Under Components → Forms, use Kitchen Sink Form to preview the whole form, Form Inputs for individual controls and states, and Search for the standalone search landmark and disclosure. Form Inputs groups related native variants with an Input Type control on Textfield, Checkbox, and Radio.
 - Preview enhanced text tags in Textfield using Tags, and searchable native options and contact details in Select. Keep the native named input or select as the source of form values.
 - Use `argsFromSchema()` to seed the fixture. Use only curated strings, numbers, booleans, or `null` as story args. Use camelCase for story-only args and map them to the fixture in the render callback so they stay out of the Twig context.

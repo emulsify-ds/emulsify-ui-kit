@@ -52,7 +52,7 @@ Every style works with both layouts. Stacked puts media above the copy. Inline p
 
 Use \`teaser__preset\` to set content and layout defaults. Choose any treatment with \`teaser__style\`.
 
-In Storybook, find the presets under **Components → Teaser → Examples**. Each example uses the Card style and lets you change the theme and its light or dark variation.
+In Storybook, find Event, News Post, Profile, Resource, and Search Result under **Components → Teaser → Examples**. Each preview pairs a content type with a fixed style and layout at Narrow width. Use the theme and variation controls to see it in each palette.
 
 | Preset | When to use it |
 | --- | --- |

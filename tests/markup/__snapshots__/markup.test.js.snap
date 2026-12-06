@@ -10649,11 +10649,11 @@ exports[`Components/Teaser/Examples Event 1`] = `
       >
         <article
           class="teaser"
-          data-teaser-layout="stacked"
-          data-teaser-media-alignment="right"
-          data-teaser-media-shape="landscape"
+          data-teaser-layout="inline"
+          data-teaser-media-alignment="left"
+          data-teaser-media-shape="square"
           data-teaser-preset="event"
-          data-teaser-style="card"
+          data-teaser-style="minimal"
         >
           <div
             class="teaser__inner"
@@ -10683,7 +10683,7 @@ exports[`Components/Teaser/Examples Event 1`] = `
                   class="teaser__heading-link"
                   href="./?path=/story/examples-basic--basic"
                 >
-                  Volcano field workshop
+                  Mount St. Helens field workshop
                 </a>
               </h3>
               <time
@@ -10698,7 +10698,7 @@ exports[`Components/Teaser/Examples Event 1`] = `
                 <p
                   class="teaser__summary"
                 >
-                  Explore how the landscape recovers after an eruption.
+                  Join a guided walk to learn how plants and wildlife return after an eruption.
                 </p>
               </div>
               <dl
@@ -10783,7 +10783,7 @@ exports[`Components/Teaser/Examples Event 1`] = `
 </DocumentFragment>
 `;
 
-exports[`Components/Teaser/Examples Navigation 1`] = `
+exports[`Components/Teaser/Examples NewsPost 1`] = `
 <DocumentFragment>
   <div
     data-emulsify-twig-story=""
@@ -10804,35 +10804,42 @@ exports[`Components/Teaser/Examples Navigation 1`] = `
           data-teaser-layout="stacked"
           data-teaser-media-alignment="right"
           data-teaser-media-shape="landscape"
-          data-teaser-preset="navigation"
-          data-teaser-style="card"
+          data-teaser-style="postcard"
         >
           <div
             class="teaser__inner"
           >
             <div
+              class="teaser__media"
+              data-teaser-media="plain-image"
+            >
+              <img
+                alt="Glacial lakes below the Patagonian ice field"
+                class="image teaser__image"
+                height="400"
+                loading="lazy"
+                src="assets/images/example/gallery/patagonia-thumb.webp"
+                width="600"
+              />
+            </div>
+            <div
               class="teaser__content"
             >
+              <p
+                class="teaser__overline"
+              >
+                News
+              </p>
               <h3
                 class="heading teaser__heading teaser__heading--h4"
                 data-heading-style="h4"
               >
                  
                 <a
-                  class="teaser__heading-link teaser__heading-link--stretched"
-                  href="./?path=/story/guides-icon-browser--icon-browser"
+                  class="teaser__heading-link"
+                  href="./?path=/story/components-gallery--gallery"
                 >
-                  Browse the icon library 
-                  <svg
-                    aria-hidden="true"
-                    class="heading-arrow icon teaser__heading-arrow"
-                    focusable="false"
-                    viewBox="0 -960 960 960"
-                  >
-                    <path
-                      d="M647-440H160v-80h487L423-744l57-56 320 320-320 320-57-56 224-224Z"
-                    />
-                  </svg>
+                  A new look at Patagonia’s glacial lakes
                 </a>
               </h3>
               <div
@@ -10841,8 +10848,37 @@ exports[`Components/Teaser/Examples Navigation 1`] = `
                 <p
                   class="teaser__summary"
                 >
-                  Find a Material Symbol for your next component.
+                  A photograph taken from the International Space Station shows meltwater lakes along the ice field’s eastern edge.
                 </p>
+              </div>
+              <div
+                class="teaser__actions"
+              >
+                <div
+                  class="teaser__labels"
+                >
+                  <span
+                    aria-hidden="true"
+                    class="cta teaser__cta teaser__cta--clean"
+                    data-cta-variant="clean"
+                  >
+                    <span
+                      class="cta__label"
+                    >
+                      View the photo gallery
+                    </span>
+                    <svg
+                      aria-hidden="true"
+                      class="cta__icon icon"
+                      focusable="false"
+                      viewBox="0 -960 960 960"
+                    >
+                      <path
+                        d="M647-440H160v-80h487L423-744l57-56 320 320-320 320-57-56 224-224Z"
+                      />
+                    </svg>
+                  </span>
+                </div>
               </div>
             </div>
           </div>
@@ -11009,7 +11045,7 @@ exports[`Components/Teaser/Examples Profile 1`] = `
 </DocumentFragment>
 `;
 
-exports[`Components/Teaser/Examples Publication 1`] = `
+exports[`Components/Teaser/Examples Resource 1`] = `
 <DocumentFragment>
   <div
     data-emulsify-twig-story=""
@@ -11030,8 +11066,7 @@ exports[`Components/Teaser/Examples Publication 1`] = `
           data-teaser-layout="stacked"
           data-teaser-media-alignment="right"
           data-teaser-media-shape="portrait"
-          data-teaser-preset="publication"
-          data-teaser-style="card"
+          data-teaser-style="framed"
         >
           <div
             class="teaser__inner"
@@ -11041,7 +11076,7 @@ exports[`Components/Teaser/Examples Publication 1`] = `
               data-teaser-media="plain-image"
             >
               <img
-                alt="Ridges of sand across the Namib Desert"
+                alt="Parallel sand dunes in the Namib Desert"
                 class="image teaser__image"
                 height="400"
                 loading="lazy"
@@ -11056,13 +11091,7 @@ exports[`Components/Teaser/Examples Publication 1`] = `
                 class="heading teaser__heading teaser__heading--h4"
                 data-heading-style="h4"
               >
-                 
-                <a
-                  class="teaser__heading-link"
-                  href="./?path=/story/components-gallery--gallery"
-                >
-                  Namib dunes satellite image
-                </a>
+                Namib Sand Sea imagery
               </h3>
               <div
                 class="teaser__summary-wrapper"
@@ -11070,7 +11099,7 @@ exports[`Components/Teaser/Examples Publication 1`] = `
                 <p
                   class="teaser__summary"
                 >
-                  A downloadable image from the Earth photography collection.
+                  Download a high-resolution photograph of the dunes for lessons on desert landforms.
                 </p>
               </div>
               <div
@@ -11090,7 +11119,7 @@ exports[`Components/Teaser/Examples Publication 1`] = `
                       d="M480-320 280-520l56-58 104 104v-326h80v326l104-104 56 58-200 200ZM240-160q-33 0-56.5-23.5T160-240v-120h80v120h480v-120h80v120q0 33-23.5 56.5T720-160H240Z"
                     />
                   </svg>
-                   Download Namib dunes satellite image (WebP, 169 KB)
+                   Download Namib Sand Sea imagery (WebP, 169 KB)
                 </a>
               </div>
             </div>
@@ -11102,7 +11131,7 @@ exports[`Components/Teaser/Examples Publication 1`] = `
 </DocumentFragment>
 `;
 
-exports[`Components/Teaser/Examples Result 1`] = `
+exports[`Components/Teaser/Examples SearchResult 1`] = `
 <DocumentFragment>
   <div
     data-emulsify-twig-story=""
@@ -11120,15 +11149,28 @@ exports[`Components/Teaser/Examples Result 1`] = `
       >
         <article
           class="teaser"
-          data-teaser-layout="stacked"
+          data-teaser-layout="inline"
           data-teaser-media-alignment="right"
-          data-teaser-media-shape="landscape"
+          data-teaser-media-shape="square"
           data-teaser-preset="result"
-          data-teaser-style="card"
+          data-teaser-style="minimal"
         >
           <div
             class="teaser__inner"
           >
+            <div
+              class="teaser__media"
+              data-teaser-media="plain-image"
+            >
+              <img
+                alt="A green aurora above Earth’s horizon"
+                class="image teaser__image"
+                height="400"
+                loading="lazy"
+                src="assets/images/example/gallery/aurora-thumb.webp"
+                width="600"
+              />
+            </div>
             <div
               class="teaser__content"
             >
@@ -11139,25 +11181,24 @@ exports[`Components/Teaser/Examples Result 1`] = `
                  
                 <a
                   class="teaser__heading-link"
-                  href="./?path=/docs/guides-theming--docs"
+                  href="./?path=/story/components-gallery--gallery"
                 >
-                  Style with theme tokens
+                  Aurora photography from the space station
                 </a>
               </h3>
               <p
                 class="teaser__display-url"
               >
-                example.org › guides › theming
+                example.org › galleries › earth-from-orbit
               </p>
               <div
                 class="teaser__summary-wrapper"
               >
                 <p>
-                  Use 
                   <mark>
-                    theme tokens
+                    Aurora
                   </mark>
-                   to give components consistent colors and spacing.
+                   photographs show glowing bands of light above Earth’s horizon.
                 </p>
               </div>
               <dl
@@ -11170,7 +11211,7 @@ exports[`Components/Teaser/Examples Result 1`] = `
                     Type
                   </dt>
                   <dd>
-                    Guide
+                    Gallery
                   </dd>
                 </div>
                 <div

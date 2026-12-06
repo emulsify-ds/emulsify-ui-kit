@@ -78,12 +78,6 @@ $stretched-hover: ':has(.teaser__heading-link--stretched:hover)';
   display: block;
 }
 
-.teaser[data-teaser-media-shape='circle'] #{$plain-media} {
-  > :is(picture, .teaser__image) {
-    inline-size: min(100%, #{space(120)});
-  }
-}
-
 .teaser__content {
   display: flex;
   flex-direction: column;
@@ -407,10 +401,6 @@ $stretched-hover: ':has(.teaser__heading-link--stretched:hover)';
       linear-gradient(var(--clr-inverse-background) 0 0);
     background-repeat: no-repeat;
     background-size: 100% space(80);
-
-    > :is(picture, .teaser__image) {
-      inline-size: min(100%, #{space(96)});
-    }
 
     .teaser__image {
       outline: space(4) solid var(--local-teaser-card-background);

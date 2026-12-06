@@ -515,10 +515,10 @@ const storyStates = {
         '.container:has(.teaser[data-teaser-style="framed"]):not(:has(.teaser__media))',
     },
   ],
-  'components-teaser-examples--navigation': [
+  'components-teaser-examples--search-result': [
     {
-      label: 'navigation teaser keyboard focus',
-      focus: '.teaser__heading-link--stretched',
+      label: 'search result heading keyboard focus',
+      focus: '.teaser__heading-link',
     },
   ],
   'components-text--text': [
