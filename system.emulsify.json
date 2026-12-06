@@ -548,7 +548,7 @@
         {
           "name": "link-group",
           "structure": "components",
-          "dependency": ["cta"]
+          "dependency": ["cta", "navigation/base"]
         },
         {
           "name": "list",
@@ -576,7 +576,7 @@
           "name": "navigation/breadcrumbs",
           "structure": "components",
           "required": true,
-          "dependency": []
+          "dependency": ["navigation/base"]
         },
         {
           "name": "navigation/main",
@@ -588,13 +588,13 @@
           "name": "navigation/pager",
           "structure": "components",
           "required": true,
-          "dependency": []
+          "dependency": ["navigation/base"]
         },
         {
           "name": "navigation/social",
           "structure": "components",
           "required": true,
-          "dependency": ["icon"]
+          "dependency": ["icon", "navigation/base"]
         },
         {
           "name": "offcanvas",

@@ -21,6 +21,7 @@ import {
   checkBaseClass,
   checkBehaviorIdentity,
   checkBehaviorSelectors,
+  checkNavigationLandmarks,
   checkTwigAttributes,
 } from './markup-contract.mjs';
 import {
@@ -653,6 +654,11 @@ function checkComponent(path, schemas, expectedSchema, componentDirectories) {
       checkTwig(source, file === expectedTwig ? names : null, issue);
       if (file === expectedTwig) checkTwigInputs(source, names, issue, slots);
       checkTwigAttributes(source, props, issue);
+      const isBaseNavigation =
+        path === join(componentRoot, 'navigation/base') &&
+        file === expectedTwig;
+      if (isComponent && !isBaseNavigation)
+        checkNavigationLandmarks(source, issue);
     } else if (file.endsWith('.scss')) {
       checkScss(source, join(path, file), issue);
     } else if (file === stories || file === docs || isBehaviorScript(file)) {
@@ -998,6 +1004,8 @@ test('markup contract fixtures', async (context) => {
     slots: ({ source, slots = [], names = [] }, record) =>
       checkTwigInputs(source, [...names, ...slots], record, slots),
     portability: ({ source }, record) => checkTwigPortability(source, record),
+    navigationLandmarks: ({ source }, record) =>
+      checkNavigationLandmarks(source, record),
     includeReferences: (
       { source, file = 'src/components/cta/cta.twig' },
       record,

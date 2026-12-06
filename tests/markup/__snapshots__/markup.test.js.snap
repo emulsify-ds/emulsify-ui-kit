@@ -10060,10 +10060,10 @@ exports[`Examples/Basic basic 1`] = `
               >
                 <nav
                   aria-label="Breadcrumb"
-                  class="breadcrumbs"
+                  class="base-menu breadcrumbs js-menu"
                 >
                   <ol
-                    class="breadcrumbs__list"
+                    class="base-menu__list breadcrumbs__list breadcrumbs__menu-list breadcrumbs__menu-list--level-0 js-menu__list"
                     role="list"
                   >
                     <li
@@ -10350,10 +10350,10 @@ exports[`Examples/Basic basic 1`] = `
           </div>
           <nav
             aria-label="Social media"
-            class="social-nav"
+            class="base-menu js-menu social-nav"
           >
             <ul
-              class="social-nav__menu-list"
+              class="base-menu__list js-menu__list social-nav__menu-list social-nav__menu-list--level-0"
               role="list"
             >
               <li
@@ -11712,10 +11712,10 @@ exports[`Examples/Home home 1`] = `
           </div>
           <nav
             aria-label="Social media"
-            class="social-nav"
+            class="base-menu js-menu social-nav"
           >
             <ul
-              class="social-nav__menu-list"
+              class="base-menu__list js-menu__list social-nav__menu-list social-nav__menu-list--level-0"
               role="list"
             >
               <li
@@ -70823,12 +70823,12 @@ exports[`src/components/navigation/breadcrumbs/breadcrumbs.component.yml CMS att
 <DocumentFragment>
   <nav
     aria-label="Breadcrumb"
-    class="breadcrumbs contextual-region"
+    class="base-menu breadcrumbs contextual-region js-menu"
     data-cms-region="provided"
     id="cms-region"
   >
     <ol
-      class="breadcrumbs__list"
+      class="base-menu__list breadcrumbs__list breadcrumbs__menu-list breadcrumbs__menu-list--level-0 js-menu__list"
       role="list"
     >
       <li
@@ -70897,10 +70897,10 @@ exports[`src/components/navigation/breadcrumbs/breadcrumbs.component.yml base_cl
 <DocumentFragment>
   <nav
     aria-label="Breadcrumb"
-    class="renamed"
+    class="base-menu js-menu renamed"
   >
     <ol
-      class="renamed__list"
+      class="base-menu__list js-menu__list renamed__list renamed__menu-list renamed__menu-list--level-0"
       role="list"
     >
       <li
@@ -70969,10 +70969,10 @@ exports[`src/components/navigation/breadcrumbs/breadcrumbs.component.yml blockna
 <DocumentFragment>
   <nav
     aria-label="Breadcrumb"
-    class="breadcrumbs parent__breadcrumbs"
+    class="base-menu breadcrumbs js-menu parent__breadcrumbs"
   >
     <ol
-      class="breadcrumbs__list"
+      class="base-menu__list breadcrumbs__list breadcrumbs__menu-list breadcrumbs__menu-list--level-0 js-menu__list"
       role="list"
     >
       <li
@@ -71041,10 +71041,10 @@ exports[`src/components/navigation/breadcrumbs/breadcrumbs.component.yml schema 
 <DocumentFragment>
   <nav
     aria-label="Breadcrumb"
-    class="breadcrumbs"
+    class="base-menu breadcrumbs js-menu"
   >
     <ol
-      class="breadcrumbs__list"
+      class="base-menu__list breadcrumbs__list breadcrumbs__menu-list breadcrumbs__menu-list--level-0 js-menu__list"
       role="list"
     >
       <li
@@ -72186,12 +72186,12 @@ exports[`src/components/navigation/pager/pager.component.yml CMS attributes 1`] 
 <DocumentFragment>
   <nav
     aria-label="Pagination"
-    class="contextual-region pager"
+    class="base-menu contextual-region js-menu pager"
     data-cms-region="provided"
     id="cms-region"
   >
     <ul
-      class="pager__items"
+      class="base-menu__list js-menu__list pager__items pager__menu-list pager__menu-list--level-0"
       role="list"
     >
       <li
@@ -72278,10 +72278,10 @@ exports[`src/components/navigation/pager/pager.component.yml base_class = rename
 <DocumentFragment>
   <nav
     aria-label="Pagination"
-    class="renamed"
+    class="base-menu js-menu renamed"
   >
     <ul
-      class="renamed__items"
+      class="base-menu__list js-menu__list renamed__items renamed__menu-list renamed__menu-list--level-0"
       role="list"
     >
       <li
@@ -72368,10 +72368,10 @@ exports[`src/components/navigation/pager/pager.component.yml blockname = parent 
 <DocumentFragment>
   <nav
     aria-label="Pagination"
-    class="pager parent__pager"
+    class="base-menu js-menu pager parent__pager"
   >
     <ul
-      class="pager__items"
+      class="base-menu__list js-menu__list pager__items pager__menu-list pager__menu-list--level-0"
       role="list"
     >
       <li
@@ -72458,10 +72458,10 @@ exports[`src/components/navigation/pager/pager.component.yml schema args 1`] = `
 <DocumentFragment>
   <nav
     aria-label="Pagination"
-    class="pager"
+    class="base-menu js-menu pager"
   >
     <ul
-      class="pager__items"
+      class="base-menu__list js-menu__list pager__items pager__menu-list pager__menu-list--level-0"
       role="list"
     >
       <li
@@ -72548,12 +72548,12 @@ exports[`src/components/navigation/social/social.component.yml CMS attributes 1`
 <DocumentFragment>
   <nav
     aria-label="Social media"
-    class="contextual-region social-nav"
+    class="base-menu contextual-region js-menu social-nav"
     data-cms-region="provided"
     id="cms-region"
   >
     <ul
-      class="social-nav__menu-list"
+      class="base-menu__list js-menu__list social-nav__menu-list social-nav__menu-list--level-0"
       role="list"
     >
       <li
@@ -72616,10 +72616,10 @@ exports[`src/components/navigation/social/social.component.yml base_class = rena
 <DocumentFragment>
   <nav
     aria-label="Social media"
-    class="renamed"
+    class="base-menu js-menu renamed"
   >
     <ul
-      class="renamed__menu-list"
+      class="base-menu__list js-menu__list renamed__menu-list renamed__menu-list--level-0"
       role="list"
     >
       <li
@@ -72682,10 +72682,10 @@ exports[`src/components/navigation/social/social.component.yml blockname = paren
 <DocumentFragment>
   <nav
     aria-label="Social media"
-    class="parent__social-nav social-nav"
+    class="base-menu js-menu parent__social-nav social-nav"
   >
     <ul
-      class="social-nav__menu-list"
+      class="base-menu__list js-menu__list social-nav__menu-list social-nav__menu-list--level-0"
       role="list"
     >
       <li
@@ -72748,10 +72748,10 @@ exports[`src/components/navigation/social/social.component.yml schema args 1`] =
 <DocumentFragment>
   <nav
     aria-label="Social media"
-    class="social-nav"
+    class="base-menu js-menu social-nav"
   >
     <ul
-      class="social-nav__menu-list"
+      class="base-menu__list js-menu__list social-nav__menu-list social-nav__menu-list--level-0"
       role="list"
     >
       <li

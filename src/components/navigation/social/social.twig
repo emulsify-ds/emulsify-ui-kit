@@ -14,14 +14,6 @@
  # - social__items_content: Replace the rendered list items with accessible list items.
  #}
 {% set social__base_class = social__base_class|default('social-nav') %}
-{% set social__attributes = social__attributes|default([]) %}
-{% set social__classes = social__attributes.class|default([]) %}
-{% set social__classes = social__classes is iterable ? social__classes : [social__classes] %}
-{% set social__classes = social__additional_classes|default([])|merge(social__classes)|merge(social__blockname ? [social__base_class] : []) %}
-{% set social__attributes = social__attributes|merge({
-  class: bem(social__base_class, social__modifiers|default([]), social__blockname, social__classes),
-  'aria-label': social__label|default('Social media'),
-}) %}
 
 {% set default_items %}
   {% for social_item in social__items ?? [] %}
@@ -38,10 +30,13 @@
 {% endset %}
 
 {% if rendered_items|trim %}
-  <nav {{ add_attributes(social__attributes) }}>
-    {% set social__list_attributes = {class: bem('menu-list', [], social__base_class), role: 'list'} %}
-    <ul {{ add_attributes(social__list_attributes) }}>
-      {{ rendered_items }}
-    </ul>
-  </nav>
+  {{ include('emulsify-ui-kit:base', {
+    base__label: social__label|default('Social media'),
+    base__base_class: social__base_class,
+    base__blockname: social__blockname,
+    base__modifiers: social__modifiers,
+    base__additional_classes: social__additional_classes,
+    base__attributes: social__attributes,
+    base__items_content: rendered_items,
+  }, with_context: false) }}
 {% endif %}

@@ -28,7 +28,10 @@ test('renders the current page and named controls in navigation order', () => {
     },
     pager__ellipses: { previous: true, next: true },
   });
-  expect(nav.matches('nav[aria-label="Pagination"]')).toBe(true);
+  expect(nav.matches('nav.base-menu[aria-label="Pagination"]')).toBe(true);
+  expect(
+    nav.querySelector(':scope > ul.pager__items.base-menu__list[role="list"]'),
+  ).not.toBeNull();
   expect(nav.querySelectorAll('[aria-current="page"]')).toHaveLength(1);
   expect(nav.querySelector('span[aria-current="page"]').textContent).toBe(
     'Page 8',

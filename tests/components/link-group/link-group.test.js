@@ -26,7 +26,7 @@ test('renders button-styled navigation links in one list without a landmark by d
     ],
   });
 
-  expect(container.querySelector('nav, button')).toBeNull();
+  expect(container.querySelector('nav, button, .base-menu')).toBeNull();
   const list = container.querySelector('ul');
   expect([...list.children].map((child) => child.tagName)).toEqual([
     'LI',
@@ -81,26 +81,32 @@ test('labels a navigation landmark and forwards the shared container and wrapper
   });
   expect(container.querySelector('h3').textContent).toBe('Library visit');
   const nav = container.querySelector(
-    'nav.library__link-group.link-group.related',
+    'nav.library__link-group.link-group.related.base-menu',
   );
   expect(nav.getAttribute('aria-label')).toBe('Library resources');
-  const link = nav.querySelector('ul > li > a');
+  const link = nav.querySelector(
+    ':scope > ul.link-group__list.base-menu__list[role="list"] > li > a',
+  );
   expect(link.dataset.ctaVariant).toBe('clean');
   expect(link.getAttribute('aria-label')).toBeNull();
   expect(link.lastElementChild.matches('svg[aria-hidden="true"]')).toBe(true);
 });
 
-test('uses supplied list items in place of the generated items', () => {
-  const container = render({
-    link_group__items: [{ label: 'Opening hours', url: '/hours' }],
-    link_group__items_content: '<li><a href="/workshops">Workshops</a></li>',
-  });
+test.each(['', 'Library resources'])(
+  'uses supplied list items with the landmark name "%s"',
+  (label) => {
+    const container = render({
+      link_group__nav_label: label,
+      link_group__items: [{ label: 'Opening hours', url: '/hours' }],
+      link_group__items_content: '<li><a href="/workshops">Workshops</a></li>',
+    });
 
-  expect(container.querySelectorAll('ul > li')).toHaveLength(1);
-  expect(container.querySelector('ul > li > a').getAttribute('href')).toBe(
-    '/workshops',
-  );
-});
+    expect(container.querySelectorAll('ul > li')).toHaveLength(1);
+    expect(container.querySelector('ul > li > a').getAttribute('href')).toBe(
+      '/workshops',
+    );
+  },
+);
 
 test('omits empty list and navigation markup when no links have a label and destination', () => {
   expect(

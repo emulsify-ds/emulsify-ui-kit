@@ -1820,7 +1820,9 @@
         }
       ],
       "slots": [],
-      "includes": [],
+      "includes": [
+        "base"
+      ],
       "docs": "src/components/navigation/breadcrumbs/breadcrumbs.docs.js"
     },
     {
@@ -5716,6 +5718,7 @@
         }
       ],
       "includes": [
+        "base",
         "cta"
       ],
       "docs": "src/components/link-group/link-group.docs.js"
@@ -7452,7 +7455,9 @@
         }
       ],
       "slots": [],
-      "includes": [],
+      "includes": [
+        "base"
+      ],
       "docs": "src/components/navigation/pager/pager.docs.js"
     },
     {
@@ -8266,6 +8271,7 @@
         }
       ],
       "includes": [
+        "base",
         "icon"
       ],
       "docs": "src/components/navigation/social/social.docs.js"

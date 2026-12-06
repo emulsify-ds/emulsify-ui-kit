@@ -14,41 +14,41 @@
 {% set trail = breadcrumbs__items ?? [] %}
 {% if trail %}
   {% set breadcrumbs__base_class = breadcrumbs__base_class|default('breadcrumbs') %}
-  {% set breadcrumbs__attributes = breadcrumbs__attributes|default([]) %}
-  {% set classes = breadcrumbs__attributes.class|default([]) %}
-  {% set classes = classes is iterable ? classes : [classes] %}
-  {% set classes = breadcrumbs__additional_classes|default([])|merge(classes)|merge(breadcrumbs__blockname ? [breadcrumbs__base_class] : []) %}
-  {% set breadcrumbs__attributes = breadcrumbs__attributes|merge({
-    class: bem(breadcrumbs__base_class, breadcrumbs__modifiers, breadcrumbs__blockname, classes),
-    'aria-label': breadcrumbs__label|default('Breadcrumb'),
-  }) %}
-  <nav {{ add_attributes(breadcrumbs__attributes) }}>
-    {% set breadcrumbs__list_attributes = {class: bem('list', [], breadcrumbs__base_class), role: 'list'} %}
-    <ol {{ add_attributes(breadcrumbs__list_attributes) }}>
-      {% for item in trail %}
-        {% set text = item.text|default(item.title) %}
-        {% set href = item.url|default(item.href)|default('')|trim %}
-        {% if urls.is_safe(href, ['http', 'https', 'mailto', 'tel']) != 'safe' %}
-          {% set href = null %}
+  {% set rendered_items %}
+    {% for item in trail %}
+      {% set text = item.text|default(item.title) %}
+      {% set href = item.url|default(item.href)|default('')|trim %}
+      {% if urls.is_safe(href, ['http', 'https', 'mailto', 'tel']) != 'safe' %}
+        {% set href = null %}
+      {% endif %}
+      {% set breadcrumbs__item_attributes = {class: bem('item', [], breadcrumbs__base_class)} %}
+      <li {{ add_attributes(breadcrumbs__item_attributes) }}>
+        {% if not loop.first %}
+          {% set breadcrumbs__separator_attributes = {class: bem('separator', [], breadcrumbs__base_class), 'aria-hidden': 'true'} %}
+          <span {{ add_attributes(breadcrumbs__separator_attributes) }}>/</span>
         {% endif %}
-        {% set breadcrumbs__item_attributes = {class: bem('item', [], breadcrumbs__base_class)} %}
-        <li {{ add_attributes(breadcrumbs__item_attributes) }}>
-          {% if not loop.first %}
-            {% set breadcrumbs__separator_attributes = {class: bem('separator', [], breadcrumbs__base_class), 'aria-hidden': 'true'} %}
-            <span {{ add_attributes(breadcrumbs__separator_attributes) }}>/</span>
-          {% endif %}
-          {% if loop.last %}
-            {% set breadcrumbs__current_attributes = {class: bem(null, [], breadcrumbs__base_class), 'aria-current': 'page'} %}
-            <span {{ add_attributes(breadcrumbs__current_attributes) }}>{{ text }}</span>
-          {% elseif href %}
-            {% set breadcrumbs__link_attributes = {class: bem('link', [], breadcrumbs__base_class), href: href} %}
-            <a {{ add_attributes(breadcrumbs__link_attributes) }}>{{ text }}</a>
-          {% else %}
-            {% set breadcrumbs__text_attributes = {class: bem(null, [], breadcrumbs__base_class)} %}
-            <span {{ add_attributes(breadcrumbs__text_attributes) }}>{{ text }}</span>
-          {% endif %}
-        </li>
-      {% endfor %}
-    </ol>
-  </nav>
+        {% if loop.last %}
+          {% set breadcrumbs__current_attributes = {class: bem(null, [], breadcrumbs__base_class), 'aria-current': 'page'} %}
+          <span {{ add_attributes(breadcrumbs__current_attributes) }}>{{ text }}</span>
+        {% elseif href %}
+          {% set breadcrumbs__link_attributes = {class: bem('link', [], breadcrumbs__base_class), href: href} %}
+          <a {{ add_attributes(breadcrumbs__link_attributes) }}>{{ text }}</a>
+        {% else %}
+          {% set breadcrumbs__text_attributes = {class: bem(null, [], breadcrumbs__base_class)} %}
+          <span {{ add_attributes(breadcrumbs__text_attributes) }}>{{ text }}</span>
+        {% endif %}
+      </li>
+    {% endfor %}
+  {% endset %}
+  {{ include('emulsify-ui-kit:base', {
+    base__label: breadcrumbs__label|default('Breadcrumb'),
+    base__base_class: breadcrumbs__base_class,
+    base__blockname: breadcrumbs__blockname,
+    base__modifiers: breadcrumbs__modifiers,
+    base__additional_classes: breadcrumbs__additional_classes,
+    base__attributes: breadcrumbs__attributes,
+    base__list_type: 'ol',
+    base__list_attributes: { class: [breadcrumbs__base_class|trim ~ '__list'] },
+    base__items_content: rendered_items,
+  }, with_context: false) }}
 {% endif %}

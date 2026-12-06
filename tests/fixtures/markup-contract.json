@@ -682,6 +682,32 @@
       "issue": "libraryOverrides.dependencies: core/drupal"
     }
   ],
+  "navigationLandmarks": [
+    {
+      "name": "rejects literal nav landmarks",
+      "source": "<NAV>Menu</NAV>",
+      "issue": "render navigation landmarks through"
+    },
+    {
+      "name": "rejects nav when an element variable can select it",
+      "source": "{% set element = labelled ? 'nav' : 'div' %}{% set tag = element %}<{{ tag }}>{{ content }}</{{ tag }}>",
+      "issue": "render navigation landmarks through"
+    },
+    {
+      "name": "rejects a nav literal in the dynamic element expression",
+      "source": "<{{ tag|default('nav') }}>",
+      "issue": "render navigation landmarks through"
+    },
+    {
+      "name": "rejects a component forwarding a nav landmark to Container",
+      "source": "{{ include('@layout/container/container.twig', {container__element: 'nav'}, with_context: false) }}",
+      "issue": "render navigation landmarks through"
+    },
+    {
+      "name": "allows a BEM name and a nav reference in comments",
+      "source": "{# <nav> #}<!-- <nav> -->{% set classes = bem('nav', [], 'tabs') %}{% set element = 'div' %}<{{ element }} {{ add_attributes(tabs__attributes) }}></{{ element }}>"
+    }
+  ],
   "baseClass": [
     {
       "name": "nullable string with a default",

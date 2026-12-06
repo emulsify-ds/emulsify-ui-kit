@@ -55,13 +55,25 @@ test('component template includes are declared as system dependencies', () => {
   assert.equal(issues.length, 0, issues.join('\n'));
 });
 
-test('dependencies cover partials from another component directory', () => {
+test('every component that includes Base declares its dependency', () => {
   const variant = structuredClone(manifest.variants[0]);
-  const main = variant.components.find(
-    ({ name }) => name === 'navigation/main',
+  const base = 'navigation/base';
+  const directories = new Set(
+    components
+      .filter(({ includes }) => includes.includes('base'))
+      .map(({ path }) => path),
   );
-  main.dependency = [];
-  assert.deepEqual(missingDependencies(variant), [
-    'system.emulsify.json: navigation/main must depend on navigation/base',
-  ]);
+  const extenders = getComponentEntries(variant)
+    .filter(({ directory }) => directories.has(directory))
+    .map(({ entry }) => entry);
+  assert.ok(extenders.length > 0);
+  for (const entry of extenders) {
+    entry.dependency = entry.dependency.filter((name) => name !== base);
+  }
+  assert.deepEqual(
+    missingDependencies(variant).sort(),
+    extenders
+      .map(({ name }) => `system.emulsify.json: ${name} must depend on ${base}`)
+      .sort(),
+  );
 });
