@@ -2,7 +2,7 @@
  # Fragment link to the beginning of the page.
  #
  # Props:
- # - back_to_top__label: Visible text of the return link.
+ # - back_to_top__label: Name of the return link, visible on hover and focus.
  # - back_to_top__target: ID of the page-top target, without a hash.
  # - back_to_top__base_class: Replaces the component’s own BEM classes for theme styling.
  # - back_to_top__blockname: Nests the component under a parent BEM block and retains its base class.
@@ -25,6 +25,7 @@
 {% set back_to_top__attributes = back_to_top__attributes|merge({
   class: bem(back_to_top__base_class, back_to_top__modifiers, back_to_top__blockname, back_to_top__classes),
   href: urls.is_safe(back_to_top__href, [])|trim ? back_to_top__href : null,
+  target: back_to_top__attributes.target|default('_self'),
 }) %}
 
 <a {{ add_attributes(back_to_top__attributes) }}>

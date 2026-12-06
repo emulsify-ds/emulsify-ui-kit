@@ -23,13 +23,15 @@ Back to Top gives readers a link to the start of a long page.
 
 ## Anatomy & composition
 
-The component pairs a circular arrow badge with a visible label on a raised link. It stays in flow at the end of its parent and can stick near the bottom inline-end edge while readers scroll.
+An arrow marks the return link. Its label appears beside the arrow on hover or focus. The link stays in flow at the end of its parent and can stick near the bottom inline-end edge while readers scroll.
 
 ## Variants
 
 The link appears after scrolling in browsers with scroll-state queries or the IntersectionObserver fallback. In other browsers it remains available at the end of the content.
 
 ## Accessibility
+
+The link’s accessible name remains available while the label is visually hidden.
 
 The link uses native fragment navigation. It scrolls smoothly on activation when motion is allowed and uses an immediate jump with reduced motion or without JavaScript. Its default label is “Back to top” and its default fragment is \`#top\`. Give that ID to a target with \`tabindex="-1"\` before the first keyboard control. Activating the link moves focus to the target, and Tab then reaches the first control.
 
@@ -38,6 +40,8 @@ The fallback moves focus to the target if the link hides while focused. Browsers
 ### Testing checklist
 
 - Scroll down, Tab to the link and activate it. Verify the target receives focus and the next Tab reaches the first control.
+- Check that the label appears on hover and keyboard focus. Move the pointer from the arrow onto the label and check that it stays visible.
+- Press Escape while the label is visible and check that it dismisses without moving focus.
 - While the link has focus, press Home and confirm focus remains available.
 - At 320 CSS pixels and 400% zoom, check that the last controls and text remain reachable.
 - Check that Back to Top scrolls smoothly with motion allowed and jumps immediately with reduced motion.

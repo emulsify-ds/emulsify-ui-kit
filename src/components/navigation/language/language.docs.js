@@ -23,19 +23,19 @@ Language Navigation links to versions of the current page in other languages.
 
 ## Anatomy & composition
 
-Base Navigation renders the named landmark and list. Supply each language as \`{ title, url, langcode, current }\` in \`language__items\`. Each item pairs its endonym with a badge from the primary language code. The current language appears as text with a check mark.
+Base Navigation renders the named landmark and list. Supply each language as \`{ title, url, langcode, current }\` in \`language__items\`. Each item pairs its endonym with a badge from the primary language code. A circled check and a filled background mark the current language.
 
 ## Variants
 
 - **List** shows all languages as wrapping pills and marks the current one. It is the default.
-- **Toggle** offers one pill with a directional chevron for the other language when exactly two entries are supplied and one is current. Other sets use List.
-- **Dropdown** uses a disclosure button with a globe, the current language name, and a chevron that turns when the list opens. Supply \`language__toggle_label\` to change the text. If no language is current, the button uses the landmark name.
+- **Toggle** links directly to the other language when exactly two entries are supplied and one is current. Other sets use List.
+- **Dropdown** opens a panel directly below its disclosure button. The button shows a globe, the current language name, and a chevron that turns when the list opens. Supply \`language__toggle_label\` to change the text. If no language is current, the button uses the landmark name.
 
 ## Accessibility
 
 Each translation link carries \`lang\` and \`hreflang\`. The current language is a span with \`lang\` and \`aria-current="true"\`. The endonym remains the accessible label. The decorative badges are hidden from assistive technology. Use \`language__label\` to name the landmark and a distinct, stable \`language__id\` for each dropdown on the page.
 
-Tab reaches the disclosure button and the visible links. Open with Enter or Space. Escape closes the dropdown and returns focus to the button. Without JavaScript the dropdown displays the language list.
+Tab reaches the disclosure button and the visible links. Open with Enter or Space. Escape closes the dropdown and returns focus to the button. Without JavaScript the language list stays visible in the page flow.
 
 ### Testing checklist
 
@@ -167,7 +167,7 @@ Render the data with the component include above. If using Dropdown, load the bu
 
 ## Theming
 
-Language Navigation inherits the surrounding theme. The current item is visually distinct and the dropdown uses the layer roles for its raised surface.
+Language Navigation inherits the surrounding theme. The dropdown panel matches the button’s width and uses the layer roles for its raised surface. Leave space under the trigger for the panel, and keep it clear of ancestors that clip overflow.
 
 ${componentStyling('language')}
 

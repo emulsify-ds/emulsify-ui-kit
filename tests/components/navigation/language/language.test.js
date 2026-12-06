@@ -91,18 +91,31 @@ test('shows decorative primary-language badges and keeps regional language tags'
   expect(link.hreflang).toBe('pt-BR');
 });
 
-test('renders only the alternate link in a valid two-language toggle', () => {
-  const nav = render({
-    language__display: 'toggle',
-    language__items: items.slice(0, 2),
-  });
-  expect(nav.dataset.languageDisplay).toBe('toggle');
-  expect(nav.querySelectorAll('li')).toHaveLength(1);
-  expect(nav.querySelector('a[lang="es"][hreflang="es"] bdi').textContent).toBe(
-    'Español',
-  );
-  expect(nav.querySelector('[aria-current], button')).toBeNull();
-});
+test.each([
+  ['en', items[1]],
+  ['es', items[0]],
+])(
+  'links to the other translation when %s is current in a two-language toggle',
+  (current, alternate) => {
+    const nav = render({
+      language__display: 'toggle',
+      language__items: items.slice(0, 2).map((item) => ({
+        ...item,
+        current: item.langcode === current,
+      })),
+    });
+    expect(nav.dataset.languageDisplay).toBe('toggle');
+    expect(nav.querySelectorAll('li')).toHaveLength(1);
+    const link = nav.querySelector('a');
+    expect(link).toMatchObject({
+      lang: alternate.langcode,
+      hreflang: alternate.langcode,
+    });
+    expect(link.getAttribute('href')).toBe(alternate.url);
+    expect(link.querySelector('bdi').textContent).toBe(alternate.title);
+    expect(nav.querySelector('[aria-current], button')).toBeNull();
+  },
+);
 
 test('uses the full list when a two-language toggle cannot be made', () => {
   const nav = render({ language__display: 'toggle' });

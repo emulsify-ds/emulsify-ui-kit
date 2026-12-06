@@ -7,38 +7,31 @@
 }
 
 .back-to-top {
-  @include body-s;
   @include focus;
   @include transition(
     (color, background-color, border-color, box-shadow, translate)
   );
 
-  display: flex;
-  gap: space(12);
-  align-items: center;
+  position: relative;
+  display: grid;
+  place-items: center;
   box-sizing: border-box;
-  inline-size: fit-content;
-  max-inline-size: 100%;
+  inline-size: space(48);
   min-block-size: space(48);
   margin-block-start: space(24);
   margin-inline-start: auto;
-  padding: space(4) space(16) space(4) space(4);
   border: var(--bw-sm) solid var(--clr-border);
-  border-radius: 100vmax;
-  font-weight: font-weight('primary-bold');
-  color: var(--clr-body);
+  border-radius: 50%;
+  color: var(--clr-link);
   text-decoration: none;
-  overflow-wrap: anywhere;
   color-scheme: var(--clr-scheme);
   background-color: var(--clr-layer);
-  box-shadow:
-    0 space(2) space(4) color-mix(in srgb, var(--clr-body) 10%, transparent),
-    0 space(8) space(20) color-mix(in srgb, var(--clr-body) 12%, transparent);
+  box-shadow: 0 space(2) space(8)
+    color-mix(in srgb, var(--clr-body) 12%, transparent);
 
   &:where(:hover, :focus-visible) {
     border-color: var(--clr-link);
     color: var(--clr-link-hover);
-    text-decoration: underline;
     background-color: var(--clr-layer-2);
   }
 
@@ -86,34 +79,15 @@
 }
 
 .back-to-top__badge {
-  @include transition(background-color);
-
   display: grid;
-  flex: none;
   place-items: center;
-  box-sizing: border-box;
-  inline-size: space(40);
-  block-size: space(40);
-  border: var(--bw-sm) solid transparent;
-  border-radius: 50%;
-  color: var(--clr-background);
-  background-color: var(--clr-link);
-
-  .back-to-top:where(:hover, :focus-visible) & {
-    background-color: var(--clr-link-hover);
-  }
-
-  @media (forced-colors: active) {
-    border-color: LinkText;
-    color: LinkText;
-  }
 }
 
 .back-to-top__arrow {
   @include transition(translate);
 
-  inline-size: space(20);
-  block-size: space(20);
+  inline-size: space(24);
+  block-size: space(24);
   fill: currentcolor;
 
   @include motion-safe {
@@ -124,7 +98,33 @@
 }
 
 .back-to-top__label {
-  min-inline-size: 0;
+  @include transition(opacity);
+
+  pointer-events: none;
+
+  // Keep the label on the link's hover surface and in its accessible name.
+  position: absolute;
+  inset-block-start: 50%;
+  inset-inline-end: calc(100% - space(4));
+  translate: 0 -50%;
+  inline-size: max-content;
+  max-inline-size: calc(100vi - space(64));
+  padding: space(4) space(12);
+  border: var(--bw-sm) solid var(--clr-border);
+  border-radius: var(--r-sm);
+  font-family: font-family('primary');
+  font-size: font-size('caption');
+  font-weight: font-weight('primary-bold');
+  line-height: line-height('relaxed');
+  color: var(--clr-body);
+  overflow-wrap: anywhere;
+  opacity: 0;
+  background-color: var(--clr-layer);
+
+  .back-to-top:where(:hover, :focus):not([data-back-to-top-label-dismissed]) & {
+    pointer-events: auto;
+    opacity: 1;
+  }
 }
 
 // A page-top observation point in engines without scroll-state queries.

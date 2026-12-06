@@ -101,7 +101,8 @@ function activate(link, options) {
   return event;
 }
 
-test('smooths native activation until scrolling starts, including with native visibility', () => {
+test('keeps smooth activation active through a queued scroll event', () => {
+  jest.useFakeTimers();
   window.CSS.supports.mockReturnValue(true);
   const link = document.querySelector('.js-back-to-top');
   const root = document.documentElement;
@@ -116,6 +117,8 @@ test('smooths native activation until scrolling starts, including with native vi
   expect(event.defaultPrevented).toBe(false);
   expect(root.hasAttribute('data-back-to-top-smooth')).toBe(true);
   window.dispatchEvent(new Event('scroll'));
+  expect(root.hasAttribute('data-back-to-top-smooth')).toBe(true);
+  jest.advanceTimersByTime(100);
   expect(root.hasAttribute('data-back-to-top-smooth')).toBe(false);
 });
 
@@ -159,4 +162,45 @@ test('keeps reduced-motion and alternate link activations native', () => {
   link.target = '_blank';
   expect(activate(link).defaultPrevented).toBe(false);
   expect(root.hasAttribute('data-back-to-top-smooth')).toBe(false);
+});
+
+test('dismisses the label on Escape and shows it again on a new focus', () => {
+  const link = document.querySelector('.js-back-to-top');
+  const dismissed = 'data-back-to-top-label-dismissed';
+  behavior.attach(link);
+  link.focus();
+  const escape = new KeyboardEvent('keydown', {
+    key: 'Escape',
+    bubbles: true,
+    cancelable: true,
+  });
+
+  link.dispatchEvent(escape);
+  expect(escape.defaultPrevented).toBe(true);
+  expect(link.hasAttribute(dismissed)).toBe(true);
+  expect(document.activeElement).toBe(link);
+
+  link.blur();
+  link.focus();
+  expect(link.hasAttribute(dismissed)).toBe(false);
+  behavior.detach(link, {}, 'unload');
+  link.dispatchEvent(
+    new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }),
+  );
+  expect(link.hasAttribute(dismissed)).toBe(false);
+});
+
+test('dismisses the hovered label without focusing the link', () => {
+  const link = document.querySelector('.js-back-to-top');
+  const dismissed = 'data-back-to-top-label-dismissed';
+  behavior.attach(link);
+
+  link.dispatchEvent(new Event('pointerenter'));
+  document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' }));
+  expect(link.hasAttribute(dismissed)).toBe(true);
+  expect(document.activeElement).not.toBe(link);
+
+  link.dispatchEvent(new Event('pointerleave'));
+  link.dispatchEvent(new Event('pointerenter'));
+  expect(link.hasAttribute(dismissed)).toBe(false);
 });

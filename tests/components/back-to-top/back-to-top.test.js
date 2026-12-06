@@ -16,6 +16,7 @@ test('renders a labelled link and a decorative arrow', () => {
   const link = render();
   expect(link.tagName).toBe('A');
   expect(link.getAttribute('href')).toBe('#top');
+  expect(link.getAttribute('target')).toBe('_self');
   expect(link.textContent.trim()).toBe('Back to top');
   expect(link.querySelector('svg')?.getAttribute('aria-hidden')).toBe('true');
   expect(link.hasAttribute('data-back-to-top-visible')).toBe(false);
@@ -31,6 +32,7 @@ test('preserves caller attributes and exposes the custom label and fragment', ()
       class: 'contextual-region',
       'data-example': 'value',
       href: '/other-page',
+      target: 'preview',
     },
   });
   expect(link.id).toBe('example-component');
@@ -41,6 +43,7 @@ test('preserves caller attributes and exposes the custom label and fragment', ()
     'js-back-to-top',
   ]);
   expect(link.getAttribute('href')).toBe('#d%C3%A9but');
+  expect(link.getAttribute('target')).toBe('preview');
   expect(link.textContent.trim()).toBe('Return to page start');
 });
 

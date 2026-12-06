@@ -1315,7 +1315,7 @@
             "null"
           ],
           "title": "Label",
-          "description": "Visible text of the return link.",
+          "description": "Name of the return link, visible on hover and focus.",
           "required": false,
           "default": "Back to top"
         },
@@ -1357,6 +1357,7 @@
         ],
         "modifiers": [],
         "dataAttributes": {
+          "data-back-to-top-label-dismissed": [],
           "data-back-to-top-smooth": [],
           "data-back-to-top-visible": [
             "false"

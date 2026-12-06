@@ -28323,6 +28323,7 @@ exports[`src/components/back-to-top/back-to-top.component.yml CMS attributes 1`]
     data-cms-region="provided"
     href="#top"
     id="cms-region"
+    target="_self"
   >
     <span
       class="back-to-top__badge"
@@ -28352,6 +28353,7 @@ exports[`src/components/back-to-top/back-to-top.component.yml base_class = renam
   <a
     class="js-back-to-top renamed"
     href="#top"
+    target="_self"
   >
     <span
       class="renamed__badge"
@@ -28381,6 +28383,7 @@ exports[`src/components/back-to-top/back-to-top.component.yml blockname = parent
   <a
     class="back-to-top js-back-to-top parent__back-to-top"
     href="#top"
+    target="_self"
   >
     <span
       class="back-to-top__badge"
@@ -28410,6 +28413,7 @@ exports[`src/components/back-to-top/back-to-top.component.yml schema args 1`] = 
   <a
     class="back-to-top js-back-to-top"
     href="#top"
+    target="_self"
   >
     <span
       class="back-to-top__badge"

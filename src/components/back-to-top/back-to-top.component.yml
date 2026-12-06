@@ -13,7 +13,7 @@ props:
     back_to_top__label:
       type: [string, 'null']
       title: Label
-      description: Visible text of the return link.
+      description: Name of the return link, visible on hover and focus.
       default: Back to top
     back_to_top__target:
       type: [string, 'null']

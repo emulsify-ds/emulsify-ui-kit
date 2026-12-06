@@ -4,7 +4,8 @@
  * attribute on the document root enables smooth fragment navigation. Where CSS
  * scroll-state is unavailable, an observer controls data-back-to-top-visible.
  * Returning to the start while focused moves focus to the fragment target
- * before hiding the link. Unload removes the listener and any observer.
+ * before hiding the link. Escape dismisses the revealed label without moving
+ * focus. Unload removes the listeners and any observer.
  */
 
 /** Registers scroll enhancement and the visibility observer fallback. */
@@ -16,6 +17,8 @@
   const onceKey = 'emulsify-back-to-top';
   const observers = new WeakMap();
   const scrollRestorations = new WeakMap();
+  const listeners = new WeakMap();
+  const dismissedLabel = 'data-back-to-top-label-dismissed';
 
   /**
    * Finds Back to Top links within a lifecycle update.
@@ -59,15 +62,14 @@
     if (root.hasAttribute('data-back-to-top-smooth')) return;
     root.setAttribute('data-back-to-top-smooth', '');
 
-    /** Returns scrolling to the page's own behavior after the jump starts. */
+    /** Restores the page's scroll behavior after native activation. */
     function restore() {
-      window.removeEventListener('scroll', restore);
       window.clearTimeout(timeout);
       root.removeAttribute('data-back-to-top-smooth');
       scrollRestorations.delete(link);
     }
-    window.addEventListener('scroll', restore, { once: true });
-    // Firefox can defer a pointer-activated jump beyond the next frame.
+    // A queued scroll event can arrive before the native fragment jump starts.
+    // Keep the marker briefly so the browser can apply it to that jump.
     const timeout = window.setTimeout(restore, 100);
     scrollRestorations.set(link, restore);
   }
@@ -105,6 +107,57 @@
     observers.set(link, { observer, sentinel });
   }
 
+  /**
+   * Connects activation and the dismissible hover and focus label.
+   *
+   * @param {HTMLAnchorElement} link - The native fragment link.
+   */
+  function listenToLink(link) {
+    const controller = new AbortController();
+    const options = { signal: controller.signal };
+    const document = link.ownerDocument;
+    let hovered = false;
+
+    /** Reveals the label again on a new hover or focus. */
+    function resetLabel() {
+      link.removeAttribute(dismissedLabel);
+    }
+
+    /**
+     * Tracks whether a hovering pointer reveals the label.
+     *
+     * @param {PointerEvent} event - Pointer entering or leaving the link.
+     */
+    function updateHover(event) {
+      hovered = event.type === 'pointerenter' && event.pointerType !== 'touch';
+      if (hovered) resetLabel();
+    }
+
+    /**
+     * Dismisses the label even when a pointer hovers over an unfocused link.
+     *
+     * @param {KeyboardEvent} event - Key press anywhere in the page.
+     */
+    function dismissLabel(event) {
+      if (
+        event.key === 'Escape' &&
+        !event.defaultPrevented &&
+        !link.hasAttribute(dismissedLabel) &&
+        (hovered || document.activeElement === link)
+      ) {
+        event.preventDefault();
+        link.setAttribute(dismissedLabel, '');
+      }
+    }
+
+    link.addEventListener('click', enableSmoothJump, options);
+    link.addEventListener('pointerenter', updateHover, options);
+    link.addEventListener('pointerleave', updateHover, options);
+    link.addEventListener('focus', resetLabel, options);
+    document.addEventListener('keydown', dismissLabel, options);
+    listeners.set(link, controller);
+  }
+
   Drupal.behaviors.emulsifyBackToTop = {
     /**
      * Enhances each link and observes it in browsers that need the fallback.
@@ -117,7 +170,7 @@
         !window.CSS?.supports('container-type', 'scroll-state') &&
         window.IntersectionObserver;
       for (const link of once(onceKey, linksIn(context))) {
-        link.addEventListener('click', enableSmoothJump);
+        listenToLink(link);
         if (needsObserver) observeLink(link);
       }
     },
@@ -132,7 +185,9 @@
     detach(context, settings, trigger) {
       if (trigger !== 'unload') return;
       for (const link of once.remove(onceKey, linksIn(context))) {
-        link.removeEventListener('click', enableSmoothJump);
+        listeners.get(link)?.abort();
+        listeners.delete(link);
+        link.removeAttribute(dismissedLabel);
         scrollRestorations.get(link)?.();
         if (!observers.has(link)) continue;
         const { observer, sentinel } = observers.get(link);
