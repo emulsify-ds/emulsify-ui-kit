@@ -11544,162 +11544,246 @@ exports[`Examples/Basic basic 1`] = `
         </section>
       </main>
       <footer
-        class="example__footer"
+        class="footer"
         data-component-theme="cast-iron dark"
+        data-footer-layout="columns"
+        id="example-footer"
       >
         <div
-          class="example__footer-inner"
+          class="container js-container"
+          data-align-container-intro="left"
+          data-component-alignment="center"
+          data-component-layout="stacked"
+          data-component-spacing="one"
+          data-component-style="none"
+          data-component-width="wide"
         >
           <div
-            class="logo"
+            class="container__inner footer__inner"
           >
-            <a
-              class="logo__link"
-              href="./?path=/story/examples-home--home"
+            <div
+              class="footer__primary"
             >
-              <img
-                alt="Emulsify UI Kit home"
-                class="image logo__image"
-                loading="eager"
-                src="assets/images/logo.svg"
-                width="48"
-              />
-            </a>
-          </div>
-          <nav
-            aria-label="Social media"
-            class="base-menu js-menu social-nav"
-          >
-            <ul
-              class="base-menu__list js-menu__list social-nav__menu-list social-nav__menu-list--level-0"
-              role="list"
-            >
-              <li
-                class="social-nav__item"
+              <div
+                class="footer__branding"
               >
-                <a
-                  class="social-nav__link"
-                  href="#"
+                <div
+                  class="logo logo--footer"
                 >
-                  <svg
-                    aria-hidden="true"
-                    class="icon social-nav__icon"
-                    focusable="false"
-                    viewBox="0 0 448 512"
+                  <a
+                    class="logo__link"
+                    href="./?path=/story/examples-home--home"
                   >
-                    <path
-                      d="M224.1 141c-63.6 0-114.9 51.3-114.9 114.9s51.3 114.9 114.9 114.9S339 319.5 339 255.9 287.7 141 224.1 141zm0 189.6c-41.1 0-74.7-33.5-74.7-74.7s33.5-74.7 74.7-74.7 74.7 33.5 74.7 74.7-33.6 74.7-74.7 74.7zm146.4-194.3c0 14.9-12 26.8-26.8 26.8-14.9 0-26.8-12-26.8-26.8s12-26.8 26.8-26.8 26.8 12 26.8 26.8zm76.1 27.2c-1.7-35.9-9.9-67.7-36.2-93.9-26.2-26.2-58-34.4-93.9-36.2-37-2.1-147.9-2.1-184.9 0-35.8 1.7-67.6 9.9-93.9 36.1s-34.4 58-36.2 93.9c-2.1 37-2.1 147.9 0 184.9 1.7 35.9 9.9 67.7 36.2 93.9s58 34.4 93.9 36.2c37 2.1 147.9 2.1 184.9 0 35.9-1.7 67.7-9.9 93.9-36.2 26.2-26.2 34.4-58 36.2-93.9 2.1-37 2.1-147.8 0-184.8zM398.8 388c-7.8 19.6-22.9 34.7-42.6 42.6-29.5 11.7-99.5 9-132.1 9s-102.7 2.6-132.1-9c-19.6-7.8-34.7-22.9-42.6-42.6-11.7-29.5-9-99.5-9-132.1s-2.6-102.7 9-132.1c7.8-19.6 22.9-34.7 42.6-42.6 29.5-11.7 99.5-9 132.1-9s102.7-2.6 132.1 9c19.6 7.8 34.7 22.9 42.6 42.6 11.7 29.5 9 99.5 9 132.1s2.7 102.7-9 132.1z"
+                    <img
+                      alt="Emulsify UI Kit home"
+                      class="image logo__image"
+                      loading="eager"
+                      src="assets/images/logo.svg"
+                      width="48"
                     />
-                  </svg>
-                  <span
-                    class="social-nav__text visually-hidden"
-                  >
-                    Instagram
-                  </span>
-                </a>
-              </li>
-              <li
-                class="social-nav__item"
+                  </a>
+                </div>
+              </div>
+              <div
+                class="footer__navigation-group"
               >
-                <a
-                  class="social-nav__link"
-                  href="#"
+                <nav
+                  aria-label="Quick links and resources"
+                  class="base-menu footer__navigation js-menu"
                 >
-                  <span
-                    class="social-nav__text"
+                  <ul
+                    class="base-menu__list footer__menus footer__navigation__menu-list footer__navigation__menu-list--level-0 js-menu__list"
+                    role="list"
                   >
-                    Mastodon
-                  </span>
-                </a>
-              </li>
-              <li
-                class="social-nav__item"
-              >
-                <a
-                  class="social-nav__link"
-                  href="#"
+                    <li
+                      class="footer__menu"
+                    >
+                      <h2
+                        class="footer__menu-heading"
+                      >
+                        About the site
+                      </h2>
+                      <ul
+                        class="footer__link-list"
+                        role="list"
+                      >
+                         
+                        <li>
+                          <a
+                            class="footer__link"
+                            href="/about"
+                          >
+                            About
+                          </a>
+                        </li>
+                        <li>
+                          <a
+                            class="footer__link"
+                            href="/contact"
+                          >
+                            Contact
+                          </a>
+                        </li>
+                      </ul>
+                    </li>
+                    <li
+                      class="footer__menu"
+                    >
+                      <h2
+                        class="footer__menu-heading"
+                      >
+                        What's on
+                      </h2>
+                      <ul
+                        class="footer__link-list"
+                        role="list"
+                      >
+                         
+                        <li>
+                          <a
+                            class="footer__link"
+                            href="/events"
+                          >
+                            Events
+                          </a>
+                        </li>
+                        <li>
+                          <a
+                            class="footer__link"
+                            href="/news"
+                          >
+                            News
+                          </a>
+                        </li>
+                      </ul>
+                    </li>
+                    <li
+                      class="footer__menu"
+                    >
+                      <h2
+                        class="footer__menu-heading"
+                      >
+                        Site policies
+                      </h2>
+                      <ul
+                        class="footer__link-list"
+                        role="list"
+                      >
+                         
+                        <li>
+                          <a
+                            class="footer__link"
+                            href="/accessibility"
+                          >
+                            Accessibility
+                          </a>
+                        </li>
+                        <li>
+                          <a
+                            class="footer__link"
+                            href="/privacy"
+                          >
+                            Privacy policy
+                          </a>
+                        </li>
+                        <li>
+                          <a
+                            class="footer__link"
+                            href="/terms"
+                          >
+                            Terms of use
+                          </a>
+                        </li>
+                      </ul>
+                    </li>
+                  </ul>
+                </nav>
+                <nav
+                  aria-label="Social media"
+                  class="base-menu js-menu social-nav"
                 >
-                  <span
-                    class="social-nav__text"
+                  <ul
+                    class="base-menu__list js-menu__list social-nav__menu-list social-nav__menu-list--level-0"
+                    role="list"
                   >
-                    Slack
-                  </span>
-                </a>
-              </li>
-              <li
-                class="social-nav__item"
-              >
-                <a
-                  class="social-nav__link"
-                  href="#"
-                >
-                  <span
-                    class="social-nav__text"
-                  >
-                    YouTube
-                  </span>
-                </a>
-              </li>
-            </ul>
-          </nav>
-          <nav
-            aria-label="Quick links and resources"
-          >
-            <ul
-              class="example__quick-links"
-              role="list"
+                    <li
+                      class="social-nav__item"
+                    >
+                      <a
+                        class="social-nav__link"
+                        href="#"
+                      >
+                        <svg
+                          aria-hidden="true"
+                          class="icon social-nav__icon"
+                          focusable="false"
+                          viewBox="0 0 448 512"
+                        >
+                          <path
+                            d="M224.1 141c-63.6 0-114.9 51.3-114.9 114.9s51.3 114.9 114.9 114.9S339 319.5 339 255.9 287.7 141 224.1 141zm0 189.6c-41.1 0-74.7-33.5-74.7-74.7s33.5-74.7 74.7-74.7 74.7 33.5 74.7 74.7-33.6 74.7-74.7 74.7zm146.4-194.3c0 14.9-12 26.8-26.8 26.8-14.9 0-26.8-12-26.8-26.8s12-26.8 26.8-26.8 26.8 12 26.8 26.8zm76.1 27.2c-1.7-35.9-9.9-67.7-36.2-93.9-26.2-26.2-58-34.4-93.9-36.2-37-2.1-147.9-2.1-184.9 0-35.8 1.7-67.6 9.9-93.9 36.1s-34.4 58-36.2 93.9c-2.1 37-2.1 147.9 0 184.9 1.7 35.9 9.9 67.7 36.2 93.9s58 34.4 93.9 36.2c37 2.1 147.9 2.1 184.9 0 35.9-1.7 67.7-9.9 93.9-36.2 26.2-26.2 34.4-58 36.2-93.9 2.1-37 2.1-147.8 0-184.8zM398.8 388c-7.8 19.6-22.9 34.7-42.6 42.6-29.5 11.7-99.5 9-132.1 9s-102.7 2.6-132.1-9c-19.6-7.8-34.7-22.9-42.6-42.6-11.7-29.5-9-99.5-9-132.1s-2.6-102.7 9-132.1c7.8-19.6 22.9-34.7 42.6-42.6 29.5-11.7 99.5-9 132.1-9s102.7-2.6 132.1 9c19.6 7.8 34.7 22.9 42.6 42.6 11.7 29.5 9 99.5 9 132.1s2.7 102.7-9 132.1z"
+                          />
+                        </svg>
+                        <span
+                          class="social-nav__text visually-hidden"
+                        >
+                          Instagram
+                        </span>
+                      </a>
+                    </li>
+                    <li
+                      class="social-nav__item"
+                    >
+                      <a
+                        class="social-nav__link"
+                        href="#"
+                      >
+                        <span
+                          class="social-nav__text"
+                        >
+                          Mastodon
+                        </span>
+                      </a>
+                    </li>
+                    <li
+                      class="social-nav__item"
+                    >
+                      <a
+                        class="social-nav__link"
+                        href="#"
+                      >
+                        <span
+                          class="social-nav__text"
+                        >
+                          Slack
+                        </span>
+                      </a>
+                    </li>
+                    <li
+                      class="social-nav__item"
+                    >
+                      <a
+                        class="social-nav__link"
+                        href="#"
+                      >
+                        <span
+                          class="social-nav__text"
+                        >
+                          YouTube
+                        </span>
+                      </a>
+                    </li>
+                  </ul>
+                </nav>
+              </div>
+            </div>
+            <div
+              class="footer__legal"
             >
-              <li>
-                <a
-                  href="/about"
-                >
-                  About
-                </a>
-              </li>
-              <li>
-                <a
-                  href="/events"
-                >
-                  Events
-                </a>
-              </li>
-              <li>
-                <a
-                  href="/news"
-                >
-                  News
-                </a>
-              </li>
-              <li>
-                <a
-                  href="/contact"
-                >
-                  Contact
-                </a>
-              </li>
-              <li>
-                <a
-                  href="/accessibility"
-                >
-                  Accessibility
-                </a>
-              </li>
-              <li>
-                <a
-                  href="/privacy"
-                >
-                  Privacy policy
-                </a>
-              </li>
-              <li>
-                <a
-                  href="/terms"
-                >
-                  Terms of use
-                </a>
-              </li>
-            </ul>
-          </nav>
+              <p>
+                © 2026 Emulsify
+              </p>
+            </div>
+          </div>
         </div>
       </footer>
     </div>
@@ -12924,162 +13008,246 @@ exports[`Examples/Home home 1`] = `
         </section>
       </main>
       <footer
-        class="example__footer"
+        class="footer"
         data-component-theme="cast-iron dark"
+        data-footer-layout="columns"
+        id="example-footer"
       >
         <div
-          class="example__footer-inner"
+          class="container js-container"
+          data-align-container-intro="left"
+          data-component-alignment="center"
+          data-component-layout="stacked"
+          data-component-spacing="one"
+          data-component-style="none"
+          data-component-width="wide"
         >
           <div
-            class="logo"
+            class="container__inner footer__inner"
           >
-            <a
-              class="logo__link"
-              href="./?path=/story/examples-home--home"
+            <div
+              class="footer__primary"
             >
-              <img
-                alt="Emulsify UI Kit home"
-                class="image logo__image"
-                loading="eager"
-                src="assets/images/logo.svg"
-                width="48"
-              />
-            </a>
-          </div>
-          <nav
-            aria-label="Social media"
-            class="base-menu js-menu social-nav"
-          >
-            <ul
-              class="base-menu__list js-menu__list social-nav__menu-list social-nav__menu-list--level-0"
-              role="list"
-            >
-              <li
-                class="social-nav__item"
+              <div
+                class="footer__branding"
               >
-                <a
-                  class="social-nav__link"
-                  href="#"
+                <div
+                  class="logo logo--footer"
                 >
-                  <svg
-                    aria-hidden="true"
-                    class="icon social-nav__icon"
-                    focusable="false"
-                    viewBox="0 0 448 512"
+                  <a
+                    class="logo__link"
+                    href="./?path=/story/examples-home--home"
                   >
-                    <path
-                      d="M224.1 141c-63.6 0-114.9 51.3-114.9 114.9s51.3 114.9 114.9 114.9S339 319.5 339 255.9 287.7 141 224.1 141zm0 189.6c-41.1 0-74.7-33.5-74.7-74.7s33.5-74.7 74.7-74.7 74.7 33.5 74.7 74.7-33.6 74.7-74.7 74.7zm146.4-194.3c0 14.9-12 26.8-26.8 26.8-14.9 0-26.8-12-26.8-26.8s12-26.8 26.8-26.8 26.8 12 26.8 26.8zm76.1 27.2c-1.7-35.9-9.9-67.7-36.2-93.9-26.2-26.2-58-34.4-93.9-36.2-37-2.1-147.9-2.1-184.9 0-35.8 1.7-67.6 9.9-93.9 36.1s-34.4 58-36.2 93.9c-2.1 37-2.1 147.9 0 184.9 1.7 35.9 9.9 67.7 36.2 93.9s58 34.4 93.9 36.2c37 2.1 147.9 2.1 184.9 0 35.9-1.7 67.7-9.9 93.9-36.2 26.2-26.2 34.4-58 36.2-93.9 2.1-37 2.1-147.8 0-184.8zM398.8 388c-7.8 19.6-22.9 34.7-42.6 42.6-29.5 11.7-99.5 9-132.1 9s-102.7 2.6-132.1-9c-19.6-7.8-34.7-22.9-42.6-42.6-11.7-29.5-9-99.5-9-132.1s-2.6-102.7 9-132.1c7.8-19.6 22.9-34.7 42.6-42.6 29.5-11.7 99.5-9 132.1-9s102.7-2.6 132.1 9c19.6 7.8 34.7 22.9 42.6 42.6 11.7 29.5 9 99.5 9 132.1s2.7 102.7-9 132.1z"
+                    <img
+                      alt="Emulsify UI Kit home"
+                      class="image logo__image"
+                      loading="eager"
+                      src="assets/images/logo.svg"
+                      width="48"
                     />
-                  </svg>
-                  <span
-                    class="social-nav__text visually-hidden"
-                  >
-                    Instagram
-                  </span>
-                </a>
-              </li>
-              <li
-                class="social-nav__item"
+                  </a>
+                </div>
+              </div>
+              <div
+                class="footer__navigation-group"
               >
-                <a
-                  class="social-nav__link"
-                  href="#"
+                <nav
+                  aria-label="Quick links and resources"
+                  class="base-menu footer__navigation js-menu"
                 >
-                  <span
-                    class="social-nav__text"
+                  <ul
+                    class="base-menu__list footer__menus footer__navigation__menu-list footer__navigation__menu-list--level-0 js-menu__list"
+                    role="list"
                   >
-                    Mastodon
-                  </span>
-                </a>
-              </li>
-              <li
-                class="social-nav__item"
-              >
-                <a
-                  class="social-nav__link"
-                  href="#"
+                    <li
+                      class="footer__menu"
+                    >
+                      <h2
+                        class="footer__menu-heading"
+                      >
+                        About the site
+                      </h2>
+                      <ul
+                        class="footer__link-list"
+                        role="list"
+                      >
+                         
+                        <li>
+                          <a
+                            class="footer__link"
+                            href="/about"
+                          >
+                            About
+                          </a>
+                        </li>
+                        <li>
+                          <a
+                            class="footer__link"
+                            href="/contact"
+                          >
+                            Contact
+                          </a>
+                        </li>
+                      </ul>
+                    </li>
+                    <li
+                      class="footer__menu"
+                    >
+                      <h2
+                        class="footer__menu-heading"
+                      >
+                        What's on
+                      </h2>
+                      <ul
+                        class="footer__link-list"
+                        role="list"
+                      >
+                         
+                        <li>
+                          <a
+                            class="footer__link"
+                            href="/events"
+                          >
+                            Events
+                          </a>
+                        </li>
+                        <li>
+                          <a
+                            class="footer__link"
+                            href="/news"
+                          >
+                            News
+                          </a>
+                        </li>
+                      </ul>
+                    </li>
+                    <li
+                      class="footer__menu"
+                    >
+                      <h2
+                        class="footer__menu-heading"
+                      >
+                        Site policies
+                      </h2>
+                      <ul
+                        class="footer__link-list"
+                        role="list"
+                      >
+                         
+                        <li>
+                          <a
+                            class="footer__link"
+                            href="/accessibility"
+                          >
+                            Accessibility
+                          </a>
+                        </li>
+                        <li>
+                          <a
+                            class="footer__link"
+                            href="/privacy"
+                          >
+                            Privacy policy
+                          </a>
+                        </li>
+                        <li>
+                          <a
+                            class="footer__link"
+                            href="/terms"
+                          >
+                            Terms of use
+                          </a>
+                        </li>
+                      </ul>
+                    </li>
+                  </ul>
+                </nav>
+                <nav
+                  aria-label="Social media"
+                  class="base-menu js-menu social-nav"
                 >
-                  <span
-                    class="social-nav__text"
+                  <ul
+                    class="base-menu__list js-menu__list social-nav__menu-list social-nav__menu-list--level-0"
+                    role="list"
                   >
-                    Slack
-                  </span>
-                </a>
-              </li>
-              <li
-                class="social-nav__item"
-              >
-                <a
-                  class="social-nav__link"
-                  href="#"
-                >
-                  <span
-                    class="social-nav__text"
-                  >
-                    YouTube
-                  </span>
-                </a>
-              </li>
-            </ul>
-          </nav>
-          <nav
-            aria-label="Quick links and resources"
-          >
-            <ul
-              class="example__quick-links"
-              role="list"
+                    <li
+                      class="social-nav__item"
+                    >
+                      <a
+                        class="social-nav__link"
+                        href="#"
+                      >
+                        <svg
+                          aria-hidden="true"
+                          class="icon social-nav__icon"
+                          focusable="false"
+                          viewBox="0 0 448 512"
+                        >
+                          <path
+                            d="M224.1 141c-63.6 0-114.9 51.3-114.9 114.9s51.3 114.9 114.9 114.9S339 319.5 339 255.9 287.7 141 224.1 141zm0 189.6c-41.1 0-74.7-33.5-74.7-74.7s33.5-74.7 74.7-74.7 74.7 33.5 74.7 74.7-33.6 74.7-74.7 74.7zm146.4-194.3c0 14.9-12 26.8-26.8 26.8-14.9 0-26.8-12-26.8-26.8s12-26.8 26.8-26.8 26.8 12 26.8 26.8zm76.1 27.2c-1.7-35.9-9.9-67.7-36.2-93.9-26.2-26.2-58-34.4-93.9-36.2-37-2.1-147.9-2.1-184.9 0-35.8 1.7-67.6 9.9-93.9 36.1s-34.4 58-36.2 93.9c-2.1 37-2.1 147.9 0 184.9 1.7 35.9 9.9 67.7 36.2 93.9s58 34.4 93.9 36.2c37 2.1 147.9 2.1 184.9 0 35.9-1.7 67.7-9.9 93.9-36.2 26.2-26.2 34.4-58 36.2-93.9 2.1-37 2.1-147.8 0-184.8zM398.8 388c-7.8 19.6-22.9 34.7-42.6 42.6-29.5 11.7-99.5 9-132.1 9s-102.7 2.6-132.1-9c-19.6-7.8-34.7-22.9-42.6-42.6-11.7-29.5-9-99.5-9-132.1s-2.6-102.7 9-132.1c7.8-19.6 22.9-34.7 42.6-42.6 29.5-11.7 99.5-9 132.1-9s102.7-2.6 132.1 9c19.6 7.8 34.7 22.9 42.6 42.6 11.7 29.5 9 99.5 9 132.1s2.7 102.7-9 132.1z"
+                          />
+                        </svg>
+                        <span
+                          class="social-nav__text visually-hidden"
+                        >
+                          Instagram
+                        </span>
+                      </a>
+                    </li>
+                    <li
+                      class="social-nav__item"
+                    >
+                      <a
+                        class="social-nav__link"
+                        href="#"
+                      >
+                        <span
+                          class="social-nav__text"
+                        >
+                          Mastodon
+                        </span>
+                      </a>
+                    </li>
+                    <li
+                      class="social-nav__item"
+                    >
+                      <a
+                        class="social-nav__link"
+                        href="#"
+                      >
+                        <span
+                          class="social-nav__text"
+                        >
+                          Slack
+                        </span>
+                      </a>
+                    </li>
+                    <li
+                      class="social-nav__item"
+                    >
+                      <a
+                        class="social-nav__link"
+                        href="#"
+                      >
+                        <span
+                          class="social-nav__text"
+                        >
+                          YouTube
+                        </span>
+                      </a>
+                    </li>
+                  </ul>
+                </nav>
+              </div>
+            </div>
+            <div
+              class="footer__legal"
             >
-              <li>
-                <a
-                  href="/about"
-                >
-                  About
-                </a>
-              </li>
-              <li>
-                <a
-                  href="/events"
-                >
-                  Events
-                </a>
-              </li>
-              <li>
-                <a
-                  href="/news"
-                >
-                  News
-                </a>
-              </li>
-              <li>
-                <a
-                  href="/contact"
-                >
-                  Contact
-                </a>
-              </li>
-              <li>
-                <a
-                  href="/accessibility"
-                >
-                  Accessibility
-                </a>
-              </li>
-              <li>
-                <a
-                  href="/privacy"
-                >
-                  Privacy policy
-                </a>
-              </li>
-              <li>
-                <a
-                  href="/terms"
-                >
-                  Terms of use
-                </a>
-              </li>
-            </ul>
-          </nav>
+              <p>
+                © 2026 Emulsify
+              </p>
+            </div>
+          </div>
         </div>
       </footer>
     </div>

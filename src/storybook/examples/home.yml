@@ -102,16 +102,41 @@ celebratingTeasers:
     teaser__heading: 'How to live more creatively, according to a faculty poet'
     teaser__content: 'May 01, 2023'
     teaser__layout: inline
-social_menu_items:
-  - title: 'Instagram'
-    url: '#'
-    icon: 'instagram'
-  - title: 'Mastodon'
-    url: '#'
-    icon: 'mastodon'
-  - title: 'Slack'
-    url: '#'
-    icon: 'slack'
-  - title: 'YouTube'
-    url: '#'
-    icon: 'youtube'
+footer:
+  footer__id: example-footer
+  footer__layout: columns
+  footer__theme: cast-iron
+  footer__theme__variation: dark
+  footer__logo__src: assets/images/logo.svg
+  footer__logo__alt: Emulsify UI Kit home
+  footer__logo__url: './?path=/story/examples-home--home'
+  footer__logo__width: 48
+  footer__nav_label: Quick links and resources
+  footer__menus:
+    - heading: About the site
+      items:
+        - { title: About, url: /about }
+        - { title: Contact, url: /contact }
+    - heading: "What's on"
+      items:
+        - { title: Events, url: /events }
+        - { title: News, url: /news }
+    - heading: Site policies
+      items:
+        - { title: Accessibility, url: /accessibility }
+        - { title: Privacy policy, url: /privacy }
+        - { title: Terms of use, url: /terms }
+  footer__legal_text: © 2026 Emulsify
+  footer__social_items:
+    - title: 'Instagram'
+      url: '#'
+      icon: 'instagram'
+    - title: 'Mastodon'
+      url: '#'
+      icon: 'mastodon'
+    - title: 'Slack'
+      url: '#'
+      icon: 'slack'
+    - title: 'YouTube'
+      url: '#'
+      icon: 'youtube'
