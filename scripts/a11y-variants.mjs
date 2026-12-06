@@ -238,6 +238,14 @@ const storyStates = {
     },
   ],
 
+  'components-navigation-in-page--in-page': [
+    {
+      label: 'horizontal navigation',
+      args: 'in_page__layout:horizontal',
+      ready:
+        '.in-page[data-in-page-layout="horizontal"][data-in-page-ready="true"]',
+    },
+  ],
   'components-navigation-section--section': [
     ...['collapsed', 'expanded'].map((label) => ({
       label: `compact ${label}`,

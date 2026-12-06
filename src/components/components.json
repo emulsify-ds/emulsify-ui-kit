@@ -7025,6 +7025,22 @@
           "default": []
         },
         {
+          "name": "in_page__layout",
+          "type": [
+            "string",
+            "null"
+          ],
+          "title": "Layout",
+          "description": "Stack sections vertically or arrange them in a wrapping horizontal list.",
+          "required": false,
+          "enum": [
+            "vertical",
+            "horizontal",
+            null
+          ],
+          "default": "vertical"
+        },
+        {
           "name": "in_page__levels",
           "type": [
             "string",
@@ -7071,17 +7087,6 @@
           "description": "Selector for the content region that contains the headings.",
           "required": false,
           "default": "main"
-        },
-        {
-          "name": "in_page__sticky",
-          "type": [
-            "boolean",
-            "null"
-          ],
-          "title": "Sticky navigation",
-          "description": "Keep the navigation beside the content while scrolling in wide containers.",
-          "required": false,
-          "default": true
         }
       ],
       "slots": [],
@@ -7105,6 +7110,7 @@
         ],
         "modifiers": [
           "in-page__item--active-trail",
+          "in-page__menu-list--level-0",
           "in-page__menu-list--level-1",
           "in-page__menu-list-wrapper--level-0"
         ],
@@ -7113,6 +7119,10 @@
           "data-in-page-generate": [
             "true"
           ],
+          "data-in-page-layout": [
+            "horizontal",
+            "vertical"
+          ],
           "data-in-page-levels": [
             "h2",
             "h2-h3"
@@ -7120,16 +7130,16 @@
           "data-in-page-min-items": [
             "2"
           ],
+          "data-in-page-overlap": [],
+          "data-in-page-ready": [
+            "true"
+          ],
           "data-in-page-scrollspy": [
             "fallback",
             "native"
           ],
           "data-in-page-source": [
             "main"
-          ],
-          "data-in-page-sticky": [
-            "false",
-            "true"
           ],
           "data-in-page-target": [],
           "data-menu-compact-width": [],

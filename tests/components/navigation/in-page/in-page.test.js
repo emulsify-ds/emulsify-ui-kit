@@ -33,6 +33,7 @@ test('renders a named Base landmark with level 3 links nested under level 2', ()
   expect(nav.classList.contains('base-menu')).toBe(true);
   expect(nav.classList.contains('js-in-page')).toBe(true);
   expect(nav.getAttribute('aria-labelledby')).toBe('application--heading');
+  expect(nav.dataset.inPageLayout).toBe('vertical');
   expect(heading.id).toBe('application--heading');
   expect(heading.textContent.trim()).toBe('Application <guide>');
   expect(nav.hidden).toBe(false);
@@ -47,17 +48,29 @@ test('renders a named Base landmark with level 3 links nested under level 2', ()
   ]);
 });
 
+test('keeps the landmark and nested links unchanged in the horizontal layout', () => {
+  const vertical = render({ in_page__items: items });
+  const horizontal = render({
+    in_page__items: items,
+    in_page__layout: 'horizontal',
+  });
+
+  expect(horizontal.dataset.inPageLayout).toBe('horizontal');
+  expect(horizontal.getAttribute('aria-labelledby')).toBe(
+    vertical.getAttribute('aria-labelledby'),
+  );
+  expect(horizontal.innerHTML).toBe(vertical.innerHTML);
+});
+
 test('hides a server list that falls below the minimum after filtering', () => {
   const nav = render({
     in_page__items: items,
     in_page__levels: 'h2',
     in_page__min_items: 3,
-    in_page__sticky: false,
   });
 
   expect(nav.hidden).toBe(true);
   expect(nav.dataset.inPageGenerate).toBeUndefined();
-  expect(nav.dataset.inPageSticky).toBe('false');
   expect([...nav.querySelectorAll('a')].map((link) => link.hash)).toEqual([
     '#overview',
     '#how-to-apply',
@@ -108,6 +121,6 @@ test('starts an empty list hidden and keeps caller attributes and behavior hooks
   expect(nav.dataset.inPageSource).toBe('main');
   expect(nav.dataset.inPageLevels).toBe('h2-h3');
   expect(nav.dataset.inPageMinItems).toBe('2');
-  expect(nav.dataset.inPageSticky).toBe('true');
+  expect(nav.dataset.inPageReady).toBeUndefined();
   expect(nav.querySelector('.js-in-page__list').children).toHaveLength(0);
 });

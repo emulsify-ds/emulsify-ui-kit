@@ -255,7 +255,7 @@ Build every component navigation landmark by including `'emulsify-ui-kit:base'` 
 
 Base Navigation offers `base__compact_width` for a responsive root disclosure, `base__submenu_start: 'active-trail'` to open the current branch and preserve submenu choices, and `base__max_levels` to limit a tree’s depth. Section Navigation uses those options for its compact layout and three-level tree.
 
-Use [In-Page Navigation](src/components/navigation/in-page/in-page.docs.js) for links to headings on the current page. Point `in_page__source` at the content or pass `in_page__items` for a list that works without JavaScript. Set `--in-page-sticky-top` on an ancestor shared by the navigation and its targets so both leave room for a sticky header.
+Use [In-Page Navigation](src/components/navigation/in-page/in-page.docs.js) for links to headings on the current page. Include it beside or before the existing main content. Set `in_page__layout` to `horizontal` for a wrapping list above the content. Point `in_page__source` at a specific region when needed or pass `in_page__items` for a list that works without JavaScript. Both layouts are sticky after enhancement. Set `--in-page-sticky-top` on an ancestor shared by the navigation and its targets so both leave room for a sticky header.
 
 Place [Footer](src/components/footer/footer.docs.js) after the main landmark and outside sectioning elements so its native footer is exposed as contentinfo.
 

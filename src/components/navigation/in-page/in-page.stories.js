@@ -23,7 +23,7 @@ const themeControls = createContainerThemeControls({
   componentName: schema.name,
 });
 const fixture = argsFromSchema(schema.props);
-const { in_page__levels, in_page__sticky } = fixture;
+const { in_page__layout, in_page__levels } = fixture;
 const guide = `
   <p>Spend a morning exploring the museum's collections, then take a break in the courtyard. This guide covers arrival, tickets, and services to help you plan your visit.</p>
   <h2 id="hours-and-admission">Hours and admission</h2>
@@ -91,48 +91,53 @@ export default {
   args: {
     ...widthControls.args,
     ...themeControls.args,
+    in_page__layout,
     in_page__levels,
-    in_page__sticky,
   },
   argTypes: {
     ...widthControls.argTypes,
     ...themeControls.argTypes,
+    in_page__layout: {
+      name: 'In-Page Navigation Layout',
+      options: ['vertical', 'horizontal'],
+      control: {
+        type: 'select',
+        labels: { vertical: 'Vertical', horizontal: 'Horizontal' },
+      },
+      table: { category: 'Appearance' },
+    },
     in_page__levels: {
       name: 'In-Page Navigation Levels',
       options: ['h2', 'h2-h3'],
       control: { type: 'select', labels: { h2: 'H2', 'h2-h3': 'H2 and H3' } },
       table: { category: 'Content' },
     },
-    in_page__sticky: {
-      name: 'In-Page Navigation Sticky',
-      control: 'boolean',
-      table: { category: 'Behavior' },
-    },
   },
   render: renderTwig(
-    withStorybookContainer((args) => {
-      const nav = template({
-        ...fixture,
-        in_page__items: [],
-        in_page__id: 'museum-contents',
-        in_page__levels: args.in_page__levels,
-        in_page__sticky: args.in_page__sticky,
-      });
-      const article = text({
-        text__content: guide,
-        text__width: 'full',
-        text__spacing: 'none',
-      });
-      return `
-        <div class="sb-in-page">
+    withStorybookContainer(
+      (args) => {
+        const nav = template({
+          ...fixture,
+          in_page__items: [],
+          in_page__id: 'museum-contents',
+          in_page__layout: args.in_page__layout,
+          in_page__levels: args.in_page__levels,
+        });
+        const article = text({
+          text__content: guide,
+          text__width: 'full',
+          text__spacing: 'none',
+        });
+        return `
           ${nav}
           <main id="main-content" tabindex="-1">
             <h1>Plan a museum visit</h1>
             ${article}
           </main>
-        </div>
-      `;
-    }),
+        `;
+      },
+      { innerClass: 'sb-in-page' },
+    ),
   ),
 };
 

@@ -8,7 +8,7 @@
  # - in_page__heading: Visible heading that names the navigation landmark.
  # - in_page__heading_level: Semantic level of the navigation heading.
  # - in_page__min_items: Minimum number of links required to show the navigation.
- # - in_page__sticky: Keep the navigation beside the content while scrolling in wide containers.
+ # - in_page__layout: Stack sections vertically or arrange them in a wrapping horizontal list.
  # - in_page__id: Stable, page-unique identifier for the landmark and its heading.
  # - in_page__base_class: Replaces the component’s own BEM classes for theme styling.
  # - in_page__blockname: Nests the component under a parent BEM block and retains its base class.
@@ -73,7 +73,7 @@
   'data-in-page-source': in_page__source|default('main'),
   'data-in-page-levels': levels,
   'data-in-page-min-items': min_items,
-  'data-in-page-sticky': in_page__sticky is same as(false) ? 'false' : 'true',
+  'data-in-page-layout': in_page__layout == 'horizontal' ? 'horizontal' : 'vertical',
   hidden: count < min_items ? 'hidden' : in_page__attributes.hidden|default(null),
 }) %}
 {{ include('emulsify-ui-kit:base', {

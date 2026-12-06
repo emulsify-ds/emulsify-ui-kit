@@ -63,11 +63,12 @@ props:
       description: Minimum number of links required to show the navigation.
       minimum: 1
       default: 2
-    in_page__sticky:
-      type: [boolean, 'null']
-      title: Sticky navigation
-      description: Keep the navigation beside the content while scrolling in wide containers.
-      default: true
+    in_page__layout:
+      type: [string, 'null']
+      title: Layout
+      description: Stack sections vertically or arrange them in a wrapping horizontal list.
+      enum: [vertical, horizontal, null]
+      default: vertical
     in_page__id:
       type: [string, 'null']
       title: Navigation ID

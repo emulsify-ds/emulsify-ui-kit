@@ -1,17 +1,30 @@
 @use '../../../base' as *;
 
 .sb-in-page {
-  display: grid;
-  gap: space(24);
+  display: flex;
+  flex-wrap: wrap;
+  gap: space(24) space(40);
   align-items: start;
 
-  > main {
-    min-inline-size: 0;
-    max-inline-size: 72ch;
+  > * {
+    flex-basis: 100%;
   }
 
-  @include breakpoint('md') {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 2.5fr);
-    gap: space(48);
+  > .in-page[data-in-page-layout='vertical'] {
+    @include breakpoint('md') {
+      flex-basis: 24%;
+    }
+  }
+
+  > .in-page[data-in-page-layout='vertical']:not([hidden]) + main {
+    @include breakpoint('md') {
+      flex-basis: 65%;
+    }
+  }
+
+  > main {
+    flex-grow: 1;
+    min-inline-size: 0;
+    max-inline-size: 72ch;
   }
 }

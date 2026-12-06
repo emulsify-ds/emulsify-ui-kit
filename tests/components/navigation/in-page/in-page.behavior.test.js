@@ -11,9 +11,11 @@ const template = loadTemplate('emulsify-ui-kit:in-page');
 const originalWindowProperties = {
   CSS: window.CSS,
   IntersectionObserver: window.IntersectionObserver,
+  ResizeObserver: window.ResizeObserver,
 };
 const originalScrollY = Object.getOwnPropertyDescriptor(window, 'scrollY');
 const observers = [];
+const resizeObservers = [];
 let behavior;
 let nativeCurrent;
 
@@ -74,6 +76,15 @@ beforeEach(() => {
 
     disconnect = jest.fn();
   };
+  window.ResizeObserver = class {
+    constructor(measure) {
+      this.measure = measure;
+      resizeObservers.push(this);
+    }
+
+    observe = jest.fn();
+    disconnect = jest.fn();
+  };
   const matches = Element.prototype.matches;
   jest
     .spyOn(Element.prototype, 'matches')
@@ -93,6 +104,7 @@ afterEach(() => {
   Object.defineProperty(window, 'scrollY', originalScrollY);
   delete document.scrollingElement;
   observers.length = 0;
+  resizeObservers.length = 0;
   nativeCurrent = undefined;
   document.body.replaceChildren();
 });
@@ -336,4 +348,140 @@ test('repairs focus only after a native jump that left focus on another element'
 
   window.dispatchEvent(new HashChangeEvent('hashchange'));
   expect(focus).toHaveBeenCalledTimes(1);
+});
+
+test('clears only covered targets and measures the nav after its cap applies', () => {
+  const nav = render(
+    {},
+    '<h2 id="first">First</h2><h2 id="second">Second</h2>',
+  );
+  const first = document.getElementById('first');
+  const second = document.getElementById('second');
+  const property = '--in-page-target-clearance';
+  let height = 80.4;
+  let left = 0;
+  nav.style.position = 'sticky';
+  nav.getBoundingClientRect = () => ({
+    left,
+    right: left + 400,
+    height: nav.hasAttribute('data-in-page-overlap') ? height : 600,
+  });
+  first.getBoundingClientRect = () => ({ left: 20, right: 600 });
+  second.getBoundingClientRect = () => ({ left: 650, right: 850 });
+
+  behavior.attach(nav);
+  expect(nav.hasAttribute('data-in-page-overlap')).toBe(true);
+  expect(first.style.getPropertyValue(property)).toBe('81px');
+  expect(second.style.getPropertyValue(property)).toBe('');
+  expect(
+    resizeObservers[0].observe.mock.calls.map(([observed]) => observed),
+  ).toEqual([nav, first, second]);
+
+  height = 112;
+  resizeObservers[0].measure();
+  expect(first.style.getPropertyValue(property)).toBe('112px');
+
+  left = 650;
+  window.dispatchEvent(new Event('resize'));
+  expect(first.style.getPropertyValue(property)).toBe('');
+  expect(second.style.getPropertyValue(property)).toBe('112px');
+
+  nav.style.position = 'static';
+  resizeObservers[0].measure();
+  expect(nav.hasAttribute('data-in-page-overlap')).toBe(false);
+  expect(second.hasAttribute('style')).toBe(false);
+
+  nav.style.position = 'sticky';
+  resizeObservers[0].measure();
+  expect(nav.hasAttribute('data-in-page-overlap')).toBe(true);
+  behavior.detach(nav, {}, 'unload');
+  expect(nav.hasAttribute('data-in-page-overlap')).toBe(false);
+  expect(second.hasAttribute('style')).toBe(false);
+  expect(resizeObservers[0].disconnect).toHaveBeenCalledTimes(1);
+});
+
+test('keeps the largest shared clearance and restores authored styling after unload', () => {
+  const nav = render(
+    {},
+    '<h2 id="first" style="color: red; --in-page-target-clearance: 22px">First</h2><h2 id="second">Second</h2>',
+  );
+  const first = document.getElementById('first');
+  const second = document.getElementById('second');
+  const property = '--in-page-target-clearance';
+  const other = nav.cloneNode(true);
+  document.body.prepend(other);
+  for (const navigation of [nav, other]) navigation.style.position = 'sticky';
+  let otherHeight = 160;
+  nav.getBoundingClientRect = () => ({ left: 0, right: 500, height: 100 });
+  other.getBoundingClientRect = () => ({
+    left: 0,
+    right: 500,
+    height: otherHeight,
+  });
+  first.getBoundingClientRect = second.getBoundingClientRect = () => ({
+    left: 20,
+    right: 480,
+  });
+
+  behavior.attach(nav);
+  behavior.attach(other);
+  expect(first.style.getPropertyValue(property)).toBe('160px');
+  expect(second.style.getPropertyValue(property)).toBe('160px');
+
+  otherHeight = 90;
+  resizeObservers[1].measure();
+  expect(first.style.getPropertyValue(property)).toBe('100px');
+
+  behavior.detach(nav, {}, 'unload');
+  expect(first.style.getPropertyValue(property)).toBe('90px');
+  expect(second.style.getPropertyValue(property)).toBe('90px');
+
+  behavior.detach(other, {}, 'unload');
+  expect(first.style.getPropertyValue(property)).toBe('22px');
+  expect(first.style.color).toBe('red');
+  expect(second.hasAttribute('style')).toBe(false);
+});
+
+test('switches off native grouping when the sticky nav overlaps the content', async () => {
+  window.CSS.supports.mockReturnValue(true);
+  const nav = render(
+    {},
+    '<h2 id="first">First</h2><h2 id="second">Second</h2>',
+  );
+  const first = document.getElementById('first');
+  const second = document.getElementById('second');
+  let left = 0;
+  nav.style.position = 'sticky';
+  nav.getBoundingClientRect = () => ({
+    left,
+    right: left + 300,
+    height: 100,
+    bottom: 116,
+  });
+  first.getBoundingClientRect = () => ({ left: 400, right: 900, top: 100 });
+  second.getBoundingClientRect = () => ({ left: 400, right: 900, top: 650 });
+
+  behavior.attach(nav);
+  [nativeCurrent] = links(nav);
+  await nextFrame();
+  await nextFrame();
+  expect(nav.dataset.inPageScrollspy).toBe('native');
+  expect(current(nav)).toEqual(['First']);
+
+  left = 400;
+  resizeObservers[0].measure();
+  expect(nav.dataset.inPageScrollspy).toBe('fallback');
+  expect(observers).toHaveLength(1);
+  window.history.replaceState(null, '', '#second');
+  window.dispatchEvent(new HashChangeEvent('hashchange'));
+  await nextFrame();
+  expect(current(nav)).toEqual(['Second']);
+
+  left = 0;
+  resizeObservers[0].measure();
+  expect(observers[0].disconnect).toHaveBeenCalledTimes(1);
+  expect(nav.dataset.inPageScrollspy).toBe('native');
+  await nextFrame();
+  await nextFrame();
+  expect(current(nav)).toEqual(['First']);
 });

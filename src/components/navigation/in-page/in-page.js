@@ -3,12 +3,14 @@
  * emulsifyInPage behavior and the emulsify-in-page once key.
  * Reads the source, levels, minimum count and generation options on the nav.
  * Uses .js-in-page__list and Base's .js-menu__link hooks, marks jump targets
- * for native fragment focus, and syncs aria-current with the reading position.
- * Unload restores lists, target attributes, and the original visibility.
+ * for native fragment focus, measures how far they must clear the sticky nav,
+ * and syncs aria-current with the reading position. The data-in-page-overlap
+ * state caps a nav above the content. Unload restores the server markup.
  */
 
 const selector = '.js-in-page';
 const onceKey = 'emulsify-in-page';
+const clearanceProperty = '--in-page-target-clearance';
 const cleanups = new WeakMap();
 const retainedTargets = new WeakMap();
 
@@ -132,6 +134,10 @@ function retainTarget(target, id) {
       id: target.getAttribute('id'),
       tabIndex: target.getAttribute('tabindex'),
       marker: target.getAttribute('data-in-page-target'),
+      clearances: new Map(),
+      originalClearance: target.style.getPropertyValue(clearanceProperty),
+      originalPriority: target.style.getPropertyPriority(clearanceProperty),
+      hasInlineStyle: target.hasAttribute('style'),
     };
     retainedTargets.set(target, data);
     target.id = id;
@@ -153,6 +159,107 @@ function releaseTarget(target) {
   restoreAttribute(target, 'tabindex', data.tabIndex);
   restoreAttribute(target, 'data-in-page-target', data.marker);
   retainedTargets.delete(target);
+}
+
+/**
+ * Sets the largest clearance requested by any navigation using this target.
+ * @param {HTMLElement} target - Jump destination.
+ * @param {HTMLElement} nav - Navigation requesting clearance.
+ * @param {number} size - Amount of the target's block axis to leave free in px.
+ */
+function setTargetClearance(target, nav, size) {
+  const data = retainedTargets.get(target);
+  if ((data.clearances.get(nav) ?? 0) === size) return;
+  if (size) data.clearances.set(nav, size);
+  else data.clearances.delete(nav);
+
+  if (data.clearances.size) {
+    const maximum = Math.max(...data.clearances.values());
+    target.style.setProperty(clearanceProperty, `${maximum}px`);
+  } else if (data.originalClearance) {
+    target.style.setProperty(
+      clearanceProperty,
+      data.originalClearance,
+      data.originalPriority,
+    );
+  } else {
+    target.style.removeProperty(clearanceProperty);
+    if (!data.hasInlineStyle && !target.style.length) {
+      target.removeAttribute('style');
+    }
+  }
+}
+
+/**
+ * Keeps native jumps clear of a sticky nav when it overlaps the content.
+ * @param {HTMLElement} nav - Navigation whose size can affect jump targets.
+ * @param {Array<{target: HTMLElement}>} entries - Linked targets.
+ * @param {Function} updateScrollspy - Callback for an overlap change.
+ * @returns {Function} Function that stops measuring and releases the clearances.
+ */
+function trackTargetClearance(nav, entries, updateScrollspy) {
+  const win = nav.ownerDocument.defaultView;
+  const originalOverlap = nav.getAttribute('data-in-page-overlap');
+  const targets = new Set();
+  for (const { target } of entries) targets.add(target);
+
+  /**
+   * Updates the cap and scroll margin when the nav or its targets resize.
+   */
+  function measure() {
+    const style = win.getComputedStyle(nav);
+    const verticalWriting = /^(vertical|sideways)-/.test(style.writingMode);
+    const start = verticalWriting ? 'top' : 'left';
+    const end = verticalWriting ? 'bottom' : 'right';
+    const blockSize = verticalWriting ? 'width' : 'height';
+    const navRect = nav.getBoundingClientRect();
+    const overlappingTargets = new Set();
+    if (style.position === 'sticky') {
+      for (const target of targets) {
+        const targetRect = target.getBoundingClientRect();
+        if (
+          targetRect[start] < navRect[end] &&
+          targetRect[end] > navRect[start]
+        ) {
+          overlappingTargets.add(target);
+        }
+      }
+    }
+
+    // A nav above the content has a smaller height cap than a sidebar.
+    const wasOverlapping = nav.hasAttribute('data-in-page-overlap');
+    const isOverlapping = nav.toggleAttribute(
+      'data-in-page-overlap',
+      overlappingTargets.size > 0,
+    );
+    const measuredRect =
+      isOverlapping !== wasOverlapping ? nav.getBoundingClientRect() : navRect;
+    const clearance = Math.ceil(measuredRect[blockSize]);
+    for (const target of targets) {
+      setTargetClearance(
+        target,
+        nav,
+        overlappingTargets.has(target) ? clearance : 0,
+      );
+    }
+    if (isOverlapping !== wasOverlapping) updateScrollspy();
+  }
+
+  measure();
+  const observer = win.ResizeObserver ? new win.ResizeObserver(measure) : null;
+  observer?.observe(nav, { box: 'border-box' });
+  for (const target of targets) observer?.observe(target);
+  win.addEventListener('resize', measure);
+
+  /**
+   * Removes only the overlap marker and clearance owned by this nav.
+   */
+  return () => {
+    observer?.disconnect();
+    win.removeEventListener('resize', measure);
+    for (const target of targets) setTargetClearance(target, nav, 0);
+    restoreAttribute(nav, 'data-in-page-overlap', originalOverlap);
+  };
 }
 
 /**
@@ -266,18 +373,22 @@ function readList(list) {
 
 /**
  * Finds the most recent heading to have reached the viewport's reading line.
+ * @param {HTMLElement} nav - Navigation that may cover the top of the content.
  * @param {Array<{target: HTMLElement, link: HTMLAnchorElement}>} entries - Links and targets.
  * @param {Window} win - Viewport containing the content.
  * @returns {HTMLAnchorElement} Link for the current heading.
  */
-function currentByPosition(entries, win) {
+function currentByPosition(nav, entries, win) {
   const { innerHeight, scrollY } = win;
   const scrollHeight = win.document.scrollingElement?.scrollHeight;
   // Short final sections might never reach the reading line on their own.
   if (scrollY > 0 && scrollY + innerHeight >= scrollHeight - 1) {
     return entries.at(-1).link;
   }
-  const readingLine = innerHeight / 2;
+  const coveredUntil = nav.hasAttribute('data-in-page-overlap')
+    ? Math.min(nav.getBoundingClientRect().bottom, innerHeight)
+    : 0;
+  const readingLine = Math.max(innerHeight / 2, coveredUntil);
   let current = entries[0].link;
   let closestTop = -Infinity;
   for (const { target, link } of entries) {
@@ -294,14 +405,15 @@ function currentByPosition(entries, win) {
  * Connects scrollspy and returns its cleanup function.
  * @param {HTMLElement} nav - Navigation to annotate with the selected scrollspy mode.
  * @param {Array<{target: HTMLElement, link: HTMLAnchorElement}>} entries - Links and targets.
+ * @param {boolean} native - Whether to use native grouping for this layout.
+ * @param {boolean} initial - Whether to honor the fragment on first attach.
  * @returns {Function} Function that stops observing and restores link attributes.
  */
-function trackCurrent(nav, entries) {
+function trackCurrent(nav, entries, native, initial) {
   const document = nav.ownerDocument;
   const win = document.defaultView;
   const controller = new AbortController();
   const { signal } = controller;
-  const native = win.CSS?.supports('scroll-target-group: auto');
   const original = new Map();
   let current;
   let jump;
@@ -324,7 +436,7 @@ function trackCurrent(nav, entries) {
            */
           ({ link }) => link.matches('.js-menu__link:target-current'),
         )?.link
-      : (jump?.link ?? currentByPosition(entries, win));
+      : (jump?.link ?? currentByPosition(nav, entries, win));
     if (next === current) return;
     if (current) current.removeAttribute('aria-current');
     if (next) next.setAttribute('aria-current', 'true');
@@ -387,7 +499,8 @@ function trackCurrent(nav, entries) {
   });
   win.addEventListener('resize', scheduleSync, { signal });
   win.addEventListener('hashchange', onHashChange, { signal });
-  onHashChange();
+  if (initial) onHashChange();
+  else scheduleSync();
 
   /**
    * Cleans up viewport listeners, the observer and original ARIA state.
@@ -435,14 +548,36 @@ function attachNavigation(nav) {
     if (nav.hidden) return;
     entries = readList(list);
   }
-  const stopTracking = entries.length ? trackCurrent(nav, entries) : null;
   nav.dataset.inPageReady = 'true';
+  let stopTracking;
+
+  /**
+   * Switches scrollspy modes when the sticky nav covers the document viewport.
+   */
+  function updateScrollspy() {
+    const win = nav.ownerDocument.defaultView;
+    // Native grouping does not account for the portion covered by a sticky nav.
+    const native =
+      !nav.hasAttribute('data-in-page-overlap') &&
+      Boolean(win.CSS?.supports('scroll-target-group: auto'));
+    const mode = native ? 'native' : 'fallback';
+    if (stopTracking && nav.dataset.inPageScrollspy === mode) return;
+    const initial = !stopTracking;
+    stopTracking?.();
+    stopTracking = trackCurrent(nav, entries, native, initial);
+  }
+
+  const stopMeasuring = entries.length
+    ? trackTargetClearance(nav, entries, updateScrollspy)
+    : null;
+  if (entries.length) updateScrollspy();
 
   /**
    * Returns the navigation and the targets to their server-rendered state.
    */
   function cleanup() {
     stopTracking?.();
+    stopMeasuring?.();
     for (const { target } of entries) releaseTarget(target);
     if (originalItems) list.replaceChildren(...originalItems);
     restoreAttribute(nav, 'hidden', originalHidden);
