@@ -69,3 +69,11 @@
 .tags__icon {
   --icon-size: #{space(16)};
 }
+
+.tags[data-tags-style='removable'] .tags__link {
+  gap: space(8);
+
+  @media (forced-colors: active) {
+    border-color: LinkText;
+  }
+}

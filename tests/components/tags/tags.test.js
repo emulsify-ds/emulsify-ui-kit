@@ -7,7 +7,7 @@ import once from '../../../node_modules/@drupal/once/src/once.js';
 import { createTwigTestRenderer } from '../../helpers/twig.js';
 
 const { jest } = import.meta;
-const { loadTemplate } = createTwigTestRenderer();
+const { compileTemplate, loadTemplate } = createTwigTestRenderer();
 const template = loadTemplate('emulsify-ui-kit:tags');
 const iconTemplate = loadTemplate('emulsify-ui-kit:icon');
 
@@ -113,6 +113,72 @@ test('supports composed items and omits an empty list', () => {
       tags__items_content: '<li>Custom item</li>',
     }).textContent.trim(),
   ).toBe('Custom item');
+});
+
+test('renders removable filter links with a visible title and an accessible action', () => {
+  const list = render({
+    tags__style: 'removable',
+    tags__items: [
+      { title: 'Health', url: '?topic=education&sort=newest' },
+      { title: 'Static' },
+      { title: 'Unsafe', url: 'javascript:void(0)' },
+      { title: 'Email', url: 'mailto:person@example.com' },
+    ],
+  });
+  expect(list.dataset.tagsStyle).toBe('removable');
+  expect(list.children).toHaveLength(1);
+
+  const link = list.querySelector('a');
+  const prefix = link.querySelector('.visually-hidden');
+  expect(link.textContent.trim()).toBe('Remove filter: Health');
+  expect(prefix.textContent.trim()).toBe('Remove filter:');
+  expect(link.getAttribute('href')).toBe('?topic=education&sort=newest');
+
+  const icon = link.lastElementChild;
+  const expected = document.createElement('div');
+  expected.innerHTML = iconTemplate.render({ icon__name: 'xmark' });
+  expect(icon.getAttribute('aria-hidden')).toBe('true');
+  expect(icon.querySelector('path').getAttribute('d')).toBe(
+    expected.querySelector('path').getAttribute('d'),
+  );
+});
+
+test('allows a translated remove prefix and omits a list with no removable links', () => {
+  const list = render({
+    tags__style: 'removable',
+    tags__remove_label: 'Retirer :',
+    tags__items: [{ title: 'Santé', url: '/results' }],
+  });
+  expect(list.querySelector('a').textContent.trim()).toBe('Retirer : Santé');
+
+  expect(
+    render({
+      tags__style: 'removable',
+      tags__items: [{ title: 'Static' }, { title: ' ', url: '/results' }],
+    }),
+  ).toBeNull();
+});
+
+test('uses generated links in removable mode even when the item slot is supplied or overridden', () => {
+  const props = {
+    tags__style: 'removable',
+    tags__items: [{ title: 'Health', url: '/results' }],
+    tags__items_content: '<li>Static item</li>',
+  };
+  const list = render(props);
+  expect(list.querySelector('li > a').textContent.trim()).toBe(
+    'Remove filter: Health',
+  );
+  expect(list.children).toHaveLength(1);
+
+  const composed = compileTemplate(`{% embed 'emulsify-ui-kit:tags' %}
+    {% block tags__items_content %}<li>Embedded item</li>{% endblock %}
+  {% endembed %}`);
+  document.body.innerHTML = composed.render(props);
+  expect(document.querySelectorAll('ul > li')).toHaveLength(1);
+  expect(document.querySelector('ul > li > a').textContent.trim()).toBe(
+    'Remove filter: Health',
+  );
 });
 
 test('applies valid custom color accents once, including in an attached element context', async () => {

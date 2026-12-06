@@ -106081,6 +106081,156 @@ exports[`src/components/tags/tags.component.yml schema args 1`] = `
 </DocumentFragment>
 `;
 
+exports[`src/components/tags/tags.component.yml tags__style = "default" 1`] = `
+<DocumentFragment>
+  <ul
+    class="tags"
+    role="list"
+  >
+     
+    <li
+      class="tags__item"
+    >
+      <span
+        class="js-tags__link tags__link"
+      >
+        Community
+      </span>
+    </li>
+    <li
+      class="tags__item"
+    >
+      <a
+        class="js-tags__link tags__link"
+        data-tag-color="primary"
+        href="/topics/photography"
+      >
+        Photography
+      </a>
+    </li>
+    <li
+      class="tags__item"
+    >
+      <a
+        class="js-tags__link tags__link"
+        data-tag-color="green"
+        href="/topics/outdoors"
+      >
+        Outdoors
+      </a>
+    </li>
+  </ul>
+</DocumentFragment>
+`;
+
+exports[`src/components/tags/tags.component.yml tags__style = "removable" 1`] = `
+<DocumentFragment>
+  <ul
+    class="tags"
+    data-tags-style="removable"
+    role="list"
+  >
+     
+    <li
+      class="tags__item"
+    >
+      <a
+        class="js-tags__link tags__link"
+        data-tag-color="primary"
+        href="/topics/photography"
+      >
+         
+        <span
+          class="tags__remove-label visually-hidden"
+        >
+          Remove filter: 
+        </span>
+        Photography 
+        <svg
+          aria-hidden="true"
+          class="icon tags__icon"
+          focusable="false"
+          viewBox="0 -960 960 960"
+        >
+          <path
+            d="m256-200-56-56 224-224-224-224 56-56 224 224 224-224 56 56-224 224 224 224-56 56-224-224-224 224Z"
+          />
+        </svg>
+      </a>
+    </li>
+    <li
+      class="tags__item"
+    >
+      <a
+        class="js-tags__link tags__link"
+        data-tag-color="green"
+        href="/topics/outdoors"
+      >
+         
+        <span
+          class="tags__remove-label visually-hidden"
+        >
+          Remove filter: 
+        </span>
+        Outdoors 
+        <svg
+          aria-hidden="true"
+          class="icon tags__icon"
+          focusable="false"
+          viewBox="0 -960 960 960"
+        >
+          <path
+            d="m256-200-56-56 224-224-224-224 56-56 224 224 224-224 56 56-224 224 224 224-56 56-224-224-224 224Z"
+          />
+        </svg>
+      </a>
+    </li>
+  </ul>
+</DocumentFragment>
+`;
+
+exports[`src/components/tags/tags.component.yml tags__style = null 1`] = `
+<DocumentFragment>
+  <ul
+    class="tags"
+    role="list"
+  >
+     
+    <li
+      class="tags__item"
+    >
+      <span
+        class="js-tags__link tags__link"
+      >
+        Community
+      </span>
+    </li>
+    <li
+      class="tags__item"
+    >
+      <a
+        class="js-tags__link tags__link"
+        data-tag-color="primary"
+        href="/topics/photography"
+      >
+        Photography
+      </a>
+    </li>
+    <li
+      class="tags__item"
+    >
+      <a
+        class="js-tags__link tags__link"
+        data-tag-color="green"
+        href="/topics/outdoors"
+      >
+        Outdoors
+      </a>
+    </li>
+  </ul>
+</DocumentFragment>
+`;
+
 exports[`src/components/teaser/teaser.component.yml CMS attributes 1`] = `
 <DocumentFragment>
   <article

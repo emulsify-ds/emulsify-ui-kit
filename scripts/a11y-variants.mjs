@@ -484,6 +484,12 @@ const storyStates = {
       args: 'showStatuses:!true',
       expected: '.container:has(.tags [data-tag-status="error"])',
     },
+    {
+      label: 'removable filter tag keyboard focus',
+      args: 'tagsStyle:removable',
+      expected: '.container:has(.tags[data-tags-style="removable"] a)',
+      focus: '.tags[data-tags-style="removable"] a',
+    },
   ],
   [teaserStory]: [
     ...teaserStyles.map((style) => ({

@@ -3,6 +3,8 @@
  #
  # Props:
  # - tags__items: Tags in reading order, with optional destinations, accents, and statuses.
+ # - tags__style: Default tags show labels and links. Removable tags link to the updated results.
+ # - tags__remove_label: Accessible prefix before the visible title of each removable tag.
  # - tags__blockname: Optional parent BEM block name.
  # - tags__modifiers: BEM modifiers for the list.
  # - tags__additional_classes: Additional classes for the list.
@@ -10,54 +12,75 @@
  # - tags__attributes: Additional attributes for the list.
  #
  # Slots:
- # - tags__items_content: Replace the generated items with list-item markup.
+ # - tags__items_content: Replace the generated items with list-item markup in the default style.
  #}
 {% import '@base/_url.twig' as urls %}
 {% import '@base/_status.twig' as statuses %}
 {% set tags__base_class = tags__base_class|default('tags') %}
+{% set tags_removable = tags__style|default('default') == 'removable' %}
+{% set tag_schemes = tags_removable ? ['http', 'https'] : ['http', 'https', 'mailto', 'tel'] %}
+{% set tags_generated_items %}
+  {% if tags_removable or tags__items_content is not defined or tags__items_content is null %}
+    {% for item in tags__items|default([]) %}
+      {% set tag_label = item.title|default('')|trim %}
+      {% set tag_url = item.url|default('')|trim %}
+      {% if urls.is_safe(tag_url, tag_schemes) != 'safe' %}
+        {% set tag_url = null %}
+      {% endif %}
+      {% if tag_label and (not tags_removable or tag_url) %}
+        {% set item_status = item.status|default(null) %}
+        {% set tag_status = item_status in ['neutral', 'info', 'success', 'warning', 'error'] ? item_status : null %}
+        {% set tag_color = tag_status ? '' : item.color|default('')|trim %}
+        {% set tag_icon = statuses.icon(tag_status)|trim %}
+        {% set is_palette_color = tag_color in ['primary', 'dark', 'yellow', 'green'] %}
+        {% set tag_element = tag_url ? 'a' : 'span' %}
+        {% set tags__item_attributes = { class: bem('item', [], tags__base_class) } %}
+        <li {{ add_attributes(tags__item_attributes) }}>
+          {% set tags__link_attributes = {
+            class: bem('link', [], tags__base_class, ['js-tags__link']),
+            'data-tag-status': tag_status,
+            'data-tag-color': is_palette_color ? tag_color : null,
+            'data-tag-custom-color': is_palette_color ? null : tag_color ?: null,
+            href: tag_url ?: null,
+          } %}
+          <{{ tag_element }} {{ add_attributes(tags__link_attributes) }}>
+            {%- if tag_icon -%}
+              {{ include('emulsify-ui-kit:icon', {
+                icon__name: tag_icon,
+                icon__base_class: 'icon',
+                icon__blockname: tags__base_class,
+                icon__decorative: true,
+              }, with_context: false) }}
+            {%- endif -%}
+            {%- if tags_removable -%}
+              {% set tags__remove_label_attributes = {
+                class: bem('remove-label', [], tags__base_class, ['visually-hidden']),
+              } %}
+              <span {{ add_attributes(tags__remove_label_attributes) }}>{{ tags__remove_label|default('Remove filter:')|e('html', null, true) }} </span>
+            {%- endif -%}
+            {{- tag_label|e('html', null, true) -}}
+            {%- if tags_removable -%}
+              {{ include('emulsify-ui-kit:icon', {
+                icon__name: 'xmark',
+                icon__base_class: 'icon',
+                icon__blockname: tags__base_class,
+                icon__decorative: true,
+              }, with_context: false) }}
+            {%- endif -%}
+          </{{ tag_element }}>
+        </li>
+      {% endif %}
+    {% endfor %}
+  {% endif %}
+{% endset %}
 {% set tags_rendered_items %}
-  {% block tags__items_content %}
-    {% if tags__items_content is defined and tags__items_content is not null %}
-      {{ tags__items_content }}
-    {% else %}
-      {% for item in tags__items|default([]) %}
-        {% set tag_label = item.title|default('')|trim %}
-        {% if tag_label %}
-          {% set tag_url = item.url|default('')|trim %}
-          {% if urls.is_safe(tag_url, ['http', 'https', 'mailto', 'tel']) != 'safe' %}
-            {% set tag_url = null %}
-          {% endif %}
-          {% set item_status = item.status|default(null) %}
-          {% set tag_status = item_status in ['neutral', 'info', 'success', 'warning', 'error'] ? item_status : null %}
-          {% set tag_color = tag_status ? '' : item.color|default('')|trim %}
-          {% set tag_icon = statuses.icon(tag_status)|trim %}
-          {% set is_palette_color = tag_color in ['primary', 'dark', 'yellow', 'green'] %}
-          {% set tag_element = tag_url ? 'a' : 'span' %}
-          {% set tags__item_attributes = { class: bem('item', [], tags__base_class) } %}
-          <li {{ add_attributes(tags__item_attributes) }}>
-            {% set tags__link_attributes = {
-              class: bem('link', [], tags__base_class, ['js-tags__link']),
-              'data-tag-status': tag_status,
-              'data-tag-color': is_palette_color ? tag_color : null,
-              'data-tag-custom-color': is_palette_color ? null : tag_color ?: null,
-              href: tag_url ?: null,
-            } %}
-            <{{ tag_element }} {{ add_attributes(tags__link_attributes) }}>
-              {%- if tag_icon -%}
-                {{ include('emulsify-ui-kit:icon', {
-                  icon__name: tag_icon,
-                  icon__base_class: 'icon',
-                  icon__blockname: tags__base_class,
-                  icon__decorative: true,
-                }, with_context: false) }}
-              {%- endif -%}
-              {{- tag_label|e('html', null, true) -}}
-            </{{ tag_element }}>
-          </li>
-        {% endif %}
-      {% endfor %}
-    {% endif %}
-  {% endblock %}
+  {% if tags_removable %}
+    {{ tags_generated_items }}
+  {% else %}
+    {% block tags__items_content %}
+      {{ tags__items_content ?? tags_generated_items }}
+    {% endblock %}
+  {% endif %}
 {% endset %}
 
 {% if tags_rendered_items|trim %}
@@ -71,6 +94,7 @@
   {% set tags__attributes = tags__attributes|merge({
     class: bem(tags__base_class, tags__modifiers, tags__blockname, tags__classes),
     role: 'list',
+    'data-tags-style': tags_removable ? 'removable' : null,
   }) %}
   <ul {{ add_attributes(tags__attributes) }}>{{ tags_rendered_items }}</ul>
 {% endif %}
