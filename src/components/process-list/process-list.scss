@@ -7,9 +7,11 @@
 }
 
 .process-list__list:has(> .process-list__item) {
-  --local-process-list-marker-lane: #{space(40)};
-  --local-process-list-marker-size: #{space(40)};
+  --local-process-list-marker-lane: #{space(32)};
+  --local-process-list-marker-size: var(--local-process-list-marker-lane);
   --local-process-list-marker-offset: 0px;
+
+  @include slide-in('bottom', 4);
 
   margin: 0;
   padding: 0;
@@ -33,6 +35,8 @@
     padding-block-end: space(24);
 
     &::before {
+      @include transition((inset-block-start, inset-block-end));
+
       content: '';
       position: absolute;
       inset-block: calc(
@@ -48,7 +52,27 @@
   }
 }
 
+.process-list__list[data-process-list-style='numbered']
+  > .process-list__item
+  > .heading {
+  // Center against the first line even when the heading wraps.
+  padding-block-start: max(
+    0px,
+    calc((var(--local-process-list-marker-size) - 1lh) / 2)
+  );
+}
+
 .process-list__marker {
+  @include transition(
+    (
+      background-color,
+      inset-block-start,
+      inset-inline-start,
+      inline-size,
+      block-size
+    )
+  );
+
   position: absolute;
   inset-block-start: var(--local-process-list-marker-offset);
   inset-inline-start: calc(
@@ -61,12 +85,14 @@
   );
   display: grid;
   place-items: center;
+  box-sizing: border-box;
   inline-size: var(--local-process-list-marker-size);
   block-size: var(--local-process-list-marker-size);
   border: var(--bw-md) solid currentcolor;
   border-radius: 50%;
   font-size: font-size('small');
   font-weight: font-weight('primary-bold');
+  font-variant-numeric: tabular-nums;
   line-height: 1;
   color: var(--clr-link);
 
@@ -91,6 +117,7 @@
   display: block;
   margin-block-end: space(4);
   font-size: font-size('small');
+  line-height: space(24);
   color: var(--clr-body);
 }
 
