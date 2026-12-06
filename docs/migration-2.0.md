@@ -596,7 +596,11 @@ The heading carries the primary destination. Move secondary destinations from th
 
 Set `teaser__preset` to `event`, `publication`, `navigation`, `profile`, or `result` for content and layout defaults. An omitted preset keeps the standard Teaser. Use Navigation for a card whose whole surface opens one destination. It omits independent actions, uses the image props for media, and treats the summary as plain text. [Teaser presets](../src/components/teaser/teaser.docs.js)
 
-All five styles support both layouts. Inline can now place media beside the copy at 40 rem of teaser width. Spotlight uses the inverse variation of the surrounding theme.
+All five styles support both layouts. Inline can place media beside the copy at 40 rem of teaser width. Postcard now takes the inverse surface and gives plain photos a diagonal edge. Spotlight uses a raised panel in the surrounding theme and overlaps plain photos. Check any theme overrides written for the earlier Postcard and Spotlight surfaces.
+
+For Event, pass `teaser__date: { datetime, label }`. Remove `month` and `day` from prerelease integrations and supply one full localized date in `label`. The visible date now follows the heading and falls back to `datetime` when the label is missing. Replace any styling for the removed `.teaser__date-month`, `.teaser__date-day`, or `.teaser__date-label` selectors with `.teaser__date`.
+
+Update selectors that targeted CTA labels, downloads, or link lists as direct children of `.teaser__content`. They now sit inside `.teaser__actions` when present.
 
 ### Media Box
 

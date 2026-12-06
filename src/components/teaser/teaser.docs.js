@@ -36,7 +36,7 @@ Use Media Box when a heading and introduction should sit above an image, video, 
 
 ## Anatomy & composition
 
-The teaser contains optional media, an overline, a heading, a subheading, a short summary, metadata, and optional actions. Compose it inside a grid column or layout wrapper. Use the media slot for unlinked media and the summary slot for formatted text. Both slots keep their own formatting.
+The teaser contains optional media, an overline, a heading, an event date, a subheading, a short summary, metadata, and optional actions. The actions group holds any CTA labels, download link, and contact links in that order. Compose the teaser inside a grid column or layout wrapper. Use the media slot for unlinked media and the summary slot for formatted text. Both slots keep their own formatting.
 
 ## Variants
 
@@ -44,19 +44,19 @@ Every style works with both layouts. Stacked puts media above the copy. Inline p
 
 | Style | Treatment |
 | --- | --- |
-| Minimal | A transparent preview with no frame. |
-| Framed | A quiet outline with inset media and copy. |
-| Card | A raised surface with a soft shadow and media flush to its outer edges. |
-| Postcard | A tinted surface with a thick top accent, tighter corners, and an emphasized overline. |
-| Spotlight | An inverse-theme surface with a larger heading, inset media, and more space between the regions. |
+| Minimal | An editorial layout with a kicker rule before the overline. Inline previews and Result teasers have a divider below the copy. |
+| Framed | A square gallery frame with an inset hairline. Landscape and square images reach the hairline. Portrait and circle images sit inside the mat. |
+| Card | One raised tile with flush media and a divided action area at the bottom. A circle sits on a banner with an inverse surface and a glow. |
+| Postcard | An inverse surface with a diagonal where a plain photo meets the copy. Circle and text-only teasers use a glow. |
+| Spotlight | A raised copy panel with a top accent and a glow. It overlaps a plain photo, while a circle portrait rests over the panel's top edge. |
 
-Use \`teaser__preset\` to set content and layout defaults. Choose any frame with \`teaser__style\`.
+Use \`teaser__preset\` to set content and layout defaults. Choose any treatment with \`teaser__style\`.
 
 In Storybook, find the presets under **Components → Teaser → Examples**. Each example uses the Card style and lets you change the theme and its light or dark variation.
 
 | Preset | When to use it |
 | --- | --- |
-| Event | Preview an event with a date badge and metadata for the time and place. Set \`teaser__date\` and use the optional \`icon\` on each \`teaser__meta\` item. |
+| Event | Preview an event with a date below its heading. Supply \`teaser__date.datetime\` and a full \`teaser__date.label\`. Use metadata for the time and place. |
 | Publication | Preview a report or book. The cover defaults to portrait. Use \`teaser__file\` for a separate download link. |
 | Navigation | Link a short card to a single destination. Its heading gets an arrow and its entire surface follows the link. |
 | Profile | Introduce a person with a circular portrait, their role in \`teaser__subheading\`, and contact actions in \`teaser__links\`. |
@@ -68,22 +68,26 @@ A linked heading adds one tab stop. Each independent download or contact link ad
 
 Navigation has only the heading link. Its clickable area fills the card and the focus ring surrounds the card. Navigation omits independent actions, uses the image props for media, and displays summary text as plain text. Visible CTA cues describe the heading’s destination and stay outside the tab order. Links work with Enter and without JavaScript.
 
-The Event badge uses a \`<time>\` element with a machine-readable date. Its visible month and day are hidden from assistive technology, which reads the full date label. Metadata icons are decorative.
+Heading links use the heading's type and placement to identify the destination. Hover and focus use the link color, and keyboard focus keeps the kit's visible outline. Download and contact links keep their underlines.
+
+The Event date is visible text in a \`<time>\` element and is read as shown. Metadata icons are decorative.
 
 ### Testing checklist
 
 - Tab through a collection. Check for one stop at each linked heading and one more for each independent action.
 - Tab to a Navigation card and verify the focus ring surrounds it. Click its padding or summary and confirm the heading destination opens.
 - With a screen reader, check the full event date, the download name and file details, and contact links that include the person’s name.
-- At 400% zoom, verify title, body, and media fit without overlap.
-- Check contrast for text and focus indicators for each variant in light and dark themes.
+- At 400% zoom, verify that the copy reflows and stays readable.
+- Check text contrast across the glow and on Postcard's inverse surface in light and dark themes.
+- With forced colors, check the outline around each raised surface. With reduced motion, hover over a Navigation teaser and verify that it stays in place.
 
 ## Content guidelines
 
 Name the destination in the heading and use the summary to explain what someone will find there. Supply metadata as label and value pairs. Up to two optional CTA labels can reinforce the heading destination visually.
 
 - Keep a Navigation summary short.
-- For an Event, provide an ISO \`datetime\` and format the badge's \`month\`, \`day\`, and full \`label\` for the same date, locale, and time zone. Put time and place in metadata.
+- For an Event, provide an ISO \`datetime\` and a full date \`label\` in the reader's locale and event time zone. If the label is omitted, the date displays the \`datetime\` value. Put time and place in metadata.
+- Keep the subject of a Postcard image away from the diagonal cut. Leave room along the bottom of a stacked Spotlight image or its inner edge in the inline layout for the raised panel. Publication covers, captioned or credited figures, and media slots keep their full edges.
 - For a Publication, give the report a descriptive heading and supply the file's type and formatted size. A download name can read “Download Annual report (PDF, 2.3 MB)”. Translate \`teaser__download_label\` when needed.
 - For a Profile, use clear contact text such as “Email” or “Call”. Teaser appends the person’s name when computing the link name.
 - For a Result, display the destination address as text with \`teaser__display_url\`. Use \`<mark>\` around matched terms in the summary slot.
@@ -100,7 +104,7 @@ Include \`'emulsify-ui-kit:teaser'\` with an isolated Twig context. Pass the hea
 
 Set \`teaser__image__src\` and \`teaser__image__alt\` for an image, or populate \`teaser__media_content\` with unlinked media. Populate \`teaser__summary_content\` with formatted text Drupal has processed through a text format. Set \`teaser__id\` to a unique, stable value if the wrapper needs an anchor.
 
-In preprocess, read the start date from a core datetime or daterange field, or a Smart Date field. Format the badge parts and the full label with the date formatter service for the content language and event time zone. Pass the ISO value and formatted strings in \`teaser__date\`.
+In preprocess, read the start date from a core datetime or daterange field, or a Smart Date field. Use the date formatter service to format one full label in the content language and event time zone. Pass the ISO value as \`teaser__date.datetime\` and the formatted string as \`teaser__date.label\`.
 
 For a publication, resolve the file entity's public URL and cast \`ByteSizeMarkup::create($file->getSize(), $langcode)\` to a string for \`teaser__file.size\`. The older \`format_size()\` helper was removed in Drupal 11. Pass the translated download label as a string in \`teaser__download_label\`. [Drupal change record](https://www.drupal.org/node/2999981)
 
@@ -118,11 +122,13 @@ Map a queried post to its title, permalink, featured image, and processed summar
 }, with_context: false) }}
 \`\`\`
 
-Format an event timestamp in PHP with \`wp_date()\` in the event's time zone. Use an ISO format such as \`DATE_ATOM\` for \`datetime\`, \`M\` and \`j\` for the badge, and the site's date format for \`label\`. Use \`size_format($bytes, 1)\` for a publication's file size. Translate the download label in PHP and pass it with the file URL, type, and size. [Date formatting](https://developer.wordpress.org/reference/functions/wp_date/) · [File size formatting](https://developer.wordpress.org/reference/functions/size_format/)
+Format an event timestamp in PHP with \`wp_date()\` in the event's time zone. Use an ISO format such as \`DATE_ATOM\` for \`teaser__date.datetime\` and the site's date format for one full \`teaser__date.label\`. Use \`size_format($bytes, 1)\` for a publication's file size. Translate the download label in PHP and pass it with the file URL, type, and size. [Date formatting](https://developer.wordpress.org/reference/functions/wp_date/) · [File size formatting](https://developer.wordpress.org/reference/functions/size_format/)
 
 ## Theming
 
-The teaser uses the surrounding theme. Minimal is transparent, Framed uses the section background, Card uses a raised layer, and Postcard tints that layer. Spotlight uses the opposite variation of the same theme. Its outer focus ring uses the surrounding focus color. Customize the surface and borders with \`--teaser-background\`, \`--teaser-border-color\`, \`--teaser-accent-color\`, and \`--teaser-radius\`. Set \`--teaser-color\`, \`--teaser-padding\`, or \`--teaser-gap\` to adjust the text, inset, or gap.
+Minimal inherits the containing surface. Framed paints the theme's background inside the frame. Card raises the whole teaser one layer, and Spotlight raises the copy panel. Postcard uses the theme's inverse roles while its outer focus ring uses the surrounding theme's focus color.
+
+Set \`--teaser-glow\` to customize the decorative gradient or set it to \`none\` to remove it. The glow takes its color from the primary role of the surface. Check contrast across the gradient when changing it. Use \`--teaser-accent-color\` for Spotlight's top band. Customize surfaces and edges with \`--teaser-background\`, \`--teaser-border-color\`, and \`--teaser-radius\`. Use \`--teaser-color\`, \`--teaser-padding\`, and \`--teaser-gap\` for text color, inset and spacing.
 
 ${componentStyling('teaser')}
 
