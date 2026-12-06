@@ -12,6 +12,26 @@ Use a teaser to preview a single destination in a group of related items or on i
 Use Link Group when you need a flat list of CTA links with an optional navigation landmark.
 Use Media Box when a heading and introduction should sit above an image, video, or composed media.
 
+### When to use
+
+- Preview a linked event, article, or service with a heading and short summary.
+- Repeat the same preview structure for a collection of related destinations.
+- Add details such as a date or location when they help readers choose which destination to open.
+
+### When not to use
+
+- Use Link Group for several destinations that only need descriptive links.
+- Use Media Box to present an image or video for people to view on the page.
+- Use Text with Media for a section whose main content is formatted copy alongside media.
+
+### Choose between Teaser, Media Box and Text with Media
+
+| Need | Component |
+| --- | --- |
+| Preview one linked destination with a heading and short summary. | Teaser |
+| Present media below an introduction in its own section. | Media Box |
+| Place formatted copy beside or around an image or video. | Text with Media |
+
 ## Anatomy & composition
 
 The teaser contains optional media, an overline, a heading, a subheading, a short summary, metadata, and optional CTA labels. Compose it inside a grid column or layout wrapper. Use the media slot for unlinked media and the summary slot for formatted text.

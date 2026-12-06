@@ -14,6 +14,17 @@ Use Media Box when a heading and introduction should sit above an image, video, 
 Use Main Navigation when the primary navigation landmark needs nested links and a compact menu when the links run out of space.
 Use Social Navigation when the navigation landmark lists social profiles with text labels and decorative icons.
 
+### When to use
+
+- Group a few destinations for one task, such as applying, checking eligibility, and finding help.
+- Offer a flat list of shortcuts as compact buttons or full-width links.
+
+### When not to use
+
+- Use Teaser when one destination needs a preview with a heading and supporting copy.
+- Use Resource List for downloads that need dates, formats, or file sizes.
+- Use Main Navigation for a site's primary links with submenus.
+
 ## Anatomy & composition
 
 A labelled Link Group supplies its CTA list items to Base Navigation.

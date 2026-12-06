@@ -9,6 +9,17 @@ export default {
 
 Container sets the width, theme, and spacing for a page section. Use Cast Iron for neutral surfaces, Sea Salt for a quieter blue section, and Blue Plate for a feature with a soft blue surface in light mode or deep blue in dark mode. Pilot Light pairs a warm cream surface with orange accents in light and a navy surface with orange text in dark. Every theme comes in light and dark.
 
+### When to use
+
+- Give related content a shared maximum width, theme, and spacing.
+- Paint a section background across the available width while keeping the content on a readable line.
+- Place an introduction next to the content when there is room for both.
+
+### When not to use
+
+- Use Grid to arrange a collection of items in responsive columns.
+- Use a component's own width and theme options when it already supplies a section wrapper.
+
 ## Anatomy & composition
 
 The outer wrapper contains a prefix, an inner wrapper, and a suffix. The inner wrapper holds an optional introduction and the \`container__content\` block. Override \`container__intro__link\` to provide a custom introduction link. A CSS layer paints the optional texture behind the content.

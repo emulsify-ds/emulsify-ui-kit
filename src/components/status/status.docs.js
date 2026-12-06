@@ -11,6 +11,26 @@ Status displays feedback such as confirmations, warnings, and errors.
 
 Use Announcement when an editorial notice needs a heading, optional dismissal, and up to two CTA links.
 
+### When to use
+
+- Confirm that an operation finished, such as saving a preference.
+- Explain what went wrong when an operation fails and give a next step.
+- Announce a message that appears or changes while someone uses the page.
+
+### When not to use
+
+- Use Announcement for an editorial notice, such as a change in opening hours.
+- Use Callout to highlight an action people can take after reading a section.
+- Use Form Input for an error that applies to an individual field.
+
+### Choose between Announcement, Status and Callout
+
+| Need | Component |
+| --- | --- |
+| Tell visitors about an editorial update, such as a service change. | Announcement |
+| Report the result of an operation, such as a save confirmation or an error. | Status |
+| Give readers a clear next step with one or two prominent links. | Callout |
+
 ## Anatomy & composition
 
 Each group contains a visible type label, a decorative icon, and one or more messages. An optional dismiss action sits outside the live region.

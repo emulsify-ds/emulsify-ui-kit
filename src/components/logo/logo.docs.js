@@ -9,6 +9,16 @@ export default {
 
 Logo presents an organization's mark in a header, footer, or other branded area.
 
+### When to use
+
+- Display an organization's mark in a site header or footer.
+- Link the site logo to the home page when it serves as a navigation shortcut.
+
+### When not to use
+
+- Use Header for the complete page banner with navigation and optional search.
+- Use Image for editorial artwork that needs responsive sources, a caption, or credit.
+
 ## Anatomy & composition
 
 The component renders an image. A supplied destination wraps the image in a native link.

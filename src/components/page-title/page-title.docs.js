@@ -12,6 +12,16 @@ Page Title introduces a page with its primary heading and optional supporting co
 Use Hero when the introduction needs a display heading with a configurable level and a tall layout option.
 Use Banner when a section introduction needs independent copy alignment and a slot for a caption below its media.
 
+### When to use
+
+- Name a page with its main heading, such as the title of a service or resource.
+- Place breadcrumbs, a brief description, or an action alongside the page title.
+
+### When not to use
+
+- Use Heading for a subordinate section title within the page.
+- Use Hero for a large introduction with a tall layout or a background video.
+
 ## Anatomy & composition
 
 The optional breadcrumb trail appears above the heading. Add an overline before the heading and a subheading, formatted description, or up to two CTA links after it. A media slot accepts a composed image or video.

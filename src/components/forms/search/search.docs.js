@@ -9,6 +9,17 @@ export default {
 
 Search helps readers query the site from a named search landmark. Find it under Components → Forms → Search in Storybook.
 
+### When to use
+
+- Offer site-wide search from the page header.
+- Give a search across a collection, such as a library catalogue, a distinct landmark name.
+- Place a search form behind a labelled toggle when space is limited.
+
+### When not to use
+
+- Use Forms and Form Input for filters that combine a keyword with options such as date or category.
+- Use Main Navigation to offer direct routes to the main areas of a site.
+
 ## Anatomy & composition
 
 The form includes a search input with a native label and a CTA submit button. An optional disclosure button controls the form's visibility.

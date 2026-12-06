@@ -15,6 +15,27 @@ Use Link Group when you need a flat list of CTA links with an optional navigatio
 Use Text with Media when copy should sit alongside or wrap around a related image or video on wider containers.
 Use Callout when supporting copy leads to one or two prominent CTA links in a dedicated section.
 
+### When to use
+
+- Present an image or video on the page with an optional heading and introduction above it.
+- Give a media item a caption or credit that stays with it.
+- Present media supplied by a content field when it needs its own section.
+
+### When not to use
+
+- Use Image for a standalone picture that needs no section heading or introduction.
+- Use Gallery for a collection readers can browse or enlarge.
+- Use Text with Media when the copy should sit beside or wrap around the media.
+- Use Teaser when the heading and summary lead readers to another page.
+
+### Choose between Teaser, Media Box and Text with Media
+
+| Need | Component |
+| --- | --- |
+| Preview one linked destination with a heading and short summary. | Teaser |
+| Present media below an introduction in its own section. | Media Box |
+| Place formatted copy beside or around an image or video. | Text with Media |
+
 ## Anatomy & composition
 
 Pass responsive image props, video props, or complete media markup in the \`media_box__media_content\` slot. Image and Video handle their own captions and credits. Include any caption or credit within composed slot markup.

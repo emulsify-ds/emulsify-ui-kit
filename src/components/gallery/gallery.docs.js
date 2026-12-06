@@ -9,6 +9,18 @@ export default {
 
 Gallery presents a collection of images. Use Media Box for a single image or video that needs its own introduction and caption.
 
+### When to use
+
+- Show several images on the same subject, such as views of a venue.
+- Use the grid to let readers scan thumbnails and open a larger image.
+- Use the slider when readers should move through the images within one row.
+
+### When not to use
+
+- Use Media Box for one image or video with its own introduction and caption.
+- Use Teaser in a Grid when each item previews and links to a separate destination.
+- Use Table when readers need to compare data about the items.
+
 ## Anatomy & composition
 
 Gallery places its optional heading and introduction in a Container. Its Grid holds thumbnail buttons. Each button opens an Offcanvas modal with a larger image, caption, and credit rendered by Media Box.

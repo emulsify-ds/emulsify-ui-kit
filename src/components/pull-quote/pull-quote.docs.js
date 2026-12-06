@@ -9,6 +9,16 @@ export default {
 
 Use Pull Quote to highlight a short excerpt in its own section. Use a native \`<blockquote>\` inside Text for a quotation that belongs in the flow of a longer formatted field.
 
+### When to use
+
+- Highlight a short quote in its own section so readers can find it while scanning.
+- Credit a speaker by name and role, with an optional portrait or avatar.
+
+### When not to use
+
+- Use a block quotation within Text when the surrounding paragraphs establish its context.
+- Use Callout to draw attention to a next step with a link or button.
+
 ## Anatomy & composition
 
 Container supplies width, spacing, and theme around a figure. The figure holds a native \`<blockquote>\` and, when attribution has content, a caption. The caption presents the speaker's name and subtitle as text. HTML reserves \`<cite>\` for the title of a work. Use the attribution slot when the source calls for a title.

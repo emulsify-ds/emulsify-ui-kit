@@ -9,6 +9,16 @@ export default {
 
 Placeholder labels a sample region in a layout preview.
 
+### When to use
+
+- Show where unfinished content will sit when reviewing a page layout.
+- Label sample regions in a prototype so reviewers can recognize what each region will contain.
+
+### When not to use
+
+- Use actual content in a published page, such as Text for a finished introduction.
+- Use Status to communicate that a request is still running or a task has completed.
+
 ## Anatomy & composition
 
 A neutral wrapper provides the border and spacing. A text element labels the area.

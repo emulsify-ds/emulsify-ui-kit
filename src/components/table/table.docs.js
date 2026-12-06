@@ -12,6 +12,17 @@ Table presents data with relationships across rows and columns.
 Use Detail List when facts belong in a main content section as a description list with one or more values per label.
 Use Stats Group when a responsive grid should present several related metrics, each with its own label.
 
+### When to use
+
+- Let readers compare the same measurements across categories or time periods.
+- Show data that needs column or row headers, such as a schedule with locations and times.
+
+### When not to use
+
+- Use Detail List for a record with one or more values per label.
+- Use Stats Group to emphasize a few headline metrics.
+- Use Grid to arrange independent content cards in columns.
+
 ## Anatomy & composition
 
 An optional caption describes the table. The head, body, and foot contain rows of column headers, row headers, and data cells.

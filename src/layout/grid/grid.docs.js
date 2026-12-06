@@ -9,6 +9,16 @@ Grid arranges related items such as teasers or cards in responsive rows.
 
 Use the placement mixins \`grid-tracks()\` and \`grid-column()\` when distinct parts of one component need explicit spans or start tracks.
 
+### When to use
+
+- Arrange repeated items, such as cards in an event listing, in columns that adapt to the available space.
+- Feature one item by giving its column more width when the whole row fits.
+
+### When not to use
+
+- Use the Base placement mixins when distinct parts need individual spans or starting tracks.
+- Use Table when each row and column has a shared meaning readers use to compare data.
+
 ## Anatomy & composition
 
 The wrapper establishes a query container. The inner grid contains one item

@@ -11,6 +11,18 @@ A CTA presents a named action or destination with an optional decorative icon.
 
 Use a plain link for a text reference that leads to a destination from within a sentence.
 
+### When to use
+
+- Highlight a standalone link to a destination, such as an application page.
+- Use a button to perform an action on the current page, such as submitting a form.
+- Use a disclosure button when readers can open or close one existing region.
+
+### When not to use
+
+- Use a plain link for a destination mentioned within a sentence.
+- Use Link Group when readers need a list of related destinations.
+- Use Accordion when several headings each open their own panel.
+
 ## Anatomy & composition
 
 Use \`cta__text\` for the label or fill the \`cta__content\` slot with custom label markup. Pass an icon name in \`cta__icon\` and set \`cta__icon_position\` to \`left\` or \`right\`.

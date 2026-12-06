@@ -12,6 +12,16 @@ Social Navigation links to an organization's social media profiles.
 Use Main Navigation when the primary navigation landmark needs nested links and a compact menu when the links run out of space.
 Use Link Group when you need a flat list of CTA links with an optional navigation landmark.
 
+### When to use
+
+- Group an organization's social profiles in a named navigation landmark.
+- Show the destination names alongside decorative platform icons in a footer or contact page.
+
+### When not to use
+
+- Use Main Navigation for the site's primary destinations.
+- Use Link Group for related links that lead to general resources.
+
 ## Anatomy & composition
 
 Social Navigation supplies its profile link items to Base Navigation.

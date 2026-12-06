@@ -11,6 +11,26 @@ Use Announcement for a short editorial notice such as a schedule change or tempo
 
 Use Status when feedback from an operation belongs in a \`status\` or \`alert\` live region.
 
+### When to use
+
+- Tell visitors about a short-term change, such as a library closing early.
+- Give an editorial notice its own heading and a link to more details.
+- Offer a close button when visitors can safely dismiss the message for their current visit.
+
+### When not to use
+
+- Use Status to report whether an action succeeded or failed.
+- Use Callout for an ongoing action, such as applying for a library card.
+- Keep permanent instructions in Text so visitors can find them again.
+
+### Choose between Announcement, Status and Callout
+
+| Need | Component |
+| --- | --- |
+| Tell visitors about an editorial update, such as a service change. | Announcement |
+| Report the result of an operation, such as a save confirmation or an error. | Status |
+| Give readers a clear next step with one or two prominent links. | Callout |
+
 ## Anatomy & composition
 
 The outer Container section holds the band background, border, and optional anchor. Its inner Announcement block holds a circular icon tile, a heading and plain-text message, up to two CTA links, and an optional close button. The first link uses the primary CTA style and the second uses the secondary style. The close button uses the clean CTA style with a decorative \`xmark\` icon and a visually hidden label.

@@ -11,6 +11,16 @@ Breadcrumbs show the current page's location in the site hierarchy.
 
 Use Pager for links between pages of search results or other ordered collections.
 
+### When to use
+
+- Show how a page sits beneath several levels of a site, such as Home, Services, and Libraries.
+- Give readers direct links back to the parent sections of a deeply nested page.
+
+### When not to use
+
+- Use Pager for movement between pages of search results.
+- Use Main Navigation to link to the site's main areas from across the site.
+
 ## Anatomy & composition
 
 Breadcrumbs supplies its ordered list items to Base Navigation.

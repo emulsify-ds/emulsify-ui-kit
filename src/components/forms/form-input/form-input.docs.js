@@ -9,6 +9,17 @@ export default {
 
 Form Input renders a labelled native control or choice group. Use Forms to place controls and actions in a form that can submit. Browse each field family in the Form Inputs stories.
 
+### When to use
+
+- Collect a single value with a field that has a label, help text, and an error message.
+- Offer a labelled set of choices, such as delivery methods or communication preferences.
+- Let people search a long select list, such as a list of office locations.
+
+### When not to use
+
+- Use Forms to group several fields with submit and reset actions.
+- Use Search for a site query with its own search landmark and submit button.
+
 ## Anatomy & composition
 
 The wrapper contains the input, its label or legend, and any help text or error message. Email, password, telephone, URL, search, number, date, and time fields have a type icon. Date and time fields share the text field height. When the enhancement attaches, the calendar or clock icon becomes the button that opens the themed picker. Checkboxes and switches place their label after the control.

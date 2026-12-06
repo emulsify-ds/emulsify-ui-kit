@@ -9,6 +9,18 @@ export default {
 
 Text presents a complete formatted field inside a section container.
 
+### When to use
+
+- Render a complete editorial field that includes paragraphs, headings, or lists.
+- Give formatted copy its own section width and theme.
+- Place a quotation in the flow of an article when readers need the surrounding context.
+
+### When not to use
+
+- Use Heading for a standalone section title at a chosen level.
+- Use Text with Media for a section that arranges copy beside an image or video.
+- Use Code when a literal snippet needs to preserve indentation and line breaks.
+
 ## Anatomy & composition
 
 Pass processed markup through \`text__content\` or fill \`text__formatted_content\`. The wrapper supports ordinary headings, paragraphs, lists, quotations, and other HTML text elements.

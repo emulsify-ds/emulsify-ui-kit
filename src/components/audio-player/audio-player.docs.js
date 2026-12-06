@@ -12,6 +12,18 @@ Use Audio Player for an on-demand recording with a seekable waveform and native 
 Use Video when viewers need native video controls and optional caption tracks or a dedicated embedded video player.
 Use Embed when a third-party widget needs a responsive titled iframe or trusted composed markup with an optional caption.
 
+### When to use
+
+- Publish a recording that listeners can start and replay on demand.
+- Offer waveform seeking when listeners may want to jump to a point in a recording.
+- Offer a transcript beside a recording when it includes speech or other meaningful sound.
+
+### When not to use
+
+- Use Video when readers need to see moving images as well as hear sound.
+- Use Embed for a trusted third-party player or widget supplied as an iframe.
+- Use native audio controls if a long recording makes downloading and decoding the full waveform impractical.
+
 ## Anatomy & composition
 
 The native audio element holds the sources in playback preference order. With JavaScript, the waveform and optional playback button take its place. The optional info row shows the recording's details and elapsed and total time. The transcript link sits beneath the player and remains available independently of playback.

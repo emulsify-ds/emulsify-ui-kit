@@ -12,6 +12,18 @@ Use Banner for a section introduction that pairs a copy panel and up to two acti
 Use Page Title when the page needs its primary \`h1\` with a place for optional breadcrumbs above it.
 Use Hero when the introduction needs a display heading with a configurable level and a tall layout option.
 
+### When to use
+
+- Introduce a section with a short heading, a related image or video, and up to two actions.
+- Use Color Block when an informative image or video needs to sit beside the introduction.
+- Use Overlay when decorative media can crop behind a short panel without losing useful information.
+
+### When not to use
+
+- Use Page Title when the page needs a primary heading with optional breadcrumbs.
+- Use Hero when an introduction needs a display heading and a tall layout option.
+- Use Text with Media when several paragraphs belong alongside the image or video.
+
 ## Anatomy & composition
 
 The copy panel holds the overline, heading, supporting text, and actions. In Color Block, media takes about two-thirds of the row on wider sections. The media slot accepts composed markup, and the caption slot supplies a figure caption for that media. In Overlay, a built-in image or native video covers the outer Container edge to edge, with the texture over it. The copy panel and any caption stay within the Container's inner width. The caption has its own solid background.

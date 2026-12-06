@@ -9,6 +9,17 @@ export default {
 
 Tags label related topics. A tag can also link to a page or filtered list for its topic.
 
+### When to use
+
+- Show the topics assigned to an article or event.
+- Link a topic label to a page that lists related content.
+
+### When not to use
+
+- Use Form Input when people need to enter or select their own tags.
+- Use Status for feedback after a task, such as a confirmation that an update was saved.
+- Use CTA for a next step that needs a prominent button or link.
+
 ## Anatomy & composition
 
 The component renders an unordered list. Each item contains a text label or a link. Use the \`tags__items_content\` slot to supply composed list items.

@@ -13,6 +13,26 @@ Use Media Box when a heading and introduction should sit above an image, video, 
 Use Callout when supporting copy leads to one or two prominent CTA links in a dedicated section.
 Use Hero to introduce the page with its primary heading and optional media.
 
+### When to use
+
+- Pair formatted copy with a related image or video in the same section.
+- Use Text Wrap when several paragraphs can flow beside and below the media.
+- Use Spotlight for a short copy panel beside a prominent image or video.
+
+### When not to use
+
+- Use Media Box when the full introduction should sit above the media.
+- Use Teaser for a short preview that leads to another page.
+- Use Callout when the section's purpose is to give readers one or two actions.
+
+### Choose between Teaser, Media Box and Text with Media
+
+| Need | Component |
+| --- | --- |
+| Preview one linked destination with a heading and short summary. | Teaser |
+| Present media below an introduction in its own section. | Media Box |
+| Place formatted copy beside or around an image or video. | Text with Media |
+
 ## Anatomy & composition
 
 The header contains the optional overline and heading. The media follows, and the body contains the formatted copy and up to two actions. This source order is the same for every display. Select Image or Video with \`text_with_media__media_type\`, or pass composed media through \`text_with_media__media_content\` to replace the built-in media. Captions and credits render with their media in a figure.
