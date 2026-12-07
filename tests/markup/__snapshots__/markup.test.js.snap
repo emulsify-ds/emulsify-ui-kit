@@ -11276,8 +11276,10 @@ exports[`Examples/Basic basic 1`] = `
                 <img
                   alt="Emulsify UI Kit home"
                   class="image logo__image"
+                  height="60"
                   loading="eager"
                   src="assets/images/logo-text.svg"
+                  width="175"
                 />
               </a>
             </div>
@@ -12053,8 +12055,10 @@ exports[`Examples/Basic basic 1`] = `
               <img
                 alt=""
                 class="image"
+                height="451"
                 loading="lazy"
                 src="assets/images/example/basic-camera-image.png"
+                width="847"
               />
               <h2
                 class="heading"
@@ -14018,8 +14022,10 @@ exports[`Examples/Home home 1`] = `
                 <img
                   alt="Emulsify UI Kit home"
                   class="image logo__image"
+                  height="60"
                   loading="eager"
                   src="assets/images/logo-text.svg"
+                  width="175"
                 />
               </a>
             </div>
