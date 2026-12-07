@@ -50763,6 +50763,609 @@ exports[`src/components/footer/footer.component.yml schema args 1`] = `
 </DocumentFragment>
 `;
 
+exports[`src/components/forms/error-summary/error-summary.component.yml CMS attributes 1`] = `
+<DocumentFragment>
+  <section
+    aria-labelledby="cms-region-heading"
+    class="contextual-region error-summary js-error-summary"
+    data-cms-region="provided"
+    data-error-summary-focus="true"
+    id="cms-region"
+    tabindex="-1"
+  >
+    <div
+      class="error-summary__header"
+    >
+      <svg
+        aria-hidden="true"
+        class="error-summary__icon icon"
+        focusable="false"
+        viewBox="0 -960 960 960"
+      >
+        <path
+          d="M480-280q17 0 28.5-11.5T520-320q0-17-11.5-28.5T480-360q-17 0-28.5 11.5T440-320q0 17 11.5 28.5T480-280Zm-40-160h80v-240h-80v240Zm40 360q-83 0-156-31.5T197-197q-54-54-85.5-127T80-480q0-83 31.5-156T197-763q54-54 127-85.5T480-880q83 0 156 31.5T763-763q54 54 85.5 127T880-480q0 83-31.5 156T763-197q-54 54-127 85.5T480-80Zm0-80q134 0 227-93t93-227q0-134-93-227t-227-93q-134 0-227 93t-93 227q0 134 93 227t227 93Zm0-320Z"
+        />
+      </svg>
+      <h2
+        class="error-summary__heading error-summary__heading--h3 heading"
+        data-heading-style="h3"
+        id="cms-region-heading"
+      >
+        There is a problem
+      </h2>
+    </div>
+    <ul
+      class="error-summary__list"
+    >
+      <li>
+        <a
+          class="error-summary__link js-error-summary__link"
+          href="#error-summary-email"
+        >
+          Enter an email address in the format name@example.com.
+        </a>
+      </li>
+      <li>
+        <a
+          class="error-summary__link js-error-summary__link"
+          href="#error-summary-session"
+        >
+          Choose a workshop session.
+        </a>
+      </li>
+      <li>
+        <a
+          class="error-summary__link js-error-summary__link"
+          href="#error-summary-topics"
+        >
+          Add at least one topic.
+        </a>
+      </li>
+    </ul>
+  </section>
+</DocumentFragment>
+`;
+
+exports[`src/components/forms/error-summary/error-summary.component.yml base_class = renamed 1`] = `
+<DocumentFragment>
+  <section
+    aria-label="There is a problem"
+    class="js-error-summary renamed"
+    data-error-summary-focus="true"
+    tabindex="-1"
+  >
+    <div
+      class="renamed__header"
+    >
+      <svg
+        aria-hidden="true"
+        class="icon renamed__icon"
+        focusable="false"
+        viewBox="0 -960 960 960"
+      >
+        <path
+          d="M480-280q17 0 28.5-11.5T520-320q0-17-11.5-28.5T480-360q-17 0-28.5 11.5T440-320q0 17 11.5 28.5T480-280Zm-40-160h80v-240h-80v240Zm40 360q-83 0-156-31.5T197-197q-54-54-85.5-127T80-480q0-83 31.5-156T197-763q54-54 127-85.5T480-880q83 0 156 31.5T763-763q54 54 85.5 127T880-480q0 83-31.5 156T763-197q-54 54-127 85.5T480-80Zm0-80q134 0 227-93t93-227q0-134-93-227t-227-93q-134 0-227 93t-93 227q0 134 93 227t227 93Zm0-320Z"
+        />
+      </svg>
+      <h2
+        class="heading renamed__heading renamed__heading--h3"
+        data-heading-style="h3"
+      >
+        There is a problem
+      </h2>
+    </div>
+    <ul
+      class="renamed__list"
+    >
+      <li>
+        <a
+          class="js-error-summary__link renamed__link"
+          href="#error-summary-email"
+        >
+          Enter an email address in the format name@example.com.
+        </a>
+      </li>
+      <li>
+        <a
+          class="js-error-summary__link renamed__link"
+          href="#error-summary-session"
+        >
+          Choose a workshop session.
+        </a>
+      </li>
+      <li>
+        <a
+          class="js-error-summary__link renamed__link"
+          href="#error-summary-topics"
+        >
+          Add at least one topic.
+        </a>
+      </li>
+    </ul>
+  </section>
+</DocumentFragment>
+`;
+
+exports[`src/components/forms/error-summary/error-summary.component.yml blockname = parent 1`] = `
+<DocumentFragment>
+  <section
+    aria-label="There is a problem"
+    class="error-summary js-error-summary parent__error-summary"
+    data-error-summary-focus="true"
+    tabindex="-1"
+  >
+    <div
+      class="error-summary__header"
+    >
+      <svg
+        aria-hidden="true"
+        class="error-summary__icon icon"
+        focusable="false"
+        viewBox="0 -960 960 960"
+      >
+        <path
+          d="M480-280q17 0 28.5-11.5T520-320q0-17-11.5-28.5T480-360q-17 0-28.5 11.5T440-320q0 17 11.5 28.5T480-280Zm-40-160h80v-240h-80v240Zm40 360q-83 0-156-31.5T197-197q-54-54-85.5-127T80-480q0-83 31.5-156T197-763q54-54 127-85.5T480-880q83 0 156 31.5T763-763q54 54 85.5 127T880-480q0 83-31.5 156T763-197q-54 54-127 85.5T480-80Zm0-80q134 0 227-93t93-227q0-134-93-227t-227-93q-134 0-227 93t-93 227q0 134 93 227t227 93Zm0-320Z"
+        />
+      </svg>
+      <h2
+        class="error-summary__heading error-summary__heading--h3 heading"
+        data-heading-style="h3"
+      >
+        There is a problem
+      </h2>
+    </div>
+    <ul
+      class="error-summary__list"
+    >
+      <li>
+        <a
+          class="error-summary__link js-error-summary__link"
+          href="#error-summary-email"
+        >
+          Enter an email address in the format name@example.com.
+        </a>
+      </li>
+      <li>
+        <a
+          class="error-summary__link js-error-summary__link"
+          href="#error-summary-session"
+        >
+          Choose a workshop session.
+        </a>
+      </li>
+      <li>
+        <a
+          class="error-summary__link js-error-summary__link"
+          href="#error-summary-topics"
+        >
+          Add at least one topic.
+        </a>
+      </li>
+    </ul>
+  </section>
+</DocumentFragment>
+`;
+
+exports[`src/components/forms/error-summary/error-summary.component.yml error_summary__heading_level = 2 1`] = `
+<DocumentFragment>
+  <section
+    aria-label="There is a problem"
+    class="error-summary js-error-summary"
+    data-error-summary-focus="true"
+    tabindex="-1"
+  >
+    <div
+      class="error-summary__header"
+    >
+      <svg
+        aria-hidden="true"
+        class="error-summary__icon icon"
+        focusable="false"
+        viewBox="0 -960 960 960"
+      >
+        <path
+          d="M480-280q17 0 28.5-11.5T520-320q0-17-11.5-28.5T480-360q-17 0-28.5 11.5T440-320q0 17 11.5 28.5T480-280Zm-40-160h80v-240h-80v240Zm40 360q-83 0-156-31.5T197-197q-54-54-85.5-127T80-480q0-83 31.5-156T197-763q54-54 127-85.5T480-880q83 0 156 31.5T763-763q54 54 85.5 127T880-480q0 83-31.5 156T763-197q-54 54-127 85.5T480-80Zm0-80q134 0 227-93t93-227q0-134-93-227t-227-93q-134 0-227 93t-93 227q0 134 93 227t227 93Zm0-320Z"
+        />
+      </svg>
+      <h2
+        class="error-summary__heading error-summary__heading--h3 heading"
+        data-heading-style="h3"
+      >
+        There is a problem
+      </h2>
+    </div>
+    <ul
+      class="error-summary__list"
+    >
+      <li>
+        <a
+          class="error-summary__link js-error-summary__link"
+          href="#error-summary-email"
+        >
+          Enter an email address in the format name@example.com.
+        </a>
+      </li>
+      <li>
+        <a
+          class="error-summary__link js-error-summary__link"
+          href="#error-summary-session"
+        >
+          Choose a workshop session.
+        </a>
+      </li>
+      <li>
+        <a
+          class="error-summary__link js-error-summary__link"
+          href="#error-summary-topics"
+        >
+          Add at least one topic.
+        </a>
+      </li>
+    </ul>
+  </section>
+</DocumentFragment>
+`;
+
+exports[`src/components/forms/error-summary/error-summary.component.yml error_summary__heading_level = 3 1`] = `
+<DocumentFragment>
+  <section
+    aria-label="There is a problem"
+    class="error-summary js-error-summary"
+    data-error-summary-focus="true"
+    tabindex="-1"
+  >
+    <div
+      class="error-summary__header"
+    >
+      <svg
+        aria-hidden="true"
+        class="error-summary__icon icon"
+        focusable="false"
+        viewBox="0 -960 960 960"
+      >
+        <path
+          d="M480-280q17 0 28.5-11.5T520-320q0-17-11.5-28.5T480-360q-17 0-28.5 11.5T440-320q0 17 11.5 28.5T480-280Zm-40-160h80v-240h-80v240Zm40 360q-83 0-156-31.5T197-197q-54-54-85.5-127T80-480q0-83 31.5-156T197-763q54-54 127-85.5T480-880q83 0 156 31.5T763-763q54 54 85.5 127T880-480q0 83-31.5 156T763-197q-54 54-127 85.5T480-80Zm0-80q134 0 227-93t93-227q0-134-93-227t-227-93q-134 0-227 93t-93 227q0 134 93 227t227 93Zm0-320Z"
+        />
+      </svg>
+      <h3
+        class="error-summary__heading error-summary__heading--h3 heading"
+        data-heading-style="h3"
+      >
+        There is a problem
+      </h3>
+    </div>
+    <ul
+      class="error-summary__list"
+    >
+      <li>
+        <a
+          class="error-summary__link js-error-summary__link"
+          href="#error-summary-email"
+        >
+          Enter an email address in the format name@example.com.
+        </a>
+      </li>
+      <li>
+        <a
+          class="error-summary__link js-error-summary__link"
+          href="#error-summary-session"
+        >
+          Choose a workshop session.
+        </a>
+      </li>
+      <li>
+        <a
+          class="error-summary__link js-error-summary__link"
+          href="#error-summary-topics"
+        >
+          Add at least one topic.
+        </a>
+      </li>
+    </ul>
+  </section>
+</DocumentFragment>
+`;
+
+exports[`src/components/forms/error-summary/error-summary.component.yml error_summary__heading_level = 4 1`] = `
+<DocumentFragment>
+  <section
+    aria-label="There is a problem"
+    class="error-summary js-error-summary"
+    data-error-summary-focus="true"
+    tabindex="-1"
+  >
+    <div
+      class="error-summary__header"
+    >
+      <svg
+        aria-hidden="true"
+        class="error-summary__icon icon"
+        focusable="false"
+        viewBox="0 -960 960 960"
+      >
+        <path
+          d="M480-280q17 0 28.5-11.5T520-320q0-17-11.5-28.5T480-360q-17 0-28.5 11.5T440-320q0 17 11.5 28.5T480-280Zm-40-160h80v-240h-80v240Zm40 360q-83 0-156-31.5T197-197q-54-54-85.5-127T80-480q0-83 31.5-156T197-763q54-54 127-85.5T480-880q83 0 156 31.5T763-763q54 54 85.5 127T880-480q0 83-31.5 156T763-197q-54 54-127 85.5T480-80Zm0-80q134 0 227-93t93-227q0-134-93-227t-227-93q-134 0-227 93t-93 227q0 134 93 227t227 93Zm0-320Z"
+        />
+      </svg>
+      <h4
+        class="error-summary__heading error-summary__heading--h3 heading"
+        data-heading-style="h3"
+      >
+        There is a problem
+      </h4>
+    </div>
+    <ul
+      class="error-summary__list"
+    >
+      <li>
+        <a
+          class="error-summary__link js-error-summary__link"
+          href="#error-summary-email"
+        >
+          Enter an email address in the format name@example.com.
+        </a>
+      </li>
+      <li>
+        <a
+          class="error-summary__link js-error-summary__link"
+          href="#error-summary-session"
+        >
+          Choose a workshop session.
+        </a>
+      </li>
+      <li>
+        <a
+          class="error-summary__link js-error-summary__link"
+          href="#error-summary-topics"
+        >
+          Add at least one topic.
+        </a>
+      </li>
+    </ul>
+  </section>
+</DocumentFragment>
+`;
+
+exports[`src/components/forms/error-summary/error-summary.component.yml error_summary__heading_level = 5 1`] = `
+<DocumentFragment>
+  <section
+    aria-label="There is a problem"
+    class="error-summary js-error-summary"
+    data-error-summary-focus="true"
+    tabindex="-1"
+  >
+    <div
+      class="error-summary__header"
+    >
+      <svg
+        aria-hidden="true"
+        class="error-summary__icon icon"
+        focusable="false"
+        viewBox="0 -960 960 960"
+      >
+        <path
+          d="M480-280q17 0 28.5-11.5T520-320q0-17-11.5-28.5T480-360q-17 0-28.5 11.5T440-320q0 17 11.5 28.5T480-280Zm-40-160h80v-240h-80v240Zm40 360q-83 0-156-31.5T197-197q-54-54-85.5-127T80-480q0-83 31.5-156T197-763q54-54 127-85.5T480-880q83 0 156 31.5T763-763q54 54 85.5 127T880-480q0 83-31.5 156T763-197q-54 54-127 85.5T480-80Zm0-80q134 0 227-93t93-227q0-134-93-227t-227-93q-134 0-227 93t-93 227q0 134 93 227t227 93Zm0-320Z"
+        />
+      </svg>
+      <h5
+        class="error-summary__heading error-summary__heading--h3 heading"
+        data-heading-style="h3"
+      >
+        There is a problem
+      </h5>
+    </div>
+    <ul
+      class="error-summary__list"
+    >
+      <li>
+        <a
+          class="error-summary__link js-error-summary__link"
+          href="#error-summary-email"
+        >
+          Enter an email address in the format name@example.com.
+        </a>
+      </li>
+      <li>
+        <a
+          class="error-summary__link js-error-summary__link"
+          href="#error-summary-session"
+        >
+          Choose a workshop session.
+        </a>
+      </li>
+      <li>
+        <a
+          class="error-summary__link js-error-summary__link"
+          href="#error-summary-topics"
+        >
+          Add at least one topic.
+        </a>
+      </li>
+    </ul>
+  </section>
+</DocumentFragment>
+`;
+
+exports[`src/components/forms/error-summary/error-summary.component.yml error_summary__heading_level = 6 1`] = `
+<DocumentFragment>
+  <section
+    aria-label="There is a problem"
+    class="error-summary js-error-summary"
+    data-error-summary-focus="true"
+    tabindex="-1"
+  >
+    <div
+      class="error-summary__header"
+    >
+      <svg
+        aria-hidden="true"
+        class="error-summary__icon icon"
+        focusable="false"
+        viewBox="0 -960 960 960"
+      >
+        <path
+          d="M480-280q17 0 28.5-11.5T520-320q0-17-11.5-28.5T480-360q-17 0-28.5 11.5T440-320q0 17 11.5 28.5T480-280Zm-40-160h80v-240h-80v240Zm40 360q-83 0-156-31.5T197-197q-54-54-85.5-127T80-480q0-83 31.5-156T197-763q54-54 127-85.5T480-880q83 0 156 31.5T763-763q54 54 85.5 127T880-480q0 83-31.5 156T763-197q-54 54-127 85.5T480-80Zm0-80q134 0 227-93t93-227q0-134-93-227t-227-93q-134 0-227 93t-93 227q0 134 93 227t227 93Zm0-320Z"
+        />
+      </svg>
+      <h6
+        class="error-summary__heading error-summary__heading--h3 heading"
+        data-heading-style="h3"
+      >
+        There is a problem
+      </h6>
+    </div>
+    <ul
+      class="error-summary__list"
+    >
+      <li>
+        <a
+          class="error-summary__link js-error-summary__link"
+          href="#error-summary-email"
+        >
+          Enter an email address in the format name@example.com.
+        </a>
+      </li>
+      <li>
+        <a
+          class="error-summary__link js-error-summary__link"
+          href="#error-summary-session"
+        >
+          Choose a workshop session.
+        </a>
+      </li>
+      <li>
+        <a
+          class="error-summary__link js-error-summary__link"
+          href="#error-summary-topics"
+        >
+          Add at least one topic.
+        </a>
+      </li>
+    </ul>
+  </section>
+</DocumentFragment>
+`;
+
+exports[`src/components/forms/error-summary/error-summary.component.yml error_summary__heading_level = null 1`] = `
+<DocumentFragment>
+  <section
+    aria-label="There is a problem"
+    class="error-summary js-error-summary"
+    data-error-summary-focus="true"
+    tabindex="-1"
+  >
+    <div
+      class="error-summary__header"
+    >
+      <svg
+        aria-hidden="true"
+        class="error-summary__icon icon"
+        focusable="false"
+        viewBox="0 -960 960 960"
+      >
+        <path
+          d="M480-280q17 0 28.5-11.5T520-320q0-17-11.5-28.5T480-360q-17 0-28.5 11.5T440-320q0 17 11.5 28.5T480-280Zm-40-160h80v-240h-80v240Zm40 360q-83 0-156-31.5T197-197q-54-54-85.5-127T80-480q0-83 31.5-156T197-763q54-54 127-85.5T480-880q83 0 156 31.5T763-763q54 54 85.5 127T880-480q0 83-31.5 156T763-197q-54 54-127 85.5T480-80Zm0-80q134 0 227-93t93-227q0-134-93-227t-227-93q-134 0-227 93t-93 227q0 134 93 227t227 93Zm0-320Z"
+        />
+      </svg>
+      <h2
+        class="error-summary__heading error-summary__heading--h3 heading"
+        data-heading-style="h3"
+      >
+        There is a problem
+      </h2>
+    </div>
+    <ul
+      class="error-summary__list"
+    >
+      <li>
+        <a
+          class="error-summary__link js-error-summary__link"
+          href="#error-summary-email"
+        >
+          Enter an email address in the format name@example.com.
+        </a>
+      </li>
+      <li>
+        <a
+          class="error-summary__link js-error-summary__link"
+          href="#error-summary-session"
+        >
+          Choose a workshop session.
+        </a>
+      </li>
+      <li>
+        <a
+          class="error-summary__link js-error-summary__link"
+          href="#error-summary-topics"
+        >
+          Add at least one topic.
+        </a>
+      </li>
+    </ul>
+  </section>
+</DocumentFragment>
+`;
+
+exports[`src/components/forms/error-summary/error-summary.component.yml schema args 1`] = `
+<DocumentFragment>
+  <section
+    aria-label="There is a problem"
+    class="error-summary js-error-summary"
+    data-error-summary-focus="true"
+    tabindex="-1"
+  >
+    <div
+      class="error-summary__header"
+    >
+      <svg
+        aria-hidden="true"
+        class="error-summary__icon icon"
+        focusable="false"
+        viewBox="0 -960 960 960"
+      >
+        <path
+          d="M480-280q17 0 28.5-11.5T520-320q0-17-11.5-28.5T480-360q-17 0-28.5 11.5T440-320q0 17 11.5 28.5T480-280Zm-40-160h80v-240h-80v240Zm40 360q-83 0-156-31.5T197-197q-54-54-85.5-127T80-480q0-83 31.5-156T197-763q54-54 127-85.5T480-880q83 0 156 31.5T763-763q54 54 85.5 127T880-480q0 83-31.5 156T763-197q-54 54-127 85.5T480-80Zm0-80q134 0 227-93t93-227q0-134-93-227t-227-93q-134 0-227 93t-93 227q0 134 93 227t227 93Zm0-320Z"
+        />
+      </svg>
+      <h2
+        class="error-summary__heading error-summary__heading--h3 heading"
+        data-heading-style="h3"
+      >
+        There is a problem
+      </h2>
+    </div>
+    <ul
+      class="error-summary__list"
+    >
+      <li>
+        <a
+          class="error-summary__link js-error-summary__link"
+          href="#error-summary-email"
+        >
+          Enter an email address in the format name@example.com.
+        </a>
+      </li>
+      <li>
+        <a
+          class="error-summary__link js-error-summary__link"
+          href="#error-summary-session"
+        >
+          Choose a workshop session.
+        </a>
+      </li>
+      <li>
+        <a
+          class="error-summary__link js-error-summary__link"
+          href="#error-summary-topics"
+        >
+          Add at least one topic.
+        </a>
+      </li>
+    </ul>
+  </section>
+</DocumentFragment>
+`;
+
 exports[`src/components/forms/form-input/form-input.component.yml CMS attributes 1`] = `
 <DocumentFragment>
   <div

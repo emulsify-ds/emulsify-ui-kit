@@ -11,6 +11,8 @@ export default {
 
 Forms supplies a native wrapper and shared control styles. The Kitchen Sink Form story demonstrates the controls together in a named form. Use Form Input to render an individual field or choice group. Use Search for a dedicated search landmark.
 
+Use [Error Summary](./?path=/docs/components-forms-error-summary--docs) at the top of a form returned with validation errors. Keep each field’s error and link to it from the summary.
+
 ### When to use
 
 - Group fields and a submit button for a task such as registering for an event.
@@ -30,6 +32,8 @@ The form wraps existing fields and actions in the \`forms__fields_content\` slot
 The Kitchen Sink covers text and date inputs, checkboxes, a switch, radio buttons, choice tiles, single and multiple selects, a range, a color swatch, files, and a textarea. It includes required, disabled, read-only, placeholder, and help states. The Validation messages fieldset previews two supplied errors and an advisory formatting warning. Open a Form Inputs story to compare individual controls and states.
 
 The Label styles fieldset shows a floating text label and a contained select label. Use Form Input’s Label Style control to compare these treatments with the above-label layout. Keep a consistent label treatment within a group of related fields.
+
+Turn on **Kitchen Sink Form Error Summary** to preview the form after a failed submission. Its two links move focus to the fields in the Validation messages group.
 
 ## Accessibility
 

@@ -11,6 +11,7 @@ import {
 } from '../../util/storybookContainerControls.js';
 import { loadFormInputIcons } from '../../util/storybookFormInputIcons.js';
 import ctaTwig from '../cta/cta.twig';
+import errorSummaryTwig from './error-summary/error-summary.twig';
 import fieldsetTwig from './_fieldset.twig';
 import formElementTwig from './_form-element.twig';
 import formLabelTwig from './_form-label.twig';
@@ -21,6 +22,7 @@ import schema from './forms.component.yml';
 import docs from './forms.docs.js';
 import formsTwig from './forms.twig';
 import './forms.js';
+import './error-summary/error-summary.js';
 import './form-input/form-input.js';
 
 const componentName = 'Kitchen Sink Form';
@@ -391,8 +393,17 @@ function renderAction(text, type, variant) {
   });
 }
 
-function renderKitchenSink() {
+function renderKitchenSink({ showErrorSummary }) {
   const heading = `<h2 id="${headingId}">The Kitchen Sink Form</h2>`;
+  const summary = showErrorSummary
+    ? errorSummaryTwig({
+        error_summary__id: 'kitchen-sink-errors',
+        error_summary__items: validationErrors.map(({ name, error }) => ({
+          message: error,
+          target: name,
+        })),
+      })
+    : '';
   const fields = fieldsets.map(renderFieldset).join('');
   const validation = renderFieldset({
     legend: 'Validation messages',
@@ -407,17 +418,36 @@ function renderKitchenSink() {
   return formsTwig({
     ...fixture,
     forms__attributes: { method: 'post', 'aria-labelledby': headingId },
-    forms__fields_content: heading + fields + validation + actions.join(' '),
+    forms__fields_content:
+      heading + summary + fields + validation + actions.join(' '),
   });
 }
 
 export default {
   title: 'Components/Forms/Kitchen Sink Form',
   tags: ['autodocs'],
-  parameters: { docs },
+  parameters: {
+    docs,
+    percy: {
+      additionalSnapshots: [
+        {
+          name: 'Components/Forms/Kitchen Sink Form: Error Summary',
+          args: { showErrorSummary: true },
+        },
+      ],
+    },
+  },
   render: renderTwig(withStorybookContainer(renderKitchenSink)),
-  args: { ...width.args, ...theme.args },
-  argTypes: { ...width.argTypes, ...theme.argTypes },
+  args: { ...width.args, ...theme.args, showErrorSummary: false },
+  argTypes: {
+    ...width.argTypes,
+    ...theme.argTypes,
+    showErrorSummary: {
+      name: 'Kitchen Sink Form Error Summary',
+      control: 'boolean',
+      table: { category: 'Behavior' },
+    },
+  },
 };
 
 export const KitchenSinkForm = {
