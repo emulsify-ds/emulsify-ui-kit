@@ -35,6 +35,10 @@ Disclosure wraps optional help in one native expandable section. Use Accordion w
 
 The native \`<details>\` holds a \`<summary>\` with a text label and decorative chevron, followed by the expandable body. The body formats trusted rich text from \`disclosure__content\` like Text. Content supplied through \`disclosure__body_content\` keeps its own styling. In Show More, the excerpt sits before the native disclosure and stays visible while the body opens and closes.
 
+| Markup input | Handling |
+| --- | --- |
+| \`disclosure__content\`, \`disclosure__excerpt\` | Rich text, formatted like Text. Pass a render array or sanitized markup marked safe; plain strings are escaped. |
+
 ## Variants
 
 - **Default** displays the summary text in both states.
@@ -75,16 +79,19 @@ Convert caller attributes to a plain map and translate supplied labels in the th
   disclosure__id: 'reference-number-help',
   disclosure__summary: 'Where to find your reference number'|t,
   disclosure__content: node.field_reference_help.processed,
+  disclosure__excerpt: content.field_help_excerpt,
 }, with_context: false) }}
 \`\`\`
 
-For an SDC render array, pass \`$attributes->toArray()\` in \`#props['disclosure__attributes']\` and the field's processed text as a string in \`#props['disclosure__content']\`. To compose other components inside Disclosure, pass their render arrays in \`#slots['disclosure__body_content']\`.
+For an SDC render array, pass \`$attributes->toArray()\` in \`#props['disclosure__attributes']\` and the rendered field or safe processed value in \`#props['disclosure__content']\`. To compose other components inside Disclosure, pass their render arrays in \`#slots['disclosure__body_content']\`.
 
 ### WordPress
 
-Pass a plain map for HTML attributes. Translate fixed text with the theme's text domain. Put processed post content or a WYSIWYG field in \`disclosure__content\`. Put rendered components in \`disclosure__body_content\`.
+Pass a plain map for HTML attributes. Translate fixed text with the theme's text domain. In PHP, use \`wp_kses_post()\` on the rendered post body and the WYSIWYG excerpt. Pass the results to Twig as \`body_html\` and \`excerpt_html\`, then capture each of them. Put rendered components in \`disclosure__body_content\`.
 
 \`\`\`twig
+{% set eligibility_intro %}{{ excerpt_html|raw }}{% endset %}
+{% set eligibility_body %}{{ body_html|raw }}{% endset %}
 {% include 'emulsify-ui-kit:disclosure' with {
   disclosure__id: 'eligibility',
   disclosure__style: 'show-more',
@@ -92,7 +99,7 @@ Pass a plain map for HTML attributes. Translate fixed text with the theme's text
   disclosure__more_label: __('Show more', 'textdomain'),
   disclosure__less_label: __('Show less', 'textdomain'),
   disclosure__excerpt: eligibility_intro,
-  disclosure__content: post.content,
+  disclosure__content: eligibility_body,
 } only %}
 \`\`\`
 

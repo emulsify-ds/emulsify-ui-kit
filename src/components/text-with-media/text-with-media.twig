@@ -3,9 +3,9 @@
  #
  # Props:
  # - text_with_media__overline: Short label displayed above the heading.
- # - text_with_media__heading: Text or rendered phrasing content for the section heading.
+ # - text_with_media__heading: Markup, not formatted. Pass a render array or sanitized markup marked safe; plain strings are escaped.
  # - text_with_media__heading_level: Semantic heading level within the page outline.
- # - text_with_media__text: Formatted text or a render array for the main copy.
+ # - text_with_media__text: Markup, not formatted. Pass a render array or sanitized markup marked safe; plain strings are escaped.
  # - text_with_media__ctas: Up to two links with labels and optional decorative icons.
  # - text_with_media__media_alignment: Side of the media on wider containers.
  # - text_with_media__focus: Use equal proportions or give the media or text more width.
@@ -27,7 +27,7 @@
  # - text_with_media__attributes: Additional HTML attributes for the outer container.
  #
  # Slots:
- # - text_with_media__media_content: Rendered media to use in place of the generated image or video.
+ # - text_with_media__media_content: Rendered media to use in place of the generated image or video. Not formatted.
  #}
 {% set text_with_media__base_class = text_with_media__base_class|default('text-with-media') %}
 {% set video = text_with_media__video|default({}) %}

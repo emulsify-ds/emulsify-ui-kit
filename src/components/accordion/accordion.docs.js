@@ -52,6 +52,10 @@ The Container supplies the section heading, introduction, width, and theme. In t
 
 Use \`accordion__text\` for the introduction, \`accordion__items[].content\` for each panel, or \`accordion__items_content\` for complete composed items. Their markup keeps its own formatting.
 
+| Markup input | Handling |
+| --- | --- |
+| \`accordion__text\`, \`accordion__items[].content\` | Markup, not formatted. Pass a render array or sanitized markup marked safe; plain strings are escaped. |
+
 ## Variants
 
 Set \`accordion__heading_level\` for the optional section heading and \`accordion__item__heading_level\` for the disclosure headings. The section defaults to level 2. Item headings default to one level below it, up to level 6, or to level 2 when there is no section heading. The item headings use the H5 type size at every semantic level.
@@ -85,6 +89,8 @@ To compose the items, pass rendered content in \`accordion__items_content\`. The
 
 ### Drupal
 
+Build \`faq_items\` with the rendered field or safe processed text for each panel’s \`content\` key. Pass the rendered introduction field separately.
+
 In a Drupal template, pass the CMS attributes as \`accordion__attributes: attributes.toArray()\` and isolate the component's context. Translate any supplied control labels in the integration.
 
 \`\`\`twig
@@ -92,6 +98,7 @@ In a Drupal template, pass the CMS attributes as \`accordion__attributes: attrib
   accordion__attributes: attributes.toArray(),
   accordion__id: 'event-faq',
   accordion__heading: 'Event questions'|t,
+  accordion__text: content.field_panels_intro,
   accordion__items: faq_items,
   accordion__show_controls: true,
   accordion__controls_label: 'Event questions controls'|t,
@@ -102,13 +109,22 @@ In a Drupal template, pass the CMS attributes as \`accordion__attributes: attrib
 
 ### WordPress
 
+In PHP, sanitize the introduction and each panel’s \`content\` with \`wp_kses_post()\`. Pass the results as \`intro_html\` and as the panel content in the item list, then capture each value in Twig.
+
 Map editor fields to a list of stable IDs, headings, and rendered panel content. [Load component behaviors in WordPress](https://github.com/emulsify-ds/emulsify-ui-kit#load-component-behaviors-outside-drupal)
 
 \`\`\`twig
+{% set panels = [] %}
+{% for item in faq_items %}
+  {% set panel %}{{ item.content|raw }}{% endset %}
+  {% set panels = panels|merge([item|merge({ content: panel })]) %}
+{% endfor %}
+{% set intro %}{{ intro_html|raw }}{% endset %}
 {{ include('emulsify-ui-kit:accordion', {
   accordion__id: 'event-faq',
   accordion__heading: __('Event questions', 'textdomain'),
-  accordion__items: faq_items,
+  accordion__text: intro,
+  accordion__items: panels,
   accordion__show_controls: true,
   accordion__controls_label: __('Event questions controls', 'textdomain'),
   accordion__expand_all_label: __('Expand all', 'textdomain'),

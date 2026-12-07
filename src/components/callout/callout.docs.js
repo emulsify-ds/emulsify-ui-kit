@@ -50,7 +50,11 @@ Use Media Box when a heading and introduction should sit above an image, video, 
 
 The section places an optional overline, heading, and supporting text before up to two CTAs.
 
-Pass trusted rich text through \`callout__text\` for Text formatting.
+Pass the rendered supporting copy through \`callout__text\`. The copy keeps its own formatting.
+
+| Markup input | Handling |
+| --- | --- |
+| \`callout__text\` | Markup, not formatted. Pass a render array or sanitized markup marked safe; plain strings are escaped. |
 
 ## Variants
 
@@ -84,6 +88,7 @@ Render \`callout\` with the consuming theme's SDC prefix. Supply \`callout__ctas
 \`\`\`twig
 {{ include('emulsify-ui-kit:callout', {
   callout__attributes: attributes.toArray(),
+  callout__text: content.field_callout_intro,
   callout__heading: invitation_title,
   callout__ctas: [{ content: 'Register'|t, url: registration_url }],
 }, with_context: false) }}
@@ -91,11 +96,15 @@ Render \`callout\` with the consuming theme's SDC prefix. Supply \`callout__ctas
 
 ### WordPress
 
+Sanitize the introduction in PHP with \`$context['intro_html'] = wp_kses_post((string) $intro);\`, then capture the result for \`callout__text\`.
+
 Map an editor's heading, copy, and CTA destination. The section's attributes apply to its Container.
 
 \`\`\`twig
+{% set introduction %}{{ intro_html|raw }}{% endset %}
 {{ include('emulsify-ui-kit:callout', {
   callout__heading: invitation_title,
+  callout__text: introduction,
   callout__ctas: [{ content: __('Register', 'textdomain'), url: registration_url }],
 }, with_context: false) }}
 \`\`\`

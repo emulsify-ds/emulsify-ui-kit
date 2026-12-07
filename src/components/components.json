@@ -231,7 +231,7 @@
             "null"
           ],
           "title": "Introduction",
-          "description": "Optional introductory content above the panels.",
+          "description": "Markup, not formatted. Pass a render array or sanitized markup marked safe; plain strings are escaped.",
           "required": false
         },
         {
@@ -289,7 +289,7 @@
         {
           "name": "accordion__items_content",
           "title": "Items content",
-          "description": "Composed disclosures, typically rendered through the Accordion item partial."
+          "description": "Composed disclosures, typically rendered through the Accordion item partial. Not formatted."
         }
       ],
       "includes": [
@@ -820,7 +820,7 @@
         {
           "name": "aside__list_content",
           "title": "List content",
-          "description": "Replace the generated list with rendered content. The calls to action stay outside this slot."
+          "description": "Replace the generated list with rendered content. The calls to action stay outside this slot. Not formatted."
         }
       ],
       "includes": [
@@ -1594,7 +1594,7 @@
             "null"
           ],
           "title": "Text",
-          "description": "Supporting copy or processed rich text.",
+          "description": "Markup, not formatted. Pass a render array or sanitized markup marked safe; plain strings are escaped.",
           "required": false
         },
         {
@@ -1682,12 +1682,12 @@
         {
           "name": "banner__media_caption_content",
           "title": "Media caption",
-          "description": "Optional visible caption related to the rendered media."
+          "description": "Optional visible caption related to the rendered media. Not formatted."
         },
         {
           "name": "banner__media_content",
           "title": "Media content",
-          "description": "Media markup that replaces the built-in media regardless of the selected type."
+          "description": "Media markup that replaces the built-in media regardless of the selected type. Not formatted."
         }
       ],
       "includes": [
@@ -1987,17 +1987,17 @@
         {
           "name": "base__items_content",
           "title": "List items",
-          "description": "Supply complete list items instead of rendering the menu item tree."
+          "description": "Supply complete list items instead of rendering the menu item tree. Not formatted."
         },
         {
           "name": "base__prefix_content",
           "title": "Navigation prefix",
-          "description": "Content inside the landmark before the disclosure controls and list."
+          "description": "Content inside the landmark before the disclosure controls and list. Not formatted."
         },
         {
           "name": "base__suffix_content",
           "title": "Navigation suffix",
-          "description": "Content inside the landmark after the list."
+          "description": "Content inside the landmark after the list. Not formatted."
         }
       ],
       "includes": [
@@ -2382,7 +2382,7 @@
             "null"
           ],
           "title": "Text",
-          "description": "Supporting copy or processed rich text.",
+          "description": "Markup, not formatted. Pass a render array or sanitized markup marked safe; plain strings are escaped.",
           "required": false
         },
         {
@@ -2623,7 +2623,7 @@
         {
           "name": "code__snippet_content",
           "title": "Source markup",
-          "description": "Author-controlled markup for the sample, such as syntax highlighting spans."
+          "description": "Author-controlled markup for the sample, such as syntax highlighting spans. Not formatted."
         }
       ],
       "includes": [
@@ -2900,7 +2900,7 @@
         {
           "name": "cta__content",
           "title": "Label content",
-          "description": "Custom phrasing content for the label. Keep interactive elements outside this slot."
+          "description": "Custom phrasing content for the label. Keep interactive elements outside this slot. Not formatted."
         }
       ],
       "includes": [
@@ -3149,7 +3149,7 @@
         {
           "name": "detail_list__suffix_content",
           "title": "Suffix",
-          "description": "Optional rendered content after the list inside the container."
+          "description": "Optional rendered content after the list inside the container. Not formatted."
         }
       ],
       "includes": [
@@ -3238,7 +3238,7 @@
             "null"
           ],
           "title": "Content",
-          "description": "Trusted rich text, formatted like Text.",
+          "description": "Rich text, formatted like Text. Pass a render array or sanitized markup marked safe; plain strings are escaped.",
           "required": false
         },
         {
@@ -3249,7 +3249,7 @@
             "null"
           ],
           "title": "Excerpt",
-          "description": "Trusted rich text, formatted like Text, that stays visible before a show-more control.",
+          "description": "Rich text, formatted like Text. Pass a render array or sanitized markup marked safe; plain strings are escaped.",
           "required": false
         },
         {
@@ -3508,10 +3508,11 @@
           "name": "embed__iframe",
           "type": [
             "string",
+            "object",
             "null"
           ],
           "title": "Iframe markup",
-          "description": "Trusted or pre-sanitized widget markup. Every iframe needs a nonempty title.",
+          "description": "Markup, not formatted. Pass a render array or sanitized markup marked safe; plain strings are escaped.",
           "required": false,
           "default": null
         },
@@ -3605,7 +3606,7 @@
             "null"
           ],
           "title": "Introduction",
-          "description": "Optional introductory copy or processed content.",
+          "description": "Markup, not formatted. Pass a render array or sanitized markup marked safe; plain strings are escaped.",
           "required": false
         },
         {
@@ -3673,7 +3674,7 @@
         {
           "name": "embed__content",
           "title": "Embed content",
-          "description": "Trusted composed markup that takes precedence over the iframe props. Every iframe needs a nonempty title."
+          "description": "Trusted composed markup that takes precedence over the iframe props. Every iframe needs a nonempty title. Not formatted."
         }
       ],
       "includes": [],
@@ -4147,17 +4148,17 @@
         {
           "name": "footer__branding_content",
           "title": "Branding content",
-          "description": "Rendered replacement for Logo. The footer applies no prose formatting."
+          "description": "Rendered replacement for Logo. Not formatted."
         },
         {
           "name": "footer__navigation_content",
           "title": "Navigation content",
-          "description": "Rendered replacement for the menu landmark. The footer applies no prose formatting."
+          "description": "Rendered replacement for the menu landmark. Not formatted."
         },
         {
           "name": "footer__suffix_content",
           "title": "Suffix content",
-          "description": "Rendered content after the footer rows. The footer applies no prose formatting."
+          "description": "Rendered content after the footer rows. Not formatted."
         }
       ],
       "includes": [
@@ -4973,7 +4974,7 @@
         {
           "name": "forms__fields_content",
           "title": "Form fields and actions",
-          "description": "Rendered form content, including labels, fields, and submit controls."
+          "description": "Rendered form content, including labels, fields, and submit controls. Not formatted."
         }
       ],
       "includes": [
@@ -5654,22 +5655,22 @@
         {
           "name": "header__branding_content",
           "title": "Branding",
-          "description": "Supply custom branding markup in place of Logo."
+          "description": "Supply custom branding markup in place of Logo. Not formatted."
         },
         {
           "name": "header__navigation_content",
           "title": "Primary navigation",
-          "description": "Supply a complete navigation landmark to be moved into the compact dialog."
+          "description": "Supply a complete navigation landmark to be moved into the compact dialog. Not formatted."
         },
         {
           "name": "header__search_content",
           "title": "Search",
-          "description": "Replace the whole search region, including its toggle."
+          "description": "Replace the whole search region, including its toggle. Not formatted."
         },
         {
           "name": "header__search_form_content",
           "title": "Search form",
-          "description": "Replace the built-in GET form while retaining the Search disclosure."
+          "description": "Replace the built-in GET form while retaining the Search disclosure. Not formatted."
         }
       ],
       "includes": [
@@ -5766,7 +5767,7 @@
             "object"
           ],
           "title": "Content",
-          "description": "Heading text or rendered phrasing content.",
+          "description": "Markup, not formatted. Pass a render array or sanitized markup marked safe; plain strings are escaped.",
           "required": true
         },
         {
@@ -6096,10 +6097,11 @@
           "name": "hero__text",
           "type": [
             "string",
+            "object",
             "null"
           ],
           "title": "Supporting text",
-          "description": "A short introduction using text or formatted markup.",
+          "description": "Markup, not formatted. Pass a render array or sanitized markup marked safe; plain strings are escaped.",
           "required": false
         },
         {
@@ -6174,7 +6176,7 @@
         {
           "name": "hero__media_content",
           "title": "Media content",
-          "description": "Composed media replacing the built-in image or video."
+          "description": "Composed media replacing the built-in image or video. Not formatted."
         }
       ],
       "includes": [
@@ -6605,17 +6607,17 @@
         {
           "name": "image__caption_content",
           "title": "Caption content",
-          "description": "Trusted rendered caption that replaces the default caption span when caption display is enabled."
+          "description": "Trusted rendered caption that replaces the default caption span when caption display is enabled. Not formatted."
         },
         {
           "name": "image__credit_content",
           "title": "Credit content",
-          "description": "Trusted rendered credit that replaces the default credit span when credit display is enabled."
+          "description": "Trusted rendered credit that replaces the default credit span when credit display is enabled. Not formatted."
         },
         {
           "name": "image__media_content",
           "title": "Rendered media",
-          "description": "Trusted rendered image or picture that replaces generated media."
+          "description": "Trusted rendered image or picture that replaces generated media. Not formatted."
         }
       ],
       "includes": [],
@@ -7239,7 +7241,7 @@
             "null"
           ],
           "title": "Heading",
-          "description": "Optional section heading text or rendered content.",
+          "description": "Markup, not formatted. Pass a render array or sanitized markup marked safe; plain strings are escaped.",
           "required": false
         },
         {
@@ -7335,7 +7337,7 @@
             "null"
           ],
           "title": "Intro text",
-          "description": "Trusted rich text or rendered content for the introduction.",
+          "description": "Markup, not formatted. Pass a render array or sanitized markup marked safe; plain strings are escaped.",
           "required": false
         },
         {
@@ -7395,7 +7397,7 @@
         {
           "name": "link_group__items_content",
           "title": "List items",
-          "description": "Replace the generated items with complete list item markup."
+          "description": "Replace the generated items with complete list item markup. Not formatted."
         }
       ],
       "includes": [
@@ -7549,7 +7551,7 @@
         {
           "name": "list__content",
           "title": "List item content",
-          "description": "Rendered list items that replace the default loop."
+          "description": "Rendered list items that replace the default loop. Not formatted."
         }
       ],
       "includes": [
@@ -8014,7 +8016,7 @@
             "null"
           ],
           "title": "Heading",
-          "description": "Heading text or a render array.",
+          "description": "Markup, not formatted. Pass a render array or sanitized markup marked safe; plain strings are escaped.",
           "required": false
         },
         {
@@ -8156,7 +8158,7 @@
             "null"
           ],
           "title": "Subheading",
-          "description": "Supporting text or a render array placed below the heading.",
+          "description": "Markup, not formatted. Pass a render array or sanitized markup marked safe; plain strings are escaped.",
           "required": false,
           "default": null
         },
@@ -8168,7 +8170,7 @@
             "null"
           ],
           "title": "Intro text",
-          "description": "Trusted rich text or a render array for the introduction.",
+          "description": "Markup, not formatted. Pass a render array or sanitized markup marked safe; plain strings are escaped.",
           "required": false
         },
         {
@@ -8248,7 +8250,7 @@
         {
           "name": "media_box__media_content",
           "title": "Media content",
-          "description": "Complete media markup, including any caption and credit, to replace the image or video generated from props."
+          "description": "Complete media markup, including any caption and credit, to replace the image or video generated from props. Not formatted."
         }
       ],
       "includes": [
@@ -8340,7 +8342,7 @@
             "null"
           ],
           "title": "Body",
-          "description": "Trusted rich text, formatted like Text.",
+          "description": "Rich text, formatted like Text. Pass a render array or sanitized markup marked safe; plain strings are escaped.",
           "required": false
         },
         {
@@ -8439,7 +8441,7 @@
             "null"
           ],
           "title": "Footer",
-          "description": "Rendered content after the dialog body; not formatted.",
+          "description": "Markup, not formatted. Pass a render array or sanitized markup marked safe; plain strings are escaped.",
           "required": false,
           "default": null
         },
@@ -8556,7 +8558,7 @@
         {
           "name": "offcanvas__trigger_content",
           "title": "Trigger content",
-          "description": "Inline content that names the CTA trigger."
+          "description": "Inline content that names the CTA trigger. Not formatted."
         }
       ],
       "includes": [
@@ -8869,17 +8871,17 @@
         {
           "name": "page_title__breadcrumbs_content",
           "title": "Breadcrumbs",
-          "description": "An optional navigation trail before the heading."
+          "description": "An optional navigation trail before the heading. Not formatted."
         },
         {
           "name": "page_title__description_content",
           "title": "Description",
-          "description": "Optional formatted text below the subheading."
+          "description": "Optional rendered description below the subheading. Not formatted."
         },
         {
           "name": "page_title__media_content",
           "title": "Media",
-          "description": "Optional composed image or video. Supply an alternative for meaningful media."
+          "description": "Optional composed image or video. Supply an alternative for meaningful media. Not formatted."
         }
       ],
       "includes": [
@@ -9268,7 +9270,7 @@
             "null"
           ],
           "title": "Steps",
-          "description": "Steps or milestones in reading order, with a heading, optional trusted rich text formatted like Text, and optional dates.",
+          "description": "Steps or milestones in reading order with a heading, optional content, and optional dates.",
           "required": false
         },
         {
@@ -9362,7 +9364,7 @@
             "null"
           ],
           "title": "Introduction",
-          "description": "Trusted rich text, formatted like Text. Introduces the process.",
+          "description": "Rich text, formatted like Text. Pass a render array or sanitized markup marked safe; plain strings are escaped.",
           "required": false
         },
         {
@@ -9570,7 +9572,7 @@
             "null"
           ],
           "title": "Quotation",
-          "description": "The quoted text or a rendered formatted quotation.",
+          "description": "Markup, not formatted. Pass a render array or sanitized markup marked safe; plain strings are escaped.",
           "required": false
         },
         {
@@ -9689,17 +9691,17 @@
         {
           "name": "pull_quote__attribution_content",
           "title": "Attribution content",
-          "description": "Replaces the name and subtitle with rendered markup while keeping an avatar."
+          "description": "Replaces the name and subtitle with rendered markup while keeping an avatar. Not formatted."
         },
         {
           "name": "pull_quote__image_content",
           "title": "Image content",
-          "description": "Replaces the image props with rendered image markup."
+          "description": "Replaces the image props with rendered image markup. Not formatted."
         },
         {
           "name": "pull_quote__quote_content",
           "title": "Quote content",
-          "description": "Replaces the default quote with rendered markup."
+          "description": "Replaces the default quote with rendered markup. Not formatted."
         }
       ],
       "includes": [
@@ -10144,7 +10146,7 @@
         {
           "name": "search__form_content",
           "title": "Search form",
-          "description": "Replace the default form with a labelled search form."
+          "description": "Replace the default form with a labelled search form. Not formatted."
         }
       ],
       "includes": [
@@ -10534,7 +10536,7 @@
             "null"
           ],
           "title": "Slides",
-          "description": "Rendered content, such as other components; not formatted.",
+          "description": "Slides in reading order with content and optional IDs.",
           "required": false
         },
         {
@@ -11019,7 +11021,7 @@
         {
           "name": "social__items_content",
           "title": "List content",
-          "description": "Replace the rendered list items with accessible list items."
+          "description": "Replace the rendered list items with accessible list items. Not formatted."
         }
       ],
       "includes": [
@@ -11142,7 +11144,7 @@
             "null"
           ],
           "title": "Introduction",
-          "description": "Supporting text or processed content shown above the statistics.",
+          "description": "Markup, not formatted. Pass a render array or sanitized markup marked safe; plain strings are escaped.",
           "required": false
         },
         {
@@ -11303,7 +11305,7 @@
         {
           "name": "stats_group__items_content",
           "title": "Statistics content",
-          "description": "Replace the generated items with complete statistic groups."
+          "description": "Replace the generated items with complete statistic groups. Not formatted."
         }
       ],
       "includes": [
@@ -11462,7 +11464,7 @@
             "null"
           ],
           "title": "Messages",
-          "description": "Messages by type. Each group contains text or rendered content.",
+          "description": "Messages grouped by type.",
           "required": false,
           "default": {}
         },
@@ -11593,7 +11595,7 @@
             "null"
           ],
           "title": "Content",
-          "description": "Trusted rich text, formatted like Text.",
+          "description": "Rich text, formatted like Text. Pass a render array or sanitized markup marked safe; plain strings are escaped.",
           "required": false
         },
         {
@@ -12059,7 +12061,7 @@
             "null"
           ],
           "title": "Introduction",
-          "description": "Optional introductory text, trusted markup, or rendered content.",
+          "description": "Markup, not formatted. Pass a render array or sanitized markup marked safe; plain strings are escaped.",
           "required": false,
           "default": null
         },
@@ -12120,7 +12122,7 @@
         {
           "name": "tabs__panels_content",
           "title": "Tab panels",
-          "description": "Replace the generated panels with complete tabpanel elements."
+          "description": "Replace the generated panels with complete tabpanel elements. Not formatted."
         }
       ],
       "includes": [
@@ -12261,7 +12263,7 @@
         {
           "name": "tags__items_content",
           "title": "Composed list items",
-          "description": "Replace the generated items with list-item markup in the default style."
+          "description": "Replace the generated items with list-item markup in the default style. Not formatted."
         }
       ],
       "includes": [
@@ -12658,12 +12660,12 @@
         {
           "name": "teaser__media_content",
           "title": "Media",
-          "description": "Rendered unlinked media that replaces the default image. Navigation presets use image props."
+          "description": "Rendered unlinked media that replaces the default image. Navigation presets use image props. Not formatted."
         },
         {
           "name": "teaser__summary_content",
           "title": "Summary",
-          "description": "Rendered summary without links or controls. Navigation presets use the plain-text summary prop."
+          "description": "Rendered summary without links or controls. Navigation presets use the plain-text summary prop. Not formatted."
         }
       ],
       "includes": [
@@ -12859,7 +12861,7 @@
             "null"
           ],
           "title": "Formatted text",
-          "description": "Processed text markup or a rendered text field.",
+          "description": "Rich text, formatted like Text. Pass a render array or sanitized markup marked safe; plain strings are escaped.",
           "required": false
         },
         {
@@ -12870,7 +12872,7 @@
             "null"
           ],
           "title": "Introduction heading",
-          "description": "Optional heading for the section introduction.",
+          "description": "Markup, not formatted. Pass a render array or sanitized markup marked safe; plain strings are escaped.",
           "required": false,
           "default": null
         },
@@ -13007,7 +13009,7 @@
         {
           "name": "text__formatted_content",
           "title": "Formatted content",
-          "description": "Replaces the formatted text prop with rendered content."
+          "description": "Rendered rich text that replaces text__content; formatted like Text."
         }
       ],
       "includes": [],
@@ -13135,7 +13137,7 @@
             "object"
           ],
           "title": "Heading",
-          "description": "Text or rendered phrasing content for the section heading.",
+          "description": "Markup, not formatted. Pass a render array or sanitized markup marked safe; plain strings are escaped.",
           "required": true
         },
         {
@@ -13285,7 +13287,7 @@
             "object"
           ],
           "title": "Text",
-          "description": "Formatted text or a render array for the main copy.",
+          "description": "Markup, not formatted. Pass a render array or sanitized markup marked safe; plain strings are escaped.",
           "required": true
         },
         {
@@ -13349,7 +13351,7 @@
         {
           "name": "text_with_media__media_content",
           "title": "Media content",
-          "description": "Rendered media to use in place of the generated image or video."
+          "description": "Rendered media to use in place of the generated image or video. Not formatted."
         }
       ],
       "includes": [
@@ -13712,12 +13714,12 @@
         {
           "name": "video__media_content",
           "title": "Rendered video",
-          "description": "Trusted rendered video or iframe that replaces the generated player."
+          "description": "Trusted rendered video or iframe that replaces the generated player. Not formatted."
         },
         {
           "name": "video__placeholder_content",
           "title": "Rendered placeholder",
-          "description": "Trusted rendered artwork that replaces the generated placeholder image when the overlay is enabled."
+          "description": "Trusted rendered artwork that replaces the generated placeholder image when the overlay is enabled. Not formatted."
         }
       ],
       "includes": [
@@ -13898,7 +13900,7 @@
             "null"
           ],
           "title": "Heading",
-          "description": "Heading text or a render array.",
+          "description": "Markup, not formatted. Pass a render array or sanitized markup marked safe; plain strings are escaped.",
           "required": false
         },
         {
@@ -14142,7 +14144,7 @@
             "null"
           ],
           "title": "Subheading",
-          "description": "Supporting text or a render array placed below the heading.",
+          "description": "Markup, not formatted. Pass a render array or sanitized markup marked safe; plain strings are escaped.",
           "required": false
         },
         {
@@ -14153,7 +14155,7 @@
             "null"
           ],
           "title": "Intro text",
-          "description": "Trusted rich text or a render array for the introduction.",
+          "description": "Markup, not formatted. Pass a render array or sanitized markup marked safe; plain strings are escaped.",
           "required": false
         },
         {
@@ -14225,22 +14227,22 @@
         {
           "name": "container__content",
           "title": "Content",
-          "description": "Main content inside the inner wrapper."
+          "description": "Main content inside the inner wrapper. Not formatted."
         },
         {
           "name": "container__intro__link",
           "title": "Intro link",
-          "description": "Custom link markup inside the introduction."
+          "description": "Custom link markup inside the introduction. Not formatted."
         },
         {
           "name": "container__prefix",
           "title": "Prefix",
-          "description": "Content before the inner wrapper."
+          "description": "Content before the inner wrapper. Not formatted."
         },
         {
           "name": "container__suffix",
           "title": "Suffix",
-          "description": "Content after the inner wrapper."
+          "description": "Content after the inner wrapper. Not formatted."
         }
       ],
       "includes": [],
@@ -14462,10 +14464,11 @@
           "name": "grid__inner__content",
           "type": [
             "string",
+            "object",
             "null"
           ],
           "title": "Rendered items",
-          "description": "Pre-rendered Twig markup for direct grid children.",
+          "description": "Markup, not formatted. Pass a render array or sanitized markup marked safe; plain strings are escaped.",
           "required": false,
           "default": null
         },
@@ -14549,22 +14552,22 @@
         {
           "name": "grid__content",
           "title": "Items",
-          "description": "The collection of direct grid children."
+          "description": "The collection of direct grid children. Not formatted."
         },
         {
           "name": "grid__heading",
           "title": "Heading",
-          "description": "Rendered heading for the grid."
+          "description": "Rendered heading for the grid. Not formatted."
         },
         {
           "name": "grid__prefix",
           "title": "Prefix",
-          "description": "Markup above the item tracks."
+          "description": "Markup above the item tracks. Not formatted."
         },
         {
           "name": "grid__suffix",
           "title": "Suffix",
-          "description": "Markup below the item tracks."
+          "description": "Markup below the item tracks. Not formatted."
         }
       ],
       "includes": [],

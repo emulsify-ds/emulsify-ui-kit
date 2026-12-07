@@ -11,6 +11,52 @@ const escapePointer = (key) => key.replaceAll('~', '~0').replaceAll('/', '~1');
 const unescapePointer = (key) =>
   key.replaceAll('~1', '/').replaceAll('~0', '~');
 
+export function markupPropPaths(schema, props) {
+  const paths = new Map();
+
+  function visit(definition, value, path) {
+    if (!definition || value == null) return;
+    if (
+      definition.contentMediaType === 'text/html' &&
+      typeof value === 'string'
+    ) {
+      paths.set(JSON.stringify(path), path);
+      return;
+    }
+    if (definition.$ref?.startsWith('#/')) {
+      const target = definition.$ref
+        .slice(2)
+        .split('/')
+        .map(unescapePointer)
+        .reduce((node, key) => node?.[key], schema);
+      visit(target, value, path);
+    }
+    for (const branch of [
+      ...(definition.anyOf ?? []),
+      ...(definition.oneOf ?? []),
+      ...(definition.allOf ?? []),
+    ]) {
+      visit(branch, value, path);
+    }
+    if (Array.isArray(value) && definition.items) {
+      for (const [index, item] of value.entries()) {
+        visit(definition.items, item, [...path, index]);
+      }
+    } else if (typeof value === 'object') {
+      for (const [key, child] of Object.entries(value)) {
+        visit(
+          definition.properties?.[key] ?? definition.additionalProperties,
+          child,
+          [...path, key],
+        );
+      }
+    }
+  }
+
+  visit(schema, props, []);
+  return [...paths.values()];
+}
+
 function omitTwigMapOrder(key, value) {
   // Twig.js map literals keep an enumerable ordering index. PHP maps don't.
   if (

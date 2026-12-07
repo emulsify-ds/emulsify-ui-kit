@@ -6,7 +6,8 @@
  # - slider__heading_level: Semantic level of the slider heading.
  # - slider__text: Optional text above the slides.
  # - slider__label: Accessible name when the slider has no heading.
- # - slider__items: Rendered content, such as other components; not formatted.
+ # - slider__items: Slides in reading order with content and optional IDs.
+ # - slider__items[].content: Markup, not formatted. Pass a render array or sanitized markup marked safe; plain strings are escaped.
  # - slider__slides_per_view: Maximum visible slides on a wide slider. Narrower slider widths show one or two slides.
  # - slider__controls: Place the previous and next buttons beside the slider or below it, or omit them.
  # - slider__pager: Show a position fraction, a button for each slide, or no visible pager.
@@ -53,7 +54,7 @@
 
 {% set composed_slides %}
   {%- block slider__slides_content -%}
-    {{- slider__slides_content|raw -}}
+    {{- slider__slides_content -}}
   {%- endblock -%}
 {% endset %}
 {% set has_composed_slides = composed_slides|trim is not empty %}

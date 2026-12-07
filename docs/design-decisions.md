@@ -80,11 +80,18 @@ Name a boolean for what `true` does. Mirror an HTML or ARIA attribute or token, 
 
 Map grouped media keys explicitly to Image, Video, or Logo. The object schema rejects unknown keys. Use the media slot when the integration supplies its own rendered markup.
 
-### Keep content areas unformatted
+### Markup props
 
-Slots and props that accept rendered content preserve the styles of their children. Apply `formatted-text` to wrappers that contain only a trusted rich-text prop. Name the wrapper `<block>__text` or after the prop it contains, such as `.disclosure__excerpt`. Use `:where()` so component rules win when an editor embeds media through CKEditor. Document each markup input as “Trusted rich text, formatted like Text” or “Rendered content, such as other components; not formatted”.
+Print markup inputs with normal Twig output. Pass a rendered or processed field in Drupal. In WordPress, use `wp_kses_post()` to sanitize prose in PHP, then emit the sanitized value with `|raw` inside a Twig capture in the integrating template. Standalone Twig integrations use their own sanitizer before the same capture. Component and layout templates never print markup props or slots with `|raw`.
 
-Text formats its prop and slot. Supply prose to Text. To format prose in a component’s body, use its trusted rich-text prop or include Text with `text__spacing: 'none'` and `text__width: 'full'`. [Shared prop contracts](../AGENTS.md#shared-prop-contracts)
+Emulsify WordPress 2.0.0 enables HTML autoescape through Timber's environment-options filter. Capturing sanitized markup works with either setting. Storybook's Twig.js preview does not autoescape, so use sanitized or authored fixtures there too. [Emulsify WordPress Twig configuration](https://github.com/emulsify-ds/emulsify-wordpress/blob/2.0.0/includes/Runtime/Twig.php#L21-L46)
+
+Annotate markup props and nested members with `contentMediaType: text/html` and `x-formatting-context: block`. Use the same description in the schema, the Twig comment, and the component Docs.
+
+- Rich text, formatted like Text. Pass a render array or sanitized markup marked safe; plain strings are escaped.
+- Markup, not formatted. Pass a render array or sanitized markup marked safe; plain strings are escaped.
+
+Text formats its prop and slot. `text__formatted_content` is the only formatted slot. All other slots preserve the styles of their children. Keep `formatted-text` on wrappers reserved for formatted inputs. To format prose in an unformatted slot, include Text with `text__spacing: 'none'` and `text__width: 'full'`. [Shared prop contracts](../AGENTS.md#markup-props)
 
 ## Style with tokens
 

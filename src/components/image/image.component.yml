@@ -148,10 +148,10 @@ props:
 slots:
   image__media_content:
     title: Rendered media
-    description: Trusted rendered image or picture that replaces generated media.
+    description: Trusted rendered image or picture that replaces generated media. Not formatted.
   image__caption_content:
     title: Caption content
-    description: Trusted rendered caption that replaces the default caption span when caption display is enabled.
+    description: Trusted rendered caption that replaces the default caption span when caption display is enabled. Not formatted.
   image__credit_content:
     title: Credit content
-    description: Trusted rendered credit that replaces the default credit span when credit display is enabled.
+    description: Trusted rendered credit that replaces the default credit span when credit display is enabled. Not formatted.

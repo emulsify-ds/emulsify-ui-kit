@@ -135,10 +135,10 @@ props:
 slots:
   base__items_content:
     title: List items
-    description: Supply complete list items instead of rendering the menu item tree.
+    description: Supply complete list items instead of rendering the menu item tree. Not formatted.
   base__prefix_content:
     title: Navigation prefix
-    description: Content inside the landmark before the disclosure controls and list.
+    description: Content inside the landmark before the disclosure controls and list. Not formatted.
   base__suffix_content:
     title: Navigation suffix
-    description: Content inside the landmark after the list.
+    description: Content inside the landmark after the list. Not formatted.

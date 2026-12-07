@@ -28,6 +28,10 @@ Pass \`heading__content\` for the title and \`heading__url\` for its destination
 
 Rendered phrasing content in \`heading__content\` keeps its own formatting within the heading’s type style.
 
+| Markup input | Handling |
+| --- | --- |
+| \`heading__content\` | Markup, not formatted. Pass a render array or sanitized markup marked safe; plain strings are escaped. |
+
 ## Variants
 
 Choose the HTML level with \`heading__level\`. The first \`h1\`–\`h6\` or \`display\` entry in \`heading__modifiers\` controls its appearance. The heading uses its semantic level's style by default.
@@ -55,15 +59,16 @@ Use a concise, descriptive title. Use rendered phrasing content for emphasis ins
 
 In a Drupal template, pass the CMS attributes as \`heading__attributes: attributes.toArray()\` and isolate the component's context.
 
-Include \`'emulsify-ui-kit:heading'\` and pass \`heading__content\` with the appropriate level. A link can receive additional anchor attributes through \`heading__link_attributes\`.
+Include \`'emulsify-ui-kit:heading'\` and pass \`heading__content\` with the appropriate level. For a heading with markup, use a field processed through a text format limited to phrasing content, such as \`node.field_heading.processed\`. A link can receive additional anchor attributes through \`heading__link_attributes\`.
 
 ### WordPress
 
-Use the content title and the heading level appropriate for the template. To link it, pass a URL string and optional anchor attribute map separately.
+Use the content title and the heading level appropriate for the template. To link it, pass a URL string and optional anchor attribute map separately. For a heading that contains markup, use \`wp_kses_post()\` in PHP, restrict the heading to phrasing content, and pass the result to Twig as \`heading_html\`.
 
 \`\`\`twig
+{% set heading_content %}{{ heading_html|raw }}{% endset %}
 {{ include('emulsify-ui-kit:heading', {
-  heading__content: post.title,
+  heading__content: heading_content|default(post.title),
   heading__level: 2,
   heading__url: post.link,
 }, with_context: false) }}

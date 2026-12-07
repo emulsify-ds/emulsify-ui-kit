@@ -328,6 +328,29 @@ Update template inputs and integrations that used the 2.0 preview names. The bac
 | `container__intro__after: true` | `container__intro__position: 'after'`. For false, use `'before'` or omit the prop. |
 | `form_input__value: true` or `false` for a checkbox or switch | `form_input__checked: true` or `false`. Use `form_input__value` for a string or number to submit. |
 
+### Escaping markup inputs
+
+Markup props and slots use normal Twig autoescape. A plain HTML string in any of the following inputs is escaped in Drupal and Emulsify WordPress 2.0.0.
+
+| Component | Inputs that formerly printed raw strings |
+| --- | --- |
+| Container | `container__text` |
+| Disclosure | `disclosure__content`, `disclosure__excerpt`, `disclosure__body_content` |
+| Embed | `embed__iframe` |
+| Process List | `process_list__text`, `process_list__items[].content`, `process_list__items_content` |
+| Slider | `slider__items[].content`, `slider__slides_content` |
+| Summary Box | `summary_box__content`, `summary_box__body_content` |
+
+Pass a rendered field or safe processed text in Drupal. In WordPress, sanitize prose in PHP with `wp_kses_post()` and mark the sanitized result safe inside a Twig capture in the integrating template. For an iframe, use the generated Embed iframe or a provider-specific allowlist. In standalone Twig, use a site-approved sanitizer before capturing the markup.
+
+```twig
+{% set summary_body %}{{ sanitized_summary_html|raw }}{% endset %}
+{{ include('my_theme:summary-box', {
+  summary_box__heading: summary_title,
+  summary_box__content: summary_body,
+}, with_context: false) }}
+```
+
 ### Grouped media props
 
 Move earlier 2.0 preview inputs into one object per media component. Use the unprefixed key inside the object. In the tables, a path such as `hero__image.src` means the `src` key in the `hero__image` object.

@@ -187,7 +187,7 @@ props:
 slots:
   video__media_content:
     title: Rendered video
-    description: Trusted rendered video or iframe that replaces the generated player.
+    description: Trusted rendered video or iframe that replaces the generated player. Not formatted.
   video__placeholder_content:
     title: Rendered placeholder
-    description: Trusted rendered artwork that replaces the generated placeholder image when the overlay is enabled.
+    description: Trusted rendered artwork that replaces the generated placeholder image when the overlay is enabled. Not formatted.

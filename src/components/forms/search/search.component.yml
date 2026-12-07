@@ -89,4 +89,4 @@ props:
 slots:
   search__form_content:
     title: Search form
-    description: Replace the default form with a labelled search form.
+    description: Replace the default form with a labelled search form. Not formatted.

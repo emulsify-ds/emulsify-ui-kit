@@ -29,6 +29,10 @@ Pass the source URL in \`pull_quote__source_url\`. The component accepts relativ
 
 Markup supplied as \`pull_quote__quote\` or in the quote, attribution, and image slots keeps its own formatting.
 
+| Markup input | Handling |
+| --- | --- |
+| \`pull_quote__quote\` | Markup, not formatted. Pass a render array or sanitized markup marked safe; plain strings are escaped. |
+
 ## Variants
 
 Choose Quote Mark for the default decorative opening mark or Bar for an inline-start rule. An optional Avatar sits beside the attribution and needs a caption. A Portrait appears above the quotation in a narrow container and sits beside it from the medium container breakpoint. It can appear without a caption.
@@ -60,12 +64,12 @@ Pass the quotation through \`pull_quote__quote\` or supply rendered markup as \`
 
 ### Drupal
 
-Use the installed theme's component ID and pass caller attributes as a plain map. Pass formatted fields as rendered content or render arrays in the slots. These slots work with \`enforce_prop_schemas: true\`.
+Use the installed theme's component ID and pass caller attributes as a plain map. Pass the rendered quotation field to \`pull_quote__quote\`. Pass rendered content or render arrays for composed attribution and media in the slots. These slots work with \`enforce_prop_schemas: true\`.
 
 \`\`\`twig
 {{ include('emulsify-ui-kit:pull-quote', {
   pull_quote__attributes: attributes.toArray(),
-  pull_quote__quote_content: quote_field,
+  pull_quote__quote: content.field_quotation,
   pull_quote__name: speaker_name,
   pull_quote__subtitle: speaker_role,
   pull_quote__source_url: source_url,
@@ -76,11 +80,12 @@ Use the installed theme's component ID and pass caller attributes as a plain map
 
 ### WordPress
 
-With Timber, pass plain values for the quote and attribution. Pass a sanitized capture to a slot if the theme renders rich text or media.
+With Timber, pass plain attribution values. Sanitize the quote in PHP with \`$context['quote_html'] = wp_kses_post((string) $quote);\` and capture it before including Pull Quote.
 
 \`\`\`twig
+{% set quote_body %}{{ quote_html|raw }}{% endset %}
 {{ include('emulsify-ui-kit:pull-quote', {
-  pull_quote__quote: quote,
+  pull_quote__quote: quote_body,
   pull_quote__name: speaker_name,
   pull_quote__subtitle: speaker_role,
   pull_quote__image: {

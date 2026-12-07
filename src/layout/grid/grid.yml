@@ -51,9 +51,11 @@ props:
       examples:
         - ['Item 1', 'Item 2', 'Item 3', 'Item 4', 'Item 5']
     grid__inner__content:
-      type: [string, 'null']
+      type: [string, object, 'null']
       title: Rendered items
-      description: Pre-rendered Twig markup for direct grid children.
+      description: Markup, not formatted. Pass a render array or sanitized markup marked safe; plain strings are escaped.
+      contentMediaType: text/html
+      x-formatting-context: block
       default: null
     grid__blockname:
       type: [string, 'null']
@@ -93,13 +95,13 @@ props:
 slots:
   grid__heading:
     title: Heading
-    description: Rendered heading for the grid.
+    description: Rendered heading for the grid. Not formatted.
   grid__prefix:
     title: Prefix
-    description: Markup above the item tracks.
+    description: Markup above the item tracks. Not formatted.
   grid__content:
     title: Items
-    description: The collection of direct grid children.
+    description: The collection of direct grid children. Not formatted.
   grid__suffix:
     title: Suffix
-    description: Markup below the item tracks.
+    description: Markup below the item tracks. Not formatted.

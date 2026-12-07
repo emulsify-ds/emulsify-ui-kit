@@ -25,7 +25,9 @@ props:
     banner__text:
       type: [string, object, array, 'null']
       title: Text
-      description: Supporting copy or processed rich text.
+      description: Markup, not formatted. Pass a render array or sanitized markup marked safe; plain strings are escaped.
+      contentMediaType: text/html
+      x-formatting-context: block
       examples:
         [
           'Try a hands-on activity and learn to use equipment in the library workshop.',
@@ -300,7 +302,7 @@ props:
 slots:
   banner__media_content:
     title: Media content
-    description: Media markup that replaces the built-in media regardless of the selected type.
+    description: Media markup that replaces the built-in media regardless of the selected type. Not formatted.
   banner__media_caption_content:
     title: Media caption
-    description: Optional visible caption related to the rendered media.
+    description: Optional visible caption related to the rendered media. Not formatted.

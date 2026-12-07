@@ -26,7 +26,7 @@ Use Banner when a section introduction needs independent copy alignment and a sl
 
 ## Anatomy & composition
 
-The optional breadcrumb trail appears above the heading. Add an overline before the heading and a subheading, formatted description, or up to two CTA links after it. A media slot accepts a composed image or video.
+The optional breadcrumb trail appears above the heading. Add an overline before the heading and a subheading, rendered description, or up to two CTA links after it. A media slot accepts a composed image or video.
 
 The optional breadcrumbs, description, and media slots keep the formatting of their rendered content. For prose in the description, supply a rendered text field or Text component.
 
@@ -49,7 +49,7 @@ The heading, supporting copy, and links render without JavaScript. Keep navigati
 
 ## Content guidelines
 
-Name the page directly. Use the subheading for short supporting text and the description slot for formatted content. Keep actions focused on the main tasks and use distinct link labels.
+Name the page directly. Use the subheading for short supporting text and the description slot for rendered content. Keep actions focused on the main tasks and use distinct link labels.
 
 ## Integration
 

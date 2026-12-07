@@ -9,7 +9,9 @@ props:
     pull_quote__quote:
       type: [string, object, 'null']
       title: Quotation
-      description: The quoted text or a rendered formatted quotation.
+      description: Markup, not formatted. Pass a render array or sanitized markup marked safe; plain strings are escaped.
+      contentMediaType: text/html
+      x-formatting-context: block
       examples: ['Leave enough room for an idea to grow.']
     pull_quote__source_url:
       type: [string, 'null']
@@ -154,10 +156,10 @@ props:
 slots:
   pull_quote__quote_content:
     title: Quote content
-    description: Replaces the default quote with rendered markup.
+    description: Replaces the default quote with rendered markup. Not formatted.
   pull_quote__attribution_content:
     title: Attribution content
-    description: Replaces the name and subtitle with rendered markup while keeping an avatar.
+    description: Replaces the name and subtitle with rendered markup while keeping an avatar. Not formatted.
   pull_quote__image_content:
     title: Image content
-    description: Replaces the image props with rendered image markup.
+    description: Replaces the image props with rendered image markup. Not formatted.

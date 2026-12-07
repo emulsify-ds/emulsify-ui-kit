@@ -2,8 +2,8 @@
  # Renders a complete formatted text field inside a themed section.
  #
  # Props:
- # - text__content: Processed text markup or a rendered text field.
- # - text__heading: Optional heading for the section introduction.
+ # - text__content: Rich text, formatted like Text. Pass a render array or sanitized markup marked safe; plain strings are escaped.
+ # - text__heading: Markup, not formatted. Pass a render array or sanitized markup marked safe; plain strings are escaped.
  # - text__heading_level: Semantic rank for the optional introduction heading.
  # - text__width: Maximum width of the section.
  # - text__alignment: Alignment of the container within the available space.
@@ -20,7 +20,7 @@
  # - text__attributes: Additional attributes for the formatted text wrapper.
  #
  # Slots:
- # - text__formatted_content: Replaces the formatted text prop with rendered content.
+ # - text__formatted_content: Rendered rich text that replaces text__content; formatted like Text.
  #}
 {% set text__base_class = text__base_class|default('text') %}
 {% set text__attributes = text__attributes|default([]) %}

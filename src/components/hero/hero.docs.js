@@ -29,7 +29,11 @@ Use Banner when a section introduction needs independent copy alignment and a sl
 
 A section Container wraps the copy and optional media. The copy stays first in the reading order. Use the media slot for composed markup or use the built-in Image and Video props.
 
-Pass trusted rich text in \`hero__text\` for Text formatting. Composed media keeps its own formatting.
+Pass the rendered introduction in \`hero__text\`. The introduction and composed media keep their own formatting.
+
+| Markup input | Handling |
+| --- | --- |
+| \`hero__text\` | Markup, not formatted. Pass a render array or sanitized markup marked safe; plain strings are escaped. |
 
 ## Variants
 
@@ -69,6 +73,7 @@ Pass a page-unique ID for the section anchor and the heading relationship. Pass 
 {{ include('emulsify-ui-kit:hero', {
   hero__id: 'workshop-introduction',
   hero__heading: 'Find a workshop'|t,
+  hero__text: content.field_hero_intro,
   hero__heading_level: 1,
   hero__image: {
     src: photo_url,
@@ -79,11 +84,15 @@ Pass a page-unique ID for the section anchor and the heading relationship. Pass 
 
 ### WordPress
 
+Sanitize the introduction in PHP with \`$context['intro_html'] = wp_kses_post((string) $intro);\`, then capture the result for \`hero__text\`.
+
 Map the post title and featured image to props. Use the media slot when another template already renders the media.
 
 \`\`\`twig
+{% set introduction %}{{ intro_html|raw }}{% endset %}
 {{ include('emulsify-ui-kit:hero', {
   hero__heading: post.title,
+  hero__text: introduction,
   hero__heading_level: 1,
   hero__image: {
     src: post.thumbnail.src,

@@ -9,7 +9,7 @@
  # - list__type: List element inherited by nested lists unless overridden.
  # - list__style: Rendering style resolved by the parent list.
  # - list__icon: Default icon for items in an unordered list.
- # - list__item__content: Block for rendered item content.
+ # - list__item__content: Block for rendered item content. Not formatted.
  #}
 {% set list__item_object = list__item is iterable and list__item.content is defined %}
 {% set list__item_value = list__item_object ? list__item.content : list__item|default(list__item__content|default('')) %}

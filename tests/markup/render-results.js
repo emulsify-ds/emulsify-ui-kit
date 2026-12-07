@@ -38,7 +38,12 @@ export function compareRenderResults(casesFile, resultsFile, normalize) {
   }
 
   const differences = [];
-  for (const [index, { component, label, html }] of cases.entries()) {
+  const expectedEscapes = [];
+  const markupFailures = [];
+  for (const [
+    index,
+    { component, label, html, expectedPhpHtml },
+  ] of cases.entries()) {
     const result = results[index];
     if (
       result?.component !== component ||
@@ -51,26 +56,52 @@ export function compareRenderResults(casesFile, resultsFile, normalize) {
       );
     }
     const actual = serializeMarkup(normalize(result.html));
-    if (actual !== html) {
-      const [offset, expected, rendered] = firstDifference(html, actual);
+    const expected = expectedPhpHtml ?? html;
+    if (actual !== expected) {
+      const [offset, excerpt, rendered] = firstDifference(expected, actual);
       differences.push(
-        `| ${component} | ${label.replaceAll('|', '&#124;')} | ${offset} | <code>${expected}</code> | <code>${rendered}</code> |`,
+        `| ${component} | ${label.replaceAll('|', '&#124;')} | ${offset} | <code>${excerpt}</code> | <code>${rendered}</code> |`,
       );
+      if (expectedPhpHtml !== undefined) {
+        markupFailures.push(
+          `${component} (${label}) at character ${offset}: expected ${excerpt}, rendered ${rendered}`,
+        );
+      }
+    } else if (expected !== html) {
+      expectedEscapes.push(`${component} (${label})`);
     }
   }
 
-  const total = `${cases.length - differences.length}/${cases.length} PHP renders match Twig.js.`;
+  const directMatches =
+    cases.length - differences.length - expectedEscapes.length;
+  const total = `${directMatches}/${cases.length} PHP renders match Twig.js directly. ${expectedEscapes.length} expected escaping differences.`;
   console.info(total);
+  if (expectedEscapes.length) {
+    console.info(`Expected PHP escaping:\n- ${expectedEscapes.join('\n- ')}`);
+  }
   if (process.env.GITHUB_STEP_SUMMARY) {
     const report = ['## Twig PHP comparison', '', total, ''];
+    if (expectedEscapes.length) {
+      report.push(
+        'PHP escaped plain strings in these cases.',
+        '',
+        ...expectedEscapes.map((label) => `- ${label}`),
+        '',
+      );
+    }
     if (differences.length) {
       report.push(
-        '| Component | Case | Character | Twig.js | Twig PHP |',
+        '| Component | Case | Character | Expected HTML | Twig PHP |',
         '| --- | --- | --- | --- | --- |',
         ...differences,
         '',
       );
     }
     appendFileSync(process.env.GITHUB_STEP_SUMMARY, report.join('\n') + '\n');
+  }
+  if (markupFailures.length) {
+    throw new Error(
+      `PHP markup or escaping regressions:\n${markupFailures.join('\n')}`,
+    );
   }
 }

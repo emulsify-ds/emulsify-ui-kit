@@ -30,6 +30,10 @@ The section has an optional heading and introduction. Each grid item is a descri
 
 Rendered introductions and statistic groups in \`stats_group__content\` and \`stats_group__items_content\` keep their own formatting.
 
+| Markup input | Handling |
+| --- | --- |
+| \`stats_group__content\` | Markup, not formatted. Pass a render array or sanitized markup marked safe; plain strings are escaped. |
+
 ## Variants
 
 Choose up to six columns depending on the number of items. The grid reduces the number of columns when space is limited.
@@ -72,6 +76,7 @@ Supply \`stats_group__items\` as objects with \`metric\`, \`description\`, and o
 \`\`\`twig
 {{ include('emulsify-ui-kit:stats-group', {
   stats_group__attributes: attributes.toArray(),
+  stats_group__content: content.field_stats_group_intro,
   stats_group__heading: 'Program in numbers'|t,
   stats_group__items: stats_items,
 }, with_context: false) }}
@@ -79,11 +84,15 @@ Supply \`stats_group__items\` as objects with \`metric\`, \`description\`, and o
 
 ### WordPress
 
+Sanitize the introduction in PHP with \`$context['intro_html'] = wp_kses_post((string) $intro);\`, then capture the result for \`stats_group__content\`.
+
 Map the metric, description, and optional trend from a repeater field or pass rendered list items in the items slot.
 
 \`\`\`twig
+{% set introduction %}{{ intro_html|raw }}{% endset %}
 {{ include('emulsify-ui-kit:stats-group', {
   stats_group__heading: __('Program in numbers', 'textdomain'),
+  stats_group__content: introduction,
   stats_group__items: [{
     metric: '25',
     description: __('Workshops', 'textdomain'),

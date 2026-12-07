@@ -43,6 +43,10 @@ A named tab list contains native buttons. Each button controls one panel, and th
 
 Pass introduction markup in \`tabs__text\` and panel markup in \`tabs__items[].content\` or \`tabs__panels_content\`. All three preserve the supplied content’s formatting.
 
+| Markup input | Handling |
+| --- | --- |
+| \`tabs__items[].content\`, \`tabs__text\` | Markup, not formatted. Pass a render array or sanitized markup marked safe; plain strings are escaped. |
+
 ## Variants
 
 The horizontal list wraps onto additional lines in a narrow container. Use \`tabs__active\` to choose the initial tab when the URL does not point to a tab or panel.
@@ -74,6 +78,8 @@ Pass slot variables by name when including this component (\`tabs__panels_conten
 
 ### Drupal
 
+Build \`tab_items\` with the rendered field or safe processed text for each panel’s \`content\` key. Pass the rendered introduction field separately.
+
 In a Drupal template, pass the CMS attributes as \`tabs__attributes: attributes.toArray()\` and isolate the component's context.
 
 Provide a page-unique \`tabs__id\` and stable, unique \`id\` values for items. Tab IDs use \`tabs-{tabs__id}:tab:{id}\`. Panel IDs use \`tabs-{tabs__id}:panel:{id}\`. Link to a panel ID for a direct link. Use the \`tabs__panels_content\` slot for custom panels with matching IDs, \`role="tabpanel"\`, \`aria-labelledby\`, and \`tabindex="0"\`.
@@ -84,18 +90,28 @@ Provide a page-unique \`tabs__id\` and stable, unique \`id\` values for items. T
   tabs__id: 'event-information',
   tabs__items: tab_items,
   tabs__label: 'Event information'|t,
+  tabs__text: content.field_panels_intro,
 }, with_context: false) }}
 \`\`\`
 
 ### WordPress
 
+In PHP, sanitize the introduction and each panel’s \`content\` with \`wp_kses_post()\`. Pass the results as \`intro_html\` and as the panel content in the item list, then capture each value in Twig.
+
 Prepare the panels as items with stable IDs, labels, and rendered content, or fill the panels slot with composed panels. [Load component behaviors in WordPress](https://github.com/emulsify-ds/emulsify-ui-kit#load-component-behaviors-outside-drupal)
 
 \`\`\`twig
+{% set panels = [] %}
+{% for item in tab_items %}
+  {% set panel %}{{ item.content|raw }}{% endset %}
+  {% set panels = panels|merge([item|merge({ content: panel })]) %}
+{% endfor %}
+{% set intro %}{{ intro_html|raw }}{% endset %}
 {{ include('emulsify-ui-kit:tabs', {
   tabs__id: 'event-information',
   tabs__label: __('Event information', 'textdomain'),
-  tabs__items: tab_items,
+  tabs__text: intro,
+  tabs__items: panels,
 }, with_context: false) }}
 \`\`\`
 

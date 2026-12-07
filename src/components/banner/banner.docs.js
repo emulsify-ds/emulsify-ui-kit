@@ -32,7 +32,11 @@ The copy panel holds the overline, heading, supporting text, and actions. In Col
 
 A single action uses the filled primary CTA style. Two actions use stacked link-style CTAs with an arrow or the supplied icon on the right. Destination actions remain links for keyboard and assistive technology.
 
-Pass trusted rich text in \`banner__text\` for Text formatting. Supply the media and its caption as rendered content with their own styles.
+Pass the rendered introduction in \`banner__text\`. The introduction, media and caption keep their own styles.
+
+| Markup input | Handling |
+| --- | --- |
+| \`banner__text\` | Markup, not formatted. Pass a render array or sanitized markup marked safe; plain strings are escaped. |
 
 ## Variants
 
@@ -78,6 +82,7 @@ Render \`banner\` with the consuming theme's SDC prefix. Supply \`banner__ctas\`
 {{ include('emulsify-ui-kit:banner', {
   banner__attributes: attributes.toArray(),
   banner__heading: banner_title,
+  banner__text: content.field_banner_intro,
   banner__media_type: 'image',
   banner__image: {
     src: banner_image_url,
@@ -89,11 +94,15 @@ Render \`banner\` with the consuming theme's SDC prefix. Supply \`banner__ctas\`
 
 ### WordPress
 
+Sanitize the introduction in PHP with \`$context['intro_html'] = wp_kses_post((string) $intro);\`, then capture the result for \`banner__text\`.
+
 Map a post title, image, and destination to props. Set the media type to video for native sources or use the media slot for a separately rendered embed.
 
 \`\`\`twig
+{% set introduction %}{{ intro_html|raw }}{% endset %}
 {{ include('emulsify-ui-kit:banner', {
   banner__heading: post.title,
+  banner__text: introduction,
   banner__media_type: 'image',
   banner__image: {
     src: post.thumbnail.src,

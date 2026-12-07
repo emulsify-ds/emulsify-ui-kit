@@ -312,7 +312,7 @@ props:
 slots:
   teaser__media_content:
     title: Media
-    description: Rendered unlinked media that replaces the default image. Navigation presets use image props.
+    description: Rendered unlinked media that replaces the default image. Navigation presets use image props. Not formatted.
   teaser__summary_content:
     title: Summary
-    description: Rendered summary without links or controls. Navigation presets use the plain-text summary prop.
+    description: Rendered summary without links or controls. Navigation presets use the plain-text summary prop. Not formatted.

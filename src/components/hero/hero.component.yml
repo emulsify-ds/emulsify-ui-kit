@@ -20,9 +20,11 @@ props:
       enum: [1, 2, 3, 4, 5, 6, null]
       default: 1
     hero__text:
-      type: [string, 'null']
+      type: [string, object, 'null']
       title: Supporting text
-      description: A short introduction using text or formatted markup.
+      description: Markup, not formatted. Pass a render array or sanitized markup marked safe; plain strings are escaped.
+      contentMediaType: text/html
+      x-formatting-context: block
       examples:
         ['Discover tools, classes, and open studio time for every skill level.']
     hero__ctas:
@@ -348,4 +350,4 @@ props:
 slots:
   hero__media_content:
     title: Media content
-    description: Composed media replacing the built-in image or video.
+    description: Composed media replacing the built-in image or video. Not formatted.

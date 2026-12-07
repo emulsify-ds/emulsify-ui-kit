@@ -114,4 +114,4 @@ props:
 slots:
   aside__list_content:
     title: List content
-    description: Replace the generated list with rendered content. The calls to action stay outside this slot.
+    description: Replace the generated list with rendered content. The calls to action stay outside this slot. Not formatted.

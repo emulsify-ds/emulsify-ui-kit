@@ -28,6 +28,10 @@ The outer wrapper contains a prefix, an inner wrapper, and a suffix. The inner w
 
 Pass introduction markup and composed slots with their own formatting. Use Text to apply prose styles.
 
+| Markup input | Handling |
+| --- | --- |
+| \`container__heading\`, \`container__subheading\`, \`container__text\` | Markup, not formatted. Pass a render array or sanitized markup marked safe; plain strings are escaped. |
+
 ## Variants
 
 Choose \`narrow\`, \`content\`, \`wide\`, or \`full\` for width and \`left\`, \`center\`, or \`right\` for alignment. \`full\` fills the available width. The \`inline\` layout puts the introduction next to the content at the medium container breakpoint. \`contained\` paints the inner wrapper and adds inset padding. Spacing ranges from \`none\` to \`four\`. A \`-top\` or \`-bottom\` suffix applies the multiplier to that edge and leaves normal padding on the other edge.
@@ -64,7 +68,7 @@ Pass slot variables by name when including this layout (\`container__prefix\`, \
 
 In a Drupal template, pass the CMS attributes as \`container__attributes: attributes.toArray()\` and isolate the component's context.
 
-Include \`@layout/container/container.twig\` by path and pass the rendered section body as a slot. Map Drupal selection fields to the theme, variation, and texture strings.
+Include \`@layout/container/container.twig\` by path. Pass a rendered field in \`container__text\` for the introduction and the rendered section body in the content slot. For a heading or subheading with markup, pass safe processed text limited to phrasing content. Map Drupal selection fields to the theme, variation, and texture strings.
 
 \`\`\`twig
 {{ include('@layout/container/container.twig', {
@@ -73,16 +77,19 @@ Include \`@layout/container/container.twig\` by path and pass the rendered secti
   container__theme__variation: 'light',
   container__show_background: true,
   container__texture: 'waves',
-  container__content: content,
+  container__text: content.field_section_intro,
+  container__content: section_body,
 }, with_context: false) }}
 \`\`\`
 
 ### WordPress
 
-Register the layout directory as a Twig namespace using the project configuration. Embed the primitive by path and supply the section body as a block. [Load component behaviors in WordPress](https://github.com/emulsify-ds/emulsify-ui-kit#load-component-behaviors-outside-drupal)
+Register the layout directory as a Twig namespace. In PHP, set \`$context['intro_html'] = wp_kses_post((string) $intro);\`. Capture the sanitized HTML in Twig, then supply it as \`container__text\` and provide the section body as a block. Use the same capture for any sanitized phrasing content in the heading or subheading. [Load component behaviors in WordPress](https://github.com/emulsify-ds/emulsify-ui-kit#load-component-behaviors-outside-drupal)
 
 \`\`\`twig
+{% set section_intro %}{{ intro_html|raw }}{% endset %}
 {% embed '@layout/container/container.twig' with {
+  container__text: section_intro,
   container__heading: __('Related events', 'textdomain'),
   container__attributes: { id: 'related-events' },
   container__theme: 'pilot-light',

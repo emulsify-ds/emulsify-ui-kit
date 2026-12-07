@@ -25,7 +25,10 @@ import {
   checkBehaviorIdentity,
   checkBehaviorSelectors,
   checkFormattedTextWrappers,
+  checkMarkupProps,
+  checkMarkupSlots,
   checkNavigationLandmarks,
+  checkRawMarkup,
   checkTwigAttributes,
 } from './markup-contract.mjs';
 import {
@@ -796,8 +799,14 @@ function checkComponent(path, schemas, expectedSchema, componentDirectories) {
       issue('replace TODO(scaffold) placeholder text');
     }
     if (file.endsWith('.twig')) {
+      const twigPath = posixPath(relative(root, join(path, file)));
       checkTwig(source, file === expectedTwig ? names : null, issue);
-      if (file === expectedTwig) checkTwigInputs(source, names, issue, slots);
+      if (file === expectedTwig) {
+        checkTwigInputs(source, names, issue, slots);
+        checkMarkupProps(source, metadata?.props, issue);
+        checkMarkupSlots(source, metadata?.slots, twigPath, issue);
+      }
+      checkRawMarkup(source, twigPath, issue);
       checkTwigAttributes(source, props, issue);
       const isBaseNavigation =
         path === join(componentRoot, 'navigation/base') &&
@@ -1310,6 +1319,72 @@ test('templates and component integration docs follow the portability contract',
     }
   }
   assertNoIssues(issues);
+});
+
+test('only the two internal Twig expressions may use |raw', () => {
+  const files = [
+    'src/components/icon/icon.twig',
+    'src/components/navigation/base/_menu-scroll.twig',
+  ];
+  for (const file of files) {
+    const issues = [];
+    checkRawMarkup(read(join(root, file)), file, (issue) => issues.push(issue));
+    assertNoIssues(issues);
+    const source =
+      '{# {{ comment|raw }} #}{{ content|default("|raw") }}{{ content | raw }}';
+    checkRawMarkup(source, file, (issue) => issues.push(issue));
+    assert.deepEqual(issues, ['remove |raw from markup props and slots']);
+  }
+});
+
+test('markup descriptions require HTML annotations on nested props', () => {
+  const path = join(componentRoot, 'process-list');
+  const { props } = parseYaml(read(join(path, 'process-list.component.yml')));
+  delete props.properties.process_list__items.items.properties.content
+    .contentMediaType;
+  const issues = [];
+  checkMarkupProps(read(join(path, 'process-list.twig')), props, (issue) =>
+    issues.push(issue),
+  );
+  assert.deepEqual(issues, [
+    'process_list__items[].content needs the HTML markup annotations',
+  ]);
+});
+
+test('formatted wrappers accept only their formatted markup inputs', () => {
+  const path = join(componentRoot, 'text');
+  const { props } = parseYaml(read(join(path, 'text.component.yml')));
+  const source = read(join(path, 'text.twig')).replace(
+    'text__formatted_content|default(text__content)',
+    'text__heading',
+  );
+  const issues = [];
+  checkMarkupProps(source, props, (issue) => issues.push(issue));
+  assert.deepEqual(issues, [
+    'text__inner_attributes may print only its formatted markup input',
+  ]);
+});
+
+test('Text has the only formatted slot', () => {
+  const file = 'src/components/text/text.twig';
+  const source = read(join(root, file));
+  const { slots } = parseYaml(
+    read(join(componentRoot, 'text/text.component.yml')),
+  );
+  const issues = [];
+  checkMarkupSlots(source, slots, file, (issue) => issues.push(issue));
+  assertNoIssues(issues);
+
+  const { description } = slots.text__formatted_content;
+  checkMarkupSlots(
+    source.replace(' #}', ` # - text__other_content: ${description}\n #}`),
+    { ...slots, text__other_content: { description } },
+    file,
+    (issue) => issues.push(issue),
+  );
+  assert.deepEqual(issues, [
+    'text__other_content must say it is not formatted',
+  ]);
 });
 
 test('markup contract fixtures', async (context) => {

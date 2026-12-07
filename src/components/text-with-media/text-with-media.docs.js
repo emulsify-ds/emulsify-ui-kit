@@ -39,7 +39,11 @@ Use Hero to introduce the page with its primary heading and optional media.
 
 The header contains the optional overline and heading. The media follows, and the body contains the formatted copy and up to two actions. This source order is the same for every display. Select Image or Video with \`text_with_media__media_type\`, or pass composed media through \`text_with_media__media_content\` to replace the built-in media. Captions and credits render with their media in a figure.
 
-Pass trusted rich text through \`text_with_media__text\` for Text formatting. Markup in the heading prop and composed media slot keeps its own formatting.
+Pass rendered copy through \`text_with_media__text\`. Markup in the copy, heading prop, and composed media slot keeps its own formatting.
+
+| Markup input | Handling |
+| --- | --- |
+| \`text_with_media__heading\`, \`text_with_media__text\` | Markup, not formatted. Pass a render array or sanitized markup marked safe; plain strings are escaped. |
 
 ## Variants
 
@@ -81,7 +85,7 @@ Pass the CMS attributes as \`text_with_media__attributes: attributes.toArray()\`
 {{ include('emulsify-ui-kit:text-with-media', {
   text_with_media__attributes: attributes.toArray(),
   text_with_media__heading: section_heading,
-  text_with_media__text: section_copy,
+  text_with_media__text: content.field_section_copy,
   text_with_media__media_type: 'video',
   text_with_media__video: {
     title: video_title,
@@ -93,9 +97,10 @@ Pass the CMS attributes as \`text_with_media__attributes: attributes.toArray()\`
 
 ### WordPress
 
-Map a block's heading, processed copy, and image attachment URL, alternative text, and caption. For a video attachment, pass \`text_with_media__media_type: 'video'\` and group the title, sources, and tracks in \`text_with_media__video\`. For a trusted embedded player, set \`type: 'embed'\` in the video object and map its URL to \`embed_url\`.
+Map a block's heading and media metadata. Sanitize its copy in PHP with \`$context['copy_html'] = wp_kses_post((string) $block_copy);\`. Use phrasing-only markup for a rendered heading. For a video attachment, pass \`text_with_media__media_type: 'video'\` and group the title, sources, and tracks in \`text_with_media__video\`. For a trusted embedded player, set \`type: 'embed'\` in the video object and map its URL to \`embed_url\`.
 
 \`\`\`twig
+{% set block_copy %}{{ copy_html|raw }}{% endset %}
 {{ include('emulsify-ui-kit:text-with-media', {
   text_with_media__heading: block_title,
   text_with_media__text: block_copy,

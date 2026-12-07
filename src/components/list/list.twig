@@ -3,6 +3,7 @@
  #
  # Props:
  # - list__items: Text items or objects with content, attributes, classes, modifiers, icons, and a nested list.
+ # - list__items[].content: Markup, not formatted. Pass a render array or sanitized markup marked safe; plain strings are escaped.
  # - list__type: Use ol when sequence matters and ul for an unordered group.
  # - list__icon: Default icon asset name for items in an unordered list.
  # - list__icon_status: Status color for the icons in an unordered list.
@@ -13,7 +14,7 @@
  # - list__attributes: Additional HTML attributes such as id or aria-label.
  #
  # Slots:
- # - list__content: Rendered list items that replace the default loop.
+ # - list__content: Rendered list items that replace the default loop. Not formatted.
  #}
 {% set list__type = list__type == 'ol' ? 'ol' : 'ul' %}
 {% set list__base_class = list__base_class|default('list') %}

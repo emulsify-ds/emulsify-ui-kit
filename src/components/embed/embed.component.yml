@@ -17,9 +17,11 @@ props:
       description: Required accessible title when generating an iframe from a URL.
       examples: ['Tour of the makerspace']
     embed__iframe:
-      type: [string, 'null']
+      type: [string, object, 'null']
       title: Iframe markup
-      description: Trusted or pre-sanitized widget markup. Every iframe needs a nonempty title.
+      description: Markup, not formatted. Pass a render array or sanitized markup marked safe; plain strings are escaped.
+      contentMediaType: text/html
+      x-formatting-context: block
       default: null
     embed__heading:
       type: [string, 'null']
@@ -35,7 +37,9 @@ props:
     embed__text:
       type: [string, object, array, 'null']
       title: Introduction
-      description: Optional introductory copy or processed content.
+      description: Markup, not formatted. Pass a render array or sanitized markup marked safe; plain strings are escaped.
+      contentMediaType: text/html
+      x-formatting-context: block
       examples: ['Watch a short tour before your visit.']
     embed__caption:
       type: [string, 'null']
@@ -132,4 +136,4 @@ props:
 slots:
   embed__content:
     title: Embed content
-    description: Trusted composed markup that takes precedence over the iframe props. Every iframe needs a nonempty title.
+    description: Trusted composed markup that takes precedence over the iframe props. Every iframe needs a nonempty title. Not formatted.

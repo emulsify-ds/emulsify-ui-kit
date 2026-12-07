@@ -135,10 +135,10 @@ props:
 slots:
   page_title__breadcrumbs_content:
     title: Breadcrumbs
-    description: An optional navigation trail before the heading.
+    description: An optional navigation trail before the heading. Not formatted.
   page_title__description_content:
     title: Description
-    description: Optional formatted text below the subheading.
+    description: Optional rendered description below the subheading. Not formatted.
   page_title__media_content:
     title: Media
-    description: Optional composed image or video. Supply an alternative for meaningful media.
+    description: Optional composed image or video. Supply an alternative for meaningful media. Not formatted.

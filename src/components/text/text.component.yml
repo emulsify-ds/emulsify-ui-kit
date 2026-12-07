@@ -9,7 +9,9 @@ props:
     text__content:
       type: [string, object, 'null']
       title: Formatted text
-      description: Processed text markup or a rendered text field.
+      description: Rich text, formatted like Text. Pass a render array or sanitized markup marked safe; plain strings are escaped.
+      contentMediaType: text/html
+      x-formatting-context: block
       examples:
         - |
           <h2>Plan your visit</h2>
@@ -21,7 +23,9 @@ props:
     text__heading:
       type: [string, object, 'null']
       title: Introduction heading
-      description: Optional heading for the section introduction.
+      description: Markup, not formatted. Pass a render array or sanitized markup marked safe; plain strings are escaped.
+      contentMediaType: text/html
+      x-formatting-context: block
       default: null
     text__heading_level:
       type: [integer, 'null']
@@ -125,4 +129,4 @@ props:
 slots:
   text__formatted_content:
     title: Formatted content
-    description: Replaces the formatted text prop with rendered content.
+    description: Rendered rich text that replaces text__content; formatted like Text.

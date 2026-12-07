@@ -2,9 +2,9 @@
  # A list of related links with optional introductory content and a named navigation landmark.
  #
  # Props:
- # - link_group__heading: Optional section heading text or rendered content.
+ # - link_group__heading: Markup, not formatted. Pass a render array or sanitized markup marked safe; plain strings are escaped.
  # - link_group__heading_level: Semantic level of the heading in the page outline.
- # - link_group__text: Trusted rich text or rendered content for the introduction.
+ # - link_group__text: Markup, not formatted. Pass a render array or sanitized markup marked safe; plain strings are escaped.
  # - link_group__items: Links to related destinations.
  # - link_group__display: Show the links as button-styled CTAs or as boxes.
  # - link_group__nav_label: A distinct label that turns the list wrapper into a navigation landmark.
@@ -23,7 +23,7 @@
  # - link_group__attributes: Additional HTML attributes for the outer container.
  #
  # Slots:
- # - link_group__items_content: Replace the generated items with complete list item markup.
+ # - link_group__items_content: Replace the generated items with complete list item markup. Not formatted.
  #}
 
 {% set link_group__base_class = link_group__base_class|default('link-group') %}

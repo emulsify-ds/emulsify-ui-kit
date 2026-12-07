@@ -23,7 +23,9 @@ props:
     summary_box__content:
       type: [string, object, 'null']
       title: Content
-      description: Trusted rich text, formatted like Text.
+      description: Rich text, formatted like Text. Pass a render array or sanitized markup marked safe; plain strings are escaped.
+      contentMediaType: text/html
+      x-formatting-context: block
       examples:
         - <ul><li>Bring your library card and photo ID.</li><li>Pick up your kit at the branch you selected.</li><li>Return the kit within seven days.</li></ul>
     summary_box__id:

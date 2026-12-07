@@ -2,7 +2,7 @@
  # Highlights a short quotation in a section with optional attribution and an image.
  #
  # Props:
- # - pull_quote__quote: The quoted text or a rendered formatted quotation.
+ # - pull_quote__quote: Markup, not formatted. Pass a render array or sanitized markup marked safe; plain strings are escaped.
  # - pull_quote__source_url: URL of the quotation's source, stored in the quote's cite attribute.
  # - pull_quote__name: The speaker or author of the quotation.
  # - pull_quote__subtitle: Optional role, source, or context shown after the name.
@@ -23,9 +23,9 @@
  # - pull_quote__attributes: Additional attributes for the outer section.
  #
  # Slots:
- # - pull_quote__quote_content: Replaces the default quote with rendered markup.
- # - pull_quote__attribution_content: Replaces the name and subtitle with rendered markup while keeping an avatar.
- # - pull_quote__image_content: Replaces the image props with rendered image markup.
+ # - pull_quote__quote_content: Replaces the default quote with rendered markup. Not formatted.
+ # - pull_quote__attribution_content: Replaces the name and subtitle with rendered markup while keeping an avatar. Not formatted.
+ # - pull_quote__image_content: Replaces the image props with rendered image markup. Not formatted.
  #}
 {% import '@base/_url.twig' as urls %}
 
