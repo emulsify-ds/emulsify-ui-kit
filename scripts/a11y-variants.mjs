@@ -37,6 +37,7 @@ const landmarkRules = [
 ];
 const timeout = 60_000;
 const preview = '#storybook-root > *';
+const storyError = '.sb-show-errordisplay .sb-errordisplay';
 const darkTheme = '#storybook-root [data-component-theme~="dark"]';
 const textureSurface = [
   '#storybook-root .container[data-component-texture]:not([data-component-style="contained"])',
@@ -1151,6 +1152,27 @@ async function reviewTeaserGlowContrast(page, issues) {
   );
 }
 
+/**
+ * Waits for a rendered story or reports the error displayed by Storybook.
+ *
+ * @param {import('puppeteer').Page} page - The preview page.
+ * @param {AbortSignal} signal - The current attempt's deadline.
+ * @param {boolean} [visible=false] - Require visible content before setup.
+ */
+async function waitForPreview(page, signal, visible = false) {
+  const ready = await page.waitForSelector(
+    `${storyError}, body:not(.sb-show-errordisplay) ${preview}`,
+    { visible, timeout, signal },
+  );
+  const message = await ready.evaluate((element) =>
+    element.classList.contains('sb-errordisplay')
+      ? element.querySelector('#error-message')?.textContent.trim() ||
+        'The story could not render.'
+      : null,
+  );
+  if (message) throw new Error(`Storybook preview error: ${message}`);
+}
+
 async function audit(browser, page, baseUrl, { id, theme, state }, signal) {
   const url = new URL('/iframe.html', baseUrl);
   url.search = new URLSearchParams({
@@ -1167,7 +1189,7 @@ async function audit(browser, page, baseUrl, { id, theme, state }, signal) {
     { name: 'prefers-reduced-motion', value: state?.reducedMotion ?? 'reduce' },
   ]);
   await page.goto(url.href, { waitUntil: 'networkidle2', timeout, signal });
-  await page.waitForSelector(preview, { visible: true, timeout, signal });
+  await waitForPreview(page, signal, true);
   if (state?.scrollTop) {
     await page.evaluate(
       (top) => window.scrollTo({ top, behavior: 'instant' }),
@@ -1275,6 +1297,8 @@ async function audit(browser, page, baseUrl, { id, theme, state }, signal) {
     }
   }
 
+  // Controls can rerender or hide the story. Axe still needs its root child.
+  await waitForPreview(page, signal);
   const { issues } = await pa11y(url.href, {
     ...options,
     browser,
@@ -1312,6 +1336,36 @@ async function audit(browser, page, baseUrl, { id, theme, state }, signal) {
     );
 }
 
+/**
+ * Audits one scan with a fresh page and a deadline for the entire attempt.
+ *
+ * @param {import('puppeteer').Browser} browser - The running Chrome instance.
+ * @param {string} baseUrl - The built Storybook server URL.
+ * @param {object} scan - The story and state to audit.
+ * @returns {Promise<object[]>} The findings from a completed scan.
+ */
+async function auditAttempt(browser, baseUrl, scan) {
+  // Background tabs can give axe incomplete contrast results for clipped text.
+  const page = await browser.newPage({ type: 'window' });
+  try {
+    const signal = AbortSignal.timeout(timeout);
+    // Cap navigation, actions, and Pa11y's audit together.
+    return await Promise.race([
+      audit(browser, page, baseUrl, scan, signal),
+      once(signal, 'abort').then(() => {
+        throw new Error(`Timed out after ${timeout / 1000} seconds`);
+      }),
+    ]);
+  } finally {
+    // A cleanup error must not replace a completed audit's findings.
+    await page.close().catch((error) => {
+      console.warn(
+        `Could not close the preview for ${scan.id}: ${error.message}`,
+      );
+    });
+  }
+}
+
 const server = await startStorybookServer();
 let browser;
 try {
@@ -1341,6 +1395,7 @@ try {
   }
   const results = new Array(scans.length);
   let nextScan = 0;
+  let passedOnRetry = 0;
   async function worker() {
     while (nextScan < scans.length) {
       const index = nextScan;
@@ -1349,18 +1404,18 @@ try {
       const stateLabel =
         scan.state?.label ?? (scan.state?.trigger ? 'opened state' : null);
       const label = `${scan.id} (${scan.theme ?? 'default'}${stateLabel ? `, ${stateLabel}` : ''})`;
-      let page;
+      let retried = false;
       try {
-        // Background tabs can give axe incomplete contrast results for clipped text.
-        page = await browser.newPage({ type: 'window' });
-        const signal = AbortSignal.timeout(timeout);
-        // Cap navigation, actions, and Pa11y's audit together.
-        const issues = await Promise.race([
-          audit(browser, page, server.baseUrl, scan, signal),
-          once(signal, 'abort').then(() => {
-            throw new Error(`Timed out after ${timeout / 1000} seconds`);
-          }),
-        ]);
+        const issues = await auditAttempt(browser, server.baseUrl, scan).catch(
+          (error) => {
+            retried = true;
+            console.warn(
+              `${label} | retrying after audit-execution | ${error.message}`,
+            );
+            return auditAttempt(browser, server.baseUrl, scan);
+          },
+        );
+        if (retried && issues.length === 0) passedOnRetry += 1;
         results[index] = issues.map(
           ({ code, selector, message }) =>
             `${label} | ${code} | ${selector} | ${message}`,
@@ -1369,8 +1424,6 @@ try {
         results[index] = [
           `${label} | audit-execution | ${scan.state?.trigger ?? preview} | ${error.message}`,
         ];
-      } finally {
-        await page?.close();
       }
     }
   }
@@ -1382,8 +1435,9 @@ try {
   ).length;
   const opened = scans.filter(({ state }) => state?.trigger).length;
   const seconds = ((performance.now() - started) / 1000).toFixed(1);
+  const passed = scans.length - failed - passedOnRetry;
   console.log(
-    `Accessibility variants: ${storyIds.length} dark stories, ${themed} textured previews, ${opened} opened states, and the default textured Banner. ${scans.length - failed} passed, ${failed} failed in ${seconds}s.`,
+    `Accessibility variants: ${storyIds.length} dark stories, ${themed} textured previews, ${opened} opened states, and the default textured Banner. ${passed} passed, ${passedOnRetry} passed on retry, ${failed} failed in ${seconds}s.`,
   );
   if (failed) process.exitCode = 1;
 } finally {

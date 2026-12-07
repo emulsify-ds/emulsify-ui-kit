@@ -23,7 +23,7 @@ Install the kit with Emulsify CLI 2.5.1 or later. [Installation commands](README
 | `npm run validate` | Run lint, component contract checks, release tests, Sass tests, and Jest. |
 | `npm run inspect:components` | Inspect components with Emulsify Core. |
 | `npm run components:index` | Regenerate the installed component index. |
-| `npm run a11y` | Build Storybook and audit stories, light and dark variants, and contrast in the manager and Docs. |
+| `npm run a11y` | Build Storybook, verify the sidebar order, and audit stories, light and dark variants, and contrast in the manager and Docs. |
 | `npm run tokens:build` | Transform Figma tokens and rebuild the generated token files. |
 | `npm run new:component -- <name>` | Scaffold a component, its render test, and its manifest entry. Use `navigation/<name>` or `forms/<name>` for a nested component. Add `--section` for a Container wrapper or `--behavior` for a documented behavior stub. |
 
@@ -466,7 +466,7 @@ Meet WCAG 2.2 AA and follow the WAI-ARIA Authoring Practices for interactive pat
 - Size interactive targets to at least 24 × 24 CSS pixels.
 - Keep content readable without JavaScript.
 - Use the Testing checklist under Accessibility in each component's Docs tab. Check keyboard operation, screen-reader names and states, reflow at 400% zoom, and contrast in light and dark.
-- Run `npm run a11y` to check the Storybook stories. The variants audit checks the dark variation of Components, Layout, and Examples stories, selected control configurations and interactive states in light and dark, and both variations of every named theme for textured Container and Banner and Announcement's Important and Emergency types. Keep `themeVariation` available as a story arg. Exercise interactive states and Drupal integrations with manual tests as well.
+- Run `npm run a11y` to check the Storybook stories. The variants audit checks the dark variation of Components, Layout, and Examples stories, selected control configurations and interactive states in light and dark, and both variations of every named theme for textured Container and Banner and Announcement's Important and Emergency types. It retries a variant scan once in a fresh browser page after an execution error or timeout. A completed scan with findings fails immediately. Keep `themeVariation` available as a story arg. Exercise interactive states and Drupal integrations with manual tests as well.
 
 ## Browser support
 
