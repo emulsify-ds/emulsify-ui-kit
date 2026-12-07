@@ -15,6 +15,7 @@ export async function loadFormInputIcons() {
     '@assets/icons/call.svg',
     '@assets/icons/chevron-left.svg',
     '@assets/icons/chevron-right.svg',
+    '@assets/icons/circle-exclamation.svg',
     '@assets/icons/clock.svg',
     '@assets/icons/link.svg',
     '@assets/icons/lock.svg',

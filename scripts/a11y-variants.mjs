@@ -91,6 +91,12 @@ const teaserStory = 'components-teaser--teaser';
 const teaserResourcesStory = 'examples-teaser-grid--resources';
 const teaserStyles = ['minimal', 'framed', 'card', 'postcard', 'spotlight'];
 const storyStates = {
+  'components-forms-error-summary--error-summary': [
+    {
+      label: 'error summary with initial focus',
+      ready: '.js-error-summary:focus',
+    },
+  ],
   'components-navigation-language--language': [
     {
       label: 'language dropdown open',

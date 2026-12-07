@@ -552,6 +552,11 @@
           "npmDependencies": { "@github/combobox-nav": "^3.0.2" }
         },
         {
+          "name": "forms/error-summary",
+          "structure": "components",
+          "dependency": ["heading", "icon"]
+        },
+        {
           "name": "forms/form-input",
           "structure": "components",
           "dependency": ["forms", "icon"],

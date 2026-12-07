@@ -3662,6 +3662,170 @@
       }
     },
     {
+      "name": "error-summary",
+      "title": "Error Summary",
+      "description": "Lists validation errors and links to the fields that need attention.",
+      "group": "Components/Forms",
+      "status": "experimental",
+      "path": "src/components/forms/error-summary",
+      "props": [
+        {
+          "name": "error_summary__additional_classes",
+          "type": [
+            "array",
+            "null"
+          ],
+          "title": "Additional classes",
+          "description": "Extra class names for the component.",
+          "required": false
+        },
+        {
+          "name": "error_summary__attributes",
+          "type": [
+            "object",
+            "null"
+          ],
+          "title": "Attributes",
+          "description": "Plain map of caller attributes for the outermost element.",
+          "required": false
+        },
+        {
+          "name": "error_summary__base_class",
+          "type": [
+            "string",
+            "null"
+          ],
+          "title": "Base class",
+          "description": "Replaces the component’s own BEM classes for theme styling.",
+          "required": false,
+          "default": "error-summary"
+        },
+        {
+          "name": "error_summary__blockname",
+          "type": [
+            "string",
+            "null"
+          ],
+          "title": "Parent block",
+          "description": "Nests the component under a parent BEM block and retains its base class.",
+          "required": false
+        },
+        {
+          "name": "error_summary__focus",
+          "type": [
+            "boolean",
+            "null"
+          ],
+          "title": "Focus on attach",
+          "description": "Whether the summary receives focus when its behavior attaches.",
+          "required": false,
+          "default": true
+        },
+        {
+          "name": "error_summary__heading",
+          "type": [
+            "string",
+            "null"
+          ],
+          "title": "Heading",
+          "description": "Plain-text heading that names the error summary.",
+          "required": false,
+          "default": "There is a problem"
+        },
+        {
+          "name": "error_summary__heading_level",
+          "type": [
+            "integer",
+            "null"
+          ],
+          "title": "Heading level",
+          "description": "Semantic rank for the heading.",
+          "required": false,
+          "enum": [
+            2,
+            3,
+            4,
+            5,
+            6,
+            null
+          ],
+          "default": 2
+        },
+        {
+          "name": "error_summary__id",
+          "type": [
+            "string",
+            "null"
+          ],
+          "title": "ID",
+          "description": "Stable page-unique ID for the region and its heading reference.",
+          "required": false,
+          "default": null
+        },
+        {
+          "name": "error_summary__items",
+          "type": "array",
+          "title": "Errors",
+          "description": "Validation messages and the IDs of the fields they link to.",
+          "required": true
+        },
+        {
+          "name": "error_summary__modifiers",
+          "type": [
+            "array",
+            "null"
+          ],
+          "title": "Modifiers",
+          "description": "BEM modifiers for the component.",
+          "required": false
+        },
+        {
+          "name": "error_summary__text",
+          "type": [
+            "string",
+            "null"
+          ],
+          "title": "Text",
+          "description": "Optional plain-text introduction before the list.",
+          "required": false,
+          "default": null
+        }
+      ],
+      "slots": [],
+      "includes": [
+        "heading",
+        "icon"
+      ],
+      "behavior": "emulsifyErrorSummary",
+      "docs": "src/components/forms/error-summary/error-summary.docs.js",
+      "styling": {
+        "block": "error-summary",
+        "elements": [
+          "error-summary__header",
+          "error-summary__icon",
+          "error-summary__link",
+          "error-summary__list",
+          "error-summary__text"
+        ],
+        "modifiers": [],
+        "dataAttributes": {
+          "data-error-summary-focus": [
+            "false",
+            "true"
+          ]
+        },
+        "customProperties": {
+          "--error-summary-background": "var(--clr-layer)",
+          "--error-summary-padding": "#{space(24)}"
+        },
+        "hooks": [
+          "js-error-summary",
+          "js-error-summary__link"
+        ],
+        "sharedClasses": []
+      }
+    },
+    {
       "name": "footer",
       "title": "Footer",
       "description": "Site branding, navigation, and policy information in a page footer.",

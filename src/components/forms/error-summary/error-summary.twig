@@ -1,0 +1,80 @@
+{#
+ # Lists validation errors and links to the fields that need attention.
+ #
+ # Props:
+ # - error_summary__heading: Plain-text heading that names the error summary.
+ # - error_summary__heading_level: Semantic rank for the heading.
+ # - error_summary__text: Optional plain-text introduction before the list.
+ # - error_summary__items: Validation messages and the IDs of the fields they link to.
+ # - error_summary__focus: Whether the summary receives focus when its behavior attaches.
+ # - error_summary__id: Stable page-unique ID for the region and its heading reference.
+ # - error_summary__base_class: Replaces the component’s own BEM classes for theme styling.
+ # - error_summary__blockname: Nests the component under a parent BEM block and retains its base class.
+ # - error_summary__modifiers: BEM modifiers for the component.
+ # - error_summary__additional_classes: Extra class names for the component.
+ # - error_summary__attributes: Plain map of caller attributes for the outermost element.
+ #}
+{% import '@base/_status.twig' as status_vocabulary %}
+{% import '@base/_url.twig' as urls %}
+
+{% set error_summary__base_class = error_summary__base_class|default('error-summary') %}
+{% set error_summary__attributes = error_summary__attributes|default([]) %}
+{% set error_summary_heading = error_summary__heading|default('')|trim|default('There is a problem') %}
+{% set error_summary_heading_level = error_summary__heading_level in [2, 3, 4, 5, 6] ? error_summary__heading_level : 2 %}
+{% set error_summary_id = error_summary__attributes.id|default(error_summary__id|default(null)) %}
+{% set error_summary_heading_id = error_summary_id ? error_summary_id ~ '-heading' : null %}
+
+{% set error_summary__classes = error_summary__attributes.class|default([]) %}
+{% if error_summary__classes is not iterable %}
+  {% set error_summary__classes = [error_summary__classes] %}
+{% endif %}
+{% set error_summary__classes = error_summary__additional_classes|default([])|merge(error_summary__classes)|merge(error_summary__blockname ? [error_summary__base_class] : [])|merge(['js-error-summary']) %}
+{% set error_summary__attributes = error_summary__attributes|merge({
+  class: bem(error_summary__base_class, error_summary__modifiers, error_summary__blockname, error_summary__classes),
+  id: error_summary_id,
+  tabindex: '-1',
+  'aria-labelledby': error_summary_heading_id,
+  'aria-label': error_summary_heading_id ? null : error_summary_heading,
+  'data-error-summary-focus': error_summary__focus is same as(false) ? 'false' : 'true',
+}) %}
+
+{% if error_summary__items is not empty %}
+  <section {{ add_attributes(error_summary__attributes) }}>
+    {% set error_summary__header_attributes = {class: bem('header', [], error_summary__base_class)} %}
+    <div {{ add_attributes(error_summary__header_attributes) }}>
+      {{ include('emulsify-ui-kit:icon', {
+        icon__name: status_vocabulary.icon('error'),
+        icon__decorative: true,
+        icon__blockname: error_summary__base_class,
+      }, with_context: false) }}
+      {{ include('emulsify-ui-kit:heading', {
+        heading__content: error_summary_heading|e('html', null, true),
+        heading__level: error_summary_heading_level,
+        heading__blockname: error_summary__base_class,
+        heading__modifiers: ['h3'],
+        heading__attributes: {id: error_summary_heading_id},
+      }, with_context: false) }}
+    </div>
+    {% if error_summary__text is not empty %}
+      {% set error_summary__text_attributes = {class: bem('text', [], error_summary__base_class)} %}
+      <p {{ add_attributes(error_summary__text_attributes) }}>{{ error_summary__text|e('html', null, true) }}</p>
+    {% endif %}
+    {% set error_summary__list_attributes = {class: bem('list', [], error_summary__base_class)} %}
+    <ul {{ add_attributes(error_summary__list_attributes) }}>
+      {% for item in error_summary__items %}
+        {% set error_summary_href = item.target is not empty ? '#' ~ item.target|url_encode : null %}
+        <li>
+          {% if urls.is_safe(error_summary_href, []) == 'safe' %}
+            {% set error_summary__link_attributes = {
+              class: bem('link', [], error_summary__base_class, ['js-error-summary__link']),
+              href: error_summary_href,
+            } %}
+            <a {{ add_attributes(error_summary__link_attributes) }}>{{ item.message|e('html', null, true) }}</a>
+          {% else %}
+            {{ item.message|e('html', null, true) }}
+          {% endif %}
+        </li>
+      {% endfor %}
+    </ul>
+  </section>
+{% endif %}

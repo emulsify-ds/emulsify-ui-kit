@@ -1,0 +1,51 @@
+@use '../../../base' as *;
+
+.error-summary {
+  --error-summary-accent: color-mix(
+    in srgb,
+    var(--error-summary-status-color) 36%,
+    var(--clr-body)
+  );
+
+  @include layer-surface(var(--error-summary-background, var(--clr-layer)));
+  @include status-accent('error', '--error-summary-status-color');
+
+  display: grid;
+  gap: space(12);
+  min-inline-size: 0;
+  margin-block-end: space(24);
+  padding: var(--error-summary-padding, #{space(24)});
+  border-inline-start: var(--bw-lg) solid var(--error-summary-accent);
+  border-radius: var(--r-sm);
+  color: var(--clr-body);
+  overflow-wrap: anywhere;
+
+  &:focus {
+    @include focus-styles;
+  }
+}
+
+.error-summary__header {
+  display: flex;
+  gap: space(8);
+  align-items: flex-start;
+}
+
+.error-summary__icon {
+  flex: none;
+  inline-size: 1.25em;
+  block-size: 1.25em;
+  margin-block-start: space(4);
+  color: var(--error-summary-accent);
+}
+
+.error-summary__text {
+  margin: 0;
+}
+
+.error-summary__list {
+  display: grid;
+  gap: space(8);
+  margin: 0;
+  padding-inline-start: space(24);
+}
