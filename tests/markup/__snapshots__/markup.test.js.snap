@@ -9126,6 +9126,7 @@ exports[`Components/Forms/Kitchen Sink Form KitchenSinkForm 1`] = `
                   <dialog
                     aria-labelledby="start-date--picker-heading"
                     class="form-input__picker js-form-input__picker"
+                    closedby="any"
                     data-form-input-invalid-label="Choose a value within the allowed range and interval."
                     id="start-date--picker"
                   >
@@ -9249,6 +9250,7 @@ exports[`Components/Forms/Kitchen Sink Form KitchenSinkForm 1`] = `
                   <dialog
                     aria-labelledby="start-time--picker-heading"
                     class="form-input__picker js-form-input__picker"
+                    closedby="any"
                     data-form-input-invalid-label="Choose a value within the allowed range and interval."
                     id="start-time--picker"
                   >
@@ -9388,6 +9390,7 @@ exports[`Components/Forms/Kitchen Sink Form KitchenSinkForm 1`] = `
                   <dialog
                     aria-labelledby="arrival--picker-heading"
                     class="form-input__picker js-form-input__picker"
+                    closedby="any"
                     data-form-input-invalid-label="Choose a value within the allowed range and interval."
                     id="arrival--picker"
                   >
@@ -58359,6 +58362,7 @@ exports[`src/components/forms/form-input/form-input.component.yml form_input__ty
         <dialog
           aria-labelledby="field--picker-heading"
           class="form-input__picker js-form-input__picker"
+          closedby="any"
           data-form-input-invalid-label="Choose a value within the allowed range and interval."
           id="field--picker"
         >
@@ -58487,6 +58491,7 @@ exports[`src/components/forms/form-input/form-input.component.yml form_input__ty
         <dialog
           aria-labelledby="field--picker-heading"
           class="form-input__picker js-form-input__picker"
+          closedby="any"
           data-form-input-invalid-label="Choose a value within the allowed range and interval."
           id="field--picker"
         >
@@ -59129,6 +59134,7 @@ exports[`src/components/forms/form-input/form-input.component.yml form_input__ty
         <dialog
           aria-labelledby="field--picker-heading"
           class="form-input__picker js-form-input__picker"
+          closedby="any"
           data-form-input-invalid-label="Choose a value within the allowed range and interval."
           id="field--picker"
         >

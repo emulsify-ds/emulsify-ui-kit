@@ -2,8 +2,9 @@
  * @file Validates component package usage against the system and package manifests.
  */
 
-import { basename, join } from 'node:path/posix';
+import { basename, dirname, join, normalize } from 'node:path/posix';
 import semver from 'semver';
+import { javascriptPattern } from './npm-package-imports.mjs';
 
 const packageName = /^(?:@[a-z0-9][a-z0-9._~-]*\/)?[a-z0-9][a-z0-9._~-]*$/u;
 const tokenScript = 'src/tokens/build-tokens.mjs';
@@ -136,11 +137,126 @@ function checkDeclarations(
   }
 }
 
+const utilDirectory = 'src/util';
+const storybookUtilFiles = new Set([
+  '_copy-usage.twig',
+  '_token-groups.twig',
+  '_token-story.twig',
+  'argsFromSchema.js',
+  'component-docs.js',
+  'copy-usage.js',
+  'material-symbols-browser.js',
+  'motion-demo.js',
+  'token-story.js',
+]);
+const moduleExtensions = [
+  '.mjs',
+  '.js',
+  '.mts',
+  '.ts',
+  '.jsx',
+  '.tsx',
+  '.json',
+];
+
+function isStorybookModule(file) {
+  return (
+    isInside(file, 'src/storybook') ||
+    isInside(file, 'config/emulsify-core/storybook') ||
+    isInside(file, 'src/util/material-symbols') ||
+    /\.(?:stories|docs?)\.[^./]+$/.test(file) ||
+    (isInside(file, utilDirectory) &&
+      (basename(file).startsWith('storybook') ||
+        storybookUtilFiles.has(basename(file))))
+  );
+}
+
+function localModulePath(file, specifier, sourceFiles) {
+  const path = specifier.replaceAll('\\', '/').split(/[?#]/, 1)[0];
+  if (!/^(?:\.\.?\/|\/(?!\/))/.test(path)) return null;
+  const target = path.startsWith('/')
+    ? normalize(path).slice(1)
+    : join(dirname(file), path);
+  return (
+    [
+      target,
+      ...moduleExtensions.map((extension) => `${target}${extension}`),
+      ...moduleExtensions.map((extension) => join(target, `index${extension}`)),
+    ].find((candidate) => sourceFiles.has(candidate)) ?? target
+  );
+}
+
+function closestComponentDirectory(owners) {
+  return owners.reduce(
+    (closest, owner) =>
+      owner.directory.length > closest.length ? owner.directory : closest,
+    '',
+  );
+}
+
+function checkRuntimeUtilImports(components, imports, sourceFiles) {
+  const issues = [];
+  const importsByFile = new Map();
+  for (const { file, kind, type, specifier } of imports) {
+    if (
+      kind !== 'runtime' ||
+      type !== 'local' ||
+      !javascriptPattern.test(file)
+    ) {
+      continue;
+    }
+    const target = localModulePath(file, specifier, sourceFiles);
+    if (!target) continue;
+    if (!importsByFile.has(file)) importsByFile.set(file, new Set());
+    importsByFile.get(file).add(target);
+    if (
+      isInside(file, utilDirectory) &&
+      !isStorybookModule(file) &&
+      isStorybookModule(target)
+    ) {
+      issues.push(
+        `${file}: runtime util must not import Storybook-only module ${target}`,
+      );
+    }
+  }
+
+  const componentFiles = Map.groupBy(
+    [...importsByFile.keys()].filter((file) =>
+      isInside(file, 'src/components'),
+    ),
+    (file) =>
+      closestComponentDirectory(
+        components.filter(({ directory }) => isInside(file, directory)),
+      ),
+  );
+  const importersByUtil = new Map();
+  for (const [directory, files] of componentFiles) {
+    if (!directory) continue;
+    const dependencies = new Set(files);
+    // Set iteration also visits the dependencies discovered during the walk.
+    for (const file of dependencies) {
+      for (const target of importsByFile.get(file) ?? [])
+        dependencies.add(target);
+      if (!isInside(file, utilDirectory)) continue;
+      if (!importersByUtil.has(file)) importersByUtil.set(file, new Set());
+      importersByUtil.get(file).add(directory);
+    }
+  }
+  for (const [file, directories] of importersByUtil) {
+    if (directories.size > 1) {
+      issues.push(
+        `${file}: runtime imports must stay in one component directory because Emulsify Core can emit shared ES modules (${[...directories].join(', ')})`,
+      );
+    }
+  }
+  return issues;
+}
+
 export function checkNpmPackagePolicy(
   manifest,
   packageJson,
   imports,
-  { docsUsage = new Map() } = {},
+  { docsUsage = new Map(), sourceFiles = new Set() } = {},
 ) {
   const issues = [];
   const variants = mappings(manifest?.variants);
@@ -206,11 +322,7 @@ export function checkNpmPackagePolicy(
     }
     if (kind === 'runtime') {
       // Nested install entries share the source file, so count its closest owner.
-      const directory = owners.reduce(
-        (closest, owner) =>
-          owner.directory.length > closest.length ? owner.directory : closest,
-        '',
-      );
+      const directory = closestComponentDirectory(owners);
       if (!runtimeImporters.has(name)) runtimeImporters.set(name, new Set());
       runtimeImporters.get(name).add(directory);
     }
@@ -223,5 +335,8 @@ export function checkNpmPackagePolicy(
       );
     }
   }
-  return issues;
+  return [
+    ...issues,
+    ...checkRuntimeUtilImports(components, imports, sourceFiles),
+  ];
 }

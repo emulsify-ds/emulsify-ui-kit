@@ -37,7 +37,7 @@ Choose a text, date, time, or other native input type with \`form_input__type\`.
 - **Tags** uses \`form_input__type: 'tags'\` for free entry. Choices populate its datalist. The field submits a comma-separated string, including when JavaScript is disabled.
 - **Searchable Select** uses \`form_input__searchable: true\` on a select. The native single or multiple select is the fallback. Options can include a \`description\` and an \`image_src\`. The native option displays the label and description, and both versions submit its original value.
 - **Sortable Chips** are available for Tags and searchable multiple selects. Drag the grip or activate it to reveal Move earlier and Move later. Reordering Tags updates the submitted CSV. Reordering a searchable multiple select changes chip order while the form keeps native option order. Reset restores the field's initial values and chip order.
-- **Date and time pickers** enhance Date, Time, and Date and Time in Chromium and Safari. Date uses a compact calendar and selecting a day applies it. Time uses a 24-hour editor with an Apply button. Date and Time combines the calendar and time editor. Firefox uses its native picker. Month and Week use the platform's native field support. Without JavaScript the original inputs stay available for entry and submission.
+- **Date and time pickers** enhance Date, Time, and Date and Time in Chromium and Safari. Date uses a compact calendar and selecting a day applies it. Time uses a 24-hour editor with an Apply button. Date and Time combines the calendar and time editor. Click the backdrop to dismiss the enhanced picker. The picker’s click handler supplies the same dismissal in Safari versions that lack \`closedby\`. Firefox uses its native picker. Month and Week use the platform's native field support. Without JavaScript the original inputs stay available for entry and submission.
 
 Use Label Style in Textfield, Textarea, and Select to compare label placement, or pass \`form_input__label_style\` in a template.
 
@@ -53,7 +53,7 @@ Always provide a label. A hidden label or legend remains available to assistive 
 
 In an enhanced field, focus stays on the editable combobox as the arrow keys highlight suggestions. Enter chooses the active option, and Escape closes the suggestions before an enclosing dialog can close. Tab leaves the editor. Each chip has named remove and reorder controls. Move buttons provide a keyboard and single-pointer alternative to dragging, and a polite announcement reports changes. Contact previews treat the complete row as one option. The image is decorative, and the name and role describe the choice.
 
-In the date picker, arrow keys move by day or week, Home and End move within the week, and Page Up and Page Down change the month. Escape dismisses the dialog and returns focus to the picker button. The original input keeps its name, date or time format, and native validation. Use its minimum, maximum, and step to constrain values. [WAI-ARIA date picker pattern](https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/examples/datepicker-dialog/)
+In the date picker, arrow keys move by day or week, Home and End move within the week, and Page Up and Page Down change the month. Escape, Cancel, and a click on the backdrop dismiss the dialog. The picker returns focus to its button when the browser leaves focus on the page body or inside the closed dialog. The original input keeps its name, date or time format, and native validation. Use its minimum, maximum, and step to constrain values. [WAI-ARIA date picker pattern](https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/examples/datepicker-dialog/)
 
 ### Testing checklist
 
@@ -63,7 +63,7 @@ In the date picker, arrow keys move by day or week, Home and End move within the
 - Confirm that Tab reaches enabled controls, and that native keys operate switches, selects, ranges, and radio groups.
 - With VoiceOver or NVDA, check the label, open state, active suggestion, selection, chip removal and move announcements. Check the contact option's name and role.
 - Compare values with and without JavaScript, reset the form, and check Escape in a modal and a pane.
-- Open Date, Time, and Date and Time with the keyboard. Choose a value, then try Cancel, Escape, a constrained value, and reset. Verify that the original input submits the same format in the native and enhanced views.
+- Open Date, Time, and Date and Time with the keyboard. Choose a value, then try Cancel, Escape, a backdrop click, a constrained value, and reset. On Safari, click the picker button to open it and confirm that focus returns to the button after dismissal. Verify that the original input submits the same format in the native and enhanced views.
 - Check visible focus, dark themes, forced colors, and reflow at 400% zoom.
 
 ## Content guidelines
