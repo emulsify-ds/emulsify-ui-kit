@@ -12,33 +12,49 @@ props:
       description: Arrange the branding and links in a row or in menu columns.
       enum: [row, columns, null]
       default: row
-    footer__logo__src:
-      type: [string, 'null']
-      title: Logo image
-      description: Public image URL for the site logo.
-      examples: [assets/images/logo-text.svg]
-    footer__logo__alt:
-      type: [string, 'null']
-      title: Logo alternative text
-      description: Brand name for a static logo or destination name for a linked logo.
-      examples: [Emulsify UI Kit home]
-    footer__logo__url:
-      type: [string, 'null']
-      title: Logo destination
-      description: URL of the page the logo links to.
-      examples: ['./?path=/story/examples-home--home']
-    footer__logo__width:
-      type: [integer, 'null']
-      title: Logo width
-      description: Intrinsic logo width in pixels.
-      minimum: 1
-      examples: [175]
-    footer__logo__height:
-      type: [integer, 'null']
-      title: Logo height
-      description: Intrinsic logo height in pixels.
-      minimum: 1
-      examples: [60]
+    footer__logo:
+      type: [object, 'null']
+      title: Logo
+      description: Logo data for the site branding.
+      additionalProperties: false
+      properties:
+        src:
+          type: string
+          title: Logo source
+          description: Public image URL for the logo.
+          format: uri-reference
+          pattern: '\S'
+          examples: [assets/images/logo-text.svg]
+        alt:
+          type: string
+          title: Alternative text
+          description: Brand name for a static logo or destination name for a linked logo.
+          pattern: '\S'
+          examples: ['Emulsify UI Kit']
+        url:
+          type: [string, 'null']
+          title: Destination
+          description: URL of the page the logo links to, when present.
+          format: uri-reference
+          default: null
+        width:
+          type: [integer, 'null']
+          title: Width
+          description: Intrinsic image width in pixels.
+          minimum: 1
+          default: null
+        height:
+          type: [integer, 'null']
+          title: Height
+          description: Intrinsic image height in pixels.
+          minimum: 1
+          default: null
+      examples:
+        - src: assets/images/logo-text.svg
+          alt: Emulsify UI Kit home
+          url: './?path=/story/examples-home--home'
+          width: 175
+          height: 60
     footer__text:
       type: [string, 'null']
       title: Description

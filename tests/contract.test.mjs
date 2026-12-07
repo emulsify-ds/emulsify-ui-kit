@@ -110,17 +110,6 @@ const booleanPropNames = new Set([
 ]);
 const mediaLeaves = ['image', 'video', 'logo'];
 const parentOnlyMediaKeys = { hero__video: ['background'] };
-// Remove each parent after it has switched to grouped media props.
-const pendingMediaParents = new Set([
-  'banner',
-  'footer',
-  'header',
-  'hero',
-  'media-box',
-  'pull-quote',
-  'teaser',
-  'text-with-media',
-]);
 
 const isMapping = (value) =>
   value !== null && typeof value === 'object' && !Array.isArray(value);
@@ -1074,9 +1063,7 @@ function checkMediaProps(component, properties, leafKeys) {
     if (!media) continue;
     const [, leaf, flatKey] = media;
     if (flatKey) {
-      if (!pendingMediaParents.has(component)) {
-        issues.push(`${prop} must be grouped into a media object`);
-      }
+      issues.push(`${prop} must be grouped into a media object`);
       continue;
     }
     const types = [definition?.type].flat();

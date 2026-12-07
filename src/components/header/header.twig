@@ -6,11 +6,7 @@
  # - header__items: Nested navigation items accepted by Main Navigation.
  # - header__nav_label: Accessible name for the primary navigation landmark.
  # - header__menu_label: Visible label for the compact menu and its dialog.
- # - header__logo__src: Image URL for the default branding.
- # - header__logo__alt: Text alternative identifying the organization and destination.
- # - header__logo__url: Optional URL for the logo link.
- # - header__logo__width: Intrinsic width in pixels.
- # - header__logo__height: Intrinsic height in pixels.
+ # - header__logo: Logo data for the default branding.
  # - header__skip_target: ID of the main content landmark without the leading hash.
  # - header__skip_label: Visible label on keyboard focus.
  # - header__show_search: Render the site's search disclosure.
@@ -56,17 +52,20 @@
   }) %}
 {% endif %}
 
-{% set logo %}
-  {{ include('emulsify-ui-kit:logo', {
-    logo__src: header__logo__src,
-    logo__alt: header__logo__alt,
-    logo__url: header__logo__url,
-    logo__width: header__logo__width,
-    logo__height: header__logo__height,
-  }, with_context: false) }}
+{% set logo = header__logo|default({}) %}
+{% set logo_markup %}
+  {% if logo.src|default('')|trim and logo.alt|default('')|trim %}
+    {{ include('emulsify-ui-kit:logo', {
+      logo__src: logo.src,
+      logo__alt: logo.alt,
+      logo__url: logo.url,
+      logo__width: logo.width,
+      logo__height: logo.height,
+    }, with_context: false) }}
+  {% endif %}
 {% endset %}
 {% set branding %}
-  {% block header__branding_content %}{{ header__branding_content ?? logo }}{% endblock %}
+  {% block header__branding_content %}{{ header__branding_content ?? logo_markup }}{% endblock %}
 {% endset %}
 
 {% set main_navigation %}

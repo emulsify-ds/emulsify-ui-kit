@@ -22,9 +22,7 @@ const items = [
 function render(props = {}) {
   document.body.innerHTML = template.render({
     header__id: 'library-header',
-    header__logo__src: '/logo.svg',
-    header__logo__alt: 'Library home',
-    header__logo__url: '/',
+    header__logo: { src: '/logo.svg', alt: 'Library home', url: '/' },
     header__items: items,
     header__skip_target: 'main-content',
     header__show_search: true,
@@ -98,6 +96,7 @@ test('renders a skip link, logo, and one inline navigation without JavaScript', 
 
 test('accepts slots and leaves search or a skip link out when omitted', () => {
   const header = render({
+    header__logo: null,
     header__branding_content: '<span>Library</span>',
     header__navigation_content:
       '<nav aria-label="Tools"><a href="/tools">Tools</a></nav>',
@@ -110,6 +109,15 @@ test('accepts slots and leaves search or a skip link out when omitted', () => {
   expect(header.querySelector('nav').getAttribute('aria-label')).toBe('Tools');
   expect(header.querySelector('search, .header__skip-link')).toBeNull();
 });
+
+test.each([null, {}, { src: '/logo.svg', alt: ' ' }])(
+  'renders no default branding for an incomplete logo %j',
+  (logo) => {
+    const header = render({ header__logo: logo });
+
+    expect(header.querySelector('.header__branding')).toBeNull();
+  },
+);
 
 test('passes a custom form into Search and namespaces each instance', () => {
   const header = render({

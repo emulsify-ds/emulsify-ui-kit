@@ -4000,53 +4000,13 @@
           "required": false
         },
         {
-          "name": "footer__logo__alt",
+          "name": "footer__logo",
           "type": [
-            "string",
+            "object",
             "null"
           ],
-          "title": "Logo alternative text",
-          "description": "Brand name for a static logo or destination name for a linked logo.",
-          "required": false
-        },
-        {
-          "name": "footer__logo__height",
-          "type": [
-            "integer",
-            "null"
-          ],
-          "title": "Logo height",
-          "description": "Intrinsic logo height in pixels.",
-          "required": false
-        },
-        {
-          "name": "footer__logo__src",
-          "type": [
-            "string",
-            "null"
-          ],
-          "title": "Logo image",
-          "description": "Public image URL for the site logo.",
-          "required": false
-        },
-        {
-          "name": "footer__logo__url",
-          "type": [
-            "string",
-            "null"
-          ],
-          "title": "Logo destination",
-          "description": "URL of the page the logo links to.",
-          "required": false
-        },
-        {
-          "name": "footer__logo__width",
-          "type": [
-            "integer",
-            "null"
-          ],
-          "title": "Logo width",
-          "description": "Intrinsic logo width in pixels.",
+          "title": "Logo",
+          "description": "Logo data for the site branding.",
           "required": false
         },
         {
@@ -5494,53 +5454,13 @@
           "required": false
         },
         {
-          "name": "header__logo__alt",
+          "name": "header__logo",
           "type": [
-            "string",
+            "object",
             "null"
           ],
-          "title": "Logo alternative text",
-          "description": "Text alternative identifying the organization and destination.",
-          "required": false
-        },
-        {
-          "name": "header__logo__height",
-          "type": [
-            "integer",
-            "null"
-          ],
-          "title": "Logo intrinsic height",
-          "description": "Intrinsic height in pixels.",
-          "required": false
-        },
-        {
-          "name": "header__logo__src",
-          "type": [
-            "string",
-            "null"
-          ],
-          "title": "Logo source",
-          "description": "Image URL for the default branding.",
-          "required": false
-        },
-        {
-          "name": "header__logo__url",
-          "type": [
-            "string",
-            "null"
-          ],
-          "title": "Logo destination",
-          "description": "Optional URL for the logo link.",
-          "required": false
-        },
-        {
-          "name": "header__logo__width",
-          "type": [
-            "integer",
-            "null"
-          ],
-          "title": "Logo intrinsic width",
-          "description": "Intrinsic width in pixels.",
+          "title": "Logo",
+          "description": "Logo data for the default branding.",
           "required": false
         },
         {
