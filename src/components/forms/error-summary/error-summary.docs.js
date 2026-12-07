@@ -51,7 +51,115 @@ Build the errors after server validation, using the IDs that actually render on 
 
 ### Drupal
 
-In a form template, render the SDC before the form’s children. Pass the validation errors and field IDs from preprocess. Use the installed theme’s component ID and translate the heading in the theme.
+Drupal core’s Inline Form Errors adds inline messages and a linked list in Status. On a blank login submit, its English summary reads “2 errors have been found:” followed by a comma-list linking the field titles Username and Password. A single error starts with “1 error has been found:”. When the module is disabled, core sends the individual messages to Status. [Drupal Inline Form Errors handler](https://api.drupal.org/api/drupal/core%21modules%21inline_form_errors%21src%21FormErrorHandler.php/function/FormErrorHandler%3A%3AdisplayErrorMessages/11.x)
+
+For a full HTML response, opt in per form in the theme. This Drupal 11 example adds a final validator to the core login form. It records the errors before core sends them to Messenger. Switching to plain Messenger messages at that point keeps the inline fields that Inline Form Errors already prepared. Form preprocess matches each error to a rendered field ID. The core Status Messages placeholder renders later, so its preprocess can omit the messages already present in Error Summary. Warnings and errors without a matching field stay in Status. [Drupal status placeholder](https://api.drupal.org/api/drupal/core%21lib%21Drupal%21Core%21Render%21Element%21StatusMessages.php/class/StatusMessages/11.x)
+
+Add the following to \`my_theme.theme\`. Change \`my_theme\` to the machine name of the installed theme.
+
+\`\`\`php
+<?php
+
+use Drupal\\Component\\Render\\PlainTextOutput;
+use Drupal\\Core\\Form\\FormElementHelper;
+use Drupal\\Core\\Form\\FormStateInterface;
+use Drupal\\Core\\Render\\Element;
+
+/**
+ * Adds a final validation handler to the opt-in form.
+ */
+function my_theme_form_user_login_form_alter(array &$form, FormStateInterface $form_state): void {
+  $form['#validate'][] = 'my_theme_capture_login_errors';
+}
+
+/**
+ * Captures field errors before core enqueues its status messages.
+ */
+function my_theme_capture_login_errors(array &$form, FormStateInterface $form_state): void {
+  $errors = $form_state->getErrors();
+  if (!$errors) {
+    return;
+  }
+
+  // Child elements have already finished processing. This switches the core
+  // handler to plain status messages while retaining inline field errors.
+  $form['#disable_inline_form_errors'] = TRUE;
+  $form['#my_theme_errors'] = $errors;
+  $form['#my_theme_existing_errors'] = array_map('strval', \\Drupal::messenger()->messagesByType('error'));
+}
+
+/**
+ * Prepares the new summary and identifies the notices it replaces.
+ */
+function my_theme_preprocess_form(array &$variables): void {
+  $form = $variables['element'];
+  $items = [];
+  $linked = [];
+  $unlinked = $form['#my_theme_existing_errors'] ?? [];
+  foreach ($form['#my_theme_errors'] ?? [] as $name => $error) {
+    $field = FormElementHelper::getElementByName($name, $form);
+    $target = $field['#attributes']['id'] ?? $field['#id'] ?? '';
+    if (!$target || !Element::isVisibleElement($field)) {
+      $unlinked[] = (string) $error;
+      continue;
+    }
+    $items[] = ['message' => PlainTextOutput::renderFromHtml((string) $error), 'target' => $target];
+    $linked[] = (string) $error;
+  }
+  if (!$items) {
+    return;
+  }
+
+  $variables['error_summary'] = [
+    '#type' => 'component',
+    '#component' => 'my_theme:error-summary',
+    '#props' => [
+      'error_summary__id' => $form['#id'] . '-error-summary',
+      'error_summary__heading' => (string) t('There is a problem'),
+      'error_summary__items' => $items,
+    ],
+  ];
+  \\Drupal::request()->attributes->set('my_theme.replaced_form_errors', array_diff($linked, $unlinked));
+  \\Drupal::request()->attributes->set('my_theme.has_error_summary', TRUE);
+}
+
+/**
+ * Omits field notices already represented by the summary.
+ */
+function my_theme_preprocess_status_messages(array &$variables): void {
+  $replaced = \\Drupal::request()->attributes->get('my_theme.replaced_form_errors', []);
+  foreach ($variables['message_list']['error'] ?? [] as $key => $error) {
+    if (in_array((string) $error, $replaced, TRUE)) {
+      unset($variables['message_list']['error'][$key]);
+    }
+  }
+  if (empty($variables['message_list']['error'])) {
+    unset($variables['message_list']['error']);
+  }
+}
+
+/**
+ * Prefixes the title of the failed form's HTML response.
+ */
+function my_theme_preprocess_html(array &$variables): void {
+  if (\\Drupal::request()->attributes->get('my_theme.has_error_summary', FALSE)) {
+    $variables['head_title']['title'] = t('Error: @title', [
+      '@title' => $variables['head_title']['title'],
+    ]);
+  }
+}
+\`\`\`
+
+In the theme’s \`form.html.twig\`, render the summary before the children while keeping the core form attributes and children.
+
+\`\`\`twig
+<form{{ attributes }}>
+  {{ error_summary ?? '' }}
+  {{ children }}
+</form>
+\`\`\`
+
+For a form rebuilt by AJAX, return the summary with the updated form and handle duplicate messages in the same response. The full-page example relies on Drupal’s Status Messages placeholder. On forms with button-specific validation handlers, capture the errors after those handlers finish. Verify that each target ID resolves to the visible control or its group. Keep actions from core validation messages, such as a password reset link, available in the form or beside the affected field.
 
 ### WordPress
 

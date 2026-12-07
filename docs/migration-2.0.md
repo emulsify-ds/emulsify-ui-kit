@@ -307,6 +307,7 @@ Every declared slot also accepts a variable with the slot's name. Pass custom ma
 - **Back to Top** is experimental in 2.0. Install `back-to-top` and place the fragment link after long content. Add a focusable target before the page’s first keyboard control. Activation scrolls smoothly with JavaScript when the reader allows motion. [Back to Top](../src/components/back-to-top/back-to-top.docs.js)
 - **Process List** is experimental in 2.0. Pass step headings and trusted rich text in `process_list__items`. Use the default numbered style for procedures or `process_list__style: 'timeline'` for dated milestones. [Process List](../src/components/process-list/process-list.docs.js)
 - **Summary Box** is experimental in 2.0. Highlight key points in a named region within the main content. Pass trusted rich text in `summary_box__content` or rendered components in `summary_box__body_content`. [Summary Box](../src/components/summary-box/summary-box.docs.js)
+- **Error Summary** is experimental in 2.0. Pass validation messages and their field IDs in `error_summary__items`. It takes focus after a failed submission and links each message to its control. [Error Summary](../src/components/forms/error-summary/error-summary.docs.js)
 
 ### Translatable labels
 
@@ -340,6 +341,7 @@ The component Docs tab now calls this section **Integration**. The **Drupal** an
 | `cta__new_tab_label` | (opens in a new tab) |
 | `disclosure__less_label` | Show less |
 | `disclosure__more_label` | Show more |
+| `error_summary__heading` | There is a problem |
 | `footer__identifier_label` | Parent organization |
 | `footer__nav_label` | Footer |
 | `footer__social_label` | Social media |
