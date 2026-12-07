@@ -517,7 +517,7 @@
         {
           "name": "code",
           "structure": "components",
-          "dependency": []
+          "dependency": ["icon"]
         },
         {
           "name": "cta",

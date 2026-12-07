@@ -57,7 +57,7 @@
     border-block-start: var(--bw-sm) solid var(--clr-border);
   }
 
-  :where(pre:not(.code)) {
+  :where(pre:not(.code, .js-code__pre)) {
     @include layer-surface;
 
     overflow: auto;

@@ -3,15 +3,102 @@
 .code {
   @include layer-surface;
 
-  overflow-x: auto;
+  min-inline-size: 0;
   max-inline-size: 100%;
   margin-block: 0;
-  padding: space(16);
   border: thin solid var(--clr-border);
   border-radius: var(--r-sm);
-  line-height: line-height('normal');
   color: var(--clr-body);
+}
 
-  // stylelint-disable-next-line order/order -- Keep generated focus selectors after the base code rule.
+.code__pre {
   @include focus;
+
+  overflow: auto;
+  box-sizing: border-box;
+  max-inline-size: 100%;
+  margin-block: space(16);
+  padding-inline: space(16);
+  line-height: line-height('normal');
+
+  &:not([data-code-expanded]) {
+    max-block-size: calc(var(--code-max-lines) * 1lh);
+  }
+}
+
+.code__source {
+  display: block;
+}
+
+.code__toolbar:not([hidden]) {
+  display: flex;
+  flex-wrap: wrap;
+  gap: space(8);
+  align-items: center;
+  justify-content: flex-end;
+  padding: space(8) space(12);
+  border-block-end: var(--bw-sm) solid var(--clr-border);
+}
+
+.code__button:not([hidden]) {
+  @include focus;
+
+  cursor: pointer;
+  display: inline-flex;
+  gap: space(4);
+  align-items: center;
+  min-inline-size: space(32);
+  min-block-size: space(32);
+  padding: space(4) space(8);
+  border: var(--bw-sm) solid var(--clr-border);
+  border-radius: var(--r-sm);
+  font-family: inherit;
+  font-size: font-size('small');
+  line-height: line-height('tight');
+  color: var(--clr-link);
+  background: var(--clr-layer);
+
+  &:hover {
+    border-color: currentcolor;
+    text-decoration: underline;
+  }
+
+  &.code__button--toggle {
+    margin-inline-end: auto;
+  }
+
+  &.code__button--copy {
+    order: 1;
+  }
+}
+
+.code__copy-icon,
+.code__copied-icon {
+  --icon-size: #{space(16)};
+}
+
+.code__button:not([data-code-copy-state='copied']) .code__copied-icon,
+.code__button[data-code-copy-state='copied'] .code__copy-icon {
+  display: none;
+}
+
+.code__status {
+  font-size: font-size('small');
+  opacity: 0;
+
+  &:not(:empty) {
+    padding: space(4) space(8);
+    border: var(--bw-sm) solid var(--clr-border);
+    border-radius: var(--r-sm);
+    color: var(--clr-body);
+    opacity: 1;
+    background: var(--clr-layer);
+  }
+}
+
+@media (hover: hover) {
+  .code:where(:has(~ .code), .code ~ .code):not(:hover, :focus-within)
+    .code__button--copy:not([data-code-copy-state]) {
+    opacity: 0;
+  }
 }

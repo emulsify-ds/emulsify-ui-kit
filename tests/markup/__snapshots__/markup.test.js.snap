@@ -37442,71 +37442,294 @@ exports[`src/components/callout/callout.component.yml schema args 1`] = `
 
 exports[`src/components/code/code.component.yml CMS attributes 1`] = `
 <DocumentFragment>
-  <pre
-    aria-label="Code sample"
-    class="code contextual-region"
+  <div
+    class="code contextual-region js-code"
     data-cms-region="provided"
     id="cms-region"
-    role="region"
-    tabindex="0"
   >
-    <code>
-      &lt;section aria-labelledby="example-heading"&gt;
+     
+    <div
+      class="code__toolbar js-code__toolbar"
+      hidden=""
+    >
+      <button
+        class="code__button code__button--copy js-code__copy"
+        command="--copy"
+        commandfor="cms-region--source"
+        data-code-copied-label="Copied"
+        data-code-copy-failed-label="Copy failed"
+        type="button"
+      >
+        <svg
+          aria-hidden="true"
+          class="code__copy-icon copy-icon icon"
+          focusable="false"
+          viewBox="0 -960 960 960"
+        >
+          <path
+            d="M360-240q-33 0-56.5-23.5T280-320v-480q0-33 23.5-56.5T360-880h360q33 0 56.5 23.5T800-800v480q0 33-23.5 56.5T720-240H360Zm0-80h360v-480H360v480ZM200-80q-33 0-56.5-23.5T120-160v-560h80v560h440v80H200Zm160-240v-480 480Z"
+          />
+        </svg>
+        <svg
+          aria-hidden="true"
+          class="code__copied-icon copied-icon icon"
+          focusable="false"
+          viewBox="0 -960 960 960"
+        >
+          <path
+            d="M382-240 154-468l57-57 171 171 367-367 57 57-424 424Z"
+          />
+        </svg>
+         Copy 
+        <span
+          class="code__copy-context visually-hidden"
+        >
+           Code sample
+        </span>
+      </button>
+      <span
+        class="code__status js-code__status"
+        role="status"
+      />
+    </div>
+    <pre
+      aria-label="Code sample"
+      class="code__pre js-code__pre"
+      id="cms-region--pre"
+      role="region"
+      tabindex="0"
+    >
+      <code
+        class="code__source js-code__source"
+        id="cms-region--source"
+      >
+        &lt;section aria-labelledby="example-heading"&gt;
   &lt;h2 id="example-heading"&gt;Example&lt;/h2&gt;
+  &lt;p&gt;Follow these steps to install the component.&lt;/p&gt;
+  &lt;ol&gt;
+    &lt;li&gt;Install the dependencies.&lt;/li&gt;
+    &lt;li&gt;Build the assets.&lt;/li&gt;
+  &lt;/ol&gt;
 &lt;/section&gt;
-    </code>
-  </pre>
+      </code>
+    </pre>
+  </div>
 </DocumentFragment>
 `;
 
 exports[`src/components/code/code.component.yml base_class = renamed 1`] = `
 <DocumentFragment>
-  <pre
-    aria-label="Code sample"
-    class="renamed"
-    role="region"
-    tabindex="0"
+  <div
+    class="js-code renamed"
   >
-    <code>
-      &lt;section aria-labelledby="example-heading"&gt;
+     
+    <div
+      class="js-code__toolbar renamed__toolbar"
+      hidden=""
+    >
+      <button
+        class="js-code__copy renamed__button renamed__button--copy"
+        command="--copy"
+        data-code-copied-label="Copied"
+        data-code-copy-failed-label="Copy failed"
+        type="button"
+      >
+        <svg
+          aria-hidden="true"
+          class="copy-icon icon renamed__copy-icon"
+          focusable="false"
+          viewBox="0 -960 960 960"
+        >
+          <path
+            d="M360-240q-33 0-56.5-23.5T280-320v-480q0-33 23.5-56.5T360-880h360q33 0 56.5 23.5T800-800v480q0 33-23.5 56.5T720-240H360Zm0-80h360v-480H360v480ZM200-80q-33 0-56.5-23.5T120-160v-560h80v560h440v80H200Zm160-240v-480 480Z"
+          />
+        </svg>
+        <svg
+          aria-hidden="true"
+          class="copied-icon icon renamed__copied-icon"
+          focusable="false"
+          viewBox="0 -960 960 960"
+        >
+          <path
+            d="M382-240 154-468l57-57 171 171 367-367 57 57-424 424Z"
+          />
+        </svg>
+         Copy 
+        <span
+          class="renamed__copy-context visually-hidden"
+        >
+           Code sample
+        </span>
+      </button>
+      <span
+        class="js-code__status renamed__status"
+        role="status"
+      />
+    </div>
+    <pre
+      aria-label="Code sample"
+      class="js-code__pre renamed__pre"
+      role="region"
+      tabindex="0"
+    >
+      <code
+        class="js-code__source renamed__source"
+      >
+        &lt;section aria-labelledby="example-heading"&gt;
   &lt;h2 id="example-heading"&gt;Example&lt;/h2&gt;
+  &lt;p&gt;Follow these steps to install the component.&lt;/p&gt;
+  &lt;ol&gt;
+    &lt;li&gt;Install the dependencies.&lt;/li&gt;
+    &lt;li&gt;Build the assets.&lt;/li&gt;
+  &lt;/ol&gt;
 &lt;/section&gt;
-    </code>
-  </pre>
+      </code>
+    </pre>
+  </div>
 </DocumentFragment>
 `;
 
 exports[`src/components/code/code.component.yml blockname = parent 1`] = `
 <DocumentFragment>
-  <pre
-    aria-label="Code sample"
-    class="code parent__code"
-    role="region"
-    tabindex="0"
+  <div
+    class="code js-code parent__code"
   >
-    <code>
-      &lt;section aria-labelledby="example-heading"&gt;
+     
+    <div
+      class="code__toolbar js-code__toolbar"
+      hidden=""
+    >
+      <button
+        class="code__button code__button--copy js-code__copy"
+        command="--copy"
+        data-code-copied-label="Copied"
+        data-code-copy-failed-label="Copy failed"
+        type="button"
+      >
+        <svg
+          aria-hidden="true"
+          class="code__copy-icon copy-icon icon"
+          focusable="false"
+          viewBox="0 -960 960 960"
+        >
+          <path
+            d="M360-240q-33 0-56.5-23.5T280-320v-480q0-33 23.5-56.5T360-880h360q33 0 56.5 23.5T800-800v480q0 33-23.5 56.5T720-240H360Zm0-80h360v-480H360v480ZM200-80q-33 0-56.5-23.5T120-160v-560h80v560h440v80H200Zm160-240v-480 480Z"
+          />
+        </svg>
+        <svg
+          aria-hidden="true"
+          class="code__copied-icon copied-icon icon"
+          focusable="false"
+          viewBox="0 -960 960 960"
+        >
+          <path
+            d="M382-240 154-468l57-57 171 171 367-367 57 57-424 424Z"
+          />
+        </svg>
+         Copy 
+        <span
+          class="code__copy-context visually-hidden"
+        >
+           Code sample
+        </span>
+      </button>
+      <span
+        class="code__status js-code__status"
+        role="status"
+      />
+    </div>
+    <pre
+      aria-label="Code sample"
+      class="code__pre js-code__pre"
+      role="region"
+      tabindex="0"
+    >
+      <code
+        class="code__source js-code__source"
+      >
+        &lt;section aria-labelledby="example-heading"&gt;
   &lt;h2 id="example-heading"&gt;Example&lt;/h2&gt;
+  &lt;p&gt;Follow these steps to install the component.&lt;/p&gt;
+  &lt;ol&gt;
+    &lt;li&gt;Install the dependencies.&lt;/li&gt;
+    &lt;li&gt;Build the assets.&lt;/li&gt;
+  &lt;/ol&gt;
 &lt;/section&gt;
-    </code>
-  </pre>
+      </code>
+    </pre>
+  </div>
 </DocumentFragment>
 `;
 
 exports[`src/components/code/code.component.yml schema args 1`] = `
 <DocumentFragment>
-  <pre
-    aria-label="Code sample"
-    class="code"
-    role="region"
-    tabindex="0"
+  <div
+    class="code js-code"
   >
-    <code>
-      &lt;section aria-labelledby="example-heading"&gt;
+     
+    <div
+      class="code__toolbar js-code__toolbar"
+      hidden=""
+    >
+      <button
+        class="code__button code__button--copy js-code__copy"
+        command="--copy"
+        data-code-copied-label="Copied"
+        data-code-copy-failed-label="Copy failed"
+        type="button"
+      >
+        <svg
+          aria-hidden="true"
+          class="code__copy-icon copy-icon icon"
+          focusable="false"
+          viewBox="0 -960 960 960"
+        >
+          <path
+            d="M360-240q-33 0-56.5-23.5T280-320v-480q0-33 23.5-56.5T360-880h360q33 0 56.5 23.5T800-800v480q0 33-23.5 56.5T720-240H360Zm0-80h360v-480H360v480ZM200-80q-33 0-56.5-23.5T120-160v-560h80v560h440v80H200Zm160-240v-480 480Z"
+          />
+        </svg>
+        <svg
+          aria-hidden="true"
+          class="code__copied-icon copied-icon icon"
+          focusable="false"
+          viewBox="0 -960 960 960"
+        >
+          <path
+            d="M382-240 154-468l57-57 171 171 367-367 57 57-424 424Z"
+          />
+        </svg>
+         Copy 
+        <span
+          class="code__copy-context visually-hidden"
+        >
+           Code sample
+        </span>
+      </button>
+      <span
+        class="code__status js-code__status"
+        role="status"
+      />
+    </div>
+    <pre
+      aria-label="Code sample"
+      class="code__pre js-code__pre"
+      role="region"
+      tabindex="0"
+    >
+      <code
+        class="code__source js-code__source"
+      >
+        &lt;section aria-labelledby="example-heading"&gt;
   &lt;h2 id="example-heading"&gt;Example&lt;/h2&gt;
+  &lt;p&gt;Follow these steps to install the component.&lt;/p&gt;
+  &lt;ol&gt;
+    &lt;li&gt;Install the dependencies.&lt;/li&gt;
+    &lt;li&gt;Build the assets.&lt;/li&gt;
+  &lt;/ol&gt;
 &lt;/section&gt;
-    </code>
-  </pre>
+      </code>
+    </pre>
+  </div>
 </DocumentFragment>
 `;
 

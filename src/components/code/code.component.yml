@@ -3,6 +3,10 @@ name: Code
 description: Displays a literal code sample with its original whitespace.
 group: Components
 status: stable
+libraryOverrides:
+  dependencies:
+    - core/drupal
+    - core/once
 props:
   type: object
   properties:
@@ -14,12 +18,53 @@ props:
         - |-
           <section aria-labelledby="example-heading">
             <h2 id="example-heading">Example</h2>
+            <p>Follow these steps to install the component.</p>
+            <ol>
+              <li>Install the dependencies.</li>
+              <li>Build the assets.</li>
+            </ol>
           </section>
     code__label:
       type: [string, 'null']
       title: Code sample label
       description: Accessible name for the scrollable code sample region.
       default: 'Code sample'
+    code__copy:
+      type: [boolean, 'null']
+      title: Copy
+      description: Shows a copy button when JavaScript is available.
+      default: true
+    code__copy_label:
+      type: [string, 'null']
+      title: Copy label
+      description: Visible text on the copy button.
+      default: Copy
+    code__copied_label:
+      type: [string, 'null']
+      title: Copied label
+      description: Feedback after a successful copy.
+      default: Copied
+    code__copy_failed_label:
+      type: [string, 'null']
+      title: Copy failed label
+      description: Feedback when the clipboard is unavailable.
+      default: Copy failed
+    code__max_lines:
+      type: [integer, 'null']
+      title: Maximum lines
+      description: Maximum number of visible lines before vertical scrolling.
+      minimum: 1
+      default: null
+    code__expand_label:
+      type: [string, 'null']
+      title: Expand label
+      description: Text on the button that removes the height limit.
+      default: Show all lines
+    code__collapse_label:
+      type: [string, 'null']
+      title: Collapse label
+      description: Text on the button that restores the height limit.
+      default: Show fewer lines
     code__blockname:
       type: [string, 'null']
       title: Parent block
@@ -44,7 +89,7 @@ props:
     code__attributes:
       type: [object, 'null']
       title: Attributes
-      description: Attributes for the preformatted panel, including an optional accessible label.
+      description: Attributes for the outer wrapper.
 slots:
   code__snippet_content:
     title: Source markup

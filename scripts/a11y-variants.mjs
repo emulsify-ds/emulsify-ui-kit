@@ -91,6 +91,21 @@ const teaserStory = 'components-teaser--teaser';
 const teaserResourcesStory = 'examples-teaser-grid--resources';
 const teaserStyles = ['minimal', 'framed', 'card', 'postcard', 'spotlight'];
 const storyStates = {
+  'components-code--code': [
+    {
+      label: 'code copy feedback',
+      trigger: '.js-code__copy',
+      updated: '[data-code-copy-state="copied"]',
+      target: '.js-code__status:not(:empty)',
+      visible: true,
+    },
+    {
+      label: 'expanded code block',
+      args: 'code__max_lines:3',
+      trigger: '.js-code__toggle',
+      updated: expanded,
+    },
+  ],
   'components-forms-error-summary--error-summary': [
     {
       label: 'error summary with initial focus',
