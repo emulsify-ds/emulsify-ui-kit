@@ -23,6 +23,37 @@ module.exports = {
         },
         writerOpts: {
           commitsSort: ['subject', 'scope'],
+          // Keep the Angular template in sync. The release tests check the copy.
+          mainTemplate: `{{> header}}
+
+{{#if highlights}}{{highlights}}
+
+{{/if}}{{#each commitGroups}}
+
+{{#if title}}
+### {{title}}
+
+{{/if}}
+{{#each commits}}
+{{> commit root=@root}}
+{{/each}}
+
+{{/each}}
+{{> footer}}
+`,
+          finalizeContext(context, _options, commits) {
+            const highlights = commits
+              .filter(({ notes }) => notes.length)
+              .map(({ body, footer }) => {
+                // An issue reference can move the rest of the body into the footer.
+                const text = [body, footer].filter(Boolean).join('\n\n');
+                return text.split(/^BREAKING[ -]CHANGE:/im, 1)[0].trim();
+              })
+              .filter(Boolean)
+              .join('\n\n');
+
+            return { ...context, highlights };
+          },
         },
       },
     ],
