@@ -108,6 +108,19 @@ const booleanPropNames = new Set([
   'open_in_new_tab',
   'scroll_overflow',
 ]);
+const mediaLeaves = ['image', 'video', 'logo'];
+const parentOnlyMediaKeys = { hero__video: ['background'] };
+// Remove each parent after it has switched to grouped media props.
+const pendingMediaParents = new Set([
+  'banner',
+  'footer',
+  'header',
+  'hero',
+  'media-box',
+  'pull-quote',
+  'teaser',
+  'text-with-media',
+]);
 
 const isMapping = (value) =>
   value !== null && typeof value === 'object' && !Array.isArray(value);
@@ -1051,6 +1064,104 @@ for (const directory of layoutDirectories) {
 
 test('global component contract', () => {
   assertNoIssues(checkGlobals(schemas, componentDirectories));
+});
+
+function checkMediaProps(component, properties, leafKeys) {
+  if (mediaLeaves.includes(component)) return [];
+  const issues = [];
+  for (const [prop, definition] of Object.entries(properties)) {
+    const media = prop.match(/^\w+?__(image|video|logo)(?:__(\w+))?$/u);
+    if (!media) continue;
+    const [, leaf, flatKey] = media;
+    if (flatKey) {
+      if (!pendingMediaParents.has(component)) {
+        issues.push(`${prop} must be grouped into a media object`);
+      }
+      continue;
+    }
+    const types = [definition?.type].flat();
+    if (
+      types.length !== 2 ||
+      !types.includes('object') ||
+      !types.includes('null') ||
+      !isMapping(definition?.properties) ||
+      definition.additionalProperties !== false
+    ) {
+      issues.push(
+        `${prop} must be a nullable object with a closed set of keys`,
+      );
+      continue;
+    }
+    for (const key of Object.keys(definition.properties)) {
+      if (
+        !leafKeys[leaf].has(key) &&
+        !parentOnlyMediaKeys[prop]?.includes(key)
+      ) {
+        issues.push(
+          `${prop}.${key} is unsupported by ${leaf} and has no parent-only declaration`,
+        );
+      }
+    }
+  }
+  return issues;
+}
+
+test('media prop checks reject flat names and misspelled keys', () => {
+  const leafKeys = { image: new Set(['src']), video: new Set(['title']) };
+  const group = (properties) => ({
+    type: ['object', 'null'],
+    additionalProperties: false,
+    properties,
+  });
+  assert.deepEqual(
+    checkMediaProps(
+      'example',
+      {
+        example__image__src: {},
+        example__image: group({ src: {}, scr: {} }),
+      },
+      leafKeys,
+    ),
+    [
+      'example__image__src must be grouped into a media object',
+      'example__image.scr is unsupported by image and has no parent-only declaration',
+    ],
+  );
+  assert.deepEqual(
+    checkMediaProps(
+      'hero',
+      { hero__video: group({ background: {} }) },
+      leafKeys,
+    ),
+    [],
+  );
+});
+
+test('forwarded media props use grouped objects with supported keys', () => {
+  const leafKeys = Object.fromEntries(
+    mediaLeaves.map((leaf) => {
+      const file = join(componentRoot, leaf, `${leaf}${schemaSuffix}`);
+      const { properties } = parseYaml(read(file)).props;
+      const keys = Object.keys(properties).map((prop) =>
+        prop.slice(leaf.length + 2),
+      );
+      return [leaf, new Set(keys)];
+    }),
+  );
+  const files = [
+    ...schemas.map((file) => join(componentRoot, file)),
+    ...layoutDirectories.map((name) => join(layoutRoot, name, `${name}.yml`)),
+  ];
+  const issues = files.flatMap((file) => {
+    const component = basename(dirname(file));
+    const schema = parseYaml(read(file));
+    return checkMediaProps(
+      component,
+      schema.props?.properties ?? {},
+      leafKeys,
+    ).map((message) => `${posixPath(relative(root, file))}: ${message}`);
+  });
+  assertNoIssues(issues);
 });
 
 test('boolean prop checks include nested properties and mixed types', () => {
