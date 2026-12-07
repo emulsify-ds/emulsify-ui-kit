@@ -9,53 +9,108 @@ export default {
     component: `
 ## Overview
 
-Slider presents a related collection in a single row. Each slide preserves its own content and styling.
+Slider presents a short set of related items in one row. Each slide can hold rendered content such as a Media Box, a Teaser, or a quote.
 
 ### When to use
 
-- Browse a short collection in a single row.
+- Give a small set of supplementary items one shared space.
+- Offer previous, next, and direct slide navigation when the collection grows beyond the available width.
 
 ### When not to use
 
-- Use a Grid when readers need to see all items at once.
+- Use Gallery for image thumbnails that open larger views.
+- Use Grid to put every item in view and make the collection easier to scan.
+
+### Choose between Slider, Gallery and Grid
+
+- **Slider** displays a small set of related items one view at a time.
+- **Gallery** provides a thumbnail grid with larger views for an image collection.
+- **Grid** shows every item at once and usually makes the collection easier to browse.
 
 ## Anatomy & composition
 
-Supply rendered markup in each item's \`content\` in \`slider__items\`, or pass composed slides in \`slider__slides_content\`. The optional heading names the region.
+The optional heading names the carousel. Place a short introduction in \`slider__text\` and give the section a page-unique \`slider__id\`.
+
+Pass \`slider__items\` as a list of objects with a single \`content\` key. To compose each slide explicitly, render \`@components/slider/_slider-slide.twig\` for each item and pass the captured slides through \`slider__slides_content\`. Pass each slide's rendered content, one-based index, and total as \`slider__slide_content\`, \`slider__slide_index\`, and \`slider__slide_total\`. Rendered content keeps its own styling and behavior. Slides in a row share the height of the tallest slide.
 
 ## Variants
 
-Choose inline or stacked arrows, a numeric or active-state pager, or omit either control. Loop and autoplay can be enabled independently.
+- **Slides per view.** Sets a ceiling from one to six. The row shows one slide on narrow layouts, up to two at the medium breakpoint, and up to the ceiling at the large breakpoint.
+- **Controls.** Place previous and next buttons inline, stack them beneath the track, or omit them.
+- **Pager.** Show the current and total slide count, provide a button for each slide with Active State, or omit the pager.
+- **Loop.** Continue past either end of the collection. Supply enough slides to extend beyond the visible row.
+- **Autoplay.** Rotate after the configured delay, which defaults to 5000 milliseconds. Autoplay adds a playback button.
 
 ## Accessibility
 
-Arrow controls and pager buttons are keyboard operable. Offscreen slides become inert when the slider is enhanced. The slider honors reduced motion and keeps the row scrollable without JavaScript.
+Supply a descriptive heading, or pass \`slider__label\` when a visible heading is omitted. Translate the carousel and slide role descriptions, position labels, control names, and status text in the integration. When composing slides through the partial, pass the same localized \`slider__slide_label\` and \`slider__slide_roledescription\` to each slide.
+
+Left and right arrow keys operate the focused slider. Focus inside a slide retains that content's keyboard behavior. When there are no arrows or slide buttons, the viewport provides a tab stop. If the focused arrow becomes disabled at an end, focus moves to the other arrow. Offscreen slides are inert after enhancement. The status region announces the settled position during manual navigation.
+
+Autoplay pauses while the pointer or focus is in the slider or while the browser tab is hidden. The playback button turns rotation off until the user chooses to resume it. With reduced motion enabled, navigation is immediate and autoplay remains off. Without JavaScript, the slides remain available in a native scroll-snapping row.
 
 ### Testing checklist
 
-- Move through the slides by keyboard and check focus at the ends.
-- Check the slide labels and status announcements.
-- Check reflow at 400% zoom and contrast in both theme variations.
+- Move through the slides with arrow controls, pager buttons and the keyboard. Check focus handoff at both ends.
+- Tab through links and controls in visible slides. Check that offscreen slide controls are skipped.
+- Check the carousel name, slide positions and status announcements with a screen reader.
+- Check playback holds, reduced motion, reflow at 400% zoom, and contrast in light and dark.
+- Disable JavaScript and verify every slide remains reachable.
 
 ## Content guidelines
 
-Lead with the most important slide and keep essential information in the page flow.
+Put the most important item first and keep the collection small. Place essential information in the page flow, where readers can reach it without advancing slides. Enable autoplay only for supplementary content. Provide captions, labels, and playback controls in the slide content when needed.
 
 ## Integration
 
-Swiper supplies enhanced navigation, pagination, accessibility, and autoplay. The CLI installs \`swiper\` with Slider.
+The CLI installs \`swiper\` at \`^14.4.0\` with Slider. The component uses Swiper's Navigation, A11y, Autoplay, and Pagination modules. Build its stylesheet to include Swiper's CSS, and load its JavaScript as a module.
 
 ### Drupal
 
-Render each field item into a slide before including the installed SDC by ID. Deploy the built slider module and stylesheet beside the metadata.
+Render a multi-value field or Views rows in the integration. Pass the rendered items in \`slider__items\`, or compose them individually through the slide partial and pass the resulting markup to \`slider__slides_content\`. Pass page-unique IDs to Slider and to slide content that uses control IDs. Translate labels in the theme.
+
+\`\`\`twig
+{% set slides = [] %}
+{% for item in rendered_items %}
+  {% set slides = slides|merge([{ content: item }]) %}
+{% endfor %}
+{{ include('my_theme:slider', {
+  slider__id: 'featured-research',
+  slider__heading: 'Featured research'|t,
+  slider__items: slides,
+  slider__attributes: attributes.toArray(),
+}, with_context: false) }}
+\`\`\`
+
+Slider's SDC library uses \`core/drupal\` and \`core/once\`. When deploying from split build output, place the built \`slider.js\` and \`slider.css\` beside \`slider.component.yml\` so Drupal resolves the module and stylesheet.
 
 ### WordPress
 
-Render each query result into a slide. Pass the collection to Timber and enqueue the built module after the Emulsify behavior shim.
+In PHP, pass a query's posts to Timber. Render each result through the theme's Teaser or media template and capture that markup for the corresponding \`content\` field. Replace \`my_theme\` with the installed theme's machine name.
+
+\`\`\`twig
+{% set slides = [] %}
+{% for post in featured_posts %}
+  {% set teaser %}
+    {{ include('my_theme:teaser', {
+      teaser__heading: post.title,
+      teaser__url: post.link,
+    }, with_context: false) }}
+  {% endset %}
+  {% set slides = slides|merge([{ content: teaser }]) %}
+{% endfor %}
+{{ include('my_theme:slider', {
+  slider__id: 'featured-posts',
+  slider__heading: __('Featured posts', 'my-theme'),
+  slider__items: slides,
+}, with_context: false) }}
+\`\`\`
+
+Load the Emulsify behavior shim first, then enqueue the built \`slider.js\` with \`wp_enqueue_script_module()\`. Load any behavior required by the contents of the slides.
 
 ## Theming
 
-Set the theme, width, and section spacing through the shared Container props.
+Use the Container props to set width, theme, and section spacing. Set \`--slider-gap\` to adjust the spacing between slides. Controls and pager indicators use the active theme's roles. Style media, teasers, and other slide contents through their own styling APIs.
 
 ${componentStyling('slider')}
 
