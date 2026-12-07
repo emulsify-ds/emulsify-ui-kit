@@ -5177,28 +5177,6 @@
           "required": false
         },
         {
-          "name": "gallery__autoplay",
-          "type": [
-            "boolean",
-            "null"
-          ],
-          "title": "Autoplay",
-          "description": "Advance automatically when motion is allowed, with a pause control and holds for hover, focus, and hidden tabs.",
-          "required": false,
-          "default": false
-        },
-        {
-          "name": "gallery__autoplay_delay",
-          "type": [
-            "integer",
-            "null"
-          ],
-          "title": "Autoplay delay",
-          "description": "Milliseconds between automatic slide changes.",
-          "required": false,
-          "default": 5000
-        },
-        {
           "name": "gallery__base_class",
           "type": [
             "string",
@@ -5272,23 +5250,6 @@
           "default": []
         },
         {
-          "name": "gallery__controls",
-          "type": [
-            "string",
-            "null"
-          ],
-          "title": "Slider controls",
-          "description": "Place the previous and next buttons beside the slider or below it, or omit them.",
-          "required": false,
-          "enum": [
-            "none",
-            "inline",
-            "stacked",
-            null
-          ],
-          "default": "inline"
-        },
-        {
           "name": "gallery__heading",
           "type": [
             "string",
@@ -5335,7 +5296,7 @@
             "null"
           ],
           "title": "Image ratio",
-          "description": "Crop thumbnails and slide images to an aspect ratio or retain their original proportions.",
+          "description": "Crop thumbnails to an aspect ratio or retain their original proportions.",
           "required": false,
           "enum": [
             "1:1",
@@ -5358,17 +5319,6 @@
           "default": []
         },
         {
-          "name": "gallery__keyboard_label",
-          "type": [
-            "string",
-            "null"
-          ],
-          "title": "Slider keyboard label",
-          "description": "Accessible name and instructions for the focusable slider viewport.",
-          "required": false,
-          "default": "Slide navigation. Use left and right arrow keys to move between slides."
-        },
-        {
           "name": "gallery__label",
           "type": [
             "string",
@@ -5378,17 +5328,6 @@
           "description": "Accessible name when the gallery has no heading.",
           "required": false,
           "default": "Image gallery"
-        },
-        {
-          "name": "gallery__loop",
-          "type": [
-            "boolean",
-            "null"
-          ],
-          "title": "Loop",
-          "description": "Wrap around the slider when there are enough images to loop.",
-          "required": false,
-          "default": false
         },
         {
           "name": "gallery__modifiers",
@@ -5401,17 +5340,6 @@
           "required": false
         },
         {
-          "name": "gallery__next_label",
-          "type": [
-            "string",
-            "null"
-          ],
-          "title": "Next label",
-          "description": "Accessible name of the next-slide button.",
-          "required": false,
-          "default": "Next slide"
-        },
-        {
           "name": "gallery__open_label",
           "type": [
             "string",
@@ -5421,98 +5349,6 @@
           "description": "Action text read before the thumbnail description.",
           "required": false,
           "default": "View larger image"
-        },
-        {
-          "name": "gallery__pager",
-          "type": [
-            "string",
-            "null"
-          ],
-          "title": "Slider pager",
-          "description": "Show a position fraction, a button for each slide, or no visible pager.",
-          "required": false,
-          "enum": [
-            "none",
-            "current-total",
-            "active-state",
-            null
-          ],
-          "default": "none"
-        },
-        {
-          "name": "gallery__pager_label",
-          "type": [
-            "string",
-            "null"
-          ],
-          "title": "Pager button label",
-          "description": "Accessible name of an active-state pager button with @slide for the destination.",
-          "required": false,
-          "default": "Go to slide @slide"
-        },
-        {
-          "name": "gallery__pause_label",
-          "type": [
-            "string",
-            "null"
-          ],
-          "title": "Pause label",
-          "description": "Accessible name of the button that pauses automatic rotation.",
-          "required": false,
-          "default": "Pause automatic slide rotation"
-        },
-        {
-          "name": "gallery__play_label",
-          "type": [
-            "string",
-            "null"
-          ],
-          "title": "Play label",
-          "description": "Accessible name of the button that starts automatic rotation.",
-          "required": false,
-          "default": "Start automatic slide rotation"
-        },
-        {
-          "name": "gallery__previous_label",
-          "type": [
-            "string",
-            "null"
-          ],
-          "title": "Previous label",
-          "description": "Accessible name of the previous-slide button.",
-          "required": false,
-          "default": "Previous slide"
-        },
-        {
-          "name": "gallery__slide_label",
-          "type": [
-            "string",
-            "null"
-          ],
-          "title": "Slide name",
-          "description": "Accessible slide name with @index for the position and @total for the number of images.",
-          "required": false,
-          "default": "@index of @total"
-        },
-        {
-          "name": "gallery__slides_per_view",
-          "type": [
-            "integer",
-            "null"
-          ],
-          "title": "Slides per view",
-          "description": "Maximum visible slides on a wide slider. Narrower slider widths show one or two slides.",
-          "required": false,
-          "enum": [
-            1,
-            2,
-            3,
-            4,
-            5,
-            6,
-            null
-          ],
-          "default": 3
         },
         {
           "name": "gallery__spacing",
@@ -5548,17 +5384,6 @@
             null
           ],
           "default": "one"
-        },
-        {
-          "name": "gallery__status_label",
-          "type": [
-            "string",
-            "null"
-          ],
-          "title": "Slider status label",
-          "description": "Live status after a slide change with @current for the position and @total for the number of images.",
-          "required": false,
-          "default": "Slide @current of @total"
         },
         {
           "name": "gallery__text",
@@ -5604,22 +5429,6 @@
           ]
         },
         {
-          "name": "gallery__type",
-          "type": [
-            "string",
-            "null"
-          ],
-          "title": "Type",
-          "description": "Display the images as a grid or a slider.",
-          "required": false,
-          "enum": [
-            "grid",
-            "slider",
-            null
-          ],
-          "default": "grid"
-        },
-        {
           "name": "gallery__width",
           "type": [
             "string",
@@ -5640,121 +5449,38 @@
       ],
       "slots": [],
       "includes": [
-        "cta",
         "icon",
         "image",
         "media-box",
         "offcanvas"
       ],
-      "behavior": "emulsifyGallery",
       "docs": "src/components/gallery/gallery.docs.js",
       "styling": {
         "block": "gallery",
         "elements": [
-          "gallery__control",
           "gallery__expand",
           "gallery__heading",
           "gallery__item",
           "gallery__offcanvas",
-          "gallery__pager",
-          "gallery__pager-dot",
-          "gallery__slide",
-          "gallery__slider",
-          "gallery__status",
           "gallery__text",
-          "gallery__thumbnail",
-          "gallery__toggle",
-          "gallery__toggle-state",
-          "gallery__track",
-          "gallery__viewport"
+          "gallery__thumbnail"
         ],
-        "modifiers": [
-          "gallery__control--next",
-          "gallery__control--previous",
-          "gallery__pager--current-total"
-        ],
+        "modifiers": [],
         "dataAttributes": {
-          "data-gallery-autoplay": [
-            "false",
-            "true"
-          ],
-          "data-gallery-autoplay-delay": [],
-          "data-gallery-controls": [
-            "inline",
-            "none",
-            "stacked"
-          ],
-          "data-gallery-dot-class": [],
           "data-gallery-image-ratio": [
             "16:9",
             "1:1",
             "4:3",
             "original"
-          ],
-          "data-gallery-initializing": [],
-          "data-gallery-keyboard-label": [
-            "Slide navigation. Use left and right arrow keys to move between slides."
-          ],
-          "data-gallery-loop": [
-            "false",
-            "true"
-          ],
-          "data-gallery-pager": [
-            "active-state",
-            "current-total",
-            "none"
-          ],
-          "data-gallery-pager-label": [
-            "Go to slide @slide"
-          ],
-          "data-gallery-playing": [
-            "false",
-            "true"
-          ],
-          "data-gallery-ready": [],
-          "data-gallery-slides-per-view": [
-            "1",
-            "2",
-            "3",
-            "4",
-            "5",
-            "6"
-          ],
-          "data-gallery-status-label": [
-            "Slide @current of @total"
-          ],
-          "data-gallery-toggle-state": [
-            "pause",
-            "play"
-          ],
-          "data-gallery-type": [
-            "grid",
-            "slider"
           ]
         },
         "customProperties": {
-          "--gallery-gap": "#{space(40)}",
           "--offcanvas-modal-width": "var(--content-width-wide, 80rem)"
         },
         "hooks": [
-          "js-gallery",
-          "js-gallery__dot",
-          "js-gallery__fraction-current",
-          "js-gallery__fraction-total",
-          "js-gallery__next",
-          "js-gallery__pager",
-          "js-gallery__previous",
-          "js-gallery__slide",
-          "js-gallery__slider",
-          "js-gallery__status",
-          "js-gallery__toggle",
-          "js-gallery__track",
-          "js-gallery__viewport"
+          "js-gallery"
         ],
         "sharedClasses": [
-          "swiper",
-          "swiper-slide",
-          "swiper-wrapper",
           "visually-hidden"
         ]
       }
@@ -11380,6 +11106,551 @@
           "base-menu__list",
           "base-menu__panel",
           "base-menu__toggle"
+        ]
+      }
+    },
+    {
+      "name": "slider",
+      "title": "Slider",
+      "description": "A carousel for a small set of related items.",
+      "group": "Components",
+      "status": "experimental",
+      "path": "src/components/slider",
+      "props": [
+        {
+          "name": "slider__additional_classes",
+          "type": [
+            "array",
+            "null"
+          ],
+          "title": "Classes",
+          "description": "Additional classes for the slider wrapper.",
+          "required": false
+        },
+        {
+          "name": "slider__attributes",
+          "type": [
+            "object",
+            "null"
+          ],
+          "title": "Attributes",
+          "description": "Additional HTML attributes for the outer container.",
+          "required": false
+        },
+        {
+          "name": "slider__autoplay",
+          "type": [
+            "boolean",
+            "null"
+          ],
+          "title": "Autoplay",
+          "description": "Advance automatically when motion is allowed, with a pause control and holds for hover, focus, and hidden tabs.",
+          "required": false,
+          "default": false
+        },
+        {
+          "name": "slider__autoplay_delay",
+          "type": [
+            "integer",
+            "null"
+          ],
+          "title": "Autoplay delay",
+          "description": "Milliseconds between automatic slide changes.",
+          "required": false,
+          "default": 5000
+        },
+        {
+          "name": "slider__base_class",
+          "type": [
+            "string",
+            "null"
+          ],
+          "title": "Base class",
+          "description": "Optional BEM base class for the component.",
+          "required": false,
+          "default": "slider"
+        },
+        {
+          "name": "slider__bg_color",
+          "type": [
+            "boolean",
+            "null"
+          ],
+          "title": "Background",
+          "description": "Paint the section with the active theme background.",
+          "required": false,
+          "default": false
+        },
+        {
+          "name": "slider__blockname",
+          "type": [
+            "string",
+            "null"
+          ],
+          "title": "Parent block",
+          "description": "Optional parent BEM block name.",
+          "required": false
+        },
+        {
+          "name": "slider__container__modifiers",
+          "type": [
+            "array",
+            "null"
+          ],
+          "title": "Container modifiers",
+          "description": "BEM modifiers for the layout container.",
+          "required": false,
+          "default": []
+        },
+        {
+          "name": "slider__controls",
+          "type": [
+            "string",
+            "null"
+          ],
+          "title": "Slider controls",
+          "description": "Place the previous and next buttons beside the slider or below it, or omit them.",
+          "required": false,
+          "enum": [
+            "none",
+            "inline",
+            "stacked",
+            null
+          ],
+          "default": "inline"
+        },
+        {
+          "name": "slider__heading",
+          "type": [
+            "string",
+            "null"
+          ],
+          "title": "Heading",
+          "description": "Optional heading that names the slider.",
+          "required": false
+        },
+        {
+          "name": "slider__heading_level",
+          "type": [
+            "integer",
+            "null"
+          ],
+          "title": "Heading level",
+          "description": "Semantic level of the slider heading.",
+          "required": false,
+          "enum": [
+            2,
+            3,
+            4,
+            5,
+            6,
+            null
+          ],
+          "default": 2
+        },
+        {
+          "name": "slider__id",
+          "type": [
+            "string",
+            "null"
+          ],
+          "title": "ID",
+          "description": "Stable unique suffix for the section, heading, and slider controls.",
+          "required": false,
+          "default": null
+        },
+        {
+          "name": "slider__items",
+          "type": [
+            "array",
+            "null"
+          ],
+          "title": "Slides",
+          "description": "Rendered content, such as other components; not formatted.",
+          "required": false
+        },
+        {
+          "name": "slider__keyboard_label",
+          "type": [
+            "string",
+            "null"
+          ],
+          "title": "Slider keyboard label",
+          "description": "Accessible name and instructions for the focusable slider viewport.",
+          "required": false,
+          "default": "Slide navigation. Use left and right arrow keys to move between slides."
+        },
+        {
+          "name": "slider__label",
+          "type": [
+            "string",
+            "null"
+          ],
+          "title": "Slider label",
+          "description": "Accessible name when the slider has no heading.",
+          "required": false,
+          "default": "Slides"
+        },
+        {
+          "name": "slider__loop",
+          "type": [
+            "boolean",
+            "null"
+          ],
+          "title": "Loop",
+          "description": "Wrap around the slider when there are enough slides to loop.",
+          "required": false,
+          "default": false
+        },
+        {
+          "name": "slider__modifiers",
+          "type": [
+            "array",
+            "null"
+          ],
+          "title": "Modifiers",
+          "description": "BEM modifiers for the slider wrapper.",
+          "required": false
+        },
+        {
+          "name": "slider__next_label",
+          "type": [
+            "string",
+            "null"
+          ],
+          "title": "Next label",
+          "description": "Accessible name of the next-slide button.",
+          "required": false,
+          "default": "Next slide"
+        },
+        {
+          "name": "slider__pager",
+          "type": [
+            "string",
+            "null"
+          ],
+          "title": "Slider pager",
+          "description": "Show a position fraction, a button for each slide, or no visible pager.",
+          "required": false,
+          "enum": [
+            "none",
+            "current-total",
+            "active-state",
+            null
+          ],
+          "default": "none"
+        },
+        {
+          "name": "slider__pager_label",
+          "type": [
+            "string",
+            "null"
+          ],
+          "title": "Pager button label",
+          "description": "Accessible name of an active-state pager button with @slide for the destination.",
+          "required": false,
+          "default": "Go to slide @slide"
+        },
+        {
+          "name": "slider__pause_label",
+          "type": [
+            "string",
+            "null"
+          ],
+          "title": "Pause label",
+          "description": "Accessible name of the button that pauses automatic rotation.",
+          "required": false,
+          "default": "Pause automatic slide rotation"
+        },
+        {
+          "name": "slider__play_label",
+          "type": [
+            "string",
+            "null"
+          ],
+          "title": "Play label",
+          "description": "Accessible name of the button that starts automatic rotation.",
+          "required": false,
+          "default": "Start automatic slide rotation"
+        },
+        {
+          "name": "slider__previous_label",
+          "type": [
+            "string",
+            "null"
+          ],
+          "title": "Previous label",
+          "description": "Accessible name of the previous-slide button.",
+          "required": false,
+          "default": "Previous slide"
+        },
+        {
+          "name": "slider__roledescription",
+          "type": [
+            "string",
+            "null"
+          ],
+          "title": "Carousel role description",
+          "description": "Localized role description of the carousel region.",
+          "required": false,
+          "default": "carousel"
+        },
+        {
+          "name": "slider__slide_label",
+          "type": [
+            "string",
+            "null"
+          ],
+          "title": "Slide name",
+          "description": "Accessible slide name with @index for the position and @total for the number of slides.",
+          "required": false,
+          "default": "@index of @total"
+        },
+        {
+          "name": "slider__slide_roledescription",
+          "type": [
+            "string",
+            "null"
+          ],
+          "title": "Slide role description",
+          "description": "Localized role description of each slide.",
+          "required": false,
+          "default": "slide"
+        },
+        {
+          "name": "slider__slides_per_view",
+          "type": [
+            "integer",
+            "null"
+          ],
+          "title": "Slides per view",
+          "description": "Maximum visible slides on a wide slider. Narrower slider widths show one or two slides.",
+          "required": false,
+          "enum": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            null
+          ],
+          "default": 3
+        },
+        {
+          "name": "slider__spacing",
+          "type": [
+            "string",
+            "null"
+          ],
+          "title": "Spacing",
+          "description": "Section padding multiplier. An edge variant applies that multiplier to the named edge, with normal padding on the opposite edge.",
+          "required": false,
+          "enum": [
+            "none",
+            "quarter",
+            "half",
+            "one",
+            "two",
+            "three",
+            "four",
+            "none-top",
+            "quarter-top",
+            "half-top",
+            "one-top",
+            "two-top",
+            "three-top",
+            "four-top",
+            "none-bottom",
+            "quarter-bottom",
+            "half-bottom",
+            "one-bottom",
+            "two-bottom",
+            "three-bottom",
+            "four-bottom",
+            null
+          ],
+          "default": "one"
+        },
+        {
+          "name": "slider__status_label",
+          "type": [
+            "string",
+            "null"
+          ],
+          "title": "Slider status label",
+          "description": "Live status after a slide change with @current for the position and @total for the number of slides.",
+          "required": false,
+          "default": "Slide @current of @total"
+        },
+        {
+          "name": "slider__text",
+          "type": [
+            "string",
+            "null"
+          ],
+          "title": "Introduction",
+          "description": "Optional text above the slides.",
+          "required": false,
+          "default": null
+        },
+        {
+          "name": "slider__theme",
+          "type": [
+            "string",
+            "null"
+          ],
+          "title": "Theme",
+          "description": "Named theme. Omit both theme props to inherit the surrounding theme.",
+          "required": false,
+          "enum": [
+            "cast-iron",
+            "sea-salt",
+            "blue-plate",
+            "pilot-light",
+            null
+          ]
+        },
+        {
+          "name": "slider__theme__variation",
+          "type": [
+            "string",
+            "null"
+          ],
+          "title": "Theme variation",
+          "description": "Section theme variation. Omit to inherit.",
+          "required": false,
+          "enum": [
+            "light",
+            "dark",
+            null
+          ]
+        },
+        {
+          "name": "slider__width",
+          "type": [
+            "string",
+            "null"
+          ],
+          "title": "Width",
+          "description": "Maximum width of the layout container.",
+          "required": false,
+          "enum": [
+            "narrow",
+            "content",
+            "wide",
+            "full",
+            null
+          ],
+          "default": "wide"
+        }
+      ],
+      "slots": [
+        {
+          "name": "slider__slides_content",
+          "title": "Composed slides",
+          "description": "Rendered content, such as other components; not formatted. Supply slides composed with the Slider slide partial."
+        }
+      ],
+      "includes": [
+        "cta",
+        "icon"
+      ],
+      "behavior": "emulsifySlider",
+      "docs": "src/components/slider/slider.docs.js",
+      "styling": {
+        "block": "slider",
+        "elements": [
+          "slider__control",
+          "slider__heading",
+          "slider__pager",
+          "slider__pager-dot",
+          "slider__slide",
+          "slider__slider",
+          "slider__status",
+          "slider__text",
+          "slider__toggle",
+          "slider__toggle-state",
+          "slider__track",
+          "slider__viewport"
+        ],
+        "modifiers": [
+          "slider__control--next",
+          "slider__control--previous",
+          "slider__pager--current-total"
+        ],
+        "dataAttributes": {
+          "data-slider-autoplay": [
+            "false",
+            "true"
+          ],
+          "data-slider-autoplay-delay": [],
+          "data-slider-controls": [
+            "inline",
+            "none",
+            "stacked"
+          ],
+          "data-slider-dot-class": [],
+          "data-slider-initializing": [],
+          "data-slider-keyboard-label": [
+            "Slide navigation. Use left and right arrow keys to move between slides."
+          ],
+          "data-slider-loop": [
+            "false",
+            "true"
+          ],
+          "data-slider-pager": [
+            "active-state",
+            "current-total",
+            "none"
+          ],
+          "data-slider-pager-label": [
+            "Go to slide @slide"
+          ],
+          "data-slider-playing": [
+            "false",
+            "true"
+          ],
+          "data-slider-ready": [],
+          "data-slider-slides-per-view": [
+            "1",
+            "2",
+            "3",
+            "4",
+            "5",
+            "6"
+          ],
+          "data-slider-status-label": [
+            "Slide @current of @total"
+          ],
+          "data-slider-toggle-state": [
+            "pause",
+            "play"
+          ]
+        },
+        "customProperties": {
+          "--slider-gap": "#{space(40)}"
+        },
+        "hooks": [
+          "js-slider",
+          "js-slider__dot",
+          "js-slider__fraction-current",
+          "js-slider__fraction-total",
+          "js-slider__next",
+          "js-slider__pager",
+          "js-slider__previous",
+          "js-slider__slide",
+          "js-slider__slider",
+          "js-slider__status",
+          "js-slider__toggle",
+          "js-slider__track",
+          "js-slider__viewport"
+        ],
+        "sharedClasses": [
+          "swiper",
+          "swiper-slide",
+          "swiper-wrapper",
+          "visually-hidden"
         ]
       }
     },

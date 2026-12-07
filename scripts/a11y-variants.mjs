@@ -393,24 +393,6 @@ const storyStates = {
   ],
   'components-gallery--gallery': [
     {
-      label: 'inline slider with active-state pager',
-      args: 'gallery__type:slider;gallery__controls:inline;gallery__pager:active-state',
-      ready:
-        '.js-gallery__slider[data-gallery-ready] .js-gallery__dot[aria-current="true"]',
-    },
-    {
-      label: 'stacked slider with fraction pager',
-      args: 'gallery__type:slider;gallery__controls:stacked;gallery__pager:current-total',
-      ready:
-        '.js-gallery__slider[data-gallery-ready] .js-gallery__fraction-current',
-    },
-    {
-      label: 'slider without buttons',
-      args: 'gallery__type:slider;gallery__controls:none',
-      ready:
-        '.js-gallery__slider[data-gallery-ready] .js-gallery__viewport[data-gallery-keyboard-target]',
-    },
-    {
       label: 'larger image opened',
       trigger: '.js-gallery .js-offcanvas__trigger',
       target: '.js-gallery dialog[open]',

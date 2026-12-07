@@ -1,5 +1,5 @@
 /**
- * @file Verifies Gallery slider controls, keyboard, autoplay, and teardown.
+ * @file Verifies Slider controls, keyboard, autoplay, and teardown.
  */
 
 import once from '../../../node_modules/@drupal/once/src/once.js';
@@ -10,42 +10,41 @@ jest.unstable_mockModule('swiper', () => ({ default: construct }));
 
 globalThis.Drupal = { behaviors: {} };
 globalThis.once = once;
-await import('../../../src/components/gallery/gallery.js');
-const behavior = Drupal.behaviors.emulsifyGallery;
+await import('../../../src/components/slider/slider.js');
+const behavior = Drupal.behaviors.emulsifySlider;
 let motion;
 
-function renderGallery({
+function renderSlider({
   arrows = true,
   pager = 'none',
   autoplay = false,
   count = 3,
 } = {}) {
   const root = document.createElement('div');
-  root.className = 'js-gallery';
-  root.dataset.galleryType = 'slider';
+  root.className = 'js-slider';
   root.innerHTML = `
-    <div class="js-gallery__slider" data-gallery-pager="${pager}" data-gallery-loop="false"
-      data-gallery-autoplay="${autoplay}" data-gallery-autoplay-delay="5000"
-      data-gallery-status-label="Image @current of @total" data-gallery-keyboard-label="Use arrow keys">
-      ${arrows ? '<button class="js-gallery__previous" hidden>Previous</button><button class="js-gallery__next" hidden>Next</button>' : ''}
-      <div class="js-gallery__viewport" tabindex="0" role="group" aria-label="Use arrow keys">
-        <div id="track" class="js-gallery__track">${'<div class="swiper-slide-visible"></div>'.repeat(count)}</div>
+    <div class="js-slider__slider" data-slider-pager="${pager}" data-slider-loop="false"
+      data-slider-autoplay="${autoplay}" data-slider-autoplay-delay="5000"
+      data-slider-status-label="Item @current of @total" data-slider-keyboard-label="Use arrow keys">
+      ${arrows ? '<button class="js-slider__previous" hidden>Previous</button><button class="js-slider__next" hidden>Next</button>' : ''}
+      <div class="js-slider__viewport" tabindex="0" role="group" aria-label="Use arrow keys">
+        <div id="track" class="js-slider__track">${'<div class="js-slider__slide swiper-slide-visible"></div>'.repeat(count)}</div>
       </div>
-      ${pager === 'none' ? '' : '<div class="js-gallery__pager" data-gallery-dot-class="js-gallery__dot" data-gallery-pager-label="Select @slide" hidden></div>'}
-      ${autoplay ? '<button class="js-gallery__toggle" data-gallery-playing="true" hidden>Toggle</button>' : ''}
-      <span class="js-gallery__status" role="status" aria-live="polite"></span>
+      ${pager === 'none' ? '' : '<div class="js-slider__pager" data-slider-dot-class="js-slider__dot" data-slider-pager-label="Select @slide" hidden></div>'}
+      ${autoplay ? '<button class="js-slider__toggle" data-slider-playing="true" hidden>Toggle</button>' : ''}
+      <span class="js-slider__status" role="status" aria-live="polite"></span>
     </div>`;
   document.body.append(root);
   behavior.attach(root);
   return {
     root,
-    slider: root.querySelector('.js-gallery__slider'),
-    viewport: root.querySelector('.js-gallery__viewport'),
-    previous: root.querySelector('.js-gallery__previous'),
-    next: root.querySelector('.js-gallery__next'),
-    toggle: root.querySelector('.js-gallery__toggle'),
-    status: root.querySelector('.js-gallery__status'),
-    dots: [...root.querySelectorAll('.js-gallery__dot')],
+    slider: root.querySelector('.js-slider__slider'),
+    viewport: root.querySelector('.js-slider__viewport'),
+    previous: root.querySelector('.js-slider__previous'),
+    next: root.querySelector('.js-slider__next'),
+    toggle: root.querySelector('.js-slider__toggle'),
+    status: root.querySelector('.js-slider__status'),
+    dots: [...root.querySelectorAll('.js-slider__dot')],
   };
 }
 
@@ -62,7 +61,7 @@ beforeEach(() => {
       isLocked: false,
       isBeginning: true,
       isEnd: false,
-      slides: [...viewport.querySelector('.js-gallery__track').children],
+      slides: [...viewport.querySelector('.js-slider__track').children],
       autoplay: {
         running: false,
         start() {
@@ -100,7 +99,7 @@ afterEach(() => {
 
 test('builds named slide dots and announces the settled current slide', () => {
   jest.useFakeTimers();
-  const { dots, status, viewport } = renderGallery({ pager: 'active-state' });
+  const { dots, status, viewport } = renderSlider({ pager: 'active-state' });
   expect(dots.map((dot) => dot.getAttribute('aria-label'))).toEqual([
     'Select 1',
     'Select 2',
@@ -108,15 +107,15 @@ test('builds named slide dots and announces the settled current slide', () => {
   ]);
   expect(dots[0].getAttribute('aria-controls')).toBe('track');
   expect(dots[0].getAttribute('aria-current')).toBe('true');
-  expect(status.textContent).toBe('Image 1 of 3');
+  expect(status.textContent).toBe('Item 1 of 3');
 
   dots[2].click();
   expect(viewport.swiper.slideTo).toHaveBeenCalledWith(2);
   expect(dots[2].getAttribute('aria-current')).toBe('true');
   expect(dots[0].hasAttribute('aria-current')).toBe(false);
-  expect(status.textContent).toBe('Image 1 of 3');
+  expect(status.textContent).toBe('Item 1 of 3');
   jest.advanceTimersByTime(400);
-  expect(status.textContent).toBe('Image 3 of 3');
+  expect(status.textContent).toBe('Item 3 of 3');
 
   viewport.swiper.params.loop = true;
   dots[1].click();
@@ -124,7 +123,7 @@ test('builds named slide dots and announces the settled current slide', () => {
 });
 
 test('hands focus to the remaining arrow at both ends', () => {
-  const { previous, next, viewport } = renderGallery();
+  const { previous, next, viewport } = renderSlider();
   const { swiper } = viewport;
   expect(previous.disabled).toBe(true);
   next.focus();
@@ -146,14 +145,14 @@ test('hands focus to the remaining arrow at both ends', () => {
 
 test('adds a local keyboard target and keeps offscreen slides inert', () => {
   motion.matches = true;
-  const { viewport, slider, toggle } = renderGallery({
+  const { viewport, slider, toggle } = renderSlider({
     arrows: false,
     autoplay: true,
   });
   const { swiper } = viewport;
-  const other = renderGallery({ arrows: false });
+  const other = renderSlider({ arrows: false });
   expect(viewport.tabIndex).toBe(0);
-  expect(viewport.hasAttribute('data-gallery-keyboard-target')).toBe(true);
+  expect(viewport.hasAttribute('data-slider-keyboard-target')).toBe(true);
   expect(swiper.params.speed).toBe(0);
   expect(toggle.hidden).toBe(true);
   const key = new KeyboardEvent('keydown', {
@@ -173,12 +172,30 @@ test('adds a local keyboard target and keeps offscreen slides inert', () => {
   swiper.isLocked = true;
   swiper.emit('lock');
   expect(viewport.hasAttribute('tabindex')).toBe(false);
-  expect(slider.hasAttribute('data-gallery-ready')).toBe(true);
+  expect(slider.hasAttribute('data-slider-ready')).toBe(true);
+});
+
+test('leaves arrow keys inside composed slide controls alone', () => {
+  const { viewport } = renderSlider();
+  const slide = viewport.querySelector('.js-slider__slide');
+  const field = document.createElement('input');
+  slide.append(field);
+  field.focus();
+
+  const key = new KeyboardEvent('keydown', {
+    key: 'ArrowRight',
+    bubbles: true,
+    cancelable: true,
+  });
+  field.dispatchEvent(key);
+
+  expect(key.defaultPrevented).toBe(false);
+  expect(viewport.swiper.slideNext).not.toHaveBeenCalled();
 });
 
 test('autoplay waits for hover, focus, hidden-tab, and visitor holds to clear', async () => {
   const hidden = jest.spyOn(document, 'hidden', 'get').mockReturnValue(false);
-  const { slider, toggle, next, viewport, status } = renderGallery({
+  const { slider, toggle, next, viewport, status } = renderSlider({
     autoplay: true,
   });
   const { swiper } = viewport;
@@ -191,7 +208,7 @@ test('autoplay waits for hover, focus, hidden-tab, and visitor holds to clear', 
   document.dispatchEvent(new Event('visibilitychange'));
   expect(swiper.autoplay.running).toBe(false);
   expect(status.getAttribute('aria-live')).toBe('polite');
-  expect(toggle.dataset.galleryPlaying).toBe('true');
+  expect(toggle.dataset.sliderPlaying).toBe('true');
 
   hidden.mockReturnValue(false);
   document.dispatchEvent(new Event('visibilitychange'));
@@ -202,7 +219,7 @@ test('autoplay waits for hover, focus, hidden-tab, and visitor holds to clear', 
   expect(swiper.autoplay.running).toBe(true);
 
   toggle.click();
-  expect(toggle.dataset.galleryPlaying).toBe('false');
+  expect(toggle.dataset.sliderPlaying).toBe('false');
   expect(swiper.autoplay.running).toBe(false);
   toggle.click();
   expect(swiper.autoplay.running).toBe(true);
@@ -212,18 +229,21 @@ test('autoplay waits for hover, focus, hidden-tab, and visitor holds to clear', 
   expect(toggle.hidden).toBe(true);
 });
 
-test('skips a single image and restores the scroll fallback on detach', () => {
-  const staticGallery = renderGallery({ count: 1 });
-  expect(staticGallery.slider.hasAttribute('data-gallery-static')).toBe(true);
+test('skips a single slide and restores the scroll fallback on detach', () => {
+  const staticSlider = renderSlider({ count: 1 });
+  expect(staticSlider.slider.hasAttribute('data-slider-static')).toBe(true);
+  expect(staticSlider.viewport.hasAttribute('tabindex')).toBe(false);
+  behavior.detach(staticSlider.root, {}, 'unload');
+  expect(staticSlider.viewport.tabIndex).toBe(0);
   expect(construct).not.toHaveBeenCalled();
 
-  const { root, viewport, slider, previous, next } = renderGallery();
+  const { root, viewport, slider, previous, next } = renderSlider();
   const { swiper } = viewport;
   behavior.attach(root);
   expect(construct).toHaveBeenCalledTimes(1);
   behavior.detach(root, {}, 'unload');
   expect(swiper.destroy).toHaveBeenCalledWith(true, true);
-  expect(slider.hasAttribute('data-gallery-ready')).toBe(false);
+  expect(slider.hasAttribute('data-slider-ready')).toBe(false);
   expect([previous, next].every((button) => button.hidden)).toBe(true);
   expect(viewport.tabIndex).toBe(0);
   behavior.attach(root);

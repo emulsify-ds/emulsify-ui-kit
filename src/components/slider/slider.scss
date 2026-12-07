@@ -1,10 +1,19 @@
 @use '../../base' as *;
+@use 'swiper/css';
+@use 'swiper/css/a11y';
 
-.gallery {
-  .gallery__slider {
-    --gallery-gap: #{space(40)};
-    --gallery-slides: 1;
-    --gallery-slide-limit: 3;
+.slider__heading,
+.slider__text {
+  margin-block: 0 space(16);
+}
+
+.slider {
+  min-inline-size: 0;
+
+  .slider__slider {
+    --slider-gap: #{space(40)};
+    --slider-slides: 1;
+    --slider-slide-limit: 3;
 
     container-type: inline-size;
     display: grid;
@@ -14,17 +23,17 @@
     min-inline-size: 0;
 
     &:hover {
-      --gallery-hovered: true;
+      --slider-hovered: true;
     }
   }
 
   @each $count in 1, 2, 3, 4, 5, 6 {
-    .gallery__slider[data-gallery-slides-per-view='#{$count}'] {
-      --gallery-slide-limit: #{$count};
+    .slider__slider[data-slider-slides-per-view='#{$count}'] {
+      --slider-slide-limit: #{$count};
     }
   }
 
-  .gallery__viewport {
+  .slider__viewport {
     @include focus;
 
     overscroll-behavior-x: contain;
@@ -34,48 +43,39 @@
     margin-inline: 0;
   }
 
-  .gallery__track {
-    align-items: start;
-  }
-
-  .gallery__slide {
+  .slider__slide {
     inline-size: calc(
-      (100% - (var(--gallery-slides) - 1) * var(--gallery-gap)) /
-        var(--gallery-slides)
+      (100% - (var(--slider-slides) - 1) * var(--slider-gap)) /
+        var(--slider-slides)
     );
     block-size: auto;
 
-    img {
-      aspect-ratio: var(--gallery-image-ratio, auto);
-      object-fit: cover;
-    }
-
     @include breakpoint('md') {
-      --gallery-slides: min(2, var(--gallery-slide-limit));
+      --slider-slides: min(2, var(--slider-slide-limit));
     }
 
     @include breakpoint('lg') {
-      --gallery-slides: var(--gallery-slide-limit);
+      --slider-slides: var(--slider-slide-limit);
     }
   }
 
-  .gallery__slider:not([data-gallery-ready]):not([data-gallery-initializing]) {
-    .gallery__viewport {
+  .slider__slider:not([data-slider-ready]):not([data-slider-initializing]) {
+    .slider__viewport {
       scroll-snap-type: x mandatory;
       overflow-x: auto;
     }
 
-    .gallery__track {
-      gap: var(--gallery-gap);
+    .slider__track {
+      gap: var(--slider-gap);
     }
 
-    .gallery__slide {
+    .slider__slide {
       scroll-snap-align: start;
     }
   }
 
-  .gallery__control,
-  .gallery__toggle {
+  .slider__control,
+  .slider__toggle {
     --icon-size: #{space(24)};
 
     inline-size: space(40);
@@ -87,26 +87,26 @@
     }
   }
 
-  .gallery__control:dir(rtl) .cta__icon {
+  .slider__control:dir(rtl) .cta__icon {
     scale: -1 1;
   }
 
-  .gallery__toggle {
+  .slider__toggle {
     grid-column: 1 / -1;
     justify-self: end;
   }
 
-  .gallery__toggle-state {
+  .slider__toggle-state {
     display: flex;
     align-items: center;
   }
 
-  [data-gallery-playing='true'] [data-gallery-toggle-state='play'],
-  [data-gallery-playing='false'] [data-gallery-toggle-state='pause'] {
+  [data-slider-playing='true'] [data-slider-toggle-state='play'],
+  [data-slider-playing='false'] [data-slider-toggle-state='pause'] {
     display: none;
   }
 
-  .gallery__pager {
+  .slider__pager {
     display: flex;
     grid-column: 1 / -1;
     grid-row: 2;
@@ -120,12 +120,12 @@
     }
   }
 
-  .gallery__pager--current-total {
+  .slider__pager--current-total {
     gap: space(4);
     font-variant-numeric: tabular-nums;
   }
 
-  .gallery__pager-dot {
+  .slider__pager-dot {
     @include focus;
 
     cursor: pointer;
@@ -154,43 +154,43 @@
     }
   }
 
-  .gallery__slider[data-gallery-controls='inline']:has(
-      .gallery__control:not([hidden])
+  .slider__slider[data-slider-controls='inline']:has(
+      .slider__control:not([hidden])
     ) {
     grid-template-columns: auto minmax(0, 1fr) auto;
 
-    .gallery__viewport {
+    .slider__viewport {
       grid-column: 2;
     }
 
-    .gallery__control--previous {
+    .slider__control--previous {
       grid-column: 1;
       grid-row: 1;
     }
 
-    .gallery__control--next {
+    .slider__control--next {
       grid-column: 3;
       grid-row: 1;
     }
   }
 
-  .gallery__slider[data-gallery-controls='stacked'] {
+  .slider__slider[data-slider-controls='stacked'] {
     grid-template-columns: minmax(space(40), 1fr) minmax(0, auto) minmax(
         space(40),
         1fr
       );
 
-    .gallery__control--previous {
+    .slider__control--previous {
       grid-column: 1;
       grid-row: 2;
       justify-self: end;
     }
 
-    .gallery__pager {
+    .slider__pager {
       grid-column: 2;
     }
 
-    .gallery__control--next {
+    .slider__control--next {
       grid-column: 3;
       grid-row: 2;
       justify-self: start;
