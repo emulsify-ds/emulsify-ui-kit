@@ -576,6 +576,13 @@ const storyStates = {
   ],
   'components-text--text': [
     {
+      label: 'formatted table and captioned image',
+      args: 'textExample:tables',
+      viewport: compact,
+      expected:
+        '.container:has(.text .wp-block-table table):has(.text figure img)',
+    },
+    {
       label: 'inline text elements',
       args: 'textExample:inline',
       expected: '.container:has(.text kbd)',
