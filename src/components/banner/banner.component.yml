@@ -302,7 +302,7 @@ props:
 slots:
   banner__media_content:
     title: Media content
-    description: Media markup that replaces the built-in media regardless of the selected type.
+    description: Media markup that replaces the built-in media regardless of the selected type. Not formatted.
   banner__media_caption_content:
     title: Media caption
-    description: Optional visible caption related to the rendered media.
+    description: Optional visible caption related to the rendered media. Not formatted.

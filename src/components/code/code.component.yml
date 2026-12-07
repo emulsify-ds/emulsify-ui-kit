@@ -93,4 +93,4 @@ props:
 slots:
   code__snippet_content:
     title: Source markup
-    description: Author-controlled markup for the sample, such as syntax highlighting spans.
+    description: Author-controlled markup for the sample, such as syntax highlighting spans. Not formatted.

@@ -114,4 +114,4 @@ props:
 slots:
   list__content:
     title: List item content
-    description: Rendered list items that replace the default loop.
+    description: Rendered list items that replace the default loop. Not formatted.

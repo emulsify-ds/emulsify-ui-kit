@@ -81,4 +81,4 @@ props:
 slots:
   tags__items_content:
     title: Composed list items
-    description: Replace the generated items with list-item markup in the default style.
+    description: Replace the generated items with list-item markup in the default style. Not formatted.

@@ -375,4 +375,4 @@ props:
 slots:
   media_box__media_content:
     title: Media content
-    description: Complete media markup, including any caption and credit, to replace the image or video generated from props.
+    description: Complete media markup, including any caption and credit, to replace the image or video generated from props. Not formatted.

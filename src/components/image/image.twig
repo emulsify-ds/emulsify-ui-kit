@@ -25,9 +25,9 @@
  # - image__attributes: Extra attributes applied to the image element.
  #
  # Slots:
- # - image__media_content: Trusted rendered image or picture that replaces generated media.
- # - image__caption_content: Trusted rendered caption that replaces the default caption span when caption display is enabled.
- # - image__credit_content: Trusted rendered credit that replaces the default credit span when credit display is enabled.
+ # - image__media_content: Trusted rendered image or picture that replaces generated media. Not formatted.
+ # - image__caption_content: Trusted rendered caption that replaces the default caption span when caption display is enabled. Not formatted.
+ # - image__credit_content: Trusted rendered credit that replaces the default credit span when credit display is enabled. Not formatted.
  #}
 {% set image__media_markup %}
   {% block image__media_content %}{{ image__media_content }}{% endblock %}

@@ -30,8 +30,8 @@
  # - video__attributes: Extra attributes applied to the video wrapper.
  #
  # Slots:
- # - video__media_content: Trusted rendered video or iframe that replaces the generated player.
- # - video__placeholder_content: Trusted rendered artwork that replaces the generated placeholder image when the overlay is enabled.
+ # - video__media_content: Trusted rendered video or iframe that replaces the generated player. Not formatted.
+ # - video__placeholder_content: Trusted rendered artwork that replaces the generated placeholder image when the overlay is enabled. Not formatted.
  #}
 {% set video__media_markup %}
   {% block video__media_content %}{{ video__media_content }}{% endblock %}

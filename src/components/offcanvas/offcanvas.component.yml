@@ -126,7 +126,7 @@ props:
 slots:
   offcanvas__trigger_content:
     title: Trigger content
-    description: Inline content that names the CTA trigger.
+    description: Inline content that names the CTA trigger. Not formatted.
   offcanvas__body_content:
     title: Body content
     description: Rendered content, such as other components; not formatted.

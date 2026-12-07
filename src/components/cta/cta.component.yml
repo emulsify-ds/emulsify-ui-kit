@@ -101,4 +101,4 @@ props:
 slots:
   cta__content:
     title: Label content
-    description: Custom phrasing content for the label. Keep interactive elements outside this slot.
+    description: Custom phrasing content for the label. Keep interactive elements outside this slot. Not formatted.

@@ -26,6 +26,7 @@ import {
   checkBehaviorSelectors,
   checkFormattedTextWrappers,
   checkMarkupProps,
+  checkMarkupSlots,
   checkNavigationLandmarks,
   checkRawMarkup,
   checkTwigAttributes,
@@ -798,16 +799,14 @@ function checkComponent(path, schemas, expectedSchema, componentDirectories) {
       issue('replace TODO(scaffold) placeholder text');
     }
     if (file.endsWith('.twig')) {
+      const twigPath = posixPath(relative(root, join(path, file)));
       checkTwig(source, file === expectedTwig ? names : null, issue);
       if (file === expectedTwig) {
         checkTwigInputs(source, names, issue, slots);
         checkMarkupProps(source, metadata?.props, issue);
+        checkMarkupSlots(source, metadata?.slots, twigPath, issue);
       }
-      checkRawMarkup(
-        source,
-        posixPath(relative(root, join(path, file))),
-        issue,
-      );
+      checkRawMarkup(source, twigPath, issue);
       checkTwigAttributes(source, props, issue);
       const isBaseNavigation =
         path === join(componentRoot, 'navigation/base') &&
@@ -1363,6 +1362,28 @@ test('formatted wrappers accept only their formatted markup inputs', () => {
   checkMarkupProps(source, props, (issue) => issues.push(issue));
   assert.deepEqual(issues, [
     'text__inner_attributes may print only its formatted markup input',
+  ]);
+});
+
+test('Text has the only formatted slot', () => {
+  const file = 'src/components/text/text.twig';
+  const source = read(join(root, file));
+  const { slots } = parseYaml(
+    read(join(componentRoot, 'text/text.component.yml')),
+  );
+  const issues = [];
+  checkMarkupSlots(source, slots, file, (issue) => issues.push(issue));
+  assertNoIssues(issues);
+
+  const { description } = slots.text__formatted_content;
+  checkMarkupSlots(
+    source.replace(' #}', ` # - text__other_content: ${description}\n #}`),
+    { ...slots, text__other_content: { description } },
+    file,
+    (issue) => issues.push(issue),
+  );
+  assert.deepEqual(issues, [
+    'text__other_content must say it is not formatted',
   ]);
 });
 

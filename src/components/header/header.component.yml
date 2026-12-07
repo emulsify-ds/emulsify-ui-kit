@@ -185,13 +185,13 @@ props:
 slots:
   header__branding_content:
     title: Branding
-    description: Supply custom branding markup in place of Logo.
+    description: Supply custom branding markup in place of Logo. Not formatted.
   header__navigation_content:
     title: Primary navigation
-    description: Supply a complete navigation landmark to be moved into the compact dialog.
+    description: Supply a complete navigation landmark to be moved into the compact dialog. Not formatted.
   header__search_content:
     title: Search
-    description: Replace the whole search region, including its toggle.
+    description: Replace the whole search region, including its toggle. Not formatted.
   header__search_form_content:
     title: Search form
-    description: Replace the built-in GET form while retaining the Search disclosure.
+    description: Replace the built-in GET form while retaining the Search disclosure. Not formatted.

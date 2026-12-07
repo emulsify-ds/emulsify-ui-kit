@@ -175,4 +175,4 @@ props:
 slots:
   detail_list__suffix_content:
     title: Suffix
-    description: Optional rendered content after the list inside the container.
+    description: Optional rendered content after the list inside the container. Not formatted.

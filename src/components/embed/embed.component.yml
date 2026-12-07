@@ -136,4 +136,4 @@ props:
 slots:
   embed__content:
     title: Embed content
-    description: Trusted composed markup that takes precedence over the iframe props. Every iframe needs a nonempty title.
+    description: Trusted composed markup that takes precedence over the iframe props. Every iframe needs a nonempty title. Not formatted.

@@ -350,4 +350,4 @@ props:
 slots:
   hero__media_content:
     title: Media content
-    description: Composed media replacing the built-in image or video.
+    description: Composed media replacing the built-in image or video. Not formatted.

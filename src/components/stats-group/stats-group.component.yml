@@ -152,4 +152,4 @@ props:
 slots:
   stats_group__items_content:
     title: Statistics content
-    description: Replace the generated items with complete statistic groups.
+    description: Replace the generated items with complete statistic groups. Not formatted.

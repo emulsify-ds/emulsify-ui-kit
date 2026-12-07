@@ -173,4 +173,4 @@ props:
 slots:
   accordion__items_content:
     title: Items content
-    description: Composed disclosures, typically rendered through the Accordion item partial.
+    description: Composed disclosures, typically rendered through the Accordion item partial. Not formatted.

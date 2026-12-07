@@ -129,4 +129,4 @@ props:
 slots:
   text__formatted_content:
     title: Formatted content
-    description: Replaces the formatted text prop with rendered content.
+    description: Rendered rich text that replaces text__content; formatted like Text.

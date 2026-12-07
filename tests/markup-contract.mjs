@@ -15,6 +15,9 @@ const markupEscaping =
   'Pass a render array or sanitized markup marked safe; plain strings are escaped.';
 const formattedMarkup = `Rich text, formatted like Text. ${markupEscaping}`;
 const unformattedMarkup = `Markup, not formatted. ${markupEscaping}`;
+const textFormattedSlot = 'text__formatted_content';
+const textFormattedSlotDescription =
+  'Rendered rich text that replaces text__content; formatted like Text.';
 
 const rawMarkup = new Map([
   // The kit's bundled SVG is split to extract the contents of its outer element.
@@ -34,7 +37,7 @@ const formattedTwigWrappers = new Map([
     'text__content',
     {
       attributes: 'text__inner_attributes',
-      output: 'text__formatted_content|default(text__content)',
+      output: `${textFormattedSlot}|default(text__content)`,
     },
   ],
   [
@@ -137,7 +140,7 @@ function checkFormattedTwigWrapper(source, name, isFormatted, issue) {
     )
     .map(([, , expression]) => twigCode(expression));
   const allowedBlocks =
-    name === 'text__content' ? ['block text__formatted_content'] : [];
+    name === 'text__content' ? [`block ${textFormattedSlot}`] : [];
   if (
     outputs.length !== 1 ||
     outputs[0] !== output ||
@@ -150,7 +153,7 @@ function checkFormattedTwigWrapper(source, name, isFormatted, issue) {
   const binding =
     {
       'process_list__items[].content': 'item\\s*\\.\\s*content',
-      text__content: '(?:text__content|text__formatted_content)',
+      text__content: `(?:text__content|${textFormattedSlot})`,
     }[name] ?? name;
   const bindingPattern = new RegExp(`\\b${binding}\\b`);
   const outside = source.slice(0, index) + source.slice(index + markup.length);
@@ -161,13 +164,17 @@ function checkFormattedTwigWrapper(source, name, isFormatted, issue) {
   if (printsBinding) issue(`${name} may print only in ${attributes}`);
 }
 
-export function checkMarkupProps(source, schema, issue) {
+function documentedInputs(source) {
   const comment = /^\s*\{#([\s\S]*?)#\}/.exec(source)?.[1] ?? '';
-  const documented = new Map(
+  return new Map(
     [...comment.matchAll(/^ # - ([^\s:]+): (.*)$/gm)].map(
       ([, name, description]) => [name, description],
     ),
   );
+}
+
+export function checkMarkupProps(source, schema, issue) {
+  const documented = documentedInputs(source);
   for (const [name, prop] of markupPropDefinitions(schema)) {
     const { contentMediaType, description } = prop;
     const acceptsMarkup =
@@ -189,6 +196,28 @@ export function checkMarkupProps(source, schema, issue) {
       issue(`${name} must use its markup description in Twig`);
     }
     checkFormattedTwigWrapper(source, name, isFormatted, issue);
+  }
+}
+
+export function checkMarkupSlots(source, slots, file, issue) {
+  const documented = documentedInputs(source);
+  for (const [name, slot] of Object.entries(slots ?? {})) {
+    const description = slot.description ?? '';
+    const isTextSlot =
+      file === 'src/components/text/text.twig' && name === textFormattedSlot;
+    if (isTextSlot) {
+      if (description !== textFormattedSlotDescription) {
+        issue(`${name} must describe Text's formatted slot`);
+      }
+    } else if (
+      !/\bnot formatted\b/i.test(description) ||
+      /\bformatted like Text\b/i.test(description)
+    ) {
+      issue(`${name} must say it is not formatted`);
+    }
+    if (documented.get(name) !== description) {
+      issue(`${name} must use its slot description in Twig`);
+    }
   }
 }
 

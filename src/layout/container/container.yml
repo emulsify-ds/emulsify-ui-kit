@@ -210,13 +210,13 @@ props:
 slots:
   container__prefix:
     title: Prefix
-    description: Content before the inner wrapper.
+    description: Content before the inner wrapper. Not formatted.
   container__content:
     title: Content
-    description: Main content inside the inner wrapper.
+    description: Main content inside the inner wrapper. Not formatted.
   container__suffix:
     title: Suffix
-    description: Content after the inner wrapper.
+    description: Content after the inner wrapper. Not formatted.
   container__intro__link:
     title: Intro link
-    description: Custom link markup inside the introduction.
+    description: Custom link markup inside the introduction. Not formatted.

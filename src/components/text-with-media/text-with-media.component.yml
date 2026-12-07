@@ -375,4 +375,4 @@ props:
 slots:
   text_with_media__media_content:
     title: Media content
-    description: Rendered media to use in place of the generated image or video.
+    description: Rendered media to use in place of the generated image or video. Not formatted.

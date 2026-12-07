@@ -155,4 +155,4 @@ props:
 slots:
   tabs__panels_content:
     title: Tab panels
-    description: Replace the generated panels with complete tabpanel elements.
+    description: Replace the generated panels with complete tabpanel elements. Not formatted.

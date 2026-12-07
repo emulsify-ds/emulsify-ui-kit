@@ -235,10 +235,10 @@ props:
 slots:
   footer__branding_content:
     title: Branding content
-    description: Rendered replacement for Logo. The footer applies no prose formatting.
+    description: Rendered replacement for Logo. Not formatted.
   footer__navigation_content:
     title: Navigation content
-    description: Rendered replacement for the menu landmark. The footer applies no prose formatting.
+    description: Rendered replacement for the menu landmark. Not formatted.
   footer__suffix_content:
     title: Suffix content
-    description: Rendered content after the footer rows. The footer applies no prose formatting.
+    description: Rendered content after the footer rows. Not formatted.

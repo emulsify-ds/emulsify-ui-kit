@@ -146,4 +146,4 @@ props:
 slots:
   link_group__items_content:
     title: List items
-    description: Replace the generated items with complete list item markup.
+    description: Replace the generated items with complete list item markup. Not formatted.

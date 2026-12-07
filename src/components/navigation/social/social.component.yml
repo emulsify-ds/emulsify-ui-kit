@@ -66,4 +66,4 @@ props:
 slots:
   social__items_content:
     title: List content
-    description: Replace the rendered list items with accessible list items.
+    description: Replace the rendered list items with accessible list items. Not formatted.

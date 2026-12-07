@@ -57,7 +57,8 @@ function scaffold({ name, group, section, behavior }) {
   const bem = (extraClasses) =>
     `bem(${baseClass}, ${prop('modifiers')}, ${prop('blockname')}, ${extraClasses})`;
   const slot = prop('body_content');
-  const slotDescription = 'Content to display in place of the text prop.';
+  const slotDescription =
+    'Content to display in place of the text prop. Not formatted.';
   const content = prop(navigation ? 'label' : 'text');
   const textExample = `Example ${title.toLowerCase()} content.`;
   const properties = navigation

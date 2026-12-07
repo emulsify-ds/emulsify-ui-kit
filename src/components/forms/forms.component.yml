@@ -41,4 +41,4 @@ props:
 slots:
   forms__fields_content:
     title: Form fields and actions
-    description: Rendered form content, including labels, fields, and submit controls.
+    description: Rendered form content, including labels, fields, and submit controls. Not formatted.
