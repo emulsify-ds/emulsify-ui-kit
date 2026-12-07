@@ -75,6 +75,27 @@ props:
       description: Render up to this many levels from the item tree. Null renders the whole tree.
       minimum: 1
       default: null
+    base__scroll:
+      type: [boolean, 'null']
+      title: Scroll a single row
+      description: Keep the top-level list on one horizontal row with scroll buttons when it overflows.
+      default: false
+    base__scroll_start:
+      type: [string, 'null']
+      title: Initial scroll position
+      description: Start at the inline start or inline end of the row after attachment.
+      enum: [start, end, null]
+      default: start
+    base__scroll_previous_label:
+      type: [string, 'null']
+      title: Previous scroll button label
+      description: Accessible name of the button that reveals previous menu items.
+      default: Show previous menu items
+    base__scroll_next_label:
+      type: [string, 'null']
+      title: Next scroll button label
+      description: Accessible name of the button that reveals next menu items.
+      default: Show next menu items
     base__list_type:
       type: [string, 'null']
       title: List type

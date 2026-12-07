@@ -103,6 +103,8 @@ test('renders a landmark with caller-supplied items, list attributes, and option
   expect(nav.hasAttribute('id')).toBe(false);
   expect(nav.querySelector('.js-menu__root-panel')).toBeNull();
   expect(nav.querySelector('.js-menu__toggle')).toBeNull();
+  expect(nav.querySelector('.js-menu__scroller')).toBeNull();
+  expect(nav.hasAttribute('data-menu-scroll-start')).toBe(false);
   expect(list.matches('ul[role="list"].resources__list.base-menu__list')).toBe(
     true,
   );
@@ -124,6 +126,64 @@ test('identifies an unlinked current page and keeps the active trail', () => {
     nav.querySelector('.menu__item--active-trail span[aria-current="page"]')
       .textContent,
   ).toBe('Current page');
+});
+
+test('wraps an opted-in ordered list with translated controls for inline scrolling', () => {
+  document.body.innerHTML = base.render({
+    base__items: [{ title: 'Browse', url: '/browse' }],
+    base__base_class: 'visitor-menu',
+    base__list_type: 'ol',
+    base__list_attributes: { class: ['trail'] },
+    base__scroll: true,
+    base__scroll_start: 'end',
+    base__scroll_previous_label: 'Earlier pages',
+    base__scroll_next_label: 'Later pages',
+    base__prefix_content: 'Before',
+    base__suffix_content: 'After',
+  });
+
+  const nav = document.querySelector('nav');
+  expect(nav.dataset.menuScrollStart).toBe('end');
+  expect(nav.hasAttribute('data-menu-scroll-state')).toBe(false);
+  const area = nav.querySelector(':scope > .visitor-menu__scroll-area');
+  const [previous, scroller, next] = area.children;
+  expect(scroller.matches('.visitor-menu__scroller.js-menu__scroller')).toBe(
+    true,
+  );
+  expect(scroller.firstElementChild.matches('ol.trail[role="list"]')).toBe(
+    true,
+  );
+  expect(scroller.querySelector('a').getAttribute('href')).toBe('/browse');
+  expect(nav.textContent.trim()).toMatch(/^Before[\s\S]+After$/u);
+
+  for (const [button, direction, label] of [
+    [previous, 'previous', 'Earlier pages'],
+    [next, 'next', 'Later pages'],
+  ]) {
+    expect(button.matches('button[type="button"].js-menu__scroll')).toBe(true);
+    expect(button.dataset.menuScroll).toBe(direction);
+    expect(button.disabled).toBe(true);
+    expect(button.hidden).toBe(true);
+    expect(button.getAttribute('aria-disabled')).toBe('true');
+    expect(button.querySelector('.cta__label').textContent).toBe(label);
+    expect(button.querySelector('svg').getAttribute('aria-hidden')).toBe(
+      'true',
+    );
+  }
+});
+
+test('defaults a scrolling row to inline start with English button labels', () => {
+  document.body.innerHTML = base.render({
+    base__items: [{ title: 'Browse', url: '/browse' }],
+    base__scroll: true,
+  });
+
+  const nav = document.querySelector('nav');
+  expect(nav.dataset.menuScrollStart).toBe('start');
+  const labels = [...nav.querySelectorAll('.js-menu__scroll .cta__label')].map(
+    (label) => label.textContent,
+  );
+  expect(labels).toEqual(['Show previous menu items', 'Show next menu items']);
 });
 
 test.each([true, false])(

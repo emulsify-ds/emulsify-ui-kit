@@ -812,7 +812,11 @@ Override `--accordion-rule-color` on the Accordion to customize its item rules. 
 
 - Pass items as `breadcrumbs__items`. Set `breadcrumbs__label` to customize the navigation landmark name.
 - Breadcrumbs is in the `Components/Navigation` schema group. Item URLs with unsupported schemes are dropped. Pass relative links or use `http`, `https`, `mailto`, or `tel`.
-- The breadcrumb trail wraps and the last item is current-page text. Remove the old scroll behavior and custom styles tied to its scroll controls. Wrap the trail in Container at the call site when it needs a section width or theme.
+- The breadcrumb trail stays on one row and scrolls when it overflows. It starts at the current page, and the previous scroll button reveals earlier links. Update any styles that depend on wrapping or on the list being a direct child of its landmark. Use the shared Base scroller and control hooks in place of older scroll overrides. Wrap the trail in Container at the call site when it needs a section width or theme.
+
+### Jump Menu
+
+- The bar uses Base Navigation’s scroller and edge controls. Move layout overrides from the old scrolling list to the shared scroller. Dispatch `emulsify:menu-reveal` on a link to bring it clear of the controls.
 
 ### Pager
 

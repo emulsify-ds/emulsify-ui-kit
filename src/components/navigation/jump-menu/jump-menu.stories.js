@@ -3,12 +3,14 @@
  */
 
 import { renderTwig } from '@emulsify/core/storybook';
+import '../base/base.js';
 import { argsFromSchema } from '../../../util/argsFromSchema.js';
 import { withStorybookContainer } from '../../../util/storybookContainer.js';
 import {
   createContainerThemeControls,
   createContainerWidthControls,
 } from '../../../util/storybookContainerControls.js';
+import { loadStorybookIcons } from '../../../util/storybookIcons.js';
 import callout from '../../callout/callout.twig';
 import hero from '../../hero/hero.twig';
 import mediaBox from '../../media-box/media-box.twig';
@@ -127,6 +129,9 @@ const renderHeadings = withStorybookContainer(
       jump_menu__layout: args.jump_menu__layout,
       jump_menu__levels: args.jump_menu__levels,
       jump_menu__width: args.width,
+      jump_menu__attributes: args.barAtMiddle
+        ? { style: 'max-inline-size: 18rem' }
+        : undefined,
     });
     const article = text({
       text__content: guide,
@@ -200,15 +205,29 @@ const renderSections = withStorybookContainer(
 export default {
   title: 'Components/Navigation/Jump Menu',
   tags: ['autodocs', 'experimental'],
+  loaders: [
+    ({ args }) =>
+      args.jump_menu__layout === 'bar'
+        ? loadStorybookIcons(['chevron-left', 'chevron-right'])
+        : {},
+  ],
   parameters: {
     docs,
     hasPageMain: true,
+    controls: { exclude: ['barAtMiddle'] },
     percy: {
       waitForSelector: '.js-jump-menu [aria-current="true"]',
       additionalSnapshots: [
         {
           name: 'Components/Navigation/Jump Menu: Bar',
           args: { jump_menu__layout: 'bar', jump_menu__targets: 'sections' },
+        },
+        {
+          name: 'Components/Navigation/Jump Menu: Narrow Bar',
+          args: { jump_menu__layout: 'bar', barAtMiddle: true },
+          widths: [320],
+          responsiveSnapshotCapture: true,
+          waitForSelector: '.jump-menu[data-menu-scroll-state="both"]',
         },
       ],
     },
@@ -219,6 +238,7 @@ export default {
     jump_menu__layout,
     jump_menu__targets,
     jump_menu__levels,
+    barAtMiddle: false,
   },
   argTypes: {
     ...widthControls.argTypes,
@@ -248,6 +268,12 @@ export default {
       if: { arg: 'jump_menu__targets', eq: 'headings' },
       table: { category: 'Content' },
     },
+    barAtMiddle: {
+      name: 'Start Bar in the Middle',
+      control: 'boolean',
+      if: { arg: 'jump_menu__layout', eq: 'bar' },
+      table: { category: 'Behavior' },
+    },
   },
   render: renderTwig((args) =>
     args.jump_menu__targets === 'sections'
@@ -256,4 +282,46 @@ export default {
   ),
 };
 
-export const JumpMenu = { name: 'Jump Menu' };
+export const JumpMenu = {
+  name: 'Jump Menu',
+  async play({ args, canvasElement, abortSignal }) {
+    if (!args.barAtMiddle || args.jump_menu__layout !== 'bar') return;
+    const selector = '.js-jump-menu[data-menu-scroll-state] .js-menu__scroller';
+
+    await new Promise((resolve) => {
+      const observer = new MutationObserver(ready);
+
+      function finish() {
+        observer.disconnect();
+        abortSignal.removeEventListener('abort', finish);
+        resolve();
+      }
+
+      function ready() {
+        if (canvasElement.querySelector(`${selector} [aria-current="true"]`))
+          finish();
+      }
+
+      abortSignal.addEventListener('abort', finish, { once: true });
+      observer.observe(canvasElement, {
+        subtree: true,
+        childList: true,
+        attributes: true,
+        attributeFilter: ['data-menu-scroll-state', 'aria-current'],
+      });
+      ready();
+    });
+    // Let Base finish the scrollspy's initial reveal before browsing the row.
+    await new Promise((resolve) => {
+      requestAnimationFrame(() => requestAnimationFrame(resolve));
+    });
+    if (abortSignal.aborted) return;
+    const scroller = canvasElement.querySelector(selector);
+    if (!scroller) return;
+    const direction = getComputedStyle(scroller).direction === 'rtl' ? -1 : 1;
+    scroller.scrollTo({
+      left: direction * ((scroller.scrollWidth - scroller.clientWidth) / 2),
+      behavior: 'instant',
+    });
+  },
+};

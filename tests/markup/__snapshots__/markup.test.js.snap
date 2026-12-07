@@ -11882,53 +11882,112 @@ exports[`Examples/Basic basic 1`] = `
                 <nav
                   aria-label="Breadcrumb"
                   class="base-menu breadcrumbs js-menu"
+                  data-menu-scroll-start="end"
                 >
-                  <ol
-                    class="base-menu__list breadcrumbs__list breadcrumbs__menu-list breadcrumbs__menu-list--level-0 js-menu__list"
-                    role="list"
+                  <div
+                    class="base-menu__scroll-area breadcrumbs__scroll-area"
                   >
-                    <li
-                      class="breadcrumbs__item"
-                    >
-                      <a
-                        class="breadcrumbs__link"
-                        href="./?path=/story/examples-home--home"
-                      >
-                        Home
-                      </a>
-                    </li>
-                    <li
-                      class="breadcrumbs__item"
+                    <button
+                      aria-disabled="true"
+                      class="base-menu__scroll-control breadcrumbs__scroll-control cta cta--clean js-menu__scroll"
+                      data-cta-variant="clean"
+                      data-menu-scroll="previous"
+                      disabled=""
+                      hidden=""
+                      type="button"
                     >
                       <span
+                        class="cta__label"
+                      >
+                        Show previous menu items
+                      </span>
+                      <svg
                         aria-hidden="true"
-                        class="breadcrumbs__separator"
+                        class="cta__icon icon"
+                        focusable="false"
+                        viewBox="0 -960 960 960"
                       >
-                        /
-                      </span>
-                      <a
-                        class="breadcrumbs__link"
-                        href="#"
+                        <path
+                          d="M560-240 320-480l240-240 56 56-184 184 184 184-56 56Z"
+                        />
+                      </svg>
+                    </button>
+                    <div
+                      class="base-menu__scroller breadcrumbs__scroller js-menu__scroller"
+                    >
+                      <ol
+                        class="base-menu__list breadcrumbs__list breadcrumbs__menu-list breadcrumbs__menu-list--level-0 js-menu__list"
+                        role="list"
                       >
-                        Your Education
-                      </a>
-                    </li>
-                    <li
-                      class="breadcrumbs__item"
+                        <li
+                          class="breadcrumbs__item"
+                        >
+                          <a
+                            class="breadcrumbs__link"
+                            href="./?path=/story/examples-home--home"
+                          >
+                            Home
+                          </a>
+                        </li>
+                        <li
+                          class="breadcrumbs__item"
+                        >
+                          <span
+                            aria-hidden="true"
+                            class="breadcrumbs__separator"
+                          >
+                            /
+                          </span>
+                          <a
+                            class="breadcrumbs__link"
+                            href="#"
+                          >
+                            Your Education
+                          </a>
+                        </li>
+                        <li
+                          class="breadcrumbs__item"
+                        >
+                          <span
+                            aria-hidden="true"
+                            class="breadcrumbs__separator"
+                          >
+                            /
+                          </span>
+                          <span
+                            aria-current="page"
+                          >
+                            Undergraduate Courses
+                          </span>
+                        </li>
+                      </ol>
+                    </div>
+                    <button
+                      aria-disabled="true"
+                      class="base-menu__scroll-control breadcrumbs__scroll-control cta cta--clean js-menu__scroll"
+                      data-cta-variant="clean"
+                      data-menu-scroll="next"
+                      disabled=""
+                      hidden=""
+                      type="button"
                     >
                       <span
+                        class="cta__label"
+                      >
+                        Show next menu items
+                      </span>
+                      <svg
                         aria-hidden="true"
-                        class="breadcrumbs__separator"
+                        class="cta__icon icon"
+                        focusable="false"
+                        viewBox="0 -960 960 960"
                       >
-                        /
-                      </span>
-                      <span
-                        aria-current="page"
-                      >
-                        Undergraduate Courses
-                      </span>
-                    </li>
-                  </ol>
+                        <path
+                          d="M504-480 320-664l56-56 240 240-240 240-56-56 184-184Z"
+                        />
+                      </svg>
+                    </button>
+                  </div>
                 </nav>
               </div>
               <div
@@ -78398,6 +78457,234 @@ exports[`src/components/navigation/base/base.component.yml base__list_type = nul
 </DocumentFragment>
 `;
 
+exports[`src/components/navigation/base/base.component.yml base__scroll_start = "end" 1`] = `
+<DocumentFragment>
+  <nav
+    aria-label="Library resources"
+    class="base-menu js-menu menu"
+    id="library-resources"
+  >
+    <ul
+      class="base-menu__list js-menu__list menu__menu-list menu__menu-list--level-0 navigation__list"
+      role="list"
+    >
+      <li
+        class="base-menu__item menu__item menu__item--level-0"
+      >
+        <div
+          class="base-menu__item-label menu__item-label"
+        >
+          <a
+            class="base-menu__link js-menu__link menu__link"
+            href="/catalog"
+          >
+            Catalog
+          </a>
+        </div>
+      </li>
+      <li
+        class="base-menu__item menu__item menu__item--level-0"
+      >
+        <div
+          class="base-menu__item-label menu__item-label"
+        >
+          <span
+            class="base-menu__label js-menu__fallback-label menu__placeholder"
+          >
+            Accounts
+          </span>
+        </div>
+        <ul
+          class="base-menu__list js-menu__list menu__menu-list menu__menu-list--level-1"
+          role="list"
+        >
+          <li
+            class="base-menu__item menu__item menu__item--level-1"
+          >
+            <div
+              class="base-menu__item-label menu__item-label"
+            >
+              <a
+                class="base-menu__link js-menu__link menu__link"
+                href="/loans/renew"
+              >
+                Renew loans
+              </a>
+            </div>
+          </li>
+          <li
+            class="base-menu__item menu__item menu__item--level-1"
+          >
+            <div
+              class="base-menu__item-label menu__item-label"
+            >
+              <a
+                class="base-menu__link js-menu__link menu__link"
+                href="/card"
+              >
+                Get a library card
+              </a>
+            </div>
+          </li>
+        </ul>
+      </li>
+    </ul>
+  </nav>
+</DocumentFragment>
+`;
+
+exports[`src/components/navigation/base/base.component.yml base__scroll_start = "start" 1`] = `
+<DocumentFragment>
+  <nav
+    aria-label="Library resources"
+    class="base-menu js-menu menu"
+    id="library-resources"
+  >
+    <ul
+      class="base-menu__list js-menu__list menu__menu-list menu__menu-list--level-0 navigation__list"
+      role="list"
+    >
+      <li
+        class="base-menu__item menu__item menu__item--level-0"
+      >
+        <div
+          class="base-menu__item-label menu__item-label"
+        >
+          <a
+            class="base-menu__link js-menu__link menu__link"
+            href="/catalog"
+          >
+            Catalog
+          </a>
+        </div>
+      </li>
+      <li
+        class="base-menu__item menu__item menu__item--level-0"
+      >
+        <div
+          class="base-menu__item-label menu__item-label"
+        >
+          <span
+            class="base-menu__label js-menu__fallback-label menu__placeholder"
+          >
+            Accounts
+          </span>
+        </div>
+        <ul
+          class="base-menu__list js-menu__list menu__menu-list menu__menu-list--level-1"
+          role="list"
+        >
+          <li
+            class="base-menu__item menu__item menu__item--level-1"
+          >
+            <div
+              class="base-menu__item-label menu__item-label"
+            >
+              <a
+                class="base-menu__link js-menu__link menu__link"
+                href="/loans/renew"
+              >
+                Renew loans
+              </a>
+            </div>
+          </li>
+          <li
+            class="base-menu__item menu__item menu__item--level-1"
+          >
+            <div
+              class="base-menu__item-label menu__item-label"
+            >
+              <a
+                class="base-menu__link js-menu__link menu__link"
+                href="/card"
+              >
+                Get a library card
+              </a>
+            </div>
+          </li>
+        </ul>
+      </li>
+    </ul>
+  </nav>
+</DocumentFragment>
+`;
+
+exports[`src/components/navigation/base/base.component.yml base__scroll_start = null 1`] = `
+<DocumentFragment>
+  <nav
+    aria-label="Library resources"
+    class="base-menu js-menu menu"
+    id="library-resources"
+  >
+    <ul
+      class="base-menu__list js-menu__list menu__menu-list menu__menu-list--level-0 navigation__list"
+      role="list"
+    >
+      <li
+        class="base-menu__item menu__item menu__item--level-0"
+      >
+        <div
+          class="base-menu__item-label menu__item-label"
+        >
+          <a
+            class="base-menu__link js-menu__link menu__link"
+            href="/catalog"
+          >
+            Catalog
+          </a>
+        </div>
+      </li>
+      <li
+        class="base-menu__item menu__item menu__item--level-0"
+      >
+        <div
+          class="base-menu__item-label menu__item-label"
+        >
+          <span
+            class="base-menu__label js-menu__fallback-label menu__placeholder"
+          >
+            Accounts
+          </span>
+        </div>
+        <ul
+          class="base-menu__list js-menu__list menu__menu-list menu__menu-list--level-1"
+          role="list"
+        >
+          <li
+            class="base-menu__item menu__item menu__item--level-1"
+          >
+            <div
+              class="base-menu__item-label menu__item-label"
+            >
+              <a
+                class="base-menu__link js-menu__link menu__link"
+                href="/loans/renew"
+              >
+                Renew loans
+              </a>
+            </div>
+          </li>
+          <li
+            class="base-menu__item menu__item menu__item--level-1"
+          >
+            <div
+              class="base-menu__item-label menu__item-label"
+            >
+              <a
+                class="base-menu__link js-menu__link menu__link"
+                href="/card"
+              >
+                Get a library card
+              </a>
+            </div>
+          </li>
+        </ul>
+      </li>
+    </ul>
+  </nav>
+</DocumentFragment>
+`;
+
 exports[`src/components/navigation/base/base.component.yml base__submenu_start = "active-trail" 1`] = `
 <DocumentFragment>
   <nav
@@ -78860,70 +79147,129 @@ exports[`src/components/navigation/breadcrumbs/breadcrumbs.component.yml CMS att
     aria-label="Breadcrumb"
     class="base-menu breadcrumbs contextual-region js-menu"
     data-cms-region="provided"
+    data-menu-scroll-start="end"
     id="cms-region"
   >
-    <ol
-      class="base-menu__list breadcrumbs__list breadcrumbs__menu-list breadcrumbs__menu-list--level-0 js-menu__list"
-      role="list"
+    <div
+      class="base-menu__scroll-area breadcrumbs__scroll-area"
     >
-      <li
-        class="breadcrumbs__item"
-      >
-        <a
-          class="breadcrumbs__link"
-          href="/"
-        >
-          Home
-        </a>
-      </li>
-      <li
-        class="breadcrumbs__item"
+      <button
+        aria-disabled="true"
+        class="base-menu__scroll-control breadcrumbs__scroll-control cta cta--clean js-menu__scroll"
+        data-cta-variant="clean"
+        data-menu-scroll="previous"
+        disabled=""
+        hidden=""
+        type="button"
       >
         <span
+          class="cta__label"
+        >
+          Show previous menu items
+        </span>
+        <svg
           aria-hidden="true"
-          class="breadcrumbs__separator"
+          class="cta__icon icon"
+          focusable="false"
+          viewBox="0 -960 960 960"
         >
-          /
-        </span>
-        <a
-          class="breadcrumbs__link"
-          href="/library"
+          <path
+            d="M560-240 320-480l240-240 56 56-184 184 184 184-56 56Z"
+          />
+        </svg>
+      </button>
+      <div
+        class="base-menu__scroller breadcrumbs__scroller js-menu__scroller"
+      >
+        <ol
+          class="base-menu__list breadcrumbs__list breadcrumbs__menu-list breadcrumbs__menu-list--level-0 js-menu__list"
+          role="list"
         >
-          Library
-        </a>
-      </li>
-      <li
-        class="breadcrumbs__item"
+          <li
+            class="breadcrumbs__item"
+          >
+            <a
+              class="breadcrumbs__link"
+              href="/"
+            >
+              Home
+            </a>
+          </li>
+          <li
+            class="breadcrumbs__item"
+          >
+            <span
+              aria-hidden="true"
+              class="breadcrumbs__separator"
+            >
+              /
+            </span>
+            <a
+              class="breadcrumbs__link"
+              href="/library"
+            >
+              Library
+            </a>
+          </li>
+          <li
+            class="breadcrumbs__item"
+          >
+            <span
+              aria-hidden="true"
+              class="breadcrumbs__separator"
+            >
+              /
+            </span>
+            <a
+              class="breadcrumbs__link"
+              href="/library/events"
+            >
+              Events
+            </a>
+          </li>
+          <li
+            class="breadcrumbs__item"
+          >
+            <span
+              aria-hidden="true"
+              class="breadcrumbs__separator"
+            >
+              /
+            </span>
+            <span
+              aria-current="page"
+            >
+              Community workshops
+            </span>
+          </li>
+        </ol>
+      </div>
+      <button
+        aria-disabled="true"
+        class="base-menu__scroll-control breadcrumbs__scroll-control cta cta--clean js-menu__scroll"
+        data-cta-variant="clean"
+        data-menu-scroll="next"
+        disabled=""
+        hidden=""
+        type="button"
       >
         <span
+          class="cta__label"
+        >
+          Show next menu items
+        </span>
+        <svg
           aria-hidden="true"
-          class="breadcrumbs__separator"
+          class="cta__icon icon"
+          focusable="false"
+          viewBox="0 -960 960 960"
         >
-          /
-        </span>
-        <a
-          class="breadcrumbs__link"
-          href="/library/events"
-        >
-          Events
-        </a>
-      </li>
-      <li
-        class="breadcrumbs__item"
-      >
-        <span
-          aria-hidden="true"
-          class="breadcrumbs__separator"
-        >
-          /
-        </span>
-        <span
-          aria-current="page"
-        >
-          Community workshops
-        </span>
-      </li>
-    </ol>
+          <path
+            d="M504-480 320-664l56-56 240 240-240 240-56-56 184-184Z"
+          />
+        </svg>
+      </button>
+    </div>
   </nav>
 </DocumentFragment>
 `;
@@ -78933,69 +79279,128 @@ exports[`src/components/navigation/breadcrumbs/breadcrumbs.component.yml base_cl
   <nav
     aria-label="Breadcrumb"
     class="base-menu js-menu renamed"
+    data-menu-scroll-start="end"
   >
-    <ol
-      class="base-menu__list js-menu__list renamed__list renamed__menu-list renamed__menu-list--level-0"
-      role="list"
+    <div
+      class="base-menu__scroll-area renamed__scroll-area"
     >
-      <li
-        class="renamed__item"
-      >
-        <a
-          class="renamed__link"
-          href="/"
-        >
-          Home
-        </a>
-      </li>
-      <li
-        class="renamed__item"
+      <button
+        aria-disabled="true"
+        class="base-menu__scroll-control cta cta--clean js-menu__scroll renamed__scroll-control"
+        data-cta-variant="clean"
+        data-menu-scroll="previous"
+        disabled=""
+        hidden=""
+        type="button"
       >
         <span
+          class="cta__label"
+        >
+          Show previous menu items
+        </span>
+        <svg
           aria-hidden="true"
-          class="renamed__separator"
+          class="cta__icon icon"
+          focusable="false"
+          viewBox="0 -960 960 960"
         >
-          /
-        </span>
-        <a
-          class="renamed__link"
-          href="/library"
+          <path
+            d="M560-240 320-480l240-240 56 56-184 184 184 184-56 56Z"
+          />
+        </svg>
+      </button>
+      <div
+        class="base-menu__scroller js-menu__scroller renamed__scroller"
+      >
+        <ol
+          class="base-menu__list js-menu__list renamed__list renamed__menu-list renamed__menu-list--level-0"
+          role="list"
         >
-          Library
-        </a>
-      </li>
-      <li
-        class="renamed__item"
+          <li
+            class="renamed__item"
+          >
+            <a
+              class="renamed__link"
+              href="/"
+            >
+              Home
+            </a>
+          </li>
+          <li
+            class="renamed__item"
+          >
+            <span
+              aria-hidden="true"
+              class="renamed__separator"
+            >
+              /
+            </span>
+            <a
+              class="renamed__link"
+              href="/library"
+            >
+              Library
+            </a>
+          </li>
+          <li
+            class="renamed__item"
+          >
+            <span
+              aria-hidden="true"
+              class="renamed__separator"
+            >
+              /
+            </span>
+            <a
+              class="renamed__link"
+              href="/library/events"
+            >
+              Events
+            </a>
+          </li>
+          <li
+            class="renamed__item"
+          >
+            <span
+              aria-hidden="true"
+              class="renamed__separator"
+            >
+              /
+            </span>
+            <span
+              aria-current="page"
+            >
+              Community workshops
+            </span>
+          </li>
+        </ol>
+      </div>
+      <button
+        aria-disabled="true"
+        class="base-menu__scroll-control cta cta--clean js-menu__scroll renamed__scroll-control"
+        data-cta-variant="clean"
+        data-menu-scroll="next"
+        disabled=""
+        hidden=""
+        type="button"
       >
         <span
+          class="cta__label"
+        >
+          Show next menu items
+        </span>
+        <svg
           aria-hidden="true"
-          class="renamed__separator"
+          class="cta__icon icon"
+          focusable="false"
+          viewBox="0 -960 960 960"
         >
-          /
-        </span>
-        <a
-          class="renamed__link"
-          href="/library/events"
-        >
-          Events
-        </a>
-      </li>
-      <li
-        class="renamed__item"
-      >
-        <span
-          aria-hidden="true"
-          class="renamed__separator"
-        >
-          /
-        </span>
-        <span
-          aria-current="page"
-        >
-          Community workshops
-        </span>
-      </li>
-    </ol>
+          <path
+            d="M504-480 320-664l56-56 240 240-240 240-56-56 184-184Z"
+          />
+        </svg>
+      </button>
+    </div>
   </nav>
 </DocumentFragment>
 `;
@@ -79005,69 +79410,128 @@ exports[`src/components/navigation/breadcrumbs/breadcrumbs.component.yml blockna
   <nav
     aria-label="Breadcrumb"
     class="base-menu breadcrumbs js-menu parent__breadcrumbs"
+    data-menu-scroll-start="end"
   >
-    <ol
-      class="base-menu__list breadcrumbs__list breadcrumbs__menu-list breadcrumbs__menu-list--level-0 js-menu__list"
-      role="list"
+    <div
+      class="base-menu__scroll-area breadcrumbs__scroll-area"
     >
-      <li
-        class="breadcrumbs__item"
-      >
-        <a
-          class="breadcrumbs__link"
-          href="/"
-        >
-          Home
-        </a>
-      </li>
-      <li
-        class="breadcrumbs__item"
+      <button
+        aria-disabled="true"
+        class="base-menu__scroll-control breadcrumbs__scroll-control cta cta--clean js-menu__scroll"
+        data-cta-variant="clean"
+        data-menu-scroll="previous"
+        disabled=""
+        hidden=""
+        type="button"
       >
         <span
+          class="cta__label"
+        >
+          Show previous menu items
+        </span>
+        <svg
           aria-hidden="true"
-          class="breadcrumbs__separator"
+          class="cta__icon icon"
+          focusable="false"
+          viewBox="0 -960 960 960"
         >
-          /
-        </span>
-        <a
-          class="breadcrumbs__link"
-          href="/library"
+          <path
+            d="M560-240 320-480l240-240 56 56-184 184 184 184-56 56Z"
+          />
+        </svg>
+      </button>
+      <div
+        class="base-menu__scroller breadcrumbs__scroller js-menu__scroller"
+      >
+        <ol
+          class="base-menu__list breadcrumbs__list breadcrumbs__menu-list breadcrumbs__menu-list--level-0 js-menu__list"
+          role="list"
         >
-          Library
-        </a>
-      </li>
-      <li
-        class="breadcrumbs__item"
+          <li
+            class="breadcrumbs__item"
+          >
+            <a
+              class="breadcrumbs__link"
+              href="/"
+            >
+              Home
+            </a>
+          </li>
+          <li
+            class="breadcrumbs__item"
+          >
+            <span
+              aria-hidden="true"
+              class="breadcrumbs__separator"
+            >
+              /
+            </span>
+            <a
+              class="breadcrumbs__link"
+              href="/library"
+            >
+              Library
+            </a>
+          </li>
+          <li
+            class="breadcrumbs__item"
+          >
+            <span
+              aria-hidden="true"
+              class="breadcrumbs__separator"
+            >
+              /
+            </span>
+            <a
+              class="breadcrumbs__link"
+              href="/library/events"
+            >
+              Events
+            </a>
+          </li>
+          <li
+            class="breadcrumbs__item"
+          >
+            <span
+              aria-hidden="true"
+              class="breadcrumbs__separator"
+            >
+              /
+            </span>
+            <span
+              aria-current="page"
+            >
+              Community workshops
+            </span>
+          </li>
+        </ol>
+      </div>
+      <button
+        aria-disabled="true"
+        class="base-menu__scroll-control breadcrumbs__scroll-control cta cta--clean js-menu__scroll"
+        data-cta-variant="clean"
+        data-menu-scroll="next"
+        disabled=""
+        hidden=""
+        type="button"
       >
         <span
+          class="cta__label"
+        >
+          Show next menu items
+        </span>
+        <svg
           aria-hidden="true"
-          class="breadcrumbs__separator"
+          class="cta__icon icon"
+          focusable="false"
+          viewBox="0 -960 960 960"
         >
-          /
-        </span>
-        <a
-          class="breadcrumbs__link"
-          href="/library/events"
-        >
-          Events
-        </a>
-      </li>
-      <li
-        class="breadcrumbs__item"
-      >
-        <span
-          aria-hidden="true"
-          class="breadcrumbs__separator"
-        >
-          /
-        </span>
-        <span
-          aria-current="page"
-        >
-          Community workshops
-        </span>
-      </li>
-    </ol>
+          <path
+            d="M504-480 320-664l56-56 240 240-240 240-56-56 184-184Z"
+          />
+        </svg>
+      </button>
+    </div>
   </nav>
 </DocumentFragment>
 `;
@@ -79077,69 +79541,128 @@ exports[`src/components/navigation/breadcrumbs/breadcrumbs.component.yml schema 
   <nav
     aria-label="Breadcrumb"
     class="base-menu breadcrumbs js-menu"
+    data-menu-scroll-start="end"
   >
-    <ol
-      class="base-menu__list breadcrumbs__list breadcrumbs__menu-list breadcrumbs__menu-list--level-0 js-menu__list"
-      role="list"
+    <div
+      class="base-menu__scroll-area breadcrumbs__scroll-area"
     >
-      <li
-        class="breadcrumbs__item"
-      >
-        <a
-          class="breadcrumbs__link"
-          href="/"
-        >
-          Home
-        </a>
-      </li>
-      <li
-        class="breadcrumbs__item"
+      <button
+        aria-disabled="true"
+        class="base-menu__scroll-control breadcrumbs__scroll-control cta cta--clean js-menu__scroll"
+        data-cta-variant="clean"
+        data-menu-scroll="previous"
+        disabled=""
+        hidden=""
+        type="button"
       >
         <span
+          class="cta__label"
+        >
+          Show previous menu items
+        </span>
+        <svg
           aria-hidden="true"
-          class="breadcrumbs__separator"
+          class="cta__icon icon"
+          focusable="false"
+          viewBox="0 -960 960 960"
         >
-          /
-        </span>
-        <a
-          class="breadcrumbs__link"
-          href="/library"
+          <path
+            d="M560-240 320-480l240-240 56 56-184 184 184 184-56 56Z"
+          />
+        </svg>
+      </button>
+      <div
+        class="base-menu__scroller breadcrumbs__scroller js-menu__scroller"
+      >
+        <ol
+          class="base-menu__list breadcrumbs__list breadcrumbs__menu-list breadcrumbs__menu-list--level-0 js-menu__list"
+          role="list"
         >
-          Library
-        </a>
-      </li>
-      <li
-        class="breadcrumbs__item"
+          <li
+            class="breadcrumbs__item"
+          >
+            <a
+              class="breadcrumbs__link"
+              href="/"
+            >
+              Home
+            </a>
+          </li>
+          <li
+            class="breadcrumbs__item"
+          >
+            <span
+              aria-hidden="true"
+              class="breadcrumbs__separator"
+            >
+              /
+            </span>
+            <a
+              class="breadcrumbs__link"
+              href="/library"
+            >
+              Library
+            </a>
+          </li>
+          <li
+            class="breadcrumbs__item"
+          >
+            <span
+              aria-hidden="true"
+              class="breadcrumbs__separator"
+            >
+              /
+            </span>
+            <a
+              class="breadcrumbs__link"
+              href="/library/events"
+            >
+              Events
+            </a>
+          </li>
+          <li
+            class="breadcrumbs__item"
+          >
+            <span
+              aria-hidden="true"
+              class="breadcrumbs__separator"
+            >
+              /
+            </span>
+            <span
+              aria-current="page"
+            >
+              Community workshops
+            </span>
+          </li>
+        </ol>
+      </div>
+      <button
+        aria-disabled="true"
+        class="base-menu__scroll-control breadcrumbs__scroll-control cta cta--clean js-menu__scroll"
+        data-cta-variant="clean"
+        data-menu-scroll="next"
+        disabled=""
+        hidden=""
+        type="button"
       >
         <span
+          class="cta__label"
+        >
+          Show next menu items
+        </span>
+        <svg
           aria-hidden="true"
-          class="breadcrumbs__separator"
+          class="cta__icon icon"
+          focusable="false"
+          viewBox="0 -960 960 960"
         >
-          /
-        </span>
-        <a
-          class="breadcrumbs__link"
-          href="/library/events"
-        >
-          Events
-        </a>
-      </li>
-      <li
-        class="breadcrumbs__item"
-      >
-        <span
-          aria-hidden="true"
-          class="breadcrumbs__separator"
-        >
-          /
-        </span>
-        <span
-          aria-current="page"
-        >
-          Community workshops
-        </span>
-      </li>
-    </ol>
+          <path
+            d="M504-480 320-664l56-56 240 240-240 240-56-56 184-184Z"
+          />
+        </svg>
+      </button>
+    </div>
   </nav>
 </DocumentFragment>
 `;
@@ -79842,6 +80365,7 @@ exports[`src/components/navigation/jump-menu/jump-menu.component.yml jump_menu__
     data-jump-menu-sticky="true"
     data-jump-menu-targets="headings"
     data-jump-menu-width="wide"
+    data-menu-scroll-start="start"
     id="visit-on-this-page"
   >
     <h2
@@ -79851,39 +80375,97 @@ exports[`src/components/navigation/jump-menu/jump-menu.component.yml jump_menu__
     >
       On this page
     </h2>
-    <ul
-      class="base-menu__list js-jump-menu__list js-menu__list jump-menu__menu-list jump-menu__menu-list--level-0"
-      role="list"
+    <div
+      class="base-menu__scroll-area jump-menu__scroll-area"
     >
-      <li
-        class="base-menu__item jump-menu__item jump-menu__item--level-0"
+      <button
+        aria-disabled="true"
+        class="base-menu__scroll-control cta cta--clean js-menu__scroll jump-menu__scroll-control"
+        data-cta-variant="clean"
+        data-menu-scroll="previous"
+        disabled=""
+        hidden=""
+        type="button"
       >
-        <div
-          class="base-menu__item-label jump-menu__item-label"
+        <span
+          class="cta__label"
         >
-          <a
-            class="base-menu__link js-menu__link jump-menu__link"
-            href="#plan-your-visit"
-          >
-            Plan your visit
-          </a>
-        </div>
-      </li>
-      <li
-        class="base-menu__item jump-menu__item jump-menu__item--level-0"
+          Show previous menu items
+        </span>
+        <svg
+          aria-hidden="true"
+          class="cta__icon icon"
+          focusable="false"
+          viewBox="0 -960 960 960"
+        >
+          <path
+            d="M560-240 320-480l240-240 56 56-184 184 184 184-56 56Z"
+          />
+        </svg>
+      </button>
+      <div
+        class="base-menu__scroller js-menu__scroller jump-menu__scroller"
       >
-        <div
-          class="base-menu__item-label jump-menu__item-label"
+        <ul
+          class="base-menu__list js-jump-menu__list js-menu__list jump-menu__menu-list jump-menu__menu-list--level-0"
+          role="list"
         >
-          <a
-            class="base-menu__link js-menu__link jump-menu__link"
-            href="#getting-here"
+          <li
+            class="base-menu__item jump-menu__item jump-menu__item--level-0"
           >
-            Getting here
-          </a>
-        </div>
-      </li>
-    </ul>
+            <div
+              class="base-menu__item-label jump-menu__item-label"
+            >
+              <a
+                class="base-menu__link js-menu__link jump-menu__link"
+                href="#plan-your-visit"
+              >
+                Plan your visit
+              </a>
+            </div>
+          </li>
+          <li
+            class="base-menu__item jump-menu__item jump-menu__item--level-0"
+          >
+            <div
+              class="base-menu__item-label jump-menu__item-label"
+            >
+              <a
+                class="base-menu__link js-menu__link jump-menu__link"
+                href="#getting-here"
+              >
+                Getting here
+              </a>
+            </div>
+          </li>
+        </ul>
+      </div>
+      <button
+        aria-disabled="true"
+        class="base-menu__scroll-control cta cta--clean js-menu__scroll jump-menu__scroll-control"
+        data-cta-variant="clean"
+        data-menu-scroll="next"
+        disabled=""
+        hidden=""
+        type="button"
+      >
+        <span
+          class="cta__label"
+        >
+          Show next menu items
+        </span>
+        <svg
+          aria-hidden="true"
+          class="cta__icon icon"
+          focusable="false"
+          viewBox="0 -960 960 960"
+        >
+          <path
+            d="M504-480 320-664l56-56 240 240-240 240-56-56 184-184Z"
+          />
+        </svg>
+      </button>
+    </div>
   </nav>
 </DocumentFragment>
 `;

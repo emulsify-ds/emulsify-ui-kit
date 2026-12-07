@@ -40,7 +40,7 @@ An ordered list begins with the highest-level ancestor. The final item identifie
 
 ## Variants
 
-The trail wraps at narrow widths, including with long labels.
+The trail stays on one row. When it overflows, it starts at the current page and the previous button reveals earlier links. Without JavaScript, the trail scrolls horizontally with its native scrollbar.
 
 ## Accessibility
 
@@ -52,7 +52,8 @@ The trail is a native navigation list and the current location is plain text. Gi
 
 - Use the keyboard to tab through the ancestor links and follow them with Enter. Check that the current page adds no tab stop.
 - With a screen reader, confirm the breadcrumb landmark name, list order, and current page announcement.
-- At 400% zoom, check that long ancestor labels wrap and remain legible.
+- At 400% zoom, check that the current page is visible on load and that focusing each ancestor keeps it clear of the scroll buttons.
+- Check the order and directional button names in a right-to-left layout.
 - Check contrast for trail text, links, and their focus indicators in light and dark themes.
 
 ## Content guidelines
@@ -97,7 +98,7 @@ ${componentStyling('breadcrumbs')}
 
 ## Changes from 1.x
 
-Use \`breadcrumbs__items\` as the canonical input. The responsive wrapping trail replaces the older mobile disclosure and horizontal scroll controls.
+Use \`breadcrumbs__items\` as the canonical input. The single-row trail uses Base Navigation’s scroll controls. Replace layout overrides for 1.x’s mobile disclosure and scroll wrapper with the shared Base hooks.
 `,
   },
 };

@@ -34,6 +34,7 @@ test('renders a named Base landmark with level 3 links nested under level 2', ()
   expect(nav.classList.contains('js-jump-menu')).toBe(true);
   expect(nav.getAttribute('aria-labelledby')).toBe('application--heading');
   expect(nav.dataset.jumpMenuLayout).toBe('list');
+  expect(nav.querySelector('.js-menu__scroller')).toBeNull();
   expect(nav.dataset.jumpMenuSticky).toBeUndefined();
   expect(nav.dataset.jumpMenuWidth).toBeUndefined();
   expect(heading.id).toBe('application--heading');
@@ -67,6 +68,9 @@ test.each(['headings', 'sections'])(
     expect(nav.dataset.jumpMenuLevels).toBe('h2');
     expect(nav.dataset.jumpMenuSticky).toBe('true');
     expect(nav.dataset.jumpMenuWidth).toBe('wide');
+    expect(nav.dataset.menuScrollStart).toBe('start');
+    expect(list.parentElement.matches('.js-menu__scroller')).toBe(true);
+    expect(nav.querySelectorAll('.js-menu__scroll[hidden]')).toHaveLength(2);
     expect(list.querySelector('ul')).toBeNull();
     expect([...list.querySelectorAll('a')].map((link) => link.hash)).toEqual([
       '#overview',

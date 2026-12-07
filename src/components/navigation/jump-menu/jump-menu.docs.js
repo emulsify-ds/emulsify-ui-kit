@@ -53,7 +53,7 @@ Choose the target source and the layout independently.
 - **Headings** is the default target mode. It scans level 2 and 3 headings in \`jump_menu__source\`, which defaults to \`main\`. Set \`jump_menu__levels: 'h2'\` to list level 2 only.
 - **Sections** scans elements matching \`jump_menu__section_selector\`, which defaults to \`[data-jump-menu-label]\`. Set \`data-jump-menu-label\` to the link text on each section. If a matching section has no label there, the menu tries \`aria-label\`, the text referenced by \`aria-labelledby\`, then the first heading inside it.
 - **List** is the default layout and suits formatted text. It stacks its links, with level 3 entries under their level 2 heading. Put it in an existing sidebar or above the content on narrow pages. The list stays sticky after enhancement.
-- **Bar** puts its links in a single horizontal row and omits level 3 links. The native scrollbar stays available when the row overflows. Supporting browsers also fade the edges that have more links. The row scrolls to reveal the current link. The bar stays sticky at every width when the viewport is at least 32rem tall. Set \`jump_menu__sticky: false\` to keep it in the page flow. The bar spans its container. Set \`jump_menu__width\` to \`narrow\`, \`content\`, \`wide\` (the default), or \`full\` to align its heading and links with the rest of the page.
+- **Bar** puts its links in a single horizontal row and omits level 3 links. Base Navigation shows a scroll button on each edge that has more links and keeps the current link clear of both buttons. The native scrollbar is available without enhancement. The bar stays sticky at every width when the viewport is at least 32rem tall. Set \`jump_menu__sticky: false\` to keep it in the page flow. The bar spans its container. Set \`jump_menu__width\` to \`narrow\`, \`content\`, \`wide\` (the default), or \`full\` to align its heading and links with the rest of the page.
 
 Pass \`jump_menu__items\` to supply links in document order. Each item takes a \`title\` and a fragment \`url\`, such as \`{ title: 'Eligibility', url: '#eligibility' }\`. The optional \`level\` defaults to 2. Give every destination the matching ID. Both a supplied and a generated menu need at least \`jump_menu__min_items\` links. The default is two. Hidden targets and anything inside \`[data-jump-menu-ignore]\` are skipped during scanning.
 
@@ -63,12 +63,13 @@ A supplied menu works without JavaScript. Its bar still sticks and uses a CSS es
 
 The menu uses ordinary fragment links and preserves existing target IDs. It generates a unique ID when a target needs one. Focus moves to the destination after a jump and Tab continues from there. After enhancement, a focused section shows a 40 × 4 px rail at its top edge that uses the system Highlight color in forced colors. For a supplied menu without JavaScript, give each destination \`tabindex="-1"\` so native jumps can focus it.
 
-The section in view has a visible indicator and \`aria-current="true"\` on its link. The bar uses the browser’s native \`scroll-target-group\` and \`:target-current\` where supported, with root scroll padding to clear the sticky bar. The list can use native tracking when it sits beside the content. An IntersectionObserver tracks the section where native tracking is unavailable, including when a sticky list overlaps the content.
+The section in view has a visible indicator and \`aria-current="true"\` on its link. If page scrolling changes the current section while another bar link has keyboard focus, the focused link stays visible and the bar reveals the current link after focus leaves. The bar uses the browser’s native \`scroll-target-group\` and \`:target-current\` where supported, with root scroll padding to clear the sticky bar. The list can use native tracking when it sits beside the content. An IntersectionObserver tracks the section where native tracking is unavailable, including when a sticky list overlaps the content.
 
 ### Testing checklist
 
 - Tab to a link and press Enter. Check that the destination gets focus below the sticky menu and that Tab continues from there.
-- Scroll through the page and to the end. Check that the current link follows the section, and that an overflowing bar scrolls to reveal it.
+- Scroll through the page and to the end. Check that the current link follows the section and that an overflowing bar brings it clear of both scroll buttons.
+- Focus each link and use the scroll buttons at narrow widths. Check right-to-left direction and verify that a focused button stays visible at its boundary.
 - Confirm the landmark name and current link with a screen reader.
 - Check reflow at 320 CSS pixels and 400% zoom, plus focus, scrollbar, and current marker in light, dark, and forced colors.
 - Disable JavaScript. Verify that supplied links still work, a bar stays sticky where space permits, and a menu that scans the page stays hidden.
@@ -138,6 +139,8 @@ Use \`parse_blocks()\` to walk the selected section blocks in post order. Use ea
 Set \`--jump-menu-sticky-top\` on the document root for a bar so it sets both the sticky offset and the root’s scroll padding. For a list, you can scope the offset to an ancestor shared by the menu and its destinations. Allow for the full height of a sticky header. In Drupal, account for the toolbar on the document root with \`--jump-menu-sticky-top: calc(var(--site-header-height) + var(--drupal-displace-offset-top, 0px))\`.
 
 The bar uses an opaque themed surface so links stay legible while the page scrolls underneath. Use \`--jump-menu-bar-block-size\` as the bar’s estimated height before enhancement, and \`--jump-menu-bar-z-index\` to coordinate its stacking with a sticky header. The behavior measures the rendered height to keep fragment destinations clear.
+
+The bar uses its surface for Base's \`--base-scroll-control-background\` so the edge of each button fades into the row.
 
 ${componentStyling('jump-menu')}
 

@@ -2044,6 +2044,55 @@
           "required": false
         },
         {
+          "name": "base__scroll",
+          "type": [
+            "boolean",
+            "null"
+          ],
+          "title": "Scroll a single row",
+          "description": "Keep the top-level list on one horizontal row with scroll buttons when it overflows.",
+          "required": false,
+          "default": false
+        },
+        {
+          "name": "base__scroll_next_label",
+          "type": [
+            "string",
+            "null"
+          ],
+          "title": "Next scroll button label",
+          "description": "Accessible name of the button that reveals next menu items.",
+          "required": false,
+          "default": "Show next menu items"
+        },
+        {
+          "name": "base__scroll_previous_label",
+          "type": [
+            "string",
+            "null"
+          ],
+          "title": "Previous scroll button label",
+          "description": "Accessible name of the button that reveals previous menu items.",
+          "required": false,
+          "default": "Show previous menu items"
+        },
+        {
+          "name": "base__scroll_start",
+          "type": [
+            "string",
+            "null"
+          ],
+          "title": "Initial scroll position",
+          "description": "Start at the inline start or inline end of the row after attachment.",
+          "required": false,
+          "enum": [
+            "start",
+            "end",
+            null
+          ],
+          "default": "start"
+        },
+        {
           "name": "base__submenu_label",
           "type": [
             "string",
@@ -2124,6 +2173,8 @@
           "menu__menu-list",
           "menu__menu-list-wrapper",
           "menu__placeholder",
+          "menu__scroll-area",
+          "menu__scroller",
           "menu__toggle"
         ],
         "modifiers": [
@@ -2135,6 +2186,23 @@
           "data-menu-icon-only": [
             "true"
           ],
+          "data-menu-scroll": [
+            "next"
+          ],
+          "data-menu-scroll-direction": [
+            "ltr",
+            "rtl"
+          ],
+          "data-menu-scroll-start": [
+            "end",
+            "start"
+          ],
+          "data-menu-scroll-state": [
+            "both",
+            "end",
+            "none",
+            "start"
+          ],
           "data-menu-submenu-start": [
             "active-trail"
           ],
@@ -2143,13 +2211,17 @@
             "submenu"
           ]
         },
-        "customProperties": {},
+        "customProperties": {
+          "--base-scroll-control-background": "var(--clr-background)"
+        },
         "hooks": [
           "js-menu",
           "js-menu__fallback-label",
           "js-menu__link",
           "js-menu__list",
           "js-menu__root-panel",
+          "js-menu__scroll",
+          "js-menu__scroller",
           "js-menu__toggle"
         ],
         "sharedClasses": [
@@ -2160,6 +2232,9 @@
           "base-menu__link",
           "base-menu__list",
           "base-menu__panel",
+          "base-menu__scroll-area",
+          "base-menu__scroll-control",
+          "base-menu__scroller",
           "base-menu__toggle"
         ]
       }
@@ -7284,6 +7359,8 @@
           "jump-menu__menu-list",
           "jump-menu__menu-list-wrapper",
           "jump-menu__placeholder",
+          "jump-menu__scroll-area",
+          "jump-menu__scroller",
           "jump-menu__toggle"
         ],
         "modifiers": [
@@ -7343,6 +7420,11 @@
           "data-menu-icon-only": [
             "true"
           ],
+          "data-menu-scroll": [],
+          "data-menu-scroll-start": [
+            "end",
+            "start"
+          ],
           "data-menu-submenu-start": [
             "active-trail"
           ],
@@ -7352,6 +7434,7 @@
           ]
         },
         "customProperties": {
+          "--base-scroll-control-background": "var(--clr-background)",
           "--jump-menu-bar-block-size": "#{space(96)}",
           "--jump-menu-bar-z-index": "1",
           "--jump-menu-sticky-top": [
@@ -7368,6 +7451,8 @@
           "js-menu__link",
           "js-menu__list",
           "js-menu__root-panel",
+          "js-menu__scroll",
+          "js-menu__scroller",
           "js-menu__toggle"
         ],
         "sharedClasses": [
@@ -7378,6 +7463,9 @@
           "base-menu__link",
           "base-menu__list",
           "base-menu__panel",
+          "base-menu__scroll-area",
+          "base-menu__scroll-control",
+          "base-menu__scroller",
           "base-menu__toggle"
         ]
       }
@@ -8253,6 +8341,8 @@
           "main-nav__menu-list",
           "main-nav__menu-list-wrapper",
           "main-nav__placeholder",
+          "main-nav__scroll-area",
+          "main-nav__scroller",
           "main-nav__toggle"
         ],
         "modifiers": [
@@ -8275,6 +8365,11 @@
             "compact",
             "inline"
           ],
+          "data-menu-scroll": [],
+          "data-menu-scroll-start": [
+            "end",
+            "start"
+          ],
           "data-menu-submenu-start": [
             "active-trail"
           ],
@@ -8294,6 +8389,8 @@
           "js-menu__link",
           "js-menu__list",
           "js-menu__root-panel",
+          "js-menu__scroll",
+          "js-menu__scroller",
           "js-menu__toggle"
         ],
         "sharedClasses": [
@@ -8304,6 +8401,9 @@
           "base-menu__link",
           "base-menu__list",
           "base-menu__panel",
+          "base-menu__scroll-area",
+          "base-menu__scroll-control",
+          "base-menu__scroller",
           "base-menu__toggle"
         ]
       }
@@ -11068,6 +11168,8 @@
           "section__menu-list",
           "section__menu-list-wrapper",
           "section__placeholder",
+          "section__scroll-area",
+          "section__scroller",
           "section__toggle"
         ],
         "modifiers": [
@@ -11079,6 +11181,11 @@
           "data-menu-compact-width": [],
           "data-menu-icon-only": [
             "true"
+          ],
+          "data-menu-scroll": [],
+          "data-menu-scroll-start": [
+            "end",
+            "start"
           ],
           "data-menu-submenu-start": [
             "active-trail"
@@ -11095,6 +11202,8 @@
           "js-menu__link",
           "js-menu__list",
           "js-menu__root-panel",
+          "js-menu__scroll",
+          "js-menu__scroller",
           "js-menu__toggle"
         ],
         "sharedClasses": [
@@ -11105,6 +11214,9 @@
           "base-menu__link",
           "base-menu__list",
           "base-menu__panel",
+          "base-menu__scroll-area",
+          "base-menu__scroll-control",
+          "base-menu__scroller",
           "base-menu__toggle"
         ]
       }

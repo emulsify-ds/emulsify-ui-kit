@@ -53,6 +53,15 @@ Accordion places each item’s toggle inside a semantic heading so the item appe
 
 For content previews that used Card in 1.x, choose Teaser's `card` style. [Migration guide](migration-2.0.md#card--teaser)
 
+## Handle navigation overflow
+
+| Navigation | Strategy |
+| --- | --- |
+| Main Navigation | Switch to the compact menu when its inline links overflow. |
+| Section Navigation | Collapse behind the root toggle below its configured compact width. |
+| Breadcrumbs and Jump Menu bar | Keep one row and use Base Navigation's previous and next scroll controls. Without enhancement, use the native scrollbar. |
+| Other navigation lists | Let links wrap as needed. |
+
 ## Share prop contracts
 
 Use a snake_case block prefix so required inputs, attributes, and slots remain scoped to the component.

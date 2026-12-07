@@ -286,11 +286,29 @@ const storyStates = {
     },
   ],
 
+  'components-navigation-breadcrumbs--breadcrumbs': [
+    {
+      label: 'narrow trail with the previous button focused',
+      args: 'breadcrumbCount:8',
+      viewport: { width: 320, height: 800 },
+      ready: '.breadcrumbs[data-menu-scroll-state="start"]',
+      focus: '.breadcrumbs .js-menu__scroll[data-menu-scroll="previous"]',
+    },
+  ],
   'components-navigation-jump-menu--jump-menu': [
     {
       label: 'bar with heading targets',
       args: 'jump_menu__layout:bar',
       ready: '.jump-menu[data-jump-menu-layout="bar"] [aria-current="true"]',
+    },
+    {
+      label: 'narrow bar with the previous button focused',
+      args: 'jump_menu__layout:bar',
+      viewport: { width: 320, height: 800 },
+      ready: '.jump-menu[data-menu-scroll-state="end"] [aria-current="true"]',
+      scrollInlineCenter: '.jump-menu .js-menu__scroller',
+      focus:
+        '.jump-menu[data-menu-scroll-state="both"] .js-menu__scroll[data-menu-scroll="previous"]',
     },
     {
       label: 'narrow bar with section targets',
@@ -1153,6 +1171,14 @@ async function audit(browser, page, baseUrl, { id, theme, state }, signal) {
   }
   if (state?.ready) {
     await page.waitForSelector(state.ready, { visible: true, timeout, signal });
+  }
+  if (state?.scrollInlineCenter) {
+    await page.$eval(state.scrollInlineCenter, (scroller) => {
+      scroller.scrollTo({
+        left: (scroller.scrollWidth - scroller.clientWidth) / 2,
+        behavior: 'instant',
+      });
+    });
   }
 
   if (theme === 'dark' && !(await page.$(darkTheme))) {

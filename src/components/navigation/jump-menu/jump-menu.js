@@ -6,7 +6,8 @@
  * for native fragment focus, measures how far they must clear the sticky nav,
  * and syncs aria-current with the reading position. The data-jump-menu-overlap
  * state caps a list above the content. The bar measures page scroll padding
- * and reveals its current link inside the row. Unload restores the server markup.
+ * and uses emulsify:menu-reveal to keep its current link in view.
+ * Unload restores the server markup.
  */
 
 const selector = '.js-jump-menu';
@@ -430,33 +431,6 @@ function restoreBarFragment(document, entries) {
 }
 
 /**
- * Keeps the current bar link within the visible part of the horizontal row.
- * @param {HTMLElement} row - Scrollable top-level list in the bar.
- * @param {HTMLAnchorElement} link - Link representing the current target.
- */
-function revealBarLink(row, link) {
-  const win = row.ownerDocument.defaultView;
-  const rowRect = row.getBoundingClientRect();
-  const linkRect = link.getBoundingClientRect();
-  const style = win.getComputedStyle(row);
-  const left = rowRect.left + (Number.parseFloat(style.scrollPaddingLeft) || 0);
-  const right =
-    rowRect.right - (Number.parseFloat(style.scrollPaddingRight) || 0);
-  const distance =
-    linkRect.left < left
-      ? linkRect.left - left
-      : Math.max(0, linkRect.right - right);
-  if (!distance) return;
-
-  row.scrollBy({
-    left: distance,
-    behavior: win.matchMedia('(prefers-reduced-motion: reduce)').matches
-      ? 'instant'
-      : 'smooth',
-  });
-}
-
-/**
  * Creates a navigation element with the same classes as the Twig renderer.
  * @param {Document} document - Document owning the component.
  * @param {string} tag - Element name.
@@ -603,27 +577,48 @@ function currentByPosition(nav, entries, win) {
  * @param {Array<{target: HTMLElement, link: HTMLAnchorElement}>} entries - Links and targets.
  * @param {boolean} native - Whether to use native grouping for this layout.
  * @param {boolean} initial - Whether to honor the fragment on first attach.
- * @param {HTMLElement|null} row - Horizontal scroll row when using the bar layout.
+ * @param {boolean} bar - Whether Base scrolls the links in the bar.
  * @returns {Function} Function that stops observing and restores link attributes.
  */
-function trackCurrent(nav, entries, native, initial, row) {
+function trackCurrent(nav, entries, native, initial, bar) {
   const document = nav.ownerDocument;
   const win = document.defaultView;
   const controller = new AbortController();
   const { signal } = controller;
   const original = new Map();
+  let lastScrollY = win.scrollY;
   let current;
   let jump;
   let frame = null;
   let observer;
+  let pendingReveal = false;
   nav.dataset.jumpMenuScrollspy = native ? 'native' : 'fallback';
+
+  /**
+   * Requests that Base bring the current link into view.
+   */
+  function revealCurrent() {
+    pendingReveal = false;
+    current?.dispatchEvent(
+      new win.CustomEvent('emulsify:menu-reveal', { bubbles: true }),
+    );
+  }
+
+  /**
+   * Fulfills a deferred reveal when focus leaves the bar.
+   * @param {FocusEvent} event - Focus leaving a control in the bar.
+   */
+  function finishPendingReveal(event) {
+    if (pendingReveal && !nav.contains(event.relatedTarget)) revealCurrent();
+  }
 
   /**
    * Syncs aria-current with native selection or the fallback reading position.
    */
   function sync() {
     frame = null;
-    if (jump && jump.scrollY !== win.scrollY) jump = null;
+    const { scrollY } = win;
+    if (jump && jump.scrollY !== scrollY) jump = null;
     const next = native
       ? entries.find(
           /**
@@ -634,13 +629,29 @@ function trackCurrent(nav, entries, native, initial, row) {
           ({ link }) => link.matches('.js-menu__link:target-current'),
         )?.link
       : (jump?.link ?? currentByPosition(nav, entries, win));
-    if (next === current) return;
-    if (current) current.removeAttribute('aria-current');
-    if (next) {
-      next.setAttribute('aria-current', 'true');
-      if (row) revealBarLink(row, next);
+    const changed = next !== current;
+    // Horizontal browsing can leave the current link outside the scrollport.
+    // Restore it when the reader resumes scrolling the document.
+    const reveal = bar && next && (changed || scrollY !== lastScrollY);
+    lastScrollY = scrollY;
+    if (changed) {
+      current?.removeAttribute('aria-current');
+      next?.setAttribute('aria-current', 'true');
+      current = next;
     }
-    current = next;
+    if (reveal) {
+      const focused = document.activeElement;
+      // Leave the focused link in view until the reader leaves the bar.
+      if (
+        focused !== current &&
+        nav.contains(focused) &&
+        focused.matches('.js-menu__link')
+      ) {
+        pendingReveal = true;
+      } else {
+        revealCurrent();
+      }
+    }
   }
 
   /**
@@ -697,6 +708,7 @@ function trackCurrent(nav, entries, native, initial, row) {
     signal,
     passive: true,
   });
+  if (bar) nav.addEventListener('focusout', finishPendingReveal, { signal });
   win.addEventListener('resize', scheduleSync, { signal });
   win.addEventListener('hashchange', onHashChange, { signal });
   if (initial) onHashChange();
@@ -770,13 +782,7 @@ function attachNavigation(nav) {
     if (stopTracking && nav.dataset.jumpMenuScrollspy === mode) return;
     const initial = !stopTracking;
     stopTracking?.();
-    stopTracking = trackCurrent(
-      nav,
-      entries,
-      native,
-      initial,
-      bar ? list : null,
-    );
+    stopTracking = trackCurrent(nav, entries, native, initial, bar);
   }
 
   let stopMeasuring;
