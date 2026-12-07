@@ -2,8 +2,10 @@
  # A semantic list with optional nested items and marker-free variants.
  #
  # Props:
- # - list__items: Text items or objects with content, attributes, classes, modifiers, and a nested list.
+ # - list__items: Text items or objects with content, attributes, classes, modifiers, icons, and a nested list.
  # - list__type: Use ol when sequence matters and ul for an unordered group.
+ # - list__icon: Default icon asset name for items in an unordered list.
+ # - list__icon_status: Status color for the icons in an unordered list.
  # - list__base_class: Base class passed to BEM when composing a custom list.
  # - list__blockname: Parent block for a BEM element.
  # - list__modifiers: Use plain to hide markers or inline for an inline list that can wrap.
@@ -23,6 +25,18 @@
 {% elseif 'plain' in list__modifiers or list__blockname %}
   {% set list__style = 'plain' %}
 {% endif %}
+{% if list__type == 'ul' %}
+  {% if list__icon|default('')|trim %}
+    {% set list__style = 'icon' %}
+  {% else %}
+    {% for item in list__items|default([]) %}
+      {% if item.icon|default('')|trim %}
+        {% set list__style = 'icon' %}
+      {% endif %}
+    {% endfor %}
+  {% endif %}
+{% endif %}
+{% set list__icon_status = list__icon_status in ['info', 'success', 'warning', 'error'] ? list__icon_status : 'neutral' %}
 
 {% set list__rendered_items %}
   {% block list__content %}
@@ -36,6 +50,8 @@
           list__item__blockname: list__base_class,
           list__base_class: list__base_class,
           list__type: list__type,
+          list__style: list__style,
+          list__icon: list__icon|default(null),
         }, with_context: false) }}
       {% endfor %}
     {% endif %}
@@ -52,6 +68,9 @@
     class: bem(list__base_class, list__modifiers, list__blockname, list__classes),
     'data-list-style': list__style,
   }) %}
+  {% if list__style == 'icon' %}
+    {% set list__attributes = list__attributes|merge({'data-list-icon-status': list__icon_status}) %}
+  {% endif %}
   {# Explicit list semantics keep marker-free lists exposed in Safari. #}
   {% if list__style != 'default' and list__attributes.role is empty %}
     {% set list__attributes = list__attributes|merge({role: 'list'}) %}

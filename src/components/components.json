@@ -8146,13 +8146,43 @@
           "default": null
         },
         {
+          "name": "list__icon",
+          "type": [
+            "string",
+            "null"
+          ],
+          "title": "Icon",
+          "description": "Default icon asset name for items in an unordered list.",
+          "required": false,
+          "default": null
+        },
+        {
+          "name": "list__icon_status",
+          "type": [
+            "string",
+            "null"
+          ],
+          "title": "Icon status",
+          "description": "Status color for the icons in an unordered list.",
+          "required": false,
+          "enum": [
+            "neutral",
+            "info",
+            "success",
+            "warning",
+            "error",
+            null
+          ],
+          "default": "neutral"
+        },
+        {
           "name": "list__items",
           "type": [
             "array",
             "null"
           ],
           "title": "Items",
-          "description": "Text items or objects with content, attributes, classes, modifiers, and a nested list.",
+          "description": "Text items or objects with content, attributes, classes, modifiers, icons, and a nested list.",
           "required": false,
           "default": []
         },
@@ -8191,24 +8221,39 @@
           "description": "Rendered list items that replace the default loop."
         }
       ],
-      "includes": [],
+      "includes": [
+        "icon"
+      ],
       "docs": "src/components/list/list.docs.js",
       "styling": {
         "block": "list",
         "elements": [
-          "list__item"
+          "list__item",
+          "list__item-content",
+          "list__item-icon",
+          "list__item-row"
         ],
         "modifiers": [],
         "dataAttributes": {
+          "data-list-icon-status": [
+            "error",
+            "info",
+            "neutral",
+            "success",
+            "warning"
+          ],
           "data-list-style": [
             "default",
+            "icon",
             "inline",
             "plain"
           ]
         },
         "customProperties": {},
         "hooks": [],
-        "sharedClasses": []
+        "sharedClasses": [
+          "icon"
+        ]
       }
     },
     {

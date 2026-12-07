@@ -7,6 +7,8 @@
  # - list__item__attributes: Additional attributes on the list item.
  # - list__base_class: Base class inherited by nested lists.
  # - list__type: List element inherited by nested lists unless overridden.
+ # - list__style: Rendering style resolved by the parent list.
+ # - list__icon: Default icon for items in an unordered list.
  # - list__item__content: Block for rendered item content.
  #}
 {% set list__item_object = list__item is iterable and list__item.content is defined %}
@@ -22,9 +24,30 @@
 {% set list__item_attributes = list__item__attributes|merge({
   class: bem(list__item__base_class|default('item'), list__item_modifiers, list__item__blockname|default('list'), list__item_classes|merge(list__item_caller_classes)),
 }) %}
+{% set list__item_rendered_content -%}
+  {% block list__item__content %}{{ list__item_value }}{% endblock %}
+{%- endset %}
 
 <li {{ add_attributes(list__item_attributes) }}>
-  {% block list__item__content %}{{ list__item_value }}{% endblock %}
+  {% if list__style == 'icon' %}
+    {% set list__item_row_attributes = {class: bem('item-row', [], list__base_class)} %}
+    <div {{ add_attributes(list__item_row_attributes) }}>
+      {% set list__item_icon = list__item.icon|default('')|trim|default(list__icon|default('')|trim) %}
+      {% if list__item_icon %}
+        {{ include('emulsify-ui-kit:icon', {
+          icon__name: list__item_icon,
+          icon__title: list__item.icon_label|default('')|trim,
+          icon__base_class: 'item-icon',
+          icon__blockname: list__base_class,
+          icon__additional_classes: ['icon'],
+        }, with_context: false) }}
+      {% endif %}
+      {% set list__item_content_attributes = {class: bem('item-content', [], list__base_class)} %}
+      <div {{ add_attributes(list__item_content_attributes) }}>{{ list__item_rendered_content }}</div>
+    </div>
+  {% else %}
+    {{ list__item_rendered_content }}
+  {% endif %}
   {% if list__item_children.items|default([])|length %}
     {{ include('emulsify-ui-kit:list', {
       list__items: list__item_children.items,
@@ -32,6 +55,8 @@
       list__base_class: list__base_class|default('list'),
       list__type: list__item_children.type|default(list__type),
       list__modifiers: list__item_children.modifiers|default([]),
+      list__icon: list__item_children.icon|default(null),
+      list__icon_status: list__item_children.icon_status|default(null),
     }, with_context: false) }}
   {% endif %}
 </li>

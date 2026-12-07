@@ -78463,6 +78463,246 @@ exports[`src/components/list/list.component.yml blockname = parent 1`] = `
 </DocumentFragment>
 `;
 
+exports[`src/components/list/list.component.yml list__icon_status = "error" 1`] = `
+<DocumentFragment>
+  <ul
+    class="list"
+    data-list-style="default"
+  >
+    <li
+      class="list__item"
+    >
+       Review the meeting agenda 
+    </li>
+    <li
+      class="list__item"
+    >
+       Prepare the presentation 
+      <ul
+        class="list"
+        data-list-style="default"
+      >
+        <li
+          class="list__item"
+        >
+           Check the slides 
+        </li>
+        <li
+          class="list__item"
+        >
+           Test the audio 
+        </li>
+      </ul>
+    </li>
+    <li
+      class="list__item"
+    >
+       Share the meeting notes 
+    </li>
+  </ul>
+</DocumentFragment>
+`;
+
+exports[`src/components/list/list.component.yml list__icon_status = "info" 1`] = `
+<DocumentFragment>
+  <ul
+    class="list"
+    data-list-style="default"
+  >
+    <li
+      class="list__item"
+    >
+       Review the meeting agenda 
+    </li>
+    <li
+      class="list__item"
+    >
+       Prepare the presentation 
+      <ul
+        class="list"
+        data-list-style="default"
+      >
+        <li
+          class="list__item"
+        >
+           Check the slides 
+        </li>
+        <li
+          class="list__item"
+        >
+           Test the audio 
+        </li>
+      </ul>
+    </li>
+    <li
+      class="list__item"
+    >
+       Share the meeting notes 
+    </li>
+  </ul>
+</DocumentFragment>
+`;
+
+exports[`src/components/list/list.component.yml list__icon_status = "neutral" 1`] = `
+<DocumentFragment>
+  <ul
+    class="list"
+    data-list-style="default"
+  >
+    <li
+      class="list__item"
+    >
+       Review the meeting agenda 
+    </li>
+    <li
+      class="list__item"
+    >
+       Prepare the presentation 
+      <ul
+        class="list"
+        data-list-style="default"
+      >
+        <li
+          class="list__item"
+        >
+           Check the slides 
+        </li>
+        <li
+          class="list__item"
+        >
+           Test the audio 
+        </li>
+      </ul>
+    </li>
+    <li
+      class="list__item"
+    >
+       Share the meeting notes 
+    </li>
+  </ul>
+</DocumentFragment>
+`;
+
+exports[`src/components/list/list.component.yml list__icon_status = "success" 1`] = `
+<DocumentFragment>
+  <ul
+    class="list"
+    data-list-style="default"
+  >
+    <li
+      class="list__item"
+    >
+       Review the meeting agenda 
+    </li>
+    <li
+      class="list__item"
+    >
+       Prepare the presentation 
+      <ul
+        class="list"
+        data-list-style="default"
+      >
+        <li
+          class="list__item"
+        >
+           Check the slides 
+        </li>
+        <li
+          class="list__item"
+        >
+           Test the audio 
+        </li>
+      </ul>
+    </li>
+    <li
+      class="list__item"
+    >
+       Share the meeting notes 
+    </li>
+  </ul>
+</DocumentFragment>
+`;
+
+exports[`src/components/list/list.component.yml list__icon_status = "warning" 1`] = `
+<DocumentFragment>
+  <ul
+    class="list"
+    data-list-style="default"
+  >
+    <li
+      class="list__item"
+    >
+       Review the meeting agenda 
+    </li>
+    <li
+      class="list__item"
+    >
+       Prepare the presentation 
+      <ul
+        class="list"
+        data-list-style="default"
+      >
+        <li
+          class="list__item"
+        >
+           Check the slides 
+        </li>
+        <li
+          class="list__item"
+        >
+           Test the audio 
+        </li>
+      </ul>
+    </li>
+    <li
+      class="list__item"
+    >
+       Share the meeting notes 
+    </li>
+  </ul>
+</DocumentFragment>
+`;
+
+exports[`src/components/list/list.component.yml list__icon_status = null 1`] = `
+<DocumentFragment>
+  <ul
+    class="list"
+    data-list-style="default"
+  >
+    <li
+      class="list__item"
+    >
+       Review the meeting agenda 
+    </li>
+    <li
+      class="list__item"
+    >
+       Prepare the presentation 
+      <ul
+        class="list"
+        data-list-style="default"
+      >
+        <li
+          class="list__item"
+        >
+           Check the slides 
+        </li>
+        <li
+          class="list__item"
+        >
+           Test the audio 
+        </li>
+      </ul>
+    </li>
+    <li
+      class="list__item"
+    >
+       Share the meeting notes 
+    </li>
+  </ul>
+</DocumentFragment>
+`;
+
 exports[`src/components/list/list.component.yml list__type = "ol" 1`] = `
 <DocumentFragment>
   <ol

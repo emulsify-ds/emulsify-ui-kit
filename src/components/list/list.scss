@@ -35,6 +35,50 @@
   list-style: none;
 }
 
+:where(.list[data-list-style='icon']) {
+  --list-icon-status-color: var(--clr-body);
+  --list-icon-size: #{space(20)};
+  --list-icon-gap: #{space(8)};
+
+  padding-inline-start: 0;
+  list-style: none;
+
+  @each $type, $role in $status-accents {
+    @if $type != 'neutral' {
+      &[data-list-icon-status='#{$type}'] {
+        @include status-accent($type, '--list-icon-status-color');
+      }
+    }
+  }
+
+  > li + li {
+    margin-block-start: space(8);
+  }
+
+  > li > :where(.list[data-list-style]) {
+    margin-block-start: space(4);
+    margin-inline-start: calc(var(--list-icon-size) + var(--list-icon-gap));
+  }
+}
+
+:where(.list__item-row) {
+  display: grid;
+  grid-template-columns: var(--list-icon-size) minmax(0, 1fr);
+  gap: var(--list-icon-gap);
+  align-items: start;
+}
+
+:where(.list__item-icon) {
+  --icon-size: var(--list-icon-size);
+
+  margin-block-start: space(2);
+  color: color-mix(in srgb, var(--list-icon-status-color) 36%, var(--clr-body));
+}
+
+:where(.list__item-content) {
+  grid-column: 2;
+}
+
 :where(.list[data-list-style='inline']) {
   display: flex;
   flex-flow: column wrap;

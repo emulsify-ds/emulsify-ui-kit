@@ -493,6 +493,11 @@ const storyStates = {
       args: 'listStyle:inline',
       expected: '.container:has(.list[data-list-style="inline"])',
     },
+    {
+      label: 'icon list with named icons',
+      args: 'list__icon:check;list__icon_status:success',
+      expected: '.container:has(.list[data-list-style="icon"] svg[role="img"])',
+    },
   ],
   'components-logo--logo': [
     {

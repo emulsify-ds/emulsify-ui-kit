@@ -610,7 +610,7 @@
           "name": "list",
           "structure": "components",
           "required": true,
-          "dependency": []
+          "dependency": ["icon"]
         },
         {
           "name": "logo",
