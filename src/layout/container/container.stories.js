@@ -45,7 +45,7 @@ export default {
         container__width: width,
         container__theme: theme,
         container__theme__variation: themeVariation,
-        container__bg_color: Boolean(theme),
+        container__show_background: Boolean(theme),
         container__texture: container__show_texture
           ? args.container__texture
           : 'none',

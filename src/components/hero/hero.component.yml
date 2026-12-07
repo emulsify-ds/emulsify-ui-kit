@@ -227,10 +227,10 @@ props:
       description: Light or dark variation for the section.
       enum: [light, dark, null]
       default: null
-    hero__bg_color:
+    hero__show_background:
       type: [boolean, 'null']
-      title: Paint background
-      description: Paint the active theme background across the section.
+      title: Show background
+      description: Paint the active theme's background on the section.
       default: true
     hero__spacing:
       type: [string, 'null']

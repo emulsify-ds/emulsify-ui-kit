@@ -106,10 +106,10 @@ props:
       description: Choose a light or dark variation for the container.
       enum: [light, dark, null]
       default: null
-    tabs__bg_color:
+    tabs__show_background:
       type: [boolean, 'null']
-      title: Background
-      description: Paint the container with the active theme background.
+      title: Show background
+      description: Paint the active theme's background on the section.
       default: false
     tabs__spacing:
       type: [string, 'null']

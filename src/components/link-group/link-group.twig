@@ -12,7 +12,7 @@
  # - link_group__alignment: Horizontal placement of the inner container.
  # - link_group__theme: Named theme. Omit both theme props to inherit the surrounding theme.
  # - link_group__theme__variation: Theme variation controlling the foreground and background roles.
- # - link_group__bg_color: Enable the theme background for the links.
+ # - link_group__show_background: Paint the active theme's background on the section.
  # - link_group__spacing: Vertical spacing from the shared container scale.
  # - link_group__id: Stable unique suffix for the section ID.
  # - link_group__container__modifiers: BEM modifier names for the shared container.
@@ -100,8 +100,8 @@
     container__alignment: link_group__alignment|default('left'),
     container__theme: link_group__theme,
     container__theme__variation: link_group__theme__variation,
-    container__bg_color: link_group__bg_color,
-    container__style: link_group__bg_color is same as(true) and display == 'button' ? 'contained' : 'none',
+    container__show_background: link_group__show_background,
+    container__style: link_group__show_background is same as(true) and display == 'button' ? 'contained' : 'none',
     container__spacing: link_group__spacing,
     container__id: link_group__id,
     container__content: group_markup,

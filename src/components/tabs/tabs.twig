@@ -14,7 +14,7 @@
  # - tabs__alignment: Horizontal placement of the inner container.
  # - tabs__theme: Named theme. Omit both theme props to inherit the surrounding theme.
  # - tabs__theme__variation: Choose a light or dark variation for the container.
- # - tabs__bg_color: Paint the container with the active theme background.
+ # - tabs__show_background: Paint the active theme's background on the section.
  # - tabs__spacing: Vertical spacing preset from the container component.
  # - tabs__container__modifiers: Additional BEM modifiers on the section container.
  # - tabs__blockname: Optional parent BEM block name.
@@ -147,7 +147,7 @@
   container__alignment: tabs__alignment|default('center'),
   container__theme: tabs__theme,
   container__theme__variation: tabs__theme__variation,
-  container__bg_color: tabs__bg_color,
+  container__show_background: tabs__show_background,
   container__spacing: tabs__spacing,
   container__id: valid_instance ? tabs_id : null,
   container__modifiers: tabs__container__modifiers,

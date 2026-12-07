@@ -30,7 +30,7 @@ test('places section attributes outside the namespaced figure', () => {
     },
     pull_quote__theme: 'sea-salt',
     pull_quote__theme__variation: 'dark',
-    pull_quote__bg_color: true,
+    pull_quote__show_background: true,
   });
 
   expect(section.tagName).toBe('SECTION');

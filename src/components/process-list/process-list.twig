@@ -17,7 +17,7 @@
  # - process_list__width: Maximum inline size of the inner wrapper.
  # - process_list__theme: Named theme such as cast-iron, sea-salt, blue-plate, or pilot-light. Leaving both theme props unset inherits the surrounding theme.
  # - process_list__theme__variation: Color variation for the chosen theme. A named theme defaults to light, and a variation alone uses Cast Iron.
- # - process_list__bg_color: Paint the active theme background on the outer wrapper.
+ # - process_list__show_background: Paint the active theme's background on the section.
  # - process_list__spacing: Section padding multiplier. An edge variant applies that multiplier to the named edge, with normal padding on the opposite edge.
  # - process_list__id: Stable page-unique suffix for the section anchor.
  # - process_list__container__modifiers: BEM modifier names for the container.
@@ -122,7 +122,7 @@
     container__width: process_list__width,
     container__theme: process_list__theme,
     container__theme__variation: process_list__theme__variation,
-    container__bg_color: process_list__bg_color,
+    container__show_background: process_list__show_background,
     container__spacing: process_list__spacing,
     container__id: process_list__id,
     container__modifiers: process_list__container__modifiers,

@@ -148,10 +148,10 @@ props:
       title: Theme variation
       description: Section theme variation. Omit to inherit.
       enum: [light, dark, null]
-    slider__bg_color:
+    slider__show_background:
       type: [boolean, 'null']
-      title: Background
-      description: Paint the section with the active theme background.
+      title: Show background
+      description: Paint the active theme's background on the section.
       default: false
     slider__spacing:
       type: [string, 'null']

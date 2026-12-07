@@ -251,10 +251,10 @@ props:
       description: Color variation for the section theme.
       enum: [light, dark, null]
       default: null
-    text_with_media__bg_color:
+    text_with_media__show_background:
       type: [boolean, 'null']
-      title: Background
-      description: Paint the active theme background on the section container.
+      title: Show background
+      description: Paint the active theme's background on the section.
       default: false
     text_with_media__spacing:
       type: [string, 'null']

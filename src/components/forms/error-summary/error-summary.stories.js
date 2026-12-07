@@ -56,13 +56,13 @@ const fields = [
 function renderPreview({
   error_summary__heading,
   error_summary__text,
-  error_summary__focus,
+  error_summary__autofocus,
 }) {
   const summary = template({
     ...fixture,
     error_summary__heading,
     error_summary__text,
-    error_summary__focus,
+    error_summary__autofocus,
     error_summary__id: 'error-summary-preview',
   });
   const controls = fixture.error_summary__items.map(
@@ -101,7 +101,7 @@ export default {
     ...theme.args,
     error_summary__heading: fixture.error_summary__heading,
     error_summary__text: 'Review these fields to complete your registration.',
-    error_summary__focus: fixture.error_summary__focus,
+    error_summary__autofocus: fixture.error_summary__autofocus,
   },
   argTypes: {
     ...width.argTypes,
@@ -116,8 +116,8 @@ export default {
       control: 'text',
       table: { category: 'Content' },
     },
-    error_summary__focus: {
-      name: 'Error Summary Focus on Load',
+    error_summary__autofocus: {
+      name: 'Error Summary Autofocus',
       control: 'boolean',
       table: { category: 'Behavior' },
     },

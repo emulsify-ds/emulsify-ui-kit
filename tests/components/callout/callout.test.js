@@ -22,7 +22,7 @@ test('forwards section props and keeps the heading and formatted copy', () => {
     callout__theme: 'cast-iron',
     callout__theme__variation: 'dark',
     callout__spacing: 'two-bottom',
-    callout__bg_color: true,
+    callout__show_background: true,
     callout__id: 'workshops',
     callout__container__modifiers: ['quiet'],
     callout__blockname: 'events',

@@ -103,7 +103,7 @@ export default {
         text__width: width,
         text__theme: theme,
         text__theme__variation: themeVariation,
-        text__bg_color: true,
+        text__show_background: true,
         text__content: formattedExamples[textExample],
       });
     },

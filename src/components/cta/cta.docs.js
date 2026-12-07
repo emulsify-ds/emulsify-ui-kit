@@ -39,7 +39,7 @@ Set \`cta__element: 'button'\` and pass the controlled region’s ID in \`cta__c
 
 ## Accessibility
 
-Give each CTA a descriptive label. A button uses \`type="button"\` by default. Pass \`cta__button_type\` as \`submit\` or \`reset\` when you intend to submit or reset a form. When \`cta__new_tab\` opens a link in a new tab, the accessible name includes “(opens in a new tab)” and the link protects the opener. Focus indicators and target sizes apply in both theme variations.
+Give each CTA a descriptive label. A button uses \`type="button"\` by default. Pass \`cta__button_type\` as \`submit\` or \`reset\` when you intend to submit or reset a form. When \`cta__open_in_new_tab\` opens a link in a new tab, the accessible name includes “(opens in a new tab)” and the link protects the opener. Focus indicators and target sizes apply in both theme variations.
 
 Use a native anchor with an actual destination for navigation. Enter follows a link, and Enter and Space activate a button. HTML navigation and form submission work without JavaScript. If a button depends on a behavior, provide an equivalent path for the essential action. A presentational \`span\` stays outside the tab order.
 
@@ -73,7 +73,7 @@ Convert the link field's title, Url, and link attributes in the theme. Pass the 
   cta__text: 'View event details'|t,
   cta__url: link_item.url.toString(),
   cta__modifiers: ['primary'],
-  cta__new_tab: true,
+  cta__open_in_new_tab: true,
   cta__new_tab_label: '(opens in a new tab)'|t,
 }, with_context: false) }}
 \`\`\`
@@ -92,7 +92,7 @@ Load the behavior shim before the built \`dist/components/cta/cta.js\` script. [
 {{ include('emulsify-ui-kit:cta', {
   cta__text: __('View event details', 'textdomain'),
   cta__url: post.link,
-  cta__new_tab: true,
+  cta__open_in_new_tab: true,
   cta__new_tab_label: __('(opens in a new tab)', 'textdomain'),
 }, with_context: false) }}
 \`\`\`

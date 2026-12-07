@@ -50,9 +50,9 @@ props:
             target: error-summary-session
           - message: Add at least one topic.
             target: error-summary-topics
-    error_summary__focus:
+    error_summary__autofocus:
       type: [boolean, 'null']
-      title: Focus on attach
+      title: Autofocus
       description: Whether the summary receives focus when its behavior attaches.
       default: true
     error_summary__id:

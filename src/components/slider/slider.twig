@@ -26,7 +26,7 @@
  # - slider__width: Maximum width of the layout container.
  # - slider__theme: Named theme. Omit both theme props to inherit the surrounding theme.
  # - slider__theme__variation: Section theme variation. Omit to inherit.
- # - slider__bg_color: Paint the section with the active theme background.
+ # - slider__show_background: Paint the active theme's background on the section.
  # - slider__spacing: Section padding multiplier. An edge variant applies that multiplier to the named edge, with normal padding on the opposite edge.
  # - slider__id: Stable unique suffix for the section, heading, and slider controls.
  # - slider__container__modifiers: BEM modifiers for the layout container.
@@ -124,7 +124,7 @@
   container__width: width,
   container__theme: slider__theme,
   container__theme__variation: slider__theme__variation,
-  container__bg_color: slider__bg_color,
+  container__show_background: slider__show_background,
   container__spacing: slider__spacing|default('one'),
   container__modifiers: slider__container__modifiers,
   container__content: slider_markup,

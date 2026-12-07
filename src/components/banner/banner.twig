@@ -27,7 +27,7 @@
  # - banner__width: Maximum width of the section content.
  # - banner__theme: Cast Iron, Sea Salt, Blue Plate, or Pilot Light. Omit both theme props to inherit the surrounding theme.
  # - banner__theme__variation: Light or dark color roles for the section.
- # - banner__bg_color: Paint the section with the current theme background.
+ # - banner__show_background: Paint the active theme's background on the section.
  # - banner__texture: Decorative pattern on the section background. Use none for a plain background.
  # - banner__spacing: Section spacing preset from Container.
  # - banner__container__modifiers: Additional BEM modifiers applied to the section alongside the banner modifier.
@@ -179,7 +179,7 @@
   container__width: banner__width|default('wide'),
   container__theme: banner__theme,
   container__theme__variation: banner__theme__variation,
-  container__bg_color: banner__bg_color is defined and banner__bg_color is not same as(null) ? banner__bg_color : true,
+  container__show_background: banner__show_background is defined and banner__show_background is not same as(null) ? banner__show_background : true,
   container__spacing: banner__spacing|default('two'),
   container__texture: banner__texture|default('dot-grid'),
   container__id: banner__id,

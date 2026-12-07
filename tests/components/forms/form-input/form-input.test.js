@@ -197,7 +197,7 @@ test('renders a checkbox and switch with native state and the label after the co
   for (const type of ['checkbox', 'switch']) {
     const field = render({
       form_input__type: type,
-      form_input__value: true,
+      form_input__checked: true,
       form_input__disabled: true,
     });
     const input = field.querySelector('input');
@@ -212,6 +212,25 @@ test('renders a checkbox and switch with native state and the label after the co
     );
   }
 });
+
+test.each([
+  ['checkbox', true, 'workshop'],
+  ['checkbox', false, 'workshop'],
+  ['switch', true, 0],
+  ['switch', null, 0],
+])(
+  'renders %s checked=%s with the supplied value %s',
+  (type, checked, value) => {
+    const input = render({
+      form_input__type: type,
+      form_input__checked: checked,
+      form_input__value: value,
+    }).querySelector('input');
+
+    expect(input.checked).toBe(checked === true);
+    expect(input.value).toBe(String(value));
+  },
+);
 
 test('keeps select placeholder values and preserves optgroups, selection, and disabled options', () => {
   const field = render({

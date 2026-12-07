@@ -124,10 +124,10 @@ props:
       title: Theme variation
       description: Light or dark variation of the theme.
       enum: [light, dark, null]
-    accordion__bg_color:
+    accordion__show_background:
       type: [boolean, 'null']
-      title: Paint theme background
-      description: Paint the shared container's theme background.
+      title: Show background
+      description: Paint the active theme's background on the section.
       default: false
     accordion__spacing:
       type: [string, 'null']

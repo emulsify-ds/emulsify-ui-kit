@@ -133,7 +133,7 @@ test('compares current height, expands the region, and cleans up on unload', () 
     observe = jest.fn();
     disconnect = disconnect;
   };
-  const panel = render({ code__copy: false, code__max_lines: 2 });
+  const panel = render({ code__show_copy_button: false, code__max_lines: 2 });
   const pre = panel.querySelector('pre');
   const toggle = panel.querySelector('.js-code__toggle');
   const toolbar = panel.querySelector('.js-code__toolbar');

@@ -31,7 +31,7 @@ The snippet slot preserves the markup and its formatting inside the preformatted
 
 ## Variants
 
-The panel uses the surrounding light or dark theme. Long lines scroll inside the panel. Copy is on by default. Set \`code__copy: false\` to omit the button.
+The panel uses the surrounding light or dark theme. Long lines scroll inside the panel. Copy is on by default. Set \`code__show_copy_button: false\` to omit the button.
 
 Set \`code__max_lines\` to an initial height in lines. A longer sample scrolls within that height. The enhanced Show all lines button switches between the capped and full heights.
 

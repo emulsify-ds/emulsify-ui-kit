@@ -196,10 +196,10 @@ props:
       title: Theme variation
       description: Light or dark color roles for the section.
       enum: [light, dark, null]
-    banner__bg_color:
+    banner__show_background:
       type: [boolean, 'null']
-      title: Section background
-      description: Paint the section with the current theme background.
+      title: Show background
+      description: Paint the active theme's background on the section.
       default: true
     banner__texture:
       type: [string, 'null']

@@ -55,7 +55,7 @@ export default {
       text_with_media__width: width,
       text_with_media__theme: theme,
       text_with_media__theme__variation: themeVariation,
-      text_with_media__bg_color: true,
+      text_with_media__show_background: true,
     }),
   ),
   args: {

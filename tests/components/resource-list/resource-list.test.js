@@ -100,7 +100,7 @@ test('forwards shared controls and keeps caller attributes on the outer wrapper'
     resource_list__width: 'wide',
     resource_list__theme: 'cast-iron',
     resource_list__theme__variation: 'dark',
-    resource_list__bg_color: true,
+    resource_list__show_background: true,
     resource_list__spacing: 'half',
     resource_list__id: 'reports',
     resource_list__container__modifiers: ['preview'],

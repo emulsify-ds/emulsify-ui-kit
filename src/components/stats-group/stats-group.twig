@@ -12,7 +12,7 @@
  # - stats_group__alignment: Placement of the layout container.
  # - stats_group__theme: Named theme. Omit both theme props to inherit the surrounding theme.
  # - stats_group__theme__variation: Section theme variation. Omit to inherit.
- # - stats_group__bg_color: Paint the section with the active theme background.
+ # - stats_group__show_background: Paint the active theme's background on the section.
  # - stats_group__spacing: Vertical space around the section, using the container spacing scale.
  # - stats_group__id: Stable suffix for the section anchor.
  # - stats_group__container__modifiers: BEM modifiers for the layout container.
@@ -91,7 +91,7 @@
   container__alignment: stats_group__alignment|default('left'),
   container__theme: stats_group__theme,
   container__theme__variation: stats_group__theme__variation,
-  container__bg_color: stats_group__bg_color,
+  container__show_background: stats_group__show_background,
   container__spacing: stats_group__spacing|default('two'),
   container__id: stats_group__id,
   container__modifiers: stats_group__container__modifiers,

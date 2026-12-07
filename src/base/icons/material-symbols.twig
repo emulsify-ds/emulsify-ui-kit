@@ -106,7 +106,7 @@
           cta__text: 'Open SVG',
           cta__url: material_symbols__source,
           cta__modifiers: ['link'],
-          cta__new_tab: true,
+          cta__open_in_new_tab: true,
           cta__additional_classes: ['js-material-symbols-svg'],
         }, with_context: false) }}
       </td>
@@ -116,7 +116,7 @@
 {{ include('@layout/container/container.twig', {
   container__element: 'section',
   container__theme: 'cast-iron',
-  container__bg_color: true,
+  container__show_background: true,
   container__attributes: { 'aria-labelledby': 'icon-browser-heading' },
   container__additional_classes: [material_symbols__base_class, 'js-material-symbols-browser'],
   container__content: material_symbols__content,

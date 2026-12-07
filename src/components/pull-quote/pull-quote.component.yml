@@ -92,10 +92,10 @@ props:
       description: Color variation for the chosen theme. A named theme defaults to light, and a variation alone uses Cast Iron.
       enum: [light, dark, null]
       default: null
-    pull_quote__bg_color:
+    pull_quote__show_background:
       type: [boolean, 'null']
-      title: Background
-      description: Paint the active theme background on the section.
+      title: Show background
+      description: Paint the active theme's background on the section.
       default: false
     pull_quote__spacing:
       type: [string, 'null']

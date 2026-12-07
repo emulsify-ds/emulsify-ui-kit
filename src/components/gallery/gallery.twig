@@ -14,7 +14,7 @@
  # - gallery__width: Maximum width of the layout container.
  # - gallery__theme: Named theme. Omit both theme props to inherit the surrounding theme.
  # - gallery__theme__variation: Section theme variation. Omit to inherit.
- # - gallery__bg_color: Paint the section with the active theme background.
+ # - gallery__show_background: Paint the active theme's background on the section.
  # - gallery__spacing: Section padding multiplier. An edge variant applies that multiplier to the named edge, with normal padding on the opposite edge.
  # - gallery__id: Stable unique suffix for the section, heading, and gallery controls.
  # - gallery__container__modifiers: BEM modifiers for the layout container.
@@ -78,7 +78,7 @@
   container__width: width,
   container__theme: gallery__theme,
   container__theme__variation: gallery__theme__variation,
-  container__bg_color: gallery__bg_color,
+  container__show_background: gallery__show_background,
   container__spacing: gallery__spacing|default('one'),
   container__modifiers: gallery__container__modifiers,
   container__content: gallery_markup,

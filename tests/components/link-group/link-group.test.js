@@ -55,7 +55,7 @@ test('labels a navigation landmark and forwards the shared container and wrapper
     link_group__alignment: 'right',
     link_group__theme: 'cast-iron',
     link_group__theme__variation: 'dark',
-    link_group__bg_color: true,
+    link_group__show_background: true,
     link_group__spacing: 'half',
     link_group__id: 'visit',
     link_group__container__modifiers: ['resources'],

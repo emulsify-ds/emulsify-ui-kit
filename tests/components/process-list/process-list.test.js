@@ -24,7 +24,7 @@ test('renders numbered steps and rich text in a Container section', () => {
     process_list__width: 'wide',
     process_list__theme: 'sea-salt',
     process_list__theme__variation: 'dark',
-    process_list__bg_color: true,
+    process_list__show_background: true,
     process_list__spacing: 'half',
     process_list__id: 'application',
     process_list__container__modifiers: ['preview'],

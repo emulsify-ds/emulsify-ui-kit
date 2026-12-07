@@ -74,7 +74,7 @@ export default {
       media_box__width: width,
       media_box__theme: theme,
       media_box__theme__variation: themeVariation,
-      media_box__bg_color: true,
+      media_box__show_background: true,
     }),
   ),
   args: { ...widthControls.args, ...themeControls.args, media_box__type },

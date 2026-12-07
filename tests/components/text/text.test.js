@@ -21,7 +21,7 @@ test('renders the complete formatted value with shared container props', () => {
     text__theme__variation: 'dark',
     text__spacing: 'two',
     text__id: 'hours',
-    text__bg_color: true,
+    text__show_background: true,
     text__container__modifiers: ['quiet'],
     text__blockname: 'workshop',
     text__attributes: { 'data-purpose': 'hours' },

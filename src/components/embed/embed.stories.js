@@ -51,7 +51,7 @@ export default {
       embed__width: width,
       embed__theme: theme,
       embed__theme__variation: themeVariation,
-      embed__bg_color: true,
+      embed__show_background: true,
     }),
   ),
   args: {

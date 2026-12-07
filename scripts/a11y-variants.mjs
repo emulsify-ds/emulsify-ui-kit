@@ -489,7 +489,7 @@ const storyStates = {
     },
     {
       label: 'CTA opens a new tab',
-      args: 'ctaStyle:link;cta__new_tab:!true',
+      args: 'ctaStyle:link;cta__open_in_new_tab:!true',
       expected: '.container:has(a.cta[target="_blank"])',
     },
   ],

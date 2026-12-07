@@ -18,7 +18,7 @@ import './code.js';
 
 const width = createContainerWidthControls({ componentName: 'Code' });
 const theme = createContainerThemeControls({ componentName: 'Code' });
-const { code__content, code__copy, code__max_lines, ...fixture } =
+const { code__content, code__show_copy_button, code__max_lines, ...fixture } =
   argsFromSchema(schema.props);
 
 function loadCodeIcons() {
@@ -30,20 +30,24 @@ export default {
   tags: ['autodocs'],
   loaders: [loadCodeIcons],
   render: renderTwig(
-    withStorybookContainer(({ code__content, code__copy, code__max_lines }) =>
-      template({
-        ...fixture,
-        code__content,
-        code__copy,
-        code__max_lines,
-      }),
+    withStorybookContainer(
+      ({ code__content, code__show_copy_button, code__max_lines }) =>
+        template({
+          ...fixture,
+          code__content,
+          code__show_copy_button,
+          code__max_lines,
+        }),
     ),
   ),
   parameters: {
     docs,
     percy: {
       additionalSnapshots: [
-        { name: 'Components/Code: Without Copy', args: { code__copy: false } },
+        {
+          name: 'Components/Code: Without Copy',
+          args: { code__show_copy_button: false },
+        },
         { name: 'Components/Code: Height Limit', args: { code__max_lines: 3 } },
       ],
     },
@@ -56,8 +60,8 @@ export default {
       control: 'text',
       table: { category: 'Content' },
     },
-    code__copy: {
-      name: 'Code Copy',
+    code__show_copy_button: {
+      name: 'Show Copy Button',
       control: 'boolean',
       table: { category: 'Behavior' },
     },
@@ -72,7 +76,7 @@ export default {
     ...width.args,
     ...theme.args,
     code__content,
-    code__copy,
+    code__show_copy_button,
     code__max_lines,
   },
 };

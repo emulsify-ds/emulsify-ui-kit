@@ -26,9 +26,9 @@ function render() {
     base__id: 'information',
     base__label: 'Visitor information',
     base__base_class: 'visitor-menu',
-    base__toggle: true,
+    base__collapse_menu: true,
     base__toggle_label: 'All visitor information',
-    base__disclosures: true,
+    base__collapse_submenus: true,
     base__list_type: 'ol',
     base__items: items,
     base__attributes: { class: 'contextual-region', 'data-example': 'visits' },
@@ -134,7 +134,7 @@ test('wraps an opted-in ordered list with translated controls for inline scrolli
     base__base_class: 'visitor-menu',
     base__list_type: 'ol',
     base__list_attributes: { class: ['trail'] },
-    base__scroll: true,
+    base__scroll_overflow: true,
     base__scroll_start: 'end',
     base__scroll_previous_label: 'Earlier pages',
     base__scroll_next_label: 'Later pages',
@@ -175,7 +175,7 @@ test('wraps an opted-in ordered list with translated controls for inline scrolli
 test('defaults a scrolling row to inline start with English button labels', () => {
   document.body.innerHTML = base.render({
     base__items: [{ title: 'Browse', url: '/browse' }],
-    base__scroll: true,
+    base__scroll_overflow: true,
   });
 
   const nav = document.querySelector('nav');

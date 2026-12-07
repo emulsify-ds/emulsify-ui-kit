@@ -93,7 +93,7 @@ test('renders the APG relationships and keeps every panel readable before attach
     tabs__heading_level: 2,
     tabs__theme: 'cast-iron',
     tabs__theme__variation: 'dark',
-    tabs__bg_color: true,
+    tabs__show_background: true,
     tabs__width: 'narrow',
     tabs__alignment: 'right',
     tabs__spacing: 'half',
