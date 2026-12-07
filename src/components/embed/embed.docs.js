@@ -30,6 +30,8 @@ Use Audio Player when the content is a recording with native audio controls and 
 
 Container supplies an optional heading and introduction. The media box sizes the iframe, and an optional caption appears below it.
 
+Supply \`embed__text\`, \`embed__iframe\`, and the \`embed__content\` slot as rendered content with its own formatting.
+
 ## Variants
 
 Choose 16:9, 4:3, square, or a custom positive ratio such as 21 / 9. Custom ratios accept a positive number or two positive numbers separated by a slash.

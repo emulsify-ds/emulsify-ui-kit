@@ -26,6 +26,8 @@ Heading provides a semantic section title with an optional link.
 
 Pass \`heading__content\` for the title and \`heading__url\` for its destination. Composed components can use \`heading__blockname\` to give the heading their own BEM class.
 
+Rendered phrasing content in \`heading__content\` keeps its own formatting within the heading’s type style.
+
 ## Variants
 
 Choose the HTML level with \`heading__level\`. The first \`h1\`–\`h6\` or \`display\` entry in \`heading__modifiers\` controls its appearance. The heading uses its semantic level's style by default.

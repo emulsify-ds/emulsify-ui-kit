@@ -34,13 +34,15 @@ Use Callout when supporting copy leads to one or two prominent CTA links in a de
 
 | Need | Component |
 | --- | --- |
-| Preview one linked destination with a heading and short summary. | Teaser |
+| Preview a destination with a heading and short summary. | [Teaser](./?path=/docs/components-teaser--docs) |
 | Present media below an introduction in its own section. | Media Box |
-| Place formatted copy beside or around an image or video. | Text with Media |
+| Place formatted copy beside or around an image or video. | [Text with Media](./?path=/docs/components-text-with-media--docs) |
 
 ## Anatomy & composition
 
 Pass responsive image props, video props, or complete media markup in the \`media_box__media_content\` slot. Image and Video handle their own captions and credits. Include any caption or credit within composed slot markup.
+
+Supply the heading, subheading, introduction, and composed media with their own formatting when passing rendered content.
 
 ## Variants
 

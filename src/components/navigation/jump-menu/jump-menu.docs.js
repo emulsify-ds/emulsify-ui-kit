@@ -27,8 +27,8 @@ Jump Menu gives readers an “On this page” list of links to headings or secti
 | Need | Component |
 | --- | --- |
 | Jump to headings on the current page. | Jump Menu, list layout |
-| Jump between the sections of one long page made of components | Jump Menu, bar layout |
-| Browse pages and branches in the current site section. | Section Navigation |
+| Jump between the sections of a long page made of components. | Jump Menu, bar layout |
+| Browse pages and branches in the current site section. | [Section Navigation](./?path=/docs/components-navigation-section--docs) |
 
 ## Anatomy & composition
 

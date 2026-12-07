@@ -27,6 +27,8 @@ Use [Error Summary](./?path=/docs/components-forms-error-summary--docs) at the t
 
 The form wraps existing fields and actions in the \`forms__fields_content\` slot. Use a fieldset with a legend for related controls and a CTA with the submit type for the primary action.
 
+The slot keeps the formatting of the supplied field and action markup.
+
 ## Variants
 
 The Kitchen Sink covers text and date inputs, checkboxes, a switch, radio buttons, choice tiles, single and multiple selects, a range, a color swatch, files, and a textarea. It includes required, disabled, read-only, placeholder, and help states. The Validation messages fieldset previews two supplied errors and an advisory formatting warning. Open a Form Inputs story to compare individual controls and states.

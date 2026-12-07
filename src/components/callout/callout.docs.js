@@ -33,22 +33,24 @@ Use Media Box when a heading and introduction should sit above an image, video, 
 
 | Need | Component |
 | --- | --- |
-| Publish a time-sensitive editorial notice for a page or section. | Announcement |
-| Publish a notice across the site. | Announcement before the Header. Use Emergency for immediate action or safety information. |
-| Display platform messages, such as Drupal save confirmations or errors. | Status |
-| Give readers a clear next step with one or two prominent links. | Callout |
+| Publish a time-sensitive editorial notice for a page or section. | [Announcement](./?path=/docs/components-announcement--docs) |
+| Publish a notice across the site. | [Announcement](./?path=/docs/components-announcement--docs) before the Header. Use Emergency for immediate action or safety information. |
+| Report the outcome of an operation, such as saving a preference. | [Status](./?path=/docs/components-status--docs) |
+| Give readers one or two prominent actions in their own section. | Callout |
 
 ### Choose between Summary Box, Aside and Callout
 
 | Need | Component |
 | --- | --- |
-| Highlight key points or next steps in the main content. | Summary Box |
-| Group supporting facts, labels, and values. | Aside |
+| Highlight key points or next steps in a named region within the main content. | [Summary Box](./?path=/docs/components-summary-box--docs) |
+| Group supporting facts as labelled values beside the main content. | [Aside](./?path=/docs/components-aside--docs) |
 | Give readers one or two prominent actions in their own section. | Callout |
 
 ## Anatomy & composition
 
 The section places an optional overline, heading, and supporting text before up to two CTAs.
+
+Pass trusted rich text through \`callout__text\` for Text formatting.
 
 ## Variants
 

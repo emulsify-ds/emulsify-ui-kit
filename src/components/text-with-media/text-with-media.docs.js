@@ -31,13 +31,15 @@ Use Hero to introduce the page with its primary heading and optional media.
 
 | Need | Component |
 | --- | --- |
-| Preview one linked destination with a heading and short summary. | Teaser |
-| Present media below an introduction in its own section. | Media Box |
+| Preview a destination with a heading and short summary. | [Teaser](./?path=/docs/components-teaser--docs) |
+| Present media below an introduction in its own section. | [Media Box](./?path=/docs/components-media-box--docs) |
 | Place formatted copy beside or around an image or video. | Text with Media |
 
 ## Anatomy & composition
 
 The header contains the optional overline and heading. The media follows, and the body contains the formatted copy and up to two actions. This source order is the same for every display. Select Image or Video with \`text_with_media__media_type\`, or pass composed media through \`text_with_media__media_content\` to replace the built-in media. Captions and credits render with their media in a figure.
+
+Pass trusted rich text through \`text_with_media__text\` for Text formatting. Markup in the heading prop and composed media slot keeps its own formatting.
 
 ## Variants
 

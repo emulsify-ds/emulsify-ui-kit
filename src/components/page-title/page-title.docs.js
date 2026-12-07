@@ -28,6 +28,8 @@ Use Banner when a section introduction needs independent copy alignment and a sl
 
 The optional breadcrumb trail appears above the heading. Add an overline before the heading and a subheading, formatted description, or up to two CTA links after it. A media slot accepts a composed image or video.
 
+The optional breadcrumbs, description, and media slots keep the formatting of their rendered content. For prose in the description, supply a rendered text field or Text component.
+
 ## Variants
 
 Inline media sits beside the copy when the component has enough space. Set the media alignment to left or right. Stacked media always sits below the copy. Both layouts keep the copy before the media in the document order.

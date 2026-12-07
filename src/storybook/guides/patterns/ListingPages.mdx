@@ -1,0 +1,55 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import PatternCanvas from './PatternCanvas.component.js';
+
+<Meta title="Guides/Patterns/Listing Pages" />
+
+<main className="sb-pattern-guide">
+
+# Listing Pages
+
+Compose search results and filtered collections from the kit's form, results, and pagination components. In Drupal, the View owns the listing structure.
+
+## Arrange the controls and results
+
+Give the page a specific heading and keep filter and sort controls near the results. Put them in a labelled form and use an explicit **Apply** button. Keep the current results in place as people change fields and selects. If space is limited, group the form in a Filters disclosure. <a href="./?path=/docs/components-disclosure--docs" target="_top">Disclosure</a> · [WCAG 3.2.2 On Input](https://www.w3.org/WAI/WCAG22/Understanding/on-input.html)
+
+Show the count as text. List active filters by their display names using removable Tags and offer **Clear all** alongside them. Each removal link preserves the search, sort, and remaining filters and returns to the first page of the new results. After an AJAX refresh, announce the new localized count once and keep the reader's place. [WCAG 4.1.3 Status Messages](https://www.w3.org/WAI/WCAG22/Understanding/status-messages.html)
+
+## Drupal Views
+
+Keep the View's display wrapper and its `js-view-dom-id-*` class so AJAX can replace it. Use its exposed form, header, rows, pager, and empty areas to place each part. [Views display template](https://api.drupal.org/api/drupal/core%21modules%21views%21templates%21views-view.html.twig/11.x)
+
+- **Filters and sort.** Theme `views-exposed-form.html.twig` or configure Better Exposed Filters. Preserve the Drupal form submission and the Apply control. Use Forms for the form wrapper and Form Input for individual fields. An exposed form placed as a block or a set of Facets blocks can sit outside the View and use the same field and action styles. <a href="./?path=/docs/components-forms-kitchen-sink-form--docs" target="_top">Forms</a> · <a href="./?path=/docs/components-forms-form-inputs--docs" target="_top">Form Input</a> · [Better Exposed Filters](https://www.drupal.org/docs/extending-drupal/contributed-modules/contributed-module-documentation/better-exposed-filters/installing-and-configuring-better-exposed-filters)
+- **Count.** Add **Global: Result summary** to the View's Header. Use Text for the summary, such as “Showing 11–20 of 42,” and select a pager that calculates a total when you display one. [Views result summary](https://api.drupal.org/api/drupal/core%21modules%21views%21src%21Plugin%21views%21area%21Result.php/11.x) · <a href="./?path=/docs/components-text--docs" target="_top">Text</a>
+- **Applied filters.** Use Facets Summary when it supplies the active facets and their removal URLs. For exposed filters, use display preprocess to read `$view->getExposedInput()` and match selected values to their display labels. Start with the display's URL and allowlisted query parameters. Remove only the selected value from each removal URL and reset the page. Map the label and URL to `tags__items` as `{ title, url }` and set `tags__style` to `removable`. <a href="./?path=/docs/components-tags--docs" target="_top">Tags</a> · [Facets](https://www.drupal.org/project/facets) · [Views exposed input](https://api.drupal.org/api/drupal/core%21modules%21views%21src%21ViewExecutable.php/class/ViewExecutable/11.x)
+- **Rows.** Place the rows in Grid from `views-view-unformatted.html.twig` or `views-view-grid.html.twig`, according to the display format. Let the row or entity view-mode template map individual results to Teaser. For search, use `teaser__preset: 'result'`. <a href="./?path=/docs/layout-grid--docs" target="_top">Grid</a> · <a href="./?path=/docs/components-teaser--docs" target="_top">Teaser</a>
+- **Pager.** In `pager.html.twig`, map `items`, `current`, and `ellipses` to `pager__items`, `pager__current`, and `pager__ellipses`. Convert any nested Drupal attribute objects to plain maps. <a href="./?path=/docs/components-navigation-pager--docs" target="_top">Pager</a> · [Drupal pager template](https://api.drupal.org/api/drupal/core%21modules%21system%21templates%21pager.html.twig/11.x)
+- **No results.** Configure the View's **No results behavior** area with a Heading, Text, and a useful CTA, such as **Clear filters**. <a href="./?path=/docs/guides-patterns-empty-states--docs" target="_top">Empty States</a>
+
+For AJAX Views, load `core/drupal.announce` and call `Drupal.announce(newCount)` after the replacement is in the document. Views replaces the rendered display, so a live region within the old display cannot announce the new count. [Views AJAX controller](https://api.drupal.org/api/drupal/core%21modules%21views%21src%21Controller%21ViewAjaxController.php/function/ViewAjaxController%3A%3AajaxView/11.x) · [Drupal accessibility standards](https://www.drupal.org/docs/getting-started/accessibility/accessibility-coding-standards)
+
+## WordPress
+
+In `search.php` or an archive template, render the main query's posts as Teasers. Apply validated filter and sort values to the front-end main query with `pre_get_posts`. Use a GET form with an Apply button, and preserve the search term in its `s` field on search pages. Read `$wp_query->found_posts` for the total and localize the count with `_n()` and `number_format_i18n()`. [WP_Query](https://developer.wordpress.org/reference/classes/wp_query/) · [pre_get_posts](https://developer.wordpress.org/reference/hooks/pre_get_posts/)
+
+Build removal URLs from the active query vars and use their display labels for the Tags titles. Start from `get_pagenum_link(1, false)` and remove only the selected filter with `remove_query_arg()`. For example, removing **Health** from `/resources/?topic=health&format=guide` goes to `/resources/?format=guide`. **Clear all** goes to `/resources/`. Preserve the search term and sort if present. [get_pagenum_link()](https://developer.wordpress.org/reference/functions/get_pagenum_link/) · [remove_query_arg()](https://developer.wordpress.org/reference/functions/remove_query_arg/)
+
+Call `paginate_links(['type' => 'array'])`, preserving active query vars. Map the returned HTML fragments to plain Pager data in PHP. Extract destination URLs to `pager__items.previous` and `pager__items.next` as `{ href }`. Put the contiguous range of links around the current page in `pager__items.pages`, keyed by page number. Use an empty `href` for the current page and pass its number as `pager__current`. Map gaps before and after the range to `pager__ellipses.previous` and `pager__ellipses.next`. If you offer endpoint links outside the range, pass them as `pager__items.first` and `pager__items.last`. Skip the pager if there is only one page. [paginate_links()](https://developer.wordpress.org/reference/functions/paginate_links/)
+
+If the theme fetches results with JavaScript, update a persistent `role="status"` element outside the replaced content with the new count after rendering the rows. On a full page navigation, the new document and its visible count provide the update. [WCAG 4.1.3 Status Messages](https://www.w3.org/WAI/WCAG22/Understanding/status-messages.html)
+
+## Page examples
+
+### Filtered collection
+
+The Listing Page pairs a Filters disclosure and removable Tags with a Grid of event Teasers and Pager. <a href="./?path=/docs/examples-listing-page--docs" target="_top">Listing Page template</a>
+
+<PatternCanvas storyId="examples-listing-page--listing-page" title="Filtered collection example" height={720} />
+
+### Search results
+
+Search Results puts the query field back above the results so readers can refine it. Each row uses the result preset of Teaser. <a href="./?path=/docs/examples-search-results--docs" target="_top">Search Results template</a>
+
+<PatternCanvas storyId="examples-search-results--search-results" title="Search results example" height={720} />
+
+</main>

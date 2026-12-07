@@ -26,16 +26,16 @@ Section Navigation helps readers move between pages within one part of a site. I
 
 | Need | Component |
 | --- | --- |
-| Browse pages and branches in the current section. | Section Navigation |
-| Reach primary destinations from across the site. | Main Navigation |
-| See the current page’s ancestors and return to them. | Breadcrumbs |
+| Browse pages and branches in the current site section. | Section Navigation |
+| Reach primary destinations from across the site. | [Main Navigation](./?path=/docs/components-navigation-main--docs) |
+| See the current page’s ancestors and return to them. | [Breadcrumbs](./?path=/docs/components-navigation-breadcrumbs--docs) |
 
 ### Choose between Jump Menu and Section Navigation
 
 | Need | Component |
 | --- | --- |
-| Jump to headings on the current page. | Jump Menu, list layout |
-| Jump between the sections of one long page made of components | Jump Menu, bar layout |
+| Jump to headings on the current page. | [Jump Menu](./?path=/docs/components-navigation-jump-menu--docs), list layout |
+| Jump between the sections of a long page made of components. | [Jump Menu](./?path=/docs/components-navigation-jump-menu--docs), bar layout |
 | Browse pages and branches in the current site section. | Section Navigation |
 
 ## Anatomy & composition

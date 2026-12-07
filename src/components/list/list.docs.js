@@ -21,19 +21,22 @@ List groups related items in a semantic ordered or unordered list.
 
 - Use Detail List for labelled facts such as hours, address, and phone number.
 - Use Table when readers compare items against the same set of column headings.
+- Use Text for a list within a longer field of formatted prose.
 - Use Process List for steps with their own headings or dates, or Accordion for expandable sections.
 
 ### Choose between Process List, List and Accordion
 
 | Need | Component |
 | --- | --- |
-| Explain a sequence with individual headings or dates. | Process List |
-| Group short items with simple numbers or bullets. | List |
-| Let readers expand sections independently. | Accordion |
+| Explain a sequence with step headings or dates. | [Process List](./?path=/docs/components-process-list--docs) |
+| Group short items in an ordered or unordered list. | List |
+| Let readers expand related sections with their own headings. | [Accordion](./?path=/docs/components-accordion--docs) |
 
 ## Anatomy & composition
 
 Pass strings or item objects containing content. An item can supply a list of children under its \`children.items\` key. Use the \`list__content\` slot for composed list items.
+
+Rendered item content and the \`list__content\` slot keep their own formatting.
 
 ## Variants
 

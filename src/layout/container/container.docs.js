@@ -26,6 +26,8 @@ Container sets the width, theme, and spacing for a page section. Use Cast Iron f
 
 The outer wrapper contains a prefix, an inner wrapper, and a suffix. The inner wrapper holds an optional introduction and the \`container__content\` block. Override \`container__intro__link\` to provide a custom introduction link. A CSS layer paints the optional texture behind the content.
 
+Pass introduction markup and composed slots with their own formatting. Use Text to apply prose styles.
+
 ## Variants
 
 Choose \`narrow\`, \`content\`, \`wide\`, or \`full\` for width and \`left\`, \`center\`, or \`right\` for alignment. \`full\` fills the available width. The \`inline\` layout puts the introduction next to the content at the medium container breakpoint. \`contained\` paints the inner wrapper and adds inset padding. Spacing ranges from \`none\` to \`four\`. A \`-top\` or \`-bottom\` suffix applies the multiplier to that edge and leaves normal padding on the other edge.

@@ -1,0 +1,21 @@
+.sb-pattern-guide :not(pre) > code {
+  overflow-wrap: anywhere;
+  white-space: normal;
+}
+
+.sb-pattern-canvas {
+  margin-block: 1rem 1.5rem;
+
+  select {
+    min-block-size: 1.75rem;
+    margin-inline-start: 0.25rem;
+  }
+
+  iframe {
+    display: block;
+    box-sizing: border-box;
+    inline-size: 100%;
+    margin-block-start: 0.5rem;
+    border: 1px solid color-mix(in srgb, currentcolor 30%, transparent);
+  }
+}

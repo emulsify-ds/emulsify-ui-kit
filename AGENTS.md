@@ -118,6 +118,7 @@ Start new components with `npm run new:component -- <name>`. Nested names such a
 - When folding stories into controls, keep existing Percy snapshot names and add a11y variant scans for the former views. The standard dark audit covers views that only changed the theme variation.
 - The preview loads `once()` for Drupal behaviors and the copy helper for Base token stories. A native button with `class="js-copy-trigger"` and `data-usage` containing the code snippet enables copying and status feedback.
 - Examples → Sections renders the Twig recipes from `src/storybook/examples/sections/` and displays the same files with Vite's raw imports in Docs. Examples page templates live in `src/storybook/examples/pages/`. Build both from public component IDs and layout paths. The example files stay in Storybook and outside the install manifest.
+- Guides → Patterns documents how to combine components for notifications, disclosures, empty states, and listing pages. Keep the pattern pages in `src/storybook/guides/patterns/` and use existing story IDs for their light and dark previews.
 
 ### Interface theme
 

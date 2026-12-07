@@ -25,9 +25,9 @@ Process List presents a sequence of steps or milestones. Each step can have its 
 
 | Need | Component |
 | --- | --- |
-| Explain a sequence with individual headings or dates. | Process List |
-| Group short items with simple numbers or bullets. | List |
-| Let readers expand sections independently. | Accordion |
+| Explain a sequence with step headings or dates. | Process List |
+| Group short items in an ordered or unordered list. | [List](./?path=/docs/components-list--docs) |
+| Let readers expand related sections with their own headings. | [Accordion](./?path=/docs/components-accordion--docs) |
 
 ## Anatomy & composition
 

@@ -28,9 +28,20 @@ Use Tabs when a tablist should select one panel at a time within the same conten
 - Use Tabs when readers should switch among panels in one content area.
 - Keep the content on the page when readers need it without opening a dialog.
 
+### Choose between Disclosure, Accordion, Tabs and Offcanvas
+
+| Need | Component |
+| --- | --- |
+| Expand one or a few short sections without their own headings, using native controls that work without JavaScript. | [Disclosure](./?path=/docs/components-disclosure--docs). A shared name lets one open at a time in supporting browsers. |
+| Expand related sections that each need a heading in the page outline. | [Accordion](./?path=/docs/components-accordion--docs). Offer Expand all when readers need it. |
+| Show one related panel at a time while keeping every label visible. | [Tabs](./?path=/docs/components-tabs--docs) |
+| Open supporting content in a named pane or modal dialog. | Offcanvas |
+
 ## Anatomy & composition
 
 The component contains a CTA trigger and a native dialog. The heading names the dialog and wraps beside the close button, which stays at the top inline end. The body scrolls between the header and an optional footer. In left and right panes, the footer sits at the bottom of the viewport.
+
+Supply rendered phrasing content with its own formatting in \`offcanvas__trigger_content\`.
 
 ## Variants
 

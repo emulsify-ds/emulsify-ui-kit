@@ -30,6 +30,8 @@ Use Audio Player for an audio recording with a waveform, native audio fallback, 
 
 The responsive player contains either native video with ordered sources and optional WebVTT tracks or a titled iframe. Use \`video__media_content\` when your integration renders the player markup. A foreground preview adds a native play button over the player. Use \`video__placeholder_content\` to supply the preview artwork while keeping Video's play button. A visible caption or credit adds a figure caption below the player.
 
+Supply rendered player and preview artwork with their own formatting in the media and placeholder slots.
+
 ## Variants
 
 To generate the player from URLs, use \`video__type: 'html5'\` with \`video__sources\` or \`video__type: 'embed'\` with \`video__embed_url\`. Set \`video__aspect_ratio\` to \`16:9\` (the default), \`4:3\`, \`1:1\`, or \`9:16\` for either player. Native video fits within this frame and keeps its intrinsic proportions. Set \`video__preload\` to \`none\`, \`metadata\` (the default), or \`auto\` to hint how much data the browser should load for the generated native player.

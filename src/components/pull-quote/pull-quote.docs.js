@@ -27,6 +27,8 @@ Container supplies width, spacing, and theme around a figure. The figure holds a
 
 Pass the source URL in \`pull_quote__source_url\`. The component accepts relative, HTTP, and HTTPS URLs and puts an accepted value in the quote's \`cite\` attribute. Browsers do not display that attribute as a source link.
 
+Markup supplied as \`pull_quote__quote\` or in the quote, attribution, and image slots keeps its own formatting.
+
 ## Variants
 
 Choose Quote Mark for the default decorative opening mark or Bar for an inline-start rule. An optional Avatar sits beside the attribution and needs a caption. A Portrait appears above the quotation in a narrow container and sits beside it from the medium container breakpoint. It can appear without a caption.
