@@ -1,0 +1,225 @@
+$schema: https://git.drupalcode.org/project/drupal/-/raw/HEAD/core/assets/schemas/v1/metadata.schema.json
+name: Slider
+description: A carousel for a small set of related items.
+group: Components
+status: experimental
+libraryOverrides:
+  js:
+    slider.js:
+      attributes:
+        type: module
+  dependencies: [core/drupal, core/once]
+props:
+  type: object
+  properties:
+    slider__heading:
+      type: [string, 'null']
+      title: Heading
+      description: Optional heading that names the slider.
+      examples: ['From the archives']
+    slider__heading_level:
+      type: [integer, 'null']
+      title: Heading level
+      description: Semantic level of the slider heading.
+      enum: [2, 3, 4, 5, 6, null]
+      default: 2
+    slider__text:
+      type: [string, 'null']
+      title: Introduction
+      description: Optional text above the slides.
+      default: null
+    slider__label:
+      type: [string, 'null']
+      title: Slider label
+      description: Accessible name when the slider has no heading.
+      default: 'Slides'
+    slider__items:
+      type: [array, 'null']
+      title: Slides
+      description: Rendered content, such as other components; not formatted.
+      examples:
+        - - content: '<p>See the Earth from orbit.</p>'
+          - content: '<p>Explore landscapes photographed from the space station.</p>'
+      items:
+        type: object
+        required: [content]
+        properties:
+          content:
+            type: string
+            title: Slide content
+            description: Rendered content, such as other components; not formatted. Supply trusted markup.
+    slider__slides_per_view:
+      type: [integer, 'null']
+      title: Slides per view
+      description: Maximum visible slides on a wide slider. Narrower slider widths show one or two slides.
+      enum: [1, 2, 3, 4, 5, 6, null]
+      default: 3
+    slider__controls:
+      type: [string, 'null']
+      title: Slider controls
+      description: Place the previous and next buttons beside the slider or below it, or omit them.
+      enum: [none, inline, stacked, null]
+      default: inline
+    slider__pager:
+      type: [string, 'null']
+      title: Slider pager
+      description: Show a position fraction, a button for each slide, or no visible pager.
+      enum: [none, current-total, active-state, null]
+      default: none
+    slider__loop:
+      type: [boolean, 'null']
+      title: Loop
+      description: Wrap around the slider when there are enough slides to loop.
+      default: false
+    slider__autoplay:
+      type: [boolean, 'null']
+      title: Autoplay
+      description: Advance automatically when motion is allowed, with a pause control and holds for hover, focus, and hidden tabs.
+      default: false
+    slider__autoplay_delay:
+      type: [integer, 'null']
+      title: Autoplay delay
+      description: Milliseconds between automatic slide changes.
+      minimum: 1000
+      default: 5000
+    slider__previous_label:
+      type: [string, 'null']
+      title: Previous label
+      description: Accessible name of the previous-slide button.
+      default: 'Previous slide'
+    slider__next_label:
+      type: [string, 'null']
+      title: Next label
+      description: Accessible name of the next-slide button.
+      default: 'Next slide'
+    slider__pause_label:
+      type: [string, 'null']
+      title: Pause label
+      description: Accessible name of the button that pauses automatic rotation.
+      default: 'Pause automatic slide rotation'
+    slider__play_label:
+      type: [string, 'null']
+      title: Play label
+      description: Accessible name of the button that starts automatic rotation.
+      default: 'Start automatic slide rotation'
+    slider__slide_label:
+      type: [string, 'null']
+      title: Slide name
+      description: Accessible slide name with @index for the position and @total for the number of slides.
+      default: '@index of @total'
+    slider__pager_label:
+      type: [string, 'null']
+      title: Pager button label
+      description: Accessible name of an active-state pager button with @slide for the destination.
+      default: 'Go to slide @slide'
+    slider__status_label:
+      type: [string, 'null']
+      title: Slider status label
+      description: Live status after a slide change with @current for the position and @total for the number of slides.
+      default: 'Slide @current of @total'
+    slider__keyboard_label:
+      type: [string, 'null']
+      title: Slider keyboard label
+      description: Accessible name and instructions for the focusable slider viewport.
+      default: 'Slide navigation. Use left and right arrow keys to move between slides.'
+    slider__roledescription:
+      type: [string, 'null']
+      title: Carousel role description
+      description: Localized role description of the carousel region.
+      default: 'carousel'
+    slider__slide_roledescription:
+      type: [string, 'null']
+      title: Slide role description
+      description: Localized role description of each slide.
+      default: 'slide'
+    slider__width:
+      type: [string, 'null']
+      title: Width
+      description: Maximum width of the layout container.
+      enum: [narrow, content, wide, full, null]
+      default: wide
+    slider__theme:
+      type: [string, 'null']
+      title: Theme
+      description: Named theme. Omit both theme props to inherit the surrounding theme.
+      enum: [cast-iron, sea-salt, blue-plate, pilot-light, null]
+    slider__theme__variation:
+      type: [string, 'null']
+      title: Theme variation
+      description: Section theme variation. Omit to inherit.
+      enum: [light, dark, null]
+    slider__bg_color:
+      type: [boolean, 'null']
+      title: Background
+      description: Paint the section with the active theme background.
+      default: false
+    slider__spacing:
+      type: [string, 'null']
+      title: Spacing
+      description: Section padding multiplier. An edge variant applies that multiplier to the named edge, with normal padding on the opposite edge.
+      default: one
+      enum:
+        - none
+        - quarter
+        - half
+        - one
+        - two
+        - three
+        - four
+        - none-top
+        - quarter-top
+        - half-top
+        - one-top
+        - two-top
+        - three-top
+        - four-top
+        - none-bottom
+        - quarter-bottom
+        - half-bottom
+        - one-bottom
+        - two-bottom
+        - three-bottom
+        - four-bottom
+        - null
+    slider__id:
+      type: [string, 'null']
+      title: ID
+      description: Stable unique suffix for the section, heading, and slider controls.
+      pattern: '^\S+$'
+      default: null
+    slider__container__modifiers:
+      type: [array, 'null']
+      title: Container modifiers
+      description: BEM modifiers for the layout container.
+      items:
+        type: string
+      default: []
+    slider__blockname:
+      type: [string, 'null']
+      title: Parent block
+      description: Optional parent BEM block name.
+    slider__modifiers:
+      type: [array, 'null']
+      title: Modifiers
+      description: BEM modifiers for the slider wrapper.
+      items:
+        type: string
+    slider__additional_classes:
+      type: [array, 'null']
+      title: Classes
+      description: Additional classes for the slider wrapper.
+      items:
+        type: string
+    slider__base_class:
+      type: [string, 'null']
+      title: Base class
+      description: Optional BEM base class for the component.
+      default: slider
+    slider__attributes:
+      type: [object, 'null']
+      title: Attributes
+      description: Additional HTML attributes for the outer container.
+slots:
+  slider__slides_content:
+    title: Composed slides
+    description: Rendered content, such as other components; not formatted. Supply slides composed with the Slider slide partial.

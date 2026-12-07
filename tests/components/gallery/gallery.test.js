@@ -137,7 +137,8 @@ test('uses schema defaults and a specific accessible label without a heading', (
 
   expect(gallery.getAttribute('aria-label')).toBe('Camera collection');
   expect(gallery.hasAttribute('aria-labelledby')).toBe(false);
-  expect(gallery.dataset.galleryType).toBe(props.gallery__type.default);
+  expect(gallery.hasAttribute('data-gallery-type')).toBe(false);
+  expect(gallery.hasAttribute('aria-roledescription')).toBe(false);
   expect(gallery.dataset.galleryImageRatio).toBe(
     props.gallery__image_ratio.default,
   );
@@ -185,56 +186,5 @@ test('derives IDs from the heading and skips invalid image items', () => {
   expect(page.querySelectorAll('dialog')).toHaveLength(1);
   expect(page.querySelector('dialog').id).toBe(
     'gallery-camera-equipment-image-1',
-  );
-});
-
-test('composes a named carousel and derives the track ID from the gallery ID', () => {
-  const page = render({
-    gallery__type: 'slider',
-    gallery__id: 'equipment-carousel',
-    gallery__heading: 'Camera equipment',
-  });
-  const carousel = page.querySelector('.js-gallery');
-  const track = carousel.querySelector('.js-gallery__track');
-
-  expect(carousel.dataset.galleryType).toBe('slider');
-  expect(carousel.getAttribute('aria-roledescription')).toBe('carousel');
-  expect(carousel.getAttribute('aria-labelledby')).toBe(
-    'gallery-equipment-carousel-heading',
-  );
-  expect(track.id).toBe('gallery-equipment-carousel-track');
-  expect(
-    carousel.querySelector('.js-gallery__next').getAttribute('aria-controls'),
-  ).toBe(track.id);
-  expect(carousel.querySelector('dialog')).toBeNull();
-});
-
-test('uses the schema slider defaults and declares its module attachment', () => {
-  const page = render({ gallery__type: 'slider' });
-  const carousel = page.querySelector('.js-gallery');
-  const slider = carousel.querySelector('.js-gallery__slider');
-  const props = schema.props.properties;
-
-  expect(schema.libraryOverrides.js['gallery.js'].attributes.type).toBe(
-    'module',
-  );
-  expect(schema.libraryOverrides.dependencies).toEqual([
-    'core/drupal',
-    'core/once',
-  ]);
-  expect(carousel.getAttribute('aria-label')).toBe(
-    props.gallery__label.default,
-  );
-  expect(slider.dataset.gallerySlidesPerView).toBe(
-    String(props.gallery__slides_per_view.default),
-  );
-  expect(slider.dataset.galleryControls).toBe(props.gallery__controls.default);
-  expect(slider.dataset.galleryPager).toBe(props.gallery__pager.default);
-  expect(slider.dataset.galleryLoop).toBe(String(props.gallery__loop.default));
-  expect(slider.dataset.galleryAutoplay).toBe(
-    String(props.gallery__autoplay.default),
-  );
-  expect(slider.dataset.galleryAutoplayDelay).toBe(
-    String(props.gallery__autoplay_delay.default),
   );
 });

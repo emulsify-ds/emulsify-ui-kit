@@ -57,9 +57,9 @@ import WaveformPlayer from '@arraypress/waveform-player/no-autoinit';
 
 The behavior initializes through the static `js-audio-player` hook and restores the native player on unload or if initialization throws. The component's Integration section explains the dependency, asset build, and platform behavior. [Audio Player documentation](../src/components/audio-player/audio-player.docs.js)
 
-## Gallery and Swiper
+## Slider and Swiper
 
-Gallery declares `swiper: ^14.4.0` and imports Navigation, A11y, Autoplay, and Pagination from `swiper/modules`. In the kit build, Swiper 14.4.0 and the Gallery behavior emit one self-contained JavaScript file at `dist/js/gallery/gallery.js`. It measures about 96.3 kB minified and 28.7 kB gzipped. Bare Sass imports of `swiper/css` and `swiper/css/a11y` emit the package styles with Gallery's own rules in `dist/css/gallery/gallery.css` at about 11.6 kB minified and 2.6 kB gzipped. [Gallery documentation](../src/components/gallery/gallery.docs.js)
+Slider declares `swiper: ^14.4.0` and imports Navigation, A11y, Autoplay, and Pagination from `swiper/modules`. The kit build with Swiper 14.4.0 emits one self-contained JavaScript module at `dist/js/slider/slider.js`. It measures about 96.3 kB minified and 28.8 kB gzipped. Bare Sass imports of `swiper/css` and `swiper/css/a11y` emit the package styles with Slider's rules in `dist/css/slider/slider.css` at about 9.6 kB minified and 2.2 kB gzipped. [Slider documentation](../src/components/slider/slider.docs.js)
 
 When a bundle hoists package code to the top level, load it as a module. Classic script scope can collide with other component bundles. In Drupal SDC, set `libraryOverrides.js` to the deployed script path and give it `attributes: { type: module }`. Keep `core/drupal` and `core/once` as dependencies. In WordPress, enqueue the module after the behavior shim is available.
 
@@ -75,7 +75,7 @@ The build probe with Swiper 11.2.0 produced a self-contained bundle when one com
 
 Bare `@use 'swiper/css'` put the package CSS in the component's emitted stylesheet. `@use 'pkg:swiper/css'` failed to resolve with this configuration. Importing CSS from JavaScript produced a separate stylesheet at the `dist/` root. Attach that stylesheet explicitly in Drupal if you need that form. Storybook loads the extracted stylesheet in its own build.
 
-Inspect the consuming theme's asset paths. This kit's explicit structure configuration emits Twig and YAML under `dist/components/` and component assets under `dist/js/` and `dist/css/`. For a split build, assemble the deployed SDC with its built JavaScript and CSS beside its metadata. This resolves Gallery's relative module path and keeps Drupal's automatic stylesheet discovery working.
+Inspect the consuming theme's asset paths. This kit's explicit structure configuration emits Twig and YAML under `dist/components/` and component assets under `dist/js/` and `dist/css/`. For a split build, assemble the deployed SDC with its built JavaScript and CSS beside its metadata. This resolves Slider's relative module path and keeps Drupal's automatic stylesheet discovery working.
 
 ## Change or remove a package
 

@@ -9,19 +9,23 @@ export default {
     component: `
 ## Overview
 
-Gallery presents a collection of images. Use Media Box for a single image or video that needs its own introduction and caption.
+Gallery presents related images in a thumbnail grid. Readers can open each image in a larger view.
 
 ### When to use
 
-- Show several images on the same subject, such as views of a venue.
-- Use the grid to let readers scan thumbnails and open a larger image.
-- Use the slider when readers should move through the images within one row.
+- Show several images of one subject, such as photographs of a venue.
+- Let readers scan thumbnails and open images with their captions and credits.
 
 ### When not to use
 
 - Use Media Box for one image or video with its own introduction and caption.
-- Use Teaser in a Grid when each item previews and links to a separate destination.
-- Use Table when readers need to compare data about the items.
+- Use Teaser in a Grid when each item links to a separate destination.
+
+### Choose between Slider, Gallery and Grid
+
+- **Slider** displays a small set of related items one view at a time.
+- **Gallery** provides a thumbnail grid with larger views for an image collection.
+- **Grid** shows every item at once and usually makes the collection easier to browse.
 
 ## Anatomy & composition
 
@@ -29,25 +33,20 @@ Gallery places its optional heading and introduction in a Container. Its Grid ho
 
 ## Variants
 
-Choose the Grid for a collection readers can scan at a glance. Set \`gallery__columns\` to the maximum number of columns. The image ratio controls thumbnail cropping. The image in the modal keeps its original proportions.
-
-Choose the Slider when the collection should take up one row. It shows one image on narrow layouts, up to two from the medium breakpoint, and up to \`gallery__slides_per_view\` from the large breakpoint. Choose inline or stacked arrows, a numeric fraction, or a row of slide buttons. The arrows and pager can also be omitted. Loop and autoplay are optional.
+Set \`gallery__columns\` to the maximum number of columns. The image ratio controls thumbnail cropping. The image in the modal keeps its original proportions.
 
 ## Accessibility
 
 Use a descriptive heading, or supply \`gallery__label\` when the heading is omitted. Supply distinct alternative text for each photograph. It helps identify the thumbnail button and names the modal.
 
-With focus in the Slider, use the left and right arrow keys. When there are no arrow or slide buttons, the viewport is the tab stop. The available arrow takes focus if the focused arrow becomes disabled at an end. A status announcement follows manual movement. Off-screen slides are inert.
-
-Autoplay pauses on hover, during focus anywhere in the slider, and while the tab is hidden. Use its playback button to turn rotation off. Under reduced motion, slide changes are immediate and autoplay is off. Without JavaScript, the Grid displays the larger images and captions inline, and the Slider is a native scroll-snapping row.
+Gallery uses Offcanvas for the larger views. With JavaScript disabled, the larger images and captions remain available inline.
 
 ### Testing checklist
 
-- Open a thumbnail with Enter or Space and close the modal with Escape. Focus returns to the thumbnail.
+- Open a thumbnail with Enter or Space. Close the modal with Escape and confirm focus returns to the thumbnail.
 - Check names, focus indicators, and controls in both theme variations.
-- Check the modal at 400% zoom and verify that its image, caption, and credit remain reachable.
-- Move through the slider with its arrows, slide buttons, and keyboard. Check the end controls, focus handoff, and announcements with each pager.
-- Check the autoplay holds, reduced motion, and both layouts with JavaScript disabled.
+- At 400% zoom, verify the larger image, caption, and credit remain reachable.
+- Disable JavaScript and check the inline images and captions.
 
 ## Content guidelines
 
@@ -57,11 +56,9 @@ Choose a single subject per gallery. Write alternative text that describes what 
 
 Supply a stable, page-unique \`gallery__id\` and an array of image data in \`gallery__items\`. Each item needs \`image__src\` and \`image__alt\`. Supply thumbnail fields when you have a separate lightweight image. The image fields provide the thumbnail fallback.
 
-The CLI installs \`swiper\` with the range \`^14.4.0\`. The tested Swiper 14.4.0 build bundles Navigation, A11y, Autoplay, and Pagination in the Gallery module. With Emulsify Core 4.5.2, the module is 96.3 kB minified and 28.7 kB gzipped. Build the component stylesheet to include Swiper's CSS.
-
 ### Drupal
 
-Prepare the item maps from the media fields, translate any custom labels, and pass a plain attribute map. Gallery's SDC library loads \`gallery.js\` as a module and declares \`core/drupal\` and \`core/once\`. When the starter builds assets into separate \`dist/js\` and \`dist/css\` trees, deploy the built \`gallery.js\` and \`gallery.css\` beside \`gallery.component.yml\` in the installed theme. This lets Drupal resolve the module path and discover the component stylesheet.
+Prepare the item maps from the media fields, translate any custom labels, and pass a plain attribute map. The Offcanvas SDC library powers the larger views.
 
 \`\`\`twig
 {{ include('emulsify-ui-kit:gallery', {
@@ -74,7 +71,7 @@ Prepare the item maps from the media fields, translate any custom labels, and pa
 
 ### WordPress
 
-Prepare the same item maps in PHP from the media attachments and pass them to Timber. Use the ID for the installed theme. Enqueue the built \`gallery.js\` with \`wp_enqueue_script_module()\` after the Emulsify behavior shim is available. Load Offcanvas's behavior for the larger views.
+Prepare the same item maps in PHP from the media attachments and pass them to Timber. Use the ID for the installed theme. Load Offcanvas's behavior for the larger views.
 
 \`\`\`twig
 {{ include('my_theme:gallery', {
@@ -86,7 +83,7 @@ Prepare the same item maps in PHP from the media attachments and pass them to Ti
 
 ## Theming
 
-Use the section width, spacing, background, theme, and variation props to place the gallery. Set \`--offcanvas-modal-width\` locally to adjust the larger view, or \`--gallery-gap\` to change the spacing between slides.
+Use the section width, spacing, background, theme, and variation props to place the gallery. Set \`--offcanvas-modal-width\` locally to adjust the larger view.
 
 ${componentStyling('gallery')}
 

@@ -19,6 +19,12 @@ Use the placement mixins \`grid-tracks()\` and \`grid-column()\` when distinct p
 - Use the Base placement mixins when distinct parts need individual spans or starting tracks.
 - Use Table when each row and column has a shared meaning readers use to compare data.
 
+### Choose between Slider, Gallery and Grid
+
+- **Slider** displays a small set of related items one view at a time.
+- **Gallery** provides a thumbnail grid with larger views for an image collection.
+- **Grid** shows every item at once and usually makes the collection easier to browse.
+
 ## Anatomy & composition
 
 The wrapper establishes a query container. The inner grid contains one item

@@ -570,8 +570,7 @@
         {
           "name": "gallery",
           "structure": "components",
-          "dependency": ["cta", "icon", "image", "media-box", "offcanvas"],
-          "npmDependencies": { "swiper": "^14.4.0" }
+          "dependency": ["icon", "image", "media-box", "offcanvas"]
         },
         {
           "name": "header",
@@ -691,6 +690,12 @@
           "name": "resource-list",
           "structure": "components",
           "dependency": ["heading"]
+        },
+        {
+          "name": "slider",
+          "structure": "components",
+          "dependency": ["cta", "icon"],
+          "npmDependencies": { "swiper": "^14.4.0" }
         },
         {
           "name": "stats-group",

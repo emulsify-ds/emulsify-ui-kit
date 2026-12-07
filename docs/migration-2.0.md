@@ -291,6 +291,19 @@ Every declared slot also accepts a variable with the slot's name. Pass custom ma
 | Social Navigation | `items` | `social__items` |
 | Search | `search_form` | `search__form_content` |
 
+### Gallery and Slider
+
+Gallery always renders a grid. Remove `gallery__type` for grid callers and update any custom selectors that qualify the grid with `[data-gallery-type="grid"]`. The grid keeps `gallery__columns`, `gallery__image_ratio`, image sizing, and larger views.
+
+For callers that previously used `gallery__type: 'slider'`, install Slider and use its SDC ID. Rename the shared section and BEM inputs, the heading and introduction, and the following slider settings from `gallery__` to `slider__`.
+
+- `slides_per_view`, `controls`, `pager`, `loop`, `autoplay`, and `autoplay_delay`
+- `label`, `previous_label`, `next_label`, `pause_label`, `play_label`, `slide_label`, `pager_label`, `status_label`, and `keyboard_label`
+
+Render the old image data through Image or Media Box and pass each result as `{ content: rendered_markup }` in `slider__items`. Set crop, sizing, and loading on the slide content. Slider uses “Slides” as its accessible name when the heading is omitted. Supply `slider__roledescription` and `slider__slide_roledescription` to translate the role descriptions.
+
+Update overrides for the old carousel selectors to the `slider__*` BEM classes, `js-slider__*` behavior hooks, and `data-slider-*` attributes. Use `--slider-gap` for the slide gap. Replace `gallery.js` with the Slider module and update references to its behavior registration or once key to `emulsifySlider` and `emulsify-slider`.
+
 ### New components
 
 - **Hero** presents a page introduction with optional media and up to two calls to action. [Hero props](#hero)
@@ -298,7 +311,8 @@ Every declared slot also accepts a variable with the slot's name. Pass custom ma
 - **Detail List** groups labels and values in a description list, with optional decorative icons. Pass facts in `detail_list__items` and follow-up content in `detail_list__suffix_content`. Use the shared container props for the section.
 - **Resource List** groups plain resource links and optional dates under a section heading. Set the heading level with `resource_list__heading_level`. File type and size are part of each link’s name.
 - **Aside** adds a compact list of supporting facts and up to two CTAs inside an existing layout. Set `aside__label` to distinguish complementary landmarks. Use `aside__list_content` to replace the list while keeping the CTAs.
-- **Gallery** is new in 2.0. It presents image collections as a grid with larger views or as a slider. The CLI installs `swiper` when Gallery is selected. Build `gallery.js` and load it as a module. [Gallery](../src/components/gallery/gallery.docs.js)
+- **Gallery** is new in 2.0. It presents image collections as a thumbnail grid with larger views powered by Offcanvas. [Gallery](../src/components/gallery/gallery.docs.js)
+- **Slider** is experimental in 2.0. It presents rendered items in one row with optional arrows, pager, loop, and autoplay. The CLI installs `swiper` with Slider. Build and load `slider.js` as a module. [Slider](../src/components/slider/slider.docs.js)
 - **Disclosure** is experimental in 2.0. Use its native `details` and `summary` for optional help, a Show More excerpt, or a few short sections without their own headings. A shared name lets one open at a time in supporting browsers. Pass trusted prose through `disclosure__content` and `disclosure__excerpt` for Text formatting. Pass rendered components through `disclosure__body_content` to preserve their styles. [Disclosure](../src/components/disclosure/disclosure.docs.js)
 - **Footer** is experimental in 2.0. Place it after the main landmark for site branding, grouped navigation, social links, legal information, and an optional parent organization. Use the row or columns layout and supply normalized link groups through `footer__menus`. Basic and Home now use Footer in place of their Storybook-only partial. [Footer](../src/components/footer/footer.docs.js)
 - **Section Navigation** is experimental in 2.0. Install `navigation/section` and pass a normalized tree in `section__items`. The landmark shows up to three levels, identifies the current page, and switches to a disclosure in narrow containers. The current branch starts open, and readers can expand other branches. [Section Navigation](../src/components/navigation/section/section.docs.js)

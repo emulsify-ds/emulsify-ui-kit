@@ -96,7 +96,7 @@ Start new components with `npm run new:component -- <name>`. Nested names such a
 
 - Declare packages on component entries and match the effective range in the root `package.json` dependencies. Name each package in the component's Integration section. The contract limits a runtime package to one importing component directory.
 - When install directories nest, declare the package on each applicable component entry. The CLI follows component dependencies. Audio Player declares `@arraypress/waveform-player` and demonstrates the package contract.
-- Load package bundles as modules when the build hoists names to the top level. Gallery's `libraryOverrides` sets `type: module` on `gallery.js` for Drupal. Enqueue the built module in WordPress after loading the behavior shim.
+- Load package bundles as modules when the build hoists names to the top level. Slider's `libraryOverrides` sets `type: module` on `slider.js` for Drupal. Enqueue the built module in WordPress after loading the behavior shim.
 - Installed stories, docs, and tests can import local files, Emulsify Core, and packages their component declares. Tests can also import Node built-ins. Keep Base and Layout runtime imports local. Shared helpers can import Emulsify Core.
 - Follow the installation, review, and build instructions in the [component npm package guide](docs/component-npm-packages.md).
 
@@ -275,6 +275,8 @@ Use [Process List](src/components/process-list/process-list.docs.js) to give num
 Teaser places its primary destination on the heading. Use `teaser__file` and `teaser__links` for independent actions. Navigation is the only preset that stretches its heading link to the entire card, and its heading is its sole interactive element.
 
 Teaser styles work in both layouts. Postcard cuts plain photos on its inverse surface and Spotlight overlaps plain photos with its raised panel. Publication covers, captioned or credited images, and composed media retain their full edges. For events, pass a machine-readable `datetime` and a full localized `label` in `teaser__date`.
+
+Use [Slider](src/components/slider/slider.docs.js) for a short collection of rendered items in one row. The integration supplies each slide's media, Teaser, or other content. Use [Gallery](src/components/gallery/gallery.docs.js) for image thumbnails with larger views and Grid to show an entire collection at once.
 
 Compose search results and filtered collections with a filter form that has an explicit Apply button, Tags in its removable style for applied filters, results such as a Grid of Teasers, and Pager. Build each removal URL in the integration and announce the new count after AJAX replaces the results.
 

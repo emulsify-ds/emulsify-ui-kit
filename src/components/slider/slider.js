@@ -1,19 +1,20 @@
 /**
- * @file Enhances .js-gallery sliders with Swiper using the js-gallery__*
+ * @file Enhances .js-slider sliders with Swiper using the js-slider__*
  * viewport, track, slide, navigation, pager, status, and autoplay hooks.
- * Reads data-gallery-* settings and tracks initialization, static content,
+ * Reads data-slider-* settings and tracks initialization, static content,
  * readiness, keyboard focus, and the user's autoplay choice on the elements.
- * Arrow keys operate the focused slider. Controls hand off focus at the ends,
- * and a status region announces settled slides when autoplay is stopped.
- * Drupal.behaviors.emulsifyGallery uses the emulsify-gallery once key and
+ * Arrow keys operate the focused slider controls and viewport. Slides keep
+ * their own keyboard input. Controls hand off focus at the ends, and a status
+ * region announces settled slides when autoplay is stopped.
+ * Drupal.behaviors.emulsifySlider uses the emulsify-slider once key and
  * unloads Swiper, listeners, timers, and enhanced state on detach.
  */
 
 import Swiper from 'swiper';
 import { A11y, Autoplay, Navigation, Pagination } from 'swiper/modules';
 
-const gallerySelector = '.js-gallery';
-const onceKey = 'emulsify-gallery';
+const sliderSelector = '.js-slider';
+const onceKey = 'emulsify-slider';
 const teardown = new WeakMap();
 
 /**
@@ -22,17 +23,9 @@ const teardown = new WeakMap();
  * @returns {Element[]} Slider roots to process.
  */
 function rootsIn(context) {
-  const roots = [...context.querySelectorAll(gallerySelector)];
-  if (context.matches?.(gallerySelector)) roots.unshift(context);
-  return roots.filter(
-    /**
-     * Limits attachment to the slider type.
-     *
-     * @param {HTMLElement} root - Gallery root in the affected subtree.
-     * @returns {boolean} Whether the gallery has a slider to enhance.
-     */
-    (root) => root.dataset.galleryType === 'slider',
-  );
+  const roots = [...context.querySelectorAll(sliderSelector)];
+  if (context.matches?.(sliderSelector)) roots.unshift(context);
+  return roots;
 }
 
 /**
@@ -43,7 +36,7 @@ function rootsIn(context) {
 function readGap(slider) {
   const probe = document.createElement('div');
   probe.style.cssText =
-    'position:absolute;visibility:hidden;block-size:0;inline-size:var(--gallery-gap)';
+    'position:absolute;visibility:hidden;block-size:0;inline-size:var(--slider-gap)';
   slider.append(probe);
   const pixels = probe.getBoundingClientRect().width;
   probe.remove();
@@ -86,23 +79,23 @@ function syncArrows(swiper, previous, next, lastFocused) {
 }
 
 /**
- * Creates one native pager button per image, including slides sharing a snap.
+ * Creates one native pager button per slide, including slides sharing a snap.
  * @param {HTMLElement} pager - Active-state pager.
- * @param {number} total - Number of images.
+ * @param {number} total - Number of slides.
  * @param {string} trackId - Track ID used by the controls.
- * @returns {HTMLButtonElement[]} Buttons in image order.
+ * @returns {HTMLButtonElement[]} Buttons in slide order.
  */
 function createDots(pager, total, trackId) {
   const buttons = [];
   for (let index = 0; index < total; index += 1) {
     const button = document.createElement('button');
     button.type = 'button';
-    button.className = pager.dataset.galleryDotClass;
-    button.dataset.gallerySlide = String(index);
+    button.className = pager.dataset.sliderDotClass;
+    button.dataset.sliderSlide = String(index);
     button.setAttribute('aria-controls', trackId);
     button.setAttribute(
       'aria-label',
-      pager.dataset.galleryPagerLabel.replaceAll('@slide', String(index + 1)),
+      pager.dataset.sliderPagerLabel.replaceAll('@slide', String(index + 1)),
     );
     buttons.push(button);
   }
@@ -136,54 +129,83 @@ function syncSlides(swiper) {
 }
 
 /**
- * Enhances an image slider while retaining its native scroll fallback on unload.
- * @param {HTMLElement} root - Gallery component root.
+ * Makes a scrollable viewport reachable by keyboard when it has no controls.
+ * @param {HTMLElement} viewport - Scroll container.
+ * @param {boolean} focusable - Whether the viewport needs a tab stop.
+ * @param {string} label - Localized scroll instructions.
+ */
+function setViewportTarget(viewport, focusable, label) {
+  if (focusable) {
+    viewport.tabIndex = 0;
+    viewport.setAttribute('role', 'group');
+    viewport.setAttribute('aria-label', label);
+  } else {
+    viewport.removeAttribute('tabindex');
+    viewport.removeAttribute('role');
+    viewport.removeAttribute('aria-label');
+  }
+}
+
+/**
+ * Enhances a slider while retaining its native scroll fallback on unload.
+ * @param {HTMLElement} root - Slider component root.
  */
 function enhance(root) {
-  const slider = root.querySelector('.js-gallery__slider');
-  const viewport = slider?.querySelector('.js-gallery__viewport');
-  const track = viewport?.querySelector('.js-gallery__track');
+  const slider = root.querySelector('.js-slider__slider');
+  const viewport = slider?.querySelector('.js-slider__viewport');
+  const track = viewport?.querySelector('.js-slider__track');
   if (!track) return;
 
-  const slides = [...track.children];
+  const slides = [...track.querySelectorAll(':scope > .js-slider__slide')];
+  const keyboardLabel = slider.dataset.sliderKeyboardLabel;
   if (slides.length < 2) {
-    slider.setAttribute('data-gallery-static', '');
+    slider.setAttribute('data-slider-static', '');
+    // The server leaves a tab stop on composed tracks whose count is unknown.
+    if (viewport.hasAttribute('tabindex')) {
+      setViewportTarget(viewport, false, keyboardLabel);
+      teardown.set(
+        root,
+        /** Restores the composed track's initial scroll fallback. */
+        () => {
+          setViewportTarget(viewport, true, keyboardLabel);
+        },
+      );
+    }
     return;
   }
 
-  const previous = slider.querySelector('.js-gallery__previous');
-  const next = slider.querySelector('.js-gallery__next');
-  const toggle = slider.querySelector('.js-gallery__toggle');
-  const pager = slider.querySelector('.js-gallery__pager');
-  const status = slider.querySelector('.js-gallery__status');
+  const previous = slider.querySelector('.js-slider__previous');
+  const next = slider.querySelector('.js-slider__next');
+  const toggle = slider.querySelector('.js-slider__toggle');
+  const pager = slider.querySelector('.js-slider__pager');
+  const status = slider.querySelector('.js-slider__status');
   const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
   const listener = new AbortController();
   const { signal } = listener;
   const dots =
-    pager && slider.dataset.galleryPager === 'active-state'
+    pager && slider.dataset.sliderPager === 'active-state'
       ? createDots(pager, slides.length, track.id)
       : [];
-  const fraction = pager && slider.dataset.galleryPager === 'current-total';
+  const fraction = pager && slider.dataset.sliderPager === 'current-total';
 
   let selectedDot = null;
   let lastFocused = null;
   let hovered =
-    getComputedStyle(slider).getPropertyValue('--gallery-hovered').trim() ===
+    getComputedStyle(slider).getPropertyValue('--slider-hovered').trim() ===
     'true';
-  let autoplayWanted = slider.dataset.galleryAutoplay === 'true';
+  let autoplayWanted = slider.dataset.sliderAutoplay === 'true';
   let announcementTimer;
 
-  slider.setAttribute('data-gallery-initializing', '');
+  slider.setAttribute('data-slider-initializing', '');
   const swiper = new Swiper(viewport, {
     modules: [Navigation, A11y, Autoplay, Pagination],
     init: false,
     slidesPerView: 'auto',
     spaceBetween: readGap(slider),
     speed: motion.matches ? 0 : 400,
-    loop: slider.dataset.galleryLoop === 'true',
+    loop: slider.dataset.sliderLoop === 'true',
     watchOverflow: true,
     watchSlidesProgress: true,
-    lazyPreloadPrevNext: 1,
     navigation:
       previous && next
         ? { prevEl: previous, nextEl: next, addIcons: false }
@@ -192,10 +214,10 @@ function enhance(root) {
       ? {
           el: pager,
           type: 'fraction',
-          currentClass: 'js-gallery__fraction-current',
-          totalClass: 'js-gallery__fraction-total',
-          lockClass: 'gallery__pager--locked',
-          modifierClass: 'gallery__pager--',
+          currentClass: 'js-slider__fraction-current',
+          totalClass: 'js-slider__fraction-total',
+          lockClass: 'slider__pager--locked',
+          modifierClass: 'slider__pager--',
           /**
            * Renders the visible numeric fraction. The separate status announces slides.
            * @param {string} currentClass - Class for Swiper's current count.
@@ -210,7 +232,7 @@ function enhance(root) {
     autoplay: {
       // This behavior starts autoplay so only one listener handles the holds.
       enabled: false,
-      delay: Number(slider.dataset.galleryAutoplayDelay),
+      delay: Number(slider.dataset.sliderAutoplayDelay),
       disableOnInteraction: false,
       pauseOnMouseEnter: false,
       waitForTransition: false,
@@ -244,7 +266,7 @@ function enhance(root) {
       !document.hidden &&
       !slider.contains(document.activeElement);
     toggle.hidden = !runnable;
-    toggle.dataset.galleryPlaying = String(autoplayWanted);
+    toggle.dataset.sliderPlaying = String(autoplayWanted);
     if (playing && !swiper.autoplay.running) swiper.autoplay.start();
     else if (!playing && swiper.autoplay.running) swiper.autoplay.stop();
     status.setAttribute('aria-live', playing ? 'off' : 'polite');
@@ -257,16 +279,8 @@ function enhance(root) {
     syncArrows(swiper, previous, next, lastFocused);
     if (pager) pager.hidden = swiper.isLocked;
     const target = !swiper.isLocked && !previous && dots.length === 0;
-    viewport.toggleAttribute('data-gallery-keyboard-target', target);
-    if (target) {
-      viewport.tabIndex = 0;
-      viewport.setAttribute('role', 'group');
-      viewport.setAttribute('aria-label', slider.dataset.galleryKeyboardLabel);
-    } else {
-      viewport.removeAttribute('tabindex');
-      viewport.removeAttribute('role');
-      viewport.removeAttribute('aria-label');
-    }
+    viewport.toggleAttribute('data-slider-keyboard-target', target);
+    setViewportTarget(viewport, target, keyboardLabel);
     syncDots(dots, selectedDot ?? swiper.realIndex);
     syncSlides(swiper);
     syncAutoplay();
@@ -279,7 +293,7 @@ function enhance(root) {
     clearTimeout(announcementTimer);
     if (swiper.autoplay.running) return;
     const slide = (selectedDot ?? swiper.realIndex) + 1;
-    const message = slider.dataset.galleryStatusLabel
+    const message = slider.dataset.sliderStatusLabel
       .replaceAll('@current', String(slide))
       .replaceAll('@total', String(slides.length));
     if (status.textContent !== message) status.textContent = message;
@@ -306,14 +320,15 @@ function enhance(root) {
    * @param {MouseEvent} event - Click within the slider.
    */
   function onClick(event) {
-    if (event.target.closest('.js-gallery__toggle') === toggle && toggle) {
+    if (track.contains(event.target)) return;
+    if (event.target.closest('.js-slider__toggle') === toggle && toggle) {
       autoplayWanted = !autoplayWanted;
       syncAutoplay();
       return;
     }
-    const dot = event.target.closest('.js-gallery__dot');
+    const dot = event.target.closest('.js-slider__dot');
     if (!dot || swiper.isLocked) return;
-    const index = Number(dot.dataset.gallerySlide);
+    const index = Number(dot.dataset.sliderSlide);
     if (swiper.params.loop) {
       swiper.slideToLoop(index);
     } else {
@@ -332,6 +347,7 @@ function enhance(root) {
     const left = event.key === 'ArrowLeft';
     if (
       swiper.isLocked ||
+      track.contains(event.target) ||
       event.defaultPrevented ||
       event.altKey ||
       event.ctrlKey ||
@@ -403,8 +419,8 @@ function enhance(root) {
   swiper.on('progress', syncSlides);
   swiper.init();
 
-  slider.setAttribute('data-gallery-ready', '');
-  slider.removeAttribute('data-gallery-initializing');
+  slider.setAttribute('data-slider-ready', '');
+  slider.removeAttribute('data-slider-initializing');
   syncControls();
   announce();
 
@@ -425,33 +441,31 @@ function enhance(root) {
       button.removeAttribute('aria-disabled');
       button.removeAttribute('tabindex');
     }
-    if (toggle) toggle.dataset.galleryPlaying = 'true';
+    if (toggle) toggle.dataset.sliderPlaying = 'true';
     if (pager) pager.replaceChildren();
     status.textContent = '';
     status.setAttribute('aria-live', 'polite');
-    viewport.removeAttribute('data-gallery-keyboard-target');
-    viewport.tabIndex = 0;
-    viewport.setAttribute('role', 'group');
-    viewport.setAttribute('aria-label', slider.dataset.galleryKeyboardLabel);
-    slider.removeAttribute('data-gallery-ready');
+    viewport.removeAttribute('data-slider-keyboard-target');
+    setViewportTarget(viewport, true, keyboardLabel);
+    slider.removeAttribute('data-slider-ready');
   }
 
   teardown.set(root, restore);
 }
 
 /**
- * Releases one Gallery's enhancement resources after an unload.
- * @param {HTMLElement} root - Gallery root returned by once.remove().
+ * Releases one Slider's enhancement resources after an unload.
+ * @param {HTMLElement} root - Slider root returned by once.remove().
  */
 function unload(root) {
   teardown.get(root)?.();
   teardown.delete(root);
   root
-    .querySelector('.js-gallery__slider')
-    ?.removeAttribute('data-gallery-static');
+    .querySelector('.js-slider__slider')
+    ?.removeAttribute('data-slider-static');
 }
 
-Drupal.behaviors.emulsifyGallery = {
+Drupal.behaviors.emulsifySlider = {
   /**
    * Enhances sliders once in the attached document or subtree.
    * @param {Document|DocumentFragment|Element} context - Attachment context.

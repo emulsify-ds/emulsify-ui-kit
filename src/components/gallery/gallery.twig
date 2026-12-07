@@ -6,24 +6,9 @@
  # - gallery__heading_level: Semantic level of the gallery heading.
  # - gallery__text: Optional text above the images.
  # - gallery__label: Accessible name when the gallery has no heading.
- # - gallery__type: Display the images as a grid or a slider.
  # - gallery__items: Images with optional responsive sources, thumbnails, captions, and credits.
- # - gallery__image_ratio: Crop thumbnails and slide images to an aspect ratio or retain their original proportions.
+ # - gallery__image_ratio: Crop thumbnails to an aspect ratio or retain their original proportions.
  # - gallery__columns: Maximum number of columns in the responsive grid.
- # - gallery__slides_per_view: Maximum visible slides on a wide slider. Narrower slider widths show one or two slides.
- # - gallery__controls: Place the previous and next buttons beside the slider or below it, or omit them.
- # - gallery__pager: Show a position fraction, a button for each slide, or no visible pager.
- # - gallery__loop: Wrap around the slider when there are enough images to loop.
- # - gallery__autoplay: Advance automatically when motion is allowed, with a pause control and holds for hover, focus, and hidden tabs.
- # - gallery__autoplay_delay: Milliseconds between automatic slide changes.
- # - gallery__previous_label: Accessible name of the previous-slide button.
- # - gallery__next_label: Accessible name of the next-slide button.
- # - gallery__pause_label: Accessible name of the button that pauses automatic rotation.
- # - gallery__play_label: Accessible name of the button that starts automatic rotation.
- # - gallery__slide_label: Accessible slide name with @index for the position and @total for the number of images.
- # - gallery__pager_label: Accessible name of an active-state pager button with @slide for the destination.
- # - gallery__status_label: Live status after a slide change with @current for the position and @total for the number of images.
- # - gallery__keyboard_label: Accessible name and instructions for the focusable slider viewport.
  # - gallery__open_label: Action text read before the thumbnail description.
  # - gallery__close_label: Label of the button that closes a larger view.
  # - gallery__width: Maximum width of the layout container.
@@ -41,7 +26,6 @@
  #}
 {% import '@base/_url.twig' as urls %}
 {% set gallery__base_class = gallery__base_class|default('gallery') %}
-{% set type = gallery__type == 'slider' ? 'slider' : 'grid' %}
 {% set heading = gallery__heading|default('')|trim %}
 {% set level = gallery__heading_level in [2, 3, 4, 5, 6] ? gallery__heading_level : 2 %}
 {% set label = gallery__label|default('Image gallery') %}
@@ -68,35 +52,12 @@
   {% set gallery__inner_attributes = {
     class: bem(gallery__base_class, gallery__modifiers, gallery__blockname, gallery__additional_classes|default([])|merge(gallery__blockname ? [gallery__base_class] : [])|merge(['js-gallery'])),
     role: 'group',
-    'aria-roledescription': type == 'slider' ? 'carousel' : null,
     'aria-labelledby': heading_id,
     'aria-label': heading_id ? null : label,
-    'data-gallery-type': type,
     'data-gallery-image-ratio': ratio,
   } %}
   <div {{ add_attributes(gallery__inner_attributes) }}>
-    {% if items and type == 'slider' %}
-      {{ include('@components/gallery/_gallery-slider.twig', {
-        gallery__base_class: gallery__base_class,
-        gallery__items: items,
-        gallery__width: width,
-        gallery__slides_per_view: gallery__slides_per_view,
-        gallery__controls: gallery__controls,
-        gallery__pager: gallery__pager,
-        gallery__loop: gallery__loop,
-        gallery__autoplay: gallery__autoplay,
-        gallery__autoplay_delay: gallery__autoplay_delay,
-        gallery__previous_label: gallery__previous_label,
-        gallery__next_label: gallery__next_label,
-        gallery__pause_label: gallery__pause_label,
-        gallery__play_label: gallery__play_label,
-        gallery__slide_label: gallery__slide_label,
-        gallery__pager_label: gallery__pager_label,
-        gallery__status_label: gallery__status_label,
-        gallery__keyboard_label: gallery__keyboard_label,
-        gallery_track_id: gallery_instance ~ '-track',
-      }, with_context: false) }}
-    {% elseif items %}
+    {% if items %}
       {{ include('@components/gallery/_gallery-grid.twig', {
         gallery__base_class: gallery__base_class,
         gallery__items: items,

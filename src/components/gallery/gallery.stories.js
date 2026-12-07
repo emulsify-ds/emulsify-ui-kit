@@ -11,7 +11,6 @@ import {
 import '../offcanvas/offcanvas.js';
 import schema from './gallery.component.yml';
 import docs from './gallery.docs.js';
-import './gallery.js';
 import template from './gallery.twig';
 
 const { properties } = schema.props;
@@ -22,21 +21,10 @@ const widthControls = createContainerWidthControls({
 const themeControls = createContainerThemeControls({
   componentName: 'Gallery',
 });
-const {
-  gallery__type,
-  gallery__image_ratio,
-  gallery__columns,
-  gallery__slides_per_view,
-  gallery__controls,
-  gallery__pager,
-  gallery__loop,
-  gallery__autoplay,
-  gallery__autoplay_delay,
-  ...fixture
-} = argsFromSchema(schema.props);
+const { gallery__image_ratio, gallery__columns, ...fixture } = argsFromSchema(
+  schema.props,
+);
 const appearance = { category: 'Appearance' };
-const behavior = { category: 'Behavior' };
-const sliderOnly = { arg: 'gallery__type', eq: 'slider' };
 const photoPath = './assets/images/example/gallery';
 const photoCredit =
   'Earth Science and Remote Sensing Unit, NASA Johnson Space Center';
@@ -118,13 +106,6 @@ export default {
     docs,
     percy: {
       waitForSelector: '.js-gallery [data-offcanvas-ready]',
-      additionalSnapshots: [
-        {
-          name: 'Components/Gallery: Slider',
-          args: { gallery__type: 'slider', gallery__pager: 'active-state' },
-          waitForSelector: '[data-gallery-ready]',
-        },
-      ],
     },
   },
   render: renderTwig(
@@ -150,27 +131,14 @@ export default {
       }),
   ),
   args: {
-    gallery__type,
     gallery__image_ratio,
     gallery__columns,
-    gallery__slides_per_view,
-    gallery__controls,
-    gallery__pager,
     ...themeControls.args,
     ...widthControls.args,
     imageCount: 6,
     showCaptions: true,
-    gallery__loop,
-    gallery__autoplay,
-    gallery__autoplay_delay,
   },
   argTypes: {
-    gallery__type: {
-      name: 'Gallery Type',
-      control: { type: 'select', labels: { grid: 'Grid', slider: 'Slider' } },
-      options: properties.gallery__type.enum.filter(Boolean),
-      table: appearance,
-    },
     gallery__image_ratio: {
       name: 'Gallery Image Ratio',
       control: { type: 'select', labels: { original: 'Original' } },
@@ -181,38 +149,6 @@ export default {
       name: 'Gallery Columns',
       control: 'select',
       options: properties.gallery__columns.enum.filter(Boolean),
-      if: { arg: 'gallery__type', eq: 'grid' },
-      table: appearance,
-    },
-    gallery__slides_per_view: {
-      name: 'Gallery Slides Per View',
-      control: 'select',
-      options: properties.gallery__slides_per_view.enum.filter(Boolean),
-      if: sliderOnly,
-      table: appearance,
-    },
-    gallery__controls: {
-      name: 'Gallery Slider Controls',
-      control: {
-        type: 'select',
-        labels: { none: 'None', inline: 'Inline', stacked: 'Stacked' },
-      },
-      options: properties.gallery__controls.enum.filter(Boolean),
-      if: sliderOnly,
-      table: appearance,
-    },
-    gallery__pager: {
-      name: 'Gallery Pager',
-      control: {
-        type: 'select',
-        labels: {
-          none: 'None',
-          'current-total': 'Current/Total',
-          'active-state': 'Active State',
-        },
-      },
-      options: properties.gallery__pager.enum.filter(Boolean),
-      if: sliderOnly,
       table: appearance,
     },
     ...themeControls.argTypes,
@@ -227,29 +163,6 @@ export default {
       description: 'Show image captions and photo credits.',
       control: 'boolean',
       table: { category: 'Content' },
-    },
-    gallery__loop: {
-      name: 'Gallery Loop',
-      control: 'boolean',
-      if: sliderOnly,
-      table: behavior,
-    },
-    gallery__autoplay: {
-      name: 'Gallery Autoplay',
-      control: 'boolean',
-      if: sliderOnly,
-      table: behavior,
-    },
-    gallery__autoplay_delay: {
-      name: 'Gallery Autoplay Delay',
-      description: 'Delay between slides, in milliseconds.',
-      control: {
-        type: 'number',
-        min: properties.gallery__autoplay_delay.minimum,
-        step: 500,
-      },
-      if: { arg: 'gallery__autoplay', truthy: true },
-      table: behavior,
     },
   },
 };
