@@ -251,10 +251,15 @@ test.each([true, false])(
     const secondTab = tabList.querySelectorAll('.js-tabs__tab')[1];
     const menuToggle = document.querySelector('.js-menu__toggle');
     const searchToggle = document.querySelector('.js-search__toggle');
-    expect(accordionToggle.hidden).toBe(true);
-    expect(accordionHeading.hidden).toBe(true);
+    expect(accordionToggle.hidden).toBe(false);
+    expect(accordionHeading.hidden).toBe(false);
     expect(staticHeading.hidden).toBe(false);
-    expect(tabList.hidden).toBe(true);
+    expect(accordionToggle.getAttribute('aria-expanded')).toBe('false');
+    expect(panelFor(accordionToggle).getAttribute('hidden')).toBe(
+      'until-found',
+    );
+    expect(tabList.hidden).toBe(false);
+    expect(panelFor(secondTab).getAttribute('hidden')).toBe('until-found');
     expect(menuToggle.hidden).toBe(true);
     expect(searchToggle.hidden).toBe(true);
 
@@ -270,7 +275,7 @@ test.each([true, false])(
 
     expect(accordionToggle.hidden).toBe(false);
     expect(accordionHeading.hidden).toBe(false);
-    expect(staticHeading.hidden).toBe(true);
+    expect(staticHeading.hidden).toBe(false);
     expect(tabList.hidden).toBe(false);
     expect(menuToggle.hidden).toBe(false);
     expect(searchToggle.hidden).toBe(false);

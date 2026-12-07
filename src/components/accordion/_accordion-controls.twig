@@ -1,5 +1,5 @@
 {#
- # Renders the paired bulk actions, hidden until the behavior attaches.
+ # Renders the paired bulk actions for the initially collapsed panels.
  # Props:
  # - accordion__base_class: Base class for the controls group and its CTAs.
  # - accordion__controls_label: Accessible name for the group.
@@ -13,7 +13,7 @@
   role: 'group',
   'aria-label': accordion__controls_label|default('Accordion controls'),
 } %}
-<div {{ add_attributes(accordion__controls_attributes) }} hidden>
+<div {{ add_attributes(accordion__controls_attributes) }}>
   {{ include('emulsify-ui-kit:cta', {
     cta__element: 'button',
     cta__button_type: 'button',
@@ -21,7 +21,7 @@
     cta__blockname: accordion__base_class ~ '__controls',
     cta__modifiers: ['clean'],
     cta__additional_classes: ['js-accordion__bulk'],
-    cta__attributes: { 'data-accordion-bulk': 'expand' },
+    cta__attributes: { 'data-accordion-bulk': 'expand', 'aria-disabled': 'false' },
   }, with_context: false) }}
   {{ include('emulsify-ui-kit:cta', {
     cta__element: 'button',
@@ -30,6 +30,6 @@
     cta__blockname: accordion__base_class ~ '__controls',
     cta__modifiers: ['clean'],
     cta__additional_classes: ['js-accordion__bulk'],
-    cta__attributes: { 'data-accordion-bulk': 'collapse' },
+    cta__attributes: { 'data-accordion-bulk': 'collapse', 'aria-disabled': 'true' },
   }, with_context: false) }}
 </div>

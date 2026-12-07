@@ -1,12 +1,10 @@
 /**
- * @file Coordinates Accordion headings, bulk buttons, and fragment links.
+ * @file Coordinates Accordion bulk buttons and fragment links.
  *
- * CTA owns individual disclosure states and native button activation. In each
- * .js-accordion__item, an emulsify:toggle from .js-accordion__toggle swaps the
- * .js-accordion__static-heading for the interactive heading. .js-accordion__bulk
- * uses data-accordion-bulk to request states through emulsify:set-expanded.
- * Drupal.behaviors.emulsifyAccordion uses once() for roots, heading swaps,
- * and the document fragment listener. Unload restores headings and controls.
+ * CTA owns individual disclosure states and native button activation.
+ * .js-accordion__bulk uses data-accordion-bulk to request states through
+ * emulsify:set-expanded. Drupal.behaviors.emulsifyAccordion uses once() for
+ * roots and toggles. Unload releases listeners and restores bulk button states.
  */
 
 Drupal.behaviors.emulsifyAccordion =
@@ -21,7 +19,7 @@ Drupal.behaviors.emulsifyAccordion =
     const toggleSelector = '.js-accordion__toggle';
     const bulkSelector = '.js-accordion__bulk';
     const rootCleanups = new WeakMap();
-    const headingCleanups = new WeakMap();
+    const fragments = new WeakMap();
 
     /**
      * Searches a context that can itself match the hook.
@@ -96,20 +94,15 @@ Drupal.behaviors.emulsifyAccordion =
     }
 
     /**
-     * Finds toggles whose interactive headings have been revealed.
+     * Finds toggles that have active CTA listeners.
      *
      * @param {Element} root - Accordion with affected controls.
      * @returns {Element[]} Enhanced toggles belonging to this Accordion.
      */
     function readyToggles(root) {
-      return owned(root, toggleSelector).filter(
-        /**
-         * Excludes static items, unprepared items, or a toggle already unloaded by CTA.
-         *
-         * @param {HTMLElement} toggle - A candidate bulk action target.
-         * @returns {boolean} Whether it is ready for disclosure requests.
-         */
-        (toggle) => headingCleanups.has(toggle) && !toggle.hidden,
+      return once.filter(
+        'emulsify-accordion-toggle',
+        owned(root, toggleSelector),
       );
     }
 
@@ -130,14 +123,16 @@ Drupal.behaviors.emulsifyAccordion =
      */
     function updateControls(root) {
       const toggles = readyToggles(root);
-      const controls = owned(root, '.js-accordion__controls')[0];
-      if (controls) controls.hidden = !toggles.length;
+      if (!toggles.length) return;
       const allOpen = toggles.every(isExpanded);
       const allClosed = !toggles.some(isExpanded);
       for (const button of owned(root, bulkSelector)) {
-        const unavailable =
-          button.dataset.accordionBulk === 'expand' ? allOpen : allClosed;
-        button.setAttribute('aria-disabled', String(unavailable));
+        const unavailable = String(
+          button.dataset.accordionBulk === 'expand' ? allOpen : allClosed,
+        );
+        if (button.getAttribute('aria-disabled') !== unavailable) {
+          button.setAttribute('aria-disabled', unavailable);
+        }
       }
     }
 
@@ -161,29 +156,17 @@ Drupal.behaviors.emulsifyAccordion =
     }
 
     /**
-     * Shows a ready button's heading in place of the static heading.
+     * Records a toggle once CTA can respond to Accordion's state requests.
      *
      * @param {HTMLElement} toggle - CTA button owning this item.
-     * @returns {boolean} Whether this attachment revealed a new heading.
+     * @returns {boolean} Whether this toggle is newly ready.
      */
-    function revealHeading(toggle) {
-      if (
-        toggle.hidden ||
-        !panelFor(toggle) ||
-        !once('emulsify-accordion-toggle', [toggle]).length
-      ) {
-        return false;
-      }
-      const heading = toggle.parentElement;
-      const previous = heading.previousElementSibling;
-      const restorers = [preserveAttribute(heading, 'hidden')];
-      heading.hidden = false;
-      if (previous?.matches('.js-accordion__static-heading')) {
-        restorers.push(preserveAttribute(previous, 'hidden'));
-        previous.hidden = true;
-      }
-      headingCleanups.set(toggle, restorers);
-      return true;
+    function prepareToggle(toggle) {
+      return Boolean(
+        panelFor(toggle) &&
+        once.filter('emulsify-cta-toggle', [toggle]).length &&
+        once('emulsify-accordion-toggle', [toggle]).length,
+      );
     }
 
     /**
@@ -219,7 +202,7 @@ Drupal.behaviors.emulsifyAccordion =
     }
 
     /**
-     * Syncs headings and bulk controls after CTA attaches or changes state.
+     * Syncs bulk controls after CTA attaches or changes state.
      *
      * @param {CustomEvent} event - CTA's disclosure state notification.
      */
@@ -233,7 +216,7 @@ Drupal.behaviors.emulsifyAccordion =
       ) {
         return;
       }
-      if (revealHeading(toggle)) openFragment(root.ownerDocument);
+      if (prepareToggle(toggle)) openFragment(root.ownerDocument);
       updateControls(root);
     }
 
@@ -251,29 +234,30 @@ Drupal.behaviors.emulsifyAccordion =
 
         const doc = context.ownerDocument ?? context;
         if (once('emulsify-accordion-fragment', [doc.documentElement]).length) {
+          const controller = new AbortController();
+          fragments.set(doc, controller);
           doc.defaultView.addEventListener(
             'hashchange',
             /** Reveals a newly linked panel. */
             () => {
               openFragment(doc);
             },
+            { signal: controller.signal },
           );
         }
         let enhanced = false;
         for (const root of roots) {
           if (once('emulsify-accordion', [root]).length) {
-            const controls = owned(root, '.js-accordion__controls')[0];
             const restorers = [];
             for (const button of owned(root, bulkSelector)) {
               restorers.push(preserveAttribute(button, 'aria-disabled'));
             }
-            if (controls) restorers.push(preserveAttribute(controls, 'hidden'));
             rootCleanups.set(root, restorers);
             root.addEventListener('click', bulkClick);
             root.addEventListener('emulsify:toggle', toggleChanged);
           }
           for (const toggle of owned(root, toggleSelector)) {
-            if (revealHeading(toggle)) enhanced = true;
+            if (prepareToggle(toggle)) enhanced = true;
           }
           updateControls(root);
         }
@@ -289,13 +273,10 @@ Drupal.behaviors.emulsifyAccordion =
        */
       detach(context, settings, trigger) {
         if (trigger !== 'unload') return;
-        for (const toggle of once.remove(
+        once.remove(
           'emulsify-accordion-toggle',
           within(context, toggleSelector),
-        )) {
-          for (const restore of headingCleanups.get(toggle) ?? []) restore();
-          headingCleanups.delete(toggle);
-        }
+        );
         for (const root of once.remove(
           'emulsify-accordion',
           within(context, rootSelector),
@@ -307,6 +288,14 @@ Drupal.behaviors.emulsifyAccordion =
         }
         const parent = context.closest?.(rootSelector);
         if (parent && rootCleanups.has(parent)) updateControls(parent);
+        const doc = context.ownerDocument ?? context;
+        if (
+          !once.filter('emulsify-accordion', within(doc, rootSelector)).length
+        ) {
+          fragments.get(doc)?.abort();
+          fragments.delete(doc);
+          once.remove('emulsify-accordion-fragment', [doc.documentElement]);
+        }
       },
     };
   })();

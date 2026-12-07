@@ -39,6 +39,18 @@
   }
 
   /**
+   * Changes an attribute only when its value or presence differs.
+   * @param {HTMLElement} element - The tab or panel to update.
+   * @param {string} name - The HTML attribute name.
+   * @param {string|null} value - The new value, or null to remove the attribute.
+   */
+  function syncAttribute(element, name, value) {
+    if (element.getAttribute(name) === value) return;
+    if (value === null) element.removeAttribute(name);
+    else element.setAttribute(name, value);
+  }
+
+  /**
    * Enables a valid tab set while preserving the static panels as a fallback.
    *
    * @param {HTMLElement} widget - The tabs instance being initialized.
@@ -85,7 +97,7 @@
         panel: panels.get(tab.getAttribute('aria-controls')),
       }),
     );
-    // Keep all panels readable when a composed override cannot form a tab set.
+    // Hide orphaned controls when a composed override cannot form a tab set.
     if (
       !tabs.length ||
       panels.size !== tabs.length ||
@@ -113,6 +125,15 @@
         ),
       ).size !== tabs.length
     ) {
+      const originalHidden = list.getAttribute('hidden');
+      list.hidden = true;
+      cleanups.set(
+        widget,
+        /** Restores the server-rendered tab list. */
+        () => {
+          syncAttribute(list, 'hidden', originalHidden);
+        },
+      );
       return;
     }
 
@@ -150,6 +171,16 @@
      * @param {number} index - The position of the active tab.
      */
     function select(index) {
+      const focused = widget.ownerDocument.activeElement;
+      const focusWouldHide = pairs.some(
+        /**
+         * Checks whether selection will hide the panel containing focus.
+         * @param {TabPair} pair - A validated tab and panel relationship.
+         * @param {number} position - The position of the pair.
+         * @returns {boolean} Whether this panel is about to hide its focused content.
+         */
+        ({ panel }, position) => position !== index && panel.contains(focused),
+      );
       pairs.forEach(
         /**
          * Applies the selection to both sides of the tab relationship.
@@ -161,13 +192,13 @@
          */
         ({ tab, panel }, position) => {
           const selected = position === index;
-          tab.setAttribute('aria-selected', String(selected));
-          tab.tabIndex = selected ? 0 : -1;
-          panel.hidden = selected ? false : 'until-found';
-          if (selected) panel.tabIndex = 0;
-          else panel.removeAttribute('tabindex');
+          syncAttribute(tab, 'aria-selected', String(selected));
+          syncAttribute(tab, 'tabindex', selected ? '0' : '-1');
+          syncAttribute(panel, 'hidden', selected ? null : 'until-found');
+          syncAttribute(panel, 'tabindex', selected ? '0' : null);
         },
       );
+      if (focusWouldHide) pairs[index].panel.focus({ preventScroll: true });
     }
 
     /**
@@ -287,16 +318,14 @@
     );
 
     widget.setAttribute('data-tabs-enhanced', '');
-    list.hidden = false;
 
     cleanups.set(
       widget,
       /**
-       * Releases listeners and restores the readable static widget.
+       * Releases listeners and restores the server-rendered selection.
        */
       () => {
         controller.abort();
-        list.hidden = true;
         widget.removeAttribute('data-tabs-enhanced');
         select(defaultIndex);
         pairs.forEach(
@@ -311,8 +340,7 @@
             for (const [name, value] of Object.entries(
               panelAttributes[position],
             )) {
-              if (value === null) panel.removeAttribute(name);
-              else panel.setAttribute(name, value);
+              syncAttribute(panel, name, value);
             }
           },
         );
@@ -330,7 +358,7 @@
       once(behaviorId, widgetsIn(context)).forEach(enhance);
     },
     /**
-     * Restores unenhanced markup and clears once() markers on unload.
+     * Restores server-rendered markup and clears once() markers on unload.
      *
      * @param {Document|DocumentFragment|Element} context - The subtree being detached.
      * @param {object} settings - The Drupal settings supplied with detach.

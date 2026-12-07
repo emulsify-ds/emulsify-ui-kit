@@ -141,6 +141,23 @@ test('renders a hidden disclosure button with an initially readable region', () 
   expect(action.dataset.ctaCloseOnEscape).toBe('true');
 });
 
+test.each([true, false])(
+  'renders a visible disclosure button with authored expanded state %s',
+  (expanded) => {
+    const action = renderCTA({
+      cta__element: 'button',
+      cta__text: 'Details',
+      cta__controls: 'details',
+      cta__expanded: expanded,
+      cta__attributes: { hidden: false },
+    });
+
+    expect(action.hasAttribute('hidden')).toBe(false);
+    expect(action.getAttribute('aria-expanded')).toBe(String(expanded));
+    expect(action.getAttribute('aria-controls')).toBe('details');
+  },
+);
+
 test.each([
   ['a', 'details'],
   ['span', 'details'],

@@ -1,5 +1,5 @@
 {#
- # A keyboard-operable tab list with panels readable before JavaScript runs.
+ # A keyboard-operable tab list with an initial selection and readable panels without JavaScript.
  #
  # Props:
  # - tabs__id: Stable suffix unique to this tab set on the page.
@@ -60,7 +60,7 @@
     } : {
       'aria-label': tabs__label|default('')|trim|default('Tabbed content'),
     }) %}
-    <ul {{ add_attributes(tabs__nav_attributes) }} hidden>
+    <ul {{ add_attributes(tabs__nav_attributes) }}>
       {% for item in items %}
         {% set tab_id = widget_id ~ ':tab:' ~ item.id %}
         {% set selected = item.id is same as(active_id) %}
@@ -95,11 +95,13 @@
   {% for item in items %}
     {% set tabs__panel_attributes = { class: bem('panel', [], tabs__base_class, ['js-tabs__panel']) } %}
     {% if valid_items %}
+      {% set selected = item.id is same as(active_id) %}
       {% set tabs__panel_attributes = tabs__panel_attributes|merge({
         id: widget_id ~ ':panel:' ~ item.id,
         role: 'tabpanel',
         'aria-labelledby': widget_id ~ ':tab:' ~ item.id,
-        tabindex: '0',
+        tabindex: selected ? '0' : null,
+        hidden: selected ? null : 'until-found',
       }) %}
     {% endif %}
     <div {{ add_attributes(tabs__panel_attributes) }}>

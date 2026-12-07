@@ -21,7 +21,7 @@ function render(props = {}) {
   return document.querySelector('.js-accordion');
 }
 
-it('composes hidden bulk controls, items, and readable panel content', () => {
+it('composes visible bulk controls and the collapsed disclosure markup', () => {
   const root = render({
     accordion__show_controls: true,
     accordion__controls_label: 'Panel actions',
@@ -42,12 +42,15 @@ it('composes hidden bulk controls, items, and readable panel content', () => {
   expect(controls.matches('.accordion__controls.js-accordion__controls')).toBe(
     true,
   );
-  expect(controls.hidden).toBe(true);
+  expect(controls.hidden).toBe(false);
   expect(controls.getAttribute('aria-label')).toBe('Panel actions');
   expect(buttons.map((button) => button.dataset.accordionBulk)).toEqual([
     'expand',
     'collapse',
   ]);
+  expect(buttons.map((button) => button.getAttribute('aria-disabled'))).toEqual(
+    ['false', 'true'],
+  );
   expect(buttons.map((button) => button.textContent.trim())).toEqual([
     'Open panels',
     'Close panels',
@@ -56,16 +59,16 @@ it('composes hidden bulk controls, items, and readable panel content', () => {
   expect(disclosure.id).toBe('accordion-library--hours');
   expect(staticHeading.hidden).toBe(false);
   expect(staticHeading.textContent).toBe(item.heading);
-  expect(enhancedHeading.hidden).toBe(true);
-  expect(toggle.hidden).toBe(true);
+  expect(enhancedHeading.hidden).toBe(false);
+  expect(toggle.hidden).toBe(false);
   expect(toggle.type).toBe('button');
   expect(toggle.dataset.ctaVariant).toBe('clean');
   expect(toggle.lastElementChild.querySelector('path')).not.toBeNull();
   expect(toggle.lastElementChild.getAttribute('aria-hidden')).toBe('true');
-  expect(toggle.getAttribute('aria-expanded')).toBe('true');
+  expect(toggle.getAttribute('aria-expanded')).toBe('false');
   expect(toggle.getAttribute('aria-controls')).toBe(panel.id);
   expect(panel.matches('.accordion__item__panel')).toBe(true);
-  expect(panel.hidden).toBe(false);
+  expect(panel.getAttribute('hidden')).toBe('until-found');
   expect(text.tagName).toBe('DIV');
   expect(text.querySelector('p > a').getAttribute('href')).toBe('/hours');
 });
@@ -128,6 +131,14 @@ it('applies section defaults and scopes item classes to a custom base class', ()
   ).not.toBeNull();
   expect(
     root.querySelector('.disclosures__item__cta.js-accordion__toggle'),
+  ).not.toBeNull();
+  expect(
+    root.querySelector(
+      '.disclosures__item__heading.js-accordion__toggle-heading',
+    ),
+  ).not.toBeNull();
+  expect(
+    root.querySelector('.disclosures__item__panel.js-accordion__panel'),
   ).not.toBeNull();
   expect(root.querySelector('.disclosures__item__panel__text')).not.toBeNull();
 });

@@ -43,7 +43,7 @@
   }
 
   /**
-   * Sets up one disclosure and saves its unenhanced state.
+   * Sets up one disclosure and saves its initial state.
    *
    * @param {HTMLButtonElement} toggle - Trigger for this disclosure.
    * @param {HTMLElement} region - Region named by the trigger's aria-controls.
@@ -65,9 +65,11 @@
     function setExpanded(expanded, initial = false) {
       const aria = String(expanded);
       const changed = toggle.getAttribute('aria-expanded') !== aria;
-      if (expanded) region.hidden = false;
-      else region.hidden = untilFound ? 'until-found' : true;
-      toggle.setAttribute('aria-expanded', aria);
+      const hidden = expanded ? null : untilFound ? 'until-found' : '';
+      if (region.getAttribute('hidden') !== hidden) {
+        restoreAttribute(region, 'hidden', hidden);
+      }
+      if (changed) toggle.setAttribute('aria-expanded', aria);
       if (changed || initial) {
         toggle.dispatchEvent(
           new CustomEvent('emulsify:toggle', {
@@ -142,7 +144,7 @@
       toggle.addEventListener('keydown', handleEscape, options);
       region.addEventListener('keydown', handleEscape, options);
     }
-    toggle.hidden = false;
+    if (toggle.hidden) toggle.hidden = false;
     setExpanded(toggle.dataset.ctaExpanded === 'true', true);
   }
 
@@ -163,7 +165,7 @@
     },
 
     /**
-     * Returns toggles to their unenhanced state on unload.
+     * Returns toggles to their initial state on unload.
      *
      * @param {Document|Element|DocumentFragment} [context=document] - Root to detach.
      * @param {object} settings - Drupal settings.

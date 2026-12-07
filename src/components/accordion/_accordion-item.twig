@@ -1,5 +1,5 @@
 {#
- # Renders a static heading, an optional disclosure button, and a readable panel.
+ # Renders an optional disclosure and the heading for the expanded fallback.
  # Props:
  # - accordion__base_class: Base class for the item and its nested elements.
  # - accordion__id: Stable ID of the parent accordion.
@@ -47,7 +47,7 @@
         cta__additional_classes: ['js-accordion__toggle'],
         cta__controls: panel_id,
         cta__collapse: 'until-found',
-        cta__attributes: { hidden: 'hidden' },
+        cta__attributes: { hidden: false },
       }, with_context: false) }}
     {% endset %}
     {{ include('emulsify-ui-kit:heading', {
@@ -55,12 +55,12 @@
       heading__content: toggle_markup,
       heading__blockname: item_block,
       heading__modifiers: ['h5'],
-      heading__attributes: { hidden: 'hidden' },
+      heading__additional_classes: ['js-accordion__toggle-heading'],
     }, with_context: false) }}
   {% endif %}
-  {% set accordion__panel_attributes = { class: bem('panel', [], item_block) } %}
+  {% set accordion__panel_attributes = { class: bem('panel', [], item_block, ['js-accordion__panel']) } %}
   {% if panel_id %}
-    {% set accordion__panel_attributes = accordion__panel_attributes|merge({ id: panel_id }) %}
+    {% set accordion__panel_attributes = accordion__panel_attributes|merge({ id: panel_id, hidden: 'until-found' }) %}
   {% endif %}
   <div {{ add_attributes(accordion__panel_attributes) }}>
     {% set accordion__panel_inner_attributes = { class: bem('inner', [], panel_block) } %}
