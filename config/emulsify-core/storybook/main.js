@@ -11,17 +11,14 @@ export default {
 const sourcePath = fileURLToPath(
   new URL('../../../src/', import.meta.url),
 ).replaceAll('\\', '/');
-const orderedRoots = ['base/', 'layout/', 'components/', 'storybook/'];
-
-function storyRootOrder(glob) {
-  const index = orderedRoots.findIndex(
-    (directory) =>
-      typeof glob === 'string' && glob.startsWith(`${sourcePath}${directory}`),
-  );
-  return index === -1 ? orderedRoots.length : index;
-}
+const componentRoots = ['base/', 'layout/', 'components/'];
 
 export function extendConfig(config) {
+  const storyGlobs = config.stories.filter((glob) => typeof glob === 'string');
+  const componentStories = componentRoots.flatMap((root) =>
+    storyGlobs.filter((glob) => glob.startsWith(`${sourcePath}${root}`)),
+  );
+
   return {
     ...config,
     staticDirs: [
@@ -36,12 +33,13 @@ export function extendConfig(config) {
       fileURLToPath(new URL('./preview.js', import.meta.url)),
     ],
     stories: [
-      // Core's preview owns storySort. Discover Welcome and the guides before
-      // the ordered story roots so Welcome is the default entry.
-      `${sourcePath}storybook/**/*.mdx`,
-      ...config.stories.toSorted(
-        (a, b) => storyRootOrder(a) - storyRootOrder(b),
-      ),
+      // Storybook builds the sidebar from story discovery order. Keep Welcome
+      // first and discover example pages after the component stories.
+      `${sourcePath}storybook/welcome/Welcome.mdx`,
+      `${sourcePath}storybook/guides/**/*.mdx`,
+      ...componentStories,
+      `${sourcePath}storybook/examples/**/*.stories.@(js|jsx|ts|tsx)`,
+      `${sourcePath}storybook/examples/**/*.mdx`,
     ],
   };
 }
