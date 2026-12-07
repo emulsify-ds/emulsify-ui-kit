@@ -763,7 +763,7 @@ Pass relative URLs or HTTP, HTTPS, email, and telephone URLs in `cta__url`. The 
 
 #### CTA disclosure buttons
 
-Pass a region ID in `cta__controls` on a CTA button. The `.js-cta` hook identifies the disclosure. Set `cta__expanded` to start open after enhancement, `cta__collapse` to `until-found` for findable collapsed content, or `cta__close_on_escape` to dismiss and return focus on Escape. The region remains visible before attachment.
+Pass a region ID in `cta__controls` on a CTA button. The `.js-cta` hook identifies the disclosure. Set `cta__expanded` to start open after enhancement, `cta__collapse` to `until-found` for findable collapsed content, or `cta__close_on_escape` to dismiss and return focus on Escape. The default markup keeps the region visible before attachment. Passing `cta__attributes: { hidden: false }` now shows the button from first paint. Render the region in the matching state and provide a readable fallback when scripting is disabled.
 
 Accordion, Base Navigation, and Search use the shared `emulsifyCta` behavior. Add the built CTA script to custom asset lists that load those components outside Drupal. Use the `emulsify-cta-toggle` once key for shared disclosure state. Component-specific hooks and focus behavior remain available. Dispatch `emulsify:set-expanded` with `detail: { expanded }` on the CTA button when changing disclosure state, and listen to `emulsify:toggle` for the resulting state.
 
@@ -991,7 +991,8 @@ Pass a unique `banner__id` for a stable `#section-{id}` anchor and, when a headi
 
 - Supply a unique `accordion__id` and an `id` for each entry. Replace the item keys `accordion__item__heading` and `accordion__item__content` with `heading` and `content`. Existing generated IDs change to `accordion-{accordion__id}--{item.id}`; use these IDs for item fragments.
 - Rename the `accordion__items` slot to `accordion__items_content`. For a custom item partial, pass both IDs and use its `accordion__item__body_content` slot. Replace `accordion__block_name` with `accordion__blockname`.
-- Set `accordion__show_controls: true` to retain the expand-all and collapse-all controls that 1.x enabled automatically for two or more items. Each bulk button stays focusable when its action is unavailable and signals that state with `aria-disabled`. Items start expanded in server output and collapse when the behavior attaches, except for the item referenced by the URL fragment and any panels containing it.
+- Set `accordion__show_controls: true` to retain the expand-all and collapse-all controls that 1.x enabled automatically for two or more items. Each bulk button stays focusable when its action is unavailable and signals that state with `aria-disabled`.
+- The toggle headings and configured bulk controls render without `hidden`. Interactive panels render `hidden="until-found"` with their toggles collapsed. Update custom item markup and remove overrides that depend on the initial expanded state or hidden controls. Load Accordion’s stylesheet to display every panel with its static heading when scripting is disabled. A matching item fragment still opens its panel and the panels that contain it.
 - The default width is `content` and spacing is `two`. Pass `accordion__width: 'narrow'` and `accordion__spacing: 'one'` to retain the 1.x compact width and normal section spacing, which were also the defaults before the 2.0 redesign. Section and item heading levels are independent of the item headings' H5 visual size. To retain the 1.x heading hierarchy, select section level 2 and item level 3, or use the automatic item level 2 when there is no section heading.
 - Enable Show Expand/Collapse Controls in the Accordion story to preview the bulk buttons.
 - Use Accordion for related sections that each need a heading in the page outline. Use Disclosure for one or a few short sections without their own headings. Accordion leaves its panels unformatted. Pass a formatted text field or use Text with `text__spacing: 'none'` and `text__width: 'full'` for prose.
@@ -999,7 +1000,7 @@ Pass a unique `banner__id` for a stable `#section-{id}` anchor and, when a headi
 | Previous selector | 2.0 selector |
 | --- | --- |
 | `.accordion-item` | `.accordion__item` inside the ruled `.accordion__items` list |
-| `.accordion-item__heading`, `.accordion__heading` | `.accordion__item__heading`, with `.accordion__item__heading--static` for the server-visible heading |
+| `.accordion-item__heading`, `.accordion__heading` | `.accordion__item__heading`, with `.accordion__item__heading--static` for the heading shown without JavaScript |
 | `.accordion-item__toggle`, `.accordion__toggle` | `.accordion__item__cta` |
 | `.accordion-item__icon` | `.accordion__item__cta .cta__icon` |
 | `.accordion-item__content`, `.accordion__panel` | `.accordion__item__panel`, with `.accordion__item__panel__inner` around `.accordion__item__panel__text` |
@@ -1011,6 +1012,7 @@ Override `--accordion-rule-color` on the Accordion to customize its item rules. 
 
 - Replace the `tabs` prop with `tabs__items` and map each `tab__label`, `tab__content`, and `tab__icon` item key to `label`, `content`, and `icon`. Add a unique `id` to each item and a page-unique `tabs__id` to the component.
 - Replace the `tab__content` slot with `tabs__panels_content`. Custom panels need the `js-tabs__panel` class, an ID of `tabs-{tabs__id}:panel:{id}`, and `aria-labelledby="tabs-{tabs__id}:tab:{id}"` to match their controls. Update existing tab fragments to the new panel IDs.
+- The tablist and selected panel render visible. In custom markup, give only the selected panel `tabindex="0"`. Set `hidden="until-found"` on each inactive panel and omit its `tabindex`. Update overrides that assume a hidden tablist or initially visible inactive panels. Keep each panel’s heading and load Tabs’ stylesheet to show all headings and panels when scripting is disabled.
 - Replace `container__component_width` and `tab__component_theme` inputs with `tabs__width` and the shared Tabs theme props. Use the corrected `horizontal-plain` display name. Tabs wrap at narrow widths in place of the old overflow scroll controls. Use `.tabs__tab` and `.tabs__panel` for component styling.
 
 ### Offcanvas

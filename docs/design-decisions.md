@@ -18,7 +18,7 @@ Column content such as Teaser and Aside inherits the surrounding theme and place
 
 A component renders the heading that names its content and exposes its semantic level. This keeps the heading next to the content it describes and lets the component use the heading ID for its accessible name. Reuse Heading to choose the semantic level and visual type style independently. Page Title owns the page's `h1` when used as the page title. Choose a subordinate level for Hero and other sections on the same page. [Heading](../src/components/heading/heading.docs.js) · [Page Title](../src/components/page-title/page-title.docs.js)
 
-Accordion places each item’s toggle inside a semantic heading so the item appears in the page outline. JAWS and TalkBack expose `summary` as a button and drop a heading inside it. Use native Disclosure for one or a few short expandable sections whose labels can stand on their own without headings.
+Accordion places each item’s toggle inside a semantic heading so the item appears in the page outline. With JavaScript disabled, a static heading takes its place and the panel is visible. JAWS and TalkBack expose `summary` as a button and drop a heading inside it. Use native Disclosure for one or a few short expandable sections whose labels can stand on their own without headings.
 
 ## Reuse index
 
@@ -139,10 +139,10 @@ The kit targets Baseline Widely available. Newer features enhance the existing e
 
 | Feature | Where it is used | Without support |
 | --- | --- | --- |
-| `hidden="until-found"` and `beforematch` | Accordion and Tabs reveal matching collapsed content for browser search and text fragments. | Enhanced panels stay hidden until opened through their controls. With JavaScript disabled, all panels remain readable. |
+| `hidden="until-found"` and `beforematch` | Accordion starts collapsed and Tabs starts with one selected panel. Browser search and text fragments reveal matching panels and update their controls. [Safari 26.2 release notes](https://webkit.org/blog/17640/webkit-features-for-safari-26-2/) | Readers can open any panel through its control. With JavaScript disabled, CSS shows every panel and its heading. |
 | `name` on `<details>` | Disclosure groups with a shared name let readers open one member at a time. | Each member opens and closes independently. |
 | `::details-content` and `interpolate-size: allow-keywords` | Disclosure animates its opening when motion is allowed. | The body opens instantly. |
-| [`scripting` media feature](https://web-platform-dx.github.io/web-features-explorer/features/scripting/) | Header, Main Navigation, Search, Offcanvas, Gallery, and Jump Menu paint their enhanced layout before the scripts attach. The inline and expanded views remain available when scripting is disabled. | None. Baseline Widely available. |
+| [`scripting` media feature](https://web-platform-dx.github.io/web-features-explorer/features/scripting/) | Header, Main Navigation, Search, Offcanvas, Gallery, and Jump Menu paint their interactive layouts before the scripts attach. Accordion and Tabs render the interactive state in HTML and use `scripting: none` to show their headings and all panels while hiding the controls. | None. Baseline Widely available. |
 | `closedby="any"` | Modal Offcanvas uses native backdrop dismissal. | The Offcanvas click handler dismisses the modal. |
 | `popover="manual"` | Offcanvas panes open in the top layer and remain non-modal. | The pane stays inline with its content available. |
 | `overscroll-behavior` on non-scrolling boxes | Offcanvas contains scroll gestures at the backdrop and modal, even when the content fits. | The page can scroll behind the inert backdrop or non-scrolling dialog. Opening and closing retain the page's scroll position. The modal still makes the page inert. |

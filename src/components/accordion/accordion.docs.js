@@ -48,7 +48,7 @@ Use Offcanvas when a button should open a named dialog as a pane or modal.
 
 ## Anatomy & composition
 
-The Container supplies the section heading, introduction, width, and theme. In the Accordion, an optional group of bulk actions sits above the ruled item list. Each item contains a static heading, a heading with its CTA toggle, and a panel. Server output shows the static heading and panel. CTA reveals and controls each disclosure button. Accordion switches the visible headings, opens items linked by a URL fragment, and keeps the bulk actions in sync with CTA’s disclosure events.
+The Container supplies the section heading, introduction, width, and theme. In the Accordion, an optional group of bulk actions sits above the ruled item list. Each item contains a static heading, a heading with its CTA toggle, and a panel. Interactive items render with their toggle headings visible and their panels collapsed. CTA controls each disclosure, and Accordion opens items linked by a URL fragment and keeps the bulk actions in sync.
 
 Use \`accordion__text\` for the introduction, \`accordion__items[].content\` for each panel, or \`accordion__items_content\` for complete composed items. Their markup keeps its own formatting.
 
@@ -60,13 +60,13 @@ Use \`accordion__text\` for the introduction, \`accordion__items[].content\` for
 
 Set \`accordion__heading_level\` for the optional section heading and \`accordion__item__heading_level\` for the disclosure headings. The section defaults to level 2. Item headings default to one level below it, up to level 6, or to level 2 when there is no section heading. The item headings use the H5 type size at every semantic level.
 
-Set \`accordion__show_controls: true\` to offer Expand all and Collapse all buttons. Supply a name for their group with \`accordion__controls_label\` and use \`accordion__expand_all_label\` and \`accordion__collapse_all_label\` to name the buttons. Storybook exposes the labels when the controls are enabled and lets you preview one to four items.
+Set \`accordion__show_controls: true\` to offer Expand all and Collapse all buttons. They render with the toggle headings before the behavior attaches. Supply a name for their group with \`accordion__controls_label\` and use \`accordion__expand_all_label\` and \`accordion__collapse_all_label\` to name the buttons. Storybook exposes the labels when the controls are enabled and lets you preview one to four items.
 
 ## Accessibility
 
 Enter and Space toggle the focused disclosure or activate a bulk action. Tab and Shift+Tab follow the document order. Each toggle announces its current \`aria-expanded\` state and references the panel via \`aria-controls\`. Collapsed panels use \`hidden="until-found"\`. In supporting browsers, Find in page and text-fragment links can reveal a match and update the disclosure and bulk controls. Safari added support for findable panels in 26.2. In browsers without support, activate the disclosure or follow a link to the item ID. [Safari 26.2 release notes](https://webkit.org/blog/17640/webkit-features-for-safari-26-2/)
 
-When every disclosure already matches a bulk action, its button uses \`aria-disabled\` and remains focusable. Activating that action leaves the panels unchanged. Without JavaScript, the static headings and expanded panels are visible. CTA collapses the panels on attachment. Accordion opens the item matched by the URL fragment, including any containing accordion items. [WAI-ARIA Accordion pattern](https://www.w3.org/WAI/ARIA/apg/patterns/accordion/)
+When every disclosure already matches a bulk action, its button uses \`aria-disabled\` and remains focusable. The toggle headings and the configured bulk controls are visible from first paint and become operable when the behaviors attach. Without JavaScript, \`@media (scripting: none)\` hides these controls and shows each panel under its static heading. Accordion opens the item matched by the URL fragment, including any panels that contain it. [WAI-ARIA Accordion pattern](https://www.w3.org/WAI/ARIA/apg/patterns/accordion/)
 
 ### Testing checklist
 

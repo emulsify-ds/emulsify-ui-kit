@@ -50,7 +50,7 @@ Rendered slots leave styling to their contents. Use Text for prose within an unf
 
 ## Connect a CTA toggle to its region
 
-For a button-driven disclosure, pass `cta__element: 'button'` and the region's ID in `cta__controls`. Render the region visible. The behavior reveals the button, applies `cta__expanded` (closed by default), and keeps `aria-expanded` synchronized with the region. Set `cta__close_on_escape: true` to close on Escape and return focus to the button. Without JavaScript, the region stays visible.
+For a button-driven disclosure, pass `cta__element: 'button'` and the region's ID in `cta__controls`. The default markup shows the region until the behavior reveals the button and applies `cta__expanded` (closed by default). Accordion renders the toggle and its collapsed panel state in HTML and uses CSS to show every panel when scripting is disabled. Set `cta__close_on_escape: true` to close on Escape and return focus to the button.
 
 When coordinating another behavior, listen for the button's bubbling `emulsify:toggle` event with `detail: { expanded, region }`. CTA sends it on attachment and after each state change. To request a change, dispatch `emulsify:set-expanded` on the button with `detail: { expanded }` using a boolean. Let CTA update the button and region together. <a href="./?path=/docs/components-cta--docs" target="_top">CTA integration contract</a> · [WAI-ARIA Disclosure Pattern](https://www.w3.org/WAI/ARIA/apg/patterns/disclosure/)
 

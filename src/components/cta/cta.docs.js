@@ -35,7 +35,7 @@ Use phrasing markup with its own formatting in the label slot.
 
 Set \`cta__modifiers\` to \`['primary']\` for the main filled action, \`['secondary']\` for an outlined supporting action, \`['link']\` for an underlined action, or \`['clean']\` for an unfilled action with an underline on hover and keyboard focus. Use the element that matches the behavior. An anchor goes to a URL, a button performs an action, and a span provides a non-interactive label.
 
-Set \`cta__element: 'button'\` and pass the controlled region’s ID in \`cta__controls\` for a disclosure. Render the region visible in the same document. The button appears when the behavior attaches and the region starts collapsed by default. Set \`cta__expanded: true\` to start open.
+Set \`cta__element: 'button'\` and pass the controlled region’s ID in \`cta__controls\` for a disclosure. By default, render the region visible in the same document. The button appears when the behavior attaches and the region starts collapsed. Set \`cta__expanded: true\` to start open. Accordion passes \`cta__attributes: { hidden: false }\` to render the toggle from first paint with \`aria-expanded\` based on \`cta__expanded\`. When opting into this markup, render the controlled region in the matching state and provide a readable fallback without JavaScript.
 
 ## Accessibility
 
@@ -43,7 +43,7 @@ Give each CTA a descriptive label. A button uses \`type="button"\` by default. P
 
 Use a native anchor with an actual destination for navigation. Enter follows a link, and Enter and Space activate a button. HTML navigation and form submission work without JavaScript. If a button depends on a behavior, provide an equivalent path for the essential action. A presentational \`span\` stays outside the tab order.
 
-Disclosure buttons use \`aria-controls\` and \`aria-expanded\`. With \`cta__close_on_escape: true\`, Escape on the open disclosure’s button or inside its region closes it and returns focus to the button. Use \`cta__collapse: 'until-found'\` to let supporting browsers reveal collapsed content through Find in page or a text fragment. CTA synchronizes the button when the browser reveals the region. With JavaScript disabled, the region stays visible and the button stays hidden.
+Disclosure buttons use \`aria-controls\` and \`aria-expanded\`. With \`cta__close_on_escape: true\`, Escape on the open disclosure’s button or inside its region closes it and returns focus to the button. Use \`cta__collapse: 'until-found'\` to let supporting browsers reveal collapsed content through Find in page or a text fragment. CTA synchronizes the button when the browser reveals the region. In the default markup, the region stays visible and the button stays hidden without JavaScript.
 
 ### Testing checklist
 
