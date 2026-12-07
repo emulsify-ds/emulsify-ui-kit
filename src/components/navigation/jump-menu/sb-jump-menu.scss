@@ -13,6 +13,18 @@
   > .jump-menu[data-jump-menu-layout='list'] {
     @include breakpoint('md') {
       flex-basis: 24%;
+
+      @media (scripting: enabled) {
+        &[data-jump-menu-generate='true'][hidden] {
+          // Keep the sidebar's column while the list is being generated.
+          display: block;
+          visibility: hidden;
+
+          + main {
+            flex-basis: 65%;
+          }
+        }
+      }
     }
   }
 

@@ -126,6 +126,8 @@ test('renders an initially hidden section scan with an independent layout', () =
   expect(nav.dataset.jumpMenuSectionSelector).toBe('[data-jump-menu-label]');
   expect(nav.dataset.jumpMenuLayout).toBe('bar');
   expect(nav.dataset.jumpMenuLevels).toBe('h2');
+  expect(nav.dataset.jumpMenuReady).toBeUndefined();
+  expect(nav.querySelector('.js-jump-menu__list').children).toHaveLength(0);
 });
 
 test('hides a server list that falls below the minimum after filtering', () => {

@@ -6910,6 +6910,7 @@
           ],
           "data-jump-menu-overlap": [],
           "data-jump-menu-ready": [
+            "false",
             "true"
           ],
           "data-jump-menu-scrollspy": [
@@ -6947,6 +6948,7 @@
             "end",
             "start"
           ],
+          "data-menu-scroll-state": [],
           "data-menu-submenu-start": [
             "active-trail"
           ],
