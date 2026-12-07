@@ -244,7 +244,7 @@ The container's `-top` and `-bottom` variants set the named edge and keep one un
 | 1.x class or markup hook | 2.0 class, prop, or block |
 | --- | --- |
 | `.container--*-spacing` | `[data-component-spacing]` on the container, set with `container__spacing` |
-| `.container--with-bg` | `container__bg_color: true` to paint the theme background |
+| `.container--with-bg` | `container__show_background: true` to paint the theme background |
 | `data-component-theme="inverse"` or `"standard"` | `container__theme: 'cast-iron'` with `container__theme__variation: 'dark'` or `'light'` |
 | `container__theme: 'default'` | `container__theme: 'cast-iron'`. Container still maps the old prop value to Cast Iron. |
 | `container__inner_additional_classes` | `container__inner__additional_classes` |
@@ -265,7 +265,7 @@ Update Placeholder story links from `layout-place-holder--place-holder` to `layo
 
 The updated Emulsify system installs and registers `./src/base/` and `./src/layout/` as build roots. If you upgrade without running the CLI, update `structureImplementations` in your `project.emulsify.json` to keep the Base assets and layout templates discoverable.
 
-`withStorybookContainer()` now paints the active theme background. Pass `{ bgColor: false }` as its options to keep the story canvas background.
+`withStorybookContainer()` now paints the active theme background. Pass `{ showBackground: false }` as its options to keep the story canvas background.
 
 ## Components
 
@@ -292,6 +292,41 @@ Every declared slot also accepts a variable with the slot's name. Pass custom ma
 | Pager | `pagination_id` as a landmark name | `pager__label` or `pager__fallback_label`. The English default is `Pagination`. |
 | Social Navigation | `items` | `social__items` |
 | Search | `search_form` | `search__form_content` |
+
+### Boolean props
+
+Update template inputs and integrations that used the 2.0 preview names. The background flags paint the active theme's background. Keep `cta__new_tab_label` for the accessible new-tab announcement.
+
+| Earlier 2.0 name | Use in 2.0.0 |
+| --- | --- |
+| `accordion__bg_color` | `accordion__show_background` |
+| `announcement__bg_color` | `announcement__show_background` |
+| `banner__bg_color` | `banner__show_background` |
+| `callout__bg_color` | `callout__show_background` |
+| `container__bg_color` | `container__show_background` |
+| `detail_list__bg_color` | `detail_list__show_background` |
+| `embed__bg_color` | `embed__show_background` |
+| `gallery__bg_color` | `gallery__show_background` |
+| `hero__bg_color` | `hero__show_background` |
+| `link_group__bg_color` | `link_group__show_background` |
+| `media_box__bg_color` | `media_box__show_background` |
+| `page_title__bg_color` | `page_title__show_background` |
+| `process_list__bg_color` | `process_list__show_background` |
+| `pull_quote__bg_color` | `pull_quote__show_background` |
+| `resource_list__bg_color` | `resource_list__show_background` |
+| `slider__bg_color` | `slider__show_background` |
+| `stats_group__bg_color` | `stats_group__show_background` |
+| `tabs__bg_color` | `tabs__show_background` |
+| `text__bg_color` | `text__show_background` |
+| `text_with_media__bg_color` | `text_with_media__show_background` |
+| `code__copy` | `code__show_copy_button` |
+| `cta__new_tab` | `cta__open_in_new_tab` |
+| `error_summary__focus` | `error_summary__autofocus` |
+| `base__toggle` | `base__collapse_menu` |
+| `base__disclosures` | `base__collapse_submenus` |
+| `base__scroll` | `base__scroll_overflow` |
+| `container__intro__after: true` | `container__intro__position: 'after'`. For false, use `'before'` or omit the prop. |
+| `form_input__value: true` or `false` for a checkbox or switch | `form_input__checked: true` or `false`. Use `form_input__value` for a string or number to submit. |
 
 ### Gallery and Slider
 
@@ -528,7 +563,7 @@ Use the CTA component ID for calls to action. Use a plain anchor for in-text lin
 | `button__type` | `cta__button_type` sets the native `type` attribute in place of `button-action`. Use `button`, `submit`, or `reset`. The default `button` does not submit the enclosing form. |
 | `button__style`, `button__modifiers`, `link__modifiers`, `link__style` | `cta__modifiers` accepts `primary`, `secondary`, `link`, and `clean` as appearance choices. Use `primary` for a filled button and `link` for a text-style CTA. |
 | `button__icon.name`, `button__icon.left`, `button__icon.right` | Pass the icon name to `cta__icon` and use `cta__icon_position: 'left'` or `'right'`. |
-| `button__external`, `link__external` | `cta__new_tab`. CTA adds the target, safe `rel` values, and an accessible new-tab notice. |
+| `button__external`, `link__external` | `cta__open_in_new_tab`. CTA adds the target, safe `rel` values, and an accessible new-tab notice. |
 | `button__blockname`, `link__blockname` | `cta__blockname` |
 | `button__additional_classes`, `link__additional_classes` | `cta__additional_classes`. Use it for any old base class needed by local code. |
 | `button__attributes`, `link__attributes`, standalone ARIA values | `cta__attributes`. Use `aria-label` to label an icon-only CTA. Use `disabled` for a disabled button. |
@@ -563,7 +598,7 @@ Accordion, Base Navigation, and Search use the shared `emulsifyCta` behavior. Ad
 
 Use `heading__level` for the document outline and a modifier such as `h3` or `display` for visual size. Linked headings use the Base anchor treatment. The `typography` component directory and CLI group have been removed.
 
-The Code block class and `code__attributes` now belong to an outer wrapper. Update `pre.code` selectors to `.code__pre` and target `.code__pre > code` when styling the source. Move the name of the scroll region to `code__label`. Copy is on by default and appears after the Code behavior attaches. Set `code__copy: false` to omit it. Set `code__max_lines` to cap the initial height of long snippets.
+The Code block class and `code__attributes` now belong to an outer wrapper. Update `pre.code` selectors to `.code__pre` and target `.code__pre > code` when styling the source. Move the name of the scroll region to `code__label`. Copy is on by default and appears after the Code behavior attaches. Set `code__show_copy_button: false` to omit it. Set `code__max_lines` to cap the initial height of long snippets.
 
 Text applies the shared Table styles to editor-authored tables and formats figure captions. Drupal CKEditor saves tables with native captions. For a table that needs horizontal scrolling in every browser, render it inside a focusable wrapper named by its caption. The Text Docs show the wrapper markup.
 
@@ -701,7 +736,7 @@ Pass a unique `banner__id` for a stable `#section-{id}` anchor and, when a headi
 - Replace `announcement__title` with `announcement__heading` and `announcement__heading__level` with the integer `announcement__heading_level`.
 - Replace `announcement__button_text` and `announcement__button_url` with the `content` and `url` fields in `announcement__ctas`. Replace `additional_attributes` with `announcement__attributes`.
 - Supply plain text in `announcement__content`. Set `announcement__type` to `normal`, `important`, or `emergency`. Remove `announcement__icon` and `announcement__show_icon`. The types use `circle-info`, `triangle-exclamation`, and `circle-exclamation` respectively.
-- Announcement is now a Container section with wide content (`announcement__width: 'wide'`), half spacing (`announcement__spacing: 'half'`), and a painted background (`announcement__bg_color: true`). For an existing light or dark notice, use `announcement__theme__variation` with the corresponding theme. Omit both theme props to inherit the surrounding theme.
+- Announcement is now a Container section with wide content (`announcement__width: 'wide'`), half spacing (`announcement__spacing: 'half'`), and a painted background (`announcement__show_background: true`). For an existing light or dark notice, use `announcement__theme__variation` with the corresponding theme. Omit both theme props to inherit the surrounding theme.
 - Replace `announcement__variant` and `announcement__status` with the editorial type. Use Normal for former default and tinted notices and for informational notices that do not require extra emphasis. Choose Important by editorial priority, such as a deadline or service interruption. Move an existing emergency variant to `announcement__type: 'emergency'`.
 - Translate the visible `announcement__important_label` and `announcement__emergency_label`. Remove the old info, success, warning, and error label props. Use Status for platform messages, including Drupal's messages block.
 - Pass an optional, unique `announcement__id` for the `#section-{id}` anchor and a heading-labelled section. Use `announcement__container__modifiers` to add Container modifiers alongside `announcement`.
@@ -803,10 +838,10 @@ Override `--accordion-rule-color` on the Accordion to customize its item rules. 
 ### Base Navigation
 
 - Use Jump Menu, Section Navigation, Main Navigation, Language Navigation, Breadcrumbs, Pager, Social Navigation or a labelled Link Group for navigation landmarks. The CLI still installs their internal `navigation/base` dependency. Base has no Storybook story and sets `noUi: true` for page builders that honor it.
-- Replace any include of `@components/navigation/base/menu.twig` with the Base component ID in a custom extender. Map `menu__name` to `base__label`, `menu__level_toggle` to `base__disclosures`, `menu__list__type` to `base__list_type`, and `menu__items` or `items` to `base__items`. Change the other `menu__*` arguments to the `base__*` prefix. Use `base__items_content` for complete list items and replace `menu_prefix` and `menu_suffix` with `base__prefix_content` and `base__suffix_content`.
-- The root panel renders only when `base__toggle` is enabled. With `base__scroll`, the list gains a separate scroller and edge controls. Update selectors that assumed a wrapper around every list or an automatically generated landmark ID. Supply a stable `base__id` for disclosure IDs, and stable item keys or IDs to preserve submenu IDs.
+- Replace any include of `@components/navigation/base/menu.twig` with the Base component ID in a custom extender. Map `menu__name` to `base__label`, `menu__level_toggle` to `base__collapse_submenus`, `menu__list__type` to `base__list_type`, and `menu__items` or `items` to `base__items`. Change the other `menu__*` arguments to the `base__*` prefix. Use `base__items_content` for complete list items and replace `menu_prefix` and `menu_suffix` with `base__prefix_content` and `base__suffix_content`.
+- The root panel renders only when `base__collapse_menu` is enabled. With `base__scroll_overflow`, the list gains a separate scroller and edge controls. Update selectors that assumed a wrapper around every list or an automatically generated landmark ID. Supply a stable `base__id` for disclosure IDs, and stable item keys or IDs to preserve submenu IDs.
 - Extenders can set `base__compact_width` for a root disclosure based on the landmark’s width, `base__submenu_start: 'active-trail'` to open the current branch and preserve submenu choices, and `base__max_levels` to limit the rendered tree depth.
-- Opt in to `base__scroll` for a single row of links that must keep its layout when space is tight. Use `base__scroll_start: 'end'` to start at the final link and dispatch `emulsify:menu-reveal` on a link to bring it clear of the controls. [Base Navigation](../src/components/navigation/base/base.docs.js)
+- Opt in to `base__scroll_overflow` for a single row of links that must keep its layout when space is tight. Use `base__scroll_start: 'end'` to start at the final link and dispatch `emulsify:menu-reveal` on a link to bring it clear of the controls. [Base Navigation](../src/components/navigation/base/base.docs.js)
 - The scripts and styles move from `menu-toggle/menu-toggle.js` and `menu.scss` to `base.js` and `base.scss`. Drupal attaches them when an extender includes Base by component ID. Update external script imports. The behavior name and once keys stay the same.
 - Base retains the shared list reset, hidden-state and toggle label styles. Main Navigation owns the menu’s visual styles and the `--base-menu-toggle-background` hook. Breadcrumbs, Pager, Social Navigation and labelled Link Group retain their original BEM classes. Their landmarks gain `base-menu` and `js-menu`, and their top-level lists gain `base-menu__list`, `js-menu__list` and the extender’s `__menu-list--level-0` modifier. Breadcrumbs, Pager and labelled Link Group also gain the extender’s `__menu-list` class.
 
