@@ -303,13 +303,13 @@ const storyStates = {
   ],
   'components-navigation-jump-menu--jump-menu': [
     {
-      label: 'bar with heading targets',
-      args: 'jump_menu__layout:bar',
+      label: 'bar generated from heading targets',
+      args: 'jump_menu__layout:bar;generateFromHeadings:true',
       ready: '.jump-menu[data-jump-menu-layout="bar"] [aria-current="true"]',
     },
     {
       label: 'narrow bar with the previous button focused',
-      args: 'jump_menu__layout:bar',
+      args: 'jump_menu__layout:bar;generateFromHeadings:true',
       viewport: { width: 320, height: 800 },
       ready: '.jump-menu[data-menu-scroll-state="end"] [aria-current="true"]',
       scrollInlineCenter: '.jump-menu .js-menu__scroller',

@@ -745,15 +745,27 @@ function attachNavigation(nav) {
 
   if (generates) {
     const source = sourceFor(nav);
-    if (!source) return;
-    const targets = sections
-      ? collectSections(nav, source)
-      : collectHeadings(source, !bar && nav.dataset.jumpMenuLevels !== 'h2');
+    const targets =
+      source &&
+      (sections
+        ? collectSections(nav, source)
+        : collectHeadings(source, !bar && nav.dataset.jumpMenuLevels !== 'h2'));
     if (
-      targets.length < Number(nav.dataset.jumpMenuMinItems ?? 2) ||
-      !targets.length
-    )
+      !targets?.length ||
+      targets.length < Number(nav.dataset.jumpMenuMinItems ?? 2)
+    ) {
+      if (bar) {
+        nav.dataset.jumpMenuReady = 'false';
+        cleanups.set(
+          nav,
+          /** Restores the bar's initial reservation on unload. */
+          () => {
+            restoreAttribute(nav, 'data-jump-menu-ready', originalReady);
+          },
+        );
+      }
       return;
+    }
     entries = buildList(
       list,
       nav.dataset.jumpMenuBaseClass ?? 'jump-menu',

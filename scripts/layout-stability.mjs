@@ -41,15 +41,8 @@ const clsAllowlist = {
     320: 'Accordion collapses its panels after rendering the story (step 78).',
     1280: 'Accordion collapses its panels after rendering the story (step 78).',
   },
-  'components-navigation-jump-menu--jump-menu': {
-    320: 'Jump Menu adds its links after rendering the story (step 77).',
-    1280: 'Jump Menu adds its links after rendering the story (step 77).',
-  },
-  'components-text--text': {
-    320: 'Formatted prose and its table shift as the web font loads (step 77).',
-  },
-  'examples-basic--basic': {
-    1280: 'The Image without intrinsic dimensions pushes the following prose down (step 77).',
+  'components-slider--slider': {
+    320: 'Swiper changes the slider viewport height on initialization (step 79).',
   },
   'examples-sections--faq': {
     320: 'Accordion collapses its panels after rendering the recipe (step 78).',

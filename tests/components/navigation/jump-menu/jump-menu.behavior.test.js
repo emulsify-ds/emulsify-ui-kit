@@ -334,6 +334,26 @@ test.each([
   },
 );
 
+test.each(['main', '.missing'])(
+  'ends the initial bar reservation when the source %s has too few targets',
+  (source) => {
+    const nav = render(
+      { jump_menu__layout: 'bar', jump_menu__source: source },
+      '<h2>Only one heading</h2>',
+    );
+    expect(nav.hidden).toBe(true);
+    expect(nav.dataset.jumpMenuReady).toBeUndefined();
+
+    behavior.attach(document);
+    expect(nav.hidden).toBe(true);
+    expect(nav.dataset.jumpMenuReady).toBe('false');
+    expect(links(nav)).toHaveLength(0);
+
+    behavior.detach(document, {}, 'unload');
+    expect(nav.dataset.jumpMenuReady).toBeUndefined();
+  },
+);
+
 test('cleans up generated nodes and restores shared target attributes after the last unload', () => {
   const nav = render(
     {},

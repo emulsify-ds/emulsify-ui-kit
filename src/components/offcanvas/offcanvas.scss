@@ -2,7 +2,7 @@
 
 @mixin offcanvas-first-paint {
   > .js-offcanvas__trigger[hidden] {
-    display: inline-flex;
+    display: var(--offcanvas-trigger-display, inline-flex);
   }
 
   > .js-offcanvas__dialog {
