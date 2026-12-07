@@ -39,22 +39,29 @@ Pass strings or item objects containing content. An item can supply a list of ch
 
 Choose \`ol\` for sequences and \`ul\` for groups. The \`plain\` modifier hides markers. The \`inline\` modifier groups items in a wrapping row when space permits.
 
+Use \`list__icon\` to set a shared icon on an unordered list or add \`icon\` to individual items. Each item can override the shared icon. Set \`list__icon_status\` to neutral, info, success, warning, or error. Ordered lists ignore icon settings. A nested unordered list opts in through \`children.icon\`, \`children.icon_status\`, or the icons on its own items.
+
 ## Accessibility
 
-Use ordered lists when order matters. Plain and inline lists preserve list semantics for assistive technology. Use a descriptive link label when an item contains a link.
+Use ordered lists when order matters. Plain, inline, and icon lists preserve list semantics for assistive technology. Use a descriptive link label when an item contains a link.
 
 The browser exposes the native list and item structure without JavaScript. Keep related entries at the same level and nest lists only to communicate a relationship. Keyboard focus stays on actionable content inside each item.
+
+An icon is decorative by default. If it adds information, give the item an \`icon_label\`. Assistive technology reads this label before the item. Choose shapes that convey the distinction alongside any status color.
 
 ### Testing checklist
 
 - Use the keyboard to tab through links or controls in the list and check that focus follows the item order.
 - With a screen reader, verify the list type, item count, and nesting, including plain and inline styling.
+- Check that labels on meaningful icons are read before their items and decorative icons stay silent.
 - At 400% zoom, check marker placement and wrapping for long and nested items.
 - Check contrast for item text, markers that convey meaning, and link focus in light and dark themes.
 
 ## Content guidelines
 
 Keep items parallel in tone and structure. Use nested lists when child items depend on their parent.
+
+Choose one recognizable icon for a shared idea. Use different shapes when items have different meanings, such as check for included and close for unavailable.
 
 ## Integration
 
@@ -66,15 +73,21 @@ In a Drupal template, pass the CMS attributes as \`list__attributes: attributes.
 
 Include \`'emulsify-ui-kit:list'\` with an isolated context. Pass \`list__items\` or use the \`list__content\` slot with list items. Use \`@components/list/_list-item.twig\` for composed items.
 
+For icon lists, pass installed Icon filenames without the extension. Translate each meaningful \`icon_label\` in preprocess or the integrating template.
+
 ### WordPress
 
 Pass a plain list or render the items separately into the content slot.
 
 \`\`\`twig
 {{ include('emulsify-ui-kit:list', {
-  list__items: ingredients,
+  list__icon: 'check',
+  list__icon_status: 'success',
+  list__items: amenities,
 }, with_context: false) }}
 \`\`\`
+
+Map items in PHP. Supply a translated \`icon_label\` on an item if the icon conveys something its content leaves unstated.
 
 ## Theming
 

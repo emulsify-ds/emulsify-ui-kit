@@ -29,7 +29,7 @@ Pass processed prose through \`text__content\` or \`text__formatted_content\`. T
 
 ## Variants
 
-The whole-field component accepts shared container width, theme, alignment, and spacing. Use \`@components/text/_text.twig\` to render one paragraph, division, or span inside a composed component.
+The whole-field component accepts shared container width, theme, alignment, and spacing. Formatted tables use the same cell and caption styles as Table. Editorial figures use the caption type style. Left- and right-aligned figures sit in the flow on narrow containers. Use \`@components/text/_text.twig\` to render one paragraph, division, or span inside a composed component.
 
 ## Accessibility
 
@@ -37,16 +37,21 @@ Use heading levels that follow the page outline. Use real lists and descriptive 
 
 Submitted text renders as HTML without JavaScript. Use native links and controls in document order. Ensure author-supplied tables, images, and other embedded content have their own accessible labels and alternatives.
 
+Give a wide editorial table a local scroll wrapper with \`tabindex="0"\`, \`role="region"\`, and a name from its caption. This makes the wrapper reachable with the keyboard across browsers. The table retains its native cells and header relationships. [MDN overflow guidance](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/overflow#accessibility)
+
 ### Testing checklist
 
 - Use the keyboard to tab through links and any controls in the supplied content and operate them using the appropriate keys.
 - With a screen reader, check headings, lists, and whether link names make sense out of context.
 - At 400% zoom, verify that long words, links, and authored content wrap or scroll within their own regions.
+- Tab to a named wide-table wrapper. Scroll the columns with arrow keys, then Tab out. Check that image and caption stay within the text width at 320 CSS px.
 - Check contrast for authored text, links, and focus indicators in light and dark themes.
 
 ## Content guidelines
 
 Break longer content into short sections with descriptive headings. Use a divider between related groups where the transition is meaningful.
+
+Use a concise caption and meaningful column and row headers for tabular data. Describe what an image contributes in its alternative text and use its caption for visible context.
 
 ## Integration
 
@@ -58,15 +63,31 @@ In a Drupal template, pass the CMS attributes as \`text__attributes: attributes.
 
 Pass a rendered text field or a value Drupal has processed through a text format. For a single composed element, pass \`text__element\` and the element's content to the partial with an isolated Twig context.
 
+Drupal’s CKEditor table appears as a figure in the editor and is saved as a native table with a caption. Text styles both forms. Drupal’s caption and alignment filters supply \`caption-img\`, \`align-left\`, \`align-center\`, and \`align-right\` for figures. For a wide saved table, add the focusable wrapper in the rendered field or use the Table component to manage overflow focus automatically. [Drupal’s table conversion test](https://api.drupal.org/api/drupal/core%21modules%21ckeditor5%21tests%21src%21FunctionalJavascript%21TableTest.php/function/TableTest%3A%3AtestTableConversion/11.x)
+
 ### WordPress
 
 Use the formatted content slot for processed post content. Mark the content safe in the integrating template once the site has rendered and sanitized it.
+
+Text styles \`wp-block-table\`, \`wp-block-image\`, and the \`alignleft\`, \`aligncenter\`, and \`alignright\` classes. For tables that overflow, let an authorized block renderer add the scroll region attributes to the figure. Give each caption a document-unique ID.
 
 \`\`\`twig
 {% set formatted_body %}{{ post.content|raw }}{% endset %}
 {{ include('emulsify-ui-kit:text', {
   text__formatted_content: formatted_body,
 }, with_context: false) }}
+\`\`\`
+
+An authored table wrapper can use the native table caption for its region name.
+
+\`\`\`html
+<div class="table-scroll" tabindex="0" role="region" aria-labelledby="hours-caption">
+  <table>
+    <caption id="hours-caption">Opening hours by branch</caption>
+    <thead><tr><th scope="col">Branch</th><th scope="col">Weekdays</th></tr></thead>
+    <tbody><tr><th scope="row">Central</th><td>9 am–6 pm</td></tr></tbody>
+  </table>
+</div>
 \`\`\`
 
 ## Theming

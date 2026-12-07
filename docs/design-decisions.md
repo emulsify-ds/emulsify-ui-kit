@@ -134,6 +134,7 @@ The kit targets Baseline Widely available. Newer features enhance the existing e
 | `text-wrap: balance` | Pull Quote balances the lines of a short quotation. | Quotes use normal wrapping. |
 | Image `sizes` with `auto` | Pull Quote uses the rendered width to select a source for its lazy-loaded image. | The browser uses the avatar or portrait size that follows `auto`. |
 | `@starting-style` | The Base motion API supplies the first frame for an entering element's transition. | The element appears in its final state. |
+| Custom Invoker Commands | Code uses `command="--copy"` to copy its snippet with the Clipboard API. | A click listener runs the same write when custom commands are unavailable. The code stays selectable and copy failures receive visible feedback. |
 | `transition-behavior: allow-discrete` | The Base transition mixin can opt in to timing discrete changes such as `display`. | Continuous transitions still work and discrete properties change immediately. |
 
 ## New component checklist

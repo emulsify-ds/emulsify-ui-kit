@@ -266,6 +266,8 @@ Place [Footer](src/components/footer/footer.docs.js) after the main landmark and
 
 Slots and props that accept rendered content leave formatting to their contents. Apply `formatted-text` only to a wrapper containing a trusted rich-text prop. Name the wrapper `<block>__text` or after its prop, as in `.disclosure__excerpt`, and use `:where()` so embedded components, including media inserted by CKEditor, keep their own styles.
 
+Use the Base table styling mixin for Table and for tables in formatted text. Keep editor figures and authored scroll wrappers inside the text width. For keyboard access across browsers, give an overflowing authored wrapper `tabindex="0"` and name the region from its caption. Keep these rules off embedded Table and Embed components.
+
 Text applies formatting to both its prop and its slot. Pass prose to Text. For prose within an unformatted content area, use its dedicated rich-text prop or include Text with `text__spacing: 'none'` and `text__width: 'full'`. Document each markup input as either “Trusted rich text, formatted like Text” or “Rendered content, such as other components; not formatted”.
 
 Use [Process List](src/components/process-list/process-list.docs.js) to give numbered steps or dated milestones their own headings. Use [Summary Box](src/components/summary-box/summary-box.docs.js) to highlight key points in a named region within the main content. The rich-text props use Base prose formatting. Rendered items and body slots keep their own styles.
@@ -297,6 +299,8 @@ Forms adds `js-forms__range` and `js-forms__file` through its input partial. `em
 Form Input can enhance native Date, Time, and Date and Time controls with a themed picker. Keep the native named input available for direct entry, constraint validation, and submission. The picker trigger appears only after the behavior attaches.
 
 Use [Error Summary](src/components/forms/error-summary/error-summary.docs.js) after a failed form submission. Supply plain messages with control or group IDs, and keep the related inline errors with their fields. The component takes focus and its links move focus to the invalid control. The integration owns server validation and prefixes the document title with `Error: ` when it returns errors.
+
+Code uses its local behavior for clipboard feedback and the optional height toggle. Pass `code__label` to name the preformatted region, and use `code__attributes` for attributes on the outer wrapper. Load the behavior on HTTPS or localhost to enable clipboard writes.
 
 For WordPress and standalone Twig, load `src/util/behaviors.js` before the component scripts. [Loading component behaviors](README.md#load-component-behaviors-outside-drupal)
 

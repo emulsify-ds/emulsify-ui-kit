@@ -337,6 +337,11 @@ The component Docs tab now calls this section **Integration**. The **Drupal** an
 | `banner__video__unsupported_text` | Your browser does not support HTML video. |
 | `base__submenu_label` | submenu |
 | `code__label` | Code sample |
+| `code__copy_label` | Copy |
+| `code__copied_label` | Copied |
+| `code__copy_failed_label` | Copy failed |
+| `code__expand_label` | Show all lines |
+| `code__collapse_label` | Show fewer lines |
 | `container__placeholder_text` | Placeholder content |
 | `cta__new_tab_label` | (opens in a new tab) |
 | `disclosure__less_label` | Show less |
@@ -537,6 +542,10 @@ Accordion, Base Navigation, and Search use the shared `emulsifyCta` behavior. Ad
 
 Use `heading__level` for the document outline and a modifier such as `h3` or `display` for visual size. Linked headings use the Base anchor treatment. The `typography` component directory and CLI group have been removed.
 
+The Code block class and `code__attributes` now belong to an outer wrapper. Update `pre.code` selectors to `.code__pre` and target `.code__pre > code` when styling the source. Move the name of the scroll region to `code__label`. Copy is on by default and appears after the Code behavior attaches. Set `code__copy: false` to omit it. Set `code__max_lines` to cap the initial height of long snippets.
+
+Text applies the shared Table styles to editor-authored tables and formats figure captions. Drupal CKEditor saves tables with native captions. For a table that needs horizontal scrolling in every browser, render it inside a focusable wrapper named by its caption. The Text Docs show the wrapper markup.
+
 The CLI installs Pull Quote as `pull-quote`. It owns a section with content width, one spacing unit, and an inherited theme by default. The caller's `pull_quote__attributes` go on the outer section, and the `.pull-quote` BEM block styles the figure. Pass a name and subtitle as `pull_quote__name` and `pull_quote__subtitle`. The optional image can be an avatar in the caption or a portrait beside the quotation. In Tokens Studio, sync the renamed `components/pullQuote` token set (formerly `components/blockQuote`).
 
 ### Icon and List
@@ -546,6 +555,7 @@ The CLI installs Pull Quote as `pull-quote`. It owns a section with content widt
 - The kit's interface SVGs use Material Symbols artwork under their existing filenames. Review custom sizing against the redrawn symbols. The Video placeholder play icon and navigation submenu chevrons use 32 px SVG boxes to account for the artwork's padding. Find source and license information in [the icon provenance file](../assets/icons/README.md).
 - Change `@components/lists/list.twig` to the List component ID. Change `@components/lists/_list-item.twig` to `@components/list/_list-item.twig`. Rename `list__addition_classes` to `list__additional_classes`. `list__content` and `list__item__content` remain available for embeds.
 - Pass list entries as `{ content, children? }` objects. A nested list goes in `children` with its own `type`, `items`, and optional `modifiers`. Standalone lists show native markers by default. Scoped navigation lists retain their marker-free treatment.
+- Set `list__icon` on an unordered list to use a shared icon. An item's `icon` overrides it and `icon_label` adds text for a meaningful icon. Set `list__icon_status` to assign a status color. Ordered lists keep their numbers.
 
 ### Image and Video
 
@@ -685,6 +695,7 @@ Pass a unique `banner__id` for a stable `#section-{id}` anchor and, when a headi
 - The animated entrance uses the shared slide mixin with a 333ms duration and `--mo-easing-enter`, replacing the 350ms `ease-out` entrance. `--stats-group-duration` still overrides the duration.
 - Pass `stats_group__heading_level` and `stats_group__grid_columns` as integers. Each item's `description` is a plain-text label. Statistics now render as description-list terms and values. Use `stats_group__heading_level` for the section heading.
 - Switch the `stats_group__items__block` override to the `stats_group__items_content` slot. Supply complete statistic items in that slot in place of the old `_stats-group-item.twig` partial, and update CSS selectors to `.stats-group__description` and `.stats-group__metric`.
+- Add an optional `trend: { direction, text, status? }` to a statistic. It renders as a second description after the metric. Direction chooses the arrow and status chooses the color.
 
 ### Tags
 
