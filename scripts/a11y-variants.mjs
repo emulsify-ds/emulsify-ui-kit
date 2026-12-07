@@ -399,6 +399,29 @@ const storyStates = {
       visible: true,
     },
   ],
+  'components-slider--slider': [
+    {
+      label: 'slide two with an active-state pager',
+      args: 'slider__slides_per_view:1;slider__pager:active-state;slideContent:teasers',
+      trigger: '[data-slider-ready] .js-slider__next',
+      target: '.js-slider__dot:nth-child(2)[aria-current="true"]',
+    },
+    {
+      label: 'autoplay paused with stacked controls and a current/total pager',
+      args: 'slider__controls:stacked;slider__pager:current-total;slider__autoplay:!true',
+      reducedMotion: 'no-preference',
+      trigger:
+        '[data-slider-ready] .js-slider__toggle[data-slider-playing="true"]',
+      updated: '[data-slider-playing="false"]',
+      ready: '[data-slider-ready] .js-slider__fraction-current',
+    },
+    {
+      label: 'slider without buttons',
+      args: 'slider__controls:none',
+      ready:
+        '[data-slider-ready] .js-slider__viewport[data-slider-keyboard-target]',
+    },
+  ],
   'components-page-title--page-title': [
     {
       label: 'with breadcrumbs',
@@ -1118,7 +1141,7 @@ async function audit(browser, page, baseUrl, { id, theme, state }, signal) {
     state?.viewport ?? options.viewport ?? pa11y.defaults.viewport;
   await page.setViewport(viewport);
   await page.emulateMediaFeatures([
-    { name: 'prefers-reduced-motion', value: 'reduce' },
+    { name: 'prefers-reduced-motion', value: state?.reducedMotion ?? 'reduce' },
   ]);
   await page.goto(url.href, { waitUntil: 'networkidle2', timeout, signal });
   await page.waitForSelector(preview, { visible: true, timeout, signal });
