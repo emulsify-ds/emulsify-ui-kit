@@ -314,8 +314,8 @@ Update overrides for the old carousel selectors to the `slider__*` BEM classes, 
 - **Resource List** (stable) groups plain resource links and optional dates under a section heading. Set the heading level with `resource_list__heading_level`. File type and size are part of each link’s name.
 - **Aside** (stable) adds a compact list of supporting facts and up to two CTAs inside an existing layout. Set `aside__label` to distinguish complementary landmarks. Use `aside__list_content` to replace the list while keeping the CTAs.
 - **Embed** (stable) presents a titled iframe or trusted widget with an optional aspect ratio. [Embed](#embed)
-- **Form Input** (stable) renders an individual labelled field or choice group, with optional help and validation feedback. [Forms](#forms)
-- **Gallery** (stable) presents image collections as a thumbnail grid with larger views powered by Offcanvas. [Gallery](../src/components/gallery/gallery.docs.js)
+- **Form Input** is experimental in 2.0. It renders an individual labelled field or choice group, with optional help and validation feedback. [Forms](#forms)
+- **Gallery** is experimental in 2.0. It presents image collections as a thumbnail grid with larger views powered by Offcanvas. [Gallery](../src/components/gallery/gallery.docs.js)
 - **Page Title** (stable) supplies the page’s main heading with optional breadcrumbs, a lead, and media. [Page Title](#page-title)
 - **Stats Group** (stable) presents labelled metrics and optional trends. [Stats Group](#stats-group)
 - **Tags** (stable) groups topic labels or links, including removable links for applied filters. [Tags](#tags)

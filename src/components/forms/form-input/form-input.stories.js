@@ -189,7 +189,7 @@ const baseline = 'Components/Forms/Form Input';
 
 export default {
   title: 'Components/Forms/Form Inputs',
-  tags: ['autodocs'],
+  tags: ['autodocs', 'experimental'],
   parameters: { docs },
 };
 

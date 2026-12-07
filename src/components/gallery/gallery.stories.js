@@ -101,7 +101,7 @@ const galleryItems = photos.map(
 
 export default {
   title: 'Components/Gallery',
-  tags: ['autodocs'],
+  tags: ['autodocs', 'experimental'],
   parameters: {
     docs,
     percy: {

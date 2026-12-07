@@ -4406,7 +4406,7 @@
       "title": "Form Input",
       "description": "A labeled native form control or choice group with optional help and validation.",
       "group": "Components/Forms",
-      "status": "stable",
+      "status": "experimental",
       "path": "src/components/forms/form-input",
       "props": [
         {
@@ -5228,7 +5228,7 @@
       "title": "Gallery",
       "description": "A responsive collection of images with larger views.",
       "group": "Components",
-      "status": "stable",
+      "status": "experimental",
       "path": "src/components/gallery",
       "props": [
         {
