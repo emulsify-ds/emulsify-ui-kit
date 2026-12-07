@@ -1,0 +1,32 @@
+{# Explain why the list is empty and provide ways to continue. #}
+{% set actions %}
+  {{ include('emulsify-ui-kit:cta', {
+    cta__text: 'Clear filters',
+    cta__url: '/exhibitions',
+    cta__modifiers: ['primary'],
+  }, with_context: false) }}
+  {{ include('emulsify-ui-kit:cta', {
+    cta__text: 'Browse museum events',
+    cta__url: '/events',
+    cta__modifiers: ['secondary'],
+  }, with_context: false) }}
+{% endset %}
+{% set empty_results %}
+  {{ include('emulsify-ui-kit:heading', {
+    heading__content: 'No results found',
+    heading__level: 2,
+  }, with_context: false) }}
+  {{ include('emulsify-ui-kit:text', {
+    text__content: '<p>No exhibitions match the filters you selected. Clear the filters to see all exhibitions, or look for a talk or workshop in the events calendar.</p>',
+    text__width: 'full',
+  }, with_context: false) }}
+  {{ include('@layout/grid/grid.twig', {
+    grid__columns: 2,
+    grid__content: actions,
+  }, with_context: false) }}
+{% endset %}
+{{ include('@layout/container/container.twig', {
+  container__element: 'section',
+  container__width: 'narrow',
+  container__content: empty_results,
+}, with_context: false) }}

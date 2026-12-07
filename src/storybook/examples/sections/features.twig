@@ -1,0 +1,51 @@
+{# Give a collection of related features a shared section heading. #}
+{% set features = [
+  {
+    heading: 'Sand and wind',
+    text: '<p>Follow the long ridges of the Namib Sand Sea to see how prevailing winds shape the desert.</p>',
+    image: './assets/images/example/gallery/namib-dunes-thumb.webp',
+    alt: 'Parallel dune crests in the Namib Sand Sea',
+  },
+  {
+    heading: 'Ice and water',
+    text: '<p>Trace the glaciers and meltwater lakes along the Southern Patagonia Ice Field.</p>',
+    image: './assets/images/example/gallery/patagonia-thumb.webp',
+    alt: 'Snowfields and lakes at the edge of the Southern Patagonia Ice Field',
+  },
+  {
+    heading: 'Rivers and light',
+    text: '<p>See how sunglint traces the shifting channels of the Amazon River.</p>',
+    image: './assets/images/example/gallery/amazon-river-thumb.webp',
+    alt: 'Sunlight reflecting off meanders in the Amazon River',
+  },
+] %}
+{% set cards %}
+  {% for feature in features %}
+    {{ include('emulsify-ui-kit:media-box', {
+      media_box__heading: feature.heading,
+      media_box__heading_level: 3,
+      media_box__text: feature.text,
+      media_box__width: 'full',
+      media_box__spacing: 'none',
+      media_box__image__src: feature.image,
+      media_box__image__alt: feature.alt,
+      media_box__image__width: 600,
+      media_box__image__height: 400,
+      media_box__image__credit: 'NASA Johnson Space Center',
+    }, with_context: false) }}
+  {% endfor %}
+{% endset %}
+{% set feature_grid %}
+  {{ include('@layout/grid/grid.twig', {
+    grid__columns: 3,
+    grid__content: cards,
+  }, with_context: false) }}
+{% endset %}
+{{ include('@layout/container/container.twig', {
+  container__element: 'section',
+  container__width: 'wide',
+  container__heading: 'Explore Earth from orbit',
+  container__heading_level: 2,
+  container__text: '<p>See familiar landscapes from the perspective of astronauts aboard the International Space Station.</p>',
+  container__content: feature_grid,
+}, with_context: false) }}

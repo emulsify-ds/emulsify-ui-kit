@@ -1,0 +1,76 @@
+{# Compose a grid from linked article previews and pass the page links to Pager. #}
+{% set articles = [
+  {
+    heading: 'Reading the Namib dunes',
+    category: 'Deserts',
+    summary: 'A photograph from orbit reveals how dunes align with the wind.',
+    url: '/field-notes/namib-dunes',
+    image: './assets/images/example/gallery/namib-dunes-thumb.webp',
+    alt: 'Parallel dune crests crossing the Namib Sand Sea',
+  },
+  {
+    heading: 'Where Patagonian ice meets water',
+    category: 'Glaciers',
+    summary: 'Follow a glacier from the ice field to the lakes it helps feed.',
+    url: '/field-notes/patagonia',
+    image: './assets/images/example/gallery/patagonia-thumb.webp',
+    alt: 'A broad snow-covered ice field beside Patagonian lakes',
+  },
+  {
+    heading: 'A purple aurora at the edge of Earth',
+    category: 'Atmosphere',
+    summary: 'See a thin curtain of light rise over the dark curve of the planet.',
+    url: '/field-notes/aurora',
+    image: './assets/images/example/gallery/aurora-thumb.webp',
+    alt: 'Purple aurora along the horizon of Earth',
+  },
+] %}
+{% set article_cards %}
+  {% for article in articles %}
+    {{ include('emulsify-ui-kit:teaser', {
+      teaser__style: 'card',
+      teaser__layout: 'stacked',
+      teaser__media__shape: 'landscape',
+      teaser__heading: article.heading,
+      teaser__heading_level: 3,
+      teaser__overline: article.category,
+      teaser__url: article.url,
+      teaser__content: article.summary,
+      teaser__image__src: article.image,
+      teaser__image__alt: article.alt,
+      teaser__image__width: 600,
+      teaser__image__height: 400,
+    }, with_context: false) }}
+  {% endfor %}
+{% endset %}
+{% set pager %}
+  {{ include('emulsify-ui-kit:pager', {
+    pager__label: 'Field notes pages',
+    pager__current: 1,
+    pager__items: {
+      pages: {
+        1: { href: '/field-notes' },
+        2: { href: '/field-notes?page=2' },
+        3: { href: '/field-notes?page=3' },
+      },
+      next: { href: '/field-notes?page=2' },
+    },
+  }, with_context: false) }}
+{% endset %}
+{% set articles_and_pager %}
+  {{ include('@layout/grid/grid.twig', {
+    grid__columns: 3,
+    grid__content: article_cards,
+  }, with_context: false) }}
+  {{ include('@layout/container/container.twig', {
+    container__width: 'full',
+    container__content: pager,
+  }, with_context: false) }}
+{% endset %}
+{{ include('@layout/container/container.twig', {
+  container__element: 'section',
+  container__width: 'wide',
+  container__heading: 'Field notes',
+  container__heading_level: 2,
+  container__content: articles_and_pager,
+}, with_context: false) }}

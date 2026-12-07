@@ -1,0 +1,39 @@
+{# Use one light surface for supplied brand artwork designed for light backgrounds. #}
+{% set logos = [
+  { src: './assets/images/logo-text.svg', alt: 'Emulsify', width: 175, height: 60 },
+  { src: './assets/images/4k-logo-light-bkg.svg', alt: 'Four Kitchens', width: 180, height: 60 },
+  { src: './assets/images/4K-CI-style%20badge.svg', alt: 'Four Kitchens coding standards badge', width: 152, height: 32 },
+] %}
+{% set marks %}
+  {% for logo in logos %}
+    {{ include('emulsify-ui-kit:logo', {
+      logo__src: logo.src,
+      logo__alt: logo.alt,
+      logo__width: logo.width,
+      logo__height: logo.height,
+    }, with_context: false) }}
+  {% endfor %}
+{% endset %}
+{% set logo_grid %}
+  {{ include('@layout/grid/grid.twig', {
+    grid__columns: 3,
+    grid__content: marks,
+  }, with_context: false) }}
+{% endset %}
+{% set light_surface %}
+  {{ include('@layout/container/container.twig', {
+    container__width: 'full',
+    container__theme: 'cast-iron',
+    container__theme__variation: 'light',
+    container__bg_color: true,
+    container__style: 'contained',
+    container__content: logo_grid,
+  }, with_context: false) }}
+{% endset %}
+{{ include('@layout/container/container.twig', {
+  container__element: 'section',
+  container__width: 'wide',
+  container__heading: 'Project logos',
+  container__heading_level: 2,
+  container__content: light_surface,
+}, with_context: false) }}

@@ -13940,6 +13940,2329 @@ exports[`Examples/Home home 1`] = `
 </DocumentFragment>
 `;
 
+exports[`Examples/Sections ArticleList 1`] = `
+<DocumentFragment>
+  <div
+    data-emulsify-twig-story=""
+  >
+    <div
+      class="container container--with-bg"
+      data-component-alignment="center"
+      data-component-bg="true"
+      data-component-spacing="none"
+      data-component-theme="cast-iron light"
+      data-component-width="full"
+    >
+      <div
+        class="container__inner"
+      >
+        <section
+          class="container js-container"
+          data-align-container-intro="left"
+          data-component-alignment="center"
+          data-component-layout="stacked"
+          data-component-spacing="one"
+          data-component-style="none"
+          data-component-width="wide"
+        >
+          <div
+            class="container__inner"
+          >
+            <div
+              class="container__intro"
+            >
+              <h2
+                class="container__heading"
+              >
+                Field notes
+              </h2>
+            </div>
+            <div
+              class="grid"
+              data-grid-alignment="left"
+              data-grid-columns="3"
+              data-grid-last-item-alignment="none"
+              data-grid-spacing="one"
+              data-grid-type="equal"
+            >
+              <div
+                class="grid__inner"
+              >
+                <article
+                  class="teaser"
+                  data-teaser-layout="stacked"
+                  data-teaser-media-alignment="right"
+                  data-teaser-media-shape="landscape"
+                  data-teaser-style="card"
+                >
+                  <div
+                    class="teaser__inner"
+                  >
+                    <div
+                      class="teaser__media"
+                      data-teaser-media="plain-image"
+                    >
+                      <img
+                        alt="Parallel dune crests crossing the Namib Sand Sea"
+                        class="image teaser__image"
+                        height="400"
+                        loading="lazy"
+                        src="./assets/images/example/gallery/namib-dunes-thumb.webp"
+                        width="600"
+                      />
+                    </div>
+                    <div
+                      class="teaser__content"
+                    >
+                      <p
+                        class="teaser__overline"
+                      >
+                        Deserts
+                      </p>
+                      <h3
+                        class="heading teaser__heading teaser__heading--h4"
+                        data-heading-style="h4"
+                      >
+                         
+                        <a
+                          class="teaser__heading-link"
+                          href="/field-notes/namib-dunes"
+                        >
+                          Reading the Namib dunes
+                        </a>
+                      </h3>
+                      <div
+                        class="teaser__summary-wrapper"
+                      >
+                        <p
+                          class="teaser__summary"
+                        >
+                          A photograph from orbit reveals how dunes align with the wind.
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+                </article>
+                <article
+                  class="teaser"
+                  data-teaser-layout="stacked"
+                  data-teaser-media-alignment="right"
+                  data-teaser-media-shape="landscape"
+                  data-teaser-style="card"
+                >
+                  <div
+                    class="teaser__inner"
+                  >
+                    <div
+                      class="teaser__media"
+                      data-teaser-media="plain-image"
+                    >
+                      <img
+                        alt="A broad snow-covered ice field beside Patagonian lakes"
+                        class="image teaser__image"
+                        height="400"
+                        loading="lazy"
+                        src="./assets/images/example/gallery/patagonia-thumb.webp"
+                        width="600"
+                      />
+                    </div>
+                    <div
+                      class="teaser__content"
+                    >
+                      <p
+                        class="teaser__overline"
+                      >
+                        Glaciers
+                      </p>
+                      <h3
+                        class="heading teaser__heading teaser__heading--h4"
+                        data-heading-style="h4"
+                      >
+                         
+                        <a
+                          class="teaser__heading-link"
+                          href="/field-notes/patagonia"
+                        >
+                          Where Patagonian ice meets water
+                        </a>
+                      </h3>
+                      <div
+                        class="teaser__summary-wrapper"
+                      >
+                        <p
+                          class="teaser__summary"
+                        >
+                          Follow a glacier from the ice field to the lakes it helps feed.
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+                </article>
+                <article
+                  class="teaser"
+                  data-teaser-layout="stacked"
+                  data-teaser-media-alignment="right"
+                  data-teaser-media-shape="landscape"
+                  data-teaser-style="card"
+                >
+                  <div
+                    class="teaser__inner"
+                  >
+                    <div
+                      class="teaser__media"
+                      data-teaser-media="plain-image"
+                    >
+                      <img
+                        alt="Purple aurora along the horizon of Earth"
+                        class="image teaser__image"
+                        height="400"
+                        loading="lazy"
+                        src="./assets/images/example/gallery/aurora-thumb.webp"
+                        width="600"
+                      />
+                    </div>
+                    <div
+                      class="teaser__content"
+                    >
+                      <p
+                        class="teaser__overline"
+                      >
+                        Atmosphere
+                      </p>
+                      <h3
+                        class="heading teaser__heading teaser__heading--h4"
+                        data-heading-style="h4"
+                      >
+                         
+                        <a
+                          class="teaser__heading-link"
+                          href="/field-notes/aurora"
+                        >
+                          A purple aurora at the edge of Earth
+                        </a>
+                      </h3>
+                      <div
+                        class="teaser__summary-wrapper"
+                      >
+                        <p
+                          class="teaser__summary"
+                        >
+                          See a thin curtain of light rise over the dark curve of the planet.
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+                </article>
+              </div>
+            </div>
+            <div
+              class="container js-container"
+              data-align-container-intro="left"
+              data-component-alignment="center"
+              data-component-layout="stacked"
+              data-component-spacing="one"
+              data-component-style="none"
+              data-component-width="full"
+            >
+              <div
+                class="container__inner"
+              >
+                <nav
+                  aria-label="Field notes pages"
+                  class="base-menu js-menu pager"
+                >
+                  <ul
+                    class="base-menu__list js-menu__list pager__items pager__menu-list pager__menu-list--level-0"
+                    role="list"
+                  >
+                    <li
+                      class="pager__item"
+                    >
+                      <span
+                        aria-current="page"
+                        class="pager__link pager__link--current"
+                      >
+                        <span
+                          class="visually-hidden"
+                        >
+                          Page 
+                        </span>
+                        1
+                      </span>
+                    </li>
+                    <li
+                      class="pager__item"
+                    >
+                      <a
+                        class="pager__link"
+                        href="/field-notes?page=2"
+                      >
+                        <span
+                          class="visually-hidden"
+                        >
+                          Page 
+                        </span>
+                        2
+                      </a>
+                    </li>
+                    <li
+                      class="pager__item"
+                    >
+                      <a
+                        class="pager__link"
+                        href="/field-notes?page=3"
+                      >
+                        <span
+                          class="visually-hidden"
+                        >
+                          Page 
+                        </span>
+                        3
+                      </a>
+                    </li>
+                    <li
+                      class="pager__item pager__item--next"
+                    >
+                      <a
+                        class="pager__link pager__link--next"
+                        href="/field-notes?page=2"
+                        rel="next"
+                      >
+                        <span
+                          aria-hidden="true"
+                          class="pager__glyph"
+                        >
+                          ›
+                        </span>
+                        <span
+                          class="visually-hidden"
+                        >
+                          Next page
+                        </span>
+                      </a>
+                    </li>
+                  </ul>
+                </nav>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+  </div>
+</DocumentFragment>
+`;
+
+exports[`Examples/Sections Contact 1`] = `
+<DocumentFragment>
+  <div
+    data-emulsify-twig-story=""
+  >
+    <div
+      class="container container--with-bg"
+      data-component-alignment="center"
+      data-component-bg="true"
+      data-component-spacing="none"
+      data-component-theme="cast-iron light"
+      data-component-width="full"
+    >
+      <div
+        class="container__inner"
+      >
+        <div
+          class="container js-container"
+          data-align-container-intro="left"
+          data-component-alignment="center"
+          data-component-layout="stacked"
+          data-component-spacing="one"
+          data-component-style="none"
+          data-component-width="wide"
+        >
+          <div
+            class="container__inner"
+          >
+            <div
+              class="text-with-media"
+              data-component-display="side-by-side"
+              data-component-focus="equal"
+              data-media-alignment="left"
+              data-media-type="image"
+            >
+              <div
+                class="text-with-media__header"
+              >
+                <h2
+                  class="heading text-with-media__heading text-with-media__heading--h2"
+                  data-heading-style="h2"
+                >
+                  Contact the museum
+                </h2>
+              </div>
+              <div
+                class="text-with-media__media"
+              >
+                <figure
+                  class="image__figure"
+                >
+                  <img
+                    alt="The Caribbean seen through the space station cupola"
+                    class="image"
+                    height="400"
+                    loading="lazy"
+                    src="./assets/images/example/gallery/caribbean-thumb.webp"
+                    width="600"
+                  />
+                  <figcaption
+                    class="image__caption"
+                  >
+                    <span
+                      class="image__credit"
+                    >
+                      NASA Johnson Space Center
+                    </span>
+                  </figcaption>
+                </figure>
+              </div>
+              <div
+                class="text-with-media__body"
+              >
+                <div
+                  class="text-with-media__text"
+                >
+                  <p>
+                    Ask the visitor team about group bookings, access needs, or the Earth from Orbit exhibition.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div
+          class="container js-container"
+          data-align-container-intro="left"
+          data-component-alignment="center"
+          data-component-layout="stacked"
+          data-component-spacing="one"
+          data-component-style="none"
+          data-component-width="wide"
+        >
+          <div
+            class="container__inner"
+          >
+            <div
+              class="grid"
+              data-grid-alignment="left"
+              data-grid-columns="2"
+              data-grid-last-item-alignment="none"
+              data-grid-spacing="one"
+              data-grid-type="equal"
+            >
+              <div
+                class="grid__inner"
+              >
+                <div
+                  class="container js-container"
+                  data-align-container-intro="left"
+                  data-component-alignment="center"
+                  data-component-layout="stacked"
+                  data-component-spacing="none"
+                  data-component-style="none"
+                  data-component-width="full"
+                >
+                  <div
+                    class="container__inner"
+                  >
+                    <div
+                      class="container__intro"
+                    >
+                      <h3
+                        class="container__heading"
+                      >
+                        Visitor information
+                      </h3>
+                    </div>
+                    <section
+                      class="container js-container"
+                      data-align-container-intro="left"
+                      data-component-alignment="center"
+                      data-component-layout="stacked"
+                      data-component-spacing="none"
+                      data-component-style="none"
+                      data-component-width="full"
+                    >
+                      <div
+                        class="container__inner"
+                      >
+                        <div
+                          class="detail-list"
+                        >
+                          <dl
+                            class="detail-list__list"
+                          >
+                             
+                            <div
+                              class="detail-list__item"
+                            >
+                              <dt
+                                class="detail-list__label"
+                              >
+                                <span
+                                  class="detail-list__label-text"
+                                >
+                                  Email
+                                </span>
+                              </dt>
+                              <dd
+                                class="detail-list__value"
+                              >
+                                <a
+                                  class="detail-list__link"
+                                  href="mailto:visit@example.org"
+                                >
+                                  visit@example.org
+                                </a>
+                              </dd>
+                            </div>
+                            <div
+                              class="detail-list__item"
+                            >
+                              <dt
+                                class="detail-list__label"
+                              >
+                                <span
+                                  class="detail-list__label-text"
+                                >
+                                  Address
+                                </span>
+                              </dt>
+                              <dd
+                                class="detail-list__value"
+                              >
+                                18 Observatory Square
+                              </dd>
+                            </div>
+                            <div
+                              class="detail-list__item"
+                            >
+                              <dt
+                                class="detail-list__label"
+                              >
+                                <span
+                                  class="detail-list__label-text"
+                                >
+                                  Visitor desk
+                                </span>
+                              </dt>
+                              <dd
+                                class="detail-list__value"
+                              >
+                                Tuesday–Sunday, 10 a.m.–5 p.m.
+                              </dd>
+                            </div>
+                          </dl>
+                        </div>
+                      </div>
+                    </section>
+                  </div>
+                </div>
+                <div
+                  class="container js-container"
+                  data-align-container-intro="left"
+                  data-component-alignment="center"
+                  data-component-layout="stacked"
+                  data-component-spacing="none"
+                  data-component-style="none"
+                  data-component-width="full"
+                >
+                  <div
+                    class="container__inner"
+                  >
+                    <div
+                      class="container__intro"
+                    >
+                      <h3
+                        class="container__heading"
+                      >
+                        Send a message
+                      </h3>
+                    </div>
+                    <form
+                      action="/contact"
+                      aria-label="Museum enquiry"
+                      class="forms"
+                      method="post"
+                    >
+                      <div
+                        class="form-input"
+                      >
+                        <div
+                          class="form-item form-type-text js-form-item js-form-type-text"
+                        >
+                          <label
+                            class="form-item__label form-required js-form-required"
+                            for="museum-contact-name"
+                          >
+                            Name 
+                            <span
+                              class="forms__required"
+                            >
+                              (required)
+                            </span>
+                          </label>
+                          <input
+                            autocomplete="name"
+                            class="form-item__textfield"
+                            id="museum-contact-name"
+                            name="name"
+                            required=""
+                            type="text"
+                          />
+                        </div>
+                      </div>
+                      <div
+                        class="form-input"
+                      >
+                        <div
+                          class="form-item form-type-email js-form-item js-form-type-email"
+                        >
+                          <label
+                            class="form-item__label form-required js-form-required"
+                            for="museum-contact-email"
+                          >
+                            Email address 
+                            <span
+                              class="forms__required"
+                            >
+                              (required)
+                            </span>
+                          </label>
+                          <div
+                            class="form-input__control"
+                          >
+                            <input
+                              autocomplete="email"
+                              class="form-item__textfield"
+                              id="museum-contact-email"
+                              name="email"
+                              required=""
+                              type="email"
+                            />
+                            <svg
+                              aria-hidden="true"
+                              class="icon"
+                              focusable="false"
+                              viewBox="0 -960 960 960"
+                            >
+                              <path
+                                d="M160-160q-33 0-56.5-23.5T80-240v-480q0-33 23.5-56.5T160-800h640q33 0 56.5 23.5T880-720v480q0 33-23.5 56.5T800-160H160Zm320-280L160-640v400h640v-400L480-440Zm0-80 320-200H160l320 200ZM160-640v-80 480-400Z"
+                              />
+                            </svg>
+                          </div>
+                        </div>
+                      </div>
+                      <div
+                        class="form-input"
+                      >
+                        <div
+                          class="form-item form-type-textarea js-form-item js-form-type-textarea"
+                        >
+                          <label
+                            class="form-item__label form-required js-form-required"
+                            for="museum-contact-message"
+                          >
+                            Your message 
+                            <span
+                              class="forms__required"
+                            >
+                              (required)
+                            </span>
+                          </label>
+                          <div>
+                            <textarea
+                              class="form-item__textarea form-item__textfield"
+                              id="museum-contact-message"
+                              name="message"
+                              required=""
+                              rows="4"
+                            />
+                          </div>
+                        </div>
+                      </div>
+                      <button
+                        class="cta cta--primary"
+                        data-cta-variant="primary"
+                        type="submit"
+                      >
+                        <span
+                          class="cta__label"
+                        >
+                          Send message
+                        </span>
+                      </button>
+                    </form>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</DocumentFragment>
+`;
+
+exports[`Examples/Sections EmptyResults 1`] = `
+<DocumentFragment>
+  <div
+    data-emulsify-twig-story=""
+  >
+    <div
+      class="container container--with-bg"
+      data-component-alignment="center"
+      data-component-bg="true"
+      data-component-spacing="none"
+      data-component-theme="cast-iron light"
+      data-component-width="full"
+    >
+      <div
+        class="container__inner"
+      >
+        <section
+          class="container js-container"
+          data-align-container-intro="left"
+          data-component-alignment="center"
+          data-component-layout="stacked"
+          data-component-spacing="one"
+          data-component-style="none"
+          data-component-width="narrow"
+        >
+          <div
+            class="container__inner"
+          >
+            <h2
+              class="heading"
+              data-heading-style="h2"
+            >
+              No results found
+            </h2>
+            <div
+              class="container js-container"
+              data-align-container-intro="left"
+              data-component-alignment="center"
+              data-component-layout="stacked"
+              data-component-spacing="one"
+              data-component-style="none"
+              data-component-width="full"
+            >
+              <div
+                class="container__inner"
+              >
+                <div
+                  class="text"
+                >
+                  <p>
+                    No exhibitions match the filters you selected. Clear the filters to see all exhibitions, or look for a talk or workshop in the events calendar.
+                  </p>
+                </div>
+              </div>
+            </div>
+            <div
+              class="grid"
+              data-grid-alignment="left"
+              data-grid-columns="2"
+              data-grid-last-item-alignment="none"
+              data-grid-spacing="one"
+              data-grid-type="equal"
+            >
+              <div
+                class="grid__inner"
+              >
+                <a
+                  class="cta cta--primary"
+                  data-cta-variant="primary"
+                  href="/exhibitions"
+                >
+                  <span
+                    class="cta__label"
+                  >
+                    Clear filters
+                  </span>
+                </a>
+                <a
+                  class="cta cta--secondary"
+                  data-cta-variant="secondary"
+                  href="/events"
+                >
+                  <span
+                    class="cta__label"
+                  >
+                    Browse museum events
+                  </span>
+                </a>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+  </div>
+</DocumentFragment>
+`;
+
+exports[`Examples/Sections FAQ 1`] = `
+<DocumentFragment>
+  <div
+    data-emulsify-twig-story=""
+  >
+    <div
+      class="container container--with-bg"
+      data-component-alignment="center"
+      data-component-bg="true"
+      data-component-spacing="none"
+      data-component-theme="cast-iron light"
+      data-component-width="full"
+    >
+      <div
+        class="container__inner"
+      >
+        <section
+          class="container js-container"
+          data-align-container-intro="left"
+          data-component-alignment="center"
+          data-component-layout="stacked"
+          data-component-spacing="one"
+          data-component-style="none"
+          data-component-width="narrow"
+        >
+          <div
+            class="container__inner"
+          >
+            <h2
+              class="heading"
+              data-heading-style="h2"
+            >
+              Frequently asked questions
+            </h2>
+            <section
+              class="container js-container"
+              data-align-container-intro="left"
+              data-component-alignment="center"
+              data-component-layout="stacked"
+              data-component-spacing="one"
+              data-component-style="none"
+              data-component-width="full"
+              id="section-museum-faq"
+            >
+              <div
+                class="container__inner"
+              >
+                <div
+                  class="accordion js-accordion"
+                >
+                  <div
+                    aria-label="Accordion controls"
+                    class="accordion__controls js-accordion__controls"
+                    hidden=""
+                    role="group"
+                  >
+                    <button
+                      class="accordion__controls__cta accordion__controls__cta--clean cta js-accordion__bulk"
+                      data-accordion-bulk="expand"
+                      data-cta-variant="clean"
+                      type="button"
+                    >
+                      <span
+                        class="cta__label"
+                      >
+                        Expand all
+                      </span>
+                    </button>
+                    <button
+                      class="accordion__controls__cta accordion__controls__cta--clean cta js-accordion__bulk"
+                      data-accordion-bulk="collapse"
+                      data-cta-variant="clean"
+                      type="button"
+                    >
+                      <span
+                        class="cta__label"
+                      >
+                        Collapse all
+                      </span>
+                    </button>
+                  </div>
+                  <div
+                    class="accordion__items"
+                  >
+                    <div
+                      class="accordion__item js-accordion__item"
+                      id="accordion-museum-faq--tickets"
+                    >
+                      <h3
+                        class="accordion__item__heading accordion__item__heading--h5 accordion__item__heading--static heading js-accordion__static-heading"
+                        data-heading-style="h5"
+                      >
+                        Do I need to book a ticket?
+                      </h3>
+                      <h3
+                        class="accordion__item__heading accordion__item__heading--h5 heading"
+                        data-heading-style="h5"
+                        hidden="hidden"
+                      >
+                        <button
+                          aria-controls="accordion-museum-faq--tickets--panel"
+                          aria-expanded="true"
+                          class="accordion__item__cta accordion__item__cta--clean cta js-accordion__toggle js-cta"
+                          data-cta-close-on-escape="false"
+                          data-cta-collapse="until-found"
+                          data-cta-expanded="false"
+                          data-cta-variant="clean"
+                          hidden="hidden"
+                          type="button"
+                        >
+                          <span
+                            class="cta__label"
+                          >
+                            Do I need to book a ticket?
+                          </span>
+                          <svg
+                            aria-hidden="true"
+                            class="cta__icon icon"
+                            focusable="false"
+                            viewBox="0 -960 960 960"
+                          >
+                            <path
+                              d="M480-345 240-585l56-56 184 184 184-184 56 56-240 240Z"
+                            />
+                          </svg>
+                        </button>
+                      </h3>
+                      <div
+                        class="accordion__item__panel"
+                        id="accordion-museum-faq--tickets--panel"
+                      >
+                        <div
+                          class="accordion__item__panel__inner"
+                        >
+                          <div
+                            class="accordion__item__panel__text"
+                          >
+                            <p>
+                              Walk-ins are welcome. Reserve a timed ticket for special exhibitions and weekend workshops.
+                            </p>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                    <div
+                      class="accordion__item js-accordion__item"
+                      id="accordion-museum-faq--transport"
+                    >
+                      <h3
+                        class="accordion__item__heading accordion__item__heading--h5 accordion__item__heading--static heading js-accordion__static-heading"
+                        data-heading-style="h5"
+                      >
+                        How do I get to the museum?
+                      </h3>
+                      <h3
+                        class="accordion__item__heading accordion__item__heading--h5 heading"
+                        data-heading-style="h5"
+                        hidden="hidden"
+                      >
+                        <button
+                          aria-controls="accordion-museum-faq--transport--panel"
+                          aria-expanded="true"
+                          class="accordion__item__cta accordion__item__cta--clean cta js-accordion__toggle js-cta"
+                          data-cta-close-on-escape="false"
+                          data-cta-collapse="until-found"
+                          data-cta-expanded="false"
+                          data-cta-variant="clean"
+                          hidden="hidden"
+                          type="button"
+                        >
+                          <span
+                            class="cta__label"
+                          >
+                            How do I get to the museum?
+                          </span>
+                          <svg
+                            aria-hidden="true"
+                            class="cta__icon icon"
+                            focusable="false"
+                            viewBox="0 -960 960 960"
+                          >
+                            <path
+                              d="M480-345 240-585l56-56 184 184 184-184 56 56-240 240Z"
+                            />
+                          </svg>
+                        </button>
+                      </h3>
+                      <div
+                        class="accordion__item__panel"
+                        id="accordion-museum-faq--transport--panel"
+                      >
+                        <div
+                          class="accordion__item__panel__inner"
+                        >
+                          <div
+                            class="accordion__item__panel__text"
+                          >
+                            <p>
+                              Take the tram to Observatory Square. The main entrance is a five-minute walk from the stop.
+                            </p>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                    <div
+                      class="accordion__item js-accordion__item"
+                      id="accordion-museum-faq--access"
+                    >
+                      <h3
+                        class="accordion__item__heading accordion__item__heading--h5 accordion__item__heading--static heading js-accordion__static-heading"
+                        data-heading-style="h5"
+                      >
+                        Is there step-free access?
+                      </h3>
+                      <h3
+                        class="accordion__item__heading accordion__item__heading--h5 heading"
+                        data-heading-style="h5"
+                        hidden="hidden"
+                      >
+                        <button
+                          aria-controls="accordion-museum-faq--access--panel"
+                          aria-expanded="true"
+                          class="accordion__item__cta accordion__item__cta--clean cta js-accordion__toggle js-cta"
+                          data-cta-close-on-escape="false"
+                          data-cta-collapse="until-found"
+                          data-cta-expanded="false"
+                          data-cta-variant="clean"
+                          hidden="hidden"
+                          type="button"
+                        >
+                          <span
+                            class="cta__label"
+                          >
+                            Is there step-free access?
+                          </span>
+                          <svg
+                            aria-hidden="true"
+                            class="cta__icon icon"
+                            focusable="false"
+                            viewBox="0 -960 960 960"
+                          >
+                            <path
+                              d="M480-345 240-585l56-56 184 184 184-184 56 56-240 240Z"
+                            />
+                          </svg>
+                        </button>
+                      </h3>
+                      <div
+                        class="accordion__item__panel"
+                        id="accordion-museum-faq--access--panel"
+                      >
+                        <div
+                          class="accordion__item__panel__inner"
+                        >
+                          <div
+                            class="accordion__item__panel__text"
+                          >
+                            <p>
+                              All galleries have step-free access. Pick up an access map at the visitor desk when you arrive.
+                            </p>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </section>
+          </div>
+        </section>
+      </div>
+    </div>
+  </div>
+</DocumentFragment>
+`;
+
+exports[`Examples/Sections Features 1`] = `
+<DocumentFragment>
+  <div
+    data-emulsify-twig-story=""
+  >
+    <div
+      class="container container--with-bg"
+      data-component-alignment="center"
+      data-component-bg="true"
+      data-component-spacing="none"
+      data-component-theme="cast-iron light"
+      data-component-width="full"
+    >
+      <div
+        class="container__inner"
+      >
+        <section
+          class="container js-container"
+          data-align-container-intro="left"
+          data-component-alignment="center"
+          data-component-layout="stacked"
+          data-component-spacing="one"
+          data-component-style="none"
+          data-component-width="wide"
+        >
+          <div
+            class="container__inner"
+          >
+            <div
+              class="container__intro"
+            >
+              <h2
+                class="container__heading"
+              >
+                Explore Earth from orbit
+              </h2>
+              <div
+                class="container__text"
+              >
+                <p>
+                  See familiar landscapes from the perspective of astronauts aboard the International Space Station.
+                </p>
+              </div>
+            </div>
+            <div
+              class="grid"
+              data-grid-alignment="left"
+              data-grid-columns="3"
+              data-grid-last-item-alignment="none"
+              data-grid-spacing="one"
+              data-grid-type="equal"
+            >
+              <div
+                class="grid__inner"
+              >
+                <div
+                  class="container js-container"
+                  data-align-container-intro="left"
+                  data-component-alignment="center"
+                  data-component-layout="stacked"
+                  data-component-spacing="none"
+                  data-component-style="none"
+                  data-component-width="full"
+                >
+                  <div
+                    class="container__inner"
+                  >
+                    <div
+                      class="container__intro"
+                    >
+                      <h3
+                        class="container__heading"
+                      >
+                        Sand and wind
+                      </h3>
+                      <div
+                        class="container__text"
+                      >
+                        <p>
+                          Follow the long ridges of the Namib Sand Sea to see how prevailing winds shape the desert.
+                        </p>
+                      </div>
+                    </div>
+                    <div
+                      class="media-box"
+                      data-media-type="image"
+                    >
+                      <figure
+                        class="image__figure"
+                      >
+                        <img
+                          alt="Parallel dune crests in the Namib Sand Sea"
+                          class="image"
+                          height="400"
+                          loading="lazy"
+                          src="./assets/images/example/gallery/namib-dunes-thumb.webp"
+                          width="600"
+                        />
+                        <figcaption
+                          class="image__caption"
+                        >
+                          <span
+                            class="image__credit"
+                          >
+                            NASA Johnson Space Center
+                          </span>
+                        </figcaption>
+                      </figure>
+                    </div>
+                  </div>
+                </div>
+                <div
+                  class="container js-container"
+                  data-align-container-intro="left"
+                  data-component-alignment="center"
+                  data-component-layout="stacked"
+                  data-component-spacing="none"
+                  data-component-style="none"
+                  data-component-width="full"
+                >
+                  <div
+                    class="container__inner"
+                  >
+                    <div
+                      class="container__intro"
+                    >
+                      <h3
+                        class="container__heading"
+                      >
+                        Ice and water
+                      </h3>
+                      <div
+                        class="container__text"
+                      >
+                        <p>
+                          Trace the glaciers and meltwater lakes along the Southern Patagonia Ice Field.
+                        </p>
+                      </div>
+                    </div>
+                    <div
+                      class="media-box"
+                      data-media-type="image"
+                    >
+                      <figure
+                        class="image__figure"
+                      >
+                        <img
+                          alt="Snowfields and lakes at the edge of the Southern Patagonia Ice Field"
+                          class="image"
+                          height="400"
+                          loading="lazy"
+                          src="./assets/images/example/gallery/patagonia-thumb.webp"
+                          width="600"
+                        />
+                        <figcaption
+                          class="image__caption"
+                        >
+                          <span
+                            class="image__credit"
+                          >
+                            NASA Johnson Space Center
+                          </span>
+                        </figcaption>
+                      </figure>
+                    </div>
+                  </div>
+                </div>
+                <div
+                  class="container js-container"
+                  data-align-container-intro="left"
+                  data-component-alignment="center"
+                  data-component-layout="stacked"
+                  data-component-spacing="none"
+                  data-component-style="none"
+                  data-component-width="full"
+                >
+                  <div
+                    class="container__inner"
+                  >
+                    <div
+                      class="container__intro"
+                    >
+                      <h3
+                        class="container__heading"
+                      >
+                        Rivers and light
+                      </h3>
+                      <div
+                        class="container__text"
+                      >
+                        <p>
+                          See how sunglint traces the shifting channels of the Amazon River.
+                        </p>
+                      </div>
+                    </div>
+                    <div
+                      class="media-box"
+                      data-media-type="image"
+                    >
+                      <figure
+                        class="image__figure"
+                      >
+                        <img
+                          alt="Sunlight reflecting off meanders in the Amazon River"
+                          class="image"
+                          height="400"
+                          loading="lazy"
+                          src="./assets/images/example/gallery/amazon-river-thumb.webp"
+                          width="600"
+                        />
+                        <figcaption
+                          class="image__caption"
+                        >
+                          <span
+                            class="image__credit"
+                          >
+                            NASA Johnson Space Center
+                          </span>
+                        </figcaption>
+                      </figure>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+  </div>
+</DocumentFragment>
+`;
+
+exports[`Examples/Sections LogoGrid 1`] = `
+<DocumentFragment>
+  <div
+    data-emulsify-twig-story=""
+  >
+    <div
+      class="container container--with-bg"
+      data-component-alignment="center"
+      data-component-bg="true"
+      data-component-spacing="none"
+      data-component-theme="cast-iron light"
+      data-component-width="full"
+    >
+      <div
+        class="container__inner"
+      >
+        <section
+          class="container js-container"
+          data-align-container-intro="left"
+          data-component-alignment="center"
+          data-component-layout="stacked"
+          data-component-spacing="one"
+          data-component-style="none"
+          data-component-width="wide"
+        >
+          <div
+            class="container__inner"
+          >
+            <div
+              class="container__intro"
+            >
+              <h2
+                class="container__heading"
+              >
+                Project logos
+              </h2>
+            </div>
+            <div
+              class="container container--with-bg js-container"
+              data-align-container-intro="left"
+              data-component-alignment="center"
+              data-component-bg="true"
+              data-component-layout="stacked"
+              data-component-spacing="one"
+              data-component-style="contained"
+              data-component-theme="cast-iron light"
+              data-component-width="full"
+            >
+              <div
+                class="container__inner"
+              >
+                <div
+                  class="grid"
+                  data-grid-alignment="left"
+                  data-grid-columns="3"
+                  data-grid-last-item-alignment="none"
+                  data-grid-spacing="one"
+                  data-grid-type="equal"
+                >
+                  <div
+                    class="grid__inner"
+                  >
+                    <div
+                      class="logo"
+                    >
+                      <img
+                        alt="Emulsify"
+                        class="image logo__image"
+                        height="60"
+                        loading="eager"
+                        src="./assets/images/logo-text.svg"
+                        width="175"
+                      />
+                    </div>
+                    <div
+                      class="logo"
+                    >
+                      <img
+                        alt="Four Kitchens"
+                        class="image logo__image"
+                        height="60"
+                        loading="eager"
+                        src="./assets/images/4k-logo-light-bkg.svg"
+                        width="180"
+                      />
+                    </div>
+                    <div
+                      class="logo"
+                    >
+                      <img
+                        alt="Four Kitchens coding standards badge"
+                        class="image logo__image"
+                        height="32"
+                        loading="eager"
+                        src="./assets/images/4K-CI-style%20badge.svg"
+                        width="152"
+                      />
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+  </div>
+</DocumentFragment>
+`;
+
+exports[`Examples/Sections NewsletterSignUp 1`] = `
+<DocumentFragment>
+  <div
+    data-emulsify-twig-story=""
+  >
+    <div
+      class="container container--with-bg"
+      data-component-alignment="center"
+      data-component-bg="true"
+      data-component-spacing="none"
+      data-component-theme="cast-iron light"
+      data-component-width="full"
+    >
+      <div
+        class="container__inner"
+      >
+        <section
+          class="container js-container"
+          data-align-container-intro="left"
+          data-component-alignment="center"
+          data-component-layout="stacked"
+          data-component-spacing="one"
+          data-component-style="none"
+          data-component-width="narrow"
+        >
+          <div
+            class="container__inner"
+          >
+            <div
+              class="callout"
+            >
+              <div
+                class="callout__copy"
+              >
+                <h2
+                  class="callout__heading heading"
+                  data-heading-style="h2"
+                >
+                  Get the museum newsletter
+                </h2>
+                <div
+                  class="callout__text"
+                >
+                  <p>
+                    Get one email a month with new exhibitions, workshop dates, and stories from the collections.
+                  </p>
+                </div>
+              </div>
+              <div
+                class="callout__actions"
+              >
+                <a
+                  class="cta cta--primary"
+                  data-cta-variant="primary"
+                  href="#museum-newsletter-form"
+                >
+                  <span
+                    class="cta__label"
+                  >
+                    Go to the sign-up form
+                  </span>
+                </a>
+              </div>
+            </div>
+          </div>
+        </section>
+        <div
+          class="container js-container"
+          data-align-container-intro="left"
+          data-component-alignment="center"
+          data-component-layout="stacked"
+          data-component-spacing="one"
+          data-component-style="none"
+          data-component-width="narrow"
+        >
+          <div
+            class="container__inner"
+          >
+            <form
+              action="/newsletter"
+              aria-label="Museum newsletter sign-up"
+              class="forms"
+              id="museum-newsletter-form"
+              method="post"
+              tabindex="-1"
+            >
+              <div
+                class="form-input"
+              >
+                <div
+                  class="form-item form-type-email js-form-item js-form-type-email"
+                >
+                  <label
+                    class="form-item__label form-required js-form-required"
+                    for="museum-newsletter-email"
+                  >
+                    Email address 
+                    <span
+                      class="forms__required"
+                    >
+                      (required)
+                    </span>
+                  </label>
+                  <div
+                    class="form-input__control"
+                  >
+                    <input
+                      autocomplete="email"
+                      class="form-item__textfield"
+                      id="museum-newsletter-email"
+                      name="email"
+                      required=""
+                      type="email"
+                    />
+                    <svg
+                      aria-hidden="true"
+                      class="icon"
+                      focusable="false"
+                      viewBox="0 -960 960 960"
+                    >
+                      <path
+                        d="M160-160q-33 0-56.5-23.5T80-240v-480q0-33 23.5-56.5T160-800h640q33 0 56.5 23.5T880-720v480q0 33-23.5 56.5T800-160H160Zm320-280L160-640v400h640v-400L480-440Zm0-80 320-200H160l320 200ZM160-640v-80 480-400Z"
+                      />
+                    </svg>
+                  </div>
+                </div>
+              </div>
+              <button
+                class="cta cta--primary"
+                data-cta-variant="primary"
+                type="submit"
+              >
+                <span
+                  class="cta__label"
+                >
+                  Subscribe
+                </span>
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</DocumentFragment>
+`;
+
+exports[`Examples/Sections NotFound 1`] = `
+<DocumentFragment>
+  <div
+    data-emulsify-twig-story=""
+  >
+    <div
+      class="container container--with-bg"
+      data-component-alignment="center"
+      data-component-bg="true"
+      data-component-spacing="none"
+      data-component-theme="cast-iron light"
+      data-component-width="full"
+    >
+      <div
+        class="container__inner"
+      >
+        <div
+          class="container js-container"
+          data-align-container-intro="left"
+          data-component-alignment="center"
+          data-component-layout="stacked"
+          data-component-spacing="one"
+          data-component-style="none"
+          data-component-width="narrow"
+        >
+          <div
+            class="container__inner"
+          >
+            <div
+              class="page-title"
+              data-media-alignment="right"
+              data-page-title-layout="inline"
+            >
+              <div
+                class="page-title__body"
+              >
+                <div
+                  class="page-title__copy"
+                >
+                  <p
+                    class="page-title__overline"
+                  >
+                     Error 404 
+                  </p>
+                  <h1
+                    class="heading page-title__heading"
+                    data-heading-style="h1"
+                  >
+                    Page not found
+                  </h1>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div
+          class="container js-container"
+          data-align-container-intro="left"
+          data-component-alignment="center"
+          data-component-layout="stacked"
+          data-component-spacing="one"
+          data-component-style="none"
+          data-component-width="narrow"
+        >
+          <div
+            class="container__inner"
+          >
+            <div
+              class="grid"
+              data-grid-alignment="left"
+              data-grid-columns="1"
+              data-grid-last-item-alignment="none"
+              data-grid-spacing="one"
+              data-grid-type="equal"
+            >
+              <div
+                class="grid__inner"
+              >
+                <div
+                  class="container js-container"
+                  data-align-container-intro="left"
+                  data-component-alignment="center"
+                  data-component-layout="stacked"
+                  data-component-spacing="none"
+                  data-component-style="none"
+                  data-component-width="full"
+                >
+                  <div
+                    class="container__inner"
+                  >
+                    <div
+                      class="text"
+                    >
+                      <p>
+                        The address may have changed, or the page may have been removed. Check the address, search the site, or choose a popular destination below.
+                      </p>
+                    </div>
+                  </div>
+                </div>
+                <div
+                  class="js-search search"
+                >
+                  <search
+                    aria-label="Find a museum page"
+                    class="js-search__panel search__panel"
+                    id="not-found-search"
+                  >
+                    <form
+                      action="/search"
+                      class="search__form"
+                      method="get"
+                    >
+                      <label
+                        class="search__field"
+                      >
+                        <span
+                          class="search__label"
+                        >
+                          Search the museum site
+                        </span>
+                        <input
+                          class="js-search__input search__input"
+                          name="keys"
+                          type="search"
+                        />
+                      </label>
+                      <button
+                        class="cta search__submit"
+                        data-cta-variant="primary"
+                        type="submit"
+                      >
+                        <span
+                          class="cta__label"
+                        >
+                          Search
+                        </span>
+                        <svg
+                          aria-hidden="true"
+                          class="cta__icon icon"
+                          focusable="false"
+                          viewBox="0 -960 960 960"
+                        >
+                          <path
+                            d="M784-120 532-372q-30 24-69 38t-83 14q-109 0-184.5-75.5T120-580q0-109 75.5-184.5T380-840q109 0 184.5 75.5T640-580q0 44-14 83t-38 69l252 252-56 56ZM380-400q75 0 127.5-52.5T560-580q0-75-52.5-127.5T380-760q-75 0-127.5 52.5T200-580q0 75 52.5 127.5T380-400Z"
+                          />
+                        </svg>
+                      </button>
+                    </form>
+                  </search>
+                </div>
+                <div
+                  class="container container--link-group js-container"
+                  data-align-container-intro="left"
+                  data-component-alignment="left"
+                  data-component-layout="stacked"
+                  data-component-spacing="none"
+                  data-component-style="none"
+                  data-component-width="full"
+                  data-link-group-display="boxes"
+                >
+                  <div
+                    class="container__inner"
+                  >
+                    <div
+                      class="container__intro"
+                    >
+                      <h2
+                        class="container__heading"
+                      >
+                        Popular destinations
+                      </h2>
+                    </div>
+                    <nav
+                      aria-label="Popular museum destinations"
+                      class="base-menu js-menu link-group"
+                    >
+                      <ul
+                        class="base-menu__list js-menu__list link-group__list link-group__menu-list link-group__menu-list--level-0"
+                        role="list"
+                      >
+                        <li
+                          class="link-group__item"
+                        >
+                          <a
+                            class="cta cta--clean link-group__link"
+                            data-cta-variant="clean"
+                            href="/"
+                          >
+                            <span
+                              class="cta__label"
+                            >
+                              Museum home
+                            </span>
+                            <svg
+                              aria-hidden="true"
+                              class="cta__icon icon"
+                              focusable="false"
+                              viewBox="0 -960 960 960"
+                            >
+                              <path
+                                d="M647-440H160v-80h487L423-744l57-56 320 320-320 320-57-56 224-224Z"
+                              />
+                            </svg>
+                          </a>
+                        </li>
+                        <li
+                          class="link-group__item"
+                        >
+                          <a
+                            class="cta cta--clean link-group__link"
+                            data-cta-variant="clean"
+                            href="/visit"
+                          >
+                            <span
+                              class="cta__label"
+                            >
+                              Plan a visit
+                            </span>
+                            <svg
+                              aria-hidden="true"
+                              class="cta__icon icon"
+                              focusable="false"
+                              viewBox="0 -960 960 960"
+                            >
+                              <path
+                                d="M647-440H160v-80h487L423-744l57-56 320 320-320 320-57-56 224-224Z"
+                              />
+                            </svg>
+                          </a>
+                        </li>
+                        <li
+                          class="link-group__item"
+                        >
+                          <a
+                            class="cta cta--clean link-group__link"
+                            data-cta-variant="clean"
+                            href="/exhibitions"
+                          >
+                            <span
+                              class="cta__label"
+                            >
+                              Explore exhibitions
+                            </span>
+                            <svg
+                              aria-hidden="true"
+                              class="cta__icon icon"
+                              focusable="false"
+                              viewBox="0 -960 960 960"
+                            >
+                              <path
+                                d="M647-440H160v-80h487L423-744l57-56 320 320-320 320-57-56 224-224Z"
+                              />
+                            </svg>
+                          </a>
+                        </li>
+                      </ul>
+                    </nav>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</DocumentFragment>
+`;
+
+exports[`Examples/Sections ServerError 1`] = `
+<DocumentFragment>
+  <div
+    data-emulsify-twig-story=""
+  >
+    <div
+      class="container container--with-bg"
+      data-component-alignment="center"
+      data-component-bg="true"
+      data-component-spacing="none"
+      data-component-theme="cast-iron light"
+      data-component-width="full"
+    >
+      <div
+        class="container__inner"
+      >
+        <div
+          class="container js-container"
+          data-align-container-intro="left"
+          data-component-alignment="center"
+          data-component-layout="stacked"
+          data-component-spacing="one"
+          data-component-style="none"
+          data-component-width="narrow"
+        >
+          <div
+            class="container__inner"
+          >
+            <div
+              class="page-title"
+              data-media-alignment="right"
+              data-page-title-layout="inline"
+            >
+              <div
+                class="page-title__body"
+              >
+                <div
+                  class="page-title__copy"
+                >
+                  <p
+                    class="page-title__overline"
+                  >
+                     Error 500 
+                  </p>
+                  <h1
+                    class="heading page-title__heading"
+                    data-heading-style="h1"
+                  >
+                    Something went wrong
+                  </h1>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div
+          class="container js-container"
+          data-align-container-intro="left"
+          data-component-alignment="center"
+          data-component-layout="stacked"
+          data-component-spacing="one"
+          data-component-style="none"
+          data-component-width="narrow"
+        >
+          <div
+            class="container__inner"
+          >
+            <div
+              class="grid"
+              data-grid-alignment="left"
+              data-grid-columns="1"
+              data-grid-last-item-alignment="none"
+              data-grid-spacing="one"
+              data-grid-type="equal"
+            >
+              <div
+                class="grid__inner"
+              >
+                <div
+                  class="container js-container"
+                  data-align-container-intro="left"
+                  data-component-alignment="center"
+                  data-component-layout="stacked"
+                  data-component-spacing="none"
+                  data-component-style="none"
+                  data-component-width="full"
+                >
+                  <div
+                    class="container__inner"
+                  >
+                    <div
+                      class="text"
+                    >
+                      <p>
+                        We could not load this page. Wait a moment and try again. If the problem continues, search for another page or contact the museum.
+                      </p>
+                    </div>
+                  </div>
+                </div>
+                <div
+                  class="js-search search"
+                >
+                  <search
+                    aria-label="Find another museum page"
+                    class="js-search__panel search__panel"
+                    id="server-error-search"
+                  >
+                    <form
+                      action="/search"
+                      class="search__form"
+                      method="get"
+                    >
+                      <label
+                        class="search__field"
+                      >
+                        <span
+                          class="search__label"
+                        >
+                          Search the museum site
+                        </span>
+                        <input
+                          class="js-search__input search__input"
+                          name="keys"
+                          type="search"
+                        />
+                      </label>
+                      <button
+                        class="cta search__submit"
+                        data-cta-variant="primary"
+                        type="submit"
+                      >
+                        <span
+                          class="cta__label"
+                        >
+                          Search
+                        </span>
+                        <svg
+                          aria-hidden="true"
+                          class="cta__icon icon"
+                          focusable="false"
+                          viewBox="0 -960 960 960"
+                        >
+                          <path
+                            d="M784-120 532-372q-30 24-69 38t-83 14q-109 0-184.5-75.5T120-580q0-109 75.5-184.5T380-840q109 0 184.5 75.5T640-580q0 44-14 83t-38 69l252 252-56 56ZM380-400q75 0 127.5-52.5T560-580q0-75-52.5-127.5T380-760q-75 0-127.5 52.5T200-580q0 75 52.5 127.5T380-400Z"
+                          />
+                        </svg>
+                      </button>
+                    </form>
+                  </search>
+                </div>
+                <div
+                  class="container container--link-group js-container"
+                  data-align-container-intro="left"
+                  data-component-alignment="left"
+                  data-component-layout="stacked"
+                  data-component-spacing="none"
+                  data-component-style="none"
+                  data-component-width="full"
+                  data-link-group-display="boxes"
+                >
+                  <div
+                    class="container__inner"
+                  >
+                    <div
+                      class="container__intro"
+                    >
+                      <h2
+                        class="container__heading"
+                      >
+                        Other ways to continue
+                      </h2>
+                    </div>
+                    <nav
+                      aria-label="Museum recovery links"
+                      class="base-menu js-menu link-group"
+                    >
+                      <ul
+                        class="base-menu__list js-menu__list link-group__list link-group__menu-list link-group__menu-list--level-0"
+                        role="list"
+                      >
+                        <li
+                          class="link-group__item"
+                        >
+                          <a
+                            class="cta cta--clean link-group__link"
+                            data-cta-variant="clean"
+                            href="/"
+                          >
+                            <span
+                              class="cta__label"
+                            >
+                              Museum home
+                            </span>
+                            <svg
+                              aria-hidden="true"
+                              class="cta__icon icon"
+                              focusable="false"
+                              viewBox="0 -960 960 960"
+                            >
+                              <path
+                                d="M647-440H160v-80h487L423-744l57-56 320 320-320 320-57-56 224-224Z"
+                              />
+                            </svg>
+                          </a>
+                        </li>
+                        <li
+                          class="link-group__item"
+                        >
+                          <a
+                            class="cta cta--clean link-group__link"
+                            data-cta-variant="clean"
+                            href="/contact"
+                          >
+                            <span
+                              class="cta__label"
+                            >
+                              Contact the museum
+                            </span>
+                            <svg
+                              aria-hidden="true"
+                              class="cta__icon icon"
+                              focusable="false"
+                              viewBox="0 -960 960 960"
+                            >
+                              <path
+                                d="M647-440H160v-80h487L423-744l57-56 320 320-320 320-57-56 224-224Z"
+                              />
+                            </svg>
+                          </a>
+                        </li>
+                      </ul>
+                    </nav>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</DocumentFragment>
+`;
+
+exports[`Examples/Sections Testimonials 1`] = `
+<DocumentFragment>
+  <div
+    data-emulsify-twig-story=""
+  >
+    <div
+      class="container container--with-bg"
+      data-component-alignment="center"
+      data-component-bg="true"
+      data-component-spacing="none"
+      data-component-theme="cast-iron light"
+      data-component-width="full"
+    >
+      <div
+        class="container__inner"
+      >
+        <section
+          class="container js-container"
+          data-align-container-intro="left"
+          data-component-alignment="center"
+          data-component-layout="stacked"
+          data-component-spacing="one"
+          data-component-style="none"
+          data-component-width="wide"
+          id="section-museum-testimonials"
+        >
+          <div
+            class="container__inner"
+          >
+            <h2
+              class="slider__heading"
+              id="slider-museum-testimonials-heading"
+            >
+              What visitors say
+            </h2>
+            <div
+              aria-labelledby="slider-museum-testimonials-heading"
+              aria-roledescription="carousel"
+              class="js-slider slider"
+              role="region"
+            >
+              <div
+                class="js-slider__slider slider__slider"
+                data-slider-autoplay="false"
+                data-slider-autoplay-delay="5000"
+                data-slider-controls="stacked"
+                data-slider-keyboard-label="Slide navigation. Use left and right arrow keys to move between slides."
+                data-slider-loop="false"
+                data-slider-pager="current-total"
+                data-slider-slides-per-view="2"
+                data-slider-status-label="Slide @current of @total"
+              >
+                <div
+                  aria-label="Slide navigation. Use left and right arrow keys to move between slides."
+                  class="js-slider__viewport slider__viewport swiper"
+                  role="group"
+                  tabindex="0"
+                >
+                  <div
+                    class="js-slider__track slider__track swiper-wrapper"
+                    id="slider-museum-testimonials-track"
+                  >
+                    <div
+                      aria-label="1 of 3"
+                      aria-roledescription="slide"
+                      class="js-slider__slide slider__slide swiper-slide"
+                      role="group"
+                    >
+                      <section
+                        class="container container--pull-quote js-container"
+                        data-align-container-intro="left"
+                        data-component-alignment="center"
+                        data-component-layout="stacked"
+                        data-component-spacing="none"
+                        data-component-style="none"
+                        data-component-width="full"
+                      >
+                        <div
+                          class="container__inner"
+                        >
+                          <figure
+                            class="pull-quote"
+                            data-pull-quote-style="bar"
+                          >
+                            <blockquote
+                              class="pull-quote__quote"
+                            >
+                              My son recognised the coast where we live. Seeing it from orbit made the whole exhibition feel personal.
+                            </blockquote>
+                            <figcaption
+                              class="pull-quote__caption"
+                            >
+                              <span
+                                class="pull-quote__name"
+                              >
+                                Leah R.
+                              </span>
+                              <span
+                                class="pull-quote__subtitle"
+                              >
+                                Family programme visitor
+                              </span>
+                            </figcaption>
+                          </figure>
+                        </div>
+                      </section>
+                    </div>
+                    <div
+                      aria-label="2 of 3"
+                      aria-roledescription="slide"
+                      class="js-slider__slide slider__slide swiper-slide"
+                      role="group"
+                    >
+                      <section
+                        class="container container--pull-quote js-container"
+                        data-align-container-intro="left"
+                        data-component-alignment="center"
+                        data-component-layout="stacked"
+                        data-component-spacing="none"
+                        data-component-style="none"
+                        data-component-width="full"
+                      >
+                        <div
+                          class="container__inner"
+                        >
+                          <figure
+                            class="pull-quote"
+                            data-pull-quote-style="bar"
+                          >
+                            <blockquote
+                              class="pull-quote__quote"
+                            >
+                              The gallery made space photography feel like something my class could read, question, and make sense of together.
+                            </blockquote>
+                            <figcaption
+                              class="pull-quote__caption"
+                            >
+                              <span
+                                class="pull-quote__name"
+                              >
+                                Devon M.
+                              </span>
+                              <span
+                                class="pull-quote__subtitle"
+                              >
+                                Science teacher
+                              </span>
+                            </figcaption>
+                          </figure>
+                        </div>
+                      </section>
+                    </div>
+                    <div
+                      aria-label="3 of 3"
+                      aria-roledescription="slide"
+                      class="js-slider__slide slider__slide swiper-slide"
+                      role="group"
+                    >
+                      <section
+                        class="container container--pull-quote js-container"
+                        data-align-container-intro="left"
+                        data-component-alignment="center"
+                        data-component-layout="stacked"
+                        data-component-spacing="none"
+                        data-component-style="none"
+                        data-component-width="full"
+                      >
+                        <div
+                          class="container__inner"
+                        >
+                          <figure
+                            class="pull-quote"
+                            data-pull-quote-style="bar"
+                          >
+                            <blockquote
+                              class="pull-quote__quote"
+                            >
+                              We came for the photographs and stayed to compare how rivers change between missions.
+                            </blockquote>
+                            <figcaption
+                              class="pull-quote__caption"
+                            >
+                              <span
+                                class="pull-quote__name"
+                              >
+                                Sam T.
+                              </span>
+                              <span
+                                class="pull-quote__subtitle"
+                              >
+                                Exhibition visitor
+                              </span>
+                            </figcaption>
+                          </figure>
+                        </div>
+                      </section>
+                    </div>
+                  </div>
+                </div>
+                <button
+                  aria-controls="slider-museum-testimonials-track"
+                  class="cta cta--clean js-slider__previous slider__control slider__control--previous"
+                  data-cta-variant="clean"
+                  hidden=""
+                  type="button"
+                >
+                  <span
+                    class="cta__label"
+                  >
+                    <span
+                      class="visually-hidden"
+                    >
+                      Previous slide
+                    </span>
+                  </span>
+                  <svg
+                    aria-hidden="true"
+                    class="cta__icon icon"
+                    focusable="false"
+                    viewBox="0 -960 960 960"
+                  >
+                    <path
+                      d="m313-440 224 224-57 56-320-320 320-320 57 56-224 224h487v80H313Z"
+                    />
+                  </svg>
+                </button>
+                <div
+                  aria-hidden="true"
+                  class="js-slider__pager slider__pager slider__pager--current-total"
+                  hidden=""
+                />
+                <button
+                  aria-controls="slider-museum-testimonials-track"
+                  class="cta cta--clean js-slider__next slider__control slider__control--next"
+                  data-cta-variant="clean"
+                  hidden=""
+                  type="button"
+                >
+                  <span
+                    class="cta__label"
+                  >
+                    <span
+                      class="visually-hidden"
+                    >
+                      Next slide
+                    </span>
+                  </span>
+                  <svg
+                    aria-hidden="true"
+                    class="cta__icon icon"
+                    focusable="false"
+                    viewBox="0 -960 960 960"
+                  >
+                    <path
+                      d="M647-440H160v-80h487L423-744l57-56 320 320-320 320-57-56 224-224Z"
+                    />
+                  </svg>
+                </button>
+                <span
+                  aria-atomic="true"
+                  aria-live="polite"
+                  class="js-slider__status slider__status visually-hidden"
+                  role="status"
+                />
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+  </div>
+</DocumentFragment>
+`;
+
 exports[`Examples/Teaser Grid Resources 1`] = `
 <DocumentFragment>
   <div
