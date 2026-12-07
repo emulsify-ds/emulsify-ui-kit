@@ -54,6 +54,8 @@ A pane opens in the browser's top layer with a backdrop. Clicking outside it dis
 
 The trigger uses the primary CTA style by default. Set \`offcanvas__trigger__style\` to \`secondary\`, \`link\`, or \`clean\` for another treatment, such as a clean trigger for a thumbnail.
 
+Gallery sets \`--offcanvas-trigger-display\` so its thumbnail buttons use the same block display before and after Offcanvas attaches.
+
 ## Accessibility
 
 Opening the dialog moves focus to the close button unless the content sets an autofocus target. Keyboard focus can leave a pane. A backdrop click closes the pane and returns focus to the trigger. Escape also dismisses it from anywhere on the page unless another dialog or control handles it first. In a modal, the browser handles Escape, Tab and Shift+Tab. Keyboard focus can reach the browser's own controls. The modal closes on a backdrop click through native light dismiss or a click handler in browsers without \`closedBy\`. After a modal closes, Offcanvas focuses its trigger when focus remains inside the dialog or on the page body. The heading stays available as the accessible name when visually hidden. [WAI-ARIA APG Modal Dialog Pattern](https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/)

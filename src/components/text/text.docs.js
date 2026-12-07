@@ -63,6 +63,8 @@ Use a concise caption and meaningful column and row headers for tabular data. De
 
 Pass slot variables by name when including this component (\`text__formatted_content\`). Drupal themes with \`enforce_prop_schemas: true\` can use these slots. When placing Text inside another component, use \`text__spacing: 'none'\` and \`text__width: 'full'\` to use the surrounding content area’s spacing and width.
 
+Text lays out the supplied content on first paint and has no behavior to attach. The Storybook preview preloads its regular and bold Inter fonts so line wrapping settles early. On a production page, preload critical fonts if they would otherwise arrive after the text paints. Include intrinsic dimensions on editorial images to reserve space while they load. [Layout shift guidance](https://web.dev/articles/optimize-cls/)
+
 ### Drupal
 
 In a Drupal template, pass the CMS attributes as \`text__attributes: attributes.toArray()\` and isolate the component's context.

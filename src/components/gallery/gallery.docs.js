@@ -41,7 +41,7 @@ Set \`gallery__columns\` to the maximum number of columns. The image ratio contr
 
 Use a descriptive heading, or supply \`gallery__label\` when the heading is omitted. Supply distinct alternative text for each photograph. It helps identify the thumbnail button and names the modal.
 
-Gallery uses Offcanvas for the larger views. With JavaScript disabled, the larger images and captions remain available inline.
+Gallery uses Offcanvas for the larger views. With scripting enabled, cropped thumbnails fill the grid at their final size before the images load and before Offcanvas attaches. The thumbnails open their larger views after attachment. With JavaScript disabled, the larger images and captions remain available inline.
 
 ### Testing checklist
 
@@ -56,7 +56,7 @@ Choose a single subject per gallery. Write alternative text that describes what 
 
 ## Integration
 
-Supply a stable, page-unique \`gallery__id\` and an array of image data in \`gallery__items\`. Each item needs \`image__src\` and \`image__alt\`. Supply thumbnail fields when you have a separate lightweight image. The image fields provide the thumbnail fallback.
+Supply a stable, page-unique \`gallery__id\` and an array of image data in \`gallery__items\`. Each item needs \`image__src\` and \`image__alt\`. Supply thumbnail fields when you have a separate lightweight image. The image fields provide the thumbnail fallback. Include the corresponding width and height when using original proportions so the browser can reserve space for the images.
 
 ### Drupal
 
