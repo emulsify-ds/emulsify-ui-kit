@@ -41,6 +41,9 @@ const clsAllowlist = {
     320: 'Accordion collapses its panels after rendering the story (step 78).',
     1280: 'Accordion collapses its panels after rendering the story (step 78).',
   },
+  'components-slider--slider': {
+    320: 'Swiper changes the slider viewport height on initialization (step 79).',
+  },
   'examples-sections--faq': {
     320: 'Accordion collapses its panels after rendering the recipe (step 78).',
   },
