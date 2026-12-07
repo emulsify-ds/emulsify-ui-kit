@@ -1,0 +1,28 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import PatternCanvas from './PatternCanvas.component.js';
+
+<Meta title="Guides/Patterns/Empty States" />
+
+<main className="sb-pattern-guide">
+
+# Empty States
+
+Explain why an area is empty and give readers a way forward. Put the message where the results, events, or saved items would appear. [Carbon empty states guidance](https://carbondesignsystem.com/building-blocks/core/patterns/empty-states/)
+
+## Choose the message and action
+
+- **No search results.** Use a heading such as “No results for ‘wetlands’.” Suggest a shorter search term or offer **Clear filters** when filters are applied. Keep the search field available so people can edit their query.
+- **No upcoming events.** Say “No upcoming events” and offer **Browse past events** if an archive is available. A clear explanation is enough when there is nowhere useful to go.
+- **First use.** Say what this space will hold. For “No saved articles yet,” explain how to save an article and offer **Browse articles** so readers can find one to save.
+
+Use a short Heading and enough Text to explain the next step. Offer one primary CTA for the most useful action. Add a secondary CTA only when it leads somewhere useful. Use the pattern after data has loaded successfully. For feedback when loading fails, see <a href="./?path=/docs/guides-patterns-notifications--docs" target="_top">Notifications</a>.
+
+## Empty results example
+
+The recipe puts Heading, Text, and two CTAs where exhibition results would appear. <a href="./?path=/docs/examples-sections--empty-results-docs" target="_top">Copy the Empty Results recipe</a>
+
+<PatternCanvas storyId="examples-sections--empty-results" title="Empty results example" height={360} />
+
+<a href="./?path=/docs/components-heading--docs" target="_top">Heading</a> · <a href="./?path=/docs/components-text--docs" target="_top">Text</a> · <a href="./?path=/docs/components-cta--docs" target="_top">CTA</a>
+
+</main>
