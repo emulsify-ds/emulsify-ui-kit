@@ -75,9 +75,11 @@ test('keeps media after the copy and forwards image candidates and alternative t
   const section = render({
     hero__media_alignment: 'left',
     hero__height: 'tall',
-    hero__image__src: '/workshop.jpg',
-    hero__image__srcset: '/workshop.jpg 640w',
-    hero__image__sizes: '(max-width: 767px) 100vw, 50vw',
+    hero__image: {
+      src: '/workshop.jpg',
+      srcset: '/workshop.jpg 640w',
+      sizes: '(max-width: 767px) 100vw, 50vw',
+    },
   });
   const panel = section.querySelector('.hero');
   expect(panel.dataset).toMatchObject({
@@ -95,8 +97,10 @@ test('keeps media after the copy and forwards image candidates and alternative t
   expect(image.getAttribute('fetchpriority')).toBe('high');
 
   const informative = render({
-    hero__image__src: '/workshop.jpg',
-    hero__image__alt: 'A workbench beside a wall of tools',
+    hero__image: {
+      src: '/workshop.jpg',
+      alt: 'A workbench beside a wall of tools',
+    },
   });
   expect(informative.querySelector('img').alt).toBe(
     'A workbench beside a wall of tools',
@@ -105,8 +109,7 @@ test('keeps media after the copy and forwards image candidates and alternative t
 
 test('uses the browser priority when the hero image priority is auto', () => {
   const section = render({
-    hero__image__src: '/workshop.jpg',
-    hero__image__fetchpriority: 'auto',
+    hero__image: { src: '/workshop.jpg', fetchpriority: 'auto' },
   });
 
   expect(section.querySelector('img').hasAttribute('fetchpriority')).toBe(
@@ -116,7 +119,7 @@ test('uses the browser priority when the hero image priority is auto', () => {
 
 test('supports composed media or a copy-only section', () => {
   const composed = render({
-    hero__image__src: '/workshop.jpg',
+    hero__image: { src: '/workshop.jpg' },
     hero__media_content: '<p class="custom-media">Studio floor plan</p>',
   });
   expect(composed.querySelector('.hero__media .custom-media')).not.toBeNull();
@@ -124,7 +127,7 @@ test('supports composed media or a copy-only section', () => {
 
   const copyOnly = render({
     hero__media_type: 'none',
-    hero__image__src: '/workshop.jpg',
+    hero__image: { src: '/workshop.jpg' },
   });
   expect(copyOnly.querySelector('h1')).not.toBeNull();
   expect(copyOnly.querySelector('.hero__media')).toBeNull();
@@ -133,9 +136,11 @@ test('supports composed media or a copy-only section', () => {
 test('allows enhanced background playback without a native autoplay attribute', () => {
   const section = render({
     hero__media_type: 'video',
-    hero__video__background: true,
-    hero__video__sources: [{ src: '/ambient.mp4', type: 'video/mp4' }],
-    hero__video__poster: '/ambient.jpg',
+    hero__video: {
+      background: true,
+      sources: [{ src: '/ambient.mp4', type: 'video/mp4' }],
+      poster: '/ambient.jpg',
+    },
   });
   const player = section.querySelector('[data-video-autoplay="true"]');
   const video = player.querySelector('video');
@@ -153,9 +158,11 @@ test('allows enhanced background playback without a native autoplay attribute', 
 test('keeps informative video paused with native controls and forwards text tracks', () => {
   const section = render({
     hero__media_type: 'video',
-    hero__video__title: 'Tour the studio',
-    hero__video__sources: [{ src: '/tour.mp4' }],
-    hero__video__tracks: [{ src: '/tour-captions.vtt', srclang: 'en' }],
+    hero__video: {
+      title: 'Tour the studio',
+      sources: [{ src: '/tour.mp4' }],
+      tracks: [{ src: '/tour-captions.vtt', srclang: 'en' }],
+    },
   });
   const video = section.querySelector('video');
   expect(video.getAttribute('aria-label')).toBe('Tour the studio');

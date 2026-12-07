@@ -54,6 +54,8 @@ Give the logo descriptive alternative text and use concise navigation labels. Tr
 
 ## Integration
 
+Pass \`header__logo\` with non-empty \`src\` and \`alt\` strings for the default branding. Include \`url\` to link it and \`width\` and \`height\` for its intrinsic dimensions. Omit the object or pass null when the site has no logo.
+
 Pass slot variables by name when including this component (\`header__branding_content\`, \`header__navigation_content\`, \`header__search_content\`, \`header__search_form_content\`). Drupal themes with \`enforce_prop_schemas: true\` can use these slots.
 
 ### Drupal
@@ -67,6 +69,11 @@ Supply a page-unique \`header__id\` to prefix the navigation, dialog, and search
   header__attributes: attributes.toArray(),
   header__id: 'site-header',
   header__items: kit_menu_items,
+  header__logo: site_logo_url ? {
+    src: site_logo_url,
+    alt: site_logo_link_label,
+    url: path('<front>'),
+  } : null,
   header__search_form_content: search_form|default(null) ? search_form|render : null,
   header__menu_label: 'Menu'|t,
   header__skip_label: 'Skip to main content'|t,
@@ -81,8 +88,11 @@ Map the site logo URL and alt text and a plain nested menu tree in the Timber co
 {{ include('emulsify-ui-kit:header', {
   header__id: 'site-header',
   header__items: primary_items,
-  header__logo__src: site_logo_url,
-  header__logo__alt: site.name,
+  header__logo: site_logo_url ? {
+    src: site_logo_url,
+    alt: site.name,
+    url: site.url,
+  } : null,
   header__menu_label: __('Menu', 'textdomain'),
   header__skip_label: __('Skip to main content', 'textdomain'),
 }, with_context: false) }}
@@ -96,7 +106,7 @@ ${componentStyling('header')}
 
 ## Changes from 1.x
 
-Use \`header__branding_content\`, \`header__navigation_content\`, and \`header__search_content\` in place of the old slot names. Pass linked branding with the Logo props and pass navigation data in \`header__items\`. The inline and compact layouts use a single navigation instance.
+Use \`header__branding_content\`, \`header__navigation_content\`, and \`header__search_content\` in place of the old slot names. Pass linked branding in \`header__logo\` and navigation data in \`header__items\`. The inline and compact layouts use a single navigation instance.
 `,
   },
 };

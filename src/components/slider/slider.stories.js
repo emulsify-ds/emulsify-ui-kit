@@ -118,27 +118,29 @@ const photos = [
 ];
 const flowerVideo = {
   media_box__type: 'video',
-  media_box__video__title: 'A bee approaching a flower',
-  media_box__video__caption: 'A bee moves over the petals of a flower.',
-  media_box__video__sources: [
-    {
-      src: 'https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4',
-      type: 'video/mp4',
-    },
-    {
-      src: 'https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.webm',
-      type: 'video/webm',
-    },
-  ],
-  media_box__video__tracks: [
-    {
-      src: './assets/video/flower.en.vtt',
-      kind: 'captions',
-      srclang: 'en',
-      label: 'English',
-      default: true,
-    },
-  ],
+  media_box__video: {
+    title: 'A bee approaching a flower',
+    caption: 'A bee moves over the petals of a flower.',
+    sources: [
+      {
+        src: 'https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4',
+        type: 'video/mp4',
+      },
+      {
+        src: 'https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.webm',
+        type: 'video/webm',
+      },
+    ],
+    tracks: [
+      {
+        src: './assets/video/flower.en.vtt',
+        kind: 'captions',
+        srclang: 'en',
+        label: 'English',
+        default: true,
+      },
+    ],
+  },
 };
 const mediaFixtures = photos
   .slice(0, 7)
@@ -146,12 +148,14 @@ const mediaFixtures = photos
     media_box__type: 'image',
     media_box__width: 'full',
     media_box__spacing: 'none',
-    media_box__image__src: `${photoPath}/${file}.webp`,
-    media_box__image__width: 1600,
-    media_box__image__height: height,
-    media_box__image__alt: alt,
-    media_box__image__caption: caption,
-    media_box__image__credit: photoCredit,
+    media_box__image: {
+      src: `${photoPath}/${file}.webp`,
+      width: 1600,
+      height: height,
+      alt: alt,
+      caption: caption,
+      credit: photoCredit,
+    },
   }));
 mediaFixtures.splice(2, 0, {
   media_box__width: 'full',
@@ -187,11 +191,13 @@ const contentFixtures = {
       teaser__heading: title,
       teaser__content: caption,
       teaser__url: `https://science.nasa.gov/earth/earth-observatory/${article}/`,
-      teaser__image__src: `${photoPath}/${file}.webp`,
-      teaser__image__width: 1600,
-      teaser__image__height: height,
-      teaser__image__alt: alt,
-      teaser__image__credit: photoCredit,
+      teaser__image: {
+        src: `${photoPath}/${file}.webp`,
+        width: 1600,
+        height: height,
+        alt: alt,
+        credit: photoCredit,
+      },
     })),
   },
 };

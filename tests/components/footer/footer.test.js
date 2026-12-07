@@ -89,11 +89,13 @@ test('uses row and wide defaults and omits empty optional regions', () => {
 
 test('forwards branding props and preserves caller attributes on the footer', () => {
   const root = renderFooter({
-    footer__logo__src: '/logo.svg',
-    footer__logo__alt: 'Example Library home',
-    footer__logo__url: '/',
-    footer__logo__width: 120,
-    footer__logo__height: 40,
+    footer__logo: {
+      src: '/logo.svg',
+      alt: 'Example Library home',
+      url: '/',
+      width: 120,
+      height: 40,
+    },
     footer__width: 'narrow',
     footer__theme: 'blue-plate',
     footer__theme__variation: 'dark',
@@ -145,8 +147,7 @@ test('renders plain copy and refuses unsupported link schemes', () => {
 
 test('replaces default branding and navigation and renders the suffix slot', () => {
   const root = renderFooter({
-    footer__logo__src: '/logo.svg',
-    footer__logo__alt: 'Example Library',
+    footer__logo: { src: '/logo.svg', alt: 'Example Library' },
     footer__menus: menus,
     footer__branding_content: '<span id="custom-branding">Library</span>',
     footer__navigation_content: '<div id="custom-navigation">Resources</div>',

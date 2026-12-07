@@ -34,15 +34,17 @@
         media_box__width: 'full',
         media_box__spacing: 'none',
         media_box__show_background: false,
-        media_box__image__src: item.image__src,
-        media_box__image__alt: item.image__alt,
-        media_box__image__srcset: item.image__srcset|default(null),
-        media_box__image__sizes: item.image__srcset ? 'auto, min(calc(100vw - 4rem), 76rem)' : null,
-        media_box__image__width: item.image__width|default(null),
-        media_box__image__height: item.image__height|default(null),
-        media_box__image__loading: 'lazy',
-        media_box__image__caption: item.image__caption|default(null),
-        media_box__image__credit: item.image__credit|default(null),
+        media_box__image: {
+          src: item.image__src,
+          alt: item.image__alt,
+          srcset: item.image__srcset|default(null),
+          sizes: item.image__srcset ? 'auto, min(calc(100vw - 4rem), 76rem)' : null,
+          width: item.image__width|default(null),
+          height: item.image__height|default(null),
+          loading: 'lazy',
+          caption: item.image__caption|default(null),
+          credit: item.image__credit|default(null),
+        },
       }, with_context: false) }}
     {% endset %}
     {% set gallery__item_attributes = { class: bem('item', [], gallery__base_class), role: 'listitem' } %}

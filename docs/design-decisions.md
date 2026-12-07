@@ -72,11 +72,13 @@ Name a boolean for what `true` does. Mirror an HTML or ARIA attribute or token, 
 | --- | --- |
 | `<block>__heading`, `<block>__heading_level` | Supply the heading text and a semantic level, normally 2–6 for sections within a page. |
 | `<block>__ctas` | Render up to two `{ content, url, icon?, icon_position? }` items with CTA. Map `content` to `cta__text`. |
-| `<block>__image__*` | Forward the image source, text alternative, and responsive inputs to Image. |
+| `<block>__image`, `<block>__video`, `<block>__logo` | Group input for each media component in a nullable object keyed by its unprefixed prop names. |
 | `<block>__media_content` | Accept composed media through a slot. |
 | `<block>__width`, `<block>__theme`, `<block>__theme__variation`, `<block>__show_background`, `<block>__spacing`, `<block>__id` | Pass section layout and theme choices to Container. Omitting the theme and variation inherits the enclosing theme. |
 | `<block>__container__modifiers` | Pass outer modifiers to `container__modifiers`. |
 | `<block>__base_class`, `<block>__blockname`, `<block>__modifiers`, `<block>__additional_classes`, `<block>__attributes` | Expose a stable map for classes and caller attributes. Prefix slot names and give them an ending such as `_content` to keep them distinct from props. |
+
+Map grouped media keys explicitly to Image, Video, or Logo. The object schema rejects unknown keys. Use the media slot when the integration supplies its own rendered markup.
 
 ### Keep content areas unformatted
 

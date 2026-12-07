@@ -15,37 +15,12 @@
  # - media_box__subheading: Supporting text or a render array placed below the heading.
  # - media_box__text: Trusted rich text or a render array for the introduction.
  # - media_box__container__modifiers: BEM modifiers for the outer section wrapper.
- # - media_box__image__src: URL of the fallback image.
- # - media_box__image__alt: Describe the meaningful content or link purpose. Use an empty string for a decorative image.
- # - media_box__image__decorative: Use empty alternative text and render the image without a link.
- # - media_box__image__srcset: Comma-separated candidates and their widths or pixel densities.
- # - media_box__image__sizes: Browser slot sizes for width-based responsive candidates.
- # - media_box__image__sources: Ordered art-direction or format alternatives for a picture element.
- # - media_box__image__width: Intrinsic width of the fallback image in pixels.
- # - media_box__image__height: Intrinsic height of the fallback image in pixels.
- # - media_box__image__loading: Use eager for an image above the fold.
- # - media_box__image__fetchpriority: Optional browser fetch priority hint for the media box image.
- # - media_box__image__url: Relative or HTTP destination for an image that serves as a link.
- # - media_box__image__caption: Visible caption. A caption or credit creates a figure.
- # - media_box__image__credit: Visible attribution or copyright notice.
- # - media_box__video__type: Select HTML video sources or an embedded player.
- # - media_box__video__title: Accessible name describing the video.
- # - media_box__video__sources: Ordered HTML video source URLs and optional media types.
- # - media_box__video__tracks: WebVTT captions, subtitles, descriptions, chapters, or metadata.
- # - media_box__video__poster: Native poster image to show before a video plays.
- # - media_box__video__embed_url: Relative or HTTP URL for a trusted video player.
- # - media_box__video__aspect_ratio: Width-to-height ratio for the native or embedded player.
- # - media_box__video__autoplay: Play muted HTML video when the viewer allows automatic motion.
- # - media_box__video__loop: Restart native playback at the end of the video.
- # - media_box__video__caption: Visible caption below the player. A caption or credit creates a figure.
- # - media_box__video__credit: Visible attribution or copyright notice.
+ # - media_box__image: Image data forwarded to Image.
+ # - media_box__video: Video data forwarded to Video.
  # - media_box__caption: Caption when the selected media has no caption of its own.
  # - media_box__copyright: Attribution when the selected media has no credit of its own.
  # - media_box__show_caption: Set false to suppress the generated media caption.
  # - media_box__show_copyright: Set false to suppress the generated media credit.
- # - media_box__video__unsupported_text: Text for browsers without a video player.
- # - media_box__video__play_label: Text on the video play control.
- # - media_box__video__pause_label: Text on the video pause control.
  # - media_box__blockname: Parent block for the BEM media wrapper class.
  # - media_box__modifiers: BEM modifiers for the media wrapper.
  # - media_box__additional_classes: Additional classes on the media wrapper.
@@ -57,6 +32,8 @@
  #}
 
 {% set media_box__base_class = media_box__base_class|default('media-box') %}
+{% set video = media_box__video|default({}) %}
+{% set image = media_box__image|default({}) %}
 {% set media_box__type = media_box__type == 'video' ? 'video' : 'image' %}
 {% set media_box__show_caption = media_box__show_caption is not same as(false) %}
 {% set media_box__show_copyright = media_box__show_copyright is not same as(false) %}
@@ -67,38 +44,38 @@
       {{ media_box__media_content }}
     {% elseif media_box__type == 'video' %}
       {{ include('emulsify-ui-kit:video', {
-        video__type: media_box__video__type|default('html5'),
-        video__title: media_box__video__title|default('Video player'),
-        video__unsupported_text: media_box__video__unsupported_text|default('Your browser does not support HTML video.'),
-        video__play_label: media_box__video__play_label|default('Play video'),
-        video__pause_label: media_box__video__pause_label|default('Pause video'),
-        video__sources: media_box__video__sources|default([]),
-        video__tracks: media_box__video__tracks|default([]),
-        video__poster: media_box__video__poster|default(null),
-        video__embed_url: media_box__video__embed_url|default(null),
-        video__aspect_ratio: media_box__video__aspect_ratio|default('16:9'),
-        video__autoplay: media_box__video__autoplay is same as(true),
-        video__loop: media_box__video__loop is same as(true),
-        video__caption: media_box__show_caption ? media_box__video__caption|default(media_box__caption) : null,
-        video__credit: media_box__show_copyright ? media_box__video__credit|default(media_box__copyright) : null,
+        video__type: video.type|default('html5'),
+        video__title: video.title|default('Video player'),
+        video__unsupported_text: video.unsupported_text|default('Your browser does not support HTML video.'),
+        video__play_label: video.play_label|default('Play video'),
+        video__pause_label: video.pause_label|default('Pause video'),
+        video__sources: video.sources|default([]),
+        video__tracks: video.tracks|default([]),
+        video__poster: video.poster|default(null),
+        video__embed_url: video.embed_url|default(null),
+        video__aspect_ratio: video.aspect_ratio|default('16:9'),
+        video__autoplay: video.autoplay is same as(true),
+        video__loop: video.loop is same as(true),
+        video__caption: media_box__show_caption ? video.caption|default(media_box__caption) : null,
+        video__credit: media_box__show_copyright ? video.credit|default(media_box__copyright) : null,
       }, with_context: false) }}
     {% else %}
-      {% set media_box__image__src = media_box__image__src|default(media_box__media)|default('') %}
-      {% if media_box__image__src %}
+      {% set image_src = image.src|default(media_box__media)|default('') %}
+      {% if image_src %}
         {{ include('emulsify-ui-kit:image', {
-          image__src: media_box__image__src,
-          image__alt: media_box__image__alt|default(''),
-          image__decorative: media_box__image__decorative is same as(true),
-          image__srcset: media_box__image__srcset|default(null),
-          image__sizes: media_box__image__sizes|default(null),
-          image__sources: media_box__image__sources|default([]),
-          image__width: media_box__image__width|default(null),
-          image__height: media_box__image__height|default(null),
-          image__loading: media_box__image__loading|default('lazy'),
-          image__fetchpriority: media_box__image__fetchpriority|default(null),
-          image__url: media_box__image__url|default(null),
-          image__caption: media_box__show_caption ? media_box__image__caption|default(media_box__caption) : null,
-          image__credit: media_box__show_copyright ? media_box__image__credit|default(media_box__copyright) : null,
+          image__src: image_src,
+          image__alt: image.alt|default(''),
+          image__decorative: image.decorative is same as(true),
+          image__srcset: image.srcset|default(null),
+          image__sizes: image.sizes|default(null),
+          image__sources: image.sources|default([]),
+          image__width: image.width|default(null),
+          image__height: image.height|default(null),
+          image__loading: image.loading|default('lazy'),
+          image__fetchpriority: image.fetchpriority|default(null),
+          image__url: image.url|default(null),
+          image__caption: media_box__show_caption ? image.caption|default(media_box__caption) : null,
+          image__credit: media_box__show_copyright ? image.credit|default(media_box__copyright) : null,
         }, with_context: false) }}
       {% endif %}
     {% endif %}

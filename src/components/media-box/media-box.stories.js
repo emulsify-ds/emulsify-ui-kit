@@ -22,29 +22,34 @@ const themeControls = createContainerThemeControls({
 });
 const { media_box__type, ...fixture } = argsFromSchema(schema.props);
 const imageFixture = {
-  media_box__image__width: 847,
-  media_box__image__height: 451,
-  media_box__image__caption: 'A camera set up for a location shoot.',
+  media_box__image: {
+    ...fixture.media_box__image,
+    width: 847,
+    height: 451,
+    caption: 'A camera set up for a location shoot.',
+  },
 };
 const videoFixture = {
   media_box__heading: 'A closer look at pollinators',
   media_box__text: 'Watch how a bee moves from petal to petal.',
-  media_box__video__title: 'A bee on a flower',
-  media_box__video__sources: [
-    {
-      src: 'https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4',
-      type: 'video/mp4',
-    },
-  ],
-  media_box__video__tracks: [
-    {
-      src: 'assets/video/flower.en.vtt',
-      kind: 'captions',
-      srclang: 'en',
-      label: 'English',
-      default: true,
-    },
-  ],
+  media_box__video: {
+    title: 'A bee on a flower',
+    sources: [
+      {
+        src: 'https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4',
+        type: 'video/mp4',
+      },
+    ],
+    tracks: [
+      {
+        src: 'assets/video/flower.en.vtt',
+        kind: 'captions',
+        srclang: 'en',
+        label: 'English',
+        default: true,
+      },
+    ],
+  },
 };
 
 export default {

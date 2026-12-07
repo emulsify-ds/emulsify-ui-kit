@@ -66,150 +66,211 @@ props:
       description: Side occupied by the media when placed beside the copy.
       enum: [left, right, null]
       default: right
-    hero__image__src:
-      type: [string, 'null']
-      title: Image URL
-      description: URL of the main image.
+    hero__image:
+      type: [object, 'null']
+      title: Image
+      description: Image data forwarded to Image.
       default: null
-    hero__image__alt:
-      type: [string, 'null']
-      title: Alternative text
-      description: Text describing what a meaningful image adds to the introduction.
+      examples:
+        - src: null
+          alt: null
+          decorative: null
+          srcset: null
+          sizes: null
+          sources: []
+          width: null
+          height: null
+          fetchpriority: high
+          caption: null
+          credit: null
+      additionalProperties: false
+      properties:
+        src:
+          type: [string, 'null']
+          title: Image source
+          description: URL of the fallback image.
+          minLength: 1
+          examples: [assets/images/example/basic-camera-image.png]
+        alt:
+          type: [string, 'null']
+          title: Alternative text
+          description: Describe the meaningful content or link purpose. Use an empty string for a decorative image.
+          examples: ['A film camera on a tripod']
+        decorative:
+          type: [boolean, 'null']
+          title: Decorative image
+          description: Use empty alternative text and render the image without a link.
+          default: false
+        srcset:
+          type: [string, 'null']
+          title: Source set
+          description: Comma-separated candidates and their widths or pixel densities.
+          default: null
+        sizes:
+          type: [string, 'null']
+          title: Sizes
+          description: Browser slot sizes for width-based responsive candidates.
+          default: null
+        sources:
+          type: [array, 'null']
+          title: Picture sources
+          description: Ordered art-direction or format alternatives for a picture element.
+          default: []
+          items:
+            type: object
+            required: [srcset]
+            properties:
+              srcset:
+                type: string
+              sizes:
+                type: [string, 'null']
+              media:
+                type: [string, 'null']
+              type:
+                type: [string, 'null']
+        width:
+          type: [integer, 'null']
+          title: Width
+          description: Intrinsic width of the fallback image in pixels.
+          minimum: 1
+          default: null
+        height:
+          type: [integer, 'null']
+          title: Height
+          description: Intrinsic height of the fallback image in pixels.
+          minimum: 1
+          default: null
+        fetchpriority:
+          type: [string, 'null']
+          title: Image fetch priority
+          description: Browser fetch priority hint. High forces eager loading, and auto uses the browser default.
+          enum: [high, low, auto, null]
+          default: null
+        caption:
+          type: [string, 'null']
+          title: Caption
+          description: Visible caption. A shown caption or credit creates a figure.
+          default: null
+          examples: ['A camera set up for a location shoot.']
+        credit:
+          type: [string, 'null']
+          title: Credit
+          description: Visible attribution or copyright notice. A shown caption or credit creates a figure.
+          default: null
+          examples: ['UI Kit example image']
+    hero__video:
+      type: [object, 'null']
+      title: Video
+      description: Video data forwarded to Video.
       default: null
-    hero__image__decorative:
-      type: [boolean, 'null']
-      title: Decorative image
-      description: An unset value treats an image without alternative text as decorative.
-      default: null
-    hero__image__srcset:
-      type: [string, 'null']
-      title: Responsive image candidates
-      description: Image source candidates and descriptors for srcset.
-      default: null
-    hero__image__sizes:
-      type: [string, 'null']
-      title: Responsive image sizes
-      description: Expected image slot sizes for choosing responsive candidates.
-      default: null
-    hero__image__sources:
-      type: [array, 'null']
-      title: Picture sources
-      description: Optional alternatives with srcset and optional media, sizes, or type.
-      default: []
-      items:
-        type: object
-        required: [srcset]
-        properties:
-          srcset:
-            type: string
-          media:
-            type: [string, 'null']
-          sizes:
-            type: [string, 'null']
-          type:
-            type: [string, 'null']
-    hero__image__width:
-      type: [integer, 'null']
-      title: Image width
-      description: Intrinsic width in pixels.
-      minimum: 1
-      default: null
-    hero__image__height:
-      type: [integer, 'null']
-      title: Image height
-      description: Intrinsic height in pixels.
-      minimum: 1
-      default: null
-    hero__image__fetchpriority:
-      type: [string, 'null']
-      title: Image fetch priority
-      description: Browser fetch priority hint for the hero image. Set auto to use the browser default.
-      enum: [high, low, auto, null]
-      default: high
-    hero__image__caption:
-      type: [string, 'null']
-      title: Image caption
-      description: Optional visible description under the image.
-      default: null
-    hero__image__credit:
-      type: [string, 'null']
-      title: Image credit
-      description: Optional attribution displayed under the image.
-      default: null
-    hero__video__type:
-      type: [string, 'null']
-      title: Video player
-      description: Use HTML video sources or a trusted embedded player.
-      enum: [html5, embed, null]
-      default: html5
-    hero__video__title:
-      type: [string, 'null']
-      title: Video title
-      description: Accessible name describing the video or embed.
-      default: null
-    hero__video__sources:
-      type: [array, 'null']
-      title: Video sources
-      description: Ordered URLs for native video and their optional media types.
-      default: []
-      items:
-        type: object
-        required: [src]
-        properties:
-          src:
-            type: string
-          type:
-            type: [string, 'null']
-    hero__video__tracks:
-      type: [array, 'null']
-      title: Video tracks
-      description: WebVTT captions, descriptions, or other tracks for informative video.
-      default: []
-      items:
-        type: object
-        required: [src]
-        properties:
-          src:
-            type: string
-          kind:
-            enum: [captions, subtitles, descriptions, chapters, metadata, null]
-          srclang:
-            type: [string, 'null']
-          label:
-            type: [string, 'null']
-          default:
-            type: [boolean, 'null']
-    hero__video__poster:
-      type: [string, 'null']
-      title: Video poster
-      description: Still image shown before the native video plays.
-      default: null
-    hero__video__embed_url:
-      type: [string, 'null']
-      title: Embed URL
-      description: A trusted video embed URL.
-      default: null
-    hero__video__aspect_ratio:
-      type: [string, 'null']
-      title: Video aspect ratio
-      description: Width-to-height ratio for the native or embedded player.
-      enum: ['16:9', '4:3', '1:1', '9:16', null]
-      default: '16:9'
-    hero__video__background:
-      type: [boolean, 'null']
-      title: Background video
-      description: Play decorative HTML video muted and looped when motion is allowed.
-      default: false
-    hero__video__caption:
-      type: [string, 'null']
-      title: Video caption
-      description: Optional visible description below the video.
-      default: null
-    hero__video__credit:
-      type: [string, 'null']
-      title: Video credit
-      description: Optional attribution displayed below the video.
-      default: null
+      additionalProperties: false
+      properties:
+        type:
+          type: [string, 'null']
+          title: Player
+          description: Select HTML video sources or an embedded player.
+          enum: [embed, html5, null]
+          default: html5
+        title:
+          type: string
+          title: Title
+          description: Accessible name describing the video.
+          minLength: 1
+          examples: ['A sample video']
+          default: 'Video player'
+        sources:
+          type: [array, 'null']
+          title: Video sources
+          description: Ordered HTML video source URLs and optional media types.
+          default: []
+          examples:
+            - - src: https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4
+                type: video/mp4
+              - src: https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.webm
+                type: video/webm
+          items:
+            type: object
+            required: [src]
+            properties:
+              src:
+                type: string
+              type:
+                type: [string, 'null']
+        tracks:
+          type: [array, 'null']
+          title: Text tracks
+          description: WebVTT captions, subtitles, descriptions, chapters, or metadata.
+          default: []
+          examples:
+            - - src: assets/video/flower.en.vtt
+                kind: captions
+                srclang: en
+                label: English
+                default: true
+          items:
+            type: object
+            required: [src]
+            properties:
+              src:
+                type: string
+              kind:
+                enum:
+                  [captions, subtitles, descriptions, chapters, metadata, null]
+              srclang:
+                type: [string, 'null']
+              label:
+                type: [string, 'null']
+              default:
+                type: [boolean, 'null']
+        poster:
+          type: [string, 'null']
+          title: Poster URL
+          description: Native poster image to show before a video plays.
+          default: null
+        embed_url:
+          type: [string, 'null']
+          title: Embed URL
+          description: Relative or HTTP URL for a trusted video player.
+          default: null
+          examples: ['https://www.youtube-nocookie.com/embed/YRnVnlhjOBs']
+        aspect_ratio:
+          type: [string, 'null']
+          title: Aspect ratio
+          description: Width-to-height ratio of the native or embedded player.
+          enum: ['16:9', '4:3', '1:1', '9:16', null]
+          default: '16:9'
+        background:
+          type: [boolean, 'null']
+          title: Background video
+          description: Play decorative HTML video muted and looped when motion is allowed.
+          default: false
+        caption:
+          type: [string, 'null']
+          title: Caption
+          description: Visible caption below the player. A shown caption or credit creates a figure.
+          default: null
+          examples: ['A sample clip for the Video component.']
+        credit:
+          type: [string, 'null']
+          title: Credit
+          description: Visible attribution or copyright notice. A shown caption or credit creates a figure.
+          default: null
+          examples: ['UI Kit video example']
+        unsupported_text:
+          type: [string, 'null']
+          title: Video support message
+          description: Text for browsers without a video player.
+          default: 'Your browser does not support HTML video.'
+        play_label:
+          type: [string, 'null']
+          title: Play label
+          description: Accessible name of the placeholder play button and paused background toggle.
+          default: 'Play video'
+        pause_label:
+          type: [string, 'null']
+          title: Pause label
+          description: Accessible name of the playing background toggle.
+          default: 'Pause video'
     hero__width:
       type: [string, 'null']
       title: Container width
@@ -259,21 +320,6 @@ props:
       title: Fallback background video label
       description: Accessible name when a background video has no title.
       default: 'Background video'
-    hero__video__unsupported_text:
-      type: [string, 'null']
-      title: Video support message
-      description: Text for browsers without a video player.
-      default: 'Your browser does not support HTML video.'
-    hero__video__play_label:
-      type: [string, 'null']
-      title: Play label
-      description: Text on the video play control.
-      default: 'Play video'
-    hero__video__pause_label:
-      type: [string, 'null']
-      title: Pause label
-      description: Text on the video pause control.
-      default: 'Pause video'
     hero__blockname:
       type: [string, 'null']
       title: Parent block

@@ -11,30 +11,8 @@
  # - text_with_media__focus: Use equal proportions or give the media or text more width.
  # - text_with_media__display: Arrange the copy beside the media, wrap the copy around it, or give the copy a spotlight panel.
  # - text_with_media__media_type: Select an image or a video when the media slot is empty.
- # - text_with_media__image__src: Source of the image used when the media slot is empty.
- # - text_with_media__image__alt: Equivalent text for an informative image. Required to render an image unless it is explicitly decorative.
- # - text_with_media__image__decorative: Use empty alternative text for a purely decorative image.
- # - text_with_media__image__srcset: Responsive image sources with width or density descriptors.
- # - text_with_media__image__sizes: Expected rendered widths for responsive image sources.
- # - text_with_media__image__width: Intrinsic width used to reserve space before the image loads.
- # - text_with_media__image__height: Intrinsic height used to reserve space before the image loads.
- # - text_with_media__image__fetchpriority: Optional browser fetch priority hint for the image.
- # - text_with_media__image__caption: Optional caption below the image.
- # - text_with_media__image__credit: Optional visible attribution below the image.
- # - text_with_media__video__type: Select HTML video sources or an embedded player.
- # - text_with_media__video__title: Accessible name describing the video.
- # - text_with_media__video__sources: Ordered HTML video source URLs and optional media types.
- # - text_with_media__video__tracks: WebVTT captions, subtitles, descriptions, chapters, or metadata.
- # - text_with_media__video__poster: Native poster image to show before a video plays.
- # - text_with_media__video__embed_url: Relative or HTTP URL for a trusted video player.
- # - text_with_media__video__aspect_ratio: Width-to-height ratio for the native or embedded player.
- # - text_with_media__video__autoplay: Play muted HTML video when the viewer allows automatic motion.
- # - text_with_media__video__loop: Restart native playback at the end of the video.
- # - text_with_media__video__caption: Visible caption below the player. A caption or credit creates a figure.
- # - text_with_media__video__credit: Visible attribution or copyright notice.
- # - text_with_media__video__unsupported_text: Text for browsers without a video player.
- # - text_with_media__video__play_label: Text on the video play control.
- # - text_with_media__video__pause_label: Text on the video pause control.
+ # - text_with_media__image: Image data forwarded to Image.
+ # - text_with_media__video: Video data forwarded to Video.
  # - text_with_media__width: Width of the section container.
  # - text_with_media__theme: Named theme such as cast-iron, sea-salt, blue-plate, or pilot-light. Omit both theme props to inherit the surrounding theme.
  # - text_with_media__theme__variation: Color variation for the section theme.
@@ -52,12 +30,14 @@
  # - text_with_media__media_content: Rendered media to use in place of the generated image or video.
  #}
 {% set text_with_media__base_class = text_with_media__base_class|default('text-with-media') %}
+{% set video = text_with_media__video|default({}) %}
+{% set image = text_with_media__image|default({}) %}
 {% set text_with_media__attributes = text_with_media__attributes|default([]) %}
 {% set text_with_media__heading_level = text_with_media__heading_level in [2, 3, 4, 5, 6, '2', '3', '4', '5', '6'] ? text_with_media__heading_level : 2 %}
 {% set text_with_media__media_type = text_with_media__media_type == 'video' ? 'video' : 'image' %}
-{% set image_src = text_with_media__image__src|default('')|trim %}
-{% set image_alt = text_with_media__image__alt|default('') %}
-{% set image_decorative = text_with_media__image__decorative is same as(true) %}
+{% set image_src = image.src|default('')|trim %}
+{% set image_alt = image.alt|default('') %}
+{% set image_decorative = image.decorative is same as(true) %}
 
 {% set media %}
   {% block text_with_media__media_content %}
@@ -65,33 +45,33 @@
       {{ text_with_media__media_content }}
     {% elseif text_with_media__media_type == 'video' %}
       {{ include('emulsify-ui-kit:video', {
-        video__type: text_with_media__video__type|default('html5'),
-        video__title: text_with_media__video__title|default('')|trim|default('Video player'),
-        video__sources: text_with_media__video__sources|default([]),
-        video__tracks: text_with_media__video__tracks|default([]),
-        video__poster: text_with_media__video__poster|default(null),
-        video__embed_url: text_with_media__video__embed_url|default(null),
-        video__aspect_ratio: text_with_media__video__aspect_ratio|default('16:9'),
-        video__autoplay: text_with_media__video__autoplay is same as(true),
-        video__loop: text_with_media__video__loop is same as(true),
-        video__caption: text_with_media__video__caption|default(null),
-        video__credit: text_with_media__video__credit|default(null),
-        video__unsupported_text: text_with_media__video__unsupported_text|default('Your browser does not support HTML video.'),
-        video__play_label: text_with_media__video__play_label|default('Play video'),
-        video__pause_label: text_with_media__video__pause_label|default('Pause video'),
+        video__type: video.type|default('html5'),
+        video__title: video.title|default('')|trim|default('Video player'),
+        video__sources: video.sources|default([]),
+        video__tracks: video.tracks|default([]),
+        video__poster: video.poster|default(null),
+        video__embed_url: video.embed_url|default(null),
+        video__aspect_ratio: video.aspect_ratio|default('16:9'),
+        video__autoplay: video.autoplay is same as(true),
+        video__loop: video.loop is same as(true),
+        video__caption: video.caption|default(null),
+        video__credit: video.credit|default(null),
+        video__unsupported_text: video.unsupported_text|default('Your browser does not support HTML video.'),
+        video__play_label: video.play_label|default('Play video'),
+        video__pause_label: video.pause_label|default('Pause video'),
       }, with_context: false) }}
     {% elseif image_src is not empty and (image_decorative or image_alt|trim is not empty) %}
       {{ include('emulsify-ui-kit:image', {
         image__src: image_src,
         image__alt: image_alt,
         image__decorative: image_decorative,
-        image__srcset: text_with_media__image__srcset,
-        image__sizes: text_with_media__image__sizes,
-        image__width: text_with_media__image__width,
-        image__height: text_with_media__image__height,
-        image__fetchpriority: text_with_media__image__fetchpriority,
-        image__caption: text_with_media__image__caption,
-        image__credit: text_with_media__image__credit,
+        image__srcset: image.srcset,
+        image__sizes: image.sizes,
+        image__width: image.width,
+        image__height: image.height,
+        image__fetchpriority: image.fetchpriority,
+        image__caption: image.caption,
+        image__credit: image.credit,
       }, with_context: false) }}
     {% endif %}
   {% endblock %}

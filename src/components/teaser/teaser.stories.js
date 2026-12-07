@@ -138,8 +138,7 @@ export default {
           teaser__show_media: teaserShowMedia,
           teaser__meta: showMetadata ? metadata : [],
           teaser__ctas: showActions ? currentActions : [],
-          teaser__image__width: 847,
-          teaser__image__height: 451,
+          teaser__image: { ...fixture.teaser__image, width: 847, height: 451 },
         });
       },
     ),

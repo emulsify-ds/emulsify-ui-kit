@@ -9,27 +9,8 @@
  # - hero__height: Tall adds a minimum height when there is room for the full layout.
  # - hero__media_type: Show an image, video, or no media.
  # - hero__media_alignment: Side occupied by the media when placed beside the copy.
- # - hero__image__src: URL of the main image.
- # - hero__image__alt: Text describing what a meaningful image adds to the introduction.
- # - hero__image__decorative: An unset value treats an image without alternative text as decorative.
- # - hero__image__srcset: Image source candidates and descriptors for srcset.
- # - hero__image__sizes: Expected image slot sizes for choosing responsive candidates.
- # - hero__image__sources: Optional alternatives with srcset and optional media, sizes, or type.
- # - hero__image__width: Intrinsic width in pixels.
- # - hero__image__height: Intrinsic height in pixels.
- # - hero__image__fetchpriority: Browser fetch priority hint for the hero image. Set auto to use the browser default.
- # - hero__image__caption: Optional visible description under the image.
- # - hero__image__credit: Optional attribution displayed under the image.
- # - hero__video__type: Use HTML video sources or a trusted embedded player.
- # - hero__video__title: Accessible name describing the video or embed.
- # - hero__video__sources: Ordered URLs for native video and their optional media types.
- # - hero__video__tracks: WebVTT captions, descriptions, or other tracks for informative video.
- # - hero__video__poster: Still image shown before the native video plays.
- # - hero__video__embed_url: A trusted video embed URL.
- # - hero__video__aspect_ratio: Width-to-height ratio for the native or embedded player.
- # - hero__video__background: Play decorative HTML video muted and looped when motion is allowed.
- # - hero__video__caption: Optional visible description below the video.
- # - hero__video__credit: Optional attribution displayed below the video.
+ # - hero__image: Image data forwarded to Image.
+ # - hero__video: Video data forwarded to Video.
  # - hero__width: Maximum width of the section content.
  # - hero__theme: Named theme such as cast-iron, sea-salt, blue-plate, or pilot-light. Omit both theme props to inherit the surrounding theme.
  # - hero__theme__variation: Light or dark variation for the section.
@@ -39,9 +20,6 @@
  # - hero__container__modifiers: BEM modifiers for the section container.
  # - hero__video_label: Accessible name when an inline video has no title.
  # - hero__background_video_label: Accessible name when a background video has no title.
- # - hero__video__unsupported_text: Text for browsers without a video player.
- # - hero__video__play_label: Text on the video play control.
- # - hero__video__pause_label: Text on the video pause control.
  # - hero__blockname: Parent block for the Hero BEM class.
  # - hero__modifiers: BEM modifiers for the Hero wrapper.
  # - hero__additional_classes: Extra classes for the Hero wrapper.
@@ -53,6 +31,8 @@
  #}
 
 {% set hero__base_class = hero__base_class|default('hero') %}
+{% set video = hero__video|default({}) %}
+{% set image = hero__image|default({}) %}
 {% set media_type = hero__media_type in ['video', 'none'] ? hero__media_type : 'image' %}
 {% set hero_heading_id = hero__id ? 'hero-heading-' ~ hero__id : null %}
 {% set hero__attributes = hero__attributes|default([]) %}
@@ -65,40 +45,40 @@
     {% if media_type != 'none' %}
       {% if hero__media_content is not empty %}
         {{ hero__media_content }}
-      {% elseif media_type == 'image' and hero__image__src is not empty %}
-        {% set decorative_image = hero__image__decorative is defined and hero__image__decorative is not same as(null) ? hero__image__decorative : hero__image__alt|default('')|trim is empty %}
+      {% elseif media_type == 'image' and image.src is not empty %}
+        {% set decorative_image = image.decorative is defined and image.decorative is not same as(null) ? image.decorative : image.alt|default('')|trim is empty %}
         {{ include('emulsify-ui-kit:image', {
-          image__src: hero__image__src,
-          image__alt: hero__image__alt|default(''),
+          image__src: image.src,
+          image__alt: image.alt|default(''),
           image__decorative: decorative_image,
-          image__srcset: hero__image__srcset,
-          image__sizes: hero__image__sizes,
-          image__sources: hero__image__sources,
-          image__width: hero__image__width,
-          image__height: hero__image__height,
-          image__caption: hero__image__caption,
-          image__credit: hero__image__credit,
+          image__srcset: image.srcset,
+          image__sizes: image.sizes,
+          image__sources: image.sources,
+          image__width: image.width,
+          image__height: image.height,
+          image__caption: image.caption,
+          image__credit: image.credit,
           image__loading: 'eager',
-          image__fetchpriority: hero__image__fetchpriority|default('high'),
+          image__fetchpriority: image.fetchpriority|default('high'),
         }, with_context: false) }}
       {% elseif media_type == 'video' %}
-        {% set background_video = hero__video__background is same as(true) and hero__video__type != 'embed' %}
+        {% set background_video = video.background is same as(true) and video.type != 'embed' %}
         {{ include('emulsify-ui-kit:video', {
-          video__type: hero__video__type,
-          video__title: hero__video__title|default(background_video ? hero__background_video_label|default('Background video') : hero__video_label|default('Hero video')),
-          video__unsupported_text: hero__video__unsupported_text|default('Your browser does not support HTML video.'),
-          video__play_label: hero__video__play_label|default('Play video'),
-          video__pause_label: hero__video__pause_label|default('Pause video'),
-          video__sources: hero__video__sources,
-          video__tracks: background_video ? [] : hero__video__tracks,
-          video__poster: hero__video__poster,
-          video__embed_url: hero__video__embed_url,
-          video__aspect_ratio: hero__video__aspect_ratio,
+          video__type: video.type,
+          video__title: video.title|default(background_video ? hero__background_video_label|default('Background video') : hero__video_label|default('Hero video')),
+          video__unsupported_text: video.unsupported_text|default('Your browser does not support HTML video.'),
+          video__play_label: video.play_label|default('Play video'),
+          video__pause_label: video.pause_label|default('Pause video'),
+          video__sources: video.sources,
+          video__tracks: background_video ? [] : video.tracks,
+          video__poster: video.poster,
+          video__embed_url: video.embed_url,
+          video__aspect_ratio: video.aspect_ratio,
           video__autoplay: background_video,
           video__loop: background_video,
           video__decorative: background_video,
-          video__caption: hero__video__caption,
-          video__credit: hero__video__credit,
+          video__caption: video.caption,
+          video__credit: video.credit,
           video__attributes: background_video ? { 'data-hero-background-video': 'true' } : {},
         }, with_context: false) }}
       {% endif %}

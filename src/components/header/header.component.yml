@@ -41,31 +41,49 @@ props:
       title: Menu label
       description: Visible label for the compact menu and its dialog.
       default: 'Menu'
-    header__logo__src:
-      type: [string, 'null']
-      title: Logo source
-      description: Image URL for the default branding.
-      examples: ['/assets/images/logo-text.svg']
-    header__logo__alt:
-      type: [string, 'null']
-      title: Logo alternative text
-      description: Text alternative identifying the organization and destination.
-      examples: ['Emulsify UI Kit home']
-    header__logo__url:
-      type: [string, 'null']
-      title: Logo destination
-      description: Optional URL for the logo link.
-      examples: ['/']
-    header__logo__width:
-      type: [integer, 'null']
-      title: Logo intrinsic width
-      description: Intrinsic width in pixels.
-      examples: [175]
-    header__logo__height:
-      type: [integer, 'null']
-      title: Logo intrinsic height
-      description: Intrinsic height in pixels.
-      examples: [60]
+    header__logo:
+      type: [object, 'null']
+      title: Logo
+      description: Logo data for the default branding.
+      additionalProperties: false
+      properties:
+        src:
+          type: string
+          title: Logo source
+          description: Public image URL for the logo.
+          format: uri-reference
+          pattern: '\S'
+          examples: [assets/images/logo-text.svg]
+        alt:
+          type: string
+          title: Alternative text
+          description: Brand name for a static logo or destination name for a linked logo.
+          pattern: '\S'
+          examples: ['Emulsify UI Kit']
+        url:
+          type: [string, 'null']
+          title: Destination
+          description: URL of the page the logo links to, when present.
+          format: uri-reference
+          default: null
+        width:
+          type: [integer, 'null']
+          title: Width
+          description: Intrinsic image width in pixels.
+          minimum: 1
+          default: null
+        height:
+          type: [integer, 'null']
+          title: Height
+          description: Intrinsic image height in pixels.
+          minimum: 1
+          default: null
+      examples:
+        - src: /assets/images/logo-text.svg
+          alt: Emulsify UI Kit home
+          url: /
+          width: 175
+          height: 60
     header__skip_target:
       type: [string, 'null']
       title: Skip link target

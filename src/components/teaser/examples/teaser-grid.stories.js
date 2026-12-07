@@ -53,8 +53,10 @@ export const Workshops = {
         teaser__url: '/workshops/film-photography',
         teaser__content:
           'Learn to load film, set exposure, and compose a shot.',
-        teaser__image__src: 'assets/images/example/basic-camera-image.png',
-        teaser__image__alt: 'A film camera on a tripod',
+        teaser__image: {
+          src: 'assets/images/example/basic-camera-image.png',
+          alt: 'A film camera on a tripod',
+        },
         teaser__meta: [{ label: 'Duration', value: '90 minutes' }],
         teaser__style: 'card',
         teaser__ctas: [

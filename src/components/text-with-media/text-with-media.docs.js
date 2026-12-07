@@ -53,7 +53,7 @@ Set \`text_with_media__media_alignment\` to \`left\` or \`right\` and use \`text
 
 ## Accessibility
 
-Choose the heading level from the page outline. The heading comes first in every display, followed by the media and body. Provide descriptive alternative text for an informative image. Set \`text_with_media__image__decorative\` only for an image whose removal leaves the meaning unchanged.
+Choose the heading level from the page outline. The heading comes first in every display, followed by the media and body. Provide descriptive alternative text for an informative image. Set \`text_with_media__image.decorative\` only for an image whose removal leaves the meaning unchanged.
 
 Give every native or embedded player a descriptive title. Supply WebVTT caption tracks for native video and choose an embedded player with accessible captions and keyboard controls. Spotlight keeps captions, credits, and player controls visible. Text Wrap stacks the media at full width as zoom reduces the available space. Keep any controls in composed media operable by keyboard.
 
@@ -75,7 +75,7 @@ Include \`'emulsify-ui-kit:text-with-media'\` with an isolated context. The Emul
 
 ### Drupal
 
-Pass the CMS attributes as \`text_with_media__attributes: attributes.toArray()\` and supply processed body content. For images, map the media file URL and alternative text to \`text_with_media__image__src\` and \`text_with_media__image__alt\`. For video, map the file URL and MIME type to a sources list and the caption file to a tracks list. Drupal themes can enforce prop schemas with \`enforce_prop_schemas: true\`.
+Pass the CMS attributes as \`text_with_media__attributes: attributes.toArray()\` and supply processed body content. For images, map the media file URL and alternative text to \`text_with_media__image.src\` and \`text_with_media__image.alt\`. For video, collect source URLs and MIME types in \`text_with_media__video.sources\` and caption files in \`text_with_media__video.tracks\`. Drupal themes can enforce prop schemas with \`enforce_prop_schemas: true\`.
 
 \`\`\`twig
 {{ include('emulsify-ui-kit:text-with-media', {
@@ -83,23 +83,27 @@ Pass the CMS attributes as \`text_with_media__attributes: attributes.toArray()\`
   text_with_media__heading: section_heading,
   text_with_media__text: section_copy,
   text_with_media__media_type: 'video',
-  text_with_media__video__title: video_title,
-  text_with_media__video__sources: [{ src: video_url, type: video_mime_type }],
-  text_with_media__video__tracks: caption_tracks,
+  text_with_media__video: {
+    title: video_title,
+    sources: [{ src: video_url, type: video_mime_type }],
+    tracks: caption_tracks,
+  },
 }, with_context: false) }}
 \`\`\`
 
 ### WordPress
 
-Map a block's heading, processed copy, and image attachment URL, alternative text, and caption. For a video attachment, pass \`text_with_media__media_type: 'video'\`, the title, and the source and caption track lists. For a trusted embedded player, set \`text_with_media__video__type: 'embed'\` and map its URL to \`text_with_media__video__embed_url\`.
+Map a block's heading, processed copy, and image attachment URL, alternative text, and caption. For a video attachment, pass \`text_with_media__media_type: 'video'\` and group the title, sources, and tracks in \`text_with_media__video\`. For a trusted embedded player, set \`type: 'embed'\` in the video object and map its URL to \`embed_url\`.
 
 \`\`\`twig
 {{ include('emulsify-ui-kit:text-with-media', {
   text_with_media__heading: block_title,
   text_with_media__text: block_copy,
-  text_with_media__image__src: image_url,
-  text_with_media__image__alt: image_alt,
-  text_with_media__image__caption: image_caption,
+  text_with_media__image: {
+    src: image_url,
+    alt: image_alt,
+    caption: image_caption,
+  },
 }, with_context: false) }}
 \`\`\`
 

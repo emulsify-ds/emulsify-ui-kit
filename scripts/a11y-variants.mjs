@@ -201,7 +201,7 @@ const storyStates = {
     {
       ...bannerPreview,
       label: 'video placeholder activated',
-      args: 'banner__media_type:video;banner__video__show_placeholder:!true',
+      args: 'banner__media_type:video;showVideoPlaceholder:!true',
       trigger: '.js-video__play',
       target: '.js-video__placeholder[data-video-dismissed]',
     },
@@ -405,7 +405,7 @@ const storyStates = {
   'components-hero--hero': [
     {
       label: 'background video',
-      args: 'hero__media_type:video;hero__height:tall;hero__media_alignment:left;hero__video__background:!true;showSecondaryCta:!false',
+      args: 'hero__media_type:video;hero__height:tall;hero__media_alignment:left;videoBackground:!true;showSecondaryCta:!false',
     },
     { label: 'copy only', args: 'hero__media_type:none;width:narrow' },
   ],

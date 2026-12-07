@@ -14,11 +14,13 @@ const media = mediaBox.render({
   media_box__type: 'image',
   media_box__width: 'full',
   media_box__spacing: 'none',
-  media_box__image__src: '/mountain.webp',
-  media_box__image__alt: 'Mountain peak',
-  media_box__image__caption: 'Above the clouds',
-  media_box__image__credit: 'Archive',
-  media_box__image__loading: 'lazy',
+  media_box__image: {
+    src: '/mountain.webp',
+    alt: 'Mountain peak',
+    caption: 'Above the clouds',
+    credit: 'Archive',
+    loading: 'lazy',
+  },
 });
 const reading = teaser.render({
   teaser__heading: 'Explore the forest',

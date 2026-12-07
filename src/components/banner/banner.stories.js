@@ -28,7 +28,7 @@ const {
   banner__media_type,
   banner__style,
   banner__texture,
-  banner__video__show_placeholder,
+  banner__video: video,
   banner__ctas: actions,
   ...fixture
 } = argsFromSchema(schema.props);
@@ -46,6 +46,7 @@ export default {
       themeVariation,
       showPrimaryCta,
       showSecondaryCta,
+      showVideoPlaceholder,
       ...args
     }) =>
       template({
@@ -54,6 +55,7 @@ export default {
         banner__width: width,
         banner__theme: theme,
         banner__theme__variation: themeVariation,
+        banner__video: { ...video, show_placeholder: showVideoPlaceholder },
         banner__ctas: showPrimaryCta
           ? actions.slice(0, showSecondaryCta ? 2 : 1)
           : [],
@@ -73,7 +75,7 @@ export default {
     banner__media_type,
     showPrimaryCta: true,
     showSecondaryCta: false,
-    banner__video__show_placeholder,
+    showVideoPlaceholder: video?.show_placeholder ?? false,
   },
   argTypes: {
     ...widthControls.argTypes,
@@ -148,7 +150,7 @@ export default {
       if: { arg: 'showPrimaryCta', truthy: true },
       table: content,
     },
-    banner__video__show_placeholder: {
+    showVideoPlaceholder: {
       name: 'Show Video Placeholder',
       description: 'Shows a play placeholder for Color Block video only.',
       control: 'boolean',

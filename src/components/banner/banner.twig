@@ -10,19 +10,8 @@
  # - banner__alignment: Alignment of the copy and actions. Also positions the Overlay panel at wider widths.
  # - banner__style: Color Block places media beside the panel. Overlay fills the section background with a decorative image or muted, looping video.
  # - banner__media_type: Show an image, video, or no media. A supplied media slot takes precedence.
- # - banner__image__src: Image URL when Media Type is Image.
- # - banner__image__alt: Text alternative to a meaningful image.
- # - banner__image__decorative: Use an empty alt attribute when the image adds no information.
- # - banner__image__srcset: Responsive image candidates for the native srcset attribute.
- # - banner__image__sizes: Slot widths for responsive image candidates, with a default of 100vw when a source set is supplied.
- # - banner__image__width: Intrinsic image width in pixels.
- # - banner__image__height: Intrinsic image height in pixels.
- # - banner__image__fetchpriority: Optional browser fetch priority hint for the banner image.
- # - banner__video__sources: Ordered source URLs with optional media types when Media Type is Video.
- # - banner__video__title: Accessible name of the video player.
- # - banner__video__tracks: Captions, subtitles, or other WebVTT tracks for Color Block video.
- # - banner__video__poster: Native image shown before playback and used as artwork for the optional play overlay.
- # - banner__video__show_placeholder: Offer a play overlay before video playback when JavaScript is available.
+ # - banner__image: Image data forwarded to Image.
+ # - banner__video: Video data forwarded to Video.
  # - banner__id: Unique stable suffix for the section and heading IDs.
  # - banner__width: Maximum width of the section content.
  # - banner__theme: Cast Iron, Sea Salt, Blue Plate, or Pilot Light. Omit both theme props to inherit the surrounding theme.
@@ -31,9 +20,6 @@
  # - banner__texture: Decorative pattern on the section background. Use none for a plain background.
  # - banner__spacing: Section spacing preset from Container.
  # - banner__container__modifiers: Additional BEM modifiers applied to the section alongside the banner modifier.
- # - banner__video__unsupported_text: Text for browsers without a video player.
- # - banner__video__play_label: Text on the video play control.
- # - banner__video__pause_label: Text on the video pause control.
  # - banner__blockname: Optional parent BEM block name.
  # - banner__modifiers: BEM modifiers applied to the banner.
  # - banner__additional_classes: Additional classes for the banner wrapper.
@@ -46,6 +32,8 @@
  #}
 
 {% set banner__base_class = banner__base_class|default('banner') %}
+{% set video = banner__video|default({}) %}
+{% set image = banner__image|default({}) %}
 {% set banner_alignment = banner__alignment in ['center', 'right'] ? banner__alignment : 'left' %}
 {% set banner_media_type = banner__media_type in ['video', 'none'] ? banner__media_type : 'image' %}
 {% set banner_heading_level = banner__heading_level in [2, 3, 4, 5, 6] ? banner__heading_level : 2 %}
@@ -62,31 +50,31 @@
 {% set banner_media %}
   {% if banner_media_slot|trim is not empty %}
     {{ banner_media_slot }}
-  {% elseif banner_media_type == 'video' and banner__video__sources is not empty %}
+  {% elseif banner_media_type == 'video' and video.sources is not empty %}
     {{ include('emulsify-ui-kit:video', {
-      video__sources: banner__video__sources,
-      video__title: banner__video__title|default('Banner video'),
-      video__unsupported_text: banner__video__unsupported_text|default('Your browser does not support HTML video.'),
-      video__play_label: banner__video__play_label|default('Play video'),
-      video__pause_label: banner__video__pause_label|default('Pause video'),
-      video__tracks: banner_wants_overlay ? [] : banner__video__tracks|default([]),
-      video__poster: banner__video__poster|default(null),
-      video__show_placeholder: banner__video__show_placeholder|default(false),
+      video__sources: video.sources,
+      video__title: video.title|default('Banner video'),
+      video__unsupported_text: video.unsupported_text|default('Your browser does not support HTML video.'),
+      video__play_label: video.play_label|default('Play video'),
+      video__pause_label: video.pause_label|default('Pause video'),
+      video__tracks: banner_wants_overlay ? [] : video.tracks|default([]),
+      video__poster: video.poster|default(null),
+      video__show_placeholder: video.show_placeholder|default(false),
       video__autoplay: banner_wants_overlay,
       video__loop: banner_wants_overlay,
       video__decorative: banner_wants_overlay,
     }, with_context: false) }}
-  {% elseif banner_media_type == 'image' and banner__image__src %}
+  {% elseif banner_media_type == 'image' and image.src %}
     {{ include('emulsify-ui-kit:image', {
-      image__src: banner__image__src,
-      image__alt: banner__image__alt|default(''),
-      image__decorative: banner_wants_overlay or banner__image__decorative is same as(true),
-      image__srcset: banner__image__srcset|default(null),
-      image__sizes: banner__image__sizes|default(banner__image__srcset ? '100vw' : null),
-      image__width: banner__image__width|default(null),
-      image__height: banner__image__height|default(null),
+      image__src: image.src,
+      image__alt: image.alt|default(''),
+      image__decorative: banner_wants_overlay or image.decorative is same as(true),
+      image__srcset: image.srcset|default(null),
+      image__sizes: image.sizes|default(image.srcset ? '100vw' : null),
+      image__width: image.width|default(null),
+      image__height: image.height|default(null),
       image__loading: 'eager',
-      image__fetchpriority: banner__image__fetchpriority|default(null),
+      image__fetchpriority: image.fetchpriority|default(null),
     }, with_context: false) }}
   {% endif %}
 {% endset %}

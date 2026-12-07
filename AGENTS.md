@@ -244,7 +244,7 @@ Name each boolean prop for what `true` does. Use one of these forms.
 
 - Use the HTML or ARIA attribute or attribute token it mirrors, such as `open`, `required`, `expanded`, `autofocus`, or `no_download`.
 - Use `show_<part>` for a part it adds or a surface it paints, such as `show_heading`, `show_caption`, or `show_background`.
-- Use an adjective for a role or state, such as `decorative`, `dismissible`, `searchable`, or `sticky`. A noun used as an adjective can name a role, as `background` does in `hero__video__background`.
+- Use an adjective for a role or state, such as `decorative`, `dismissible`, `searchable`, or `sticky`. A noun used as an adjective can name a role, as `background` does in the `hero__video` object.
 - Use a verb phrase for a behavior it enables, such as `animate`, `close_on_escape`, `open_in_new_tab`, or `collapse_submenus`.
 
 Use an enum for a choice between named options such as position. Reserve names that read as colors, sizes, or URLs for their corresponding types. A boolean prop may also accept `null`. Keep other value types in separate props. The contract checks the names and types in both schema kinds, including nested props.
@@ -252,7 +252,7 @@ Use an enum for a choice between named options such as position. Reserve names t
 | Props or slot | Use |
 | --- | --- |
 | `<block>__ctas` | Render up to two `{ content, url, icon?, icon_position? }` items with `cta`. Map `content` to `cta__text` and forward the other item keys to their `cta__*` props. |
-| `<block>__image__*` | Forward these props to `image`. |
+| `<block>__image`, `<block>__video`, `<block>__logo` | Pass one nullable object per media component, with keys such as `src`, `alt`, or `sources` from Image, Video, or Logo. |
 | `<block>__media_content` | Provide this slot for composed media. |
 | `__width`, `__theme`, `__theme__variation`, `__show_background`, `__spacing`, `__id`, `__container__modifiers` | Prefix each with the block name and forward through the shared container contract. |
 | `__base_class` | Replace the component's root and element BEM classes with names the theme styles. Static `js-` hooks keep the stock block name. |
@@ -260,6 +260,8 @@ Use an enum for a choice between named options such as position. Reserve names t
 | `__additional_classes` | Add classes to the component's BEM root while keeping its existing names. |
 | `__modifiers`, `__attributes` | Supply BEM modifiers or a plain map of caller attributes. |
 | `__heading`, `__heading_level` | Prefix each with the block name. Support heading levels 2–6. |
+
+Declare forwarded media as closed objects with `additionalProperties: false`. Copy the supported leaf prop definitions onto unprefixed keys, and map each key explicitly when including the leaf. Keep parent-specific defaults in the template. Hero also accepts the parent-only `background` key in its video object.
 
 Include `@layout/container/container.twig` for sections and forward the shared props to the corresponding `container__*` keys. `__container__modifiers` maps to `container__modifiers`. Use `narrow`, `content`, `wide`, or `full` for width. Set vertical spacing through `container__spacing` and keep modifiers for component-specific classes. Capture the composed markup and pass it as `container__content`. For repeated items with equal or focused columns, include `@layout/grid/grid.twig` and pass the direct grid items as `grid__content`.
 

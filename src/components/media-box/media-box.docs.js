@@ -40,13 +40,13 @@ Use Callout when supporting copy leads to one or two prominent CTA links in a de
 
 ## Anatomy & composition
 
-Pass responsive image props, video props, or complete media markup in the \`media_box__media_content\` slot. Image and Video handle their own captions and credits. Include any caption or credit within composed slot markup.
+Pass media data in \`media_box__image\` or \`media_box__video\`. The \`media_box__media_content\` slot takes complete media markup. Image and Video handle their own captions and credits. Include any caption or credit within composed slot markup.
 
 Supply the heading, subheading, introduction, and composed media with their own formatting when passing rendered content.
 
 ## Variants
 
-Select \`image\` or \`video\` with \`media_box__type\`. For video, choose \`html5\` for native sources or \`embed\` for a player URL.
+Select \`image\` or \`video\` with \`media_box__type\`. In \`media_box__video\`, set \`type\` to \`html5\` for native \`sources\` or \`embed\` for an \`embed_url\`. Give the player a title and supply tracks as needed.
 
 ## Accessibility
 
@@ -76,9 +76,11 @@ In a Drupal template, pass the CMS attributes as \`media_box__attributes: attrib
 \`\`\`twig
 {{ include('emulsify-ui-kit:media-box', {
   media_box__heading: heading,
-  media_box__image__src: image_url,
-  media_box__image__alt: image_alt,
-  media_box__image__caption: caption,
+  media_box__image: {
+    src: image_url,
+    alt: image_alt,
+    caption: caption,
+  },
 }, with_context: false) }}
 \`\`\`
 
@@ -89,9 +91,11 @@ Use the featured image and its metadata or put markup from a provider in the med
 \`\`\`twig
 {{ include('emulsify-ui-kit:media-box', {
   media_box__heading: post.title,
-  media_box__image__src: post.thumbnail.src,
-  media_box__image__alt: post.thumbnail.alt,
-  media_box__image__caption: post.thumbnail.caption,
+  media_box__image: {
+    src: post.thumbnail.src,
+    alt: post.thumbnail.alt,
+    caption: post.thumbnail.caption,
+  },
 }, with_context: false) }}
 \`\`\`
 

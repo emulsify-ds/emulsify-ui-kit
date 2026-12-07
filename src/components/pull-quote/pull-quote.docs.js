@@ -52,7 +52,7 @@ When the pull quote repeats text that is already on the page, you can set \`aria
 
 Preserve the exact wording of the excerpt and keep it brief. Credit the speaker or author and use the subtitle for their role or context. Use a portrait with room for a 3:4 crop or an avatar that reads at a small circular size.
 
-When you pass a source set, Pull Quote supplies a default sizes value for the selected image layout. Supply \`pull_quote__image__sizes\` if your theme changes how much space the image takes.
+When you pass a source set, Pull Quote supplies a default sizes value for the selected image layout. Supply \`pull_quote__image.sizes\` if your theme changes how much space the image takes.
 
 ## Integration
 
@@ -83,8 +83,10 @@ With Timber, pass plain values for the quote and attribution. Pass a sanitized c
   pull_quote__quote: quote,
   pull_quote__name: speaker_name,
   pull_quote__subtitle: speaker_role,
-  pull_quote__image__src: speaker_image.src,
-  pull_quote__image__alt: speaker_image.alt,
+  pull_quote__image: {
+    src: speaker_image.src,
+    alt: speaker_image.alt,
+  },
 }, with_context: false) }}
 \`\`\`
 

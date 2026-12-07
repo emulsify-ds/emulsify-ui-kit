@@ -21,10 +21,12 @@ test('uses the heading as the only link, with an unlinked image and presentation
     teaser__id: 'workshops',
     teaser__attributes: { 'data-teaser-example': 'workshops' },
     teaser__url: '/workshops',
-    teaser__image__src: '/camera.png',
-    teaser__image__alt: 'A film camera',
-    teaser__image__srcset: '/camera-small.png 320w, /camera.png 640w',
-    teaser__image__fetchpriority: 'low',
+    teaser__image: {
+      src: '/camera.png',
+      alt: 'A film camera',
+      srcset: '/camera-small.png 320w, /camera.png 640w',
+      fetchpriority: 'low',
+    },
     teaser__ctas: [
       { content: 'See workshops', url: '/workshops', icon: 'arrow-right' },
       { content: 'Different destination', url: '/events' },
@@ -87,8 +89,7 @@ test('renders a heading without a link or labels when no URL is supplied', () =>
   const teaser = renderTeaser({
     teaser__ctas: [{ content: 'See workshops' }],
     teaser__show_media: false,
-    teaser__image__src: '/camera.png',
-    teaser__image__alt: 'A film camera',
+    teaser__image: { src: '/camera.png', alt: 'A film camera' },
   });
 
   expect(teaser.querySelector('h3').textContent.trim()).toBe(
@@ -107,8 +108,7 @@ test('preserves wrapper attributes and keeps DOM order when media alignment chan
     teaser__style: 'card',
     teaser__media__alignment: 'right',
     teaser__media__shape: 'square',
-    teaser__image__src: '/camera.png',
-    teaser__image__decorative: true,
+    teaser__image: { src: '/camera.png', decorative: true },
     teaser__attributes: { class: 'example', 'data-track': 'learning' },
     teaser__blockname: 'workshop',
   });
@@ -131,8 +131,7 @@ test('preserves wrapper attributes and keeps DOM order when media alignment chan
 
 test('accepts composed media and summary slots', () => {
   const teaser = renderTeaser({
-    teaser__image__src: '/camera.png',
-    teaser__image__alt: 'A film camera',
+    teaser__image: { src: '/camera.png', alt: 'A film camera' },
     teaser__media_content:
       '<img class="teaser__image" src="/illustration.svg" alt="">',
     teaser__summary_content: '<p>Explore <em>creative</em> classes.</p>',
@@ -147,9 +146,11 @@ test('accepts composed media and summary slots', () => {
 
 test('distinguishes a captioned image from an image eligible for a cut or overlap', () => {
   const teaser = renderTeaser({
-    teaser__image__src: '/camera.png',
-    teaser__image__alt: 'A film camera',
-    teaser__image__caption: 'A camera from the workshop',
+    teaser__image: {
+      src: '/camera.png',
+      alt: 'A film camera',
+      caption: 'A camera from the workshop',
+    },
   });
 
   expect(teaser.querySelector('figcaption').textContent).toContain(
@@ -195,8 +196,7 @@ test('defaults publication media to portrait and keeps the download independent'
     teaser__preset: 'publication',
     teaser__style: 'postcard',
     teaser__url: '/workshops',
-    teaser__image__src: '/report-cover.png',
-    teaser__image__alt: 'Workshop report cover',
+    teaser__image: { src: '/report-cover.png', alt: 'Workshop report cover' },
     teaser__file: { url: '/report.pdf', type: 'PDF', size: '2.3 MB' },
   });
 
@@ -271,8 +271,7 @@ test('defaults a result to text only and preserves highlighted excerpt text', ()
     teaser__preset: 'result',
     teaser__url: '/workshops',
     teaser__display_url: 'example.org › workshops',
-    teaser__image__src: '/camera.png',
-    teaser__image__alt: 'A camera',
+    teaser__image: { src: '/camera.png', alt: 'A camera' },
     teaser__summary_content: '<p>Explore <mark>workshops</mark>.</p>',
   };
   const teaser = renderTeaser(props);

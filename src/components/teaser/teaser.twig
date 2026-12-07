@@ -23,19 +23,7 @@
  # - teaser__show_media: Render the image or media slot when available.
  # - teaser__media__shape: Crop applied to the image.
  # - teaser__media__alignment: Side occupied by media in the inline layout.
- # - teaser__image__src: URL of the fallback image.
- # - teaser__image__alt: Description of meaningful media. Use an empty string for a decorative image.
- # - teaser__image__decorative: Use empty alternative text for an image that adds no information.
- # - teaser__image__srcset: Comma-separated image candidates and their widths or pixel densities.
- # - teaser__image__sizes: Browser slot sizes for width-based responsive images.
- # - teaser__image__sources: Ordered art direction or format alternatives for the main image.
- # - teaser__image__width: Intrinsic width of the fallback image in pixels.
- # - teaser__image__height: Intrinsic height of the fallback image in pixels.
- # - teaser__image__loading: Use eager loading for an image above the fold.
- # - teaser__image__fetchpriority: Optional browser fetch priority hint for the teaser image.
- # - teaser__image__title: Optional supplementary title for the image.
- # - teaser__image__caption: Visible caption below the image.
- # - teaser__image__credit: Visible attribution below the image.
+ # - teaser__image: Image data forwarded to Image.
  # - teaser__blockname: Parent block for the teaser BEM class.
  # - teaser__modifiers: Optional modifier classes for the wrapper.
  # - teaser__additional_classes: Extra classes for the wrapper.
@@ -48,6 +36,7 @@
  #}
 {% import '@base/_url.twig' as urls %}
 {% set teaser__base_class = teaser__base_class|default('teaser') %}
+{% set image = teaser__image|default({}) %}
 {% set element = teaser__element == 'div' ? 'div' : 'article' %}
 {% set heading_level = teaser__heading_level in [2, 3, 4, 5, 6] ? teaser__heading_level : 3 %}
 {% set ctas = teaser__ctas|default([])|slice(0, 2) %}
@@ -78,22 +67,22 @@
   {% set teaser__attributes = teaser__attributes|merge({ id: 'teaser-' ~ teaser__id }) %}
 {% endif %}
 
-{% set image %}
-  {%- if show_media and teaser__image__src and (navigation or teaser__media_content is empty) -%}
+{% set rendered_image %}
+  {%- if show_media and image.src and (navigation or teaser__media_content is empty) -%}
     {{- include('emulsify-ui-kit:image', {
-      image__src: teaser__image__src,
-      image__alt: teaser__image__alt|default(''),
-      image__decorative: teaser__image__decorative is same as(true),
-      image__srcset: teaser__image__srcset|default(null),
-      image__sizes: teaser__image__sizes|default(null),
-      image__sources: teaser__image__sources|default(null),
-      image__width: teaser__image__width|default(null),
-      image__height: teaser__image__height|default(null),
-      image__loading: teaser__image__loading|default('lazy'),
-      image__fetchpriority: teaser__image__fetchpriority|default(null),
-      image__title: teaser__image__title|default(null),
-      image__caption: teaser__image__caption|default(null),
-      image__credit: teaser__image__credit|default(null),
+      image__src: image.src,
+      image__alt: image.alt|default(''),
+      image__decorative: image.decorative is same as(true),
+      image__srcset: image.srcset|default(null),
+      image__sizes: image.sizes|default(null),
+      image__sources: image.sources|default(null),
+      image__width: image.width|default(null),
+      image__height: image.height|default(null),
+      image__loading: image.loading|default('lazy'),
+      image__fetchpriority: image.fetchpriority|default(null),
+      image__title: image.title|default(null),
+      image__caption: image.caption|default(null),
+      image__credit: image.credit|default(null),
       image__blockname: teaser__base_class,
     }, with_context: false) -}}
   {%- endif -%}
@@ -101,10 +90,10 @@
 {% set media %}
   {%- if show_media -%}
     {%- if navigation -%}
-      {{- image -}}
+      {{- rendered_image -}}
     {%- else -%}
       {%- block teaser__media_content -%}
-        {{- teaser__media_content is not empty ? teaser__media_content : image -}}
+        {{- teaser__media_content is not empty ? teaser__media_content : rendered_image -}}
       {%- endblock -%}
     {%- endif -%}
   {%- endif -%}
@@ -196,9 +185,9 @@
   {% set teaser__inner_attributes = { class: bem('inner', [], teaser__base_class) } %}
   <div {{ add_attributes(teaser__inner_attributes) }}>
     {% if media|trim %}
-      {% set plain_image = media == image
-        and teaser__image__caption|default('')|trim is empty
-        and teaser__image__credit|default('')|trim is empty %}
+      {% set plain_image = media == rendered_image
+        and image.caption|default('')|trim is empty
+        and image.credit|default('')|trim is empty %}
       {% set teaser__media_attributes = {
         class: bem('media', [], teaser__base_class),
         'data-teaser-media': plain_image ? 'plain-image' : null,

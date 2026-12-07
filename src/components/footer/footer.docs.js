@@ -47,7 +47,9 @@ Use concise menu and link labels, meaningful logo alternative text, and a short 
 
 ## Integration
 
-Supply menu groups as \`{ heading, items: [{ title, url }] }\` objects. Pass the \`footer__logo__*\` values to place a Logo, and set \`footer__text\` for plain text such as an address. Pass \`footer__social_items\` as \`{ title, url, icon }\` objects and legal or identifier links as \`{ title, url }\` objects. An identifier URL links the identifier text to the parent organization.
+Supply menu groups as \`{ heading, items: [{ title, url }] }\` objects. Pass \`footer__logo\` with non-empty \`src\` and \`alt\` strings for the Logo. Include \`url\` to link it and \`width\` and \`height\` for its intrinsic dimensions. Omit the object or pass null when the site has no logo.
+
+Set \`footer__text\` for plain text such as an address. Pass \`footer__social_items\` as \`{ title, url, icon }\` objects and legal or identifier links as \`{ title, url }\` objects. An identifier URL links the identifier text to the parent organization.
 
 Pass rendered markup through the \`footer__branding_content\`, \`footer__navigation_content\`, or \`footer__suffix_content\` slot. These slots preserve the supplied formatting. When replacing the menu, supply a complete named navigation component built on Base Navigation.
 
@@ -62,9 +64,11 @@ Pass the groups and social links from preprocess to the page template. Convert c
   footer__attributes: attributes.toArray(),
   footer__id: 'site-footer',
   footer__layout: 'columns',
-  footer__logo__src: site_logo_url,
-  footer__logo__alt: site_logo_link_label,
-  footer__logo__url: path('<front>'),
+  footer__logo: site_logo_url ? {
+    src: site_logo_url,
+    alt: site_logo_link_label,
+    url: path('<front>'),
+  } : null,
   footer__menus: footer_menu_groups,
   footer__nav_label: 'Footer'|t,
   footer__social_items: footer_social_items,
@@ -105,9 +109,11 @@ Render the Footer outside the page's main element. Pass the logo and other optio
 {% include 'emulsify-ui-kit:footer' with {
   footer__id: 'site-footer',
   footer__layout: 'columns',
-  footer__logo__src: site_logo_url,
-  footer__logo__alt: site_logo_link_label,
-  footer__logo__url: site.url,
+  footer__logo: site_logo_url ? {
+    src: site_logo_url,
+    alt: site_logo_link_label,
+    url: site.url,
+  } : null,
   footer__menus: footer_menu_groups,
   footer__nav_label: __('Footer', 'textdomain'),
   footer__social_items: footer_social_items,

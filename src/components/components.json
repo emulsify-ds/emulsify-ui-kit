@@ -1500,95 +1500,13 @@
           "default": null
         },
         {
-          "name": "banner__image__alt",
+          "name": "banner__image",
           "type": [
-            "string",
+            "object",
             "null"
           ],
-          "title": "Alternative text",
-          "description": "Text alternative to a meaningful image.",
-          "required": false,
-          "default": null
-        },
-        {
-          "name": "banner__image__decorative",
-          "type": [
-            "boolean",
-            "null"
-          ],
-          "title": "Decorative image",
-          "description": "Use an empty alt attribute when the image adds no information.",
-          "required": false,
-          "default": false
-        },
-        {
-          "name": "banner__image__fetchpriority",
-          "type": [
-            "string",
-            "null"
-          ],
-          "title": "Image fetch priority",
-          "description": "Optional browser fetch priority hint for the banner image.",
-          "required": false,
-          "enum": [
-            "high",
-            "low",
-            "auto",
-            null
-          ]
-        },
-        {
-          "name": "banner__image__height",
-          "type": [
-            "integer",
-            "null"
-          ],
-          "title": "Image height",
-          "description": "Intrinsic image height in pixels.",
-          "required": false,
-          "default": null
-        },
-        {
-          "name": "banner__image__sizes",
-          "type": [
-            "string",
-            "null"
-          ],
-          "title": "Image sizes",
-          "description": "Slot widths for responsive image candidates, with a default of 100vw when a source set is supplied.",
-          "required": false,
-          "default": null
-        },
-        {
-          "name": "banner__image__src",
-          "type": [
-            "string",
-            "null"
-          ],
-          "title": "Image URL",
-          "description": "Image URL when Media Type is Image.",
-          "required": false,
-          "default": null
-        },
-        {
-          "name": "banner__image__srcset",
-          "type": [
-            "string",
-            "null"
-          ],
-          "title": "Image source set",
-          "description": "Responsive image candidates for the native srcset attribute.",
-          "required": false,
-          "default": null
-        },
-        {
-          "name": "banner__image__width",
-          "type": [
-            "integer",
-            "null"
-          ],
-          "title": "Image width",
-          "description": "Intrinsic image width in pixels.",
+          "title": "Image",
+          "description": "Image data forwarded to Image.",
           "required": false,
           "default": null
         },
@@ -1731,92 +1649,15 @@
           ]
         },
         {
-          "name": "banner__video__pause_label",
+          "name": "banner__video",
           "type": [
-            "string",
+            "object",
             "null"
           ],
-          "title": "Pause label",
-          "description": "Text on the video pause control.",
-          "required": false,
-          "default": "Pause video"
-        },
-        {
-          "name": "banner__video__play_label",
-          "type": [
-            "string",
-            "null"
-          ],
-          "title": "Play label",
-          "description": "Text on the video play control.",
-          "required": false,
-          "default": "Play video"
-        },
-        {
-          "name": "banner__video__poster",
-          "type": [
-            "string",
-            "null"
-          ],
-          "title": "Video poster",
-          "description": "Native image shown before playback and used as artwork for the optional play overlay.",
+          "title": "Video",
+          "description": "Video data forwarded to Video.",
           "required": false,
           "default": null
-        },
-        {
-          "name": "banner__video__show_placeholder",
-          "type": [
-            "boolean",
-            "null"
-          ],
-          "title": "Show video placeholder",
-          "description": "Offer a play overlay before video playback when JavaScript is available.",
-          "required": false,
-          "default": false
-        },
-        {
-          "name": "banner__video__sources",
-          "type": [
-            "array",
-            "null"
-          ],
-          "title": "Video sources",
-          "description": "Ordered source URLs with optional media types when Media Type is Video.",
-          "required": false,
-          "default": []
-        },
-        {
-          "name": "banner__video__title",
-          "type": [
-            "string",
-            "null"
-          ],
-          "title": "Video title",
-          "description": "Accessible name of the video player.",
-          "required": false,
-          "default": "Banner video"
-        },
-        {
-          "name": "banner__video__tracks",
-          "type": [
-            "array",
-            "null"
-          ],
-          "title": "Video tracks",
-          "description": "Captions, subtitles, or other WebVTT tracks for Color Block video.",
-          "required": false,
-          "default": []
-        },
-        {
-          "name": "banner__video__unsupported_text",
-          "type": [
-            "string",
-            "null"
-          ],
-          "title": "Video support message",
-          "description": "Text for browsers without a video player.",
-          "required": false,
-          "default": "Your browser does not support HTML video."
         },
         {
           "name": "banner__width",
@@ -4159,53 +4000,13 @@
           "required": false
         },
         {
-          "name": "footer__logo__alt",
+          "name": "footer__logo",
           "type": [
-            "string",
+            "object",
             "null"
           ],
-          "title": "Logo alternative text",
-          "description": "Brand name for a static logo or destination name for a linked logo.",
-          "required": false
-        },
-        {
-          "name": "footer__logo__height",
-          "type": [
-            "integer",
-            "null"
-          ],
-          "title": "Logo height",
-          "description": "Intrinsic logo height in pixels.",
-          "required": false
-        },
-        {
-          "name": "footer__logo__src",
-          "type": [
-            "string",
-            "null"
-          ],
-          "title": "Logo image",
-          "description": "Public image URL for the site logo.",
-          "required": false
-        },
-        {
-          "name": "footer__logo__url",
-          "type": [
-            "string",
-            "null"
-          ],
-          "title": "Logo destination",
-          "description": "URL of the page the logo links to.",
-          "required": false
-        },
-        {
-          "name": "footer__logo__width",
-          "type": [
-            "integer",
-            "null"
-          ],
-          "title": "Logo width",
-          "description": "Intrinsic logo width in pixels.",
+          "title": "Logo",
+          "description": "Logo data for the site branding.",
           "required": false
         },
         {
@@ -5653,53 +5454,13 @@
           "required": false
         },
         {
-          "name": "header__logo__alt",
+          "name": "header__logo",
           "type": [
-            "string",
+            "object",
             "null"
           ],
-          "title": "Logo alternative text",
-          "description": "Text alternative identifying the organization and destination.",
-          "required": false
-        },
-        {
-          "name": "header__logo__height",
-          "type": [
-            "integer",
-            "null"
-          ],
-          "title": "Logo intrinsic height",
-          "description": "Intrinsic height in pixels.",
-          "required": false
-        },
-        {
-          "name": "header__logo__src",
-          "type": [
-            "string",
-            "null"
-          ],
-          "title": "Logo source",
-          "description": "Image URL for the default branding.",
-          "required": false
-        },
-        {
-          "name": "header__logo__url",
-          "type": [
-            "string",
-            "null"
-          ],
-          "title": "Logo destination",
-          "description": "Optional URL for the logo link.",
-          "required": false
-        },
-        {
-          "name": "header__logo__width",
-          "type": [
-            "integer",
-            "null"
-          ],
-          "title": "Logo intrinsic width",
-          "description": "Intrinsic width in pixels.",
+          "title": "Logo",
+          "description": "Logo data for the default branding.",
           "required": false
         },
         {
@@ -6256,129 +6017,13 @@
           "required": false
         },
         {
-          "name": "hero__image__alt",
+          "name": "hero__image",
           "type": [
-            "string",
+            "object",
             "null"
           ],
-          "title": "Alternative text",
-          "description": "Text describing what a meaningful image adds to the introduction.",
-          "required": false,
-          "default": null
-        },
-        {
-          "name": "hero__image__caption",
-          "type": [
-            "string",
-            "null"
-          ],
-          "title": "Image caption",
-          "description": "Optional visible description under the image.",
-          "required": false,
-          "default": null
-        },
-        {
-          "name": "hero__image__credit",
-          "type": [
-            "string",
-            "null"
-          ],
-          "title": "Image credit",
-          "description": "Optional attribution displayed under the image.",
-          "required": false,
-          "default": null
-        },
-        {
-          "name": "hero__image__decorative",
-          "type": [
-            "boolean",
-            "null"
-          ],
-          "title": "Decorative image",
-          "description": "An unset value treats an image without alternative text as decorative.",
-          "required": false,
-          "default": null
-        },
-        {
-          "name": "hero__image__fetchpriority",
-          "type": [
-            "string",
-            "null"
-          ],
-          "title": "Image fetch priority",
-          "description": "Browser fetch priority hint for the hero image. Set auto to use the browser default.",
-          "required": false,
-          "enum": [
-            "high",
-            "low",
-            "auto",
-            null
-          ],
-          "default": "high"
-        },
-        {
-          "name": "hero__image__height",
-          "type": [
-            "integer",
-            "null"
-          ],
-          "title": "Image height",
-          "description": "Intrinsic height in pixels.",
-          "required": false,
-          "default": null
-        },
-        {
-          "name": "hero__image__sizes",
-          "type": [
-            "string",
-            "null"
-          ],
-          "title": "Responsive image sizes",
-          "description": "Expected image slot sizes for choosing responsive candidates.",
-          "required": false,
-          "default": null
-        },
-        {
-          "name": "hero__image__sources",
-          "type": [
-            "array",
-            "null"
-          ],
-          "title": "Picture sources",
-          "description": "Optional alternatives with srcset and optional media, sizes, or type.",
-          "required": false,
-          "default": []
-        },
-        {
-          "name": "hero__image__src",
-          "type": [
-            "string",
-            "null"
-          ],
-          "title": "Image URL",
-          "description": "URL of the main image.",
-          "required": false,
-          "default": null
-        },
-        {
-          "name": "hero__image__srcset",
-          "type": [
-            "string",
-            "null"
-          ],
-          "title": "Responsive image candidates",
-          "description": "Image source candidates and descriptors for srcset.",
-          "required": false,
-          "default": null
-        },
-        {
-          "name": "hero__image__width",
-          "type": [
-            "integer",
-            "null"
-          ],
-          "title": "Image width",
-          "description": "Intrinsic width in pixels.",
+          "title": "Image",
+          "description": "Image data forwarded to Image.",
           "required": false,
           "default": null
         },
@@ -6485,159 +6130,15 @@
           "default": null
         },
         {
-          "name": "hero__video__aspect_ratio",
+          "name": "hero__video",
           "type": [
-            "string",
+            "object",
             "null"
           ],
-          "title": "Video aspect ratio",
-          "description": "Width-to-height ratio for the native or embedded player.",
-          "required": false,
-          "enum": [
-            "16:9",
-            "4:3",
-            "1:1",
-            "9:16",
-            null
-          ],
-          "default": "16:9"
-        },
-        {
-          "name": "hero__video__background",
-          "type": [
-            "boolean",
-            "null"
-          ],
-          "title": "Background video",
-          "description": "Play decorative HTML video muted and looped when motion is allowed.",
-          "required": false,
-          "default": false
-        },
-        {
-          "name": "hero__video__caption",
-          "type": [
-            "string",
-            "null"
-          ],
-          "title": "Video caption",
-          "description": "Optional visible description below the video.",
+          "title": "Video",
+          "description": "Video data forwarded to Video.",
           "required": false,
           "default": null
-        },
-        {
-          "name": "hero__video__credit",
-          "type": [
-            "string",
-            "null"
-          ],
-          "title": "Video credit",
-          "description": "Optional attribution displayed below the video.",
-          "required": false,
-          "default": null
-        },
-        {
-          "name": "hero__video__embed_url",
-          "type": [
-            "string",
-            "null"
-          ],
-          "title": "Embed URL",
-          "description": "A trusted video embed URL.",
-          "required": false,
-          "default": null
-        },
-        {
-          "name": "hero__video__pause_label",
-          "type": [
-            "string",
-            "null"
-          ],
-          "title": "Pause label",
-          "description": "Text on the video pause control.",
-          "required": false,
-          "default": "Pause video"
-        },
-        {
-          "name": "hero__video__play_label",
-          "type": [
-            "string",
-            "null"
-          ],
-          "title": "Play label",
-          "description": "Text on the video play control.",
-          "required": false,
-          "default": "Play video"
-        },
-        {
-          "name": "hero__video__poster",
-          "type": [
-            "string",
-            "null"
-          ],
-          "title": "Video poster",
-          "description": "Still image shown before the native video plays.",
-          "required": false,
-          "default": null
-        },
-        {
-          "name": "hero__video__sources",
-          "type": [
-            "array",
-            "null"
-          ],
-          "title": "Video sources",
-          "description": "Ordered URLs for native video and their optional media types.",
-          "required": false,
-          "default": []
-        },
-        {
-          "name": "hero__video__title",
-          "type": [
-            "string",
-            "null"
-          ],
-          "title": "Video title",
-          "description": "Accessible name describing the video or embed.",
-          "required": false,
-          "default": null
-        },
-        {
-          "name": "hero__video__tracks",
-          "type": [
-            "array",
-            "null"
-          ],
-          "title": "Video tracks",
-          "description": "WebVTT captions, descriptions, or other tracks for informative video.",
-          "required": false,
-          "default": []
-        },
-        {
-          "name": "hero__video__type",
-          "type": [
-            "string",
-            "null"
-          ],
-          "title": "Video player",
-          "description": "Use HTML video sources or a trusted embedded player.",
-          "required": false,
-          "enum": [
-            "html5",
-            "embed",
-            null
-          ],
-          "default": "html5"
-        },
-        {
-          "name": "hero__video__unsupported_text",
-          "type": [
-            "string",
-            "null"
-          ],
-          "title": "Video support message",
-          "description": "Text for browsers without a video player.",
-          "required": false,
-          "default": "Your browser does not support HTML video."
         },
         {
           "name": "hero__video_label",
@@ -8548,153 +8049,13 @@
           "default": null
         },
         {
-          "name": "media_box__image__alt",
+          "name": "media_box__image",
           "type": [
-            "string",
+            "object",
             "null"
           ],
-          "title": "Alternative text",
-          "description": "Describe the meaningful content or link purpose. Use an empty string for a decorative image.",
-          "required": false
-        },
-        {
-          "name": "media_box__image__caption",
-          "type": [
-            "string",
-            "null"
-          ],
-          "title": "Caption",
-          "description": "Visible caption. A caption or credit creates a figure.",
-          "required": false,
-          "default": null
-        },
-        {
-          "name": "media_box__image__credit",
-          "type": [
-            "string",
-            "null"
-          ],
-          "title": "Credit",
-          "description": "Visible attribution or copyright notice.",
-          "required": false,
-          "default": null
-        },
-        {
-          "name": "media_box__image__decorative",
-          "type": [
-            "boolean",
-            "null"
-          ],
-          "title": "Decorative image",
-          "description": "Use empty alternative text and render the image without a link.",
-          "required": false,
-          "default": false
-        },
-        {
-          "name": "media_box__image__fetchpriority",
-          "type": [
-            "string",
-            "null"
-          ],
-          "title": "Image fetch priority",
-          "description": "Optional browser fetch priority hint for the media box image.",
-          "required": false,
-          "enum": [
-            "high",
-            "low",
-            "auto",
-            null
-          ]
-        },
-        {
-          "name": "media_box__image__height",
-          "type": [
-            "integer",
-            "null"
-          ],
-          "title": "Height",
-          "description": "Intrinsic height of the fallback image in pixels.",
-          "required": false,
-          "default": null
-        },
-        {
-          "name": "media_box__image__loading",
-          "type": [
-            "string",
-            "null"
-          ],
-          "title": "Loading behavior",
-          "description": "Use eager for an image above the fold.",
-          "required": false,
-          "enum": [
-            "lazy",
-            "eager",
-            null
-          ],
-          "default": "lazy"
-        },
-        {
-          "name": "media_box__image__sizes",
-          "type": [
-            "string",
-            "null"
-          ],
-          "title": "Sizes",
-          "description": "Browser slot sizes for width-based responsive candidates.",
-          "required": false,
-          "default": null
-        },
-        {
-          "name": "media_box__image__sources",
-          "type": [
-            "array",
-            "null"
-          ],
-          "title": "Picture sources",
-          "description": "Ordered art-direction or format alternatives for a picture element.",
-          "required": false,
-          "default": []
-        },
-        {
-          "name": "media_box__image__src",
-          "type": [
-            "string",
-            "null"
-          ],
-          "title": "Image source",
-          "description": "URL of the fallback image.",
-          "required": false
-        },
-        {
-          "name": "media_box__image__srcset",
-          "type": [
-            "string",
-            "null"
-          ],
-          "title": "Source set",
-          "description": "Comma-separated candidates and their widths or pixel densities.",
-          "required": false,
-          "default": null
-        },
-        {
-          "name": "media_box__image__url",
-          "type": [
-            "string",
-            "null"
-          ],
-          "title": "Destination URL",
-          "description": "Relative or HTTP destination for an image that serves as a link.",
-          "required": false,
-          "default": null
-        },
-        {
-          "name": "media_box__image__width",
-          "type": [
-            "integer",
-            "null"
-          ],
-          "title": "Width",
-          "description": "Intrinsic width of the fallback image in pixels.",
+          "title": "Image",
+          "description": "Image data forwarded to Image.",
           "required": false,
           "default": null
         },
@@ -8854,170 +8215,15 @@
           "default": "image"
         },
         {
-          "name": "media_box__video__aspect_ratio",
+          "name": "media_box__video",
           "type": [
-            "string",
+            "object",
             "null"
           ],
-          "title": "Video aspect ratio",
-          "description": "Width-to-height ratio for the native or embedded player.",
-          "required": false,
-          "enum": [
-            "16:9",
-            "4:3",
-            "1:1",
-            "9:16",
-            null
-          ],
-          "default": "16:9"
-        },
-        {
-          "name": "media_box__video__autoplay",
-          "type": [
-            "boolean",
-            "null"
-          ],
-          "title": "Background playback",
-          "description": "Play muted HTML video when the viewer allows automatic motion.",
-          "required": false,
-          "default": false
-        },
-        {
-          "name": "media_box__video__caption",
-          "type": [
-            "string",
-            "null"
-          ],
-          "title": "Caption",
-          "description": "Visible caption below the player. A caption or credit creates a figure.",
+          "title": "Video",
+          "description": "Video data forwarded to Video.",
           "required": false,
           "default": null
-        },
-        {
-          "name": "media_box__video__credit",
-          "type": [
-            "string",
-            "null"
-          ],
-          "title": "Credit",
-          "description": "Visible attribution or copyright notice.",
-          "required": false,
-          "default": null
-        },
-        {
-          "name": "media_box__video__embed_url",
-          "type": [
-            "string",
-            "null"
-          ],
-          "title": "Embed URL",
-          "description": "Relative or HTTP URL for a trusted video player.",
-          "required": false,
-          "default": null
-        },
-        {
-          "name": "media_box__video__loop",
-          "type": [
-            "boolean",
-            "null"
-          ],
-          "title": "Loop",
-          "description": "Restart native playback at the end of the video.",
-          "required": false,
-          "default": false
-        },
-        {
-          "name": "media_box__video__pause_label",
-          "type": [
-            "string",
-            "null"
-          ],
-          "title": "Pause label",
-          "description": "Text on the video pause control.",
-          "required": false,
-          "default": "Pause video"
-        },
-        {
-          "name": "media_box__video__play_label",
-          "type": [
-            "string",
-            "null"
-          ],
-          "title": "Play label",
-          "description": "Text on the video play control.",
-          "required": false,
-          "default": "Play video"
-        },
-        {
-          "name": "media_box__video__poster",
-          "type": [
-            "string",
-            "null"
-          ],
-          "title": "Poster URL",
-          "description": "Native poster image to show before a video plays.",
-          "required": false,
-          "default": null
-        },
-        {
-          "name": "media_box__video__sources",
-          "type": [
-            "array",
-            "null"
-          ],
-          "title": "Video sources",
-          "description": "Ordered HTML video source URLs and optional media types.",
-          "required": false,
-          "default": []
-        },
-        {
-          "name": "media_box__video__title",
-          "type": [
-            "string",
-            "null"
-          ],
-          "title": "Video title",
-          "description": "Accessible name describing the video.",
-          "required": false,
-          "default": "Video player"
-        },
-        {
-          "name": "media_box__video__tracks",
-          "type": [
-            "array",
-            "null"
-          ],
-          "title": "Text tracks",
-          "description": "WebVTT captions, subtitles, descriptions, chapters, or metadata.",
-          "required": false,
-          "default": []
-        },
-        {
-          "name": "media_box__video__type",
-          "type": [
-            "string",
-            "null"
-          ],
-          "title": "Player",
-          "description": "Select HTML video sources or an embedded player.",
-          "required": false,
-          "enum": [
-            "html5",
-            "embed",
-            null
-          ],
-          "default": "html5"
-        },
-        {
-          "name": "media_box__video__unsupported_text",
-          "type": [
-            "string",
-            "null"
-          ],
-          "title": "Video support message",
-          "description": "Text for browsers without a video player.",
-          "required": false,
-          "default": "Your browser does not support HTML video."
         },
         {
           "name": "media_box__width",
@@ -10310,68 +9516,13 @@
           "default": null
         },
         {
-          "name": "pull_quote__image__alt",
+          "name": "pull_quote__image",
           "type": [
-            "string",
+            "object",
             "null"
           ],
-          "title": "Alternative text",
-          "description": "Text alternative to a meaningful image. Leave empty for a decorative portrait or avatar.",
-          "required": false,
-          "default": ""
-        },
-        {
-          "name": "pull_quote__image__height",
-          "type": [
-            "integer",
-            "null"
-          ],
-          "title": "Image height",
-          "description": "Intrinsic image height in pixels.",
-          "required": false,
-          "default": null
-        },
-        {
-          "name": "pull_quote__image__sizes",
-          "type": [
-            "string",
-            "null"
-          ],
-          "title": "Image sizes",
-          "description": "Browser slot widths for responsive candidates. Defaults to the avatar or portrait width when a source set is supplied.",
-          "required": false,
-          "default": null
-        },
-        {
-          "name": "pull_quote__image__src",
-          "type": [
-            "string",
-            "null"
-          ],
-          "title": "Image URL",
-          "description": "URL of the optional avatar or portrait.",
-          "required": false,
-          "default": null
-        },
-        {
-          "name": "pull_quote__image__srcset",
-          "type": [
-            "string",
-            "null"
-          ],
-          "title": "Image source set",
-          "description": "Comma-separated image candidates with widths or pixel densities.",
-          "required": false,
-          "default": null
-        },
-        {
-          "name": "pull_quote__image__width",
-          "type": [
-            "integer",
-            "null"
-          ],
-          "title": "Image width",
-          "description": "Intrinsic image width in pixels.",
+          "title": "Image",
+          "description": "Image data forwarded to Image.",
           "required": false,
           "default": null
         },
@@ -13328,155 +12479,13 @@
           "default": null
         },
         {
-          "name": "teaser__image__alt",
+          "name": "teaser__image",
           "type": [
-            "string",
+            "object",
             "null"
           ],
-          "title": "Alternative text",
-          "description": "Description of meaningful media. Use an empty string for a decorative image.",
-          "required": false,
-          "default": null
-        },
-        {
-          "name": "teaser__image__caption",
-          "type": [
-            "string",
-            "null"
-          ],
-          "title": "Image caption",
-          "description": "Visible caption below the image.",
-          "required": false,
-          "default": null
-        },
-        {
-          "name": "teaser__image__credit",
-          "type": [
-            "string",
-            "null"
-          ],
-          "title": "Image credit",
-          "description": "Visible attribution below the image.",
-          "required": false,
-          "default": null
-        },
-        {
-          "name": "teaser__image__decorative",
-          "type": [
-            "boolean",
-            "null"
-          ],
-          "title": "Decorative image",
-          "description": "Use empty alternative text for an image that adds no information.",
-          "required": false,
-          "default": false
-        },
-        {
-          "name": "teaser__image__fetchpriority",
-          "type": [
-            "string",
-            "null"
-          ],
-          "title": "Image fetch priority",
-          "description": "Optional browser fetch priority hint for the teaser image.",
-          "required": false,
-          "enum": [
-            "high",
-            "low",
-            "auto",
-            null
-          ]
-        },
-        {
-          "name": "teaser__image__height",
-          "type": [
-            "integer",
-            "null"
-          ],
-          "title": "Image height",
-          "description": "Intrinsic height of the fallback image in pixels.",
-          "required": false,
-          "default": null
-        },
-        {
-          "name": "teaser__image__loading",
-          "type": [
-            "string",
-            "null"
-          ],
-          "title": "Image loading",
-          "description": "Use eager loading for an image above the fold.",
-          "required": false,
-          "enum": [
-            "lazy",
-            "eager",
-            null
-          ],
-          "default": "lazy"
-        },
-        {
-          "name": "teaser__image__sizes",
-          "type": [
-            "string",
-            "null"
-          ],
-          "title": "Image sizes",
-          "description": "Browser slot sizes for width-based responsive images.",
-          "required": false,
-          "default": null
-        },
-        {
-          "name": "teaser__image__sources",
-          "type": [
-            "array",
-            "null"
-          ],
-          "title": "Picture sources",
-          "description": "Ordered art direction or format alternatives for the main image.",
-          "required": false,
-          "default": null
-        },
-        {
-          "name": "teaser__image__src",
-          "type": [
-            "string",
-            "null"
-          ],
-          "title": "Image source",
-          "description": "URL of the fallback image.",
-          "required": false,
-          "default": null
-        },
-        {
-          "name": "teaser__image__srcset",
-          "type": [
-            "string",
-            "null"
-          ],
-          "title": "Image source set",
-          "description": "Comma-separated image candidates and their widths or pixel densities.",
-          "required": false,
-          "default": null
-        },
-        {
-          "name": "teaser__image__title",
-          "type": [
-            "string",
-            "null"
-          ],
-          "title": "Image title",
-          "description": "Optional supplementary title for the image.",
-          "required": false,
-          "default": null
-        },
-        {
-          "name": "teaser__image__width",
-          "type": [
-            "integer",
-            "null"
-          ],
-          "title": "Image width",
-          "description": "Intrinsic width of the fallback image in pixels.",
+          "title": "Image",
+          "description": "Image data forwarded to Image.",
           "required": false,
           "default": null
         },
@@ -14161,115 +13170,15 @@
           "default": null
         },
         {
-          "name": "text_with_media__image__alt",
+          "name": "text_with_media__image",
           "type": [
-            "string",
+            "object",
             "null"
           ],
-          "title": "Alternative text",
-          "description": "Equivalent text for an informative image. Required to render an image unless it is explicitly decorative.",
-          "required": false
-        },
-        {
-          "name": "text_with_media__image__caption",
-          "type": [
-            "string",
-            "null"
-          ],
-          "title": "Image caption",
-          "description": "Optional caption below the image.",
+          "title": "Image",
+          "description": "Image data forwarded to Image.",
           "required": false,
           "default": null
-        },
-        {
-          "name": "text_with_media__image__credit",
-          "type": [
-            "string",
-            "null"
-          ],
-          "title": "Image credit",
-          "description": "Optional visible attribution below the image.",
-          "required": false,
-          "default": null
-        },
-        {
-          "name": "text_with_media__image__decorative",
-          "type": [
-            "boolean",
-            "null"
-          ],
-          "title": "Decorative image",
-          "description": "Use empty alternative text for a purely decorative image.",
-          "required": false,
-          "default": false
-        },
-        {
-          "name": "text_with_media__image__fetchpriority",
-          "type": [
-            "string",
-            "null"
-          ],
-          "title": "Image fetch priority",
-          "description": "Optional browser fetch priority hint for the image.",
-          "required": false,
-          "enum": [
-            "high",
-            "low",
-            "auto",
-            null
-          ]
-        },
-        {
-          "name": "text_with_media__image__height",
-          "type": [
-            "integer",
-            "null"
-          ],
-          "title": "Image height",
-          "description": "Intrinsic height used to reserve space before the image loads.",
-          "required": false
-        },
-        {
-          "name": "text_with_media__image__sizes",
-          "type": [
-            "string",
-            "null"
-          ],
-          "title": "Responsive image sizes",
-          "description": "Expected rendered widths for responsive image sources.",
-          "required": false,
-          "default": null
-        },
-        {
-          "name": "text_with_media__image__src",
-          "type": [
-            "string",
-            "null"
-          ],
-          "title": "Image source",
-          "description": "Source of the image used when the media slot is empty.",
-          "required": false
-        },
-        {
-          "name": "text_with_media__image__srcset",
-          "type": [
-            "string",
-            "null"
-          ],
-          "title": "Responsive image sources",
-          "description": "Responsive image sources with width or density descriptors.",
-          "required": false,
-          "default": null
-        },
-        {
-          "name": "text_with_media__image__width",
-          "type": [
-            "integer",
-            "null"
-          ],
-          "title": "Image width",
-          "description": "Intrinsic width used to reserve space before the image loads.",
-          "required": false
         },
         {
           "name": "text_with_media__media_alignment",
@@ -14407,170 +13316,15 @@
           "default": null
         },
         {
-          "name": "text_with_media__video__aspect_ratio",
+          "name": "text_with_media__video",
           "type": [
-            "string",
+            "object",
             "null"
           ],
-          "title": "Video aspect ratio",
-          "description": "Width-to-height ratio for the native or embedded player.",
-          "required": false,
-          "enum": [
-            "16:9",
-            "4:3",
-            "1:1",
-            "9:16",
-            null
-          ],
-          "default": "16:9"
-        },
-        {
-          "name": "text_with_media__video__autoplay",
-          "type": [
-            "boolean",
-            "null"
-          ],
-          "title": "Background playback",
-          "description": "Play muted HTML video when the viewer allows automatic motion.",
-          "required": false,
-          "default": false
-        },
-        {
-          "name": "text_with_media__video__caption",
-          "type": [
-            "string",
-            "null"
-          ],
-          "title": "Caption",
-          "description": "Visible caption below the player. A caption or credit creates a figure.",
+          "title": "Video",
+          "description": "Video data forwarded to Video.",
           "required": false,
           "default": null
-        },
-        {
-          "name": "text_with_media__video__credit",
-          "type": [
-            "string",
-            "null"
-          ],
-          "title": "Credit",
-          "description": "Visible attribution or copyright notice.",
-          "required": false,
-          "default": null
-        },
-        {
-          "name": "text_with_media__video__embed_url",
-          "type": [
-            "string",
-            "null"
-          ],
-          "title": "Embed URL",
-          "description": "Relative or HTTP URL for a trusted video player.",
-          "required": false,
-          "default": null
-        },
-        {
-          "name": "text_with_media__video__loop",
-          "type": [
-            "boolean",
-            "null"
-          ],
-          "title": "Loop",
-          "description": "Restart native playback at the end of the video.",
-          "required": false,
-          "default": false
-        },
-        {
-          "name": "text_with_media__video__pause_label",
-          "type": [
-            "string",
-            "null"
-          ],
-          "title": "Pause label",
-          "description": "Text on the video pause control.",
-          "required": false,
-          "default": "Pause video"
-        },
-        {
-          "name": "text_with_media__video__play_label",
-          "type": [
-            "string",
-            "null"
-          ],
-          "title": "Play label",
-          "description": "Text on the video play control.",
-          "required": false,
-          "default": "Play video"
-        },
-        {
-          "name": "text_with_media__video__poster",
-          "type": [
-            "string",
-            "null"
-          ],
-          "title": "Poster URL",
-          "description": "Native poster image to show before a video plays.",
-          "required": false,
-          "default": null
-        },
-        {
-          "name": "text_with_media__video__sources",
-          "type": [
-            "array",
-            "null"
-          ],
-          "title": "Video sources",
-          "description": "Ordered HTML video source URLs and optional media types.",
-          "required": false,
-          "default": []
-        },
-        {
-          "name": "text_with_media__video__title",
-          "type": [
-            "string",
-            "null"
-          ],
-          "title": "Video title",
-          "description": "Accessible name describing the video.",
-          "required": false,
-          "default": "Video player"
-        },
-        {
-          "name": "text_with_media__video__tracks",
-          "type": [
-            "array",
-            "null"
-          ],
-          "title": "Text tracks",
-          "description": "WebVTT captions, subtitles, descriptions, chapters, or metadata.",
-          "required": false,
-          "default": []
-        },
-        {
-          "name": "text_with_media__video__type",
-          "type": [
-            "string",
-            "null"
-          ],
-          "title": "Player",
-          "description": "Select HTML video sources or an embedded player.",
-          "required": false,
-          "enum": [
-            "html5",
-            "embed",
-            null
-          ],
-          "default": "html5"
-        },
-        {
-          "name": "text_with_media__video__unsupported_text",
-          "type": [
-            "string",
-            "null"
-          ],
-          "title": "Video support message",
-          "description": "Text for browsers without a video player.",
-          "required": false,
-          "default": "Your browser does not support HTML video."
         },
         {
           "name": "text_with_media__width",

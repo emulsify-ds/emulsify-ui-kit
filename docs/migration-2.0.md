@@ -328,6 +328,172 @@ Update template inputs and integrations that used the 2.0 preview names. The bac
 | `container__intro__after: true` | `container__intro__position: 'after'`. For false, use `'before'` or omit the prop. |
 | `form_input__value: true` or `false` for a checkbox or switch | `form_input__checked: true` or `false`. Use `form_input__value` for a string or number to submit. |
 
+### Grouped media props
+
+Move earlier 2.0 preview inputs into one object per media component. Use the unprefixed key inside the object. In the tables, a path such as `hero__image.src` means the `src` key in the `hero__image` object.
+
+Pass `null` for an empty media object, or omit the object. Image source and alt can also be null individually. Normalize an empty Drupal `file_url()` result to `null` when building an Image object. Omit an unavailable Video title to let the parent use its fallback. Supply nonempty `src` and `alt` for a Logo, or omit the Logo object. Media and branding slots still accept rendered content.
+
+#### Banner
+
+| Earlier 2.0 prop | Object and key |
+| --- | --- |
+| `banner__image__alt` | `banner__image.alt` |
+| `banner__image__decorative` | `banner__image.decorative` |
+| `banner__image__fetchpriority` | `banner__image.fetchpriority` |
+| `banner__image__height` | `banner__image.height` |
+| `banner__image__sizes` | `banner__image.sizes` |
+| `banner__image__src` | `banner__image.src` |
+| `banner__image__srcset` | `banner__image.srcset` |
+| `banner__image__width` | `banner__image.width` |
+| `banner__video__pause_label` | `banner__video.pause_label` |
+| `banner__video__play_label` | `banner__video.play_label` |
+| `banner__video__poster` | `banner__video.poster` |
+| `banner__video__show_placeholder` | `banner__video.show_placeholder` |
+| `banner__video__sources` | `banner__video.sources` |
+| `banner__video__title` | `banner__video.title` |
+| `banner__video__tracks` | `banner__video.tracks` |
+| `banner__video__unsupported_text` | `banner__video.unsupported_text` |
+
+#### Footer
+
+| Earlier 2.0 prop | Object and key |
+| --- | --- |
+| `footer__logo__alt` | `footer__logo.alt` |
+| `footer__logo__height` | `footer__logo.height` |
+| `footer__logo__src` | `footer__logo.src` |
+| `footer__logo__url` | `footer__logo.url` |
+| `footer__logo__width` | `footer__logo.width` |
+
+#### Header
+
+| Earlier 2.0 prop | Object and key |
+| --- | --- |
+| `header__logo__alt` | `header__logo.alt` |
+| `header__logo__height` | `header__logo.height` |
+| `header__logo__src` | `header__logo.src` |
+| `header__logo__url` | `header__logo.url` |
+| `header__logo__width` | `header__logo.width` |
+
+#### Hero
+
+| Earlier 2.0 prop | Object and key |
+| --- | --- |
+| `hero__image__alt` | `hero__image.alt` |
+| `hero__image__caption` | `hero__image.caption` |
+| `hero__image__credit` | `hero__image.credit` |
+| `hero__image__decorative` | `hero__image.decorative` |
+| `hero__image__fetchpriority` | `hero__image.fetchpriority` |
+| `hero__image__height` | `hero__image.height` |
+| `hero__image__sizes` | `hero__image.sizes` |
+| `hero__image__sources` | `hero__image.sources` |
+| `hero__image__src` | `hero__image.src` |
+| `hero__image__srcset` | `hero__image.srcset` |
+| `hero__image__width` | `hero__image.width` |
+| `hero__video__aspect_ratio` | `hero__video.aspect_ratio` |
+| `hero__video__background` | `hero__video.background` |
+| `hero__video__caption` | `hero__video.caption` |
+| `hero__video__credit` | `hero__video.credit` |
+| `hero__video__embed_url` | `hero__video.embed_url` |
+| `hero__video__pause_label` | `hero__video.pause_label` |
+| `hero__video__play_label` | `hero__video.play_label` |
+| `hero__video__poster` | `hero__video.poster` |
+| `hero__video__sources` | `hero__video.sources` |
+| `hero__video__title` | `hero__video.title` |
+| `hero__video__tracks` | `hero__video.tracks` |
+| `hero__video__type` | `hero__video.type` |
+| `hero__video__unsupported_text` | `hero__video.unsupported_text` |
+
+#### Media Box
+
+| Earlier 2.0 prop | Object and key |
+| --- | --- |
+| `media_box__image__alt` | `media_box__image.alt` |
+| `media_box__image__caption` | `media_box__image.caption` |
+| `media_box__image__credit` | `media_box__image.credit` |
+| `media_box__image__decorative` | `media_box__image.decorative` |
+| `media_box__image__fetchpriority` | `media_box__image.fetchpriority` |
+| `media_box__image__height` | `media_box__image.height` |
+| `media_box__image__loading` | `media_box__image.loading` |
+| `media_box__image__sizes` | `media_box__image.sizes` |
+| `media_box__image__sources` | `media_box__image.sources` |
+| `media_box__image__src` | `media_box__image.src` |
+| `media_box__image__srcset` | `media_box__image.srcset` |
+| `media_box__image__url` | `media_box__image.url` |
+| `media_box__image__width` | `media_box__image.width` |
+| `media_box__video__aspect_ratio` | `media_box__video.aspect_ratio` |
+| `media_box__video__autoplay` | `media_box__video.autoplay` |
+| `media_box__video__caption` | `media_box__video.caption` |
+| `media_box__video__credit` | `media_box__video.credit` |
+| `media_box__video__embed_url` | `media_box__video.embed_url` |
+| `media_box__video__loop` | `media_box__video.loop` |
+| `media_box__video__pause_label` | `media_box__video.pause_label` |
+| `media_box__video__play_label` | `media_box__video.play_label` |
+| `media_box__video__poster` | `media_box__video.poster` |
+| `media_box__video__sources` | `media_box__video.sources` |
+| `media_box__video__title` | `media_box__video.title` |
+| `media_box__video__tracks` | `media_box__video.tracks` |
+| `media_box__video__type` | `media_box__video.type` |
+| `media_box__video__unsupported_text` | `media_box__video.unsupported_text` |
+
+#### Pull Quote
+
+| Earlier 2.0 prop | Object and key |
+| --- | --- |
+| `pull_quote__image__alt` | `pull_quote__image.alt` |
+| `pull_quote__image__height` | `pull_quote__image.height` |
+| `pull_quote__image__sizes` | `pull_quote__image.sizes` |
+| `pull_quote__image__src` | `pull_quote__image.src` |
+| `pull_quote__image__srcset` | `pull_quote__image.srcset` |
+| `pull_quote__image__width` | `pull_quote__image.width` |
+
+#### Teaser
+
+| Earlier 2.0 prop | Object and key |
+| --- | --- |
+| `teaser__image__alt` | `teaser__image.alt` |
+| `teaser__image__caption` | `teaser__image.caption` |
+| `teaser__image__credit` | `teaser__image.credit` |
+| `teaser__image__decorative` | `teaser__image.decorative` |
+| `teaser__image__fetchpriority` | `teaser__image.fetchpriority` |
+| `teaser__image__height` | `teaser__image.height` |
+| `teaser__image__loading` | `teaser__image.loading` |
+| `teaser__image__sizes` | `teaser__image.sizes` |
+| `teaser__image__sources` | `teaser__image.sources` |
+| `teaser__image__src` | `teaser__image.src` |
+| `teaser__image__srcset` | `teaser__image.srcset` |
+| `teaser__image__title` | `teaser__image.title` |
+| `teaser__image__width` | `teaser__image.width` |
+
+#### Text with Media
+
+| Earlier 2.0 prop | Object and key |
+| --- | --- |
+| `text_with_media__image__alt` | `text_with_media__image.alt` |
+| `text_with_media__image__caption` | `text_with_media__image.caption` |
+| `text_with_media__image__credit` | `text_with_media__image.credit` |
+| `text_with_media__image__decorative` | `text_with_media__image.decorative` |
+| `text_with_media__image__fetchpriority` | `text_with_media__image.fetchpriority` |
+| `text_with_media__image__height` | `text_with_media__image.height` |
+| `text_with_media__image__sizes` | `text_with_media__image.sizes` |
+| `text_with_media__image__src` | `text_with_media__image.src` |
+| `text_with_media__image__srcset` | `text_with_media__image.srcset` |
+| `text_with_media__image__width` | `text_with_media__image.width` |
+| `text_with_media__video__aspect_ratio` | `text_with_media__video.aspect_ratio` |
+| `text_with_media__video__autoplay` | `text_with_media__video.autoplay` |
+| `text_with_media__video__caption` | `text_with_media__video.caption` |
+| `text_with_media__video__credit` | `text_with_media__video.credit` |
+| `text_with_media__video__embed_url` | `text_with_media__video.embed_url` |
+| `text_with_media__video__loop` | `text_with_media__video.loop` |
+| `text_with_media__video__pause_label` | `text_with_media__video.pause_label` |
+| `text_with_media__video__play_label` | `text_with_media__video.play_label` |
+| `text_with_media__video__poster` | `text_with_media__video.poster` |
+| `text_with_media__video__sources` | `text_with_media__video.sources` |
+| `text_with_media__video__title` | `text_with_media__video.title` |
+| `text_with_media__video__tracks` | `text_with_media__video.tracks` |
+| `text_with_media__video__type` | `text_with_media__video.type` |
+| `text_with_media__video__unsupported_text` | `text_with_media__video.unsupported_text` |
+
 ### Gallery and Slider
 
 Gallery always renders a grid. Remove `gallery__type` for grid callers and update any custom selectors that qualify the grid with `[data-gallery-type="grid"]`. The grid keeps `gallery__columns`, `gallery__image_ratio`, image sizing, and larger views.
@@ -388,9 +554,9 @@ The component Docs tab now calls this section **Integration**. The **Drupal** an
 | `audio_player__seek_value_label` | `%1$s of %2$s` |
 | `audio_player__unsupported_text` | Your browser does not support audio playback. |
 | `audio_player__volume_label` | Volume |
-| `banner__video__pause_label` | Pause video |
-| `banner__video__play_label` | Play video |
-| `banner__video__unsupported_text` | Your browser does not support HTML video. |
+| `banner__video.pause_label` | Pause video |
+| `banner__video.play_label` | Play video |
+| `banner__video.unsupported_text` | Your browser does not support HTML video. |
 | `base__submenu_label` | submenu |
 | `code__label` | Code sample |
 | `code__copy_label` | Copy |
@@ -413,15 +579,15 @@ The component Docs tab now calls this section **Integration**. The **Drupal** an
 | `header__search__toggle_label` | Search |
 | `header__submenu_label` | submenu |
 | `hero__background_video_label` | Background video |
-| `hero__video__pause_label` | Pause video |
-| `hero__video__play_label` | Play video |
-| `hero__video__unsupported_text` | Your browser does not support HTML video. |
+| `hero__video.pause_label` | Pause video |
+| `hero__video.play_label` | Play video |
+| `hero__video.unsupported_text` | Your browser does not support HTML video. |
 | `hero__video_label` | Hero video |
 | `jump_menu__heading` | On this page |
 | `main__submenu_label` | submenu |
-| `media_box__video__pause_label` | Pause video |
-| `media_box__video__play_label` | Play video |
-| `media_box__video__unsupported_text` | Your browser does not support HTML video. |
+| `media_box__video.pause_label` | Pause video |
+| `media_box__video.play_label` | Play video |
+| `media_box__video.unsupported_text` | Your browser does not support HTML video. |
 | `offcanvas__close_label` | Close |
 | `offcanvas__heading_fallback_text` | Details |
 | `pager__fallback_label` | Pagination |
@@ -455,7 +621,7 @@ The component Docs tab now calls this section **Integration**. The **Drupal** an
 | `accordion__expand_all_label` | Expand all |
 | `audio_player__label` | Audio player |
 | `audio_player__transcript_label` | Read the transcript |
-| `banner__video__title` | Banner video |
+| `banner__video.title` | Banner video |
 | `base__label` | Navigation |
 | `base__toggle_label` | Menu |
 | `breadcrumbs__label` | Breadcrumb |
@@ -465,7 +631,7 @@ The component Docs tab now calls this section **Integration**. The **Drupal** an
 | `header__skip_label` | Skip to main content |
 | `main__label` | Main navigation |
 | `main__toggle_label` | Menu |
-| `media_box__video__title` | Video player |
+| `media_box__video.title` | Video player |
 | `placeholder__text` | Placeholder |
 | `search__label` | Search this site |
 | `search__landmark_label` | Site search |
@@ -634,7 +800,7 @@ Image and Logo sources and Video sources, caption tracks, and posters now accept
 
 Supply `image__src` and non-whitespace `image__alt` when the component generates an informative image. Use `image__decorative: true` for a decorative image, whose alternative can be empty. Both props accept `null` from empty fields. With no source or rendered media, Image renders nothing. Image fills its container and preserves its aspect ratio. Use `image__srcset` and `image__sizes` to supply candidates sized for the widest display. Give videos a descriptive title and supply caption tracks for meaningful audio.
 
-Use `image__fetchpriority` to set `high` or `low` on a generated image. A high-priority image always loads eagerly. Hero sets `hero__image__fetchpriority` to `high` by default. Set it to `auto` to let the browser choose the priority. Banner, Teaser, Media Box, and Text with Media forward their prefixed priority props when supplied.
+Use `image__fetchpriority` to set `high` or `low` on a generated image. A high-priority image always loads eagerly. Hero defaults the `fetchpriority` key in `hero__image` to `high`. Set it to `auto` to let the browser choose the priority. Banner, Teaser, Media Box, and Text with Media forward `fetchpriority` from their image objects when supplied.
 
 In 1.x, omitted image show flags hid caption and copyright text. In 2.0, both flags default to true. Set a flag to false to keep supplied text or slot content hidden. A shown caption or credit with content creates the figure.
 
@@ -658,7 +824,7 @@ Replace the `card` SDC or `@components/card/card.twig` include with the Teaser c
 | `card__body` | `teaser__content` for plain text, or the `teaser__summary_content` slot for formatted copy. |
 | `card__heading__link`, `card__link__url` | `teaser__url`. Use the heading destination when both were set. |
 | `card__link__text` | `teaser__ctas: [{ content: 'Read more' }]` for a visible cue to the heading link. |
-| `card__image__src`, `card__image__alt`, responsive candidates | Use the matching `teaser__image__*` props. For decorative media, use `teaser__image__decorative: true` and an empty alt. |
+| `card__image__src`, `card__image__alt`, responsive candidates | Use `src`, `alt`, and responsive image keys in `teaser__image`. For decorative media, set `decorative: true`. |
 | `card__img` block | `teaser__media_content` slot. |
 | `horizontal` modifier | `teaser__layout: 'inline'`, with `teaser__media__alignment` to place the media. |
 | `card__blockname`, `card__modifiers`, `card__extra_classes` | `teaser__blockname`, `teaser__modifiers`, `teaser__additional_classes`. |
@@ -677,7 +843,7 @@ Update selectors that targeted CTA labels, downloads, or link lists as direct ch
 
 Pass `media_box__heading_level` as an integer from 2 through 6 or null.
 
-- Rename the `media_box__media` slot to `media_box__media_content`. Use `media_box__image__src` and `media_box__image__alt` for images, or `media_box__video__sources` or `media_box__video__embed_url` with `media_box__video__title` for video. Supply real sources in place of the old demo placeholders. For built-in media, prefer `media_box__image__caption` and `media_box__image__credit` or the corresponding `__video__*` fields. Include attribution in custom slot markup when overriding the media.
+- Rename the `media_box__media` slot to `media_box__media_content`. Use `src` and `alt` in `media_box__image` for images. Use `sources` or `embed_url` and a descriptive `title` in `media_box__video` for video. Supply real sources in place of the old demo placeholders. Pass `caption` and `credit` in the matching media object. Include attribution in custom slot markup when overriding the media.
 
 ### Text with Image → Text with Media
 
@@ -685,8 +851,8 @@ Pass `media_box__heading_level` as an integer from 2 through 6 or null.
 | --- | --- |
 | `text-with-image` ID or `@components/text-with-image/text-with-image.twig` | `'emulsify-ui-kit:text-with-media'` |
 | `text_with_image__*` props | Use the same suffix with `text_with_media__`. Pass `text_with_media__heading_level` as an integer from 2 through 6 or null. |
-| `text_with_image__image` slot | `text_with_media__media_content`, or supply `text_with_media__image__*` props. |
-| `text_with_image__caption` and `text_with_image__copyright` | `text_with_media__image__caption` and `text_with_media__image__credit`. Omit either value to hide it. |
+| `text_with_image__image` slot | `text_with_media__media_content`, or supply a `text_with_media__image` object. |
+| `text_with_image__caption` and `text_with_image__copyright` | Use the `caption` and `credit` keys in `text_with_media__image`. Omit either value to hide it. |
 | `text_with_image__show_captions` | Pass only the caption and credit values you want to display. |
 | `text_with_image__position` | `text_with_media__media_alignment` with `left` or `right`. Update selectors to `data-media-alignment`. |
 | `text_with_image__focus: 'image'` | `text_with_media__focus: 'media'`. Values `equal` and `text` keep their meaning. |
@@ -697,7 +863,7 @@ The component's default class is `text-with-media`. Update your block and elemen
 
 The heading and overline come first, followed by the media, then body copy and actions. Review integrations that assumed body copy and action links would precede media in reading order and narrow layouts.
 
-Use `text_with_media__display` to choose `side-by-side` (the default), `text-wrap`, or `spotlight`. Use `text_with_media__media_type: 'video'` with `text_with_media__video__*` for a native or embedded video. Image remains the default media type. The `text_with_media__media_content` slot replaces either built-in media type.
+Use `text_with_media__display` to choose `side-by-side` (the default), `text-wrap`, or `spotlight`. Use `text_with_media__media_type: 'video'` with a `text_with_media__video` object for a native or embedded video. Image remains the default media type. The `text_with_media__media_content` slot replaces either built-in media type.
 
 ### Call to Action → Callout
 
@@ -717,13 +883,13 @@ Callout forwards the shared container props and supports two CTAs. Its styles us
 | --- | --- |
 | `banner__link_items` | `banner__ctas` with up to two items containing `content` and `url`, plus optional `icon` and `icon_position`. A single action uses the filled primary style. Two render as stacked links with their icons on the right. |
 | `banner__heading__level` | `banner__heading_level` as an integer from 2 to 6. Set it to 4 to keep the old default level. |
-| `banner__image` | `banner__image__src` with meaningful `banner__image__alt`, or `banner__image__decorative: true` for decorative images. Image is the default media type. |
-| `banner__video` | Use `banner__media_type: 'video'` and `banner__video__sources` with `{ src, type? }` objects. Supply `banner__video__title` and caption tracks for meaningful audio. |
+| `banner__image` | Supply a `banner__image` object with `src` and meaningful `alt`. Set its `decorative` key to `true` for decorative images. Image is the default media type. |
+| `banner__video` | Use `banner__media_type: 'video'` and a `banner__video` object with `sources` as a list of `{ src, type? }` objects. Supply `title` and caption tracks in the object for meaningful audio. |
 | `banner__media` and `banner__media_caption` blocks | `banner__media_content` and `banner__media_caption_content` slots. The media slot takes priority over the selected media type. |
 | `banner__container_modifiers` | `banner__container__modifiers` |
 | Default narrow width and dark theme | Set `banner__width: 'narrow'` and `banner__theme__variation: 'dark'` to preserve those defaults. The new default is wide and inherits the theme. |
 
-Select `image`, `video`, or `none` with `banner__media_type`. Integrations that previously relied on Banner choosing a video from the presence of sources must select `video` explicitly. In Color Block, video starts paused with native controls. Enable `banner__video__show_placeholder` for a play overlay that uses the poster when available.
+Select `image`, `video`, or `none` with `banner__media_type`. Integrations that previously relied on Banner choosing a video from the presence of sources must select `video` explicitly. In Color Block, video starts paused with native controls. Set `show_placeholder: true` in `banner__video` for a play overlay that uses the poster when available.
 
 `banner__style` defaults to `color-block`. From the medium container breakpoint, media fills about two-thirds of the row to the left of a copy panel in the opposite variation of the same named theme. At narrower widths, the media sits above the copy. Remove `banner__media_alignment` from integrations drafted against earlier 2.0 prereleases. Use `banner__alignment` to align copy and actions and position the Overlay panel at wider widths. Spacing now defaults to `two`. Pass `banner__spacing: 'one'` for the former 2.0 spacing. Set `banner__texture: 'none'` to turn off the default Dot Grid texture.
 
@@ -896,13 +1062,13 @@ Override `--accordion-rule-color` on the Accordion to customize its item rules. 
 
 - Use the Hero component ID for a page introduction. Set `hero__heading_level: 1` when Hero owns the page title. Use levels 2–6 within a page that already has a title. Pass up to two `{ content, url, icon?, icon_position? }` items as `hero__ctas`.
 - Choose `hero__media_type: 'image'`, `'video'`, or `'none'`. Supply a text alternative for a meaningful image, or leave its alt text empty for decoration. Use `hero__media_content` for composed markup and the shared section props for width, spacing, and theme.
-- Use `hero__video__background: true` for decorative, muted looping video. Include the Video behavior to enable motion-aware playback and a visible pause button. Use a regular video with captions and a title for meaningful media.
+- Set `background: true` in `hero__video` for decorative, muted looping video. Include the Video behavior to enable motion-aware playback and a visible pause button. Use a regular video with captions and a title for meaningful media.
 
 ### Header
 
 | Earlier input | 2.0 input |
 | --- | --- |
-| `header__branding` slot | `header__branding_content` or the `header__logo__*` props. Supply an image source and a text alternative for the default Logo composition. |
+| `header__branding` slot | `header__branding_content` or a `header__logo` object. Supply an image source and a text alternative for the default Logo composition. |
 | `header__menu` slot | `header__navigation_content`. Pass the menu tree in `header__items`. |
 | `header__search` slot | `header__search_content` for the entire search region, or `header__search_form_content` for a rendered form inside Search. |
 | `additional_attributes` fallback | Pass `header__attributes: attributes.toArray()` explicitly. Use `header__id` for the instance ID. |
