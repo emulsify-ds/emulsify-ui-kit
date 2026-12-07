@@ -11,6 +11,8 @@ export default {
 
 Form Input renders a labelled native control or choice group. Use Forms to place controls and actions in a form that can submit. Browse each field family in the Form Inputs stories.
 
+Use [Error Summary](./?path=/docs/components-forms-error-summary--docs) to link to invalid controls and choice groups after a failed submission. Keep each inline error associated with its field.
+
 ### When to use
 
 - Collect a single value with a field that has a label, help text, and an error message.

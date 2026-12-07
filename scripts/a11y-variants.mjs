@@ -97,6 +97,13 @@ const storyStates = {
       ready: '.js-error-summary:focus',
     },
   ],
+  [kitchenSinkStory]: [
+    {
+      label: 'kitchen sink form with validation errors',
+      args: 'showErrorSummary:!true',
+      ready: '.js-error-summary:focus',
+    },
+  ],
   'components-navigation-language--language': [
     {
       label: 'language dropdown open',
