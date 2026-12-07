@@ -11,6 +11,9 @@
  * The emulsify:toggle event keeps .js-menu__fallback-label and responsive
  * state in sync when CTA attaches. Drupal.behaviors.emulsifyMenu uses the
  * emulsify-menu once key, releases observers and restores fallback labels.
+ * Opt-in .js-menu__scroller rows show .js-menu__scroll buttons through
+ * data-menu-scroll-state. The control wrapper's data-menu-scroll-direction
+ * matches the scroller. Focus and emulsify:menu-reveal keep links in view.
  */
 
 Drupal.behaviors.emulsifyMenu = (
@@ -24,6 +27,10 @@ Drupal.behaviors.emulsifyMenu = (
     const toggleSelector = '.js-menu__toggle';
     const behaviorId = 'emulsify-menu';
     const listeners = new WeakMap();
+    const scrollUpdates = new WeakMap();
+    const scrollerSelector = '.js-menu__scroller';
+    const scrollButtonSelector = '.js-menu__scroll';
+    const edgeTolerance = 1;
 
     /**
      * Includes the enclosing menu when Drupal attaches to a replaced subtree.
@@ -192,6 +199,291 @@ Drupal.behaviors.emulsifyMenu = (
     }
 
     /**
+     * Measures where a box starts and ends along the logical inline axis.
+     * @param {Element} element - Scroller, item, or link to measure.
+     * @param {number} sign - Physical direction of increasing inline position.
+     * @returns {{start: number, end: number}} Inline coordinates.
+     */
+    function inlineEdges(element, sign) {
+      const { left, right } = element.getBoundingClientRect();
+      return sign === 1
+        ? { start: left, end: right }
+        : { start: -right, end: -left };
+    }
+
+    /**
+     * Enhances an opted-in row while keeping native scrolling as the fallback.
+     * @param {HTMLElement} menu - Menu that owns the scroller.
+     * @param {AbortSignal} signal - Signal fired when the menu unloads.
+     */
+    function observeScrollMenu(menu, signal) {
+      const { ownerDocument } = menu;
+      const win = ownerDocument.defaultView;
+      if (!menu.dataset.menuScrollStart || !win.ResizeObserver) return;
+
+      let scroller;
+      let list;
+      let previous;
+      let next;
+      let frame = null;
+      let revealTarget;
+      let previousMax;
+
+      /**
+       * Coalesces scroll, resize, and focus events into one update.
+       */
+      function schedule() {
+        if (!signal.aborted && frame === null) {
+          frame = win.requestAnimationFrame(sync);
+        }
+      }
+
+      const observer = new win.ResizeObserver(schedule);
+
+      /**
+       * Reads the current position and the viewport left clear by its controls.
+       * @returns {object} Scroll range, direction, and unobscured inline edges.
+       */
+      function measure() {
+        const width = scroller.clientWidth;
+        const max = scroller.scrollWidth - width;
+        const sign =
+          win.getComputedStyle(scroller).direction === 'rtl' ? -1 : 1;
+        const position = Math.max(0, Math.min(max, sign * scroller.scrollLeft));
+        const hasPrevious = position > edgeTolerance;
+        const hasNext = max - position > edgeTolerance;
+        const active = ownerDocument.activeElement;
+        const { start, end } = inlineEdges(scroller, sign);
+        return {
+          max,
+          sign,
+          width,
+          position,
+          hasPrevious,
+          hasNext,
+          start:
+            start +
+            (hasPrevious || active === previous ? previous.offsetWidth : 0),
+          end: end - (hasNext || active === next ? next.offsetWidth : 0),
+        };
+      }
+
+      /**
+       * Keeps boundary buttons available only while they hold focus.
+       * @param {HTMLButtonElement} button - Control being updated.
+       * @param {boolean} available - Whether it has farther content to show.
+       */
+      function syncButton(button, available) {
+        button.setAttribute('aria-disabled', String(!available));
+        button.disabled = !available && ownerDocument.activeElement !== button;
+      }
+
+      /**
+       * Moves the row by an inline distance without scrolling any ancestor.
+       * @param {object} bounds - Current row measurement.
+       * @param {number} distance - Signed distance along the inline axis.
+       * @param {string} behavior - Native scroll animation preference.
+       */
+      function scroll(bounds, distance, behavior) {
+        const destination = Math.min(
+          bounds.max,
+          Math.max(0, bounds.position + distance),
+        );
+        if (destination !== bounds.position) {
+          scroller.scrollTo({ left: destination * bounds.sign, behavior });
+        }
+      }
+
+      /**
+       * Updates observed elements after a fragment replaces the row or list.
+       */
+      function observeRow() {
+        const current = [...menu.querySelectorAll(scrollerSelector)].find(
+          /**
+           * Keeps a nested menu's row under its own behavior.
+           * @param {Element} row - Candidate scroller in this subtree.
+           * @returns {boolean} Whether this menu owns the row.
+           */
+          (row) => row.closest(menuSelector) === menu,
+        );
+        const currentList = current?.firstElementChild;
+        [previous, next] =
+          current?.parentElement.querySelectorAll(
+            `:scope > ${scrollButtonSelector}`,
+          ) ?? [];
+        if (current === scroller && currentList === list) return;
+        if (current !== scroller) {
+          delete menu.dataset.menuScrollState;
+          previousMax = undefined;
+        }
+        observer.disconnect();
+        scroller = current;
+        list = currentList;
+        if (scroller) observer.observe(scroller);
+        if (list) observer.observe(list);
+      }
+
+      /**
+       * Measures the row and reveals any link that requested visibility.
+       */
+      function sync() {
+        frame = null;
+        observeRow();
+        if (!scroller?.clientWidth || !list || !previous || !next) return;
+
+        previous.hidden = false;
+        next.hidden = false;
+        let bounds = measure();
+        // Keep the arrows and fades in sync with the measured inline axis.
+        scroller.parentElement.dataset.menuScrollDirection =
+          bounds.sign === -1 ? 'rtl' : 'ltr';
+        const initial = !menu.hasAttribute('data-menu-scroll-state');
+        if (
+          menu.dataset.menuScrollState === 'none' &&
+          bounds.max > edgeTolerance
+        ) {
+          // A fitting row can leave its overflow visible to avoid clipping.
+          // Restore scrolling before moving it to either boundary.
+          menu.dataset.menuScrollState = 'end';
+          bounds = measure();
+        }
+        const startAtEnd = menu.dataset.menuScrollStart === 'end';
+        // A font or layout change can extend the row after its first measure.
+        // Stay at the trailing edge only if the reader is still there.
+        const stillAtEnd =
+          !revealTarget &&
+          bounds.max > previousMax &&
+          Math.abs(bounds.position - previousMax) <= edgeTolerance;
+        if (startAtEnd && (initial || stillAtEnd)) {
+          scroll(bounds, bounds.max - bounds.position, 'instant');
+          bounds = measure();
+        } else if (initial) {
+          revealTarget ??= [...list.querySelectorAll('.js-menu__link')].find(
+            /**
+             * Recovers a selected link set before this behavior attached.
+             * @param {HTMLElement} link - Link in the scroll row.
+             * @returns {boolean} Whether the link is the current destination.
+             */
+            (link) =>
+              ['page', 'location', 'true'].includes(
+                link.getAttribute('aria-current'),
+              ),
+          );
+        }
+
+        if (revealTarget && list.contains(revealTarget)) {
+          const { start, end } = inlineEdges(revealTarget, bounds.sign);
+          const distance =
+            start < bounds.start
+              ? start - bounds.start
+              : Math.max(0, end - bounds.end);
+          scroll(bounds, distance, 'instant');
+          bounds = measure();
+        }
+        revealTarget = null;
+        previousMax = bounds.max;
+
+        const { hasPrevious, hasNext } = bounds;
+        menu.dataset.menuScrollState = hasPrevious
+          ? hasNext
+            ? 'both'
+            : 'start'
+          : hasNext
+            ? 'end'
+            : 'none';
+        syncButton(previous, hasPrevious);
+        syncButton(next, hasNext);
+      }
+
+      /**
+       * Reveals the first hidden item in the direction of an activated control.
+       * @param {MouseEvent} event - Click inside this menu.
+       */
+      function onScrollButton(event) {
+        const button = event.target.closest?.(scrollButtonSelector);
+        if (!button || (button !== previous && button !== next)) return;
+        const forward = button.dataset.menuScroll === 'next';
+        const bounds = measure();
+        if (!(forward ? bounds.hasNext : bounds.hasPrevious)) return;
+
+        const items = [...list.children];
+        if (!forward) items.reverse();
+        let distance = 0;
+        for (const item of items) {
+          const { start, end } = inlineEdges(item, bounds.sign);
+          distance = forward ? end - bounds.end : start - bounds.start;
+          if (forward ? distance > edgeTolerance : distance < -edgeTolerance) {
+            break;
+          }
+          distance = 0;
+        }
+        const motion = win.matchMedia(
+          '(prefers-reduced-motion: reduce)',
+        ).matches;
+        if (!forward) previousMax = undefined;
+        scroll(
+          bounds,
+          distance || (forward ? 0.75 : -0.75) * bounds.width,
+          motion ? 'instant' : 'smooth',
+        );
+        schedule();
+      }
+
+      /**
+       * Reveals a link when it receives focus or a custom reveal request.
+       * @param {Event} event - Focus or reveal event inside this menu.
+       */
+      function onReveal(event) {
+        const { target } = event;
+        if (
+          target.tagName !== 'A' ||
+          target.closest(menuSelector) !== menu ||
+          !target.closest(scrollerSelector)
+        )
+          return;
+        revealTarget = target;
+        schedule();
+      }
+
+      menu.addEventListener('click', onScrollButton, { signal });
+      menu.addEventListener('focusin', onReveal, { signal });
+      menu.addEventListener('focusout', schedule, { signal });
+      menu.addEventListener('emulsify:menu-reveal', onReveal, {
+        signal,
+        capture: true,
+      });
+      menu.addEventListener('scroll', schedule, {
+        signal,
+        capture: true,
+        passive: true,
+      });
+      ownerDocument.fonts?.ready.then(schedule);
+      scrollUpdates.set(menu, schedule);
+      signal.addEventListener(
+        'abort',
+        /**
+         * Restores the server-rendered controls and releases queued work.
+         */
+        () => {
+          observer.disconnect();
+          if (frame !== null) win.cancelAnimationFrame(frame);
+          delete menu.dataset.menuScrollState;
+          if (scroller?.parentElement) {
+            delete scroller.parentElement.dataset.menuScrollDirection;
+          }
+          scrollUpdates.delete(menu);
+          for (const button of [previous, next]) {
+            if (!button) continue;
+            button.hidden = true;
+            button.disabled = true;
+            button.setAttribute('aria-disabled', 'true');
+          }
+        },
+        { once: true },
+      );
+    }
+
+    /**
      * Delegates menu events through one controller for unload cleanup.
      *
      * @param {Element} menu - The menu that owns these listeners.
@@ -295,6 +587,7 @@ Drupal.behaviors.emulsifyMenu = (
         options,
       );
       observeResponsiveMenu(menu, controller.signal);
+      observeScrollMenu(menu, controller.signal);
     }
 
     return {
@@ -304,7 +597,9 @@ Drupal.behaviors.emulsifyMenu = (
        * @param {Document|DocumentFragment|Element} context - The Drupal attachment subtree.
        */
       attach(context) {
-        once(behaviorId, [...menusIn(context)]).forEach(attachListeners);
+        const menus = [...menusIn(context)];
+        once(behaviorId, menus).forEach(attachListeners);
+        for (const menu of menus) scrollUpdates.get(menu)?.();
       },
 
       /**
@@ -323,7 +618,11 @@ Drupal.behaviors.emulsifyMenu = (
            * @param {Element} menu - A menu found during context discovery.
            * @returns {boolean} Whether the menu is part of the unloaded subtree.
            */
-          (menu) => context.contains(menu),
+          (menu) => {
+            if (context.contains(menu)) return true;
+            scrollUpdates.get(menu)?.();
+            return false;
+          },
         );
         once.remove(behaviorId, menus).forEach(
           /**

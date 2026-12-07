@@ -12,6 +12,10 @@
  # - base__disclosures: Collapse submenus behind their own disclosure buttons after attachment.
  # - base__submenu_start: Open the active trail on attachment and preserve reader choices in active-trail mode.
  # - base__max_levels: Render up to this many levels from the item tree. Null renders the whole tree.
+ # - base__scroll: Keep the top-level list on one horizontal row with scroll buttons when it overflows.
+ # - base__scroll_start: Start at the inline start or inline end of the row after attachment.
+ # - base__scroll_previous_label: Accessible name of the button that reveals previous menu items.
+ # - base__scroll_next_label: Accessible name of the button that reveals next menu items.
  # - base__list_type: Element used for the top-level list.
  # - base__list_attributes: Additional attributes for the top-level list.
  # - base__blockname: Optional parent block for the navigation landmark.
@@ -30,6 +34,7 @@
 {% set base__attributes = base__attributes|default([]) %}
 {% set base__toggle = base__toggle is same as(true) %}
 {% set base__disclosures = base__disclosures is same as(true) %}
+{% set base__scroll = base__scroll is same as(true) %}
 {% set responsive = base__toggle and base__compact_width > 0 %}
 {% set start_on_trail = base__disclosures and base__submenu_start == 'active-trail' %}
 {% set nav_id = base__id|default(base__attributes.id|default(base__base_class)) %}
@@ -51,6 +56,17 @@
 {% endset %}
 
 {% if list|trim %}
+  {% if base__scroll %}
+    {% set scroll_list %}
+      {{ include('@components/navigation/base/_menu-scroll.twig', {
+        base__base_class: base__base_class,
+        base__scroll_list: list,
+        base__scroll_previous_label: base__scroll_previous_label|default('Show previous menu items'),
+        base__scroll_next_label: base__scroll_next_label|default('Show next menu items'),
+      }, with_context: false) }}
+    {% endset %}
+    {% set list = scroll_list %}
+  {% endif %}
   {% set classes = base__attributes.class|default([]) %}
   {% set classes = classes is iterable ? classes : [classes] %}
   {% set classes = base__additional_classes|default([])|merge(classes)|merge(base__blockname ? [base__base_class] : [])|merge(['base-menu', 'js-menu']) %}
@@ -60,6 +76,7 @@
     'aria-label': base__attributes['aria-labelledby'] ? null : base__label|default('Navigation'),
     'data-menu-compact-width': responsive ? base__compact_width : null,
     'data-menu-submenu-start': start_on_trail ? 'active-trail' : null,
+    'data-menu-scroll-start': base__scroll ? (base__scroll_start == 'end' ? 'end' : 'start') : null,
     tabindex: base__attributes.tabindex|default(responsive ? '-1' : null),
   }) %}
   <nav {{ add_attributes(base__attributes) }}>

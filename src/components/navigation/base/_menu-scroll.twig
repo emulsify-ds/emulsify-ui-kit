@@ -1,0 +1,33 @@
+{#
+ # Scrolls a rendered navigation list within a row of progressive controls.
+ # Pass base__scroll_list, base__base_class, and the previous and next labels.
+ #}
+{% macro control(base_class, direction, label, icon) %}
+  {{ include('emulsify-ui-kit:cta', {
+    cta__element: 'button',
+    cta__text: label,
+    cta__icon: icon,
+    cta__modifiers: ['clean'],
+    cta__additional_classes: [base_class ~ '__scroll-control', 'base-menu__scroll-control', 'js-menu__scroll'],
+    cta__attributes: {
+      'data-menu-scroll': direction,
+      'aria-disabled': 'true',
+      disabled: true,
+      hidden: true,
+    },
+  }, with_context: false) }}
+{% endmacro %}
+
+{% import _self as controls %}
+{% set base__scroll_area_attributes = {
+  class: bem('scroll-area', [], base__base_class, ['base-menu__scroll-area']),
+} %}
+<div {{ add_attributes(base__scroll_area_attributes) }}>
+  {{ controls.control(base__base_class, 'previous', base__scroll_previous_label, 'chevron-left') }}
+  {% set base__scroller_attributes = {
+    class: bem('scroller', [], base__base_class, ['base-menu__scroller', 'js-menu__scroller']),
+  } %}
+  {# This list is already rendered by Base's list macro. #}
+  <div {{ add_attributes(base__scroller_attributes) }}>{{ base__scroll_list|trim|raw }}</div>
+  {{ controls.control(base__base_class, 'next', base__scroll_next_label, 'chevron-right') }}
+</div>

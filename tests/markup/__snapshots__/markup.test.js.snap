@@ -78398,6 +78398,234 @@ exports[`src/components/navigation/base/base.component.yml base__list_type = nul
 </DocumentFragment>
 `;
 
+exports[`src/components/navigation/base/base.component.yml base__scroll_start = "end" 1`] = `
+<DocumentFragment>
+  <nav
+    aria-label="Library resources"
+    class="base-menu js-menu menu"
+    id="library-resources"
+  >
+    <ul
+      class="base-menu__list js-menu__list menu__menu-list menu__menu-list--level-0 navigation__list"
+      role="list"
+    >
+      <li
+        class="base-menu__item menu__item menu__item--level-0"
+      >
+        <div
+          class="base-menu__item-label menu__item-label"
+        >
+          <a
+            class="base-menu__link js-menu__link menu__link"
+            href="/catalog"
+          >
+            Catalog
+          </a>
+        </div>
+      </li>
+      <li
+        class="base-menu__item menu__item menu__item--level-0"
+      >
+        <div
+          class="base-menu__item-label menu__item-label"
+        >
+          <span
+            class="base-menu__label js-menu__fallback-label menu__placeholder"
+          >
+            Accounts
+          </span>
+        </div>
+        <ul
+          class="base-menu__list js-menu__list menu__menu-list menu__menu-list--level-1"
+          role="list"
+        >
+          <li
+            class="base-menu__item menu__item menu__item--level-1"
+          >
+            <div
+              class="base-menu__item-label menu__item-label"
+            >
+              <a
+                class="base-menu__link js-menu__link menu__link"
+                href="/loans/renew"
+              >
+                Renew loans
+              </a>
+            </div>
+          </li>
+          <li
+            class="base-menu__item menu__item menu__item--level-1"
+          >
+            <div
+              class="base-menu__item-label menu__item-label"
+            >
+              <a
+                class="base-menu__link js-menu__link menu__link"
+                href="/card"
+              >
+                Get a library card
+              </a>
+            </div>
+          </li>
+        </ul>
+      </li>
+    </ul>
+  </nav>
+</DocumentFragment>
+`;
+
+exports[`src/components/navigation/base/base.component.yml base__scroll_start = "start" 1`] = `
+<DocumentFragment>
+  <nav
+    aria-label="Library resources"
+    class="base-menu js-menu menu"
+    id="library-resources"
+  >
+    <ul
+      class="base-menu__list js-menu__list menu__menu-list menu__menu-list--level-0 navigation__list"
+      role="list"
+    >
+      <li
+        class="base-menu__item menu__item menu__item--level-0"
+      >
+        <div
+          class="base-menu__item-label menu__item-label"
+        >
+          <a
+            class="base-menu__link js-menu__link menu__link"
+            href="/catalog"
+          >
+            Catalog
+          </a>
+        </div>
+      </li>
+      <li
+        class="base-menu__item menu__item menu__item--level-0"
+      >
+        <div
+          class="base-menu__item-label menu__item-label"
+        >
+          <span
+            class="base-menu__label js-menu__fallback-label menu__placeholder"
+          >
+            Accounts
+          </span>
+        </div>
+        <ul
+          class="base-menu__list js-menu__list menu__menu-list menu__menu-list--level-1"
+          role="list"
+        >
+          <li
+            class="base-menu__item menu__item menu__item--level-1"
+          >
+            <div
+              class="base-menu__item-label menu__item-label"
+            >
+              <a
+                class="base-menu__link js-menu__link menu__link"
+                href="/loans/renew"
+              >
+                Renew loans
+              </a>
+            </div>
+          </li>
+          <li
+            class="base-menu__item menu__item menu__item--level-1"
+          >
+            <div
+              class="base-menu__item-label menu__item-label"
+            >
+              <a
+                class="base-menu__link js-menu__link menu__link"
+                href="/card"
+              >
+                Get a library card
+              </a>
+            </div>
+          </li>
+        </ul>
+      </li>
+    </ul>
+  </nav>
+</DocumentFragment>
+`;
+
+exports[`src/components/navigation/base/base.component.yml base__scroll_start = null 1`] = `
+<DocumentFragment>
+  <nav
+    aria-label="Library resources"
+    class="base-menu js-menu menu"
+    id="library-resources"
+  >
+    <ul
+      class="base-menu__list js-menu__list menu__menu-list menu__menu-list--level-0 navigation__list"
+      role="list"
+    >
+      <li
+        class="base-menu__item menu__item menu__item--level-0"
+      >
+        <div
+          class="base-menu__item-label menu__item-label"
+        >
+          <a
+            class="base-menu__link js-menu__link menu__link"
+            href="/catalog"
+          >
+            Catalog
+          </a>
+        </div>
+      </li>
+      <li
+        class="base-menu__item menu__item menu__item--level-0"
+      >
+        <div
+          class="base-menu__item-label menu__item-label"
+        >
+          <span
+            class="base-menu__label js-menu__fallback-label menu__placeholder"
+          >
+            Accounts
+          </span>
+        </div>
+        <ul
+          class="base-menu__list js-menu__list menu__menu-list menu__menu-list--level-1"
+          role="list"
+        >
+          <li
+            class="base-menu__item menu__item menu__item--level-1"
+          >
+            <div
+              class="base-menu__item-label menu__item-label"
+            >
+              <a
+                class="base-menu__link js-menu__link menu__link"
+                href="/loans/renew"
+              >
+                Renew loans
+              </a>
+            </div>
+          </li>
+          <li
+            class="base-menu__item menu__item menu__item--level-1"
+          >
+            <div
+              class="base-menu__item-label menu__item-label"
+            >
+              <a
+                class="base-menu__link js-menu__link menu__link"
+                href="/card"
+              >
+                Get a library card
+              </a>
+            </div>
+          </li>
+        </ul>
+      </li>
+    </ul>
+  </nav>
+</DocumentFragment>
+`;
+
 exports[`src/components/navigation/base/base.component.yml base__submenu_start = "active-trail" 1`] = `
 <DocumentFragment>
   <nav
