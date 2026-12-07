@@ -238,6 +238,8 @@ Define one map per element directly above its tag, including inside loops. Set `
 
 ## Shared prop contracts
 
+Every optional prop in a component or layout schema accepts `null`. Include `null` in an optional prop's `enum` as well as its type. The component contract checks this across both kinds of schema.
+
 | Props or slot | Use |
 | --- | --- |
 | `<block>__ctas` | Render up to two `{ content, url, icon?, icon_position? }` items with `cta`. Map `content` to `cta__text` and forward the other item keys to their `cta__*` props. |

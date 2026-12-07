@@ -142301,6 +142301,69 @@ exports[`src/layout/grid/grid.yml grid__alignment = "right" 1`] = `
 </DocumentFragment>
 `;
 
+exports[`src/layout/grid/grid.yml grid__alignment = null 1`] = `
+<DocumentFragment>
+  <div
+    class="grid"
+    data-grid-alignment="left"
+    data-grid-columns="3"
+    data-grid-last-item-alignment="none"
+    data-grid-spacing="one"
+    data-grid-type="equal"
+  >
+    <div
+      class="grid__inner"
+    >
+      <div
+        class="placeholder"
+      >
+        <span
+          class="placeholder__content"
+        >
+           Item 1 
+        </span>
+      </div>
+      <div
+        class="placeholder"
+      >
+        <span
+          class="placeholder__content"
+        >
+           Item 2 
+        </span>
+      </div>
+      <div
+        class="placeholder"
+      >
+        <span
+          class="placeholder__content"
+        >
+           Item 3 
+        </span>
+      </div>
+      <div
+        class="placeholder"
+      >
+        <span
+          class="placeholder__content"
+        >
+           Item 4 
+        </span>
+      </div>
+      <div
+        class="placeholder"
+      >
+        <span
+          class="placeholder__content"
+        >
+           Item 5 
+        </span>
+      </div>
+    </div>
+  </div>
+</DocumentFragment>
+`;
+
 exports[`src/layout/grid/grid.yml grid__column_focus = 1 1`] = `
 <DocumentFragment>
   <div
@@ -143120,6 +143183,69 @@ exports[`src/layout/grid/grid.yml grid__columns = 6 1`] = `
 </DocumentFragment>
 `;
 
+exports[`src/layout/grid/grid.yml grid__columns = null 1`] = `
+<DocumentFragment>
+  <div
+    class="grid"
+    data-grid-alignment="left"
+    data-grid-columns="3"
+    data-grid-last-item-alignment="none"
+    data-grid-spacing="one"
+    data-grid-type="equal"
+  >
+    <div
+      class="grid__inner"
+    >
+      <div
+        class="placeholder"
+      >
+        <span
+          class="placeholder__content"
+        >
+           Item 1 
+        </span>
+      </div>
+      <div
+        class="placeholder"
+      >
+        <span
+          class="placeholder__content"
+        >
+           Item 2 
+        </span>
+      </div>
+      <div
+        class="placeholder"
+      >
+        <span
+          class="placeholder__content"
+        >
+           Item 3 
+        </span>
+      </div>
+      <div
+        class="placeholder"
+      >
+        <span
+          class="placeholder__content"
+        >
+           Item 4 
+        </span>
+      </div>
+      <div
+        class="placeholder"
+      >
+        <span
+          class="placeholder__content"
+        >
+           Item 5 
+        </span>
+      </div>
+    </div>
+  </div>
+</DocumentFragment>
+`;
+
 exports[`src/layout/grid/grid.yml grid__last_item_alignment = "center" 1`] = `
 <DocumentFragment>
   <div
@@ -143316,6 +143442,69 @@ exports[`src/layout/grid/grid.yml grid__last_item_alignment = "right" 1`] = `
     data-grid-alignment="left"
     data-grid-columns="3"
     data-grid-last-item-alignment="right"
+    data-grid-spacing="one"
+    data-grid-type="equal"
+  >
+    <div
+      class="grid__inner"
+    >
+      <div
+        class="placeholder"
+      >
+        <span
+          class="placeholder__content"
+        >
+           Item 1 
+        </span>
+      </div>
+      <div
+        class="placeholder"
+      >
+        <span
+          class="placeholder__content"
+        >
+           Item 2 
+        </span>
+      </div>
+      <div
+        class="placeholder"
+      >
+        <span
+          class="placeholder__content"
+        >
+           Item 3 
+        </span>
+      </div>
+      <div
+        class="placeholder"
+      >
+        <span
+          class="placeholder__content"
+        >
+           Item 4 
+        </span>
+      </div>
+      <div
+        class="placeholder"
+      >
+        <span
+          class="placeholder__content"
+        >
+           Item 5 
+        </span>
+      </div>
+    </div>
+  </div>
+</DocumentFragment>
+`;
+
+exports[`src/layout/grid/grid.yml grid__last_item_alignment = null 1`] = `
+<DocumentFragment>
+  <div
+    class="grid"
+    data-grid-alignment="left"
+    data-grid-columns="3"
+    data-grid-last-item-alignment="none"
     data-grid-spacing="one"
     data-grid-type="equal"
   >
@@ -143813,6 +144002,69 @@ exports[`src/layout/grid/grid.yml grid__spacing = "two" 1`] = `
 </DocumentFragment>
 `;
 
+exports[`src/layout/grid/grid.yml grid__spacing = null 1`] = `
+<DocumentFragment>
+  <div
+    class="grid"
+    data-grid-alignment="left"
+    data-grid-columns="3"
+    data-grid-last-item-alignment="none"
+    data-grid-spacing="one"
+    data-grid-type="equal"
+  >
+    <div
+      class="grid__inner"
+    >
+      <div
+        class="placeholder"
+      >
+        <span
+          class="placeholder__content"
+        >
+           Item 1 
+        </span>
+      </div>
+      <div
+        class="placeholder"
+      >
+        <span
+          class="placeholder__content"
+        >
+           Item 2 
+        </span>
+      </div>
+      <div
+        class="placeholder"
+      >
+        <span
+          class="placeholder__content"
+        >
+           Item 3 
+        </span>
+      </div>
+      <div
+        class="placeholder"
+      >
+        <span
+          class="placeholder__content"
+        >
+           Item 4 
+        </span>
+      </div>
+      <div
+        class="placeholder"
+      >
+        <span
+          class="placeholder__content"
+        >
+           Item 5 
+        </span>
+      </div>
+    </div>
+  </div>
+</DocumentFragment>
+`;
+
 exports[`src/layout/grid/grid.yml grid__type = "equal" 1`] = `
 <DocumentFragment>
   <div
@@ -143877,6 +144129,69 @@ exports[`src/layout/grid/grid.yml grid__type = "equal" 1`] = `
 `;
 
 exports[`src/layout/grid/grid.yml grid__type = "focus" 1`] = `
+<DocumentFragment>
+  <div
+    class="grid"
+    data-grid-alignment="left"
+    data-grid-columns="3"
+    data-grid-last-item-alignment="none"
+    data-grid-spacing="one"
+    data-grid-type="equal"
+  >
+    <div
+      class="grid__inner"
+    >
+      <div
+        class="placeholder"
+      >
+        <span
+          class="placeholder__content"
+        >
+           Item 1 
+        </span>
+      </div>
+      <div
+        class="placeholder"
+      >
+        <span
+          class="placeholder__content"
+        >
+           Item 2 
+        </span>
+      </div>
+      <div
+        class="placeholder"
+      >
+        <span
+          class="placeholder__content"
+        >
+           Item 3 
+        </span>
+      </div>
+      <div
+        class="placeholder"
+      >
+        <span
+          class="placeholder__content"
+        >
+           Item 4 
+        </span>
+      </div>
+      <div
+        class="placeholder"
+      >
+        <span
+          class="placeholder__content"
+        >
+           Item 5 
+        </span>
+      </div>
+    </div>
+  </div>
+</DocumentFragment>
+`;
+
+exports[`src/layout/grid/grid.yml grid__type = null 1`] = `
 <DocumentFragment>
   <div
     class="grid"

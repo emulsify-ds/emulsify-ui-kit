@@ -19,6 +19,7 @@ import { load as parseYaml } from 'js-yaml';
 import scss from 'postcss-scss';
 import parseValue from 'postcss-value-parser';
 import { componentStyling } from '../src/util/component-docs.js';
+import { createPropChecks } from './markup/props.js';
 import {
   checkBaseClass,
   checkBehaviorIdentity,
@@ -977,6 +978,20 @@ for (const directory of layoutDirectories) {
 
 test('global component contract', () => {
   assertNoIssues(checkGlobals(schemas, componentDirectories));
+});
+
+test('optional component and layout props accept null', () => {
+  const files = [
+    ...schemas.map((file) => join(componentRoot, file)),
+    ...layoutDirectories.map((name) => join(layoutRoot, name, `${name}.yml`)),
+  ];
+  const checks = createPropChecks(
+    files.map((file) => [
+      posixPath(relative(root, file)),
+      parseYaml(read(file)).props ?? {},
+    ]),
+  );
+  assertNoIssues(checks.optionalNulls());
 });
 
 test('component and layout Docs end Theming with the generated Styling API', async () => {

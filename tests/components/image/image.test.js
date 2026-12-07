@@ -244,15 +244,30 @@ it('allows slot-only input and requires alt for a raw image source', () => {
     check({ image__media_content: '<img src="/camera.png" alt="Camera">' }),
   ).toBeNull();
   expect(check(args)).toBeNull();
+
+  const empty = { image__src: null, image__alt: null };
+  expect(check(empty)).toBeNull();
+  expect(render(empty)).toBeNull();
+  expect(check({ image__src: null })).toBeNull();
+  expect(check({ image__alt: ' ' })).toBeNull();
+  expect(check({ image__src: null, image__alt: ' ' })).toBeNull();
+
   expect(
     check({
       image__src: '/camera.png',
-      image__alt: '',
+      image__alt: null,
       image__decorative: true,
     }),
   ).toBeNull();
+  expect(
+    check({ image__src: '/camera.png', image__decorative: true }),
+  ).toBeNull();
   expect(check({ image__src: '/camera.png' })).toMatch(
-    /must have property image__alt/,
+    /must have required property 'image__alt'/,
+  );
+  expect(check({ ...args, image__alt: null })).toMatch(/must be string/);
+  expect(check({ ...args, image__src: '' })).toMatch(
+    /must NOT have fewer than 1 characters/,
   );
   expect(check({ image__src: '/camera.png', image__alt: ' ' })).toMatch(
     /must match pattern/,

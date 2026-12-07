@@ -12,6 +12,19 @@ function renderGrid(props) {
   return document.querySelector('.grid');
 }
 
+test('uses the same defaults for null and omitted layout options', () => {
+  const omitted = renderGrid({}).outerHTML;
+  const grid = renderGrid({
+    grid__alignment: null,
+    grid__columns: null,
+    grid__last_item_alignment: null,
+    grid__spacing: null,
+    grid__type: null,
+  });
+
+  expect(grid.outerHTML).toBe(omitted);
+});
+
 test.each([
   { grid__columns: 3 },
   { grid__columns: 1, grid__column_focus: 1 },

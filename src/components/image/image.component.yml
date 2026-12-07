@@ -5,27 +5,28 @@ group: Components
 status: stable
 props:
   type: object
-  dependencies:
-    image__src: [image__alt]
-  oneOf:
+  anyOf:
     - properties:
+        image__src:
+          type: 'null'
+    - required: [image__alt]
+      properties:
         image__alt:
+          type: string
           pattern: '\S'
-        image__decorative:
-          enum: [false, null]
     - required: [image__decorative]
       properties:
         image__decorative:
           enum: [true]
   properties:
     image__src:
-      type: string
+      type: [string, 'null']
       title: Image source
       description: URL of the fallback image.
       minLength: 1
       examples: [assets/images/example/basic-camera-image.png]
     image__alt:
-      type: string
+      type: [string, 'null']
       title: Alternative text
       description: Describe the meaningful content or link purpose. Use an empty string for a decorative image.
       examples: ['A film camera on a tripod']

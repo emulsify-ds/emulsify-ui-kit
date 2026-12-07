@@ -7,28 +7,28 @@ props:
   type: object
   properties:
     grid__columns:
-      type: integer
+      type: [integer, 'null']
       title: Columns
       description: Maximum number of columns as the available width increases.
-      enum: [1, 2, 3, 4, 5, 6]
+      enum: [1, 2, 3, 4, 5, 6, null]
       default: 3
     grid__alignment:
-      type: string
+      type: [string, 'null']
       title: Final row alignment
       description: Horizontal alignment of items in the incomplete final row.
-      enum: [left, center, right]
+      enum: [left, center, right, null]
       default: left
     grid__last_item_alignment:
-      type: string
+      type: [string, 'null']
       title: Last item alignment
       description: Use a directional value to give the last item its own row.
-      enum: [none, left, center, right]
+      enum: [none, left, center, right, null]
       default: none
     grid__type:
-      type: string
+      type: [string, 'null']
       title: Track type
       description: Equal tracks or a single wider track at the column ceiling.
-      enum: [equal, focus]
+      enum: [equal, focus, null]
       default: equal
     grid__column_focus:
       type: [integer, 'null']
@@ -37,10 +37,10 @@ props:
       enum: [null, 1, 2, 3, 4, 5, 6]
       default: null
     grid__spacing:
-      type: string
+      type: [string, 'null']
       title: Spacing
       description: Gap between grid items in both directions.
-      enum: [none, quarter, half, one, two, three, four]
+      enum: [none, quarter, half, one, two, three, four, null]
       default: one
     grid__items:
       type: [array, 'null']

@@ -6865,7 +6865,10 @@
         },
         {
           "name": "image__alt",
-          "type": "string",
+          "type": [
+            "string",
+            "null"
+          ],
           "title": "Alternative text",
           "description": "Describe the meaningful content or link purpose. Use an empty string for a decorative image.",
           "required": false
@@ -7034,7 +7037,10 @@
         },
         {
           "name": "image__src",
-          "type": "string",
+          "type": [
+            "string",
+            "null"
+          ],
           "title": "Image source",
           "description": "URL of the fallback image.",
           "required": false
@@ -15577,14 +15583,18 @@
         },
         {
           "name": "grid__alignment",
-          "type": "string",
+          "type": [
+            "string",
+            "null"
+          ],
           "title": "Final row alignment",
           "description": "Horizontal alignment of items in the incomplete final row.",
           "required": false,
           "enum": [
             "left",
             "center",
-            "right"
+            "right",
+            null
           ],
           "default": "left"
         },
@@ -15641,7 +15651,10 @@
         },
         {
           "name": "grid__columns",
-          "type": "integer",
+          "type": [
+            "integer",
+            "null"
+          ],
           "title": "Columns",
           "description": "Maximum number of columns as the available width increases.",
           "required": false,
@@ -15651,7 +15664,8 @@
             3,
             4,
             5,
-            6
+            6,
+            null
           ],
           "default": 3
         },
@@ -15698,7 +15712,10 @@
         },
         {
           "name": "grid__last_item_alignment",
-          "type": "string",
+          "type": [
+            "string",
+            "null"
+          ],
           "title": "Last item alignment",
           "description": "Use a directional value to give the last item its own row.",
           "required": false,
@@ -15706,7 +15723,8 @@
             "none",
             "left",
             "center",
-            "right"
+            "right",
+            null
           ],
           "default": "none"
         },
@@ -15722,7 +15740,10 @@
         },
         {
           "name": "grid__spacing",
-          "type": "string",
+          "type": [
+            "string",
+            "null"
+          ],
           "title": "Spacing",
           "description": "Gap between grid items in both directions.",
           "required": false,
@@ -15733,19 +15754,24 @@
             "one",
             "two",
             "three",
-            "four"
+            "four",
+            null
           ],
           "default": "one"
         },
         {
           "name": "grid__type",
-          "type": "string",
+          "type": [
+            "string",
+            "null"
+          ],
           "title": "Track type",
           "description": "Equal tracks or a single wider track at the column ceiling.",
           "required": false,
           "enum": [
             "equal",
-            "focus"
+            "focus",
+            null
           ],
           "default": "equal"
         }

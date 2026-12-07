@@ -597,7 +597,7 @@ Image and Logo sources and Video sources, caption tracks, and posters now accept
 | `video__show_caption`, `video__show_copyright`, `video__copyright` | Keep `video__show_caption`, rename `video__show_copyright` to `video__show_credit`, and pass `video__copyright` as `video__credit`. A show flag defaults to true. |
 | `video-html5.yml`, `video-embed.yml`, `playback.js`, `video-embed.js` | Use `video.component.yml` and `video.js`. |
 
-Supply `image__src` and `image__alt` when the component generates the image. An empty alternative requires `image__decorative: true`. Image fills its container and preserves its aspect ratio. Use `image__srcset` and `image__sizes` to supply candidates sized for the widest display. Give videos a descriptive title and supply caption tracks for meaningful audio.
+Supply `image__src` and non-whitespace `image__alt` when the component generates an informative image. Use `image__decorative: true` for a decorative image, whose alternative can be empty. Both props accept `null` from empty fields. With no source or rendered media, Image renders nothing. Image fills its container and preserves its aspect ratio. Use `image__srcset` and `image__sizes` to supply candidates sized for the widest display. Give videos a descriptive title and supply caption tracks for meaningful audio.
 
 Use `image__fetchpriority` to set `high` or `low` on a generated image. A high-priority image always loads eagerly. Hero sets `hero__image__fetchpriority` to `high` by default. Set it to `auto` to let the browser choose the priority. Banner, Teaser, Media Box, and Text with Media forward their prefixed priority props when supplied.
 
