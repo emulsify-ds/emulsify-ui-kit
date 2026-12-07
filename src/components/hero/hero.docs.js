@@ -53,7 +53,7 @@ Choose the heading level from the page outline and preserve the source order of 
 
 Introduce the page in the heading and keep supporting text brief. Put the most important action first. Choose a silent clip and a useful still image for a background video. Put any essential information in the copy.
 
-The built-in hero image defaults to high fetch priority and loads eagerly. Use high priority for the likely Largest Contentful Paint (LCP) image, limiting it to one or two critical images per page. Set \`hero__image__fetchpriority: 'auto'\` to let the browser choose the priority when another image is more likely to determine LCP.
+The built-in hero image defaults to high fetch priority and loads eagerly. Use high priority for the likely Largest Contentful Paint (LCP) image, limiting it to one or two critical images per page. Set \`hero__image.fetchpriority: 'auto'\` to let the browser choose the priority when another image is more likely to determine LCP.
 
 ## Integration
 
@@ -70,7 +70,9 @@ Pass a page-unique ID for the section anchor and the heading relationship. Map I
   hero__id: 'workshop-introduction',
   hero__heading: 'Find a workshop'|t,
   hero__heading_level: 1,
-  hero__image__src: photo_url,
+  hero__image: {
+    src: photo_url,
+  },
   hero__ctas: [{ content: 'Browse workshops'|t, url: workshops_url }],
 }, with_context: false) }}
 \`\`\`
@@ -83,8 +85,10 @@ Map the post title and featured image to props. Use the media slot when another 
 {{ include('emulsify-ui-kit:hero', {
   hero__heading: post.title,
   hero__heading_level: 1,
-  hero__image__src: post.thumbnail.src,
-  hero__image__alt: post.thumbnail.alt,
+  hero__image: {
+    src: post.thumbnail.src,
+    alt: post.thumbnail.alt,
+  },
   hero__ctas: [{ content: __('Browse workshops', 'textdomain'), url: workshops_url }],
 }, with_context: false) }}
 \`\`\`

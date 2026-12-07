@@ -8,12 +8,7 @@
  # - pull_quote__subtitle: Optional role, source, or context shown after the name.
  # - pull_quote__style: Show a decorative quotation mark or an inline-start bar.
  # - pull_quote__image_layout: Show an avatar in the caption or a portrait beside the quote on wider sections.
- # - pull_quote__image__src: URL of the optional avatar or portrait.
- # - pull_quote__image__alt: Text alternative to a meaningful image. Leave empty for a decorative portrait or avatar.
- # - pull_quote__image__srcset: Comma-separated image candidates with widths or pixel densities.
- # - pull_quote__image__sizes: Browser slot widths for responsive candidates. Defaults to the avatar or portrait width when a source set is supplied.
- # - pull_quote__image__width: Intrinsic image width in pixels.
- # - pull_quote__image__height: Intrinsic image height in pixels.
+ # - pull_quote__image: Image data forwarded to Image.
  # - pull_quote__width: Maximum inline size of the inner wrapper.
  # - pull_quote__theme: Named theme. Omit both theme props to inherit the surrounding theme.
  # - pull_quote__theme__variation: Color variation for the chosen theme. A named theme defaults to light, and a variation alone uses Cast Iron.
@@ -35,6 +30,7 @@
 {% import '@base/_url.twig' as urls %}
 
 {% set pull_quote__base_class = pull_quote__base_class|default('pull-quote') %}
+{% set image = pull_quote__image|default({}) %}
 {% set pull_quote__attributes = pull_quote__attributes|default([]) %}
 {% set pull_quote__style = pull_quote__style == 'bar' ? 'bar' : 'quote-mark' %}
 {% set image_layout = pull_quote__image_layout == 'portrait' ? 'portrait' : 'avatar' %}
@@ -60,17 +56,17 @@
 {% set has_caption = attribution_markup|trim is not empty %}
 
 {% set fallback_image %}
-  {% if pull_quote__image__src and pull_quote__image_content is empty %}
-    {% set image_alt = pull_quote__image__alt|default('')|trim %}
+  {% if image.src and pull_quote__image_content is empty %}
+    {% set image_alt = image.alt|default('')|trim %}
     {% set image_sizes = image_layout == 'portrait' ? 'auto, min(92vw, 18rem)' : 'auto, 3.5rem' %}
     {{ include('emulsify-ui-kit:image', {
-      image__src: pull_quote__image__src,
+      image__src: image.src,
       image__alt: image_alt,
       image__decorative: image_alt is empty,
-      image__srcset: pull_quote__image__srcset,
-      image__sizes: pull_quote__image__sizes|default(pull_quote__image__srcset ? image_sizes : null),
-      image__width: pull_quote__image__width,
-      image__height: pull_quote__image__height,
+      image__srcset: image.srcset,
+      image__sizes: image.sizes|default(image.srcset ? image_sizes : null),
+      image__width: image.width,
+      image__height: image.height,
     }, with_context: false) }}
   {% endif %}
 {% endset %}

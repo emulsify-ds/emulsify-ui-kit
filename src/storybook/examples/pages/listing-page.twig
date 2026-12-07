@@ -103,8 +103,10 @@
       teaser__content: event.summary,
       teaser__preset: 'event',
       teaser__style: 'card',
-      teaser__image__src: 'assets/images/example/gallery/' ~ event.image ~ '-thumb.webp',
-      teaser__image__alt: event.alt,
+      teaser__image: {
+        src: 'assets/images/example/gallery/' ~ event.image ~ '-thumb.webp',
+        alt: event.alt,
+      },
     }, with_context: false) }}
   {% endfor %}
 {% endset %}

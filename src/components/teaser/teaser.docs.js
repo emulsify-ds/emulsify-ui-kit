@@ -102,7 +102,7 @@ In a Drupal template, pass the CMS attributes as \`teaser__attributes: attribute
 
 Include \`'emulsify-ui-kit:teaser'\` with an isolated Twig context. Pass the heading and destination as \`teaser__heading\` and \`teaser__url\`. The first CTA item's URL can supply the destination when the prop is empty. Each label inherits that destination when its URL is omitted. Labels with a different URL are omitted. Rendered CTA labels are presentational and stay out of the tab order.
 
-Set \`teaser__image__src\` and \`teaser__image__alt\` for an image, or populate \`teaser__media_content\` with unlinked media. Populate \`teaser__summary_content\` with formatted text Drupal has processed through a text format. Set \`teaser__id\` to a unique, stable value if the wrapper needs an anchor.
+Set \`teaser__image.src\` and \`teaser__image.alt\` for an image, or populate \`teaser__media_content\` with unlinked media. Populate \`teaser__summary_content\` with formatted text Drupal has processed through a text format. Set \`teaser__id\` to a unique, stable value if the wrapper needs an anchor.
 
 In preprocess, read the start date from a core datetime or daterange field, or a Smart Date field. Use the date formatter service to format one full label in the content language and event time zone. Pass the ISO value as \`teaser__date.datetime\` and the formatted string as \`teaser__date.label\`.
 
@@ -116,8 +116,10 @@ Map a queried post to its title, permalink, featured image, and processed summar
 {{ include('emulsify-ui-kit:teaser', {
   teaser__heading: post.title,
   teaser__url: post.link,
-  teaser__image__src: post.thumbnail.src,
-  teaser__image__alt: post.thumbnail.alt,
+  teaser__image: {
+    src: post.thumbnail.src,
+    alt: post.thumbnail.alt,
+  },
   teaser__summary_content: post.excerpt|striptags,
 }, with_context: false) }}
 \`\`\`

@@ -179,12 +179,14 @@ const renderSections = withStorybookContainer(
           media_box__width: args.width,
           media_box__attributes: { 'data-jump-menu-label': title },
           media_box__text: `<p>${description} <a href="https://science.nasa.gov/earth/earth-observatory/${source}/">View the ${title} image record</a>.</p>`,
-          media_box__image__src: `assets/images/example/gallery/${id}.webp`,
-          media_box__image__width: 1600,
-          media_box__image__height: imageHeight,
-          media_box__image__alt: alt,
-          media_box__image__credit:
-            'Earth Science and Remote Sensing Unit, NASA Johnson Space Center',
+          media_box__image: {
+            src: `assets/images/example/gallery/${id}.webp`,
+            width: 1600,
+            height: imageHeight,
+            alt: alt,
+            credit:
+              'Earth Science and Remote Sensing Unit, NASA Johnson Space Center',
+          },
         }),
     );
     const next = callout({

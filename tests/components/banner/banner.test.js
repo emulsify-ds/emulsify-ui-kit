@@ -132,10 +132,12 @@ test.each(['left', 'center', 'right'])(
   (alignment) => {
     const section = renderBanner({
       banner__media_type: 'image',
-      banner__image__src: '/workshop.jpg',
-      banner__image__alt: 'A camera on a tripod',
-      banner__image__srcset: '/workshop.jpg 847w',
-      banner__image__sizes: '66vw',
+      banner__image: {
+        src: '/workshop.jpg',
+        alt: 'A camera on a tripod',
+        srcset: '/workshop.jpg 847w',
+        sizes: '66vw',
+      },
       banner__video__sources: [{ src: '/tour.mp4' }],
       banner__alignment: alignment,
     });
@@ -157,10 +159,12 @@ test.each(['left', 'center', 'right'])(
 
 test('defaults to the image even when video sources are present', () => {
   const section = renderBanner({
-    banner__image__src: '/workshop.jpg',
-    banner__image__alt: 'A camera on a tripod',
-    banner__image__srcset: '/workshop.jpg 847w',
-    banner__image__fetchpriority: 'low',
+    banner__image: {
+      src: '/workshop.jpg',
+      alt: 'A camera on a tripod',
+      srcset: '/workshop.jpg 847w',
+      fetchpriority: 'low',
+    },
     banner__video__sources: [{ src: '/tour.mp4' }],
   });
 
@@ -174,9 +178,11 @@ test('defaults to the image even when video sources are present', () => {
 test('renders the decorative Overlay backdrop outside the inner Container width', () => {
   const section = renderBanner({
     banner__style: 'overlay',
-    banner__image__src: '/workshop.jpg',
-    banner__image__alt: 'A camera on a tripod',
-    banner__image__srcset: '/workshop.jpg 847w',
+    banner__image: {
+      src: '/workshop.jpg',
+      alt: 'A camera on a tripod',
+      srcset: '/workshop.jpg 847w',
+    },
     banner__media_caption_content: 'Library workshop',
   });
 
@@ -224,7 +230,10 @@ test('renders a muted, looping Overlay video with motion-aware playback controls
 
 test.each([
   ['missing image', {}],
-  ['invalid image URL', { banner__image__src: 'ftp://example.test/image.jpg' }],
+  [
+    'invalid image URL',
+    { banner__image: { src: 'ftp://example.test/image.jpg' } },
+  ],
   ['no media', { banner__media_type: 'none' }],
   [
     'an invalid video URL',
@@ -244,8 +253,7 @@ test.each([
 test('renders the selected video with captions and manual playback', () => {
   const section = renderBanner({
     banner__media_type: 'video',
-    banner__image__src: '/workshop.jpg',
-    banner__image__decorative: true,
+    banner__image: { src: '/workshop.jpg', decorative: true },
     banner__video__title: 'A tour of the workshop',
     banner__video__sources: [{ src: '/tour.mp4' }],
     banner__video__tracks: [
@@ -291,8 +299,7 @@ test('forwards the video play label and placeholder flag', () => {
 test('renders no media when the selected type is none', () => {
   const section = renderBanner({
     banner__media_type: 'none',
-    banner__image__src: '/workshop.jpg',
-    banner__image__decorative: true,
+    banner__image: { src: '/workshop.jpg', decorative: true },
     banner__video__sources: [{ src: '/tour.mp4' }],
     banner__media_caption_content: 'Equipment in the library studio.',
   });
@@ -305,8 +312,7 @@ test.each(['image', 'video', 'none'])(
   (type) => {
     const section = renderBanner({
       banner__media_type: type,
-      banner__image__src: '/workshop.jpg',
-      banner__image__decorative: true,
+      banner__image: { src: '/workshop.jpg', decorative: true },
       banner__video__sources: [{ src: '/tour.mp4' }],
       banner__media_content:
         '<img src="/equipment.jpg" alt="Studio equipment">',

@@ -10,14 +10,7 @@
  # - banner__alignment: Alignment of the copy and actions. Also positions the Overlay panel at wider widths.
  # - banner__style: Color Block places media beside the panel. Overlay fills the section background with a decorative image or muted, looping video.
  # - banner__media_type: Show an image, video, or no media. A supplied media slot takes precedence.
- # - banner__image__src: Image URL when Media Type is Image.
- # - banner__image__alt: Text alternative to a meaningful image.
- # - banner__image__decorative: Use an empty alt attribute when the image adds no information.
- # - banner__image__srcset: Responsive image candidates for the native srcset attribute.
- # - banner__image__sizes: Slot widths for responsive image candidates, with a default of 100vw when a source set is supplied.
- # - banner__image__width: Intrinsic image width in pixels.
- # - banner__image__height: Intrinsic image height in pixels.
- # - banner__image__fetchpriority: Optional browser fetch priority hint for the banner image.
+ # - banner__image: Image data forwarded to Image.
  # - banner__video__sources: Ordered source URLs with optional media types when Media Type is Video.
  # - banner__video__title: Accessible name of the video player.
  # - banner__video__tracks: Captions, subtitles, or other WebVTT tracks for Color Block video.
@@ -46,6 +39,7 @@
  #}
 
 {% set banner__base_class = banner__base_class|default('banner') %}
+{% set image = banner__image|default({}) %}
 {% set banner_alignment = banner__alignment in ['center', 'right'] ? banner__alignment : 'left' %}
 {% set banner_media_type = banner__media_type in ['video', 'none'] ? banner__media_type : 'image' %}
 {% set banner_heading_level = banner__heading_level in [2, 3, 4, 5, 6] ? banner__heading_level : 2 %}
@@ -76,17 +70,17 @@
       video__loop: banner_wants_overlay,
       video__decorative: banner_wants_overlay,
     }, with_context: false) }}
-  {% elseif banner_media_type == 'image' and banner__image__src %}
+  {% elseif banner_media_type == 'image' and image.src %}
     {{ include('emulsify-ui-kit:image', {
-      image__src: banner__image__src,
-      image__alt: banner__image__alt|default(''),
-      image__decorative: banner_wants_overlay or banner__image__decorative is same as(true),
-      image__srcset: banner__image__srcset|default(null),
-      image__sizes: banner__image__sizes|default(banner__image__srcset ? '100vw' : null),
-      image__width: banner__image__width|default(null),
-      image__height: banner__image__height|default(null),
+      image__src: image.src,
+      image__alt: image.alt|default(''),
+      image__decorative: banner_wants_overlay or image.decorative is same as(true),
+      image__srcset: image.srcset|default(null),
+      image__sizes: image.sizes|default(image.srcset ? '100vw' : null),
+      image__width: image.width|default(null),
+      image__height: image.height|default(null),
       image__loading: 'eager',
-      image__fetchpriority: banner__image__fetchpriority|default(null),
+      image__fetchpriority: image.fetchpriority|default(null),
     }, with_context: false) }}
   {% endif %}
 {% endset %}

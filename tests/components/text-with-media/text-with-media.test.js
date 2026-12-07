@@ -7,12 +7,15 @@ import { createTwigTestRenderer } from '../../helpers/twig.js';
 const { loadTemplate } = createTwigTestRenderer();
 const template = loadTemplate('emulsify-ui-kit:text-with-media');
 
-function render(props) {
+function render({ text_with_media__image: image, ...props }) {
   document.body.innerHTML = template.render({
     text_with_media__heading: 'Film an interview',
     text_with_media__text: '<p>Practice with a camera.</p>',
-    text_with_media__image__src: '/camera.png',
-    text_with_media__image__alt: 'Video camera on a tripod',
+    text_with_media__image: {
+      src: '/camera.png',
+      alt: 'Video camera on a tripod',
+      ...image,
+    },
     ...props,
   });
   return document.body.firstElementChild;
@@ -33,7 +36,7 @@ test.each(placements)(
       text_with_media__focus: 'media',
       text_with_media__overline: 'Workshop series',
       text_with_media__heading_level: 3,
-      text_with_media__image__caption: 'A location shoot',
+      text_with_media__image: { caption: 'A location shoot' },
     });
     const component = section.querySelector('.text-with-media');
     expect([...component.children].map(({ className }) => className)).toEqual([
@@ -87,7 +90,7 @@ test('uses the defaults for unknown layout and media values', () => {
 });
 
 test('forwards image fetch priority', () => {
-  const section = render({ text_with_media__image__fetchpriority: 'high' });
+  const section = render({ text_with_media__image: { fetchpriority: 'high' } });
   const image = section.querySelector('.text-with-media__media img');
 
   expect(image.getAttribute('fetchpriority')).toBe('high');
@@ -219,7 +222,7 @@ test.each(['image', 'video'])(
 );
 
 test('omits the media wrapper when the image has no alternative text', () => {
-  const section = render({ text_with_media__image__alt: '' });
+  const section = render({ text_with_media__image: { alt: '' } });
 
   expect(section.querySelector('.text-with-media__media')).toBeNull();
 });

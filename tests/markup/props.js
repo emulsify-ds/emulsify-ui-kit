@@ -11,6 +11,19 @@ const escapePointer = (key) => key.replaceAll('~', '~0').replaceAll('/', '~1');
 const unescapePointer = (key) =>
   key.replaceAll('~1', '/').replaceAll('~0', '~');
 
+function omitTwigMapOrder(key, value) {
+  // Twig.js map literals keep an enumerable ordering index. PHP maps don't.
+  if (
+    key === '_keys' &&
+    Array.isArray(value) &&
+    value.length === Object.keys(this).length - 1 &&
+    value.every((item) => typeof item === 'string' && Object.hasOwn(this, item))
+  ) {
+    return undefined;
+  }
+  return value;
+}
+
 function castEmptyObjects(data, errors) {
   let changed = false;
   for (const { keyword, params, instancePath } of errors ?? []) {
@@ -98,6 +111,7 @@ export function createPropChecks(schemas) {
               context[name],
             ]),
           ),
+          omitTwigMapOrder,
         ),
       );
       const validate = ajv.getSchema(id);

@@ -26,7 +26,7 @@ const {
   pull_quote__subtitle,
   pull_quote__style,
   pull_quote__image_layout,
-  pull_quote__image__src: imageSrc,
+  pull_quote__image: image,
   ...fixture
 } = argsFromSchema(schema.props);
 const appearance = { category: 'Appearance' };
@@ -44,7 +44,7 @@ export default {
       pull_quote__theme: theme,
       pull_quote__theme__variation: themeVariation,
       pull_quote__show_background: true,
-      pull_quote__image__src: showImage ? imageSrc : null,
+      pull_quote__image: showImage ? image : null,
     }),
   ),
   args: {

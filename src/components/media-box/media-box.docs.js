@@ -76,9 +76,11 @@ In a Drupal template, pass the CMS attributes as \`media_box__attributes: attrib
 \`\`\`twig
 {{ include('emulsify-ui-kit:media-box', {
   media_box__heading: heading,
-  media_box__image__src: image_url,
-  media_box__image__alt: image_alt,
-  media_box__image__caption: caption,
+  media_box__image: {
+    src: image_url,
+    alt: image_alt,
+    caption: caption,
+  },
 }, with_context: false) }}
 \`\`\`
 
@@ -89,9 +91,11 @@ Use the featured image and its metadata or put markup from a provider in the med
 \`\`\`twig
 {{ include('emulsify-ui-kit:media-box', {
   media_box__heading: post.title,
-  media_box__image__src: post.thumbnail.src,
-  media_box__image__alt: post.thumbnail.alt,
-  media_box__image__caption: post.thumbnail.caption,
+  media_box__image: {
+    src: post.thumbnail.src,
+    alt: post.thumbnail.alt,
+    caption: post.thumbnail.caption,
+  },
 }, with_context: false) }}
 \`\`\`
 

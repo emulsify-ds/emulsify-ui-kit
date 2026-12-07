@@ -21,6 +21,7 @@ const widthControls = createContainerWidthControls({
   componentName: 'Text with Media',
   defaultWidth: schema.props.properties.text_with_media__width.default,
 });
+const schemaArgs = argsFromSchema(schema.props);
 const {
   text_with_media__heading,
   text_with_media__text,
@@ -30,12 +31,15 @@ const {
   text_with_media__focus,
   ...fixture
 } = {
-  ...argsFromSchema(schema.props),
+  ...schemaArgs,
   text_with_media__text: `<p>Practice framing an interview and recording clear audio in a hands-on workshop. Start by choosing a quiet location and checking how the available light falls on your subject.</p>
 <p>Set the camera at eye level, leave room in the frame for movement, and make a short test recording. Review the picture and sound together before changing the setup.</p>
 <p>Try recording a nearby flower or another small subject to compare close framing with a wider shot. Take notes on which choices make the subject easiest to follow.</p>`,
-  text_with_media__image__caption: 'A camera set up for a location shoot.',
-  text_with_media__image__credit: 'UI Kit example image',
+  text_with_media__image: {
+    ...schemaArgs.text_with_media__image,
+    caption: 'A camera set up for a location shoot.',
+    credit: 'UI Kit example image',
+  },
   text_with_media__video__caption: 'A bee moving over a flower.',
   text_with_media__video__credit: 'CC0 example video',
   text_with_media__ctas: [

@@ -9,17 +9,7 @@
  # - hero__height: Tall adds a minimum height when there is room for the full layout.
  # - hero__media_type: Show an image, video, or no media.
  # - hero__media_alignment: Side occupied by the media when placed beside the copy.
- # - hero__image__src: URL of the main image.
- # - hero__image__alt: Text describing what a meaningful image adds to the introduction.
- # - hero__image__decorative: An unset value treats an image without alternative text as decorative.
- # - hero__image__srcset: Image source candidates and descriptors for srcset.
- # - hero__image__sizes: Expected image slot sizes for choosing responsive candidates.
- # - hero__image__sources: Optional alternatives with srcset and optional media, sizes, or type.
- # - hero__image__width: Intrinsic width in pixels.
- # - hero__image__height: Intrinsic height in pixels.
- # - hero__image__fetchpriority: Browser fetch priority hint for the hero image. Set auto to use the browser default.
- # - hero__image__caption: Optional visible description under the image.
- # - hero__image__credit: Optional attribution displayed under the image.
+ # - hero__image: Image data forwarded to Image.
  # - hero__video__type: Use HTML video sources or a trusted embedded player.
  # - hero__video__title: Accessible name describing the video or embed.
  # - hero__video__sources: Ordered URLs for native video and their optional media types.
@@ -53,6 +43,7 @@
  #}
 
 {% set hero__base_class = hero__base_class|default('hero') %}
+{% set image = hero__image|default({}) %}
 {% set media_type = hero__media_type in ['video', 'none'] ? hero__media_type : 'image' %}
 {% set hero_heading_id = hero__id ? 'hero-heading-' ~ hero__id : null %}
 {% set hero__attributes = hero__attributes|default([]) %}
@@ -65,21 +56,21 @@
     {% if media_type != 'none' %}
       {% if hero__media_content is not empty %}
         {{ hero__media_content }}
-      {% elseif media_type == 'image' and hero__image__src is not empty %}
-        {% set decorative_image = hero__image__decorative is defined and hero__image__decorative is not same as(null) ? hero__image__decorative : hero__image__alt|default('')|trim is empty %}
+      {% elseif media_type == 'image' and image.src is not empty %}
+        {% set decorative_image = image.decorative is defined and image.decorative is not same as(null) ? image.decorative : image.alt|default('')|trim is empty %}
         {{ include('emulsify-ui-kit:image', {
-          image__src: hero__image__src,
-          image__alt: hero__image__alt|default(''),
+          image__src: image.src,
+          image__alt: image.alt|default(''),
           image__decorative: decorative_image,
-          image__srcset: hero__image__srcset,
-          image__sizes: hero__image__sizes,
-          image__sources: hero__image__sources,
-          image__width: hero__image__width,
-          image__height: hero__image__height,
-          image__caption: hero__image__caption,
-          image__credit: hero__image__credit,
+          image__srcset: image.srcset,
+          image__sizes: image.sizes,
+          image__sources: image.sources,
+          image__width: image.width,
+          image__height: image.height,
+          image__caption: image.caption,
+          image__credit: image.credit,
           image__loading: 'eager',
-          image__fetchpriority: hero__image__fetchpriority|default('high'),
+          image__fetchpriority: image.fetchpriority|default('high'),
         }, with_context: false) }}
       {% elseif media_type == 'video' %}
         {% set background_video = hero__video__background is same as(true) and hero__video__type != 'embed' %}

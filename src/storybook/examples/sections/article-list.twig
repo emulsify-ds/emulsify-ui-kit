@@ -36,10 +36,12 @@
       teaser__overline: article.category,
       teaser__url: article.url,
       teaser__content: article.summary,
-      teaser__image__src: article.image,
-      teaser__image__alt: article.alt,
-      teaser__image__width: 600,
-      teaser__image__height: 400,
+      teaser__image: {
+        src: article.image,
+        alt: article.alt,
+        width: 600,
+        height: 400,
+      },
     }, with_context: false) }}
   {% endfor %}
 {% endset %}

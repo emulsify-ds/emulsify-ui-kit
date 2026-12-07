@@ -39,41 +39,53 @@ props:
       description: Show an avatar in the caption or a portrait beside the quote on wider sections.
       enum: [avatar, portrait, null]
       default: avatar
-    pull_quote__image__src:
-      type: [string, 'null']
-      title: Image URL
-      description: URL of the optional avatar or portrait.
+    pull_quote__image:
+      type: [object, 'null']
+      title: Image
+      description: Image data forwarded to Image.
       default: null
-      examples: [assets/images/example/watch-Image.png]
-    pull_quote__image__alt:
-      type: [string, 'null']
-      title: Alternative text
-      description: Text alternative to a meaningful image. Leave empty for a decorative portrait or avatar.
-      default: ''
-    pull_quote__image__srcset:
-      type: [string, 'null']
-      title: Image source set
-      description: Comma-separated image candidates with widths or pixel densities.
-      default: null
-    pull_quote__image__sizes:
-      type: [string, 'null']
-      title: Image sizes
-      description: Browser slot widths for responsive candidates. Defaults to the avatar or portrait width when a source set is supplied.
-      default: null
-    pull_quote__image__width:
-      type: [integer, 'null']
-      title: Image width
-      description: Intrinsic image width in pixels.
-      minimum: 1
-      default: null
-      examples: [300]
-    pull_quote__image__height:
-      type: [integer, 'null']
-      title: Image height
-      description: Intrinsic image height in pixels.
-      minimum: 1
-      default: null
-      examples: [300]
+      examples:
+        - src: assets/images/example/watch-Image.png
+          alt: ''
+          srcset: null
+          sizes: null
+          width: 300
+          height: 300
+      additionalProperties: false
+      properties:
+        src:
+          type: [string, 'null']
+          title: Image source
+          description: URL of the fallback image.
+          minLength: 1
+          examples: [assets/images/example/basic-camera-image.png]
+        alt:
+          type: [string, 'null']
+          title: Alternative text
+          description: Describe the meaningful content or link purpose. Use an empty string for a decorative image.
+          examples: ['A film camera on a tripod']
+        srcset:
+          type: [string, 'null']
+          title: Source set
+          description: Comma-separated candidates and their widths or pixel densities.
+          default: null
+        sizes:
+          type: [string, 'null']
+          title: Sizes
+          description: Browser slot sizes for width-based responsive candidates.
+          default: null
+        width:
+          type: [integer, 'null']
+          title: Width
+          description: Intrinsic width of the fallback image in pixels.
+          minimum: 1
+          default: null
+        height:
+          type: [integer, 'null']
+          title: Height
+          description: Intrinsic height of the fallback image in pixels.
+          minimum: 1
+          default: null
     pull_quote__width:
       type: [string, 'null']
       title: Width

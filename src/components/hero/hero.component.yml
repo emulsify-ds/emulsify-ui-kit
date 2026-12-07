@@ -66,76 +66,98 @@ props:
       description: Side occupied by the media when placed beside the copy.
       enum: [left, right, null]
       default: right
-    hero__image__src:
-      type: [string, 'null']
-      title: Image URL
-      description: URL of the main image.
+    hero__image:
+      type: [object, 'null']
+      title: Image
+      description: Image data forwarded to Image.
       default: null
-    hero__image__alt:
-      type: [string, 'null']
-      title: Alternative text
-      description: Text describing what a meaningful image adds to the introduction.
-      default: null
-    hero__image__decorative:
-      type: [boolean, 'null']
-      title: Decorative image
-      description: An unset value treats an image without alternative text as decorative.
-      default: null
-    hero__image__srcset:
-      type: [string, 'null']
-      title: Responsive image candidates
-      description: Image source candidates and descriptors for srcset.
-      default: null
-    hero__image__sizes:
-      type: [string, 'null']
-      title: Responsive image sizes
-      description: Expected image slot sizes for choosing responsive candidates.
-      default: null
-    hero__image__sources:
-      type: [array, 'null']
-      title: Picture sources
-      description: Optional alternatives with srcset and optional media, sizes, or type.
-      default: []
-      items:
-        type: object
-        required: [srcset]
-        properties:
-          srcset:
-            type: string
-          media:
-            type: [string, 'null']
-          sizes:
-            type: [string, 'null']
-          type:
-            type: [string, 'null']
-    hero__image__width:
-      type: [integer, 'null']
-      title: Image width
-      description: Intrinsic width in pixels.
-      minimum: 1
-      default: null
-    hero__image__height:
-      type: [integer, 'null']
-      title: Image height
-      description: Intrinsic height in pixels.
-      minimum: 1
-      default: null
-    hero__image__fetchpriority:
-      type: [string, 'null']
-      title: Image fetch priority
-      description: Browser fetch priority hint for the hero image. Set auto to use the browser default.
-      enum: [high, low, auto, null]
-      default: high
-    hero__image__caption:
-      type: [string, 'null']
-      title: Image caption
-      description: Optional visible description under the image.
-      default: null
-    hero__image__credit:
-      type: [string, 'null']
-      title: Image credit
-      description: Optional attribution displayed under the image.
-      default: null
+      examples:
+        - src: null
+          alt: null
+          decorative: null
+          srcset: null
+          sizes: null
+          sources: []
+          width: null
+          height: null
+          fetchpriority: high
+          caption: null
+          credit: null
+      additionalProperties: false
+      properties:
+        src:
+          type: [string, 'null']
+          title: Image source
+          description: URL of the fallback image.
+          minLength: 1
+          examples: [assets/images/example/basic-camera-image.png]
+        alt:
+          type: [string, 'null']
+          title: Alternative text
+          description: Describe the meaningful content or link purpose. Use an empty string for a decorative image.
+          examples: ['A film camera on a tripod']
+        decorative:
+          type: [boolean, 'null']
+          title: Decorative image
+          description: Use empty alternative text and render the image without a link.
+          default: false
+        srcset:
+          type: [string, 'null']
+          title: Source set
+          description: Comma-separated candidates and their widths or pixel densities.
+          default: null
+        sizes:
+          type: [string, 'null']
+          title: Sizes
+          description: Browser slot sizes for width-based responsive candidates.
+          default: null
+        sources:
+          type: [array, 'null']
+          title: Picture sources
+          description: Ordered art-direction or format alternatives for a picture element.
+          default: []
+          items:
+            type: object
+            required: [srcset]
+            properties:
+              srcset:
+                type: string
+              sizes:
+                type: [string, 'null']
+              media:
+                type: [string, 'null']
+              type:
+                type: [string, 'null']
+        width:
+          type: [integer, 'null']
+          title: Width
+          description: Intrinsic width of the fallback image in pixels.
+          minimum: 1
+          default: null
+        height:
+          type: [integer, 'null']
+          title: Height
+          description: Intrinsic height of the fallback image in pixels.
+          minimum: 1
+          default: null
+        fetchpriority:
+          type: [string, 'null']
+          title: Image fetch priority
+          description: Browser fetch priority hint. High forces eager loading, and auto uses the browser default.
+          enum: [high, low, auto, null]
+          default: null
+        caption:
+          type: [string, 'null']
+          title: Caption
+          description: Visible caption. A shown caption or credit creates a figure.
+          default: null
+          examples: ['A camera set up for a location shoot.']
+        credit:
+          type: [string, 'null']
+          title: Credit
+          description: Visible attribution or copyright notice. A shown caption or credit creates a figure.
+          default: null
+          examples: ['UI Kit example image']
     hero__video__type:
       type: [string, 'null']
       title: Video player

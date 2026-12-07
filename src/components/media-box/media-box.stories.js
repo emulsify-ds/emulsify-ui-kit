@@ -22,9 +22,12 @@ const themeControls = createContainerThemeControls({
 });
 const { media_box__type, ...fixture } = argsFromSchema(schema.props);
 const imageFixture = {
-  media_box__image__width: 847,
-  media_box__image__height: 451,
-  media_box__image__caption: 'A camera set up for a location shoot.',
+  media_box__image: {
+    ...fixture.media_box__image,
+    width: 847,
+    height: 451,
+    caption: 'A camera set up for a location shoot.',
+  },
 };
 const videoFixture = {
   media_box__heading: 'A closer look at pollinators',

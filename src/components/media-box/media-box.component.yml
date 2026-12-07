@@ -99,87 +99,110 @@ props:
       description: BEM modifiers for the outer section wrapper.
       items:
         type: string
-    media_box__image__src:
-      type: [string, 'null']
-      title: Image source
-      description: URL of the fallback image.
-      minLength: 1
-      examples: [assets/images/example/basic-camera-image.png]
-    media_box__image__alt:
-      type: [string, 'null']
-      title: Alternative text
-      description: Describe the meaningful content or link purpose. Use an empty string for a decorative image.
-      examples: ['A film camera on a tripod']
-    media_box__image__decorative:
-      type: [boolean, 'null']
-      title: Decorative image
-      description: Use empty alternative text and render the image without a link.
-      default: false
-    media_box__image__srcset:
-      type: [string, 'null']
-      title: Source set
-      description: Comma-separated candidates and their widths or pixel densities.
+    media_box__image:
+      type: [object, 'null']
+      title: Image
+      description: Image data forwarded to Image.
       default: null
-    media_box__image__sizes:
-      type: [string, 'null']
-      title: Sizes
-      description: Browser slot sizes for width-based responsive candidates.
-      default: null
-    media_box__image__sources:
-      type: [array, 'null']
-      title: Picture sources
-      description: Ordered art-direction or format alternatives for a picture element.
-      default: []
-      items:
-        type: object
-        required: [srcset]
-        properties:
-          srcset:
-            type: string
-          sizes:
-            type: [string, 'null']
-          media:
-            type: [string, 'null']
-          type:
-            type: [string, 'null']
-    media_box__image__width:
-      type: [integer, 'null']
-      title: Width
-      description: Intrinsic width of the fallback image in pixels.
-      minimum: 1
-      default: null
-    media_box__image__height:
-      type: [integer, 'null']
-      title: Height
-      description: Intrinsic height of the fallback image in pixels.
-      minimum: 1
-      default: null
-    media_box__image__loading:
-      type: [string, 'null']
-      title: Loading behavior
-      description: Use eager for an image above the fold.
-      enum: [lazy, eager, null]
-      default: lazy
-    media_box__image__fetchpriority:
-      type: [string, 'null']
-      title: Image fetch priority
-      description: Optional browser fetch priority hint for the media box image.
-      enum: [high, low, auto, null]
-    media_box__image__url:
-      type: [string, 'null']
-      title: Destination URL
-      description: Relative or HTTP destination for an image that serves as a link.
-      default: null
-    media_box__image__caption:
-      type: [string, 'null']
-      title: Caption
-      description: Visible caption. A caption or credit creates a figure.
-      default: null
-    media_box__image__credit:
-      type: [string, 'null']
-      title: Credit
-      description: Visible attribution or copyright notice.
-      default: null
+      examples:
+        - src: assets/images/example/basic-camera-image.png
+          alt: A film camera on a tripod
+          decorative: false
+          srcset: null
+          sizes: null
+          sources: []
+          width: null
+          height: null
+          loading: lazy
+          url: null
+          caption: null
+          credit: null
+      additionalProperties: false
+      properties:
+        src:
+          type: [string, 'null']
+          title: Image source
+          description: URL of the fallback image.
+          minLength: 1
+          examples: [assets/images/example/basic-camera-image.png]
+        alt:
+          type: [string, 'null']
+          title: Alternative text
+          description: Describe the meaningful content or link purpose. Use an empty string for a decorative image.
+          examples: ['A film camera on a tripod']
+        decorative:
+          type: [boolean, 'null']
+          title: Decorative image
+          description: Use empty alternative text and render the image without a link.
+          default: false
+        srcset:
+          type: [string, 'null']
+          title: Source set
+          description: Comma-separated candidates and their widths or pixel densities.
+          default: null
+        sizes:
+          type: [string, 'null']
+          title: Sizes
+          description: Browser slot sizes for width-based responsive candidates.
+          default: null
+        sources:
+          type: [array, 'null']
+          title: Picture sources
+          description: Ordered art-direction or format alternatives for a picture element.
+          default: []
+          items:
+            type: object
+            required: [srcset]
+            properties:
+              srcset:
+                type: string
+              sizes:
+                type: [string, 'null']
+              media:
+                type: [string, 'null']
+              type:
+                type: [string, 'null']
+        width:
+          type: [integer, 'null']
+          title: Width
+          description: Intrinsic width of the fallback image in pixels.
+          minimum: 1
+          default: null
+        height:
+          type: [integer, 'null']
+          title: Height
+          description: Intrinsic height of the fallback image in pixels.
+          minimum: 1
+          default: null
+        loading:
+          type: [string, 'null']
+          title: Loading behavior
+          description: Use eager for an image above the fold.
+          enum: [lazy, eager, null]
+          default: lazy
+        fetchpriority:
+          type: [string, 'null']
+          title: Image fetch priority
+          description: Browser fetch priority hint. High forces eager loading, and auto uses the browser default.
+          enum: [high, low, auto, null]
+          default: null
+        url:
+          type: [string, 'null']
+          title: Destination URL
+          description: Relative or HTTP destination for an image that serves as a link.
+          default: null
+        caption:
+          type: [string, 'null']
+          title: Caption
+          description: Visible caption. A shown caption or credit creates a figure.
+          default: null
+          examples: ['A camera set up for a location shoot.']
+        credit:
+          type: [string, 'null']
+          title: Credit
+          description: Visible attribution or copyright notice. A shown caption or credit creates a figure.
+          default: null
+          examples: ['UI Kit example image']
     media_box__video__type:
       type: [string, 'null']
       title: Player

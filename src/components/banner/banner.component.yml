@@ -71,50 +71,65 @@ props:
       description: Show an image, video, or no media. A supplied media slot takes precedence.
       enum: [image, video, none, null]
       default: image
-    banner__image__src:
-      type: [string, 'null']
-      title: Image URL
-      description: Image URL when Media Type is Image.
+    banner__image:
+      type: [object, 'null']
+      title: Image
+      description: Image data forwarded to Image.
       default: null
-      examples: ['assets/images/example/basic-camera-image.png']
-    banner__image__alt:
-      type: [string, 'null']
-      title: Alternative text
-      description: Text alternative to a meaningful image.
-      default: null
-      examples: ['A film camera on a tripod']
-    banner__image__decorative:
-      type: [boolean, 'null']
-      title: Decorative image
-      description: Use an empty alt attribute when the image adds no information.
-      default: false
-    banner__image__srcset:
-      type: [string, 'null']
-      title: Image source set
-      description: Responsive image candidates for the native srcset attribute.
-      default: null
-    banner__image__sizes:
-      type: [string, 'null']
-      title: Image sizes
-      description: Slot widths for responsive image candidates, with a default of 100vw when a source set is supplied.
-      default: null
-    banner__image__width:
-      type: [integer, 'null']
-      title: Image width
-      description: Intrinsic image width in pixels.
-      default: null
-      examples: [847]
-    banner__image__height:
-      type: [integer, 'null']
-      title: Image height
-      description: Intrinsic image height in pixels.
-      default: null
-      examples: [451]
-    banner__image__fetchpriority:
-      type: [string, 'null']
-      title: Image fetch priority
-      description: Optional browser fetch priority hint for the banner image.
-      enum: [high, low, auto, null]
+      examples:
+        - src: assets/images/example/basic-camera-image.png
+          alt: A film camera on a tripod
+          decorative: false
+          srcset: null
+          sizes: null
+          width: 847
+          height: 451
+      additionalProperties: false
+      properties:
+        src:
+          type: [string, 'null']
+          title: Image source
+          description: URL of the fallback image.
+          minLength: 1
+          examples: [assets/images/example/basic-camera-image.png]
+        alt:
+          type: [string, 'null']
+          title: Alternative text
+          description: Describe the meaningful content or link purpose. Use an empty string for a decorative image.
+          examples: ['A film camera on a tripod']
+        decorative:
+          type: [boolean, 'null']
+          title: Decorative image
+          description: Use empty alternative text and render the image without a link.
+          default: false
+        srcset:
+          type: [string, 'null']
+          title: Source set
+          description: Comma-separated candidates and their widths or pixel densities.
+          default: null
+        sizes:
+          type: [string, 'null']
+          title: Sizes
+          description: Browser slot sizes for width-based responsive candidates.
+          default: null
+        width:
+          type: [integer, 'null']
+          title: Width
+          description: Intrinsic width of the fallback image in pixels.
+          minimum: 1
+          default: null
+        height:
+          type: [integer, 'null']
+          title: Height
+          description: Intrinsic height of the fallback image in pixels.
+          minimum: 1
+          default: null
+        fetchpriority:
+          type: [string, 'null']
+          title: Image fetch priority
+          description: Browser fetch priority hint. High forces eager loading, and auto uses the browser default.
+          enum: [high, low, auto, null]
+          default: null
     banner__video__sources:
       type: [array, 'null']
       title: Video sources

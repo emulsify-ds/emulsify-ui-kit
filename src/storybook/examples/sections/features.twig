@@ -27,11 +27,13 @@
       media_box__text: feature.text,
       media_box__width: 'full',
       media_box__spacing: 'none',
-      media_box__image__src: feature.image,
-      media_box__image__alt: feature.alt,
-      media_box__image__width: 600,
-      media_box__image__height: 400,
-      media_box__image__credit: 'NASA Johnson Space Center',
+      media_box__image: {
+        src: feature.image,
+        alt: feature.alt,
+        width: 600,
+        height: 400,
+        credit: 'NASA Johnson Space Center',
+      },
     }, with_context: false) }}
   {% endfor %}
 {% endset %}

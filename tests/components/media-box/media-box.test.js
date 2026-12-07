@@ -24,13 +24,15 @@ test('forwards section, image, and credit props', () => {
     media_box__show_background: true,
     media_box__container__modifiers: ['example'],
     media_box__attributes: { class: 'extra', 'data-test': 'media' },
-    media_box__image__src: '/camera.png',
-    media_box__image__alt: 'A film camera on a tripod',
-    media_box__image__srcset: '/camera.png 847w',
-    media_box__image__sizes: '100vw',
-    media_box__image__fetchpriority: 'high',
-    media_box__image__caption: 'A camera set up for a location shoot.',
-    media_box__image__credit: 'Photography team',
+    media_box__image: {
+      src: '/camera.png',
+      alt: 'A film camera on a tripod',
+      srcset: '/camera.png 847w',
+      sizes: '100vw',
+      fetchpriority: 'high',
+      caption: 'A camera set up for a location shoot.',
+      credit: 'Photography team',
+    },
   });
 
   expect(container.id).toBe('section-behind-the-lens');
@@ -62,7 +64,7 @@ test('forwards section, image, and credit props', () => {
 test('retains the legacy image source and honors false caption and credit flags', () => {
   const container = render({
     media_box__media: '/camera.png',
-    media_box__image__decorative: true,
+    media_box__image: { decorative: true },
     media_box__caption: 'Legacy caption',
     media_box__copyright: 'Legacy credit',
     media_box__show_caption: false,
@@ -99,7 +101,7 @@ test('renders titled native video and forwards its captions track', () => {
 
 test('renders an embedded media content block in place of generated media', () => {
   const template =
-    compileTemplate(`{% embed 'emulsify-ui-kit:media-box' with { media_box__image__src: '/camera.png' } %}
+    compileTemplate(`{% embed 'emulsify-ui-kit:media-box' with { media_box__image: { src: '/camera.png' } } %}
       {% block media_box__media_content %}<audio controls src="/clip.mp3"></audio>{% endblock %}
     {% endembed %}`);
   document.body.innerHTML = template.render({});

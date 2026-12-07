@@ -86,6 +86,27 @@ const renderCases = casesFile && !resultsFile ? [] : null;
 const includePairs = new Set();
 let includeCount = 0;
 
+function enumCases(args, props) {
+  return Object.entries(props).flatMap(([prop, definition]) => {
+    if (/__(?:image|video|logo)$/u.test(prop)) {
+      return Object.entries(definition.properties ?? {}).flatMap(
+        ([key, { enum: values = [] }]) =>
+          // Retain the case names used before media props were grouped.
+          values.map((value) => [
+            `${prop}__${key}`,
+            value,
+            { [prop]: { ...args[prop], [key]: value } },
+          ]),
+      );
+    }
+    return (definition.enum ?? []).map((value) => [
+      prop,
+      value,
+      { [prop]: value },
+    ]);
+  });
+}
+
 for (const [schemaFile, props] of schemas) {
   const name = basename(dirname(schemaFile));
   const args = argsFromSchema(props);
@@ -184,27 +205,25 @@ for (const [schemaFile, props] of schemas) {
       expect(markup).toMatchSnapshot();
     });
 
-    for (const [prop, { enum: values = [] }] of Object.entries(propsMap)) {
-      for (const value of values) {
-        const label = `${prop} = ${JSON.stringify(value)}`;
-        test(label, () => {
-          const markup = renderCase(
-            label,
-            { ...args, ...videoSources, [prop]: value },
-            true,
-          );
-          if (prop === 'container__intro__position') {
-            // The position can reorder the intro, but must preserve its markup.
-            const expected = normalize(template(fresh(args)));
-            const intro = expected.querySelector('.container__intro');
-            expect(intro).not.toBeNull();
-            if (value === 'after') intro.parentElement.append(intro);
-            expect(serializeMarkup(markup)).toBe(serializeMarkup(expected));
-          } else {
-            expect(markup).toMatchSnapshot();
-          }
-        });
-      }
+    for (const [prop, value, overrides] of enumCases(args, propsMap)) {
+      const label = `${prop} = ${JSON.stringify(value)}`;
+      test(label, () => {
+        const markup = renderCase(
+          label,
+          { ...args, ...videoSources, ...overrides },
+          true,
+        );
+        if (prop === 'container__intro__position') {
+          // The position can reorder the intro, but must preserve its markup.
+          const expected = normalize(template(fresh(args)));
+          const intro = expected.querySelector('.container__intro');
+          expect(intro).not.toBeNull();
+          if (value === 'after') intro.parentElement.append(intro);
+          expect(serializeMarkup(markup)).toBe(serializeMarkup(expected));
+        } else {
+          expect(markup).toMatchSnapshot();
+        }
+      });
     }
 
     test('CMS attributes', () => {
@@ -233,6 +252,18 @@ test('prop defaults and examples match their schemas', () => {
   const { count, issues } = checkProps.samples();
   expect(issues).toEqual([]);
   console.info(`Validated ${count} schema prop defaults and examples.`);
+});
+
+test('reports unknown image keys on included components', () => {
+  const issue = checkProps.include({
+    parent: 'test',
+    component: 'media-box',
+    context: { media_box__image: { scr: '/camera.png' } },
+  });
+
+  expect(issue).toContain(
+    'data/media_box__image must NOT have additional properties',
+  );
 });
 
 test('rejects a wrong type for a required prop passed by include', () => {

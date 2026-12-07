@@ -28,15 +28,18 @@ const {
 } = argsFromSchema(schema.props);
 const imageFixture = {
   hero__id: null,
-  hero__image__src: 'assets/images/example/hero.jpg',
-  hero__image__width: 1440,
-  hero__image__height: 650,
+  hero__image: {
+    ...fixture.hero__image,
+    src: 'assets/images/example/hero.jpg',
+    width: 1440,
+    height: 650,
+  },
 };
 const videoFixture = {
   hero__heading: 'A place to grow',
   hero__text: 'Visit the community garden and explore the seasonal displays.',
   hero__id: 'community-garden',
-  hero__video__poster: imageFixture.hero__image__src,
+  hero__video__poster: imageFixture.hero__image.src,
   hero__video__sources: [
     {
       src: 'https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4',

@@ -75,9 +75,11 @@ test('keeps media after the copy and forwards image candidates and alternative t
   const section = render({
     hero__media_alignment: 'left',
     hero__height: 'tall',
-    hero__image__src: '/workshop.jpg',
-    hero__image__srcset: '/workshop.jpg 640w',
-    hero__image__sizes: '(max-width: 767px) 100vw, 50vw',
+    hero__image: {
+      src: '/workshop.jpg',
+      srcset: '/workshop.jpg 640w',
+      sizes: '(max-width: 767px) 100vw, 50vw',
+    },
   });
   const panel = section.querySelector('.hero');
   expect(panel.dataset).toMatchObject({
@@ -95,8 +97,10 @@ test('keeps media after the copy and forwards image candidates and alternative t
   expect(image.getAttribute('fetchpriority')).toBe('high');
 
   const informative = render({
-    hero__image__src: '/workshop.jpg',
-    hero__image__alt: 'A workbench beside a wall of tools',
+    hero__image: {
+      src: '/workshop.jpg',
+      alt: 'A workbench beside a wall of tools',
+    },
   });
   expect(informative.querySelector('img').alt).toBe(
     'A workbench beside a wall of tools',
@@ -105,8 +109,7 @@ test('keeps media after the copy and forwards image candidates and alternative t
 
 test('uses the browser priority when the hero image priority is auto', () => {
   const section = render({
-    hero__image__src: '/workshop.jpg',
-    hero__image__fetchpriority: 'auto',
+    hero__image: { src: '/workshop.jpg', fetchpriority: 'auto' },
   });
 
   expect(section.querySelector('img').hasAttribute('fetchpriority')).toBe(
@@ -116,7 +119,7 @@ test('uses the browser priority when the hero image priority is auto', () => {
 
 test('supports composed media or a copy-only section', () => {
   const composed = render({
-    hero__image__src: '/workshop.jpg',
+    hero__image: { src: '/workshop.jpg' },
     hero__media_content: '<p class="custom-media">Studio floor plan</p>',
   });
   expect(composed.querySelector('.hero__media .custom-media')).not.toBeNull();
@@ -124,7 +127,7 @@ test('supports composed media or a copy-only section', () => {
 
   const copyOnly = render({
     hero__media_type: 'none',
-    hero__image__src: '/workshop.jpg',
+    hero__image: { src: '/workshop.jpg' },
   });
   expect(copyOnly.querySelector('h1')).not.toBeNull();
   expect(copyOnly.querySelector('.hero__media')).toBeNull();

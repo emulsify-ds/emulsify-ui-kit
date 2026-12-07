@@ -15,19 +15,7 @@
  # - media_box__subheading: Supporting text or a render array placed below the heading.
  # - media_box__text: Trusted rich text or a render array for the introduction.
  # - media_box__container__modifiers: BEM modifiers for the outer section wrapper.
- # - media_box__image__src: URL of the fallback image.
- # - media_box__image__alt: Describe the meaningful content or link purpose. Use an empty string for a decorative image.
- # - media_box__image__decorative: Use empty alternative text and render the image without a link.
- # - media_box__image__srcset: Comma-separated candidates and their widths or pixel densities.
- # - media_box__image__sizes: Browser slot sizes for width-based responsive candidates.
- # - media_box__image__sources: Ordered art-direction or format alternatives for a picture element.
- # - media_box__image__width: Intrinsic width of the fallback image in pixels.
- # - media_box__image__height: Intrinsic height of the fallback image in pixels.
- # - media_box__image__loading: Use eager for an image above the fold.
- # - media_box__image__fetchpriority: Optional browser fetch priority hint for the media box image.
- # - media_box__image__url: Relative or HTTP destination for an image that serves as a link.
- # - media_box__image__caption: Visible caption. A caption or credit creates a figure.
- # - media_box__image__credit: Visible attribution or copyright notice.
+ # - media_box__image: Image data forwarded to Image.
  # - media_box__video__type: Select HTML video sources or an embedded player.
  # - media_box__video__title: Accessible name describing the video.
  # - media_box__video__sources: Ordered HTML video source URLs and optional media types.
@@ -57,6 +45,7 @@
  #}
 
 {% set media_box__base_class = media_box__base_class|default('media-box') %}
+{% set image = media_box__image|default({}) %}
 {% set media_box__type = media_box__type == 'video' ? 'video' : 'image' %}
 {% set media_box__show_caption = media_box__show_caption is not same as(false) %}
 {% set media_box__show_copyright = media_box__show_copyright is not same as(false) %}
@@ -83,22 +72,22 @@
         video__credit: media_box__show_copyright ? media_box__video__credit|default(media_box__copyright) : null,
       }, with_context: false) }}
     {% else %}
-      {% set media_box__image__src = media_box__image__src|default(media_box__media)|default('') %}
-      {% if media_box__image__src %}
+      {% set image_src = image.src|default(media_box__media)|default('') %}
+      {% if image_src %}
         {{ include('emulsify-ui-kit:image', {
-          image__src: media_box__image__src,
-          image__alt: media_box__image__alt|default(''),
-          image__decorative: media_box__image__decorative is same as(true),
-          image__srcset: media_box__image__srcset|default(null),
-          image__sizes: media_box__image__sizes|default(null),
-          image__sources: media_box__image__sources|default([]),
-          image__width: media_box__image__width|default(null),
-          image__height: media_box__image__height|default(null),
-          image__loading: media_box__image__loading|default('lazy'),
-          image__fetchpriority: media_box__image__fetchpriority|default(null),
-          image__url: media_box__image__url|default(null),
-          image__caption: media_box__show_caption ? media_box__image__caption|default(media_box__caption) : null,
-          image__credit: media_box__show_copyright ? media_box__image__credit|default(media_box__copyright) : null,
+          image__src: image_src,
+          image__alt: image.alt|default(''),
+          image__decorative: image.decorative is same as(true),
+          image__srcset: image.srcset|default(null),
+          image__sizes: image.sizes|default(null),
+          image__sources: image.sources|default([]),
+          image__width: image.width|default(null),
+          image__height: image.height|default(null),
+          image__loading: image.loading|default('lazy'),
+          image__fetchpriority: image.fetchpriority|default(null),
+          image__url: image.url|default(null),
+          image__caption: media_box__show_caption ? image.caption|default(media_box__caption) : null,
+          image__credit: media_box__show_copyright ? image.credit|default(media_box__copyright) : null,
         }, with_context: false) }}
       {% endif %}
     {% endif %}

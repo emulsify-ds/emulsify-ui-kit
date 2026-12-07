@@ -88,7 +88,7 @@ test('presents the quote then the name and subtitle in a caption', () => {
 test('omits the caption and avatar when there is no attribution', () => {
   const figure = renderPullQuote({
     pull_quote__name: ' ',
-    pull_quote__image__src: imageSrc,
+    pull_quote__image: { src: imageSrc },
   }).querySelector('figure');
 
   expect(figure.querySelector('figcaption, img')).toBeNull();
@@ -116,7 +116,7 @@ test('falls back to a quote mark and an avatar for unknown options', () => {
     pull_quote__name: 'Dana Whitfield',
     pull_quote__style: 'unknown',
     pull_quote__image_layout: 'unknown',
-    pull_quote__image__src: imageSrc,
+    pull_quote__image: { src: imageSrc },
   }).querySelector('figure');
 
   expect(figure.dataset.pullQuoteStyle).toBe('quote-mark');
@@ -129,8 +129,7 @@ test('falls back to a quote mark and an avatar for unknown options', () => {
 test('places a portrait before the quote, including without a caption', () => {
   const figure = renderPullQuote({
     pull_quote__image_layout: 'portrait',
-    pull_quote__image__src: imageSrc,
-    pull_quote__image__alt: 'Dana in the workshop',
+    pull_quote__image: { src: imageSrc, alt: 'Dana in the workshop' },
   }).querySelector('figure');
 
   expect(figure.dataset.pullQuoteImage).toBe('portrait');
@@ -151,8 +150,7 @@ test.each([
   const image = renderPullQuote({
     pull_quote__name: 'Dana Whitfield',
     pull_quote__image_layout: layout,
-    pull_quote__image__src: imageSrc,
-    pull_quote__image__srcset: imageSrc + ' 300w',
+    pull_quote__image: { src: imageSrc, srcset: imageSrc + ' 300w' },
   }).querySelector('img');
 
   expect(image.getAttribute('sizes')).toBe(sizes);
@@ -164,7 +162,7 @@ test('uses the slots and retains the avatar beside custom attribution', () => {
     pull_quote__name: 'Fallback name',
     pull_quote__subtitle: 'Fallback subtitle',
     pull_quote__attribution_content: '<cite>Rendered work title</cite>',
-    pull_quote__image__src: imageSrc,
+    pull_quote__image: { src: imageSrc },
     pull_quote__image_content:
       '<picture><img src="/portrait.webp" alt=""></picture>',
   }).querySelector('figure');

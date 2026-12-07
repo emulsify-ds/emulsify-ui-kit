@@ -47,11 +47,13 @@
       hero__width: 'wide',
       hero__theme: 'blue-plate',
       hero__theme__variation: themeVariation|default('light'),
-      hero__image__src: 'assets/images/example/gallery/caribbean.webp',
-      hero__image__alt: 'Turquoise Caribbean waters and islands seen through the space station’s cupola',
-      hero__image__width: 1600,
-      hero__image__height: 1067,
-      hero__image__credit: image_credit,
+      hero__image: {
+        src: 'assets/images/example/gallery/caribbean.webp',
+        alt: 'Turquoise Caribbean waters and islands seen through the space station’s cupola',
+        width: 1600,
+        height: 1067,
+        credit: image_credit,
+      },
     }, with_context: false) }}
 
     {{ include('emulsify-ui-kit:jump-menu', {
@@ -73,11 +75,13 @@
         text_with_media__spacing: 'two',
         text_with_media__media_alignment: loop.index is odd ? 'left' : 'right',
         text_with_media__attributes: { 'data-jump-menu-label': location.title, tabindex: '-1' },
-        text_with_media__image__src: 'assets/images/example/gallery/' ~ location.id ~ '.webp',
-        text_with_media__image__alt: location.alt,
-        text_with_media__image__width: 1600,
-        text_with_media__image__height: location.height,
-        text_with_media__image__credit: image_credit,
+        text_with_media__image: {
+          src: 'assets/images/example/gallery/' ~ location.id ~ '.webp',
+          alt: location.alt,
+          width: 1600,
+          height: location.height,
+          credit: image_credit,
+        },
       }, with_context: false) }}
     {% endfor %}
 

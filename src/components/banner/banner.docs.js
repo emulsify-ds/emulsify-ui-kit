@@ -36,7 +36,7 @@ Pass trusted rich text in \`banner__text\` for Text formatting. Supply the media
 
 ## Variants
 
-Set \`banner__style\` to \`color-block\` (the default) or \`overlay\`. Overlay requires an image with a valid \`banner__image__src\` or a native video with a valid source in \`banner__video__sources\`. Banner uses Color Block for custom media, no media, or media without a valid source.
+Set \`banner__style\` to \`color-block\` (the default) or \`overlay\`. Overlay requires an image with a valid \`banner__image.src\` or a native video with a valid source in \`banner__video__sources\`. Banner uses Color Block for custom media, no media, or media without a valid source.
 
 Set \`banner__media_type\` to \`image\`, \`video\`, or \`none\`. Image is the default. The media slot takes priority over the selected type. For Color Block video, set \`banner__video__show_placeholder\` to show a play overlay with artwork from its poster when available. Overlay plays the native video as a muted, looping background and uses its poster while the video is unavailable.
 
@@ -79,8 +79,10 @@ Render \`banner\` with the consuming theme's SDC prefix. Supply \`banner__ctas\`
   banner__attributes: attributes.toArray(),
   banner__heading: banner_title,
   banner__media_type: 'image',
-  banner__image__src: banner_image_url,
-  banner__image__alt: banner_image_alt,
+  banner__image: {
+    src: banner_image_url,
+    alt: banner_image_alt,
+  },
   banner__ctas: [{ content: 'View event details'|t, url: event_url }],
 }, with_context: false) }}
 \`\`\`
@@ -93,8 +95,10 @@ Map a post title, image, and destination to props. Set the media type to video f
 {{ include('emulsify-ui-kit:banner', {
   banner__heading: post.title,
   banner__media_type: 'image',
-  banner__image__src: post.thumbnail.src,
-  banner__image__alt: post.thumbnail.alt,
+  banner__image: {
+    src: post.thumbnail.src,
+    alt: post.thumbnail.alt,
+  },
   banner__ctas: [{ content: __('View event details', 'textdomain'), url: post.link }],
 }, with_context: false) }}
 \`\`\`
@@ -109,7 +113,7 @@ ${componentStyling('banner')}
 
 ## Changes from 1.x
 
-Use \`banner__heading_level\` and \`banner__ctas\`, and migrate media and caption overrides to \`banner__media_content\` and \`banner__media_caption_content\`. Set \`banner__media_type: 'video'\` when passing \`banner__video__sources\`. Image is the default media type and uses \`banner__image__src\`. Color Block is the default layout. Use \`banner__alignment\` for copy and Overlay panel alignment. Color Block uses a fixed media position. Set spacing to \`one\` and texture to \`none\` to match the previous 2.0 prerelease spacing and texture. Two actions now use the stacked link treatment.
+Use \`banner__heading_level\` and \`banner__ctas\`, and migrate media and caption overrides to \`banner__media_content\` and \`banner__media_caption_content\`. Set \`banner__media_type: 'video'\` when passing \`banner__video__sources\`. Image is the default media type and uses \`banner__image.src\`. Color Block is the default layout. Use \`banner__alignment\` for copy and Overlay panel alignment. Color Block uses a fixed media position. Set spacing to \`one\` and texture to \`none\` to match the previous 2.0 prerelease spacing and texture. Two actions now use the stacked link treatment.
 `,
   },
 };
