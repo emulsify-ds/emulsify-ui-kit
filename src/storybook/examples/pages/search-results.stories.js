@@ -4,6 +4,7 @@
 
 import { renderTwig } from '@emulsify/core/storybook';
 import template from './search-results.twig';
+import { pageDocs } from './pages.docs.js';
 import {
   loadPageIcons,
   pageArgs,
@@ -16,6 +17,20 @@ export default {
   tags: ['autodocs'],
   parameters: {
     ...pageParameters,
+    docs: pageDocs(
+      'A museum search with a labelled search field, a result count, and a list of result teasers. The example shows the first page of a search for aurora.',
+      [
+        'header',
+        'page-title',
+        'search',
+        'text',
+        'teaser',
+        'pager',
+        'footer',
+        'container',
+        'grid',
+      ],
+    ),
   },
   args: pageArgs,
   argTypes: pageArgTypes,

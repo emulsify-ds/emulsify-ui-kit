@@ -6,6 +6,7 @@ import { renderTwig } from '@emulsify/core/storybook';
 import '../../../components/back-to-top/back-to-top.js';
 import '../../../components/navigation/jump-menu/jump-menu.js';
 import template from './documentation-page.twig';
+import { pageDocs } from './pages.docs.js';
 import {
   loadPageIcons,
   pageArgs,
@@ -18,6 +19,21 @@ export default {
   tags: ['autodocs'],
   parameters: {
     ...pageParameters,
+    docs: pageDocs(
+      'A reference article with a breadcrumb trail, links to related pages, a jump list for the article headings, and a Back to Top link.',
+      [
+        'header',
+        'page-title',
+        'breadcrumbs',
+        'section',
+        'jump-menu',
+        'text',
+        'back-to-top',
+        'footer',
+        'container',
+        'grid',
+      ],
+    ),
     percy: { waitForSelector: '.js-jump-menu[data-jump-menu-ready="true"]' },
   },
   args: pageArgs,

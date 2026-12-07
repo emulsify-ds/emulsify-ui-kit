@@ -5,6 +5,7 @@
 import { renderTwig } from '@emulsify/core/storybook';
 import '../../../components/navigation/jump-menu/jump-menu.js';
 import template from './locations-page.twig';
+import { pageDocs } from './pages.docs.js';
 import {
   loadPageIcons,
   pageArgs,
@@ -17,6 +18,18 @@ export default {
   tags: ['autodocs'],
   parameters: {
     ...pageParameters,
+    docs: pageDocs(
+      'A Hero introduces four photographed landscapes. A sticky Jump Menu follows the section in view, and a Callout gives readers a next step.',
+      [
+        'header',
+        'hero',
+        'jump-menu',
+        'text-with-media',
+        'callout',
+        'footer',
+        'container',
+      ],
+    ),
     percy: { waitForSelector: '.js-jump-menu[data-jump-menu-ready="true"]' },
   },
   args: pageArgs,
