@@ -75,6 +75,70 @@ const componentStatuses = ['experimental', 'stable', 'deprecated', 'obsolete'];
 const minorTitleWords = new Set(
   'a an and as at but by for in of on or so the to with'.split(' '),
 );
+const booleanPropNames = new Set([
+  // HTML or ARIA attributes and attribute tokens.
+  'autofocus',
+  'autoplay',
+  'checked',
+  'current',
+  'default',
+  'disabled',
+  'expanded',
+  'loop',
+  'multiple',
+  'muted',
+  'no_download',
+  'open',
+  'readonly',
+  'required',
+  'selected',
+  // Adjectives for roles or states, including adjacent pager ellipses.
+  'background',
+  'decorative',
+  'dismissible',
+  'next',
+  'previous',
+  'searchable',
+  'sticky',
+  // Verbs that enable a behavior.
+  'animate',
+  'close_on_escape',
+  'collapse_menu',
+  'collapse_submenus',
+  'open_in_new_tab',
+  'scroll_overflow',
+]);
+// These props are renamed by the next commit.
+const pendingBooleanProps = new Set([
+  'accordion__bg_color',
+  'announcement__bg_color',
+  'banner__bg_color',
+  'base__disclosures',
+  'base__scroll',
+  'base__toggle',
+  'callout__bg_color',
+  'code__copy',
+  'container__bg_color',
+  'container__intro__after',
+  'cta__new_tab',
+  'detail_list__bg_color',
+  'embed__bg_color',
+  'error_summary__focus',
+  'form_input__value',
+  'gallery__bg_color',
+  'hero__bg_color',
+  'link_group__bg_color',
+  'media_box__bg_color',
+  'page_title__bg_color',
+  'process_list__bg_color',
+  'pull_quote__bg_color',
+  'resource_list__bg_color',
+  'slider__bg_color',
+  'stats_group__bg_color',
+  'tabs__bg_color',
+  'text__bg_color',
+  'text_with_media__bg_color',
+]);
 
 const isMapping = (value) =>
   value !== null && typeof value === 'object' && !Array.isArray(value);
@@ -159,6 +223,45 @@ function checkBehaviorLibraries(schema, issue) {
   }
 }
 
+function schemaBranches(schema) {
+  return [schema.anyOf, schema.oneOf, schema.allOf]
+    .filter(Array.isArray)
+    .flat();
+}
+
+function booleanCheckTypes(schema) {
+  if (!isMapping(schema)) return [];
+  if (schema.type) return [schema.type].flat();
+  const values = Object.hasOwn(schema, 'const') ? [schema.const] : schema.enum;
+  if (Array.isArray(values)) {
+    return values.map((value) => (value === null ? 'null' : typeof value));
+  }
+  return schemaBranches(schema).flatMap(booleanCheckTypes);
+}
+
+function checkBooleanProps(schema, parent, issue) {
+  if (!isMapping(schema)) return;
+  for (const [name, definition] of Object.entries(schema.properties ?? {})) {
+    const path = parent ? `${parent}.${name}` : name;
+    const types = booleanCheckTypes(definition);
+    const suffix = name.split('__').at(-1);
+    if (types.includes('boolean') && !pendingBooleanProps.has(path)) {
+      if (
+        !/^show_[a-z][a-z0-9_]*$/.test(suffix) &&
+        !booleanPropNames.has(suffix)
+      )
+        issue(`${path} must name what true does`);
+      if (types.some((type) => type !== 'boolean' && type !== 'null'))
+        issue(`${path} must not mix boolean with another non-null type`);
+    }
+    checkBooleanProps(definition, path, issue);
+  }
+  for (const item of [schema.items].flat())
+    checkBooleanProps(item, `${parent}[]`, issue);
+  for (const branch of schemaBranches(schema))
+    checkBooleanProps(branch, parent, issue);
+}
+
 function checkSchema(source, block, file, issue, needsBehaviorLibraries) {
   let schema;
   const empty = { props: [], slots: [] };
@@ -185,6 +288,7 @@ function checkSchema(source, block, file, issue, needsBehaviorLibraries) {
   }
   if (!isMapping(props)) issue('props.properties must be a mapping');
   if (!isMapping(slots)) issue('slots must be a mapping');
+  checkBooleanProps(schema.props, '', issue);
   checkBaseClass(isMapping(props) ? props : {}, block, issue);
   for (const [name, definition] of Object.entries(
     isMapping(props) ? props : {},
@@ -978,6 +1082,34 @@ for (const directory of layoutDirectories) {
 
 test('global component contract', () => {
   assertNoIssues(checkGlobals(schemas, componentDirectories));
+});
+
+test('boolean prop checks include nested properties and mixed types', () => {
+  const issues = [];
+  checkBooleanProps(
+    {
+      properties: {
+        example__items: {
+          items: {
+            properties: {
+              checked: { type: ['boolean', 'null'] },
+              show_info: { enum: [true, null] },
+              tint: { type: 'boolean' },
+              show_caption: {
+                allOf: [{ anyOf: [{ type: 'boolean' }, { type: 'string' }] }],
+              },
+            },
+          },
+        },
+      },
+    },
+    '',
+    (message) => issues.push(message),
+  );
+  assert.deepEqual(issues, [
+    'example__items[].tint must name what true does',
+    'example__items[].show_caption must not mix boolean with another non-null type',
+  ]);
 });
 
 test('optional component and layout props accept null', () => {

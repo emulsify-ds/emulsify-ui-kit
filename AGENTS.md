@@ -240,6 +240,15 @@ Define one map per element directly above its tag, including inside loops. Set `
 
 Every optional prop in a component or layout schema accepts `null`. Include `null` in an optional prop's `enum` as well as its type. The component contract checks this across both kinds of schema.
 
+Name each boolean prop for what `true` does. Use one of these forms.
+
+- Use the HTML or ARIA attribute or attribute token it mirrors, such as `open`, `required`, `expanded`, `autofocus`, or `no_download`.
+- Use `show_<part>` for a part it adds or a surface it paints, such as `show_heading`, `show_caption`, or `show_background`.
+- Use an adjective for a role or state, such as `decorative`, `dismissible`, `searchable`, or `sticky`. A noun used as an adjective can name a role, as `background` does in `hero__video__background`.
+- Use a verb phrase for a behavior it enables, such as `animate`, `close_on_escape`, `open_in_new_tab`, or `collapse_submenus`.
+
+Use an enum for a choice between named options such as position. Reserve names that read as colors, sizes, or URLs for their corresponding types. A boolean prop may also accept `null`. Keep other value types in separate props. The contract checks the names and types in both schema kinds, including nested props.
+
 | Props or slot | Use |
 | --- | --- |
 | `<block>__ctas` | Render up to two `{ content, url, icon?, icon_position? }` items with `cta`. Map `content` to `cta__text` and forward the other item keys to their `cta__*` props. |

@@ -66,6 +66,8 @@ For content previews that used Card in 1.x, choose Teaser's `card` style. [Migra
 
 Use a snake_case block prefix so required inputs, attributes, and slots remain scoped to the component.
 
+Name a boolean for what `true` does. Mirror an HTML or ARIA attribute or token, use `show_<part>` to add a part or paint a surface, use an adjective for a role or state, or use a verb phrase for a behavior. Use an enum for choices such as position. Keep booleans and other value types in separate props. [Shared prop contracts](../AGENTS.md#shared-prop-contracts)
+
 | Contract | Use |
 | --- | --- |
 | `<block>__heading`, `<block>__heading_level` | Supply the heading text and a semantic level, normally 2–6 for sections within a page. |
