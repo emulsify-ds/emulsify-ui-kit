@@ -134,27 +134,27 @@ test('forwards section settings and renders up to two links', () => {
 test('forwards the native video source, text track, poster, labels, and credits', () => {
   const section = render({
     text_with_media__media_type: 'video',
-    text_with_media__video__title: 'Filming an interview',
-    text_with_media__video__sources: [
-      { src: '/interview.mp4', type: 'video/mp4' },
-    ],
-    text_with_media__video__tracks: [
-      {
-        src: '/interview.en.vtt',
-        kind: 'captions',
-        srclang: 'en',
-        label: 'English',
-        default: true,
-      },
-    ],
-    text_with_media__video__poster: '/interview-poster.png',
-    text_with_media__video__autoplay: true,
-    text_with_media__video__loop: true,
-    text_with_media__video__caption: 'A camera operator records a speaker.',
-    text_with_media__video__credit: 'Workshop team',
-    text_with_media__video__unsupported_text: 'Video playback is unavailable.',
-    text_with_media__video__play_label: 'Play interview',
-    text_with_media__video__pause_label: 'Pause interview',
+    text_with_media__video: {
+      title: 'Filming an interview',
+      sources: [{ src: '/interview.mp4', type: 'video/mp4' }],
+      tracks: [
+        {
+          src: '/interview.en.vtt',
+          kind: 'captions',
+          srclang: 'en',
+          label: 'English',
+          default: true,
+        },
+      ],
+      poster: '/interview-poster.png',
+      autoplay: true,
+      loop: true,
+      caption: 'A camera operator records a speaker.',
+      credit: 'Workshop team',
+      unsupported_text: 'Video playback is unavailable.',
+      play_label: 'Play interview',
+      pause_label: 'Pause interview',
+    },
   });
   const media = section.querySelector('.text-with-media__media');
   const video = media.querySelector('video');
@@ -195,10 +195,12 @@ test('forwards the native video source, text track, poster, labels, and credits'
 test('forwards embed settings and supplies the fallback video title', () => {
   const section = render({
     text_with_media__media_type: 'video',
-    text_with_media__video__type: 'embed',
-    text_with_media__video__title: ' ',
-    text_with_media__video__embed_url: '/player/interview',
-    text_with_media__video__aspect_ratio: '4:3',
+    text_with_media__video: {
+      type: 'embed',
+      title: ' ',
+      embed_url: '/player/interview',
+      aspect_ratio: '4:3',
+    },
   });
   const iframe = section.querySelector('.text-with-media__media iframe');
   expect(iframe.getAttribute('src')).toBe('/player/interview');
@@ -211,7 +213,9 @@ test.each(['image', 'video'])(
   (type) => {
     const section = render({
       text_with_media__media_type: type,
-      text_with_media__video__sources: [{ src: '/interview.mp4' }],
+      text_with_media__video: {
+        sources: [{ src: '/interview.mp4' }],
+      },
       text_with_media__media_content: '<div>Composed media</div>',
     });
 

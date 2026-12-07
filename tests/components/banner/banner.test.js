@@ -138,7 +138,9 @@ test.each(['left', 'center', 'right'])(
         srcset: '/workshop.jpg 847w',
         sizes: '66vw',
       },
-      banner__video__sources: [{ src: '/tour.mp4' }],
+      banner__video: {
+        sources: [{ src: '/tour.mp4' }],
+      },
       banner__alignment: alignment,
     });
     const banner = section.querySelector('.banner');
@@ -165,7 +167,9 @@ test('defaults to the image even when video sources are present', () => {
       srcset: '/workshop.jpg 847w',
       fetchpriority: 'low',
     },
-    banner__video__sources: [{ src: '/tour.mp4' }],
+    banner__video: {
+      sources: [{ src: '/tour.mp4' }],
+    },
   });
 
   expect(section.querySelector('.banner__media img').sizes).toBe('100vw');
@@ -203,10 +207,12 @@ test('renders a muted, looping Overlay video with motion-aware playback controls
   const section = renderBanner({
     banner__style: 'overlay',
     banner__media_type: 'video',
-    banner__video__sources: [{ src: '/tour.mp4' }],
-    banner__video__tracks: [{ src: '/captions.vtt' }],
-    banner__video__poster: '/preview.jpg',
-    banner__video__show_placeholder: true,
+    banner__video: {
+      sources: [{ src: '/tour.mp4' }],
+      tracks: [{ src: '/captions.vtt' }],
+      poster: '/preview.jpg',
+      show_placeholder: true,
+    },
   });
   const backdrop = section.querySelector(':scope > .banner__background');
   const player = backdrop.querySelector('.js-video');
@@ -239,7 +245,9 @@ test.each([
     'an invalid video URL',
     {
       banner__media_type: 'video',
-      banner__video__sources: [{ src: 'ftp://example.test/tour.mp4' }],
+      banner__video: {
+        sources: [{ src: 'ftp://example.test/tour.mp4' }],
+      },
     },
   ],
   ['media slot', { banner__media_content: '<span>Composed media</span>' }],
@@ -254,16 +262,18 @@ test('renders the selected video with captions and manual playback', () => {
   const section = renderBanner({
     banner__media_type: 'video',
     banner__image: { src: '/workshop.jpg', decorative: true },
-    banner__video__title: 'A tour of the workshop',
-    banner__video__sources: [{ src: '/tour.mp4' }],
-    banner__video__tracks: [
-      {
-        src: '/captions.vtt',
-        kind: 'captions',
-        srclang: 'en',
-        label: 'English',
-      },
-    ],
+    banner__video: {
+      title: 'A tour of the workshop',
+      sources: [{ src: '/tour.mp4' }],
+      tracks: [
+        {
+          src: '/captions.vtt',
+          kind: 'captions',
+          srclang: 'en',
+          label: 'English',
+        },
+      ],
+    },
   });
   const video = section.querySelector('video');
 
@@ -280,10 +290,12 @@ test('renders the selected video with captions and manual playback', () => {
 test('forwards the video play label and placeholder flag', () => {
   const section = renderBanner({
     banner__media_type: 'video',
-    banner__video__sources: [{ src: '/tour.mp4' }],
-    banner__video__poster: '/preview.jpg',
-    banner__video__show_placeholder: true,
-    banner__video__play_label: 'Play the library tour',
+    banner__video: {
+      sources: [{ src: '/tour.mp4' }],
+      poster: '/preview.jpg',
+      show_placeholder: true,
+      play_label: 'Play the library tour',
+    },
   });
   const placeholder = section.querySelector('.js-video__placeholder');
 
@@ -300,7 +312,9 @@ test('renders no media when the selected type is none', () => {
   const section = renderBanner({
     banner__media_type: 'none',
     banner__image: { src: '/workshop.jpg', decorative: true },
-    banner__video__sources: [{ src: '/tour.mp4' }],
+    banner__video: {
+      sources: [{ src: '/tour.mp4' }],
+    },
     banner__media_caption_content: 'Equipment in the library studio.',
   });
 
@@ -313,7 +327,9 @@ test.each(['image', 'video', 'none'])(
     const section = renderBanner({
       banner__media_type: type,
       banner__image: { src: '/workshop.jpg', decorative: true },
-      banner__video__sources: [{ src: '/tour.mp4' }],
+      banner__video: {
+        sources: [{ src: '/tour.mp4' }],
+      },
       banner__media_content:
         '<img src="/equipment.jpg" alt="Studio equipment">',
       banner__media_caption_content: 'Equipment in the library studio.',

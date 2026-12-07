@@ -63,7 +63,7 @@ Pass slot variables by name when including this component (\`hero__media_content
 
 In a Drupal template, pass the CMS attributes as \`hero__attributes: attributes.toArray()\` and isolate the component's context.
 
-Pass a page-unique ID for the section anchor and the heading relationship. Map Image and Video props explicitly or pass rendered content through the media slot. Attach the Video behavior and Drupal once for enhanced background playback.
+Pass a page-unique ID for the section anchor and the heading relationship. Pass media data in \`hero__image\` or \`hero__video\`. The media slot accepts rendered content. Set \`hero__video.background\` for decorative background footage. Supply a title for informative video or omit the title key when relying on the Hero fallback label. Attach the Video behavior and Drupal once for enhanced background playback.
 
 \`\`\`twig
 {{ include('emulsify-ui-kit:hero', {

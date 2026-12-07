@@ -23,7 +23,7 @@ const {
   hero__media_type,
   hero__media_alignment,
   hero__ctas: actions,
-  hero__video__background,
+  hero__video: video,
   ...fixture
 } = argsFromSchema(schema.props);
 const imageFixture = {
@@ -39,22 +39,24 @@ const videoFixture = {
   hero__heading: 'A place to grow',
   hero__text: 'Visit the community garden and explore the seasonal displays.',
   hero__id: 'community-garden',
-  hero__video__poster: imageFixture.hero__image.src,
-  hero__video__sources: [
-    {
-      src: 'https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4',
-      type: 'video/mp4',
-    },
-  ],
-  hero__video__tracks: [
-    {
-      src: 'assets/video/flower.en.vtt',
-      kind: 'captions',
-      srclang: 'en',
-      label: 'English',
-      default: true,
-    },
-  ],
+  hero__video: {
+    poster: imageFixture.hero__image.src,
+    sources: [
+      {
+        src: 'https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4',
+        type: 'video/mp4',
+      },
+    ],
+    tracks: [
+      {
+        src: 'assets/video/flower.en.vtt',
+        kind: 'captions',
+        srclang: 'en',
+        label: 'English',
+        default: true,
+      },
+    ],
+  },
 };
 const copyFixture = {
   hero__heading: 'Find your next project',
@@ -83,7 +85,7 @@ export default {
             hero__media_type: 'video',
             hero__height: 'tall',
             hero__media_alignment: 'left',
-            hero__video__background: true,
+            videoBackground: true,
             showSecondaryCta: false,
             themeVariation: 'dark',
           },
@@ -102,6 +104,7 @@ export default {
       themeVariation,
       showPrimaryCta,
       showSecondaryCta,
+      videoBackground,
       ...args
     }) =>
       template({
@@ -111,6 +114,11 @@ export default {
         hero__width: width,
         hero__theme: theme,
         hero__theme__variation: themeVariation,
+        hero__video: {
+          ...video,
+          ...videoFixture.hero__video,
+          background: videoBackground,
+        },
         hero__show_background: true,
         hero__ctas: showPrimaryCta
           ? (args.hero__media_type === 'video' ? videoActions : actions).slice(
@@ -128,7 +136,7 @@ export default {
     hero__media_type,
     showPrimaryCta: true,
     showSecondaryCta: true,
-    hero__video__background,
+    videoBackground: video?.background ?? false,
   },
   argTypes: {
     ...widthControls.argTypes,
@@ -166,7 +174,7 @@ export default {
       if: { arg: 'showPrimaryCta', truthy: true },
       table: { category: 'Content' },
     },
-    hero__video__background: {
+    videoBackground: {
       name: 'Background Video',
       control: 'boolean',
       if: { arg: 'hero__media_type', eq: 'video' },

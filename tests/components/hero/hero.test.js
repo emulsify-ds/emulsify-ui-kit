@@ -136,9 +136,11 @@ test('supports composed media or a copy-only section', () => {
 test('allows enhanced background playback without a native autoplay attribute', () => {
   const section = render({
     hero__media_type: 'video',
-    hero__video__background: true,
-    hero__video__sources: [{ src: '/ambient.mp4', type: 'video/mp4' }],
-    hero__video__poster: '/ambient.jpg',
+    hero__video: {
+      background: true,
+      sources: [{ src: '/ambient.mp4', type: 'video/mp4' }],
+      poster: '/ambient.jpg',
+    },
   });
   const player = section.querySelector('[data-video-autoplay="true"]');
   const video = player.querySelector('video');
@@ -156,9 +158,11 @@ test('allows enhanced background playback without a native autoplay attribute', 
 test('keeps informative video paused with native controls and forwards text tracks', () => {
   const section = render({
     hero__media_type: 'video',
-    hero__video__title: 'Tour the studio',
-    hero__video__sources: [{ src: '/tour.mp4' }],
-    hero__video__tracks: [{ src: '/tour-captions.vtt', srclang: 'en' }],
+    hero__video: {
+      title: 'Tour the studio',
+      sources: [{ src: '/tour.mp4' }],
+      tracks: [{ src: '/tour-captions.vtt', srclang: 'en' }],
+    },
   });
   const video = section.querySelector('video');
   expect(video.getAttribute('aria-label')).toBe('Tour the studio');

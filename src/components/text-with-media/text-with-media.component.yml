@@ -153,110 +153,135 @@ props:
           description: Visible attribution or copyright notice. A shown caption or credit creates a figure.
           default: null
           examples: ['UI Kit example image']
-    text_with_media__video__type:
-      type: [string, 'null']
-      title: Player
-      description: Select HTML video sources or an embedded player.
-      enum: [html5, embed, null]
-      default: html5
-    text_with_media__video__title:
-      type: [string, 'null']
-      title: Video title
-      description: Accessible name describing the video.
-      default: 'Video player'
-      examples: ['A bee on a flower']
-    text_with_media__video__sources:
-      type: [array, 'null']
-      title: Video sources
-      description: Ordered HTML video source URLs and optional media types.
-      default: []
+    text_with_media__video:
+      type: [object, 'null']
+      title: Video
+      description: Video data forwarded to Video.
+      default: null
+      additionalProperties: false
       examples:
-        - - src: https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4
-            type: video/mp4
-      items:
-        type: object
-        required: [src]
-        properties:
-          src:
-            type: string
-          type:
-            type: [string, 'null']
-    text_with_media__video__tracks:
-      type: [array, 'null']
-      title: Text tracks
-      description: WebVTT captions, subtitles, descriptions, chapters, or metadata.
-      default: []
-      examples:
-        - - src: assets/video/flower.en.vtt
-            kind: captions
-            srclang: en
-            label: English
-            default: true
-      items:
-        type: object
-        required: [src]
-        properties:
-          src:
-            type: string
-          kind:
-            enum: [captions, subtitles, descriptions, chapters, metadata, null]
-          srclang:
-            type: [string, 'null']
-          label:
-            type: [string, 'null']
-          default:
-            type: [boolean, 'null']
-    text_with_media__video__poster:
-      type: [string, 'null']
-      title: Poster URL
-      description: Native poster image to show before a video plays.
-      default: null
-    text_with_media__video__embed_url:
-      type: [string, 'null']
-      title: Embed URL
-      description: Relative or HTTP URL for a trusted video player.
-      default: null
-    text_with_media__video__aspect_ratio:
-      type: [string, 'null']
-      title: Video aspect ratio
-      description: Width-to-height ratio for the native or embedded player.
-      enum: ['16:9', '4:3', '1:1', '9:16', null]
-      default: '16:9'
-    text_with_media__video__autoplay:
-      type: [boolean, 'null']
-      title: Background playback
-      description: Play muted HTML video when the viewer allows automatic motion.
-      default: false
-    text_with_media__video__loop:
-      type: [boolean, 'null']
-      title: Loop
-      description: Restart native playback at the end of the video.
-      default: false
-    text_with_media__video__caption:
-      type: [string, 'null']
-      title: Caption
-      description: Visible caption below the player. A caption or credit creates a figure.
-      default: null
-    text_with_media__video__credit:
-      type: [string, 'null']
-      title: Credit
-      description: Visible attribution or copyright notice.
-      default: null
-    text_with_media__video__unsupported_text:
-      type: [string, 'null']
-      title: Video support message
-      description: Text for browsers without a video player.
-      default: 'Your browser does not support HTML video.'
-    text_with_media__video__play_label:
-      type: [string, 'null']
-      title: Play label
-      description: Text on the video play control.
-      default: 'Play video'
-    text_with_media__video__pause_label:
-      type: [string, 'null']
-      title: Pause label
-      description: Text on the video pause control.
-      default: 'Pause video'
+        - title: A bee on a flower
+          sources:
+            - src: https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4
+              type: video/mp4
+          tracks:
+            - src: assets/video/flower.en.vtt
+              kind: captions
+              srclang: en
+              label: English
+              default: true
+      properties:
+        type:
+          type: [string, 'null']
+          title: Player
+          description: Select HTML video sources or an embedded player.
+          enum: [embed, html5, null]
+          default: html5
+        title:
+          type: string
+          title: Title
+          description: Accessible name describing the video.
+          minLength: 1
+          examples: ['A sample video']
+          default: 'Video player'
+        sources:
+          type: [array, 'null']
+          title: Video sources
+          description: Ordered HTML video source URLs and optional media types.
+          default: []
+          examples:
+            - - src: https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4
+                type: video/mp4
+              - src: https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.webm
+                type: video/webm
+          items:
+            type: object
+            required: [src]
+            properties:
+              src:
+                type: string
+              type:
+                type: [string, 'null']
+        tracks:
+          type: [array, 'null']
+          title: Text tracks
+          description: WebVTT captions, subtitles, descriptions, chapters, or metadata.
+          default: []
+          examples:
+            - - src: assets/video/flower.en.vtt
+                kind: captions
+                srclang: en
+                label: English
+                default: true
+          items:
+            type: object
+            required: [src]
+            properties:
+              src:
+                type: string
+              kind:
+                enum:
+                  [captions, subtitles, descriptions, chapters, metadata, null]
+              srclang:
+                type: [string, 'null']
+              label:
+                type: [string, 'null']
+              default:
+                type: [boolean, 'null']
+        poster:
+          type: [string, 'null']
+          title: Poster URL
+          description: Native poster image to show before a video plays.
+          default: null
+        embed_url:
+          type: [string, 'null']
+          title: Embed URL
+          description: Relative or HTTP URL for a trusted video player.
+          default: null
+          examples: ['https://www.youtube-nocookie.com/embed/YRnVnlhjOBs']
+        aspect_ratio:
+          type: [string, 'null']
+          title: Aspect ratio
+          description: Width-to-height ratio of the native or embedded player.
+          enum: ['16:9', '4:3', '1:1', '9:16', null]
+          default: '16:9'
+        autoplay:
+          type: [boolean, 'null']
+          title: Background playback
+          description: Play muted HTML video when the viewer allows automatic motion.
+          default: false
+        loop:
+          type: [boolean, 'null']
+          title: Loop
+          description: Restart native playback at the end of the video.
+          default: false
+        caption:
+          type: [string, 'null']
+          title: Caption
+          description: Visible caption below the player. A shown caption or credit creates a figure.
+          default: null
+          examples: ['A sample clip for the Video component.']
+        credit:
+          type: [string, 'null']
+          title: Credit
+          description: Visible attribution or copyright notice. A shown caption or credit creates a figure.
+          default: null
+          examples: ['UI Kit video example']
+        unsupported_text:
+          type: [string, 'null']
+          title: Video support message
+          description: Text for browsers without a video player.
+          default: 'Your browser does not support HTML video.'
+        play_label:
+          type: [string, 'null']
+          title: Play label
+          description: Accessible name of the placeholder play button and paused background toggle.
+          default: 'Play video'
+        pause_label:
+          type: [string, 'null']
+          title: Pause label
+          description: Accessible name of the playing background toggle.
+          default: 'Pause video'
     text_with_media__width:
       type: [string, 'null']
       title: Container width

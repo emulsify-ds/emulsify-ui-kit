@@ -118,27 +118,29 @@ const photos = [
 ];
 const flowerVideo = {
   media_box__type: 'video',
-  media_box__video__title: 'A bee approaching a flower',
-  media_box__video__caption: 'A bee moves over the petals of a flower.',
-  media_box__video__sources: [
-    {
-      src: 'https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4',
-      type: 'video/mp4',
-    },
-    {
-      src: 'https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.webm',
-      type: 'video/webm',
-    },
-  ],
-  media_box__video__tracks: [
-    {
-      src: './assets/video/flower.en.vtt',
-      kind: 'captions',
-      srclang: 'en',
-      label: 'English',
-      default: true,
-    },
-  ],
+  media_box__video: {
+    title: 'A bee approaching a flower',
+    caption: 'A bee moves over the petals of a flower.',
+    sources: [
+      {
+        src: 'https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4',
+        type: 'video/mp4',
+      },
+      {
+        src: 'https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.webm',
+        type: 'video/webm',
+      },
+    ],
+    tracks: [
+      {
+        src: './assets/video/flower.en.vtt',
+        kind: 'captions',
+        srclang: 'en',
+        label: 'English',
+        default: true,
+      },
+    ],
+  },
 };
 const mediaFixtures = photos
   .slice(0, 7)

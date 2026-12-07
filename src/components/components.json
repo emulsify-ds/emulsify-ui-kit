@@ -1649,92 +1649,15 @@
           ]
         },
         {
-          "name": "banner__video__pause_label",
+          "name": "banner__video",
           "type": [
-            "string",
+            "object",
             "null"
           ],
-          "title": "Pause label",
-          "description": "Text on the video pause control.",
-          "required": false,
-          "default": "Pause video"
-        },
-        {
-          "name": "banner__video__play_label",
-          "type": [
-            "string",
-            "null"
-          ],
-          "title": "Play label",
-          "description": "Text on the video play control.",
-          "required": false,
-          "default": "Play video"
-        },
-        {
-          "name": "banner__video__poster",
-          "type": [
-            "string",
-            "null"
-          ],
-          "title": "Video poster",
-          "description": "Native image shown before playback and used as artwork for the optional play overlay.",
+          "title": "Video",
+          "description": "Video data forwarded to Video.",
           "required": false,
           "default": null
-        },
-        {
-          "name": "banner__video__show_placeholder",
-          "type": [
-            "boolean",
-            "null"
-          ],
-          "title": "Show video placeholder",
-          "description": "Offer a play overlay before video playback when JavaScript is available.",
-          "required": false,
-          "default": false
-        },
-        {
-          "name": "banner__video__sources",
-          "type": [
-            "array",
-            "null"
-          ],
-          "title": "Video sources",
-          "description": "Ordered source URLs with optional media types when Media Type is Video.",
-          "required": false,
-          "default": []
-        },
-        {
-          "name": "banner__video__title",
-          "type": [
-            "string",
-            "null"
-          ],
-          "title": "Video title",
-          "description": "Accessible name of the video player.",
-          "required": false,
-          "default": "Banner video"
-        },
-        {
-          "name": "banner__video__tracks",
-          "type": [
-            "array",
-            "null"
-          ],
-          "title": "Video tracks",
-          "description": "Captions, subtitles, or other WebVTT tracks for Color Block video.",
-          "required": false,
-          "default": []
-        },
-        {
-          "name": "banner__video__unsupported_text",
-          "type": [
-            "string",
-            "null"
-          ],
-          "title": "Video support message",
-          "description": "Text for browsers without a video player.",
-          "required": false,
-          "default": "Your browser does not support HTML video."
         },
         {
           "name": "banner__width",
@@ -6287,159 +6210,15 @@
           "default": null
         },
         {
-          "name": "hero__video__aspect_ratio",
+          "name": "hero__video",
           "type": [
-            "string",
+            "object",
             "null"
           ],
-          "title": "Video aspect ratio",
-          "description": "Width-to-height ratio for the native or embedded player.",
-          "required": false,
-          "enum": [
-            "16:9",
-            "4:3",
-            "1:1",
-            "9:16",
-            null
-          ],
-          "default": "16:9"
-        },
-        {
-          "name": "hero__video__background",
-          "type": [
-            "boolean",
-            "null"
-          ],
-          "title": "Background video",
-          "description": "Play decorative HTML video muted and looped when motion is allowed.",
-          "required": false,
-          "default": false
-        },
-        {
-          "name": "hero__video__caption",
-          "type": [
-            "string",
-            "null"
-          ],
-          "title": "Video caption",
-          "description": "Optional visible description below the video.",
+          "title": "Video",
+          "description": "Video data forwarded to Video.",
           "required": false,
           "default": null
-        },
-        {
-          "name": "hero__video__credit",
-          "type": [
-            "string",
-            "null"
-          ],
-          "title": "Video credit",
-          "description": "Optional attribution displayed below the video.",
-          "required": false,
-          "default": null
-        },
-        {
-          "name": "hero__video__embed_url",
-          "type": [
-            "string",
-            "null"
-          ],
-          "title": "Embed URL",
-          "description": "A trusted video embed URL.",
-          "required": false,
-          "default": null
-        },
-        {
-          "name": "hero__video__pause_label",
-          "type": [
-            "string",
-            "null"
-          ],
-          "title": "Pause label",
-          "description": "Text on the video pause control.",
-          "required": false,
-          "default": "Pause video"
-        },
-        {
-          "name": "hero__video__play_label",
-          "type": [
-            "string",
-            "null"
-          ],
-          "title": "Play label",
-          "description": "Text on the video play control.",
-          "required": false,
-          "default": "Play video"
-        },
-        {
-          "name": "hero__video__poster",
-          "type": [
-            "string",
-            "null"
-          ],
-          "title": "Video poster",
-          "description": "Still image shown before the native video plays.",
-          "required": false,
-          "default": null
-        },
-        {
-          "name": "hero__video__sources",
-          "type": [
-            "array",
-            "null"
-          ],
-          "title": "Video sources",
-          "description": "Ordered URLs for native video and their optional media types.",
-          "required": false,
-          "default": []
-        },
-        {
-          "name": "hero__video__title",
-          "type": [
-            "string",
-            "null"
-          ],
-          "title": "Video title",
-          "description": "Accessible name describing the video or embed.",
-          "required": false,
-          "default": null
-        },
-        {
-          "name": "hero__video__tracks",
-          "type": [
-            "array",
-            "null"
-          ],
-          "title": "Video tracks",
-          "description": "WebVTT captions, descriptions, or other tracks for informative video.",
-          "required": false,
-          "default": []
-        },
-        {
-          "name": "hero__video__type",
-          "type": [
-            "string",
-            "null"
-          ],
-          "title": "Video player",
-          "description": "Use HTML video sources or a trusted embedded player.",
-          "required": false,
-          "enum": [
-            "html5",
-            "embed",
-            null
-          ],
-          "default": "html5"
-        },
-        {
-          "name": "hero__video__unsupported_text",
-          "type": [
-            "string",
-            "null"
-          ],
-          "title": "Video support message",
-          "description": "Text for browsers without a video player.",
-          "required": false,
-          "default": "Your browser does not support HTML video."
         },
         {
           "name": "hero__video_label",
@@ -8516,170 +8295,15 @@
           "default": "image"
         },
         {
-          "name": "media_box__video__aspect_ratio",
+          "name": "media_box__video",
           "type": [
-            "string",
+            "object",
             "null"
           ],
-          "title": "Video aspect ratio",
-          "description": "Width-to-height ratio for the native or embedded player.",
-          "required": false,
-          "enum": [
-            "16:9",
-            "4:3",
-            "1:1",
-            "9:16",
-            null
-          ],
-          "default": "16:9"
-        },
-        {
-          "name": "media_box__video__autoplay",
-          "type": [
-            "boolean",
-            "null"
-          ],
-          "title": "Background playback",
-          "description": "Play muted HTML video when the viewer allows automatic motion.",
-          "required": false,
-          "default": false
-        },
-        {
-          "name": "media_box__video__caption",
-          "type": [
-            "string",
-            "null"
-          ],
-          "title": "Caption",
-          "description": "Visible caption below the player. A caption or credit creates a figure.",
+          "title": "Video",
+          "description": "Video data forwarded to Video.",
           "required": false,
           "default": null
-        },
-        {
-          "name": "media_box__video__credit",
-          "type": [
-            "string",
-            "null"
-          ],
-          "title": "Credit",
-          "description": "Visible attribution or copyright notice.",
-          "required": false,
-          "default": null
-        },
-        {
-          "name": "media_box__video__embed_url",
-          "type": [
-            "string",
-            "null"
-          ],
-          "title": "Embed URL",
-          "description": "Relative or HTTP URL for a trusted video player.",
-          "required": false,
-          "default": null
-        },
-        {
-          "name": "media_box__video__loop",
-          "type": [
-            "boolean",
-            "null"
-          ],
-          "title": "Loop",
-          "description": "Restart native playback at the end of the video.",
-          "required": false,
-          "default": false
-        },
-        {
-          "name": "media_box__video__pause_label",
-          "type": [
-            "string",
-            "null"
-          ],
-          "title": "Pause label",
-          "description": "Text on the video pause control.",
-          "required": false,
-          "default": "Pause video"
-        },
-        {
-          "name": "media_box__video__play_label",
-          "type": [
-            "string",
-            "null"
-          ],
-          "title": "Play label",
-          "description": "Text on the video play control.",
-          "required": false,
-          "default": "Play video"
-        },
-        {
-          "name": "media_box__video__poster",
-          "type": [
-            "string",
-            "null"
-          ],
-          "title": "Poster URL",
-          "description": "Native poster image to show before a video plays.",
-          "required": false,
-          "default": null
-        },
-        {
-          "name": "media_box__video__sources",
-          "type": [
-            "array",
-            "null"
-          ],
-          "title": "Video sources",
-          "description": "Ordered HTML video source URLs and optional media types.",
-          "required": false,
-          "default": []
-        },
-        {
-          "name": "media_box__video__title",
-          "type": [
-            "string",
-            "null"
-          ],
-          "title": "Video title",
-          "description": "Accessible name describing the video.",
-          "required": false,
-          "default": "Video player"
-        },
-        {
-          "name": "media_box__video__tracks",
-          "type": [
-            "array",
-            "null"
-          ],
-          "title": "Text tracks",
-          "description": "WebVTT captions, subtitles, descriptions, chapters, or metadata.",
-          "required": false,
-          "default": []
-        },
-        {
-          "name": "media_box__video__type",
-          "type": [
-            "string",
-            "null"
-          ],
-          "title": "Player",
-          "description": "Select HTML video sources or an embedded player.",
-          "required": false,
-          "enum": [
-            "html5",
-            "embed",
-            null
-          ],
-          "default": "html5"
-        },
-        {
-          "name": "media_box__video__unsupported_text",
-          "type": [
-            "string",
-            "null"
-          ],
-          "title": "Video support message",
-          "description": "Text for browsers without a video player.",
-          "required": false,
-          "default": "Your browser does not support HTML video."
         },
         {
           "name": "media_box__width",
@@ -13772,170 +13396,15 @@
           "default": null
         },
         {
-          "name": "text_with_media__video__aspect_ratio",
+          "name": "text_with_media__video",
           "type": [
-            "string",
+            "object",
             "null"
           ],
-          "title": "Video aspect ratio",
-          "description": "Width-to-height ratio for the native or embedded player.",
-          "required": false,
-          "enum": [
-            "16:9",
-            "4:3",
-            "1:1",
-            "9:16",
-            null
-          ],
-          "default": "16:9"
-        },
-        {
-          "name": "text_with_media__video__autoplay",
-          "type": [
-            "boolean",
-            "null"
-          ],
-          "title": "Background playback",
-          "description": "Play muted HTML video when the viewer allows automatic motion.",
-          "required": false,
-          "default": false
-        },
-        {
-          "name": "text_with_media__video__caption",
-          "type": [
-            "string",
-            "null"
-          ],
-          "title": "Caption",
-          "description": "Visible caption below the player. A caption or credit creates a figure.",
+          "title": "Video",
+          "description": "Video data forwarded to Video.",
           "required": false,
           "default": null
-        },
-        {
-          "name": "text_with_media__video__credit",
-          "type": [
-            "string",
-            "null"
-          ],
-          "title": "Credit",
-          "description": "Visible attribution or copyright notice.",
-          "required": false,
-          "default": null
-        },
-        {
-          "name": "text_with_media__video__embed_url",
-          "type": [
-            "string",
-            "null"
-          ],
-          "title": "Embed URL",
-          "description": "Relative or HTTP URL for a trusted video player.",
-          "required": false,
-          "default": null
-        },
-        {
-          "name": "text_with_media__video__loop",
-          "type": [
-            "boolean",
-            "null"
-          ],
-          "title": "Loop",
-          "description": "Restart native playback at the end of the video.",
-          "required": false,
-          "default": false
-        },
-        {
-          "name": "text_with_media__video__pause_label",
-          "type": [
-            "string",
-            "null"
-          ],
-          "title": "Pause label",
-          "description": "Text on the video pause control.",
-          "required": false,
-          "default": "Pause video"
-        },
-        {
-          "name": "text_with_media__video__play_label",
-          "type": [
-            "string",
-            "null"
-          ],
-          "title": "Play label",
-          "description": "Text on the video play control.",
-          "required": false,
-          "default": "Play video"
-        },
-        {
-          "name": "text_with_media__video__poster",
-          "type": [
-            "string",
-            "null"
-          ],
-          "title": "Poster URL",
-          "description": "Native poster image to show before a video plays.",
-          "required": false,
-          "default": null
-        },
-        {
-          "name": "text_with_media__video__sources",
-          "type": [
-            "array",
-            "null"
-          ],
-          "title": "Video sources",
-          "description": "Ordered HTML video source URLs and optional media types.",
-          "required": false,
-          "default": []
-        },
-        {
-          "name": "text_with_media__video__title",
-          "type": [
-            "string",
-            "null"
-          ],
-          "title": "Video title",
-          "description": "Accessible name describing the video.",
-          "required": false,
-          "default": "Video player"
-        },
-        {
-          "name": "text_with_media__video__tracks",
-          "type": [
-            "array",
-            "null"
-          ],
-          "title": "Text tracks",
-          "description": "WebVTT captions, subtitles, descriptions, chapters, or metadata.",
-          "required": false,
-          "default": []
-        },
-        {
-          "name": "text_with_media__video__type",
-          "type": [
-            "string",
-            "null"
-          ],
-          "title": "Player",
-          "description": "Select HTML video sources or an embedded player.",
-          "required": false,
-          "enum": [
-            "html5",
-            "embed",
-            null
-          ],
-          "default": "html5"
-        },
-        {
-          "name": "text_with_media__video__unsupported_text",
-          "type": [
-            "string",
-            "null"
-          ],
-          "title": "Video support message",
-          "description": "Text for browsers without a video player.",
-          "required": false,
-          "default": "Your browser does not support HTML video."
         },
         {
           "name": "text_with_media__width",

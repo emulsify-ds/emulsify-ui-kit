@@ -80,12 +80,14 @@ test('retains the legacy image source and honors false caption and credit flags'
 test('renders titled native video and forwards its captions track', () => {
   const container = render({
     media_box__type: 'video',
-    media_box__video__title: 'A bee on a flower',
-    media_box__video__sources: [{ src: '/bee.mp4', type: 'video/mp4' }],
-    media_box__video__tracks: [
-      { src: '/bee.vtt', kind: 'captions', srclang: 'en', default: true },
-    ],
-    media_box__video__caption: 'Watch the bee move across the petals.',
+    media_box__video: {
+      title: 'A bee on a flower',
+      sources: [{ src: '/bee.mp4', type: 'video/mp4' }],
+      tracks: [
+        { src: '/bee.vtt', kind: 'captions', srclang: 'en', default: true },
+      ],
+      caption: 'Watch the bee move across the petals.',
+    },
   });
 
   const video = container.querySelector('video[controls]');

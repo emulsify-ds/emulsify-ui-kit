@@ -36,9 +36,9 @@ Pass trusted rich text in \`banner__text\` for Text formatting. Supply the media
 
 ## Variants
 
-Set \`banner__style\` to \`color-block\` (the default) or \`overlay\`. Overlay requires an image with a valid \`banner__image.src\` or a native video with a valid source in \`banner__video__sources\`. Banner uses Color Block for custom media, no media, or media without a valid source.
+Set \`banner__style\` to \`color-block\` (the default) or \`overlay\`. Overlay requires an image with a valid \`banner__image.src\` or a native video with a valid source in \`banner__video.sources\`. Banner uses Color Block for custom media, no media, or media without a valid source.
 
-Set \`banner__media_type\` to \`image\`, \`video\`, or \`none\`. Image is the default. The media slot takes priority over the selected type. For Color Block video, set \`banner__video__show_placeholder\` to show a play overlay with artwork from its poster when available. Overlay plays the native video as a muted, looping background and uses its poster while the video is unavailable.
+Set \`banner__media_type\` to \`image\`, \`video\`, or \`none\`. Image is the default. The media slot takes priority over the selected type. For Color Block video, set \`banner__video.show_placeholder\` to show a play overlay with artwork from its poster when available. Overlay plays the native video as a muted, looping background and uses its poster while the video is unavailable.
 
 In Color Block, the media sits to the left of the copy from the medium container breakpoint and above the copy at narrower widths. The copy comes first in reading order in both styles. Set \`banner__alignment\` to \`left\`, \`center\`, or \`right\` to align the copy and actions. From the medium breakpoint, the same setting positions the Overlay panel within the inner content area.
 
@@ -72,7 +72,7 @@ Pass slot variables by name when including this component (\`banner__media_conte
 
 In a Drupal template, pass the CMS attributes as \`banner__attributes: attributes.toArray()\` and isolate the component's context.
 
-Render \`banner\` with the consuming theme's SDC prefix. Supply \`banner__ctas\` as a list of items with \`content\` and \`url\`. Use an entity or field identifier as \`banner__id\` and link to \`#section-{id}\`. For custom media, fill \`banner__media_content\` and optionally \`banner__media_caption_content\`. For a native video, select \`banner__media_type: 'video'\` and pass the video sources, title, and caption tracks.
+Render \`banner\` with the consuming theme's SDC prefix. Supply \`banner__ctas\` as a list of items with \`content\` and \`url\`. Use an entity or field identifier as \`banner__id\` and link to \`#section-{id}\`. For custom media, fill \`banner__media_content\` and optionally \`banner__media_caption_content\`. For a native video, select \`banner__media_type: 'video'\` and pass \`banner__video\` with \`sources\`, \`title\`, and \`tracks\`.
 
 \`\`\`twig
 {{ include('emulsify-ui-kit:banner', {
@@ -113,7 +113,7 @@ ${componentStyling('banner')}
 
 ## Changes from 1.x
 
-Use \`banner__heading_level\` and \`banner__ctas\`, and migrate media and caption overrides to \`banner__media_content\` and \`banner__media_caption_content\`. Set \`banner__media_type: 'video'\` when passing \`banner__video__sources\`. Image is the default media type and uses \`banner__image.src\`. Color Block is the default layout. Use \`banner__alignment\` for copy and Overlay panel alignment. Color Block uses a fixed media position. Set spacing to \`one\` and texture to \`none\` to match the previous 2.0 prerelease spacing and texture. Two actions now use the stacked link treatment.
+Use \`banner__heading_level\` and \`banner__ctas\`, and migrate media and caption overrides to \`banner__media_content\` and \`banner__media_caption_content\`. Set \`banner__media_type: 'video'\` when passing \`banner__video.sources\`. Image is the default media type and uses \`banner__image.src\`. Color Block is the default layout. Use \`banner__alignment\` for copy and Overlay panel alignment. Color Block uses a fixed media position. Set spacing to \`one\` and texture to \`none\` to match the previous 2.0 prerelease spacing and texture. Two actions now use the stacked link treatment.
 `,
   },
 };

@@ -40,8 +40,11 @@ const {
     caption: 'A camera set up for a location shoot.',
     credit: 'UI Kit example image',
   },
-  text_with_media__video__caption: 'A bee moving over a flower.',
-  text_with_media__video__credit: 'CC0 example video',
+  text_with_media__video: {
+    ...schemaArgs.text_with_media__video,
+    caption: 'A bee moving over a flower.',
+    credit: 'CC0 example video',
+  },
   text_with_media__ctas: [
     { content: 'View workshop dates', url: '/workshops/dates' },
     { content: 'Read the equipment guide', url: '/workshops/equipment' },
