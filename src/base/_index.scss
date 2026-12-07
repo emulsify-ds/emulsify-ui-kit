@@ -4,6 +4,7 @@
 @forward './typography/fluid-type';
 @forward './typography/formatted-text' show formatted-text;
 @forward './typography/links' show link-underline;
+@forward './typography/table' show table-scroll, table-styles;
 @forward './typography/typography';
 @forward './utility/accessibility';
 @forward './utility/form-control';

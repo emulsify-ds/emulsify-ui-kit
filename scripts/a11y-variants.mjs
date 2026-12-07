@@ -91,6 +91,21 @@ const teaserStory = 'components-teaser--teaser';
 const teaserResourcesStory = 'examples-teaser-grid--resources';
 const teaserStyles = ['minimal', 'framed', 'card', 'postcard', 'spotlight'];
 const storyStates = {
+  'components-code--code': [
+    {
+      label: 'code copy feedback',
+      trigger: '.js-code__copy',
+      updated: '[data-code-copy-state="copied"]',
+      target: '.js-code__status:not(:empty)',
+      visible: true,
+    },
+    {
+      label: 'expanded code block',
+      args: 'code__max_lines:3',
+      trigger: '.js-code__toggle',
+      updated: expanded,
+    },
+  ],
   'components-forms-error-summary--error-summary': [
     {
       label: 'error summary with initial focus',
@@ -478,6 +493,11 @@ const storyStates = {
       args: 'listStyle:inline',
       expected: '.container:has(.list[data-list-style="inline"])',
     },
+    {
+      label: 'icon list with named icons',
+      args: 'list__icon:check;list__icon_status:success',
+      expected: '.container:has(.list[data-list-style="icon"] svg[role="img"])',
+    },
   ],
   'components-logo--logo': [
     {
@@ -556,6 +576,13 @@ const storyStates = {
   ],
   'components-text--text': [
     {
+      label: 'formatted table and captioned image',
+      args: 'textExample:tables',
+      viewport: compact,
+      expected:
+        '.container:has(.text .wp-block-table table):has(.text figure img)',
+    },
+    {
       label: 'inline text elements',
       args: 'textExample:inline',
       expected: '.container:has(.text kbd)',
@@ -564,6 +591,13 @@ const storyStates = {
       label: 'single text element',
       args: 'textExample:single',
       expected: '.container:has(p.text)',
+    },
+  ],
+  'components-stats-group--stats-group': [
+    {
+      label: 'statistic trend directions and status',
+      args: 'statsGroupTrends:!true',
+      expected: '.container:has(.stats-group dd.stats-group__trend svg)',
     },
   ],
   'components-table--table': [

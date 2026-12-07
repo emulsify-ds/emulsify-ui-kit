@@ -2570,7 +2570,7 @@
             "null"
           ],
           "title": "Attributes",
-          "description": "Attributes for the preformatted panel, including an optional accessible label.",
+          "description": "Attributes for the outer wrapper.",
           "required": false
         },
         {
@@ -2595,6 +2595,17 @@
           "required": false
         },
         {
+          "name": "code__collapse_label",
+          "type": [
+            "string",
+            "null"
+          ],
+          "title": "Collapse label",
+          "description": "Text on the button that restores the height limit.",
+          "required": false,
+          "default": "Show fewer lines"
+        },
+        {
           "name": "code__content",
           "type": [
             "string",
@@ -2603,6 +2614,61 @@
           "title": "Source text",
           "description": "Literal source to display in the code block.",
           "required": false
+        },
+        {
+          "name": "code__copied_label",
+          "type": [
+            "string",
+            "null"
+          ],
+          "title": "Copied label",
+          "description": "Feedback after a successful copy.",
+          "required": false,
+          "default": "Copied"
+        },
+        {
+          "name": "code__copy",
+          "type": [
+            "boolean",
+            "null"
+          ],
+          "title": "Copy",
+          "description": "Shows a copy button when JavaScript is available.",
+          "required": false,
+          "default": true
+        },
+        {
+          "name": "code__copy_failed_label",
+          "type": [
+            "string",
+            "null"
+          ],
+          "title": "Copy failed label",
+          "description": "Feedback when the clipboard is unavailable.",
+          "required": false,
+          "default": "Copy failed"
+        },
+        {
+          "name": "code__copy_label",
+          "type": [
+            "string",
+            "null"
+          ],
+          "title": "Copy label",
+          "description": "Visible text on the copy button.",
+          "required": false,
+          "default": "Copy"
+        },
+        {
+          "name": "code__expand_label",
+          "type": [
+            "string",
+            "null"
+          ],
+          "title": "Expand label",
+          "description": "Text on the button that removes the height limit.",
+          "required": false,
+          "default": "Show all lines"
         },
         {
           "name": "code__label",
@@ -2614,6 +2680,17 @@
           "description": "Accessible name for the scrollable code sample region.",
           "required": false,
           "default": "Code sample"
+        },
+        {
+          "name": "code__max_lines",
+          "type": [
+            "integer",
+            "null"
+          ],
+          "title": "Maximum lines",
+          "description": "Maximum number of visible lines before vertical scrolling.",
+          "required": false,
+          "default": null
         },
         {
           "name": "code__modifiers",
@@ -2633,16 +2710,60 @@
           "description": "Author-controlled markup for the sample, such as syntax highlighting spans."
         }
       ],
-      "includes": [],
+      "includes": [
+        "icon"
+      ],
+      "behavior": "emulsifyCode",
       "docs": "src/components/code/code.docs.js",
       "styling": {
         "block": "code",
-        "elements": [],
-        "modifiers": [],
-        "dataAttributes": {},
+        "elements": [
+          "code__button",
+          "code__copied-icon",
+          "code__copy-context",
+          "code__copy-icon",
+          "code__pre",
+          "code__source",
+          "code__status",
+          "code__toolbar"
+        ],
+        "modifiers": [
+          "code__button--copy",
+          "code__button--toggle"
+        ],
+        "dataAttributes": {
+          "data-code-collapse-label": [
+            "Show fewer lines"
+          ],
+          "data-code-copied-label": [
+            "Copied"
+          ],
+          "data-code-copy-failed-label": [
+            "Copy failed"
+          ],
+          "data-code-copy-state": [
+            "copied",
+            "failed"
+          ],
+          "data-code-expand-label": [
+            "Show all lines"
+          ],
+          "data-code-expanded": []
+        },
         "customProperties": {},
-        "hooks": [],
-        "sharedClasses": []
+        "hooks": [
+          "js-code",
+          "js-code__copy",
+          "js-code__pre",
+          "js-code__source",
+          "js-code__status",
+          "js-code__toggle",
+          "js-code__toolbar"
+        ],
+        "sharedClasses": [
+          "icon",
+          "visually-hidden"
+        ]
       }
     },
     {
@@ -8025,13 +8146,43 @@
           "default": null
         },
         {
+          "name": "list__icon",
+          "type": [
+            "string",
+            "null"
+          ],
+          "title": "Icon",
+          "description": "Default icon asset name for items in an unordered list.",
+          "required": false,
+          "default": null
+        },
+        {
+          "name": "list__icon_status",
+          "type": [
+            "string",
+            "null"
+          ],
+          "title": "Icon status",
+          "description": "Status color for the icons in an unordered list.",
+          "required": false,
+          "enum": [
+            "neutral",
+            "info",
+            "success",
+            "warning",
+            "error",
+            null
+          ],
+          "default": "neutral"
+        },
+        {
           "name": "list__items",
           "type": [
             "array",
             "null"
           ],
           "title": "Items",
-          "description": "Text items or objects with content, attributes, classes, modifiers, and a nested list.",
+          "description": "Text items or objects with content, attributes, classes, modifiers, icons, and a nested list.",
           "required": false,
           "default": []
         },
@@ -8070,24 +8221,39 @@
           "description": "Rendered list items that replace the default loop."
         }
       ],
-      "includes": [],
+      "includes": [
+        "icon"
+      ],
       "docs": "src/components/list/list.docs.js",
       "styling": {
         "block": "list",
         "elements": [
-          "list__item"
+          "list__item",
+          "list__item-content",
+          "list__item-icon",
+          "list__item-row"
         ],
         "modifiers": [],
         "dataAttributes": {
+          "data-list-icon-status": [
+            "error",
+            "info",
+            "neutral",
+            "success",
+            "warning"
+          ],
           "data-list-style": [
             "default",
+            "icon",
             "inline",
             "plain"
           ]
         },
         "customProperties": {},
         "hooks": [],
-        "sharedClasses": []
+        "sharedClasses": [
+          "icon"
+        ]
       }
     },
     {
@@ -11590,20 +11756,29 @@
           "description": "Replace the generated items with complete statistic groups."
         }
       ],
-      "includes": [],
+      "includes": [
+        "icon"
+      ],
       "docs": "src/components/stats-group/stats-group.docs.js",
       "styling": {
         "block": "stats-group",
         "elements": [
           "stats-group__description",
           "stats-group__item",
-          "stats-group__metric"
+          "stats-group__metric",
+          "stats-group__trend",
+          "stats-group__trend-icon"
         ],
         "modifiers": [],
         "dataAttributes": {
           "data-stats-group-animate": [
             "false",
             "true"
+          ],
+          "data-stats-group-trend-status": [
+            "error",
+            "neutral",
+            "success"
           ]
         },
         "customProperties": {

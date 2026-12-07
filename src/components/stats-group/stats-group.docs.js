@@ -26,11 +26,13 @@ Use Detail List when facts belong in a main content section as a description lis
 
 ## Anatomy & composition
 
-The section has an optional heading and introduction. Each grid item is a description list with the label as its term and the metric as its value.
+The section has an optional heading and introduction. Each grid item is a description list with the label as its term, the metric as its first value, and an optional trend as its second value.
 
 ## Variants
 
 Choose up to six columns depending on the number of items. The grid reduces the number of columns when space is limited.
+
+An item’s \`trend.direction\` selects an up, down, or flat arrow. Its required \`text\` explains the comparison. Its optional \`status\` chooses success, error, or neutral coloring. Neutral is the default.
 
 ## Accessibility
 
@@ -38,10 +40,13 @@ Labels and values follow the same order on screen and in the document. Set the s
 
 Use a concise text label that conveys the meaning and units of each value. The stats render as a native description list and remain readable without JavaScript. Static stats add no keyboard stops.
 
+The trend text follows the metric in reading order. It communicates the whole change, so the arrow is decorative. The direction and wording still distinguish trends in forced colors.
+
 ### Testing checklist
 
 - Use the keyboard to tab through any links or controls in the enclosing section and check that static stats stay outside the tab order.
 - With a screen reader, verify the group heading, terms, and values, including units.
+- Verify that each trend is read after its metric and includes the comparison period.
 - At 400% zoom, confirm large values and long labels wrap without obscuring adjacent content.
 - Check value and label contrast against the section background in light and dark themes.
 - Verify the values are visible with JavaScript disabled and with reduced motion enabled.
@@ -49,6 +54,8 @@ Use a concise text label that conveys the meaning and units of each value. The s
 ## Content guidelines
 
 Use concise labels that tell readers what is measured. Include units and provide dates or context in the introduction when they affect interpretation.
+
+State what changed and which period it is compared with, such as “Wait time down 4 minutes from 2025”. Choose the status from the meaning of the comparison. A falling wait time can be a success.
 
 ## Integration
 
@@ -58,7 +65,7 @@ Pass slot variables by name when including this component (\`stats_group__items_
 
 In a Drupal template, pass the CMS attributes as \`stats_group__attributes: attributes.toArray()\` and isolate the component's context.
 
-Supply \`stats_group__items\` as a list of objects with \`metric\` and \`description\`. Use the \`stats_group__items_content\` slot for complete custom statistic items, preserving the label and value relationship.
+Supply \`stats_group__items\` as objects with \`metric\`, \`description\`, and optionally \`trend\`. Resolve comparisons and translate their text in preprocess. Use the \`stats_group__items_content\` slot for complete custom statistic items, preserving the label and value relationship.
 
 \`\`\`twig
 {{ include('emulsify-ui-kit:stats-group', {
@@ -70,12 +77,16 @@ Supply \`stats_group__items\` as a list of objects with \`metric\` and \`descrip
 
 ### WordPress
 
-Map the metric and its description from a repeater field or pass rendered list items in the items slot.
+Map the metric, description, and optional trend from a repeater field or pass rendered list items in the items slot.
 
 \`\`\`twig
 {{ include('emulsify-ui-kit:stats-group', {
   stats_group__heading: __('Program in numbers', 'textdomain'),
-  stats_group__items: [{ metric: '25', description: __('Workshops', 'textdomain') }],
+  stats_group__items: [{
+    metric: '25',
+    description: __('Workshops', 'textdomain'),
+    trend: { direction: 'up', text: __('Up 5 from 2025', 'textdomain'), status: 'success' },
+  }],
 }, with_context: false) }}
 \`\`\`
 

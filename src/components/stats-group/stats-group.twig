@@ -27,6 +27,7 @@
  #}
 {% set stats_group__base_class = stats_group__base_class|default('stats-group') %}
 {% set stats_group__attributes = stats_group__attributes|default([]) %}
+{% set trend_icons = {up: 'trending-up', down: 'trending-down', flat: 'trending-flat'} %}
 
 {% set statistics %}
   {% block stats_group__items_content %}
@@ -41,6 +42,23 @@
             <dt {{ add_attributes(stats_group__description_attributes) }}>{{ item.description|e('html', null, true) }}</dt>
             {% set stats_group__metric_attributes = { class: bem('metric', [], stats_group__base_class) } %}
             <dd {{ add_attributes(stats_group__metric_attributes) }}>{{ item.metric|e('html', null, true) }}</dd>
+            {% set trend_icon = trend_icons[item.trend.direction|default('')]|default('') %}
+            {% if trend_icon and item.trend.text|default('')|trim %}
+              {% set trend_status = item.trend.status|default('neutral') %}
+              {% set stats_group__trend_attributes = {
+                class: bem('trend', [], stats_group__base_class),
+                'data-stats-group-trend-status': trend_status in ['success', 'error'] ? trend_status : 'neutral',
+              } %}
+              <dd {{ add_attributes(stats_group__trend_attributes) }}>
+                {{ include('emulsify-ui-kit:icon', {
+                  icon__name: trend_icon,
+                  icon__decorative: true,
+                  icon__base_class: 'trend-icon',
+                  icon__blockname: stats_group__base_class,
+                }, with_context: false) }}
+                <span>{{ item.trend.text|e('html', null, true) }}</span>
+              </dd>
+            {% endif %}
           </dl>
         {% endif %}
       {% endfor %}

@@ -44,6 +44,36 @@ test('pairs each metric with its label and preserves zero', () => {
   ]);
 });
 
+test('describes the trend after its metric and separates direction from status', () => {
+  const section = renderGroup({
+    stats_group__items: [
+      {
+        metric: '12%',
+        description: 'Wait time',
+        trend: { direction: 'down', text: 'Down 4 minutes', status: 'success' },
+      },
+      {
+        metric: 400,
+        description: 'Visits',
+        trend: { direction: 'flat', text: 'Unchanged from 2025' },
+      },
+    ],
+  });
+
+  const trends = [...section.querySelectorAll('dl > dd + dd')];
+  expect(trends.map((trend) => trend.textContent.trim())).toEqual([
+    'Down 4 minutes',
+    'Unchanged from 2025',
+  ]);
+  expect(trends.map((trend) => trend.dataset.statsGroupTrendStatus)).toEqual([
+    'success',
+    'neutral',
+  ]);
+  for (const trend of trends) {
+    expect(trend.querySelector('svg').getAttribute('aria-hidden')).toBe('true');
+  }
+});
+
 test('forwards all shared section props and leaves motion off by default', () => {
   const section = renderGroup({
     stats_group__id: 'activity',

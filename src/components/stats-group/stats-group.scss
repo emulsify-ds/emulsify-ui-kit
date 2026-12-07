@@ -31,3 +31,35 @@
   margin: 0;
   color: var(--stats-group-metric, var(--clr-heading));
 }
+
+.stats-group__trend {
+  --stats-group-trend-accent: var(--clr-body);
+
+  display: flex;
+  gap: space(4);
+  align-items: baseline;
+  justify-content: center;
+  margin: 0;
+  font-size: font-size('small');
+  color: color-mix(
+    in srgb,
+    var(--stats-group-trend-accent) 36%,
+    var(--clr-body)
+  );
+
+  &[data-stats-group-trend-status='success'] {
+    @include status-accent('success', '--stats-group-trend-accent');
+  }
+
+  &[data-stats-group-trend-status='error'] {
+    @include status-accent('error', '--stats-group-trend-accent');
+  }
+}
+
+.stats-group__trend-icon {
+  flex: none;
+  align-self: center;
+  inline-size: 1.25em;
+  block-size: 1.25em;
+  fill: currentcolor;
+}

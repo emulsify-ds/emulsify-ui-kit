@@ -49,6 +49,64 @@ test.each(['inline', 'plain'])(
   },
 );
 
+test('uses a shared icon, supports meaningful item overrides, and keeps list semantics', () => {
+  const list = renderList({
+    list__icon: 'check',
+    list__icon_status: 'success',
+    list__items: [
+      'Admission is included',
+      {
+        content: 'Register before the first visit',
+        icon: 'circle-info',
+        icon_label: 'Reservation required',
+      },
+    ],
+  });
+
+  expect(list.tagName).toBe('UL');
+  expect(list.getAttribute('role')).toBe('list');
+  expect(list.dataset.listStyle).toBe('icon');
+  expect(list.dataset.listIconStatus).toBe('success');
+  const [shared, override] = list.querySelectorAll('svg');
+  expect(shared.getAttribute('aria-hidden')).toBe('true');
+  expect(override.getAttribute('role')).toBe('img');
+  expect(override.getAttribute('aria-label')).toBe('Reservation required');
+  expect(override.querySelector('path').getAttribute('d')).not.toBe(
+    shared.querySelector('path').getAttribute('d'),
+  );
+  expect(override.nextElementSibling.textContent).toBe(
+    'Register before the first visit',
+  );
+});
+
+test('allows a nested unordered list to opt into its own icons and leaves ordered markers available', () => {
+  const list = renderList({
+    list__type: 'ol',
+    list__icon: 'check',
+    list__items: [
+      {
+        content: 'Plan a visit',
+        icon: 'circle-info',
+        children: {
+          type: 'ul',
+          items: [
+            { content: 'Meet at the main entrance', icon: 'location' },
+            'Bring your reservation details',
+          ],
+        },
+      },
+    ],
+  });
+
+  expect(list.dataset.listStyle).toBe('default');
+  expect(list.querySelector(':scope > li > svg')).toBeNull();
+  const nested = list.querySelector(':scope > li > ul');
+  expect(nested.getAttribute('role')).toBe('list');
+  expect(nested.dataset.listStyle).toBe('icon');
+  expect(nested.dataset.listIconStatus).toBe('neutral');
+  expect(nested.querySelectorAll('svg')).toHaveLength(1);
+});
+
 test('falls back to an unordered list and renders slot content without item data', () => {
   const list = renderList({
     list__type: 'div',

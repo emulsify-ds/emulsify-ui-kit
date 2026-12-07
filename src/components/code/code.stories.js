@@ -10,23 +10,44 @@ import {
   createContainerThemeControls,
   createContainerWidthControls,
 } from '../../util/storybookContainerControls.js';
+import { loadStorybookIcons } from '../../util/storybookIcons.js';
 import schema from './code.component.yml';
 import docs from './code.docs.js';
 import template from './code.twig';
+import './code.js';
 
 const width = createContainerWidthControls({ componentName: 'Code' });
 const theme = createContainerThemeControls({ componentName: 'Code' });
-const { code__content, ...fixture } = argsFromSchema(schema.props);
+const { code__content, code__copy, code__max_lines, ...fixture } =
+  argsFromSchema(schema.props);
+
+function loadCodeIcons() {
+  return loadStorybookIcons(['copy', 'check']);
+}
 
 export default {
   title: 'Components/Code',
   tags: ['autodocs'],
+  loaders: [loadCodeIcons],
   render: renderTwig(
-    withStorybookContainer(({ code__content }) =>
-      template({ ...fixture, code__content }),
+    withStorybookContainer(({ code__content, code__copy, code__max_lines }) =>
+      template({
+        ...fixture,
+        code__content,
+        code__copy,
+        code__max_lines,
+      }),
     ),
   ),
-  parameters: { docs },
+  parameters: {
+    docs,
+    percy: {
+      additionalSnapshots: [
+        { name: 'Components/Code: Without Copy', args: { code__copy: false } },
+        { name: 'Components/Code: Height Limit', args: { code__max_lines: 3 } },
+      ],
+    },
+  },
   argTypes: {
     ...width.argTypes,
     ...theme.argTypes,
@@ -35,8 +56,25 @@ export default {
       control: 'text',
       table: { category: 'Content' },
     },
+    code__copy: {
+      name: 'Code Copy',
+      control: 'boolean',
+      table: { category: 'Behavior' },
+    },
+    code__max_lines: {
+      name: 'Code Max Lines',
+      description: 'Leave empty to show the full snippet.',
+      control: { type: 'number', min: 1, step: 1 },
+      table: { category: 'Behavior' },
+    },
   },
-  args: { ...width.args, ...theme.args, code__content },
+  args: {
+    ...width.args,
+    ...theme.args,
+    code__content,
+    code__copy,
+    code__max_lines,
+  },
 };
 
 export const Code = {};

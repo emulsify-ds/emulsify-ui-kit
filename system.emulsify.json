@@ -517,7 +517,7 @@
         {
           "name": "code",
           "structure": "components",
-          "dependency": []
+          "dependency": ["icon"]
         },
         {
           "name": "cta",
@@ -610,7 +610,7 @@
           "name": "list",
           "structure": "components",
           "required": true,
-          "dependency": []
+          "dependency": ["icon"]
         },
         {
           "name": "logo",
@@ -695,7 +695,7 @@
         {
           "name": "stats-group",
           "structure": "components",
-          "dependency": []
+          "dependency": ["icon"]
         },
         {
           "name": "status",

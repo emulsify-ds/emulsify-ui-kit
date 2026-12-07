@@ -9,7 +9,7 @@ props:
     list__items:
       type: [array, 'null']
       title: Items
-      description: Text items or objects with content, attributes, classes, modifiers, and a nested list.
+      description: Text items or objects with content, attributes, classes, modifiers, icons, and a nested list.
       default: []
       items:
         oneOf:
@@ -29,6 +29,12 @@ props:
                 type: [array, 'null']
                 items:
                   type: string
+              icon:
+                type: [string, 'null']
+                description: Asset name that overrides the list icon for this unordered item.
+              icon_label:
+                type: [string, 'null']
+                description: Accessible name for a meaningful icon, announced before the item content.
               children:
                 type: [object, 'null']
                 properties:
@@ -41,6 +47,12 @@ props:
                     type: [array, 'null']
                     items:
                       type: string
+                  icon:
+                    type: [string, 'null']
+                    description: Default icon for items in the nested unordered list.
+                  icon_status:
+                    type: [string, 'null']
+                    enum: [neutral, info, success, warning, error, null]
       examples:
         - - Review the meeting agenda
           - content: Prepare the presentation
@@ -56,6 +68,17 @@ props:
       description: Use ol when sequence matters and ul for an unordered group.
       enum: [ul, ol, null]
       default: ul
+    list__icon:
+      type: [string, 'null']
+      title: Icon
+      description: Default icon asset name for items in an unordered list.
+      default: null
+    list__icon_status:
+      type: [string, 'null']
+      title: Icon status
+      description: Status color for the icons in an unordered list.
+      enum: [neutral, info, success, warning, error, null]
+      default: neutral
     list__base_class:
       type: [string, 'null']
       title: Base class

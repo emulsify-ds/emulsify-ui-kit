@@ -4,6 +4,7 @@
 
 import { renderTwig } from '@emulsify/core/storybook';
 import { argsFromSchema } from '../../util/argsFromSchema.js';
+import { loadStorybookIcons } from '../../util/storybookIcons.js';
 import {
   createContainerThemeControls,
   createContainerWidthControls,
@@ -25,6 +26,11 @@ const {
   stats_group__animate,
   ...fixture
 } = argsFromSchema(schema.props);
+const exampleTrends = [
+  { direction: 'up', text: 'Up 12% from 2025', status: 'success' },
+  { direction: 'down', text: 'Down 4 events from 2025', status: 'error' },
+  { direction: 'flat', text: 'Unchanged from 2025' },
+];
 
 export default {
   title: 'Components/Stats Group',
@@ -38,24 +44,36 @@ export default {
           name: 'Components/Stats Group: Dark',
           args: { themeVariation: 'dark', width: 'wide' },
         },
+        {
+          name: 'Components/Stats Group: Trends',
+          args: { statsGroupTrends: true, width: 'wide' },
+        },
       ],
     },
   },
-  render: renderTwig(({ width, theme, themeVariation, ...args }) =>
-    template({
-      ...fixture,
-      ...args,
-      stats_group__width: width,
-      stats_group__theme: theme,
-      stats_group__theme__variation: themeVariation,
-      stats_group__bg_color: true,
-    }),
+  render: renderTwig(
+    ({ width, theme, themeVariation, statsGroupTrends, ...args }) =>
+      template({
+        ...fixture,
+        ...args,
+        stats_group__items: statsGroupTrends
+          ? fixture.stats_group__items.map((item, index) => ({
+              ...item,
+              trend: exampleTrends[index],
+            }))
+          : fixture.stats_group__items,
+        stats_group__width: width,
+        stats_group__theme: theme,
+        stats_group__theme__variation: themeVariation,
+        stats_group__bg_color: true,
+      }),
   ),
   args: {
     ...widthControls.args,
     ...themeControls.args,
     stats_group__grid_columns,
     stats_group__alignment,
+    statsGroupTrends: false,
     stats_group__animate,
   },
   argTypes: {
@@ -79,6 +97,11 @@ export default {
       options: ['left', 'center', 'right'],
       table: { category: 'Appearance' },
     },
+    statsGroupTrends: {
+      name: 'Stats Group Trends',
+      control: 'boolean',
+      table: { category: 'Content' },
+    },
     stats_group__animate: {
       name: 'Animate Numbers',
       control: 'boolean',
@@ -87,4 +110,11 @@ export default {
   },
 };
 
-export const StatsGroup = {};
+export const StatsGroup = {
+  loaders: [
+    ({ args }) =>
+      args.statsGroupTrends
+        ? loadStorybookIcons(['trending-up', 'trending-down', 'trending-flat'])
+        : {},
+  ],
+};

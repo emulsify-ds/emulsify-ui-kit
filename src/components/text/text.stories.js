@@ -24,6 +24,7 @@ const renderElement = withStorybookContainer(elementTwig);
 const alignmentLabels = { left: 'Left', center: 'Center', right: 'Right' };
 const exampleLabels = {
   formatted: 'Formatted Text',
+  tables: 'Tables and Figures',
   inline: 'Inline Elements',
   single: 'Single Element',
 };
@@ -35,6 +36,32 @@ const inlineElements =
   '<p>Water is H<sub>2</sub>O and a square is a<sup>2</sup>.</p>' +
   '<p><q>Measure twice before cutting</q> is a short quotation.</p>';
 const singleElement = 'A short paragraph inside a composed component.';
+const tablesAndFigures = `
+  <h3>Open house program</h3>
+  <p>Learn how astronauts photograph Earth and use their observations to study changes on the ground.</p>
+  <figure class="wp-block-table" tabindex="0" role="region" aria-labelledby="text-program-caption">
+    <table aria-labelledby="text-program-caption">
+      <thead><tr><th scope="col">Session</th><th scope="col">Time</th><th scope="col">Location</th><th scope="col">Duration</th><th scope="col">Age group</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Earth from orbit</th><td>10 a.m.</td><td>Gallery</td><td>40 minutes</td><td>All ages</td></tr>
+        <tr><th scope="row">Volcanic lakes</th><td>11 a.m.</td><td>Studio</td><td>25 minutes</td><td>8 and up</td></tr>
+        <tr><th scope="row">Camera lab</th><td>1 p.m.</td><td>Workshop</td><td>45 minutes</td><td>12 and up</td></tr>
+      </tbody>
+    </table>
+    <figcaption id="text-program-caption">Saturday sessions. All times are local.</figcaption>
+  </figure>
+  <h3>Featured photograph</h3>
+  <figure class="caption caption-img align-right">
+    <img src="./assets/images/example/gallery/coatepeque.webp" width="1600" height="1116" alt="Blue Lake Coatepeque surrounded by steep green slopes">
+    <figcaption>Lake Coatepeque, El Salvador. Earth Science and Remote Sensing Unit, NASA Johnson Space Center.</figcaption>
+  </figure>
+  <p>Look for the rim of the volcanic caldera around the lake. Photographs from above help researchers observe landforms and compare changes in the surrounding slopes over time.</p>
+`;
+const formattedExamples = {
+  formatted: fixture.text__content + tablesAndFigures,
+  tables: tablesAndFigures,
+  inline: inlineElements,
+};
 
 export default {
   title: 'Components/Text',
@@ -43,6 +70,10 @@ export default {
     docs,
     percy: {
       additionalSnapshots: [
+        {
+          name: 'Components/Text: Tables and Figures',
+          args: { textExample: 'tables' },
+        },
         {
           name: 'Components/Text: Inline Elements',
           args: { textExample: 'inline' },
@@ -73,8 +104,7 @@ export default {
         text__theme: theme,
         text__theme__variation: themeVariation,
         text__bg_color: true,
-        text__content:
-          textExample === 'inline' ? inlineElements : fixture.text__content,
+        text__content: formattedExamples[textExample],
       });
     },
   ),

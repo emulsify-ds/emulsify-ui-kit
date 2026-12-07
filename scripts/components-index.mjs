@@ -51,6 +51,7 @@ export function generateComponentIndex(root = process.cwd()) {
   ]);
   const sharedStyles = sourcesIn([
     'src/base/typography/_formatted-text.scss',
+    'src/base/typography/_table.scss',
     'src/base/utility/_form-control.scss',
     'src/base/utility/_placement.scss',
   ]).map(read);
