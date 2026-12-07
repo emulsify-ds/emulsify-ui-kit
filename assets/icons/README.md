@@ -44,11 +44,11 @@ The interface artwork comes from Google's [Material Symbols Outlined SVGs at com
 
 ## Brand icons
 
-The retained brand icons are trademarks of their respective owners. The two verified Font Awesome Free icons are attributed to Fonticons, Inc. under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Their SVG wrappers were normalized in the kit. The view boxes and path data match the linked source files.
+The retained brand icons are trademarks of their respective owners. All four icons come from Font Awesome Free and are attributed to Fonticons, Inc. under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The kit normalizes their SVG wrappers and records attribution here. The view boxes and path data match the linked source files.
 
 | Kit file | Source and license | Comparison |
 | --- | --- | --- |
 | `facebook.svg` | [Font Awesome Free 5.0.13 `facebook-f`](https://github.com/FortAwesome/Font-Awesome/blob/5.0.13/advanced-options/raw-svg/brands/facebook-f.svg), Fonticons, Inc., [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | Exact match to the 5.0.13 path and view box. |
 | `instagram.svg` | [Font Awesome Free 6.6.0 `instagram`](https://github.com/FortAwesome/Font-Awesome/blob/6.6.0/svgs/brands/instagram.svg), © 2024 Fonticons, Inc., [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | Exact match to the 6.6.0 path and view box. |
-| `linkedin.svg` | Source and license unknown | The view box and path differ from both `linkedin` and `linkedin-in` in Font Awesome Free 6.6.0 and 7.2.0. |
-| `x.svg` | Source and license unknown | The view box and paths differ from `x-twitter` in Font Awesome Free 6.6.0 and 7.2.0. |
+| `linkedin.svg` | [Font Awesome Free 6.6.0 `linkedin`](https://github.com/FortAwesome/Font-Awesome/blob/6.6.0/svgs/brands/linkedin.svg), © 2024 Fonticons, Inc., [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | Exact match to the 6.6.0 path and view box. |
+| `x.svg` | [Font Awesome Free 6.6.0 `x-twitter`](https://github.com/FortAwesome/Font-Awesome/blob/6.6.0/svgs/brands/x-twitter.svg), © 2024 Fonticons, Inc., [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | Exact match to the 6.6.0 path and view box. |
