@@ -1,5 +1,17 @@
 @use '../../../base' as *;
 
+@mixin main-nav-inline-list {
+  > .main-nav__menu-list-wrapper > .main-nav__menu-list {
+    display: flex;
+    align-items: center;
+    white-space: nowrap;
+
+    > .main-nav__item {
+      flex: none;
+    }
+  }
+}
+
 :where(.js-main-nav) {
   .base-menu__list {
     display: grid;
@@ -97,15 +109,7 @@
 
   &[data-menu-mode='inline'],
   &[data-menu-measuring='true'] {
-    > .main-nav__menu-list-wrapper > .main-nav__menu-list {
-      display: flex;
-      align-items: center;
-      white-space: nowrap;
-
-      > .main-nav__item {
-        flex: none;
-      }
-    }
+    @include main-nav-inline-list;
   }
 
   &[data-menu-mode='inline'] .main-nav__item--level-0 > .main-nav__menu-list {
@@ -144,5 +148,58 @@
   &:not([data-menu-mode='inline']) .main-nav__menu-list .main-nav__menu-list {
     padding-inline-start: space(8);
     border-inline-start: var(--bw-sm) solid var(--clr-border);
+  }
+}
+
+@media (scripting: enabled) {
+  .main-nav[data-menu-collapse-on-overflow] {
+    // Reserve the same row for the inline links and the compact menu button.
+    min-block-size: space(48);
+
+    // A closed compact menu occupies the same row as the inline menu.
+    &[data-menu-mode='compact']
+      > .main-nav__toggle:is([aria-expanded='false'], [hidden]) {
+      display: flex;
+      inline-size: max-content;
+      min-block-size: space(48);
+      margin-block-end: 0;
+    }
+
+    &[data-menu-mode='compact']:not([data-menu-measuring])
+      > .main-nav__toggle[hidden]
+      + .main-nav__menu-list-wrapper {
+      display: none;
+    }
+
+    &:not([data-menu-mode]) {
+      @include main-nav-inline-list;
+
+      &:not([data-menu-measuring]) > .main-nav__menu-list-wrapper {
+        overflow: clip;
+        display: block;
+      }
+
+      > .main-nav__toggle,
+      .main-nav__item--level-0 > .main-nav__menu-list {
+        display: none;
+      }
+    }
+
+    &:not([data-menu-mode='compact']),
+    &[data-menu-measuring='true'] {
+      .main-nav__item--level-0
+        .js-menu__fallback-label:has(+ [data-menu-toggle='submenu']),
+      .main-nav__item--level-0:has(
+          > .main-nav__item-label > .main-nav__toggle[hidden]
+        )
+        > .main-nav__menu-list {
+        display: none;
+      }
+
+      .main-nav__item--level-0
+        .main-nav__toggle[data-menu-toggle='submenu'][hidden] {
+        display: inline-flex;
+      }
+    }
   }
 }

@@ -30,7 +30,7 @@ A rendered form in \`search__form_content\` keeps its own formatting.
 
 ## Variants
 
-The form is visible by default. Set \`search__show_toggle\` with a unique \`search__id\` for a compact disclosure. Set \`search__show_label: false\` to visually hide the input label.
+The form is visible by default. Set \`search__show_toggle\` with a unique \`search__id\` for a compact disclosure. With scripting enabled, the disclosure starts with its button visible and the form closed. The button responds after the behavior attaches. With scripting disabled, the form stays visible. Set \`search__show_label: false\` to visually hide the input label.
 
 ## Accessibility
 

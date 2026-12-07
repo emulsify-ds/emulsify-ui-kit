@@ -50,3 +50,13 @@
 .search__toggle.cta {
   min-block-size: space(48);
 }
+
+@media (scripting: enabled) {
+  .js-search:not([data-search-ready]) > .js-search__toggle[hidden] {
+    display: inline-flex;
+
+    + .js-search__panel {
+      display: none;
+    }
+  }
+}

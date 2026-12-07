@@ -3,7 +3,8 @@
  *
  * A bubbling emulsify:toggle from .js-search__toggle identifies the
  * .js-search__panel containing .js-search__input. CTA manages the disclosure
- * state and returns focus on Escape. Drupal.behaviors.emulsifySearch listens
+ * state and returns focus on Escape. The data-search-ready marker reflects
+ * the disclosure's attachment. Drupal.behaviors.emulsifySearch listens
  * once per root with emulsify-search and removes the listener on unload.
  */
 
@@ -29,20 +30,22 @@ Drupal.behaviors.emulsifySearch =
     ];
 
     /**
-     * Moves focus to this Search's field when its disclosure opens.
+     * Marks the disclosure ready and focuses its field on open.
      *
      * @param {CustomEvent} event - CTA's disclosure state notification.
      */
-    function focusSearch(event) {
+    function onToggle(event) {
       const search = event.currentTarget;
       const panel = event.detail?.region;
       if (
-        !event.detail?.expanded ||
+        !panel ||
         event.target !== search.querySelector(':scope > .js-search__toggle') ||
         panel !== search.querySelector(':scope > .js-search__panel')
       ) {
         return;
       }
+      search.dataset.searchReady = 'true';
+      if (!event.detail.expanded) return;
       const input =
         panel.querySelector('.js-search__input') ??
         [...panel.getElementsByTagName('input')].find(
@@ -65,7 +68,9 @@ Drupal.behaviors.emulsifySearch =
        */
       attach(context) {
         for (const search of once(behaviorId, searchesIn(context))) {
-          search.addEventListener('emulsify:toggle', focusSearch);
+          const toggle = search.querySelector(':scope > .js-search__toggle');
+          if (toggle && !toggle.hidden) search.dataset.searchReady = 'true';
+          search.addEventListener('emulsify:toggle', onToggle);
         }
       },
 
@@ -79,7 +84,8 @@ Drupal.behaviors.emulsifySearch =
       detach(context, settings, trigger) {
         if (trigger !== 'unload') return;
         for (const search of once.remove(behaviorId, searchesIn(context))) {
-          search.removeEventListener('emulsify:toggle', focusSearch);
+          search.removeEventListener('emulsify:toggle', onToggle);
+          delete search.dataset.searchReady;
         }
       },
     };
