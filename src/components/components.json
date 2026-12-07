@@ -11875,7 +11875,7 @@
     {
       "name": "tabs",
       "title": "Tabs",
-      "description": "A keyboard-operable tab list with panels readable before JavaScript runs.",
+      "description": "A keyboard-operable tab list with an initial selection and readable panels without JavaScript.",
       "group": "Components",
       "status": "stable",
       "path": "src/components/tabs",
@@ -12159,8 +12159,7 @@
         "dataAttributes": {
           "data-tabs-display": [
             "horizontal-plain"
-          ],
-          "data-tabs-enhanced": []
+          ]
         },
         "customProperties": {},
         "hooks": [

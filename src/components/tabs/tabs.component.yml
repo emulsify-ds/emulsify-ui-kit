@@ -1,6 +1,6 @@
 $schema: https://git.drupalcode.org/project/drupal/-/raw/HEAD/core/assets/schemas/v1/metadata.schema.json
 name: Tabs
-description: A keyboard-operable tab list with panels readable before JavaScript runs.
+description: A keyboard-operable tab list with an initial selection and readable panels without JavaScript.
 group: Components
 status: stable
 libraryOverrides:

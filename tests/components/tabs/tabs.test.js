@@ -5,7 +5,6 @@
 import { userEvent } from 'storybook/test';
 import once from '../../../node_modules/@drupal/once/src/once.js';
 
-import { emulateHiddenUntilFound } from '../../helpers/hidden-until-found.js';
 import { createTwigTestRenderer } from '../../helpers/twig.js';
 
 const { loadTemplate } = createTwigTestRenderer();
@@ -69,15 +68,8 @@ beforeAll(async () => {
   await import('../../../src/components/tabs/tabs.js');
 });
 
-let hiddenSetter;
-
-beforeEach(() => {
-  hiddenSetter = emulateHiddenUntilFound();
-});
-
 afterEach(() => {
   Drupal.behaviors.emulsifyTabs.detach(document, {}, 'unload');
-  hiddenSetter.mockRestore();
   document.body.replaceChildren();
   window.history.replaceState(null, '', window.location.pathname);
 });
@@ -87,7 +79,7 @@ afterAll(() => {
   delete globalThis.once;
 });
 
-test('renders the APG relationships and keeps every panel readable before attaching', () => {
+test('renders the APG relationships with a visible tab list and one selected panel', () => {
   const container = render({
     tabs__heading: 'Visiting the library',
     tabs__heading_level: 2,
@@ -110,33 +102,51 @@ test('renders the APG relationships and keeps every panel readable before attach
     'horizontal-plain',
   );
   expect(list.tagName).toBe('UL');
-  expect(list.hidden).toBe(true);
+  expect(list.hidden).toBe(false);
   expect(
     document.getElementById(list.getAttribute('aria-labelledby')).textContent,
   ).toBe('Visiting the library');
-  expect(tabs.map((tab) => tab.tabIndex)).toEqual([0, -1, -1]);
-  expect(tabs.map((tab) => tab.getAttribute('aria-selected'))).toEqual([
-    'true',
-    'false',
-    'false',
-  ]);
+  expectSelection({ tabs, panels }, 0);
   expect(tabs.map((tab) => tab.type)).toEqual(['button', 'button', 'button']);
   expect(tabs.map((tab) => tab.parentElement.getAttribute('role'))).toEqual([
     'presentation',
     'presentation',
     'presentation',
   ]);
-  expect(panels.map((panel) => panel.hidden)).toEqual([false, false, false]);
-
   panels.forEach((panel, index) => {
     expect(panel.id).toBe('tabs-library-visit:panel:' + items[index].id);
-    expect(panel.tabIndex).toBe(0);
     expect(tabs[index].id).toBe('tabs-library-visit:tab:' + items[index].id);
     expect(tabs[index].getAttribute('aria-controls')).toBe(panel.id);
     expect(panel.getAttribute('aria-labelledby')).toBe(tabs[index].id);
     expect(panel.querySelector('h3').textContent).toBe(items[index].label);
   });
 });
+
+test.each([
+  ['access', 2],
+  ['missing', 0],
+])(
+  'preserves the server selection when tabs__active is %s',
+  (active, index) => {
+    const container = render({ tabs__active: active });
+    const view = parts(container);
+    expectSelection(view, index);
+
+    const observer = new MutationObserver(() => {});
+    observer.observe(container, {
+      attributes: true,
+      attributeFilter: ['hidden', 'tabindex', 'aria-selected'],
+      subtree: true,
+    });
+    Drupal.behaviors.emulsifyTabs.attach(container);
+    const changedAttributes = observer.takeRecords();
+    observer.disconnect();
+
+    expect(changedAttributes).toEqual([]);
+    expect(view.list.hidden).toBe(false);
+    expectSelection(view, index);
+  },
+);
 
 test('moves focus and selection with arrows, Home, and End, and then tabs to the panel', async () => {
   const container = render({ tabs__label: 'Library services' });
@@ -211,6 +221,23 @@ test('selects a panel found by the browser without moving focus', async () => {
   expect(document.activeElement).toBe(matchedPanel);
 });
 
+test('moves focus out of a panel that beforematch will hide', () => {
+  const container = render({
+    tabs__items: [
+      { ...items[0], content: '<a href="/hours">Hours and holidays</a>' },
+      ...items.slice(1),
+    ],
+  });
+  const view = parts(container);
+  Drupal.behaviors.emulsifyTabs.attach(container);
+  view.panels[0].querySelector('a').focus();
+
+  view.panels[2].dispatchEvent(new Event('beforematch', { bubbles: true }));
+
+  expectSelection(view, 2);
+  expect(document.activeElement).toBe(view.panels[2]);
+});
+
 test.each(['', 'hours', 'invalid item id'])(
   'keeps panels visible without emitting tab relationships for item id %p',
   (id) => {
@@ -237,27 +264,23 @@ test('keeps composed content readable when the slot has no matching panel IDs', 
   expect(container.querySelector('.tabs__panels').textContent.trim()).toBe(
     'Independent library information.',
   );
+  Drupal.behaviors.emulsifyTabs.detach(container, {}, 'unload');
+  expect(parts(container).list.hidden).toBe(false);
 });
 
-test('restores the unenhanced layout on unload', () => {
-  const container = render();
+test('restores the server-rendered selection on unload', () => {
+  const container = render({ tabs__active: 'services' });
   const widget = container.querySelector('.tabs');
-  const { list, tabs, panels } = parts(container);
-  panels[1].setAttribute('tabindex', '-1');
-  panels[2].removeAttribute('tabindex');
+  const view = parts(container);
   Drupal.behaviors.emulsifyTabs.attach(widget);
-  press(tabs[0], 'End');
+  press(view.tabs[1], 'End');
+  expectSelection(view, 2);
   Drupal.behaviors.emulsifyTabs.detach(widget, {}, 'unload');
 
-  expect(list.hidden).toBe(true);
+  expect(view.list.hidden).toBe(false);
   expect(widget.hasAttribute('data-tabs-enhanced')).toBe(false);
-  expect(panels.every((panel) => !panel.hidden)).toBe(true);
-  expect(panels.map((panel) => panel.getAttribute('tabindex'))).toEqual([
-    '0',
-    '-1',
-    null,
-  ]);
-  expect(press(tabs[0], 'End')).toBe(false);
+  expectSelection(view, 1);
+  expect(press(view.tabs[1], 'End')).toBe(false);
   Drupal.behaviors.emulsifyTabs.attach(widget);
-  expectSelection({ tabs, panels }, 0);
+  expectSelection(view, 1);
 });

@@ -258,7 +258,8 @@ test.each([true, false])(
     expect(panelFor(accordionToggle).getAttribute('hidden')).toBe(
       'until-found',
     );
-    expect(tabList.hidden).toBe(true);
+    expect(tabList.hidden).toBe(false);
+    expect(panelFor(secondTab).getAttribute('hidden')).toBe('until-found');
     expect(menuToggle.hidden).toBe(true);
     expect(searchToggle.hidden).toBe(true);
 

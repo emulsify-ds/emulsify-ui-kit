@@ -57,10 +57,6 @@
   display: grid;
   gap: space(16);
   min-inline-size: 0;
-
-  .tabs[data-tabs-enhanced] > & {
-    gap: 0;
-  }
 }
 
 .tabs__panel {
@@ -82,12 +78,31 @@
 }
 
 .tabs__nav[hidden],
-.tabs__panel[hidden]:not(:where([hidden='until-found' i])),
-.tabs[data-tabs-enhanced]
-  > .tabs__panels
-  > .tabs__panel
-  > .tabs__panel-heading {
+.tabs__panel[hidden]:not(:where([hidden='until-found' i])) {
   display: none;
+}
+
+@media (scripting: enabled) {
+  .tabs:has(> .tabs__nav:not([hidden])) > .tabs__panels {
+    gap: 0;
+
+    > .tabs__panel > .tabs__panel-heading {
+      display: none;
+    }
+  }
+}
+
+@media (scripting: none) {
+  .tabs__nav {
+    display: none;
+  }
+
+  .tabs__panel[hidden] {
+    content-visibility: visible;
+    overflow: visible;
+    display: grid;
+    gap: space(8);
+  }
 }
 
 @media (forced-colors: active) {
