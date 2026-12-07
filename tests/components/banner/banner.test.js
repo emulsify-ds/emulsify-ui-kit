@@ -21,7 +21,7 @@ test('derives stable section and heading IDs from the section anchor suffix', ()
     banner__heading_level: 3,
     banner__theme: 'cast-iron',
     banner__theme__variation: 'dark',
-    banner__bg_color: false,
+    banner__show_background: false,
     banner__width: 'full',
     banner__spacing: 'two',
     banner__texture: 'waves',

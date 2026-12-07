@@ -16,7 +16,7 @@ const {
   cta__element,
   cta__button_type,
   cta__icon_position,
-  cta__new_tab,
+  cta__open_in_new_tab,
   cta__modifiers: defaultModifiers,
   ...fixture
 } = argsFromSchema(schema.props);
@@ -79,7 +79,7 @@ export default {
           name: 'Components/CTA: New Tab',
           args: {
             ctaStyle: 'link',
-            cta__new_tab: true,
+            cta__open_in_new_tab: true,
           },
         },
       ],
@@ -91,12 +91,12 @@ export default {
         ctaStyle,
         ctaIcon,
         cta__element,
-        cta__new_tab,
+        cta__open_in_new_tab,
         cta__text,
         cta__button_type,
         cta__icon_position,
       }) => {
-        const opensNewTab = cta__element === 'a' && cta__new_tab;
+        const opensNewTab = cta__element === 'a' && cta__open_in_new_tab;
         const action = ctaTwig({
           ...fixture,
           cta__text:
@@ -106,7 +106,7 @@ export default {
           cta__element,
           cta__button_type,
           cta__icon_position,
-          cta__new_tab: opensNewTab,
+          cta__open_in_new_tab: opensNewTab,
           cta__url: opensNewTab ? 'https://example.com/' : fixture.cta__url,
           cta__modifiers: [ctaStyle],
           cta__icon: ctaIcon === 'none' ? null : ctaIcon,
@@ -122,7 +122,7 @@ export default {
     cta__icon_position,
     cta__text,
     cta__element,
-    cta__new_tab,
+    cta__open_in_new_tab,
     cta__button_type,
   },
   argTypes: {
@@ -157,7 +157,7 @@ export default {
       options: ['a', 'button'],
       table: behavior,
     },
-    cta__new_tab: {
+    cta__open_in_new_tab: {
       name: 'Open in New Tab',
       control: 'boolean',
       if: { arg: 'cta__element', eq: 'a' },

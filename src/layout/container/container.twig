@@ -8,7 +8,7 @@
  # - container__alignment: Horizontal placement of the inner wrapper.
  # - container__theme: Named theme such as cast-iron, sea-salt, blue-plate, or pilot-light. Leaving both theme props unset inherits the surrounding theme.
  # - container__theme__variation: Color variation for the chosen theme. A named theme defaults to light, and a variation alone uses Cast Iron.
- # - container__bg_color: Paint the active theme background on the outer wrapper.
+ # - container__show_background: Paint the active theme's background on the outer wrapper.
  # - container__texture: Decorative pattern on the container's background surface.
  # - container__spacing: Section padding multiplier. An edge variant applies that multiplier to the named edge, with normal padding on the opposite edge.
  # - container__layout: Stack the introduction and content or lay them out side by side at the medium container breakpoint.
@@ -21,7 +21,7 @@
  # - container__text: Trusted rich text or a render array for the introduction.
  # - container__link__url: Destination for the optional introduction link.
  # - container__link__content: Descriptive label for the optional introduction link.
- # - container__intro__after: Place the introduction after the main content in reading order.
+ # - container__intro__position: Position of the introduction relative to the main content in reading order.
  # - container__placeholder_text: Text displayed when the main content slot is empty.
  # - container__blockname: Parent BEM block name for the wrapper class.
  # - container__modifiers: BEM modifier names for the container.
@@ -73,7 +73,7 @@
 
 {% set container__modifiers = container__modifiers|default([]) %}
 {% set container__attributes = container__attributes|default([]) %}
-{% if container__bg_color is same as(true) or container__bg_color is same as('true') %}
+{% if container__show_background is same as(true) or container__show_background is same as('true') %}
   {% set container__modifiers = container__modifiers|merge(['with-bg']) %}
   {% set container__attributes = container__attributes|merge({'data-component-bg': 'true'}) %}
 {% endif %}
@@ -116,6 +116,7 @@
   {% endblock %}
 {% endset %}
 
+{% set intro_after = container__intro__position is same as('after') %}
 {% set intro %}
   {% if container__overline or container__heading or container__subheading or container__text or intro_link|trim is not empty %}
     {% set container__intro_attributes = { class: bem('intro', [], container__base_class) } %}
@@ -153,7 +154,7 @@
     class: bem('inner', container__inner_modifiers, container__base_class, container__inner_classes),
   }) %}
   <div {{ add_attributes(container__inner_attributes) }}>
-    {% if not container__intro__after %}
+    {% if not intro_after %}
       {{ intro }}
     {% endif %}
 
@@ -165,7 +166,7 @@
       {% endif %}
     {% endblock %}
 
-    {% if container__intro__after %}
+    {% if intro_after %}
       {{ intro }}
     {% endif %}
   </div>

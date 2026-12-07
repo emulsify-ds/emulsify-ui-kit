@@ -22,7 +22,7 @@ test('writes the section id and layout attributes on the wrapper', () => {
     container__theme: 'cast-iron',
     container__theme__variation: 'dark',
     container__spacing: 'three-bottom',
-    container__bg_color: true,
+    container__show_background: true,
     container__attributes: { 'aria-label': 'Overview' },
     container__inner__attributes: { 'data-extra': 'inner' },
     container__inner__additional_classes: ['section-content'],
@@ -61,6 +61,13 @@ test.each([
   expect(container.dataset.componentWidth).toBe('content');
   expect(container.dataset.componentSpacing).toBe('one');
   expect(container.dataset.componentBg).toBeUndefined();
+});
+
+test.each([true, 'true'])('paints the background for %j', (value) => {
+  const container = renderContainer({ container__show_background: value });
+
+  expect(container.classList.contains('container--with-bg')).toBe(true);
+  expect(container.dataset.componentBg).toBe('true');
 });
 
 test.each([

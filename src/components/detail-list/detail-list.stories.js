@@ -42,7 +42,7 @@ export default {
       detail_list__width: width,
       detail_list__theme: theme,
       detail_list__theme__variation: themeVariation,
-      detail_list__bg_color: true,
+      detail_list__show_background: true,
     }),
   ),
   args: { ...widthControls.args, ...themeControls.args },

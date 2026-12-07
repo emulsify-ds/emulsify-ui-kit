@@ -29,7 +29,7 @@ const sectionPropNames = [
   'width',
   'theme',
   'theme__variation',
-  'bg_color',
+  'show_background',
   'spacing',
   'id',
   'container__modifiers',
@@ -337,7 +337,7 @@ export default {
       ${prop('width')}: sectionWidth,
       ${prop('theme')}: sectionTheme,
       ${prop('theme__variation')}: themeVariation,
-      ${prop('bg_color')}: true,
+      ${prop('show_background')}: true,
     })`
       : 'withStorybookContainer((args) => template({ ...fixture, ...args }))'
   }),

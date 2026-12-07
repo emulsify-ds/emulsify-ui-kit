@@ -60,17 +60,6 @@
           "default": "accordion"
         },
         {
-          "name": "accordion__bg_color",
-          "type": [
-            "boolean",
-            "null"
-          ],
-          "title": "Paint theme background",
-          "description": "Paint the shared container's theme background.",
-          "required": false,
-          "default": false
-        },
-        {
           "name": "accordion__blockname",
           "type": [
             "string",
@@ -199,6 +188,17 @@
           "title": "Modifiers",
           "description": "BEM modifiers applied to the accordion wrapper.",
           "required": false
+        },
+        {
+          "name": "accordion__show_background",
+          "type": [
+            "boolean",
+            "null"
+          ],
+          "title": "Show background",
+          "description": "Paint the active theme's background on the section.",
+          "required": false,
+          "default": false
         },
         {
           "name": "accordion__show_controls",
@@ -377,17 +377,6 @@
           "default": "announcement"
         },
         {
-          "name": "announcement__bg_color",
-          "type": [
-            "boolean",
-            "null"
-          ],
-          "title": "Background",
-          "description": "Paint the active theme background on a normal announcement.",
-          "required": false,
-          "default": true
-        },
-        {
           "name": "announcement__blockname",
           "type": [
             "string",
@@ -534,6 +523,17 @@
             null
           ],
           "default": "none"
+        },
+        {
+          "name": "announcement__show_background",
+          "type": [
+            "boolean",
+            "null"
+          ],
+          "title": "Show background",
+          "description": "Paint the active theme's background on a normal announcement.",
+          "required": false,
+          "default": true
         },
         {
           "name": "announcement__spacing",
@@ -1427,17 +1427,6 @@
           "default": "banner"
         },
         {
-          "name": "banner__bg_color",
-          "type": [
-            "boolean",
-            "null"
-          ],
-          "title": "Section background",
-          "description": "Paint the section with the current theme background.",
-          "required": false,
-          "default": true
-        },
-        {
           "name": "banner__blockname",
           "type": [
             "string",
@@ -1639,6 +1628,17 @@
           "title": "Overline",
           "description": "Short label above the heading.",
           "required": false
+        },
+        {
+          "name": "banner__show_background",
+          "type": [
+            "boolean",
+            "null"
+          ],
+          "title": "Show background",
+          "description": "Paint the active theme's background on the section.",
+          "required": false,
+          "default": true
         },
         {
           "name": "banner__spacing",
@@ -1943,6 +1943,28 @@
           "required": false
         },
         {
+          "name": "base__collapse_menu",
+          "type": [
+            "boolean",
+            "null"
+          ],
+          "title": "Collapse menu",
+          "description": "Collapse the whole menu behind a disclosure button after attachment.",
+          "required": false,
+          "default": false
+        },
+        {
+          "name": "base__collapse_submenus",
+          "type": [
+            "boolean",
+            "null"
+          ],
+          "title": "Collapse submenus",
+          "description": "Collapse submenus behind their own disclosure buttons after attachment.",
+          "required": false,
+          "default": false
+        },
+        {
           "name": "base__compact_width",
           "type": [
             "integer",
@@ -1952,17 +1974,6 @@
           "description": "Show the root toggle below this width in CSS pixels. Null leaves the root toggle independent of width.",
           "required": false,
           "default": null
-        },
-        {
-          "name": "base__disclosures",
-          "type": [
-            "boolean",
-            "null"
-          ],
-          "title": "Submenu disclosures",
-          "description": "Collapse submenus behind their own disclosure buttons after attachment.",
-          "required": false,
-          "default": false
         },
         {
           "name": "base__id",
@@ -2044,17 +2055,6 @@
           "required": false
         },
         {
-          "name": "base__scroll",
-          "type": [
-            "boolean",
-            "null"
-          ],
-          "title": "Scroll a single row",
-          "description": "Keep the top-level list on one horizontal row with scroll buttons when it overflows.",
-          "required": false,
-          "default": false
-        },
-        {
           "name": "base__scroll_next_label",
           "type": [
             "string",
@@ -2064,6 +2064,17 @@
           "description": "Accessible name of the button that reveals next menu items.",
           "required": false,
           "default": "Show next menu items"
+        },
+        {
+          "name": "base__scroll_overflow",
+          "type": [
+            "boolean",
+            "null"
+          ],
+          "title": "Scroll on overflow",
+          "description": "Keep the top-level list on one horizontal row with scroll buttons when it overflows.",
+          "required": false,
+          "default": false
         },
         {
           "name": "base__scroll_previous_label",
@@ -2118,17 +2129,6 @@
             null
           ],
           "default": "closed"
-        },
-        {
-          "name": "base__toggle",
-          "type": [
-            "boolean",
-            "null"
-          ],
-          "title": "Menu toggle",
-          "description": "Collapse the whole menu behind a disclosure button after attachment.",
-          "required": false,
-          "default": false
         },
         {
           "name": "base__toggle_label",
@@ -2397,17 +2397,6 @@
           "default": "callout"
         },
         {
-          "name": "callout__bg_color",
-          "type": [
-            "boolean",
-            "null"
-          ],
-          "title": "Section background",
-          "description": "Paint the surrounding section with the active theme background.",
-          "required": false,
-          "default": false
-        },
-        {
           "name": "callout__blockname",
           "type": [
             "string",
@@ -2498,6 +2487,17 @@
           "title": "Overline",
           "description": "Short label that appears above the heading.",
           "required": false
+        },
+        {
+          "name": "callout__show_background",
+          "type": [
+            "boolean",
+            "null"
+          ],
+          "title": "Show background",
+          "description": "Paint the active theme's background on the section.",
+          "required": false,
+          "default": false
         },
         {
           "name": "callout__spacing",
@@ -2702,17 +2702,6 @@
           "default": "Copied"
         },
         {
-          "name": "code__copy",
-          "type": [
-            "boolean",
-            "null"
-          ],
-          "title": "Copy",
-          "description": "Shows a copy button when JavaScript is available.",
-          "required": false,
-          "default": true
-        },
-        {
           "name": "code__copy_failed_label",
           "type": [
             "string",
@@ -2776,6 +2765,17 @@
           "title": "Modifiers",
           "description": "Additional BEM variants for the code panel.",
           "required": false
+        },
+        {
+          "name": "code__show_copy_button",
+          "type": [
+            "boolean",
+            "null"
+          ],
+          "title": "Show copy button",
+          "description": "Shows a copy button when JavaScript is available.",
+          "required": false,
+          "default": true
         }
       ],
       "slots": [
@@ -3013,17 +3013,6 @@
           ]
         },
         {
-          "name": "cta__new_tab",
-          "type": [
-            "boolean",
-            "null"
-          ],
-          "title": "Open in a new tab",
-          "description": "Opens the anchor destination in a new tab and adds an accessible announcement.",
-          "required": false,
-          "default": false
-        },
-        {
           "name": "cta__new_tab_label",
           "type": [
             "string",
@@ -3033,6 +3022,17 @@
           "description": "Accessible notice appended to a link that opens in a new tab.",
           "required": false,
           "default": "(opens in a new tab)"
+        },
+        {
+          "name": "cta__open_in_new_tab",
+          "type": [
+            "boolean",
+            "null"
+          ],
+          "title": "Open in a new tab",
+          "description": "Opens the anchor destination in a new tab and adds an accessible announcement.",
+          "required": false,
+          "default": false
         },
         {
           "name": "cta__text",
@@ -3160,17 +3160,6 @@
           "default": "detail-list"
         },
         {
-          "name": "detail_list__bg_color",
-          "type": [
-            "boolean",
-            "null"
-          ],
-          "title": "Background",
-          "description": "Paint the active theme background on the outer wrapper.",
-          "required": false,
-          "default": false
-        },
-        {
           "name": "detail_list__blockname",
           "type": [
             "string",
@@ -3222,6 +3211,17 @@
           "title": "Modifiers",
           "description": "BEM modifiers for the component.",
           "required": false
+        },
+        {
+          "name": "detail_list__show_background",
+          "type": [
+            "boolean",
+            "null"
+          ],
+          "title": "Show background",
+          "description": "Paint the active theme's background on the section.",
+          "required": false,
+          "default": false
         },
         {
           "name": "detail_list__spacing",
@@ -3593,17 +3593,6 @@
           "default": "embed"
         },
         {
-          "name": "embed__bg_color",
-          "type": [
-            "boolean",
-            "null"
-          ],
-          "title": "Section background",
-          "description": "Paint the section with the active theme background.",
-          "required": false,
-          "default": false
-        },
-        {
           "name": "embed__blockname",
           "type": [
             "string",
@@ -3733,6 +3722,17 @@
           "title": "Custom aspect ratio",
           "description": "Positive number or ratio used with the custom preset.",
           "required": false
+        },
+        {
+          "name": "embed__show_background",
+          "type": [
+            "boolean",
+            "null"
+          ],
+          "title": "Show background",
+          "description": "Paint the active theme's background on the section.",
+          "required": false,
+          "default": false
         },
         {
           "name": "embed__spacing",
@@ -3886,6 +3886,17 @@
           "required": false
         },
         {
+          "name": "error_summary__autofocus",
+          "type": [
+            "boolean",
+            "null"
+          ],
+          "title": "Autofocus",
+          "description": "Whether the summary receives focus when its behavior attaches.",
+          "required": false,
+          "default": true
+        },
+        {
           "name": "error_summary__base_class",
           "type": [
             "string",
@@ -3905,17 +3916,6 @@
           "title": "Parent block",
           "description": "Nests the component under a parent BEM block and retains its base class.",
           "required": false
-        },
-        {
-          "name": "error_summary__focus",
-          "type": [
-            "boolean",
-            "null"
-          ],
-          "title": "Focus on attach",
-          "description": "Whether the summary receives focus when its behavior attaches.",
-          "required": false,
-          "default": true
         },
         {
           "name": "error_summary__heading",
@@ -4484,6 +4484,17 @@
           "required": false
         },
         {
+          "name": "form_input__checked",
+          "type": [
+            "boolean",
+            "null"
+          ],
+          "title": "Checked",
+          "description": "Whether a single checkbox or switch starts checked.",
+          "required": false,
+          "default": false
+        },
+        {
           "name": "form_input__disabled",
           "type": [
             "boolean",
@@ -4951,11 +4962,10 @@
           "type": [
             "string",
             "number",
-            "boolean",
             "null"
           ],
           "title": "Value",
-          "description": "Initial field value. Use true to check a checkbox or switch, or a comma-separated string for tags.",
+          "description": "Initial field value or value submitted by a checkbox or switch. Use a comma-separated string for tags.",
           "required": false,
           "default": null
         }
@@ -5263,17 +5273,6 @@
           "default": "gallery"
         },
         {
-          "name": "gallery__bg_color",
-          "type": [
-            "boolean",
-            "null"
-          ],
-          "title": "Background",
-          "description": "Paint the section with the active theme background.",
-          "required": false,
-          "default": false
-        },
-        {
           "name": "gallery__blockname",
           "type": [
             "string",
@@ -5424,6 +5423,17 @@
           "description": "Action text read before the thumbnail description.",
           "required": false,
           "default": "View larger image"
+        },
+        {
+          "name": "gallery__show_background",
+          "type": [
+            "boolean",
+            "null"
+          ],
+          "title": "Show background",
+          "description": "Paint the active theme's background on the section.",
+          "required": false,
+          "default": false
         },
         {
           "name": "gallery__spacing",
@@ -6162,17 +6172,6 @@
           "default": "hero"
         },
         {
-          "name": "hero__bg_color",
-          "type": [
-            "boolean",
-            "null"
-          ],
-          "title": "Paint background",
-          "description": "Paint the active theme background across the section.",
-          "required": false,
-          "default": true
-        },
-        {
           "name": "hero__blockname",
           "type": [
             "string",
@@ -6425,6 +6424,17 @@
           "title": "Modifiers",
           "description": "BEM modifiers for the Hero wrapper.",
           "required": false
+        },
+        {
+          "name": "hero__show_background",
+          "type": [
+            "boolean",
+            "null"
+          ],
+          "title": "Show background",
+          "description": "Paint the active theme's background on the section.",
+          "required": false,
+          "default": true
         },
         {
           "name": "hero__spacing",
@@ -7684,17 +7694,6 @@
           "default": "link-group"
         },
         {
-          "name": "link_group__bg_color",
-          "type": [
-            "boolean",
-            "null"
-          ],
-          "title": "Background",
-          "description": "Enable the theme background for the links.",
-          "required": false,
-          "default": false
-        },
-        {
           "name": "link_group__blockname",
           "type": [
             "string",
@@ -7804,6 +7803,17 @@
           "description": "A distinct label that turns the list wrapper into a navigation landmark.",
           "required": false,
           "default": null
+        },
+        {
+          "name": "link_group__show_background",
+          "type": [
+            "boolean",
+            "null"
+          ],
+          "title": "Show background",
+          "description": "Paint the active theme's background on the section.",
+          "required": false,
+          "default": false
         },
         {
           "name": "link_group__spacing",
@@ -8454,17 +8464,6 @@
           "default": "media-box"
         },
         {
-          "name": "media_box__bg_color",
-          "type": [
-            "boolean",
-            "null"
-          ],
-          "title": "Background",
-          "description": "Paint the active theme background on the outer wrapper.",
-          "required": false,
-          "default": false
-        },
-        {
           "name": "media_box__blockname",
           "type": [
             "string",
@@ -8719,6 +8718,17 @@
           "title": "Modifiers",
           "description": "BEM modifiers for the media wrapper.",
           "required": false
+        },
+        {
+          "name": "media_box__show_background",
+          "type": [
+            "boolean",
+            "null"
+          ],
+          "title": "Show background",
+          "description": "Paint the active theme's background on the section.",
+          "required": false,
+          "default": false
         },
         {
           "name": "media_box__show_caption",
@@ -9457,17 +9467,6 @@
           "default": "page-title"
         },
         {
-          "name": "page_title__bg_color",
-          "type": [
-            "boolean",
-            "null"
-          ],
-          "title": "Background color",
-          "description": "Paint the section with the active theme's background color.",
-          "required": false,
-          "default": false
-        },
-        {
           "name": "page_title__blockname",
           "type": [
             "string",
@@ -9580,6 +9579,17 @@
           "description": "Optional destination for the overline label.",
           "required": false,
           "default": null
+        },
+        {
+          "name": "page_title__show_background",
+          "type": [
+            "boolean",
+            "null"
+          ],
+          "title": "Show background",
+          "description": "Paint the active theme's background on the section.",
+          "required": false,
+          "default": false
         },
         {
           "name": "page_title__spacing",
@@ -9966,17 +9976,6 @@
           "default": "process-list"
         },
         {
-          "name": "process_list__bg_color",
-          "type": [
-            "boolean",
-            "null"
-          ],
-          "title": "Background",
-          "description": "Paint the active theme background on the outer wrapper.",
-          "required": false,
-          "default": false
-        },
-        {
           "name": "process_list__blockname",
           "type": [
             "string",
@@ -10075,6 +10074,17 @@
           "title": "Modifiers",
           "description": "BEM modifiers for the component.",
           "required": false
+        },
+        {
+          "name": "process_list__show_background",
+          "type": [
+            "boolean",
+            "null"
+          ],
+          "title": "Show background",
+          "description": "Paint the active theme's background on the section.",
+          "required": false,
+          "default": false
         },
         {
           "name": "process_list__spacing",
@@ -10267,17 +10277,6 @@
           "default": "pull-quote"
         },
         {
-          "name": "pull_quote__bg_color",
-          "type": [
-            "boolean",
-            "null"
-          ],
-          "title": "Background",
-          "description": "Paint the active theme background on the section.",
-          "required": false,
-          "default": false
-        },
-        {
           "name": "pull_quote__blockname",
           "type": [
             "string",
@@ -10422,6 +10421,17 @@
           "title": "Quotation",
           "description": "The quoted text or a rendered formatted quotation.",
           "required": false
+        },
+        {
+          "name": "pull_quote__show_background",
+          "type": [
+            "boolean",
+            "null"
+          ],
+          "title": "Show background",
+          "description": "Paint the active theme's background on the section.",
+          "required": false,
+          "default": false
         },
         {
           "name": "pull_quote__source_url",
@@ -10613,17 +10623,6 @@
           "default": "resource-list"
         },
         {
-          "name": "resource_list__bg_color",
-          "type": [
-            "boolean",
-            "null"
-          ],
-          "title": "Background",
-          "description": "Paint the active theme background on the outer wrapper.",
-          "required": false,
-          "default": false
-        },
-        {
           "name": "resource_list__blockname",
           "type": [
             "string",
@@ -10704,6 +10703,17 @@
           "title": "Modifiers",
           "description": "BEM modifiers for the component.",
           "required": false
+        },
+        {
+          "name": "resource_list__show_background",
+          "type": [
+            "boolean",
+            "null"
+          ],
+          "title": "Show background",
+          "description": "Paint the active theme's background on the section.",
+          "required": false,
+          "default": false
         },
         {
           "name": "resource_list__spacing",
@@ -11289,17 +11299,6 @@
           "default": "slider"
         },
         {
-          "name": "slider__bg_color",
-          "type": [
-            "boolean",
-            "null"
-          ],
-          "title": "Background",
-          "description": "Paint the section with the active theme background.",
-          "required": false,
-          "default": false
-        },
-        {
           "name": "slider__blockname",
           "type": [
             "string",
@@ -11512,6 +11511,17 @@
           "description": "Localized role description of the carousel region.",
           "required": false,
           "default": "carousel"
+        },
+        {
+          "name": "slider__show_background",
+          "type": [
+            "boolean",
+            "null"
+          ],
+          "title": "Show background",
+          "description": "Paint the active theme's background on the section.",
+          "required": false,
+          "default": false
         },
         {
           "name": "slider__slide_label",
@@ -11952,17 +11962,6 @@
           "default": "stats-group"
         },
         {
-          "name": "stats_group__bg_color",
-          "type": [
-            "boolean",
-            "null"
-          ],
-          "title": "Background",
-          "description": "Paint the section with the active theme background.",
-          "required": false,
-          "default": false
-        },
-        {
           "name": "stats_group__blockname",
           "type": [
             "string",
@@ -12075,6 +12074,17 @@
           "title": "Modifiers",
           "description": "BEM modifiers for the statistics wrapper.",
           "required": false
+        },
+        {
+          "name": "stats_group__show_background",
+          "type": [
+            "boolean",
+            "null"
+          ],
+          "title": "Show background",
+          "description": "Paint the active theme's background on the section.",
+          "required": false,
+          "default": false
         },
         {
           "name": "stats_group__spacing",
@@ -12765,17 +12775,6 @@
           "default": "tabs"
         },
         {
-          "name": "tabs__bg_color",
-          "type": [
-            "boolean",
-            "null"
-          ],
-          "title": "Background",
-          "description": "Paint the container with the active theme background.",
-          "required": false,
-          "default": false
-        },
-        {
           "name": "tabs__blockname",
           "type": [
             "string",
@@ -12878,6 +12877,17 @@
           "title": "Modifiers",
           "description": "BEM modifiers for the tabs wrapper.",
           "required": false
+        },
+        {
+          "name": "tabs__show_background",
+          "type": [
+            "boolean",
+            "null"
+          ],
+          "title": "Show background",
+          "description": "Paint the active theme's background on the section.",
+          "required": false,
+          "default": false
         },
         {
           "name": "tabs__spacing",
@@ -13813,17 +13823,6 @@
           "default": "text"
         },
         {
-          "name": "text__bg_color",
-          "type": [
-            "boolean",
-            "null"
-          ],
-          "title": "Themed background",
-          "description": "Paint the container background using the active theme.",
-          "required": false,
-          "default": false
-        },
-        {
           "name": "text__blockname",
           "type": [
             "string",
@@ -13904,6 +13903,17 @@
           "title": "Modifiers",
           "description": "BEM modifiers for the formatted text wrapper.",
           "required": false
+        },
+        {
+          "name": "text__show_background",
+          "type": [
+            "boolean",
+            "null"
+          ],
+          "title": "Show background",
+          "description": "Paint the active theme's background on the section.",
+          "required": false,
+          "default": false
         },
         {
           "name": "text__spacing",
@@ -14043,17 +14053,6 @@
           "description": "Optional BEM base class for the component.",
           "required": false,
           "default": "text-with-media"
-        },
-        {
-          "name": "text_with_media__bg_color",
-          "type": [
-            "boolean",
-            "null"
-          ],
-          "title": "Background",
-          "description": "Paint the active theme background on the section container.",
-          "required": false,
-          "default": false
         },
         {
           "name": "text_with_media__blockname",
@@ -14323,6 +14322,17 @@
           "title": "Overline",
           "description": "Short label displayed above the heading.",
           "required": false
+        },
+        {
+          "name": "text_with_media__show_background",
+          "type": [
+            "boolean",
+            "null"
+          ],
+          "title": "Show background",
+          "description": "Paint the active theme's background on the section.",
+          "required": false,
+          "default": false
         },
         {
           "name": "text_with_media__spacing",
@@ -15095,17 +15105,6 @@
           "default": "container"
         },
         {
-          "name": "container__bg_color",
-          "type": [
-            "boolean",
-            "null"
-          ],
-          "title": "Background",
-          "description": "Paint the active theme background on the outer wrapper.",
-          "required": false,
-          "default": false
-        },
-        {
           "name": "container__blockname",
           "type": [
             "string",
@@ -15237,15 +15236,20 @@
           "default": []
         },
         {
-          "name": "container__intro__after",
+          "name": "container__intro__position",
           "type": [
-            "boolean",
+            "string",
             "null"
           ],
-          "title": "Intro follows content",
-          "description": "Place the introduction after the main content in reading order.",
+          "title": "Intro position",
+          "description": "Position of the introduction relative to the main content in reading order.",
           "required": false,
-          "default": false
+          "enum": [
+            "before",
+            "after",
+            null
+          ],
+          "default": "before"
         },
         {
           "name": "container__layout",
@@ -15313,6 +15317,17 @@
           "description": "Text displayed when the main content slot is empty.",
           "required": false,
           "default": "Placeholder content"
+        },
+        {
+          "name": "container__show_background",
+          "type": [
+            "boolean",
+            "null"
+          ],
+          "title": "Show background",
+          "description": "Paint the active theme's background on the outer wrapper.",
+          "required": false,
+          "default": false
         },
         {
           "name": "container__spacing",

@@ -22,7 +22,7 @@ test('renders the titled iframe with native loading and a semantic caption', () 
     embed__width: 'wide',
     embed__theme: 'cast-iron',
     embed__theme__variation: 'dark',
-    embed__bg_color: true,
+    embed__show_background: true,
     embed__spacing: 'two',
     embed__id: 'library',
     embed__container__modifiers: ['map'],

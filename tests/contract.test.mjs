@@ -108,37 +108,6 @@ const booleanPropNames = new Set([
   'open_in_new_tab',
   'scroll_overflow',
 ]);
-// These props are renamed by the next commit.
-const pendingBooleanProps = new Set([
-  'accordion__bg_color',
-  'announcement__bg_color',
-  'banner__bg_color',
-  'base__disclosures',
-  'base__scroll',
-  'base__toggle',
-  'callout__bg_color',
-  'code__copy',
-  'container__bg_color',
-  'container__intro__after',
-  'cta__new_tab',
-  'detail_list__bg_color',
-  'embed__bg_color',
-  'error_summary__focus',
-  'form_input__value',
-  'gallery__bg_color',
-  'hero__bg_color',
-  'link_group__bg_color',
-  'media_box__bg_color',
-  'page_title__bg_color',
-  'process_list__bg_color',
-  'pull_quote__bg_color',
-  'resource_list__bg_color',
-  'slider__bg_color',
-  'stats_group__bg_color',
-  'tabs__bg_color',
-  'text__bg_color',
-  'text_with_media__bg_color',
-]);
 
 const isMapping = (value) =>
   value !== null && typeof value === 'object' && !Array.isArray(value);
@@ -245,7 +214,7 @@ function checkBooleanProps(schema, parent, issue) {
     const path = parent ? `${parent}.${name}` : name;
     const types = booleanCheckTypes(definition);
     const suffix = name.split('__').at(-1);
-    if (types.includes('boolean') && !pendingBooleanProps.has(path)) {
+    if (types.includes('boolean')) {
       if (
         !/^show_[a-z][a-z0-9_]*$/.test(suffix) &&
         !booleanPropNames.has(suffix)

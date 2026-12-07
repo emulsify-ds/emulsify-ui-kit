@@ -116,13 +116,13 @@ const fieldsets = [
         type: 'checkbox',
         name: 'newsletter',
         label: 'Send me the newsletter',
-        value: true,
+        checked: true,
       },
       {
         type: 'switch',
         name: 'reminders',
         label: 'Enable reminders',
-        value: true,
+        checked: true,
       },
       {
         type: 'checkboxes',

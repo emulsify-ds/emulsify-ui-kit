@@ -239,7 +239,7 @@ export default {
         slider__width: width,
         slider__theme: theme,
         slider__theme__variation: themeVariation,
-        slider__bg_color: true,
+        slider__show_background: true,
         slider__items: items.slice(0, slideCount).map((props) => ({
           content: slideTemplate(props),
         })),

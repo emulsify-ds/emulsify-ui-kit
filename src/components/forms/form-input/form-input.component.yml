@@ -76,10 +76,15 @@ props:
       description: Unique control ID. Omit to derive it from the name.
       default: null
     form_input__value:
-      type: [string, number, boolean, 'null']
+      type: [string, number, 'null']
       title: Value
-      description: Initial field value. Use true to check a checkbox or switch, or a comma-separated string for tags.
+      description: Initial field value or value submitted by a checkbox or switch. Use a comma-separated string for tags.
       default: null
+    form_input__checked:
+      type: [boolean, 'null']
+      title: Checked
+      description: Whether a single checkbox or switch starts checked.
+      default: false
     form_input__placeholder:
       type: [string, 'null']
       title: Placeholder

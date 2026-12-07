@@ -108,7 +108,7 @@ export default {
         hero__width: width,
         hero__theme: theme,
         hero__theme__variation: themeVariation,
-        hero__bg_color: true,
+        hero__show_background: true,
         hero__ctas: showPrimaryCta
           ? (args.hero__media_type === 'video' ? videoActions : actions).slice(
               0,

@@ -43,7 +43,7 @@ export default {
       pull_quote__width: width,
       pull_quote__theme: theme,
       pull_quote__theme__variation: themeVariation,
-      pull_quote__bg_color: true,
+      pull_quote__show_background: true,
       pull_quote__image__src: showImage ? imageSrc : null,
     }),
   ),

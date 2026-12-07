@@ -50,7 +50,7 @@ test('renders the grid as a named list of larger-view triggers', () => {
     gallery__attributes: { class: ['equipment-gallery'] },
     gallery__theme: 'pilot-light',
     gallery__theme__variation: 'dark',
-    gallery__bg_color: true,
+    gallery__show_background: true,
     gallery__columns: 5,
   });
   const gallery = page.querySelector('.js-gallery');

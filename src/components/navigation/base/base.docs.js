@@ -34,14 +34,14 @@ Supply rendered markup with its own formatting in the items, prefix, and suffix 
 
 ## Variants
 
-The top level can be ordered or unordered. Set \`base__toggle\` to add a root disclosure and \`base__disclosures\` to add submenu buttons. CTA owns each panel’s expanded state. With the default settings, Base closes disclosures when focus leaves the menu and resets descendant disclosures when their parent closes.
+The top level can be ordered or unordered. Set \`base__collapse_menu\` to add a root disclosure and \`base__collapse_submenus\` to add submenu buttons. CTA owns each panel’s expanded state. With the default settings, Base closes disclosures when focus leaves the menu and resets descendant disclosures when their parent closes.
 
-- Set \`base__compact_width\` to a positive integer in CSS pixels to make the root toggle respond to the landmark’s own width. Below the threshold, the root starts closed. At or above it, Base keeps the list open and hides the root button. Enable \`base__toggle\` to use this option.
+- Set \`base__compact_width\` to a positive integer in CSS pixels to make the root toggle respond to the landmark’s own width. Below the threshold, the root starts closed. At or above it, Base keeps the list open and hides the root button. Enable \`base__collapse_menu\` to use this option.
 - Set \`base__submenu_start\` to \`active-trail\` to open a branch when its parent item or a rendered descendant marks the current page or sets \`in_active_trail\`. This mode preserves submenu choices when focus leaves the landmark or a parent closes. The compact root still closes when focus leaves the landmark. The default \`closed\` starts each submenu closed and resets it with the default dismissal behavior.
 
 Section Navigation uses these options with a three-level limit. Main Navigation measures its inline links to decide when to switch layouts.
 
-Set \`base__scroll: true\` to wrap the top-level list in a horizontal scroller. Set \`base__scroll_start: 'end'\` to show the inline end when the behavior attaches. The default is \`start\`. Use \`base__scroll_previous_label\` and \`base__scroll_next_label\` to translate “Show previous menu items” and “Show next menu items”.
+Set \`base__scroll_overflow: true\` to wrap the top-level list in a horizontal scroller. Set \`base__scroll_start: 'end'\` to show the inline end when the behavior attaches. The default is \`start\`. Use \`base__scroll_previous_label\` and \`base__scroll_next_label\` to translate “Show previous menu items” and “Show next menu items”.
 
 The \`js-menu__scroller\` hook identifies the scrolling element. The \`data-menu-scroll-state\` attribute marks the measured landmark as \`none\`, \`start\`, \`end\`, or \`both\`. Previous reveals items toward the inline start and Next reveals items toward the inline end. The same controls follow reading direction in right-to-left layouts.
 

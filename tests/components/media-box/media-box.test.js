@@ -21,7 +21,7 @@ test('forwards section, image, and credit props', () => {
     media_box__theme__variation: 'dark',
     media_box__spacing: 'two-bottom',
     media_box__width: 'wide',
-    media_box__bg_color: true,
+    media_box__show_background: true,
     media_box__container__modifiers: ['example'],
     media_box__attributes: { class: 'extra', 'data-test': 'media' },
     media_box__image__src: '/camera.png',

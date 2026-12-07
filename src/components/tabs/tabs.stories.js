@@ -50,7 +50,7 @@ export default {
       tabs__width: width,
       tabs__theme: theme,
       tabs__theme__variation: themeVariation,
-      tabs__bg_color: true,
+      tabs__show_background: true,
       tabs__heading: showHeading ? heading : null,
     }),
   ),

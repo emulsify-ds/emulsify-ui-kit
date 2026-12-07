@@ -65,7 +65,7 @@ export default {
         stats_group__width: width,
         stats_group__theme: theme,
         stats_group__theme__variation: themeVariation,
-        stats_group__bg_color: true,
+        stats_group__show_background: true,
       }),
   ),
   args: {

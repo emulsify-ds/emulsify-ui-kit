@@ -90,7 +90,7 @@ export default {
         page_title__width: width,
         page_title__theme: theme,
         page_title__theme__variation: themeVariation,
-        page_title__bg_color: true,
+        page_title__show_background: true,
         page_title__overline: showOverline ? 'Collections' : null,
         page_title__overline__url: showOverline ? '/collections' : null,
         page_title__subheading: showSubheading

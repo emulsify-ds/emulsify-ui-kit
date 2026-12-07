@@ -37,9 +37,9 @@ props:
               - id: card
                 title: Get a library card
                 url: /card
-    base__toggle:
+    base__collapse_menu:
       type: [boolean, 'null']
-      title: Menu toggle
+      title: Collapse menu
       description: Collapse the whole menu behind a disclosure button after attachment.
       default: false
     base__compact_width:
@@ -58,9 +58,9 @@ props:
       title: Submenu label suffix
       description: Text after an item title in its submenu disclosure label. Override the complete label with an item's submenu_label.
       default: submenu
-    base__disclosures:
+    base__collapse_submenus:
       type: [boolean, 'null']
-      title: Submenu disclosures
+      title: Collapse submenus
       description: Collapse submenus behind their own disclosure buttons after attachment.
       default: false
     base__submenu_start:
@@ -75,9 +75,9 @@ props:
       description: Render up to this many levels from the item tree. Null renders the whole tree.
       minimum: 1
       default: null
-    base__scroll:
+    base__scroll_overflow:
       type: [boolean, 'null']
-      title: Scroll a single row
+      title: Scroll on overflow
       description: Keep the top-level list on one horizontal row with scroll buttons when it overflows.
       default: false
     base__scroll_start:

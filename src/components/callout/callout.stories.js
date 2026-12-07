@@ -57,7 +57,7 @@ export default {
         callout__width: width,
         callout__theme: theme,
         callout__theme__variation: themeVariation,
-        callout__bg_color: true,
+        callout__show_background: true,
         callout__ctas: showPrimaryCta ? shownActions : [],
       });
     },

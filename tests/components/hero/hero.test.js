@@ -22,7 +22,7 @@ test('passes shared Container props and renders a labelled section', () => {
     hero__width: 'narrow',
     hero__theme: 'cast-iron',
     hero__theme__variation: 'dark',
-    hero__bg_color: false,
+    hero__show_background: false,
     hero__spacing: 'four',
     hero__container__modifiers: ['feature'],
     hero__attributes: { class: 'studio-hero' },

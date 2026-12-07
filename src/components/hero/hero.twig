@@ -33,7 +33,7 @@
  # - hero__width: Maximum width of the section content.
  # - hero__theme: Named theme such as cast-iron, sea-salt, blue-plate, or pilot-light. Omit both theme props to inherit the surrounding theme.
  # - hero__theme__variation: Light or dark variation for the section.
- # - hero__bg_color: Paint the active theme background across the section.
+ # - hero__show_background: Paint the active theme's background on the section.
  # - hero__spacing: Vertical spacing from the shared Container scale.
  # - hero__id: Page-unique suffix for the section anchor and heading ID.
  # - hero__container__modifiers: BEM modifiers for the section container.
@@ -164,7 +164,7 @@
   container__width: hero__width|default('wide'),
   container__theme: hero__theme,
   container__theme__variation: hero__theme__variation,
-  container__bg_color: hero__bg_color is defined and hero__bg_color is not same as(null) ? hero__bg_color : true,
+  container__show_background: hero__show_background is defined and hero__show_background is not same as(null) ? hero__show_background : true,
   container__spacing: hero__spacing|default('two'),
   container__id: hero__id,
   container__modifiers: hero__container__modifiers,

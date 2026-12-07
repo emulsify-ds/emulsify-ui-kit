@@ -9,7 +9,8 @@
  # - form_input__show_label: Whether the label or legend is visible.
  # - form_input__name: Name submitted with the field.
  # - form_input__id: Unique control ID. Omit to derive it from the name.
- # - form_input__value: Initial field value. Use true to check a checkbox or switch, or a comma-separated string for tags.
+ # - form_input__value: Initial field value or value submitted by a checkbox or switch. Use a comma-separated string for tags.
+ # - form_input__checked: Whether a single checkbox or switch starts checked.
  # - form_input__placeholder: Example text for fields that accept a placeholder.
  # - form_input__help: Optional instructions associated with the field.
  # - form_input__error: Optional validation message associated with the field.
@@ -187,8 +188,8 @@
       {% set value = form_input__value %}
       {% if type == 'file' %}
         {% set value = null %}
-      {% elseif choice and (value is same as(true) or value is same as(false) or value is null) %}
-        {% set value = '1' %}
+      {% elseif choice %}
+        {% set value = value ?? '1' %}
       {% endif %}
       {% set control -%}
         {% include '@components/forms/_input.twig' with {
@@ -199,7 +200,7 @@
             placeholder: has_placeholder ? placeholder : null,
             readonly: has_readonly and form_input__readonly ? true : null,
             multiple: type == 'file' and form_input__multiple ? true : null,
-            checked: choice and form_input__value is same as(true) ? true : null,
+            checked: choice and form_input__checked is same as(true) ? true : null,
             switch: type == 'switch' ? true : null,
             role: type == 'switch' ? 'switch' : null,
             min: bounded ? form_input__min : null,

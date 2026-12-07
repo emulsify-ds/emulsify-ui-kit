@@ -74,7 +74,7 @@ describe('Storybook containers', () => {
     const template = withStorybookContainer(() => '<p>Preview</p>', {
       componentWidth: 'wide',
       spacing: 'compact" & tight',
-      bgColor: false,
+      showBackground: false,
     });
     preview.innerHTML = template({ width: 'narrow' });
     const { dataset } = preview.firstElementChild;

@@ -188,13 +188,21 @@ for (const [schemaFile, props] of schemas) {
       for (const value of values) {
         const label = `${prop} = ${JSON.stringify(value)}`;
         test(label, () => {
-          expect(
-            renderCase(
-              label,
-              { ...args, ...videoSources, [prop]: value },
-              true,
-            ),
-          ).toMatchSnapshot();
+          const markup = renderCase(
+            label,
+            { ...args, ...videoSources, [prop]: value },
+            true,
+          );
+          if (prop === 'container__intro__position') {
+            // The position can reorder the intro, but must preserve its markup.
+            const expected = normalize(template(fresh(args)));
+            const intro = expected.querySelector('.container__intro');
+            expect(intro).not.toBeNull();
+            if (value === 'after') intro.parentElement.append(intro);
+            expect(serializeMarkup(markup)).toBe(serializeMarkup(expected));
+          } else {
+            expect(markup).toMatchSnapshot();
+          }
         });
       }
     }

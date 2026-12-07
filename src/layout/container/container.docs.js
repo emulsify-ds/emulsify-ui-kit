@@ -32,6 +32,8 @@ Pass introduction markup and composed slots with their own formatting. Use Text 
 
 Choose \`narrow\`, \`content\`, \`wide\`, or \`full\` for width and \`left\`, \`center\`, or \`right\` for alignment. \`full\` fills the available width. The \`inline\` layout puts the introduction next to the content at the medium container breakpoint. \`contained\` paints the inner wrapper and adds inset padding. Spacing ranges from \`none\` to \`four\`. A \`-top\` or \`-bottom\` suffix applies the multiplier to that edge and leaves normal padding on the other edge.
 
+Use \`container__intro__position\` to place the introduction before or after the main content in reading order. It defaults to \`before\`.
+
 Use \`container__texture\` to choose Waves, Blueprint, Dot Grid, or Contour, or leave the default of \`none\`. The \`contained\` style confines the texture to the inner panel. In Storybook, the Container story starts with Cast Iron light and paints the selected theme's background automatically. The Appearance controls reveal Background Texture when Show Background Texture is on. The Content controls edit the introduction.
 
 ## Accessibility
@@ -69,7 +71,7 @@ Include \`@layout/container/container.twig\` by path and pass the rendered secti
   container__attributes: attributes.toArray(),
   container__theme: 'sea-salt',
   container__theme__variation: 'light',
-  container__bg_color: true,
+  container__show_background: true,
   container__texture: 'waves',
   container__content: content,
 }, with_context: false) }}
@@ -85,7 +87,7 @@ Register the layout directory as a Twig namespace using the project configuratio
   container__attributes: { id: 'related-events' },
   container__theme: 'pilot-light',
   container__theme__variation: 'dark',
-  container__bg_color: true,
+  container__show_background: true,
   container__texture: 'blueprint',
   rendered_events: rendered_events,
 } only %}
@@ -97,7 +99,7 @@ Register the layout directory as a Twig namespace using the project configuratio
 
 The painted section or contained panel uses \`color-scheme: var(--clr-scheme)\` to match native controls and scrollbars to its variation. Transparent sections inherit the surrounding color scheme.
 
-Pass the theme and its \`light\` or \`dark\` variation to set the local color roles. Without either prop, the container inherits the current roles. Enable \`container__bg_color\` to paint the active theme background across the section. The contained style paints the current raised surface on the inner panel and advances its content to the second layer and field roles. \`--container-texture-color\` defaults to \`--clr-texture\`, which uses the primary role at 20% opacity in light and 12% in dark. The wave tile and the Blueprint pattern come from the Emulsify website. [Emulsify website source](https://github.com/emulsify-ds/emulsify-website)
+Pass the theme and its \`light\` or \`dark\` variation to set the local color roles. Without either prop, the container inherits the current roles. Enable \`container__show_background\` to paint the active theme background across the section. The contained style paints the current raised surface on the inner panel and advances its content to the second layer and field roles. \`--container-texture-color\` defaults to \`--clr-texture\`, which uses the primary role at 20% opacity in light and 12% in dark. The wave tile and the Blueprint pattern come from the Emulsify website. [Emulsify website source](https://github.com/emulsify-ds/emulsify-website)
 
 Rescope the width limits with \`--content-width-narrow\`, \`--content-width\`, \`--content-width-wide\`, or \`--content-width-full\`.
 

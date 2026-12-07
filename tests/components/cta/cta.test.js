@@ -92,7 +92,7 @@ test('adds protected new-tab navigation and a spoken note after the label', () =
   const action = renderCTA({
     cta__text: 'Read the guide',
     cta__url: 'https://example.com/guide',
-    cta__new_tab: true,
+    cta__open_in_new_tab: true,
     cta__attributes: { rel: 'external opener' },
   });
 
@@ -106,7 +106,7 @@ test('leaves the new-tab attributes off native buttons', () => {
   const action = renderCTA({
     cta__element: 'button',
     cta__text: 'Apply',
-    cta__new_tab: true,
+    cta__open_in_new_tab: true,
   });
 
   expect(action.hasAttribute('target')).toBe(false);
@@ -177,7 +177,7 @@ test('escapes label text and omits unsafe destinations', () => {
   const action = renderCTA({
     cta__url: 'javascript:alert(1)',
     cta__text: '<b>Read the guide</b>',
-    cta__new_tab: true,
+    cta__open_in_new_tab: true,
   });
 
   expect(action.hasAttribute('href')).toBe(false);
@@ -213,7 +213,7 @@ test('accepts a translated new-tab label', () => {
   const action = renderCTA({
     cta__text: 'Consulter les événements',
     cta__url: '#events',
-    cta__new_tab: true,
+    cta__open_in_new_tab: true,
     cta__new_tab_label: '(s’ouvre dans un nouvel onglet)',
   });
 

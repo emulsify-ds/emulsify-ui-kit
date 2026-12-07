@@ -34,7 +34,7 @@ function escapeAttribute(value) {
  * @param {string} [options.componentAlignment] - Horizontal alignment token.
  * @param {string} [options.spacing] - Container spacing token.
  * @param {string} [options.innerClass] - Additional classes for the inner wrapper.
- * @param {boolean} [options.bgColor] - Whether to render the themed background.
+ * @param {boolean} [options.showBackground] - Whether to render the themed background.
  * @returns {function(object=): string} A story renderer that adds Container markup.
  */
 export function withStorybookContainer(render, options = {}) {
@@ -53,16 +53,18 @@ export function withStorybookContainer(render, options = {}) {
       componentAlignment = args.alignment ?? 'center',
       spacing = args.spacing ?? 'one',
       innerClass,
-      bgColor = args.bgColor ?? true,
+      showBackground = args.showBackground ?? true,
     } = options;
     const componentTheme = [theme, themeVariation].filter(Boolean).join(' ');
     const innerClasses = ['container__inner', innerClass]
       .filter(Boolean)
       .join(' ');
 
-    const background = bgColor ? ' container--with-bg' : '';
+    const background = showBackground ? ' container--with-bg' : '';
     // Omit the background attribute entirely to match Container's unthemed variant.
-    const backgroundAttribute = bgColor ? ' data-component-bg="true"' : '';
+    const backgroundAttribute = showBackground
+      ? ' data-component-bg="true"'
+      : '';
 
     return `<div class="container${background}"${backgroundAttribute}
       data-component-theme="${escapeAttribute(componentTheme)}"

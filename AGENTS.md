@@ -254,7 +254,7 @@ Use an enum for a choice between named options such as position. Reserve names t
 | `<block>__ctas` | Render up to two `{ content, url, icon?, icon_position? }` items with `cta`. Map `content` to `cta__text` and forward the other item keys to their `cta__*` props. |
 | `<block>__image__*` | Forward these props to `image`. |
 | `<block>__media_content` | Provide this slot for composed media. |
-| `__width`, `__theme`, `__theme__variation`, `__bg_color`, `__spacing`, `__id`, `__container__modifiers` | Prefix each with the block name and forward through the shared container contract. |
+| `__width`, `__theme`, `__theme__variation`, `__show_background`, `__spacing`, `__id`, `__container__modifiers` | Prefix each with the block name and forward through the shared container contract. |
 | `__base_class` | Replace the component's root and element BEM classes with names the theme styles. Static `js-` hooks keep the stock block name. |
 | `__blockname` | Nest the root under a parent BEM block. The root carries `<parent>__<base>` and any nested modifier classes alongside `<base>`. |
 | `__additional_classes` | Add classes to the component's BEM root while keeping its existing names. |
@@ -269,7 +269,7 @@ Build every component navigation landmark by including `'emulsify-ui-kit:base'` 
 
 Base Navigation offers `base__compact_width` for a responsive root disclosure, `base__submenu_start: 'active-trail'` to open the current branch and preserve submenu choices, and `base__max_levels` to limit a tree’s depth. Section Navigation uses those options for its compact layout and three-level tree.
 
-Use `base__scroll: true` for a horizontal row that must stay on one line. Breadcrumbs starts at the current page with `base__scroll_start: 'end'` and the Jump Menu bar follows the current section. Base's styles remain structural except for these opt-in scroll controls. Set `--base-scroll-control-background` to match the row's surface where it differs from the page background.
+Use `base__scroll_overflow: true` for a horizontal row that must stay on one line. Breadcrumbs starts at the current page with `base__scroll_start: 'end'` and the Jump Menu bar follows the current section. Base's styles remain structural except for these opt-in scroll controls. Set `--base-scroll-control-background` to match the row's surface where it differs from the page background.
 
 Use [Jump Menu](src/components/navigation/jump-menu/jump-menu.docs.js) for links to headings or sections on the current page. The default list suits formatted text. Choose `jump_menu__layout: 'bar'` for a single row of short links on a page built from several components. Place one bar in a parent that contains all its destinations. Set `jump_menu__targets: 'sections'` to scan elements with `data-jump-menu-label`, or pass `jump_menu__items` for links that work without JavaScript. Set `--jump-menu-sticky-top` on the document root for a bar or a shared ancestor for a list, allowing room for any sticky header.
 

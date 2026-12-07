@@ -120,7 +120,7 @@ export default {
         gallery__width: width,
         gallery__theme: theme,
         gallery__theme__variation: themeVariation,
-        gallery__bg_color: true,
+        gallery__show_background: true,
         gallery__items: galleryItems
           .slice(0, imageCount)
           .map((image) =>

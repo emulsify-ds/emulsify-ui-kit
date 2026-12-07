@@ -119,7 +119,7 @@ export default {
       accordion__width: width,
       accordion__theme: theme,
       accordion__theme__variation: themeVariation,
-      accordion__bg_color: true,
+      accordion__show_background: true,
     }),
   ),
 };

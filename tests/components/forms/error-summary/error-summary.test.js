@@ -41,7 +41,7 @@ test('preserves caller attributes and static hooks when disabling focus', () => 
     error_summary__heading: 'Review your answers',
     error_summary__heading_level: 3,
     error_summary__text: 'Select a field to correct it.',
-    error_summary__focus: false,
+    error_summary__autofocus: false,
     error_summary__items: [{ message: 'Choose a session.', target: 'session' }],
     error_summary__base_class: 'validation',
     error_summary__blockname: 'application',

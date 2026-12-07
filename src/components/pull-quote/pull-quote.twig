@@ -17,7 +17,7 @@
  # - pull_quote__width: Maximum inline size of the inner wrapper.
  # - pull_quote__theme: Named theme. Omit both theme props to inherit the surrounding theme.
  # - pull_quote__theme__variation: Color variation for the chosen theme. A named theme defaults to light, and a variation alone uses Cast Iron.
- # - pull_quote__bg_color: Paint the active theme background on the section.
+ # - pull_quote__show_background: Paint the active theme's background on the section.
  # - pull_quote__spacing: Section spacing preset from Container.
  # - pull_quote__id: Stable page-unique suffix for the section anchor.
  # - pull_quote__container__modifiers: Additional BEM modifiers applied to the section alongside the pull-quote modifier.
@@ -120,7 +120,7 @@
   container__width: pull_quote__width|default('content'),
   container__theme: pull_quote__theme,
   container__theme__variation: pull_quote__theme__variation,
-  container__bg_color: pull_quote__bg_color,
+  container__show_background: pull_quote__show_background,
   container__spacing: pull_quote__spacing|default('one'),
   container__id: pull_quote__id,
   container__modifiers: pull_quote__container__modifiers|default([])|merge(['pull-quote']),

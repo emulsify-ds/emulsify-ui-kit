@@ -51,7 +51,7 @@ test('forwards the section options and keeps caller attributes on the container'
     detail_list__width: 'wide',
     detail_list__theme: 'cast-iron',
     detail_list__theme__variation: 'dark',
-    detail_list__bg_color: true,
+    detail_list__show_background: true,
     detail_list__spacing: 'three',
     detail_list__container__modifiers: ['quiet'],
     detail_list__base_class: 'facts',

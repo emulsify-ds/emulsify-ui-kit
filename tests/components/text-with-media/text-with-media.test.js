@@ -99,7 +99,7 @@ test('forwards section settings and renders up to two links', () => {
     text_with_media__width: 'wide',
     text_with_media__theme: 'cast-iron',
     text_with_media__theme__variation: 'dark',
-    text_with_media__bg_color: true,
+    text_with_media__show_background: true,
     text_with_media__spacing: 'two',
     text_with_media__id: 'workshop',
     text_with_media__container__modifiers: ['feature'],

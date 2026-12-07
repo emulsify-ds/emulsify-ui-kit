@@ -237,7 +237,7 @@ test.each([true, false])(
       }),
       menu.render({
         base__id: 'shim-menu',
-        base__toggle: true,
+        base__collapse_menu: true,
         base__items: [{ id: 'visit', title: 'Visit', url: '/visit' }],
       }),
     ].join('');

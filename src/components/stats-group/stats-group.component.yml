@@ -100,10 +100,10 @@ props:
       title: Theme variation
       description: Section theme variation. Omit to inherit.
       enum: [light, dark, null]
-    stats_group__bg_color:
+    stats_group__show_background:
       type: [boolean, 'null']
-      title: Background
-      description: Paint the section with the active theme background.
+      title: Show background
+      description: Paint the active theme's background on the section.
       default: false
     stats_group__spacing:
       type: [string, 'null']

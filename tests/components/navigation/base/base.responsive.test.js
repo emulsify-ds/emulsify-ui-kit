@@ -20,7 +20,7 @@ function render(width, props = {}) {
   document.body.innerHTML = template.render({
     base__id: 'learning-nav',
     base__items: items,
-    base__toggle: true,
+    base__collapse_menu: true,
     base__compact_width: 360,
     ...props,
   });
@@ -232,7 +232,7 @@ const tree = [
 
 function renderBranches(width, props = {}) {
   const root = render(width, {
-    base__disclosures: true,
+    base__collapse_submenus: true,
     base__submenu_start: 'active-trail',
     base__items: tree,
     ...props,

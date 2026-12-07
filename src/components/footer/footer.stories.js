@@ -64,7 +64,7 @@ export default {
             : null,
         })}
       `,
-      { componentWidth: 'full', spacing: 'none', bgColor: false },
+      { componentWidth: 'full', spacing: 'none', showBackground: false },
     ),
   ),
   args: {

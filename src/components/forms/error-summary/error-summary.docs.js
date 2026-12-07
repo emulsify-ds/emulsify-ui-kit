@@ -26,7 +26,7 @@ Place the summary before the form controls. It has a heading and error icon, an 
 
 ## Variants
 
-Choose the heading level to fit the page outline. Automatic focus is on by default. Set \`error_summary__focus: false\` when another part of the integration already directs focus after submission.
+Choose the heading level to fit the page outline. Automatic focus is on by default. Set \`error_summary__autofocus: false\` when another part of the integration already directs focus after submission.
 
 ## Accessibility
 

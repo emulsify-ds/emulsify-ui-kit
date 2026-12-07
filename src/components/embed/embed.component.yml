@@ -75,10 +75,10 @@ props:
       title: Theme variation
       description: Section theme variation. Omit to inherit.
       enum: [light, dark, null]
-    embed__bg_color:
+    embed__show_background:
       type: [boolean, 'null']
-      title: Section background
-      description: Paint the section with the active theme background.
+      title: Show background
+      description: Paint the active theme's background on the section.
       default: false
     embed__spacing:
       type: [string, 'null']

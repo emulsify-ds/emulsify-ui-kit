@@ -6,7 +6,7 @@
  # - error_summary__heading_level: Semantic rank for the heading.
  # - error_summary__text: Optional plain-text introduction before the list.
  # - error_summary__items: Validation messages and the IDs of the fields they link to.
- # - error_summary__focus: Whether the summary receives focus when its behavior attaches.
+ # - error_summary__autofocus: Whether the summary receives focus when its behavior attaches.
  # - error_summary__id: Stable page-unique ID for the region and its heading reference.
  # - error_summary__base_class: Replaces the component’s own BEM classes for theme styling.
  # - error_summary__blockname: Nests the component under a parent BEM block and retains its base class.
@@ -35,7 +35,7 @@
   tabindex: '-1',
   'aria-labelledby': error_summary_heading_id,
   'aria-label': error_summary_heading_id ? null : error_summary_heading,
-  'data-error-summary-focus': error_summary__focus is same as(false) ? 'false' : 'true',
+  'data-error-summary-focus': error_summary__autofocus is same as(false) ? 'false' : 'true',
 }) %}
 
 {% if error_summary__items is not empty %}

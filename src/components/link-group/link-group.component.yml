@@ -92,10 +92,10 @@ props:
       description: Theme variation controlling the foreground and background roles.
       enum: [light, dark, null]
       default: null
-    link_group__bg_color:
+    link_group__show_background:
       type: [boolean, 'null']
-      title: Background
-      description: Enable the theme background for the links.
+      title: Show background
+      description: Paint the active theme's background on the section.
       default: false
     link_group__spacing:
       type: [string, 'null']

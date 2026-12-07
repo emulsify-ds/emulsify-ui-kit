@@ -29,9 +29,9 @@ props:
       title: Code sample label
       description: Accessible name for the scrollable code sample region.
       default: 'Code sample'
-    code__copy:
+    code__show_copy_button:
       type: [boolean, 'null']
-      title: Copy
+      title: Show copy button
       description: Shows a copy button when JavaScript is available.
       default: true
     code__copy_label:

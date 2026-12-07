@@ -72,7 +72,7 @@
     base__attributes: language__attributes,
     base__label: language__label,
     base__items_content: rendered_items,
-    base__toggle: display == 'dropdown',
+    base__collapse_menu: display == 'dropdown',
     base__toggle_label: language__toggle_label|default(current_item.title|default(language__label)),
   }, with_context: false) }}
 {% endif %}

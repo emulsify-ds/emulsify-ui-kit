@@ -4,7 +4,7 @@
  # Props:
  # - code__content: Literal source to display in the code block.
  # - code__label: Accessible name for the scrollable code sample region.
- # - code__copy: Shows a copy button when JavaScript is available.
+ # - code__show_copy_button: Shows a copy button when JavaScript is available.
  # - code__copy_label: Visible text on the copy button.
  # - code__copied_label: Feedback after a successful copy.
  # - code__copy_failed_label: Feedback when the clipboard is unavailable.
@@ -30,7 +30,7 @@
 {% set code__id = code__attributes.id|default(null) %}
 {% set code__source_id = code__id ? code__id ~ '--source' : null %}
 {% set code__pre_id = code__id ? code__id ~ '--pre' : null %}
-{% set code__has_copy = code__copy is not same as(false) %}
+{% set code__has_copy = code__show_copy_button is not same as(false) %}
 {% set code__has_limit = code__max_lines|default('') matches '/^[1-9][0-9]*$/' %}
 {% set code__classes = code__additional_classes|default([])|merge(code__classes)|merge(code__blockname ? [code__base_class] : [])|merge(['js-code']) %}
 {% set code__attributes = code__attributes|merge({

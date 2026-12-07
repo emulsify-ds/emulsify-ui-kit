@@ -81,7 +81,7 @@ test('forwards all shared section props and leaves motion off by default', () =>
     stats_group__alignment: 'right',
     stats_group__theme: 'cast-iron',
     stats_group__theme__variation: 'dark',
-    stats_group__bg_color: true,
+    stats_group__show_background: true,
     stats_group__spacing: 'four',
     stats_group__container__modifiers: ['quiet'],
   });

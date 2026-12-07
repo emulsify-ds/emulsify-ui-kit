@@ -77,7 +77,7 @@ test('provides a hidden copy toolbar with a named button and sibling status', ()
 
 test('applies a safe line limit while the expand button is hidden', () => {
   const panel = render({
-    code__copy: false,
+    code__show_copy_button: false,
     code__max_lines: 3,
     code__attributes: { id: 'command' },
   });

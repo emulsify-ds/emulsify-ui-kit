@@ -79,8 +79,8 @@ const multipleOptions = [
   { value: 'brush', label: 'Brush' },
 ];
 const samples = {
-  checkbox: { form_input__value: true },
-  switch: { form_input__value: true },
+  checkbox: { form_input__checked: true },
+  switch: { form_input__checked: true },
   checkboxes: { form_input__options: choices },
   radios: { form_input__options: choices },
   select: { form_input__options: selectOptions },

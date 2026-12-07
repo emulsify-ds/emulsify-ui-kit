@@ -117,12 +117,12 @@ props:
         - dark
         - null
       default: null
-    detail_list__bg_color:
+    detail_list__show_background:
       type:
         - boolean
         - 'null'
-      title: Background
-      description: Paint the active theme background on the outer wrapper.
+      title: Show background
+      description: Paint the active theme's background on the section.
       default: false
     detail_list__spacing:
       type:

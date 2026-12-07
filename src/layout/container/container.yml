@@ -40,10 +40,10 @@ props:
       description: Color variation for the chosen theme. A named theme defaults to light, and a variation alone uses Cast Iron.
       enum: [light, dark, null]
       default: null
-    container__bg_color:
+    container__show_background:
       type: [boolean, 'null']
-      title: Background
-      description: Paint the active theme background on the outer wrapper.
+      title: Show background
+      description: Paint the active theme's background on the outer wrapper.
       default: false
     container__texture:
       type: [string, 'null']
@@ -136,11 +136,12 @@ props:
       title: Intro link label
       description: Descriptive label for the optional introduction link.
       examples: ['Explore the grid layout']
-    container__intro__after:
-      type: [boolean, 'null']
-      title: Intro follows content
-      description: Place the introduction after the main content in reading order.
-      default: false
+    container__intro__position:
+      type: [string, 'null']
+      title: Intro position
+      description: Position of the introduction relative to the main content in reading order.
+      enum: [before, after, null]
+      default: before
     container__placeholder_text:
       type: [string, 'null']
       title: Placeholder text

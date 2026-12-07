@@ -51,10 +51,10 @@ props:
       title: Theme variation
       description: Optional light or dark container theme variation.
       enum: [light, dark, null]
-    text__bg_color:
+    text__show_background:
       type: [boolean, 'null']
-      title: Themed background
-      description: Paint the container background using the active theme.
+      title: Show background
+      description: Paint the active theme's background on the section.
       default: false
     text__spacing:
       type: [string, 'null']
