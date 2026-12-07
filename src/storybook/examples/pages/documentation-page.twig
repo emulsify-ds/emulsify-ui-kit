@@ -1,0 +1,141 @@
+{# A reference article with archive navigation and links to its headings. #}
+{% set preview = './iframe.html?viewMode=story&id=' %}
+{% set archive_url = preview ~ 'examples-listing-page--listing-page' %}
+{% set documentation_url = preview ~ 'examples-documentation-page--documentation-page' %}
+{% set topics = [
+  {
+    id: 'find-a-photograph',
+    title: 'Find a photograph',
+    paragraphs: [
+      'Start with a place name, such as Patagonia, or a feature, such as a glacier. Filter by collection to narrow the results. If a place has several names, try each one separately.',
+      'Open a result to see the full image record. The record includes the date the photograph was taken, a caption, and the original frame ID.',
+    ],
+  },
+  {
+    id: 'read-the-image-record',
+    title: 'Read the image record',
+    paragraphs: [
+      'Look at the caption before interpreting what you see. The orbit path and the angle of the camera can make north appear at any edge of the picture.',
+      'The frame ID identifies the original photograph. Include it when you ask the museum about an image, even if you are using a detail cropped from the full frame.',
+    ],
+  },
+  {
+    id: 'download-an-image',
+    title: 'Download an image',
+    paragraphs: [
+      'Open the original image record to find the available sizes. Choose a smaller file for a handout or web page and the largest available file if you need to inspect fine detail.',
+      'Keep the original file and its caption together. Save any edits as a separate copy so readers can still find the original frame.',
+    ],
+  },
+  {
+    id: 'cite-the-source',
+    title: 'Cite the source',
+    paragraphs: [
+      'Use the credit line shown on the original record. A useful citation also includes the image title, frame ID, and a link to the record.',
+      'If you publish a cropped detail or add arrows and labels, say what you changed. Check the reuse terms on the record before publishing.',
+    ],
+  },
+] %}
+
+{% set breadcrumbs %}
+  {{ include('emulsify-ui-kit:breadcrumbs', {
+    breadcrumbs__items: [
+      { text: 'Home', url: preview ~ 'examples-locations-page--locations-page' },
+      { text: 'Photograph archive', url: archive_url },
+      { text: 'Using the image archive' },
+    ],
+  }, with_context: false) }}
+{% endset %}
+
+{% set section_navigation %}
+  {{ include('emulsify-ui-kit:section', {
+    section__id: 'archive-navigation',
+    section__heading: 'Photograph archive',
+    section__toggle_label: 'Browse the archive',
+    section__items: [
+      {
+        title: 'Archive guides',
+        in_active_trail: true,
+        below: [
+          { title: 'Using the image archive', url: documentation_url, current: true },
+          { title: 'Landscapes from orbit', url: preview ~ 'examples-locations-page--locations-page' },
+        ],
+      },
+      { title: 'Browse photographs', url: archive_url },
+      { title: 'Search the archive', url: preview ~ 'examples-search-results--search-results' },
+    ],
+  }, with_context: false) }}
+{% endset %}
+
+{% set jump_items = [] %}
+{% set article_content %}
+  <p>The archive brings together astronaut photographs of Earth. Use these steps to locate an image, read its record, and cite your source.</p>
+  {% for topic in topics %}
+    {% set jump_items = jump_items|merge([{ title: topic.title, url: '#' ~ topic.id }]) %}
+    {% set documentation_page__topic_heading_attributes = { id: topic.id, tabindex: '-1' } %}
+    <h2 {{ add_attributes(documentation_page__topic_heading_attributes) }}>{{ topic.title|e }}</h2>
+    {% for paragraph in topic.paragraphs %}
+      <p>{{ paragraph|e }}</p>
+    {% endfor %}
+  {% endfor %}
+{% endset %}
+
+{% set columns %}
+  <div>
+    {{ include('@layout/container/container.twig', {
+      container__width: 'full',
+      container__spacing: 'half',
+      container__content: section_navigation,
+    }, with_context: false) }}
+    {{ include('emulsify-ui-kit:jump-menu', {
+      jump_menu__id: 'archive-contents',
+      jump_menu__source: '#archive-guide',
+      jump_menu__items: jump_items,
+    }, with_context: false) }}
+  </div>
+  {{ include('emulsify-ui-kit:text', {
+    text__width: 'full',
+    text__spacing: 'none',
+    text__attributes: { id: 'archive-guide' },
+    text__formatted_content: article_content,
+  }, with_context: false) }}
+{% endset %}
+
+{% set article_layout %}
+  {{ include('@layout/grid/grid.twig', {
+    grid__columns: 2,
+    grid__type: 'focus',
+    grid__column_focus: 2,
+    grid__content: columns,
+  }, with_context: false) }}
+{% endset %}
+
+{% set page %}
+  {{ include('@examples/examples/pages/_page-header.twig', {}, with_context: false) }}
+  {% set documentation_page__main_attributes = { id: 'main-content', tabindex: '-1' } %}
+  <main {{ add_attributes(documentation_page__main_attributes) }}>
+    {{ include('emulsify-ui-kit:page-title', {
+      page_title__heading: 'Using the image archive',
+      page_title__width: 'wide',
+      page_title__subheading: 'Find, read, and cite astronaut photographs from the museum’s collection.',
+      page_title__breadcrumbs_content: breadcrumbs,
+    }, with_context: false) }}
+    {{ include('@layout/container/container.twig', {
+      container__width: 'wide',
+      container__spacing: 'two-bottom',
+      container__content: article_layout,
+    }, with_context: false) }}
+    {{ include('emulsify-ui-kit:back-to-top', { back_to_top__target: 'top' }, with_context: false) }}
+  </main>
+  {{ include('@examples/examples/pages/_page-footer.twig', {}, with_context: false) }}
+{% endset %}
+
+{{ include('@layout/container/container.twig', {
+  container__attributes: { id: 'top', tabindex: '-1' },
+  container__width: 'full',
+  container__spacing: 'none',
+  container__theme: 'cast-iron',
+  container__theme__variation: themeVariation|default('light'),
+  container__bg_color: true,
+  container__content: page,
+}, with_context: false) }}

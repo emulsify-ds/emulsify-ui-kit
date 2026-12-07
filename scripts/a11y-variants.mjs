@@ -55,6 +55,11 @@ const footerTextureStories = [
   footerStory,
   'examples-basic--basic',
   'examples-home--home',
+  'examples-documentation-page--documentation-page',
+  'examples-listing-page--listing-page',
+  'examples-search-results--search-results',
+  'examples-event-page--event-page',
+  'examples-locations-page--locations-page',
 ];
 const footerTexture = {
   selector:
