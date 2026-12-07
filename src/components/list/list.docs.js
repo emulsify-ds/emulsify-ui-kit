@@ -38,6 +38,10 @@ Pass strings or item objects containing content. An item can supply a list of ch
 
 Rendered item content and the \`list__content\` slot keep their own formatting.
 
+| Markup input | Handling |
+| --- | --- |
+| \`list__items[].content\` | Markup, not formatted. Pass a render array or sanitized markup marked safe; plain strings are escaped. |
+
 ## Variants
 
 Choose \`ol\` for sequences and \`ul\` for groups. The \`plain\` modifier hides markers. The \`inline\` modifier groups items in a wrapping row when space permits.
@@ -76,17 +80,20 @@ In a Drupal template, pass the CMS attributes as \`list__attributes: attributes.
 
 Include \`'emulsify-ui-kit:list'\` with an isolated context. Pass \`list__items\` or use the \`list__content\` slot with list items. Use \`@components/list/_list-item.twig\` for composed items.
 
+To give an item markup, pass a rendered field as its \`content\` key, such as \`{ content: content.field_amenity }\`.
+
 For icon lists, pass installed Icon filenames without the extension. Translate each meaningful \`icon_label\` in preprocess or the integrating template.
 
 ### WordPress
 
-Pass a plain list or render the items separately into the content slot.
+Pass a plain list or render the items separately into the content slot. For an item with HTML, sanitize its content with \`wp_kses_post()\` in PHP and pass the result as \`item_html\` before capturing it in Twig.
 
 \`\`\`twig
+{% set amenity %}{{ item_html|raw }}{% endset %}
 {{ include('emulsify-ui-kit:list', {
   list__icon: 'check',
   list__icon_status: 'success',
-  list__items: amenities,
+  list__items: [{ content: amenity }],
 }, with_context: false) }}
 \`\`\`
 

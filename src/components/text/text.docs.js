@@ -25,7 +25,13 @@ Text presents a complete formatted field inside a section container.
 
 ## Anatomy & composition
 
-Pass processed prose through \`text__content\` or \`text__formatted_content\`. The wrapper formats everything in the prop or slot, including headings, paragraphs, lists, and quotations. Place components in an unformatted content area so they keep their own styles.
+The wrapper formats headings, paragraphs, lists, and quotations from either input. Place components in an unformatted content area so they keep their own styles.
+
+| Markup input | Handling |
+| --- | --- |
+| \`text__content\` | Rich text, formatted like Text. Pass a render array or sanitized markup marked safe; plain strings are escaped. |
+| \`text__heading\` | Markup, not formatted. Pass a render array or sanitized markup marked safe; plain strings are escaped. |
+| \`text__formatted_content\` | Rendered rich text that replaces text__content; formatted like Text. |
 
 ## Variants
 
@@ -61,18 +67,18 @@ Pass slot variables by name when including this component (\`text__formatted_con
 
 In a Drupal template, pass the CMS attributes as \`text__attributes: attributes.toArray()\` and isolate the component's context.
 
-Pass a rendered text field or a value Drupal has processed through a text format. For a single composed element, pass \`text__element\` and the element's content to the partial with an isolated Twig context.
+Pass a rendered text field or a value Drupal has processed through a text format. For example, pass \`text__content: content.field_body\`. For a single composed element, pass \`text__element\` and the element's content to the partial with an isolated Twig context.
 
 Drupal’s CKEditor table appears as a figure in the editor and is saved as a native table with a caption. Text styles both forms. Drupal’s caption and alignment filters supply \`caption-img\`, \`align-left\`, \`align-center\`, and \`align-right\` for figures. For a wide saved table, add the focusable wrapper in the rendered field or use the Table component to manage overflow focus automatically. [Drupal’s table conversion test](https://api.drupal.org/api/drupal/core%21modules%21ckeditor5%21tests%21src%21FunctionalJavascript%21TableTest.php/function/TableTest%3A%3AtestTableConversion/11.x)
 
 ### WordPress
 
-Use the formatted content slot for processed post content. Mark the content safe in the integrating template once the site has rendered and sanitized it.
+Use the formatted content slot for processed post content. In PHP, expose the sanitized result as \`$context['body_html'] = wp_kses_post((string) $rendered_post_content);\`, then capture it in the integrating template.
 
 Text styles \`wp-block-table\`, \`wp-block-image\`, and the \`alignleft\`, \`aligncenter\`, and \`alignright\` classes. For tables that overflow, let an authorized block renderer add the scroll region attributes to the figure. Give each caption a document-unique ID.
 
 \`\`\`twig
-{% set formatted_body %}{{ post.content|raw }}{% endset %}
+{% set formatted_body %}{{ body_html|raw }}{% endset %}
 {{ include('emulsify-ui-kit:text', {
   text__formatted_content: formatted_body,
 }, with_context: false) }}

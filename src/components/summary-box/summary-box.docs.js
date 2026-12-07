@@ -33,6 +33,10 @@ Summary Box highlights key points or next steps within the main flow of a page.
 
 Supply the required \`summary_box__heading\` and choose a \`summary_box__heading_level\` that follows the page outline. The default heading level is 2. Pass trusted rich text, formatted like Text, through \`summary_box__content\`. Pass rendered components through \`summary_box__body_content\` to keep their own formatting. The rich-text prop and the slot can appear together.
 
+| Markup input | Handling |
+| --- | --- |
+| \`summary_box__content\` | Rich text, formatted like Text. Pass a render array or sanitized markup marked safe; plain strings are escaped. |
+
 ## Variants
 
 The same surface holds key points, related links, and next steps. The Key Points and Next Steps story examples show those content choices.
@@ -64,7 +68,7 @@ Pass the processed value of a formatted field to \`summary_box__content\`. For a
 {{ include('emulsify-ui-kit:summary-box', {
   summary_box__heading: 'Before you apply'|t,
   summary_box__content: node.field_summary.processed,
-  summary_box__body_content: content.field_summary_blocks|render,
+  summary_box__body_content: content.field_summary_blocks,
 }, with_context: false) }}
 \`\`\`
 
@@ -78,9 +82,10 @@ $context['summary_html'] = wp_kses_post((string) get_field('summary_body'));
 \`\`\`
 
 \`\`\`twig
+{% set summary_body %}{{ summary_html|raw }}{% endset %}
 {{ include('emulsify-ui-kit:summary-box', {
   summary_box__heading: summary_title,
-  summary_box__content: summary_html,
+  summary_box__content: summary_body,
 }, with_context: false) }}
 \`\`\`
 

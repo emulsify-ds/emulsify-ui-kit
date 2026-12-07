@@ -32,6 +32,10 @@ Container supplies an optional heading and introduction. The media box sizes the
 
 Supply \`embed__text\`, \`embed__iframe\`, and the \`embed__content\` slot as rendered content with its own formatting.
 
+| Markup input | Handling |
+| --- | --- |
+| \`embed__iframe\`, \`embed__text\` | Markup, not formatted. Pass a render array or sanitized markup marked safe; plain strings are escaped. |
+
 ## Variants
 
 Choose 16:9, 4:3, square, or a custom positive ratio such as 21 / 9. Custom ratios accept a positive number or two positive numbers separated by a slash.
@@ -77,11 +81,13 @@ Compose trusted provider markup in the \`embed__content\` slot. For CMS-managed 
 
 ### Drupal
 
-In a Drupal template, pass the CMS attributes as \`embed__attributes: attributes.toArray()\` and isolate the component's context.
+In a Drupal template, pass the CMS attributes as \`embed__attributes: attributes.toArray()\` and isolate the component's context. Use a rendered introduction field for \`embed__text\` and a rendered provider field for \`embed__iframe\`.
 
 \`\`\`twig
 {{ include('emulsify-ui-kit:embed', {
   embed__attributes: attributes.toArray(),
+  embed__text: content.field_embed_intro,
+  embed__iframe: content.field_provider_embed,
   embed__src: provider_url,
   embed__title: 'Workshop recording'|t,
 }, with_context: false) }}
@@ -89,10 +95,21 @@ In a Drupal template, pass the CMS attributes as \`embed__attributes: attributes
 
 ### WordPress
 
-Pass a provider URL and a descriptive title. Use the content slot for trusted provider markup prepared by the theme.
+Pass a provider URL and a descriptive title for a generated iframe. Sanitize the introduction with \`wp_kses_post()\`. That function strips iframes. If the integration needs a custom iframe, verify its provider and URL, then use \`wp_kses()\` with a narrow allowlist for the approved markup.
+
+\`\`\`php
+$context['intro_html'] = wp_kses_post((string) $intro);
+$context['iframe_html'] = wp_kses($approved_provider_html, [
+  'iframe' => ['src' => true, 'title' => true, 'loading' => true],
+], ['https']);
+\`\`\`
 
 \`\`\`twig
+{% set embed_intro %}{{ intro_html|raw }}{% endset %}
+{% set provider_frame %}{{ iframe_html|raw }}{% endset %}
 {{ include('emulsify-ui-kit:embed', {
+  embed__text: embed_intro,
+  embed__iframe: provider_frame,
   embed__src: provider_url,
   embed__title: __('Workshop recording', 'textdomain'),
 }, with_context: false) }}

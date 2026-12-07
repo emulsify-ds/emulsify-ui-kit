@@ -44,6 +44,10 @@ Pass media data in \`media_box__image\` or \`media_box__video\`. The \`media_box
 
 Supply the heading, subheading, introduction, and composed media with their own formatting when passing rendered content.
 
+| Markup input | Handling |
+| --- | --- |
+| \`media_box__heading\`, \`media_box__subheading\`, \`media_box__text\` | Markup, not formatted. Pass a render array or sanitized markup marked safe; plain strings are escaped. |
+
 ## Variants
 
 Select \`image\` or \`video\` with \`media_box__type\`. In \`media_box__video\`, set \`type\` to \`html5\` for native \`sources\` or \`embed\` for an \`embed_url\`. Give the player a title and supply tracks as needed.
@@ -71,11 +75,12 @@ Pass slot variables by name when including this component (\`media_box__media_co
 
 ### Drupal
 
-In a Drupal template, pass the CMS attributes as \`media_box__attributes: attributes.toArray()\` and isolate the component's context.
+In a Drupal template, pass the CMS attributes as \`media_box__attributes: attributes.toArray()\` and isolate the component's context. Use the rendered introduction field for \`media_box__text\`. For a heading or subheading with HTML, use safe processed phrasing content.
 
 \`\`\`twig
 {{ include('emulsify-ui-kit:media-box', {
   media_box__heading: heading,
+  media_box__text: content.field_media_intro,
   media_box__image: {
     src: image_url,
     alt: image_alt,
@@ -86,11 +91,13 @@ In a Drupal template, pass the CMS attributes as \`media_box__attributes: attrib
 
 ### WordPress
 
-Use the featured image and its metadata or put markup from a provider in the media slot.
+Use the featured image and its metadata or put markup from a provider in the media slot. Sanitize the introduction in PHP with \`$context['intro_html'] = wp_kses_post((string) $intro);\` before capturing it. Use the same capture for sanitized phrasing content in the heading or subheading.
 
 \`\`\`twig
+{% set media_intro %}{{ intro_html|raw }}{% endset %}
 {{ include('emulsify-ui-kit:media-box', {
   media_box__heading: post.title,
+  media_box__text: media_intro,
   media_box__image: {
     src: post.thumbnail.src,
     alt: post.thumbnail.alt,

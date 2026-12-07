@@ -281,11 +281,24 @@ Place [Back to Top](src/components/back-to-top/back-to-top.docs.js) after long c
 
 Place [Footer](src/components/footer/footer.docs.js) after the main landmark and outside sectioning elements so its native footer is exposed as contentinfo.
 
-Slots and props that accept rendered content leave formatting to their contents. Apply `formatted-text` only to a wrapper containing a trusted rich-text prop. Name the wrapper `<block>__text` or after its prop, as in `.disclosure__excerpt`, and use `:where()` so embedded components, including media inserted by CKEditor, keep their own styles.
+### Markup props
+
+Print markup props and slots normally, with the runtime's autoescape. Component and layout templates never use `|raw` on a prop or slot. Pass a rendered field or processed text from Drupal. In WordPress, sanitize prose in PHP with `wp_kses_post()` and capture the sanitized value in an integrating Twig `{% set %}…{% endset %}` block. Emit the already sanitized value with `|raw` inside that capture so it is safe with either autoescape setting. In standalone Twig, use a site-approved HTML sanitizer before the same capture. Never mark a plain field value safe.
+
+Emulsify WordPress 2.0.0 enables HTML autoescape through Timber. The Twig.js preview leaves autoescape off. [Markup props design decision](docs/design-decisions.md#markup-props)
+
+Annotate markup props, including nested members, with `contentMediaType: text/html` and `x-formatting-context: block`. Match the schema description, Twig input comment and component Docs to one of these sentences.
+
+- Rich text, formatted like Text. Pass a render array or sanitized markup marked safe; plain strings are escaped.
+- Markup, not formatted. Pass a render array or sanitized markup marked safe; plain strings are escaped.
+
+Describe what each slot accepts and state that it is not formatted. Text formats its prop and its slot. The sole exception is `text__formatted_content`, which replaces `text__content` inside the formatted Text wrapper.
+
+Apply `formatted-text` only to a wrapper containing a formatted rich-text prop or Text's formatted slot. Name a dedicated wrapper `<block>__text` or after its prop, as in `.disclosure__excerpt`, and use `:where()` so embedded components keep their own styles.
 
 Use the Base table styling mixin for Table and for tables in formatted text. Keep editor figures and authored scroll wrappers inside the text width. For keyboard access across browsers, give an overflowing authored wrapper `tabindex="0"` and name the region from its caption. Keep these rules off embedded Table and Embed components.
 
-Text applies formatting to both its prop and its slot. Pass prose to Text. For prose within an unformatted content area, use its dedicated rich-text prop or include Text with `text__spacing: 'none'` and `text__width: 'full'`. Document each markup input as either “Trusted rich text, formatted like Text” or “Rendered content, such as other components; not formatted”.
+For prose within an unformatted content area, use its dedicated rich-text prop or include Text with `text__spacing: 'none'` and `text__width: 'full'`.
 
 Use [Process List](src/components/process-list/process-list.docs.js) to give numbered steps or dated milestones their own headings. Use [Summary Box](src/components/summary-box/summary-box.docs.js) to highlight key points in a named region within the main content. The rich-text props use Base prose formatting. Rendered items and body slots keep their own styles.
 
@@ -459,7 +472,7 @@ The generated token maps supply spacing, breakpoints, and typography. The global
 - Use `*.stories.js`, `*.docs.js`, `*.component.js`, `*.min.js`, or `*.test.js` for component files that stay out of the Vite JavaScript build. Treat other component `.js` files as Drupal assets. A leading underscore excludes SCSS partials only.
 - The first `bem()` or `add_attributes()` call consumes any generic `attributes` in its context. When that call builds a `class: bem()` entry, only the classes survive. Generic classes can also leak into isolated Twig.js includes, as the original Header did. Pass CMS attributes through `<block>__attributes`.
 - With SDC validation on, Drupal JSON-encodes props. A raw `Attribute` becomes a string and fails `type: object`. A class type rejects plain maps. Pass `attributes.toArray()` in Twig and `$attributes->toArray()` in PHP.
-- Drupal and WordPress can escape markup supplied as a plain string. Pass captured Twig markup or trusted CMS render output to slots that accept rich content.
+- Pass rendered fields or sanitized markup marked safe to markup props and slots. Plain strings are escaped in the kit's Drupal and Emulsify WordPress integrations. [Markup props](#markup-props)
 - Convert Drupal Attribute and Url objects at the integration boundary, including inside nested data. Use `|default([])` before merging attributes because Drupal passes `NULL` for empty props. The merge replaces the whole class key, so fold caller classes into `bem()` first.
 - The renderers omit `null` attributes. Drupal also omits `''` and `[]`, which Storybook prints.
 - Twig.js writes `{% set %}` values into the render context. Give each test render a fresh context. Nested List previews can reuse the outer List context despite an isolated include. Pass `list__attributes: null` explicitly when rendering a nested List without caller attributes.

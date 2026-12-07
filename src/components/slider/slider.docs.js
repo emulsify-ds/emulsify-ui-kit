@@ -35,6 +35,10 @@ The optional heading names the carousel. Place a short introduction in \`slider_
 
 Pass \`slider__items\` as a list of objects with a single \`content\` key. To compose each slide explicitly, render \`@components/slider/_slider-slide.twig\` for each item and pass the captured slides through \`slider__slides_content\`. Pass each slide's rendered content, one-based index, and total as \`slider__slide_content\`, \`slider__slide_index\`, and \`slider__slide_total\`. Rendered content keeps its own styling and behavior. Slides in a row share the height of the tallest slide.
 
+| Markup input | Handling |
+| --- | --- |
+| \`slider__items[].content\` | Markup, not formatted. Pass a render array or sanitized markup marked safe; plain strings are escaped. |
+
 ## Variants
 
 - **Slides per view.** Sets a ceiling from one to six. The row shows one slide on narrow layouts, up to two at the medium breakpoint, and up to the ceiling at the large breakpoint.
@@ -88,7 +92,7 @@ Slider's SDC library uses \`core/drupal\` and \`core/once\`. When deploying from
 
 ### WordPress
 
-In PHP, pass a query's posts to Timber. Render each result through the theme's Teaser or media template and capture that markup for the corresponding \`content\` field. Replace \`my_theme\` with the installed theme's machine name.
+In PHP, pass a query's posts to Timber. For WYSIWYG slide content, sanitize each HTML fragment with \`wp_kses_post()\` in PHP and capture only that sanitized result with \`{% set slide_body %}{{ slide_html|raw }}{% endset %}\` in Twig. For a list of posts, render each result through the theme's Teaser or media template and capture that markup for the corresponding \`content\` field. Replace \`my_theme\` with the installed theme's machine name.
 
 \`\`\`twig
 {% set slides = [] %}

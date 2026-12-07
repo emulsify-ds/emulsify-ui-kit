@@ -43,6 +43,11 @@ The component contains a CTA trigger and a native dialog. The heading names the 
 
 Supply rendered phrasing content with its own formatting in \`offcanvas__trigger_content\`.
 
+| Markup input | Handling |
+| --- | --- |
+| \`offcanvas__content\` | Rich text, formatted like Text. Pass a render array or sanitized markup marked safe; plain strings are escaped. |
+| \`offcanvas__suffix\` | Markup, not formatted. Pass a render array or sanitized markup marked safe; plain strings are escaped. |
+
 ## Variants
 
 A pane opens in the browser's top layer with a backdrop. Clicking outside it dismisses it. Left and right panes fill the viewport height. Top and bottom panes fill the viewport width and grow with their content up to the viewport height. A modal is centered and makes the surrounding page inert. Use \`offcanvas__width\` to choose a modal width.
@@ -104,10 +109,10 @@ Pass a render array with other components in the body slot.
 
 ### WordPress
 
-Use a stable ID and localized labels. Render and sanitize post content before passing it as prose. [Load component behaviors in WordPress](https://github.com/emulsify-ds/emulsify-ui-kit#load-component-behaviors-outside-drupal)
+Use a stable ID and localized labels. Expose sanitized post content in PHP with \`$context['details_html'] = wp_kses_post((string) $rendered_post_content);\`, then capture it in Twig. [Load component behaviors in WordPress](https://github.com/emulsify-ds/emulsify-ui-kit#load-component-behaviors-outside-drupal)
 
 \`\`\`twig
-{% set event_details %}{{ post.content|raw }}{% endset %}
+{% set event_details %}{{ details_html|raw }}{% endset %}
 {{ include('emulsify-ui-kit:offcanvas', {
   offcanvas__id: 'event-details',
   offcanvas__heading: __('Event details', 'textdomain'),
@@ -117,7 +122,7 @@ Use a stable ID and localized labels. Render and sanitize post content before pa
 }, with_context: false) }}
 \`\`\`
 
-Pass captured component markup in the body slot.
+For \`offcanvas__suffix\`, pass a rendered field in Drupal or a captured, sanitized value in WordPress. Use the body slot for captured component markup.
 
 \`\`\`twig
 {{ include('emulsify-ui-kit:offcanvas', {

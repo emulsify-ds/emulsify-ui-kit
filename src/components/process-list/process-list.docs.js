@@ -35,6 +35,10 @@ The Container sets the section width, spacing, and theme. The optional section h
 
 Pass complete list items through \`process_list__items_content\` to replace the generated steps. Supply direct \`li\` children and their headings. Rendered slot content keeps its own formatting.
 
+| Markup input | Handling |
+| --- | --- |
+| \`process_list__text\`, \`process_list__items[].content\` | Rich text, formatted like Text. Pass a render array or sanitized markup marked safe; plain strings are escaped. |
+
 ## Variants
 
 - **Numbered** uses consecutive numbers in circular markers. Set \`process_list__start\` when the sequence starts at a number other than 1.
@@ -57,7 +61,7 @@ Lead procedural headings with a verb. Keep each step to one action or milestone.
 
 ## Integration
 
-Use the installed theme's SDC prefix and isolate the component context. Pass localized date labels and machine-readable values separately. Supply trusted, processed HTML for the introduction and step content.
+Use the installed theme's SDC prefix and isolate the component context. Pass localized date labels and machine-readable values separately. Pass a rendered field or safe processed text for the introduction and each step's content.
 
 ### Drupal
 
@@ -67,7 +71,7 @@ Create a step bundle with a plain-text heading, a formatted text field, and a da
 {{ include('emulsify-ui-kit:process-list', {
   process_list__attributes: attributes.toArray(),
   process_list__heading: process_heading,
-  process_list__text: process_intro,
+  process_list__text: content.field_process_intro,
   process_list__items: process_steps,
   process_list__style: process_style,
 }, with_context: false) }}
@@ -78,6 +82,7 @@ Create a step bundle with a plain-text heading, a formatted text field, and a da
 Use an ACF Repeater for the ordered steps. In the theme, map a text subfield and a WYSIWYG subfield to the step data before passing it to Twig. For timelines, also map a localized date label and an ISO date from the date field. [ACF Repeater](https://www.advancedcustomfields.com/resources/repeater/)
 
 \`\`\`php
+$context['process_intro_html'] = wp_kses_post((string) get_field('process_intro'));
 $context['process_steps'] = [];
 foreach (get_field('process_steps') ?: [] as $row) {
   $context['process_steps'][] = [
@@ -88,9 +93,16 @@ foreach (get_field('process_steps') ?: [] as $row) {
 \`\`\`
 
 \`\`\`twig
+{% set process_intro %}{{ process_intro_html|raw }}{% endset %}
+{% set steps = [] %}
+{% for step in process_steps %}
+  {% set step_body %}{{ step.content|raw }}{% endset %}
+  {% set steps = steps|merge([step|merge({ content: step_body })]) %}
+{% endfor %}
 {{ include('emulsify-ui-kit:process-list', {
   process_list__heading: __('How to apply', 'my-theme'),
-  process_list__items: process_steps,
+  process_list__text: process_intro,
+  process_list__items: steps,
 }, with_context: false) }}
 \`\`\`
 

@@ -41,6 +41,10 @@ Each group contains a visible type label, a decorative icon, and one or more mes
 
 Rendered messages keep their own formatting.
 
+| Markup input | Handling |
+| --- | --- |
+| \`status__messages[type][]\` | Markup, not formatted. Pass a render array or sanitized markup marked safe; plain strings are escaped. |
+
 ## Variants
 
 Choose \`info\`, \`success\`, \`warning\`, or \`error\`. Each has a distinct icon and a visible label. Success uses a check in a circle, and error uses an exclamation mark in a circle. The Drupal \`status\` key uses the success variant and \`danger\` uses error.
@@ -69,7 +73,7 @@ Explain what happened and include a specific next step when a problem needs to b
 
 Use Status in Drupal's messages block or its status messages template. Pass the block attributes as \`status__attributes: attributes.toArray()\` and isolate the component's context.
 
-Map each message to plain text or rendered markup and pass the list as \`status__messages\` and translated status headings as \`status__labels\` when needed. Set \`status__dismissible\` for feedback people can dismiss.
+Group plain text, rendered fields, or processed text by type in \`status__messages\`. Use \`status__labels\` for translated status headings and \`status__dismissible\` for feedback people can dismiss.
 
 \`\`\`twig
 {{ include('emulsify-ui-kit:status', {
@@ -82,11 +86,12 @@ Map each message to plain text or rendered markup and pass the list as \`status_
 
 ### WordPress
 
-Organize outcome messages by type in PHP and pass localized labels from your theme. [Load component behaviors in WordPress](https://github.com/emulsify-ds/emulsify-ui-kit#load-component-behaviors-outside-drupal)
+Organize outcome messages by type in PHP and pass localized labels from your theme. For a message containing HTML, expose \`$context['notice_html'] = wp_kses_post((string) $notice);\` in PHP and capture the sanitized value in Twig. [Load component behaviors in WordPress](https://github.com/emulsify-ds/emulsify-ui-kit#load-component-behaviors-outside-drupal)
 
 \`\`\`twig
+{% set notice %}{{ notice_html|raw }}{% endset %}
 {{ include('emulsify-ui-kit:status', {
-  status__messages: { success: [__('Reservation saved.', 'textdomain')] },
+  status__messages: { success: [notice|default(__('Reservation saved.', 'textdomain'))] },
   status__success_label: __('Success', 'textdomain'),
   status__dismiss_label: __('Dismiss', 'textdomain'),
 }, with_context: false) }}

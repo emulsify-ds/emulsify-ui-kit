@@ -35,6 +35,10 @@ An optional heading and introduction precede an unordered list of CTA links. Sup
 
 Rendered heading, introduction, and list item markup in \`link_group__heading\`, \`link_group__text\`, and \`link_group__items_content\` keep their own formatting.
 
+| Markup input | Handling |
+| --- | --- |
+| \`link_group__heading\`, \`link_group__text\` | Markup, not formatted. Pass a render array or sanitized markup marked safe; plain strings are escaped. |
+
 ## Variants
 
 The button display wraps compact CTAs. The boxes display uses a full-width link per box and adds a second column when the container is wide enough.
@@ -64,21 +68,24 @@ Pass slot variables by name when including this component (\`link_group__items_c
 
 In a Drupal template, pass the CMS attributes as \`link_group__attributes: attributes.toArray()\` and isolate the component's context.
 
-Pass \`link_group__items\` as an array with a \`label\` and \`url\` per item. The button display accepts an optional \`icon\` and \`icon_label\`. For composed content, pass complete list items in the \`link_group__items_content\` slot.
+Pass \`link_group__items\` as an array with a \`label\` and \`url\` per item. The button display accepts an optional \`icon\` and \`icon_label\`. Pass the rendered introduction field in \`link_group__text\` and use safe processed phrasing content for any HTML in \`link_group__heading\`. For composed content, pass complete list items in the \`link_group__items_content\` slot.
 
 \`\`\`twig
 {{ include('emulsify-ui-kit:link-group', {
   link_group__attributes: attributes.toArray(),
+  link_group__text: content.field_link_group_intro,
   link_group__items: [{ label: 'View event details'|t, url: event_url }],
 }, with_context: false) }}
 \`\`\`
 
 ### WordPress
 
-Map a link field or menu selection to label and URL pairs. The slot accepts composed list items.
+Map a link field or menu selection to label and URL pairs. The slot accepts composed list items. Sanitize the introduction in PHP with \`$context['intro_html'] = wp_kses_post((string) $intro);\`, then capture it in Twig. Use the same capture for sanitized phrasing content in the heading.
 
 \`\`\`twig
+{% set link_group_intro %}{{ intro_html|raw }}{% endset %}
 {{ include('emulsify-ui-kit:link-group', {
+  link_group__text: link_group_intro,
   link_group__items: [{ label: __('View event details', 'textdomain'), url: post.link }],
 }, with_context: false) }}
 \`\`\`

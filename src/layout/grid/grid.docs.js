@@ -34,6 +34,10 @@ per track and also acts as a query container for descendants. Heading, prefix,
 and suffix blocks sit outside the tracks. Use the content block for items. The
 slots and pre-rendered item markup keep their own formatting.
 
+| Markup input | Handling |
+| --- | --- |
+| \`grid__inner__content\` | Markup, not formatted. Pass a render array or sanitized markup marked safe; plain strings are escaped. |
+
 ## Variants
 
 The columns prop sets a ceiling between one and six. Grid stacks below
@@ -75,11 +79,11 @@ Pass slot variables by name when including this layout (\`grid__heading\`, \`gri
 In a Drupal template, pass the CMS attributes as \`grid__attributes: attributes.toArray()\` and isolate the component's context.
 
 Embed \`@layout/grid/grid.twig\` and fill \`grid__content\` with the rendered
-item templates. Each item should be a direct child of the inner grid.
+item templates. You can also pass the rendered items as \`grid__inner__content\`, such as \`grid__inner__content: content.field_grid_items\`. Each item should be a direct child of the inner grid.
 
 ### WordPress
 
-Embed the layout by path and fill its content block. Each rendered item needs to be a direct child of the inner grid.
+Embed the layout by path and fill its content block. Each rendered item needs to be a direct child of the inner grid. To pass editor markup as \`grid__inner__content\`, expose \`$context['items_html'] = wp_kses_post((string) $items);\` in PHP, then capture it with \`{% set items_markup %}{{ items_html|raw }}{% endset %}\` in Twig.
 
 \`\`\`twig
 {% embed '@layout/grid/grid.twig' with {
