@@ -10,7 +10,9 @@ props:
     heading__content:
       type: [string, object]
       title: Content
-      description: Heading text or rendered phrasing content.
+      description: Markup, not formatted. Pass a render array or sanitized markup marked safe; plain strings are escaped.
+      contentMediaType: text/html
+      x-formatting-context: block
       examples: ['Explore the component library']
     heading__level:
       type: [integer, 'null']

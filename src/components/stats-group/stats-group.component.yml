@@ -20,7 +20,9 @@ props:
     stats_group__content:
       type: [string, object, array, 'null']
       title: Introduction
-      description: Supporting text or processed content shown above the statistics.
+      description: Markup, not formatted. Pass a render array or sanitized markup marked safe; plain strings are escaped.
+      contentMediaType: text/html
+      x-formatting-context: block
       examples: ['Here is what our community made possible this year.']
     stats_group__items:
       type: [array, 'null']

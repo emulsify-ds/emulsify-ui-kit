@@ -15,7 +15,7 @@ import {
   renderToStaticMarkup,
 } from '../helpers/storybook.js';
 import { createTwigTestRenderer } from '../helpers/twig.js';
-import { createPropChecks } from './props.js';
+import { createPropChecks, markupPropPaths } from './props.js';
 import { compareRenderResults, serializeMarkup } from './render-results.js';
 
 const root = fileURLToPath(new URL('../../', import.meta.url));
@@ -86,6 +86,47 @@ const renderCases = casesFile && !resultsFile ? [] : null;
 const includePairs = new Set();
 let includeCount = 0;
 
+const markupProbe = '<em>Markup & text</em>';
+const markupProbes = {
+  disclosure: {
+    disclosure__summary: 'Markup probe',
+    disclosure__style: 'show-more',
+    disclosure__excerpt: markupProbe,
+    disclosure__content: markupProbe,
+  },
+  embed: {
+    embed__iframe:
+      '<iframe title="Markup probe" src="https://example.com/player"></iframe>',
+  },
+  'media-box': { media_box__text: markupProbe },
+  'process-list': {
+    process_list__text: markupProbe,
+    process_list__items: [{ heading: 'Markup probe', content: markupProbe }],
+  },
+  slider: {
+    slider__items: [{ content: markupProbe }],
+    slider__controls: 'none',
+  },
+  'summary-box': {
+    summary_box__heading: 'Markup probe',
+    summary_box__content: markupProbe,
+  },
+};
+
+function escapeMarkupProps(props, paths) {
+  const escaped = fresh(props);
+  const encoder = document.createElement('div');
+  for (const path of paths) {
+    const parent = path
+      .slice(0, -1)
+      .reduce((value, key) => value[key], escaped);
+    const key = path.at(-1);
+    encoder.textContent = parent[key];
+    parent[key] = encoder.innerHTML;
+  }
+  return escaped;
+}
+
 function enumCases(args, props) {
   return Object.entries(props).flatMap(([prop, definition]) => {
     if (/__(?:image|video|logo)$/u.test(prop)) {
@@ -107,14 +148,14 @@ function enumCases(args, props) {
   });
 }
 
-for (const [schemaFile, props] of schemas) {
+for (const [schemaFile, schema] of schemas) {
   const name = basename(dirname(schemaFile));
-  const args = argsFromSchema(props);
+  const args = argsFromSchema(schema);
   const isLayout = schemaFile.startsWith('src/layout/');
   const template = loadTemplate(
     isLayout ? `@layout/${name}/${name}.twig` : `emulsify-ui-kit:${name}`,
   );
-  const propsMap = props.properties ?? {};
+  const propsMap = schema.properties ?? {};
   const block = name.replaceAll('-', '_');
   const attributesProp = `${block}__attributes`;
   const baseClass = propsMap[`${block}__base_class`].default;
@@ -127,7 +168,7 @@ for (const [schemaFile, props] of schemas) {
         }
       : {};
 
-  function renderCase(label, props, validateIncludes = false) {
+  function renderCase(label, props, validateIncludes = false, comparison) {
     const includes = [];
     if (!isLayout && validateIncludes) activeIncludes = includes;
     let markup;
@@ -143,11 +184,19 @@ for (const [schemaFile, props] of schemas) {
     if (includes.length)
       expect(includes.map(checkProps.include).filter(Boolean)).toEqual([]);
     if (!isLayout && renderCases) {
+      const html = serializeMarkup(markup);
       renderCases.push({
         component: name,
         label,
         props,
-        html: serializeMarkup(markup),
+        html,
+        markupPaths:
+          comparison?.plainHtml !== undefined
+            ? []
+            : markupPropPaths(schema, props),
+        expectedPhpHtml: comparison
+          ? (comparison.plainHtml ?? html)
+          : undefined,
       });
     }
     return markup;
@@ -157,6 +206,31 @@ for (const [schemaFile, props] of schemas) {
     test('schema args', () => {
       expect(renderCase('schema args', args, true)).toMatchSnapshot();
     });
+
+    const probe = markupProbes[name];
+    if (probe) {
+      test('trusted markup and plain strings have explicit PHP expectations', () => {
+        const paths = markupPropPaths(schema, probe);
+        expect(paths.length).toBeGreaterThan(0);
+        // Twig.js has no autoescaper. Render with HTML entities for the expected
+        // PHP output, while exporting the same original inputs in both cases.
+        const plainHtml = serializeMarkup(
+          normalize(template(escapeMarkupProps(probe, paths))),
+        );
+        const trusted = renderCase('trusted markup', probe, true, {});
+        const plain = renderCase(
+          'plain markup string (escapes in PHP)',
+          probe,
+          true,
+          { plainHtml },
+        );
+        expect(serializeMarkup(plain)).toBe(serializeMarkup(trusted));
+        expect(trusted.querySelectorAll('em, iframe')).toHaveLength(
+          paths.length,
+        );
+        expect(serializeMarkup(trusted)).not.toBe(plainHtml);
+      });
+    }
 
     test.each([
       ['blockname', 'parent'],

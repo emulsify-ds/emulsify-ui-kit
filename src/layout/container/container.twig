@@ -15,10 +15,10 @@
  # - container__style: The contained style gives the inner wrapper a themed background and inset padding.
  # - container__align_intro: Text alignment inside the introduction.
  # - container__overline: Short lead-in above the heading.
- # - container__heading: Heading text or a render array.
+ # - container__heading: Markup, not formatted. Pass a render array or sanitized markup marked safe; plain strings are escaped.
  # - container__heading_level: Level of the heading in the page outline.
- # - container__subheading: Supporting text or a render array placed below the heading.
- # - container__text: Trusted rich text or a render array for the introduction.
+ # - container__subheading: Markup, not formatted. Pass a render array or sanitized markup marked safe; plain strings are escaped.
+ # - container__text: Markup, not formatted. Pass a render array or sanitized markup marked safe; plain strings are escaped.
  # - container__link__url: Destination for the optional introduction link.
  # - container__link__content: Descriptive label for the optional introduction link.
  # - container__intro__position: Position of the introduction relative to the main content in reading order.
@@ -135,7 +135,7 @@
       {% endif %}
       {% if container__text %}
         {% set container__text_attributes = { class: bem('text', [], container__base_class) } %}
-        <div {{ add_attributes(container__text_attributes) }}>{{ container__text|raw }}</div>
+        <div {{ add_attributes(container__text_attributes) }}>{{ container__text }}</div>
       {% endif %}
       {{ intro_link }}
     </div>

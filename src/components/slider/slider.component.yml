@@ -36,7 +36,7 @@ props:
     slider__items:
       type: [array, 'null']
       title: Slides
-      description: Rendered content, such as other components; not formatted.
+      description: Slides in reading order with content and optional IDs.
       examples:
         - - content: '<p>See the Earth from orbit.</p>'
           - content: '<p>Explore landscapes photographed from the space station.</p>'
@@ -45,9 +45,11 @@ props:
         required: [content]
         properties:
           content:
-            type: string
+            type: [string, object, 'null']
             title: Slide content
-            description: Rendered content, such as other components; not formatted. Supply trusted markup.
+            description: Markup, not formatted. Pass a render array or sanitized markup marked safe; plain strings are escaped.
+            contentMediaType: text/html
+            x-formatting-context: block
     slider__slides_per_view:
       type: [integer, 'null']
       title: Slides per view

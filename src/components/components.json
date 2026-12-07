@@ -231,7 +231,7 @@
             "null"
           ],
           "title": "Introduction",
-          "description": "Optional introductory content above the panels.",
+          "description": "Markup, not formatted. Pass a render array or sanitized markup marked safe; plain strings are escaped.",
           "required": false
         },
         {
@@ -1594,7 +1594,7 @@
             "null"
           ],
           "title": "Text",
-          "description": "Supporting copy or processed rich text.",
+          "description": "Markup, not formatted. Pass a render array or sanitized markup marked safe; plain strings are escaped.",
           "required": false
         },
         {
@@ -2382,7 +2382,7 @@
             "null"
           ],
           "title": "Text",
-          "description": "Supporting copy or processed rich text.",
+          "description": "Markup, not formatted. Pass a render array or sanitized markup marked safe; plain strings are escaped.",
           "required": false
         },
         {
@@ -3238,7 +3238,7 @@
             "null"
           ],
           "title": "Content",
-          "description": "Trusted rich text, formatted like Text.",
+          "description": "Rich text, formatted like Text. Pass a render array or sanitized markup marked safe; plain strings are escaped.",
           "required": false
         },
         {
@@ -3249,7 +3249,7 @@
             "null"
           ],
           "title": "Excerpt",
-          "description": "Trusted rich text, formatted like Text, that stays visible before a show-more control.",
+          "description": "Rich text, formatted like Text. Pass a render array or sanitized markup marked safe; plain strings are escaped.",
           "required": false
         },
         {
@@ -3508,10 +3508,11 @@
           "name": "embed__iframe",
           "type": [
             "string",
+            "object",
             "null"
           ],
           "title": "Iframe markup",
-          "description": "Trusted or pre-sanitized widget markup. Every iframe needs a nonempty title.",
+          "description": "Markup, not formatted. Pass a render array or sanitized markup marked safe; plain strings are escaped.",
           "required": false,
           "default": null
         },
@@ -3605,7 +3606,7 @@
             "null"
           ],
           "title": "Introduction",
-          "description": "Optional introductory copy or processed content.",
+          "description": "Markup, not formatted. Pass a render array or sanitized markup marked safe; plain strings are escaped.",
           "required": false
         },
         {
@@ -5766,7 +5767,7 @@
             "object"
           ],
           "title": "Content",
-          "description": "Heading text or rendered phrasing content.",
+          "description": "Markup, not formatted. Pass a render array or sanitized markup marked safe; plain strings are escaped.",
           "required": true
         },
         {
@@ -6096,10 +6097,11 @@
           "name": "hero__text",
           "type": [
             "string",
+            "object",
             "null"
           ],
           "title": "Supporting text",
-          "description": "A short introduction using text or formatted markup.",
+          "description": "Markup, not formatted. Pass a render array or sanitized markup marked safe; plain strings are escaped.",
           "required": false
         },
         {
@@ -7239,7 +7241,7 @@
             "null"
           ],
           "title": "Heading",
-          "description": "Optional section heading text or rendered content.",
+          "description": "Markup, not formatted. Pass a render array or sanitized markup marked safe; plain strings are escaped.",
           "required": false
         },
         {
@@ -7335,7 +7337,7 @@
             "null"
           ],
           "title": "Intro text",
-          "description": "Trusted rich text or rendered content for the introduction.",
+          "description": "Markup, not formatted. Pass a render array or sanitized markup marked safe; plain strings are escaped.",
           "required": false
         },
         {
@@ -8014,7 +8016,7 @@
             "null"
           ],
           "title": "Heading",
-          "description": "Heading text or a render array.",
+          "description": "Markup, not formatted. Pass a render array or sanitized markup marked safe; plain strings are escaped.",
           "required": false
         },
         {
@@ -8156,7 +8158,7 @@
             "null"
           ],
           "title": "Subheading",
-          "description": "Supporting text or a render array placed below the heading.",
+          "description": "Markup, not formatted. Pass a render array or sanitized markup marked safe; plain strings are escaped.",
           "required": false,
           "default": null
         },
@@ -8168,7 +8170,7 @@
             "null"
           ],
           "title": "Intro text",
-          "description": "Trusted rich text or a render array for the introduction.",
+          "description": "Markup, not formatted. Pass a render array or sanitized markup marked safe; plain strings are escaped.",
           "required": false
         },
         {
@@ -8340,7 +8342,7 @@
             "null"
           ],
           "title": "Body",
-          "description": "Trusted rich text, formatted like Text.",
+          "description": "Rich text, formatted like Text. Pass a render array or sanitized markup marked safe; plain strings are escaped.",
           "required": false
         },
         {
@@ -8439,7 +8441,7 @@
             "null"
           ],
           "title": "Footer",
-          "description": "Rendered content after the dialog body; not formatted.",
+          "description": "Markup, not formatted. Pass a render array or sanitized markup marked safe; plain strings are escaped.",
           "required": false,
           "default": null
         },
@@ -9268,7 +9270,7 @@
             "null"
           ],
           "title": "Steps",
-          "description": "Steps or milestones in reading order, with a heading, optional trusted rich text formatted like Text, and optional dates.",
+          "description": "Steps or milestones in reading order with a heading, optional content, and optional dates.",
           "required": false
         },
         {
@@ -9362,7 +9364,7 @@
             "null"
           ],
           "title": "Introduction",
-          "description": "Trusted rich text, formatted like Text. Introduces the process.",
+          "description": "Rich text, formatted like Text. Pass a render array or sanitized markup marked safe; plain strings are escaped.",
           "required": false
         },
         {
@@ -9570,7 +9572,7 @@
             "null"
           ],
           "title": "Quotation",
-          "description": "The quoted text or a rendered formatted quotation.",
+          "description": "Markup, not formatted. Pass a render array or sanitized markup marked safe; plain strings are escaped.",
           "required": false
         },
         {
@@ -10534,7 +10536,7 @@
             "null"
           ],
           "title": "Slides",
-          "description": "Rendered content, such as other components; not formatted.",
+          "description": "Slides in reading order with content and optional IDs.",
           "required": false
         },
         {
@@ -11142,7 +11144,7 @@
             "null"
           ],
           "title": "Introduction",
-          "description": "Supporting text or processed content shown above the statistics.",
+          "description": "Markup, not formatted. Pass a render array or sanitized markup marked safe; plain strings are escaped.",
           "required": false
         },
         {
@@ -11462,7 +11464,7 @@
             "null"
           ],
           "title": "Messages",
-          "description": "Messages by type. Each group contains text or rendered content.",
+          "description": "Messages grouped by type.",
           "required": false,
           "default": {}
         },
@@ -11593,7 +11595,7 @@
             "null"
           ],
           "title": "Content",
-          "description": "Trusted rich text, formatted like Text.",
+          "description": "Rich text, formatted like Text. Pass a render array or sanitized markup marked safe; plain strings are escaped.",
           "required": false
         },
         {
@@ -12059,7 +12061,7 @@
             "null"
           ],
           "title": "Introduction",
-          "description": "Optional introductory text, trusted markup, or rendered content.",
+          "description": "Markup, not formatted. Pass a render array or sanitized markup marked safe; plain strings are escaped.",
           "required": false,
           "default": null
         },
@@ -12859,7 +12861,7 @@
             "null"
           ],
           "title": "Formatted text",
-          "description": "Processed text markup or a rendered text field.",
+          "description": "Rich text, formatted like Text. Pass a render array or sanitized markup marked safe; plain strings are escaped.",
           "required": false
         },
         {
@@ -12870,7 +12872,7 @@
             "null"
           ],
           "title": "Introduction heading",
-          "description": "Optional heading for the section introduction.",
+          "description": "Markup, not formatted. Pass a render array or sanitized markup marked safe; plain strings are escaped.",
           "required": false,
           "default": null
         },
@@ -13135,7 +13137,7 @@
             "object"
           ],
           "title": "Heading",
-          "description": "Text or rendered phrasing content for the section heading.",
+          "description": "Markup, not formatted. Pass a render array or sanitized markup marked safe; plain strings are escaped.",
           "required": true
         },
         {
@@ -13285,7 +13287,7 @@
             "object"
           ],
           "title": "Text",
-          "description": "Formatted text or a render array for the main copy.",
+          "description": "Markup, not formatted. Pass a render array or sanitized markup marked safe; plain strings are escaped.",
           "required": true
         },
         {
@@ -13898,7 +13900,7 @@
             "null"
           ],
           "title": "Heading",
-          "description": "Heading text or a render array.",
+          "description": "Markup, not formatted. Pass a render array or sanitized markup marked safe; plain strings are escaped.",
           "required": false
         },
         {
@@ -14142,7 +14144,7 @@
             "null"
           ],
           "title": "Subheading",
-          "description": "Supporting text or a render array placed below the heading.",
+          "description": "Markup, not formatted. Pass a render array or sanitized markup marked safe; plain strings are escaped.",
           "required": false
         },
         {
@@ -14153,7 +14155,7 @@
             "null"
           ],
           "title": "Intro text",
-          "description": "Trusted rich text or a render array for the introduction.",
+          "description": "Markup, not formatted. Pass a render array or sanitized markup marked safe; plain strings are escaped.",
           "required": false
         },
         {
@@ -14462,10 +14464,11 @@
           "name": "grid__inner__content",
           "type": [
             "string",
+            "object",
             "null"
           ],
           "title": "Rendered items",
-          "description": "Pre-rendered Twig markup for direct grid children.",
+          "description": "Markup, not formatted. Pass a render array or sanitized markup marked safe; plain strings are escaped.",
           "required": false,
           "default": null
         },

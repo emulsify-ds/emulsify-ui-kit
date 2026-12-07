@@ -1,7 +1,7 @@
 {#
  # Wraps one rendered item in an accessible slide.
  #
- # - slider__slide_content: Rendered content, such as other components; not formatted.
+ # - slider__slide_content: Markup, not formatted. Pass a render array or sanitized markup marked safe; plain strings are escaped.
  # - slider__slide_index: One-based position of this slide.
  # - slider__slide_total: Total slide count.
  # - slider__base_class: Optional BEM base class for the component.
@@ -15,4 +15,4 @@
   'aria-roledescription': slider__slide_roledescription|default('slide'),
   'aria-label': slider__slide_label|default('@index of @total')|replace({ '@index': slider__slide_index, '@total': slider__slide_total }),
 } %}
-<div {{ add_attributes(slider__slide_attributes) }}>{{ slider__slide_content|raw }}</div>
+<div {{ add_attributes(slider__slide_attributes) }}>{{ slider__slide_content }}</div>

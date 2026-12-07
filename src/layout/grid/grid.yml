@@ -51,9 +51,11 @@ props:
       examples:
         - ['Item 1', 'Item 2', 'Item 3', 'Item 4', 'Item 5']
     grid__inner__content:
-      type: [string, 'null']
+      type: [string, object, 'null']
       title: Rendered items
-      description: Pre-rendered Twig markup for direct grid children.
+      description: Markup, not formatted. Pass a render array or sanitized markup marked safe; plain strings are escaped.
+      contentMediaType: text/html
+      x-formatting-context: block
       default: null
     grid__blockname:
       type: [string, 'null']

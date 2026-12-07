@@ -5,8 +5,9 @@
  # - accordion__id: Unique instance ID formed from letters and digits separated by single hyphens or underscores.
  # - accordion__heading: Optional heading above the accordion.
  # - accordion__heading_level: Level for the introductory heading in the page outline.
- # - accordion__text: Optional introductory content above the panels.
+ # - accordion__text: Markup, not formatted. Pass a render array or sanitized markup marked safe; plain strings are escaped.
  # - accordion__items: Labels and panel content, each with an ID unique within the accordion.
+ # - accordion__items[].content: Markup, not formatted. Pass a render array or sanitized markup marked safe; plain strings are escaped.
  # - accordion__item__heading_level: Heading level for each disclosure. Defaults to one below the section heading, or level 2 without a section heading.
  # - accordion__show_controls: Enable the optional controls for expanding or collapsing every panel.
  # - accordion__controls_label: Accessible name for the group of bulk controls.

@@ -4,8 +4,9 @@
  # Props:
  # - process_list__heading: Optional heading above the process list.
  # - process_list__heading_level: Semantic heading level for the section heading.
- # - process_list__text: Trusted rich text, formatted like Text. Introduces the process.
- # - process_list__items: Steps or milestones in reading order, with a heading, optional trusted rich text formatted like Text, and optional dates.
+ # - process_list__text: Rich text, formatted like Text. Pass a render array or sanitized markup marked safe; plain strings are escaped.
+ # - process_list__items: Steps or milestones in reading order with a heading, optional content, and optional dates.
+ # - process_list__items[].content: Rich text, formatted like Text. Pass a render array or sanitized markup marked safe; plain strings are escaped.
  # - process_list__item__heading_level: Defaults to one level below the section heading (up to 6), or level 2 without a section heading.
  # - process_list__style: Chooses numbered markers or a timeline with dates and dots.
  # - process_list__start: Starting number for the ordered list.
@@ -41,7 +42,7 @@
 
 {% set composed_items %}
   {%- block process_list__items_content -%}
-    {{- process_list__items_content|raw -}}
+    {{- process_list__items_content -}}
   {%- endblock -%}
 {% endset %}
 
@@ -76,7 +77,7 @@
           }, with_context: false) }}
           {% if item.content is not empty %}
             {% set process_list__text_attributes = { class: bem('text', [], process_list__base_class) } %}
-            <div {{ add_attributes(process_list__text_attributes) }}>{{ item.content|raw }}</div>
+            <div {{ add_attributes(process_list__text_attributes) }}>{{ item.content }}</div>
           {% endif %}
         </li>
       {% endif %}
@@ -101,7 +102,7 @@
       {% endif %}
       {% if process_list__text is not empty %}
         {% set process_list__intro_attributes = { class: bem('text', [], process_list__base_class) } %}
-        <div {{ add_attributes(process_list__intro_attributes) }}>{{ process_list__text|raw }}</div>
+        <div {{ add_attributes(process_list__intro_attributes) }}>{{ process_list__text }}</div>
       {% endif %}
       {% if rendered_items|trim is not empty %}
         {# Preserve Safari's list semantics when the visible markers use CSS counters. #}

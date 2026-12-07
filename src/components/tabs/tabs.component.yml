@@ -34,7 +34,9 @@ props:
             pattern: '\S'
           content:
             type: [string, object, array]
-            description: Text, trusted markup, or rendered content for the panel.
+            description: Markup, not formatted. Pass a render array or sanitized markup marked safe; plain strings are escaped.
+            contentMediaType: text/html
+            x-formatting-context: block
           icon:
             type: [string, 'null']
             description: Optional decorative UI Kit icon.
@@ -74,7 +76,9 @@ props:
     tabs__text:
       type: [string, array, object, 'null']
       title: Introduction
-      description: Optional introductory text, trusted markup, or rendered content.
+      description: Markup, not formatted. Pass a render array or sanitized markup marked safe; plain strings are escaped.
+      contentMediaType: text/html
+      x-formatting-context: block
       default: null
     tabs__display:
       type: [string, 'null']

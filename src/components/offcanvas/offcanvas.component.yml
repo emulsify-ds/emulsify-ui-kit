@@ -76,13 +76,17 @@ props:
     offcanvas__content:
       type: [string, array, object, 'null']
       title: Body
-      description: Trusted rich text, formatted like Text.
+      description: Rich text, formatted like Text. Pass a render array or sanitized markup marked safe; plain strings are escaped.
+      contentMediaType: text/html
+      x-formatting-context: block
       examples:
         - '<p>The workshop starts at 10 a.m. Bring a notebook.</p><p><a href="/workshops">Browse other workshops</a></p>'
     offcanvas__suffix:
       type: [string, array, object, 'null']
       title: Footer
-      description: Rendered content after the dialog body; not formatted.
+      description: Markup, not formatted. Pass a render array or sanitized markup marked safe; plain strings are escaped.
+      contentMediaType: text/html
+      x-formatting-context: block
       default: null
     offcanvas__heading_fallback_text:
       type: [string, 'null']

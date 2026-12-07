@@ -4,10 +4,10 @@
  # Props:
  # - embed__src: A web URL for a generated iframe. Supply a descriptive title alongside it.
  # - embed__title: Required accessible title when generating an iframe from a URL.
- # - embed__iframe: Trusted or pre-sanitized widget markup. Every iframe needs a nonempty title.
+ # - embed__iframe: Markup, not formatted. Pass a render array or sanitized markup marked safe; plain strings are escaped.
  # - embed__heading: Optional section heading displayed above the media.
  # - embed__heading_level: Semantic section heading level.
- # - embed__text: Optional introductory copy or processed content.
+ # - embed__text: Markup, not formatted. Pass a render array or sanitized markup marked safe; plain strings are escaped.
  # - embed__caption: Optional visible description displayed below the media.
  # - embed__ratio: Responsive aspect ratio preset.
  # - embed__ratio_custom: Positive number or ratio used with the custom preset.
@@ -43,7 +43,7 @@
     {% if embed__content is not empty %}
       {{ embed__content }}
     {% elseif embed__iframe %}
-      {{ embed__iframe|raw }}
+      {{ embed__iframe }}
     {% elseif src and title %}
       {% set embed__iframe_attributes = {
         class: bem('', [], embed__base_class),

@@ -4,11 +4,12 @@
  # Props:
  # - tabs__id: Stable suffix unique to this tab set on the page.
  # - tabs__items: Ordered set of tab labels and panel content.
+ # - tabs__items[].content: Markup, not formatted. Pass a render array or sanitized markup marked safe; plain strings are escaped.
  # - tabs__active: ID of the initially selected item. A matching URL fragment has priority.
  # - tabs__label: Name of the tab list when the visible heading is omitted.
  # - tabs__heading: A visible heading that also names the tab list.
  # - tabs__heading_level: Semantic level of the section heading.
- # - tabs__text: Optional introductory text, trusted markup, or rendered content.
+ # - tabs__text: Markup, not formatted. Pass a render array or sanitized markup marked safe; plain strings are escaped.
  # - tabs__display: Horizontal layout with an underline marking the selected tab.
  # - tabs__width: Maximum width of the layout container.
  # - tabs__alignment: Horizontal placement of the inner container.

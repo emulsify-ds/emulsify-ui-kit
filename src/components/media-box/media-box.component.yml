@@ -75,7 +75,9 @@ props:
     media_box__heading:
       type: [string, object, 'null']
       title: Heading
-      description: Heading text or a render array.
+      description: Markup, not formatted. Pass a render array or sanitized markup marked safe; plain strings are escaped.
+      contentMediaType: text/html
+      x-formatting-context: block
       examples: ['Behind the lens']
     media_box__heading_level:
       type: [integer, 'null']
@@ -86,12 +88,16 @@ props:
     media_box__subheading:
       type: [string, object, 'null']
       title: Subheading
-      description: Supporting text or a render array placed below the heading.
+      description: Markup, not formatted. Pass a render array or sanitized markup marked safe; plain strings are escaped.
+      contentMediaType: text/html
+      x-formatting-context: block
       default: null
     media_box__text:
       type: [string, object, 'null']
       title: Intro text
-      description: Trusted rich text or a render array for the introduction.
+      description: Markup, not formatted. Pass a render array or sanitized markup marked safe; plain strings are escaped.
+      contentMediaType: text/html
+      x-formatting-context: block
       examples: ['See the equipment used to make this photograph.']
     media_box__container__modifiers:
       type: [array, 'null']

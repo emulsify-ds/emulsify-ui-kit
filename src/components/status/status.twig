@@ -2,7 +2,8 @@
  # Feedback messages with visible type labels and live-region roles.
  #
  # Props:
- # - status__messages: Messages by type. Each group contains text or rendered content.
+ # - status__messages: Messages grouped by type.
+ # - status__messages.*[]: Markup, not formatted. Pass a render array or sanitized markup marked safe; plain strings are escaped.
  # - status__labels: Optional translated labels keyed by message type.
  # - status__dismissible: Show a separate dismiss button for each message group when JavaScript is active.
  # - status__info_label: Label for informational messages.

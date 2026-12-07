@@ -11,6 +11,187 @@ const rootAttributes = /^[a-z][a-z0-9]*(?:_[a-z0-9]+)*__attributes$/;
 const elementAttributes =
   /^[a-z][a-z0-9]*(?:_[a-z0-9]+)*__[a-z][a-z0-9]*(?:_[a-z0-9]+)*_attributes$/;
 
+const markupEscaping =
+  'Pass a render array or sanitized markup marked safe; plain strings are escaped.';
+const formattedMarkup = `Rich text, formatted like Text. ${markupEscaping}`;
+const unformattedMarkup = `Markup, not formatted. ${markupEscaping}`;
+
+const rawMarkup = new Map([
+  // The kit's bundled SVG is split to extract the contents of its outer element.
+  [
+    'src/components/icon/icon.twig',
+    "icon__parts[1]|split('</svg>', 2)|first|raw",
+  ],
+  // Trimming the internally generated list discards the capture block's safety.
+  [
+    'src/components/navigation/base/_menu-scroll.twig',
+    'base__scroll_list|trim|raw',
+  ],
+]);
+
+const formattedTwigWrappers = new Map([
+  [
+    'text__content',
+    {
+      attributes: 'text__inner_attributes',
+      output: 'text__formatted_content|default(text__content)',
+    },
+  ],
+  [
+    'disclosure__content',
+    {
+      attributes: 'disclosure__text_attributes',
+      output: 'disclosure__content',
+    },
+  ],
+  [
+    'disclosure__excerpt',
+    {
+      attributes: 'disclosure__excerpt_attributes',
+      output: 'disclosure__excerpt',
+    },
+  ],
+  [
+    'offcanvas__content',
+    { attributes: 'offcanvas__text_attributes', output: 'offcanvas__content' },
+  ],
+  [
+    'process_list__text',
+    {
+      attributes: 'process_list__intro_attributes',
+      output: 'process_list__text',
+    },
+  ],
+  [
+    'process_list__items[].content',
+    { attributes: 'process_list__text_attributes', output: 'item.content' },
+  ],
+  [
+    'summary_box__content',
+    {
+      attributes: 'summary_box__text_attributes',
+      output: 'summary_box__content',
+    },
+  ],
+]);
+
+const twigCode = (expression) => expression.trim().replace(/-$/, '').trim();
+
+export function checkRawMarkup(source, file, issue) {
+  let allowed = rawMarkup.get(file);
+  for (const [, tag, expression] of source.matchAll(twigTag)) {
+    if (tag && /\|\s*raw\b/.test(expression.replace(quoted, ''))) {
+      if (tag === '{' && twigCode(expression) === allowed) {
+        allowed = undefined;
+      } else {
+        issue('remove |raw from markup props and slots');
+      }
+    }
+  }
+}
+
+function* markupPropDefinitions(schema, path = '') {
+  if (!schema || typeof schema !== 'object') return;
+  if (path) yield [path, schema];
+  for (const [name, prop] of Object.entries(schema.properties ?? {})) {
+    yield* markupPropDefinitions(prop, path ? `${path}.${name}` : name);
+  }
+  for (const item of [schema.items].flat()) {
+    yield* markupPropDefinitions(item, `${path}[]`);
+  }
+  yield* markupPropDefinitions(schema.additionalProperties, `${path}.*`);
+  for (const branch of [schema.oneOf, schema.anyOf, schema.allOf].flat()) {
+    yield* markupPropDefinitions(branch, path);
+  }
+}
+
+function checkFormattedTwigWrapper(source, name, isFormatted, issue) {
+  const wrapper = formattedTwigWrappers.get(name);
+  if (!wrapper && !isFormatted) return;
+  if (!wrapper || !isFormatted) {
+    issue(`${name} must document and use an approved formatted-text wrapper`);
+    return;
+  }
+
+  const { attributes, output } = wrapper;
+  const matches = [
+    ...source.matchAll(
+      new RegExp(
+        `<div\\s+\\{\\{\\s*add_attributes\\(\\s*${attributes}\\s*\\)\\s*\\}\\}>([\\s\\S]*?)</div>`,
+        'g',
+      ),
+    ),
+  ];
+  if (matches.length !== 1) {
+    issue(`${name} needs one formatted wrapper with ${attributes}`);
+    return;
+  }
+
+  const [{ 0: markup, 1: body, index }] = matches;
+  const outputs = [...body.matchAll(twigTag)]
+    .filter(([, tag]) => tag === '{')
+    .map(([, , expression]) => twigCode(expression).replace(/\s+/g, ''));
+  const blocks = [...body.matchAll(twigTag)]
+    .filter(
+      ([, tag, expression]) => tag === '%' && /^\s*block\b/.test(expression),
+    )
+    .map(([, , expression]) => twigCode(expression));
+  const allowedBlocks =
+    name === 'text__content' ? ['block text__formatted_content'] : [];
+  if (
+    outputs.length !== 1 ||
+    outputs[0] !== output ||
+    blocks.length !== allowedBlocks.length ||
+    blocks.some((block, i) => block !== allowedBlocks[i])
+  ) {
+    issue(`${attributes} may print only its formatted markup input`);
+  }
+
+  const binding =
+    {
+      'process_list__items[].content': 'item\\s*\\.\\s*content',
+      text__content: '(?:text__content|text__formatted_content)',
+    }[name] ?? name;
+  const bindingPattern = new RegExp(`\\b${binding}\\b`);
+  const outside = source.slice(0, index) + source.slice(index + markup.length);
+  const printsBinding = [...outside.matchAll(twigTag)].some(
+    ([, tag, expression]) =>
+      tag === '{' && bindingPattern.test(expression.replace(quoted, '')),
+  );
+  if (printsBinding) issue(`${name} may print only in ${attributes}`);
+}
+
+export function checkMarkupProps(source, schema, issue) {
+  const comment = /^\s*\{#([\s\S]*?)#\}/.exec(source)?.[1] ?? '';
+  const documented = new Map(
+    [...comment.matchAll(/^ # - ([^\s:]+): (.*)$/gm)].map(
+      ([, name, description]) => [name, description],
+    ),
+  );
+  for (const [name, prop] of markupPropDefinitions(schema)) {
+    const { contentMediaType, description } = prop;
+    const acceptsMarkup =
+      /\b(?:rich text|markup)\b/i.test(description ?? '') ||
+      contentMediaType === 'text/html' ||
+      formattedTwigWrappers.has(name);
+    if (!acceptsMarkup) continue;
+    if (
+      contentMediaType !== 'text/html' ||
+      prop['x-formatting-context'] !== 'block'
+    ) {
+      issue(`${name} needs the HTML markup annotations`);
+    }
+    const isFormatted = description === formattedMarkup;
+    if (!isFormatted && description !== unformattedMarkup) {
+      issue(`${name} needs a standard markup description`);
+    }
+    if (documented.get(name) !== description) {
+      issue(`${name} must use its markup description in Twig`);
+    }
+    checkFormattedTwigWrapper(source, name, isFormatted, issue);
+  }
+}
+
 export function checkTwigAttributes(source, props, issue) {
   const assigned = new Set();
   const collisions = new Set();

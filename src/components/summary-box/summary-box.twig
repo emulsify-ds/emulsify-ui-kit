@@ -4,7 +4,7 @@
  # Props:
  # - summary_box__heading: Plain-text heading that names the region.
  # - summary_box__heading_level: Semantic rank for the heading.
- # - summary_box__content: Trusted rich text, formatted like Text.
+ # - summary_box__content: Rich text, formatted like Text. Pass a render array or sanitized markup marked safe; plain strings are escaped.
  # - summary_box__id: Stable page-unique ID for the region and its heading reference.
  # - summary_box__base_class: Replaces the component’s own BEM classes for theme styling.
  # - summary_box__blockname: Nests the component under a parent BEM block and retains its base class.
@@ -46,10 +46,10 @@
     }, with_context: false) }}
     {% if summary_box__content is not empty %}
       {% set summary_box__text_attributes = {class: bem('text', [], summary_box__base_class)} %}
-      <div {{ add_attributes(summary_box__text_attributes) }}>{{ summary_box__content|raw }}</div>
+      <div {{ add_attributes(summary_box__text_attributes) }}>{{ summary_box__content }}</div>
     {% endif %}
     {% set summary_box_body_markup %}
-      {% block summary_box__body_content %}{{ summary_box__body_content|raw }}{% endblock %}
+      {% block summary_box__body_content %}{{ summary_box__body_content }}{% endblock %}
     {% endset %}
     {% if summary_box_body_markup|trim %}
       {% set summary_box__body_attributes = {class: bem('body', [], summary_box__base_class)} %}

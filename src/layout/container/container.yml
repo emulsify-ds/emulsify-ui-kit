@@ -105,7 +105,9 @@ props:
     container__heading:
       type: [string, object, 'null']
       title: Heading
-      description: Heading text or a render array.
+      description: Markup, not formatted. Pass a render array or sanitized markup marked safe; plain strings are escaped.
+      contentMediaType: text/html
+      x-formatting-context: block
       examples: ['Plan a community workshop']
     container__heading_level:
       type: [integer, string, 'null']
@@ -116,12 +118,16 @@ props:
     container__subheading:
       type: [string, object, 'null']
       title: Subheading
-      description: Supporting text or a render array placed below the heading.
+      description: Markup, not formatted. Pass a render array or sanitized markup marked safe; plain strings are escaped.
+      contentMediaType: text/html
+      x-formatting-context: block
       examples: ['Set a goal, invite your neighbors, and share the plan.']
     container__text:
       type: [string, object, 'null']
       title: Intro text
-      description: Trusted rich text or a render array for the introduction.
+      description: Markup, not formatted. Pass a render array or sanitized markup marked safe; plain strings are escaped.
+      contentMediaType: text/html
+      x-formatting-context: block
       examples:
         [
           'The checklist covers everything from choosing a venue to planning follow-up.',

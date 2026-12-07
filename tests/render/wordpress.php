@@ -7,7 +7,10 @@ use Emulsify\Theme\Support\ProjectConfig;
 use Emulsify\Theme\Twig\ProjectComponentLoader;
 use Twig\Environment;
 use Twig\Loader\FilesystemLoader;
+use Twig\Markup;
 use Twig\TwigFunction;
+
+require_once __DIR__ . '/markup-props.php';
 
 if ($argc !== 6) {
     fwrite(STDERR, "Usage: php wordpress.php <parent-theme> <wordpress-source> <project> <cases.json> <results.json>\n");
@@ -72,7 +75,8 @@ foreach ($cases as $case) {
     $component = $case['component'];
     $label = $case['label'];
     try {
-        $html = $twig->render($prefix . $component, $case['props']);
+        $props = render_markup_props($case, static fn (string $html) => new Markup($html, 'UTF-8'));
+        $html = $twig->render($prefix . $component, $props);
         $results[] = ['component' => $component, 'label' => $label, 'html' => $html];
     } catch (Throwable $error) {
         fwrite(STDERR, "{$component} [{$label}]: {$error->getMessage()}\n");

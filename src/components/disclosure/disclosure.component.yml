@@ -15,7 +15,9 @@ props:
     disclosure__content:
       type: [string, object, 'null']
       title: Content
-      description: Trusted rich text, formatted like Text.
+      description: Rich text, formatted like Text. Pass a render array or sanitized markup marked safe; plain strings are escaped.
+      contentMediaType: text/html
+      x-formatting-context: block
       examples:
         - Full-time and part-time learners can apply. Bring proof of enrollment when you submit your request.
     disclosure__open:
@@ -37,7 +39,9 @@ props:
     disclosure__excerpt:
       type: [string, object, 'null']
       title: Excerpt
-      description: Trusted rich text, formatted like Text, that stays visible before a show-more control.
+      description: Rich text, formatted like Text. Pass a render array or sanitized markup marked safe; plain strings are escaped.
+      contentMediaType: text/html
+      x-formatting-context: block
       examples:
         - You may qualify for a workshop fee waiver. Eligibility depends on your enrollment and the funding available for this session. Check the requirements before applying.
     disclosure__more_label:

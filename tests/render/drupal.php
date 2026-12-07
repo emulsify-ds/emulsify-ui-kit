@@ -5,6 +5,9 @@
  */
 
 use Drupal\Core\Render\Component\Exception\InvalidComponentException;
+use Drupal\Core\Render\Markup;
+
+require_once __DIR__ . '/markup-props.php';
 
 $casesPath = getenv('DRUPAL_RENDER_CASES');
 $outputPath = getenv('DRUPAL_RENDER_OUTPUT');
@@ -72,7 +75,8 @@ try {
     $name = $case['component'];
     $label = $case['label'];
     try {
-      $results[] = ['component' => $name, 'label' => $label, 'html' => $render($name, $case['props'])];
+      $props = render_markup_props($case, Markup::create(...));
+      $results[] = ['component' => $name, 'label' => $label, 'html' => $render($name, $props)];
     }
     catch (Throwable $failure) {
       $messages = [];

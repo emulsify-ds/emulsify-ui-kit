@@ -29,7 +29,9 @@ props:
     accordion__text:
       type: [string, array, object, 'null']
       title: Introduction
-      description: Optional introductory content above the panels.
+      description: Markup, not formatted. Pass a render array or sanitized markup marked safe; plain strings are escaped.
+      contentMediaType: text/html
+      x-formatting-context: block
       examples: [Find out how to use the library.]
     accordion__items:
       type: [array, 'null']
@@ -49,7 +51,9 @@ props:
           content:
             type: [string, array, object, 'null']
             title: Panel content
-            description: Rendered content, such as other components or a formatted text field; the panel doesn't format it.
+            description: Markup, not formatted. Pass a render array or sanitized markup marked safe; plain strings are escaped.
+            contentMediaType: text/html
+            x-formatting-context: block
       default: []
       examples:
         - - id: library-card

@@ -19,6 +19,9 @@ props:
             properties:
               content:
                 type: [string, array, object, 'null']
+                description: Markup, not formatted. Pass a render array or sanitized markup marked safe; plain strings are escaped.
+                contentMediaType: text/html
+                x-formatting-context: block
               attributes:
                 type: [object, 'null']
               modifiers:

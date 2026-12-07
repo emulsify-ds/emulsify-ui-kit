@@ -20,13 +20,15 @@ props:
     process_list__text:
       type: [string, object, 'null']
       title: Introduction
-      description: Trusted rich text, formatted like Text. Introduces the process.
+      description: Rich text, formatted like Text. Pass a render array or sanitized markup marked safe; plain strings are escaped.
+      contentMediaType: text/html
+      x-formatting-context: block
       examples:
         - <p>Follow these steps to apply for a community garden plot.</p>
     process_list__items:
       type: [array, 'null']
       title: Steps
-      description: Steps or milestones in reading order, with a heading, optional trusted rich text formatted like Text, and optional dates.
+      description: Steps or milestones in reading order with a heading, optional content, and optional dates.
       items:
         type: object
         required: [heading]
@@ -38,7 +40,9 @@ props:
           content:
             type: [string, object, 'null']
             title: Step content
-            description: Trusted rich text, formatted like Text.
+            description: Rich text, formatted like Text. Pass a render array or sanitized markup marked safe; plain strings are escaped.
+            contentMediaType: text/html
+            x-formatting-context: block
           date:
             type: [string, 'null']
             title: Date label

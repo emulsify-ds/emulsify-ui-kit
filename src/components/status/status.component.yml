@@ -11,12 +11,15 @@ props:
     status__messages:
       type: [object, 'null']
       title: Messages
-      description: Messages by type. Each group contains text or rendered content.
+      description: Messages grouped by type.
       default: {}
       additionalProperties:
         type: array
         items:
           type: [string, object, array]
+          description: Markup, not formatted. Pass a render array or sanitized markup marked safe; plain strings are escaped.
+          contentMediaType: text/html
+          x-formatting-context: block
       examples:
         - info: ['The library opens at 10 a.m. on Saturday.']
           success: ['Your workshop reservation is confirmed.']

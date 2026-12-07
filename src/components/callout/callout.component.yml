@@ -25,7 +25,9 @@ props:
     callout__text:
       type: [string, object, array, 'null']
       title: Text
-      description: Supporting copy or processed rich text.
+      description: Markup, not formatted. Pass a render array or sanitized markup marked safe; plain strings are escaped.
+      contentMediaType: text/html
+      x-formatting-context: block
       examples: ['Join a free workshop and learn a skill from a local maker.']
     callout__ctas:
       type: [array, 'null']

@@ -15,7 +15,9 @@ props:
     text_with_media__heading:
       type: [string, object]
       title: Heading
-      description: Text or rendered phrasing content for the section heading.
+      description: Markup, not formatted. Pass a render array or sanitized markup marked safe; plain strings are escaped.
+      contentMediaType: text/html
+      x-formatting-context: block
       examples: ['Learn to film an interview']
     text_with_media__heading_level:
       type: [integer, 'null']
@@ -26,7 +28,9 @@ props:
     text_with_media__text:
       type: [string, object]
       title: Text
-      description: Formatted text or a render array for the main copy.
+      description: Markup, not formatted. Pass a render array or sanitized markup marked safe; plain strings are escaped.
+      contentMediaType: text/html
+      x-formatting-context: block
       examples:
         - '<p>Practice framing an interview and recording clear audio in a hands-on workshop.</p>'
     text_with_media__ctas:

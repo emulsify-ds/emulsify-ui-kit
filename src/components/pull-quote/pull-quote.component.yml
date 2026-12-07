@@ -9,7 +9,9 @@ props:
     pull_quote__quote:
       type: [string, object, 'null']
       title: Quotation
-      description: The quoted text or a rendered formatted quotation.
+      description: Markup, not formatted. Pass a render array or sanitized markup marked safe; plain strings are escaped.
+      contentMediaType: text/html
+      x-formatting-context: block
       examples: ['Leave enough room for an idea to grow.']
     pull_quote__source_url:
       type: [string, 'null']
