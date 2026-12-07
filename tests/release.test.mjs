@@ -5,6 +5,7 @@
 import assert from 'node:assert/strict';
 import { createRequire } from 'node:module';
 import test from 'node:test';
+import { pathToFileURL } from 'node:url';
 import { analyzeCommits } from '@semantic-release/commit-analyzer';
 import { generateNotes } from '@semantic-release/release-notes-generator';
 import resolveConfig from 'semantic-release/lib/get-config.js';
@@ -122,26 +123,23 @@ test('the configured plugin pipeline forces the rollout once and then follows co
   }
 });
 
+const releaseNotes = (...messages) =>
+  generateNotes(pluginOptions('@semantic-release/release-notes-generator'), {
+    cwd: process.cwd(),
+    env: {},
+    logger,
+    options: { repositoryUrl: config.repositoryUrl },
+    lastRelease: { version: '1.11.0', gitTag: '1.11.0' },
+    nextRelease: { version: '2.0.0', gitTag: '2.0.0', type: 'major' },
+    commits: messages.map((message, index) => commit(message, index + 1)),
+  });
+
 test('release notes include features, fixes, and breaking changes', async () => {
-  const notes = await generateNotes(
-    pluginOptions('@semantic-release/release-notes-generator'),
-    {
-      cwd: process.cwd(),
-      env: {},
-      logger,
-      options: { repositoryUrl: config.repositoryUrl },
-      lastRelease: { gitTag: '1.12.0' },
-      nextRelease: { version: '2.0.0', gitTag: '2.0.0', type: 'major' },
-      commits: [
-        commit('feat: add the new component', 1),
-        commit('fix: repair the old component', 2),
-        commit(
-          'feat!: replace the old API\n\nBREAKING CHANGE: consumers must use the new API',
-          3,
-        ),
-        commit('chore!: require Node 24', 4),
-      ],
-    },
+  const notes = await releaseNotes(
+    'feat: add the new component',
+    'fix: repair the old component',
+    'feat!: replace the old API\n\nBREAKING CHANGE: consumers must use the new API',
+    'chore!: require Node 24',
   );
   for (const text of [
     '2.0.0',
@@ -152,4 +150,70 @@ test('release notes include features, fixes, and breaking changes', async () => 
   ]) {
     assert.ok(notes.includes(text), `Release notes omit ${text}`);
   }
+});
+
+test('a breaking squash keeps its highlights and all breaking changes', async () => {
+  const highlights = [
+    'This release wraps up the migration work (#190).',
+    'Use the release notes to plan your update.',
+    '',
+    '- Add two new components.',
+    '- Update the theme starter.',
+  ].join('\n');
+  const changes = Array.from(
+    { length: 21 },
+    (_, index) => `Use the replacement API for option ${index + 1}.`,
+  );
+  const notes = await releaseNotes(
+    [
+      'feat!: release the updated kit',
+      highlights,
+      ...changes.map((change) => `BREAKING CHANGE: ${change}`),
+    ].join('\n\n'),
+  );
+  const [contents, breakingChanges] = notes.split('\n### BREAKING CHANGES\n');
+  const [header, ...body] = contents.split('\n');
+
+  assert.match(header, /^# \[2\.0\.0\]\(/);
+  assert.ok(body.join('\n').trimStart().startsWith(`${highlights}\n\n`));
+  assert.match(contents, /^### Features\n/m);
+  assert.match(contents, /^\* release the updated kit /m);
+  assert.deepEqual(
+    breakingChanges.trim().split('\n').sort(),
+    changes.map((change) => `* ${change}`).sort(),
+  );
+});
+
+test('a footer-only breaking commit and a regular feature leave highlights empty', async () => {
+  const notes = await releaseNotes(
+    'feat!: replace the navigation API\n\nBREAKING-CHANGE: pass an item list',
+    'feat: add a template\n\nThis detail belongs in the commit body.',
+  );
+  const [intro] = notes.split('\n### Features\n');
+
+  assert.match(intro.trim(), /^# \[2\.0\.0\]\([^\n]+\) \([0-9-]+\)$/);
+  assert.doesNotMatch(notes, /This detail belongs in the commit body\./);
+  assert.match(notes, /^\* pass an item list$/m);
+});
+
+test('the notes template matches the generator preset after removing highlights', async () => {
+  const generatorRequire = createRequire(
+    require.resolve('@semantic-release/release-notes-generator'),
+  );
+  const { default: loadAngular } = await import(
+    pathToFileURL(generatorRequire.resolve('conventional-changelog-angular'))
+      .href
+  );
+  const { writer } = await loadAngular();
+  const { writerOpts } = pluginOptions(
+    '@semantic-release/release-notes-generator',
+  );
+
+  assert.equal(
+    writerOpts.mainTemplate.replace(
+      '{{#if highlights}}{{highlights}}\n\n{{/if}}',
+      '',
+    ),
+    writer.mainTemplate,
+  );
 });
