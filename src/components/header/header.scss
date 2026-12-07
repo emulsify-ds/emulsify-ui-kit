@@ -82,3 +82,25 @@
     @include visually-hidden;
   }
 }
+
+@media (scripting: enabled) {
+  .header:not([data-header-ready]) {
+    .header__navigation {
+      display: none;
+    }
+
+    .header__drawer[hidden] {
+      display: block;
+    }
+
+    @include breakpoint('lg') {
+      .header__navigation:not([hidden]) {
+        display: block;
+      }
+
+      .header__drawer[hidden] {
+        display: none;
+      }
+    }
+  }
+}

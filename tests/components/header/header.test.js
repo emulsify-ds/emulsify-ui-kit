@@ -85,7 +85,10 @@ test('renders a skip link, logo, and one inline navigation without JavaScript', 
   expect(
     header.querySelector('[href="/archive"]').closest('[hidden]'),
   ).toBeNull();
-  expect(header.querySelector('.js-header__drawer').hidden).toBe(true);
+  const drawer = header.querySelector('.js-header__drawer');
+  expect(drawer.hidden).toBe(true);
+  expect(drawer.hasAttribute('inert')).toBe(true);
+  expect(header.dataset.headerReady).toBeUndefined();
   expect(
     header.querySelector('.offcanvas__content > .js-header__nav-drawer'),
   ).not.toBeNull();
@@ -219,3 +222,32 @@ test.each([true, false])(
     expect(submenu.getAttribute('aria-expanded')).toBe('true');
   },
 );
+
+test('enables the drawer only once both behaviors are ready', async () => {
+  const header = render();
+  const drawer = header.querySelector('.js-header__drawer');
+  const dialog = drawer.querySelector('.js-offcanvas__dialog');
+  dialog.showModal = () => {
+    dialog.open = true;
+  };
+  dialog.close = () => {
+    dialog.open = false;
+  };
+  header
+    .querySelector('.js-header__bar')
+    .style.setProperty('--header-menu-mode', 'compact');
+
+  Drupal.behaviors.emulsifyHeader.attach(header);
+  expect(header.dataset.headerReady).toBeUndefined();
+  expect(drawer.hasAttribute('inert')).toBe(true);
+
+  Drupal.behaviors.emulsifyOffcanvas.attach(header);
+  await Promise.resolve();
+  expect(header.dataset.headerReady).toBe('true');
+  expect(drawer.hasAttribute('inert')).toBe(false);
+  expect(drawer.querySelector('nav')).not.toBeNull();
+
+  Drupal.behaviors.emulsifyHeader.detach(header, {}, 'unload');
+  expect(header.dataset.headerReady).toBeUndefined();
+  expect(drawer.hasAttribute('inert')).toBe(true);
+});

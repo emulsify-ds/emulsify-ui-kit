@@ -89,10 +89,12 @@ describe.each(['CTA first', 'Search first'])('%s', (order) => {
     expect(toggle.hidden).toBe(true);
     expect(panel.hidden).toBe(false);
     expect(toggle.getAttribute('aria-controls')).toBe(panel.id);
+    expect(search.dataset.searchReady).toBeUndefined();
     attach(document);
     attach(search);
     expect(toggle.hidden).toBe(false);
     expect(panel.hidden).toBe(true);
+    expect(search.dataset.searchReady).toBe('true');
 
     toggle.click();
     expect(toggle.getAttribute('aria-expanded')).toBe('true');
@@ -123,6 +125,7 @@ describe.each(['CTA first', 'Search first'])('%s', (order) => {
     detach(search);
     expect(toggle.hidden).toBe(true);
     expect(panel.hidden).toBe(false);
+    expect(search.dataset.searchReady).toBeUndefined();
     attach(search);
     toggle.click();
     expect(panel.hidden).toBe(false);

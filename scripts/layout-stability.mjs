@@ -37,42 +37,19 @@ const checks = stories.flatMap(({ id }) =>
 );
 const threshold = 0.1;
 const clsAllowlist = {
-  'components-gallery--gallery': {
-    320: 'Gallery shows its larger views inline before enhancement (step 77).',
-  },
-  'components-header--header': {
-    320: 'Header repacks the menu and search after attachment (step 76).',
+  'components-accordion--accordion': {
+    320: 'Accordion collapses its panels after rendering the story (step 78).',
+    1280: 'Accordion collapses its panels after rendering the story (step 78).',
   },
   'components-navigation-jump-menu--jump-menu': {
     320: 'Jump Menu adds its links after rendering the story (step 77).',
     1280: 'Jump Menu adds its links after rendering the story (step 77).',
   },
+  'components-text--text': {
+    320: 'Formatted prose and its table shift as the web font loads (step 77).',
+  },
   'examples-basic--basic': {
-    320: 'Header repacks the menu and search after attachment (step 76).',
-    1280: 'Header repacks the menu and search after attachment (step 76).',
-  },
-  'examples-home--home': {
-    320: 'Header repacks the menu and search after attachment (step 76).',
-    1280: 'Header repacks the menu and search after attachment (step 76).',
-  },
-  'examples-documentation-page--documentation-page': {
-    320: 'Header moves the content when it attaches (step 76).',
-    1280: 'Header moves the content when it attaches (step 76).',
-  },
-  'examples-event-page--event-page': {
-    320: 'Header moves the content when it attaches (step 76).',
-    1280: 'Header moves the content when it attaches (step 76).',
-  },
-  'examples-listing-page--listing-page': {
-    320: 'Header moves the content when it attaches (step 76).',
-    1280: 'Header moves the content when it attaches (step 76).',
-  },
-  'examples-locations-page--locations-page': {
-    320: 'Header moves the content when it attaches (step 76).',
-    1280: 'Header moves the content when it attaches (step 76).',
-  },
-  'examples-search-results--search-results': {
-    1280: 'Header moves the content when it attaches (step 76).',
+    1280: 'The Image without intrinsic dimensions pushes the following prose down (step 77).',
   },
   'examples-sections--faq': {
     320: 'Accordion collapses its panels after rendering the recipe (step 78).',

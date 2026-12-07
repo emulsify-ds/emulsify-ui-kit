@@ -5694,7 +5694,10 @@
         ],
         "modifiers": [],
         "dataAttributes": {
-          "data-component-theme": []
+          "data-component-theme": [],
+          "data-header-ready": [
+            "true"
+          ]
         },
         "customProperties": {
           "--header-background": "var(--clr-background)",
@@ -10166,7 +10169,11 @@
           "search__toggle"
         ],
         "modifiers": [],
-        "dataAttributes": {},
+        "dataAttributes": {
+          "data-search-ready": [
+            "true"
+          ]
+        },
         "customProperties": {},
         "hooks": [
           "js-search",

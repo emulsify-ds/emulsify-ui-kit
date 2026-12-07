@@ -11791,6 +11791,7 @@ exports[`Examples/Basic basic 1`] = `
           <div
             class="header__drawer js-header__drawer js-offcanvas offcanvas"
             hidden=""
+            inert=""
           >
             <button
               aria-controls="example-header-dialog"
@@ -12625,6 +12626,7 @@ exports[`Examples/Documentation Page DocumentationPage 1`] = `
             <div
               class="header__drawer js-header__drawer js-offcanvas offcanvas"
               hidden=""
+              inert=""
             >
               <button
                 aria-controls="museum-header-dialog"
@@ -13511,6 +13513,7 @@ exports[`Examples/Event Page EventPage 1`] = `
             <div
               class="header__drawer js-header__drawer js-offcanvas offcanvas"
               hidden=""
+              inert=""
             >
               <button
                 aria-controls="museum-header-dialog"
@@ -14530,6 +14533,7 @@ exports[`Examples/Home home 1`] = `
           <div
             class="header__drawer js-header__drawer js-offcanvas offcanvas"
             hidden=""
+            inert=""
           >
             <button
               aria-controls="example-header-dialog"
@@ -15626,6 +15630,7 @@ exports[`Examples/Listing Page ListingPage 1`] = `
             <div
               class="header__drawer js-header__drawer js-offcanvas offcanvas"
               hidden=""
+              inert=""
             >
               <button
                 aria-controls="museum-header-dialog"
@@ -16575,6 +16580,7 @@ exports[`Examples/Locations Page LocationsPage 1`] = `
             <div
               class="header__drawer js-header__drawer js-offcanvas offcanvas"
               hidden=""
+              inert=""
             >
               <button
                 aria-controls="museum-header-dialog"
@@ -17470,6 +17476,7 @@ exports[`Examples/Search Results SearchResults 1`] = `
             <div
               class="header__drawer js-header__drawer js-offcanvas offcanvas"
               hidden=""
+              inert=""
             >
               <button
                 aria-controls="museum-header-dialog"
@@ -70308,6 +70315,7 @@ exports[`src/components/header/header.component.yml CMS attributes 1`] = `
       <div
         class="header__drawer js-header__drawer js-offcanvas offcanvas"
         hidden=""
+        inert=""
       >
         <button
           aria-controls="site-header-dialog"
@@ -70649,6 +70657,7 @@ exports[`src/components/header/header.component.yml base_class = renamed 1`] = `
       <div
         class="js-header__drawer js-offcanvas offcanvas renamed__drawer"
         hidden=""
+        inert=""
       >
         <button
           aria-controls="site-header-dialog"
@@ -70990,6 +70999,7 @@ exports[`src/components/header/header.component.yml blockname = parent 1`] = `
       <div
         class="header__drawer js-header__drawer js-offcanvas offcanvas"
         hidden=""
+        inert=""
       >
         <button
           aria-controls="site-header-dialog"
@@ -71332,6 +71342,7 @@ exports[`src/components/header/header.component.yml header__theme = "blue-plate"
       <div
         class="header__drawer js-header__drawer js-offcanvas offcanvas"
         hidden=""
+        inert=""
       >
         <button
           aria-controls="site-header-dialog"
@@ -71674,6 +71685,7 @@ exports[`src/components/header/header.component.yml header__theme = "cast-iron" 
       <div
         class="header__drawer js-header__drawer js-offcanvas offcanvas"
         hidden=""
+        inert=""
       >
         <button
           aria-controls="site-header-dialog"
@@ -72016,6 +72028,7 @@ exports[`src/components/header/header.component.yml header__theme = "pilot-light
       <div
         class="header__drawer js-header__drawer js-offcanvas offcanvas"
         hidden=""
+        inert=""
       >
         <button
           aria-controls="site-header-dialog"
@@ -72358,6 +72371,7 @@ exports[`src/components/header/header.component.yml header__theme = "sea-salt" 1
       <div
         class="header__drawer js-header__drawer js-offcanvas offcanvas"
         hidden=""
+        inert=""
       >
         <button
           aria-controls="site-header-dialog"
@@ -72699,6 +72713,7 @@ exports[`src/components/header/header.component.yml header__theme = null 1`] = `
       <div
         class="header__drawer js-header__drawer js-offcanvas offcanvas"
         hidden=""
+        inert=""
       >
         <button
           aria-controls="site-header-dialog"
@@ -73041,6 +73056,7 @@ exports[`src/components/header/header.component.yml header__theme__variation = "
       <div
         class="header__drawer js-header__drawer js-offcanvas offcanvas"
         hidden=""
+        inert=""
       >
         <button
           aria-controls="site-header-dialog"
@@ -73383,6 +73399,7 @@ exports[`src/components/header/header.component.yml header__theme__variation = "
       <div
         class="header__drawer js-header__drawer js-offcanvas offcanvas"
         hidden=""
+        inert=""
       >
         <button
           aria-controls="site-header-dialog"
@@ -73724,6 +73741,7 @@ exports[`src/components/header/header.component.yml header__theme__variation = n
       <div
         class="header__drawer js-header__drawer js-offcanvas offcanvas"
         hidden=""
+        inert=""
       >
         <button
           aria-controls="site-header-dialog"
@@ -74065,6 +74083,7 @@ exports[`src/components/header/header.component.yml schema args 1`] = `
       <div
         class="header__drawer js-header__drawer js-offcanvas offcanvas"
         hidden=""
+        inert=""
       >
         <button
           aria-controls="site-header-dialog"

@@ -1,12 +1,13 @@
 /**
  * @file Moves the same .js-header__menu between .js-header__nav-home and
  * .js-header__nav-drawer in a .js-header. Reads --header-menu-mode from
- * .js-header__bar and waits for data-offcanvas-ready on .js-header__drawer.
- * Coordinates .js-offcanvas__dialog and .js-offcanvas__trigger with the
- * .js-main-nav disclosure via its .js-menu__toggle and the emulsify:toggle
- * and emulsify:set-expanded events to preserve keyboard focus and ARIA state
- * on layout changes. Drupal.behaviors and once() give each header one observer pair
- * and an unload callback.
+ * .js-header__bar and waits for data-offcanvas-ready on .js-header__drawer
+ * before enabling the drawer and setting data-header-ready. Coordinates
+ * .js-offcanvas__dialog and .js-offcanvas__trigger with the .js-main-nav
+ * disclosure via its .js-menu__toggle and the emulsify:toggle and
+ * emulsify:set-expanded events to preserve focus and ARIA state on layout
+ * changes. Drupal.behaviors and once() give each header one observer pair and
+ * an unload callback.
  */
 
 Drupal.behaviors.emulsifyHeader =
@@ -45,7 +46,7 @@ Drupal.behaviors.emulsifyHeader =
       const target = drawer?.querySelector('.js-header__nav-drawer');
       const dialog = drawer?.querySelector('.js-offcanvas__dialog');
       const trigger = drawer?.querySelector('.js-offcanvas__trigger');
-      // Keep the inline navigation available when the drawer cannot be enhanced.
+      // Move navigation only when the complete drawer can be enhanced.
       if (!menu || !target || !dialog || !trigger || !window.ResizeObserver)
         return;
 
@@ -145,6 +146,9 @@ Drupal.behaviors.emulsifyHeader =
             .trim() === 'compact';
         const inDrawer = menu.parentElement === target;
         const ready = drawer.dataset.offcanvasReady === 'true';
+        drawer.toggleAttribute('inert', !ready);
+        if (ready) header.dataset.headerReady = 'true';
+        else delete header.dataset.headerReady;
         if ((compact && ready) === inDrawer) return;
 
         // Capture focus before moving or hiding the region that contains it.
@@ -191,6 +195,8 @@ Drupal.behaviors.emulsifyHeader =
           header.removeEventListener('emulsify:toggle', keepDrawerMenuOpen);
           // Skip reattaching Main Navigation while Drupal is unloading the header.
           if (menu.parentElement === target) moveHome(false);
+          drawer.setAttribute('inert', '');
+          delete header.dataset.headerReady;
         },
       );
     }

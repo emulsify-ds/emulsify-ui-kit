@@ -1,5 +1,15 @@
 @use '../../base' as *;
 
+@mixin offcanvas-first-paint {
+  > .js-offcanvas__trigger[hidden] {
+    display: inline-flex;
+  }
+
+  > .js-offcanvas__dialog {
+    display: none;
+  }
+}
+
 .offcanvas__trigger[hidden],
 .offcanvas__close[hidden] {
   display: none;
@@ -179,5 +189,22 @@
 @keyframes offcanvas-backdrop-enter {
   from {
     backdrop-filter: blur(0);
+  }
+}
+
+@media (scripting: enabled) {
+  .js-offcanvas:not([data-offcanvas-ready]):has(
+      > [data-offcanvas-type='modal']
+    ) {
+    @include offcanvas-first-paint;
+  }
+
+  // Keep panes inline when the Popover API cannot enhance them.
+  @supports selector(:popover-open) {
+    .js-offcanvas:not([data-offcanvas-ready]):has(
+        > [data-offcanvas-type='pane']
+      ) {
+      @include offcanvas-first-paint;
+    }
   }
 }
