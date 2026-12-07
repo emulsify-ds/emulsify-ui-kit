@@ -15,6 +15,7 @@ Base Navigation supplies the named landmark and list for Section Navigation, Mai
 
 - Extend Base Navigation when a component needs a named navigation landmark and an ordered or unordered list.
 - Extend it to build navigation with nested links that open through submenu buttons.
+- Enable scrolling for one row whose links need to stay together, such as Breadcrumbs or the Jump Menu bar.
 
 ### When not to use
 
@@ -23,6 +24,7 @@ Base Navigation supplies the named landmark and list for Section Navigation, Mai
 - Use Breadcrumbs for a page's ancestor trail.
 - Use Pager for links between results pages.
 - Use List for related items that need list semantics without a navigation landmark.
+- Keep the native layout for menus that collapse or lists whose items can wrap.
 
 ## Anatomy & composition
 
@@ -37,11 +39,17 @@ The top level can be ordered or unordered. Set \`base__toggle\` to add a root di
 
 Section Navigation uses these options with a three-level limit. Main Navigation measures its inline links to decide when to switch layouts.
 
+Set \`base__scroll: true\` to wrap the top-level list in a horizontal scroller. Set \`base__scroll_start: 'end'\` to show the inline end when the behavior attaches. The default is \`start\`. Use \`base__scroll_previous_label\` and \`base__scroll_next_label\` to translate “Show previous menu items” and “Show next menu items”.
+
+The \`js-menu__scroller\` hook identifies the scrolling element. The \`data-menu-scroll-state\` attribute marks the measured landmark as \`none\`, \`start\`, \`end\`, or \`both\`. Previous reveals items toward the inline start and Next reveals items toward the inline end. The same controls follow reading direction in right-to-left layouts.
+
 ## Accessibility
 
 Buttons use native Enter and Space activation. Escape closes the nearest open disclosure and returns focus to its button. Without JavaScript, the links and child lists remain visible. [WAI-ARIA Disclosure Navigation](https://www.w3.org/WAI/ARIA/apg/patterns/disclosure/examples/disclosure-navigation/)
 
 The named navigation landmark contains native lists, links, and disclosure buttons. Each button controls its own panel and reports its state with \`aria-expanded\`. Tab and Shift+Tab move through the visible links and buttons in order. Provide distinct labels and stable menu IDs when multiple instances appear on the page.
+
+The scrolling row preserves the links' keyboard order. It moves a focused link clear of the edge controls and keeps a focused scroll button in place at its boundary. With JavaScript disabled, the row has a native scrollbar. Touch users can still swipe the enhanced row.
 
 ### Testing checklist
 
@@ -49,7 +57,8 @@ The named navigation landmark contains native lists, links, and disclosure butto
 - When using a compact width, resize the landmark in both directions and check that focus moves to an available control if its previous target becomes hidden.
 - In active-trail mode, verify the current branch starts open and submenus retain their state after closing a parent or leaving the landmark.
 - With a screen reader, check the named navigation landmark, nested lists, disclosure states, and current page.
-- At 400% zoom, verify that labels wrap and that deeper links remain reachable.
+- With scrolling enabled, use each button, Tab and Shift+Tab through the links, and verify that the focused control stays visible at the boundary. Repeat in right-to-left and forced colors.
+- At 400% zoom, verify that every link remains reachable.
 - Check contrast for links, disclosure icons, and focus indicators in light and dark themes.
 - Disable JavaScript and check that the destinations and child lists remain visible.
 
@@ -60,6 +69,14 @@ Choose a list name that helps users distinguish it from the other navigation lan
 ## Integration
 
 Include Base by ID from the extender’s Twig template and pass its BEM block and list content or data. Set \`base__label\` or point \`base__attributes['aria-labelledby']\` at a heading. Use a stable ID when enabling disclosures.
+
+Use a bubbling \`emulsify:menu-reveal\` event to show a link within an enhanced row. Dispatch it on the link. Base moves its own scroller to uncover the link while preserving the document's scroll position.
+
+\`\`\`js
+link.dispatchEvent(new CustomEvent('emulsify:menu-reveal', { bubbles: true }));
+\`\`\`
+
+The scroll behavior runs in \`base.js\` under \`Drupal.behaviors.emulsifyMenu\` and the \`emulsify-menu\` once key.
 
 ### Drupal
 
@@ -143,7 +160,7 @@ $context['footer_items'] = $menu ? $mapMenu($menu->items) : [];
 
 ## Theming
 
-Base styles reset the list and hide collapsed disclosure panels and icon-only button labels. The shared \`base-menu\` and \`base-menu__*\` classes and \`js-menu\` hooks remain alongside the extender’s BEM classes. Put colors, spacing, type and motion in the extender’s stylesheet.
+Base styles reset the list and hide collapsed disclosure panels and icon-only button labels. The shared \`base-menu\` and \`base-menu__*\` classes and \`js-menu\` hooks remain alongside the extender’s BEM classes. Put visual styles in the extender’s stylesheet. The opt-in scroll controls have shared styling and inherit \`--base-scroll-control-background\`, which defaults to the theme background role. Set the hook to the row's surface color when the row sits on a different background.
 
 ${componentStyling('base')}
 

@@ -256,6 +256,8 @@ Build every component navigation landmark by including `'emulsify-ui-kit:base'` 
 
 Base Navigation offers `base__compact_width` for a responsive root disclosure, `base__submenu_start: 'active-trail'` to open the current branch and preserve submenu choices, and `base__max_levels` to limit a tree’s depth. Section Navigation uses those options for its compact layout and three-level tree.
 
+Use `base__scroll: true` for a horizontal row that must stay on one line. Breadcrumbs starts at the current page with `base__scroll_start: 'end'` and the Jump Menu bar follows the current section. Base's styles remain structural except for these opt-in scroll controls. Set `--base-scroll-control-background` to match the row's surface where it differs from the page background.
+
 Use [Jump Menu](src/components/navigation/jump-menu/jump-menu.docs.js) for links to headings or sections on the current page. The default list suits formatted text. Choose `jump_menu__layout: 'bar'` for a single row of short links on a page built from several components. Place one bar in a parent that contains all its destinations. Set `jump_menu__targets: 'sections'` to scan elements with `data-jump-menu-label`, or pass `jump_menu__items` for links that work without JavaScript. Set `--jump-menu-sticky-top` on the document root for a bar or a shared ancestor for a list, allowing room for any sticky header.
 
 Use [Language Navigation](src/components/navigation/language/language.docs.js) to link to translations of the current page. Supply names in their own languages with BCP 47 language tags and keep the current language unlinked. The visual badges use the primary language subtag. Set a distinct landmark label and ID when it appears in both Header and Footer.
@@ -287,6 +289,8 @@ Begin each JavaScript file with a JSDoc `@file` block. In behavior files, name t
 Register one `Drupal.behaviors.emulsify<Name>` per behavior file. Derive `<Name>` in PascalCase from the root `js-` block. For example, `js-main-nav` registers `emulsifyMainNav`. Use `emulsify-<block>` or `emulsify-<block>-<purpose>` keys in `once()` and its helper methods. Keep the root `js-` block and behavior name stable when a caller overrides `__base_class`.
 
 Jump Menu resolves the caller’s content region and targets through `jump_menu__source` and `jump_menu__section_selector`. It locates its own landmark, list, and links through static `js-` hooks.
+
+The existing `emulsifyMenu` behavior measures opt-in scrollers through `js-menu__scroller` and reports their available edges in `data-menu-scroll-state`. Dispatch a bubbling `emulsify:menu-reveal` event on a link in the row to bring it clear of the scroll buttons. Base moves the row and preserves the page's scroll position.
 
 Name a component’s stylesheet and behavior after its SDC ID, or list the built file paths in `libraryOverrides` so Drupal attaches them. In SDC metadata for a component with behavior scripts, list `core/drupal` and `core/once` in `libraryOverrides.dependencies` so Drupal loads both before the script.
 
