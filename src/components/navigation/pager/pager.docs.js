@@ -9,7 +9,7 @@ export default {
     component: `
 ## Overview
 
-Pager helps users move through a list of results spread across several pages.
+Pager helps users move through a list of results spread across several pages. Place it after the current results, for example below a Grid of Teaser previews.
 
 Use Breadcrumbs when the links describe the current page’s location in the site hierarchy.
 

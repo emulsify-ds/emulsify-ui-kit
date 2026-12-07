@@ -30,6 +30,8 @@ Base Navigation supplies the named landmark and list for Section Navigation, Mai
 
 Pass a tree in \`base__items\` or complete list items in \`base__items_content\`. Set \`base__max_levels\` to a positive integer to cap the rendered item tree. The top list counts as the first level. The default \`null\` renders all levels. Use \`base__prefix_content\` and \`base__suffix_content\` for markup before and after the list. The optional root disclosure wraps the list in its controlled panel.
 
+Supply rendered markup with its own formatting in the items, prefix, and suffix slots.
+
 ## Variants
 
 The top level can be ordered or unordered. Set \`base__toggle\` to add a root disclosure and \`base__disclosures\` to add submenu buttons. CTA owns each panel’s expanded state. With the default settings, Base closes disclosures when focus leaves the menu and resets descendant disclosures when their parent closes.

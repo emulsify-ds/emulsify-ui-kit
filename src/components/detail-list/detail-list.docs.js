@@ -32,6 +32,8 @@ Use Stats Group when a responsive grid should present several related metrics, e
 
 Each row in the description list pairs a label with one or more values. The label may include a decorative icon. Place optional follow-up content in the \`detail_list__suffix_content\` slot after the list.
 
+Composed suffix content keeps its own formatting.
+
 ## Variants
 
 Rows stack in a narrow container and align labels and values in columns at the medium container breakpoint. Set the width, spacing, and theme through the shared container props.

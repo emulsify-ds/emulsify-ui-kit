@@ -30,6 +30,8 @@ Use Text for a table that belongs to an editorial field. Both use the shared tab
 
 An optional caption describes the table. The head, body, and foot contain rows of column headers, row headers, and data cells.
 
+Rendered cell content keeps its own formatting within the styled table.
+
 ## Variants
 
 Pass footer cells for totals and an empty message when no rows are available. Wrap wide tables in the same component so their content scrolls within the available width.

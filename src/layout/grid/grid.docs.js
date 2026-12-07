@@ -5,7 +5,7 @@
 const description = `
 ## Overview
 
-Grid arranges related items such as teasers or cards in responsive rows.
+Grid arranges related items in responsive rows. Use it to lay out a collection of Teaser previews.
 
 Use the placement mixins \`grid-tracks()\` and \`grid-column()\` when distinct parts of one component need explicit spans or start tracks.
 
@@ -21,15 +21,18 @@ Use the placement mixins \`grid-tracks()\` and \`grid-column()\` when distinct p
 
 ### Choose between Slider, Gallery and Grid
 
-- **Slider** displays a small set of related items one view at a time.
-- **Gallery** provides a thumbnail grid with larger views for an image collection.
-- **Grid** shows every item at once and usually makes the collection easier to browse.
+| Need | Component |
+| --- | --- |
+| Browse a small collection of related items in one row. | [Slider](./?path=/docs/components-slider--docs) |
+| Open larger views of images from a thumbnail grid. | [Gallery](./?path=/docs/components-gallery--docs) |
+| Put every item in view for easier scanning. | Grid |
 
 ## Anatomy & composition
 
 The wrapper establishes a query container. The inner grid contains one item
 per track and also acts as a query container for descendants. Heading, prefix,
-and suffix blocks sit outside the tracks. Use the content block for items.
+and suffix blocks sit outside the tracks. Use the content block for items. The
+slots and pre-rendered item markup keep their own formatting.
 
 ## Variants
 

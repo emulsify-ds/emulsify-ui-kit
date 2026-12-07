@@ -23,9 +23,11 @@ Slider presents a short set of related items in one row. Each slide can hold ren
 
 ### Choose between Slider, Gallery and Grid
 
-- **Slider** displays a small set of related items one view at a time.
-- **Gallery** provides a thumbnail grid with larger views for an image collection.
-- **Grid** shows every item at once and usually makes the collection easier to browse.
+| Need | Component |
+| --- | --- |
+| Browse a small collection of related items in one row. | Slider |
+| Open larger views of images from a thumbnail grid. | [Gallery](./?path=/docs/components-gallery--docs) |
+| Put every item in view for easier scanning. | [Grid](./?path=/docs/layout-grid--docs) |
 
 ## Anatomy & composition
 

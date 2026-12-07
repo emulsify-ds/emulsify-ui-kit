@@ -32,8 +32,8 @@ Use Status for platform messages such as a save confirmation or an error from th
 | --- | --- |
 | Publish a time-sensitive editorial notice for a page or section. | Announcement |
 | Publish a notice across the site. | Announcement before the Header. Use Emergency for immediate action or safety information. |
-| Display platform messages, such as Drupal save confirmations or errors. | Status |
-| Give readers a clear next step with one or two prominent links. | Callout |
+| Report the outcome of an operation, such as saving a preference. | [Status](./?path=/docs/components-status--docs) |
+| Give readers one or two prominent actions in their own section. | [Callout](./?path=/docs/components-callout--docs) |
 
 ## Anatomy & composition
 

@@ -33,6 +33,8 @@ A labelled Link Group supplies its CTA list items to Base Navigation.
 
 An optional heading and introduction precede an unordered list of CTA links. Supply the list data or replace the generated list items with a slot.
 
+Rendered heading, introduction, and list item markup in \`link_group__heading\`, \`link_group__text\`, and \`link_group__items_content\` keep their own formatting.
+
 ## Variants
 
 The button display wraps compact CTAs. The boxes display uses a full-width link per box and adds a second column when the container is wide enough.

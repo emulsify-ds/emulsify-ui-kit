@@ -30,6 +30,8 @@ Social Navigation supplies its profile link items to Base Navigation.
 
 A named navigation landmark contains a list of links. Each link combines a decorative icon with its text label.
 
+Provide complete rendered list items with their own formatting in \`social__items_content\`.
+
 ## Variants
 
 Set the landmark label to distinguish separate groups. The item title stays visible when an icon is unavailable.

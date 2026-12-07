@@ -25,9 +25,9 @@ Summary Box highlights key points or next steps within the main flow of a page.
 
 | Need | Component |
 | --- | --- |
-| Highlight key points or next steps in the main content. | Summary Box |
-| Group supporting facts, labels, and values. | Aside |
-| Give readers one or two prominent actions in their own section. | Callout |
+| Highlight key points or next steps in a named region within the main content. | Summary Box |
+| Group supporting facts as labelled values beside the main content. | [Aside](./?path=/docs/components-aside--docs) |
+| Give readers one or two prominent actions in their own section. | [Callout](./?path=/docs/components-callout--docs) |
 
 ## Anatomy & composition
 

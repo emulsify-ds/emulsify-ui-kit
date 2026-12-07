@@ -28,8 +28,8 @@ Use Pager for links between pages of search results or other ordered collections
 
 | Need | Component |
 | --- | --- |
-| Browse pages and branches in the current section. | Section Navigation |
-| Reach primary destinations from across the site. | Main Navigation |
+| Browse pages and branches in the current site section. | [Section Navigation](./?path=/docs/components-navigation-section--docs) |
+| Reach primary destinations from across the site. | [Main Navigation](./?path=/docs/components-navigation-main--docs) |
 | See the current page’s ancestors and return to them. | Breadcrumbs |
 
 ## Anatomy & composition

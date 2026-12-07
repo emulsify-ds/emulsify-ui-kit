@@ -22,13 +22,14 @@ Disclosure wraps optional help in one native expandable section. Use Accordion w
 - Use Accordion for sections that each need their own heading.
 - Use Tabs to show one panel at a time while keeping every label visible.
 
-### Choose between Disclosure, Accordion, and Tabs
+### Choose between Disclosure, Accordion, Tabs and Offcanvas
 
 | Need | Component |
 | --- | --- |
-| Expand one or a few short sections without their own headings, using native controls that work without JavaScript. A shared name lets one open at a time in supporting browsers. | Disclosure |
-| Expand several related sections that each need a heading in the page outline, such as FAQs or reference pages. Offer Expand all when readers need it. | Accordion |
-| Show one related panel at a time while keeping every label visible. | Tabs |
+| Expand one or a few short sections without their own headings, using native controls that work without JavaScript. | Disclosure. A shared name lets one open at a time in supporting browsers. |
+| Expand related sections that each need a heading in the page outline. | [Accordion](./?path=/docs/components-accordion--docs). Offer Expand all when readers need it. |
+| Show one related panel at a time while keeping every label visible. | [Tabs](./?path=/docs/components-tabs--docs) |
+| Open supporting content in a named pane or modal dialog. | [Offcanvas](./?path=/docs/components-offcanvas--docs) |
 
 ## Anatomy & composition
 

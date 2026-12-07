@@ -31,9 +31,9 @@ Use Social Navigation when the navigation landmark lists social profiles with te
 
 | Need | Component |
 | --- | --- |
-| Browse pages and branches in the current section. | Section Navigation |
+| Browse pages and branches in the current site section. | [Section Navigation](./?path=/docs/components-navigation-section--docs) |
 | Reach primary destinations from across the site. | Main Navigation |
-| See the current page’s ancestors and return to them. | Breadcrumbs |
+| See the current page’s ancestors and return to them. | [Breadcrumbs](./?path=/docs/components-navigation-breadcrumbs--docs) |
 
 ## Anatomy & composition
 

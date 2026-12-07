@@ -28,6 +28,8 @@ Header renders the page banner with branding, primary navigation, and optional s
 
 Logo supplies the default branding, Main Navigation renders the links, and Search provides an optional form. Offcanvas presents the same navigation when the header becomes compact. The named slots can replace the branding or navigation, supply a search form, or replace Search altogether.
 
+Supply rendered content with its own formatting in the branding, navigation, search region, and search form slots.
+
 ## Variants
 
 The inline layout uses the large container breakpoint. In narrower containers, the Menu button opens a modal Offcanvas dialog. The same navigation returns inline as the header widens.

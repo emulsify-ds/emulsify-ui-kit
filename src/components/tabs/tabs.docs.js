@@ -28,17 +28,20 @@ Use Offcanvas when a button should open a named dialog as a pane or modal.
 - Use Text with headings when readers need to follow steps in order.
 - Use navigation links when each view leads to a separate page.
 
-### Choose between Disclosure, Accordion, and Tabs
+### Choose between Disclosure, Accordion, Tabs and Offcanvas
 
 | Need | Component |
 | --- | --- |
-| Expand one or a few short sections without their own headings, using native controls that work without JavaScript. A shared name lets one open at a time in supporting browsers. | Disclosure |
-| Expand several related sections that each need a heading in the page outline, such as FAQs or reference pages. Offer Expand all when readers need it. | Accordion |
+| Expand one or a few short sections without their own headings, using native controls that work without JavaScript. | [Disclosure](./?path=/docs/components-disclosure--docs). A shared name lets one open at a time in supporting browsers. |
+| Expand related sections that each need a heading in the page outline. | [Accordion](./?path=/docs/components-accordion--docs). Offer Expand all when readers need it. |
 | Show one related panel at a time while keeping every label visible. | Tabs |
+| Open supporting content in a named pane or modal dialog. | [Offcanvas](./?path=/docs/components-offcanvas--docs) |
 
 ## Anatomy & composition
 
 A named tab list contains native buttons. Each button controls one panel, and the panel takes its accessible name from that button. The server renders all panels with their headings and hides the tab list until the behavior attaches.
+
+Pass introduction markup in \`tabs__text\` and panel markup in \`tabs__items[].content\` or \`tabs__panels_content\`. All three preserve the supplied content’s formatting.
 
 ## Variants
 

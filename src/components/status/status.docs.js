@@ -30,14 +30,16 @@ Use Announcement for time-sensitive information that editors publish across the 
 
 | Need | Component |
 | --- | --- |
-| Publish a time-sensitive editorial notice for a page or section. | Announcement |
-| Publish a notice across the site. | Announcement before the Header. Use Emergency for immediate action or safety information. |
-| Display platform messages, such as Drupal save confirmations or errors. | Status |
-| Give readers a clear next step with one or two prominent links. | Callout |
+| Publish a time-sensitive editorial notice for a page or section. | [Announcement](./?path=/docs/components-announcement--docs) |
+| Publish a notice across the site. | [Announcement](./?path=/docs/components-announcement--docs) before the Header. Use Emergency for immediate action or safety information. |
+| Report the outcome of an operation, such as saving a preference. | Status |
+| Give readers one or two prominent actions in their own section. | [Callout](./?path=/docs/components-callout--docs) |
 
 ## Anatomy & composition
 
 Each group contains a visible type label, a decorative icon, and one or more messages. An optional dismiss action sits outside the live region.
+
+Rendered messages keep their own formatting.
 
 ## Variants
 

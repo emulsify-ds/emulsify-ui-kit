@@ -23,9 +23,11 @@ Gallery presents related images in a thumbnail grid. Readers can open each image
 
 ### Choose between Slider, Gallery and Grid
 
-- **Slider** displays a small set of related items one view at a time.
-- **Gallery** provides a thumbnail grid with larger views for an image collection.
-- **Grid** shows every item at once and usually makes the collection easier to browse.
+| Need | Component |
+| --- | --- |
+| Browse a small collection of related items in one row. | [Slider](./?path=/docs/components-slider--docs) |
+| Open larger views of images from a thumbnail grid. | Gallery |
+| Put every item in view for easier scanning. | [Grid](./?path=/docs/layout-grid--docs) |
 
 ## Anatomy & composition
 

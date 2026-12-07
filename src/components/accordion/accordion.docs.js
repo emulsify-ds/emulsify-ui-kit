@@ -29,17 +29,28 @@ Use Offcanvas when a button should open a named dialog as a pane or modal.
 - Use Tabs when readers should switch between one panel at a time.
 - Use Offcanvas when a button needs to open a named dialog.
 
-### Choose between Disclosure, Accordion, and Tabs
+### Choose between Disclosure, Accordion, Tabs and Offcanvas
 
 | Need | Component |
 | --- | --- |
-| Expand one or a few short sections without their own headings, using native controls that work without JavaScript. A shared name lets one open at a time in supporting browsers. | Disclosure |
-| Expand several related sections that each need a heading in the page outline, such as FAQs or reference pages. Offer Expand all when readers need it. | Accordion |
-| Show one related panel at a time while keeping every label visible. | Tabs |
+| Expand one or a few short sections without their own headings, using native controls that work without JavaScript. | [Disclosure](./?path=/docs/components-disclosure--docs). A shared name lets one open at a time in supporting browsers. |
+| Expand related sections that each need a heading in the page outline. | Accordion. Offer Expand all when readers need it. |
+| Show one related panel at a time while keeping every label visible. | [Tabs](./?path=/docs/components-tabs--docs) |
+| Open supporting content in a named pane or modal dialog. | [Offcanvas](./?path=/docs/components-offcanvas--docs) |
+
+### Choose between Process List, List and Accordion
+
+| Need | Component |
+| --- | --- |
+| Explain a sequence with step headings or dates. | [Process List](./?path=/docs/components-process-list--docs) |
+| Group short items in an ordered or unordered list. | [List](./?path=/docs/components-list--docs) |
+| Let readers expand related sections with their own headings. | Accordion |
 
 ## Anatomy & composition
 
 The Container supplies the section heading, introduction, width, and theme. In the Accordion, an optional group of bulk actions sits above the ruled item list. Each item contains a static heading, a heading with its CTA toggle, and a panel. Server output shows the static heading and panel. CTA reveals and controls each disclosure button. Accordion switches the visible headings, opens items linked by a URL fragment, and keeps the bulk actions in sync with CTA’s disclosure events.
+
+Use \`accordion__text\` for the introduction, \`accordion__items[].content\` for each panel, or \`accordion__items_content\` for complete composed items. Their markup keeps its own formatting.
 
 ## Variants
 

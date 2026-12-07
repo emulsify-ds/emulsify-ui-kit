@@ -9,7 +9,7 @@ export default {
     component: `
 ## Overview
 
-Use a teaser to preview a single destination in a group of related items or on its own.
+Use a teaser to preview a single destination. Use Grid to lay out a collection of these previews.
 
 Use Link Group when you need a flat list of CTA links with an optional navigation landmark.
 Use Media Box when a heading and introduction should sit above an image, video, or composed media.
@@ -30,13 +30,13 @@ Use Media Box when a heading and introduction should sit above an image, video, 
 
 | Need | Component |
 | --- | --- |
-| Preview one linked destination with a heading and short summary. | Teaser |
-| Present media below an introduction in its own section. | Media Box |
-| Place formatted copy beside or around an image or video. | Text with Media |
+| Preview a destination with a heading and short summary. | Teaser |
+| Present media below an introduction in its own section. | [Media Box](./?path=/docs/components-media-box--docs) |
+| Place formatted copy beside or around an image or video. | [Text with Media](./?path=/docs/components-text-with-media--docs) |
 
 ## Anatomy & composition
 
-The teaser contains optional media, an overline, a heading, an event date, a subheading, a short summary, metadata, and optional actions. The actions group holds any CTA labels, download link, and contact links in that order. Compose the teaser inside a grid column or layout wrapper. Use the media slot for unlinked media and the summary slot for formatted text. Both slots keep their own formatting.
+The teaser contains optional media, an overline, a heading, an event date, a subheading, a short summary, metadata, and optional actions. The actions group holds any CTA labels, download link, and contact links in that order. Compose the teaser inside a grid column or layout wrapper. Supply rendered, unlinked media and rendered summaries with their own formatting in the respective slots.
 
 ## Variants
 

@@ -28,6 +28,8 @@ Use Detail List when facts belong in a main content section as a description lis
 
 The section has an optional heading and introduction. Each grid item is a description list with the label as its term, the metric as its first value, and an optional trend as its second value.
 
+Rendered introductions and statistic groups in \`stats_group__content\` and \`stats_group__items_content\` keep their own formatting.
+
 ## Variants
 
 Choose up to six columns depending on the number of items. The grid reduces the number of columns when space is limited.

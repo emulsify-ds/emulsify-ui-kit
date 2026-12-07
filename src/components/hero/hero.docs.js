@@ -29,6 +29,8 @@ Use Banner when a section introduction needs independent copy alignment and a sl
 
 A section Container wraps the copy and optional media. The copy stays first in the reading order. Use the media slot for composed markup or use the built-in Image and Video props.
 
+Pass trusted rich text in \`hero__text\` for Text formatting. Composed media keeps its own formatting.
+
 ## Variants
 
 Set the media type to image, video, or none. Place media on either side when the container is wide enough. The tall variant adds a minimum height to the wide layout. Set the heading level to match the page outline.

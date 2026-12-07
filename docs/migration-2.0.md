@@ -24,6 +24,8 @@ Replace JSX decorators in `.stories.js` with Twig render callbacks. Sections map
 
 Move custom Welcome pages and examples from `src/components/docs/` to `src/storybook/`. Use the project's `examples` structure implementation and `@examples` Twig namespace for shared example templates. Example styles now build under `dist/storybook/`. Put standalone MDX documentation in `src/storybook/guides/` and load component docs from the adjacent `.docs.js`.
 
+Use Guides → Patterns for Notifications, Disclosures, Empty States, and Listing Pages. Examples contains section recipes with copyable Twig and five full-page templates. Use the Listing Page and Search Results examples to see how to compose listings from the installed components. [Listing Pages guide](../src/storybook/guides/patterns/ListingPages.mdx)
+
 Update bookmarks, embeds, and other links to renamed Storybook entries. Use labelled controls to reproduce previous views. Form Inputs has separate stories for each field family. The table includes IDs from 1.x and earlier 2.0 previews.
 
 | Previous entry ID or prefix | Current entry and control settings |
@@ -306,12 +308,17 @@ Update overrides for the old carousel selectors to the `slider__*` BEM classes, 
 
 ### New components
 
-- **Hero** presents a page introduction with optional media and up to two calls to action. [Hero props](#hero)
-- **Teaser** presents a single linked item in a grid or list, including a card variant. [Card migration](#card--teaser)
-- **Detail List** groups labels and values in a description list, with optional decorative icons. Pass facts in `detail_list__items` and follow-up content in `detail_list__suffix_content`. Use the shared container props for the section.
-- **Resource List** groups plain resource links and optional dates under a section heading. Set the heading level with `resource_list__heading_level`. File type and size are part of each link’s name.
-- **Aside** adds a compact list of supporting facts and up to two CTAs inside an existing layout. Set `aside__label` to distinguish complementary landmarks. Use `aside__list_content` to replace the list while keeping the CTAs.
-- **Gallery** is new in 2.0. It presents image collections as a thumbnail grid with larger views powered by Offcanvas. [Gallery](../src/components/gallery/gallery.docs.js)
+- **Hero** (stable) presents a page introduction with optional media and up to two calls to action. [Hero props](#hero)
+- **Teaser** (stable) presents a single linked item in a grid or list, including a card style. [Card migration](#card--teaser)
+- **Detail List** (stable) groups labels and values in a description list, with optional decorative icons. Pass facts in `detail_list__items` and follow-up content in `detail_list__suffix_content`. Use the shared container props for the section.
+- **Resource List** (stable) groups plain resource links and optional dates under a section heading. Set the heading level with `resource_list__heading_level`. File type and size are part of each link’s name.
+- **Aside** (stable) adds a compact list of supporting facts and up to two CTAs inside an existing layout. Set `aside__label` to distinguish complementary landmarks. Use `aside__list_content` to replace the list while keeping the CTAs.
+- **Embed** (stable) presents a titled iframe or trusted widget with an optional aspect ratio. [Embed](#embed)
+- **Form Input** (stable) renders an individual labelled field or choice group, with optional help and validation feedback. [Forms](#forms)
+- **Gallery** (stable) presents image collections as a thumbnail grid with larger views powered by Offcanvas. [Gallery](../src/components/gallery/gallery.docs.js)
+- **Page Title** (stable) supplies the page’s main heading with optional breadcrumbs, a lead, and media. [Page Title](#page-title)
+- **Stats Group** (stable) presents labelled metrics and optional trends. [Stats Group](#stats-group)
+- **Tags** (stable) groups topic labels or links, including removable links for applied filters. [Tags](#tags)
 - **Slider** is experimental in 2.0. It presents rendered items in one row with optional arrows, pager, loop, and autoplay. The CLI installs `swiper` with Slider. Build and load `slider.js` as a module. [Slider](../src/components/slider/slider.docs.js)
 - **Disclosure** is experimental in 2.0. Use its native `details` and `summary` for optional help, a Show More excerpt, or a few short sections without their own headings. A shared name lets one open at a time in supporting browsers. Pass trusted prose through `disclosure__content` and `disclosure__excerpt` for Text formatting. Pass rendered components through `disclosure__body_content` to preserve their styles. [Disclosure](../src/components/disclosure/disclosure.docs.js)
 - **Footer** is experimental in 2.0. Place it after the main landmark for site branding, grouped navigation, social links, legal information, and an optional parent organization. Use the row or columns layout and supply normalized link groups through `footer__menus`. Basic and Home now use Footer in place of their Storybook-only partial. [Footer](../src/components/footer/footer.docs.js)
@@ -797,8 +804,9 @@ Override `--accordion-rule-color` on the Accordion to customize its item rules. 
 
 - Use Jump Menu, Section Navigation, Main Navigation, Language Navigation, Breadcrumbs, Pager, Social Navigation or a labelled Link Group for navigation landmarks. The CLI still installs their internal `navigation/base` dependency. Base has no Storybook story and sets `noUi: true` for page builders that honor it.
 - Replace any include of `@components/navigation/base/menu.twig` with the Base component ID in a custom extender. Map `menu__name` to `base__label`, `menu__level_toggle` to `base__disclosures`, `menu__list__type` to `base__list_type`, and `menu__items` or `items` to `base__items`. Change the other `menu__*` arguments to the `base__*` prefix. Use `base__items_content` for complete list items and replace `menu_prefix` and `menu_suffix` with `base__prefix_content` and `base__suffix_content`.
-- The root panel renders only when `base__toggle` is enabled. Update selectors that assumed a wrapper around every list or an automatically generated landmark ID. Supply a stable `base__id` for disclosure IDs, and stable item keys or IDs to preserve submenu IDs.
+- The root panel renders only when `base__toggle` is enabled. With `base__scroll`, the list gains a separate scroller and edge controls. Update selectors that assumed a wrapper around every list or an automatically generated landmark ID. Supply a stable `base__id` for disclosure IDs, and stable item keys or IDs to preserve submenu IDs.
 - Extenders can set `base__compact_width` for a root disclosure based on the landmark’s width, `base__submenu_start: 'active-trail'` to open the current branch and preserve submenu choices, and `base__max_levels` to limit the rendered tree depth.
+- Opt in to `base__scroll` for a single row of links that must keep its layout when space is tight. Use `base__scroll_start: 'end'` to start at the final link and dispatch `emulsify:menu-reveal` on a link to bring it clear of the controls. [Base Navigation](../src/components/navigation/base/base.docs.js)
 - The scripts and styles move from `menu-toggle/menu-toggle.js` and `menu.scss` to `base.js` and `base.scss`. Drupal attaches them when an extender includes Base by component ID. Update external script imports. The behavior name and once keys stay the same.
 - Base retains the shared list reset, hidden-state and toggle label styles. Main Navigation owns the menu’s visual styles and the `--base-menu-toggle-background` hook. Breadcrumbs, Pager, Social Navigation and labelled Link Group retain their original BEM classes. Their landmarks gain `base-menu` and `js-menu`, and their top-level lists gain `base-menu__list`, `js-menu__list` and the extender’s `__menu-list--level-0` modifier. Breadcrumbs, Pager and labelled Link Group also gain the extender’s `__menu-list` class.
 

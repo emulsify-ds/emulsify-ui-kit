@@ -32,6 +32,8 @@ The copy panel holds the overline, heading, supporting text, and actions. In Col
 
 A single action uses the filled primary CTA style. Two actions use stacked link-style CTAs with an arrow or the supplied icon on the right. Destination actions remain links for keyboard and assistive technology.
 
+Pass trusted rich text in \`banner__text\` for Text formatting. Supply the media and its caption as rendered content with their own styles.
+
 ## Variants
 
 Set \`banner__style\` to \`color-block\` (the default) or \`overlay\`. Overlay requires an image with a valid \`banner__image__src\` or a native video with a valid source in \`banner__video__sources\`. Banner uses Color Block for custom media, no media, or media without a valid source.

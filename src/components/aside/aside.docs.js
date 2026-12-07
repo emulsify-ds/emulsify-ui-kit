@@ -31,13 +31,15 @@ Use Resource List when each entry links to a resource and can display a date or 
 
 | Need | Component |
 | --- | --- |
-| Highlight key points or next steps in the main content. | Summary Box |
-| Group supporting facts, labels, and values. | Aside |
-| Give readers one or two prominent actions in their own section. | Callout |
+| Highlight key points or next steps in a named region within the main content. | [Summary Box](./?path=/docs/components-summary-box--docs) |
+| Group supporting facts as labelled values beside the main content. | Aside |
+| Give readers one or two prominent actions in their own section. | [Callout](./?path=/docs/components-callout--docs) |
 
 ## Anatomy & composition
 
 The panel presents labels and values in a compact description list. Pass multiple values for a single label when each value belongs on its own line. The \`aside__list_content\` slot replaces the list while preserving the actions around it.
+
+Markup supplied through \`aside__list_content\` keeps its own formatting.
 
 ## Variants
 

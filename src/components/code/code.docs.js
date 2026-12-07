@@ -27,6 +27,8 @@ The wrapper contains a toolbar and a labelled preformatted region. Pass
 literal source to \`code__content\` or fill \`code__snippet_content\` with
 author-controlled syntax highlighting markup.
 
+The snippet slot preserves the markup and its formatting inside the preformatted code region.
+
 ## Variants
 
 The panel uses the surrounding light or dark theme. Long lines scroll inside the panel. Copy is on by default. Set \`code__copy: false\` to omit the button.

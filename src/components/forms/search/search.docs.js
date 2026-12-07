@@ -26,6 +26,8 @@ Search helps readers query the site from a named search landmark. Find it under 
 
 The form includes a search input with a native label and a CTA submit button. An optional disclosure button controls the form's visibility.
 
+A rendered form in \`search__form_content\` keeps its own formatting.
+
 ## Variants
 
 The form is visible by default. Set \`search__show_toggle\` with a unique \`search__id\` for a compact disclosure. Set \`search__show_label: false\` to visually hide the input label.

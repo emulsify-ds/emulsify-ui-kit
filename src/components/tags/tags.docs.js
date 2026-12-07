@@ -28,6 +28,8 @@ Tags label related topics or show a short state. A tag can also link to a page o
 
 The component renders an unordered list. Each item contains a text label or a link. In the default style, use the \`tags__items_content\` slot to supply composed list items.
 
+List items supplied through \`tags__items_content\` keep their own formatting.
+
 ## Variants
 
 Tags have an outline by default. Set an item's \`color\` to \`primary\`, \`dark\`, \`yellow\`, or \`green\` for a theme tint. A CSS color also works as a custom tint when the Drupal behavior is attached.
