@@ -81,7 +81,7 @@ Put extra help alongside the relevant field. Keep the field label and any instru
 
 The CMS supplies the message and decides when it appears. For an inline advisory, add \`form-item--warning-message\` to the field description in \`description.attributes.class\`, or render the class on your own message element. Give the message an ID and include it in the field’s \`aria-describedby\`. For a blocking error, pass the message as \`errors\` to the field partial or as \`form_input__error\` to Form Input.
 
-The CLI's default install copies Forms with its nested Form Input and Search directories and installs \`@github/combobox-nav\` for the nested Form Input behavior. The \`forms/form-input\` and \`forms/search\` entries also support individual install commands.
+The CLI's default install copies Forms with its nested [experimental Form Input](./?path=/docs/components-forms-form-inputs--docs) and Search directories. It installs \`@github/combobox-nav\` for the Form Input behavior. The \`forms/form-input\` and \`forms/search\` entries also support individual install commands.
 
 ### Drupal
 

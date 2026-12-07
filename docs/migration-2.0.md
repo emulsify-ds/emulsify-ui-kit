@@ -314,8 +314,8 @@ Update overrides for the old carousel selectors to the `slider__*` BEM classes, 
 - **Resource List** (stable) groups plain resource links and optional dates under a section heading. Set the heading level with `resource_list__heading_level`. File type and size are part of each link’s name.
 - **Aside** (stable) adds a compact list of supporting facts and up to two CTAs inside an existing layout. Set `aside__label` to distinguish complementary landmarks. Use `aside__list_content` to replace the list while keeping the CTAs.
 - **Embed** (stable) presents a titled iframe or trusted widget with an optional aspect ratio. [Embed](#embed)
-- **Form Input** (stable) renders an individual labelled field or choice group, with optional help and validation feedback. [Forms](#forms)
-- **Gallery** (stable) presents image collections as a thumbnail grid with larger views powered by Offcanvas. [Gallery](../src/components/gallery/gallery.docs.js)
+- **Form Input** is experimental in 2.0. It renders an individual labelled field or choice group, with optional help and validation feedback. [Forms](#forms)
+- **Gallery** is experimental in 2.0. It presents image collections as a thumbnail grid with larger views powered by Offcanvas. [Gallery](../src/components/gallery/gallery.docs.js)
 - **Page Title** (stable) supplies the page’s main heading with optional breadcrumbs, a lead, and media. [Page Title](#page-title)
 - **Stats Group** (stable) presents labelled metrics and optional trends. [Stats Group](#stats-group)
 - **Tags** (stable) groups topic labels or links, including removable links for applied filters. [Tags](#tags)
@@ -597,7 +597,7 @@ Image and Logo sources and Video sources, caption tracks, and posters now accept
 | `video__show_caption`, `video__show_copyright`, `video__copyright` | Keep `video__show_caption`, rename `video__show_copyright` to `video__show_credit`, and pass `video__copyright` as `video__credit`. A show flag defaults to true. |
 | `video-html5.yml`, `video-embed.yml`, `playback.js`, `video-embed.js` | Use `video.component.yml` and `video.js`. |
 
-Supply `image__src` and `image__alt` when the component generates the image. An empty alternative requires `image__decorative: true`. Image fills its container and preserves its aspect ratio. Use `image__srcset` and `image__sizes` to supply candidates sized for the widest display. Give videos a descriptive title and supply caption tracks for meaningful audio.
+Supply `image__src` and non-whitespace `image__alt` when the component generates an informative image. Use `image__decorative: true` for a decorative image, whose alternative can be empty. Both props accept `null` from empty fields. With no source or rendered media, Image renders nothing. Image fills its container and preserves its aspect ratio. Use `image__srcset` and `image__sizes` to supply candidates sized for the widest display. Give videos a descriptive title and supply caption tracks for meaningful audio.
 
 Use `image__fetchpriority` to set `high` or `low` on a generated image. A high-priority image always loads eagerly. Hero sets `hero__image__fetchpriority` to `high` by default. Set it to `auto` to let the browser choose the priority. Banner, Teaser, Media Box, and Text with Media forward their prefixed priority props when supplied.
 

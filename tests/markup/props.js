@@ -45,15 +45,28 @@ export function createPropChecks(schemas) {
     }
   }
 
+  const propValidator = (file, prop) =>
+    ajv.getSchema(`${ids.get(file)}#/properties/${escapePointer(prop)}`);
+
   return {
+    optionalNulls() {
+      const issues = [];
+      for (const [file, props] of schemas) {
+        for (const prop of Object.keys(props.properties ?? {})) {
+          if (props.required?.includes(prop)) continue;
+          if (!propValidator(file, prop)(null)) {
+            issues.push(`${file}: optional prop ${prop} must accept null`);
+          }
+        }
+      }
+      return issues;
+    },
     samples() {
       const issues = [];
       let count = 0;
       for (const [file, props] of schemas) {
         for (const [prop, schema] of Object.entries(props.properties ?? {})) {
-          const validate = ajv.getSchema(
-            `${ids.get(file)}#/properties/${escapePointer(prop)}`,
-          );
+          const validate = propValidator(file, prop);
           const samples = (schema.examples ?? []).map((value, index) => [
             `example ${index + 1}`,
             value,
