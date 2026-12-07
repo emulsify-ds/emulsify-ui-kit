@@ -1,7 +1,8 @@
 /**
  * @file Enhances .js-form-input__picker-field with a dialog beside the native
  * .js-form-input__picker-source. Calendar keys move between days and months.
- * Closing returns focus to the trigger. Form Input owns attachment and unload.
+ * Closing returns focus to the trigger if focus is on the body or remains in
+ * the dialog. Form Input owns attachment and unload.
  */
 
 /**
@@ -470,7 +471,7 @@ export function enhanceDatePicker(frame) {
   dialog.addEventListener(
     'cancel',
     /**
-     * Cleans up active controls immediately when Escape dismisses the dialog.
+     * Cleans up active controls immediately on a native close request.
      * @param {Event} event - Native dialog cancel event.
      */
     (event) => {
@@ -486,29 +487,36 @@ export function enhanceDatePicker(frame) {
       if (dialog.open) return;
       for (const field of fields) field.disabled = true;
       syncTrigger(false);
-      if (!trigger.hidden) trigger.focus({ preventScroll: true });
-    },
-    { signal },
-  );
-  dialog.addEventListener(
-    'click',
-    /**
-     * Dismisses a pointer click on the backdrop.
-     * @param {MouseEvent} event - Click inside the dialog or on its backdrop.
-     */
-    (event) => {
-      if (event.target !== dialog) return;
-      const bounds = dialog.getBoundingClientRect();
+      const { activeElement, body } = document;
       if (
-        event.clientX < bounds.left ||
-        event.clientX > bounds.right ||
-        event.clientY < bounds.top ||
-        event.clientY > bounds.bottom
+        !trigger.hidden &&
+        (activeElement === body || dialog.contains(activeElement))
       )
-        close();
+        trigger.focus({ preventScroll: true });
     },
     { signal },
   );
+  if (!('closedBy' in window.HTMLDialogElement.prototype)) {
+    dialog.addEventListener(
+      'click',
+      /**
+       * Dismisses backdrop clicks where the browser lacks closedby.
+       * @param {MouseEvent} event - Click inside the dialog or on its backdrop.
+       */
+      (event) => {
+        if (event.target !== dialog) return;
+        const bounds = dialog.getBoundingClientRect();
+        if (
+          event.clientX < bounds.left ||
+          event.clientX > bounds.right ||
+          event.clientY < bounds.top ||
+          event.clientY > bounds.bottom
+        )
+          close();
+      },
+      { signal },
+    );
+  }
   dialog.addEventListener(
     'keydown',
     /**

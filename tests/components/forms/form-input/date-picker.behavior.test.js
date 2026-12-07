@@ -66,6 +66,68 @@ afterEach(() => {
   document.documentElement.removeAttribute('lang');
 });
 
+test.each([true, false])(
+  'uses a backdrop click handler only when closedBy is missing (%s support)',
+  (supported) => {
+    const prototype = HTMLDialogElement.prototype;
+    const original = Object.getOwnPropertyDescriptor(prototype, 'closedBy');
+    if (supported) {
+      Object.defineProperty(prototype, 'closedBy', {
+        configurable: true,
+        value: 'any',
+      });
+    } else {
+      Reflect.deleteProperty(prototype, 'closedBy');
+    }
+
+    try {
+      const { trigger, dialog } = mount({ form_input__type: 'date' });
+      dialog.getBoundingClientRect = () => ({
+        top: 25,
+        bottom: 75,
+        left: 25,
+        right: 75,
+      });
+      trigger.click();
+      dialog.dispatchEvent(
+        new MouseEvent('click', { clientX: 50, clientY: 50 }),
+      );
+      expect(dialog.open).toBe(true);
+      dialog.dispatchEvent(new MouseEvent('click', { clientX: 5, clientY: 5 }));
+      expect(dialog.open).toBe(supported);
+    } finally {
+      if (original) Object.defineProperty(prototype, 'closedBy', original);
+      else Reflect.deleteProperty(prototype, 'closedBy');
+    }
+  },
+);
+
+test.each(['body', 'dialog'])(
+  'returns focus to the trigger when the browser leaves it on the %s',
+  (destination) => {
+    const { trigger, dialog } = mount({ form_input__type: 'date' });
+    trigger.click();
+    expect(dialog.contains(document.activeElement)).toBe(true);
+    if (destination === 'body') {
+      document.activeElement.blur();
+      expect(document.activeElement).toBe(document.body);
+    }
+
+    dialog.close();
+    expect(document.activeElement).toBe(trigger);
+  },
+);
+
+test('preserves focus already restored elsewhere by the browser', () => {
+  const { source, trigger, dialog } = mount({ form_input__type: 'date' });
+  trigger.click();
+  source.focus();
+
+  dialog.close();
+  expect(trigger.getAttribute('aria-expanded')).toBe('false');
+  expect(document.activeElement).toBe(source);
+});
+
 test('selects an allowed day by keyboard and dispatches native form events', () => {
   const { form, source, trigger, dialog } = mount({
     form_input__type: 'date',
@@ -78,6 +140,7 @@ test('selects an allowed day by keyboard and dispatches native form events', () 
   source.addEventListener('input', input);
   source.addEventListener('change', change);
 
+  expect(dialog.getAttribute('closedby')).toBe('any');
   expect(trigger.hasAttribute('aria-controls')).toBe(false);
   press(source, 'ArrowDown', { altKey: true });
   expect(dialog.open).toBe(true);
