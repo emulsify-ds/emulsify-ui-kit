@@ -1,0 +1,21 @@
+{# Shared site header for the page templates. #}
+{% set preview = './iframe.html?viewMode=story&id=' %}
+{% set branding %}
+  {{ include('emulsify-ui-kit:cta', {
+    cta__text: 'Earth From Orbit Museum',
+    cta__url: preview ~ 'examples-locations-page--locations-page',
+    cta__modifiers: ['clean'],
+  }, with_context: false) }}
+{% endset %}
+
+{{ include('emulsify-ui-kit:header', {
+  header__id: 'museum-header',
+  header__branding_content: branding,
+  header__skip_target: 'main-content',
+  header__items: [
+    { title: 'Locations', url: preview ~ 'examples-locations-page--locations-page' },
+    { title: 'Museum events', url: preview ~ 'examples-listing-page--listing-page' },
+    { title: 'Featured workshop', url: preview ~ 'examples-event-page--event-page' },
+    { title: 'Archive guide', url: preview ~ 'examples-documentation-page--documentation-page' },
+  ],
+}, with_context: false) }}

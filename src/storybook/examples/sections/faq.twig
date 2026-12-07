@@ -1,0 +1,36 @@
+{# Group related questions under one heading. #}
+{% set faq %}
+  {{ include('emulsify-ui-kit:heading', {
+    heading__content: 'Frequently asked questions',
+    heading__level: 2,
+  }, with_context: false) }}
+  {{ include('emulsify-ui-kit:accordion', {
+    accordion__id: 'museum-faq',
+    accordion__item__heading_level: 3,
+    accordion__width: 'full',
+    accordion__spacing: 'one',
+    accordion__show_controls: true,
+    accordion__items: [
+      {
+        id: 'tickets',
+        heading: 'Do I need to book a ticket?',
+        content: '<p>Walk-ins are welcome. Reserve a timed ticket for special exhibitions and weekend workshops.</p>',
+      },
+      {
+        id: 'transport',
+        heading: 'How do I get to the museum?',
+        content: '<p>Take the tram to Observatory Square. The main entrance is a five-minute walk from the stop.</p>',
+      },
+      {
+        id: 'access',
+        heading: 'Is there step-free access?',
+        content: '<p>All galleries have step-free access. Pick up an access map at the visitor desk when you arrive.</p>',
+      },
+    ],
+  }, with_context: false) }}
+{% endset %}
+{{ include('@layout/container/container.twig', {
+  container__element: 'section',
+  container__width: 'narrow',
+  container__content: faq,
+}, with_context: false) }}

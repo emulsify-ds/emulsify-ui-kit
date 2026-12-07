@@ -1,0 +1,94 @@
+{# Put ways to reach the museum beside a labelled enquiry form. #}
+{{ include('emulsify-ui-kit:text-with-media', {
+  text_with_media__heading: 'Contact the museum',
+  text_with_media__heading_level: 2,
+  text_with_media__text: '<p>Ask the visitor team about group bookings, access needs, or the Earth from Orbit exhibition.</p>',
+  text_with_media__width: 'wide',
+  text_with_media__image__src: './assets/images/example/gallery/caribbean-thumb.webp',
+  text_with_media__image__alt: 'The Caribbean seen through the space station cupola',
+  text_with_media__image__width: 600,
+  text_with_media__image__height: 400,
+  text_with_media__image__credit: 'NASA Johnson Space Center',
+}, with_context: false) }}
+
+{% set contact_details %}
+  {{ include('emulsify-ui-kit:detail-list', {
+    detail_list__width: 'full',
+    detail_list__spacing: 'none',
+    detail_list__items: [
+      { label: 'Email', values: [{ content: 'visit@example.org', url: 'mailto:visit@example.org' }] },
+      { label: 'Address', values: ['18 Observatory Square'] },
+      { label: 'Visitor desk', values: ['Tuesday–Sunday, 10 a.m.–5 p.m.'] },
+    ],
+  }, with_context: false) }}
+{% endset %}
+
+{% set fields %}
+  {{ include('emulsify-ui-kit:form-input', {
+    form_input__type: 'text',
+    form_input__label: 'Name',
+    form_input__name: 'name',
+    form_input__id: 'museum-contact-name',
+    form_input__autocomplete: 'name',
+    form_input__required: true,
+  }, with_context: false) }}
+  {{ include('emulsify-ui-kit:form-input', {
+    form_input__type: 'email',
+    form_input__label: 'Email address',
+    form_input__name: 'email',
+    form_input__id: 'museum-contact-email',
+    form_input__autocomplete: 'email',
+    form_input__required: true,
+  }, with_context: false) }}
+  {{ include('emulsify-ui-kit:form-input', {
+    form_input__type: 'textarea',
+    form_input__label: 'Your message',
+    form_input__name: 'message',
+    form_input__id: 'museum-contact-message',
+    form_input__rows: 4,
+    form_input__required: true,
+  }, with_context: false) }}
+  {{ include('emulsify-ui-kit:cta', {
+    cta__element: 'button',
+    cta__button_type: 'submit',
+    cta__text: 'Send message',
+    cta__modifiers: ['primary'],
+  }, with_context: false) }}
+{% endset %}
+{% set contact_form %}
+  {{ include('emulsify-ui-kit:forms', {
+    forms__attributes: {
+      action: '/contact',
+      method: 'post',
+      'aria-label': 'Museum enquiry',
+    },
+    forms__fields_content: fields,
+  }, with_context: false) }}
+{% endset %}
+
+{% set contact_columns %}
+  {{ include('@layout/container/container.twig', {
+    container__width: 'full',
+    container__spacing: 'none',
+    container__heading: 'Visitor information',
+    container__heading_level: 3,
+    container__content: contact_details,
+  }, with_context: false) }}
+  {{ include('@layout/container/container.twig', {
+    container__width: 'full',
+    container__spacing: 'none',
+    container__heading: 'Send a message',
+    container__heading_level: 3,
+    container__content: contact_form,
+  }, with_context: false) }}
+{% endset %}
+{% set enquiry_grid %}
+  {{ include('@layout/grid/grid.twig', {
+    grid__columns: 2,
+    grid__content: contact_columns,
+  }, with_context: false) }}
+{% endset %}
+{{ include('@layout/container/container.twig', {
+  container__width: 'wide',
+  container__content: enquiry_grid,
+}, with_context: false) }}

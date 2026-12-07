@@ -1,0 +1,43 @@
+{# Give visitors a search and useful destinations when an address no longer works. #}
+{{ include('emulsify-ui-kit:page-title', {
+  page_title__overline: 'Error 404',
+  page_title__heading: 'Page not found',
+  page_title__width: 'narrow',
+  page_title__spacing: 'one',
+}, with_context: false) }}
+{% set help %}
+  {{ include('emulsify-ui-kit:text', {
+    text__content: '<p>The address may have changed, or the page may have been removed. Check the address, search the site, or choose a popular destination below.</p>',
+    text__width: 'full',
+    text__spacing: 'none',
+  }, with_context: false) }}
+  {{ include('emulsify-ui-kit:search', {
+    search__id: 'not-found-search',
+    search__action: '/search',
+    search__label: 'Search the museum site',
+    search__landmark_label: 'Find a museum page',
+  }, with_context: false) }}
+  {{ include('emulsify-ui-kit:link-group', {
+    link_group__heading: 'Popular destinations',
+    link_group__heading_level: 2,
+    link_group__nav_label: 'Popular museum destinations',
+    link_group__width: 'full',
+    link_group__spacing: 'none',
+    link_group__display: 'boxes',
+    link_group__items: [
+      { label: 'Museum home', url: '/' },
+      { label: 'Plan a visit', url: '/visit' },
+      { label: 'Explore exhibitions', url: '/exhibitions' },
+    ],
+  }, with_context: false) }}
+{% endset %}
+{% set layout %}
+  {{ include('@layout/grid/grid.twig', {
+    grid__columns: 1,
+    grid__content: help,
+  }, with_context: false) }}
+{% endset %}
+{{ include('@layout/container/container.twig', {
+  container__width: 'narrow',
+  container__content: layout,
+}, with_context: false) }}
