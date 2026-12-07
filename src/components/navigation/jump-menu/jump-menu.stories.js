@@ -10,6 +10,7 @@ import {
   createContainerThemeControls,
   createContainerWidthControls,
 } from '../../../util/storybookContainerControls.js';
+import { loadStorybookIcons } from '../../../util/storybookIcons.js';
 import callout from '../../callout/callout.twig';
 import hero from '../../hero/hero.twig';
 import mediaBox from '../../media-box/media-box.twig';
@@ -204,6 +205,12 @@ const renderSections = withStorybookContainer(
 export default {
   title: 'Components/Navigation/Jump Menu',
   tags: ['autodocs', 'experimental'],
+  loaders: [
+    ({ args }) =>
+      args.jump_menu__layout === 'bar'
+        ? loadStorybookIcons(['chevron-left', 'chevron-right'])
+        : {},
+  ],
   parameters: {
     docs,
     hasPageMain: true,
