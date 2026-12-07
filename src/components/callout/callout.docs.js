@@ -27,6 +27,7 @@ Use Media Box when a heading and introduction should sit above an image, video, 
 - Use a plain link for a reference within a sentence.
 - Use Announcement for a published notice about a temporary change, such as disrupted service.
 - Use Status for platform feedback after someone takes an action.
+- Use Summary Box for key points in the main content, or Aside for supporting facts.
 
 ### Choose between Announcement, Status and Callout
 
@@ -36,6 +37,14 @@ Use Media Box when a heading and introduction should sit above an image, video, 
 | Publish a notice across the site. | Announcement before the Header. Use Emergency for immediate action or safety information. |
 | Display platform messages, such as Drupal save confirmations or errors. | Status |
 | Give readers a clear next step with one or two prominent links. | Callout |
+
+### Choose between Summary Box, Aside and Callout
+
+| Need | Component |
+| --- | --- |
+| Highlight key points or next steps in the main content. | Summary Box |
+| Group supporting facts, labels, and values. | Aside |
+| Give readers one or two prominent actions in their own section. | Callout |
 
 ## Anatomy & composition
 

@@ -21,6 +21,15 @@ List groups related items in a semantic ordered or unordered list.
 
 - Use Detail List for labelled facts such as hours, address, and phone number.
 - Use Table when readers compare items against the same set of column headings.
+- Use Process List for steps with their own headings or dates, or Accordion for expandable sections.
+
+### Choose between Process List, List and Accordion
+
+| Need | Component |
+| --- | --- |
+| Explain a sequence with individual headings or dates. | Process List |
+| Group short items with simple numbers or bullets. | List |
+| Let readers expand sections independently. | Accordion |
 
 ## Anatomy & composition
 
