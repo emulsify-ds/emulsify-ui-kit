@@ -9,7 +9,7 @@ export default {
     component: `
 ## Overview
 
-Use Offcanvas for supporting content that opens from a button. The body is available inline before JavaScript initializes.
+Use Offcanvas for supporting content that opens from a button. The body is available inline when scripting is disabled.
 
 The body formats trusted rich text from \`offcanvas__content\` like Text. Render other components through \`offcanvas__body_content\` to keep their own styles. The footer leaves its contents unformatted.
 
@@ -58,7 +58,7 @@ The trigger uses the primary CTA style by default. Set \`offcanvas__trigger__sty
 
 Opening the dialog moves focus to the close button unless the content sets an autofocus target. Keyboard focus can leave a pane. A backdrop click closes the pane and returns focus to the trigger. Escape also dismisses it from anywhere on the page unless another dialog or control handles it first. In a modal, the browser handles Escape, Tab and Shift+Tab. Keyboard focus can reach the browser's own controls. The modal closes on a backdrop click through native light dismiss or a click handler in browsers without \`closedBy\`. After a modal closes, Offcanvas focuses its trigger when focus remains inside the dialog or on the page body. The heading stays available as the accessible name when visually hidden. [WAI-ARIA APG Modal Dialog Pattern](https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/)
 
-Native dialog semantics expose the heading referenced by \`aria-labelledby\`. The modal preserves page scroll position on open and close. Its dialog, content, and backdrop contain scroll gestures in supporting browsers. Safari may scroll the page behind the backdrop while the page remains inert. Before behavior attachment, the content is displayed inline and the open and close controls are hidden. Browsers without the Popover API keep the inline pane. Use a clear heading and label all controls inside the dialog.
+Native dialog semantics expose the heading referenced by \`aria-labelledby\`. The modal preserves page scroll position on open and close. Its dialog, content, and backdrop contain scroll gestures in supporting browsers. Safari may scroll the page behind the backdrop while the page remains inert. With scripting enabled, the trigger appears before the behavior attaches and the dialog starts visually closed. The trigger responds after attachment. When scripting is disabled, the content displays inline and the open and close buttons stay hidden. Browsers without the Popover API keep the inline pane. Use a clear heading and label all controls inside the dialog.
 
 ### Testing checklist
 

@@ -1101,6 +1101,8 @@ Load the Header, Main Navigation, Base Navigation, CTA, Offcanvas, and Search be
 
 Header passes its drawer wrapper through Offcanvas's `offcanvas__body_content` slot, so Main Navigation keeps its own styles in the drawer. Use that slot in custom Header templates that compose the drawer.
 
+With scripting enabled, Header, Main Navigation, Search, and Offcanvas paint their enhanced layout before the behaviors attach. Load the component libraries so the early controls become operable. When scripting is disabled, the inline navigation, search form, and dialog content remain available.
+
 ### Page Title
 
 | Earlier input | 2.0 input |

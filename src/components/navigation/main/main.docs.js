@@ -43,11 +43,11 @@ The navigation is a list of links. A parent with a destination keeps its link an
 
 ## Variants
 
-The menu measures its inline links against its available width. When the links cannot fit, it switches to a compact layout behind a Menu button. Main Navigation requests the root panel’s state through CTA’s disclosure events when the layout changes.
+With scripting enabled, a menu configured to collapse on overflow first paints its top-level items on one row with submenu controls in place. The behavior measures whether the links fit and shows the compact Menu button if needed. In Header the row keeps the same height in both states. Main Navigation requests the root panel’s state through CTA’s disclosure events when the layout changes.
 
 ## Accessibility
 
-Enter and Space activate the focused disclosure. Tab and Shift+Tab move through links and controls in document order. Escape closes the nearest open submenu and returns focus to its button. Links and child lists remain visible before behavior attachment. [WAI-ARIA Disclosure Navigation](https://www.w3.org/WAI/ARIA/apg/patterns/disclosure/examples/disclosure-navigation/)
+Enter and Space activate the focused disclosure. Tab and Shift+Tab move through links and controls in document order. Escape closes the nearest open submenu and returns focus to its button. When scripting is disabled, links stack and child lists stay open. Disclosure buttons become operable when the behavior attaches. [WAI-ARIA Disclosure Navigation](https://www.w3.org/WAI/ARIA/apg/patterns/disclosure/examples/disclosure-navigation/)
 
 Assign a distinct navigation landmark name and unique IDs. \`aria-expanded\` reports each disclosure state, and \`aria-current\` identifies the current page. The component adapts to available width by moving from inline navigation to its compact disclosure. Keep normal Tab order when composing it into a header.
 

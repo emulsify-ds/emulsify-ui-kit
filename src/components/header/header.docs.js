@@ -32,7 +32,7 @@ Supply rendered content with its own formatting in the branding, navigation, sea
 
 ## Variants
 
-The inline layout uses the large container breakpoint. In narrower containers, the Menu button opens a modal Offcanvas dialog. The same navigation returns inline as the header widens.
+With scripting enabled, the first paint reserves a single row for the inline navigation from the large container breakpoint. A narrower header reserves room for the drawer’s Menu button. Search starts closed behind its button. The buttons become operable when their behaviors attach. When scripting is disabled, the links and the full search form remain inline.
 
 ## Accessibility
 

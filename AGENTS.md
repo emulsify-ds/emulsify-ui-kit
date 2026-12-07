@@ -24,10 +24,11 @@ Install the kit with Emulsify CLI 2.5.1 or later. [Installation commands](README
 | `npm run inspect:components` | Inspect components with Emulsify Core. |
 | `npm run components:index` | Regenerate the installed component index. |
 | `npm run a11y` | Build Storybook, verify the sidebar order, and audit stories, light and dark variants, and contrast in the manager and Docs. |
+| `npm run test:layout` | Check the built Storybook in Chromium for layout shift, browser errors and warnings, same-origin request failures, and overflow at 320 CSS pixels. |
 | `npm run tokens:build` | Transform Figma tokens and rebuild the generated token files. |
 | `npm run new:component -- <name>` | Scaffold a component, its render test, and its manifest entry. Use `navigation/<name>` or `forms/<name>` for a nested component. Add `--section` for a Container wrapper or `--behavior` for a documented behavior stub. |
 
-The Tests workflow runs validation, the WCAG 2.2 accessibility audit, and CLI install checks for Drupal, WordPress, and standalone projects on pull requests. It builds starters with asset build scripts and renders the same component cases with Drupal's strict schema validation and with the Emulsify WordPress Twig runtime. It builds Storybook for Percy when the workflow detects relevant changes. GitHub Pages runs `npm run storybook-build`. Create tokens runs `npm run tokens:build`, and Release runs `npm run test:release`.
+The Tests workflow runs validation, the WCAG 2.2 accessibility audit, the Storybook layout check, and CLI install checks for Drupal, WordPress, and standalone projects on pull requests. It builds starters with asset build scripts and renders the same component cases with Drupal's strict schema validation and with the Emulsify WordPress Twig runtime. It builds Storybook for Percy when the workflow detects relevant changes. GitHub Pages runs `npm run storybook-build`. Create tokens runs `npm run tokens:build`, and Release runs `npm run test:release`.
 
 ## Directory map
 
@@ -490,9 +491,13 @@ Meet WCAG 2.2 AA and follow the WAI-ARIA Authoring Practices for interactive pat
 - Provide a visible focus indicator with at least 3:1 contrast.
 - Gate movement and resizing with `prefers-reduced-motion`. Keep the final state available with reduced motion enabled. Color changes and fades can still run.
 - Size interactive targets to at least 24 × 24 CSS pixels.
-- Keep content readable without JavaScript.
+- Keep content readable without JavaScript. Preserve the inline and expanded views for `@media (scripting: none)`.
+- With scripting enabled, use CSS to paint the state the behavior will set. Attach listeners and update state without moving the layout. Select the unattached state by the behavior’s data attribute, such as `data-offcanvas-ready` or `data-menu-mode`. Controls that paint early stay inert until their scripts load.
+- Build Storybook and run `npm run test:layout` to check the first paint of all component, layout, and example stories at 1280 and 320 CSS pixels. Keep CLS at or below 0.1. Record the component and planned removal step for a known CLS exception.
 - Use the Testing checklist under Accessibility in each component's Docs tab. Check keyboard operation, screen-reader names and states, reflow at 400% zoom, and contrast in light and dark.
 - Run `npm run a11y` to check the Storybook stories. The variants audit checks the dark variation of Components, Layout, and Examples stories, selected control configurations and interactive states in light and dark, and both variations of every named theme for textured Container and Banner and Announcement's Important and Emergency types. It retries a variant scan once in a fresh browser page after an execution error or timeout. A completed scan with findings fails immediately. Keep `themeVariation` available as a story arg. Exercise interactive states and Drupal integrations with manual tests as well.
+
+Use `npm run test:layout -- --report <file>` to save per-story measurements and the elements that moved. The layout job attaches the same report to its workflow run.
 
 ## Browser support
 
