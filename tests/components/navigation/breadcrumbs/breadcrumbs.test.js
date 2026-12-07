@@ -23,9 +23,11 @@ test('renders an ordered, labelled trail with one current page', () => {
   expect(nav.matches('nav.base-menu[aria-label="Breadcrumb"]')).toBe(true);
   expect(
     nav.querySelector(
-      ':scope > ol.breadcrumbs__list.base-menu__list[role="list"]',
+      '.js-menu__scroller > ol.breadcrumbs__list.base-menu__list[role="list"]',
     ),
   ).not.toBeNull();
+  expect(nav.dataset.menuScrollStart).toBe('end');
+  expect(nav.querySelectorAll('.js-menu__scroll[hidden]')).toHaveLength(2);
   expect(nav.hasAttribute('id')).toBe(false);
   expect(nav.querySelectorAll('ol > li')).toHaveLength(3);
   expect(

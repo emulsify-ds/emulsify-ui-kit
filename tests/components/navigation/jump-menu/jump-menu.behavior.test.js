@@ -12,7 +12,6 @@ const originalWindowProperties = {
   CSS: window.CSS,
   IntersectionObserver: window.IntersectionObserver,
   ResizeObserver: window.ResizeObserver,
-  matchMedia: window.matchMedia,
 };
 const originalScrollY = Object.getOwnPropertyDescriptor(window, 'scrollY');
 const observers = [];
@@ -651,32 +650,20 @@ test('measures the sticky bar and removes its root scroll-padding input on unloa
   expect(root.style.getPropertyValue(property)).toBe('');
 });
 
-test('reveals an offscreen current bar link by scrolling just the row', async () => {
+test('asks Base to reveal the current bar link after selection and page scrolling', async () => {
   window.CSS.supports.mockReturnValue(true);
-  window.matchMedia = jest.fn(() => ({ matches: true }));
-  const scrollWindow = jest
-    .spyOn(window, 'scrollBy')
-    .mockImplementation(() => {});
-  const scrollWindowTo = jest
-    .spyOn(window, 'scrollTo')
-    .mockImplementation(() => {});
   const nav = render(
     { jump_menu__layout: 'bar' },
     '<h2>First</h2><h2>Second</h2>',
   );
-  const row = nav.querySelector('.js-jump-menu__list');
-  row.getBoundingClientRect = () => ({ left: 0, right: 200 });
-  row.style.scrollPaddingRight = '16px';
-  row.scrollBy = jest.fn();
+  const reveal = jest.fn();
+  nav.addEventListener('emulsify:menu-reveal', reveal);
   behavior.attach(nav);
   const [first, second] = links(nav);
-  first.getBoundingClientRect = () => ({ left: 20, right: 96 });
-  second.getBoundingClientRect = () => ({ left: 184, right: 264 });
-  second.scrollIntoView = jest.fn();
   nativeCurrent = first;
   await nextFrame();
   await nextFrame();
-  expect(row.scrollBy).not.toHaveBeenCalled();
+  expect(reveal.mock.calls.map(([event]) => event.target)).toEqual([first]);
   expect(nav.dataset.jumpMenuScrollspy).toBe('native');
 
   nativeCurrent = second;
@@ -684,10 +671,57 @@ test('reveals an offscreen current bar link by scrolling just the row', async ()
   await nextFrame();
   await nextFrame();
   expect(current(nav)).toEqual(['Second']);
-  expect(row.scrollBy).toHaveBeenCalledWith({ left: 80, behavior: 'instant' });
-  expect(scrollWindow).not.toHaveBeenCalled();
-  expect(scrollWindowTo).not.toHaveBeenCalled();
-  expect(second.scrollIntoView).not.toHaveBeenCalled();
+  expect(reveal.mock.calls.map(([event]) => event.target)).toEqual([
+    first,
+    second,
+  ]);
+
+  document.dispatchEvent(new Event('scrollend'));
+  await nextFrame();
+  await nextFrame();
+  expect(reveal).toHaveBeenCalledTimes(2);
+
+  setScrollPosition(180);
+  document.dispatchEvent(new Event('scrollend'));
+  await nextFrame();
+  await nextFrame();
+  expect(current(nav)).toEqual(['Second']);
+  expect(reveal.mock.calls.map(([event]) => event.target)).toEqual([
+    first,
+    second,
+    second,
+  ]);
+});
+
+test('keeps a focused bar link in view and reveals the current link after focus leaves', async () => {
+  window.CSS.supports.mockReturnValue(true);
+  const nav = render(
+    { jump_menu__layout: 'bar' },
+    '<h2>First</h2><h2>Second</h2><button>Continue</button>',
+  );
+  const reveal = jest.fn();
+  nav.addEventListener('emulsify:menu-reveal', reveal);
+  behavior.attach(nav);
+  const [first, second] = links(nav);
+  nativeCurrent = first;
+  await nextFrame();
+  await nextFrame();
+  first.focus();
+
+  nativeCurrent = second;
+  setScrollPosition(180);
+  document.dispatchEvent(new Event('scrollend'));
+  await nextFrame();
+  await nextFrame();
+  expect(document.activeElement).toBe(first);
+  expect(current(nav)).toEqual(['Second']);
+  expect(reveal.mock.calls.map(([event]) => event.target)).toEqual([first]);
+
+  document.querySelector('main button').focus();
+  expect(reveal.mock.calls.map(([event]) => event.target)).toEqual([
+    first,
+    second,
+  ]);
 });
 
 test('warns once with the name of a bar placed outside its targets’ parent', () => {

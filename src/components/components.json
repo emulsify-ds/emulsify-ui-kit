@@ -7359,6 +7359,8 @@
           "jump-menu__menu-list",
           "jump-menu__menu-list-wrapper",
           "jump-menu__placeholder",
+          "jump-menu__scroll-area",
+          "jump-menu__scroller",
           "jump-menu__toggle"
         ],
         "modifiers": [
@@ -7418,6 +7420,11 @@
           "data-menu-icon-only": [
             "true"
           ],
+          "data-menu-scroll": [],
+          "data-menu-scroll-start": [
+            "end",
+            "start"
+          ],
           "data-menu-submenu-start": [
             "active-trail"
           ],
@@ -7427,6 +7434,7 @@
           ]
         },
         "customProperties": {
+          "--base-scroll-control-background": "var(--clr-background)",
           "--jump-menu-bar-block-size": "#{space(96)}",
           "--jump-menu-bar-z-index": "1",
           "--jump-menu-sticky-top": [
@@ -7443,6 +7451,8 @@
           "js-menu__link",
           "js-menu__list",
           "js-menu__root-panel",
+          "js-menu__scroll",
+          "js-menu__scroller",
           "js-menu__toggle"
         ],
         "sharedClasses": [
@@ -7453,6 +7463,9 @@
           "base-menu__link",
           "base-menu__list",
           "base-menu__panel",
+          "base-menu__scroll-area",
+          "base-menu__scroll-control",
+          "base-menu__scroller",
           "base-menu__toggle"
         ]
       }
@@ -8328,6 +8341,8 @@
           "main-nav__menu-list",
           "main-nav__menu-list-wrapper",
           "main-nav__placeholder",
+          "main-nav__scroll-area",
+          "main-nav__scroller",
           "main-nav__toggle"
         ],
         "modifiers": [
@@ -8350,6 +8365,11 @@
             "compact",
             "inline"
           ],
+          "data-menu-scroll": [],
+          "data-menu-scroll-start": [
+            "end",
+            "start"
+          ],
           "data-menu-submenu-start": [
             "active-trail"
           ],
@@ -8369,6 +8389,8 @@
           "js-menu__link",
           "js-menu__list",
           "js-menu__root-panel",
+          "js-menu__scroll",
+          "js-menu__scroller",
           "js-menu__toggle"
         ],
         "sharedClasses": [
@@ -8379,6 +8401,9 @@
           "base-menu__link",
           "base-menu__list",
           "base-menu__panel",
+          "base-menu__scroll-area",
+          "base-menu__scroll-control",
+          "base-menu__scroller",
           "base-menu__toggle"
         ]
       }
@@ -11143,6 +11168,8 @@
           "section__menu-list",
           "section__menu-list-wrapper",
           "section__placeholder",
+          "section__scroll-area",
+          "section__scroller",
           "section__toggle"
         ],
         "modifiers": [
@@ -11154,6 +11181,11 @@
           "data-menu-compact-width": [],
           "data-menu-icon-only": [
             "true"
+          ],
+          "data-menu-scroll": [],
+          "data-menu-scroll-start": [
+            "end",
+            "start"
           ],
           "data-menu-submenu-start": [
             "active-trail"
@@ -11170,6 +11202,8 @@
           "js-menu__link",
           "js-menu__list",
           "js-menu__root-panel",
+          "js-menu__scroll",
+          "js-menu__scroller",
           "js-menu__toggle"
         ],
         "sharedClasses": [
@@ -11180,6 +11214,9 @@
           "base-menu__link",
           "base-menu__list",
           "base-menu__panel",
+          "base-menu__scroll-area",
+          "base-menu__scroll-control",
+          "base-menu__scroller",
           "base-menu__toggle"
         ]
       }

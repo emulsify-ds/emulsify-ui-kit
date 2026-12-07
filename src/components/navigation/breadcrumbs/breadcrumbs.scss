@@ -1,9 +1,7 @@
 @use '../../../base' as *;
 
 .breadcrumbs__list {
-  display: flex;
-  flex-wrap: wrap;
-  gap: space(4) space(8);
+  gap: space(8);
   align-items: center;
   color: var(--clr-body);
 }

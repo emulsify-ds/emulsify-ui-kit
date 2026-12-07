@@ -286,11 +286,27 @@ const storyStates = {
     },
   ],
 
+  'components-navigation-breadcrumbs--breadcrumbs': [
+    {
+      label: 'narrow trail with the previous button focused',
+      args: 'breadcrumbCount:8',
+      viewport: { width: 320, height: 800 },
+      ready: '.breadcrumbs[data-menu-scroll-state="start"]',
+      focus: '.breadcrumbs .js-menu__scroll[data-menu-scroll="previous"]',
+    },
+  ],
   'components-navigation-jump-menu--jump-menu': [
     {
       label: 'bar with heading targets',
       args: 'jump_menu__layout:bar',
       ready: '.jump-menu[data-jump-menu-layout="bar"] [aria-current="true"]',
+    },
+    {
+      label: 'narrow bar with the previous button focused',
+      args: 'jump_menu__layout:bar;barAtMiddle:!true',
+      viewport: { width: 320, height: 800 },
+      ready: '.jump-menu[data-menu-scroll-state="both"]',
+      focus: '.jump-menu .js-menu__scroll[data-menu-scroll="previous"]',
     },
     {
       label: 'narrow bar with section targets',
