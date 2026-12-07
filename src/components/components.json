@@ -331,8 +331,10 @@
           "js-accordion__bulk",
           "js-accordion__controls",
           "js-accordion__item",
+          "js-accordion__panel",
           "js-accordion__static-heading",
-          "js-accordion__toggle"
+          "js-accordion__toggle",
+          "js-accordion__toggle-heading"
         ],
         "sharedClasses": []
       }

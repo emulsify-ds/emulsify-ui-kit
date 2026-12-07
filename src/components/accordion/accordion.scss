@@ -125,3 +125,22 @@
 .accordion__item__panel[hidden]:not(:where([hidden='until-found' i])) {
   display: none;
 }
+
+@media (scripting: enabled) {
+  .js-accordion__static-heading:has(+ .js-accordion__toggle-heading),
+  .js-accordion:not(:has(.js-accordion__toggle)) > .js-accordion__controls {
+    display: none;
+  }
+}
+
+@media (scripting: none) {
+  .js-accordion__controls,
+  .js-accordion__toggle-heading {
+    display: none;
+  }
+
+  .js-accordion__panel[hidden] {
+    content-visibility: visible;
+    display: block;
+  }
+}

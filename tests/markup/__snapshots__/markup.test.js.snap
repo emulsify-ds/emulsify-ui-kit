@@ -18854,10 +18854,10 @@ exports[`Examples/Sections FAQ 1`] = `
                   <div
                     aria-label="Accordion controls"
                     class="accordion__controls js-accordion__controls"
-                    hidden=""
                     role="group"
                   >
                     <button
+                      aria-disabled="false"
                       class="accordion__controls__cta accordion__controls__cta--clean cta js-accordion__bulk"
                       data-accordion-bulk="expand"
                       data-cta-variant="clean"
@@ -18870,6 +18870,7 @@ exports[`Examples/Sections FAQ 1`] = `
                       </span>
                     </button>
                     <button
+                      aria-disabled="true"
                       class="accordion__controls__cta accordion__controls__cta--clean cta js-accordion__bulk"
                       data-accordion-bulk="collapse"
                       data-cta-variant="clean"
@@ -18896,19 +18897,17 @@ exports[`Examples/Sections FAQ 1`] = `
                         Do I need to book a ticket?
                       </h3>
                       <h3
-                        class="accordion__item__heading accordion__item__heading--h5 heading"
+                        class="accordion__item__heading accordion__item__heading--h5 heading js-accordion__toggle-heading"
                         data-heading-style="h5"
-                        hidden="hidden"
                       >
                         <button
                           aria-controls="accordion-museum-faq--tickets--panel"
-                          aria-expanded="true"
+                          aria-expanded="false"
                           class="accordion__item__cta accordion__item__cta--clean cta js-accordion__toggle js-cta"
                           data-cta-close-on-escape="false"
                           data-cta-collapse="until-found"
                           data-cta-expanded="false"
                           data-cta-variant="clean"
-                          hidden="hidden"
                           type="button"
                         >
                           <span
@@ -18929,7 +18928,8 @@ exports[`Examples/Sections FAQ 1`] = `
                         </button>
                       </h3>
                       <div
-                        class="accordion__item__panel"
+                        class="accordion__item__panel js-accordion__panel"
+                        hidden="until-found"
                         id="accordion-museum-faq--tickets--panel"
                       >
                         <div
@@ -18956,19 +18956,17 @@ exports[`Examples/Sections FAQ 1`] = `
                         How do I get to the museum?
                       </h3>
                       <h3
-                        class="accordion__item__heading accordion__item__heading--h5 heading"
+                        class="accordion__item__heading accordion__item__heading--h5 heading js-accordion__toggle-heading"
                         data-heading-style="h5"
-                        hidden="hidden"
                       >
                         <button
                           aria-controls="accordion-museum-faq--transport--panel"
-                          aria-expanded="true"
+                          aria-expanded="false"
                           class="accordion__item__cta accordion__item__cta--clean cta js-accordion__toggle js-cta"
                           data-cta-close-on-escape="false"
                           data-cta-collapse="until-found"
                           data-cta-expanded="false"
                           data-cta-variant="clean"
-                          hidden="hidden"
                           type="button"
                         >
                           <span
@@ -18989,7 +18987,8 @@ exports[`Examples/Sections FAQ 1`] = `
                         </button>
                       </h3>
                       <div
-                        class="accordion__item__panel"
+                        class="accordion__item__panel js-accordion__panel"
+                        hidden="until-found"
                         id="accordion-museum-faq--transport--panel"
                       >
                         <div
@@ -19016,19 +19015,17 @@ exports[`Examples/Sections FAQ 1`] = `
                         Is there step-free access?
                       </h3>
                       <h3
-                        class="accordion__item__heading accordion__item__heading--h5 heading"
+                        class="accordion__item__heading accordion__item__heading--h5 heading js-accordion__toggle-heading"
                         data-heading-style="h5"
-                        hidden="hidden"
                       >
                         <button
                           aria-controls="accordion-museum-faq--access--panel"
-                          aria-expanded="true"
+                          aria-expanded="false"
                           class="accordion__item__cta accordion__item__cta--clean cta js-accordion__toggle js-cta"
                           data-cta-close-on-escape="false"
                           data-cta-collapse="until-found"
                           data-cta-expanded="false"
                           data-cta-variant="clean"
-                          hidden="hidden"
                           type="button"
                         >
                           <span
@@ -19049,7 +19046,8 @@ exports[`Examples/Sections FAQ 1`] = `
                         </button>
                       </h3>
                       <div
-                        class="accordion__item__panel"
+                        class="accordion__item__panel js-accordion__panel"
+                        hidden="until-found"
                         id="accordion-museum-faq--access--panel"
                       >
                         <div
@@ -21209,19 +21207,17 @@ exports[`src/components/accordion/accordion.component.yml CMS attributes 1`] = `
               How do I get a library card?
             </h3>
             <h3
-              class="accordion__item__heading accordion__item__heading--h5 heading"
+              class="accordion__item__heading accordion__item__heading--h5 heading js-accordion__toggle-heading"
               data-heading-style="h5"
-              hidden="hidden"
             >
               <button
                 aria-controls="accordion-library-services--library-card--panel"
-                aria-expanded="true"
+                aria-expanded="false"
                 class="accordion__item__cta accordion__item__cta--clean cta js-accordion__toggle js-cta"
                 data-cta-close-on-escape="false"
                 data-cta-collapse="until-found"
                 data-cta-expanded="false"
                 data-cta-variant="clean"
-                hidden="hidden"
                 type="button"
               >
                 <span
@@ -21242,7 +21238,8 @@ exports[`src/components/accordion/accordion.component.yml CMS attributes 1`] = `
               </button>
             </h3>
             <div
-              class="accordion__item__panel"
+              class="accordion__item__panel js-accordion__panel"
+              hidden="until-found"
               id="accordion-library-services--library-card--panel"
             >
               <div
@@ -21276,19 +21273,17 @@ exports[`src/components/accordion/accordion.component.yml CMS attributes 1`] = `
               Can I reserve a meeting room?
             </h3>
             <h3
-              class="accordion__item__heading accordion__item__heading--h5 heading"
+              class="accordion__item__heading accordion__item__heading--h5 heading js-accordion__toggle-heading"
               data-heading-style="h5"
-              hidden="hidden"
             >
               <button
                 aria-controls="accordion-library-services--meeting-rooms--panel"
-                aria-expanded="true"
+                aria-expanded="false"
                 class="accordion__item__cta accordion__item__cta--clean cta js-accordion__toggle js-cta"
                 data-cta-close-on-escape="false"
                 data-cta-collapse="until-found"
                 data-cta-expanded="false"
                 data-cta-variant="clean"
-                hidden="hidden"
                 type="button"
               >
                 <span
@@ -21309,7 +21304,8 @@ exports[`src/components/accordion/accordion.component.yml CMS attributes 1`] = `
               </button>
             </h3>
             <div
-              class="accordion__item__panel"
+              class="accordion__item__panel js-accordion__panel"
+              hidden="until-found"
               id="accordion-library-services--meeting-rooms--panel"
             >
               <div
@@ -21344,19 +21340,17 @@ exports[`src/components/accordion/accordion.component.yml CMS attributes 1`] = `
               Where can I return books?
             </h3>
             <h3
-              class="accordion__item__heading accordion__item__heading--h5 heading"
+              class="accordion__item__heading accordion__item__heading--h5 heading js-accordion__toggle-heading"
               data-heading-style="h5"
-              hidden="hidden"
             >
               <button
                 aria-controls="accordion-library-services--returns--panel"
-                aria-expanded="true"
+                aria-expanded="false"
                 class="accordion__item__cta accordion__item__cta--clean cta js-accordion__toggle js-cta"
                 data-cta-close-on-escape="false"
                 data-cta-collapse="until-found"
                 data-cta-expanded="false"
                 data-cta-variant="clean"
-                hidden="hidden"
                 type="button"
               >
                 <span
@@ -21377,7 +21371,8 @@ exports[`src/components/accordion/accordion.component.yml CMS attributes 1`] = `
               </button>
             </h3>
             <div
-              class="accordion__item__panel"
+              class="accordion__item__panel js-accordion__panel"
+              hidden="until-found"
               id="accordion-library-services--returns--panel"
             >
               <div
@@ -21412,19 +21407,17 @@ exports[`src/components/accordion/accordion.component.yml CMS attributes 1`] = `
               Can I renew something I have borrowed?
             </h3>
             <h3
-              class="accordion__item__heading accordion__item__heading--h5 heading"
+              class="accordion__item__heading accordion__item__heading--h5 heading js-accordion__toggle-heading"
               data-heading-style="h5"
-              hidden="hidden"
             >
               <button
                 aria-controls="accordion-library-services--renewals--panel"
-                aria-expanded="true"
+                aria-expanded="false"
                 class="accordion__item__cta accordion__item__cta--clean cta js-accordion__toggle js-cta"
                 data-cta-close-on-escape="false"
                 data-cta-collapse="until-found"
                 data-cta-expanded="false"
                 data-cta-variant="clean"
-                hidden="hidden"
                 type="button"
               >
                 <span
@@ -21445,7 +21438,8 @@ exports[`src/components/accordion/accordion.component.yml CMS attributes 1`] = `
               </button>
             </h3>
             <div
-              class="accordion__item__panel"
+              class="accordion__item__panel js-accordion__panel"
+              hidden="until-found"
               id="accordion-library-services--renewals--panel"
             >
               <div
@@ -21514,19 +21508,17 @@ exports[`src/components/accordion/accordion.component.yml accordion__alignment =
               How do I get a library card?
             </h3>
             <h3
-              class="accordion__item__heading accordion__item__heading--h5 heading"
+              class="accordion__item__heading accordion__item__heading--h5 heading js-accordion__toggle-heading"
               data-heading-style="h5"
-              hidden="hidden"
             >
               <button
                 aria-controls="accordion-library-services--library-card--panel"
-                aria-expanded="true"
+                aria-expanded="false"
                 class="accordion__item__cta accordion__item__cta--clean cta js-accordion__toggle js-cta"
                 data-cta-close-on-escape="false"
                 data-cta-collapse="until-found"
                 data-cta-expanded="false"
                 data-cta-variant="clean"
-                hidden="hidden"
                 type="button"
               >
                 <span
@@ -21547,7 +21539,8 @@ exports[`src/components/accordion/accordion.component.yml accordion__alignment =
               </button>
             </h3>
             <div
-              class="accordion__item__panel"
+              class="accordion__item__panel js-accordion__panel"
+              hidden="until-found"
               id="accordion-library-services--library-card--panel"
             >
               <div
@@ -21581,19 +21574,17 @@ exports[`src/components/accordion/accordion.component.yml accordion__alignment =
               Can I reserve a meeting room?
             </h3>
             <h3
-              class="accordion__item__heading accordion__item__heading--h5 heading"
+              class="accordion__item__heading accordion__item__heading--h5 heading js-accordion__toggle-heading"
               data-heading-style="h5"
-              hidden="hidden"
             >
               <button
                 aria-controls="accordion-library-services--meeting-rooms--panel"
-                aria-expanded="true"
+                aria-expanded="false"
                 class="accordion__item__cta accordion__item__cta--clean cta js-accordion__toggle js-cta"
                 data-cta-close-on-escape="false"
                 data-cta-collapse="until-found"
                 data-cta-expanded="false"
                 data-cta-variant="clean"
-                hidden="hidden"
                 type="button"
               >
                 <span
@@ -21614,7 +21605,8 @@ exports[`src/components/accordion/accordion.component.yml accordion__alignment =
               </button>
             </h3>
             <div
-              class="accordion__item__panel"
+              class="accordion__item__panel js-accordion__panel"
+              hidden="until-found"
               id="accordion-library-services--meeting-rooms--panel"
             >
               <div
@@ -21649,19 +21641,17 @@ exports[`src/components/accordion/accordion.component.yml accordion__alignment =
               Where can I return books?
             </h3>
             <h3
-              class="accordion__item__heading accordion__item__heading--h5 heading"
+              class="accordion__item__heading accordion__item__heading--h5 heading js-accordion__toggle-heading"
               data-heading-style="h5"
-              hidden="hidden"
             >
               <button
                 aria-controls="accordion-library-services--returns--panel"
-                aria-expanded="true"
+                aria-expanded="false"
                 class="accordion__item__cta accordion__item__cta--clean cta js-accordion__toggle js-cta"
                 data-cta-close-on-escape="false"
                 data-cta-collapse="until-found"
                 data-cta-expanded="false"
                 data-cta-variant="clean"
-                hidden="hidden"
                 type="button"
               >
                 <span
@@ -21682,7 +21672,8 @@ exports[`src/components/accordion/accordion.component.yml accordion__alignment =
               </button>
             </h3>
             <div
-              class="accordion__item__panel"
+              class="accordion__item__panel js-accordion__panel"
+              hidden="until-found"
               id="accordion-library-services--returns--panel"
             >
               <div
@@ -21717,19 +21708,17 @@ exports[`src/components/accordion/accordion.component.yml accordion__alignment =
               Can I renew something I have borrowed?
             </h3>
             <h3
-              class="accordion__item__heading accordion__item__heading--h5 heading"
+              class="accordion__item__heading accordion__item__heading--h5 heading js-accordion__toggle-heading"
               data-heading-style="h5"
-              hidden="hidden"
             >
               <button
                 aria-controls="accordion-library-services--renewals--panel"
-                aria-expanded="true"
+                aria-expanded="false"
                 class="accordion__item__cta accordion__item__cta--clean cta js-accordion__toggle js-cta"
                 data-cta-close-on-escape="false"
                 data-cta-collapse="until-found"
                 data-cta-expanded="false"
                 data-cta-variant="clean"
-                hidden="hidden"
                 type="button"
               >
                 <span
@@ -21750,7 +21739,8 @@ exports[`src/components/accordion/accordion.component.yml accordion__alignment =
               </button>
             </h3>
             <div
-              class="accordion__item__panel"
+              class="accordion__item__panel js-accordion__panel"
+              hidden="until-found"
               id="accordion-library-services--renewals--panel"
             >
               <div
@@ -21819,19 +21809,17 @@ exports[`src/components/accordion/accordion.component.yml accordion__alignment =
               How do I get a library card?
             </h3>
             <h3
-              class="accordion__item__heading accordion__item__heading--h5 heading"
+              class="accordion__item__heading accordion__item__heading--h5 heading js-accordion__toggle-heading"
               data-heading-style="h5"
-              hidden="hidden"
             >
               <button
                 aria-controls="accordion-library-services--library-card--panel"
-                aria-expanded="true"
+                aria-expanded="false"
                 class="accordion__item__cta accordion__item__cta--clean cta js-accordion__toggle js-cta"
                 data-cta-close-on-escape="false"
                 data-cta-collapse="until-found"
                 data-cta-expanded="false"
                 data-cta-variant="clean"
-                hidden="hidden"
                 type="button"
               >
                 <span
@@ -21852,7 +21840,8 @@ exports[`src/components/accordion/accordion.component.yml accordion__alignment =
               </button>
             </h3>
             <div
-              class="accordion__item__panel"
+              class="accordion__item__panel js-accordion__panel"
+              hidden="until-found"
               id="accordion-library-services--library-card--panel"
             >
               <div
@@ -21886,19 +21875,17 @@ exports[`src/components/accordion/accordion.component.yml accordion__alignment =
               Can I reserve a meeting room?
             </h3>
             <h3
-              class="accordion__item__heading accordion__item__heading--h5 heading"
+              class="accordion__item__heading accordion__item__heading--h5 heading js-accordion__toggle-heading"
               data-heading-style="h5"
-              hidden="hidden"
             >
               <button
                 aria-controls="accordion-library-services--meeting-rooms--panel"
-                aria-expanded="true"
+                aria-expanded="false"
                 class="accordion__item__cta accordion__item__cta--clean cta js-accordion__toggle js-cta"
                 data-cta-close-on-escape="false"
                 data-cta-collapse="until-found"
                 data-cta-expanded="false"
                 data-cta-variant="clean"
-                hidden="hidden"
                 type="button"
               >
                 <span
@@ -21919,7 +21906,8 @@ exports[`src/components/accordion/accordion.component.yml accordion__alignment =
               </button>
             </h3>
             <div
-              class="accordion__item__panel"
+              class="accordion__item__panel js-accordion__panel"
+              hidden="until-found"
               id="accordion-library-services--meeting-rooms--panel"
             >
               <div
@@ -21954,19 +21942,17 @@ exports[`src/components/accordion/accordion.component.yml accordion__alignment =
               Where can I return books?
             </h3>
             <h3
-              class="accordion__item__heading accordion__item__heading--h5 heading"
+              class="accordion__item__heading accordion__item__heading--h5 heading js-accordion__toggle-heading"
               data-heading-style="h5"
-              hidden="hidden"
             >
               <button
                 aria-controls="accordion-library-services--returns--panel"
-                aria-expanded="true"
+                aria-expanded="false"
                 class="accordion__item__cta accordion__item__cta--clean cta js-accordion__toggle js-cta"
                 data-cta-close-on-escape="false"
                 data-cta-collapse="until-found"
                 data-cta-expanded="false"
                 data-cta-variant="clean"
-                hidden="hidden"
                 type="button"
               >
                 <span
@@ -21987,7 +21973,8 @@ exports[`src/components/accordion/accordion.component.yml accordion__alignment =
               </button>
             </h3>
             <div
-              class="accordion__item__panel"
+              class="accordion__item__panel js-accordion__panel"
+              hidden="until-found"
               id="accordion-library-services--returns--panel"
             >
               <div
@@ -22022,19 +22009,17 @@ exports[`src/components/accordion/accordion.component.yml accordion__alignment =
               Can I renew something I have borrowed?
             </h3>
             <h3
-              class="accordion__item__heading accordion__item__heading--h5 heading"
+              class="accordion__item__heading accordion__item__heading--h5 heading js-accordion__toggle-heading"
               data-heading-style="h5"
-              hidden="hidden"
             >
               <button
                 aria-controls="accordion-library-services--renewals--panel"
-                aria-expanded="true"
+                aria-expanded="false"
                 class="accordion__item__cta accordion__item__cta--clean cta js-accordion__toggle js-cta"
                 data-cta-close-on-escape="false"
                 data-cta-collapse="until-found"
                 data-cta-expanded="false"
                 data-cta-variant="clean"
-                hidden="hidden"
                 type="button"
               >
                 <span
@@ -22055,7 +22040,8 @@ exports[`src/components/accordion/accordion.component.yml accordion__alignment =
               </button>
             </h3>
             <div
-              class="accordion__item__panel"
+              class="accordion__item__panel js-accordion__panel"
+              hidden="until-found"
               id="accordion-library-services--renewals--panel"
             >
               <div
@@ -22124,19 +22110,17 @@ exports[`src/components/accordion/accordion.component.yml accordion__alignment =
               How do I get a library card?
             </h3>
             <h3
-              class="accordion__item__heading accordion__item__heading--h5 heading"
+              class="accordion__item__heading accordion__item__heading--h5 heading js-accordion__toggle-heading"
               data-heading-style="h5"
-              hidden="hidden"
             >
               <button
                 aria-controls="accordion-library-services--library-card--panel"
-                aria-expanded="true"
+                aria-expanded="false"
                 class="accordion__item__cta accordion__item__cta--clean cta js-accordion__toggle js-cta"
                 data-cta-close-on-escape="false"
                 data-cta-collapse="until-found"
                 data-cta-expanded="false"
                 data-cta-variant="clean"
-                hidden="hidden"
                 type="button"
               >
                 <span
@@ -22157,7 +22141,8 @@ exports[`src/components/accordion/accordion.component.yml accordion__alignment =
               </button>
             </h3>
             <div
-              class="accordion__item__panel"
+              class="accordion__item__panel js-accordion__panel"
+              hidden="until-found"
               id="accordion-library-services--library-card--panel"
             >
               <div
@@ -22191,19 +22176,17 @@ exports[`src/components/accordion/accordion.component.yml accordion__alignment =
               Can I reserve a meeting room?
             </h3>
             <h3
-              class="accordion__item__heading accordion__item__heading--h5 heading"
+              class="accordion__item__heading accordion__item__heading--h5 heading js-accordion__toggle-heading"
               data-heading-style="h5"
-              hidden="hidden"
             >
               <button
                 aria-controls="accordion-library-services--meeting-rooms--panel"
-                aria-expanded="true"
+                aria-expanded="false"
                 class="accordion__item__cta accordion__item__cta--clean cta js-accordion__toggle js-cta"
                 data-cta-close-on-escape="false"
                 data-cta-collapse="until-found"
                 data-cta-expanded="false"
                 data-cta-variant="clean"
-                hidden="hidden"
                 type="button"
               >
                 <span
@@ -22224,7 +22207,8 @@ exports[`src/components/accordion/accordion.component.yml accordion__alignment =
               </button>
             </h3>
             <div
-              class="accordion__item__panel"
+              class="accordion__item__panel js-accordion__panel"
+              hidden="until-found"
               id="accordion-library-services--meeting-rooms--panel"
             >
               <div
@@ -22259,19 +22243,17 @@ exports[`src/components/accordion/accordion.component.yml accordion__alignment =
               Where can I return books?
             </h3>
             <h3
-              class="accordion__item__heading accordion__item__heading--h5 heading"
+              class="accordion__item__heading accordion__item__heading--h5 heading js-accordion__toggle-heading"
               data-heading-style="h5"
-              hidden="hidden"
             >
               <button
                 aria-controls="accordion-library-services--returns--panel"
-                aria-expanded="true"
+                aria-expanded="false"
                 class="accordion__item__cta accordion__item__cta--clean cta js-accordion__toggle js-cta"
                 data-cta-close-on-escape="false"
                 data-cta-collapse="until-found"
                 data-cta-expanded="false"
                 data-cta-variant="clean"
-                hidden="hidden"
                 type="button"
               >
                 <span
@@ -22292,7 +22274,8 @@ exports[`src/components/accordion/accordion.component.yml accordion__alignment =
               </button>
             </h3>
             <div
-              class="accordion__item__panel"
+              class="accordion__item__panel js-accordion__panel"
+              hidden="until-found"
               id="accordion-library-services--returns--panel"
             >
               <div
@@ -22327,19 +22310,17 @@ exports[`src/components/accordion/accordion.component.yml accordion__alignment =
               Can I renew something I have borrowed?
             </h3>
             <h3
-              class="accordion__item__heading accordion__item__heading--h5 heading"
+              class="accordion__item__heading accordion__item__heading--h5 heading js-accordion__toggle-heading"
               data-heading-style="h5"
-              hidden="hidden"
             >
               <button
                 aria-controls="accordion-library-services--renewals--panel"
-                aria-expanded="true"
+                aria-expanded="false"
                 class="accordion__item__cta accordion__item__cta--clean cta js-accordion__toggle js-cta"
                 data-cta-close-on-escape="false"
                 data-cta-collapse="until-found"
                 data-cta-expanded="false"
                 data-cta-variant="clean"
-                hidden="hidden"
                 type="button"
               >
                 <span
@@ -22360,7 +22341,8 @@ exports[`src/components/accordion/accordion.component.yml accordion__alignment =
               </button>
             </h3>
             <div
-              class="accordion__item__panel"
+              class="accordion__item__panel js-accordion__panel"
+              hidden="until-found"
               id="accordion-library-services--renewals--panel"
             >
               <div
@@ -22429,19 +22411,17 @@ exports[`src/components/accordion/accordion.component.yml accordion__alignment =
               How do I get a library card?
             </h3>
             <h3
-              class="accordion__item__heading accordion__item__heading--h5 heading"
+              class="accordion__item__heading accordion__item__heading--h5 heading js-accordion__toggle-heading"
               data-heading-style="h5"
-              hidden="hidden"
             >
               <button
                 aria-controls="accordion-library-services--library-card--panel"
-                aria-expanded="true"
+                aria-expanded="false"
                 class="accordion__item__cta accordion__item__cta--clean cta js-accordion__toggle js-cta"
                 data-cta-close-on-escape="false"
                 data-cta-collapse="until-found"
                 data-cta-expanded="false"
                 data-cta-variant="clean"
-                hidden="hidden"
                 type="button"
               >
                 <span
@@ -22462,7 +22442,8 @@ exports[`src/components/accordion/accordion.component.yml accordion__alignment =
               </button>
             </h3>
             <div
-              class="accordion__item__panel"
+              class="accordion__item__panel js-accordion__panel"
+              hidden="until-found"
               id="accordion-library-services--library-card--panel"
             >
               <div
@@ -22496,19 +22477,17 @@ exports[`src/components/accordion/accordion.component.yml accordion__alignment =
               Can I reserve a meeting room?
             </h3>
             <h3
-              class="accordion__item__heading accordion__item__heading--h5 heading"
+              class="accordion__item__heading accordion__item__heading--h5 heading js-accordion__toggle-heading"
               data-heading-style="h5"
-              hidden="hidden"
             >
               <button
                 aria-controls="accordion-library-services--meeting-rooms--panel"
-                aria-expanded="true"
+                aria-expanded="false"
                 class="accordion__item__cta accordion__item__cta--clean cta js-accordion__toggle js-cta"
                 data-cta-close-on-escape="false"
                 data-cta-collapse="until-found"
                 data-cta-expanded="false"
                 data-cta-variant="clean"
-                hidden="hidden"
                 type="button"
               >
                 <span
@@ -22529,7 +22508,8 @@ exports[`src/components/accordion/accordion.component.yml accordion__alignment =
               </button>
             </h3>
             <div
-              class="accordion__item__panel"
+              class="accordion__item__panel js-accordion__panel"
+              hidden="until-found"
               id="accordion-library-services--meeting-rooms--panel"
             >
               <div
@@ -22564,19 +22544,17 @@ exports[`src/components/accordion/accordion.component.yml accordion__alignment =
               Where can I return books?
             </h3>
             <h3
-              class="accordion__item__heading accordion__item__heading--h5 heading"
+              class="accordion__item__heading accordion__item__heading--h5 heading js-accordion__toggle-heading"
               data-heading-style="h5"
-              hidden="hidden"
             >
               <button
                 aria-controls="accordion-library-services--returns--panel"
-                aria-expanded="true"
+                aria-expanded="false"
                 class="accordion__item__cta accordion__item__cta--clean cta js-accordion__toggle js-cta"
                 data-cta-close-on-escape="false"
                 data-cta-collapse="until-found"
                 data-cta-expanded="false"
                 data-cta-variant="clean"
-                hidden="hidden"
                 type="button"
               >
                 <span
@@ -22597,7 +22575,8 @@ exports[`src/components/accordion/accordion.component.yml accordion__alignment =
               </button>
             </h3>
             <div
-              class="accordion__item__panel"
+              class="accordion__item__panel js-accordion__panel"
+              hidden="until-found"
               id="accordion-library-services--returns--panel"
             >
               <div
@@ -22632,19 +22611,17 @@ exports[`src/components/accordion/accordion.component.yml accordion__alignment =
               Can I renew something I have borrowed?
             </h3>
             <h3
-              class="accordion__item__heading accordion__item__heading--h5 heading"
+              class="accordion__item__heading accordion__item__heading--h5 heading js-accordion__toggle-heading"
               data-heading-style="h5"
-              hidden="hidden"
             >
               <button
                 aria-controls="accordion-library-services--renewals--panel"
-                aria-expanded="true"
+                aria-expanded="false"
                 class="accordion__item__cta accordion__item__cta--clean cta js-accordion__toggle js-cta"
                 data-cta-close-on-escape="false"
                 data-cta-collapse="until-found"
                 data-cta-expanded="false"
                 data-cta-variant="clean"
-                hidden="hidden"
                 type="button"
               >
                 <span
@@ -22665,7 +22642,8 @@ exports[`src/components/accordion/accordion.component.yml accordion__alignment =
               </button>
             </h3>
             <div
-              class="accordion__item__panel"
+              class="accordion__item__panel js-accordion__panel"
+              hidden="until-found"
               id="accordion-library-services--renewals--panel"
             >
               <div
@@ -22734,19 +22712,17 @@ exports[`src/components/accordion/accordion.component.yml accordion__heading_lev
               How do I get a library card?
             </h3>
             <h3
-              class="accordion__item__heading accordion__item__heading--h5 heading"
+              class="accordion__item__heading accordion__item__heading--h5 heading js-accordion__toggle-heading"
               data-heading-style="h5"
-              hidden="hidden"
             >
               <button
                 aria-controls="accordion-library-services--library-card--panel"
-                aria-expanded="true"
+                aria-expanded="false"
                 class="accordion__item__cta accordion__item__cta--clean cta js-accordion__toggle js-cta"
                 data-cta-close-on-escape="false"
                 data-cta-collapse="until-found"
                 data-cta-expanded="false"
                 data-cta-variant="clean"
-                hidden="hidden"
                 type="button"
               >
                 <span
@@ -22767,7 +22743,8 @@ exports[`src/components/accordion/accordion.component.yml accordion__heading_lev
               </button>
             </h3>
             <div
-              class="accordion__item__panel"
+              class="accordion__item__panel js-accordion__panel"
+              hidden="until-found"
               id="accordion-library-services--library-card--panel"
             >
               <div
@@ -22801,19 +22778,17 @@ exports[`src/components/accordion/accordion.component.yml accordion__heading_lev
               Can I reserve a meeting room?
             </h3>
             <h3
-              class="accordion__item__heading accordion__item__heading--h5 heading"
+              class="accordion__item__heading accordion__item__heading--h5 heading js-accordion__toggle-heading"
               data-heading-style="h5"
-              hidden="hidden"
             >
               <button
                 aria-controls="accordion-library-services--meeting-rooms--panel"
-                aria-expanded="true"
+                aria-expanded="false"
                 class="accordion__item__cta accordion__item__cta--clean cta js-accordion__toggle js-cta"
                 data-cta-close-on-escape="false"
                 data-cta-collapse="until-found"
                 data-cta-expanded="false"
                 data-cta-variant="clean"
-                hidden="hidden"
                 type="button"
               >
                 <span
@@ -22834,7 +22809,8 @@ exports[`src/components/accordion/accordion.component.yml accordion__heading_lev
               </button>
             </h3>
             <div
-              class="accordion__item__panel"
+              class="accordion__item__panel js-accordion__panel"
+              hidden="until-found"
               id="accordion-library-services--meeting-rooms--panel"
             >
               <div
@@ -22869,19 +22845,17 @@ exports[`src/components/accordion/accordion.component.yml accordion__heading_lev
               Where can I return books?
             </h3>
             <h3
-              class="accordion__item__heading accordion__item__heading--h5 heading"
+              class="accordion__item__heading accordion__item__heading--h5 heading js-accordion__toggle-heading"
               data-heading-style="h5"
-              hidden="hidden"
             >
               <button
                 aria-controls="accordion-library-services--returns--panel"
-                aria-expanded="true"
+                aria-expanded="false"
                 class="accordion__item__cta accordion__item__cta--clean cta js-accordion__toggle js-cta"
                 data-cta-close-on-escape="false"
                 data-cta-collapse="until-found"
                 data-cta-expanded="false"
                 data-cta-variant="clean"
-                hidden="hidden"
                 type="button"
               >
                 <span
@@ -22902,7 +22876,8 @@ exports[`src/components/accordion/accordion.component.yml accordion__heading_lev
               </button>
             </h3>
             <div
-              class="accordion__item__panel"
+              class="accordion__item__panel js-accordion__panel"
+              hidden="until-found"
               id="accordion-library-services--returns--panel"
             >
               <div
@@ -22937,19 +22912,17 @@ exports[`src/components/accordion/accordion.component.yml accordion__heading_lev
               Can I renew something I have borrowed?
             </h3>
             <h3
-              class="accordion__item__heading accordion__item__heading--h5 heading"
+              class="accordion__item__heading accordion__item__heading--h5 heading js-accordion__toggle-heading"
               data-heading-style="h5"
-              hidden="hidden"
             >
               <button
                 aria-controls="accordion-library-services--renewals--panel"
-                aria-expanded="true"
+                aria-expanded="false"
                 class="accordion__item__cta accordion__item__cta--clean cta js-accordion__toggle js-cta"
                 data-cta-close-on-escape="false"
                 data-cta-collapse="until-found"
                 data-cta-expanded="false"
                 data-cta-variant="clean"
-                hidden="hidden"
                 type="button"
               >
                 <span
@@ -22970,7 +22943,8 @@ exports[`src/components/accordion/accordion.component.yml accordion__heading_lev
               </button>
             </h3>
             <div
-              class="accordion__item__panel"
+              class="accordion__item__panel js-accordion__panel"
+              hidden="until-found"
               id="accordion-library-services--renewals--panel"
             >
               <div
@@ -23039,19 +23013,17 @@ exports[`src/components/accordion/accordion.component.yml accordion__heading_lev
               How do I get a library card?
             </h4>
             <h4
-              class="accordion__item__heading accordion__item__heading--h5 heading"
+              class="accordion__item__heading accordion__item__heading--h5 heading js-accordion__toggle-heading"
               data-heading-style="h5"
-              hidden="hidden"
             >
               <button
                 aria-controls="accordion-library-services--library-card--panel"
-                aria-expanded="true"
+                aria-expanded="false"
                 class="accordion__item__cta accordion__item__cta--clean cta js-accordion__toggle js-cta"
                 data-cta-close-on-escape="false"
                 data-cta-collapse="until-found"
                 data-cta-expanded="false"
                 data-cta-variant="clean"
-                hidden="hidden"
                 type="button"
               >
                 <span
@@ -23072,7 +23044,8 @@ exports[`src/components/accordion/accordion.component.yml accordion__heading_lev
               </button>
             </h4>
             <div
-              class="accordion__item__panel"
+              class="accordion__item__panel js-accordion__panel"
+              hidden="until-found"
               id="accordion-library-services--library-card--panel"
             >
               <div
@@ -23106,19 +23079,17 @@ exports[`src/components/accordion/accordion.component.yml accordion__heading_lev
               Can I reserve a meeting room?
             </h4>
             <h4
-              class="accordion__item__heading accordion__item__heading--h5 heading"
+              class="accordion__item__heading accordion__item__heading--h5 heading js-accordion__toggle-heading"
               data-heading-style="h5"
-              hidden="hidden"
             >
               <button
                 aria-controls="accordion-library-services--meeting-rooms--panel"
-                aria-expanded="true"
+                aria-expanded="false"
                 class="accordion__item__cta accordion__item__cta--clean cta js-accordion__toggle js-cta"
                 data-cta-close-on-escape="false"
                 data-cta-collapse="until-found"
                 data-cta-expanded="false"
                 data-cta-variant="clean"
-                hidden="hidden"
                 type="button"
               >
                 <span
@@ -23139,7 +23110,8 @@ exports[`src/components/accordion/accordion.component.yml accordion__heading_lev
               </button>
             </h4>
             <div
-              class="accordion__item__panel"
+              class="accordion__item__panel js-accordion__panel"
+              hidden="until-found"
               id="accordion-library-services--meeting-rooms--panel"
             >
               <div
@@ -23174,19 +23146,17 @@ exports[`src/components/accordion/accordion.component.yml accordion__heading_lev
               Where can I return books?
             </h4>
             <h4
-              class="accordion__item__heading accordion__item__heading--h5 heading"
+              class="accordion__item__heading accordion__item__heading--h5 heading js-accordion__toggle-heading"
               data-heading-style="h5"
-              hidden="hidden"
             >
               <button
                 aria-controls="accordion-library-services--returns--panel"
-                aria-expanded="true"
+                aria-expanded="false"
                 class="accordion__item__cta accordion__item__cta--clean cta js-accordion__toggle js-cta"
                 data-cta-close-on-escape="false"
                 data-cta-collapse="until-found"
                 data-cta-expanded="false"
                 data-cta-variant="clean"
-                hidden="hidden"
                 type="button"
               >
                 <span
@@ -23207,7 +23177,8 @@ exports[`src/components/accordion/accordion.component.yml accordion__heading_lev
               </button>
             </h4>
             <div
-              class="accordion__item__panel"
+              class="accordion__item__panel js-accordion__panel"
+              hidden="until-found"
               id="accordion-library-services--returns--panel"
             >
               <div
@@ -23242,19 +23213,17 @@ exports[`src/components/accordion/accordion.component.yml accordion__heading_lev
               Can I renew something I have borrowed?
             </h4>
             <h4
-              class="accordion__item__heading accordion__item__heading--h5 heading"
+              class="accordion__item__heading accordion__item__heading--h5 heading js-accordion__toggle-heading"
               data-heading-style="h5"
-              hidden="hidden"
             >
               <button
                 aria-controls="accordion-library-services--renewals--panel"
-                aria-expanded="true"
+                aria-expanded="false"
                 class="accordion__item__cta accordion__item__cta--clean cta js-accordion__toggle js-cta"
                 data-cta-close-on-escape="false"
                 data-cta-collapse="until-found"
                 data-cta-expanded="false"
                 data-cta-variant="clean"
-                hidden="hidden"
                 type="button"
               >
                 <span
@@ -23275,7 +23244,8 @@ exports[`src/components/accordion/accordion.component.yml accordion__heading_lev
               </button>
             </h4>
             <div
-              class="accordion__item__panel"
+              class="accordion__item__panel js-accordion__panel"
+              hidden="until-found"
               id="accordion-library-services--renewals--panel"
             >
               <div
@@ -23344,19 +23314,17 @@ exports[`src/components/accordion/accordion.component.yml accordion__heading_lev
               How do I get a library card?
             </h5>
             <h5
-              class="accordion__item__heading accordion__item__heading--h5 heading"
+              class="accordion__item__heading accordion__item__heading--h5 heading js-accordion__toggle-heading"
               data-heading-style="h5"
-              hidden="hidden"
             >
               <button
                 aria-controls="accordion-library-services--library-card--panel"
-                aria-expanded="true"
+                aria-expanded="false"
                 class="accordion__item__cta accordion__item__cta--clean cta js-accordion__toggle js-cta"
                 data-cta-close-on-escape="false"
                 data-cta-collapse="until-found"
                 data-cta-expanded="false"
                 data-cta-variant="clean"
-                hidden="hidden"
                 type="button"
               >
                 <span
@@ -23377,7 +23345,8 @@ exports[`src/components/accordion/accordion.component.yml accordion__heading_lev
               </button>
             </h5>
             <div
-              class="accordion__item__panel"
+              class="accordion__item__panel js-accordion__panel"
+              hidden="until-found"
               id="accordion-library-services--library-card--panel"
             >
               <div
@@ -23411,19 +23380,17 @@ exports[`src/components/accordion/accordion.component.yml accordion__heading_lev
               Can I reserve a meeting room?
             </h5>
             <h5
-              class="accordion__item__heading accordion__item__heading--h5 heading"
+              class="accordion__item__heading accordion__item__heading--h5 heading js-accordion__toggle-heading"
               data-heading-style="h5"
-              hidden="hidden"
             >
               <button
                 aria-controls="accordion-library-services--meeting-rooms--panel"
-                aria-expanded="true"
+                aria-expanded="false"
                 class="accordion__item__cta accordion__item__cta--clean cta js-accordion__toggle js-cta"
                 data-cta-close-on-escape="false"
                 data-cta-collapse="until-found"
                 data-cta-expanded="false"
                 data-cta-variant="clean"
-                hidden="hidden"
                 type="button"
               >
                 <span
@@ -23444,7 +23411,8 @@ exports[`src/components/accordion/accordion.component.yml accordion__heading_lev
               </button>
             </h5>
             <div
-              class="accordion__item__panel"
+              class="accordion__item__panel js-accordion__panel"
+              hidden="until-found"
               id="accordion-library-services--meeting-rooms--panel"
             >
               <div
@@ -23479,19 +23447,17 @@ exports[`src/components/accordion/accordion.component.yml accordion__heading_lev
               Where can I return books?
             </h5>
             <h5
-              class="accordion__item__heading accordion__item__heading--h5 heading"
+              class="accordion__item__heading accordion__item__heading--h5 heading js-accordion__toggle-heading"
               data-heading-style="h5"
-              hidden="hidden"
             >
               <button
                 aria-controls="accordion-library-services--returns--panel"
-                aria-expanded="true"
+                aria-expanded="false"
                 class="accordion__item__cta accordion__item__cta--clean cta js-accordion__toggle js-cta"
                 data-cta-close-on-escape="false"
                 data-cta-collapse="until-found"
                 data-cta-expanded="false"
                 data-cta-variant="clean"
-                hidden="hidden"
                 type="button"
               >
                 <span
@@ -23512,7 +23478,8 @@ exports[`src/components/accordion/accordion.component.yml accordion__heading_lev
               </button>
             </h5>
             <div
-              class="accordion__item__panel"
+              class="accordion__item__panel js-accordion__panel"
+              hidden="until-found"
               id="accordion-library-services--returns--panel"
             >
               <div
@@ -23547,19 +23514,17 @@ exports[`src/components/accordion/accordion.component.yml accordion__heading_lev
               Can I renew something I have borrowed?
             </h5>
             <h5
-              class="accordion__item__heading accordion__item__heading--h5 heading"
+              class="accordion__item__heading accordion__item__heading--h5 heading js-accordion__toggle-heading"
               data-heading-style="h5"
-              hidden="hidden"
             >
               <button
                 aria-controls="accordion-library-services--renewals--panel"
-                aria-expanded="true"
+                aria-expanded="false"
                 class="accordion__item__cta accordion__item__cta--clean cta js-accordion__toggle js-cta"
                 data-cta-close-on-escape="false"
                 data-cta-collapse="until-found"
                 data-cta-expanded="false"
                 data-cta-variant="clean"
-                hidden="hidden"
                 type="button"
               >
                 <span
@@ -23580,7 +23545,8 @@ exports[`src/components/accordion/accordion.component.yml accordion__heading_lev
               </button>
             </h5>
             <div
-              class="accordion__item__panel"
+              class="accordion__item__panel js-accordion__panel"
+              hidden="until-found"
               id="accordion-library-services--renewals--panel"
             >
               <div
@@ -23649,19 +23615,17 @@ exports[`src/components/accordion/accordion.component.yml accordion__heading_lev
               How do I get a library card?
             </h6>
             <h6
-              class="accordion__item__heading accordion__item__heading--h5 heading"
+              class="accordion__item__heading accordion__item__heading--h5 heading js-accordion__toggle-heading"
               data-heading-style="h5"
-              hidden="hidden"
             >
               <button
                 aria-controls="accordion-library-services--library-card--panel"
-                aria-expanded="true"
+                aria-expanded="false"
                 class="accordion__item__cta accordion__item__cta--clean cta js-accordion__toggle js-cta"
                 data-cta-close-on-escape="false"
                 data-cta-collapse="until-found"
                 data-cta-expanded="false"
                 data-cta-variant="clean"
-                hidden="hidden"
                 type="button"
               >
                 <span
@@ -23682,7 +23646,8 @@ exports[`src/components/accordion/accordion.component.yml accordion__heading_lev
               </button>
             </h6>
             <div
-              class="accordion__item__panel"
+              class="accordion__item__panel js-accordion__panel"
+              hidden="until-found"
               id="accordion-library-services--library-card--panel"
             >
               <div
@@ -23716,19 +23681,17 @@ exports[`src/components/accordion/accordion.component.yml accordion__heading_lev
               Can I reserve a meeting room?
             </h6>
             <h6
-              class="accordion__item__heading accordion__item__heading--h5 heading"
+              class="accordion__item__heading accordion__item__heading--h5 heading js-accordion__toggle-heading"
               data-heading-style="h5"
-              hidden="hidden"
             >
               <button
                 aria-controls="accordion-library-services--meeting-rooms--panel"
-                aria-expanded="true"
+                aria-expanded="false"
                 class="accordion__item__cta accordion__item__cta--clean cta js-accordion__toggle js-cta"
                 data-cta-close-on-escape="false"
                 data-cta-collapse="until-found"
                 data-cta-expanded="false"
                 data-cta-variant="clean"
-                hidden="hidden"
                 type="button"
               >
                 <span
@@ -23749,7 +23712,8 @@ exports[`src/components/accordion/accordion.component.yml accordion__heading_lev
               </button>
             </h6>
             <div
-              class="accordion__item__panel"
+              class="accordion__item__panel js-accordion__panel"
+              hidden="until-found"
               id="accordion-library-services--meeting-rooms--panel"
             >
               <div
@@ -23784,19 +23748,17 @@ exports[`src/components/accordion/accordion.component.yml accordion__heading_lev
               Where can I return books?
             </h6>
             <h6
-              class="accordion__item__heading accordion__item__heading--h5 heading"
+              class="accordion__item__heading accordion__item__heading--h5 heading js-accordion__toggle-heading"
               data-heading-style="h5"
-              hidden="hidden"
             >
               <button
                 aria-controls="accordion-library-services--returns--panel"
-                aria-expanded="true"
+                aria-expanded="false"
                 class="accordion__item__cta accordion__item__cta--clean cta js-accordion__toggle js-cta"
                 data-cta-close-on-escape="false"
                 data-cta-collapse="until-found"
                 data-cta-expanded="false"
                 data-cta-variant="clean"
-                hidden="hidden"
                 type="button"
               >
                 <span
@@ -23817,7 +23779,8 @@ exports[`src/components/accordion/accordion.component.yml accordion__heading_lev
               </button>
             </h6>
             <div
-              class="accordion__item__panel"
+              class="accordion__item__panel js-accordion__panel"
+              hidden="until-found"
               id="accordion-library-services--returns--panel"
             >
               <div
@@ -23852,19 +23815,17 @@ exports[`src/components/accordion/accordion.component.yml accordion__heading_lev
               Can I renew something I have borrowed?
             </h6>
             <h6
-              class="accordion__item__heading accordion__item__heading--h5 heading"
+              class="accordion__item__heading accordion__item__heading--h5 heading js-accordion__toggle-heading"
               data-heading-style="h5"
-              hidden="hidden"
             >
               <button
                 aria-controls="accordion-library-services--renewals--panel"
-                aria-expanded="true"
+                aria-expanded="false"
                 class="accordion__item__cta accordion__item__cta--clean cta js-accordion__toggle js-cta"
                 data-cta-close-on-escape="false"
                 data-cta-collapse="until-found"
                 data-cta-expanded="false"
                 data-cta-variant="clean"
-                hidden="hidden"
                 type="button"
               >
                 <span
@@ -23885,7 +23846,8 @@ exports[`src/components/accordion/accordion.component.yml accordion__heading_lev
               </button>
             </h6>
             <div
-              class="accordion__item__panel"
+              class="accordion__item__panel js-accordion__panel"
+              hidden="until-found"
               id="accordion-library-services--renewals--panel"
             >
               <div
@@ -23954,19 +23916,17 @@ exports[`src/components/accordion/accordion.component.yml accordion__heading_lev
               How do I get a library card?
             </h6>
             <h6
-              class="accordion__item__heading accordion__item__heading--h5 heading"
+              class="accordion__item__heading accordion__item__heading--h5 heading js-accordion__toggle-heading"
               data-heading-style="h5"
-              hidden="hidden"
             >
               <button
                 aria-controls="accordion-library-services--library-card--panel"
-                aria-expanded="true"
+                aria-expanded="false"
                 class="accordion__item__cta accordion__item__cta--clean cta js-accordion__toggle js-cta"
                 data-cta-close-on-escape="false"
                 data-cta-collapse="until-found"
                 data-cta-expanded="false"
                 data-cta-variant="clean"
-                hidden="hidden"
                 type="button"
               >
                 <span
@@ -23987,7 +23947,8 @@ exports[`src/components/accordion/accordion.component.yml accordion__heading_lev
               </button>
             </h6>
             <div
-              class="accordion__item__panel"
+              class="accordion__item__panel js-accordion__panel"
+              hidden="until-found"
               id="accordion-library-services--library-card--panel"
             >
               <div
@@ -24021,19 +23982,17 @@ exports[`src/components/accordion/accordion.component.yml accordion__heading_lev
               Can I reserve a meeting room?
             </h6>
             <h6
-              class="accordion__item__heading accordion__item__heading--h5 heading"
+              class="accordion__item__heading accordion__item__heading--h5 heading js-accordion__toggle-heading"
               data-heading-style="h5"
-              hidden="hidden"
             >
               <button
                 aria-controls="accordion-library-services--meeting-rooms--panel"
-                aria-expanded="true"
+                aria-expanded="false"
                 class="accordion__item__cta accordion__item__cta--clean cta js-accordion__toggle js-cta"
                 data-cta-close-on-escape="false"
                 data-cta-collapse="until-found"
                 data-cta-expanded="false"
                 data-cta-variant="clean"
-                hidden="hidden"
                 type="button"
               >
                 <span
@@ -24054,7 +24013,8 @@ exports[`src/components/accordion/accordion.component.yml accordion__heading_lev
               </button>
             </h6>
             <div
-              class="accordion__item__panel"
+              class="accordion__item__panel js-accordion__panel"
+              hidden="until-found"
               id="accordion-library-services--meeting-rooms--panel"
             >
               <div
@@ -24089,19 +24049,17 @@ exports[`src/components/accordion/accordion.component.yml accordion__heading_lev
               Where can I return books?
             </h6>
             <h6
-              class="accordion__item__heading accordion__item__heading--h5 heading"
+              class="accordion__item__heading accordion__item__heading--h5 heading js-accordion__toggle-heading"
               data-heading-style="h5"
-              hidden="hidden"
             >
               <button
                 aria-controls="accordion-library-services--returns--panel"
-                aria-expanded="true"
+                aria-expanded="false"
                 class="accordion__item__cta accordion__item__cta--clean cta js-accordion__toggle js-cta"
                 data-cta-close-on-escape="false"
                 data-cta-collapse="until-found"
                 data-cta-expanded="false"
                 data-cta-variant="clean"
-                hidden="hidden"
                 type="button"
               >
                 <span
@@ -24122,7 +24080,8 @@ exports[`src/components/accordion/accordion.component.yml accordion__heading_lev
               </button>
             </h6>
             <div
-              class="accordion__item__panel"
+              class="accordion__item__panel js-accordion__panel"
+              hidden="until-found"
               id="accordion-library-services--returns--panel"
             >
               <div
@@ -24157,19 +24116,17 @@ exports[`src/components/accordion/accordion.component.yml accordion__heading_lev
               Can I renew something I have borrowed?
             </h6>
             <h6
-              class="accordion__item__heading accordion__item__heading--h5 heading"
+              class="accordion__item__heading accordion__item__heading--h5 heading js-accordion__toggle-heading"
               data-heading-style="h5"
-              hidden="hidden"
             >
               <button
                 aria-controls="accordion-library-services--renewals--panel"
-                aria-expanded="true"
+                aria-expanded="false"
                 class="accordion__item__cta accordion__item__cta--clean cta js-accordion__toggle js-cta"
                 data-cta-close-on-escape="false"
                 data-cta-collapse="until-found"
                 data-cta-expanded="false"
                 data-cta-variant="clean"
-                hidden="hidden"
                 type="button"
               >
                 <span
@@ -24190,7 +24147,8 @@ exports[`src/components/accordion/accordion.component.yml accordion__heading_lev
               </button>
             </h6>
             <div
-              class="accordion__item__panel"
+              class="accordion__item__panel js-accordion__panel"
+              hidden="until-found"
               id="accordion-library-services--renewals--panel"
             >
               <div
@@ -24259,19 +24217,17 @@ exports[`src/components/accordion/accordion.component.yml accordion__heading_lev
               How do I get a library card?
             </h3>
             <h3
-              class="accordion__item__heading accordion__item__heading--h5 heading"
+              class="accordion__item__heading accordion__item__heading--h5 heading js-accordion__toggle-heading"
               data-heading-style="h5"
-              hidden="hidden"
             >
               <button
                 aria-controls="accordion-library-services--library-card--panel"
-                aria-expanded="true"
+                aria-expanded="false"
                 class="accordion__item__cta accordion__item__cta--clean cta js-accordion__toggle js-cta"
                 data-cta-close-on-escape="false"
                 data-cta-collapse="until-found"
                 data-cta-expanded="false"
                 data-cta-variant="clean"
-                hidden="hidden"
                 type="button"
               >
                 <span
@@ -24292,7 +24248,8 @@ exports[`src/components/accordion/accordion.component.yml accordion__heading_lev
               </button>
             </h3>
             <div
-              class="accordion__item__panel"
+              class="accordion__item__panel js-accordion__panel"
+              hidden="until-found"
               id="accordion-library-services--library-card--panel"
             >
               <div
@@ -24326,19 +24283,17 @@ exports[`src/components/accordion/accordion.component.yml accordion__heading_lev
               Can I reserve a meeting room?
             </h3>
             <h3
-              class="accordion__item__heading accordion__item__heading--h5 heading"
+              class="accordion__item__heading accordion__item__heading--h5 heading js-accordion__toggle-heading"
               data-heading-style="h5"
-              hidden="hidden"
             >
               <button
                 aria-controls="accordion-library-services--meeting-rooms--panel"
-                aria-expanded="true"
+                aria-expanded="false"
                 class="accordion__item__cta accordion__item__cta--clean cta js-accordion__toggle js-cta"
                 data-cta-close-on-escape="false"
                 data-cta-collapse="until-found"
                 data-cta-expanded="false"
                 data-cta-variant="clean"
-                hidden="hidden"
                 type="button"
               >
                 <span
@@ -24359,7 +24314,8 @@ exports[`src/components/accordion/accordion.component.yml accordion__heading_lev
               </button>
             </h3>
             <div
-              class="accordion__item__panel"
+              class="accordion__item__panel js-accordion__panel"
+              hidden="until-found"
               id="accordion-library-services--meeting-rooms--panel"
             >
               <div
@@ -24394,19 +24350,17 @@ exports[`src/components/accordion/accordion.component.yml accordion__heading_lev
               Where can I return books?
             </h3>
             <h3
-              class="accordion__item__heading accordion__item__heading--h5 heading"
+              class="accordion__item__heading accordion__item__heading--h5 heading js-accordion__toggle-heading"
               data-heading-style="h5"
-              hidden="hidden"
             >
               <button
                 aria-controls="accordion-library-services--returns--panel"
-                aria-expanded="true"
+                aria-expanded="false"
                 class="accordion__item__cta accordion__item__cta--clean cta js-accordion__toggle js-cta"
                 data-cta-close-on-escape="false"
                 data-cta-collapse="until-found"
                 data-cta-expanded="false"
                 data-cta-variant="clean"
-                hidden="hidden"
                 type="button"
               >
                 <span
@@ -24427,7 +24381,8 @@ exports[`src/components/accordion/accordion.component.yml accordion__heading_lev
               </button>
             </h3>
             <div
-              class="accordion__item__panel"
+              class="accordion__item__panel js-accordion__panel"
+              hidden="until-found"
               id="accordion-library-services--returns--panel"
             >
               <div
@@ -24462,19 +24417,17 @@ exports[`src/components/accordion/accordion.component.yml accordion__heading_lev
               Can I renew something I have borrowed?
             </h3>
             <h3
-              class="accordion__item__heading accordion__item__heading--h5 heading"
+              class="accordion__item__heading accordion__item__heading--h5 heading js-accordion__toggle-heading"
               data-heading-style="h5"
-              hidden="hidden"
             >
               <button
                 aria-controls="accordion-library-services--renewals--panel"
-                aria-expanded="true"
+                aria-expanded="false"
                 class="accordion__item__cta accordion__item__cta--clean cta js-accordion__toggle js-cta"
                 data-cta-close-on-escape="false"
                 data-cta-collapse="until-found"
                 data-cta-expanded="false"
                 data-cta-variant="clean"
-                hidden="hidden"
                 type="button"
               >
                 <span
@@ -24495,7 +24448,8 @@ exports[`src/components/accordion/accordion.component.yml accordion__heading_lev
               </button>
             </h3>
             <div
-              class="accordion__item__panel"
+              class="accordion__item__panel js-accordion__panel"
+              hidden="until-found"
               id="accordion-library-services--renewals--panel"
             >
               <div
@@ -24564,19 +24518,17 @@ exports[`src/components/accordion/accordion.component.yml accordion__item__headi
               How do I get a library card?
             </h2>
             <h2
-              class="accordion__item__heading accordion__item__heading--h5 heading"
+              class="accordion__item__heading accordion__item__heading--h5 heading js-accordion__toggle-heading"
               data-heading-style="h5"
-              hidden="hidden"
             >
               <button
                 aria-controls="accordion-library-services--library-card--panel"
-                aria-expanded="true"
+                aria-expanded="false"
                 class="accordion__item__cta accordion__item__cta--clean cta js-accordion__toggle js-cta"
                 data-cta-close-on-escape="false"
                 data-cta-collapse="until-found"
                 data-cta-expanded="false"
                 data-cta-variant="clean"
-                hidden="hidden"
                 type="button"
               >
                 <span
@@ -24597,7 +24549,8 @@ exports[`src/components/accordion/accordion.component.yml accordion__item__headi
               </button>
             </h2>
             <div
-              class="accordion__item__panel"
+              class="accordion__item__panel js-accordion__panel"
+              hidden="until-found"
               id="accordion-library-services--library-card--panel"
             >
               <div
@@ -24631,19 +24584,17 @@ exports[`src/components/accordion/accordion.component.yml accordion__item__headi
               Can I reserve a meeting room?
             </h2>
             <h2
-              class="accordion__item__heading accordion__item__heading--h5 heading"
+              class="accordion__item__heading accordion__item__heading--h5 heading js-accordion__toggle-heading"
               data-heading-style="h5"
-              hidden="hidden"
             >
               <button
                 aria-controls="accordion-library-services--meeting-rooms--panel"
-                aria-expanded="true"
+                aria-expanded="false"
                 class="accordion__item__cta accordion__item__cta--clean cta js-accordion__toggle js-cta"
                 data-cta-close-on-escape="false"
                 data-cta-collapse="until-found"
                 data-cta-expanded="false"
                 data-cta-variant="clean"
-                hidden="hidden"
                 type="button"
               >
                 <span
@@ -24664,7 +24615,8 @@ exports[`src/components/accordion/accordion.component.yml accordion__item__headi
               </button>
             </h2>
             <div
-              class="accordion__item__panel"
+              class="accordion__item__panel js-accordion__panel"
+              hidden="until-found"
               id="accordion-library-services--meeting-rooms--panel"
             >
               <div
@@ -24699,19 +24651,17 @@ exports[`src/components/accordion/accordion.component.yml accordion__item__headi
               Where can I return books?
             </h2>
             <h2
-              class="accordion__item__heading accordion__item__heading--h5 heading"
+              class="accordion__item__heading accordion__item__heading--h5 heading js-accordion__toggle-heading"
               data-heading-style="h5"
-              hidden="hidden"
             >
               <button
                 aria-controls="accordion-library-services--returns--panel"
-                aria-expanded="true"
+                aria-expanded="false"
                 class="accordion__item__cta accordion__item__cta--clean cta js-accordion__toggle js-cta"
                 data-cta-close-on-escape="false"
                 data-cta-collapse="until-found"
                 data-cta-expanded="false"
                 data-cta-variant="clean"
-                hidden="hidden"
                 type="button"
               >
                 <span
@@ -24732,7 +24682,8 @@ exports[`src/components/accordion/accordion.component.yml accordion__item__headi
               </button>
             </h2>
             <div
-              class="accordion__item__panel"
+              class="accordion__item__panel js-accordion__panel"
+              hidden="until-found"
               id="accordion-library-services--returns--panel"
             >
               <div
@@ -24767,19 +24718,17 @@ exports[`src/components/accordion/accordion.component.yml accordion__item__headi
               Can I renew something I have borrowed?
             </h2>
             <h2
-              class="accordion__item__heading accordion__item__heading--h5 heading"
+              class="accordion__item__heading accordion__item__heading--h5 heading js-accordion__toggle-heading"
               data-heading-style="h5"
-              hidden="hidden"
             >
               <button
                 aria-controls="accordion-library-services--renewals--panel"
-                aria-expanded="true"
+                aria-expanded="false"
                 class="accordion__item__cta accordion__item__cta--clean cta js-accordion__toggle js-cta"
                 data-cta-close-on-escape="false"
                 data-cta-collapse="until-found"
                 data-cta-expanded="false"
                 data-cta-variant="clean"
-                hidden="hidden"
                 type="button"
               >
                 <span
@@ -24800,7 +24749,8 @@ exports[`src/components/accordion/accordion.component.yml accordion__item__headi
               </button>
             </h2>
             <div
-              class="accordion__item__panel"
+              class="accordion__item__panel js-accordion__panel"
+              hidden="until-found"
               id="accordion-library-services--renewals--panel"
             >
               <div
@@ -24869,19 +24819,17 @@ exports[`src/components/accordion/accordion.component.yml accordion__item__headi
               How do I get a library card?
             </h3>
             <h3
-              class="accordion__item__heading accordion__item__heading--h5 heading"
+              class="accordion__item__heading accordion__item__heading--h5 heading js-accordion__toggle-heading"
               data-heading-style="h5"
-              hidden="hidden"
             >
               <button
                 aria-controls="accordion-library-services--library-card--panel"
-                aria-expanded="true"
+                aria-expanded="false"
                 class="accordion__item__cta accordion__item__cta--clean cta js-accordion__toggle js-cta"
                 data-cta-close-on-escape="false"
                 data-cta-collapse="until-found"
                 data-cta-expanded="false"
                 data-cta-variant="clean"
-                hidden="hidden"
                 type="button"
               >
                 <span
@@ -24902,7 +24850,8 @@ exports[`src/components/accordion/accordion.component.yml accordion__item__headi
               </button>
             </h3>
             <div
-              class="accordion__item__panel"
+              class="accordion__item__panel js-accordion__panel"
+              hidden="until-found"
               id="accordion-library-services--library-card--panel"
             >
               <div
@@ -24936,19 +24885,17 @@ exports[`src/components/accordion/accordion.component.yml accordion__item__headi
               Can I reserve a meeting room?
             </h3>
             <h3
-              class="accordion__item__heading accordion__item__heading--h5 heading"
+              class="accordion__item__heading accordion__item__heading--h5 heading js-accordion__toggle-heading"
               data-heading-style="h5"
-              hidden="hidden"
             >
               <button
                 aria-controls="accordion-library-services--meeting-rooms--panel"
-                aria-expanded="true"
+                aria-expanded="false"
                 class="accordion__item__cta accordion__item__cta--clean cta js-accordion__toggle js-cta"
                 data-cta-close-on-escape="false"
                 data-cta-collapse="until-found"
                 data-cta-expanded="false"
                 data-cta-variant="clean"
-                hidden="hidden"
                 type="button"
               >
                 <span
@@ -24969,7 +24916,8 @@ exports[`src/components/accordion/accordion.component.yml accordion__item__headi
               </button>
             </h3>
             <div
-              class="accordion__item__panel"
+              class="accordion__item__panel js-accordion__panel"
+              hidden="until-found"
               id="accordion-library-services--meeting-rooms--panel"
             >
               <div
@@ -25004,19 +24952,17 @@ exports[`src/components/accordion/accordion.component.yml accordion__item__headi
               Where can I return books?
             </h3>
             <h3
-              class="accordion__item__heading accordion__item__heading--h5 heading"
+              class="accordion__item__heading accordion__item__heading--h5 heading js-accordion__toggle-heading"
               data-heading-style="h5"
-              hidden="hidden"
             >
               <button
                 aria-controls="accordion-library-services--returns--panel"
-                aria-expanded="true"
+                aria-expanded="false"
                 class="accordion__item__cta accordion__item__cta--clean cta js-accordion__toggle js-cta"
                 data-cta-close-on-escape="false"
                 data-cta-collapse="until-found"
                 data-cta-expanded="false"
                 data-cta-variant="clean"
-                hidden="hidden"
                 type="button"
               >
                 <span
@@ -25037,7 +24983,8 @@ exports[`src/components/accordion/accordion.component.yml accordion__item__headi
               </button>
             </h3>
             <div
-              class="accordion__item__panel"
+              class="accordion__item__panel js-accordion__panel"
+              hidden="until-found"
               id="accordion-library-services--returns--panel"
             >
               <div
@@ -25072,19 +25019,17 @@ exports[`src/components/accordion/accordion.component.yml accordion__item__headi
               Can I renew something I have borrowed?
             </h3>
             <h3
-              class="accordion__item__heading accordion__item__heading--h5 heading"
+              class="accordion__item__heading accordion__item__heading--h5 heading js-accordion__toggle-heading"
               data-heading-style="h5"
-              hidden="hidden"
             >
               <button
                 aria-controls="accordion-library-services--renewals--panel"
-                aria-expanded="true"
+                aria-expanded="false"
                 class="accordion__item__cta accordion__item__cta--clean cta js-accordion__toggle js-cta"
                 data-cta-close-on-escape="false"
                 data-cta-collapse="until-found"
                 data-cta-expanded="false"
                 data-cta-variant="clean"
-                hidden="hidden"
                 type="button"
               >
                 <span
@@ -25105,7 +25050,8 @@ exports[`src/components/accordion/accordion.component.yml accordion__item__headi
               </button>
             </h3>
             <div
-              class="accordion__item__panel"
+              class="accordion__item__panel js-accordion__panel"
+              hidden="until-found"
               id="accordion-library-services--renewals--panel"
             >
               <div
@@ -25174,19 +25120,17 @@ exports[`src/components/accordion/accordion.component.yml accordion__item__headi
               How do I get a library card?
             </h4>
             <h4
-              class="accordion__item__heading accordion__item__heading--h5 heading"
+              class="accordion__item__heading accordion__item__heading--h5 heading js-accordion__toggle-heading"
               data-heading-style="h5"
-              hidden="hidden"
             >
               <button
                 aria-controls="accordion-library-services--library-card--panel"
-                aria-expanded="true"
+                aria-expanded="false"
                 class="accordion__item__cta accordion__item__cta--clean cta js-accordion__toggle js-cta"
                 data-cta-close-on-escape="false"
                 data-cta-collapse="until-found"
                 data-cta-expanded="false"
                 data-cta-variant="clean"
-                hidden="hidden"
                 type="button"
               >
                 <span
@@ -25207,7 +25151,8 @@ exports[`src/components/accordion/accordion.component.yml accordion__item__headi
               </button>
             </h4>
             <div
-              class="accordion__item__panel"
+              class="accordion__item__panel js-accordion__panel"
+              hidden="until-found"
               id="accordion-library-services--library-card--panel"
             >
               <div
@@ -25241,19 +25186,17 @@ exports[`src/components/accordion/accordion.component.yml accordion__item__headi
               Can I reserve a meeting room?
             </h4>
             <h4
-              class="accordion__item__heading accordion__item__heading--h5 heading"
+              class="accordion__item__heading accordion__item__heading--h5 heading js-accordion__toggle-heading"
               data-heading-style="h5"
-              hidden="hidden"
             >
               <button
                 aria-controls="accordion-library-services--meeting-rooms--panel"
-                aria-expanded="true"
+                aria-expanded="false"
                 class="accordion__item__cta accordion__item__cta--clean cta js-accordion__toggle js-cta"
                 data-cta-close-on-escape="false"
                 data-cta-collapse="until-found"
                 data-cta-expanded="false"
                 data-cta-variant="clean"
-                hidden="hidden"
                 type="button"
               >
                 <span
@@ -25274,7 +25217,8 @@ exports[`src/components/accordion/accordion.component.yml accordion__item__headi
               </button>
             </h4>
             <div
-              class="accordion__item__panel"
+              class="accordion__item__panel js-accordion__panel"
+              hidden="until-found"
               id="accordion-library-services--meeting-rooms--panel"
             >
               <div
@@ -25309,19 +25253,17 @@ exports[`src/components/accordion/accordion.component.yml accordion__item__headi
               Where can I return books?
             </h4>
             <h4
-              class="accordion__item__heading accordion__item__heading--h5 heading"
+              class="accordion__item__heading accordion__item__heading--h5 heading js-accordion__toggle-heading"
               data-heading-style="h5"
-              hidden="hidden"
             >
               <button
                 aria-controls="accordion-library-services--returns--panel"
-                aria-expanded="true"
+                aria-expanded="false"
                 class="accordion__item__cta accordion__item__cta--clean cta js-accordion__toggle js-cta"
                 data-cta-close-on-escape="false"
                 data-cta-collapse="until-found"
                 data-cta-expanded="false"
                 data-cta-variant="clean"
-                hidden="hidden"
                 type="button"
               >
                 <span
@@ -25342,7 +25284,8 @@ exports[`src/components/accordion/accordion.component.yml accordion__item__headi
               </button>
             </h4>
             <div
-              class="accordion__item__panel"
+              class="accordion__item__panel js-accordion__panel"
+              hidden="until-found"
               id="accordion-library-services--returns--panel"
             >
               <div
@@ -25377,19 +25320,17 @@ exports[`src/components/accordion/accordion.component.yml accordion__item__headi
               Can I renew something I have borrowed?
             </h4>
             <h4
-              class="accordion__item__heading accordion__item__heading--h5 heading"
+              class="accordion__item__heading accordion__item__heading--h5 heading js-accordion__toggle-heading"
               data-heading-style="h5"
-              hidden="hidden"
             >
               <button
                 aria-controls="accordion-library-services--renewals--panel"
-                aria-expanded="true"
+                aria-expanded="false"
                 class="accordion__item__cta accordion__item__cta--clean cta js-accordion__toggle js-cta"
                 data-cta-close-on-escape="false"
                 data-cta-collapse="until-found"
                 data-cta-expanded="false"
                 data-cta-variant="clean"
-                hidden="hidden"
                 type="button"
               >
                 <span
@@ -25410,7 +25351,8 @@ exports[`src/components/accordion/accordion.component.yml accordion__item__headi
               </button>
             </h4>
             <div
-              class="accordion__item__panel"
+              class="accordion__item__panel js-accordion__panel"
+              hidden="until-found"
               id="accordion-library-services--renewals--panel"
             >
               <div
@@ -25479,19 +25421,17 @@ exports[`src/components/accordion/accordion.component.yml accordion__item__headi
               How do I get a library card?
             </h5>
             <h5
-              class="accordion__item__heading accordion__item__heading--h5 heading"
+              class="accordion__item__heading accordion__item__heading--h5 heading js-accordion__toggle-heading"
               data-heading-style="h5"
-              hidden="hidden"
             >
               <button
                 aria-controls="accordion-library-services--library-card--panel"
-                aria-expanded="true"
+                aria-expanded="false"
                 class="accordion__item__cta accordion__item__cta--clean cta js-accordion__toggle js-cta"
                 data-cta-close-on-escape="false"
                 data-cta-collapse="until-found"
                 data-cta-expanded="false"
                 data-cta-variant="clean"
-                hidden="hidden"
                 type="button"
               >
                 <span
@@ -25512,7 +25452,8 @@ exports[`src/components/accordion/accordion.component.yml accordion__item__headi
               </button>
             </h5>
             <div
-              class="accordion__item__panel"
+              class="accordion__item__panel js-accordion__panel"
+              hidden="until-found"
               id="accordion-library-services--library-card--panel"
             >
               <div
@@ -25546,19 +25487,17 @@ exports[`src/components/accordion/accordion.component.yml accordion__item__headi
               Can I reserve a meeting room?
             </h5>
             <h5
-              class="accordion__item__heading accordion__item__heading--h5 heading"
+              class="accordion__item__heading accordion__item__heading--h5 heading js-accordion__toggle-heading"
               data-heading-style="h5"
-              hidden="hidden"
             >
               <button
                 aria-controls="accordion-library-services--meeting-rooms--panel"
-                aria-expanded="true"
+                aria-expanded="false"
                 class="accordion__item__cta accordion__item__cta--clean cta js-accordion__toggle js-cta"
                 data-cta-close-on-escape="false"
                 data-cta-collapse="until-found"
                 data-cta-expanded="false"
                 data-cta-variant="clean"
-                hidden="hidden"
                 type="button"
               >
                 <span
@@ -25579,7 +25518,8 @@ exports[`src/components/accordion/accordion.component.yml accordion__item__headi
               </button>
             </h5>
             <div
-              class="accordion__item__panel"
+              class="accordion__item__panel js-accordion__panel"
+              hidden="until-found"
               id="accordion-library-services--meeting-rooms--panel"
             >
               <div
@@ -25614,19 +25554,17 @@ exports[`src/components/accordion/accordion.component.yml accordion__item__headi
               Where can I return books?
             </h5>
             <h5
-              class="accordion__item__heading accordion__item__heading--h5 heading"
+              class="accordion__item__heading accordion__item__heading--h5 heading js-accordion__toggle-heading"
               data-heading-style="h5"
-              hidden="hidden"
             >
               <button
                 aria-controls="accordion-library-services--returns--panel"
-                aria-expanded="true"
+                aria-expanded="false"
                 class="accordion__item__cta accordion__item__cta--clean cta js-accordion__toggle js-cta"
                 data-cta-close-on-escape="false"
                 data-cta-collapse="until-found"
                 data-cta-expanded="false"
                 data-cta-variant="clean"
-                hidden="hidden"
                 type="button"
               >
                 <span
@@ -25647,7 +25585,8 @@ exports[`src/components/accordion/accordion.component.yml accordion__item__headi
               </button>
             </h5>
             <div
-              class="accordion__item__panel"
+              class="accordion__item__panel js-accordion__panel"
+              hidden="until-found"
               id="accordion-library-services--returns--panel"
             >
               <div
@@ -25682,19 +25621,17 @@ exports[`src/components/accordion/accordion.component.yml accordion__item__headi
               Can I renew something I have borrowed?
             </h5>
             <h5
-              class="accordion__item__heading accordion__item__heading--h5 heading"
+              class="accordion__item__heading accordion__item__heading--h5 heading js-accordion__toggle-heading"
               data-heading-style="h5"
-              hidden="hidden"
             >
               <button
                 aria-controls="accordion-library-services--renewals--panel"
-                aria-expanded="true"
+                aria-expanded="false"
                 class="accordion__item__cta accordion__item__cta--clean cta js-accordion__toggle js-cta"
                 data-cta-close-on-escape="false"
                 data-cta-collapse="until-found"
                 data-cta-expanded="false"
                 data-cta-variant="clean"
-                hidden="hidden"
                 type="button"
               >
                 <span
@@ -25715,7 +25652,8 @@ exports[`src/components/accordion/accordion.component.yml accordion__item__headi
               </button>
             </h5>
             <div
-              class="accordion__item__panel"
+              class="accordion__item__panel js-accordion__panel"
+              hidden="until-found"
               id="accordion-library-services--renewals--panel"
             >
               <div
@@ -25784,19 +25722,17 @@ exports[`src/components/accordion/accordion.component.yml accordion__item__headi
               How do I get a library card?
             </h6>
             <h6
-              class="accordion__item__heading accordion__item__heading--h5 heading"
+              class="accordion__item__heading accordion__item__heading--h5 heading js-accordion__toggle-heading"
               data-heading-style="h5"
-              hidden="hidden"
             >
               <button
                 aria-controls="accordion-library-services--library-card--panel"
-                aria-expanded="true"
+                aria-expanded="false"
                 class="accordion__item__cta accordion__item__cta--clean cta js-accordion__toggle js-cta"
                 data-cta-close-on-escape="false"
                 data-cta-collapse="until-found"
                 data-cta-expanded="false"
                 data-cta-variant="clean"
-                hidden="hidden"
                 type="button"
               >
                 <span
@@ -25817,7 +25753,8 @@ exports[`src/components/accordion/accordion.component.yml accordion__item__headi
               </button>
             </h6>
             <div
-              class="accordion__item__panel"
+              class="accordion__item__panel js-accordion__panel"
+              hidden="until-found"
               id="accordion-library-services--library-card--panel"
             >
               <div
@@ -25851,19 +25788,17 @@ exports[`src/components/accordion/accordion.component.yml accordion__item__headi
               Can I reserve a meeting room?
             </h6>
             <h6
-              class="accordion__item__heading accordion__item__heading--h5 heading"
+              class="accordion__item__heading accordion__item__heading--h5 heading js-accordion__toggle-heading"
               data-heading-style="h5"
-              hidden="hidden"
             >
               <button
                 aria-controls="accordion-library-services--meeting-rooms--panel"
-                aria-expanded="true"
+                aria-expanded="false"
                 class="accordion__item__cta accordion__item__cta--clean cta js-accordion__toggle js-cta"
                 data-cta-close-on-escape="false"
                 data-cta-collapse="until-found"
                 data-cta-expanded="false"
                 data-cta-variant="clean"
-                hidden="hidden"
                 type="button"
               >
                 <span
@@ -25884,7 +25819,8 @@ exports[`src/components/accordion/accordion.component.yml accordion__item__headi
               </button>
             </h6>
             <div
-              class="accordion__item__panel"
+              class="accordion__item__panel js-accordion__panel"
+              hidden="until-found"
               id="accordion-library-services--meeting-rooms--panel"
             >
               <div
@@ -25919,19 +25855,17 @@ exports[`src/components/accordion/accordion.component.yml accordion__item__headi
               Where can I return books?
             </h6>
             <h6
-              class="accordion__item__heading accordion__item__heading--h5 heading"
+              class="accordion__item__heading accordion__item__heading--h5 heading js-accordion__toggle-heading"
               data-heading-style="h5"
-              hidden="hidden"
             >
               <button
                 aria-controls="accordion-library-services--returns--panel"
-                aria-expanded="true"
+                aria-expanded="false"
                 class="accordion__item__cta accordion__item__cta--clean cta js-accordion__toggle js-cta"
                 data-cta-close-on-escape="false"
                 data-cta-collapse="until-found"
                 data-cta-expanded="false"
                 data-cta-variant="clean"
-                hidden="hidden"
                 type="button"
               >
                 <span
@@ -25952,7 +25886,8 @@ exports[`src/components/accordion/accordion.component.yml accordion__item__headi
               </button>
             </h6>
             <div
-              class="accordion__item__panel"
+              class="accordion__item__panel js-accordion__panel"
+              hidden="until-found"
               id="accordion-library-services--returns--panel"
             >
               <div
@@ -25987,19 +25922,17 @@ exports[`src/components/accordion/accordion.component.yml accordion__item__headi
               Can I renew something I have borrowed?
             </h6>
             <h6
-              class="accordion__item__heading accordion__item__heading--h5 heading"
+              class="accordion__item__heading accordion__item__heading--h5 heading js-accordion__toggle-heading"
               data-heading-style="h5"
-              hidden="hidden"
             >
               <button
                 aria-controls="accordion-library-services--renewals--panel"
-                aria-expanded="true"
+                aria-expanded="false"
                 class="accordion__item__cta accordion__item__cta--clean cta js-accordion__toggle js-cta"
                 data-cta-close-on-escape="false"
                 data-cta-collapse="until-found"
                 data-cta-expanded="false"
                 data-cta-variant="clean"
-                hidden="hidden"
                 type="button"
               >
                 <span
@@ -26020,7 +25953,8 @@ exports[`src/components/accordion/accordion.component.yml accordion__item__headi
               </button>
             </h6>
             <div
-              class="accordion__item__panel"
+              class="accordion__item__panel js-accordion__panel"
+              hidden="until-found"
               id="accordion-library-services--renewals--panel"
             >
               <div
@@ -26089,19 +26023,17 @@ exports[`src/components/accordion/accordion.component.yml accordion__item__headi
               How do I get a library card?
             </h3>
             <h3
-              class="accordion__item__heading accordion__item__heading--h5 heading"
+              class="accordion__item__heading accordion__item__heading--h5 heading js-accordion__toggle-heading"
               data-heading-style="h5"
-              hidden="hidden"
             >
               <button
                 aria-controls="accordion-library-services--library-card--panel"
-                aria-expanded="true"
+                aria-expanded="false"
                 class="accordion__item__cta accordion__item__cta--clean cta js-accordion__toggle js-cta"
                 data-cta-close-on-escape="false"
                 data-cta-collapse="until-found"
                 data-cta-expanded="false"
                 data-cta-variant="clean"
-                hidden="hidden"
                 type="button"
               >
                 <span
@@ -26122,7 +26054,8 @@ exports[`src/components/accordion/accordion.component.yml accordion__item__headi
               </button>
             </h3>
             <div
-              class="accordion__item__panel"
+              class="accordion__item__panel js-accordion__panel"
+              hidden="until-found"
               id="accordion-library-services--library-card--panel"
             >
               <div
@@ -26156,19 +26089,17 @@ exports[`src/components/accordion/accordion.component.yml accordion__item__headi
               Can I reserve a meeting room?
             </h3>
             <h3
-              class="accordion__item__heading accordion__item__heading--h5 heading"
+              class="accordion__item__heading accordion__item__heading--h5 heading js-accordion__toggle-heading"
               data-heading-style="h5"
-              hidden="hidden"
             >
               <button
                 aria-controls="accordion-library-services--meeting-rooms--panel"
-                aria-expanded="true"
+                aria-expanded="false"
                 class="accordion__item__cta accordion__item__cta--clean cta js-accordion__toggle js-cta"
                 data-cta-close-on-escape="false"
                 data-cta-collapse="until-found"
                 data-cta-expanded="false"
                 data-cta-variant="clean"
-                hidden="hidden"
                 type="button"
               >
                 <span
@@ -26189,7 +26120,8 @@ exports[`src/components/accordion/accordion.component.yml accordion__item__headi
               </button>
             </h3>
             <div
-              class="accordion__item__panel"
+              class="accordion__item__panel js-accordion__panel"
+              hidden="until-found"
               id="accordion-library-services--meeting-rooms--panel"
             >
               <div
@@ -26224,19 +26156,17 @@ exports[`src/components/accordion/accordion.component.yml accordion__item__headi
               Where can I return books?
             </h3>
             <h3
-              class="accordion__item__heading accordion__item__heading--h5 heading"
+              class="accordion__item__heading accordion__item__heading--h5 heading js-accordion__toggle-heading"
               data-heading-style="h5"
-              hidden="hidden"
             >
               <button
                 aria-controls="accordion-library-services--returns--panel"
-                aria-expanded="true"
+                aria-expanded="false"
                 class="accordion__item__cta accordion__item__cta--clean cta js-accordion__toggle js-cta"
                 data-cta-close-on-escape="false"
                 data-cta-collapse="until-found"
                 data-cta-expanded="false"
                 data-cta-variant="clean"
-                hidden="hidden"
                 type="button"
               >
                 <span
@@ -26257,7 +26187,8 @@ exports[`src/components/accordion/accordion.component.yml accordion__item__headi
               </button>
             </h3>
             <div
-              class="accordion__item__panel"
+              class="accordion__item__panel js-accordion__panel"
+              hidden="until-found"
               id="accordion-library-services--returns--panel"
             >
               <div
@@ -26292,19 +26223,17 @@ exports[`src/components/accordion/accordion.component.yml accordion__item__headi
               Can I renew something I have borrowed?
             </h3>
             <h3
-              class="accordion__item__heading accordion__item__heading--h5 heading"
+              class="accordion__item__heading accordion__item__heading--h5 heading js-accordion__toggle-heading"
               data-heading-style="h5"
-              hidden="hidden"
             >
               <button
                 aria-controls="accordion-library-services--renewals--panel"
-                aria-expanded="true"
+                aria-expanded="false"
                 class="accordion__item__cta accordion__item__cta--clean cta js-accordion__toggle js-cta"
                 data-cta-close-on-escape="false"
                 data-cta-collapse="until-found"
                 data-cta-expanded="false"
                 data-cta-variant="clean"
-                hidden="hidden"
                 type="button"
               >
                 <span
@@ -26325,7 +26254,8 @@ exports[`src/components/accordion/accordion.component.yml accordion__item__headi
               </button>
             </h3>
             <div
-              class="accordion__item__panel"
+              class="accordion__item__panel js-accordion__panel"
+              hidden="until-found"
               id="accordion-library-services--renewals--panel"
             >
               <div
@@ -26395,19 +26325,17 @@ exports[`src/components/accordion/accordion.component.yml accordion__theme = "bl
               How do I get a library card?
             </h3>
             <h3
-              class="accordion__item__heading accordion__item__heading--h5 heading"
+              class="accordion__item__heading accordion__item__heading--h5 heading js-accordion__toggle-heading"
               data-heading-style="h5"
-              hidden="hidden"
             >
               <button
                 aria-controls="accordion-library-services--library-card--panel"
-                aria-expanded="true"
+                aria-expanded="false"
                 class="accordion__item__cta accordion__item__cta--clean cta js-accordion__toggle js-cta"
                 data-cta-close-on-escape="false"
                 data-cta-collapse="until-found"
                 data-cta-expanded="false"
                 data-cta-variant="clean"
-                hidden="hidden"
                 type="button"
               >
                 <span
@@ -26428,7 +26356,8 @@ exports[`src/components/accordion/accordion.component.yml accordion__theme = "bl
               </button>
             </h3>
             <div
-              class="accordion__item__panel"
+              class="accordion__item__panel js-accordion__panel"
+              hidden="until-found"
               id="accordion-library-services--library-card--panel"
             >
               <div
@@ -26462,19 +26391,17 @@ exports[`src/components/accordion/accordion.component.yml accordion__theme = "bl
               Can I reserve a meeting room?
             </h3>
             <h3
-              class="accordion__item__heading accordion__item__heading--h5 heading"
+              class="accordion__item__heading accordion__item__heading--h5 heading js-accordion__toggle-heading"
               data-heading-style="h5"
-              hidden="hidden"
             >
               <button
                 aria-controls="accordion-library-services--meeting-rooms--panel"
-                aria-expanded="true"
+                aria-expanded="false"
                 class="accordion__item__cta accordion__item__cta--clean cta js-accordion__toggle js-cta"
                 data-cta-close-on-escape="false"
                 data-cta-collapse="until-found"
                 data-cta-expanded="false"
                 data-cta-variant="clean"
-                hidden="hidden"
                 type="button"
               >
                 <span
@@ -26495,7 +26422,8 @@ exports[`src/components/accordion/accordion.component.yml accordion__theme = "bl
               </button>
             </h3>
             <div
-              class="accordion__item__panel"
+              class="accordion__item__panel js-accordion__panel"
+              hidden="until-found"
               id="accordion-library-services--meeting-rooms--panel"
             >
               <div
@@ -26530,19 +26458,17 @@ exports[`src/components/accordion/accordion.component.yml accordion__theme = "bl
               Where can I return books?
             </h3>
             <h3
-              class="accordion__item__heading accordion__item__heading--h5 heading"
+              class="accordion__item__heading accordion__item__heading--h5 heading js-accordion__toggle-heading"
               data-heading-style="h5"
-              hidden="hidden"
             >
               <button
                 aria-controls="accordion-library-services--returns--panel"
-                aria-expanded="true"
+                aria-expanded="false"
                 class="accordion__item__cta accordion__item__cta--clean cta js-accordion__toggle js-cta"
                 data-cta-close-on-escape="false"
                 data-cta-collapse="until-found"
                 data-cta-expanded="false"
                 data-cta-variant="clean"
-                hidden="hidden"
                 type="button"
               >
                 <span
@@ -26563,7 +26489,8 @@ exports[`src/components/accordion/accordion.component.yml accordion__theme = "bl
               </button>
             </h3>
             <div
-              class="accordion__item__panel"
+              class="accordion__item__panel js-accordion__panel"
+              hidden="until-found"
               id="accordion-library-services--returns--panel"
             >
               <div
@@ -26598,19 +26525,17 @@ exports[`src/components/accordion/accordion.component.yml accordion__theme = "bl
               Can I renew something I have borrowed?
             </h3>
             <h3
-              class="accordion__item__heading accordion__item__heading--h5 heading"
+              class="accordion__item__heading accordion__item__heading--h5 heading js-accordion__toggle-heading"
               data-heading-style="h5"
-              hidden="hidden"
             >
               <button
                 aria-controls="accordion-library-services--renewals--panel"
-                aria-expanded="true"
+                aria-expanded="false"
                 class="accordion__item__cta accordion__item__cta--clean cta js-accordion__toggle js-cta"
                 data-cta-close-on-escape="false"
                 data-cta-collapse="until-found"
                 data-cta-expanded="false"
                 data-cta-variant="clean"
-                hidden="hidden"
                 type="button"
               >
                 <span
@@ -26631,7 +26556,8 @@ exports[`src/components/accordion/accordion.component.yml accordion__theme = "bl
               </button>
             </h3>
             <div
-              class="accordion__item__panel"
+              class="accordion__item__panel js-accordion__panel"
+              hidden="until-found"
               id="accordion-library-services--renewals--panel"
             >
               <div
@@ -26701,19 +26627,17 @@ exports[`src/components/accordion/accordion.component.yml accordion__theme = "ca
               How do I get a library card?
             </h3>
             <h3
-              class="accordion__item__heading accordion__item__heading--h5 heading"
+              class="accordion__item__heading accordion__item__heading--h5 heading js-accordion__toggle-heading"
               data-heading-style="h5"
-              hidden="hidden"
             >
               <button
                 aria-controls="accordion-library-services--library-card--panel"
-                aria-expanded="true"
+                aria-expanded="false"
                 class="accordion__item__cta accordion__item__cta--clean cta js-accordion__toggle js-cta"
                 data-cta-close-on-escape="false"
                 data-cta-collapse="until-found"
                 data-cta-expanded="false"
                 data-cta-variant="clean"
-                hidden="hidden"
                 type="button"
               >
                 <span
@@ -26734,7 +26658,8 @@ exports[`src/components/accordion/accordion.component.yml accordion__theme = "ca
               </button>
             </h3>
             <div
-              class="accordion__item__panel"
+              class="accordion__item__panel js-accordion__panel"
+              hidden="until-found"
               id="accordion-library-services--library-card--panel"
             >
               <div
@@ -26768,19 +26693,17 @@ exports[`src/components/accordion/accordion.component.yml accordion__theme = "ca
               Can I reserve a meeting room?
             </h3>
             <h3
-              class="accordion__item__heading accordion__item__heading--h5 heading"
+              class="accordion__item__heading accordion__item__heading--h5 heading js-accordion__toggle-heading"
               data-heading-style="h5"
-              hidden="hidden"
             >
               <button
                 aria-controls="accordion-library-services--meeting-rooms--panel"
-                aria-expanded="true"
+                aria-expanded="false"
                 class="accordion__item__cta accordion__item__cta--clean cta js-accordion__toggle js-cta"
                 data-cta-close-on-escape="false"
                 data-cta-collapse="until-found"
                 data-cta-expanded="false"
                 data-cta-variant="clean"
-                hidden="hidden"
                 type="button"
               >
                 <span
@@ -26801,7 +26724,8 @@ exports[`src/components/accordion/accordion.component.yml accordion__theme = "ca
               </button>
             </h3>
             <div
-              class="accordion__item__panel"
+              class="accordion__item__panel js-accordion__panel"
+              hidden="until-found"
               id="accordion-library-services--meeting-rooms--panel"
             >
               <div
@@ -26836,19 +26760,17 @@ exports[`src/components/accordion/accordion.component.yml accordion__theme = "ca
               Where can I return books?
             </h3>
             <h3
-              class="accordion__item__heading accordion__item__heading--h5 heading"
+              class="accordion__item__heading accordion__item__heading--h5 heading js-accordion__toggle-heading"
               data-heading-style="h5"
-              hidden="hidden"
             >
               <button
                 aria-controls="accordion-library-services--returns--panel"
-                aria-expanded="true"
+                aria-expanded="false"
                 class="accordion__item__cta accordion__item__cta--clean cta js-accordion__toggle js-cta"
                 data-cta-close-on-escape="false"
                 data-cta-collapse="until-found"
                 data-cta-expanded="false"
                 data-cta-variant="clean"
-                hidden="hidden"
                 type="button"
               >
                 <span
@@ -26869,7 +26791,8 @@ exports[`src/components/accordion/accordion.component.yml accordion__theme = "ca
               </button>
             </h3>
             <div
-              class="accordion__item__panel"
+              class="accordion__item__panel js-accordion__panel"
+              hidden="until-found"
               id="accordion-library-services--returns--panel"
             >
               <div
@@ -26904,19 +26827,17 @@ exports[`src/components/accordion/accordion.component.yml accordion__theme = "ca
               Can I renew something I have borrowed?
             </h3>
             <h3
-              class="accordion__item__heading accordion__item__heading--h5 heading"
+              class="accordion__item__heading accordion__item__heading--h5 heading js-accordion__toggle-heading"
               data-heading-style="h5"
-              hidden="hidden"
             >
               <button
                 aria-controls="accordion-library-services--renewals--panel"
-                aria-expanded="true"
+                aria-expanded="false"
                 class="accordion__item__cta accordion__item__cta--clean cta js-accordion__toggle js-cta"
                 data-cta-close-on-escape="false"
                 data-cta-collapse="until-found"
                 data-cta-expanded="false"
                 data-cta-variant="clean"
-                hidden="hidden"
                 type="button"
               >
                 <span
@@ -26937,7 +26858,8 @@ exports[`src/components/accordion/accordion.component.yml accordion__theme = "ca
               </button>
             </h3>
             <div
-              class="accordion__item__panel"
+              class="accordion__item__panel js-accordion__panel"
+              hidden="until-found"
               id="accordion-library-services--renewals--panel"
             >
               <div
@@ -27007,19 +26929,17 @@ exports[`src/components/accordion/accordion.component.yml accordion__theme = "pi
               How do I get a library card?
             </h3>
             <h3
-              class="accordion__item__heading accordion__item__heading--h5 heading"
+              class="accordion__item__heading accordion__item__heading--h5 heading js-accordion__toggle-heading"
               data-heading-style="h5"
-              hidden="hidden"
             >
               <button
                 aria-controls="accordion-library-services--library-card--panel"
-                aria-expanded="true"
+                aria-expanded="false"
                 class="accordion__item__cta accordion__item__cta--clean cta js-accordion__toggle js-cta"
                 data-cta-close-on-escape="false"
                 data-cta-collapse="until-found"
                 data-cta-expanded="false"
                 data-cta-variant="clean"
-                hidden="hidden"
                 type="button"
               >
                 <span
@@ -27040,7 +26960,8 @@ exports[`src/components/accordion/accordion.component.yml accordion__theme = "pi
               </button>
             </h3>
             <div
-              class="accordion__item__panel"
+              class="accordion__item__panel js-accordion__panel"
+              hidden="until-found"
               id="accordion-library-services--library-card--panel"
             >
               <div
@@ -27074,19 +26995,17 @@ exports[`src/components/accordion/accordion.component.yml accordion__theme = "pi
               Can I reserve a meeting room?
             </h3>
             <h3
-              class="accordion__item__heading accordion__item__heading--h5 heading"
+              class="accordion__item__heading accordion__item__heading--h5 heading js-accordion__toggle-heading"
               data-heading-style="h5"
-              hidden="hidden"
             >
               <button
                 aria-controls="accordion-library-services--meeting-rooms--panel"
-                aria-expanded="true"
+                aria-expanded="false"
                 class="accordion__item__cta accordion__item__cta--clean cta js-accordion__toggle js-cta"
                 data-cta-close-on-escape="false"
                 data-cta-collapse="until-found"
                 data-cta-expanded="false"
                 data-cta-variant="clean"
-                hidden="hidden"
                 type="button"
               >
                 <span
@@ -27107,7 +27026,8 @@ exports[`src/components/accordion/accordion.component.yml accordion__theme = "pi
               </button>
             </h3>
             <div
-              class="accordion__item__panel"
+              class="accordion__item__panel js-accordion__panel"
+              hidden="until-found"
               id="accordion-library-services--meeting-rooms--panel"
             >
               <div
@@ -27142,19 +27062,17 @@ exports[`src/components/accordion/accordion.component.yml accordion__theme = "pi
               Where can I return books?
             </h3>
             <h3
-              class="accordion__item__heading accordion__item__heading--h5 heading"
+              class="accordion__item__heading accordion__item__heading--h5 heading js-accordion__toggle-heading"
               data-heading-style="h5"
-              hidden="hidden"
             >
               <button
                 aria-controls="accordion-library-services--returns--panel"
-                aria-expanded="true"
+                aria-expanded="false"
                 class="accordion__item__cta accordion__item__cta--clean cta js-accordion__toggle js-cta"
                 data-cta-close-on-escape="false"
                 data-cta-collapse="until-found"
                 data-cta-expanded="false"
                 data-cta-variant="clean"
-                hidden="hidden"
                 type="button"
               >
                 <span
@@ -27175,7 +27093,8 @@ exports[`src/components/accordion/accordion.component.yml accordion__theme = "pi
               </button>
             </h3>
             <div
-              class="accordion__item__panel"
+              class="accordion__item__panel js-accordion__panel"
+              hidden="until-found"
               id="accordion-library-services--returns--panel"
             >
               <div
@@ -27210,19 +27129,17 @@ exports[`src/components/accordion/accordion.component.yml accordion__theme = "pi
               Can I renew something I have borrowed?
             </h3>
             <h3
-              class="accordion__item__heading accordion__item__heading--h5 heading"
+              class="accordion__item__heading accordion__item__heading--h5 heading js-accordion__toggle-heading"
               data-heading-style="h5"
-              hidden="hidden"
             >
               <button
                 aria-controls="accordion-library-services--renewals--panel"
-                aria-expanded="true"
+                aria-expanded="false"
                 class="accordion__item__cta accordion__item__cta--clean cta js-accordion__toggle js-cta"
                 data-cta-close-on-escape="false"
                 data-cta-collapse="until-found"
                 data-cta-expanded="false"
                 data-cta-variant="clean"
-                hidden="hidden"
                 type="button"
               >
                 <span
@@ -27243,7 +27160,8 @@ exports[`src/components/accordion/accordion.component.yml accordion__theme = "pi
               </button>
             </h3>
             <div
-              class="accordion__item__panel"
+              class="accordion__item__panel js-accordion__panel"
+              hidden="until-found"
               id="accordion-library-services--renewals--panel"
             >
               <div
@@ -27313,19 +27231,17 @@ exports[`src/components/accordion/accordion.component.yml accordion__theme = "se
               How do I get a library card?
             </h3>
             <h3
-              class="accordion__item__heading accordion__item__heading--h5 heading"
+              class="accordion__item__heading accordion__item__heading--h5 heading js-accordion__toggle-heading"
               data-heading-style="h5"
-              hidden="hidden"
             >
               <button
                 aria-controls="accordion-library-services--library-card--panel"
-                aria-expanded="true"
+                aria-expanded="false"
                 class="accordion__item__cta accordion__item__cta--clean cta js-accordion__toggle js-cta"
                 data-cta-close-on-escape="false"
                 data-cta-collapse="until-found"
                 data-cta-expanded="false"
                 data-cta-variant="clean"
-                hidden="hidden"
                 type="button"
               >
                 <span
@@ -27346,7 +27262,8 @@ exports[`src/components/accordion/accordion.component.yml accordion__theme = "se
               </button>
             </h3>
             <div
-              class="accordion__item__panel"
+              class="accordion__item__panel js-accordion__panel"
+              hidden="until-found"
               id="accordion-library-services--library-card--panel"
             >
               <div
@@ -27380,19 +27297,17 @@ exports[`src/components/accordion/accordion.component.yml accordion__theme = "se
               Can I reserve a meeting room?
             </h3>
             <h3
-              class="accordion__item__heading accordion__item__heading--h5 heading"
+              class="accordion__item__heading accordion__item__heading--h5 heading js-accordion__toggle-heading"
               data-heading-style="h5"
-              hidden="hidden"
             >
               <button
                 aria-controls="accordion-library-services--meeting-rooms--panel"
-                aria-expanded="true"
+                aria-expanded="false"
                 class="accordion__item__cta accordion__item__cta--clean cta js-accordion__toggle js-cta"
                 data-cta-close-on-escape="false"
                 data-cta-collapse="until-found"
                 data-cta-expanded="false"
                 data-cta-variant="clean"
-                hidden="hidden"
                 type="button"
               >
                 <span
@@ -27413,7 +27328,8 @@ exports[`src/components/accordion/accordion.component.yml accordion__theme = "se
               </button>
             </h3>
             <div
-              class="accordion__item__panel"
+              class="accordion__item__panel js-accordion__panel"
+              hidden="until-found"
               id="accordion-library-services--meeting-rooms--panel"
             >
               <div
@@ -27448,19 +27364,17 @@ exports[`src/components/accordion/accordion.component.yml accordion__theme = "se
               Where can I return books?
             </h3>
             <h3
-              class="accordion__item__heading accordion__item__heading--h5 heading"
+              class="accordion__item__heading accordion__item__heading--h5 heading js-accordion__toggle-heading"
               data-heading-style="h5"
-              hidden="hidden"
             >
               <button
                 aria-controls="accordion-library-services--returns--panel"
-                aria-expanded="true"
+                aria-expanded="false"
                 class="accordion__item__cta accordion__item__cta--clean cta js-accordion__toggle js-cta"
                 data-cta-close-on-escape="false"
                 data-cta-collapse="until-found"
                 data-cta-expanded="false"
                 data-cta-variant="clean"
-                hidden="hidden"
                 type="button"
               >
                 <span
@@ -27481,7 +27395,8 @@ exports[`src/components/accordion/accordion.component.yml accordion__theme = "se
               </button>
             </h3>
             <div
-              class="accordion__item__panel"
+              class="accordion__item__panel js-accordion__panel"
+              hidden="until-found"
               id="accordion-library-services--returns--panel"
             >
               <div
@@ -27516,19 +27431,17 @@ exports[`src/components/accordion/accordion.component.yml accordion__theme = "se
               Can I renew something I have borrowed?
             </h3>
             <h3
-              class="accordion__item__heading accordion__item__heading--h5 heading"
+              class="accordion__item__heading accordion__item__heading--h5 heading js-accordion__toggle-heading"
               data-heading-style="h5"
-              hidden="hidden"
             >
               <button
                 aria-controls="accordion-library-services--renewals--panel"
-                aria-expanded="true"
+                aria-expanded="false"
                 class="accordion__item__cta accordion__item__cta--clean cta js-accordion__toggle js-cta"
                 data-cta-close-on-escape="false"
                 data-cta-collapse="until-found"
                 data-cta-expanded="false"
                 data-cta-variant="clean"
-                hidden="hidden"
                 type="button"
               >
                 <span
@@ -27549,7 +27462,8 @@ exports[`src/components/accordion/accordion.component.yml accordion__theme = "se
               </button>
             </h3>
             <div
-              class="accordion__item__panel"
+              class="accordion__item__panel js-accordion__panel"
+              hidden="until-found"
               id="accordion-library-services--renewals--panel"
             >
               <div
@@ -27618,19 +27532,17 @@ exports[`src/components/accordion/accordion.component.yml accordion__theme = nul
               How do I get a library card?
             </h3>
             <h3
-              class="accordion__item__heading accordion__item__heading--h5 heading"
+              class="accordion__item__heading accordion__item__heading--h5 heading js-accordion__toggle-heading"
               data-heading-style="h5"
-              hidden="hidden"
             >
               <button
                 aria-controls="accordion-library-services--library-card--panel"
-                aria-expanded="true"
+                aria-expanded="false"
                 class="accordion__item__cta accordion__item__cta--clean cta js-accordion__toggle js-cta"
                 data-cta-close-on-escape="false"
                 data-cta-collapse="until-found"
                 data-cta-expanded="false"
                 data-cta-variant="clean"
-                hidden="hidden"
                 type="button"
               >
                 <span
@@ -27651,7 +27563,8 @@ exports[`src/components/accordion/accordion.component.yml accordion__theme = nul
               </button>
             </h3>
             <div
-              class="accordion__item__panel"
+              class="accordion__item__panel js-accordion__panel"
+              hidden="until-found"
               id="accordion-library-services--library-card--panel"
             >
               <div
@@ -27685,19 +27598,17 @@ exports[`src/components/accordion/accordion.component.yml accordion__theme = nul
               Can I reserve a meeting room?
             </h3>
             <h3
-              class="accordion__item__heading accordion__item__heading--h5 heading"
+              class="accordion__item__heading accordion__item__heading--h5 heading js-accordion__toggle-heading"
               data-heading-style="h5"
-              hidden="hidden"
             >
               <button
                 aria-controls="accordion-library-services--meeting-rooms--panel"
-                aria-expanded="true"
+                aria-expanded="false"
                 class="accordion__item__cta accordion__item__cta--clean cta js-accordion__toggle js-cta"
                 data-cta-close-on-escape="false"
                 data-cta-collapse="until-found"
                 data-cta-expanded="false"
                 data-cta-variant="clean"
-                hidden="hidden"
                 type="button"
               >
                 <span
@@ -27718,7 +27629,8 @@ exports[`src/components/accordion/accordion.component.yml accordion__theme = nul
               </button>
             </h3>
             <div
-              class="accordion__item__panel"
+              class="accordion__item__panel js-accordion__panel"
+              hidden="until-found"
               id="accordion-library-services--meeting-rooms--panel"
             >
               <div
@@ -27753,19 +27665,17 @@ exports[`src/components/accordion/accordion.component.yml accordion__theme = nul
               Where can I return books?
             </h3>
             <h3
-              class="accordion__item__heading accordion__item__heading--h5 heading"
+              class="accordion__item__heading accordion__item__heading--h5 heading js-accordion__toggle-heading"
               data-heading-style="h5"
-              hidden="hidden"
             >
               <button
                 aria-controls="accordion-library-services--returns--panel"
-                aria-expanded="true"
+                aria-expanded="false"
                 class="accordion__item__cta accordion__item__cta--clean cta js-accordion__toggle js-cta"
                 data-cta-close-on-escape="false"
                 data-cta-collapse="until-found"
                 data-cta-expanded="false"
                 data-cta-variant="clean"
-                hidden="hidden"
                 type="button"
               >
                 <span
@@ -27786,7 +27696,8 @@ exports[`src/components/accordion/accordion.component.yml accordion__theme = nul
               </button>
             </h3>
             <div
-              class="accordion__item__panel"
+              class="accordion__item__panel js-accordion__panel"
+              hidden="until-found"
               id="accordion-library-services--returns--panel"
             >
               <div
@@ -27821,19 +27732,17 @@ exports[`src/components/accordion/accordion.component.yml accordion__theme = nul
               Can I renew something I have borrowed?
             </h3>
             <h3
-              class="accordion__item__heading accordion__item__heading--h5 heading"
+              class="accordion__item__heading accordion__item__heading--h5 heading js-accordion__toggle-heading"
               data-heading-style="h5"
-              hidden="hidden"
             >
               <button
                 aria-controls="accordion-library-services--renewals--panel"
-                aria-expanded="true"
+                aria-expanded="false"
                 class="accordion__item__cta accordion__item__cta--clean cta js-accordion__toggle js-cta"
                 data-cta-close-on-escape="false"
                 data-cta-collapse="until-found"
                 data-cta-expanded="false"
                 data-cta-variant="clean"
-                hidden="hidden"
                 type="button"
               >
                 <span
@@ -27854,7 +27763,8 @@ exports[`src/components/accordion/accordion.component.yml accordion__theme = nul
               </button>
             </h3>
             <div
-              class="accordion__item__panel"
+              class="accordion__item__panel js-accordion__panel"
+              hidden="until-found"
               id="accordion-library-services--renewals--panel"
             >
               <div
@@ -27924,19 +27834,17 @@ exports[`src/components/accordion/accordion.component.yml accordion__theme__vari
               How do I get a library card?
             </h3>
             <h3
-              class="accordion__item__heading accordion__item__heading--h5 heading"
+              class="accordion__item__heading accordion__item__heading--h5 heading js-accordion__toggle-heading"
               data-heading-style="h5"
-              hidden="hidden"
             >
               <button
                 aria-controls="accordion-library-services--library-card--panel"
-                aria-expanded="true"
+                aria-expanded="false"
                 class="accordion__item__cta accordion__item__cta--clean cta js-accordion__toggle js-cta"
                 data-cta-close-on-escape="false"
                 data-cta-collapse="until-found"
                 data-cta-expanded="false"
                 data-cta-variant="clean"
-                hidden="hidden"
                 type="button"
               >
                 <span
@@ -27957,7 +27865,8 @@ exports[`src/components/accordion/accordion.component.yml accordion__theme__vari
               </button>
             </h3>
             <div
-              class="accordion__item__panel"
+              class="accordion__item__panel js-accordion__panel"
+              hidden="until-found"
               id="accordion-library-services--library-card--panel"
             >
               <div
@@ -27991,19 +27900,17 @@ exports[`src/components/accordion/accordion.component.yml accordion__theme__vari
               Can I reserve a meeting room?
             </h3>
             <h3
-              class="accordion__item__heading accordion__item__heading--h5 heading"
+              class="accordion__item__heading accordion__item__heading--h5 heading js-accordion__toggle-heading"
               data-heading-style="h5"
-              hidden="hidden"
             >
               <button
                 aria-controls="accordion-library-services--meeting-rooms--panel"
-                aria-expanded="true"
+                aria-expanded="false"
                 class="accordion__item__cta accordion__item__cta--clean cta js-accordion__toggle js-cta"
                 data-cta-close-on-escape="false"
                 data-cta-collapse="until-found"
                 data-cta-expanded="false"
                 data-cta-variant="clean"
-                hidden="hidden"
                 type="button"
               >
                 <span
@@ -28024,7 +27931,8 @@ exports[`src/components/accordion/accordion.component.yml accordion__theme__vari
               </button>
             </h3>
             <div
-              class="accordion__item__panel"
+              class="accordion__item__panel js-accordion__panel"
+              hidden="until-found"
               id="accordion-library-services--meeting-rooms--panel"
             >
               <div
@@ -28059,19 +27967,17 @@ exports[`src/components/accordion/accordion.component.yml accordion__theme__vari
               Where can I return books?
             </h3>
             <h3
-              class="accordion__item__heading accordion__item__heading--h5 heading"
+              class="accordion__item__heading accordion__item__heading--h5 heading js-accordion__toggle-heading"
               data-heading-style="h5"
-              hidden="hidden"
             >
               <button
                 aria-controls="accordion-library-services--returns--panel"
-                aria-expanded="true"
+                aria-expanded="false"
                 class="accordion__item__cta accordion__item__cta--clean cta js-accordion__toggle js-cta"
                 data-cta-close-on-escape="false"
                 data-cta-collapse="until-found"
                 data-cta-expanded="false"
                 data-cta-variant="clean"
-                hidden="hidden"
                 type="button"
               >
                 <span
@@ -28092,7 +27998,8 @@ exports[`src/components/accordion/accordion.component.yml accordion__theme__vari
               </button>
             </h3>
             <div
-              class="accordion__item__panel"
+              class="accordion__item__panel js-accordion__panel"
+              hidden="until-found"
               id="accordion-library-services--returns--panel"
             >
               <div
@@ -28127,19 +28034,17 @@ exports[`src/components/accordion/accordion.component.yml accordion__theme__vari
               Can I renew something I have borrowed?
             </h3>
             <h3
-              class="accordion__item__heading accordion__item__heading--h5 heading"
+              class="accordion__item__heading accordion__item__heading--h5 heading js-accordion__toggle-heading"
               data-heading-style="h5"
-              hidden="hidden"
             >
               <button
                 aria-controls="accordion-library-services--renewals--panel"
-                aria-expanded="true"
+                aria-expanded="false"
                 class="accordion__item__cta accordion__item__cta--clean cta js-accordion__toggle js-cta"
                 data-cta-close-on-escape="false"
                 data-cta-collapse="until-found"
                 data-cta-expanded="false"
                 data-cta-variant="clean"
-                hidden="hidden"
                 type="button"
               >
                 <span
@@ -28160,7 +28065,8 @@ exports[`src/components/accordion/accordion.component.yml accordion__theme__vari
               </button>
             </h3>
             <div
-              class="accordion__item__panel"
+              class="accordion__item__panel js-accordion__panel"
+              hidden="until-found"
               id="accordion-library-services--renewals--panel"
             >
               <div
@@ -28230,19 +28136,17 @@ exports[`src/components/accordion/accordion.component.yml accordion__theme__vari
               How do I get a library card?
             </h3>
             <h3
-              class="accordion__item__heading accordion__item__heading--h5 heading"
+              class="accordion__item__heading accordion__item__heading--h5 heading js-accordion__toggle-heading"
               data-heading-style="h5"
-              hidden="hidden"
             >
               <button
                 aria-controls="accordion-library-services--library-card--panel"
-                aria-expanded="true"
+                aria-expanded="false"
                 class="accordion__item__cta accordion__item__cta--clean cta js-accordion__toggle js-cta"
                 data-cta-close-on-escape="false"
                 data-cta-collapse="until-found"
                 data-cta-expanded="false"
                 data-cta-variant="clean"
-                hidden="hidden"
                 type="button"
               >
                 <span
@@ -28263,7 +28167,8 @@ exports[`src/components/accordion/accordion.component.yml accordion__theme__vari
               </button>
             </h3>
             <div
-              class="accordion__item__panel"
+              class="accordion__item__panel js-accordion__panel"
+              hidden="until-found"
               id="accordion-library-services--library-card--panel"
             >
               <div
@@ -28297,19 +28202,17 @@ exports[`src/components/accordion/accordion.component.yml accordion__theme__vari
               Can I reserve a meeting room?
             </h3>
             <h3
-              class="accordion__item__heading accordion__item__heading--h5 heading"
+              class="accordion__item__heading accordion__item__heading--h5 heading js-accordion__toggle-heading"
               data-heading-style="h5"
-              hidden="hidden"
             >
               <button
                 aria-controls="accordion-library-services--meeting-rooms--panel"
-                aria-expanded="true"
+                aria-expanded="false"
                 class="accordion__item__cta accordion__item__cta--clean cta js-accordion__toggle js-cta"
                 data-cta-close-on-escape="false"
                 data-cta-collapse="until-found"
                 data-cta-expanded="false"
                 data-cta-variant="clean"
-                hidden="hidden"
                 type="button"
               >
                 <span
@@ -28330,7 +28233,8 @@ exports[`src/components/accordion/accordion.component.yml accordion__theme__vari
               </button>
             </h3>
             <div
-              class="accordion__item__panel"
+              class="accordion__item__panel js-accordion__panel"
+              hidden="until-found"
               id="accordion-library-services--meeting-rooms--panel"
             >
               <div
@@ -28365,19 +28269,17 @@ exports[`src/components/accordion/accordion.component.yml accordion__theme__vari
               Where can I return books?
             </h3>
             <h3
-              class="accordion__item__heading accordion__item__heading--h5 heading"
+              class="accordion__item__heading accordion__item__heading--h5 heading js-accordion__toggle-heading"
               data-heading-style="h5"
-              hidden="hidden"
             >
               <button
                 aria-controls="accordion-library-services--returns--panel"
-                aria-expanded="true"
+                aria-expanded="false"
                 class="accordion__item__cta accordion__item__cta--clean cta js-accordion__toggle js-cta"
                 data-cta-close-on-escape="false"
                 data-cta-collapse="until-found"
                 data-cta-expanded="false"
                 data-cta-variant="clean"
-                hidden="hidden"
                 type="button"
               >
                 <span
@@ -28398,7 +28300,8 @@ exports[`src/components/accordion/accordion.component.yml accordion__theme__vari
               </button>
             </h3>
             <div
-              class="accordion__item__panel"
+              class="accordion__item__panel js-accordion__panel"
+              hidden="until-found"
               id="accordion-library-services--returns--panel"
             >
               <div
@@ -28433,19 +28336,17 @@ exports[`src/components/accordion/accordion.component.yml accordion__theme__vari
               Can I renew something I have borrowed?
             </h3>
             <h3
-              class="accordion__item__heading accordion__item__heading--h5 heading"
+              class="accordion__item__heading accordion__item__heading--h5 heading js-accordion__toggle-heading"
               data-heading-style="h5"
-              hidden="hidden"
             >
               <button
                 aria-controls="accordion-library-services--renewals--panel"
-                aria-expanded="true"
+                aria-expanded="false"
                 class="accordion__item__cta accordion__item__cta--clean cta js-accordion__toggle js-cta"
                 data-cta-close-on-escape="false"
                 data-cta-collapse="until-found"
                 data-cta-expanded="false"
                 data-cta-variant="clean"
-                hidden="hidden"
                 type="button"
               >
                 <span
@@ -28466,7 +28367,8 @@ exports[`src/components/accordion/accordion.component.yml accordion__theme__vari
               </button>
             </h3>
             <div
-              class="accordion__item__panel"
+              class="accordion__item__panel js-accordion__panel"
+              hidden="until-found"
               id="accordion-library-services--renewals--panel"
             >
               <div
@@ -28535,19 +28437,17 @@ exports[`src/components/accordion/accordion.component.yml accordion__theme__vari
               How do I get a library card?
             </h3>
             <h3
-              class="accordion__item__heading accordion__item__heading--h5 heading"
+              class="accordion__item__heading accordion__item__heading--h5 heading js-accordion__toggle-heading"
               data-heading-style="h5"
-              hidden="hidden"
             >
               <button
                 aria-controls="accordion-library-services--library-card--panel"
-                aria-expanded="true"
+                aria-expanded="false"
                 class="accordion__item__cta accordion__item__cta--clean cta js-accordion__toggle js-cta"
                 data-cta-close-on-escape="false"
                 data-cta-collapse="until-found"
                 data-cta-expanded="false"
                 data-cta-variant="clean"
-                hidden="hidden"
                 type="button"
               >
                 <span
@@ -28568,7 +28468,8 @@ exports[`src/components/accordion/accordion.component.yml accordion__theme__vari
               </button>
             </h3>
             <div
-              class="accordion__item__panel"
+              class="accordion__item__panel js-accordion__panel"
+              hidden="until-found"
               id="accordion-library-services--library-card--panel"
             >
               <div
@@ -28602,19 +28503,17 @@ exports[`src/components/accordion/accordion.component.yml accordion__theme__vari
               Can I reserve a meeting room?
             </h3>
             <h3
-              class="accordion__item__heading accordion__item__heading--h5 heading"
+              class="accordion__item__heading accordion__item__heading--h5 heading js-accordion__toggle-heading"
               data-heading-style="h5"
-              hidden="hidden"
             >
               <button
                 aria-controls="accordion-library-services--meeting-rooms--panel"
-                aria-expanded="true"
+                aria-expanded="false"
                 class="accordion__item__cta accordion__item__cta--clean cta js-accordion__toggle js-cta"
                 data-cta-close-on-escape="false"
                 data-cta-collapse="until-found"
                 data-cta-expanded="false"
                 data-cta-variant="clean"
-                hidden="hidden"
                 type="button"
               >
                 <span
@@ -28635,7 +28534,8 @@ exports[`src/components/accordion/accordion.component.yml accordion__theme__vari
               </button>
             </h3>
             <div
-              class="accordion__item__panel"
+              class="accordion__item__panel js-accordion__panel"
+              hidden="until-found"
               id="accordion-library-services--meeting-rooms--panel"
             >
               <div
@@ -28670,19 +28570,17 @@ exports[`src/components/accordion/accordion.component.yml accordion__theme__vari
               Where can I return books?
             </h3>
             <h3
-              class="accordion__item__heading accordion__item__heading--h5 heading"
+              class="accordion__item__heading accordion__item__heading--h5 heading js-accordion__toggle-heading"
               data-heading-style="h5"
-              hidden="hidden"
             >
               <button
                 aria-controls="accordion-library-services--returns--panel"
-                aria-expanded="true"
+                aria-expanded="false"
                 class="accordion__item__cta accordion__item__cta--clean cta js-accordion__toggle js-cta"
                 data-cta-close-on-escape="false"
                 data-cta-collapse="until-found"
                 data-cta-expanded="false"
                 data-cta-variant="clean"
-                hidden="hidden"
                 type="button"
               >
                 <span
@@ -28703,7 +28601,8 @@ exports[`src/components/accordion/accordion.component.yml accordion__theme__vari
               </button>
             </h3>
             <div
-              class="accordion__item__panel"
+              class="accordion__item__panel js-accordion__panel"
+              hidden="until-found"
               id="accordion-library-services--returns--panel"
             >
               <div
@@ -28738,19 +28637,17 @@ exports[`src/components/accordion/accordion.component.yml accordion__theme__vari
               Can I renew something I have borrowed?
             </h3>
             <h3
-              class="accordion__item__heading accordion__item__heading--h5 heading"
+              class="accordion__item__heading accordion__item__heading--h5 heading js-accordion__toggle-heading"
               data-heading-style="h5"
-              hidden="hidden"
             >
               <button
                 aria-controls="accordion-library-services--renewals--panel"
-                aria-expanded="true"
+                aria-expanded="false"
                 class="accordion__item__cta accordion__item__cta--clean cta js-accordion__toggle js-cta"
                 data-cta-close-on-escape="false"
                 data-cta-collapse="until-found"
                 data-cta-expanded="false"
                 data-cta-variant="clean"
-                hidden="hidden"
                 type="button"
               >
                 <span
@@ -28771,7 +28668,8 @@ exports[`src/components/accordion/accordion.component.yml accordion__theme__vari
               </button>
             </h3>
             <div
-              class="accordion__item__panel"
+              class="accordion__item__panel js-accordion__panel"
+              hidden="until-found"
               id="accordion-library-services--renewals--panel"
             >
               <div
@@ -28840,19 +28738,17 @@ exports[`src/components/accordion/accordion.component.yml accordion__width = "co
               How do I get a library card?
             </h3>
             <h3
-              class="accordion__item__heading accordion__item__heading--h5 heading"
+              class="accordion__item__heading accordion__item__heading--h5 heading js-accordion__toggle-heading"
               data-heading-style="h5"
-              hidden="hidden"
             >
               <button
                 aria-controls="accordion-library-services--library-card--panel"
-                aria-expanded="true"
+                aria-expanded="false"
                 class="accordion__item__cta accordion__item__cta--clean cta js-accordion__toggle js-cta"
                 data-cta-close-on-escape="false"
                 data-cta-collapse="until-found"
                 data-cta-expanded="false"
                 data-cta-variant="clean"
-                hidden="hidden"
                 type="button"
               >
                 <span
@@ -28873,7 +28769,8 @@ exports[`src/components/accordion/accordion.component.yml accordion__width = "co
               </button>
             </h3>
             <div
-              class="accordion__item__panel"
+              class="accordion__item__panel js-accordion__panel"
+              hidden="until-found"
               id="accordion-library-services--library-card--panel"
             >
               <div
@@ -28907,19 +28804,17 @@ exports[`src/components/accordion/accordion.component.yml accordion__width = "co
               Can I reserve a meeting room?
             </h3>
             <h3
-              class="accordion__item__heading accordion__item__heading--h5 heading"
+              class="accordion__item__heading accordion__item__heading--h5 heading js-accordion__toggle-heading"
               data-heading-style="h5"
-              hidden="hidden"
             >
               <button
                 aria-controls="accordion-library-services--meeting-rooms--panel"
-                aria-expanded="true"
+                aria-expanded="false"
                 class="accordion__item__cta accordion__item__cta--clean cta js-accordion__toggle js-cta"
                 data-cta-close-on-escape="false"
                 data-cta-collapse="until-found"
                 data-cta-expanded="false"
                 data-cta-variant="clean"
-                hidden="hidden"
                 type="button"
               >
                 <span
@@ -28940,7 +28835,8 @@ exports[`src/components/accordion/accordion.component.yml accordion__width = "co
               </button>
             </h3>
             <div
-              class="accordion__item__panel"
+              class="accordion__item__panel js-accordion__panel"
+              hidden="until-found"
               id="accordion-library-services--meeting-rooms--panel"
             >
               <div
@@ -28975,19 +28871,17 @@ exports[`src/components/accordion/accordion.component.yml accordion__width = "co
               Where can I return books?
             </h3>
             <h3
-              class="accordion__item__heading accordion__item__heading--h5 heading"
+              class="accordion__item__heading accordion__item__heading--h5 heading js-accordion__toggle-heading"
               data-heading-style="h5"
-              hidden="hidden"
             >
               <button
                 aria-controls="accordion-library-services--returns--panel"
-                aria-expanded="true"
+                aria-expanded="false"
                 class="accordion__item__cta accordion__item__cta--clean cta js-accordion__toggle js-cta"
                 data-cta-close-on-escape="false"
                 data-cta-collapse="until-found"
                 data-cta-expanded="false"
                 data-cta-variant="clean"
-                hidden="hidden"
                 type="button"
               >
                 <span
@@ -29008,7 +28902,8 @@ exports[`src/components/accordion/accordion.component.yml accordion__width = "co
               </button>
             </h3>
             <div
-              class="accordion__item__panel"
+              class="accordion__item__panel js-accordion__panel"
+              hidden="until-found"
               id="accordion-library-services--returns--panel"
             >
               <div
@@ -29043,19 +28938,17 @@ exports[`src/components/accordion/accordion.component.yml accordion__width = "co
               Can I renew something I have borrowed?
             </h3>
             <h3
-              class="accordion__item__heading accordion__item__heading--h5 heading"
+              class="accordion__item__heading accordion__item__heading--h5 heading js-accordion__toggle-heading"
               data-heading-style="h5"
-              hidden="hidden"
             >
               <button
                 aria-controls="accordion-library-services--renewals--panel"
-                aria-expanded="true"
+                aria-expanded="false"
                 class="accordion__item__cta accordion__item__cta--clean cta js-accordion__toggle js-cta"
                 data-cta-close-on-escape="false"
                 data-cta-collapse="until-found"
                 data-cta-expanded="false"
                 data-cta-variant="clean"
-                hidden="hidden"
                 type="button"
               >
                 <span
@@ -29076,7 +28969,8 @@ exports[`src/components/accordion/accordion.component.yml accordion__width = "co
               </button>
             </h3>
             <div
-              class="accordion__item__panel"
+              class="accordion__item__panel js-accordion__panel"
+              hidden="until-found"
               id="accordion-library-services--renewals--panel"
             >
               <div
@@ -29145,19 +29039,17 @@ exports[`src/components/accordion/accordion.component.yml accordion__width = "fu
               How do I get a library card?
             </h3>
             <h3
-              class="accordion__item__heading accordion__item__heading--h5 heading"
+              class="accordion__item__heading accordion__item__heading--h5 heading js-accordion__toggle-heading"
               data-heading-style="h5"
-              hidden="hidden"
             >
               <button
                 aria-controls="accordion-library-services--library-card--panel"
-                aria-expanded="true"
+                aria-expanded="false"
                 class="accordion__item__cta accordion__item__cta--clean cta js-accordion__toggle js-cta"
                 data-cta-close-on-escape="false"
                 data-cta-collapse="until-found"
                 data-cta-expanded="false"
                 data-cta-variant="clean"
-                hidden="hidden"
                 type="button"
               >
                 <span
@@ -29178,7 +29070,8 @@ exports[`src/components/accordion/accordion.component.yml accordion__width = "fu
               </button>
             </h3>
             <div
-              class="accordion__item__panel"
+              class="accordion__item__panel js-accordion__panel"
+              hidden="until-found"
               id="accordion-library-services--library-card--panel"
             >
               <div
@@ -29212,19 +29105,17 @@ exports[`src/components/accordion/accordion.component.yml accordion__width = "fu
               Can I reserve a meeting room?
             </h3>
             <h3
-              class="accordion__item__heading accordion__item__heading--h5 heading"
+              class="accordion__item__heading accordion__item__heading--h5 heading js-accordion__toggle-heading"
               data-heading-style="h5"
-              hidden="hidden"
             >
               <button
                 aria-controls="accordion-library-services--meeting-rooms--panel"
-                aria-expanded="true"
+                aria-expanded="false"
                 class="accordion__item__cta accordion__item__cta--clean cta js-accordion__toggle js-cta"
                 data-cta-close-on-escape="false"
                 data-cta-collapse="until-found"
                 data-cta-expanded="false"
                 data-cta-variant="clean"
-                hidden="hidden"
                 type="button"
               >
                 <span
@@ -29245,7 +29136,8 @@ exports[`src/components/accordion/accordion.component.yml accordion__width = "fu
               </button>
             </h3>
             <div
-              class="accordion__item__panel"
+              class="accordion__item__panel js-accordion__panel"
+              hidden="until-found"
               id="accordion-library-services--meeting-rooms--panel"
             >
               <div
@@ -29280,19 +29172,17 @@ exports[`src/components/accordion/accordion.component.yml accordion__width = "fu
               Where can I return books?
             </h3>
             <h3
-              class="accordion__item__heading accordion__item__heading--h5 heading"
+              class="accordion__item__heading accordion__item__heading--h5 heading js-accordion__toggle-heading"
               data-heading-style="h5"
-              hidden="hidden"
             >
               <button
                 aria-controls="accordion-library-services--returns--panel"
-                aria-expanded="true"
+                aria-expanded="false"
                 class="accordion__item__cta accordion__item__cta--clean cta js-accordion__toggle js-cta"
                 data-cta-close-on-escape="false"
                 data-cta-collapse="until-found"
                 data-cta-expanded="false"
                 data-cta-variant="clean"
-                hidden="hidden"
                 type="button"
               >
                 <span
@@ -29313,7 +29203,8 @@ exports[`src/components/accordion/accordion.component.yml accordion__width = "fu
               </button>
             </h3>
             <div
-              class="accordion__item__panel"
+              class="accordion__item__panel js-accordion__panel"
+              hidden="until-found"
               id="accordion-library-services--returns--panel"
             >
               <div
@@ -29348,19 +29239,17 @@ exports[`src/components/accordion/accordion.component.yml accordion__width = "fu
               Can I renew something I have borrowed?
             </h3>
             <h3
-              class="accordion__item__heading accordion__item__heading--h5 heading"
+              class="accordion__item__heading accordion__item__heading--h5 heading js-accordion__toggle-heading"
               data-heading-style="h5"
-              hidden="hidden"
             >
               <button
                 aria-controls="accordion-library-services--renewals--panel"
-                aria-expanded="true"
+                aria-expanded="false"
                 class="accordion__item__cta accordion__item__cta--clean cta js-accordion__toggle js-cta"
                 data-cta-close-on-escape="false"
                 data-cta-collapse="until-found"
                 data-cta-expanded="false"
                 data-cta-variant="clean"
-                hidden="hidden"
                 type="button"
               >
                 <span
@@ -29381,7 +29270,8 @@ exports[`src/components/accordion/accordion.component.yml accordion__width = "fu
               </button>
             </h3>
             <div
-              class="accordion__item__panel"
+              class="accordion__item__panel js-accordion__panel"
+              hidden="until-found"
               id="accordion-library-services--renewals--panel"
             >
               <div
@@ -29450,19 +29340,17 @@ exports[`src/components/accordion/accordion.component.yml accordion__width = "na
               How do I get a library card?
             </h3>
             <h3
-              class="accordion__item__heading accordion__item__heading--h5 heading"
+              class="accordion__item__heading accordion__item__heading--h5 heading js-accordion__toggle-heading"
               data-heading-style="h5"
-              hidden="hidden"
             >
               <button
                 aria-controls="accordion-library-services--library-card--panel"
-                aria-expanded="true"
+                aria-expanded="false"
                 class="accordion__item__cta accordion__item__cta--clean cta js-accordion__toggle js-cta"
                 data-cta-close-on-escape="false"
                 data-cta-collapse="until-found"
                 data-cta-expanded="false"
                 data-cta-variant="clean"
-                hidden="hidden"
                 type="button"
               >
                 <span
@@ -29483,7 +29371,8 @@ exports[`src/components/accordion/accordion.component.yml accordion__width = "na
               </button>
             </h3>
             <div
-              class="accordion__item__panel"
+              class="accordion__item__panel js-accordion__panel"
+              hidden="until-found"
               id="accordion-library-services--library-card--panel"
             >
               <div
@@ -29517,19 +29406,17 @@ exports[`src/components/accordion/accordion.component.yml accordion__width = "na
               Can I reserve a meeting room?
             </h3>
             <h3
-              class="accordion__item__heading accordion__item__heading--h5 heading"
+              class="accordion__item__heading accordion__item__heading--h5 heading js-accordion__toggle-heading"
               data-heading-style="h5"
-              hidden="hidden"
             >
               <button
                 aria-controls="accordion-library-services--meeting-rooms--panel"
-                aria-expanded="true"
+                aria-expanded="false"
                 class="accordion__item__cta accordion__item__cta--clean cta js-accordion__toggle js-cta"
                 data-cta-close-on-escape="false"
                 data-cta-collapse="until-found"
                 data-cta-expanded="false"
                 data-cta-variant="clean"
-                hidden="hidden"
                 type="button"
               >
                 <span
@@ -29550,7 +29437,8 @@ exports[`src/components/accordion/accordion.component.yml accordion__width = "na
               </button>
             </h3>
             <div
-              class="accordion__item__panel"
+              class="accordion__item__panel js-accordion__panel"
+              hidden="until-found"
               id="accordion-library-services--meeting-rooms--panel"
             >
               <div
@@ -29585,19 +29473,17 @@ exports[`src/components/accordion/accordion.component.yml accordion__width = "na
               Where can I return books?
             </h3>
             <h3
-              class="accordion__item__heading accordion__item__heading--h5 heading"
+              class="accordion__item__heading accordion__item__heading--h5 heading js-accordion__toggle-heading"
               data-heading-style="h5"
-              hidden="hidden"
             >
               <button
                 aria-controls="accordion-library-services--returns--panel"
-                aria-expanded="true"
+                aria-expanded="false"
                 class="accordion__item__cta accordion__item__cta--clean cta js-accordion__toggle js-cta"
                 data-cta-close-on-escape="false"
                 data-cta-collapse="until-found"
                 data-cta-expanded="false"
                 data-cta-variant="clean"
-                hidden="hidden"
                 type="button"
               >
                 <span
@@ -29618,7 +29504,8 @@ exports[`src/components/accordion/accordion.component.yml accordion__width = "na
               </button>
             </h3>
             <div
-              class="accordion__item__panel"
+              class="accordion__item__panel js-accordion__panel"
+              hidden="until-found"
               id="accordion-library-services--returns--panel"
             >
               <div
@@ -29653,19 +29540,17 @@ exports[`src/components/accordion/accordion.component.yml accordion__width = "na
               Can I renew something I have borrowed?
             </h3>
             <h3
-              class="accordion__item__heading accordion__item__heading--h5 heading"
+              class="accordion__item__heading accordion__item__heading--h5 heading js-accordion__toggle-heading"
               data-heading-style="h5"
-              hidden="hidden"
             >
               <button
                 aria-controls="accordion-library-services--renewals--panel"
-                aria-expanded="true"
+                aria-expanded="false"
                 class="accordion__item__cta accordion__item__cta--clean cta js-accordion__toggle js-cta"
                 data-cta-close-on-escape="false"
                 data-cta-collapse="until-found"
                 data-cta-expanded="false"
                 data-cta-variant="clean"
-                hidden="hidden"
                 type="button"
               >
                 <span
@@ -29686,7 +29571,8 @@ exports[`src/components/accordion/accordion.component.yml accordion__width = "na
               </button>
             </h3>
             <div
-              class="accordion__item__panel"
+              class="accordion__item__panel js-accordion__panel"
+              hidden="until-found"
               id="accordion-library-services--renewals--panel"
             >
               <div
@@ -29755,19 +29641,17 @@ exports[`src/components/accordion/accordion.component.yml accordion__width = "wi
               How do I get a library card?
             </h3>
             <h3
-              class="accordion__item__heading accordion__item__heading--h5 heading"
+              class="accordion__item__heading accordion__item__heading--h5 heading js-accordion__toggle-heading"
               data-heading-style="h5"
-              hidden="hidden"
             >
               <button
                 aria-controls="accordion-library-services--library-card--panel"
-                aria-expanded="true"
+                aria-expanded="false"
                 class="accordion__item__cta accordion__item__cta--clean cta js-accordion__toggle js-cta"
                 data-cta-close-on-escape="false"
                 data-cta-collapse="until-found"
                 data-cta-expanded="false"
                 data-cta-variant="clean"
-                hidden="hidden"
                 type="button"
               >
                 <span
@@ -29788,7 +29672,8 @@ exports[`src/components/accordion/accordion.component.yml accordion__width = "wi
               </button>
             </h3>
             <div
-              class="accordion__item__panel"
+              class="accordion__item__panel js-accordion__panel"
+              hidden="until-found"
               id="accordion-library-services--library-card--panel"
             >
               <div
@@ -29822,19 +29707,17 @@ exports[`src/components/accordion/accordion.component.yml accordion__width = "wi
               Can I reserve a meeting room?
             </h3>
             <h3
-              class="accordion__item__heading accordion__item__heading--h5 heading"
+              class="accordion__item__heading accordion__item__heading--h5 heading js-accordion__toggle-heading"
               data-heading-style="h5"
-              hidden="hidden"
             >
               <button
                 aria-controls="accordion-library-services--meeting-rooms--panel"
-                aria-expanded="true"
+                aria-expanded="false"
                 class="accordion__item__cta accordion__item__cta--clean cta js-accordion__toggle js-cta"
                 data-cta-close-on-escape="false"
                 data-cta-collapse="until-found"
                 data-cta-expanded="false"
                 data-cta-variant="clean"
-                hidden="hidden"
                 type="button"
               >
                 <span
@@ -29855,7 +29738,8 @@ exports[`src/components/accordion/accordion.component.yml accordion__width = "wi
               </button>
             </h3>
             <div
-              class="accordion__item__panel"
+              class="accordion__item__panel js-accordion__panel"
+              hidden="until-found"
               id="accordion-library-services--meeting-rooms--panel"
             >
               <div
@@ -29890,19 +29774,17 @@ exports[`src/components/accordion/accordion.component.yml accordion__width = "wi
               Where can I return books?
             </h3>
             <h3
-              class="accordion__item__heading accordion__item__heading--h5 heading"
+              class="accordion__item__heading accordion__item__heading--h5 heading js-accordion__toggle-heading"
               data-heading-style="h5"
-              hidden="hidden"
             >
               <button
                 aria-controls="accordion-library-services--returns--panel"
-                aria-expanded="true"
+                aria-expanded="false"
                 class="accordion__item__cta accordion__item__cta--clean cta js-accordion__toggle js-cta"
                 data-cta-close-on-escape="false"
                 data-cta-collapse="until-found"
                 data-cta-expanded="false"
                 data-cta-variant="clean"
-                hidden="hidden"
                 type="button"
               >
                 <span
@@ -29923,7 +29805,8 @@ exports[`src/components/accordion/accordion.component.yml accordion__width = "wi
               </button>
             </h3>
             <div
-              class="accordion__item__panel"
+              class="accordion__item__panel js-accordion__panel"
+              hidden="until-found"
               id="accordion-library-services--returns--panel"
             >
               <div
@@ -29958,19 +29841,17 @@ exports[`src/components/accordion/accordion.component.yml accordion__width = "wi
               Can I renew something I have borrowed?
             </h3>
             <h3
-              class="accordion__item__heading accordion__item__heading--h5 heading"
+              class="accordion__item__heading accordion__item__heading--h5 heading js-accordion__toggle-heading"
               data-heading-style="h5"
-              hidden="hidden"
             >
               <button
                 aria-controls="accordion-library-services--renewals--panel"
-                aria-expanded="true"
+                aria-expanded="false"
                 class="accordion__item__cta accordion__item__cta--clean cta js-accordion__toggle js-cta"
                 data-cta-close-on-escape="false"
                 data-cta-collapse="until-found"
                 data-cta-expanded="false"
                 data-cta-variant="clean"
-                hidden="hidden"
                 type="button"
               >
                 <span
@@ -29991,7 +29872,8 @@ exports[`src/components/accordion/accordion.component.yml accordion__width = "wi
               </button>
             </h3>
             <div
-              class="accordion__item__panel"
+              class="accordion__item__panel js-accordion__panel"
+              hidden="until-found"
               id="accordion-library-services--renewals--panel"
             >
               <div
@@ -30060,19 +29942,17 @@ exports[`src/components/accordion/accordion.component.yml accordion__width = nul
               How do I get a library card?
             </h3>
             <h3
-              class="accordion__item__heading accordion__item__heading--h5 heading"
+              class="accordion__item__heading accordion__item__heading--h5 heading js-accordion__toggle-heading"
               data-heading-style="h5"
-              hidden="hidden"
             >
               <button
                 aria-controls="accordion-library-services--library-card--panel"
-                aria-expanded="true"
+                aria-expanded="false"
                 class="accordion__item__cta accordion__item__cta--clean cta js-accordion__toggle js-cta"
                 data-cta-close-on-escape="false"
                 data-cta-collapse="until-found"
                 data-cta-expanded="false"
                 data-cta-variant="clean"
-                hidden="hidden"
                 type="button"
               >
                 <span
@@ -30093,7 +29973,8 @@ exports[`src/components/accordion/accordion.component.yml accordion__width = nul
               </button>
             </h3>
             <div
-              class="accordion__item__panel"
+              class="accordion__item__panel js-accordion__panel"
+              hidden="until-found"
               id="accordion-library-services--library-card--panel"
             >
               <div
@@ -30127,19 +30008,17 @@ exports[`src/components/accordion/accordion.component.yml accordion__width = nul
               Can I reserve a meeting room?
             </h3>
             <h3
-              class="accordion__item__heading accordion__item__heading--h5 heading"
+              class="accordion__item__heading accordion__item__heading--h5 heading js-accordion__toggle-heading"
               data-heading-style="h5"
-              hidden="hidden"
             >
               <button
                 aria-controls="accordion-library-services--meeting-rooms--panel"
-                aria-expanded="true"
+                aria-expanded="false"
                 class="accordion__item__cta accordion__item__cta--clean cta js-accordion__toggle js-cta"
                 data-cta-close-on-escape="false"
                 data-cta-collapse="until-found"
                 data-cta-expanded="false"
                 data-cta-variant="clean"
-                hidden="hidden"
                 type="button"
               >
                 <span
@@ -30160,7 +30039,8 @@ exports[`src/components/accordion/accordion.component.yml accordion__width = nul
               </button>
             </h3>
             <div
-              class="accordion__item__panel"
+              class="accordion__item__panel js-accordion__panel"
+              hidden="until-found"
               id="accordion-library-services--meeting-rooms--panel"
             >
               <div
@@ -30195,19 +30075,17 @@ exports[`src/components/accordion/accordion.component.yml accordion__width = nul
               Where can I return books?
             </h3>
             <h3
-              class="accordion__item__heading accordion__item__heading--h5 heading"
+              class="accordion__item__heading accordion__item__heading--h5 heading js-accordion__toggle-heading"
               data-heading-style="h5"
-              hidden="hidden"
             >
               <button
                 aria-controls="accordion-library-services--returns--panel"
-                aria-expanded="true"
+                aria-expanded="false"
                 class="accordion__item__cta accordion__item__cta--clean cta js-accordion__toggle js-cta"
                 data-cta-close-on-escape="false"
                 data-cta-collapse="until-found"
                 data-cta-expanded="false"
                 data-cta-variant="clean"
-                hidden="hidden"
                 type="button"
               >
                 <span
@@ -30228,7 +30106,8 @@ exports[`src/components/accordion/accordion.component.yml accordion__width = nul
               </button>
             </h3>
             <div
-              class="accordion__item__panel"
+              class="accordion__item__panel js-accordion__panel"
+              hidden="until-found"
               id="accordion-library-services--returns--panel"
             >
               <div
@@ -30263,19 +30142,17 @@ exports[`src/components/accordion/accordion.component.yml accordion__width = nul
               Can I renew something I have borrowed?
             </h3>
             <h3
-              class="accordion__item__heading accordion__item__heading--h5 heading"
+              class="accordion__item__heading accordion__item__heading--h5 heading js-accordion__toggle-heading"
               data-heading-style="h5"
-              hidden="hidden"
             >
               <button
                 aria-controls="accordion-library-services--renewals--panel"
-                aria-expanded="true"
+                aria-expanded="false"
                 class="accordion__item__cta accordion__item__cta--clean cta js-accordion__toggle js-cta"
                 data-cta-close-on-escape="false"
                 data-cta-collapse="until-found"
                 data-cta-expanded="false"
                 data-cta-variant="clean"
-                hidden="hidden"
                 type="button"
               >
                 <span
@@ -30296,7 +30173,8 @@ exports[`src/components/accordion/accordion.component.yml accordion__width = nul
               </button>
             </h3>
             <div
-              class="accordion__item__panel"
+              class="accordion__item__panel js-accordion__panel"
+              hidden="until-found"
               id="accordion-library-services--renewals--panel"
             >
               <div
@@ -30365,19 +30243,17 @@ exports[`src/components/accordion/accordion.component.yml base_class = renamed 1
               How do I get a library card?
             </h3>
             <h3
-              class="heading renamed__item__heading renamed__item__heading--h5"
+              class="heading js-accordion__toggle-heading renamed__item__heading renamed__item__heading--h5"
               data-heading-style="h5"
-              hidden="hidden"
             >
               <button
                 aria-controls="accordion-library-services--library-card--panel"
-                aria-expanded="true"
+                aria-expanded="false"
                 class="cta js-accordion__toggle js-cta renamed__item__cta renamed__item__cta--clean"
                 data-cta-close-on-escape="false"
                 data-cta-collapse="until-found"
                 data-cta-expanded="false"
                 data-cta-variant="clean"
-                hidden="hidden"
                 type="button"
               >
                 <span
@@ -30398,7 +30274,8 @@ exports[`src/components/accordion/accordion.component.yml base_class = renamed 1
               </button>
             </h3>
             <div
-              class="renamed__item__panel"
+              class="js-accordion__panel renamed__item__panel"
+              hidden="until-found"
               id="accordion-library-services--library-card--panel"
             >
               <div
@@ -30432,19 +30309,17 @@ exports[`src/components/accordion/accordion.component.yml base_class = renamed 1
               Can I reserve a meeting room?
             </h3>
             <h3
-              class="heading renamed__item__heading renamed__item__heading--h5"
+              class="heading js-accordion__toggle-heading renamed__item__heading renamed__item__heading--h5"
               data-heading-style="h5"
-              hidden="hidden"
             >
               <button
                 aria-controls="accordion-library-services--meeting-rooms--panel"
-                aria-expanded="true"
+                aria-expanded="false"
                 class="cta js-accordion__toggle js-cta renamed__item__cta renamed__item__cta--clean"
                 data-cta-close-on-escape="false"
                 data-cta-collapse="until-found"
                 data-cta-expanded="false"
                 data-cta-variant="clean"
-                hidden="hidden"
                 type="button"
               >
                 <span
@@ -30465,7 +30340,8 @@ exports[`src/components/accordion/accordion.component.yml base_class = renamed 1
               </button>
             </h3>
             <div
-              class="renamed__item__panel"
+              class="js-accordion__panel renamed__item__panel"
+              hidden="until-found"
               id="accordion-library-services--meeting-rooms--panel"
             >
               <div
@@ -30500,19 +30376,17 @@ exports[`src/components/accordion/accordion.component.yml base_class = renamed 1
               Where can I return books?
             </h3>
             <h3
-              class="heading renamed__item__heading renamed__item__heading--h5"
+              class="heading js-accordion__toggle-heading renamed__item__heading renamed__item__heading--h5"
               data-heading-style="h5"
-              hidden="hidden"
             >
               <button
                 aria-controls="accordion-library-services--returns--panel"
-                aria-expanded="true"
+                aria-expanded="false"
                 class="cta js-accordion__toggle js-cta renamed__item__cta renamed__item__cta--clean"
                 data-cta-close-on-escape="false"
                 data-cta-collapse="until-found"
                 data-cta-expanded="false"
                 data-cta-variant="clean"
-                hidden="hidden"
                 type="button"
               >
                 <span
@@ -30533,7 +30407,8 @@ exports[`src/components/accordion/accordion.component.yml base_class = renamed 1
               </button>
             </h3>
             <div
-              class="renamed__item__panel"
+              class="js-accordion__panel renamed__item__panel"
+              hidden="until-found"
               id="accordion-library-services--returns--panel"
             >
               <div
@@ -30568,19 +30443,17 @@ exports[`src/components/accordion/accordion.component.yml base_class = renamed 1
               Can I renew something I have borrowed?
             </h3>
             <h3
-              class="heading renamed__item__heading renamed__item__heading--h5"
+              class="heading js-accordion__toggle-heading renamed__item__heading renamed__item__heading--h5"
               data-heading-style="h5"
-              hidden="hidden"
             >
               <button
                 aria-controls="accordion-library-services--renewals--panel"
-                aria-expanded="true"
+                aria-expanded="false"
                 class="cta js-accordion__toggle js-cta renamed__item__cta renamed__item__cta--clean"
                 data-cta-close-on-escape="false"
                 data-cta-collapse="until-found"
                 data-cta-expanded="false"
                 data-cta-variant="clean"
-                hidden="hidden"
                 type="button"
               >
                 <span
@@ -30601,7 +30474,8 @@ exports[`src/components/accordion/accordion.component.yml base_class = renamed 1
               </button>
             </h3>
             <div
-              class="renamed__item__panel"
+              class="js-accordion__panel renamed__item__panel"
+              hidden="until-found"
               id="accordion-library-services--renewals--panel"
             >
               <div
@@ -30670,19 +30544,17 @@ exports[`src/components/accordion/accordion.component.yml blockname = parent 1`]
               How do I get a library card?
             </h3>
             <h3
-              class="accordion__item__heading accordion__item__heading--h5 heading"
+              class="accordion__item__heading accordion__item__heading--h5 heading js-accordion__toggle-heading"
               data-heading-style="h5"
-              hidden="hidden"
             >
               <button
                 aria-controls="accordion-library-services--library-card--panel"
-                aria-expanded="true"
+                aria-expanded="false"
                 class="accordion__item__cta accordion__item__cta--clean cta js-accordion__toggle js-cta"
                 data-cta-close-on-escape="false"
                 data-cta-collapse="until-found"
                 data-cta-expanded="false"
                 data-cta-variant="clean"
-                hidden="hidden"
                 type="button"
               >
                 <span
@@ -30703,7 +30575,8 @@ exports[`src/components/accordion/accordion.component.yml blockname = parent 1`]
               </button>
             </h3>
             <div
-              class="accordion__item__panel"
+              class="accordion__item__panel js-accordion__panel"
+              hidden="until-found"
               id="accordion-library-services--library-card--panel"
             >
               <div
@@ -30737,19 +30610,17 @@ exports[`src/components/accordion/accordion.component.yml blockname = parent 1`]
               Can I reserve a meeting room?
             </h3>
             <h3
-              class="accordion__item__heading accordion__item__heading--h5 heading"
+              class="accordion__item__heading accordion__item__heading--h5 heading js-accordion__toggle-heading"
               data-heading-style="h5"
-              hidden="hidden"
             >
               <button
                 aria-controls="accordion-library-services--meeting-rooms--panel"
-                aria-expanded="true"
+                aria-expanded="false"
                 class="accordion__item__cta accordion__item__cta--clean cta js-accordion__toggle js-cta"
                 data-cta-close-on-escape="false"
                 data-cta-collapse="until-found"
                 data-cta-expanded="false"
                 data-cta-variant="clean"
-                hidden="hidden"
                 type="button"
               >
                 <span
@@ -30770,7 +30641,8 @@ exports[`src/components/accordion/accordion.component.yml blockname = parent 1`]
               </button>
             </h3>
             <div
-              class="accordion__item__panel"
+              class="accordion__item__panel js-accordion__panel"
+              hidden="until-found"
               id="accordion-library-services--meeting-rooms--panel"
             >
               <div
@@ -30805,19 +30677,17 @@ exports[`src/components/accordion/accordion.component.yml blockname = parent 1`]
               Where can I return books?
             </h3>
             <h3
-              class="accordion__item__heading accordion__item__heading--h5 heading"
+              class="accordion__item__heading accordion__item__heading--h5 heading js-accordion__toggle-heading"
               data-heading-style="h5"
-              hidden="hidden"
             >
               <button
                 aria-controls="accordion-library-services--returns--panel"
-                aria-expanded="true"
+                aria-expanded="false"
                 class="accordion__item__cta accordion__item__cta--clean cta js-accordion__toggle js-cta"
                 data-cta-close-on-escape="false"
                 data-cta-collapse="until-found"
                 data-cta-expanded="false"
                 data-cta-variant="clean"
-                hidden="hidden"
                 type="button"
               >
                 <span
@@ -30838,7 +30708,8 @@ exports[`src/components/accordion/accordion.component.yml blockname = parent 1`]
               </button>
             </h3>
             <div
-              class="accordion__item__panel"
+              class="accordion__item__panel js-accordion__panel"
+              hidden="until-found"
               id="accordion-library-services--returns--panel"
             >
               <div
@@ -30873,19 +30744,17 @@ exports[`src/components/accordion/accordion.component.yml blockname = parent 1`]
               Can I renew something I have borrowed?
             </h3>
             <h3
-              class="accordion__item__heading accordion__item__heading--h5 heading"
+              class="accordion__item__heading accordion__item__heading--h5 heading js-accordion__toggle-heading"
               data-heading-style="h5"
-              hidden="hidden"
             >
               <button
                 aria-controls="accordion-library-services--renewals--panel"
-                aria-expanded="true"
+                aria-expanded="false"
                 class="accordion__item__cta accordion__item__cta--clean cta js-accordion__toggle js-cta"
                 data-cta-close-on-escape="false"
                 data-cta-collapse="until-found"
                 data-cta-expanded="false"
                 data-cta-variant="clean"
-                hidden="hidden"
                 type="button"
               >
                 <span
@@ -30906,7 +30775,8 @@ exports[`src/components/accordion/accordion.component.yml blockname = parent 1`]
               </button>
             </h3>
             <div
-              class="accordion__item__panel"
+              class="accordion__item__panel js-accordion__panel"
+              hidden="until-found"
               id="accordion-library-services--renewals--panel"
             >
               <div
@@ -30975,19 +30845,17 @@ exports[`src/components/accordion/accordion.component.yml schema args 1`] = `
               How do I get a library card?
             </h3>
             <h3
-              class="accordion__item__heading accordion__item__heading--h5 heading"
+              class="accordion__item__heading accordion__item__heading--h5 heading js-accordion__toggle-heading"
               data-heading-style="h5"
-              hidden="hidden"
             >
               <button
                 aria-controls="accordion-library-services--library-card--panel"
-                aria-expanded="true"
+                aria-expanded="false"
                 class="accordion__item__cta accordion__item__cta--clean cta js-accordion__toggle js-cta"
                 data-cta-close-on-escape="false"
                 data-cta-collapse="until-found"
                 data-cta-expanded="false"
                 data-cta-variant="clean"
-                hidden="hidden"
                 type="button"
               >
                 <span
@@ -31008,7 +30876,8 @@ exports[`src/components/accordion/accordion.component.yml schema args 1`] = `
               </button>
             </h3>
             <div
-              class="accordion__item__panel"
+              class="accordion__item__panel js-accordion__panel"
+              hidden="until-found"
               id="accordion-library-services--library-card--panel"
             >
               <div
@@ -31042,19 +30911,17 @@ exports[`src/components/accordion/accordion.component.yml schema args 1`] = `
               Can I reserve a meeting room?
             </h3>
             <h3
-              class="accordion__item__heading accordion__item__heading--h5 heading"
+              class="accordion__item__heading accordion__item__heading--h5 heading js-accordion__toggle-heading"
               data-heading-style="h5"
-              hidden="hidden"
             >
               <button
                 aria-controls="accordion-library-services--meeting-rooms--panel"
-                aria-expanded="true"
+                aria-expanded="false"
                 class="accordion__item__cta accordion__item__cta--clean cta js-accordion__toggle js-cta"
                 data-cta-close-on-escape="false"
                 data-cta-collapse="until-found"
                 data-cta-expanded="false"
                 data-cta-variant="clean"
-                hidden="hidden"
                 type="button"
               >
                 <span
@@ -31075,7 +30942,8 @@ exports[`src/components/accordion/accordion.component.yml schema args 1`] = `
               </button>
             </h3>
             <div
-              class="accordion__item__panel"
+              class="accordion__item__panel js-accordion__panel"
+              hidden="until-found"
               id="accordion-library-services--meeting-rooms--panel"
             >
               <div
@@ -31110,19 +30978,17 @@ exports[`src/components/accordion/accordion.component.yml schema args 1`] = `
               Where can I return books?
             </h3>
             <h3
-              class="accordion__item__heading accordion__item__heading--h5 heading"
+              class="accordion__item__heading accordion__item__heading--h5 heading js-accordion__toggle-heading"
               data-heading-style="h5"
-              hidden="hidden"
             >
               <button
                 aria-controls="accordion-library-services--returns--panel"
-                aria-expanded="true"
+                aria-expanded="false"
                 class="accordion__item__cta accordion__item__cta--clean cta js-accordion__toggle js-cta"
                 data-cta-close-on-escape="false"
                 data-cta-collapse="until-found"
                 data-cta-expanded="false"
                 data-cta-variant="clean"
-                hidden="hidden"
                 type="button"
               >
                 <span
@@ -31143,7 +31009,8 @@ exports[`src/components/accordion/accordion.component.yml schema args 1`] = `
               </button>
             </h3>
             <div
-              class="accordion__item__panel"
+              class="accordion__item__panel js-accordion__panel"
+              hidden="until-found"
               id="accordion-library-services--returns--panel"
             >
               <div
@@ -31178,19 +31045,17 @@ exports[`src/components/accordion/accordion.component.yml schema args 1`] = `
               Can I renew something I have borrowed?
             </h3>
             <h3
-              class="accordion__item__heading accordion__item__heading--h5 heading"
+              class="accordion__item__heading accordion__item__heading--h5 heading js-accordion__toggle-heading"
               data-heading-style="h5"
-              hidden="hidden"
             >
               <button
                 aria-controls="accordion-library-services--renewals--panel"
-                aria-expanded="true"
+                aria-expanded="false"
                 class="accordion__item__cta accordion__item__cta--clean cta js-accordion__toggle js-cta"
                 data-cta-close-on-escape="false"
                 data-cta-collapse="until-found"
                 data-cta-expanded="false"
                 data-cta-variant="clean"
-                hidden="hidden"
                 type="button"
               >
                 <span
@@ -31211,7 +31076,8 @@ exports[`src/components/accordion/accordion.component.yml schema args 1`] = `
               </button>
             </h3>
             <div
-              class="accordion__item__panel"
+              class="accordion__item__panel js-accordion__panel"
+              hidden="until-found"
               id="accordion-library-services--renewals--panel"
             >
               <div

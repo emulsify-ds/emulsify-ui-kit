@@ -43,12 +43,14 @@
 
 {% set cta__controls = cta__controls|default('')|trim %}
 {% if cta__element == 'button' and cta__controls is not same as('') %}
+  {% set cta__visible = cta__attributes.hidden is same as(false) %}
+  {% set cta__starts_expanded = cta__expanded is same as(true) %}
   {% set cta__extra_classes = cta__extra_classes|merge(['js-cta']) %}
   {% set cta__attributes = cta__attributes|merge({
     'aria-controls': cta__controls,
-    'aria-expanded': 'true',
-    hidden: cta__attributes.hidden|default(true),
-    'data-cta-expanded': cta__expanded is same as(true) ? 'true' : 'false',
+    'aria-expanded': cta__visible and not cta__starts_expanded ? 'false' : 'true',
+    hidden: cta__visible ? null : cta__attributes.hidden|default(true),
+    'data-cta-expanded': cta__starts_expanded ? 'true' : 'false',
     'data-cta-collapse': cta__collapse == 'until-found' ? 'until-found' : 'hidden',
     'data-cta-close-on-escape': cta__close_on_escape is same as(true) ? 'true' : 'false',
   }) %}
