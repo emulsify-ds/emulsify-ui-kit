@@ -30,5 +30,45 @@
       "swiper": "^11.2.0",
       "@example/library": "^3.2.0"
     }
-  }
+  },
+  "runtimeUtilCases": [
+    {
+      "name": "rejects a util module shared by two component runtime import graphs",
+      "sources": {
+        "src/components/first/first.js": "import './helper.js';",
+        "src/components/first/helper.js": "export * from '../../util/first.js';",
+        "src/components/second/second.js": "import '../../util/second.js';",
+        "src/util/first.js": "export * from './shared.js';",
+        "src/util/second.js": "export * from './shared';",
+        "src/util/shared.js": "export const value = 0;"
+      },
+      "issues": [
+        "src/util/shared.js: runtime imports must stay in one component directory because Emulsify Core can emit shared ES modules (src/components/first, src/components/second)"
+      ]
+    },
+    {
+      "name": "rejects importing a Storybook helper from a runtime util",
+      "sources": {
+        "src/util/runtime.js": "import './argsFromSchema';",
+        "src/util/argsFromSchema.js": "export const argsFromSchema = {};"
+      },
+      "issues": [
+        "src/util/runtime.js: runtime util must not import Storybook-only module src/util/argsFromSchema.js"
+      ]
+    },
+    {
+      "name": "allows one runtime component and ignores story, docs, and test importers",
+      "sources": {
+        "src/components/first/first.js": "import '../../util/local.js';",
+        "src/components/first/helper.js": "import '../../util/local.js?module';",
+        "src/components/second/second.stories.js": "import '../../util/local.js';",
+        "src/components/second/second.docs.js": "import '../../util/local.js';",
+        "src/components/second/second.test.js": "import '../../util/local.js';",
+        "src/util/local.js": "export const local = 0;",
+        "src/util/storybookControls.js": "import './argsFromSchema.js';",
+        "src/util/argsFromSchema.js": "export const argsFromSchema = {};"
+      },
+      "issues": []
+    }
+  ]
 }

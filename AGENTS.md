@@ -37,7 +37,7 @@ The Tests workflow runs validation, the WCAG 2.2 accessibility audit, and CLI in
 | `src/base/` | Shared styles, Sass utilities, generated tokens, and Base stories. The Twig namespace is `@base`. |
 | `src/layout/` | The container, grid, and placeholder layout primitives. Include these by path. |
 | `src/tokens/` | Tokens Studio source and token build script. |
-| `src/util/` | Storybook helpers and the behavior shim for projects without Drupal. This directory sits outside the Drupal asset build. |
+| `src/util/` | Storybook helpers, the behaviors shim for projects without Drupal, and runtime modules that one component's script imports, such as Form Input's date picker. Core doesn't build this directory by itself; a component's script bundles what it imports from here. |
 | `src/storybook/` | Welcome, guides, and examples. The `examples` implementation provides the `@examples` Twig namespace. |
 | `assets/` | Fonts, icons, images, audio, and video. |
 | `config/` | Emulsify Core, Figma, Jest, and token build configuration. |

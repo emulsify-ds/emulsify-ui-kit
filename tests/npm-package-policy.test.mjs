@@ -6,6 +6,10 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { basename } from 'node:path/posix';
 import test from 'node:test';
+import {
+  parseJavaScript,
+  scanJavaScriptImports,
+} from './npm-package-imports.mjs';
 import { checkNpmPackagePolicy } from './npm-package-policy.mjs';
 
 const fixture = JSON.parse(
@@ -295,3 +299,17 @@ test('rejects a second runtime component importing the same package', () => {
     /swiper: runtime imports must stay in one component directory/,
   );
 });
+
+for (const { name, sources, issues } of fixture.runtimeUtilCases) {
+  test(name, () => {
+    const imports = Object.entries(sources).flatMap(([file, source]) =>
+      scanJavaScriptImports(parseJavaScript(source, file), file),
+    );
+    assert.deepEqual(
+      checkNpmPackagePolicy(fixture.manifest, fixture.packageJson, imports, {
+        sourceFiles: new Set(Object.keys(sources)),
+      }),
+      issues,
+    );
+  });
+}

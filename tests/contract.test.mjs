@@ -988,7 +988,10 @@ function checkInstalledImports(manifest, packageJson) {
   }
   return [
     ...issues,
-    ...checkNpmPackagePolicy(manifest, packageJson, imports, { docsUsage }),
+    ...checkNpmPackagePolicy(manifest, packageJson, imports, {
+      docsUsage,
+      sourceFiles: files,
+    }),
   ];
 }
 
@@ -1472,7 +1475,7 @@ test('markup contract fixtures', async (context) => {
   }
 });
 
-test('npm package imports are portable across CLI installs', () => {
+test('npm package and runtime util imports are portable across CLI installs', () => {
   assertNoIssues(
     checkInstalledImports(
       readJson(join(root, 'system.emulsify.json')),
