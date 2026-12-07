@@ -38,6 +38,27 @@ props:
             type: string
             title: Label
             description: Short plain-text label for the value.
+          trend:
+            type: object
+            title: Trend
+            description: Optional change in the metric over a comparison period.
+            required: [direction, text]
+            properties:
+              direction:
+                type: string
+                title: Direction
+                description: Shape of the trend arrow.
+                enum: [up, down, flat]
+              text:
+                type: string
+                title: Comparison
+                description: Plain text with the direction, amount of change, and comparison period.
+                minLength: 1
+              status:
+                type: string
+                title: Status
+                description: Optional tone for the change. Omit for neutral.
+                enum: [success, error, neutral]
         required: [metric, description]
       examples:
         - - metric: '1,240'

@@ -11756,20 +11756,29 @@
           "description": "Replace the generated items with complete statistic groups."
         }
       ],
-      "includes": [],
+      "includes": [
+        "icon"
+      ],
       "docs": "src/components/stats-group/stats-group.docs.js",
       "styling": {
         "block": "stats-group",
         "elements": [
           "stats-group__description",
           "stats-group__item",
-          "stats-group__metric"
+          "stats-group__metric",
+          "stats-group__trend",
+          "stats-group__trend-icon"
         ],
         "modifiers": [],
         "dataAttributes": {
           "data-stats-group-animate": [
             "false",
             "true"
+          ],
+          "data-stats-group-trend-status": [
+            "error",
+            "neutral",
+            "success"
           ]
         },
         "customProperties": {

@@ -586,6 +586,13 @@ const storyStates = {
       expected: '.container:has(p.text)',
     },
   ],
+  'components-stats-group--stats-group': [
+    {
+      label: 'statistic trend directions and status',
+      args: 'statsGroupTrends:!true',
+      expected: '.container:has(.stats-group dd.stats-group__trend svg)',
+    },
+  ],
   'components-table--table': [
     {
       label: 'wide table',

@@ -695,7 +695,7 @@
         {
           "name": "stats-group",
           "structure": "components",
-          "dependency": []
+          "dependency": ["icon"]
         },
         {
           "name": "status",
