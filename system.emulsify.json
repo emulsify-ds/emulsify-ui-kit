@@ -497,7 +497,7 @@
           "name": "audio-player",
           "structure": "components",
           "dependency": [],
-          "npmDependencies": { "@arraypress/waveform-player": "^2.1.0" }
+          "npmDependencies": { "@arraypress/waveform-player": "2.1.0" }
         },
         {
           "name": "back-to-top",

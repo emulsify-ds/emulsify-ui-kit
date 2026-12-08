@@ -10,7 +10,7 @@ If install directories nest, every entry whose directory contains the importing 
 
 ## Add a package
 
-1. Run `npm install '<package>@<range>'`. Use a caret range on the version you tested and save it under `dependencies`.
+1. Run `npm install '<package>@<range>'`. Use a caret range on the version you tested for packages with multiple maintainers. For a package with a single maintainer, use `--save-exact` to pin the tested version. Upgrade that pin in its own PR and review the package diff there.
 2. Import ESM from the component behavior, and use a bare Sass `@use` for package CSS. See the build limits below.
 3. Add the same range to `npmDependencies` on the component's entry. If other entries declare a compatible range for the same package, the CLI selects the narrower range. The root `package.json` uses that exact range string.
 4. Name the package in the `## Integration` section of the component's `.docs.js`. Explain how it is used in the supported CMS integrations.
@@ -31,15 +31,15 @@ Audio Player uses [`@arraypress/waveform-player`](https://docs.waveformplayer.co
   "name": "audio-player",
   "structure": "components",
   "dependency": [],
-  "npmDependencies": { "@arraypress/waveform-player": "^2.1.0" }
+  "npmDependencies": { "@arraypress/waveform-player": "2.1.0" }
 }
 ```
 
-Use the same range in the root `package.json`.
+Use the same exact version in the root `package.json`. The waveform package has one maintainer.
 
 ```json
 {
-  "dependencies": { "@arraypress/waveform-player": "^2.1.0" }
+  "dependencies": { "@arraypress/waveform-player": "2.1.0" }
 }
 ```
 
