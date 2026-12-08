@@ -1,0 +1,59 @@
+# JavaScript documentation
+
+Begin each JavaScript file with a JSDoc `@file` block. In behavior files, name the static `js-` hooks, the data attributes read, and how the behavior handles keyboard input, focus, and ARIA state. Describe its `Drupal.behaviors` registration, `once()` keys, and cleanup.
+
+Register one `Drupal.behaviors.emulsify<Name>` per behavior file. Derive `<Name>` in PascalCase from the root `js-` block. For example, `js-main-nav` registers `emulsifyMainNav`. Use `emulsify-<block>` or `emulsify-<block>-<purpose>` keys in `once()` and its helper methods. Keep the root `js-` block and behavior name stable when a caller overrides `__base_class`.
+
+## Component behavior contracts
+
+Jump Menu resolves the caller’s content region and targets through `jump_menu__source` and `jump_menu__section_selector`. It locates its own landmark, list, and links through static `js-` hooks.
+
+The existing `emulsifyMenu` behavior measures opt-in scrollers through `js-menu__scroller` and reports their available edges in `data-menu-scroll-state`. Dispatch a bubbling `emulsify:menu-reveal` event on a link in the row to bring it clear of the scroll buttons. Base moves the row and preserves the page's scroll position.
+
+Name a component’s stylesheet and behavior after its SDC ID, or list the built file paths in `libraryOverrides` so Drupal attaches them. In SDC metadata for a component with behavior scripts, list `core/drupal` and `core/once` in `libraryOverrides.dependencies` so Drupal loads both before the script.
+
+Use [Disclosure](../src/components/disclosure/disclosure.docs.js) for a single expandable section within body content or a form. Its native `details` and `summary` handle the interaction.
+
+For a button-driven disclosure, include CTA by ID with `cta__element: 'button'` and the region ID in `cta__controls`. By default, render the region visible and let CTA show the button and apply `cta__expanded` and `cta__collapse` on attachment. To render the toggle from the first paint, pass `cta__attributes: { hidden: false }` and render the region in the state announced by the toggle. Accordion does this and uses CSS to keep the panels readable without JavaScript. Set `cta__close_on_escape` to dismiss on Escape and return focus.
+
+The `emulsifyCta` behavior attaches to `.js-cta` with `emulsify-cta-toggle`. It emits bubbling `emulsify:toggle` on the button after initialization and each state change, with `detail: { expanded, region }`. Other behaviors request state changes by dispatching `emulsify:set-expanded` on the button with `detail: { expanded }` using a boolean, and use the notification to handle either attachment order. CTA owns the button’s `aria-expanded` and the region’s `hidden` state.
+
+Forms adds `js-forms__range` and `js-forms__file` through its input partial. `emulsifyForms` adds range feedback and highlights file drags. `emulsifyFormInput` enhances opted-in text inputs and selects through `js-form-input__combobox`. Use the Form Input library for the combobox enhancement and keep site-provided autocomplete behavior on its own fields.
+
+Form Input can enhance native Date, Time, and Date and Time controls with a themed picker. Keep the native named input available for direct entry, constraint validation, and submission. The picker trigger appears only after the behavior attaches.
+
+Use [Error Summary](../src/components/forms/error-summary/error-summary.docs.js) after a failed form submission. Supply plain messages with control or group IDs, and keep the related inline errors with their fields. The component takes focus and its links move focus to the invalid control. The integration owns server validation and prefixes the document title with `Error: ` when it returns errors.
+
+Code uses its local behavior for clipboard feedback and the optional height toggle. Pass `code__label` to name the preformatted region, and use `code__attributes` for attributes on the outer wrapper. Load the behavior on HTTPS or localhost to enable clipboard writes.
+
+For WordPress and standalone Twig setup, see [Loading component behaviors](../README.md#load-component-behaviors-outside-drupal).
+
+## Document functions
+
+Document every function in behavior and helper files, including inner callbacks and lifecycle methods. Describe its purpose, add a typed and described `@param` for each input, and add `@returns` for functions that produce a value. Use inline comments for reasons such as sharing a delegated listener or keeping a disclosure's focus target available. Stories, docs, and tests use a short file overview.
+
+```js
+/**
+ * @file Resolves the panel named by a disclosure button.
+ */
+
+/**
+ * Finds the panel associated with a disclosure control.
+ *
+ * @param {HTMLButtonElement} button - Control that names its panel.
+ * @returns {HTMLElement|null} Panel in the same document, if present.
+ */
+function panelFor(button) {
+  // Follow the ARIA relationship so multiple disclosures can share a wrapper.
+  const id = button.getAttribute('aria-controls');
+  return id ? button.ownerDocument.getElementById(id) : null;
+}
+```
+
+Run `npm run lint` to check documentation. The [component scaffold](component-contract.md#refining-a-component) can create the file overview, lifecycle JSDoc, and static behavior hook.
+
+## Build and attach
+
+- Use `*.stories.js`, `*.docs.js`, `*.component.js`, `*.min.js`, or `*.test.js` for component files that stay out of the Vite JavaScript build. Treat other component `.js` files as Drupal assets. A leading underscore excludes SCSS partials only.
+
+Use `once()` for initialization on initial page loads and Drupal AJAX attachments. Before importing a package into a behavior or stylesheet, follow the [component npm package guide](component-npm-packages.md).

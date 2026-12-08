@@ -4,46 +4,24 @@ import { Meta } from '@storybook/addon-docs/blocks';
 
 # Contributing
 
-Start at the repository root with Node.js 24.13.0 or later. Run `nvm use` and `npm ci` to install the locked dependencies.
+Follow the [repository setup](https://github.com/emulsify-ds/emulsify-ui-kit/blob/main/AGENTS.md#setup-and-commands) to install dependencies and run the checks.
 
 ## Add or refine a component
 
-Use `npm run new:component -- <name>` to scaffold a component. Add `--section` if it should wrap its content in Container. The scaffold creates the component files, a render test, and the system entry. Replace each line marked `TODO(scaffold)` with component-specific content. The contract rejects any remaining markers. Reuse the shared prop shapes, render Twig with isolated contexts, and assemble attributes through the prefixed prop and named element maps. Add component dependencies to the manifest. Run `npm run components:index` after changing a component’s metadata, includes, or behavior name.
-
-Write one story per component or layout with `autodocs` and labelled controls for its display options. The Form Inputs catalog has a story for each field family. Use Appearance, Content, and Behavior in that order, and show dependent controls only when they apply. Under Overview, add bullet lists for When to use and When not to use. Keep the Testing checklist under Accessibility. Refresh the markup snapshots after changing rendered output and review the diff. [Storybook conventions](https://github.com/emulsify-ds/emulsify-ui-kit/blob/main/AGENTS.md#storybook-conventions) · [Component contract](https://github.com/emulsify-ds/emulsify-ui-kit/blob/main/AGENTS.md#component-contract) · [Design decisions](https://github.com/emulsify-ds/emulsify-ui-kit/blob/main/docs/design-decisions.md)
-
-```sh
-npm test -- --updateSnapshot --runTestsByPath tests/markup/markup.test.js
-npm run validate
-npm run storybook-build
-npm run a11y
-```
-
-The accessibility command verifies Storybook's sidebar order after building it. The variants audit retries a scan once in a fresh browser page after an execution error or timeout. A completed scan with findings fails immediately.
-
-Use Conventional Commits and run Husky's commit hooks. Include the updated stories and migration notes when a change affects consumers.
-
-Check newer platform features against the kit's browser support policy. [Browser support](https://github.com/emulsify-ds/emulsify-ui-kit/blob/main/AGENTS.md#browser-support)
+Use the [component contract and checklist](https://github.com/emulsify-ds/emulsify-ui-kit/blob/main/docs/component-contract.md#refining-a-component) to scaffold, test, and document a component. Follow the [Storybook conventions](https://github.com/emulsify-ds/emulsify-ui-kit/blob/main/docs/storybook-conventions.md) for its story and the [design decisions](https://github.com/emulsify-ds/emulsify-ui-kit/blob/main/docs/design-decisions.md) to choose an existing component or layout.
 
 ## Maintain the styling API
 
-After changing a component’s or layout’s classes, variants, custom properties, or behavior hooks, run `npm run components:index` and review the index diff. The **Styling API** section at the end of Theming uses those generated entries. Describe theme hooks that have a default declaration in the Theming prose so they are included. Removing or renaming a public styling entry for a stable component requires a major release and migration notes. Keep the listed behavior hooks available for JavaScript. [Styling conventions](https://github.com/emulsify-ds/emulsify-ui-kit/blob/main/AGENTS.md#styling)
+Read the [styling conventions](https://github.com/emulsify-ds/emulsify-ui-kit/blob/main/docs/styling.md) before changing component classes, variants, custom properties, or behavior hooks.
 
 ## Component status
 
-- **Experimental** is the starting status for new components. Props, markup, and styles can change in a minor release. List those changes in the release notes.
-- **Stable** follows semantic versioning. Make breaking changes in a major release and give consumers migration notes.
-- **Deprecated** stays available until the next major release. Set `thirdPartySettings.emulsify.replacement` in the component YAML for the Docs notice and explain the transition in the docs.
-- **Obsolete** means removed. Reserve it for components that have left the kit.
-
-After an experimental component has been used in a project, promote it in a minor release. Change its YAML status to `stable`, remove its `experimental` story tag, run `npm run components:index`, and record the promotion in the component’s docs.
-
-Experimental and deprecated components have a notice on their Docs page and a matching sidebar filter tag. Regenerate the index after a YAML status change and update the story tag. [Component status policy](https://github.com/emulsify-ds/emulsify-ui-kit/blob/main/AGENTS.md#component-status)
+Follow the [component status policy](https://github.com/emulsify-ds/emulsify-ui-kit/blob/main/docs/component-contract.md#component-status) when adding, promoting, or deprecating a component.
 
 ## Change the Storybook theme
 
-Update the manager and Docs palettes in `config/emulsify-core/storybook/theme-colors.js`. Keep text at 4.5:1 and control borders, focus indicators, selection states, and icons at 3:1. Use stable Storybook selectors for overrides and `./assets/` URLs for branding that works from a subpath. Run `npm run a11y` and check keyboard focus in the sidebar, toolbar, and Controls panel. [Interface theme conventions](https://github.com/emulsify-ds/emulsify-ui-kit/blob/main/AGENTS.md#interface-theme)
+Use the [interface theme conventions](https://github.com/emulsify-ds/emulsify-ui-kit/blob/main/docs/storybook-conventions.md#interface-theme) to update the palettes and verify contrast.
 
 ## Use a package when a component needs one
 
-Prefer native HTML and CSS, a Drupal library, or a focused local behavior. If a runtime package is necessary, check its compatibility and declare the tested range in both the system manifest and the root package dependencies. The CLI installs the declared dependencies when it installs the component. [Component npm package guide](https://github.com/emulsify-ds/emulsify-ui-kit/blob/main/docs/component-npm-packages.md)
+Use the [component npm package guide](https://github.com/emulsify-ds/emulsify-ui-kit/blob/main/docs/component-npm-packages.md) to evaluate, declare, and test a dependency.

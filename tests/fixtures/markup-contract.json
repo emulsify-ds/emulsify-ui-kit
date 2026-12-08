@@ -792,7 +792,7 @@
     {
       "name": "rejects a body slot selector grouped with a rich-text wrapper",
       "source": ":where(.offcanvas__text), .offcanvas__content { @include formatted-text; }",
-      "issue": "found :where(.offcanvas__text), .offcanvas__content). See AGENTS.md#shared-prop-contracts"
+      "issue": "found :where(.offcanvas__text), .offcanvas__content). See docs/prop-contracts.md#markup-props"
     },
     {
       "name": "rejects a wrapper applied to a different nested selector",

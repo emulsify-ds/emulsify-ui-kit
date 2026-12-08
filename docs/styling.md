@@ -1,0 +1,110 @@
+# Styling conventions
+
+The classes, modifiers, data attributes, and custom properties in a component's **Styling API** are its public selectors and theme hooks. Find them at the end of Theming in Storybook Docs or under `styling` in `src/components/components.json`. For stable components and layout primitives, removing or renaming any of these requires a major release and migration notes. Keep `js-` behavior hooks intact and style through the documented CSS API. Describe theme hooks with a default declaration in the Theming prose so they are included. Run `npm run components:index` and review the index diff after changing these sources.
+
+- Set colors with `var(--clr-*)` and use `color-mix()` for alpha. Avoid hex and 1.x token names.
+- Set `color-scheme: var(--clr-scheme)` when painting a themed surface. Transparent wrappers inherit their ancestor's color scheme.
+- Use `space()` for spacing with pixel keys from its scale. Avoid off-scale pixel values.
+- Use `breakpoint()` inside the selector it styles. Prefer putting declarations directly inside the mixin call. Repeat the call inside each selector when several selectors need the same breakpoint.
+- Put Sass variables, custom properties, and blockless includes before CSS declarations. Group declarations by positioning, layout and box model, typography, visual properties, and animation. Put nested selectors and includes with blocks after declarations. Run `npm run lint-styles -- --fix` to apply the order.
+- Keep fallbacks, shorthand overrides, and mixins that emit nested CSS in cascade order. If sorting would change the output, use a scoped Stylelint exception that explains the dependency.
+
+```scss
+.example {
+  position: relative;
+  display: grid;
+  padding: space(16);
+  color: var(--clr-body);
+  background-color: var(--clr-background);
+
+  @include breakpoint('md') {
+    padding: space(24);
+  }
+}
+```
+
+## Base API
+
+Import the API with `@use '../../base' as *;`, adjusting the relative path for nested components. Load `src/base/base.scss` as the global stylesheet to provide the token properties. Set `data-component-theme="cast-iron light"` or `data-component-theme="cast-iron dark"` on the wrapper. Sea Salt (`sea-salt`), Blue Plate (`blue-plate`), and Pilot Light (`pilot-light`) work with the same two variations. Without a wrapper, the root uses Cast Iron light.
+
+The global stylesheet establishes a root query container for standalone components. Add `container-type: inline-size` to a closer wrapper when a component should respond to that wrapper's width. The root also enables scroll-state queries where supported and keeps the inline-size fallback. A query styles descendants of the container that establishes it. Use `$media: true` for viewport rules.
+
+| API | Use |
+| --- | --- |
+| `space($px)` | Use the unitless keys 2, 4, 8, 12, 16, 20, 24, 32, 40, 48, 56, 64, 80, 96, and 120. The function returns `var(--space-N, <rem>)` and raises a Sass error for an off-scale key. |
+| `breakpoint($breakpoint, $media: false)` | Use `sm` 360, `md` 768, `lg` 1024, `xl` 1280, or `xxl` 1440. The `md-down`, `lg-down`, and `xl-down` queries cap width 0.05rem below their named cutoff. Use `$media: true` for viewport queries. Unknown names raise a Sass error. |
+| `font-size($key)`, `font-family($key)`, `font-weight($key)`, `line-height($key)`, `letter-spacing($key)` | Use the keys from the generated maps. Each function returns the relevant custom property with a resolved fallback. |
+| `fluid-type($min-px, $max-px)` | Return a clamped size between two pixel values, interpolating from the `sm` to the `xl` viewport width. |
+| `typography($style)` | Emit the resolved declarations for a typography style from `$typography`. Set the color separately with a color role. |
+| `formatted-text` | Apply shared prose styles in `.text`, `.text-long`, `.ck-content`, and the scoped rich-text wrappers `.disclosure__text`, `.disclosure__excerpt`, `.offcanvas__text`, `.process-list__text`, and `.summary-box__text`. See the [content area contract](prop-contracts.md#markup-props). |
+| `link-underline` | Apply the Base underline and its hover and focus treatment to a custom link style. |
+| `grid-tracks($tracks: 12)` | Set up a one-column grid that expands at the `md` container breakpoint, with a `--grid-spacing` gutter that falls back to `space(40)`. |
+| `grid-column($span, $start: auto, $from: 'md')` | Place an item on the tracks at the selected container breakpoint. Use `$from: none` for unconditional placement. |
+| `str-replace($string, $search, $replace: '')` | Replace all occurrences of a substring. |
+| `safe-map-get($map, $key, $label: 'value', $fn-name: 'safe-map-get')` | Look up a Sass map entry and raise a Sass error for a missing key or invalid map. |
+| `focus`, `focus-styles`, `visually-hidden` | Apply the shared solid focus outline, reuse its outline declarations, or hide content visually while keeping it available to assistive technology. |
+| `layer-surface($background: var(--clr-layer))` | Paint a raised surface with the current layer or a component hook. Its contents use the second layer and field roles until a new theme starts. |
+| `form-control`, `form-control-frame` | Style text fields, textareas, and selects. Use the frame mixin for an integrated label and its field to share the same fill, boundary, and outline transition. Use `--forms-control-border` to tune the boundary. |
+| `status-accent($type, $property)`, `$status-accents` | Assign a status accent to a component custom property. Use neutral, info, success, warning, and error. Neutral uses a transparent accent. |
+| `@base/_status.twig` → `icon(type)` | Resolve a status icon in Twig. Info uses `circle-info`, success `circle-check`, warning `triangle-exclamation`, and error `circle-exclamation`. Neutral emits an empty string. |
+| `motion-safe` | Apply movement or resizing only when the user expresses no reduced-motion preference. |
+| `transition($properties, $duration, $delay, $allow-discrete: false)` | Transition the listed properties with the standard curve. Only the properties that change geometry are gated by `motion-safe`. |
+| `transition-start($opacity: null, $translate: null, $scale: null)` | Set the first frame with `@starting-style`. Translation and scaling are gated by `motion-safe`. |
+| `fade($duration, $delay)` | Transition opacity with the standard curve. |
+| `animate-show($opacity: false, $duration, $delay)` | Reveal content with an optional opacity fade. |
+| `animate-hidden($opacity: false, $duration, $delay)` | Hide content with an optional opacity fade. |
+| `slide-in-start($direction: 'bottom', $distance: 16, $opacity: false)` | Set a waiting slide position. Use `bottom`, `top`, `left`, or `right` and a `space()` key for distance. |
+| `slide-in($direction: 'bottom', $distance: 16, $opacity: false, $duration, $delay)` | Slide into place with the entrance curve and optional fade. |
+| `expand-in-start($scale: 0.9, $opacity: false)` | Set a waiting scale and optional opacity. |
+| `expand-in($scale: 0.9, $opacity: false, $duration, $delay)` | Grow to full size with the entrance curve and optional fade. |
+| `interactive-scale($scale: 1.1, $duration, $delay)` | Scale on hover and keyboard focus when motion is allowed. |
+
+Motion timing defaults to `var(--mo-duration)` and a zero delay. `--mo-easing` supplies the standard curve and `--mo-easing-enter` supplies the entrance curve. Waiting entrance states apply only when motion is allowed.
+
+Each theme defines `--clr-layer-1`, `--clr-layer-2`, `--clr-field-1`, and `--clr-field-2`. Use `layer-surface` to paint raised surfaces and `--clr-field` to paint form fields. The contextual roles start at step 1 on the page root and at each explicit theme, and stop at step 2 inside raised surfaces. Use the body and heading roles for text and keep a visible border where a surface or control needs one.
+
+Use the status vocabulary for platform messages, Tags, and form feedback. Pair status icons with readable text, keep labels translatable through component props, and draw the icon and text with the body or heading role. Use the status accent for decoration. [Status vocabulary](../src/storybook/guides/Accessibility.mdx#show-status-without-relying-on-color)
+
+Use Announcement for published editorial notices. Normal, Important, and Emergency have fixed icons. Important and Emergency display translatable labels. Use `--clr-on-error` for text and icons on the Emergency surface. Emergency stays visible until the publisher removes it. [Announcement guidance](../src/storybook/guides/Accessibility.mdx#publish-editorial-announcements)
+
+The generated token maps supply spacing, breakpoints, and typography. The global focus treatment uses `--clr-focus`. Container and Grid establish query containers on their outer and inner wrappers. Set `--content-width-narrow`, `--content-width`, `--content-width-wide`, or `--content-width-full` on a wrapper to scope Container's width. Scope `--grid-spacing` for a custom gap. [Base/Placement guide](../src/storybook/guides/Placement.mdx)
+
+```scss
+@use '../../base' as *;
+
+.feature {
+  container-type: inline-size;
+  padding: space(24);
+  color: var(--clr-body);
+}
+
+.feature__tracks {
+  @include grid-tracks;
+}
+
+.feature__description {
+  @include grid-column(5);
+}
+
+.feature__media {
+  @include grid-column(7, $start: 6);
+}
+
+.feature__heading {
+  @include typography(h2);
+  color: var(--clr-heading);
+}
+
+.feature__link {
+  @include focus;
+  @include link-underline;
+}
+```
+
+## Page layout
+
+Keep overflow, fixed sizes, and `position: fixed` off `html`, `:root`, and `body`. Contain modal scroll gestures on the dialog and backdrop as Offcanvas does.
+
+## Regenerate tokens
+
+Edit `src/tokens/figma.tokens.json` and run `npm run tokens:build` to update `_maps.scss`, `_custom-properties.scss`, and `tokens.json` in `src/base/tokens/`. [Rebuild tokens in an installed theme](../README.md#rebuild-tokens-in-an-installed-theme)

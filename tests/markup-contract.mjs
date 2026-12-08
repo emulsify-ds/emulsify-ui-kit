@@ -342,7 +342,7 @@ export function checkFormattedTextWrappers(sheet, issue) {
 
     const wrapper = rules.map(({ selector }) => selector).join(' inside ');
     issue(
-      `line ${include.source.start.line}: use formatted-text only on approved rich-text wrappers (found ${wrapper || 'no selector'}). See AGENTS.md#shared-prop-contracts`,
+      `line ${include.source.start.line}: use formatted-text only on approved rich-text wrappers (found ${wrapper || 'no selector'}). See docs/prop-contracts.md#markup-props`,
     );
   });
 }

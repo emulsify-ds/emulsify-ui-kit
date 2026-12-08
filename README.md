@@ -6,7 +6,8 @@ Build Drupal themes with Single Directory Components, a shared token system, and
 
 - [Storybook](https://emulsify-ds.github.io/emulsify-ui-kit/)
 - [Figma UI Kit](https://www.figma.com/community/file/1141071510618977331)
-- [Contributing and component contract](AGENTS.md)
+- [Contributor setup](AGENTS.md)
+- [Component contract](docs/component-contract.md)
 - [Design decisions](docs/design-decisions.md)
 - [Migrating from 1.x](docs/migration-2.0.md)
 - [Component npm package guide](docs/component-npm-packages.md)
@@ -198,9 +199,7 @@ To change the generated default, set the secondary family in `src/tokens/figma.t
 
 ## Creating a component
 
-Run `npm run new:component -- <name>` to create the source, schema, docs, story, test, and system manifest entry. Add `--section` for a component that uses Container for width, spacing, and theme. Add `--behavior` to scaffold a documented JavaScript behavior. Replace each `TODO(scaffold)` line with component-specific content before committing. The component contract rejects any remaining markers.
-
-Use Base design tokens and expose component custom properties for local overrides. When a Figma frame is available, link it in the story through `config/configma.json`. Follow the component contract and WCAG 2.2 AA baseline. [Contributor guide](AGENTS.md#component-contract)
+Use the [component contract and checklist](docs/component-contract.md#refining-a-component) to scaffold, build, and test a component. When a Figma frame is available, [link it from the story](#connecting-a-components-story-to-the-corresponding-figma-frame).
 
 ## Example component
 
@@ -241,26 +240,7 @@ Spacing.parameters = {
 
 ## Contributing to this UI Kit
 
-Use Node.js 24 LTS (`.nvmrc`), version 24.13.0 or newer, and install the locked dependencies:
-
-```sh
-nvm use
-npm ci
-npm run develop
-```
-
-| Command | Use |
-| --- | --- |
-| `npm run develop` | Watch assets and run Storybook together. |
-| `npm run build` | Build Drupal templates and assets. |
-| `npm run storybook` | Start Storybook locally. |
-| `npm run storybook-build` | Build Drupal assets and export static Storybook. |
-| `npm run validate` | Run lint, contract, release, Sass, and Jest checks. |
-| `npm run a11y` | Build Storybook and audit default stories, dark variants, and interactive states in both themes. |
-| `npm run components:index` | Regenerate the installed and published component index after changing component metadata or includes. |
-| `npm run tokens:build` | Regenerate Base tokens from Tokens Studio source. |
-
-Before opening a pull request, run `npm run validate`, `npm run storybook-build`, and `npm run a11y`.
+Use the [repository setup and commands](AGENTS.md#setup-and-commands) to install the locked dependencies and run the checks. See the [component contract](docs/component-contract.md) for the checks that apply before opening a component pull request.
 
 ### Releases
 

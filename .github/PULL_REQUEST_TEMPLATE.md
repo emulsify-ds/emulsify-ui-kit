@@ -10,10 +10,10 @@
 
 **Component contract**
 
-- [ ] Newer platform features follow the browser support policy in AGENTS.md.
+- [ ] Newer platform features follow the [browser support policy](https://github.com/emulsify-ds/emulsify-ui-kit/blob/main/AGENTS.md#browser-support).
 
-- [ ] Changed components follow the component contract in `AGENTS.md`.
-- [ ] Attributes and classes follow the Twig conventions in `AGENTS.md`.
+- [ ] Changed components follow the [component contract](https://github.com/emulsify-ds/emulsify-ui-kit/blob/main/docs/component-contract.md).
+- [ ] Attributes and classes follow the [Twig conventions](https://github.com/emulsify-ds/emulsify-ui-kit/blob/main/docs/twig-conventions.md).
 - [ ] Changed Twig uses plain data and the shared helpers. Integration docs show Drupal and WordPress wiring, including any translated labels.
 - [ ] Any new component npm package uses the same range in `system.emulsify.json` and `package.json`, appears in the component's Integration docs, and is called out for consumers.
 

@@ -20,7 +20,7 @@ Base leaves page sizing and scrolling to the browser. This removes `height`, `ma
 
 Repository Jest suites that use Twig or other test tools now live under `tests/components/` and `tests/layout/`. Run them from the kit repository with `npm test`.
 
-Replace JSX decorators in `.stories.js` with Twig render callbacks. Sections map width and theme controls to their own props. For other components and layouts, pass a `withStorybookContainer()` callback to `renderTwig()` and map component args inside the callback. [Storybook conventions](../AGENTS.md#storybook-conventions)
+Replace JSX decorators in `.stories.js` with Twig render callbacks. Sections map width and theme controls to their own props. For other components and layouts, pass a `withStorybookContainer()` callback to `renderTwig()` and map component args inside the callback. [Storybook conventions](storybook-conventions.md)
 
 Move custom Welcome pages and examples from `src/components/docs/` to `src/storybook/`. Use the project's `examples` structure implementation and `@examples` Twig namespace for shared example templates. Example styles now build under `dist/storybook/`. Put standalone MDX documentation in `src/storybook/guides/` and load component docs from the adjacent `.docs.js`.
 
@@ -171,7 +171,7 @@ The heading mixins use a CSS weight of `700`. The `h1` and `h2` styles use zero 
 
 `--mo-duration` changes from `0.3s` to `333ms`. `--mo-easing` changes from `ease-in-out` to `cubic-bezier(0.4, 0, 0.2, 1)`. Entrances use the new `--mo-easing-enter` token, `cubic-bezier(0, 0, 0.2, 1)`. Import these values into Tokens Studio before the next Figma sync.
 
-Use the Base `transition`, `transition-start` and `fade` mixins for state changes, `animate-show` and `animate-hidden` for visibility, `slide-in` and `expand-in` for entrances, and `interactive-scale` for hover and keyboard focus. Use the paired start-state mixins for entrances that wait for a trigger. With reduced motion enabled, movement and resizing are skipped and entrances show their final state. Color and opacity transitions still run. See [the Base API](../AGENTS.md#base-api).
+Use the Base `transition`, `transition-start` and `fade` mixins for state changes, `animate-show` and `animate-hidden` for visibility, `slide-in` and `expand-in` for entrances, and `interactive-scale` for hover and keyboard focus. Use the paired start-state mixins for entrances that wait for a trigger. With reduced motion enabled, movement and resizing are skipped and entrances show their final state. Color and opacity transitions still run. See [the Base API](styling.md#base-api).
 
 #### Secondary font
 

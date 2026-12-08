@@ -1,0 +1,40 @@
+# Component contract
+
+| Area | Rule |
+| --- | --- |
+| Files | A directory under `src/components/` with a `*.component.yml` is a component. Name `<name>.component.yml`, `<name>.twig`, `<name>.docs.js`, and `<name>.stories.js` after that directory. The layout primitives follow the same contract with `<name>.yml` in `src/layout/<name>/`. `<name>.scss`, `<name>.js`, `<name>.test.js`, and `_partials` are optional. |
+| Schema | Set `$schema` to `https://git.drupalcode.org/project/drupal/-/raw/HEAD/core/assets/schemas/v1/metadata.schema.json`. Set a title-case `name`, a platform-neutral `description`, and the `group` for the directory. Use `Components/Navigation` for Navigation, `Components/Forms` for Forms and its children, `Components` for other components, and `Layout` for layout primitives. Set maturity using the [component status policy](#component-status). Give every prop `type`, `title`, and `description`. Provide `examples`, `default`, or `enum` for each prop except `*__base_class`, `*__blockname`, `*__modifiers`, `*__additional_classes`, and `*__attributes`. Omit `data:` keys. Use distinct prop and slot names and declare a prop for each entry in `required`. |
+| Twig | Start with a `{# … #}` comment containing a one-line summary and a `Props:` section. Add `Slots:` when the schema declares slots. Give each prop and slot its own ` # - <name>: <description>` line using the schema description. Follow the [Twig conventions](twig-conventions.md). |
+| Stories | Follow [the Storybook conventions](storybook-conventions.md). |
+| Docs | Use this heading order. `## Overview`, `## Anatomy & composition`, `## Variants`, `## Accessibility`, `## Content guidelines`, `## Integration`, `## Theming`, `## Changes from 1.x`. Include bulleted `### When to use` and `### When not to use` guidance under Overview, in that order. Include `### Testing checklist` under Accessibility and `### Drupal` and `### WordPress` under Integration. End Theming with the generated `### Styling API` from `componentStyling()`. Put component documentation in `.docs.js` and repository guides in `docs/`. Keep Twig imports out of `.docs.js`. |
+| Behavior JS | Follow [the JavaScript conventions](javascript.md). |
+| SCSS | Follow [the styling conventions](styling.md). |
+| Global | Each `*.component.yml` has a unique basename. `system.emulsify.json` lists exactly the component directories and their actual include dependencies. Keep the full and compact component indexes in sync with the source. |
+
+`npm run test:contract` enforces every component and layout contract, including global metadata and manifest checks. The fixture at `tests/fixtures/1x-token-names.json` preserves the removed property names for the SCSS check.
+
+Link each alternative in the [reuse index](design-decisions.md#reuse-index). In each linked component's Overview, name an alternative and explain when its markup or interaction fits better.
+
+## Component status
+
+The existing components stay `stable`. New components ship as `experimental`, which is the scaffold default. Promote a component to `stable` in a minor release after it has been used in a project, and record the promotion in the component’s docs.
+
+| Status | Promise |
+| --- | --- |
+| `experimental` | A new component. Its props, markup, and styles can change in a minor release. Call out those changes in the release notes. |
+| `stable` | Follows semantic versioning. Breaking changes require a major release and migration notes. |
+| `deprecated` | Still works. Name its replacement in the docs and remove the component in the next major release. |
+| `obsolete` | Removed. Reserved for components that have left the kit. |
+
+Storybook reads maturity from the generated component index and shows a Docs notice and a sidebar filter tag for non-stable components. After a YAML status change, update the story tag and regenerate the indexes. For a deprecation, set `thirdPartySettings.emulsify.replacement` in the component YAML to the replacement’s name and explain the transition in the docs.
+
+## Refining a component
+
+1. Bring its component YAML, Twig, SCSS, JavaScript, docs, and stories up to the contract. Reuse the [shared prop contracts](prop-contracts.md), including CTA and the Container props for sections.
+2. Check [the accessibility baseline](../AGENTS.md#accessibility-baseline) and test the Drupal integration when the component depends on Drupal behavior.
+3. Add a Jest test for any logic. Keep tests that need repository-only tools under `tests/components/` or `tests/layout/`. Refresh markup snapshots with `npm test -- --updateSnapshot --runTestsByPath tests/markup/markup.test.js` and review the changes.
+4. Follow [the component npm package guide](component-npm-packages.md) for any new runtime package.
+5. Update `system.emulsify.json` with the component and its actual include dependencies. Record changes that affect existing consumers in [the migration guide](migration-2.0.md).
+6. Run `npm run components:index` and include index updates in the component's commit. Run `npm run validate`, `npm run build`, `npm run storybook-build`, `npm run a11y`, and `npm run test:layout` and check the emitted assets. Follow [the Git workflow](../AGENTS.md#git).
+
+Start new components with `npm run new:component -- <name>`. Add `--section` for a Container wrapper or `--behavior` for a documented behavior stub. The scaffold creates the component files, a render test, and the manifest entry. Nested names such as `navigation/section` and `forms/<name>` set the component group, manifest path, and matching test directory. The SDC ID uses the last path segment. A navigation scaffold includes Base Navigation by ID and declares `navigation/base` in the manifest. Replace each `TODO(scaffold)` line with component-specific text before committing. The contract rejects this marker in any component file.
