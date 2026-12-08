@@ -9,7 +9,7 @@ export default {
     component: `
 ## Overview
 
-Slider presents a short set of related items in one row. Each slide can hold rendered content such as a Media Box, a Teaser, or a quote.
+Slider presents a short set of related items in a native scrolling row. Slides snap into place as readers scroll. Each slide can hold rendered content such as a Media Box, a Teaser, or a quote.
 
 ### When to use
 
@@ -42,23 +42,25 @@ Pass \`slider__items\` as a list of objects with a single \`content\` key. To co
 ## Variants
 
 - **Slides per view.** Sets a ceiling from one to six. The row shows one slide on narrow layouts, up to two at the medium breakpoint, and up to the ceiling at the large breakpoint.
-- **Controls.** Place previous and next buttons inline, stack them beneath the track, or omit them.
-- **Pager.** Show the current and total slide count, provide a button for each slide with Active State, or omit the pager.
-- **Loop.** Continue past either end of the collection. Supply enough slides to extend beyond the visible row.
-- **Autoplay.** Rotate after the configured delay, which defaults to 5000 milliseconds. Autoplay adds a playback button.
+- **Controls.** Place Previous and Next inline, stack them beneath the track, or omit them. Each click advances one view. Quick clicks continue from the position already requested.
+- **Pager.** Current Total displays the current position and the total slide count. Active State offers one button per slide and marks the current button with a distinct shape and \`aria-current="true"\`. The pager can be omitted.
+- **Loop.** Continue past either end when at least three slides are present and the row overflows. CSS parks the first or last slide beside its neighbor while the DOM stays in reading order.
+- **Autoplay.** Advance after the configured delay, which defaults to 5000 milliseconds. A Pause or Play button controls rotation. A finite slider stops when it reaches the end.
+
+With scripting enabled, the controls and pager occupy their places from first paint. With scripting disabled, CSS hides the controls and pager and the row remains scrollable with snap points.
 
 ## Accessibility
 
 Supply a descriptive heading, or pass \`slider__label\` when a visible heading is omitted. Translate the carousel and slide role descriptions, position labels, control names, and status text in the integration. When composing slides through the partial, pass the same localized \`slider__slide_label\` and \`slider__slide_roledescription\` to each slide.
 
-Left and right arrow keys operate the focused slider. Focus inside a slide retains that content's keyboard behavior. When there are no arrows or slide buttons, the viewport provides a tab stop. If the focused arrow becomes disabled at an end, focus moves to the other arrow. Offscreen slides are inert after enhancement. The status region announces the settled position during manual navigation.
+Tab to the scrolling viewport and use the browser's scrolling keys to move through it. Its name comes from \`slider__keyboard_label\`. When navigation controls are present, activate Previous, Next, or a slide marker with Enter or Space. Links and buttons in slides stay in the keyboard order and scroll into view when focused. If a focused arrow becomes disabled at an end, focus moves to the other arrow. The polite status announces the new position when manual scrolling settles and starts empty on load.
 
 Autoplay pauses while the pointer or focus is in the slider or while the browser tab is hidden. The playback button turns rotation off until the user chooses to resume it. With reduced motion enabled, navigation is immediate and autoplay remains off. Without JavaScript, the slides remain available in a native scroll-snapping row.
 
 ### Testing checklist
 
-- Move through the slides with arrow controls, pager buttons and the keyboard. Check focus handoff at both ends.
-- Tab through links and controls in visible slides. Check that offscreen slide controls are skipped.
+- Move through the slides with arrows, marker buttons, touch, and the keyboard. Check focus handoff at both ends in a finite slider.
+- Tab to the viewport with controls omitted. Tab through slide links and buttons and check that offscreen controls scroll into view.
 - Check the carousel name, slide positions and status announcements with a screen reader.
 - Check playback holds, reduced motion, reflow at 400% zoom, and contrast in light and dark.
 - Disable JavaScript and verify every slide remains reachable.
@@ -69,7 +71,7 @@ Put the most important item first and keep the collection small. Place essential
 
 ## Integration
 
-The CLI installs \`swiper\` at \`^14.4.0\` with Slider. The component uses Swiper's Navigation, A11y, Autoplay, and Pagination modules. Build its stylesheet to include Swiper's CSS, and load its JavaScript as a module.
+The CLI installs Slider with its component dependencies. Slider uses native scrolling, CSS Scroll Snap, and a local behavior with no npm package. The behavior uses \`scrollend\` where available and debounces scroll updates elsewhere. Looping uses \`sibling-count()\` or the same count supplied by the behavior. [CSS Scroll Snap](https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Scroll_snap)
 
 ### Drupal
 
@@ -88,7 +90,7 @@ Render a multi-value field or Views rows in the integration. Pass the rendered i
 }, with_context: false) }}
 \`\`\`
 
-Slider's SDC library uses \`core/drupal\` and \`core/once\`. When deploying from split build output, place the built \`slider.js\` and \`slider.css\` beside \`slider.component.yml\` so Drupal resolves the module and stylesheet.
+Slider's SDC library uses \`core/drupal\` and \`core/once\`. When deploying from split build output, place the built \`slider.js\` and \`slider.css\` beside \`slider.component.yml\` so Drupal attaches them.
 
 ### WordPress
 
@@ -112,11 +114,11 @@ In PHP, pass a query's posts to Timber. For WYSIWYG slide content, sanitize each
 }, with_context: false) }}
 \`\`\`
 
-Load the Emulsify behavior shim first, then enqueue the built \`slider.js\` with \`wp_enqueue_script_module()\`. Load any behavior required by the contents of the slides.
+Enqueue the built \`slider.js\` with \`wp_enqueue_script()\` after the Emulsify behavior shim and load \`slider.css\`. Load any behavior and styles required by the contents of the slides.
 
 ## Theming
 
-Use the Container props to set width, theme, and section spacing. Set \`--slider-gap\` to adjust the spacing between slides. Controls and pager indicators use the active theme's roles. Style media, teasers, and other slide contents through their own styling APIs.
+Use the Container props to set width, theme, and section spacing. Set \`--slider-gap\` to adjust the spacing between slides. The scrolling viewport uses the theme background role. Set \`--slider-viewport-background\` to match a surrounding surface when the Slider sits on a different background. Controls and pager indicators use the active theme's roles. Style media, teasers, and other slide contents through their own styling APIs.
 
 ${componentStyling('slider')}
 
