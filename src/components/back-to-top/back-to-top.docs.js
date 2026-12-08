@@ -67,6 +67,7 @@ Place the destination before Header in the page template and render Back to Top 
   {{ page.content }}
   {{ include('emulsify-ui-kit:back-to-top', {
     back_to_top__label: 'Back to top'|t,
+    back_to_top__attributes: attributes.toArray(),
   }, with_context: false) }}
 </main>
 \`\`\`

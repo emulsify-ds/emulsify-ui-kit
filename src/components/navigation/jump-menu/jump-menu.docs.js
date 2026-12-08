@@ -145,6 +145,7 @@ Pass the same paragraph ID to the section’s ID prop, for example \`banner__id:
   jump_menu__targets: 'sections',
   jump_menu__items: jump_menu_items,
   jump_menu__heading: 'On this page'|t,
+  jump_menu__attributes: attributes.toArray(),
 }, with_context: false) }}
 {{ content.field_sections }}
 \`\`\`

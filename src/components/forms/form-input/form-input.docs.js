@@ -80,6 +80,16 @@ The Emulsify CLI installs \`@github/combobox-nav\` at \`^3.0.2\` with Forms or F
 
 Keep Form API markup and behavior when overriding Drupal templates. Use the shared Forms partials for those overrides. When composing a plain form through SDCs, pass translated labels and native field names to Form Input and render the fields in the Forms slot.
 
+\`\`\`twig
+{{ include('emulsify-ui-kit:form-input', {
+  form_input__type: 'text',
+  form_input__id: 'contact-name',
+  form_input__name: 'contact_name',
+  form_input__label: 'Name'|t,
+  form_input__attributes: attributes.toArray(),
+}, with_context: false) }}
+\`\`\`
+
 Rendering the Form Input SDC attaches its component library, including the date and time enhancement. Translate any custom \`form_input__picker_*_label\` values before passing them to the component. For direct Form API markup, attach \`core/components.my_theme--form-input\` where you add \`js-form-input__combobox\` to a labelled text input with a datalist or to a labelled select. Replace \`my_theme\` with the installed theme's machine name. Keep Drupal autocomplete fields on their existing behavior. Deploy the built Form Input module and stylesheet beside its component metadata in split builds. The module depends on \`core/drupal\` and \`core/once\`. When Drupal AJAX replaces a field, detach the old behavior on unload and attach behaviors to the new markup. Replace the control when changing its option list.
 
 ### WordPress

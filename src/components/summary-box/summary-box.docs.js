@@ -69,6 +69,7 @@ Pass the processed value of a formatted field to \`summary_box__content\`. For a
   summary_box__heading: 'Before you apply'|t,
   summary_box__content: node.field_summary.processed,
   summary_box__body_content: content.field_summary_blocks,
+  summary_box__attributes: attributes.toArray(),
 }, with_context: false) }}
 \`\`\`
 

@@ -90,7 +90,7 @@ For Footer, pass the switcher through \`footer__suffix_content\`. Set a distinct
 
 ### Drupal
 
-Enable core’s Language module and place its Language switcher block. In theme preprocess, map the block’s links to the component and keep the block’s wrapper, access decisions and cache metadata. The example keeps query and language options during URL generation and adds URL cacheability to the rendered component. [Drupal Language switcher block](https://api.drupal.org/api/drupal/core!modules!language!src!Plugin!Block!LanguageBlock.php/function/LanguageBlock::build/11.x)
+Enable core’s Language module and place its Language switcher block. Map the block’s links in theme preprocess and pass the block’s attributes to the component in its template. Preserve query and language options during URL generation. Render the metadata carrier so the switcher’s attachments and cacheability, including cacheability from URL generation, bubble into the block. [Drupal Language switcher block](https://api.drupal.org/api/drupal/core!modules!language!src!Plugin!Block!LanguageBlock.php/function/LanguageBlock::build/11.x)
 
 \`\`\`php
 function my_theme_preprocess_block(array &$variables): void {
@@ -120,17 +120,33 @@ function my_theme_preprocess_block(array &$variables): void {
     ];
   }
 
-  $variables['content'] = [
-    '#type' => 'component',
-    '#component' => 'my_theme:language',
-    '#props' => [
-      'language__id' => (string) ($variables['attributes']['id'] ?? 'language-switcher') . '-languages',
-      'language__items' => $items,
-      'language__label' => (string) t('Languages'),
-    ],
-  ];
-  $cacheability->applyTo($variables['content']);
+  if ($items) {
+    $variables['language_items'] = $items;
+    $variables['language_label'] = (string) t('Languages');
+    $variables['language_metadata'] = ['#markup' => ''];
+    $cacheability->applyTo($variables['language_metadata']);
+  }
 }
+\`\`\`
+
+In \`block--language-block.html.twig\`, keep the block title and contextual links. Language Navigation uses the caller’s attributes on its landmark.
+
+\`\`\`twig
+{{ title_prefix }}
+{% if label %}
+  <h2{{ title_attributes }}>{{ label }}</h2>
+{% endif %}
+{{ title_suffix }}
+{% if language_items is defined %}
+  {{ language_metadata }}
+  {{ include('my_theme:language', {
+    language__attributes: attributes.toArray(),
+    language__items: language_items,
+    language__label: language_label,
+  }, with_context: false) }}
+{% else %}
+  <div{{ attributes }}>{{ content }}</div>
+{% endif %}
 \`\`\`
 
 ### WordPress
