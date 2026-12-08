@@ -18,7 +18,7 @@ Install the kit with Emulsify CLI 2.5.1 or later. [Installation commands](README
 | `npm run storybook-build` | Build Drupal assets and export static Storybook to `.out/`. |
 | `npm run lint` | Run ESLint and Stylelint. |
 | `npm test` | Run the Jest suite with coverage. |
-| `npm run test:contract` | Check the component contract and report violations. |
+| `npm run test:contract` | Check component contracts, guide links, and the two file size budgets. |
 | `npm run test:sass` | Run Sass True assertions and check Sass compilation errors. |
 | `npm run validate` | Run lint, component contract checks, release tests, Sass tests, and Jest. |
 | `npm run inspect:components` | Inspect components with Emulsify Core. |
