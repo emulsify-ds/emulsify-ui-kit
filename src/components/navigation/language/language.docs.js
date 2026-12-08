@@ -90,7 +90,7 @@ For Footer, pass the switcher through \`footer__suffix_content\`. Set a distinct
 
 ### Drupal
 
-Enable core’s Language module and place its Language switcher block. Map the block’s links in theme preprocess and pass the block’s attributes to the component in its template. Preserve query and language options during URL generation. Render the metadata carrier so the switcher’s attachments and cacheability, including cacheability from URL generation, bubble into the block. [Drupal Language switcher block](https://api.drupal.org/api/drupal/core!modules!language!src!Plugin!Block!LanguageBlock.php/function/LanguageBlock::build/11.x)
+Enable core’s Language module and place its Language switcher block. Map the block’s links in theme preprocess. Preserve query and language options during URL generation. Render the metadata carrier so the switcher’s attachments and cacheability, including cacheability from URL generation, bubble into the block. [Drupal Language switcher block](https://api.drupal.org/api/drupal/core!modules!language!src!Plugin!Block!LanguageBlock.php/function/LanguageBlock::build/11.x)
 
 \`\`\`php
 function my_theme_preprocess_block(array &$variables): void {
@@ -129,24 +129,28 @@ function my_theme_preprocess_block(array &$variables): void {
 }
 \`\`\`
 
-In \`block--language-block.html.twig\`, keep the block title and contextual links. Language Navigation uses the caller’s attributes on its landmark.
+In \`block--language-block.html.twig\`, keep the block attributes, title, and contextual links together on the block wrapper. Give the nested navigation its own attributes so the block and the landmark have distinct IDs.
 
 \`\`\`twig
-{{ title_prefix }}
-{% if label %}
-  <h2{{ title_attributes }}>{{ label }}</h2>
-{% endif %}
-{{ title_suffix }}
-{% if language_items is defined %}
-  {{ language_metadata }}
-  {{ include('my_theme:language', {
-    language__attributes: attributes.toArray(),
-    language__items: language_items,
-    language__label: language_label,
-  }, with_context: false) }}
-{% else %}
-  <div{{ attributes }}>{{ content }}</div>
-{% endif %}
+<div{{ attributes }}>
+  {{ title_prefix }}
+  {% if label %}
+    <h2{{ title_attributes }}>{{ label }}</h2>
+  {% endif %}
+  {{ title_suffix }}
+  {% if language_items is defined %}
+    {{ language_metadata }}
+    {% with { attributes: create_attribute() } %}
+      {{ include('my_theme:language', {
+        language__attributes: attributes.toArray(),
+        language__items: language_items,
+        language__label: language_label,
+      }, with_context: false) }}
+    {% endwith %}
+  {% else %}
+    {{ content }}
+  {% endif %}
+</div>
 \`\`\`
 
 ### WordPress

@@ -85,9 +85,16 @@ The CLI's default install copies Forms with its nested [experimental Form Input]
 
 ### Drupal
 
-Pass the CMS attribute map with \`forms__attributes: attributes.toArray()\` and isolate the component's context with \`with_context: false\`.
+In a \`form.html.twig\` override, pass the caller's attributes and the rendered Form API children. The children retain hidden fields and field-level information.
 
-Retain Drupal Form API attributes, hidden fields, and rendered children. For example, a Drupal \`input.html.twig\` override passes the map and the children explicitly.
+\`\`\`twig
+{{ include('emulsify-ui-kit:forms', {
+  forms__attributes: attributes.toArray(),
+  forms__fields_content: children,
+}, with_context: false) }}
+\`\`\`
+
+A Drupal \`input.html.twig\` override passes the attributes and children to the input partial.
 
 \`\`\`twig
 {{ include('@components/forms/_input.twig', {
