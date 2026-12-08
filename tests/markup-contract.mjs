@@ -93,7 +93,7 @@ export function checkRawMarkup(source, file, issue) {
   }
 }
 
-function* markupPropDefinitions(schema, path = '') {
+export function* markupPropDefinitions(schema, path = '') {
   if (!schema || typeof schema !== 'object') return;
   if (path) yield [path, schema];
   for (const [name, prop] of Object.entries(schema.properties ?? {})) {
