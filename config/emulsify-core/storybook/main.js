@@ -27,6 +27,10 @@ export function extendConfig(config) {
         from: `${sourcePath}components/components.json`,
         to: '/components.json',
       },
+      {
+        from: `${sourcePath}components/components.summary.json`,
+        to: '/components.summary.json',
+      },
       { from: `${sourcePath}storybook/static/embed`, to: '/embed' },
     ],
     previewAnnotations: [

@@ -16,13 +16,7 @@ Use the page templates to see how the kit's navigation, content, and forms fit t
 
 Use Node.js 24.13.0 or later and Emulsify CLI 2.5.1 or later. Follow the README to initialize the target project and install the kit. The CLI copies the component templates and their dependencies and rewrites component IDs to the project's machine name. Build the project's assets after installing. [Installation commands](https://github.com/emulsify-ds/emulsify-ui-kit#use-the-emulsify-cli)
 
-To run the kit's Storybook locally, start in the kit repository.
-
-```sh
-nvm use
-npm ci
-npm run develop
-```
+To run the kit's Storybook locally, use the [repository setup commands](https://github.com/emulsify-ds/emulsify-ui-kit/blob/main/AGENTS.md#setup-and-commands).
 
 ## Wire a component from a Drupal template
 
@@ -67,4 +61,4 @@ Standalone Twig support is experimental in 2.0. Initialize with `--platform none
 
 ## Check the result
 
-Use Drupal to verify attribute handling, attachments, and behaviors such as AJAX initialization. Storybook and Jest clean some punctuation in class names, while Drupal preserves the supplied classes. Check caller-supplied utility classes containing punctuation in Drupal. [Twig conventions and renderer differences](https://github.com/emulsify-ds/emulsify-ui-kit/blob/main/AGENTS.md#twig-conventions)
+Verify your wiring in the consuming theme. See the [Twig renderer differences](https://github.com/emulsify-ds/emulsify-ui-kit/blob/main/docs/twig-conventions.md#renderer-differences) when Storybook and Drupal render the same component differently.

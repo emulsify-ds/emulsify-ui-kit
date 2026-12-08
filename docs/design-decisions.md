@@ -64,34 +64,7 @@ For content previews that used Card in 1.x, choose Teaser's `card` style. [Migra
 
 ## Share prop contracts
 
-Use a snake_case block prefix so required inputs, attributes, and slots remain scoped to the component.
-
-Name a boolean for what `true` does. Mirror an HTML or ARIA attribute or token, use `show_<part>` to add a part or paint a surface, use an adjective for a role or state, or use a verb phrase for a behavior. Use an enum for choices such as position. Keep booleans and other value types in separate props. [Shared prop contracts](../AGENTS.md#shared-prop-contracts)
-
-| Contract | Use |
-| --- | --- |
-| `<block>__heading`, `<block>__heading_level` | Supply the heading text and a semantic level, normally 2–6 for sections within a page. |
-| `<block>__ctas` | Render up to two `{ content, url, icon?, icon_position? }` items with CTA. Map `content` to `cta__text`. |
-| `<block>__image`, `<block>__video`, `<block>__logo` | Group input for each media component in a nullable object keyed by its unprefixed prop names. |
-| `<block>__media_content` | Accept composed media through a slot. |
-| `<block>__width`, `<block>__theme`, `<block>__theme__variation`, `<block>__show_background`, `<block>__spacing`, `<block>__id` | Pass section layout and theme choices to Container. Omitting the theme and variation inherits the enclosing theme. |
-| `<block>__container__modifiers` | Pass outer modifiers to `container__modifiers`. |
-| `<block>__base_class`, `<block>__blockname`, `<block>__modifiers`, `<block>__additional_classes`, `<block>__attributes` | Expose a stable map for classes and caller attributes. Prefix slot names and give them an ending such as `_content` to keep them distinct from props. |
-
-Map grouped media keys explicitly to Image, Video, or Logo. The object schema rejects unknown keys. Use the media slot when the integration supplies its own rendered markup.
-
-### Markup props
-
-Print markup inputs with normal Twig output. Pass a rendered or processed field in Drupal. In WordPress, use `wp_kses_post()` to sanitize prose in PHP, then emit the sanitized value with `|raw` inside a Twig capture in the integrating template. Standalone Twig integrations use their own sanitizer before the same capture. Component and layout templates never print markup props or slots with `|raw`.
-
-Emulsify WordPress 2.0.0 enables HTML autoescape through Timber's environment-options filter. Capturing sanitized markup works with either setting. Storybook's Twig.js preview does not autoescape, so use sanitized or authored fixtures there too. [Emulsify WordPress Twig configuration](https://github.com/emulsify-ds/emulsify-wordpress/blob/2.0.0/includes/Runtime/Twig.php#L21-L46)
-
-Annotate markup props and nested members with `contentMediaType: text/html` and `x-formatting-context: block`. Use the same description in the schema, the Twig comment, and the component Docs.
-
-- Rich text, formatted like Text. Pass a render array or sanitized markup marked safe; plain strings are escaped.
-- Markup, not formatted. Pass a render array or sanitized markup marked safe; plain strings are escaped.
-
-Text formats its prop and slot. `text__formatted_content` is the only formatted slot. All other slots preserve the styles of their children. Keep `formatted-text` on wrappers reserved for formatted inputs. To format prose in an unformatted slot, include Text with `text__spacing: 'none'` and `text__width: 'full'`. [Shared prop contracts](../AGENTS.md#markup-props)
+Follow the [shared prop contracts](prop-contracts.md) for prop names and types, composition, and [markup inputs](prop-contracts.md#markup-props).
 
 ## Style with tokens
 
@@ -101,11 +74,11 @@ Use the background role for a page or section, `layer-surface` for a raised surf
 
 Choose Cast Iron for neutral page surfaces, Sea Salt for a quieter blue section, and Blue Plate for a feature with a soft blue surface in light mode or deep blue in dark mode. Pilot Light pairs a warm cream surface with orange accents in light and a navy surface with orange text in dark. Pair the selected roles with their background. Use Waves or Contour for organic lines, Blueprint for a fading grid, or Dot Grid for an evenly spaced pattern. Keep textures decorative and verify that the text roles still reach 4.5:1 if you override the tint. The brand colors, wave tile, and blueprint pattern come from the Emulsify website. [Emulsify website source](https://github.com/emulsify-ds/emulsify-website)
 
-Use `space()` with a documented spacing value, `typography()` for a complete type style, and the Base mixins for focus and motion. Expose local custom properties when a component needs a scoped override. Use the existing role as its default so the override can be limited to one component or layout. Keep token changes in the source JSON and regenerate the Base files. [Base API](../AGENTS.md#base-api) · [Token build instructions](../README.md#rebuild-tokens-in-an-installed-theme)
+Use `space()` with a documented spacing value, `typography()` for a complete type style, and the Base mixins for focus and motion. Expose local custom properties when a component needs a scoped override. Use the existing role as its default so the override can be limited to one component or layout. Keep token changes in the source JSON and regenerate the Base files. [Base API](styling.md#base-api) · [Token build instructions](../README.md#rebuild-tokens-in-an-installed-theme)
 
 ## Respond to available width
 
-A component can appear in a page region, a column, or a sidebar at the same viewport width. `breakpoint()` emits container queries by default so the component responds to its actual space. Find the nearest ancestor with `container-type: inline-size`, or add a wrapper when the component needs its own size context. A container query styles descendants of that container. Use `$media: true` for rules that depend on the viewport. [Breakpoint names and values](../AGENTS.md#base-api)
+A component can appear in a page region, a column, or a sidebar at the same viewport width. Container queries let it respond to its actual space. [Query setup and breakpoint names](styling.md#base-api)
 
 ## Place full-bleed media
 
@@ -115,29 +88,19 @@ Use Image's responsive sources and preserve the aspect ratio for informative med
 
 ## Assemble attributes at each element
 
-The integration owns the incoming data. A Drupal template converts its Attribute object with `attributes.toArray()` and passes the plain map as `<block>__attributes` with an isolated context. The same map works with SDC object-prop validation. A Timber template passes an ordinary PHP array or Twig map. Empty maps are supported.
-
-Include component main templates by ID so Drupal can validate their props and attach their libraries. Emulsify CLI rewrites the kit's source prefix to the project's machine name. The suffix identifies the component even when its directory is grouped under Navigation or another folder. Keep layout primitives and partials on their Twig paths.
-
-The component never reads the generic variable. Twig extensions consume those attributes on their first call and can otherwise place them on a child or keep only the classes. A section forwards its map to Container so CMS classes, IDs, contextual links, and Layout Builder data stay on the outermost element. Its component classes belong on the inner element.
-
-Build a named map immediately before the element it describes. Fold caller classes into `bem()` before merging, because merging replaces the entire class entry. Pass one named map to `add_attributes()` so each renderer can use the same inputs. Use `null` for absent attributes.
-
-Use static `js-` classes for selectors because a theme can override the BEM base class. Keep data attributes for values, states, and variants. Use `once()` for initialization on initial page loads and Drupal AJAX attachments. [Twig conventions](../AGENTS.md#twig-conventions) · [Drupal wiring migration](migration-2.0.md#twig-attributes-and-classes)
+Follow the [Twig conventions](twig-conventions.md) to keep entity attributes on the outermost component element and supply the metadata-driven component API. [Drupal wiring migration](migration-2.0.md#twig-attributes-and-classes)
 
 ## Translate and resolve data in the integration
 
-Use Twig core syntax, `bem()`, and `add_attributes()` in the shared templates. Convert link objects to URL strings and pass resolved labels, data, or rendered slot content from the caller. Supply English defaults for UI labels in both the schema and Twig. The integration chooses the locale and passes translated labels, using Drupal translation or the WordPress text domain as appropriate.
-
-Use Drupal field render arrays for markup props and slots so field formatters, text filters, and access checks run. Map scalar values to plain props using the schema's types. Render the rest of the entity's `content` once so cache metadata and attachments bubble from the fields mapped to scalars. [Drupal wiring](../AGENTS.md#wiring)
+The integration chooses the locale and resolves display data before rendering. See [Twig conventions](twig-conventions.md) for label defaults and [Drupal and WordPress wiring](twig-conventions.md#wiring) for attributes, field access, and cache metadata.
 
 ## Decide whether to use an npm package
 
-Start with native HTML and CSS, Drupal libraries, and small local behaviors. If a component needs a package, verify that it works with the build and accessibility requirements, declare it in the system manifest and `package.json`, and document it for consumers. The CLI installs declared packages when it installs the component. Audio Player uses `@arraypress/waveform-player` to add waveform seeking to a native audio player. [Component npm package guide](component-npm-packages.md)
+See the [component npm package guide](component-npm-packages.md) when a component needs a dependency.
 
 ## Enhance with platform features
 
-The kit targets Baseline Widely available. Newer features enhance the existing experience where supported and keep the existing behavior elsewhere, without polyfills. [Browser support policy](../AGENTS.md#browser-support)
+Use the [browser support policy](../AGENTS.md#browser-support) to decide when to use these enhancements.
 
 | Feature | Where it is used | Without support |
 | --- | --- | --- |
@@ -166,9 +129,4 @@ The kit targets Baseline Widely available. Newer features enhance the existing e
 
 ## New component checklist
 
-1. Run `npm run new:component -- <name>`. Use `navigation/<name>` or `forms/<name>` for grouped components. Append `--section` for a section that owns a Container. The scaffold creates the contract files, a render test, and the manifest entry.
-2. Reuse the shared prop contracts and components above. Add component dependencies to the manifest and define the markup, style, behaviors, and slot contract.
-3. Add one story with labelled controls for the component’s display options and a Testing checklist under Accessibility in its docs. Check the variants, keyboard and screen-reader behavior, reflow, light and dark contrast, and content with JavaScript disabled. [Storybook conventions](../AGENTS.md#storybook-conventions)
-4. Add behavior tests where applicable. Refresh the markup snapshots with `npm test -- --updateSnapshot --runTestsByPath tests/markup/markup.test.js` and review the changes.
-5. Run `npm run validate`, `npm run build`, `npm run storybook-build`, and `npm run a11y`. Check the built assets and verify the Drupal integration when the component depends on Drupal behavior.
-6. Record migration notes for changes to existing components. Commit with Conventional Commits and leave the Husky hooks enabled.
+Use the [component contract and refinement checklist](component-contract.md#refining-a-component) to scaffold, test, and document a component.

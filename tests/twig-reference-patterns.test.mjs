@@ -19,7 +19,7 @@ import { fileURLToPath } from 'node:url';
 
 const read = (path) =>
   readFileSync(new URL(`../${path}`, import.meta.url), 'utf8');
-const guide = read('AGENTS.md');
+const guide = read('docs/twig-conventions.md');
 
 function match(source, pattern) {
   const result = source.match(pattern);

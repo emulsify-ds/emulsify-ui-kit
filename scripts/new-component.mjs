@@ -17,10 +17,7 @@ import { parseArgs } from 'node:util';
 
 import { dump, load } from 'js-yaml';
 
-import {
-  componentIndexPath,
-  generateComponentIndex,
-} from './components-index.mjs';
+import { generateComponentIndexes } from './components-index.mjs';
 
 const schemaUrl =
   'https://git.drupalcode.org/project/drupal/-/raw/HEAD/core/assets/schemas/v1/metadata.schema.json';
@@ -498,17 +495,29 @@ function writeScaffold(componentPath, section, behavior) {
     components.sort((a, b) => a.name.localeCompare(b.name));
     const pendingManifest = join(lock, 'system.emulsify.json');
     writeFileSync(pendingManifest, `${JSON.stringify(manifest, null, 2)}\n`);
-    const pendingIndex = join(lock, 'components.json');
-    writeFileSync(pendingIndex, generateComponentIndex());
-    const previousIndex = join(lock, 'previous-components.json');
-    const hadIndex = existsSync(componentIndexPath);
-    if (hadIndex) copyFileSync(componentIndexPath, previousIndex);
-    renameSync(pendingIndex, componentIndexPath);
+    const indexes = Object.entries(generateComponentIndexes()).map(
+      ([path, content]) => {
+        const pending = join(lock, basename(path));
+        const previous = existsSync(path)
+          ? join(lock, `previous-${basename(path)}`)
+          : null;
+        writeFileSync(pending, content);
+        if (previous) copyFileSync(path, previous);
+        return { path, pending, previous };
+      },
+    );
+    const replaced = [];
     try {
+      for (const index of indexes) {
+        renameSync(index.pending, index.path);
+        replaced.push(index);
+      }
       renameSync(pendingManifest, manifestPath);
     } catch (error) {
-      if (hadIndex) renameSync(previousIndex, componentIndexPath);
-      else rmSync(componentIndexPath);
+      for (const { path, previous } of replaced.reverse()) {
+        if (previous) renameSync(previous, path);
+        else rmSync(path);
+      }
       throw error;
     }
   } catch (error) {

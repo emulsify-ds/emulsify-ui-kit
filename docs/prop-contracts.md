@@ -1,0 +1,77 @@
+# Shared prop contracts
+
+Every optional prop in a component or layout schema accepts `null`. Include `null` in an optional prop's `enum` as well as its type. The component contract checks this across both kinds of schema.
+
+Name each boolean prop for what `true` does. Use one of these forms.
+
+- Use the HTML or ARIA attribute or attribute token it mirrors, such as `open`, `required`, `expanded`, `autofocus`, or `no_download`.
+- Use `show_<part>` for a part it adds or a surface it paints, such as `show_heading`, `show_caption`, or `show_background`.
+- Use an adjective for a role or state, such as `decorative`, `dismissible`, `searchable`, or `sticky`. A noun used as an adjective can name a role, as `background` does in the `hero__video` object.
+- Use a verb phrase for a behavior it enables, such as `animate`, `close_on_escape`, `open_in_new_tab`, or `collapse_submenus`.
+
+Use an enum for a choice between named options such as position. Reserve names that read as colors, sizes, or URLs for their corresponding types. A boolean prop may also accept `null`. Keep other value types in separate props. The contract checks the names and types in both schema kinds, including nested props.
+
+| Props or slot | Use |
+| --- | --- |
+| `<block>__ctas` | Render up to two `{ content, url, icon?, icon_position? }` items with `cta`. Map `content` to `cta__text` and forward the other item keys to their `cta__*` props. |
+| `<block>__image`, `<block>__video`, `<block>__logo` | Pass one nullable object per media component, with keys such as `src`, `alt`, or `sources` from Image, Video, or Logo. |
+| `<block>__media_content` | Provide this slot for composed media. |
+| `__width`, `__theme`, `__theme__variation`, `__show_background`, `__spacing`, `__id`, `__container__modifiers` | Prefix each with the block name and forward through the shared container contract. Omitting the theme and variation inherits the enclosing theme. |
+| `__base_class` | Replace the component's root and element BEM classes with names the theme styles. Static `js-` hooks keep the stock block name. |
+| `__blockname` | Nest the root under a parent BEM block. The root carries `<parent>__<base>` and any nested modifier classes alongside `<base>`. |
+| `__additional_classes` | Add classes to the component's BEM root while keeping its existing names. |
+| `__modifiers`, `__attributes` | Supply BEM modifiers or a plain map of caller attributes. |
+| `__heading`, `__heading_level` | Prefix each with the block name. Support heading levels 2–6. |
+
+Declare forwarded media as closed objects with `additionalProperties: false`. Copy the supported leaf prop definitions onto unprefixed keys, and map each key explicitly when including the leaf. Keep parent-specific defaults in the template. Hero also accepts the parent-only `background` key in its video object.
+
+Include `@layout/container/container.twig` for sections and forward the shared props to the corresponding `container__*` keys. `__container__modifiers` maps to `container__modifiers`. Use `narrow`, `content`, `wide`, or `full` for width. Set vertical spacing through `container__spacing` and keep modifiers for component-specific classes. Capture the composed markup and pass it as `container__content`. For repeated items with equal or focused columns, include `@layout/grid/grid.twig` and pass the direct grid items as `grid__content`.
+
+Include `'emulsify-ui-kit:cta'` for calls to action. Use an anchor for navigation, a button for actions, and a span for a presentational label inside a linked composite. Use a plain anchor for text links. The Base stylesheet provides their color, underline, and focus styles.
+
+## Navigation
+
+Build every component navigation landmark by including `'emulsify-ui-kit:base'` by ID. Pass the extender’s BEM block, its items or the items slot, and the prefix and suffix slots when needed. Keep visual styles in the extender. Base Navigation is internal (`noUi: true`) and has no Storybook story.
+
+Base Navigation offers `base__compact_width` for a responsive root disclosure, `base__submenu_start: 'active-trail'` to open the current branch and preserve submenu choices, and `base__max_levels` to limit a tree’s depth. Section Navigation uses those options for its compact layout and three-level tree.
+
+Use `base__scroll_overflow: true` for a horizontal row that must stay on one line. Breadcrumbs starts at the current page with `base__scroll_start: 'end'` and the Jump Menu bar follows the current section. Base's styles remain structural except for these opt-in scroll controls. Set `--base-scroll-control-background` to match the row's surface where it differs from the page background.
+
+Use [Jump Menu](../src/components/navigation/jump-menu/jump-menu.docs.js) for links to headings or sections on the current page. The default list suits formatted text. Pass `jump_menu__items` for a list that sits above its targets at any width, so its links are available on first paint and without JavaScript. A list that always sits beside its targets can generate links from the page. Choose `jump_menu__layout: 'bar'` for a single row of short links on a page built from several components. Place one bar in a parent that contains all its destinations. Set `jump_menu__targets: 'sections'` to scan elements with `data-jump-menu-label`, or pass `jump_menu__items` when the bar may find too few targets. Set `--jump-menu-sticky-top` on the document root for a bar or a shared ancestor for a list, allowing room for any sticky header.
+
+Use [Language Navigation](../src/components/navigation/language/language.docs.js) to link to translations of the current page. Supply names in their own languages with BCP 47 language tags and keep the current language unlinked. The visual badges use the primary language subtag. Set a distinct landmark label and ID when it appears in both Header and Footer.
+
+Place [Back to Top](../src/components/back-to-top/back-to-top.docs.js) after long content. Provide an explicit focusable fragment target such as `id="top" tabindex="-1"` before the page’s first keyboard control. Leave space at the content end for the link. Smooth scrolling applies to ordinary activation when the reader allows motion.
+
+Place [Footer](../src/components/footer/footer.docs.js) after the main landmark and outside sectioning elements so its native footer is exposed as contentinfo.
+
+## Markup props
+
+Print markup props and slots normally, with the runtime's autoescape. Component and layout templates never use `|raw` on a prop or slot. Pass a rendered field or processed text from Drupal. In WordPress, sanitize prose in PHP with `wp_kses_post()` and capture the sanitized value in an integrating Twig `{% set %}…{% endset %}` block. Emit the already sanitized value with `|raw` inside that capture so it is safe with either autoescape setting. In standalone Twig, use a site-approved HTML sanitizer before the same capture. Never mark a plain field value safe.
+
+Emulsify WordPress 2.0.0 enables HTML autoescape through Timber's environment-options filter. The Twig.js preview leaves autoescape off, so use sanitized or authored fixtures there too. [Emulsify WordPress Twig configuration](https://github.com/emulsify-ds/emulsify-wordpress/blob/2.0.0/includes/Runtime/Twig.php#L21-L46)
+
+Annotate markup props, including nested members, with `contentMediaType: text/html` and `x-formatting-context: block`. Match the schema description, Twig input comment and component Docs to one of these sentences.
+
+- Rich text, formatted like Text. Pass a render array or sanitized markup marked safe; plain strings are escaped.
+- Markup, not formatted. Pass a render array or sanitized markup marked safe; plain strings are escaped.
+
+Describe what each slot accepts and state that it is not formatted. Text formats its prop and its slot. The sole exception is `text__formatted_content`, which replaces `text__content` inside the formatted Text wrapper.
+
+Apply `formatted-text` only to a wrapper containing a formatted rich-text prop or Text's formatted slot. Name a dedicated wrapper `<block>__text` or after its prop, as in `.disclosure__excerpt`, and use `:where()` so embedded components keep their own styles.
+
+Use the Base table styling mixin for Table and for tables in formatted text. Keep editor figures and authored scroll wrappers inside the text width. For keyboard access across browsers, give an overflowing authored wrapper `tabindex="0"` and name the region from its caption. Keep these rules off embedded Table and Embed components.
+
+For prose within an unformatted content area, use its dedicated rich-text prop or include Text with `text__spacing: 'none'` and `text__width: 'full'`.
+
+## Composition
+
+Use [Process List](../src/components/process-list/process-list.docs.js) to give numbered steps or dated milestones their own headings. Use [Summary Box](../src/components/summary-box/summary-box.docs.js) to highlight key points in a named region within the main content. The rich-text props use Base prose formatting. Rendered items and body slots keep their own styles.
+
+Teaser places its primary destination on the heading. Use `teaser__file` and `teaser__links` for independent actions. Navigation is the only preset that stretches its heading link to the entire card, and its heading is its sole interactive element. [Teaser](../src/components/teaser/teaser.docs.js)
+
+Teaser styles work in both layouts. Postcard cuts plain photos on its inverse surface and Spotlight overlaps plain photos with its raised panel. Publication covers, captioned or credited images, and composed media retain their full edges. For events, pass a machine-readable `datetime` and a full localized `label` in `teaser__date`.
+
+Use [Slider](../src/components/slider/slider.docs.js) for a short collection of rendered items in one native scrolling row. The integration supplies each slide's media, Teaser, or other content. Slider uses CSS Scroll Snap and stays scrollable without JavaScript. Use [Gallery](../src/components/gallery/gallery.docs.js) for image thumbnails with larger views and Grid to show an entire collection at once.
+
+Compose search results and filtered collections with a filter form that has an explicit Apply button, Tags in its removable style for applied filters, results such as a Grid of Teasers, and Pager. Build each removal URL in the integration and announce the new count after AJAX replaces the results.

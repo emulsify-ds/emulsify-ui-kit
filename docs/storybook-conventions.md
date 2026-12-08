@@ -1,0 +1,31 @@
+# Storybook conventions
+
+- Use the sidebar groups Welcome, Guides, Base, Layout, Components, and Examples in that order. Place component stories under `Components/<Component>` and token stories under `Base/<Topic>`.
+- Use title case for each Storybook title segment, including MDX page titles.
+- The standalone Storybook canvas supplies a main landmark. Set `parameters.hasPageMain: true` for a full-page story that renders its own main landmark.
+- Build Base token previews from `src/base/tokens/tokens.json` and use the copy controls in `src/util/_copy-usage.twig` for token examples.
+- Write stories without JSX. Omit the story for components marked `noUi: true`. Use the `autodocs` tag and source `parameters.docs` from the sibling `.docs.js` file. Match any status tag to the component’s YAML. Put standalone MDX pages under `src/storybook/` and prefix their stylesheets with `sb-` for Storybook-only output.
+- Export one story per component or layout. Match its displayed name and ID suffix to the title’s final segment. Use the controls to show display options. Base, Examples, and the Form Inputs catalog can have multiple stories.
+- Teaser keeps its configurable story and groups fixed content and layout examples under Teaser → Examples. Each example exposes only the theme and theme variation controls.
+- Under Components → Forms, use Kitchen Sink Form to preview the whole form, Form Inputs for individual controls and states, and Search for the standalone search landmark and disclosure. Form Inputs groups related native variants with an Input Type control on Textfield, Checkbox, and Radio.
+- Preview enhanced text tags in Textfield using Tags, and searchable native options and contact details in Select. Keep the native named input or select as the source of form values.
+- Use `argsFromSchema()` to seed the fixture. Use only curated strings, numbers, booleans, or `null` as story args. Use camelCase for story-only args and map them to the fixture in the render callback so they stay out of the Twig context.
+- Label visible controls and select options in title case. Add a description when the label needs context. Order groups as Appearance, Content, Behavior and include only the groups the story uses. Use `if` to hide controls that depend on another arg.
+- Pass `componentName` to the Container control helpers. Every story has `<Component> Theme` and `<Component> Theme Variation`. Add `<Component> Width` when the component fills its container. Use the schema’s width default where it has one. Navigation labels use the schema name. Qualify generic labels such as `Style` with the component’s name, as in `Banner Style`.
+- For components that do not render a section, pass a `withStorybookContainer()` callback to `renderTwig()`. Sections map width and theme args to their own props and enable the themed background. [Accordion](../src/components/accordion/accordion.stories.js) · [Banner](../src/components/banner/banner.stories.js) · [Pull Quote](../src/components/pull-quote/pull-quote.stories.js)
+- When folding stories into controls, keep existing Percy snapshot names and add a11y variant scans for the former views. The standard dark audit covers views that only changed the theme variation.
+- The preview loads `once()` for Drupal behaviors and the copy helper for Base token stories. A native button with `class="js-copy-trigger"` and `data-usage` containing the code snippet enables copying and status feedback.
+- Examples → Sections renders the Twig recipes from `src/storybook/examples/sections/` and displays the same files with Vite's raw imports in Docs. Examples page templates live in `src/storybook/examples/pages/`. Build both from public component IDs and layout paths. The example files stay in Storybook and outside the install manifest.
+- Serve preview media from the Storybook origin. Use document-relative paths such as `./assets/video/flower.mp4` and `./embed/video.html` so they resolve on project sites. Integration examples in Docs can show external URLs as code.
+- Restart Storybook after adding a component because it discovers CSS at startup.
+- Guides → Patterns documents how to combine components for notifications, disclosures, empty states, and listing pages. Keep the pattern pages in `src/storybook/guides/patterns/` and use existing story IDs for their light and dark previews.
+
+## Interface theme
+
+Edit the manager and Docs palettes in [theme-colors.js](../config/emulsify-core/storybook/theme-colors.js). The [theme test](../tests/util/storybook-theme.test.js) checks 4.5:1 for text and 3:1 for control borders, focus indicators, selection states, and icons. Run `npm run a11y` to check rendered contrast in the sidebar, toolbar, Controls panel, search results, and Docs. Check keyboard focus in the sidebar, toolbar, and Controls panel.
+
+Use document-relative asset paths such as `./assets/` in the theme, head files, and Welcome page so the build can run from a subpath. Use stable Storybook classes, IDs, roles, and ARIA attributes for CSS overrides. Scope preview overrides to Docs.
+
+## Icons
+
+Use Google's Material Symbols for new SVGs by default. Record the source and license for each added icon in [the icon provenance file](../assets/icons/README.md). Components → Icon previews the installed SVGs through the Icon SDC in the selected theme's link color. Guides → Icon Browser helps you find artwork to add. Its Storybook-only font, names, and license live in `src/util/material-symbols/`.
