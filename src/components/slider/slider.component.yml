@@ -4,10 +4,6 @@ description: A carousel for a small set of related items.
 group: Components
 status: experimental
 libraryOverrides:
-  js:
-    slider.js:
-      attributes:
-        type: module
   dependencies: [core/drupal, core/once]
 props:
   type: object

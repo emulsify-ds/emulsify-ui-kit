@@ -497,7 +497,7 @@
           "name": "audio-player",
           "structure": "components",
           "dependency": [],
-          "npmDependencies": { "@arraypress/waveform-player": "^2.1.0" }
+          "npmDependencies": { "@arraypress/waveform-player": "2.1.0" }
         },
         {
           "name": "back-to-top",
@@ -694,8 +694,7 @@
         {
           "name": "slider",
           "structure": "components",
-          "dependency": ["cta", "icon"],
-          "npmDependencies": { "swiper": "^14.4.0" }
+          "dependency": ["cta", "icon"]
         },
         {
           "name": "stats-group",

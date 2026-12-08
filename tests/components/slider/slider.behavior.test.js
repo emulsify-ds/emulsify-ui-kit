@@ -1,92 +1,145 @@
 /**
- * @file Verifies Slider controls, keyboard, autoplay, and teardown.
+ * @file Verifies native Slider scrolling, feedback, rotation, and teardown.
  */
 
 import once from '../../../node_modules/@drupal/once/src/once.js';
 
 const { jest } = import.meta;
-const construct = jest.fn();
-jest.unstable_mockModule('swiper', () => ({ default: construct }));
-
 globalThis.Drupal = { behaviors: {} };
 globalThis.once = once;
 await import('../../../src/components/slider/slider.js');
 const behavior = Drupal.behaviors.emulsifySlider;
+const originalResizeObserver = window.ResizeObserver;
+const originalMatchMedia = window.matchMedia;
+const originalCss = window.CSS;
 let motion;
+let resize;
+let visibility;
 
 function renderSlider({
   arrows = true,
   pager = 'none',
+  authored = true,
   autoplay = false,
-  count = 3,
+  loop = false,
+  count = 5,
+  perView = 1,
+  rtl = false,
+  scrollend = true,
+  attach = true,
 } = {}) {
   const root = document.createElement('div');
   root.className = 'js-slider';
   root.innerHTML = `
-    <div class="js-slider__slider" data-slider-pager="${pager}" data-slider-loop="false"
+    <div class="js-slider__slider" data-slider-pager="${pager}" data-slider-loop="${loop}"
       data-slider-autoplay="${autoplay}" data-slider-autoplay-delay="5000"
       data-slider-status-label="Item @current of @total" data-slider-keyboard-label="Use arrow keys">
-      ${arrows ? '<button class="js-slider__previous" hidden>Previous</button><button class="js-slider__next" hidden>Next</button>' : ''}
-      <div class="js-slider__viewport" tabindex="0" role="group" aria-label="Use arrow keys">
-        <div id="track" class="js-slider__track">${'<div class="js-slider__slide swiper-slide-visible"></div>'.repeat(count)}</div>
+      ${arrows ? `<button class="js-slider__previous"${!loop || count < 3 ? ' disabled' : ''}>Previous</button><button class="js-slider__next">Next</button>` : ''}
+      <div id="track" class="js-slider__viewport" tabindex="0" role="group" aria-label="Use arrow keys" style="direction:${rtl ? 'rtl' : 'ltr'}">
+        <div class="js-slider__track">${'<div class="js-slider__slide"></div>'.repeat(count)}</div>
       </div>
-      ${pager === 'none' ? '' : '<div class="js-slider__pager" data-slider-dot-class="js-slider__dot" data-slider-pager-label="Select @slide" hidden></div>'}
-      ${autoplay ? '<button class="js-slider__toggle" data-slider-playing="true" hidden>Toggle</button>' : ''}
+      ${
+        pager === 'none'
+          ? ''
+          : `<div class="js-slider__pager" data-slider-dot-class="js-slider__dot" data-slider-pager-label="Select @slide">
+        ${pager === 'current-total' ? `<span class="js-slider__fraction-current">1</span>/<span class="js-slider__fraction-total">${count}</span>` : ''}
+        ${pager === 'active-state' && authored ? Array.from({ length: count }, (_, index) => `<button type="button" class="js-slider__dot" data-slider-index="${index}" aria-label="Select ${index + 1}" aria-controls="track"${index === 0 ? ' aria-current="true"' : ''}></button>`).join('') : ''}
+      </div>`
+      }
+      ${autoplay ? '<button class="js-slider__toggle" data-slider-playing="true">Toggle</button>' : ''}
       <span class="js-slider__status" role="status" aria-live="polite"></span>
     </div>`;
   document.body.append(root);
-  behavior.attach(root);
+  const slider = root.querySelector('.js-slider__slider');
+  const viewport = root.querySelector('.js-slider__viewport');
+  const track = root.querySelector('.js-slider__track');
+  const slides = [...track.children];
+  const scrollDirection = rtl ? -1 : 1;
+  const size = 100;
+  const dimensions = { width: perView * size };
+  Object.defineProperties(viewport, {
+    onscrollend: { value: scrollend ? null : undefined },
+    clientWidth: { get: () => dimensions.width },
+    scrollWidth: {
+      get() {
+        return (
+          count * size +
+          (track.hasAttribute('data-slider-loop-ready')
+            ? dimensions.width - size
+            : 0)
+        );
+      },
+    },
+  });
+  viewport.getBoundingClientRect = () => ({
+    left: 0,
+    right: dimensions.width,
+    width: dimensions.width,
+  });
+
+  function order() {
+    if (!track.hasAttribute('data-slider-loop-ready')) return slides;
+    const current = track.style.getPropertyValue('--current');
+    if (current === '') return slides;
+    const result = [...slides];
+    if (+current >= Math.max(2, count - 2)) result.push(result.shift());
+    if (+current < Math.min(2, count - 2)) result.unshift(result.pop());
+    return result;
+  }
+
+  for (const slide of slides) {
+    slide.getBoundingClientRect = () => {
+      const index = order().indexOf(slide);
+      const start =
+        (rtl ? dimensions.width : 0) +
+        scrollDirection * index * size -
+        viewport.scrollLeft;
+      return {
+        left: rtl ? start - size : start,
+        right: rtl ? start : start + size,
+        width: size,
+      };
+    };
+  }
+  viewport.scrollTo = jest.fn(({ left, behavior: scrollBehavior }) => {
+    if (scrollBehavior === 'instant') viewport.scrollLeft = left;
+  });
+  const serverMarkup = root.innerHTML;
+  if (attach) behavior.attach(root);
   return {
     root,
-    slider: root.querySelector('.js-slider__slider'),
-    viewport: root.querySelector('.js-slider__viewport'),
+    slider,
+    viewport,
+    track,
+    slides,
+    dimensions,
     previous: root.querySelector('.js-slider__previous'),
     next: root.querySelector('.js-slider__next'),
     toggle: root.querySelector('.js-slider__toggle'),
     status: root.querySelector('.js-slider__status'),
+    fraction: root.querySelector('.js-slider__fraction-current'),
     dots: [...root.querySelectorAll('.js-slider__dot')],
+    serverMarkup,
+    settle(left) {
+      viewport.scrollLeft = left;
+      viewport.dispatchEvent(new Event('scrollend'));
+    },
   };
 }
 
 beforeEach(() => {
   motion = Object.assign(new EventTarget(), { matches: false });
   window.matchMedia = jest.fn(() => motion);
-  construct.mockReset();
-  construct.mockImplementation((viewport, params) => {
-    const events = new Map();
-    const swiper = {
-      params,
-      realIndex: 0,
-      rtlTranslate: false,
-      isLocked: false,
-      isBeginning: true,
-      isEnd: false,
-      slides: [...viewport.querySelector('.js-slider__track').children],
-      autoplay: {
-        running: false,
-        start() {
-          this.running = true;
-        },
-        stop() {
-          this.running = false;
-        },
-      },
-      slidePrev: jest.fn(),
-      slideNext: jest.fn(),
-      slideToLoop: jest.fn(),
-      slideTo: jest.fn(),
-      init: jest.fn(),
-      destroy: jest.fn(),
-      on(names, callback) {
-        for (const name of names.split(' ')) events.set(name, callback);
-      },
-      emit(name) {
-        events.get(name)?.(this);
-      },
-    };
-    viewport.swiper = swiper;
-    return swiper;
-  });
+  window.CSS = { supports: () => false };
+  window.ResizeObserver = class {
+    constructor(callback) {
+      this.observe = jest.fn();
+      this.disconnect = jest.fn();
+      this.callback = callback;
+      resize = this;
+    }
+  };
+  visibility = jest.spyOn(document, 'hidden', 'get').mockReturnValue(false);
 });
 
 afterEach(() => {
@@ -94,158 +147,326 @@ afterEach(() => {
   document.body.replaceChildren();
   jest.useRealTimers();
   jest.restoreAllMocks();
-  delete window.matchMedia;
+  window.ResizeObserver = originalResizeObserver;
+  window.CSS = originalCss;
+  window.matchMedia = originalMatchMedia;
 });
 
-test('builds named slide dots and announces the settled current slide', () => {
-  jest.useFakeTimers();
-  const { dots, status, viewport } = renderSlider({ pager: 'active-state' });
-  expect(dots.map((dot) => dot.getAttribute('aria-label'))).toEqual([
-    'Select 1',
-    'Select 2',
-    'Select 3',
-  ]);
-  expect(dots[0].getAttribute('aria-controls')).toBe('track');
-  expect(dots[0].getAttribute('aria-current')).toBe('true');
-  expect(status.textContent).toBe('Item 1 of 3');
+test.each([true, false])(
+  'uses named dots and announces only the settled slide, SSR markers %s',
+  (authored) => {
+    const { dots, status, viewport, settle } = renderSlider({
+      pager: 'active-state',
+      authored,
+    });
+    expect(dots.map((dot) => dot.getAttribute('aria-label'))).toEqual([
+      'Select 1',
+      'Select 2',
+      'Select 3',
+      'Select 4',
+      'Select 5',
+    ]);
+    expect(dots[0].getAttribute('aria-controls')).toBe('track');
+    expect(dots[0].getAttribute('aria-current')).toBe('true');
+    expect(status.textContent).toBe('');
+    dots[2].click();
+    expect(viewport.scrollTo).toHaveBeenLastCalledWith({
+      left: 200,
+      behavior: 'auto',
+    });
+    expect(dots[2].getAttribute('aria-current')).toBe('true');
+    expect(dots[0].hasAttribute('aria-current')).toBe(false);
+    settle(100);
+    expect(status.textContent).toBe('');
+    settle(200);
+    expect(status.textContent).toBe('Item 3 of 5');
+  },
+);
 
-  dots[2].click();
-  expect(viewport.swiper.slideTo).toHaveBeenCalledWith(2);
-  expect(dots[2].getAttribute('aria-current')).toBe('true');
-  expect(dots[0].hasAttribute('aria-current')).toBe(false);
-  expect(status.textContent).toBe('Item 1 of 3');
-  jest.advanceTimersByTime(400);
-  expect(status.textContent).toBe('Item 3 of 3');
-
-  viewport.swiper.params.loop = true;
-  dots[1].click();
-  expect(viewport.swiper.slideToLoop).toHaveBeenCalledWith(1);
-});
-
-test('hands focus to the remaining arrow at both ends', () => {
-  const { previous, next, viewport } = renderSlider();
-  const { swiper } = viewport;
+test('moves a page from the pending target and hands focus over at the ends', () => {
+  const { viewport, status, previous, next, fraction, settle } = renderSlider({
+    pager: 'current-total',
+    perView: 2,
+  });
   expect(previous.disabled).toBe(true);
+  expect(viewport.tabIndex).toBe(0);
   next.focus();
-
-  swiper.isBeginning = false;
-  swiper.isEnd = true;
-  next.disabled = true;
-  next.blur();
-  swiper.emit('slideChange');
+  next.click();
+  expect(viewport.scrollTo).toHaveBeenLastCalledWith({
+    left: 200,
+    behavior: 'auto',
+  });
+  next.click();
+  expect(viewport.scrollTo).toHaveBeenLastCalledWith({
+    left: 300,
+    behavior: 'auto',
+  });
+  settle(200);
+  expect(fraction.textContent).toBe('1');
+  settle(300);
+  expect(status.textContent).toBe('Item 4 of 5');
+  expect(fraction.textContent).toBe('4');
   expect(next.disabled).toBe(true);
   expect(document.activeElement).toBe(previous);
-
-  swiper.isEnd = false;
-  swiper.isBeginning = true;
-  swiper.emit('slideChange');
+  previous.click();
+  expect(viewport.scrollTo).toHaveBeenLastCalledWith({
+    left: 100,
+    behavior: 'auto',
+  });
+  previous.click();
+  settle(0);
   expect(previous.disabled).toBe(true);
   expect(document.activeElement).toBe(next);
 });
 
-test('adds a local keyboard target and keeps offscreen slides inert', () => {
-  motion.matches = true;
-  const { viewport, slider, toggle } = renderSlider({
-    arrows: false,
-    autoplay: true,
-  });
-  const { swiper } = viewport;
-  const other = renderSlider({ arrows: false });
+test('removes the viewport tab stop only while all slides fit', () => {
+  const { viewport, dimensions } = renderSlider({ count: 2, perView: 2 });
+  expect(viewport.tabIndex).toBe(-1);
+  dimensions.width = 100;
+  resize.callback();
   expect(viewport.tabIndex).toBe(0);
+});
+
+test('uses a debounced settle and preserves native slide keyboard input', () => {
+  jest.useFakeTimers();
+  const { slider, viewport, slides, status } = renderSlider({
+    arrows: false,
+    scrollend: false,
+  });
+  expect(viewport.tabIndex).toBe(0);
+  expect(viewport.getAttribute('aria-label')).toBe('Use arrow keys');
   expect(viewport.hasAttribute('data-slider-keyboard-target')).toBe(true);
-  expect(swiper.params.speed).toBe(0);
-  expect(toggle.hidden).toBe(true);
-  const key = new KeyboardEvent('keydown', {
-    key: 'ArrowRight',
-    bubbles: true,
-    cancelable: true,
-  });
-  viewport.dispatchEvent(key);
-  expect(key.defaultPrevented).toBe(true);
-  expect(swiper.slideNext).toHaveBeenCalledTimes(1);
-  expect(other.viewport.swiper.slideNext).not.toHaveBeenCalled();
-
-  swiper.slides[1].classList.remove('swiper-slide-visible');
-  swiper.emit('progress');
-  expect(swiper.slides[1].hasAttribute('inert')).toBe(true);
-
-  swiper.isLocked = true;
-  swiper.emit('lock');
-  expect(viewport.hasAttribute('tabindex')).toBe(false);
   expect(slider.hasAttribute('data-slider-ready')).toBe(true);
-});
-
-test('leaves arrow keys inside composed slide controls alone', () => {
-  const { viewport } = renderSlider();
-  const slide = viewport.querySelector('.js-slider__slide');
-  const field = document.createElement('input');
-  slide.append(field);
-  field.focus();
-
   const key = new KeyboardEvent('keydown', {
     key: 'ArrowRight',
     bubbles: true,
     cancelable: true,
   });
-  field.dispatchEvent(key);
-
+  slides[3].dispatchEvent(key);
   expect(key.defaultPrevented).toBe(false);
-  expect(viewport.swiper.slideNext).not.toHaveBeenCalled();
+  expect(viewport.scrollTo).not.toHaveBeenCalled();
+  expect(slides.every((slide) => !slide.hasAttribute('inert'))).toBe(true);
+  viewport.scrollLeft = 100;
+  viewport.dispatchEvent(new Event('scroll'));
+  jest.advanceTimersByTime(80);
+  viewport.scrollLeft = 200;
+  viewport.dispatchEvent(new Event('scroll'));
+  jest.advanceTimersByTime(80);
+  expect(status.textContent).toBe('');
+  jest.advanceTimersByTime(40);
+  expect(status.textContent).toBe('Item 3 of 5');
 });
 
-test('autoplay waits for hover, focus, hidden-tab, and visitor holds to clear', async () => {
-  const hidden = jest.spyOn(document, 'hidden', 'get').mockReturnValue(false);
-  const { slider, toggle, next, viewport, status } = renderSlider({
+test('keeps a trailing marker selected when two markers share a finite snap', () => {
+  const { dots, viewport, settle, status } = renderSlider({
+    pager: 'active-state',
+    perView: 2,
+  });
+  dots[4].click();
+  expect(viewport.scrollTo).toHaveBeenLastCalledWith({
+    left: 300,
+    behavior: 'auto',
+  });
+  settle(300);
+  expect(dots[4].getAttribute('aria-current')).toBe('true');
+  expect(status.textContent).toBe('Item 5 of 5');
+  settle(300);
+  expect(dots[4].getAttribute('aria-current')).toBe('true');
+});
+
+test('uses negative native positions in RTL', () => {
+  const { next, viewport, settle, status } = renderSlider({ rtl: true });
+  next.click();
+  expect(viewport.scrollTo).toHaveBeenLastCalledWith({
+    left: -100,
+    behavior: 'auto',
+  });
+  settle(-100);
+  expect(status.textContent).toBe('Item 2 of 5');
+});
+
+test('parks only end slides and compensates on a loop without cloning', () => {
+  jest.useFakeTimers();
+  const { previous, next, viewport, track, slides, settle, status } =
+    renderSlider({ loop: true });
+  expect(track.hasAttribute('data-slider-loop-ready')).toBe(true);
+  expect(track.style.getPropertyValue('--children-count')).toBe('5');
+  expect(viewport.scrollLeft).toBe(100);
+  expect(status.textContent).toBe('');
+  jest.advanceTimersByTime(32);
+  previous.click();
+  expect(viewport.scrollTo).toHaveBeenLastCalledWith({
+    left: 0,
+    behavior: 'auto',
+  });
+  settle(0);
+  expect(track.style.getPropertyValue('--current')).toBe('4');
+  expect(viewport.scrollLeft).toBe(300);
+  expect(status.textContent).toBe('Item 5 of 5');
+  expect([...track.children]).toEqual(slides);
+  jest.advanceTimersByTime(32);
+  next.click();
+  expect(viewport.scrollTo).toHaveBeenLastCalledWith({
+    left: 400,
+    behavior: 'auto',
+  });
+  settle(400);
+  expect(track.style.getPropertyValue('--current')).toBe('0');
+  expect(viewport.scrollLeft).toBe(100);
+  expect(previous.disabled).toBe(false);
+  expect(next.disabled).toBe(false);
+});
+
+test('keeps the middle of a three-slide loop between its neighbors', () => {
+  jest.useFakeTimers();
+  const { next, viewport, track, settle, status } = renderSlider({
+    loop: true,
+    count: 3,
+  });
+  jest.advanceTimersByTime(32);
+  next.click();
+  expect(viewport.scrollTo).toHaveBeenLastCalledWith({
+    left: 200,
+    behavior: 'auto',
+  });
+  settle(200);
+  expect(status.textContent).toBe('Item 2 of 3');
+  expect(track.style.getPropertyValue('--current')).toBe('1');
+  expect(viewport.scrollLeft).toBe(100);
+  jest.advanceTimersByTime(32);
+  next.click();
+  expect(viewport.scrollTo).toHaveBeenLastCalledWith({
+    left: 200,
+    behavior: 'auto',
+  });
+  settle(200);
+  expect(status.textContent).toBe('Item 3 of 3');
+});
+
+test('keeps a finite ends policy for two slides', () => {
+  const { previous, next, track, settle } = renderSlider({
+    loop: true,
+    count: 2,
+  });
+  expect(track.hasAttribute('data-slider-loop-ready')).toBe(false);
+  expect(previous.disabled).toBe(true);
+  next.click();
+  settle(100);
+  expect(next.disabled).toBe(true);
+});
+
+test('temporarily uses DOM order for a looping marker and replays a queued wrap', () => {
+  jest.useFakeTimers();
+  const { dots, next, viewport, track, settle } = renderSlider({
+    loop: true,
+    pager: 'active-state',
+  });
+  jest.advanceTimersByTime(32);
+  dots[4].click();
+  expect(track.style.getPropertyValue('--current')).toBe('');
+  expect(viewport.scrollLeft).toBe(0);
+  expect(viewport.scrollTo).toHaveBeenLastCalledWith({
+    left: 400,
+    behavior: 'auto',
+  });
+  next.click();
+  expect(viewport.scrollTo).toHaveBeenLastCalledWith({
+    left: 400,
+    behavior: 'auto',
+  });
+  expect(dots[0].getAttribute('aria-current')).toBe('true');
+  settle(400);
+  expect(track.style.getPropertyValue('--current')).toBe('4');
+  expect(viewport.scrollLeft).toBe(300);
+  expect(viewport.scrollTo).toHaveBeenLastCalledWith({
+    left: 400,
+    behavior: 'auto',
+  });
+  settle(400);
+  expect(track.style.getPropertyValue('--current')).toBe('0');
+});
+
+test('holds autoplay for hover, focus, visibility, pause, and reduced motion', () => {
+  jest.useFakeTimers();
+  const { slider, toggle, next, viewport, status, settle } = renderSlider({
     autoplay: true,
   });
-  const { swiper } = viewport;
-  expect(swiper.autoplay.running).toBe(true);
   expect(status.getAttribute('aria-live')).toBe('off');
-
   slider.dispatchEvent(new MouseEvent('mouseenter'));
   next.focus();
-  hidden.mockReturnValue(true);
+  visibility.mockReturnValue(true);
   document.dispatchEvent(new Event('visibilitychange'));
-  expect(swiper.autoplay.running).toBe(false);
+  jest.advanceTimersByTime(6000);
+  expect(viewport.scrollTo).not.toHaveBeenCalled();
   expect(status.getAttribute('aria-live')).toBe('polite');
-  expect(toggle.dataset.sliderPlaying).toBe('true');
-
-  hidden.mockReturnValue(false);
-  document.dispatchEvent(new Event('visibilitychange'));
   slider.dispatchEvent(new MouseEvent('mouseleave'));
-  expect(swiper.autoplay.running).toBe(false);
-  next.blur();
-  await Promise.resolve();
-  expect(swiper.autoplay.running).toBe(true);
+  visibility.mockReturnValue(false);
+  document.dispatchEvent(new Event('visibilitychange'));
+  jest.advanceTimersByTime(6000);
+  expect(viewport.scrollTo).not.toHaveBeenCalled();
 
+  next.blur();
+  jest.runAllTicks();
   toggle.click();
   expect(toggle.dataset.sliderPlaying).toBe('false');
-  expect(swiper.autoplay.running).toBe(false);
+  jest.advanceTimersByTime(6000);
+  expect(viewport.scrollTo).not.toHaveBeenCalled();
   toggle.click();
-  expect(swiper.autoplay.running).toBe(true);
+  jest.advanceTimersByTime(5000);
+  expect(viewport.scrollTo).toHaveBeenLastCalledWith({
+    left: 100,
+    behavior: 'auto',
+  });
+  settle(100);
+  expect(status.textContent).toBe('');
   motion.matches = true;
   motion.dispatchEvent(new Event('change'));
-  expect(swiper.autoplay.running).toBe(false);
-  expect(toggle.hidden).toBe(true);
+  jest.advanceTimersByTime(6000);
+  expect(viewport.scrollTo).toHaveBeenCalledTimes(1);
+  expect(toggle.disabled).toBe(true);
+  next.click();
+  expect(viewport.scrollTo).toHaveBeenLastCalledWith({
+    left: 200,
+    behavior: 'instant',
+  });
 });
 
-test('skips a single slide and restores the scroll fallback on detach', () => {
-  const staticSlider = renderSlider({ count: 1 });
-  expect(staticSlider.slider.hasAttribute('data-slider-static')).toBe(true);
-  expect(staticSlider.viewport.hasAttribute('tabindex')).toBe(false);
-  behavior.detach(staticSlider.root, {}, 'unload');
-  expect(staticSlider.viewport.tabIndex).toBe(0);
-  expect(construct).not.toHaveBeenCalled();
+test('stops automatic rotation at the finite end', () => {
+  jest.useFakeTimers();
+  const { viewport, toggle, settle } = renderSlider({
+    autoplay: true,
+    count: 2,
+  });
+  jest.advanceTimersByTime(5000);
+  expect(viewport.scrollTo).toHaveBeenLastCalledWith({
+    left: 100,
+    behavior: 'auto',
+  });
+  settle(100);
+  expect(toggle.dataset.sliderPlaying).toBe('false');
+  jest.advanceTimersByTime(5000);
+  expect(viewport.scrollTo).toHaveBeenCalledTimes(1);
+});
 
-  const { root, viewport, slider, previous, next } = renderSlider();
-  const { swiper } = viewport;
+test('unloads listeners and restores the initial markup and scroll position', () => {
+  jest.useFakeTimers();
+  const { root, slider, viewport, next, settle, serverMarkup } = renderSlider({
+    autoplay: true,
+    pager: 'active-state',
+    authored: false,
+  });
+  const observer = resize;
   behavior.attach(root);
-  expect(construct).toHaveBeenCalledTimes(1);
+  next.click();
+  settle(100);
+  expect(slider.hasAttribute('data-slider-ready')).toBe(true);
   behavior.detach(root, {}, 'unload');
-  expect(swiper.destroy).toHaveBeenCalledWith(true, true);
-  expect(slider.hasAttribute('data-slider-ready')).toBe(false);
-  expect([previous, next].every((button) => button.hidden)).toBe(true);
-  expect(viewport.tabIndex).toBe(0);
+  expect(observer.disconnect).toHaveBeenCalledTimes(1);
+  expect(root.innerHTML).toBe(serverMarkup);
+  expect(viewport.scrollLeft).toBe(0);
+  next.click();
+  jest.advanceTimersByTime(6000);
+  expect(viewport.scrollTo).toHaveBeenCalledTimes(2);
   behavior.attach(root);
-  expect(construct).toHaveBeenCalledTimes(2);
+  expect(slider.hasAttribute('data-slider-ready')).toBe(true);
 });

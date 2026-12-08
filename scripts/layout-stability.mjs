@@ -36,11 +36,7 @@ const checks = stories.flatMap(({ id }) =>
   viewports.map((viewport) => ({ id, viewport })),
 );
 const threshold = 0.1;
-const clsAllowlist = {
-  'components-slider--slider': {
-    320: 'Swiper changes the slider viewport height on initialization (step 79).',
-  },
-};
+const clsAllowlist = {};
 const consoleAllowlist = new Set([
   // Twig.js probes Node modules in the browser (step 83).
   'Missing fs and path modules. ReferenceError: process is not defined',

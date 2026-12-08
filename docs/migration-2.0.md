@@ -2,7 +2,7 @@
 
 ## Requirements
 
-Use Node.js 24.13.0 or later and install the system with Emulsify CLI 2.5.1 or later. That release rewrites component IDs to the project's machine name. The CLI installs `@arraypress/waveform-player` when it installs Audio Player. If you copy source by hand, install `@arraypress/waveform-player@^2.1.0` in your theme before building. [CLI 2.5.1 release notes](https://github.com/emulsify-ds/emulsify-cli/releases/tag/v2.5.1) · [Component npm package guide](component-npm-packages.md)
+Use Node.js 24.13.0 or later and install the system with Emulsify CLI 2.5.1 or later. That release rewrites component IDs to the project's machine name. The CLI installs `@arraypress/waveform-player` at `2.1.0` when it installs Audio Player. If you copy source by hand, install `@arraypress/waveform-player@2.1.0` in your theme before building. [CLI 2.5.1 release notes](https://github.com/emulsify-ds/emulsify-cli/releases/tag/v2.5.1) · [Component npm package guide](component-npm-packages.md)
 
 To rebuild tokens in an installed theme, add `style-dictionary` and `@tokens-studio/sd-transforms` as development dependencies. [Theme token setup](../README.md#rebuild-tokens-in-an-installed-theme)
 
@@ -528,7 +528,9 @@ For callers that previously used `gallery__type: 'slider'`, install Slider and u
 
 Render the old image data through Image or Media Box and pass each result as `{ content: rendered_markup }` in `slider__items`. Set crop, sizing, and loading on the slide content. Slider uses “Slides” as its accessible name when the heading is omitted. Supply `slider__roledescription` and `slider__slide_roledescription` to translate the role descriptions.
 
-Update overrides for the old carousel selectors to the `slider__*` BEM classes, `js-slider__*` behavior hooks, and `data-slider-*` attributes. Use `--slider-gap` for the slide gap. Replace `gallery.js` with the Slider module and update references to its behavior registration or once key to `emulsifySlider` and `emulsify-slider`.
+Slider scrolls natively and uses CSS Scroll Snap. Replace overrides for `.swiper`, `.swiper-wrapper`, `.swiper-slide`, and Swiper's generated controls with the Slider viewport, track, slide, and pager classes and their `js-slider__*` hooks. Use `--slider-gap` for the slide gap. Replace `gallery.js` with the Slider behavior and use `emulsifySlider` and `emulsify-slider` for the behavior name and once key. Load `slider.js` as a regular Drupal behavior or enqueue it after the WordPress behavior shim. The CLI installs Slider with no Swiper package. Remove explicit Swiper CSS and module attachments when they only serve Slider.
+
+The Slider props and `slider__slides_content` slot still apply. Update custom markup that assumes the controls appear only after attachment or that offscreen slides are removed from the keyboard order. The shipped stylesheet hides controls while scripting is disabled so readers can scroll through the slides.
 
 ### New components
 
@@ -543,7 +545,7 @@ Update overrides for the old carousel selectors to the `slider__*` BEM classes, 
 - **Page Title** (stable) supplies the page’s main heading with optional breadcrumbs, a lead, and media. [Page Title](#page-title)
 - **Stats Group** (stable) presents labelled metrics and optional trends. [Stats Group](#stats-group)
 - **Tags** (stable) groups topic labels or links, including removable links for applied filters. [Tags](#tags)
-- **Slider** is experimental in 2.0. It presents rendered items in one row with optional arrows, pager, loop, and autoplay. The CLI installs `swiper` with Slider. Build and load `slider.js` as a module. [Slider](../src/components/slider/slider.docs.js)
+- **Slider** is experimental in 2.0. It presents rendered items in a native scroll-snapping row with optional arrows, pager, loop, and autoplay. It uses a local behavior and adds no npm package. [Slider](../src/components/slider/slider.docs.js)
 - **Disclosure** is experimental in 2.0. Use its native `details` and `summary` for optional help, a Show More excerpt, or a few short sections without their own headings. A shared name lets one open at a time in supporting browsers. Pass trusted prose through `disclosure__content` and `disclosure__excerpt` for Text formatting. Pass rendered components through `disclosure__body_content` to preserve their styles. [Disclosure](../src/components/disclosure/disclosure.docs.js)
 - **Footer** is experimental in 2.0. Place it after the main landmark for site branding, grouped navigation, social links, legal information, and an optional parent organization. Use the row or columns layout and supply normalized link groups through `footer__menus`. Basic and Home now use Footer in place of their Storybook-only partial. [Footer](../src/components/footer/footer.docs.js)
 - **Section Navigation** is experimental in 2.0. Install `navigation/section` and pass a normalized tree in `section__items`. The landmark shows up to three levels, identifies the current page, and switches to a disclosure in narrow containers. The current branch starts open, and readers can expand other branches. [Section Navigation](../src/components/navigation/section/section.docs.js)

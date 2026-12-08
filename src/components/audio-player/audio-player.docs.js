@@ -68,7 +68,7 @@ Supply a descriptive title and credit the artist when known. Use a link label th
 
 ## Integration
 
-Emulsify CLI 2.5.1 or later installs \`@arraypress/waveform-player\` with this component. Build the consuming theme to bundle the player and its CSS. A cross-origin recording needs CORS headers for the library to draw its waveform from the audio. Without those headers, the library can display a placeholder shape.
+Emulsify CLI 2.5.1 or later installs \`@arraypress/waveform-player\` at exactly \`2.1.0\` with this component. Build the consuming theme to bundle the player and its CSS. A cross-origin recording needs CORS headers for the library to draw its waveform from the audio. Without those headers, the library can display a placeholder shape.
 
 ### Drupal
 
