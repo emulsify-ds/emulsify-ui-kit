@@ -56,14 +56,17 @@ test('renders native controls and numbered slides with Twig defaults', () => {
   expect(previous.tagName).toBe('BUTTON');
   expect(previous.textContent.trim()).toBe('Previous slide');
   expect(next.textContent.trim()).toBe('Next slide');
-  expect([previous, next].every((button) => button.hidden)).toBe(true);
+  expect([previous, next].some((button) => button.hidden)).toBe(false);
+  expect(previous.disabled).toBe(true);
+  expect(next.disabled).toBe(false);
   expect(next.getAttribute('aria-controls')).toBe('slider-landscapes-track');
-  const viewport = root.querySelector('.swiper');
+  const viewport = root.querySelector('.js-slider__viewport');
   expect(viewport.tabIndex).toBe(0);
-  expect(viewport.querySelector('.swiper-wrapper').id).toBe(
-    'slider-landscapes-track',
-  );
-  const slides = [...viewport.querySelectorAll('.swiper-slide')];
+  expect(viewport.id).toBe('slider-landscapes-track');
+  expect(next.nextElementSibling).toBe(viewport);
+  const slides = [
+    ...viewport.querySelectorAll('.js-slider__track > .js-slider__slide'),
+  ];
   expect(slides.map((item) => item.getAttribute('aria-label'))).toEqual([
     '1 of 2',
     '2 of 2',
@@ -71,11 +74,14 @@ test('renders native controls and numbered slides with Twig defaults', () => {
   expect(slides[0].getAttribute('role')).toBe('group');
   expect(slides[0].getAttribute('aria-roledescription')).toBe('slide');
   expect(root.querySelector('.js-slider__toggle')).toBeNull();
+  const status = root.querySelector('[role="status"]');
+  expect(status.getAttribute('aria-live')).toBe('polite');
+  expect(status.textContent).toBe('');
 });
 
 test('renders Media Box and Teaser markup without formatting the children', () => {
   const root = renderSlider();
-  const slides = root.querySelectorAll('.swiper-slide');
+  const slides = root.querySelectorAll('.js-slider__slide');
   const standalone = document.createElement('div');
   standalone.innerHTML = media;
   expect(slides[0].firstElementChild.outerHTML).toBe(
@@ -121,16 +127,54 @@ test('preserves the region name and localized role descriptions and controls', (
   );
   expect(root.dataset.sliderAutoplayDelay).toBe('1000');
   const toggle = root.querySelector('.js-slider__toggle');
-  expect(toggle.hidden).toBe(true);
+  expect(toggle.hidden).toBe(false);
+  expect(toggle.dataset.sliderPlaying).toBe('true');
   expect(toggle.textContent).toContain('Arrêter le défilement automatique');
   expect(toggle.textContent).toContain('Démarrer le défilement automatique');
-  const first = root.querySelector('.swiper-slide');
+  const first = root.querySelector('.js-slider__slide');
   expect(first.getAttribute('aria-label')).toBe('1 sur 2');
   expect(first.getAttribute('aria-roledescription')).toBe('diapositive');
+  const viewport = root.querySelector('.js-slider__viewport');
+  expect(viewport.tabIndex).toBe(0);
+  expect(viewport.getAttribute('aria-label')).toContain('Slide navigation');
+  const markers = [...root.querySelectorAll('button.js-slider__dot')];
+  expect(markers.map((button) => button.dataset.sliderIndex)).toEqual([
+    '0',
+    '1',
+  ]);
+  expect(markers.map((button) => button.getAttribute('aria-label'))).toEqual([
+    'Sélectionner 1',
+    'Sélectionner 2',
+  ]);
+  expect(markers.map((button) => button.getAttribute('aria-current'))).toEqual([
+    'true',
+    null,
+  ]);
+  expect(markers[0].getAttribute('aria-controls')).toBe(viewport.id);
+});
+
+test('renders the initial fraction with a separate silent live status', () => {
+  const root = renderSlider({ slider__pager: 'current-total' });
+  const pager = root.querySelector('.js-slider__pager');
+  expect(pager.hidden).toBe(false);
+  expect(pager.getAttribute('aria-hidden')).toBe('true');
+  expect(pager.textContent.trim().replace(/\s+/g, ' ')).toBe('1 / 2');
+  expect(root.querySelector('.js-slider__status').textContent).toBe('');
+});
+
+test('only enables previous at the initial position for a possible loop', () => {
+  const renderLoop = (sliderItems) =>
+    renderSlider({
+      slider__items: sliderItems,
+      slider__loop: true,
+    }).querySelector('.js-slider__previous');
+  expect(renderLoop(items).disabled).toBe(true);
+  expect(renderLoop([...items, items[0]]).disabled).toBe(false);
 });
 
 test('uses composed slides from the slide partial in place of the items', () => {
   const root = renderSlider({
+    slider__pager: 'active-state',
     slider__slides_content: slide.render({
       slider__slide_content: '<a href="/river">Explore the river</a>',
       slider__slide_index: 1,
@@ -144,6 +188,9 @@ test('uses composed slides from the slide partial in place of the items', () => 
   expect(slides[0].getAttribute('aria-label')).toBe('1 sur 1');
   expect(slides[0].getAttribute('aria-roledescription')).toBe('diapositive');
   expect(slides[0].querySelector('a').textContent).toBe('Explore the river');
+  const pager = root.querySelector('.js-slider__pager');
+  expect(pager.hidden).toBe(false);
+  expect(pager.children).toHaveLength(0);
 });
 
 test('accepts a slot block override from an embedded Slider', () => {
@@ -166,9 +213,17 @@ test('accepts a slot block override from an embedded Slider', () => {
   expect(slides[0].textContent.trim()).toBe('Composed slide');
 });
 
-test('a one-slide fallback adds no redundant viewport tab stop', () => {
-  const root = renderSlider({ slider__items: [items[0]] });
-  expect(root.querySelector('.swiper').hasAttribute('tabindex')).toBe(false);
+test('a one-slide fallback adds no redundant arrows, autoplay, or viewport tab stop', () => {
+  const root = renderSlider({
+    slider__items: [items[0]],
+    slider__autoplay: true,
+  });
+  expect(
+    root.querySelector('.js-slider__viewport').hasAttribute('tabindex'),
+  ).toBe(false);
+  expect(root.querySelector('.js-slider__previous')).toBeNull();
+  expect(root.querySelector('.js-slider__next')).toBeNull();
+  expect(root.querySelector('.js-slider__toggle')).toBeNull();
 });
 
 test('keeps caller attributes on the section and static hooks on the inner elements', () => {

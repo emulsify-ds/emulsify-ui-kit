@@ -428,7 +428,7 @@ const storyStates = {
       label: 'slide two with an active-state pager',
       args: 'slider__slides_per_view:1;slider__pager:active-state;slideContent:teasers',
       trigger: '[data-slider-ready] .js-slider__next',
-      target: '.js-slider__dot:nth-child(2)[aria-current="true"]',
+      target: '.js-slider__dot[data-slider-index="1"][aria-current="true"]',
     },
     {
       label: 'autoplay paused with stacked controls and a current/total pager',
@@ -440,9 +440,9 @@ const storyStates = {
       ready: '[data-slider-ready] .js-slider__fraction-current',
     },
     {
-      label: 'slider without buttons',
+      label: 'focused native scroller without buttons',
       args: 'slider__controls:none',
-      ready:
+      focus:
         '[data-slider-ready] .js-slider__viewport[data-slider-keyboard-target]',
     },
   ],

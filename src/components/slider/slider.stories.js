@@ -223,6 +223,13 @@ export default {
           args: { slider__pager: 'active-state' },
           waitForSelector: `${ready} .js-slider__dot[aria-current="true"]`,
         },
+        {
+          name: 'Components/Slider: Current Total Pager',
+          args: {
+            slider__controls: 'stacked',
+            slider__pager: 'current-total',
+          },
+        },
       ],
     },
   },

@@ -10855,6 +10855,8 @@
         "block": "slider",
         "elements": [
           "slider__control",
+          "slider__fraction-current",
+          "slider__fraction-total",
           "slider__heading",
           "slider__pager",
           "slider__pager-dot",
@@ -10870,6 +10872,7 @@
         "modifiers": [
           "slider__control--next",
           "slider__control--previous",
+          "slider__pager--active-state",
           "slider__pager--current-total"
         ],
         "dataAttributes": {
@@ -10884,7 +10887,7 @@
             "stacked"
           ],
           "data-slider-dot-class": [],
-          "data-slider-initializing": [],
+          "data-slider-index": [],
           "data-slider-keyboard-label": [
             "Slide navigation. Use left and right arrow keys to move between slides."
           ],
@@ -10892,6 +10895,7 @@
             "false",
             "true"
           ],
+          "data-slider-loop-ready": [],
           "data-slider-pager": [
             "active-state",
             "current-total",
@@ -10900,11 +10904,14 @@
           "data-slider-pager-label": [
             "Go to slide @slide"
           ],
+          "data-slider-parking": [
+            "locked",
+            "unlocked"
+          ],
           "data-slider-playing": [
             "false",
             "true"
           ],
-          "data-slider-ready": [],
           "data-slider-slides-per-view": [
             "1",
             "2",
@@ -10922,7 +10929,8 @@
           ]
         },
         "customProperties": {
-          "--slider-gap": "#{space(40)}"
+          "--slider-gap": "#{space(40)}",
+          "--slider-viewport-background": "var(--clr-background)"
         },
         "hooks": [
           "js-slider",
@@ -10940,9 +10948,6 @@
           "js-slider__viewport"
         ],
         "sharedClasses": [
-          "swiper",
-          "swiper-slide",
-          "swiper-wrapper",
           "visually-hidden"
         ]
       }

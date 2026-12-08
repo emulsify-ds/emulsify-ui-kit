@@ -694,8 +694,7 @@
         {
           "name": "slider",
           "structure": "components",
-          "dependency": ["cta", "icon"],
-          "npmDependencies": { "swiper": "^14.4.0" }
+          "dependency": ["cta", "icon"]
         },
         {
           "name": "stats-group",

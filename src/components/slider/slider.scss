@@ -1,6 +1,4 @@
 @use '../../base' as *;
-@use 'swiper/css';
-@use 'swiper/css/a11y';
 
 .slider__heading,
 .slider__text {
@@ -12,7 +10,6 @@
 
   .slider__slider {
     --slider-gap: #{space(40)};
-    --slider-slides: 1;
     --slider-slide-limit: 3;
 
     container-type: inline-size;
@@ -21,10 +18,6 @@
     gap: space(16) space(8);
     align-items: center;
     min-inline-size: 0;
-
-    &:hover {
-      --slider-hovered: true;
-    }
   }
 
   @each $count in 1, 2, 3, 4, 5, 6 {
@@ -36,19 +29,36 @@
   .slider__viewport {
     @include focus;
 
+    touch-action: manipulation;
+    overflow-anchor: none;
+    scroll-snap-type: x mandatory;
+    overflow-x: auto;
     overscroll-behavior-x: contain;
     grid-column: 1 / -1;
     grid-row: 1;
     min-inline-size: 0;
     margin-inline: 0;
+    padding-block: space(4);
+    background-color: var(--slider-viewport-background, var(--clr-background));
+
+    &[data-slider-parking] {
+      scroll-snap-type: none;
+    }
+
+    &[data-slider-parking='locked'] {
+      overflow-x: hidden;
+    }
   }
 
-  .slider__slide {
-    inline-size: calc(
+  .slider__track {
+    --slider-slides: 1;
+    --slider-slide-width: calc(
       (100% - (var(--slider-slides) - 1) * var(--slider-gap)) /
         var(--slider-slides)
     );
-    block-size: auto;
+
+    display: flex;
+    gap: var(--slider-gap);
 
     @include breakpoint('md') {
       --slider-slides: min(2, var(--slider-slide-limit));
@@ -59,18 +69,39 @@
     }
   }
 
-  .slider__slider:not([data-slider-ready]):not([data-slider-initializing]) {
-    .slider__viewport {
-      scroll-snap-type: x mandatory;
-      overflow-x: auto;
+  .slider__slide {
+    scroll-snap-align: start;
+    flex: 0 0 var(--slider-slide-width);
+    min-inline-size: 0;
+  }
+
+  .slider__track[data-slider-loop-ready] {
+    // Keep the middle slide between its neighbors in a three-slide loop.
+    > .slider__slide:first-child {
+      order: clamp(
+        0,
+        var(--current) - max(1, var(--children-count, sibling-count()) - 3),
+        1
+      );
     }
 
-    .slider__track {
-      gap: var(--slider-gap);
+    > .slider__slide:last-child {
+      order: calc(
+        -1 *
+          clamp(
+            0,
+            min(2, var(--children-count, sibling-count()) - 2) - var(--current),
+            1
+          )
+      );
     }
 
-    .slider__slide {
-      scroll-snap-align: start;
+    // Leave enough room to snap the last visual slide to the start.
+    &::after {
+      content: '';
+      flex: 0 0 calc(100% - var(--slider-slide-width));
+      order: 2;
+      margin-inline-start: calc(-1 * var(--slider-gap));
     }
   }
 
@@ -78,6 +109,7 @@
   .slider__toggle {
     --icon-size: #{space(24)};
 
+    touch-action: manipulation;
     inline-size: space(40);
     block-size: space(40);
     border-radius: var(--r-sm);
@@ -122,12 +154,18 @@
 
   .slider__pager--current-total {
     gap: space(4);
+    min-block-size: 1lh;
     font-variant-numeric: tabular-nums;
+  }
+
+  .slider__pager--active-state {
+    min-block-size: space(32);
   }
 
   .slider__pager-dot {
     @include focus;
 
+    touch-action: manipulation;
     cursor: pointer;
     display: grid;
     place-items: center;
@@ -154,46 +192,67 @@
     }
   }
 
-  .slider__slider[data-slider-controls='inline']:has(
-      .slider__control:not([hidden])
-    ) {
-    grid-template-columns: auto minmax(0, 1fr) auto;
-
-    .slider__viewport {
-      grid-column: 2;
-    }
-
-    .slider__control--previous {
-      grid-column: 1;
-      grid-row: 1;
-    }
-
-    .slider__control--next {
-      grid-column: 3;
-      grid-row: 1;
+  @media (prefers-reduced-motion: no-preference) {
+    .slider__viewport:not([data-slider-parking]) {
+      scroll-behavior: smooth;
     }
   }
 
-  .slider__slider[data-slider-controls='stacked'] {
-    grid-template-columns: minmax(space(40), 1fr) minmax(0, auto) minmax(
-        space(40),
-        1fr
-      );
-
-    .slider__control--previous {
-      grid-column: 1;
-      grid-row: 2;
-      justify-self: end;
+  @media (scripting: enabled) {
+    .slider__slider:has(.slider__control, .slider__pager--active-state) {
+      .slider__viewport {
+        scrollbar-width: none;
+      }
     }
 
-    .slider__pager {
-      grid-column: 2;
+    .slider__slider[data-slider-controls='inline']:has(.slider__control) {
+      grid-template-columns: auto minmax(0, 1fr) auto;
+
+      .slider__viewport {
+        grid-column: 2;
+      }
+
+      .slider__control--previous {
+        grid-column: 1;
+        grid-row: 1;
+      }
+
+      .slider__control--next {
+        grid-column: 3;
+        grid-row: 1;
+      }
     }
 
-    .slider__control--next {
-      grid-column: 3;
-      grid-row: 2;
-      justify-self: start;
+    .slider__slider[data-slider-controls='stacked']:has(.slider__control) {
+      grid-template-columns: minmax(space(40), 1fr) minmax(0, auto) minmax(
+          space(40),
+          1fr
+        );
+
+      .slider__control--previous {
+        grid-column: 1;
+        grid-row: 2;
+        justify-self: end;
+      }
+
+      .slider__pager {
+        grid-column: 2;
+      }
+
+      .slider__control--next {
+        grid-column: 3;
+        grid-row: 2;
+        justify-self: start;
+      }
+    }
+  }
+
+  @media (scripting: none) {
+    .slider__control,
+    .slider__toggle,
+    .slider__pager,
+    .slider__status {
+      display: none;
     }
   }
 }
