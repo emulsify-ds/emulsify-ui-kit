@@ -24,7 +24,7 @@ Install the kit with Emulsify CLI 2.5.1 or later. [Installation commands](README
 | `npm run inspect:components` | Inspect components with Emulsify Core. |
 | `npm run components:index` | Regenerate the installed component index. |
 | `npm run a11y` | Build Storybook, verify the sidebar order, and audit stories, light and dark variants, and contrast in the manager and Docs. |
-| `npm run test:layout` | Check the built Storybook in Chromium for layout shift, browser errors and warnings, same-origin request failures, and overflow at 320 CSS pixels. |
+| `npm run test:layout` | Check the built Storybook in Chromium for layout shift, browser errors and warnings, failed local requests, cross-origin requests, and overflow at 320 CSS pixels. |
 | `npm run tokens:build` | Transform Figma tokens and rebuild the generated token files. |
 | `npm run new:component -- <name>` | Scaffold a component, its render test, and its manifest entry. Use `navigation/<name>` or `forms/<name>` for a nested component. Add `--section` for a Container wrapper or `--behavior` for a documented behavior stub. |
 
@@ -119,6 +119,7 @@ Start new components with `npm run new:component -- <name>`. Nested names such a
 - When folding stories into controls, keep existing Percy snapshot names and add a11y variant scans for the former views. The standard dark audit covers views that only changed the theme variation.
 - The preview loads `once()` for Drupal behaviors and the copy helper for Base token stories. A native button with `class="js-copy-trigger"` and `data-usage` containing the code snippet enables copying and status feedback.
 - Examples → Sections renders the Twig recipes from `src/storybook/examples/sections/` and displays the same files with Vite's raw imports in Docs. Examples page templates live in `src/storybook/examples/pages/`. Build both from public component IDs and layout paths. The example files stay in Storybook and outside the install manifest.
+- Serve preview media from the Storybook origin. Use document-relative paths such as `./assets/video/flower.mp4` and `./embed/video.html` so they resolve on project sites. Integration examples in Docs can show external URLs as code.
 - Guides → Patterns documents how to combine components for notifications, disclosures, empty states, and listing pages. Keep the pattern pages in `src/storybook/guides/patterns/` and use existing story IDs for their light and dark previews.
 
 ### Interface theme

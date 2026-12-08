@@ -105,6 +105,14 @@ function startLayoutObserver() {
 }
 
 function watchErrors(page, baseUrl, issues) {
+  page.on('request', (request) => {
+    const url = new URL(request.url());
+    if (url.origin === baseUrl || url.protocol === 'data:') {
+      return request.continue();
+    }
+    issues.add(`cross-origin request: ${url.href}`);
+    return request.abort('blockedbyclient');
+  });
   page.on('pageerror', (error) => {
     issues.add(`page error: ${error.message ?? error}`);
   });
@@ -139,6 +147,7 @@ async function measure(browser, baseUrl, { id, viewport }) {
     await page.setViewport(viewport);
     await page.evaluateOnNewDocument(startLayoutObserver);
     watchErrors(page, baseUrl, issues);
+    await page.setRequestInterception(true);
     const url = new URL('/iframe.html', baseUrl);
     url.search = new URLSearchParams({ id, viewMode: 'story' });
     await page.goto(url.href, { waitUntil: 'domcontentloaded' });
