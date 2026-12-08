@@ -40,6 +40,8 @@ Supply \`embed__text\`, \`embed__iframe\`, and the \`embed__content\` slot as re
 
 Choose 16:9, 4:3, square, or a custom positive ratio such as 21 / 9. Custom ratios accept a positive number or two positive numbers separated by a slash.
 
+The Storybook video and map previews load local demo pages.
+
 ## Accessibility
 
 Give each iframe a short title that identifies its content. For example, use “Library entrances map”. Embed omits media with an absent or blank iframe title. The embedded service supplies its own keyboard and screen-reader experience.

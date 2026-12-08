@@ -20,13 +20,19 @@ const themeControls = createContainerThemeControls({ componentName: 'Embed' });
 const { embed__alignment, embed__ratio, ...fixture } = argsFromSchema(
   schema.props,
 );
+const videoFixture = {
+  embed__heading: 'Bee on a flower',
+  embed__title: 'Bee on a flower video',
+  embed__text: null,
+  embed__caption: 'Watch a bee move over the petals of a flower.',
+  embed__src: './embed/video.html',
+};
 const mapFixture = {
   embed__heading: 'Find the library',
   embed__title: 'Map of the library neighborhood',
   embed__text: null,
-  embed__caption: 'The entrance faces the main street.',
-  embed__src:
-    'https://www.openstreetmap.org/export/embed.html?bbox=-0.133%2C51.517%2C-0.121%2C51.524&layer=mapnik',
+  embed__caption: 'The entrance faces Main Street.',
+  embed__src: './embed/map.html',
 };
 
 export default {
@@ -46,8 +52,8 @@ export default {
   render: renderTwig(({ width, theme, themeVariation, embedSource, ...args }) =>
     template({
       ...fixture,
-      ...(embedSource === 'map' ? mapFixture : {}),
       ...args,
+      ...(embedSource === 'map' ? mapFixture : videoFixture),
       embed__width: width,
       embed__theme: theme,
       embed__theme__variation: themeVariation,
