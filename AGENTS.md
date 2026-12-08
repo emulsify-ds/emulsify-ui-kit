@@ -48,7 +48,7 @@ The Tests workflow runs validation, the WCAG 2.2 accessibility audit, the Storyb
 
 Edit source files and regenerate output with the appropriate build. Leave `components/` and the generated `dist/` and `.out/` directories untouched by hand. Edit `src/tokens/figma.tokens.json` and run `npm run tokens:build` to update `_maps.scss`, `_custom-properties.scss`, and `tokens.json` in `src/base/tokens/`.
 
-In an installed theme, read `src/components/components.json` to choose a component and look up its props, slots, styling API, and docs. The index also lists the layout primitives under `layouts`. Check that the component is installed locally. Form its ID as `<theme machine name>:<name>`.
+In an installed theme, read `src/components/components.summary.json` to choose a component or layout. Look up only its entry in `src/components/components.json` for its props, slots, styling API, and docs. For example, run `jq '.components[] | select(.name == "teaser")' src/components/components.json`. Check that the component is installed locally. Form its ID as `<theme machine name>:<name>`.
 
 ## Component contract
 

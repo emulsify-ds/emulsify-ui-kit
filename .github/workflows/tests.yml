@@ -124,7 +124,7 @@ jobs:
           emulsify system install --repository "$GITHUB_WORKSPACE" --checkout emulsify-ci-system --all --yes
         env:
           STARTER_DIRECTORY: ${{ matrix.directory }}
-      - name: Verify installed component index, textures, IDs and packages
+      - name: Verify installed component indexes, textures, IDs and packages
         working-directory: ${{ matrix.directory }}
         env:
           STARTER_PLATFORM: ${{ matrix.platform }}
@@ -134,12 +134,14 @@ jobs:
           import { join } from 'node:path';
 
           const readJson = (path) => JSON.parse(readFileSync(path, 'utf8'));
-          const indexPath = 'src/components/components.json';
-          const sourceIndex = readFileSync(join(process.env.GITHUB_WORKSPACE, indexPath));
-          if (!readFileSync(indexPath).equals(sourceIndex)) {
-            throw new Error('Installed component index differs from ' + indexPath);
+          for (const filename of ['components.json', 'components.summary.json']) {
+            const indexPath = join('src', 'components', filename);
+            const sourceIndex = readFileSync(join(process.env.GITHUB_WORKSPACE, indexPath));
+            if (!readFileSync(indexPath).equals(sourceIndex)) {
+              throw new Error('Installed component index differs from ' + indexPath);
+            }
+            console.log('Verified installed component index at ' + indexPath);
           }
-          console.log('Verified installed component index at ' + indexPath);
           for (const name of ['waves.png', 'dot-grid.svg', 'contour.webp']) {
             const path = join('assets', 'textures', name);
             if (!readFileSync(path).equals(readFileSync(join(process.env.GITHUB_WORKSPACE, path)))) {

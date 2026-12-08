@@ -9,6 +9,7 @@ import { load as parseYaml } from 'js-yaml';
 
 import { behaviorRegistrations } from '../tests/markup-contract.mjs';
 import {
+  docStrings,
   moduleSources,
   parseJavaScript,
 } from '../tests/npm-package-imports.mjs';
@@ -20,6 +21,7 @@ const layoutRoot = 'src/layout';
 const schemaSuffix = '.component.yml';
 const kitIdPrefix = 'emulsify-ui-kit:';
 export const componentIndexPath = `${componentRoot}/components.json`;
+export const componentSummaryPath = `${componentRoot}/components.summary.json`;
 
 function findComponent(path, components) {
   for (
@@ -33,7 +35,45 @@ function findComponent(path, components) {
   return undefined;
 }
 
-export function generateComponentIndex(root = process.cwd()) {
+function overviewUsage(source, path) {
+  if (!source) return { whenToUse: [], whenNotToUse: [] };
+  const markdown = docStrings(parseJavaScript(source, path))
+    .sort((a, b) => a.start - b.start)
+    .map(({ text }) => text)
+    .join('\n')
+    .replace(/^[ \t]*(`{3,}|~{3,})[^\n]*\n[\s\S]*?^[ \t]*\1[ \t]*\r?$/gm, '');
+  const overview = markdown
+    .split(/^##[ \t]+Overview[ \t]*\r?$/m)[1]
+    ?.split(/^##?[ \t]+/m)[0];
+  const sections = (overview ?? '').split(/^###[ \t]+(.+?)[ \t]*\r?$/m);
+  const bullets = (heading) => {
+    const index = sections.indexOf(heading);
+    if (index === -1) return [];
+    return [
+      ...sections[index + 1].matchAll(
+        /^[ \t]*[-+*][ \t]+(.+(?:\n[ \t]{2,}(?![-+*][ \t]).+)*)$/gm,
+      ),
+    ].map(([, text]) => text.replace(/\s*\n[ \t]*/g, ' ').trim());
+  };
+  return {
+    whenToUse: bullets('When to use'),
+    whenNotToUse: bullets('When not to use'),
+  };
+}
+
+function formatComponentSummary(summary) {
+  // Keep each entry on its own line so the index fits alongside all usage advice.
+  const lines = Object.entries(summary).map(([key, value]) => {
+    const formatted =
+      Array.isArray(value) && value.length
+        ? `[\n${value.map((entry) => `    ${JSON.stringify(entry)}`).join(',\n')}\n  ]`
+        : JSON.stringify(value);
+    return `  ${JSON.stringify(key)}: ${formatted}`;
+  });
+  return `{\n${lines.join(',\n')}\n}\n`;
+}
+
+export function generateComponentIndexes(root = process.cwd()) {
   const read = (file) => readFileSync(join(root, file), 'utf8');
   const { version } = JSON.parse(read('package.json'));
   const components = new Map();
@@ -197,10 +237,41 @@ export function generateComponentIndex(root = process.cwd()) {
       .map((name) => withStyling(components.get(paths.get(name)))),
     layouts: [...layouts.values()].map(withStyling),
   };
-  return `${JSON.stringify(data, null, 2)}\n`;
+  const summarize = ({
+    name,
+    title,
+    description,
+    group,
+    status,
+    path,
+    includes,
+    docs,
+  }) => ({
+    name,
+    title,
+    description,
+    group,
+    status,
+    path,
+    includes,
+    docs,
+    ...overviewUsage(stylingSources.get(path).docs, docs),
+  });
+  return {
+    [componentIndexPath]: `${JSON.stringify(data, null, 2)}\n`,
+    [componentSummaryPath]: formatComponentSummary({
+      version,
+      componentIdFormat: data.componentIdFormat,
+      note: 'Choose a component here, then read its contract in components.json. Check which entries your theme has installed.',
+      components: data.components.map(summarize),
+      layouts: data.layouts.map(summarize),
+    }),
+  };
 }
 
 if (import.meta.main) {
-  writeFileSync(componentIndexPath, generateComponentIndex());
-  console.log(`Generated ${componentIndexPath}`);
+  for (const [path, content] of Object.entries(generateComponentIndexes())) {
+    writeFileSync(path, content);
+    console.log(`Generated ${path}`);
+  }
 }

@@ -67,7 +67,7 @@ The installer rewrites a source ID such as `'emulsify-ui-kit:cta'` to the projec
 }, with_context: false) }}
 ```
 
-In an installed theme, read `src/components/components.json` to find components and their props, slots, and docs. The index lists the full kit. Check the theme's source to see which components it has installed. [Published component index](https://emulsify-ds.github.io/emulsify-ui-kit/components.json)
+In an installed theme, use `src/components/components.summary.json` to choose a component or layout. Then read its entry in `src/components/components.json` for props, slots, styling, and docs. For example, run `jq '.components[] | select(.name == "teaser")' src/components/components.json`. Both indexes list the full kit. Check the theme's source to see which entries are installed. [Published summary](https://emulsify-ds.github.io/emulsify-ui-kit/components.summary.json) · [Full component index](https://emulsify-ds.github.io/emulsify-ui-kit/components.json)
 
 In Storybook, browse Components and its Forms and Navigation subgroups, or find Container, Grid, and Placeholder under Layout. Guides → Patterns shows how the pieces work together. [Getting Started](https://emulsify-ds.github.io/emulsify-ui-kit/?path=/docs/guides-getting-started--docs)
 

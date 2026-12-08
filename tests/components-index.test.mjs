@@ -16,14 +16,18 @@ import { test } from 'node:test';
 
 import {
   componentIndexPath,
-  generateComponentIndex,
+  componentSummaryPath,
+  generateComponentIndexes,
 } from '../scripts/components-index.mjs';
 import { getComponentEntries } from './npm-package-policy.mjs';
 
 const root = resolve(import.meta.dirname, '..');
 const read = (file) => readFileSync(resolve(root, file), 'utf8');
-const generated = generateComponentIndex(root);
-const { components, layouts } = JSON.parse(generated);
+const generated = generateComponentIndexes(root);
+const index = JSON.parse(read(componentIndexPath));
+const { components, layouts } = index;
+const summarySource = read(componentSummaryPath);
+const summary = JSON.parse(summarySource);
 const manifest = JSON.parse(read('system.emulsify.json'));
 
 function missingDependencies(variant) {
@@ -52,8 +56,56 @@ function missingDependencies(variant) {
 
 test('the component index matches the source', () => {
   assert.ok(
-    read(componentIndexPath) === generated,
+    read(componentIndexPath) === generated[componentIndexPath],
     'Run npm run components:index to refresh the component index.',
+  );
+});
+
+test('the compact index matches the full index and the published usage guidance', () => {
+  assert.ok(
+    summarySource === generated[componentSummaryPath],
+    'Run npm run components:index to refresh the component summary.',
+  );
+  assert.equal(summary.version, index.version);
+  assert.equal(summary.componentIdFormat, index.componentIdFormat);
+  const fields = [
+    'name',
+    'title',
+    'description',
+    'group',
+    'status',
+    'path',
+    'includes',
+    'docs',
+  ];
+  for (const collection of ['components', 'layouts']) {
+    const entries = summary[collection].map(
+      ({ whenToUse, whenNotToUse, ...entry }) => {
+        assert.ok(
+          whenToUse.length,
+          `${entry.name}: Missing “When to use” guidance.`,
+        );
+        assert.ok(
+          whenNotToUse.length,
+          `${entry.name}: Missing “When not to use” guidance.`,
+        );
+        return entry;
+      },
+    );
+    assert.deepEqual(
+      entries,
+      index[collection].map((entry) =>
+        Object.fromEntries(fields.map((field) => [field, entry[field]])),
+      ),
+    );
+  }
+});
+
+test('the published component summary fits its size budget', () => {
+  const bytes = Buffer.byteLength(summarySource);
+  assert.ok(
+    bytes < 40_000,
+    `Component summary is ${bytes} bytes. Keep it under 40 KB.`,
   );
 });
 
@@ -110,19 +162,48 @@ root.dataset.fixtureState = 'closed';
 }
 `,
     [`${directory}/fixture.docs.js`]: `
+export default { description: { component: \`
+## Overview
+
+### When to use
+
+- Demonstrate public styling
+  in a fixture.
+- Provide a second use case.
+
+### When not to use
+
+- Write a guide for a real component instead.
+
+### Compare components
+
+- Leave this section out of the summary.
+
 ## Theming
 
-Set \`--fixture-inset\` on the root to change the inset.
+Set \\\`--fixture-inset\\\` on the root to change the inset.
 
 ## Changes from 1.x
+\` } };
 `,
   };
   for (const [path, source] of Object.entries(files))
     writeFileSync(resolve(fixtureRoot, path), source);
 
+  const fixtureIndexes = generateComponentIndexes(fixtureRoot);
   const { components: fixture } = JSON.parse(
-    generateComponentIndex(fixtureRoot),
+    fixtureIndexes[componentIndexPath],
   );
+  const {
+    components: [fixtureSummary],
+  } = JSON.parse(fixtureIndexes[componentSummaryPath]);
+  assert.deepEqual(fixtureSummary.whenToUse, [
+    'Demonstrate public styling in a fixture.',
+    'Provide a second use case.',
+  ]);
+  assert.deepEqual(fixtureSummary.whenNotToUse, [
+    'Write a guide for a real component instead.',
+  ]);
   assert.deepEqual(fixture[0].styling, {
     block: 'fixture',
     elements: ['fixture__body'],

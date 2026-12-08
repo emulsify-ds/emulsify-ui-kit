@@ -87,6 +87,12 @@
           "description": "Component index for integrators and coding agents."
         },
         {
+          "name": "components-summary",
+          "path": "./src/components/components.summary.json",
+          "destinationPath": "./src/components/components.summary.json",
+          "description": "Compact index for choosing components and layout primitives."
+        },
+        {
           "name": "configma",
           "path": "./config/configma.json",
           "destinationPath": "./config/configma.json",

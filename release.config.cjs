@@ -65,6 +65,7 @@ module.exports = {
           'package.json',
           'package-lock.json',
           'src/components/components.json',
+          'src/components/components.summary.json',
         ],
         message:
           'chore(release): ${nextRelease.version} [skip ci]\n\n${nextRelease.notes}',
