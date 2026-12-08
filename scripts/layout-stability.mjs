@@ -37,10 +37,6 @@ const checks = stories.flatMap(({ id }) =>
 );
 const threshold = 0.1;
 const clsAllowlist = {};
-const consoleAllowlist = new Set([
-  // Twig.js probes Node modules in the browser (step 83).
-  'Missing fs and path modules. ReferenceError: process is not defined',
-]);
 
 function startLayoutObserver() {
   const shifts = [];
@@ -121,7 +117,6 @@ function watchErrors(page, baseUrl, issues) {
     const warning = type === 'warn' || type === 'warning';
     if (!warning && type !== 'error') return;
     const content = message.text();
-    if (warning && consoleAllowlist.has(content)) return;
     const { url } = message.location();
     const level = warning ? 'warning' : 'error';
     issues.add(`console ${level}: ${content}${url ? ` (${url})` : ''}`);
