@@ -40,6 +40,8 @@ For a foreground preview, set \`video__show_placeholder: true\`. Its artwork com
 
 \`video__show_caption\` and \`video__show_credit\` default to true. Set either flag to false to hide its matching text. Storybook's single Video story lets you control the width, aspect ratio, player type, foreground preview, caption, and credit. The native player uses the schema's fixture for sources, tracks, and poster settings.
 
+The Storybook embed preview loads a local demo page. An integration can pass a provider URL such as \`https://www.youtube-nocookie.com/embed/YRnVnlhjOBs\` as \`video__embed_url\`.
+
 ## Accessibility
 
 Give each video a title that identifies it. Provide synchronized captions for speech and meaningful sound. Supply audio descriptions when visuals convey essential information, and offer a transcript as a companion. The visible figure caption describes the clip and the text track supplies timed captions. Set \`video__placeholder_alt\` or the artwork's own alt text when the preview image conveys information. Leave it empty when the image is decorative.

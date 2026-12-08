@@ -43,7 +43,7 @@ const videoFixture = {
     poster: imageFixture.hero__image.src,
     sources: [
       {
-        src: 'https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4',
+        src: './assets/video/flower.mp4',
         type: 'video/mp4',
       },
     ],

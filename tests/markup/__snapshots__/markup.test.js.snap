@@ -37310,11 +37310,11 @@ exports[`src/components/banner/banner.component.yml banner__media_type = "video"
                 preload="metadata"
               >
                 <source
-                  src="https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4"
+                  src="./assets/video/flower.mp4"
                   type="video/mp4"
                 />
                 <source
-                  src="https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.webm"
+                  src="./assets/video/flower.webm"
                   type="video/webm"
                 />
                 <track
@@ -133516,7 +133516,7 @@ exports[`src/components/text-with-media/text-with-media.component.yml text_with_
                 preload="metadata"
               >
                 <source
-                  src="https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4"
+                  src="./assets/video/flower.mp4"
                   type="video/mp4"
                 />
                 <track
@@ -136368,11 +136368,11 @@ exports[`src/components/video/video.component.yml schema args 1`] = `
         preload="metadata"
       >
         <source
-          src="https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4"
+          src="./assets/video/flower.mp4"
           type="video/mp4"
         />
         <source
-          src="https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.webm"
+          src="./assets/video/flower.webm"
           type="video/webm"
         />
         <track

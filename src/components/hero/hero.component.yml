@@ -186,9 +186,9 @@ props:
           description: Ordered HTML video source URLs and optional media types.
           default: []
           examples:
-            - - src: https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4
+            - - src: ./assets/video/flower.mp4
                 type: video/mp4
-              - src: https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.webm
+              - src: ./assets/video/flower.webm
                 type: video/webm
           items:
             type: object

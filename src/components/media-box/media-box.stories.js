@@ -36,7 +36,7 @@ const videoFixture = {
     title: 'A bee on a flower',
     sources: [
       {
-        src: 'https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4',
+        src: './assets/video/flower.mp4',
         type: 'video/mp4',
       },
     ],

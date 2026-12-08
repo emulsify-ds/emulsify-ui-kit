@@ -123,11 +123,11 @@ const flowerVideo = {
     caption: 'A bee moves over the petals of a flower.',
     sources: [
       {
-        src: 'https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4',
+        src: './assets/video/flower.mp4',
         type: 'video/mp4',
       },
       {
-        src: 'https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.webm',
+        src: './assets/video/flower.webm',
         type: 'video/webm',
       },
     ],

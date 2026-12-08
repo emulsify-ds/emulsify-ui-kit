@@ -52,10 +52,8 @@ export default {
           video__caption,
           video__show_credit,
           video__credit,
-          video__title:
-            video__type === 'embed'
-              ? 'Component-Based Theming in Drupal'
-              : 'Bee on a flower',
+          video__embed_url: './embed/video.html',
+          video__title: 'Bee on a flower',
         }),
     ),
   ),

@@ -117,6 +117,18 @@
           "description": "Bouncing-ball audio sample in Ogg format."
         },
         {
+          "name": "example-flower-video-mp4",
+          "path": "./assets/video/flower.mp4",
+          "destinationPath": "./assets/video/flower.mp4",
+          "description": "Flower video sample in MP4 format."
+        },
+        {
+          "name": "example-flower-video-webm",
+          "path": "./assets/video/flower.webm",
+          "destinationPath": "./assets/video/flower.webm",
+          "description": "Flower video sample in WebM format."
+        },
+        {
           "name": "example-flower-captions",
           "path": "./assets/video/flower.en.vtt",
           "destinationPath": "./assets/video/flower.en.vtt",
