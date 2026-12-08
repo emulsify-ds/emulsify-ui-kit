@@ -69,7 +69,15 @@ Text lays out the supplied content on first paint and has no behavior to attach.
 
 In a Drupal template, pass the CMS attributes as \`text__attributes: attributes.toArray()\` and isolate the component's context.
 
-Pass a rendered text field or a value Drupal has processed through a text format. For example, pass \`text__content: content.field_body\`. For a single composed element, pass \`text__element\` and the element's content to the partial with an isolated Twig context.
+Pass a rendered field or text Drupal has processed through a text format to \`text__content\`. In this node template, capture the Body field with the title prefix and suffix and pass it through \`text__formatted_content\` so Drupal's contextual links stay inside the component. For a single composed element, pass \`text__element\` and the element's content to the partial with an isolated Twig context.
+
+\`\`\`twig
+{% set formatted_body %}{{ title_prefix }}{{ title_suffix }}{{ content.body }}{% endset %}
+{{ include('emulsify-ui-kit:text', {
+  text__attributes: attributes.toArray(),
+  text__formatted_content: formatted_body,
+}, with_context: false) }}
+\`\`\`
 
 Drupal’s CKEditor table appears as a figure in the editor and is saved as a native table with a caption. Text styles both forms. Drupal’s caption and alignment filters supply \`caption-img\`, \`align-left\`, \`align-center\`, and \`align-right\` for figures. For a wide saved table, add the focusable wrapper in the rendered field or use the Table component to manage overflow focus automatically. [Drupal’s table conversion test](https://api.drupal.org/api/drupal/core%21modules%21ckeditor5%21tests%21src%21FunctionalJavascript%21TableTest.php/function/TableTest%3A%3AtestTableConversion/11.x)
 

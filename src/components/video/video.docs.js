@@ -70,41 +70,25 @@ Pass trusted, rendered markup as either slot variable, or override its block wit
 
 ### Drupal
 
-In a Drupal template, pass CMS attributes as \`video__attributes: attributes.toArray()\` and translate UI labels. For a \`media--video.html.twig\` override that uses the oEmbed formatter, pass the full field render arrays to preserve their formatting and metadata. This example prefers the optional \`field_video_placeholder\` and falls back to the media thumbnail. Use the installed theme's machine name in the component ID, such as \`my_theme:video\`. If the theme build emits Video's stylesheet and behavior separately, attach both assets through the theme's asset configuration. Keep any contextual-links placeholder and its region attributes together on a theme wrapper outside the player.
+In a Drupal template, pass CMS attributes as \`video__attributes: attributes.toArray()\` and translate UI labels. For a media template using the oEmbed formatter, pass the full field render arrays so the formatter and its metadata are preserved. This example prefers the optional \`field_video_placeholder\` and falls back to the media thumbnail. Render the remaining fields once so their cache metadata bubbles. Use the installed theme's machine name in the component ID, such as \`my_theme:video\`. If the theme build emits Video's stylesheet and behavior separately, attach both assets through the theme's asset configuration. Keep any contextual-links placeholder and its region attributes together on a theme wrapper outside the player.
 
 \`\`\`twig
-{% set placeholder_field = content.field_video_placeholder.0 is defined
-  ? content.field_video_placeholder
-  : content.thumbnail|default([]) %}
+{% set placeholder_key = content.field_video_placeholder.0 is defined ? 'field_video_placeholder' : 'thumbnail' %}
+{% set rendered = content|without('field_media_oembed_video', placeholder_key)|render %}
+{% set placeholder_field = content[placeholder_key] %}
 
-{% embed 'emulsify-ui-kit:video' with {
+{{ include('emulsify-ui-kit:video', {
   video__attributes: attributes.toArray(),
   video__title: media.label(),
   video__type: 'embed',
   video__show_placeholder: placeholder_field.0 is defined,
   video__play_label: 'Play video'|t,
-  media_field: content.field_media_oembed_video,
-  placeholder_field: placeholder_field,
-} only %}
-  {% block video__media_content %}{{ media_field }}{% endblock %}
-  {% block video__placeholder_content %}{{ placeholder_field }}{% endblock %}
-{% endembed %}
+  video__media_content: content.field_media_oembed_video,
+  video__placeholder_content: placeholder_field,
+}, with_context: false) }}
 \`\`\`
 
 When passing URLs instead, map file fields to native sources and tracks or pass a trusted provider URL as \`video__embed_url\` with an accessible \`video__title\`.
-
-\`\`\`twig
-{{ include('emulsify-ui-kit:video', {
-  video__attributes: attributes.toArray(),
-  video__title: 'How to use the equipment'|t,
-  video__sources: [{ src: media_url, type: 'video/mp4' }],
-  video__tracks: [{ src: captions_url, srclang: 'en', label: 'English'|t }],
-  video__show_placeholder: true,
-  video__placeholder_src: preview_url,
-  video__play_label: 'Play video'|t,
-  video__pause_label: 'Pause video'|t,
-}, with_context: false) }}
-\`\`\`
 
 ### WordPress
 

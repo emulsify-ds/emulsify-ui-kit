@@ -73,7 +73,7 @@ Use the installed theme's component ID and pass caller attributes as a plain map
   pull_quote__name: speaker_name,
   pull_quote__subtitle: speaker_role,
   pull_quote__source_url: source_url,
-  pull_quote__image_content: portrait_field,
+  pull_quote__image_content: content.field_portrait,
   pull_quote__image_layout: 'portrait',
 }, with_context: false) }}
 \`\`\`

@@ -68,6 +68,13 @@ In a Drupal template, pass the CMS attributes as \`tags__attributes: attributes.
 
 Include \`'emulsify-ui-kit:tags'\` with an isolated context and pass \`tags__items\`. Set \`title\` for each item and include \`url\` for linked topics. Load the component's behavior and Drupal once for custom tints.
 
+\`\`\`twig
+{{ include('emulsify-ui-kit:tags', {
+  tags__attributes: attributes.toArray(),
+  tags__items: term_links,
+}, with_context: false) }}
+\`\`\`
+
 ### WordPress
 
 Map term names and links to title and URL pairs. Pass a rendered custom list through the items slot. [Load component behaviors in WordPress](https://github.com/emulsify-ds/emulsify-ui-kit#load-component-behaviors-outside-drupal)

@@ -71,14 +71,14 @@ Explain what happened and include a specific next step when a problem needs to b
 
 ### Drupal
 
-Use Status in Drupal's messages block or its status messages template. Pass the block attributes as \`status__attributes: attributes.toArray()\` and isolate the component's context.
+In a \`status-messages.html.twig\` override, pass the caller attributes as \`status__attributes: attributes.toArray()\` and isolate the component's context.
 
-Group plain text, rendered fields, or processed text by type in \`status__messages\`. Use \`status__labels\` for translated status headings and \`status__dismissible\` for feedback people can dismiss.
+Pass Drupal's \`message_list\` as \`status__messages\` so each message keeps its type and any rendered markup. Use \`status__labels\` for translated status headings and \`status__dismissible\` for feedback people can dismiss.
 
 \`\`\`twig
 {{ include('emulsify-ui-kit:status', {
   status__attributes: attributes.toArray(),
-  status__messages: messages,
+  status__messages: message_list,
   status__success_label: 'Success'|t,
   status__dismiss_label: 'Dismiss'|t,
 }, with_context: false) }}

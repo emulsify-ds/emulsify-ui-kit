@@ -65,7 +65,7 @@ Use the installed theme's SDC prefix and isolate the component context. Pass loc
 
 ### Drupal
 
-Create a step bundle with a plain-text heading, a formatted text field, and a date field for timelines. In preprocess, map the translated steps the reader can access in field order to \`{ heading, content, date, datetime }\`. Preserve the field's cache metadata and attachments on the containing render array when passing processed text as a prop. Convert the theme's attributes to a plain map. [Paragraphs](https://www.drupal.org/docs/contributed-modules/paragraphs)
+Create a step bundle with a plain-text heading, a formatted text field, and a date field for timelines. In preprocess, map the translated steps the reader can access in field order to \`{ heading, content, date, datetime }\`. Pass each step's rendered text field as \`content\`. If preprocess renders the field to markup, preserve its cache metadata and attachments on the containing render array so Drupal can bubble them. Convert the theme's attributes to a plain map. [Paragraphs](https://www.drupal.org/docs/contributed-modules/paragraphs)
 
 \`\`\`twig
 {{ include('emulsify-ui-kit:process-list', {
