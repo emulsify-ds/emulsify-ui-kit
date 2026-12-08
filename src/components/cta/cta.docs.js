@@ -65,17 +65,21 @@ The \`emulsifyCta\` behavior uses the \`emulsify-cta-toggle\` once key and the \
 
 ### Drupal
 
-Convert the link field's title, Url, and link attributes in the theme. Pass the title as \`cta__text\`, the URL string as \`cta__url\`, and an attribute map as \`cta__attributes\`. Keep interactive elements outside the label slot.
+Use the Link formatter and pass the URL from the field's render array as a string. Rendering \`content\` once bubbles the fields' cache metadata into the response. Keep interactive elements outside the label slot.
 
 \`\`\`twig
-{{ include('emulsify-ui-kit:cta', {
-  cta__attributes: attributes.toArray(),
-  cta__text: 'View event details'|t,
-  cta__url: link_item.url.toString(),
-  cta__modifiers: ['primary'],
-  cta__open_in_new_tab: true,
-  cta__new_tab_label: '(opens in a new tab)'|t,
-}, with_context: false) }}
+{% set link_url = content.field_action.0['#url']|default(null) %}
+{% set rendered = content|render %}
+{% if link_url %}
+  {{ include('emulsify-ui-kit:cta', {
+    cta__attributes: attributes.toArray(),
+    cta__text: 'View event details'|t,
+    cta__url: link_url.toString(),
+    cta__modifiers: ['primary'],
+    cta__open_in_new_tab: true,
+    cta__new_tab_label: '(opens in a new tab)'|t,
+  }, with_context: false) }}
+{% endif %}
 \`\`\`
 
 For an editor-authored action, pass the field's title as \`cta__text\` and merge any desired link field attributes into the plain map before including CTA.

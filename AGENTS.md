@@ -150,15 +150,19 @@ Use Google's Material Symbols for new SVGs by default. Record the source and lic
 
 In a Drupal template, convert the caller's Attribute to a plain map and translate any UI labels you pass.
 
+Use rendered fields for markup props and slots. Map stored values to plain props when their types match the schema and the field is available to the viewer. When mapping stored values, render the fields once so their cache metadata and attachments bubble. Exclude any fields you pass directly for rendering.
+
 ```twig
+{% set rendered = content|without('field_body')|render %}
 {{ include('emulsify-ui-kit:offcanvas', {
   offcanvas__attributes: attributes.toArray(),
-  offcanvas__heading: node.field_heading.value,
+  offcanvas__heading: content.field_heading.0 is defined ? node.field_heading.value : null,
+  offcanvas__content: content.field_body,
   offcanvas__close_label: 'Close'|t,
 }, with_context: false) }}
 ```
 
-The example shows a source ID. In a theme that the CLI has installed, use its component ID, such as `'my_theme:offcanvas'`. For a PHP component render array (`#type` set to `component`), pass a plain array in the prefixed prop under `#props`, using `$attributes->toArray()`. Empty maps pass SDC prop validation. Verify the actual attachment, contextual links, and Layout Builder markup in Drupal.
+The example shows a source ID. In a theme that the CLI has installed, use its component ID, such as `'my_theme:offcanvas'`. For a PHP component render array (`#type` set to `component`), pass a plain array in the prefixed prop under `#props`, using `$attributes->toArray()`. Empty maps pass SDC prop validation. When the component replaces an entity wrapper, keep the `title_suffix` contextual-links placeholder inside that component's `contextual-region`. Verify the actual attachment, contextual links, and Layout Builder markup in Drupal.
 
 In WordPress, prepare plain data in PHP and pass it to Timber. For example, set `$context['close_label'] = __( 'Close', 'my-theme' );`. Use the installed project's machine name when wiring the source ID example in your theme.
 

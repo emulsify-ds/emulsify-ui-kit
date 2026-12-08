@@ -62,13 +62,14 @@ Use the installed theme's SDC prefix and isolate the component context. Give Sum
 
 ### Drupal
 
-Pass the processed value of a formatted field to \`summary_box__content\`. For a Paragraphs field, pass its rendered output to \`summary_box__body_content\` so each paragraph keeps its own styling and attachments. In an SDC render array, put the Paragraphs render array in \`#slots['summary_box__body_content']\`. [Paragraphs](https://www.drupal.org/docs/contributed-modules/paragraphs)
+Pass the rendered summary field to \`summary_box__content\` so Drupal applies the field formatter and text format. Pass the Paragraphs render array to \`summary_box__body_content\` so each paragraph keeps its own styling and attachments. In an SDC render array, put the Paragraphs render array in \`#slots['summary_box__body_content']\`. [Paragraphs](https://www.drupal.org/docs/contributed-modules/paragraphs)
 
 \`\`\`twig
 {{ include('emulsify-ui-kit:summary-box', {
   summary_box__heading: 'Before you apply'|t,
-  summary_box__content: node.field_summary.processed,
+  summary_box__content: content.field_summary,
   summary_box__body_content: content.field_summary_blocks,
+  summary_box__attributes: attributes.toArray(),
 }, with_context: false) }}
 \`\`\`
 

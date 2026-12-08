@@ -129,6 +129,8 @@ Use static `js-` classes for selectors because a theme can override the BEM base
 
 Use Twig core syntax, `bem()`, and `add_attributes()` in the shared templates. Convert link objects to URL strings and pass resolved labels, data, or rendered slot content from the caller. Supply English defaults for UI labels in both the schema and Twig. The integration chooses the locale and passes translated labels, using Drupal translation or the WordPress text domain as appropriate.
 
+Use Drupal field render arrays for markup props and slots so field formatters, text filters, and access checks run. Map scalar values to plain props using the schema's types. Render the rest of the entity's `content` once so cache metadata and attachments bubble from the fields mapped to scalars. [Drupal wiring](../AGENTS.md#wiring)
+
 ## Decide whether to use an npm package
 
 Start with native HTML and CSS, Drupal libraries, and small local behaviors. If a component needs a package, verify that it works with the build and accessibility requirements, declare it in the system manifest and `package.json`, and document it for consumers. The CLI installs declared packages when it installs the component. Audio Player uses `@arraypress/waveform-player` to add waveform seeking to a native audio player. [Component npm package guide](component-npm-packages.md)

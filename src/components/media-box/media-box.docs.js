@@ -79,7 +79,8 @@ In a Drupal template, pass the CMS attributes as \`media_box__attributes: attrib
 
 \`\`\`twig
 {{ include('emulsify-ui-kit:media-box', {
-  media_box__heading: heading,
+  media_box__attributes: attributes.toArray(),
+  media_box__heading: content.field_media_heading.0,
   media_box__text: content.field_media_intro,
   media_box__image: {
     src: image_url,

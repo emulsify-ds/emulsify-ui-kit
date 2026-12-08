@@ -71,14 +71,14 @@ Pass trusted rich text in \`disclosure__content\` and, for Show More, in \`discl
 
 ### Drupal
 
-Convert caller attributes to a plain map and translate supplied labels in the theme. Pass the processed text of a formatted field as the content prop. Render the component beside its related field when adding optional form help.
+Convert caller attributes to a plain map and translate supplied labels in the theme. Pass the rendered help and excerpt fields so Drupal applies their formatters and preserves their cache metadata. Render the component beside its related field when adding optional form help.
 
 \`\`\`twig
 {{ include('emulsify-ui-kit:disclosure', {
   disclosure__attributes: attributes.toArray(),
   disclosure__id: 'reference-number-help',
   disclosure__summary: 'Where to find your reference number'|t,
-  disclosure__content: node.field_reference_help.processed,
+  disclosure__content: content.field_reference_help,
   disclosure__excerpt: content.field_help_excerpt,
 }, with_context: false) }}
 \`\`\`

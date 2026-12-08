@@ -71,12 +71,14 @@ Pass a page-unique ID for the section anchor and the heading relationship. Pass 
 
 \`\`\`twig
 {{ include('emulsify-ui-kit:hero', {
+  hero__attributes: attributes.toArray(),
   hero__id: 'workshop-introduction',
   hero__heading: 'Find a workshop'|t,
   hero__text: content.field_hero_intro,
   hero__heading_level: 1,
   hero__image: {
     src: photo_url,
+    alt: photo_alt,
   },
   hero__ctas: [{ content: 'Browse workshops'|t, url: workshops_url }],
 }, with_context: false) }}

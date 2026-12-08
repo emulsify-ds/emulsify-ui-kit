@@ -80,7 +80,16 @@ In a Drupal template, pass the CMS attributes as \`list__attributes: attributes.
 
 Include \`'emulsify-ui-kit:list'\` with an isolated context. Pass \`list__items\` or use the \`list__content\` slot with list items. Use \`@components/list/_list-item.twig\` for composed items.
 
-To give an item markup, pass a rendered field as its \`content\` key, such as \`{ content: content.field_amenity }\`.
+To give an item markup, pass a rendered field as its \`content\` key.
+
+\`\`\`twig
+{{ include('emulsify-ui-kit:list', {
+  list__attributes: attributes.toArray(),
+  list__icon: 'check',
+  list__icon_status: 'success',
+  list__items: [{ content: content.field_amenity }],
+}, with_context: false) }}
+\`\`\`
 
 For icon lists, pass installed Icon filenames without the extension. Translate each meaningful \`icon_label\` in preprocess or the integrating template.
 

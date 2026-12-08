@@ -57,9 +57,17 @@ Use a concise, descriptive title. Use rendered phrasing content for emphasis ins
 
 ### Drupal
 
-In a Drupal template, pass the CMS attributes as \`heading__attributes: attributes.toArray()\` and isolate the component's context.
+Use a single-value field with a text format limited to phrasing content. Pass the rendered item into the heading element. A link can receive additional anchor attributes through \`heading__link_attributes\`.
 
-Include \`'emulsify-ui-kit:heading'\` and pass \`heading__content\` with the appropriate level. For a heading with markup, use a field processed through a text format limited to phrasing content, such as \`node.field_heading.processed\`. A link can receive additional anchor attributes through \`heading__link_attributes\`.
+\`\`\`twig
+{% if content.field_heading.0 is defined %}
+  {{ include('emulsify-ui-kit:heading', {
+    heading__attributes: attributes.toArray(),
+    heading__content: content.field_heading.0,
+    heading__level: 2,
+  }, with_context: false) }}
+{% endif %}
+\`\`\`
 
 ### WordPress
 

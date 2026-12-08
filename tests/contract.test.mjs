@@ -30,6 +30,7 @@ import {
   checkNavigationLandmarks,
   checkRawMarkup,
   checkTwigAttributes,
+  markupPropDefinitions,
 } from './markup-contract.mjs';
 import {
   docStrings,
@@ -49,6 +50,7 @@ import { checkTwigInputs } from './twig-inputs.mjs';
 import {
   checkTwigIncludes,
   checkTwigPortability,
+  twigExpressions,
 } from './twig-portability.mjs';
 import { checkTwigUrls } from './twig-urls.mjs';
 
@@ -589,8 +591,89 @@ function checkIntegration(docs, issue) {
   }
 }
 
-function checkDocs(program, issue) {
+function twigArgument(tokens, start) {
+  let depth = 0;
+  let end = start;
+  for (; end < tokens.length; end += 1) {
+    const token = tokens[end];
+    if (depth === 0 && [',', '}', ']', ')'].includes(token)) break;
+    if (['{', '[', '('].includes(token)) depth += 1;
+    if (['}', ']', ')'].includes(token)) depth -= 1;
+  }
+  return tokens.slice(start, end);
+}
+
+function readsFieldValue(tokens) {
+  return tokens.some(
+    (token, index) => token === '.' && tokens[index + 1] === 'value',
+  );
+}
+
+function checkDrupalExamples(docs, component, schema, issue) {
+  const integration = docSection(docs, 'Integration') ?? '';
+  const drupal =
+    integration
+      .split(/^###[ \t]+Drupal[ \t]*\r?$/m)[1]
+      ?.split(/^###[ \t]+/m)[0] ?? '';
+  const attributes = `${component.replaceAll('-', '_')}__attributes`;
+  const slots = new Set(Object.keys(schema.slots ?? {}));
+  const markupInputs = new Set(slots);
+  for (const [path, prop] of markupPropDefinitions(schema.props)) {
+    if (prop.contentMediaType === 'text/html') {
+      // Anonymous array and map members use the nearest named property.
+      markupInputs.add(
+        path
+          .replace(/(?:\[\]|\.\*)/g, '')
+          .split('.')
+          .at(-1),
+      );
+    }
+  }
+
+  let passesAttributes = false;
+  const rawInputs = new Set();
+  for (const [, , snippet] of drupal.matchAll(
+    /^[ \t]*(`{3,}|~{3,})twig[ \t]*\r?\n([\s\S]*?)^[ \t]*\1[ \t]*\r?$/gm,
+  )) {
+    const blocks = [];
+    for (const { tag, tokens } of twigExpressions(snippet)) {
+      if (tag === 'block') blocks.push(tokens[0]);
+      if (tag === 'endblock') blocks.pop();
+      // A component include inside a slot may map its own scalar props.
+      const slot = blocks.at(-1);
+      if (!tag && slots.has(slot) && !tokens.includes('include')) {
+        if (readsFieldValue(tokens)) rawInputs.add(slot);
+      }
+      for (const [index, token] of tokens.entries()) {
+        if (tokens[index + 1] !== ':') continue;
+        const name = token.replace(/^['"]|['"]$/g, '');
+        if (name === attributes) {
+          const value = twigArgument(tokens, index + 2);
+          if (value.join('') === 'attributes.toArray()')
+            passesAttributes = true;
+        }
+        if (
+          markupInputs.has(name) &&
+          readsFieldValue(twigArgument(tokens, index + 2))
+        ) {
+          rawInputs.add(name);
+        }
+      }
+    }
+  }
+  if (!passesAttributes) {
+    issue(`pass ${attributes}: attributes.toArray() in a Drupal Twig example`);
+  }
+  for (const name of rawInputs) {
+    issue(
+      `pass a rendered field or processed text to ${name} in Drupal instead of .value`,
+    );
+  }
+}
+
+function checkDocs(program, component, schema, issue) {
   const docs = docMarkdown(program);
+  if (schema) checkDrupalExamples(docs, component, schema, issue);
   checkOverviewUsage(docs, issue);
   const headings = [...docs.matchAll(/^[ \t]*##[ \t]+(.+?)[ \t]*$/gm)].map(
     (match) => match[1],
@@ -820,7 +903,8 @@ function checkComponent(path, schemas, expectedSchema, componentDirectories) {
       if (!program) continue;
       if (file === stories)
         checkStories(program, docs, metadata?.status, issue);
-      else if (file === docs) checkDocs(program, issue);
+      else if (file === docs)
+        checkDocs(program, name, isComponent ? metadata : undefined, issue);
       else
         checkBehavior(program, baseClass, issue, {
           allowJumpMenuSource:
@@ -1352,6 +1436,77 @@ test('markup descriptions require HTML annotations on nested props', () => {
   assert.deepEqual(issues, [
     'process_list__items[].content needs the HTML markup annotations',
   ]);
+});
+
+test('Drupal examples pass caller attributes and use rendered markup inputs', () => {
+  const schema = {
+    props: {
+      properties: {
+        sample__text: { contentMediaType: 'text/html' },
+        sample__items: {
+          items: {
+            oneOf: [
+              { type: 'string' },
+              { properties: { content: { contentMediaType: 'text/html' } } },
+            ],
+          },
+        },
+      },
+    },
+    slots: { sample__body_content: {} },
+  };
+  const snippet = [
+    "{{ include('emulsify-ui-kit:sample', {",
+    "  'sample__attributes': attributes.toArray(),",
+    '  sample__heading: node.field_heading.value,',
+    '  sample__text: node.field_intro.processed,',
+    '  sample__items: [{ content: content.field_step }],',
+    '  sample__body_content: content.field_body,',
+    '}, with_context: false) }}',
+  ].join('\n');
+  const check = (twig) => {
+    const docs = [
+      '## Integration',
+      '### Drupal',
+      'Pass sample__attributes: attributes.toArray().',
+      '```twig',
+      twig,
+      '```',
+      '### WordPress',
+      '```twig',
+      snippet,
+      '```',
+    ].join('\n');
+    const issues = [];
+    checkDrupalExamples(docs, 'sample', schema, (issue) => issues.push(issue));
+    return issues;
+  };
+  assert.deepEqual(check(snippet), []);
+  assert.deepEqual(
+    check(
+      snippet
+        .replace('attributes.toArray()', '{}')
+        .replace('node.field_intro.processed', 'node.field_intro.value')
+        .replace('content.field_step', 'node.field_step.value')
+        .replace('content.field_body', 'node.field_body.value'),
+    ),
+    [
+      'pass sample__attributes: attributes.toArray() in a Drupal Twig example',
+      ...['sample__text', 'content', 'sample__body_content'].map(
+        (name) =>
+          `pass a rendered field or processed text to ${name} in Drupal instead of .value`,
+      ),
+    ],
+  );
+  assert.deepEqual(
+    check(
+      snippet +
+        '\n{% block sample__body_content %}{{ node.field_body.value }}{% endblock %}',
+    ),
+    [
+      'pass a rendered field or processed text to sample__body_content in Drupal instead of .value',
+    ],
+  );
 });
 
 test('formatted wrappers accept only their formatted markup inputs', () => {

@@ -111,13 +111,9 @@ function my_theme_preprocess_form(array &$variables): void {
   }
 
   $variables['error_summary'] = [
-    '#type' => 'component',
-    '#component' => 'my_theme:error-summary',
-    '#props' => [
-      'error_summary__id' => $form['#id'] . '-error-summary',
-      'error_summary__heading' => (string) t('There is a problem'),
-      'error_summary__items' => $items,
-    ],
+    'id' => $form['#id'] . '-error-summary',
+    'heading' => (string) t('There is a problem'),
+    'items' => $items,
   ];
   \\Drupal::request()->attributes->set('my_theme.replaced_form_errors', array_diff($linked, $unlinked));
   \\Drupal::request()->attributes->set('my_theme.has_error_summary', TRUE);
@@ -150,11 +146,20 @@ function my_theme_preprocess_html(array &$variables): void {
 }
 \`\`\`
 
-In the theme’s \`form.html.twig\`, render the summary before the children while keeping the core form attributes and children.
+In the theme’s \`form.html.twig\`, render the summary before the children. The summary gets its own attribute object and the form keeps its Form API attributes.
 
 \`\`\`twig
 <form{{ attributes }}>
-  {{ error_summary ?? '' }}
+  {% if error_summary %}
+    {% with { summary: error_summary, attributes: create_attribute() } only %}
+      {{ include('my_theme:error-summary', {
+        error_summary__id: summary.id,
+        error_summary__heading: summary.heading,
+        error_summary__items: summary.items,
+        error_summary__attributes: attributes.toArray(),
+      }, with_context: false) }}
+    {% endwith %}
+  {% endif %}
   {{ children }}
 </form>
 \`\`\`

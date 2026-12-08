@@ -102,7 +102,20 @@ In a Drupal template, pass the CMS attributes as \`teaser__attributes: attribute
 
 Include \`'emulsify-ui-kit:teaser'\` with an isolated Twig context. Pass the heading and destination as \`teaser__heading\` and \`teaser__url\`. The first CTA item's URL can supply the destination when the prop is empty. Each label inherits that destination when its URL is omitted. Labels with a different URL are omitted. Rendered CTA labels are presentational and stay out of the tab order.
 
-Set \`teaser__image.src\` and \`teaser__image.alt\` for an image, or populate \`teaser__media_content\` with unlinked media. Populate \`teaser__summary_content\` with formatted text Drupal has processed through a text format. Set \`teaser__id\` to a unique, stable value if the wrapper needs an anchor.
+Set \`teaser__image.src\` and \`teaser__image.alt\` for an image, or pass a rendered, unlinked media field to \`teaser__media_content\`. Set \`teaser__id\` to a unique, stable value if the wrapper needs an anchor.
+
+In a node teaser template, use the node title, the prepared URL, and the rendered Body field. Configure the teaser view mode to render a short summary without links or controls. Keep the title prefix and suffix inside the teaser so Drupal's contextual links attach to its outer element. Render the rest of \`content\` once so its cache metadata bubbles.
+
+\`\`\`twig
+{% set rendered = content|without('body')|render %}
+{% set summary %}{{ title_prefix }}{{ title_suffix }}{{ content.body }}{% endset %}
+{{ include('emulsify-ui-kit:teaser', {
+  teaser__attributes: attributes.toArray(),
+  teaser__heading: node.label(),
+  teaser__url: url,
+  teaser__summary_content: summary,
+}, with_context: false) }}
+\`\`\`
 
 In preprocess, read the start date from a core datetime or daterange field, or a Smart Date field. Use the date formatter service to format one full label in the content language and event time zone. Pass the ISO value as \`teaser__date.datetime\` and the formatted string as \`teaser__date.label\`.
 

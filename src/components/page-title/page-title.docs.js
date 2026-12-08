@@ -57,9 +57,19 @@ Pass slot variables by name when including this component (\`page_title__breadcr
 
 ### Drupal
 
-In a Drupal template, pass the CMS attributes as \`page_title__attributes: attributes.toArray()\` and isolate the component's context.
+In a node template, pass the caller attributes as \`page_title__attributes: attributes.toArray()\` and isolate the component's context.
 
-Pass the page heading as \`page_title__heading\`. Place the rendered Drupal breadcrumb or Breadcrumbs component in \`page_title__breadcrumbs_content\`. Pass rendered copy and media using \`page_title__description_content\` and \`page_title__media_content\`. Pass up to two actions as \`page_title__ctas\` with content, url, and optional icon and icon_position fields.
+Pass the node title as plain text and the description as a rendered field. Render the remaining fields once so their cache metadata bubbles. Place the rendered Drupal breadcrumb or Breadcrumbs component in \`page_title__breadcrumbs_content\`. Use \`page_title__media_content\` for a rendered media field and \`page_title__ctas\` for up to two actions with content, url, and optional icon and icon_position fields.
+
+\`\`\`twig
+{% set rendered = content|without('field_description')|render %}
+{{ include('emulsify-ui-kit:page-title', {
+  page_title__attributes: attributes.toArray(),
+  page_title__heading: node.label(),
+  page_title__breadcrumbs_content: rendered_breadcrumbs,
+  page_title__description_content: content.field_description,
+}, with_context: false) }}
+\`\`\`
 
 ### WordPress
 

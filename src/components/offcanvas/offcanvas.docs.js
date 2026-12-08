@@ -84,28 +84,16 @@ Pass slot variables by name when including this component (\`offcanvas__trigger_
 
 In a Drupal template, pass the CMS attributes as \`offcanvas__attributes: attributes.toArray()\` and isolate the component's context.
 
-Supply a heading and body content. Set a unique \`offcanvas__id\` for each instance when headings repeat. Use \`offcanvas__footer_content\` for a composed footer and \`offcanvas__trigger_content\` for inline trigger content. Attach Drupal behaviors to enable the dialog controls.
-
-Pass a rendered formatted text field for prose.
+Supply a heading and a rendered text field for prose. Set a unique \`offcanvas__id\` for each instance when headings repeat. Use \`offcanvas__body_content\` for a rendered field of composed components, \`offcanvas__footer_content\` for a composed footer and \`offcanvas__trigger_content\` for inline trigger content. Attach Drupal behaviors to enable the dialog controls.
 
 \`\`\`twig
-{% set event_details %}{{ content.field_event_details }}{% endset %}
 {{ include('emulsify-ui-kit:offcanvas', {
   offcanvas__attributes: attributes.toArray(),
   offcanvas__id: 'event-details',
   offcanvas__heading: 'Event details'|t,
+  offcanvas__trigger__text: 'Show event details'|t,
   offcanvas__close_label: 'Close'|t,
-  offcanvas__content: event_details,
-}, with_context: false) }}
-\`\`\`
-
-Pass a render array with other components in the body slot.
-
-\`\`\`twig
-{{ include('emulsify-ui-kit:offcanvas', {
-  offcanvas__id: 'event-resources',
-  offcanvas__heading: 'Event resources'|t,
-  offcanvas__body_content: event_components,
+  offcanvas__content: content.field_event_details,
 }, with_context: false) }}
 \`\`\`
 
@@ -125,14 +113,6 @@ Use a stable ID and localized labels. Expose sanitized post content in PHP with 
 \`\`\`
 
 For \`offcanvas__suffix\`, pass a rendered field in Drupal or a captured, sanitized value in WordPress. Use the body slot for captured component markup.
-
-\`\`\`twig
-{{ include('emulsify-ui-kit:offcanvas', {
-  offcanvas__id: 'event-resources',
-  offcanvas__heading: __('Event resources', 'textdomain'),
-  offcanvas__body_content: event_components,
-}, with_context: false) }}
-\`\`\`
 
 ## Theming
 
