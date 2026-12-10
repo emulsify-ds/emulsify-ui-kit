@@ -1,0 +1,208 @@
+/**
+ * @file Associates built token references with the component styles that read them.
+ */
+
+import { readdir, readFile } from 'node:fs/promises';
+import { basename, dirname, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const cssVariables = /\bvar\(\s*(--[\w-]+)/gu;
+const sassFunctions = {
+  space: 'space',
+  'font-family': 'ff',
+  'font-size': 'fs',
+  'font-weight': 'fw',
+  'line-height': 'lh',
+  'letter-spacing': 'ls',
+};
+const functionCalls = new RegExp(
+  String.raw`(?<![\w-])(${Object.keys(sassFunctions).join('|')}|breakpoint)\(\s*(['"]?)([\w-]+)\2\s*(?=[,)])`,
+  'gu',
+);
+const includeCalls =
+  /@include\s+(?:[\w-]+\.)?(?:typography\(\s*(['"]?)(\$?[\w-]+)\1\s*\)|([\w-]+)(?=\s*[(;]))/gu;
+const eachList = /@each\s+([\w$,\s-]+?)\s+in\s*\(([^{}]+?)\)\s*\{/gu;
+const focusTokens = [
+  '--clr-focus',
+  '--bw-focus',
+  '--focus-offset',
+  '--focus-style',
+];
+const sectionTokens = ['--space-section', '--space-32', 'breakpoint.md'];
+const sharedMixins = new Map([
+  ...['focus', 'focus-styles', 'form-control'].map((name) => [
+    name,
+    focusTokens,
+  ]),
+  ...[
+    'section-padding',
+    'section-padding-top',
+    'section-padding-bottom',
+    'margin-gap-top',
+    'margin-gap-bottom',
+  ].map((name) => [name, sectionTokens]),
+]);
+
+function typeStyles(name, scss) {
+  if (!name.startsWith('$')) return [name];
+  // Heading and Container enumerate their type styles in inline Sass lists.
+  return [...scss.matchAll(eachList)].flatMap(([, bindings, values]) => {
+    if (bindings.split(',').at(-1).trim() !== name) return [];
+    return [
+      ...values.matchAll(/(?:^|[:,])\s*(['"]?)([\w-]+)\1\s*(?=,|$)/gu),
+    ].map(([, , style]) => style);
+  });
+}
+
+function styleReferences(source, typography, mixins, seen = new Set()) {
+  const scss = source.replace(/\/\*[\s\S]*?\*\/|^\s*\/\/[^\r\n]*/gmu, '');
+  const names = new Set(
+    [...scss.matchAll(cssVariables)].map(([, name]) => name),
+  );
+  for (const [, fn, , key] of scss.matchAll(functionCalls)) {
+    if (fn === 'breakpoint') {
+      names.add(`breakpoint.${key}`);
+    } else {
+      names.add(`--${sassFunctions[fn]}-${key}`);
+    }
+  }
+  for (const [, , style, mixin] of scss.matchAll(includeCalls)) {
+    for (const name of sharedMixins.get(mixin) ?? []) names.add(name);
+    const called = mixins.get(mixin);
+    if (called && !seen.has(mixin)) {
+      seen.add(mixin);
+      for (const name of styleReferences(called, typography, mixins, seen)) {
+        names.add(name);
+      }
+    }
+
+    const styles =
+      mixin === 'formatted-text'
+        ? ['h1', 'h2', 'h3', 'h4', 'h5']
+        : typeStyles(style ?? mixin, scss);
+    for (const styleName of styles) {
+      const declarations = Object.values(typography[styleName] ?? {});
+      for (const [, name] of declarations.join(' ').matchAll(cssVariables)) {
+        names.add(name);
+      }
+    }
+  }
+  return names;
+}
+
+export async function readPublicTokenHooks(project, entries) {
+  const path = new URL('src/components/components.json', project);
+  let index;
+  try {
+    index = JSON.parse(await readFile(path, 'utf8'));
+  } catch (error) {
+    if (error.code !== 'ENOENT') throw error;
+    return [];
+  }
+
+  const existing = new Set(entries.map(({ name }) => name));
+  const hooks = new Map();
+  for (const { name: component, styling } of [
+    ...(index.components ?? []),
+    ...(index.layouts ?? []),
+  ]) {
+    for (const [name, fallback] of Object.entries(
+      styling?.customProperties ?? {},
+    )) {
+      if (existing.has(name) || name.startsWith('--local-')) continue;
+      if (!hooks.has(name)) {
+        hooks.set(name, { components: new Set(), fallbacks: new Set() });
+      }
+      const hook = hooks.get(name);
+      hook.components.add(component);
+      for (const value of [fallback].flat()) {
+        if (value !== null && value !== undefined && value !== '') {
+          hook.fallbacks.add(value);
+        }
+      }
+    }
+  }
+
+  return [...hooks.keys()].sort().map((name) => {
+    const hook = hooks.get(name);
+    const fallbacks = [...hook.fallbacks];
+    return {
+      name,
+      tier: 'hook',
+      description: `Adjusts the ${name.slice(2).replaceAll('-', ' ')}.`,
+      value: fallbacks.length > 1 ? fallbacks : fallbacks[0],
+      components: [...hook.components].sort(),
+    };
+  });
+}
+
+async function filesIn(root) {
+  try {
+    return await readdir(root, { recursive: true });
+  } catch (error) {
+    // An installed theme may have only Base and Layout.
+    if (error.code !== 'ENOENT') throw error;
+    return [];
+  }
+}
+
+function componentFor(file, ids) {
+  for (let folder = dirname(file); ; folder = dirname(folder)) {
+    if (ids.has(folder)) return ids.get(folder);
+    if (folder === '.') return undefined;
+  }
+}
+
+export async function addTokenReaders(
+  project,
+  entries,
+  { typography = {}, paletteRoles = {} } = {},
+) {
+  const readers = new Map(
+    entries.map(({ name, components }) => [name, new Set(components)]),
+  );
+  const base = fileURLToPath(new URL('src/base/', project));
+  const mixins = new Map();
+  for (const file of await filesIn(base)) {
+    if (!file.endsWith('.scss') || !basename(file).startsWith('_')) continue;
+    const scss = await readFile(join(base, file), 'utf8');
+    for (const [, name, code] of scss.matchAll(
+      /^@mixin\s+([\w-]+)\b([^{]*\{[\s\S]*?)^\}/gmu,
+    )) {
+      mixins.set(name, code);
+    }
+  }
+
+  for (const group of ['components', 'layout']) {
+    const root = fileURLToPath(new URL(`src/${group}/`, project));
+    const files = await filesIn(root);
+    const schemaSuffix = group === 'components' ? '.component.yml' : '.yml';
+    const ids = new Map(
+      files
+        .filter((file) => file.endsWith(schemaSuffix))
+        .map((file) => [dirname(file), basename(file, schemaSuffix)]),
+    );
+    for (const file of files) {
+      if (!file.endsWith('.scss') || basename(file).startsWith('sb-')) continue;
+      const id = componentFor(file, ids);
+      if (!id) continue;
+      const source = await readFile(join(root, file), 'utf8');
+      for (const name of styleReferences(source, typography, mixins)) {
+        readers.get(name)?.add(id);
+      }
+    }
+  }
+
+  for (const [palette, roles] of Object.entries(paletteRoles)) {
+    const components = readers.get(palette);
+    if (!components) continue;
+    for (const role of roles) {
+      for (const reader of readers.get(role) ?? []) components.add(reader);
+    }
+  }
+
+  return entries.map((entry) => ({
+    ...entry,
+    components: [...readers.get(entry.name)].sort(),
+  }));
+}
