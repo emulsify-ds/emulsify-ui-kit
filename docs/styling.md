@@ -108,3 +108,23 @@ Keep overflow, fixed sizes, and `position: fixed` off `html`, `:root`, and `body
 ## Regenerate tokens
 
 Edit `src/tokens/figma.tokens.json` and run `npm run tokens:build` to update `_maps.scss`, `_custom-properties.scss`, and `tokens.json` in `src/base/tokens/`. [Rebuild tokens in an installed theme](../README.md#rebuild-tokens-in-an-installed-theme)
+
+## Check computed style parity
+
+Build Storybook and capture a baseline before changing styles. Save captures outside the repository. Rebuild after the change, then compare against that baseline. Use the same Chromium version and installed fonts for both runs.
+
+```sh
+parity_dir=$(mktemp -d)
+npm run storybook-build
+npm run test:parity -- --capture "$parity_dir/before.json.gz"
+
+# Make the styling change and rebuild Storybook, then compare.
+npm run storybook-build
+npm run test:parity -- --compare "$parity_dir/before.json.gz" --report "$parity_dir/report.json"
+```
+
+The check reads `.out` by default. Use `--storybook-dir` for a different build and add `--capture` to save the fresh capture during a comparison. It inspects computed styles under the story root in Components, Layout, and Examples at 1280 × 800 and 320 × 640, in light and dark, with reduced motion. The wide light run also forces hover and focus-visible on each focusable element and inspects that element and its descendants. `--skin none` requests the Storybook Structure only global, which takes effect when Step 85 adds it.
+
+Treat any reported difference as a regression unless the step calls for it. Pass `--allow <file>` to accept specified changes. The file is a JSON array of entries with regular expressions for `story`, `element`, and `property`, and a short `reason`. All three patterns must match a difference. The report still includes allowed changes and their reasons. Add the comparison result and explain each expected change in the PR.
+
+This check compares resolved CSS in the sampled views. Use visual review and the layout and accessibility checks to evaluate pixels, linked resources, wider interaction sequences, and other browser or theme combinations.
