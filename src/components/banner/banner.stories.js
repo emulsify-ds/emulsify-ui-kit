@@ -64,7 +64,9 @@ export default {
   args: {
     ...widthControls.args,
     ...themeControls.args,
-    theme: 'sea-salt',
+    theme: themeControls.argTypes.theme.options.includes('sea-salt')
+      ? 'sea-salt'
+      : themeControls.args.theme,
     themeVariation: 'dark',
     banner__style,
     banner__texture,

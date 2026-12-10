@@ -1,7 +1,8 @@
+{% import '@base/_themes.twig' as themes %}
 {% set example__base_class = example__base_class|default('example') %}
 {% set example__attributes = {
   class: bem(example__base_class),
-  'data-component-theme': themeVariation ? 'cast-iron ' ~ themeVariation : null,
+  'data-component-theme': themeVariation ? themes.default() ~ ' ' ~ themeVariation : null,
 } %}
 <div {{ add_attributes(example__attributes) }}>
   {{ include('@examples/examples/assets/_header.twig', {menu_items: menu_items}, with_context: false) }}

@@ -7,7 +7,7 @@
  # - container__width: Maximum inline size of the inner wrapper.
  # - container__alignment: Horizontal placement of the inner wrapper.
  # - container__theme: Named theme such as cast-iron, sea-salt, blue-plate, or pilot-light. Leaving both theme props unset inherits the surrounding theme.
- # - container__theme__variation: Color variation for the chosen theme. A named theme defaults to light, and a variation alone uses Cast Iron.
+ # - container__theme__variation: Color variation for the chosen theme. A named theme defaults to light, and a variation alone uses the default theme.
  # - container__show_background: Paint the active theme's background on the outer wrapper.
  # - container__texture: Decorative pattern on the container's background surface.
  # - container__spacing: Section padding multiplier. An edge variant applies that multiplier to the named edge, with normal padding on the opposite edge.
@@ -41,6 +41,7 @@
  # - container__intro__link: Custom link markup inside the introduction. Not formatted.
  #}
 {% import '@base/_url.twig' as urls %}
+{% import '@base/_themes.twig' as themes %}
 
 {% set container__base_class = container__base_class|default('container') %}
 {% set wrapper_elements = ['div', 'section', 'article', 'aside', 'header', 'footer', 'main', 'nav'] %}
@@ -65,9 +66,9 @@
 {% set theme_variation = theme_tokens|last %}
 {% if theme_name in ['standard', 'inverse'] %}
   {% set theme_variation = theme_name == 'inverse' ? 'dark' : 'light' %}
-  {% set theme_name = 'cast-iron' %}
-{% elseif theme_name == 'default' %}
-  {% set theme_name = 'cast-iron' %}
+  {% set theme_name = themes.default() %}
+{% elseif theme_name in ['default', 'light', 'dark'] %}
+  {% set theme_name = themes.default() %}
 {% endif %}
 {% set theme_variation = container__theme__variation|default(theme_variation) %}
 
@@ -80,7 +81,7 @@
 {% if theme_name or container__theme__variation %}
   {% set theme_variation = theme_variation == 'dark' ? 'dark' : 'light' %}
   {% set container__attributes = container__attributes|merge({
-    'data-component-theme': theme_name|default('cast-iron') ~ ' ' ~ theme_variation,
+    'data-component-theme': theme_name|default(themes.default()) ~ ' ' ~ theme_variation,
   }) %}
 {% endif %}
 {% if container__id is not empty and container__attributes.id is empty %}

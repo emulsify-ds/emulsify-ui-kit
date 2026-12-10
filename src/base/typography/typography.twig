@@ -1,7 +1,8 @@
+{% import '@base/_themes.twig' as themes %}
 {% set typography__base_class = typography__base_class|default('sb-token-story') %}
 {% set typography__attributes = {
   class: bem(typography__base_class),
-  'data-component-theme': 'cast-iron light',
+  'data-component-theme': themes.default() ~ ' light',
 } %}
 <section {{ add_attributes(typography__attributes) }}>
   <h1>Typography</h1>

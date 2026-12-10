@@ -33,6 +33,8 @@
  # - header__search_content: Replace the whole search region, including its toggle. Not formatted.
  # - header__search_form_content: Replace the built-in GET form while retaining the Search disclosure. Not formatted.
  #}
+{% import '@base/_themes.twig' as themes %}
+
 {% set header__base_class = header__base_class|default('header') %}
 {% set header_id = header__id|default('site-header')|trim ?: 'site-header' %}
 {% set menu_label = header__menu_label|default('Menu') %}
@@ -48,7 +50,7 @@
 }) %}
 {% if header__theme or header__theme__variation %}
   {% set header__attributes = header__attributes|merge({
-    'data-component-theme': header__theme|default('cast-iron') ~ ' ' ~ (header__theme__variation == 'dark' ? 'dark' : 'light'),
+    'data-component-theme': header__theme|default(themes.default()) ~ ' ' ~ (header__theme__variation == 'dark' ? 'dark' : 'light'),
   }) %}
 {% endif %}
 

@@ -53,7 +53,7 @@ props:
     offcanvas__theme:
       type: [string, 'null']
       title: Theme
-      description: Optional named theme. The light and dark values select the corresponding Cast Iron variation.
+      description: Optional named theme. The light and dark values select the corresponding variation of the default theme.
       enum: [cast-iron, sea-salt, blue-plate, pilot-light, light, dark, null]
       default: null
     offcanvas__theme__variation:

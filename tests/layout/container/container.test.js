@@ -74,6 +74,8 @@ test.each([
   ['default', 'cast-iron light'],
   ['inverse', 'cast-iron dark'],
   ['standard', 'cast-iron light'],
+  ['dark', 'cast-iron dark'],
+  ['light', 'cast-iron light'],
 ])('maps the legacy theme %s to %s', (theme, expected) => {
   const container = renderContainer({ container__theme: theme });
   expect(container.dataset.componentTheme).toBe(expected);

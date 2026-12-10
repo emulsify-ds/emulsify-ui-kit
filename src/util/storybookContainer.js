@@ -2,6 +2,8 @@
  * @file Wraps Storybook previews in Container markup driven by appearance controls.
  */
 
+import tokens from '../base/tokens/tokens.json' with { type: 'json' };
+
 const htmlEntities = { '&': '&amp;', '"': '&quot;', '<': '&lt;', '>': '&gt;' };
 
 /**
@@ -47,7 +49,7 @@ export function withStorybookContainer(render, options = {}) {
   return (args = {}) => {
     // Read args for each render so changing a Storybook control updates the wrapper.
     const {
-      theme = args.theme ?? 'cast-iron',
+      theme = args.theme ?? tokens.defaultTheme,
       themeVariation = args.themeVariation ?? 'light',
       componentWidth = args.width ?? 'content',
       componentAlignment = args.alignment ?? 'center',
