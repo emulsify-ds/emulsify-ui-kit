@@ -1,62 +1,67 @@
 @use '../../../base' as *;
 
-.search__panel {
-  display: block;
-  padding: space(12);
-  color: var(--clr-body);
-  color-scheme: var(--clr-scheme);
-}
+@include structure {
+  .search__panel {
+    display: block;
+    padding: space(12);
+    color: var(--clr-body);
+    color-scheme: var(--clr-scheme);
+  }
 
-.search__toggle:not([hidden]) + .search__panel:not([hidden]) {
-  // Animate entry while the closed form leaves the focus order immediately.
-  @include transition((opacity, translate, display), $allow-discrete: true);
-  @include transition-start($opacity: 0, $translate: 0 calc(-1 * #{space(8)}));
-  @include layer-surface;
+  .search__toggle:not([hidden]) + .search__panel:not([hidden]) {
+    // Animate entry while the closed form leaves the focus order immediately.
+    @include transition((opacity, translate, display), $allow-discrete: true);
+    @include transition-start(
+      $opacity: 0,
+      $translate: 0 calc(-1 * #{space(8)})
+    );
+    @include layer-surface;
 
-  border: var(--bw-sm) solid var(--clr-border);
-}
+    border: var(--bw-sm) solid var(--clr-border);
+  }
 
-.search__panel[hidden],
-.search__toggle[hidden] {
-  display: none;
-}
+  .search__panel[hidden],
+  .search__toggle[hidden] {
+    display: none;
+  }
 
-.search__form {
-  display: flex;
-  flex-wrap: wrap;
-  gap: space(8);
-  align-items: flex-end;
-}
+  .search__form {
+    display: flex;
+    flex-wrap: wrap;
+    gap: space(8);
+    align-items: flex-end;
+  }
 
-.search__field {
-  display: grid;
-  flex: 1 1 space(120);
-  gap: space(4);
-  min-inline-size: 0;
-}
+  .search__field {
+    display: grid;
+    flex: 1 1 space(120);
+    gap: space(4);
+    min-inline-size: 0;
+  }
 
-.search__label {
-  font-size: font-size('caption');
-  font-weight: font-weight('primary-regular');
-  line-height: line-height('normal');
-}
+  .search__label {
+    font-size: font-size('caption');
+    font-weight: font-weight('primary-regular');
+    line-height: line-height('normal');
+  }
 
-.search__input {
-  @include form-control;
+  .search__input {
+    @include form-control;
 
-  min-block-size: space(48);
-}
+    min-block-size: target-size(48);
+  }
 
-.search__toggle.cta {
-  min-block-size: space(48);
-}
+  .search__toggle.cta {
+    min-block-size: target-size(48);
+  }
 
-@media (scripting: enabled) {
-  .js-search:not([data-search-ready]) > .js-search__toggle[hidden] {
-    display: inline-flex;
+  @media (scripting: enabled) {
+    .js-search:not([data-search-ready]) > .js-search__toggle[hidden] {
+      display: inline-flex;
 
-    + .js-search__panel {
-      display: none;
+      + .js-search__panel {
+        display: none;
+      }
     }
   }
 }

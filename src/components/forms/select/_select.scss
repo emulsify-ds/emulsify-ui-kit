@@ -1,127 +1,129 @@
 @use '../../../base' as *;
 
-:where(.form-item__select, .form-select, .form-item select) {
-  @include form-control;
+@include structure {
+  :where(.form-item__select, .form-select, .form-item select) {
+    @include form-control;
 
-  &:where([multiple], [size]:not([size='1'])) {
-    padding: space(8);
+    &:where([multiple], [size]:not([size='1'])) {
+      padding: space(8);
 
-    option {
-      padding: space(4) space(8);
+      option {
+        padding: space(4) space(8);
+      }
     }
   }
-}
 
-@supports (appearance: base-select) {
-  :where(.form-item__select, .form-select, .form-item select):where(
-    :not([multiple], [size])
-  ) {
-    gap: space(8);
-    align-items: center;
-    overflow-wrap: anywhere;
-    white-space: normal;
-    appearance: base-select;
-
-    &::picker(select) {
-      @include transition(
-        (opacity, scale, display, overlay),
-        $allow-discrete: true
-      );
-
-      transform-origin: top;
-      max-inline-size: calc(100vi - space(16));
-      margin-block: space(4);
-      padding: space(4);
-      border: var(--bw-sm) solid
-        var(--forms-control-border, var(--clr-secondary));
-      border-radius: var(--r-md);
-      color: var(--clr-body);
-      appearance: base-select;
-      color-scheme: var(--clr-scheme);
-      opacity: 0;
-      background-color: var(--clr-layer);
-      box-shadow: 0 space(8) space(24)
-        color-mix(in srgb, var(--clr-body) 22%, transparent);
-
-      @include motion-safe {
-        scale: 0.96;
-      }
-    }
-
-    &:open::picker(select) {
-      @include transition-start($opacity: 0, $scale: 0.96);
-
-      opacity: 1;
-
-      @include motion-safe {
-        scale: 1;
-      }
-    }
-
-    &::picker-icon {
-      @include transition((color, rotate));
-
-      flex: none;
-      color: var(--clr-link);
-    }
-
-    &:open::picker-icon {
-      @include motion-safe {
-        rotate: 180deg;
-      }
-    }
-
-    optgroup:not(:first-child) {
-      margin-block-start: space(4);
-      padding-block-start: space(4);
-      border-block-start: var(--bw-sm) solid var(--clr-border);
-    }
-
-    option {
+  @supports (appearance: base-select) {
+    :where(.form-item__select, .form-select, .form-item select):where(
+      :not([multiple], [size])
+    ) {
       gap: space(8);
       align-items: center;
-      box-sizing: border-box;
-      min-block-size: space(40);
-      margin-block: space(2);
-      padding: space(8) space(12);
-      border-inline-start: var(--bw-md) solid transparent;
-      border-radius: var(--r-sm);
-      color: var(--clr-body);
       overflow-wrap: anywhere;
       white-space: normal;
+      appearance: base-select;
 
-      // stylelint-disable-next-line order/order -- Transition after the option declarations.
-      @include focus;
-      @include transition((background-color, border-color));
-
-      &:enabled:is(:hover, :focus-visible, :checked) {
-        border-inline-start-color: var(--clr-link);
-        background-color: color-mix(
-          in srgb,
-          var(--clr-primary) 14%,
-          var(--clr-layer)
+      &::picker(select) {
+        @include transition(
+          (opacity, scale, display, overlay),
+          $allow-discrete: true
         );
+
+        transform-origin: top;
+        max-inline-size: calc(100vi - space(16));
+        margin-block: space(4);
+        padding: space(4);
+        border: var(--bw-sm) solid
+          var(--forms-control-border, var(--clr-secondary));
+        border-radius: var(--r-md);
+        color: var(--clr-body);
+        appearance: base-select;
+        color-scheme: var(--clr-scheme);
+        opacity: 0;
+        background-color: var(--clr-layer);
+        box-shadow: 0 space(8) space(24)
+          color-mix(in srgb, var(--clr-body) 22%, transparent);
+
+        @include motion-safe {
+          scale: 0.96;
+        }
       }
 
-      &:disabled {
-        color: var(--clr-secondary);
+      &:open::picker(select) {
+        @include transition-start($opacity: 0, $scale: 0.96);
+
+        opacity: 1;
+
+        @include motion-safe {
+          scale: 1;
+        }
       }
 
-      &::checkmark {
+      &::picker-icon {
+        @include transition((color, rotate));
+
         flex: none;
-        order: 1;
-        margin-inline-start: auto;
-        font-weight: font-weight('primary-bold');
         color: var(--clr-link);
       }
 
-      @media (pointer: coarse) {
-        min-block-size: space(48);
+      &:open::picker-icon {
+        @include motion-safe {
+          rotate: 180deg;
+        }
       }
 
-      @media (forced-colors: active) {
+      optgroup:not(:first-child) {
+        margin-block-start: space(4);
+        padding-block-start: space(4);
+        border-block-start: var(--bw-sm) solid var(--clr-border);
+      }
+
+      option {
+        gap: space(8);
+        align-items: center;
+        box-sizing: border-box;
+        min-block-size: space(40);
+        margin-block: space(2);
+        padding: space(8) space(12);
+        border-inline-start: var(--bw-md) solid transparent;
+        border-radius: var(--r-sm);
+        color: var(--clr-body);
+        overflow-wrap: anywhere;
+        white-space: normal;
+
+        // stylelint-disable-next-line order/order -- Transition after the option declarations.
+        @include focus;
+        @include transition((background-color, border-color));
+
         &:enabled:is(:hover, :focus-visible, :checked) {
-          border-inline-start-color: Highlight;
+          border-inline-start-color: var(--clr-link);
+          background-color: color-mix(
+            in srgb,
+            var(--clr-primary) 14%,
+            var(--clr-layer)
+          );
+        }
+
+        &:disabled {
+          color: var(--clr-secondary);
+        }
+
+        &::checkmark {
+          flex: none;
+          order: 1;
+          margin-inline-start: auto;
+          font-weight: font-weight('primary-bold');
+          color: var(--clr-link);
+        }
+
+        @media (pointer: coarse) {
+          min-block-size: target-size(48);
+        }
+
+        @media (forced-colors: active) {
+          &:enabled:is(:hover, :focus-visible, :checked) {
+            border-inline-start-color: Highlight;
+          }
         }
       }
     }

@@ -1,11 +1,7 @@
 @forward './accessibility';
 @use './accessibility' as *;
 @use '../spacing/space' as *;
-
-.visually-hidden,
-.sr-only {
-  @include visually-hidden;
-}
+@use './layers' as *;
 
 @mixin list-reset {
   margin: 0;
@@ -41,12 +37,9 @@
   }
 }
 
-* {
-  @include focus;
-}
-
-body {
-  color: var(--clr-body);
-  color-scheme: var(--clr-scheme);
-  background-color: var(--clr-background);
+@include layer(utilities) {
+  .visually-hidden,
+  .sr-only {
+    @include visually-hidden;
+  }
 }

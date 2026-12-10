@@ -15,8 +15,13 @@ const { values } = parseArgs({
   options: {
     'storybook-dir': { type: 'string', default: '.out' },
     report: { type: 'string' },
+    skin: { type: 'string' },
   },
 });
+if (values.skin !== undefined && values.skin !== 'none') {
+  throw new Error('--skin accepts only none.');
+}
+
 const buildDir = values['storybook-dir'];
 const { entries } = JSON.parse(
   await readFile(join(buildDir, 'index.json'), 'utf8'),
@@ -144,7 +149,11 @@ async function measure(browser, baseUrl, { id, viewport }) {
     watchErrors(page, baseUrl, issues);
     await page.setRequestInterception(true);
     const url = new URL('/iframe.html', baseUrl);
-    url.search = new URLSearchParams({ id, viewMode: 'story' });
+    url.search = new URLSearchParams({
+      id,
+      viewMode: 'story',
+      ...(values.skin === 'none' ? { globals: 'skin:none' } : {}),
+    });
     await page.goto(url.href, { waitUntil: 'domcontentloaded' });
     await page.waitForFunction(
       () =>

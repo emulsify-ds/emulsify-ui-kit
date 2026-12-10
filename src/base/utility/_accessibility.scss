@@ -1,5 +1,3 @@
-@use '../spacing/space' as *;
-
 @mixin visually-hidden {
   position: absolute !important;
   overflow: hidden;
@@ -10,8 +8,9 @@
 }
 
 @mixin focus-styles {
-  outline: space(2) solid var(--clr-focus) !important;
-  outline-offset: space(2);
+  outline: max(2px, var(--bw-focus, 2px)) var(--focus-style, solid)
+    var(--clr-focus, currentcolor) !important;
+  outline-offset: var(--focus-offset, 0.125rem);
 }
 
 @mixin focus {

@@ -71,9 +71,9 @@ Component changes span the source, schema, docs, stories, and install manifest. 
 
 Meet WCAG 2.2 AA and follow the WAI-ARIA Authoring Practices for interactive patterns. [WCAG 2.2](https://www.w3.org/TR/WCAG22/) · [ARIA Authoring Practices Guide](https://www.w3.org/WAI/ARIA/apg/)
 
-- Provide a visible focus indicator with at least 3:1 contrast.
+- Provide a visible focus indicator with at least 3:1 contrast. Keep Base's important focus ring in `emulsify.base.structure` with a 2px minimum. Use `--focus-style: none` on a control whose wrapper draws the ring. [Focus ring policy](docs/styling.md#cascade-layers)
 - Gate movement and resizing with `prefers-reduced-motion`. Keep the final state available with reduced motion enabled. Color changes and fades can still run.
-- Size interactive targets to at least 24 × 24 CSS pixels.
+- Size interactive targets to at least 24 × 24 CSS pixels with `target-size(24)` or the larger `target-size(48)`. [Base API](docs/styling.md#base-api)
 - Keep content readable without JavaScript. Preserve the inline and expanded views for `@media (scripting: none)`.
 - With scripting enabled, use HTML and CSS to paint the state the behavior will set. Attach listeners and update state without moving the layout. Where CSS targets an unattached state, select it by the behavior’s data attribute, such as `data-offcanvas-ready` or `data-menu-mode`. Accordion and Tabs render their initial interactive state in HTML and use `@media (scripting: none)` to show all panels under their headings. Controls that paint early stay inert until their scripts load.
 - Build Storybook and run `npm run test:layout` to check the first paint of all component, layout, and example stories at 1280 and 320 CSS pixels. Keep CLS at or below 0.1. Record the component and planned removal step for a known CLS exception.

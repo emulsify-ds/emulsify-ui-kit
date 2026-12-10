@@ -94,107 +94,109 @@ $grid-row-items: ':not(:empty, [hidden], :nth-last-child(1 of #{$grid-items}))';
   }
 }
 
-.grid {
-  --grid-gap: var(--grid-spacing, #{space(40)});
+@include structure {
+  .grid {
+    --grid-gap: var(--grid-spacing, #{space(40)});
 
-  container-type: inline-size;
-  inline-size: 100%;
+    container-type: inline-size;
+    inline-size: 100%;
 
-  @each $spacing, $gap in $grid-spacings {
-    &[data-grid-spacing='#{$spacing}'] {
-      --grid-gap: var(--grid-spacing, #{$gap});
+    @each $spacing, $gap in $grid-spacings {
+      &[data-grid-spacing='#{$spacing}'] {
+        --grid-gap: var(--grid-spacing, #{$gap});
+      }
+    }
+
+    &[data-grid-alignment='center'] {
+      --grid-align: 0.5;
+    }
+
+    &[data-grid-alignment='right'] {
+      --grid-align: 1;
     }
   }
 
-  &[data-grid-alignment='center'] {
-    --grid-align: 0.5;
+  .grid__inner {
+    --grid-focus: 7;
+    --grid-focus-weight: 0;
+
+    container-type: inline-size;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--grid-gap);
+    inline-size: 100%;
+    overflow-wrap: anywhere;
+
+    > * {
+      min-inline-size: 0;
+    }
+
+    > :is(:empty, [hidden]) {
+      display: none;
+    }
   }
 
-  &[data-grid-alignment='right'] {
-    --grid-align: 1;
-  }
-}
-
-.grid__inner {
-  --grid-focus: 7;
-  --grid-focus-weight: 0;
-
-  container-type: inline-size;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: var(--grid-gap);
-  inline-size: 100%;
-  overflow-wrap: anywhere;
-
-  > * {
-    min-inline-size: 0;
+  @each $alignment, $position in (left: start, center: center, right: end) {
+    .grid[data-grid-last-item-alignment='#{$alignment}']
+      > .grid__inner
+      > :nth-last-child(1 of #{$grid-items}) {
+      grid-column: 1 / -1;
+      justify-self: $position;
+    }
   }
 
-  > :is(:empty, [hidden]) {
-    display: none;
-  }
-}
+  @each $step, $limits in $grid-columns {
+    @include breakpoint($step) {
+      @each $columns, $ceilings in $limits {
+        $column-selectors: ();
 
-@each $alignment, $position in (left: start, center: center, right: end) {
-  .grid[data-grid-last-item-alignment='#{$alignment}']
-    > .grid__inner
-    > :nth-last-child(1 of #{$grid-items}) {
-    grid-column: 1 / -1;
-    justify-self: $position;
-  }
-}
-
-@each $step, $limits in $grid-columns {
-  @include breakpoint($step) {
-    @each $columns, $ceilings in $limits {
-      $column-selectors: ();
-
-      @each $ceiling in $ceilings {
-        $column-selectors: list.append(
-          $column-selectors,
-          string.unquote("[data-grid-columns='#{$ceiling}']"),
-          comma
-        );
-      }
-
-      .grid:where(#{$column-selectors}) > .grid__inner {
-        --grid-track: calc(
-          (100cqi - var(--grid-gap) * #{$columns - 1}) /
-            (#{$columns} + var(--grid-focus-weight))
-        );
-
-        grid-template-columns: repeat($columns, minmax(0, 1fr));
-      }
-
-      @each $last-alignment,
-        $items in (none: $grid-items, separate: $grid-row-items)
-      {
-        $last-state: "[data-grid-last-item-alignment='none']";
-
-        @if $last-alignment == separate {
-          $last-state: ":is([data-grid-last-item-alignment='left'], [data-grid-last-item-alignment='center'], [data-grid-last-item-alignment='right'])";
+        @each $ceiling in $ceilings {
+          $column-selectors: list.append(
+            $column-selectors,
+            string.unquote("[data-grid-columns='#{$ceiling}']"),
+            comma
+          );
         }
 
-        .grid:where(#{$column-selectors}):where(#{$last-state}):where(
-            [data-grid-alignment='center'],
-            [data-grid-alignment='right']
-          )
-          > .grid__inner {
-          @include grid-final-row($columns, $items);
+        .grid:where(#{$column-selectors}) > .grid__inner {
+          --grid-track: calc(
+            (100cqi - var(--grid-gap) * #{$columns - 1}) /
+              (#{$columns} + var(--grid-focus-weight))
+          );
+
+          grid-template-columns: repeat($columns, minmax(0, 1fr));
         }
 
-        @each $position in $grid-positions {
-          @if $position <= $columns {
-            .grid:where(#{$last-state}):where(
-                [data-grid-type='focus'][data-grid-columns='#{$columns}'][data-grid-column-focus='#{$position}']
-              )
-              > .grid__inner:where(
-                :has(> :nth-child(#{$position} of #{$items}))
-              ) {
-              --grid-focus: #{$position};
-              --grid-focus-weight: 1;
+        @each $last-alignment,
+          $items in (none: $grid-items, separate: $grid-row-items)
+        {
+          $last-state: "[data-grid-last-item-alignment='none']";
 
-              grid-template-columns: grid-focus-tracks($columns, $position);
+          @if $last-alignment == separate {
+            $last-state: ":is([data-grid-last-item-alignment='left'], [data-grid-last-item-alignment='center'], [data-grid-last-item-alignment='right'])";
+          }
+
+          .grid:where(#{$column-selectors}):where(#{$last-state}):where(
+              [data-grid-alignment='center'],
+              [data-grid-alignment='right']
+            )
+            > .grid__inner {
+            @include grid-final-row($columns, $items);
+          }
+
+          @each $position in $grid-positions {
+            @if $position <= $columns {
+              .grid:where(#{$last-state}):where(
+                  [data-grid-type='focus'][data-grid-columns='#{$columns}'][data-grid-column-focus='#{$position}']
+                )
+                > .grid__inner:where(
+                  :has(> :nth-child(#{$position} of #{$items}))
+                ) {
+                --grid-focus: #{$position};
+                --grid-focus-weight: 1;
+
+                grid-template-columns: grid-focus-tracks($columns, $position);
+              }
             }
           }
         }

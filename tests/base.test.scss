@@ -3,6 +3,90 @@
 );
 @use '../src/base' as base;
 
+@include test.describe('cascade layers') {
+  @include test.it('wraps shared and scoped rules in the named layers') {
+    @include test.assert {
+      @include test.output {
+        @include base.layer(tokens) {
+          :root {
+            --probe: 1;
+          }
+        }
+        @include base.layer(utilities) {
+          .utility {
+            display: block;
+          }
+        }
+        @include base.structure(base) {
+          body {
+            margin: 0;
+          }
+        }
+        @include base.skin(base) {
+          body {
+            color: currentcolor;
+          }
+        }
+        @include base.structure {
+          .probe {
+            display: block;
+          }
+        }
+        @include base.skin {
+          .probe {
+            color: currentcolor;
+          }
+        }
+      }
+
+      @include test.expect {
+        @media all {
+          @layer emulsify.tokens {
+            :root {
+              --probe: 1;
+            }
+          }
+        }
+        @media all {
+          @layer emulsify.utilities {
+            .utility {
+              display: block;
+            }
+          }
+        }
+        @media all {
+          @layer emulsify.base.structure {
+            body {
+              margin: 0;
+            }
+          }
+        }
+        @media all {
+          @layer emulsify.base.skin {
+            body {
+              color: currentcolor;
+            }
+          }
+        }
+        @media all {
+          @layer emulsify.components.structure {
+            .probe {
+              display: block;
+            }
+          }
+        }
+        @media all {
+          @layer emulsify.components.skin {
+            .probe {
+              color: currentcolor;
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
 @include test.describe('layer-surface()') {
   @include test.it('paints the current layer and advances unthemed children') {
     @include test.assert {
@@ -26,7 +110,9 @@
     }
   }
 
-  @include test.it('accepts a local fill override without changing child roles') {
+  @include test.it(
+    'accepts a local fill override without changing child roles'
+  ) {
     @include test.assert {
       @include test.output {
         .surface {
@@ -76,6 +162,13 @@
     @include test.assert-equal(base.space(2), var(--space-2, 0.125rem));
     @include test.assert-equal(base.space(40), var(--space-40, 2.5rem));
     @include test.assert-equal(base.space(120), var(--space-120, 7.5rem));
+  }
+}
+
+@include test.describe('target-size()') {
+  @include test.it('uses a literal minimum and scales with the root font') {
+    @include test.assert-equal(base.target-size(24), max(24px, 1.5rem));
+    @include test.assert-equal(base.target-size(48), max(48px, 3rem));
   }
 }
 

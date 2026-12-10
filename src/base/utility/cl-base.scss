@@ -1,8 +1,7 @@
-@use '../typography/typography' as *;
+@use './layers';
 
 // Base styles for Storybook previews.
 .sb-show-main {
-  font-family: font-family('body'), serif !important;
   color-scheme: var(--clr-scheme);
   background: var(--clr-background);
 }

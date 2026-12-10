@@ -1,0 +1,26 @@
+// emulsify-skin: The Emulsify UI Kit design for Base. npm run skin:remove replaces this file with an empty one.
+
+@use 'sass:meta';
+@use './typography/links' as *;
+@use './typography/typography' as *;
+@use './utility/layers' as *;
+
+@include skin(base) {
+  @include meta.load-css('./typography/fonts');
+  @include meta.load-css('./motion/motion-keyframes');
+
+  :root {
+    color-scheme: var(--clr-scheme);
+  }
+
+  body {
+    font-family: font-family('body'), system-ui, sans-serif;
+    color: var(--clr-body);
+    color-scheme: var(--clr-scheme);
+    background-color: var(--clr-background);
+  }
+
+  :where(a:not(.cta, [class*='__cta'])) {
+    @include plain-link;
+  }
+}

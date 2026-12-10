@@ -1,41 +1,43 @@
 @use '../../../base' as *;
 
-:where(ul.form-item--radios) {
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-:where(.form-item--radio, .form-item--radios, .form-radios) {
-  display: grid;
-  gap: space(8);
-}
-
-:where(
-  .form-item input[type='radio'],
-  .form-item--radio__item input[type='radio'],
-  input.form-radio
-) {
-  &::before {
-    border-radius: 50%;
+@include structure {
+  :where(ul.form-item--radios) {
+    margin: 0;
+    padding: 0;
+    list-style: none;
   }
 
-  &::after {
-    @include transition((opacity, scale));
+  :where(.form-item--radio, .form-item--radios, .form-radios) {
+    display: grid;
+    gap: space(8);
+  }
 
-    inline-size: space(8);
-    block-size: space(8);
-    border-radius: 50%;
-    opacity: 0;
-    background-color: var(--forms-choice-mark);
-
-    @include motion-safe {
-      scale: 0;
+  :where(
+    .form-item input[type='radio'],
+    .form-item--radio__item input[type='radio'],
+    input.form-radio
+  ) {
+    &::before {
+      border-radius: 50%;
     }
-  }
 
-  &:checked::after {
-    scale: 1;
-    opacity: 1;
+    &::after {
+      @include transition((opacity, scale));
+
+      inline-size: space(8);
+      block-size: space(8);
+      border-radius: 50%;
+      opacity: 0;
+      background-color: var(--forms-choice-mark);
+
+      @include motion-safe {
+        scale: 0;
+      }
+    }
+
+    &:checked::after {
+      scale: 1;
+      opacity: 1;
+    }
   }
 }

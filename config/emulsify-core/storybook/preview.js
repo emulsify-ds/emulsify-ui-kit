@@ -2,11 +2,12 @@
  * @file Sets up the Storybook preview, Drupal behavior shim support, and preview landmark.
  */
 
-import { createElement, Fragment } from 'react';
+import { createElement, Fragment, useLayoutEffect } from 'react';
 import { DocsPage, useOf } from '@storybook/addon-docs/blocks';
 import { create } from 'storybook/theming';
 import componentIndex from '../../../src/components/components.json';
 import { componentStatusNotice } from '../../../src/util/component-docs.js';
+import { setPreviewSkin } from './skin.js';
 import { docsPalette } from './theme-colors.js';
 
 // The package export omits the leading `./` required by Vite.
@@ -47,11 +48,47 @@ function ComponentDocsPage() {
   );
 }
 
+/**
+ * Updates the preview's skin before Storybook paints the story.
+ *
+ * @param {object} props - The selected skin and wrapped story.
+ * @param {string} props.skin - The current Storybook Skin global.
+ * @param {React.ReactNode} props.children - The wrapped story.
+ * @returns {React.ReactNode} The wrapped story.
+ */
+function SkinPreview({ skin, children }) {
+  useLayoutEffect(() => {
+    setPreviewSkin(skin);
+  }, [skin]);
+  return children;
+}
+
+export const globalTypes = {
+  skin: {
+    name: 'Skin',
+    description: 'Preview the Emulsify design or the component structure.',
+    toolbar: {
+      icon: 'paintbrush',
+      dynamicTitle: true,
+      items: [
+        { value: 'emulsify', title: 'Emulsify' },
+        { value: 'none', title: 'Structure only' },
+      ],
+    },
+  },
+};
+
+export const initialGlobals = { skin: 'emulsify' };
+
 export const decorators = [
-  (Story, { parameters, viewMode }) =>
-    viewMode === 'story' && !parameters.hasPageMain
-      ? createElement('main', null, Story())
-      : Story(),
+  (Story, { globals, parameters, viewMode }) =>
+    createElement(
+      SkinPreview,
+      { skin: globals.skin },
+      viewMode === 'story' && !parameters.hasPageMain
+        ? createElement('main', null, Story())
+        : Story(),
+    ),
 ];
 
 export const parameters = {

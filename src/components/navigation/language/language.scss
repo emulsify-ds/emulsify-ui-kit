@@ -1,207 +1,209 @@
 @use '../../../base' as *;
 
-.language__menu-list {
-  display: flex;
-  flex-wrap: wrap;
-  gap: space(8);
-}
-
-.language__item {
-  min-inline-size: 0;
-  max-inline-size: 100%;
-}
-
-.language__link {
-  @include focus;
-  @include transition((color, background-color, border-color));
-
-  display: inline-flex;
-  gap: space(12);
-  align-items: center;
-  box-sizing: border-box;
-  max-inline-size: 100%;
-  min-block-size: space(48);
-  padding-block: space(4);
-  padding-inline: space(12);
-  border: var(--bw-sm) solid var(--clr-border);
-  border-radius: 100vmax;
-  color: var(--clr-link);
-  text-decoration: none;
-  background-color: var(--clr-background);
-
-  &[href]:is(:hover, :focus-visible) {
-    border-color: var(--clr-link);
-    color: var(--clr-link-hover);
-    background-color: var(--clr-layer);
-
-    .language__name {
-      text-decoration: underline;
-      text-underline-offset: 0.2em;
-    }
-  }
-}
-
-.language__code {
-  display: inline-grid;
-  flex: none;
-  place-items: center;
-  box-sizing: border-box;
-  min-inline-size: space(32);
-  min-block-size: space(24);
-  padding-inline: space(4);
-  border-radius: var(--r-sm);
-  font-size: font-size('x-small');
-  font-weight: font-weight('primary-bold');
-  line-height: 1;
-  color: var(--clr-link);
-  text-align: center;
-  background-color: var(--clr-layer);
-}
-
-.language__name {
-  flex: 1 1 auto;
-  min-inline-size: 0;
-  overflow-wrap: anywhere;
-}
-
-.language__link--current {
-  border-color: var(--clr-link);
-  font-weight: font-weight('primary-bold');
-  color: var(--clr-background);
-  background-color: var(--clr-link);
-
-  .language__code {
-    background-color: var(--clr-background);
-  }
-}
-
-.language__link--current::after,
-.language[data-language-display='toggle'] .language__link::after,
-.language__toggle::after {
-  content: '';
-  flex: none;
-  inline-size: space(16);
-  block-size: space(16);
-  margin-inline-start: space(4);
-  background-color: currentcolor;
-  mask-repeat: no-repeat;
-  mask-position: center;
-  mask-size: contain;
-
-  @media (forced-colors: active) {
-    forced-color-adjust: none;
-    background-color: LinkText;
-  }
-}
-
-.language__link--current::after {
-  inline-size: space(24);
-  block-size: space(24);
-  mask-image: url('../../../../assets/icons/circle-check.svg');
-
-  @media (forced-colors: active) {
-    background-color: CanvasText;
-  }
-}
-
-.language[data-language-display='toggle'] .language__link::after {
-  mask-image: url('../../../../assets/icons/chevron-right.svg');
-}
-
-.language[data-language-display='toggle']:dir(rtl) .language__link::after {
-  rotate: 180deg;
-}
-
-.language[data-language-display='dropdown'] {
-  position: relative;
-  inline-size: fit-content;
-  min-inline-size: min(14rem, 100%);
-  max-inline-size: 100%;
-
-  > .language__toggle {
-    justify-content: space-between;
-    inline-size: 100%;
-    min-block-size: space(48);
-    padding: space(8) space(12);
-    border-color: var(--clr-border);
-    border-width: var(--bw-sm);
-    border-radius: 100vmax;
-    font-weight: font-weight('primary-bold');
-    background-color: var(--clr-background);
-
-    &:is(:hover, :focus-visible, [aria-expanded='true']) {
-      border-color: var(--clr-link);
-      background-color: var(--clr-layer);
-    }
-
-    &::before {
-      content: '';
-      flex: none;
-      inline-size: space(20);
-      block-size: space(20);
-      background-color: currentcolor;
-      mask: url('../../../../assets/icons/language.svg') center / contain
-        no-repeat;
-
-      @media (forced-colors: active) {
-        forced-color-adjust: none;
-        background-color: ButtonText;
-      }
-    }
-
-    // Base supplies the disclosure and a decorative glyph. Use a globe here.
-    > .cta__icon {
-      display: none;
-    }
-
-    > .cta__label {
-      flex: 1;
-      text-align: start;
-    }
-
-    &::after {
-      @include transition(rotate);
-
-      mask-image: url('../../../../assets/icons/chevron-down.svg');
-
-      @media (forced-colors: active) {
-        background-color: ButtonText;
-      }
-    }
-
-    &[aria-expanded='true']::after {
-      rotate: 180deg;
-    }
-
-    &:not([hidden]) + .language__menu-list-wrapper {
-      position: absolute;
-      z-index: 2;
-      inset-block-start: calc(100% + #{space(8)});
-      inset-inline: 0;
-    }
-  }
-
-  > .language__menu-list-wrapper {
-    @include layer-surface;
-
-    padding: space(8);
-    border: var(--bw-sm) solid var(--clr-border);
-    border-radius: var(--r-md);
-    box-shadow: 0 space(8) space(20)
-      color-mix(in srgb, var(--clr-body) 12%, transparent);
-  }
-
+@include structure {
   .language__menu-list {
-    flex-direction: column;
-    gap: space(4);
+    display: flex;
+    flex-wrap: wrap;
+    gap: space(8);
+  }
+
+  .language__item {
+    min-inline-size: 0;
+    max-inline-size: 100%;
   }
 
   .language__link {
-    display: flex;
-    border-radius: var(--r-sm);
+    @include focus;
+    @include transition((color, background-color, border-color));
 
-    &[href]:not(:hover, :focus-visible) {
-      border-color: transparent;
+    display: inline-flex;
+    gap: space(12);
+    align-items: center;
+    box-sizing: border-box;
+    max-inline-size: 100%;
+    min-block-size: target-size(48);
+    padding-block: space(4);
+    padding-inline: space(12);
+    border: var(--bw-sm) solid var(--clr-border);
+    border-radius: 100vmax;
+    color: var(--clr-link);
+    text-decoration: none;
+    background-color: var(--clr-background);
+
+    &[href]:is(:hover, :focus-visible) {
+      border-color: var(--clr-link);
+      color: var(--clr-link-hover);
+      background-color: var(--clr-layer);
+
+      .language__name {
+        text-decoration: underline;
+        text-underline-offset: 0.2em;
+      }
+    }
+  }
+
+  .language__code {
+    display: inline-grid;
+    flex: none;
+    place-items: center;
+    box-sizing: border-box;
+    min-inline-size: space(32);
+    min-block-size: target-size(24);
+    padding-inline: space(4);
+    border-radius: var(--r-sm);
+    font-size: font-size('x-small');
+    font-weight: font-weight('primary-bold');
+    line-height: 1;
+    color: var(--clr-link);
+    text-align: center;
+    background-color: var(--clr-layer);
+  }
+
+  .language__name {
+    flex: 1 1 auto;
+    min-inline-size: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .language__link--current {
+    border-color: var(--clr-link);
+    font-weight: font-weight('primary-bold');
+    color: var(--clr-background);
+    background-color: var(--clr-link);
+
+    .language__code {
+      background-color: var(--clr-background);
+    }
+  }
+
+  .language__link--current::after,
+  .language[data-language-display='toggle'] .language__link::after,
+  .language__toggle::after {
+    content: '';
+    flex: none;
+    inline-size: space(16);
+    block-size: space(16);
+    margin-inline-start: space(4);
+    background-color: currentcolor;
+    mask-repeat: no-repeat;
+    mask-position: center;
+    mask-size: contain;
+
+    @media (forced-colors: active) {
+      forced-color-adjust: none;
+      background-color: LinkText;
+    }
+  }
+
+  .language__link--current::after {
+    inline-size: space(24);
+    block-size: space(24);
+    mask-image: url('../../../../assets/icons/circle-check.svg');
+
+    @media (forced-colors: active) {
+      background-color: CanvasText;
+    }
+  }
+
+  .language[data-language-display='toggle'] .language__link::after {
+    mask-image: url('../../../../assets/icons/chevron-right.svg');
+  }
+
+  .language[data-language-display='toggle']:dir(rtl) .language__link::after {
+    rotate: 180deg;
+  }
+
+  .language[data-language-display='dropdown'] {
+    position: relative;
+    inline-size: fit-content;
+    min-inline-size: min(14rem, 100%);
+    max-inline-size: 100%;
+
+    > .language__toggle {
+      justify-content: space-between;
+      inline-size: 100%;
+      min-block-size: target-size(48);
+      padding: space(8) space(12);
+      border-color: var(--clr-border);
+      border-width: var(--bw-sm);
+      border-radius: 100vmax;
+      font-weight: font-weight('primary-bold');
+      background-color: var(--clr-background);
+
+      &:is(:hover, :focus-visible, [aria-expanded='true']) {
+        border-color: var(--clr-link);
+        background-color: var(--clr-layer);
+      }
+
+      &::before {
+        content: '';
+        flex: none;
+        inline-size: space(20);
+        block-size: space(20);
+        background-color: currentcolor;
+        mask: url('../../../../assets/icons/language.svg') center / contain
+          no-repeat;
+
+        @media (forced-colors: active) {
+          forced-color-adjust: none;
+          background-color: ButtonText;
+        }
+      }
+
+      // Base supplies the disclosure and a decorative glyph. Use a globe here.
+      > .cta__icon {
+        display: none;
+      }
+
+      > .cta__label {
+        flex: 1;
+        text-align: start;
+      }
+
+      &::after {
+        @include transition(rotate);
+
+        mask-image: url('../../../../assets/icons/chevron-down.svg');
+
+        @media (forced-colors: active) {
+          background-color: ButtonText;
+        }
+      }
+
+      &[aria-expanded='true']::after {
+        rotate: 180deg;
+      }
+
+      &:not([hidden]) + .language__menu-list-wrapper {
+        position: absolute;
+        z-index: 2;
+        inset-block-start: calc(100% + #{space(8)});
+        inset-inline: 0;
+      }
+    }
+
+    > .language__menu-list-wrapper {
+      @include layer-surface;
+
+      padding: space(8);
+      border: var(--bw-sm) solid var(--clr-border);
+      border-radius: var(--r-md);
+      box-shadow: 0 space(8) space(20)
+        color-mix(in srgb, var(--clr-body) 12%, transparent);
+    }
+
+    .language__menu-list {
+      flex-direction: column;
+      gap: space(4);
+    }
+
+    .language__link {
+      display: flex;
+      border-radius: var(--r-sm);
+
+      &[href]:not(:hover, :focus-visible) {
+        border-color: transparent;
+      }
     }
   }
 }

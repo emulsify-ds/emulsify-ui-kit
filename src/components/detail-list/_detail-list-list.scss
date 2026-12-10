@@ -37,8 +37,8 @@
 
   .detail-list__link {
     display: inline-block;
-    min-inline-size: space(24);
-    min-block-size: space(24);
+    min-inline-size: target-size(24);
+    min-block-size: target-size(24);
   }
 
   .detail-list__list[data-detail-list-compact='true'] {

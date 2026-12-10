@@ -8,12 +8,30 @@ import { describe, it } from 'node:test';
 import * as sass from 'sass';
 import sassTrue from 'sass-true';
 
-sassTrue.runSass(
-  { describe, it, sass },
-  join(import.meta.dirname, 'base.test.scss'),
-);
+for (const suite of ['base.test.scss', 'base-unlayered.test.scss']) {
+  sassTrue.runSass({ describe, it, sass }, join(import.meta.dirname, suite));
+}
 
 const sassOptions = { loadPaths: [join(import.meta.dirname, '../src')] };
+
+it('emits the full layer order once before the stylesheet rules', () => {
+  const { css } = sass.compileString(
+    "@use 'base'; @include base.structure { .probe { display: block; } }",
+    sassOptions,
+  );
+  const order = [
+    'platform',
+    'tokens',
+    'base.structure',
+    'base.skin',
+    'components.structure',
+    'components.skin',
+    'utilities',
+  ];
+  const declaration = `@layer ${order.map((name) => `emulsify.${name}`).join(', ')};`;
+  assert.equal(css.split('\n')[0], declaration);
+  assert.equal(css.split(declaration).length, 2);
+});
 
 describe('form-control()', () => {
   const { css } = sass.compileString(
@@ -25,7 +43,7 @@ describe('form-control()', () => {
     assert.match(css, /min-block-size: var\(--space-40, 2\.5rem\)/u);
     assert.match(
       css,
-      /@media \(pointer: coarse\) \{\s*\.field\s*\{\s*min-block-size: var\(--space-48, 3rem\)/u,
+      /@media \(pointer: coarse\) \{\s*\.field\s*\{\s*min-block-size: max\(48px, 3rem\)/u,
     );
     assert.match(
       css,
@@ -39,7 +57,7 @@ describe('form-control()', () => {
     );
     assert.match(
       css,
-      /\.field:focus-visible\s*\{\s*outline: [^;]+ solid var\(--clr-focus\)/u,
+      /\.field:focus-visible\s*\{\s*outline: max\(2px, var\(--bw-focus, 2px\)\)\s+var\(--focus-style, solid\)\s+var\(--clr-focus, currentcolor\) !important;\s*outline-offset: var\(--focus-offset, 0\.125rem\)/u,
     );
   });
 

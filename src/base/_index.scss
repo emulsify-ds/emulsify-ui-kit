@@ -1,6 +1,7 @@
+@forward './utility/layers';
 @forward './breakpoints/breakpoints' show breakpoint;
 @forward './motion/motion-mixins';
-@forward './spacing/space' show space;
+@forward './spacing/space' show space, target-size;
 @forward './typography/fluid-type';
 @forward './typography/formatted-text' show formatted-text;
 @forward './typography/links' show link-underline;

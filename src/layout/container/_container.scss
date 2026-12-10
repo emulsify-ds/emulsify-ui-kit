@@ -3,83 +3,87 @@
 @use 'container-textures';
 @use 'container-utils';
 
-.container {
-  position: relative;
-  container-type: inline-size;
-  inline-size: 100%;
-  color: var(--clr-body);
+@include structure {
+  .container {
+    position: relative;
+    container-type: inline-size;
+    inline-size: 100%;
+    color: var(--clr-body);
 
-  // stylelint-disable-next-line order/order -- Keep the container declarations before the mixin's breakpoint rules.
-  @include container-utils.section-spacing;
+    // stylelint-disable-next-line order/order -- Keep the container declarations before the mixin's breakpoint rules.
+    @include container-utils.section-spacing;
 
-  &[data-component-bg='true']:not([data-component-style='contained']) {
-    color-scheme: var(--clr-scheme);
-    background-color: var(--clr-background);
-  }
-}
-
-@include container-textures.styles;
-
-.container__inner {
-  container-type: inline-size;
-  box-sizing: border-box;
-  inline-size: min(92%, var(--content-width));
-  min-inline-size: 0;
-  max-inline-size: 100%;
-  margin-inline: auto;
-
-  .container[data-component-width='narrow'] > & {
-    inline-size: min(92%, var(--content-width-narrow));
-  }
-
-  .container[data-component-width='wide'] > & {
-    inline-size: min(92%, var(--content-width-wide));
-  }
-
-  .container[data-component-alignment='left'] > & {
-    margin-inline: 4% auto;
-  }
-
-  .container[data-component-alignment='right'] > & {
-    margin-inline: auto 4%;
-  }
-
-  .container[data-component-width='full'] > & {
-    inline-size: var(--content-width-full);
-    margin-inline: auto;
-  }
-
-  .container[data-component-style='contained'] > & {
-    @include layer-surface;
-
-    padding: space(16);
-    border: var(--bw-sm) solid var(--clr-border);
-
-    @include breakpoint('md') {
-      padding: space(40);
+    &[data-component-bg='true']:not([data-component-style='contained']) {
+      color-scheme: var(--clr-scheme);
+      background-color: var(--clr-background);
     }
   }
 
-  .container[data-component-layout='inline'] > & {
-    @include breakpoint('md') {
-      display: flex;
-      gap: space(48);
-    }
-  }
-}
+  // stylelint-disable-next-line order/order -- Preserve the texture rules after the container surface.
+  @include container-textures.styles;
 
-.container[data-component-layout='inline'] > .container__inner > * {
-  @include breakpoint('md') {
+  .container__inner {
+    container-type: inline-size;
+    box-sizing: border-box;
+    inline-size: min(92%, var(--content-width));
     min-inline-size: 0;
-  }
-}
+    max-inline-size: 100%;
+    margin-inline: auto;
 
-.container[data-component-layout='inline']
-  > .container__inner
-  > :not(.container__intro) {
-  @include breakpoint('md') {
-    flex: 1;
-  }
-}
+    .container[data-component-width='narrow'] > & {
+      inline-size: min(92%, var(--content-width-narrow));
+    }
 
-@include container-intro.styles;
+    .container[data-component-width='wide'] > & {
+      inline-size: min(92%, var(--content-width-wide));
+    }
+
+    .container[data-component-alignment='left'] > & {
+      margin-inline: 4% auto;
+    }
+
+    .container[data-component-alignment='right'] > & {
+      margin-inline: auto 4%;
+    }
+
+    .container[data-component-width='full'] > & {
+      inline-size: var(--content-width-full);
+      margin-inline: auto;
+    }
+
+    .container[data-component-style='contained'] > & {
+      @include layer-surface;
+
+      padding: space(16);
+      border: var(--bw-sm) solid var(--clr-border);
+
+      @include breakpoint('md') {
+        padding: space(40);
+      }
+    }
+
+    .container[data-component-layout='inline'] > & {
+      @include breakpoint('md') {
+        display: flex;
+        gap: space(48);
+      }
+    }
+  }
+
+  .container[data-component-layout='inline'] > .container__inner > * {
+    @include breakpoint('md') {
+      min-inline-size: 0;
+    }
+  }
+
+  .container[data-component-layout='inline']
+    > .container__inner
+    > :not(.container__intro) {
+    @include breakpoint('md') {
+      flex: 1;
+    }
+  }
+
+  // stylelint-disable-next-line order/order -- Preserve the introduction rules after the container layout.
+  @include container-intro.styles;
+}

@@ -43,9 +43,11 @@ const views = [
  *
  * @param {import('puppeteer').Browser} browser - Browser shared with the story audit.
  * @param {string} baseUrl - URL of the running Storybook.
+ * @param {object} [options] - Options for Storybook stories embedded in Docs.
+ * @param {string} [options.skin] - The selected Storybook Skin global.
  * @returns {Promise<boolean>} Whether every view passes.
  */
-export async function auditStorybookInterface(browser, baseUrl) {
+export async function auditStorybookInterface(browser, baseUrl, { skin } = {}) {
   const page = await browser.newPage({ type: 'window' });
   let failed = 0;
   try {
@@ -54,7 +56,9 @@ export async function auditStorybookInterface(browser, baseUrl) {
       try {
         // Search opens inside the Welcome manager already on screen.
         if (path) {
-          await page.goto(new URL(path, baseUrl).href, {
+          const url = new URL(path, baseUrl);
+          if (skin === 'none') url.searchParams.set('globals', 'skin:none');
+          await page.goto(url.href, {
             waitUntil: 'domcontentloaded',
           });
         }

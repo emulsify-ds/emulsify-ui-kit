@@ -1,146 +1,148 @@
 @use '../../base' as *;
 
-.accordion {
-  --accordion-rule-color: color-mix(
-    in srgb,
-    var(--clr-primary) 25%,
-    transparent
-  );
+@include structure {
+  .accordion {
+    --accordion-rule-color: color-mix(
+      in srgb,
+      var(--clr-primary) 25%,
+      transparent
+    );
 
-  display: flex;
-  flex-direction: column;
-  color: var(--clr-body);
-}
-
-.accordion__items {
-  border-block-start: var(--bw-sm) solid var(--accordion-rule-color);
-}
-
-.accordion__item {
-  scroll-margin-block-start: space(24);
-  border-block-end: var(--bw-sm) solid var(--accordion-rule-color);
-}
-
-.accordion__item__heading {
-  @include h5;
-
-  margin: 0;
-  color: var(--clr-heading);
-}
-
-.accordion__item__heading--static {
-  display: flex;
-  align-items: center;
-  box-sizing: border-box;
-  min-block-size: calc(#{space(64)} + #{space(4)});
-  padding-block: space(20);
-  padding-inline-end: calc(#{space(48)} + #{space(4)});
-  text-wrap: pretty;
-}
-
-.accordion__item .accordion__item__cta {
-  display: flex;
-  gap: space(24);
-  justify-content: space-between;
-  inline-size: 100%;
-  padding-block: space(20);
-  font: inherit;
-  color: inherit;
-  text-align: start;
-  letter-spacing: inherit;
-
-  &:is(:hover, :focus-visible) {
-    color: var(--clr-secondary);
+    display: flex;
+    flex-direction: column;
+    color: var(--clr-body);
   }
 
-  &[data-cta-variant='clean']:is(:hover, :focus-visible) .cta__label {
-    text-decoration: none;
+  .accordion__items {
+    border-block-start: var(--bw-sm) solid var(--accordion-rule-color);
   }
 
-  .cta__label {
-    flex: 1 1 auto;
-    text-align: start;
+  .accordion__item {
+    scroll-margin-block-start: space(24);
+    border-block-end: var(--bw-sm) solid var(--accordion-rule-color);
+  }
+
+  .accordion__item__heading {
+    @include h5;
+
+    margin: 0;
+    color: var(--clr-heading);
+  }
+
+  .accordion__item__heading--static {
+    display: flex;
+    align-items: center;
+    box-sizing: border-box;
+    min-block-size: calc(#{space(64)} + #{space(4)});
+    padding-block: space(20);
+    padding-inline-end: calc(#{space(48)} + #{space(4)});
     text-wrap: pretty;
   }
 
-  .cta__icon {
-    --icon-size: calc(#{space(24)} + #{space(4)});
+  .accordion__item .accordion__item__cta {
+    display: flex;
+    gap: space(24);
+    justify-content: space-between;
+    inline-size: 100%;
+    padding-block: space(20);
+    font: inherit;
+    color: inherit;
+    text-align: start;
+    letter-spacing: inherit;
 
-    @include transition(transform);
+    &:is(:hover, :focus-visible) {
+      color: var(--clr-secondary);
+    }
 
-    inline-size: var(--icon-size);
-    block-size: var(--icon-size);
+    &[data-cta-variant='clean']:is(:hover, :focus-visible) .cta__label {
+      text-decoration: none;
+    }
+
+    .cta__label {
+      flex: 1 1 auto;
+      text-align: start;
+      text-wrap: pretty;
+    }
+
+    .cta__icon {
+      --icon-size: calc(#{space(24)} + #{space(4)});
+
+      @include transition(transform);
+
+      inline-size: var(--icon-size);
+      block-size: var(--icon-size);
+      color: var(--clr-secondary);
+    }
+
+    &[aria-expanded='true'] .cta__icon {
+      transform: rotate(180deg);
+    }
+  }
+
+  .accordion__item__panel__inner {
+    padding-block-end: space(24);
+    overflow-wrap: anywhere;
+  }
+
+  .accordion__controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-end;
+    margin-block-end: space(16);
+  }
+
+  .accordion__controls .accordion__controls__cta {
+    @include body-s;
+
+    padding-inline: space(16);
     color: var(--clr-secondary);
+
+    &:first-child {
+      border-inline-end: var(--bw-sm) solid currentcolor;
+    }
+
+    &:last-child {
+      padding-inline-end: 0;
+    }
+
+    &:is(:hover, :focus-visible) .cta__label {
+      @include link-underline;
+    }
+
+    &:not([aria-disabled='true']):is(:hover, :focus-visible) {
+      color: var(--clr-link-hover);
+    }
+
+    &[aria-disabled='true'] {
+      cursor: not-allowed;
+      opacity: 0.75;
+    }
   }
 
-  &[aria-expanded='true'] .cta__icon {
-    transform: rotate(180deg);
-  }
-}
-
-.accordion__item__panel__inner {
-  padding-block-end: space(24);
-  overflow-wrap: anywhere;
-}
-
-.accordion__controls {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: flex-end;
-  margin-block-end: space(16);
-}
-
-.accordion__controls .accordion__controls__cta {
-  @include body-s;
-
-  padding-inline: space(16);
-  color: var(--clr-secondary);
-
-  &:first-child {
-    border-inline-end: var(--bw-sm) solid currentcolor;
-  }
-
-  &:last-child {
-    padding-inline-end: 0;
-  }
-
-  &:is(:hover, :focus-visible) .cta__label {
-    @include link-underline;
-  }
-
-  &:not([aria-disabled='true']):is(:hover, :focus-visible) {
-    color: var(--clr-link-hover);
-  }
-
-  &[aria-disabled='true'] {
-    cursor: not-allowed;
-    opacity: 0.75;
-  }
-}
-
-.accordion__controls[hidden],
-.accordion__item__heading[hidden],
-.accordion__item__cta[hidden],
-.accordion__item__panel[hidden]:not(:where([hidden='until-found' i])) {
-  display: none;
-}
-
-@media (scripting: enabled) {
-  .js-accordion__static-heading:has(+ .js-accordion__toggle-heading),
-  .js-accordion:not(:has(.js-accordion__toggle)) > .js-accordion__controls {
-    display: none;
-  }
-}
-
-@media (scripting: none) {
-  .js-accordion__controls,
-  .js-accordion__toggle-heading {
+  .accordion__controls[hidden],
+  .accordion__item__heading[hidden],
+  .accordion__item__cta[hidden],
+  .accordion__item__panel[hidden]:not(:where([hidden='until-found' i])) {
     display: none;
   }
 
-  .js-accordion__panel[hidden] {
-    content-visibility: visible;
-    display: block;
+  @media (scripting: enabled) {
+    .js-accordion__static-heading:has(+ .js-accordion__toggle-heading),
+    .js-accordion:not(:has(.js-accordion__toggle)) > .js-accordion__controls {
+      display: none;
+    }
+  }
+
+  @media (scripting: none) {
+    .js-accordion__controls,
+    .js-accordion__toggle-heading {
+      display: none;
+    }
+
+    .js-accordion__panel[hidden] {
+      content-visibility: visible;
+      display: block;
+    }
   }
 }

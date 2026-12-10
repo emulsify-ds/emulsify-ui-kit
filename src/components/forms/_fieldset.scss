@@ -1,37 +1,39 @@
 @use '../../base' as *;
 
-:where(.form-fieldset, fieldset.form-wrapper) {
-  box-sizing: border-box;
-  min-inline-size: 0;
-  margin: 0 0 space(24);
-  padding: space(16);
-  border: var(--bw-sm) solid var(--clr-border);
-  border-radius: var(--r-sm);
+@include structure {
+  :where(.form-fieldset, fieldset.form-wrapper) {
+    box-sizing: border-box;
+    min-inline-size: 0;
+    margin: 0 0 space(24);
+    padding: space(16);
+    border: var(--bw-sm) solid var(--clr-border);
+    border-radius: var(--r-sm);
 
-  > legend {
-    @include typography('h5');
+    > legend {
+      @include typography('h5');
 
-    max-inline-size: 100%;
-    padding-inline: space(8);
-    color: var(--clr-heading);
-    overflow-wrap: anywhere;
+      max-inline-size: 100%;
+      padding-inline: space(8);
+      color: var(--clr-heading);
+      overflow-wrap: anywhere;
 
-    > span:first-child {
-      display: inline-block;
-      padding-block-end: space(4);
-      border-block-end: var(--bw-sm) solid var(--clr-secondary);
+      > span:first-child {
+        display: inline-block;
+        padding-block-end: space(4);
+        border-block-end: var(--bw-sm) solid var(--clr-secondary);
+      }
     }
-  }
 
-  &:has(> :is(.form-item--checkboxes, .form-item--radio)) > legend {
-    font-size: font-size('caption');
-    font-weight: font-weight('primary-regular');
-    line-height: line-height('normal');
-    color: var(--clr-body);
+    &:has(> :is(.form-item--checkboxes, .form-item--radio)) > legend {
+      font-size: font-size('caption');
+      font-weight: font-weight('primary-regular');
+      line-height: line-height('normal');
+      color: var(--clr-body);
 
-    > span:first-child {
-      padding-block-end: 0;
-      border-block-end: 0;
+      > span:first-child {
+        padding-block-end: 0;
+        border-block-end: 0;
+      }
     }
   }
 }

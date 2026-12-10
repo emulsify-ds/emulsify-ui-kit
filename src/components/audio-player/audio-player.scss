@@ -22,136 +22,140 @@
  * SOFTWARE.
  */
 
+@use 'sass:meta';
 @use '../../base' as *;
-@use '@arraypress/waveform-player/styles.css';
 
-.audio-player {
-  --audio-player-waveform-color: color-mix(
-    in srgb,
-    var(--clr-body),
-    var(--clr-background)
-  );
-  --audio-player-progress-color: var(--clr-body);
-  --audio-player-control-color: var(--clr-heading);
+@include structure {
+  @include meta.load-css('@arraypress/waveform-player/styles.css');
 
-  display: grid;
-  gap: space(8);
-}
+  .audio-player {
+    --audio-player-waveform-color: color-mix(
+      in srgb,
+      var(--clr-body),
+      var(--clr-background)
+    );
+    --audio-player-progress-color: var(--clr-body);
+    --audio-player-control-color: var(--clr-heading);
 
-.audio-player__waveform,
-.audio-player__player {
-  inline-size: 100%;
-  min-inline-size: 0;
-}
+    display: grid;
+    gap: space(8);
+  }
 
-.audio-player__waveform,
-.audio-player__player,
-.audio-player__transcript {
-  @include focus;
-}
+  .audio-player__waveform,
+  .audio-player__player {
+    inline-size: 100%;
+    min-inline-size: 0;
+  }
 
-.audio-player__transcript {
-  display: inline-flex;
-  align-items: center;
-  justify-self: start;
-  min-inline-size: space(24);
-  min-block-size: space(24);
-}
-
-// Override the library's background-detected theme with the component's roles.
-.audio-player .audio-player__waveform.waveform-player {
-  --wfp-button-color: var(--audio-player-control-color);
-  --wfp-text-color: var(--clr-body);
-  --wfp-text-secondary-color: var(--clr-secondary);
-  --wfp-accent: var(--clr-focus);
-  --waveform-line-height: #{line-height(normal)};
-  --waveform-body-gap: #{space(8)};
-  --waveform-track-gap: #{space(12)};
-
-  .waveform-btn,
-  .waveform-container,
-  .waveform-ctrl,
-  .waveform-volume-slider {
+  .audio-player__waveform,
+  .audio-player__player,
+  .audio-player__transcript {
     @include focus;
   }
 
-  .waveform-btn {
-    --wfp-btn-size: #{space(40)};
-
-    opacity: 1;
+  .audio-player__transcript {
+    display: inline-flex;
+    align-items: center;
+    justify-self: start;
+    min-inline-size: target-size(24);
+    min-block-size: target-size(24);
   }
 
-  .waveform-info {
-    flex-wrap: wrap;
-    gap: space(8);
-    font-size: font-size(caption);
-  }
+  // Override the library's background-detected theme with the component's roles.
+  .audio-player .audio-player__waveform.waveform-player {
+    --wfp-button-color: var(--audio-player-control-color);
+    --wfp-text-color: var(--clr-body);
+    --wfp-text-secondary-color: var(--clr-secondary);
+    --wfp-accent: var(--clr-focus);
+    --waveform-line-height: #{line-height(normal)};
+    --waveform-body-gap: #{space(8)};
+    --waveform-track-gap: #{space(12)};
 
-  .waveform-text,
-  .waveform-volume {
-    gap: space(2);
-  }
-
-  .waveform-title,
-  .waveform-artist {
-    overflow: visible;
-    overflow-wrap: anywhere;
-    white-space: normal;
-  }
-
-  .waveform-artist,
-  .waveform-time,
-  .waveform-hover-time {
-    font-size: font-size(x-small);
-  }
-
-  .waveform-ctrl {
-    min-inline-size: space(24);
-    min-block-size: space(24);
-    padding: space(4);
-    border-radius: var(--r-sm);
-
-    &[aria-pressed='true'] {
-      background-color: color-mix(
-        in srgb,
-        var(--clr-body) 12%,
-        var(--clr-background)
-      );
+    .waveform-btn,
+    .waveform-container,
+    .waveform-ctrl,
+    .waveform-volume-slider {
+      @include focus;
     }
-  }
 
-  .waveform-volume-slider {
-    inline-size: space(64);
-    min-block-size: space(24);
-  }
+    .waveform-btn {
+      --wfp-btn-size: #{space(40)};
 
-  .waveform-loading {
-    background: color-mix(in srgb, var(--clr-body) 10%, transparent);
-  }
+      opacity: 1;
+    }
 
-  .waveform-error {
-    color: var(--clr-body);
-    background: var(--clr-background);
-  }
+    .waveform-info {
+      flex-wrap: wrap;
+      gap: space(8);
+      font-size: font-size(caption);
+    }
 
-  .waveform-error-text {
-    padding-inline: space(8);
-    font-size: font-size(caption);
-    opacity: 1;
-  }
+    .waveform-text,
+    .waveform-volume {
+      gap: space(2);
+    }
 
-  .waveform-hover-time {
-    bottom: calc(100% + space(4));
-    padding: space(2) space(8);
-    border-radius: var(--r-sm);
-    color: var(--clr-background);
-    background: var(--clr-heading);
-  }
+    .waveform-title,
+    .waveform-artist {
+      overflow: visible;
+      overflow-wrap: anywhere;
+      white-space: normal;
+    }
 
-  .waveform-seek-handle {
-    width: space(12);
-    height: space(12);
-    background: var(--clr-background);
-    box-shadow: 0 0 0 var(--bw-sm) var(--clr-body);
+    .waveform-artist,
+    .waveform-time,
+    .waveform-hover-time {
+      font-size: font-size(x-small);
+    }
+
+    .waveform-ctrl {
+      min-inline-size: target-size(24);
+      min-block-size: target-size(24);
+      padding: space(4);
+      border-radius: var(--r-sm);
+
+      &[aria-pressed='true'] {
+        background-color: color-mix(
+          in srgb,
+          var(--clr-body) 12%,
+          var(--clr-background)
+        );
+      }
+    }
+
+    .waveform-volume-slider {
+      inline-size: space(64);
+      min-block-size: target-size(24);
+    }
+
+    .waveform-loading {
+      background: color-mix(in srgb, var(--clr-body) 10%, transparent);
+    }
+
+    .waveform-error {
+      color: var(--clr-body);
+      background: var(--clr-background);
+    }
+
+    .waveform-error-text {
+      padding-inline: space(8);
+      font-size: font-size(caption);
+      opacity: 1;
+    }
+
+    .waveform-hover-time {
+      bottom: calc(100% + space(4));
+      padding: space(2) space(8);
+      border-radius: var(--r-sm);
+      color: var(--clr-background);
+      background: var(--clr-heading);
+    }
+
+    .waveform-seek-handle {
+      width: space(12);
+      height: space(12);
+      background: var(--clr-background);
+      box-shadow: 0 0 0 var(--bw-sm) var(--clr-body);
+    }
   }
 }

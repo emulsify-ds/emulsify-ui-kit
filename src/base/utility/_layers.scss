@@ -1,0 +1,31 @@
+@use '../config';
+
+@if config.$layers {
+  @layer emulsify.platform, emulsify.tokens, emulsify.base.structure, emulsify.base.skin, emulsify.components.structure, emulsify.components.skin, emulsify.utilities;
+}
+
+@mixin layer($name) {
+  @if config.$layers {
+    // Keep Lightning CSS from folding the standalone order into the blocks.
+    @media all {
+      // stylelint-disable-next-line layer-name-pattern -- Sass interpolates the layer name.
+      @layer emulsify.#{$name} {
+        @content;
+      }
+    }
+  } @else {
+    @content;
+  }
+}
+
+@mixin structure($scope: components) {
+  @include layer('#{$scope}.structure') {
+    @content;
+  }
+}
+
+@mixin skin($scope: components) {
+  @include layer('#{$scope}.skin') {
+    @content;
+  }
+}

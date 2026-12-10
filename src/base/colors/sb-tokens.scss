@@ -15,9 +15,9 @@
   .sb-copy-trigger {
     cursor: copy;
     justify-self: start;
-    min-inline-size: space(24);
+    min-inline-size: target-size(24);
     max-inline-size: 100%;
-    min-block-size: space(24);
+    min-block-size: target-size(24);
     padding: 0;
     border: var(--bw-sm) solid currentcolor;
     border-radius: var(--r-sm);

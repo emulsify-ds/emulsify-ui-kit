@@ -38,9 +38,9 @@
     @include focus;
 
     cursor: copy;
-    min-inline-size: space(24);
+    min-inline-size: target-size(24);
     max-inline-size: 100%;
-    min-block-size: space(24);
+    min-block-size: target-size(24);
     padding: space(4) space(8);
     border: var(--bw-sm) solid currentcolor;
     border-radius: var(--r-sm);
