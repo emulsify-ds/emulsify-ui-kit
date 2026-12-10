@@ -1,0 +1,79 @@
+// emulsify-skin: The Emulsify UI Kit design for Pull Quote. npm run skin:remove replaces this file with an empty one.
+
+@use '../../base' as *;
+
+@include skin {
+  .pull-quote {
+    column-gap: var(--pull-quote-column-gap, #{space(16)});
+
+    &[data-pull-quote-style='quote-mark']::before {
+      content: '“' / '';
+      grid-area: accent;
+      align-self: start;
+      font-family: font-family('secondary');
+      font-size: font-size('hero');
+      line-height: 1;
+      color: var(--pull-quote-accent-color, var(--clr-primary));
+    }
+
+    &[data-pull-quote-style='bar'] {
+      column-gap: var(--pull-quote-column-gap, #{space(24)});
+
+      &::before {
+        content: '';
+        grid-area: accent;
+        inline-size: space(4);
+        background-color: var(--pull-quote-accent-color, var(--clr-primary));
+      }
+    }
+  }
+
+  .pull-quote__quote {
+    @include body-xl;
+
+    & {
+      line-height: 1.5;
+      color: var(--pull-quote-text-color, var(--clr-heading));
+      text-wrap: balance;
+    }
+  }
+
+  .pull-quote__caption {
+    gap: space(4);
+    margin-block-start: space(16);
+
+    .pull-quote:not([data-pull-quote-image='avatar']) > &::before {
+      content: '';
+      inline-size: space(40);
+      block-size: var(--bw-sm);
+      margin-block-end: space(4);
+      background-color: var(--pull-quote-accent-color, var(--clr-primary));
+    }
+  }
+
+  .pull-quote__name {
+    @include overline;
+
+    color: var(--clr-body);
+  }
+
+  .pull-quote__subtitle {
+    @include body-s;
+
+    color: var(--clr-secondary);
+  }
+
+  .pull-quote__image {
+    .pull-quote > & {
+      margin-block-end: space(24);
+
+      @include breakpoint('md') {
+        margin-block-end: 0;
+      }
+    }
+
+    .pull-quote__caption > & img {
+      border-radius: var(--pull-quote-border-radius, 50%);
+    }
+  }
+}

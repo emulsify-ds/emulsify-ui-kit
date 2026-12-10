@@ -9768,7 +9768,18 @@
         },
         "customProperties": {
           "--pull-quote-accent-color": "var(--clr-primary)",
+          "--pull-quote-border-radius": "50%",
+          "--pull-quote-column-gap": [
+            "#{space(16)}",
+            "#{space(24)}"
+          ],
           "--pull-quote-text-color": "var(--clr-heading)"
+        },
+        "customPropertyLayers": {
+          "--pull-quote-accent-color": "skin",
+          "--pull-quote-border-radius": "skin",
+          "--pull-quote-column-gap": "skin",
+          "--pull-quote-text-color": "skin"
         },
         "hooks": [],
         "sharedClasses": []

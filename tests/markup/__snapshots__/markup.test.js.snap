@@ -6250,7 +6250,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
         id="token-reference-status"
         role="status"
       >
-        258 tokens
+        260 tokens
       </p>
       <ul
         class="sb-token-grid"
@@ -15420,6 +15420,73 @@ exports[`Base/Token Reference TokenReference 1`] = `
           <code>
             var(--clr-primary)
           </code>
+          <p>
+            Used by pull-quote.
+          </p>
+        </li>
+        <li
+          class="sb-token-card"
+          data-token-keywords="--pull-quote-border-radius hook adjusts the pull quote border radius. pull-quote"
+        >
+          <button
+            aria-label="Copy --pull-quote-border-radius"
+            class="js-copy-trigger sb-copy-trigger"
+            data-usage="var(--pull-quote-border-radius)"
+            type="button"
+          >
+            <code
+              class="sb-custom-property-name"
+            >
+              --pull-quote-border-radius
+            </code>
+          </button>
+          <strong>
+            Hook
+          </strong>
+          <p>
+            Adjusts the pull quote border radius.
+          </p>
+          <code>
+            50%
+          </code>
+          <p>
+            Used by pull-quote.
+          </p>
+        </li>
+        <li
+          class="sb-token-card"
+          data-token-keywords="--pull-quote-column-gap hook adjusts the pull quote column gap. pull-quote"
+        >
+          <button
+            aria-label="Copy --pull-quote-column-gap"
+            class="js-copy-trigger sb-copy-trigger"
+            data-usage="var(--pull-quote-column-gap)"
+            type="button"
+          >
+            <code
+              class="sb-custom-property-name"
+            >
+              --pull-quote-column-gap
+            </code>
+          </button>
+          <strong>
+            Hook
+          </strong>
+          <p>
+            Adjusts the pull quote column gap.
+          </p>
+          <ul>
+            <li>
+              <code>
+                #{space(16)}
+              </code>
+            </li>
+            <li>
+              <code>
+                #{space(24)}
+              </code>
+            </li>
+          </ul>
           <p>
             Used by pull-quote.
           </p>
