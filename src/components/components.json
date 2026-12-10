@@ -13878,7 +13878,22 @@
           ]
         },
         "customProperties": {
-          "--video-backdrop": "black"
+          "--video-backdrop": "black",
+          "--video-background-color-play": "var(--clr-secondary)",
+          "--video-background-color-play-hover": "color-mix(in srgb, var(--clr-secondary) 85%, var(--clr-body))",
+          "--video-border-radius-play": "50%",
+          "--video-color-caption": "var(--clr-body)",
+          "--video-color-credit": "var(--clr-secondary)",
+          "--video-color-play": "var(--clr-background)"
+        },
+        "customPropertyLayers": {
+          "--video-backdrop": "skin",
+          "--video-background-color-play": "skin",
+          "--video-background-color-play-hover": "skin",
+          "--video-border-radius-play": "skin",
+          "--video-color-caption": "skin",
+          "--video-color-credit": "skin",
+          "--video-color-play": "skin"
         },
         "hooks": [
           "js-video",

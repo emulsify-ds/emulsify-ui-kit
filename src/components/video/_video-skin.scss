@@ -1,0 +1,71 @@
+// emulsify-skin: The Emulsify UI Kit design for Video. npm run skin:remove replaces this file with an empty one.
+
+@use '../../base' as *;
+@use '../../base/config';
+
+@include skin {
+  .video__player,
+  .video__placeholder {
+    background-color: var(--video-backdrop, black);
+  }
+
+  // Keep the unsplit Banner background at its existing layer.
+  @if config.$layers {
+    .banner__background > .video > .video__player {
+      background-color: revert-layer;
+    }
+  }
+
+  .video__placeholder {
+    @include transition((opacity, visibility), 200ms);
+  }
+
+  .video__play {
+    &:focus-visible .video__play-icon {
+      box-shadow:
+        0 0 0 space(2) var(--clr-background),
+        0 0 0 space(8) var(--clr-secondary);
+    }
+
+    &:hover .video__play-icon {
+      background-color: var(
+        --video-background-color-play-hover,
+        color-mix(in srgb, var(--clr-secondary) 85%, var(--clr-body))
+      );
+    }
+  }
+
+  .video__play-icon {
+    border-radius: var(--video-border-radius-play, 50%);
+    color: var(--video-color-play, var(--clr-background));
+    background-color: var(--video-background-color-play, var(--clr-secondary));
+  }
+
+  .video__toggle {
+    padding: space(8) space(12);
+    border-radius: var(--r-sm);
+    color: var(--clr-body);
+    background: var(--clr-background);
+
+    &:hover {
+      color: var(--clr-link);
+    }
+
+    &:focus-visible {
+      box-shadow: 0 0 0 space(4) var(--clr-background);
+    }
+  }
+
+  .video__figcaption {
+    @include body-xs;
+
+    gap: space(4) space(16);
+    padding-block-start: space(8);
+    color: var(--video-color-caption, var(--clr-body));
+  }
+
+  .video__credit {
+    font: inherit;
+    color: var(--video-color-credit, var(--clr-secondary));
+  }
+}

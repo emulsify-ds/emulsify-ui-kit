@@ -117,6 +117,8 @@ Pass the attachment URL, MIME type, and caption track records as plain data to T
 
 Use the parent block and additional classes for placement. Scope \`--video-backdrop\` to change the player backdrop from its default black. The playback control and focus indicator use inherited theme roles.
 
+Structure keeps the player aspect ratio, playback states, and visible keyboard-operable controls.
+
 ${componentStyling('video')}
 
 ## Changes from 1.x

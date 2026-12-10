@@ -6250,7 +6250,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
         id="token-reference-status"
         role="status"
       >
-        268 tokens
+        274 tokens
       </p>
       <ul
         class="sb-token-grid"
@@ -16656,6 +16656,180 @@ exports[`Base/Token Reference TokenReference 1`] = `
           </p>
           <code>
             black
+          </code>
+          <p>
+            Used by video.
+          </p>
+        </li>
+        <li
+          class="sb-token-card"
+          data-token-keywords="--video-background-color-play hook adjusts the video background color play. video"
+        >
+          <button
+            aria-label="Copy --video-background-color-play"
+            class="js-copy-trigger sb-copy-trigger"
+            data-usage="var(--video-background-color-play)"
+            type="button"
+          >
+            <code
+              class="sb-custom-property-name"
+            >
+              --video-background-color-play
+            </code>
+          </button>
+          <strong>
+            Hook
+          </strong>
+          <p>
+            Adjusts the video background color play.
+          </p>
+          <code>
+            var(--clr-secondary)
+          </code>
+          <p>
+            Used by video.
+          </p>
+        </li>
+        <li
+          class="sb-token-card"
+          data-token-keywords="--video-background-color-play-hover hook adjusts the video background color play hover. video"
+        >
+          <button
+            aria-label="Copy --video-background-color-play-hover"
+            class="js-copy-trigger sb-copy-trigger"
+            data-usage="var(--video-background-color-play-hover)"
+            type="button"
+          >
+            <code
+              class="sb-custom-property-name"
+            >
+              --video-background-color-play-hover
+            </code>
+          </button>
+          <strong>
+            Hook
+          </strong>
+          <p>
+            Adjusts the video background color play hover.
+          </p>
+          <code>
+            color-mix(in srgb, var(--clr-secondary) 85%, var(--clr-body))
+          </code>
+          <p>
+            Used by video.
+          </p>
+        </li>
+        <li
+          class="sb-token-card"
+          data-token-keywords="--video-border-radius-play hook adjusts the video border radius play. video"
+        >
+          <button
+            aria-label="Copy --video-border-radius-play"
+            class="js-copy-trigger sb-copy-trigger"
+            data-usage="var(--video-border-radius-play)"
+            type="button"
+          >
+            <code
+              class="sb-custom-property-name"
+            >
+              --video-border-radius-play
+            </code>
+          </button>
+          <strong>
+            Hook
+          </strong>
+          <p>
+            Adjusts the video border radius play.
+          </p>
+          <code>
+            50%
+          </code>
+          <p>
+            Used by video.
+          </p>
+        </li>
+        <li
+          class="sb-token-card"
+          data-token-keywords="--video-color-caption hook adjusts the video color caption. video"
+        >
+          <button
+            aria-label="Copy --video-color-caption"
+            class="js-copy-trigger sb-copy-trigger"
+            data-usage="var(--video-color-caption)"
+            type="button"
+          >
+            <code
+              class="sb-custom-property-name"
+            >
+              --video-color-caption
+            </code>
+          </button>
+          <strong>
+            Hook
+          </strong>
+          <p>
+            Adjusts the video color caption.
+          </p>
+          <code>
+            var(--clr-body)
+          </code>
+          <p>
+            Used by video.
+          </p>
+        </li>
+        <li
+          class="sb-token-card"
+          data-token-keywords="--video-color-credit hook adjusts the video color credit. video"
+        >
+          <button
+            aria-label="Copy --video-color-credit"
+            class="js-copy-trigger sb-copy-trigger"
+            data-usage="var(--video-color-credit)"
+            type="button"
+          >
+            <code
+              class="sb-custom-property-name"
+            >
+              --video-color-credit
+            </code>
+          </button>
+          <strong>
+            Hook
+          </strong>
+          <p>
+            Adjusts the video color credit.
+          </p>
+          <code>
+            var(--clr-secondary)
+          </code>
+          <p>
+            Used by video.
+          </p>
+        </li>
+        <li
+          class="sb-token-card"
+          data-token-keywords="--video-color-play hook adjusts the video color play. video"
+        >
+          <button
+            aria-label="Copy --video-color-play"
+            class="js-copy-trigger sb-copy-trigger"
+            data-usage="var(--video-color-play)"
+            type="button"
+          >
+            <code
+              class="sb-custom-property-name"
+            >
+              --video-color-play
+            </code>
+          </button>
+          <strong>
+            Hook
+          </strong>
+          <p>
+            Adjusts the video color play.
+          </p>
+          <code>
+            var(--clr-background)
           </code>
           <p>
             Used by video.
