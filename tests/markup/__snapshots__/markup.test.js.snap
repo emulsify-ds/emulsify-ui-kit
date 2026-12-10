@@ -6250,7 +6250,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
         id="token-reference-status"
         role="status"
       >
-        274 tokens
+        276 tokens
       </p>
       <ul
         class="sb-token-grid"
@@ -16024,6 +16024,35 @@ exports[`Base/Token Reference TokenReference 1`] = `
         </li>
         <li
           class="sb-token-card"
+          data-token-keywords="--table-border-color hook adjusts the table border color. disclosure offcanvas process-list summary-box table text"
+        >
+          <button
+            aria-label="Copy --table-border-color"
+            class="js-copy-trigger sb-copy-trigger"
+            data-usage="var(--table-border-color)"
+            type="button"
+          >
+            <code
+              class="sb-custom-property-name"
+            >
+              --table-border-color
+            </code>
+          </button>
+          <strong>
+            Hook
+          </strong>
+          <p>
+            Adjusts the table border color.
+          </p>
+          <code>
+            var(--clr-border)
+          </code>
+          <p>
+            Used by disclosure, offcanvas, process-list, summary-box, table, text.
+          </p>
+        </li>
+        <li
+          class="sb-token-card"
           data-token-keywords="--table-header-background hook adjusts the table header background. disclosure offcanvas process-list summary-box table text"
         >
           <button
@@ -16046,6 +16075,35 @@ exports[`Base/Token Reference TokenReference 1`] = `
           </p>
           <code>
             color-mix(in srgb, var(--clr-primary) 12%, var(--clr-background))
+          </code>
+          <p>
+            Used by disclosure, offcanvas, process-list, summary-box, table, text.
+          </p>
+        </li>
+        <li
+          class="sb-token-card"
+          data-token-keywords="--table-padding hook adjusts the table padding. disclosure offcanvas process-list summary-box table text"
+        >
+          <button
+            aria-label="Copy --table-padding"
+            class="js-copy-trigger sb-copy-trigger"
+            data-usage="var(--table-padding)"
+            type="button"
+          >
+            <code
+              class="sb-custom-property-name"
+            >
+              --table-padding
+            </code>
+          </button>
+          <strong>
+            Hook
+          </strong>
+          <p>
+            Adjusts the table padding.
+          </p>
+          <code>
+            #{space(12)}
           </code>
           <p>
             Used by disclosure, offcanvas, process-list, summary-box, table, text.

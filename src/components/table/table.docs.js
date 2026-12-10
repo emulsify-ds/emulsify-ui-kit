@@ -85,7 +85,9 @@ Map table field data to columns and rows. Supply a descriptive caption and use a
 
 ## Theming
 
-The table inherits the surrounding theme. Override \`--table-header-background\` and \`--table-stripe-background\` to change the surfaces.
+The table inherits the surrounding theme. Override \`--table-header-background\` and \`--table-stripe-background\` to change the surfaces. Set \`--table-border-color\` or \`--table-padding\` to adjust the cell borders or inset.
+
+Structure keeps the table layout, a small gap between cell contents, and keyboard scrolling for wide tables.
 
 ${componentStyling('table')}
 

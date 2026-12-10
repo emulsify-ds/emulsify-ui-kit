@@ -11936,8 +11936,16 @@
           ]
         },
         "customProperties": {
+          "--table-border-color": "var(--clr-border)",
           "--table-header-background": "color-mix(in srgb, var(--clr-primary) 12%, var(--clr-background))",
+          "--table-padding": "#{space(12)}",
           "--table-stripe-background": "color-mix(in srgb, var(--clr-primary) 6%, var(--clr-background))"
+        },
+        "customPropertyLayers": {
+          "--table-border-color": "skin",
+          "--table-header-background": "skin",
+          "--table-padding": "skin",
+          "--table-stripe-background": "skin"
         },
         "hooks": [
           "js-table__scroll",

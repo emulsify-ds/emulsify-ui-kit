@@ -10,7 +10,8 @@
     "code",
     "image",
     "list",
-    "video"
+    "video",
+    "table"
   ],
   "legacyHooks": {
     "--accordion-rule-color": "Names the rule between accordion items rather than a single border property.",
@@ -24,6 +25,8 @@
     "--teaser-radius": "Shared radius for Teaser surfaces and media.",
     "--formatted-text-color": "Shared prose color override used by Text and other formatted rich-text wrappers.",
     "--pull-quote-text-color": "Public text color override for the quote, distinct from the byline.",
-    "--video-backdrop": "Public override for the surface behind video and its placeholder."
+    "--video-backdrop": "Public override for the surface behind video and its placeholder.",
+    "--table-header-background": "Public background override for the table header.",
+    "--table-stripe-background": "Public background override for striped body rows."
   }
 }
