@@ -60,6 +60,7 @@ Component changes span the source, schema, docs, stories, and install manifest. 
 - Props and slots. Read the [shared prop contracts](docs/prop-contracts.md) before defining inputs, rendering markup, or composing components.
 - JavaScript. Read the [JavaScript documentation](docs/javascript.md) before editing behavior files, runtime helpers, or asset attachments.
 - Styling. Read the [styling conventions and Base API](docs/styling.md) before changing Sass, design tokens, or the public styling API.
+- Theming refactor. Read the [2.0 theming roadmap](docs/2.0/theming-refactor.md) before starting a structure or skin refactor step.
 - Storybook. Read the [Storybook conventions](docs/storybook-conventions.md) before editing stories, previews, interface themes, or icons.
 - Packages. Read the [component npm package guide](docs/component-npm-packages.md) before adding, updating, or removing a component dependency.
 - Design decisions. Read the [design decisions and reuse index](docs/design-decisions.md) before choosing a component, layout, or platform feature.
