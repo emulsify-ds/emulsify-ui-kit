@@ -1,25 +1,4 @@
-@forward './utility/normalize';
-@forward './utility/utility';
-@forward './typography/fonts';
-
-@use './tokens/custom-properties';
-@use './typography/links' as *;
-@use './motion/motion-keyframes';
-
-:root,
-[data-component-theme] {
-  --clr-layer: var(--clr-layer-1);
-  --clr-field: var(--clr-field-1);
-}
-
-:root {
-  container-type: inline-size;
-  /* stylelint-disable-next-line declaration-block-no-duplicate-properties -- Preserve width queries in browsers without scroll-state containers. */
-  container-type: inline-size scroll-state;
-  color-scheme: var(--clr-scheme);
-}
-
-// Component selectors can override the plain-link defaults in any asset order.
-:where(a:not(.cta, [class*='__cta'])) {
-  @include plain-link;
-}
+@use './utility/layers';
+@use './base-structure';
+@use './base-skin';
+@use './utility/utility';
