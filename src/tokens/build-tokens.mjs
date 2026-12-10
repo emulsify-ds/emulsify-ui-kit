@@ -180,16 +180,16 @@ function roleValue(token) {
 
 function colorBlock(theme, variation) {
   const inverse = variation === 'light' ? 'dark' : 'light';
-  const variationSelector = `[data-component-theme~='${variation}']`;
-  const selector =
-    theme === defaultTheme
-      ? variationSelector
-      : `[data-component-theme~='${theme}']${variationSelector}`;
-  const root =
-    theme === defaultTheme && variation === 'light' ? ':root,\n' : '';
+  const selectors = [
+    `[data-component-theme~='${theme}'][data-component-theme~='${variation}']`,
+  ];
+  if (theme === defaultTheme) {
+    selectors.push(`[data-component-theme='${variation}']`);
+    if (variation === 'light') selectors.unshift(':root');
+  }
 
   return [
-    `${root}${selector} {`,
+    `${selectors.join(',\n')} {`,
     `  --clr-scheme: ${variation};`,
     `  --clr-inverse-scheme: ${inverse};`,
     ...customProperties('clr', themeValues(theme, variation, roleValue)),

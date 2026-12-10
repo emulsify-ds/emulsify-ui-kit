@@ -44,3 +44,26 @@ test('both variations of every theme reference the same root brand step', () => 
     expect(values).toContain('var(--pal-brand-800)');
   }
 });
+
+test.each(['light', 'dark'])(
+  'matches a bare %s attribute only with the corresponding Cast Iron selector',
+  (variation) => {
+    const wrapper = document.createElement('div');
+    const rules = [...stylesheet.sheet.cssRules].filter((rule) =>
+      rule.style.getPropertyValue('--clr-scheme'),
+    );
+    const matches = (theme) => {
+      wrapper.dataset.componentTheme = theme;
+      return rules.filter((rule) => wrapper.matches(rule.selectorText));
+    };
+
+    const bare = matches(variation);
+    expect(bare).toHaveLength(1);
+    expect(matches(`cast-iron ${variation}`)).toEqual(bare);
+    for (const theme of ['sea-salt', 'blue-plate', 'pilot-light']) {
+      const named = matches(`${theme} ${variation}`);
+      expect(named).toHaveLength(1);
+      expect(named[0]).not.toBe(bare[0]);
+    }
+  },
+);
