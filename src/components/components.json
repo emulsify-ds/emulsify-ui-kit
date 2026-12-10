@@ -12785,6 +12785,14 @@
             "var(--clr-border)",
             "var(--clr-heading)"
           ],
+          "--teaser-box-shadow": [
+            "0 1px 2px color-mix(in oklab, black 8%, transparent), 0 8px 24px color-mix(in oklab, black 12%, transparent)",
+            "0 2px 4px color-mix(in oklab, black 12%, transparent), 0 16px 36px color-mix(in oklab, black 22%, transparent)"
+          ],
+          "--teaser-box-shadow-hover": [
+            "0 2px 4px color-mix(in oklab, black 12%, transparent), 0 12px 32px color-mix(in oklab, black 22%, transparent)",
+            "0 4px 8px color-mix(in oklab, black 14%, transparent), 0 20px 40px color-mix(in oklab, black 28%, transparent)"
+          ],
           "--teaser-color": "var(--clr-body)",
           "--teaser-gap": [
             "#{space(20)}",
@@ -12802,6 +12810,18 @@
             "var(--r-md)",
             "var(--r-sm)"
           ]
+        },
+        "customPropertyLayers": {
+          "--teaser-accent-color": "skin",
+          "--teaser-background": "skin",
+          "--teaser-border-color": "skin",
+          "--teaser-box-shadow": "skin",
+          "--teaser-box-shadow-hover": "skin",
+          "--teaser-color": "skin",
+          "--teaser-gap": "structure",
+          "--teaser-glow": "skin",
+          "--teaser-padding": "structure",
+          "--teaser-radius": "skin"
         },
         "hooks": [],
         "sharedClasses": [

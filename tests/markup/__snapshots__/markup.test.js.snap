@@ -6250,7 +6250,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
         id="token-reference-status"
         role="status"
       >
-        249 tokens
+        251 tokens
       </p>
       <ul
         class="sb-token-grid"
@@ -15746,6 +15746,82 @@ exports[`Base/Token Reference TokenReference 1`] = `
             <li>
               <code>
                 var(--clr-heading)
+              </code>
+            </li>
+          </ul>
+          <p>
+            Used by teaser.
+          </p>
+        </li>
+        <li
+          class="sb-token-card"
+          data-token-keywords="--teaser-box-shadow hook adjusts the teaser box shadow. teaser"
+        >
+          <button
+            aria-label="Copy --teaser-box-shadow"
+            class="js-copy-trigger sb-copy-trigger"
+            data-usage="var(--teaser-box-shadow)"
+            type="button"
+          >
+            <code
+              class="sb-custom-property-name"
+            >
+              --teaser-box-shadow
+            </code>
+          </button>
+          <strong>
+            Hook
+          </strong>
+          <p>
+            Adjusts the teaser box shadow.
+          </p>
+          <ul>
+            <li>
+              <code>
+                0 1px 2px color-mix(in oklab, black 8%, transparent), 0 8px 24px color-mix(in oklab, black 12%, transparent)
+              </code>
+            </li>
+            <li>
+              <code>
+                0 2px 4px color-mix(in oklab, black 12%, transparent), 0 16px 36px color-mix(in oklab, black 22%, transparent)
+              </code>
+            </li>
+          </ul>
+          <p>
+            Used by teaser.
+          </p>
+        </li>
+        <li
+          class="sb-token-card"
+          data-token-keywords="--teaser-box-shadow-hover hook adjusts the teaser box shadow hover. teaser"
+        >
+          <button
+            aria-label="Copy --teaser-box-shadow-hover"
+            class="js-copy-trigger sb-copy-trigger"
+            data-usage="var(--teaser-box-shadow-hover)"
+            type="button"
+          >
+            <code
+              class="sb-custom-property-name"
+            >
+              --teaser-box-shadow-hover
+            </code>
+          </button>
+          <strong>
+            Hook
+          </strong>
+          <p>
+            Adjusts the teaser box shadow hover.
+          </p>
+          <ul>
+            <li>
+              <code>
+                0 2px 4px color-mix(in oklab, black 12%, transparent), 0 12px 32px color-mix(in oklab, black 22%, transparent)
+              </code>
+            </li>
+            <li>
+              <code>
+                0 4px 8px color-mix(in oklab, black 14%, transparent), 0 20px 40px color-mix(in oklab, black 28%, transparent)
               </code>
             </li>
           </ul>

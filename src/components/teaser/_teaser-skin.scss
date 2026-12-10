@@ -1,0 +1,451 @@
+// emulsify-skin: The Emulsify UI Kit design for Teaser. npm run skin:remove replaces this file with an empty one.
+
+@use '../../base' as *;
+
+$plain-media: ".teaser__media[data-teaser-media='plain-image']";
+$stretched-hover: ':has(.teaser__heading-link--stretched:hover)';
+
+@mixin teaser-glow($strength) {
+  --local-teaser-glow-image: radial-gradient(
+    ellipse at
+      var(--local-teaser-glow-edge, var(--local-teaser-inline-start, left)) top,
+    color-mix(in oklab, var(--clr-primary) #{$strength}, transparent),
+    transparent 60%
+  );
+}
+
+@include skin {
+  .slider__slide > .teaser {
+    padding-inline: 0;
+  }
+
+  .teaser {
+    color: var(--teaser-color, var(--clr-body));
+  }
+
+  .teaser__image {
+    [data-teaser-media-shape='circle'] & {
+      border-radius: 50%;
+    }
+  }
+
+  .teaser__heading {
+    line-height: line-height('tight');
+  }
+
+  .teaser__heading-link {
+    color: inherit;
+    text-decoration: none;
+
+    &:is(:hover, :focus),
+    .teaser[data-teaser-preset='result'] & {
+      color: var(--clr-link);
+      text-decoration: none;
+    }
+  }
+
+  .teaser__overline,
+  .teaser__meta,
+  .teaser__labels,
+  .teaser__display-url {
+    font-size: font-size('caption');
+  }
+
+  .teaser__subheading,
+  .teaser__meta dt,
+  .teaser__labels {
+    font-weight: font-weight('primary-bold');
+  }
+
+  .teaser__summary {
+    line-height: line-height('relaxed');
+  }
+
+  .teaser__meta {
+    gap: space(4);
+    margin-block-start: calc(#{space(16)} - #{space(12)});
+  }
+
+  .teaser__meta-item,
+  .teaser__labels {
+    column-gap: space(8);
+  }
+
+  .teaser__labels {
+    column-gap: space(16);
+  }
+
+  .teaser__date {
+    font-size: font-size('small');
+    font-weight: font-weight('primary-bold');
+    color: var(--clr-link);
+  }
+
+  .teaser__meta-icon {
+    margin-inline-end: space(4);
+  }
+
+  .teaser__heading-arrow {
+    @include transition(translate);
+
+    margin-inline-start: space(8);
+
+    @include motion-safe {
+      .teaser__heading-link:hover & {
+        translate: calc(#{space(4)} * var(--local-teaser-inline-sign, 1));
+      }
+    }
+  }
+
+  .teaser[data-teaser-style='minimal'] {
+    background-color: var(--teaser-background, transparent);
+
+    .teaser__image {
+      border-radius: var(--teaser-radius, var(--r-sm));
+    }
+
+    &[data-teaser-media-shape='circle'] .teaser__image {
+      border-radius: 50%;
+    }
+
+    .teaser__overline {
+      @include overline;
+
+      gap: space(8);
+      color: var(--clr-link);
+
+      &::before {
+        content: '';
+        flex: none;
+        inline-size: space(24);
+        border-block-start: var(--bw-md) solid currentcolor;
+      }
+    }
+
+    &[data-teaser-preset='result'] > .teaser__inner {
+      border-block-end: var(--bw-sm) solid
+        color-mix(
+          in oklab,
+          var(--teaser-border-color, var(--clr-border)) 35%,
+          transparent
+        );
+    }
+  }
+
+  .teaser[data-teaser-style='framed'] {
+    --local-teaser-frame-color: var(--teaser-border-color, var(--clr-heading));
+    --local-teaser-frame-hairline: color-mix(
+      in oklab,
+      var(--local-teaser-frame-color) 30%,
+      transparent
+    );
+
+    &#{$stretched-hover} {
+      --local-teaser-frame-color: var(--clr-link);
+    }
+
+    > .teaser__inner {
+      @include transition((border-color, box-shadow));
+
+      border: var(--bw-md) solid var(--local-teaser-frame-color);
+      color-scheme: var(--clr-scheme);
+      background-color: var(--teaser-background, var(--clr-background));
+      box-shadow:
+        inset 0 0 0 space(8) var(--teaser-background, var(--clr-background)),
+        inset 0 0 0 var(--local-teaser-mat-inset)
+          var(--local-teaser-frame-hairline);
+    }
+
+    &[data-teaser-media-shape='circle'] #{$plain-media} .teaser__image {
+      outline: var(--bw-sm) solid var(--local-teaser-frame-hairline);
+      outline-offset: space(8);
+    }
+
+    .teaser__overline {
+      font-size: font-size('x-small');
+      font-weight: font-weight('primary-bold');
+      color: var(--clr-body);
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+    }
+  }
+
+  .teaser[data-teaser-style='card'] {
+    border-radius: var(--teaser-radius, var(--r-md));
+
+    > .teaser__inner {
+      --local-teaser-card-background: var(
+        --teaser-background,
+        var(--clr-layer)
+      );
+
+      @include layer-surface(var(--local-teaser-card-background));
+
+      @include transition((box-shadow, margin-block-start, margin-block-end));
+
+      border: var(--bw-sm) solid var(--teaser-border-color, transparent);
+      border-radius: inherit;
+      box-shadow: var(
+        --teaser-box-shadow,
+        0 1px 2px color-mix(in oklab, black 8%, transparent),
+        0 8px 24px color-mix(in oklab, black 12%, transparent)
+      );
+    }
+
+    &#{$stretched-hover} > .teaser__inner {
+      box-shadow: var(
+        --teaser-box-shadow-hover,
+        0 2px 4px color-mix(in oklab, black 12%, transparent),
+        0 12px 32px color-mix(in oklab, black 22%, transparent)
+      );
+
+      @include motion-safe {
+        // Keep the stretched link anchored to the stationary root.
+        margin-block: calc(0px - #{space(4)}) space(4);
+      }
+    }
+
+    &#{$stretched-hover} {
+      @include motion-safe {
+        --local-teaser-link-start: calc(0px - #{space(4)});
+      }
+    }
+
+    .teaser__overline {
+      font-weight: font-weight('primary-bold');
+    }
+
+    .teaser__actions {
+      padding-block-start: space(16);
+      border-block-start: var(--bw-sm) solid
+        color-mix(
+          in oklab,
+          var(--teaser-border-color, var(--clr-border)) 30%,
+          transparent
+        );
+    }
+
+    &[data-teaser-media-shape='circle'] #{$plain-media} {
+      --clr-primary: var(--clr-inverse-primary);
+
+      @include teaser-glow(40%);
+
+      background-image:
+        var(--teaser-glow, var(--local-teaser-glow-image)),
+        linear-gradient(var(--clr-inverse-background) 0 0);
+      background-repeat: no-repeat;
+      background-size: 100% space(80);
+
+      .teaser__image {
+        outline: space(4) solid var(--local-teaser-card-background);
+      }
+    }
+  }
+
+  .teaser[data-teaser-style='postcard'] {
+    border-radius: var(--teaser-radius, var(--r-lg));
+
+    > .teaser__inner {
+      // The stretched link's outer focus ring still uses the surrounding theme.
+      --clr-background: var(--clr-inverse-background);
+      --clr-body: var(--clr-inverse-body);
+      --clr-border: var(--clr-inverse-border);
+      --clr-field-2: var(--clr-inverse-field-2);
+      --clr-focus: var(--clr-inverse-focus);
+      --clr-heading: var(--clr-inverse-heading);
+      --clr-layer-2: var(--clr-inverse-layer-2);
+      --clr-link: var(--clr-inverse-link);
+      --clr-link-hover: var(--clr-inverse-link-hover);
+      --clr-primary: var(--clr-inverse-primary);
+      --clr-scheme: var(--clr-inverse-scheme);
+
+      @include layer-surface(var(--teaser-background, var(--clr-background)));
+
+      border: var(--bw-sm) solid var(--teaser-border-color, transparent);
+      border-radius: inherit;
+      color: var(--teaser-color, var(--clr-body));
+    }
+
+    .teaser__heading {
+      font-size: font-size('h3');
+    }
+
+    .teaser__overline {
+      @include overline;
+
+      color: var(--clr-link);
+    }
+
+    &:not(
+      [data-teaser-preset='publication'],
+      [data-teaser-media-shape='circle']
+    ) {
+      #{$plain-media} {
+        // Measure the corners from the direction of the text.
+        --local-teaser-cut-start: calc(
+          50% - 50% * var(--local-teaser-inline-sign, 1)
+        );
+        --local-teaser-cut-end: calc(
+          50% + 50% * var(--local-teaser-inline-sign, 1)
+        );
+
+        clip-path: polygon(
+          var(--local-teaser-cut-start) 0,
+          var(--local-teaser-cut-end) 0,
+          var(--local-teaser-cut-end) 78%,
+          var(--local-teaser-cut-start) 100%
+        );
+
+        .teaser__image {
+          @include transition(scale);
+        }
+      }
+
+      &#{$stretched-hover} #{$plain-media} .teaser__image {
+        @include motion-safe {
+          scale: 1.05;
+        }
+      }
+    }
+
+    &[data-teaser-media-shape='circle'] > .teaser__inner:has(> #{$plain-media}),
+    > .teaser__inner:not(:has(> .teaser__media)) {
+      // Keep small links legible even over the brightest point of the glow.
+      @include teaser-glow(10%);
+
+      background-image: var(--teaser-glow, var(--local-teaser-glow-image));
+    }
+
+    &[data-teaser-media-shape='circle'] #{$plain-media} {
+      .teaser__image {
+        outline: var(--bw-md) solid var(--clr-link);
+        outline-offset: space(4);
+      }
+    }
+  }
+
+  .teaser[data-teaser-style='spotlight'] {
+    .teaser__overline {
+      @include overline;
+
+      color: var(--clr-link);
+    }
+
+    .teaser__media,
+    #{$plain-media} > :is(picture, .teaser__image) {
+      border-radius: var(--teaser-radius, var(--r-md));
+    }
+
+    .teaser__content {
+      @include teaser-glow(16%);
+      @include layer-surface(var(--teaser-background, var(--clr-layer)));
+
+      @include transition((box-shadow, margin-block-start, margin-block-end));
+
+      border: var(--bw-sm) solid var(--teaser-border-color, transparent);
+      border-block-start: var(--bw-lg) solid
+        var(--teaser-accent-color, var(--clr-link));
+      border-end-start-radius: var(--teaser-radius, var(--r-md));
+      border-end-end-radius: var(--teaser-radius, var(--r-md));
+      color: inherit;
+      background-image: var(--teaser-glow, var(--local-teaser-glow-image));
+      box-shadow: var(
+        --teaser-box-shadow,
+        0 2px 4px color-mix(in oklab, black 12%, transparent),
+        0 16px 36px color-mix(in oklab, black 22%, transparent)
+      );
+    }
+
+    &#{$stretched-hover} .teaser__content {
+      box-shadow: var(
+        --teaser-box-shadow-hover,
+        0 4px 8px color-mix(in oklab, black 14%, transparent),
+        0 20px 40px color-mix(in oklab, black 28%, transparent)
+      );
+
+      @include motion-safe {
+        --local-teaser-panel-lift: #{space(4)};
+      }
+    }
+
+    &#{$stretched-hover}:not(:has(.teaser__media)) {
+      @include motion-safe {
+        --local-teaser-link-start: calc(0px - #{space(4)});
+      }
+    }
+
+    &[data-teaser-media-shape='circle']:not(
+        [data-teaser-preset='publication']
+      ) {
+      #{$plain-media} {
+        .teaser__image {
+          border-radius: 50%;
+          outline: space(4) solid var(--clr-background);
+        }
+      }
+
+      #{$plain-media} + .teaser__content {
+        --local-teaser-glow-edge: var(--local-teaser-inline-end, right);
+      }
+    }
+  }
+
+  @media (forced-colors: active) {
+    .teaser[data-teaser-style='card'] > .teaser__inner,
+    .teaser[data-teaser-style='postcard'] > .teaser__inner,
+    .teaser[data-teaser-style='spotlight'] .teaser__content {
+      border-color: CanvasText;
+    }
+  }
+
+  // Measure the teaser before the treatment's inset padding is applied.
+  @container (inline-size >= 40rem) {
+    .teaser[data-teaser-style='minimal'][data-teaser-layout='inline']
+      > .teaser__inner {
+      border-block-end: var(--bw-sm) solid
+        color-mix(
+          in oklab,
+          var(--teaser-border-color, var(--clr-border)) 35%,
+          transparent
+        );
+    }
+
+    .teaser[data-teaser-style='card'][data-teaser-layout='inline'] {
+      &[data-teaser-media-shape='circle'] #{$plain-media} {
+        background-size: auto;
+      }
+    }
+
+    .teaser[data-teaser-style='postcard'][data-teaser-layout='inline'] {
+      &:not(
+        [data-teaser-preset='publication'],
+        [data-teaser-media-shape='circle']
+      ) {
+        #{$plain-media} {
+          --local-teaser-notch-start: calc(
+            50% - 28% * var(--local-teaser-inline-sign, 1)
+          );
+          --local-teaser-notch-end: calc(
+            50% + 28% * var(--local-teaser-inline-sign, 1)
+          );
+
+          clip-path: polygon(
+            var(--local-teaser-cut-start) 0,
+            var(--local-teaser-cut-end) 0,
+            var(--local-teaser-notch-end) 100%,
+            var(--local-teaser-cut-start) 100%
+          );
+        }
+
+        &[data-teaser-media-alignment='right'] #{$plain-media} {
+          clip-path: polygon(
+            var(--local-teaser-notch-start) 0,
+            var(--local-teaser-cut-end) 0,
+            var(--local-teaser-cut-end) 100%,
+            var(--local-teaser-cut-start) 100%
+          );
+        }
+      }
+    }
+  }
+}
