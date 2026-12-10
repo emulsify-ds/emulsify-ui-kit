@@ -54,7 +54,7 @@ Structure reads custom properties with neutral fallbacks where layout math depen
 | Roles | Keep short-named role tokens and set them per theme. |
 | Hooks | Use `--<block>-<property>[-<state>]`. Only skins read hooks, and the kit never declares them. |
 
-Keep the existing short token names. Add `--space-section`, `--bw-focus`, `--focus-offset`, and `--focus-style`.
+Keep the existing short token names. Add `--space-section`, `--bw-focus`, and `--focus-offset`. A component can set `--focus-style` to opt out of the global outline when it supplies its own focus indicator.
 
 The repository owns the tokens in Design Tokens Community Group (DTCG) files. After 2.0, update Figma and Tokens Studio from those files.
 
@@ -74,7 +74,7 @@ The branch names for future steps are planned. Tick the matching item when its s
 
 - [x] 84 · Parity · `2.0/84-parity`
 - [x] 85 · Layers · `2.0/85-layers`
-- [ ] 86 · Tokens · `2.0/86-tokens`
+- [x] 86 · Tokens · `2.0/86-tokens`
 - [ ] 87 · Pilot split · `2.0/87-pilot-split`
 - [ ] 88 · Split wave A · `2.0/88-split-wave-a`
 - [ ] 89 · Split wave B1 · `2.0/89-split-wave-b1`

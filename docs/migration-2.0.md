@@ -4,7 +4,7 @@
 
 Use Node.js 24.13.0 or later and install the system with Emulsify CLI 2.5.1 or later. That release rewrites component IDs to the project's machine name. The CLI installs `@arraypress/waveform-player` at `2.1.0` when it installs Audio Player. If you copy source by hand, install `@arraypress/waveform-player@2.1.0` in your theme before building. [CLI 2.5.1 release notes](https://github.com/emulsify-ds/emulsify-cli/releases/tag/v2.5.1) · [Component npm package guide](component-npm-packages.md)
 
-To rebuild tokens in an installed theme, add `style-dictionary` and `@tokens-studio/sd-transforms` as development dependencies. [Theme token setup](../README.md#rebuild-tokens-in-an-installed-theme)
+To rebuild tokens in an installed theme, add `style-dictionary` as a development dependency. [Theme token setup](../README.md#rebuild-tokens-in-an-installed-theme)
 
 Emulsify UI Kit 2.0 is distributed under GPL-3.0-or-later. [License text](../LICENSE)
 
@@ -98,7 +98,7 @@ Update bookmarks, embeds, and other links to renamed Storybook entries. Use labe
 
 ## Tokens
 
-Sync `src/tokens/figma.tokens.json` with Tokens Studio and regenerate Sass maps, theme properties, and preview data with `npm run tokens:build`. The former `tokens:transform` and `style-dictionary:build` commands are replaced by this command.
+Move token changes to the DTCG source in `src/tokens/` or to a project-owned `brand.tokens.json` overlay. Run `npm run tokens:build` to regenerate the Sass maps, theme properties, preview data, and theme metadata with Style Dictionary. Remove `figma.tokens.json`, `config/sd.config.json`, and `@tokens-studio/sd-transforms` from integrations that used the former build. The old `tokens:transform` and `style-dictionary:build` commands are replaced by `tokens:build`.
 
 Remove loads of the former `src/tokens/tokens.scss` or transitional `src/base/tokens/legacy-1x.scss` stylesheet. Load `src/base/base.scss` for the generated properties and update style references with the tables below.
 
@@ -140,9 +140,9 @@ Use `var(--clr-<role>)` inside a wrapper such as `data-component-theme="cast-iro
 
 Choose roles by purpose when replacing palette shades or variant colors. Use `color-mix()` for alpha and check the result in both theme modes.
 
-### Named themes and Tokens Studio
+### Named themes and DTCG sources
 
-Replace the `default` theme value in props and wrappers with `cast-iron`. Bare `light` and `dark` wrappers use the matching Cast Iron variation. Update schemas and theme selectors wherever a project had added its own uses of the previous value.
+Replace the 1.x `default` theme value in props and wrappers with `cast-iron`. Bare `light` and `dark` wrappers use the generated default theme, which is Cast Iron in the kit. Use an exact `[data-component-theme='dark']` selector for a bare wrapper, or qualify it with the theme name in a token-list selector such as `[data-component-theme~='cast-iron'][data-component-theme~='dark']`.
 
 | Theme label | Theme value | Light background | Dark background |
 | --- | --- | --- | --- |
@@ -151,7 +151,7 @@ Replace the `default` theme value in props and wrappers with `cast-iron`. Bare `
 | Blue Plate | `blue-plate` | `#99d9f4` | `#005f89` |
 | Pilot Light | `pilot-light` | `#fff6e6` | `#00202e` |
 
-Before the next Figma sync, import the updated Tokens Studio source into the Figma file. The `Themes` group contains a `-light` and `-dark` set for each theme above. Switch existing references from `default-light` and `default-dark` to `cast-iron-light` and `cast-iron-dark`. The build checks that all theme sets define the same roles. The Emulsify website supplies the brand ramps, including the orange ramp used by Pilot Light. [Emulsify website theme source](https://github.com/emulsify-ds/emulsify-website/blob/main/tailwind.config.js)
+Theme files contain light and dark role groups. Use the overlay to add, rename, or remove themes and select the default. The build checks the role sets and regenerates the theme enums and Twig defaults. After 2.0, update Figma and Tokens Studio from the repository's DTCG files. [Token tiers and overlay format](styling.md#token-tiers)
 
 ### Raised surfaces and fields
 
@@ -185,11 +185,11 @@ Use the Base `transition`, `transition-start` and `fade` mixins for state change
 
 #### Secondary font
 
-Source Serif 4 replaces the bundled Sentinel fonts in 2.0. The secondary stack is `'Source Serif 4', Georgia, serif`. To use Sentinel under your own license, serve your font files and register their weights with `@font-face` in your theme. Override `--ff-secondary: 'Sentinel', Georgia, serif` after the Base stylesheet or change the secondary family token in `src/tokens/figma.tokens.json` and rebuild tokens.
+Source Serif 4 replaces the bundled Sentinel fonts in 2.0. The secondary stack is `'Source Serif 4', Georgia, serif`. To use Sentinel under your own license, serve your font files and register their weights with `@font-face` in your theme. Override `--ff-secondary: 'Sentinel', Georgia, serif` or set `font-family.secondary` in the project overlay and rebuild tokens. Type styles emitted by `typography()` now read the type custom properties with fallbacks. The primary, body, and heading stacks add `system-ui` and `sans-serif` after Inter.
 
 ### Component tokens
 
-The Tokens Studio `components/*` and `storybook` sets remain available for design work. The pipeline emits shared tokens from `global`, `semantic`, and the named theme sets. Migrate component-specific global properties such as `--status-color-warning-bg`, `--radius-fieldset`, and `--button-primary-*` to the relevant component's local custom-property hooks. Find available hooks in each component's Storybook Theming section.
+The DTCG source omits the old Tokens Studio `components/*`, `storybook`, and WUP sets. Migrate component-specific global properties such as `--status-color-warning-bg`, `--radius-fieldset`, and `--button-primary-*` to local custom-property hooks. Find hooks in each component's Storybook Theming section and inspect shared tokens in **Base → Token Reference**. Override the palette to rebrand, or set usual role properties on a themed wrapper for local changes.
 
 ## Breakpoints
 
@@ -803,7 +803,7 @@ The Code block class and `code__attributes` now belong to an outer wrapper. Upda
 
 Text applies the shared Table styles to editor-authored tables and formats figure captions. Drupal CKEditor saves tables with native captions. For a table that needs horizontal scrolling in every browser, render it inside a focusable wrapper named by its caption. The Text Docs show the wrapper markup.
 
-The CLI installs Pull Quote as `pull-quote`. It owns a section with content width, one spacing unit, and an inherited theme by default. The caller's `pull_quote__attributes` go on the outer section, and the `.pull-quote` BEM block styles the figure. Pass a name and subtitle as `pull_quote__name` and `pull_quote__subtitle`. The optional image can be an avatar in the caption or a portrait beside the quotation. In Tokens Studio, sync the renamed `components/pullQuote` token set (formerly `components/blockQuote`).
+The CLI installs Pull Quote as `pull-quote`. It owns a section with content width, one spacing unit, and an inherited theme by default. The caller's `pull_quote__attributes` go on the outer section, and the `.pull-quote` BEM block styles the figure. Pass a name and subtitle as `pull_quote__name` and `pull_quote__subtitle`. The optional image can be an avatar in the caption or a portrait beside the quotation.
 
 ### Icon and List
 
@@ -910,7 +910,7 @@ Use `text_with_media__display` to choose `side-by-side` (the default), `text-wra
 | `call_to_action__theme: 'white-bg'` or `'light-blue-bg'` | Use `callout__theme: 'cast-iron'` and `callout__theme__variation`, with `--callout-background` scoped to the panel for a custom fill. |
 | `call_to_action__blockname`, `call_to_action__modifiers` | `callout__blockname`, `callout__modifiers` |
 
-Callout forwards the shared container props and supports two CTAs. Its styles use the `.callout` BEM block. In Tokens Studio, sync the renamed `components/callout` token set (formerly `components/cta`).
+Callout forwards the shared container props and supports two CTAs. Its styles use the `.callout` BEM block.
 
 ### Banner
 

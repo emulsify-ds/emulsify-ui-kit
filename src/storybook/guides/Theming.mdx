@@ -44,7 +44,9 @@ Open a theme variation to compare a Teaser card, a text field, and an Offcanvas 
 
 ## Add a named theme
 
-Define the named theme's roles in a consuming-theme stylesheet loaded after Base. Base supplies the light and dark variations of the four built-in themes. Keep theme-specific overrides in the consuming theme.
+Add the theme's light and dark role groups to `src/tokens/brand.tokens.json` and include its name in `$extensions["org.emulsify"].themes`. Run `npm run tokens:build` to generate the selectors, Storybook choices, and schema enums. Set `defaultTheme` in the same extension to change which theme bare `light` and `dark` wrappers use.
+
+Use a name-qualified selector to adjust roles locally in a consuming theme.
 
 ```css
 [data-component-theme~='studio'][data-component-theme~='light'] {
@@ -66,7 +68,7 @@ Define the named theme's roles in a consuming-theme stylesheet loaded after Base
 }
 ```
 
-Define the `--studio-*` values in your theme's tokens. Set `data-component-theme="studio dark"` on the containing element and let the component inherit. Extend the schema and Storybook theme control choices if your theme exposes a new name as a component prop. Check body and heading text at 4.5:1 on both layers and fields, field borders at 3:1, and focus indicators at 3:1 on both layers.
+Define the `--studio-*` values in your theme's tokens. Set `data-component-theme="studio dark"` on the containing element and let the component inherit. Run `npm run tokens:check` to verify contrast in the generated theme variations. Review local overrides and textured surfaces in Storybook.
 
 ## Override one component
 
@@ -81,4 +83,4 @@ Open the component’s Docs page and find **Styling API** at the end of Theming.
 }
 ```
 
-Update shared values in `src/tokens/figma.tokens.json` and run `npm run tokens:build` from the kit. Use the installed-theme setup to rebuild tokens in a consumer. [Token build instructions](https://github.com/emulsify-ds/emulsify-ui-kit#rebuild-tokens-in-an-installed-theme)
+Override palette steps on `:root` to rebrand all roles that reference them. Use **Base → Token Reference** to find values and component usage. Use the installed-theme setup to rebuild an overlay in a consumer. [Token build instructions](https://github.com/emulsify-ds/emulsify-ui-kit#rebuild-tokens-in-an-installed-theme)

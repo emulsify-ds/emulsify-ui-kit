@@ -164,19 +164,28 @@ This will make your own copy of the repo and push the code to Netlify, where you
 
 First, get your own copy of the [Emulsify UI kit](https://www.figma.com/community/file/1141071510618977331) from the Figma community.
 
-The strength of this UI kit leans on its connection with Figma via [Tokens Studio](https://tokens.studio/).
-
-To connect the Figma file with your code, [see the instructions in the Tokens Studio documentation](https://docs.tokens.studio/sync/github).
+The kit's Design Tokens Community Group (DTCG) files in `src/tokens/` are the source of truth. After 2.0, Figma and Tokens Studio will be updated from those files.
 
 ### Rebuild tokens in an installed theme
 
-The token directory's build script uses `style-dictionary` and `@tokens-studio/sd-transforms`. The CLI supports package declarations on components. For the shared token directory, install these development dependencies in the theme root.
+Install Style Dictionary in the theme root to run the shared token build.
 
 ```sh
-npm install -D 'style-dictionary@^5.8.0' '@tokens-studio/sd-transforms@^2.0.3'
+npm install -D 'style-dictionary@^5.8.0'
 ```
 
-Add `"tokens:build": "node ./src/tokens/build-tokens.mjs"` to `scripts` in the theme's `package.json`. Update `src/tokens/figma.tokens.json` and run `npm run tokens:build` to regenerate the Base token files.
+Add both scripts to the theme's `package.json`.
+
+```json
+{
+  "scripts": {
+    "tokens:build": "node ./src/tokens/build-tokens.mjs",
+    "tokens:check": "node ./src/tokens/check-tokens.mjs"
+  }
+}
+```
+
+Add `src/tokens/brand.tokens.json` for project overrides. Run `npm run tokens:build` to regenerate the Base token files and theme metadata, then run `npm run tokens:check` before rebuilding your stylesheets. [Token tiers and overlay format](docs/styling.md#token-tiers)
 
 ### Use a licensed secondary font
 
@@ -195,7 +204,7 @@ Source Serif 4 is the default secondary font. To use a font licensed for your si
 }
 ```
 
-To change the generated default, set the secondary family in `src/tokens/figma.tokens.json` and run `npm run tokens:build`. Keep your licensed font files and `@font-face` rules in your theme.
+To change the generated default, set `font-family.secondary` in `src/tokens/brand.tokens.json` and run `npm run tokens:build`. Keep your licensed font files and `@font-face` rules in your theme.
 
 ## Creating a component
 
