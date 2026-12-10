@@ -3,6 +3,7 @@
  */
 
 import { readFile } from 'node:fs/promises';
+import { mergeBrandOverlay } from './brand-overlay.mjs';
 
 const sourceFiles = [
   'type',
@@ -29,9 +30,13 @@ export async function readTokenSource(
   );
   const groups = await Promise.all(sourceFiles.map(read));
 
-  return {
+  const source = {
     tokens: Object.assign({ palette, themes }, ...groups),
     themeNames,
     defaultTheme,
   };
+  const overlay = await read('brand').catch((error) => {
+    if (error.code !== 'ENOENT') throw error;
+  });
+  return overlay === undefined ? source : mergeBrandOverlay(source, overlay);
 }

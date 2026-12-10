@@ -33,7 +33,7 @@
     "storybook-deploy": "storybook-to-ghpages -o .out",
     "test": "node --experimental-vm-modules node_modules/jest/bin/jest.js --coverage --config ./config/jest.config.js",
     "test:compare-render": "node scripts/render-cases.mjs compare",
-    "test:contract": "node --test tests/components-index.test.mjs tests/contract.test.mjs tests/docs.test.mjs tests/npm-package-imports.test.mjs tests/npm-package-policy.test.mjs tests/page-styles.test.mjs tests/scaffold.test.mjs tests/style-parity.test.mjs tests/twig-reference-patterns.test.mjs tests/twig-urls.test.mjs",
+    "test:contract": "node --test tests/components-index.test.mjs tests/contract.test.mjs tests/docs.test.mjs tests/npm-package-imports.test.mjs tests/npm-package-policy.test.mjs tests/page-styles.test.mjs tests/scaffold.test.mjs tests/style-parity.test.mjs tests/token-overlay.test.mjs tests/twig-reference-patterns.test.mjs tests/twig-urls.test.mjs",
     "test:layout": "node scripts/layout-stability.mjs",
     "test:parity": "node scripts/style-parity.mjs",
     "test:release": "node --test tests/release.test.mjs",
