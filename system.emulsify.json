@@ -81,6 +81,12 @@
       ],
       "files": [
         {
+          "name": "emulsify-skin",
+          "path": "./scripts/emulsify-skin.mjs",
+          "destinationPath": "./scripts/emulsify-skin.mjs",
+          "description": "Removes the Emulsify skin partials from an installed theme."
+        },
+        {
           "name": "components-index",
           "path": "./src/components/components.json",
           "destinationPath": "./src/components/components.json",
