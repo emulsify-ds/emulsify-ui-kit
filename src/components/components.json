@@ -8459,7 +8459,7 @@
             "null"
           ],
           "title": "Theme",
-          "description": "Optional named theme. The light and dark values select the corresponding Cast Iron variation.",
+          "description": "Optional named theme. The light and dark values select the corresponding variation of the default theme.",
           "required": false,
           "enum": [
             "cast-iron",
@@ -14211,7 +14211,7 @@
             "null"
           ],
           "title": "Theme variation",
-          "description": "Color variation for the chosen theme. A named theme defaults to light, and a variation alone uses Cast Iron.",
+          "description": "Color variation for the chosen theme. A named theme defaults to light, and a variation alone uses the default theme.",
           "required": false,
           "enum": [
             "light",

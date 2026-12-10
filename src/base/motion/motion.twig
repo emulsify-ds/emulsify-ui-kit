@@ -1,6 +1,7 @@
+{% import '@base/_themes.twig' as themes %}
 {% set motion__attributes = {
   class: bem('sb-motion', [], null, ['sb-token-story', 'js-motion-demo']),
-  'data-component-theme': 'cast-iron light',
+  'data-component-theme': themes.default() ~ ' light',
 } %}
 {% set motion__feedback = [
   {

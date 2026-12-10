@@ -37,7 +37,7 @@ props:
     container__theme__variation:
       type: [string, 'null']
       title: Theme variation
-      description: Color variation for the chosen theme. A named theme defaults to light, and a variation alone uses Cast Iron.
+      description: Color variation for the chosen theme. A named theme defaults to light, and a variation alone uses the default theme.
       enum: [light, dark, null]
       default: null
     container__show_background:

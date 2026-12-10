@@ -112,7 +112,6 @@ celebratingTeasers:
 footer:
   footer__id: example-footer
   footer__layout: columns
-  footer__theme: cast-iron
   footer__theme__variation: dark
   footer__logo:
     src: assets/images/logo-text-white.svg

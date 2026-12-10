@@ -244,7 +244,7 @@ test('restricts packages in shared files to the allowed tooling imports', () => 
       specifier: name,
     });
   }
-  assert.equal(check().length, 3);
+  assert.equal(check().length, 4);
   assert(
     check().every((issue) =>
       issue.includes('allowed only in an installable component'),

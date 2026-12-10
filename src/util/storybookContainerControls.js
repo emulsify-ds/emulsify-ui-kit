@@ -72,7 +72,7 @@ export function createContainerWidthControls({
  * @param {string} [options.themeVariationArg='themeVariation'] - Storybook arg holding the variation.
  * @param {string} [options.componentName] - Component name for the control labels.
  * @param {object} [options.condition] - Storybook condition controlling visibility of both controls.
- * @returns {object} The theme controls and their initial Cast Iron light args.
+ * @returns {object} The theme controls and their default light args.
  */
 export function createContainerThemeControls({
   themeArg = 'theme',
@@ -95,6 +95,6 @@ export function createContainerThemeControls({
         condition,
       ),
     },
-    args: { [themeArg]: 'cast-iron', [themeVariationArg]: 'light' },
+    args: { [themeArg]: tokens.defaultTheme, [themeVariationArg]: 'light' },
   };
 }

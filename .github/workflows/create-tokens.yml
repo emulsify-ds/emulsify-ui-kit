@@ -27,9 +27,19 @@ jobs:
       - name: Install Node Dependencies
         run: npm ci
       - name: Build Base tokens
-        run: npm run tokens:build
+        run: |
+          npm run tokens:build
+          npm run components:index
       - uses: stefanzweifel/git-auto-commit-action@v7.2.1
         with:
           branch: ${{ github.head_ref || github.ref_name }}
           commit_message: 'feat: create tokens'
-          file_pattern: 'src/tokens/ src/base/tokens/'
+          file_pattern: >-
+            src/tokens/
+            src/base/tokens/
+            src/base/_themes.twig
+            src/base/colors/colors.stories.js
+            src/components/**/*.component.yml
+            src/layout/*/*.yml
+            src/components/components.json
+            src/components/components.summary.json

@@ -8,10 +8,6 @@ import { javascriptPattern } from './npm-package-imports.mjs';
 
 const packageName = /^(?:@[a-z0-9][a-z0-9._~-]*\/)?[a-z0-9][a-z0-9._~-]*$/u;
 const tokenScript = 'src/tokens/build-tokens.mjs';
-const tokenPackages = new Set([
-  'style-dictionary',
-  '@tokens-studio/sd-transforms',
-]);
 const isMapping = (value) =>
   value !== null && typeof value === 'object' && !Array.isArray(value);
 const isInside = (file, directory) => file.startsWith(`${directory}/`);
@@ -285,13 +281,13 @@ export function checkNpmPackagePolicy(
       continue;
     }
     if (type === 'builtin') {
-      if (kind !== 'test' && file !== tokenScript) {
+      if (!['test', 'tokens'].includes(kind)) {
         issues.push(`${file}: Node built-in ${specifier} is unavailable here`);
       }
       continue;
     }
 
-    if (file === tokenScript && tokenPackages.has(name)) continue;
+    if (file === tokenScript && name === 'style-dictionary') continue;
     const storySupport =
       ['story', 'docs', 'test'].includes(kind) &&
       ['src/components', 'src/base', 'src/layout'].some((root) =>

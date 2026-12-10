@@ -63,8 +63,7 @@
 {{ include('@layout/container/container.twig', {
   container__width: 'full',
   container__spacing: 'none',
-  container__theme: 'cast-iron',
-  container__theme__variation: themeVariation,
+  container__theme__variation: themeVariation|default('light'),
   container__show_background: true,
   container__content: page,
 }, with_context: false) }}

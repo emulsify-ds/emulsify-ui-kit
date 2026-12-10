@@ -36,7 +36,7 @@ The global stylesheet establishes a root query container for standalone componen
 | `breakpoint($breakpoint, $media: false)` | Use `sm` 360, `md` 768, `lg` 1024, `xl` 1280, or `xxl` 1440. The `md-down`, `lg-down`, and `xl-down` queries cap width 0.05rem below their named cutoff. Use `$media: true` for viewport queries. Unknown names raise a Sass error. |
 | `font-size($key)`, `font-family($key)`, `font-weight($key)`, `line-height($key)`, `letter-spacing($key)` | Use the keys from the generated maps. Each function returns the relevant custom property with a resolved fallback. |
 | `fluid-type($min-px, $max-px)` | Return a clamped size between two pixel values, interpolating from the `sm` to the `xl` viewport width. |
-| `typography($style)` | Emit the resolved declarations for a typography style from `$typography`. Set the color separately with a color role. |
+| `typography($style)` | Emit a type style through the `--ff-*`, `--fs-*`, `--fw-*`, `--lh-*`, and `--ls-*` properties with resolved fallbacks. Text transform and decoration stay literal. Set color separately with a color role. |
 | `formatted-text` | Apply shared prose styles in `.text`, `.text-long`, `.ck-content`, and the scoped rich-text wrappers `.disclosure__text`, `.disclosure__excerpt`, `.offcanvas__text`, `.process-list__text`, and `.summary-box__text`. See the [content area contract](prop-contracts.md#markup-props). |
 | `link-underline` | Apply the Base underline and its hover and focus treatment to a custom link style. |
 | `grid-tracks($tracks: 12)` | Set up a one-column grid that expands at the `md` container breakpoint, with a `--grid-spacing` gutter that falls back to `space(40)`. |
@@ -136,9 +136,39 @@ Choose **Structure only** from Storybook's **Skin** toolbar to preview without s
 - **Emulsify Drupal.** The parent theme's `dist/css/theme/global.css` sets Pager anchors to `inline-block` and 24px minimums. Kit Pager gives them `inline-flex` and 32px minimums. Drupal's Normalize sets a transparent background on CTA anchors and reduces the form submit CTA from 18px to 16px. Load the parent defaults and Normalize in `emulsify.platform` to restore Pager and CTA styles. The native status message and populated View kept their styles in the test page.
 - **Emulsify WordPress.** The parent theme's `theme.json` generates element styles and root spacing. In the test page, those styles underlined a primary CTA and removed a Container's 32px vertical padding where the Container also used WordPress's block layout classes. The `h1` grew from 32px to about 44px and its vertical margins grew from about 21px to 30px. The parent already set heading color and family and the visited link color in the baseline. Layer the generated default element and layout rules in `emulsify.platform` to restore the kit's spacing, heading dimensions, and CTA treatment. The kit then supplies heading color, font family, link colors, and underline thickness. Layering the block library separately produced no further change in the test page.
 
-## Regenerate tokens
+## Token tiers
 
-Edit `src/tokens/figma.tokens.json` and run `npm run tokens:build` to update `_maps.scss`, `_custom-properties.scss`, and `tokens.json` in `src/base/tokens/`. [Rebuild tokens in an installed theme](../README.md#rebuild-tokens-in-an-installed-theme)
+| Tier | Use |
+| --- | --- |
+| Palette | Set the brand, accent, or neutral steps, white and black, and the status colors. Palette properties begin with `--pal-` and are declared on `:root`. |
+| Roles | Choose the color a theme uses for each purpose with `--clr-*`. Light and dark theme blocks reference the palette for their normal and inverse roles. Texture tints stay literal because their translucent colors have no palette step. Shared type, spacing, border, opacity, and motion values also keep their short names. |
+| Hooks | Override a documented component property such as `--heading-color` on the component or an ancestor. The kit reads the hook with a fallback. |
+
+Set `--pal-brand-800` on `:root` to replace that step wherever a normal or inverse role uses it. Set `--ff-heading` to change heading type styles or `--ff-body` to change the inherited body font. Set `--space-section` to control section rhythm. It defaults to `--space-32`, with smaller section spacing below `md`. The focus ring uses `--bw-focus` and `--focus-offset` with the policy above.
+
+### Build tokens with a project overlay
+
+The DTCG sources in `src/tokens/` hold the palette, theme variations, typography, spacing, shape, opacity, motion, and breakpoints. Style Dictionary resolves their references. Run `npm run tokens:build` to regenerate the Base Sass maps and CSS, `tokens.json`, the schema theme enums, and `src/base/_themes.twig`.
+
+Keep project changes in `src/tokens/brand.tokens.json` so updates to the kit's sources can be applied independently. Override an existing token by its path and supply a complete light and dark role set when adding a theme. Use `$extensions["org.emulsify"].themes` to select the ordered theme names and `defaultTheme` to choose one of them. Theme names are lowercase slugs. The names `light`, `dark`, `standard`, `inverse`, and `default` are reserved. Remove a name from the list to omit the theme from the build. Bare `light` and `dark` wrappers use the configured default.
+
+```json
+{
+  "palette": {
+    "brand": {
+      "800": {
+        "$type": "color",
+        "$value": "#00577c",
+        "$description": "The darker brand blue used by links and borders."
+      }
+    }
+  }
+}
+```
+
+Run `npm run tokens:check` after building. It checks the standard text and link roles at 4.5:1 against the background, layers, and fields. It also checks text on error and the 3:1 border and focus pairs. Review textured surfaces and component states in Storybook too.
+
+Use **Base → Token Reference** to filter by name, tier, or component and copy token references. The reference is also available in `tokens.json`. The usage list follows static Sass and CSS references, including Base functions and mixins. A style can also inherit values from its ancestors. [Rebuild tokens in an installed theme](../README.md#rebuild-tokens-in-an-installed-theme)
 
 ## Check computed style parity
 

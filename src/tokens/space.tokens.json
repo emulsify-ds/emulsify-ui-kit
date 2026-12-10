@@ -1,0 +1,84 @@
+{
+  "space": {
+    "2": {
+      "$value": "0.125rem",
+      "$type": "dimension",
+      "$description": "Sets the 2 step of the spacing scale."
+    },
+    "4": {
+      "$value": "0.25rem",
+      "$type": "dimension",
+      "$description": "Sets the 4 step of the spacing scale."
+    },
+    "8": {
+      "$value": "0.5rem",
+      "$type": "dimension",
+      "$description": "Sets the 8 step of the spacing scale."
+    },
+    "12": {
+      "$value": "0.75rem",
+      "$type": "dimension",
+      "$description": "Sets the 12 step of the spacing scale."
+    },
+    "16": {
+      "$value": "1rem",
+      "$type": "dimension",
+      "$description": "Sets the 16 step of the spacing scale."
+    },
+    "20": {
+      "$value": "1.25rem",
+      "$type": "dimension",
+      "$description": "Sets the 20 step of the spacing scale."
+    },
+    "24": {
+      "$value": "1.5rem",
+      "$type": "dimension",
+      "$description": "Sets the 24 step of the spacing scale."
+    },
+    "32": {
+      "$value": "2rem",
+      "$type": "dimension",
+      "$description": "Sets the 32 step of the spacing scale."
+    },
+    "40": {
+      "$value": "2.5rem",
+      "$type": "dimension",
+      "$description": "Sets the 40 step of the spacing scale."
+    },
+    "48": {
+      "$value": "3rem",
+      "$type": "dimension",
+      "$description": "Sets the 48 step of the spacing scale."
+    },
+    "56": {
+      "$value": "3.5rem",
+      "$type": "dimension",
+      "$description": "Sets the 56 step of the spacing scale."
+    },
+    "64": {
+      "$value": "4rem",
+      "$type": "dimension",
+      "$description": "Sets the 64 step of the spacing scale."
+    },
+    "80": {
+      "$value": "5rem",
+      "$type": "dimension",
+      "$description": "Sets the 80 step of the spacing scale."
+    },
+    "96": {
+      "$value": "6rem",
+      "$type": "dimension",
+      "$description": "Sets the 96 step of the spacing scale."
+    },
+    "120": {
+      "$value": "7.5rem",
+      "$type": "dimension",
+      "$description": "Sets the 120 step of the spacing scale."
+    },
+    "section": {
+      "$value": "{space.32}",
+      "$type": "dimension",
+      "$description": "Sets the base vertical spacing around a section."
+    }
+  }
+}

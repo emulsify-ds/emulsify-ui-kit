@@ -1,0 +1,19 @@
+{
+  "motion": {
+    "duration": {
+      "$value": "0.333s",
+      "$type": "duration",
+      "$description": "Sets the default motion duration."
+    },
+    "easing": {
+      "$value": "cubic-bezier(0.4, 0, 0.2, 1)",
+      "$type": "cubicBezier",
+      "$description": "Sets the default motion easing curve."
+    },
+    "easing-enter": {
+      "$value": "cubic-bezier(0, 0, 0.2, 1)",
+      "$type": "cubicBezier",
+      "$description": "Sets the easing curve for entrances."
+    }
+  }
+}

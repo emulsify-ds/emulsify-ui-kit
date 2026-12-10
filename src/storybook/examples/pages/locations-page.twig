@@ -1,4 +1,5 @@
 {# Four photographs connected by a sticky bar of section links. #}
+{% import '@base/_themes.twig' as themes %}
 {% set image_credit = 'Earth Science and Remote Sensing Unit, NASA Johnson Space Center' %}
 {% set locations = [
   {
@@ -45,7 +46,7 @@
       hero__heading_level: 1,
       hero__text: 'Explore four places photographed from the International Space Station. Look for the marks left by ice, wind, and volcanic eruptions.',
       hero__width: 'wide',
-      hero__theme: 'blue-plate',
+      hero__theme: 'blue-plate' in themes.names()|split(' ') ? 'blue-plate' : null,
       hero__theme__variation: themeVariation|default('light'),
       hero__image: {
         src: 'assets/images/example/gallery/caribbean.webp',
@@ -98,7 +99,6 @@
 {{ include('@layout/container/container.twig', {
   container__width: 'full',
   container__spacing: 'none',
-  container__theme: 'cast-iron',
   container__theme__variation: themeVariation|default('light'),
   container__show_background: true,
   container__content: page,

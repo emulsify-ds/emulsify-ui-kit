@@ -9,7 +9,7 @@
  # - offcanvas__type: Display the dialog as a pane or modal.
  # - offcanvas__direction: Viewport edge where the pane opens.
  # - offcanvas__width: Width of a modal. Null uses the inherited dialog width or the default 48rem.
- # - offcanvas__theme: Optional named theme. The light and dark values select the corresponding Cast Iron variation.
+ # - offcanvas__theme: Optional named theme. The light and dark values select the corresponding variation of the default theme.
  # - offcanvas__theme__variation: Color variation for the dialog and trigger.
  # - offcanvas__trigger__text: Label of the trigger button. Defaults to the heading.
  # - offcanvas__trigger__style: Visual style of the CTA trigger button.
@@ -28,6 +28,8 @@
  # - offcanvas__body_content: Rendered content, such as other components; not formatted.
  # - offcanvas__footer_content: Rendered content that replaces the default dialog footer; not formatted.
  #}
+{% import '@base/_themes.twig' as themes %}
+
 {% set offcanvas__base_class = offcanvas__base_class|default('offcanvas') %}
 {% set heading = offcanvas__heading|default('')|trim|default(offcanvas__heading_fallback_text|default('Details')) %}
 {% set level = offcanvas__heading_level in [2, 3, 4, 5, 6] ? offcanvas__heading_level : 2 %}
@@ -38,7 +40,7 @@
 {% set width = offcanvas__width in ['narrow', 'content', 'wide', 'full'] ? offcanvas__width : null %}
 
 {% set theme = offcanvas__theme|default('') %}
-{% set theme_name = theme and theme not in ['light', 'dark'] ? theme : 'cast-iron' %}
+{% set theme_name = theme and theme not in ['light', 'dark'] ? theme : themes.default() %}
 {% set variation = offcanvas__theme__variation|default(theme in ['light', 'dark'] ? theme : 'light') %}
 {% set offcanvas__attributes = offcanvas__attributes|default([]) %}
 {% set offcanvas__classes = offcanvas__attributes.class|default([]) %}

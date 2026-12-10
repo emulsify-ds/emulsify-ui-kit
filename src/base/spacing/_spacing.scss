@@ -3,12 +3,14 @@
 @use './space' as *;
 
 @mixin -responsive-section-space($property, $multiplier) {
+  $section-space: var(--space-section, #{space(32)});
+
   & {
-    #{$property}: calc(#{space(32)} * #{math.div($multiplier, 1.25)});
+    #{$property}: calc(#{$section-space} * #{math.div($multiplier, 1.25)});
   }
 
   @include breakpoint('md') {
-    #{$property}: calc(#{space(32)} * $multiplier);
+    #{$property}: calc(#{$section-space} * $multiplier);
   }
 }
 

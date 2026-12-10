@@ -20,12 +20,13 @@ Install the kit with Emulsify CLI 2.5.1 or later. [Installation commands](README
 | `npm test` | Run the Jest suite with coverage. |
 | `npm run test:contract` | Check component contracts, guide links, and the two file size budgets. |
 | `npm run test:sass` | Run Sass True assertions and check Sass compilation errors. |
-| `npm run validate` | Run lint, component contract checks, release tests, Sass tests, and Jest. |
+| `npm run validate` | Run lint, component contract checks, release and Sass tests, token contrast checks, and Jest. |
 | `npm run inspect:components` | Inspect components with Emulsify Core. |
 | `npm run components:index` | Regenerate the full and compact component indexes. |
 | `npm run a11y` | Build Storybook, verify the sidebar order, and audit stories, light and dark variants, and contrast in the manager and Docs. |
 | `npm run test:layout` | Check the built Storybook in Chromium for layout shift, browser errors and warnings, failed local requests, cross-origin requests, and overflow at 320 CSS pixels. |
-| `npm run tokens:build` | Transform Figma tokens and rebuild the generated token files. |
+| `npm run tokens:build` | Build Base tokens and theme metadata from the DTCG source. |
+| `npm run tokens:check` | Check text, borders, and focus contrast in every generated theme variation. |
 | `npm run new:component -- <name>` | Scaffold a component, its render test, and its manifest entry. See the [scaffold options](docs/component-contract.md#refining-a-component). |
 
 The [Tests workflow](.github/workflows/tests.yml) runs validation, the WCAG 2.2 accessibility audit, the Storybook layout check, and CLI install checks for Drupal, WordPress, and standalone projects on pull requests. It builds starters with asset build scripts and renders the same component cases with Drupal's strict schema validation and with the Emulsify WordPress Twig runtime. It builds Storybook for Percy when the workflow detects relevant changes. GitHub Pages runs `npm run storybook-build`. Create tokens runs `npm run tokens:build`, and Release runs `npm run test:release`.
@@ -37,11 +38,11 @@ The [Tests workflow](.github/workflows/tests.yml) runs validation, the WCAG 2.2 
 | `src/components/` | Component source, metadata, templates, styles, scripts, docs, stories, and the full and compact component indexes. |
 | `src/base/` | Shared styles, Sass utilities, generated tokens, and Base stories. The Twig namespace is `@base`. |
 | `src/layout/` | The container, grid, and placeholder layout primitives. Include these by path. |
-| `src/tokens/` | Tokens Studio source and token build script. |
+| `src/tokens/` | DTCG token sources, overlay loading, and token build and contrast checks. |
 | `src/util/` | Storybook helpers, the behaviors shim for projects without Drupal, and runtime modules that one component's script imports, such as Form Input's date picker. Core doesn't build this directory by itself; a component's script bundles what it imports from here. |
 | `src/storybook/` | Welcome, guides, and examples. The `examples` implementation provides the `@examples` Twig namespace. |
 | `assets/` | Fonts, icons, images, audio, and video. |
-| `config/` | Emulsify Core, Figma, Jest, and token build configuration. |
+| `config/` | Emulsify Core, Figma links, and Jest configuration. |
 | `scripts/` | Component scaffold and repository scripts. |
 | `tests/` | Repository-wide contracts, component and layout render tests, markup snapshots, Sass tests, and release checks. |
 | `docs/` | [Design decisions](docs/design-decisions.md), [component npm package guide](docs/component-npm-packages.md), and [migration guide](docs/migration-2.0.md). |

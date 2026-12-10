@@ -58,7 +58,7 @@
           "name": "tokens",
           "path": "./src/tokens",
           "destinationPath": "./src/tokens",
-          "description": "Tokens Studio source JSON and the Base token build script."
+          "description": "DTCG token sources and the Base token build and contrast scripts."
         },
         {
           "name": "util",
@@ -97,12 +97,6 @@
           "path": "./config/configma.json",
           "destinationPath": "./config/configma.json",
           "description": "Figma links for Base token and component stories."
-        },
-        {
-          "name": "sd.config",
-          "path": "./config/sd.config.json",
-          "destinationPath": "./config/sd.config.json",
-          "description": "Style Dictionary settings for generating the Base tokens."
         },
         {
           "name": "example-audio-chime",

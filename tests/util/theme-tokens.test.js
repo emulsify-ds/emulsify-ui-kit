@@ -18,7 +18,7 @@ const palettes = Object.values(tokens.themes).flatMap(
 );
 
 function blendTexture(background, texture) {
-  // The Tokens Studio alpha modifier emits an sRGB color with percentage channels.
+  // The texture token is a translucent sRGB color with percentage channels.
   const match = /^rgb\(([\d.]+)% ([\d.]+)% ([\d.]+)% \/ ([\d.]+)\)$/u.exec(
     texture,
   );
@@ -65,7 +65,9 @@ test('emits the scheme of every generated theme variation', () => {
     'utf8',
   );
   const blocks = [
-    ...css.matchAll(/\[data-component-theme~='(light|dark)'\]\s*\{([^}]+)\}/gu),
+    ...css.matchAll(
+      /\[data-component-theme~?='(light|dark)'\]\s*\{([^}]+)\}/gu,
+    ),
   ];
   expect(blocks).toHaveLength(Object.keys(tokens.themes).length * 2);
   for (const [, variation, declarations] of blocks) {

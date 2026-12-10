@@ -18,6 +18,7 @@ import { pathToFileURL } from 'node:url';
 import { load as parseYaml } from 'js-yaml';
 import scss from 'postcss-scss';
 import parseValue from 'postcss-value-parser';
+import { readTokenSource } from '../src/tokens/read-token-source.mjs';
 import { componentStyling } from '../src/util/component-docs.js';
 import { createPropChecks } from './markup/props.js';
 import {
@@ -1273,6 +1274,30 @@ test('boolean prop checks include nested properties and mixed types', () => {
     'example__items[].tint must name what true does',
     'example__items[].show_caption must not mix boolean with another non-null type',
   ]);
+});
+
+test('schema theme enums and Twig macros match the token source', async () => {
+  const { themeNames, defaultTheme } = await readTokenSource();
+  const files = [
+    ...schemas.map((file) => join(componentRoot, file)),
+    ...layoutDirectories.map((name) => join(layoutRoot, name, `${name}.yml`)),
+  ];
+  for (const file of files) {
+    const properties = parseYaml(read(file)).props?.properties ?? {};
+    for (const [prop, schema] of Object.entries(properties)) {
+      if (!prop.endsWith('__theme') || !schema.enum) continue;
+      const aliases = prop === 'offcanvas__theme' ? ['light', 'dark'] : [];
+      assert.deepEqual(schema.enum, [...themeNames, ...aliases, null], prop);
+    }
+  }
+
+  const twig = read(join(root, 'src/base/_themes.twig'));
+  assert.ok(
+    twig.includes(`{% macro default() %}${defaultTheme}{% endmacro %}`),
+  );
+  assert.ok(
+    twig.includes(`{% macro names() %}${themeNames.join(' ')}{% endmacro %}`),
+  );
 });
 
 test('optional component and layout props accept null', () => {

@@ -1,0 +1,256 @@
+{
+  "$extensions": {
+    "org.emulsify": {
+      "themes": [
+        "cast-iron",
+        "sea-salt",
+        "blue-plate",
+        "pilot-light"
+      ],
+      "defaultTheme": "cast-iron"
+    }
+  },
+  "palette": {
+    "brand": {
+      "100": {
+        "$value": "#e6f5fc",
+        "$type": "color",
+        "$description": "Sets the 100 step of the brand blue ramp."
+      },
+      "175": {
+        "$value": "#d3effb",
+        "$type": "color",
+        "$description": "Sets the 175 step of the brand blue ramp."
+      },
+      "200": {
+        "$value": "#ccecfa",
+        "$type": "color",
+        "$description": "Sets the 200 step of the brand blue ramp."
+      },
+      "225": {
+        "$value": "#c4e8f9",
+        "$type": "color",
+        "$description": "Sets the 225 step of the brand blue ramp."
+      },
+      "300": {
+        "$value": "#99d9f4",
+        "$type": "color",
+        "$description": "Sets the 300 step of the brand blue ramp."
+      },
+      "400": {
+        "$value": "#66c5ef",
+        "$type": "color",
+        "$description": "Sets the 400 step of the brand blue ramp."
+      },
+      "500": {
+        "$value": "#33b2e9",
+        "$type": "color",
+        "$description": "Sets the 500 step of the brand blue ramp."
+      },
+      "600": {
+        "$value": "#009fe4",
+        "$type": "color",
+        "$description": "Sets the 600 step of the brand blue ramp."
+      },
+      "700": {
+        "$value": "#007fb6",
+        "$type": "color",
+        "$description": "Sets the 700 step of the brand blue ramp."
+      },
+      "800": {
+        "$value": "#005f89",
+        "$type": "color",
+        "$description": "Sets the 800 step of the brand blue ramp."
+      },
+      "850": {
+        "$value": "#005885",
+        "$type": "color",
+        "$description": "Sets the 850 step of the brand blue ramp."
+      },
+      "875": {
+        "$value": "#005073",
+        "$type": "color",
+        "$description": "Sets the 875 step of the brand blue ramp."
+      },
+      "885": {
+        "$value": "#004969",
+        "$type": "color",
+        "$description": "Sets the 885 step of the brand blue ramp."
+      },
+      "900": {
+        "$value": "#00405b",
+        "$type": "color",
+        "$description": "Sets the 900 step of the brand blue ramp."
+      },
+      "950": {
+        "$value": "#003046",
+        "$type": "color",
+        "$description": "Sets the 950 step of the brand blue ramp."
+      },
+      "1000": {
+        "$value": "#00202e",
+        "$type": "color",
+        "$description": "Sets the 1000 step of the brand blue ramp."
+      }
+    },
+    "accent": {
+      "100": {
+        "$value": "#fff6e6",
+        "$type": "color",
+        "$description": "Sets the 100 step of the accent orange ramp."
+      },
+      "200": {
+        "$value": "#ffedcd",
+        "$type": "color",
+        "$description": "Sets the 200 step of the accent orange ramp."
+      },
+      "300": {
+        "$value": "#ffdc9b",
+        "$type": "color",
+        "$description": "Sets the 300 step of the accent orange ramp."
+      },
+      "400": {
+        "$value": "#ffca69",
+        "$type": "color",
+        "$description": "Sets the 400 step of the accent orange ramp."
+      },
+      "500": {
+        "$value": "#ffb937",
+        "$type": "color",
+        "$description": "Sets the 500 step of the accent orange ramp."
+      },
+      "600": {
+        "$value": "#ffa705",
+        "$type": "color",
+        "$description": "Sets the 600 step of the accent orange ramp."
+      },
+      "700": {
+        "$value": "#cc8604",
+        "$type": "color",
+        "$description": "Sets the 700 step of the accent orange ramp."
+      },
+      "800": {
+        "$value": "#996403",
+        "$type": "color",
+        "$description": "Sets the 800 step of the accent orange ramp."
+      },
+      "900": {
+        "$value": "#664302",
+        "$type": "color",
+        "$description": "Sets the 900 step of the accent orange ramp."
+      },
+      "1000": {
+        "$value": "#332101",
+        "$type": "color",
+        "$description": "Sets the 1000 step of the accent orange ramp."
+      }
+    },
+    "neutral": {
+      "75": {
+        "$value": "#f0f1f2",
+        "$type": "color",
+        "$description": "Sets the 75 step of the neutral gray ramp."
+      },
+      "100": {
+        "$value": "#eaebec",
+        "$type": "color",
+        "$description": "Sets the 100 step of the neutral gray ramp."
+      },
+      "125": {
+        "$value": "#e4e5e6",
+        "$type": "color",
+        "$description": "Sets the 125 step of the neutral gray ramp."
+      },
+      "200": {
+        "$value": "#d4d7d8",
+        "$type": "color",
+        "$description": "Sets the 200 step of the neutral gray ramp."
+      },
+      "300": {
+        "$value": "#a9afb1",
+        "$type": "color",
+        "$description": "Sets the 300 step of the neutral gray ramp."
+      },
+      "400": {
+        "$value": "#7f878b",
+        "$type": "color",
+        "$description": "Sets the 400 step of the neutral gray ramp."
+      },
+      "500": {
+        "$value": "#545f64",
+        "$type": "color",
+        "$description": "Sets the 500 step of the neutral gray ramp."
+      },
+      "550": {
+        "$value": "#3e525b",
+        "$type": "color",
+        "$description": "Sets the 550 step of the neutral gray ramp."
+      },
+      "575": {
+        "$value": "#33444c",
+        "$type": "color",
+        "$description": "Sets the 575 step of the neutral gray ramp."
+      },
+      "600": {
+        "$value": "#29373d",
+        "$type": "color",
+        "$description": "Sets the 600 step of the neutral gray ramp."
+      },
+      "700": {
+        "$value": "#212c31",
+        "$type": "color",
+        "$description": "Sets the 700 step of the neutral gray ramp."
+      },
+      "800": {
+        "$value": "#192125",
+        "$type": "color",
+        "$description": "Sets the 800 step of the neutral gray ramp."
+      },
+      "900": {
+        "$value": "#101618",
+        "$type": "color",
+        "$description": "Sets the 900 step of the neutral gray ramp."
+      },
+      "1000": {
+        "$value": "#080b0c",
+        "$type": "color",
+        "$description": "Sets the 1000 step of the neutral gray ramp."
+      }
+    },
+    "white": {
+      "$value": "#ffffff",
+      "$type": "color",
+      "$description": "Sets the white palette color."
+    },
+    "black": {
+      "$value": "#000000",
+      "$type": "color",
+      "$description": "Sets the black palette color."
+    },
+    "success": {
+      "$value": "#337b32",
+      "$type": "color",
+      "$description": "Sets the success palette color."
+    },
+    "info": {
+      "$value": "#16bdde",
+      "$type": "color",
+      "$description": "Sets the info palette color."
+    },
+    "warning": {
+      "$value": "#f6c40f",
+      "$type": "color",
+      "$description": "Sets the warning palette color."
+    },
+    "error": {
+      "$value": "#bd1919",
+      "$type": "color",
+      "$description": "Sets the error palette color."
+    },
+    "error-dark": {
+      "$value": "#d80f0f",
+      "$type": "color",
+      "$description": "Sets the error dark palette color."
+    }
+  }
+}

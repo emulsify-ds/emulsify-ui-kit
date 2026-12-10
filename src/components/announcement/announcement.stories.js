@@ -86,7 +86,9 @@ export default {
   args: {
     ...widthControls.args,
     ...themeControls.args,
-    theme: 'pilot-light',
+    theme: themeControls.argTypes.theme.options.includes('pilot-light')
+      ? 'pilot-light'
+      : themeControls.args.theme,
     announcement__type,
     announcement__heading,
     announcement__content,

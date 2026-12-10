@@ -1,0 +1,48 @@
+{
+  "radius": {
+    "sm": {
+      "$value": "0.25rem",
+      "$type": "dimension",
+      "$description": "Sets the sm corner radius."
+    },
+    "md": {
+      "$value": "0.625rem",
+      "$type": "dimension",
+      "$description": "Sets the md corner radius."
+    },
+    "lg": {
+      "$value": "1.25rem",
+      "$type": "dimension",
+      "$description": "Sets the lg corner radius."
+    }
+  },
+  "border": {
+    "sm": {
+      "$value": "1px",
+      "$type": "dimension",
+      "$description": "Sets the sm border width."
+    },
+    "md": {
+      "$value": "2px",
+      "$type": "dimension",
+      "$description": "Sets the md border width."
+    },
+    "lg": {
+      "$value": "5px",
+      "$type": "dimension",
+      "$description": "Sets the lg border width."
+    },
+    "focus": {
+      "$value": "2px",
+      "$type": "dimension",
+      "$description": "Sets the focus outline width above the accessibility floor."
+    }
+  },
+  "focus": {
+    "offset": {
+      "$value": "0.125rem",
+      "$type": "dimension",
+      "$description": "Sets the distance between a focus outline and its control."
+    }
+  }
+}

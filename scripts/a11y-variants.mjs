@@ -9,6 +9,7 @@ import { parseArgs } from 'node:util';
 import pa11y from 'pa11y';
 import { launch } from 'puppeteer';
 import projectConfig from '../config/emulsify-core/a11y.config.js';
+import tokens from '../src/base/tokens/tokens.json' with { type: 'json' };
 import { auditStorybookInterface } from './a11y-storybook-interface.mjs';
 
 const corePackage = import.meta.resolve('@emulsify/core/package.json');
@@ -57,7 +58,7 @@ const dialog = {
   visible: true,
 };
 const expanded = '[aria-expanded="true"]';
-const themeNames = ['cast-iron', 'sea-salt', 'blue-plate', 'pilot-light'];
+const themeNames = Object.keys(tokens.themes);
 const footerStory = 'components-footer--footer';
 const footerTextureStories = [
   footerStory,
@@ -185,7 +186,7 @@ const storyStates = {
     })),
     {
       label: 'contained layout with blueprint',
-      args: 'theme:cast-iron;container__style:contained;container__layout:inline;width:wide;container__show_texture:!true;container__texture:blueprint',
+      args: `theme:${tokens.defaultTheme};container__style:contained;container__layout:inline;width:wide;container__show_texture:!true;container__texture:blueprint`,
       expected:
         '[data-component-style="contained"][data-component-layout="inline"][data-component-width="wide"][data-component-texture="blueprint"]',
       texture: true,

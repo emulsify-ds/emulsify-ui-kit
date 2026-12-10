@@ -49,7 +49,7 @@
     gap: space(8);
     justify-items: start;
     margin: 0;
-    font-family: font-family('heading'), system-ui, sans-serif;
+    font-family: font-family('heading');
     font-size: clamp(font-size('display'), 10vw, font-size('uber'));
     font-weight: font-weight('primary-bold');
     line-height: line-height('none');

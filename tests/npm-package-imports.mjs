@@ -103,7 +103,8 @@ export function docStrings(program) {
 }
 
 function fileKind(file) {
-  if (file === 'src/tokens/build-tokens.mjs') return 'tokens';
+  // The build and contrast check run in Node, including their local helpers.
+  if (file.startsWith('src/tokens/')) return 'tokens';
   if (/\.stories\.[^.]+$/.test(file)) return 'story';
   if (/\.docs\.[^.]+$/.test(file)) return 'docs';
   if (/\.(?:test|spec)\.[^.]+$/.test(file)) return 'test';
