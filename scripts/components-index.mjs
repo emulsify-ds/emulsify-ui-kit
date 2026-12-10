@@ -186,8 +186,12 @@ export function generateComponentIndexes(root = process.cwd()) {
           component.includes.push(target.name);
       }
     } else if (file.endsWith('.scss')) {
-      if (!isExample && !basename(file).startsWith('sb-'))
-        styling.styles.push(read(file));
+      if (!isExample && !basename(file).startsWith('sb-')) {
+        styling.styles.push({
+          source: read(file),
+          layer: /-(structure|skin)\.scss$/.exec(file)?.[1],
+        });
+      }
     } else if (
       !/\.(?:stories|docs|test|spec|min|component)\.[^.]+$/.test(file)
     ) {

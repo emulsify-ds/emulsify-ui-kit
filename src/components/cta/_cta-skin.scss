@@ -1,0 +1,71 @@
+// emulsify-skin: The Emulsify UI Kit design for CTA. npm run skin:remove replaces this file with an empty one.
+
+@use '../../base' as *;
+
+@include skin {
+  .cta {
+    @include transition(
+      (color, background-color, border-color),
+      var(--mo-duration)
+    );
+
+    gap: var(--cta-gap, #{space(8)});
+    color: var(--cta-color, var(--clr-link));
+    text-decoration: none;
+    background-color: var(--cta-background-color, transparent);
+
+    &:where(a[href], button:enabled):is(:hover, :focus-visible) {
+      color: var(--cta-color-hover, var(--clr-link-hover));
+    }
+
+    &:disabled {
+      opacity: var(--op-60);
+    }
+
+    &[data-cta-variant='primary'],
+    &[data-cta-variant='secondary'] {
+      padding: var(--cta-padding, #{space(8)} #{space(16)});
+      border-width: var(--bw-sm);
+      border-radius: var(--cta-border-radius, var(--r-sm));
+      font-size: font-size('body');
+      font-weight: font-weight('primary-bold');
+      line-height: line-height('relaxed');
+      text-transform: uppercase;
+    }
+
+    &[data-cta-variant='primary'] {
+      border-color: var(--cta-border-color, transparent);
+      color: var(--cta-color, var(--clr-background));
+      background-color: var(--cta-background-color, var(--clr-link));
+
+      &:where(a[href], button:enabled):is(:hover, :focus-visible) {
+        color: var(--cta-color-hover, var(--clr-background));
+        background-color: var(
+          --cta-background-color-hover,
+          color-mix(in srgb, var(--clr-link), var(--clr-body))
+        );
+      }
+    }
+
+    &[data-cta-variant='secondary'] {
+      border-color: var(--cta-border-color, currentColor);
+
+      &:where(a[href], button:enabled):is(:hover, :focus-visible) {
+        background-color: var(
+          --cta-background-color-hover,
+          color-mix(in srgb, var(--clr-link) 8%, var(--clr-background))
+        );
+      }
+    }
+
+    &[data-cta-variant='link'] .cta__label,
+    &[data-cta-variant='clean']:where(a[href], button:enabled):is(
+        :hover,
+        :focus-visible
+      )
+      .cta__label {
+      text-decoration: underline;
+      text-underline-offset: 0.2em;
+    }
+  }
+}

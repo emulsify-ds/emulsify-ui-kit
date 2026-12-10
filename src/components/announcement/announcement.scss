@@ -1,4 +1,5 @@
 @use '../../base' as *;
+@use '../../base/config';
 
 @include structure {
   .container.container--announcement[data-announcement-type] {
@@ -171,6 +172,20 @@
 
     @media (forced-colors: active) {
       border-width: var(--bw-sm);
+    }
+  }
+}
+
+// Keep this unsplit component’s CTA treatment at its existing layer.
+@if config.$layers {
+  @include skin {
+    .container.container--announcement[data-announcement-type='emergency']
+      .cta[data-cta-variant='primary'] {
+      border-color: revert-layer;
+    }
+
+    .announcement__close > .cta {
+      gap: revert-layer;
     }
   }
 }

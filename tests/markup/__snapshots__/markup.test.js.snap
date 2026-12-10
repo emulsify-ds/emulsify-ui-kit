@@ -6250,7 +6250,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
         id="token-reference-status"
         role="status"
       >
-        245 tokens
+        249 tokens
       </p>
       <ul
         class="sb-token-grid"
@@ -14320,6 +14320,73 @@ exports[`Base/Token Reference TokenReference 1`] = `
         </li>
         <li
           class="sb-token-card"
+          data-token-keywords="--cta-border-color hook adjusts the cta border color. cta"
+        >
+          <button
+            aria-label="Copy --cta-border-color"
+            class="js-copy-trigger sb-copy-trigger"
+            data-usage="var(--cta-border-color)"
+            type="button"
+          >
+            <code
+              class="sb-custom-property-name"
+            >
+              --cta-border-color
+            </code>
+          </button>
+          <strong>
+            Hook
+          </strong>
+          <p>
+            Adjusts the cta border color.
+          </p>
+          <ul>
+            <li>
+              <code>
+                currentColor
+              </code>
+            </li>
+            <li>
+              <code>
+                transparent
+              </code>
+            </li>
+          </ul>
+          <p>
+            Used by cta.
+          </p>
+        </li>
+        <li
+          class="sb-token-card"
+          data-token-keywords="--cta-border-radius hook adjusts the cta border radius. cta"
+        >
+          <button
+            aria-label="Copy --cta-border-radius"
+            class="js-copy-trigger sb-copy-trigger"
+            data-usage="var(--cta-border-radius)"
+            type="button"
+          >
+            <code
+              class="sb-custom-property-name"
+            >
+              --cta-border-radius
+            </code>
+          </button>
+          <strong>
+            Hook
+          </strong>
+          <p>
+            Adjusts the cta border radius.
+          </p>
+          <code>
+            var(--r-sm)
+          </code>
+          <p>
+            Used by cta.
+          </p>
+        </li>
+        <li
+          class="sb-token-card"
           data-token-keywords="--cta-color hook adjusts the cta color. cta"
         >
           <button
@@ -14390,6 +14457,64 @@ exports[`Base/Token Reference TokenReference 1`] = `
               </code>
             </li>
           </ul>
+          <p>
+            Used by cta.
+          </p>
+        </li>
+        <li
+          class="sb-token-card"
+          data-token-keywords="--cta-gap hook adjusts the cta gap. cta"
+        >
+          <button
+            aria-label="Copy --cta-gap"
+            class="js-copy-trigger sb-copy-trigger"
+            data-usage="var(--cta-gap)"
+            type="button"
+          >
+            <code
+              class="sb-custom-property-name"
+            >
+              --cta-gap
+            </code>
+          </button>
+          <strong>
+            Hook
+          </strong>
+          <p>
+            Adjusts the cta gap.
+          </p>
+          <code>
+            #{space(8)}
+          </code>
+          <p>
+            Used by cta.
+          </p>
+        </li>
+        <li
+          class="sb-token-card"
+          data-token-keywords="--cta-padding hook adjusts the cta padding. cta"
+        >
+          <button
+            aria-label="Copy --cta-padding"
+            class="js-copy-trigger sb-copy-trigger"
+            data-usage="var(--cta-padding)"
+            type="button"
+          >
+            <code
+              class="sb-custom-property-name"
+            >
+              --cta-padding
+            </code>
+          </button>
+          <strong>
+            Hook
+          </strong>
+          <p>
+            Adjusts the cta padding.
+          </p>
+          <code>
+            #{space(8)} #{space(16)}
+          </code>
           <p>
             Used by cta.
           </p>

@@ -2946,6 +2946,11 @@
             "color-mix(in srgb, var(--clr-link) 8%, var(--clr-background))",
             "color-mix(in srgb, var(--clr-link), var(--clr-body))"
           ],
+          "--cta-border-color": [
+            "currentColor",
+            "transparent"
+          ],
+          "--cta-border-radius": "var(--r-sm)",
           "--cta-color": [
             "var(--clr-background)",
             "var(--clr-link)"
@@ -2953,7 +2958,19 @@
           "--cta-color-hover": [
             "var(--clr-background)",
             "var(--clr-link-hover)"
-          ]
+          ],
+          "--cta-gap": "#{space(8)}",
+          "--cta-padding": "#{space(8)} #{space(16)}"
+        },
+        "customPropertyLayers": {
+          "--cta-background-color": "skin",
+          "--cta-background-color-hover": "skin",
+          "--cta-border-color": "skin",
+          "--cta-border-radius": "skin",
+          "--cta-color": "skin",
+          "--cta-color-hover": "skin",
+          "--cta-gap": "skin",
+          "--cta-padding": "skin"
         },
         "hooks": [
           "js-cta"

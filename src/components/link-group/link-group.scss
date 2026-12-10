@@ -1,4 +1,5 @@
 @use '../../base' as *;
+@use '../../base/config';
 
 @include structure {
   .link-group__list {
@@ -48,6 +49,15 @@
           var(--link-group-box-background, var(--clr-layer))
         );
       }
+    }
+  }
+}
+
+// Keep this unsplit component’s CTA treatment at its existing layer.
+@if config.$layers {
+  @include skin {
+    [data-link-group-display='boxes'] .link-group__link.cta {
+      background-color: revert-layer;
     }
   }
 }

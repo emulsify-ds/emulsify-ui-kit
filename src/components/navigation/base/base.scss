@@ -1,4 +1,5 @@
 @use '../../../base' as *;
+@use '../../../base/config';
 
 $scroll-control-width: space(40);
 $scroll-surface: var(--base-scroll-control-background, var(--clr-background));
@@ -166,6 +167,21 @@ $scroll-surface: var(--base-scroll-control-background, var(--clr-background));
           visibility: visible;
           opacity: 1;
         }
+      }
+    }
+  }
+}
+
+// Keep this unsplit component’s CTA treatment at its existing layer.
+@if config.$layers {
+  @include skin {
+    .base-menu__scroll-control.cta {
+      opacity: revert-layer;
+      transition: revert-layer;
+
+      @media (forced-colors: active) {
+        color: revert-layer;
+        background-color: revert-layer;
       }
     }
   }

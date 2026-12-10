@@ -269,7 +269,8 @@ function expandSelector(rule) {
 
 function stylesheetStyling(styles, classes, data, declarations, fallbacks) {
   const parser = selectorParser();
-  for (const source of styles) {
+  const hookLayers = new Map();
+  for (const { source, layer } of styles) {
     const root = scss.parse(source);
     root.walkRules((rule) => {
       const selectors = parser.astSync(expandSelector(rule));
@@ -280,8 +281,14 @@ function stylesheetStyling(styles, classes, data, declarations, fallbacks) {
         add(data, attribute, hasLiteral ? [value] : []);
       });
     });
-    stylesheetProperties(root, declarations, fallbacks);
+    const localFallbacks = new Map();
+    stylesheetProperties(root, declarations, localFallbacks);
+    for (const [name, values] of localFallbacks) {
+      add(fallbacks, name, values);
+      if (layer) add(hookLayers, name, [layer]);
+    }
   }
+  return hookLayers;
 }
 
 function cssValue(source) {
@@ -478,7 +485,13 @@ export function extractComponentStyling({
       drivenProperties,
     );
   }
-  stylesheetStyling(styles, classes, data, declarations, fallbacks);
+  const hookLayers = stylesheetStyling(
+    styles,
+    classes,
+    data,
+    declarations,
+    fallbacks,
+  );
   scriptStyling(scripts, recordClass, data, drivenProperties, block);
   const blocks = [block, name, ...sharedClasses].filter(
     (key) => !key.includes('__') && !key.includes('--'),
@@ -496,6 +509,23 @@ export function extractComponentStyling({
     }
   }
 
+  const customProperties = propertyDefaults(
+    docs,
+    declarations,
+    fallbacks,
+    drivenProperties,
+    blocks,
+    sharedStyles,
+  );
+  const customPropertyLayers = Object.fromEntries(
+    Object.keys(customProperties).flatMap((name) => {
+      const layers = hookLayers.get(name);
+      return layers
+        ? [[name, layers.has('structure') ? 'structure' : 'skin']]
+        : [];
+    }),
+  );
+
   return {
     block,
     elements: sorted(elements),
@@ -503,14 +533,10 @@ export function extractComponentStyling({
     dataAttributes: Object.fromEntries(
       sorted(data.keys()).map((name) => [name, sorted(data.get(name))]),
     ),
-    customProperties: propertyDefaults(
-      docs,
-      declarations,
-      fallbacks,
-      drivenProperties,
-      blocks,
-      sharedStyles,
-    ),
+    customProperties,
+    ...(Object.keys(customPropertyLayers).length
+      ? { customPropertyLayers }
+      : {}),
     hooks: sorted(hooks),
     sharedClasses: sorted(sharedClasses),
   };

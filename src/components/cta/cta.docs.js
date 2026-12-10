@@ -103,7 +103,9 @@ Load the behavior shim before the built \`dist/components/cta/cta.js\` script. [
 
 ## Theming
 
-CTA inherits colors from its surrounding \`data-component-theme\`. To customize a particular instance, scope \`--cta-color\`, \`--cta-background-color\`, \`--cta-color-hover\`, and \`--cta-background-color-hover\` on that instance or on its wrapper. Check text, border, and focus contrast after changing these properties.
+CTA inherits colors from its surrounding \`data-component-theme\`. To customize a particular instance, scope \`--cta-color\`, \`--cta-background-color\`, \`--cta-color-hover\`, and \`--cta-background-color-hover\` on that instance or on its wrapper. Use \`--cta-gap\` to space an icon and its label. Use \`--cta-padding\`, \`--cta-border-color\`, and \`--cta-border-radius\` for the primary and secondary styles. Check text, border, and focus contrast after changing these properties.
+
+Structure keeps alignment, the minimum target size, the visible keyboard focus ring, and disclosure visibility.
 
 ${componentStyling('cta')}
 
