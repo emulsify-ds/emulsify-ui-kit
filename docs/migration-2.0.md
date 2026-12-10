@@ -16,6 +16,14 @@ Change Twig includes from `@foundation/...` to `@base/...`. Update the project s
 
 Base leaves page sizing and scrolling to the browser. This removes `height`, `max-width`, `overflow`, `scroll-behavior`, and `scroll-snap-type` from `body`, and removes the `body[data-body-frozen]` rule. Update integrations that relied on these rules. Offcanvas contains wheel and touch scrolling at the dialog and backdrop.
 
+## Cascade layers
+
+Kit CSS now uses the `emulsify.*` cascade layers. Unlayered project CSS overrides normal kit declarations regardless of selector specificity. Layered important declarations outrank unlayered important declarations. Set `$layers: false` in `src/base/_config.scss` and rebuild to emit unlayered CSS.
+
+Review platform and parent theme defaults now that they can take precedence over kit selectors. Place defaults that should yield to kit styles in `emulsify.platform`. Base sets the body font to the body token with system UI and sans-serif fallbacks. Remove integrations' Storybook-only body font overrides to see the same fallback stack as installed themes. [Layer order, compatibility switch, and platform CSS recipe](styling.md#cascade-layers)
+
+The Base stylesheet retains the scoped box sizing from Core's previous build. If a standalone Sass build picked up the old universal border-box reset, add that reset to your project CSS to keep it. Use the Base directory import for the public Sass mixins and functions and the Base stylesheet entry to emit CSS.
+
 ### Storybook
 
 Emulsify Core 4.6.0 applies the project preview's named annotations automatically. If you added your project's `preview.js` to `previewAnnotations` in `extendConfig`, remove that registration so its decorators run once. Keep the exports in `preview.js`. [Core 4.6.0 release notes](https://github.com/emulsify-ds/emulsify-core/blob/v4.6.0/docs/releases/4.6.0.md)

@@ -32,6 +32,7 @@ The global stylesheet establishes a root query container for standalone componen
 | API | Use |
 | --- | --- |
 | `space($px)` | Use the unitless keys 2, 4, 8, 12, 16, 20, 24, 32, 40, 48, 56, 64, 80, 96, and 120. The function returns `var(--space-N, <rem>)` and raises a Sass error for an off-scale key. |
+| `target-size($px)` | Enforce a literal CSS pixel minimum that also scales with the root font. Use `target-size(24)` for `max(24px, 1.5rem)` or `target-size(48)` for `max(48px, 3rem)`. |
 | `breakpoint($breakpoint, $media: false)` | Use `sm` 360, `md` 768, `lg` 1024, `xl` 1280, or `xxl` 1440. The `md-down`, `lg-down`, and `xl-down` queries cap width 0.05rem below their named cutoff. Use `$media: true` for viewport queries. Unknown names raise a Sass error. |
 | `font-size($key)`, `font-family($key)`, `font-weight($key)`, `line-height($key)`, `letter-spacing($key)` | Use the keys from the generated maps. Each function returns the relevant custom property with a resolved fallback. |
 | `fluid-type($min-px, $max-px)` | Return a clamped size between two pixel values, interpolating from the `sm` to the `xl` viewport width. |
@@ -105,6 +106,36 @@ The generated token maps supply spacing, breakpoints, and typography. The global
 
 Keep overflow, fixed sizes, and `position: fixed` off `html`, `:root`, and `body`. Contain modal scroll gestures on the dialog and backdrop as Offcanvas does.
 
+## Cascade layers
+
+Every kit stylesheet declares the same layer order. The order runs from lowest to highest priority for normal declarations.
+
+```css
+@layer emulsify.platform, emulsify.tokens, emulsify.base.structure, emulsify.base.skin,
+  emulsify.components.structure, emulsify.components.skin, emulsify.utilities;
+```
+
+Unlayered project CSS wins over normal kit declarations regardless of selector specificity. Important declarations reverse layer priority. A layered `!important` wins over an unlayered `!important`. Base puts its important focus ring in `emulsify.base.structure` so it survives platform resets. The ring uses `--clr-focus`, `--bw-focus` with a 2px floor, and `--focus-offset`. Set `--focus-style: none` on a control when its wrapper draws the indicator.
+
+The kit leaves `emulsify.platform` empty. Put parent theme or third-party defaults there when the kit should take precedence. To layer an external stylesheet with CSS, declare the order first and import the stylesheet into `emulsify.platform`.
+
+```css
+@layer emulsify.platform, emulsify.tokens, emulsify.base.structure, emulsify.base.skin,
+  emulsify.components.structure, emulsify.components.skin, emulsify.utilities;
+@import url('platform-defaults.css') layer(emulsify.platform);
+```
+
+The Base Sass API supplies `structure($scope: components)`, `skin($scope: components)`, and `layer($name)`. Pass `base` for Base's scope and use `layer(tokens)` or `layer(utilities)` for those shared rules. Keep Sass module loads and mixin definitions outside layer wrappers. Existing components and layout primitives use the structure layer while their styles are still together. Set `$layers: false` in `src/base/_config.scss` and rebuild to emit unlayered CSS in a project that needs the previous cascade behavior.
+
+Base loads the vendored Normalize reset in `emulsify.components.structure` so its type selectors keep their existing precedence alongside component rules. The root query container and global focus treatment live in `emulsify.base.structure`.
+
+Choose **Structure only** from Storybook's **Skin** toolbar to preview without skin layers. Switch to **Emulsify** to restore them. The direct URL uses `?globals=skin:none`. At this stage the switch removes Base's skin, including its body font, surface defaults, plain links, font faces, and keyframes. Layout and accessibility rules remain. Run `npm run a11y -- --skin none` or `npm run test:layout -- --skin none` to check the same preview.
+
+### Platform defaults
+
+- **Emulsify Drupal.** The parent theme's `dist/css/theme/global.css` sets Pager anchors to `inline-block` and 24px minimums. Kit Pager gives them `inline-flex` and 32px minimums. Drupal's Normalize sets a transparent background on CTA anchors and reduces the form submit CTA from 18px to 16px. Load the parent defaults and Normalize in `emulsify.platform` to restore Pager and CTA styles. The native status message and populated View kept their styles in the test page.
+- **Emulsify WordPress.** The parent theme's `theme.json` generates element styles and root spacing. In the test page, those styles underlined a primary CTA and removed a Container's 32px vertical padding where the Container also used WordPress's block layout classes. The `h1` grew from 32px to about 44px and its vertical margins grew from about 21px to 30px. The parent already set heading color and family and the visited link color in the baseline. Layer the generated default element and layout rules in `emulsify.platform` to restore the kit's spacing, heading dimensions, and CTA treatment. The kit then supplies heading color, font family, link colors, and underline thickness. Layering the block library separately produced no further change in the test page.
+
 ## Regenerate tokens
 
 Edit `src/tokens/figma.tokens.json` and run `npm run tokens:build` to update `_maps.scss`, `_custom-properties.scss`, and `tokens.json` in `src/base/tokens/`. [Rebuild tokens in an installed theme](../README.md#rebuild-tokens-in-an-installed-theme)
@@ -123,7 +154,7 @@ npm run storybook-build
 npm run test:parity -- --compare "$parity_dir/before.json.gz" --report "$parity_dir/report.json"
 ```
 
-The check reads `.out` by default. Use `--storybook-dir` for a different build and add `--capture` to save the fresh capture during a comparison. It inspects computed styles under the story root in Components, Layout, and Examples at 1280 × 800 and 320 × 640, in light and dark, with reduced motion. The wide light run also forces hover and focus-visible on each focusable element and inspects that element and its descendants. `--skin none` requests the Storybook Structure only global, which takes effect when Step 85 adds it.
+The check reads `.out` by default. Use `--storybook-dir` for a different build and add `--capture` to save the fresh capture during a comparison. It inspects computed styles under the story root in Components, Layout, and Examples at 1280 × 800 and 320 × 640, in light and dark, with reduced motion. The wide light run also forces hover and focus-visible on each focusable element and inspects that element and its descendants. `--skin none` requests the Storybook Structure only global.
 
 Treat any reported difference as a regression unless the step calls for it. Pass `--allow <file>` to accept specified changes. The file is a JSON array of entries with regular expressions for `story`, `element`, and `property`, and a short `reason`. All three patterns must match a difference. The report still includes allowed changes and their reasons. Add the comparison result and explain each expected change in the PR.
 

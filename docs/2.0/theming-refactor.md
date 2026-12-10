@@ -73,7 +73,7 @@ For each step, build Storybook and capture a computed-style baseline before chan
 The branch names for future steps are planned. Tick the matching item when its step is complete.
 
 - [x] 84 · Parity · `2.0/84-parity`
-- [ ] 85 · Layers · `2.0/85-layers`
+- [x] 85 · Layers · `2.0/85-layers`
 - [ ] 86 · Tokens · `2.0/86-tokens`
 - [ ] 87 · Pilot split · `2.0/87-pilot-split`
 - [ ] 88 · Split wave A · `2.0/88-split-wave-a`
