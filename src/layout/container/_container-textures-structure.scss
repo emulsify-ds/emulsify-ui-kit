@@ -1,0 +1,26 @@
+@use '../../base' as *;
+
+@include structure {
+  @supports (mask-composite: intersect) {
+    @media screen {
+      .container[data-component-texture]:not(
+          [data-component-style='contained']
+        ),
+      .container[data-component-texture][data-component-style='contained']
+        > .container__inner {
+        isolation: isolate;
+        position: relative;
+      }
+    }
+  }
+
+  @media (forced-colors: active) {
+    .container[data-component-texture]:not(
+        [data-component-style='contained']
+      )::before,
+    .container[data-component-texture][data-component-style='contained']
+      > .container__inner::before {
+      display: none;
+    }
+  }
+}

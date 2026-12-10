@@ -1,3 +1,8 @@
-@use 'container/container';
+@use 'container/container-structure';
+@use 'container/container-intro-structure';
+@use 'container/container-textures-structure';
+@use 'container/container-skin';
+@use 'container/container-intro-skin';
+@use 'container/container-textures-skin';
 @use 'grid/grid';
 @use 'placeholder/placeholder';

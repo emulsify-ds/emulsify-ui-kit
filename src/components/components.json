@@ -14382,11 +14382,34 @@
           ]
         },
         "customProperties": {
+          "--container-background-color": [
+            "var(--clr-background)",
+            "var(--clr-layer)"
+          ],
+          "--container-border-color": "var(--clr-border)",
+          "--container-color": "var(--clr-body)",
+          "--container-gap": "#{space(48)}",
+          "--container-padding": [
+            "#{space(16)}",
+            "#{space(40)}"
+          ],
           "--container-texture-color": "var(--clr-texture)",
-          "--content-width": "#{map.get($breakpoints, 'lg', 'min-width')}",
+          "--content-width": "#{$width-content}",
           "--content-width-full": "100%",
-          "--content-width-narrow": "#{map.get($breakpoints, 'md', 'min-width')}",
-          "--content-width-wide": "#{map.get($breakpoints, 'xl', 'min-width')}"
+          "--content-width-narrow": "#{$width-narrow}",
+          "--content-width-wide": "#{$width-wide}"
+        },
+        "customPropertyLayers": {
+          "--container-background-color": "skin",
+          "--container-border-color": "skin",
+          "--container-color": "skin",
+          "--container-gap": "skin",
+          "--container-padding": "skin",
+          "--container-texture-color": "skin",
+          "--content-width": "structure",
+          "--content-width-full": "structure",
+          "--content-width-narrow": "structure",
+          "--content-width-wide": "structure"
         },
         "hooks": [
           "js-container"

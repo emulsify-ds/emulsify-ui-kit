@@ -38,6 +38,7 @@
       --clr-focus: var(--clr-on-error);
 
       border-block-end-color: var(--clr-on-error);
+      color: var(--clr-on-error);
       color-scheme: var(--clr-scheme);
       background-color: var(--clr-error);
 
@@ -176,9 +177,13 @@
   }
 }
 
-// Keep this unsplit component’s CTA treatment at its existing layer.
+// Keep this unsplit component’s surface and CTA treatments at their existing layer.
 @if config.$layers {
   @include skin {
+    .container.container--announcement[data-component-bg='true'][data-announcement-type] {
+      background-color: revert-layer;
+    }
+
     .container.container--announcement[data-announcement-type='emergency']
       .cta[data-cta-variant='primary'] {
       border-color: revert-layer;

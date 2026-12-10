@@ -104,6 +104,8 @@ Register the layout directory as a Twig namespace. In PHP, set \`$context['intro
 
 ## Theming
 
+Without its skin, Container keeps the width limits, alignment, section spacing, and responsive arrangement.
+
 The painted section or contained panel uses \`color-scheme: var(--clr-scheme)\` to match native controls and scrollbars to its variation. Transparent sections inherit the surrounding color scheme.
 
 Pass the theme and its \`light\` or \`dark\` variation to set the local color roles. Without either prop, the container inherits the current roles. Enable \`container__show_background\` to paint the active theme background across the section. The contained style paints the current raised surface on the inner panel and advances its content to the second layer and field roles. \`--container-texture-color\` defaults to \`--clr-texture\`, which uses the primary role at 20% opacity in light and 12% in dark. The wave tile and the Blueprint pattern come from the Emulsify website. [Emulsify website source](https://github.com/emulsify-ds/emulsify-website)

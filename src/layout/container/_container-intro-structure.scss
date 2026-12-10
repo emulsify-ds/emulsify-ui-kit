@@ -1,6 +1,6 @@
 @use '../../base' as *;
 
-@mixin styles {
+@include structure {
   .container[data-component-layout='inline']
     > .container__inner
     > .container__intro {
@@ -16,10 +16,6 @@
     margin-block-end: space(24);
     overflow-wrap: anywhere;
 
-    &:last-child {
-      margin-block: space(24) 0;
-    }
-
     .container[data-align-container-intro='center'] > .container__inner > & {
       text-align: center;
     }
@@ -27,25 +23,14 @@
     .container[data-align-container-intro='right'] > .container__inner > & {
       text-align: right;
     }
-  }
 
-  .container__overline {
-    @include overline;
+    &:last-child {
+      margin-block: space(24) 0;
+    }
   }
 
   .container__heading {
     margin: 0;
-    color: var(--clr-heading);
-  }
-
-  @each $level, $style in (2: 'h2', 3: 'h3', 4: 'h4', 5: 'h5', 6: 'h5') {
-    h#{$level}.container__heading {
-      @include typography($style);
-    }
-  }
-
-  .container__subheading {
-    @include body-l;
   }
 
   .container__text > :first-child {
@@ -61,12 +46,6 @@
     align-items: center;
     justify-self: start;
     min-block-size: target-size(24);
-    color: var(--clr-link);
-    text-decoration: underline;
-
-    &:hover {
-      color: var(--clr-link-hover);
-    }
 
     .container[data-align-container-intro='center']
       > .container__inner

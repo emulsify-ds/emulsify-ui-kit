@@ -1,0 +1,76 @@
+// emulsify-skin: The Emulsify UI Kit design for Container. npm run skin:remove replaces this file with an empty one.
+
+@use '../../base' as *;
+
+$texture-url: '/assets/textures';
+
+@include skin {
+  @supports (mask-composite: intersect) {
+    @media screen {
+      .container[data-component-texture]:not(
+          [data-component-style='contained']
+        )::before,
+      .container[data-component-texture][data-component-style='contained']
+        > .container__inner::before {
+        pointer-events: none;
+        content: '';
+        position: absolute;
+        z-index: -1;
+        inset: 0;
+        background-color: var(--container-texture-color, var(--clr-texture));
+      }
+
+      // Wave tile and blueprint grid from https://github.com/emulsify-ds/emulsify-website.
+      .container[data-component-texture='waves']:not(
+          [data-component-style='contained']
+        )::before,
+      .container[data-component-texture='waves'][data-component-style='contained']
+        > .container__inner::before {
+        mask-image:
+          url('#{$texture-url}/waves.png'),
+          linear-gradient(black, 100%, transparent);
+        mask-repeat: repeat, no-repeat;
+        mask-size:
+          400px,
+          100% 100%;
+        mask-composite: intersect;
+      }
+
+      .container[data-component-texture='blueprint']:not(
+          [data-component-style='contained']
+        )::before,
+      .container[data-component-texture='blueprint'][data-component-style='contained']
+        > .container__inner::before {
+        mask-image:
+          linear-gradient(black, transparent),
+          linear-gradient(to right, black 1px, transparent 1px),
+          linear-gradient(to bottom, black 1px, transparent 1px);
+        mask-repeat: no-repeat, repeat, repeat;
+        mask-size:
+          100% 100%,
+          20px 20px,
+          20px 20px;
+        mask-composite: intersect, add;
+      }
+
+      .container[data-component-texture='dot-grid']:not(
+          [data-component-style='contained']
+        )::before,
+      .container[data-component-texture='dot-grid'][data-component-style='contained']
+        > .container__inner::before {
+        mask-image: url('#{$texture-url}/dot-grid.svg');
+      }
+
+      .container[data-component-texture='contour']:not(
+          [data-component-style='contained']
+        )::before,
+      .container[data-component-texture='contour'][data-component-style='contained']
+        > .container__inner::before {
+        mask-image: url('#{$texture-url}/contour.webp');
+        mask-repeat: no-repeat;
+        mask-position: center;
+        mask-size: cover;
+      }
+    }
+  }
+}

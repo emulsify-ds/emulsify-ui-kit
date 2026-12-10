@@ -1,0 +1,32 @@
+// emulsify-skin: The Emulsify UI Kit design for Container. npm run skin:remove replaces this file with an empty one.
+
+@use '../../base' as *;
+
+@include skin {
+  .container__overline {
+    @include overline;
+  }
+
+  .container__heading {
+    color: var(--clr-heading);
+  }
+
+  @each $level, $style in (2: 'h2', 3: 'h3', 4: 'h4', 5: 'h5', 6: 'h5') {
+    h#{$level}.container__heading {
+      @include typography($style);
+    }
+  }
+
+  .container__subheading {
+    @include body-l;
+  }
+
+  .container__link {
+    color: var(--clr-link);
+    text-decoration: underline;
+
+    &:hover {
+      color: var(--clr-link-hover);
+    }
+  }
+}

@@ -74,7 +74,8 @@ const footerTexture = {
   selector:
     '#storybook-root .footer > .container[data-component-texture="waves"]',
   backdrop: '.footer',
-  layers: ['::before', '::after'],
+  // The gradient belongs to Footer. Container's Waves mask belongs to its skin.
+  layers: skin === 'none' ? ['::after'] : ['::before', '::after'],
 };
 const bannerStory = 'components-banner--banner';
 const bannerTexture =
@@ -1233,14 +1234,15 @@ async function audit(browser, page, baseUrl, { id, theme, state }, signal) {
     const variation = theme ? `[data-component-theme~="${theme}"]` : '';
     const expected = `#storybook-root ${variation}${state.expected}`;
     const rendered = await page.evaluate(
-      (selector, texture, surfaceSelector) => {
+      (selector, texture, surfaceSelector, expectMask) => {
         const container = document.querySelector(selector);
         if (!container || !texture) return Boolean(container);
 
         const surface = document.querySelector(surfaceSelector);
         return (
           surface &&
-          getComputedStyle(surface, '::before').maskImage !== 'none' &&
+          (getComputedStyle(surface, '::before').maskImage !== 'none') ===
+            expectMask &&
           (surface === container ||
             (surface.parentElement === container &&
               getComputedStyle(container, '::before').maskImage === 'none'))
@@ -1249,6 +1251,7 @@ async function audit(browser, page, baseUrl, { id, theme, state }, signal) {
       expected,
       state.texture,
       textureSurface,
+      skin !== 'none',
     );
     if (!rendered) {
       return [
@@ -1327,7 +1330,7 @@ async function audit(browser, page, baseUrl, { id, theme, state }, signal) {
   let findings = issues;
   if (footerTextureStories.includes(id)) {
     findings = await reviewTextureContrast(page, issues, footerTexture);
-  } else if (state?.texture) {
+  } else if (state?.texture && skin !== 'none') {
     findings = await reviewTextureContrast(page, issues);
   }
   if (id === kitchenSinkStory) {
