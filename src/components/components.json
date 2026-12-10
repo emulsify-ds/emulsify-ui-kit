@@ -6681,7 +6681,12 @@
         ],
         "modifiers": [],
         "dataAttributes": {},
-        "customProperties": {},
+        "customProperties": {
+          "--image-color-caption": "var(--clr-body)"
+        },
+        "customPropertyLayers": {
+          "--image-color-caption": "skin"
+        },
         "hooks": [],
         "sharedClasses": []
       }

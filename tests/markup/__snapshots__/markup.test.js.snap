@@ -6250,7 +6250,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
         id="token-reference-status"
         role="status"
       >
-        264 tokens
+        265 tokens
       </p>
       <ul
         class="sb-token-grid"
@@ -15167,6 +15167,35 @@ exports[`Base/Token Reference TokenReference 1`] = `
           </code>
           <p>
             Used by accordion, icon, main.
+          </p>
+        </li>
+        <li
+          class="sb-token-card"
+          data-token-keywords="--image-color-caption hook adjusts the image color caption. image"
+        >
+          <button
+            aria-label="Copy --image-color-caption"
+            class="js-copy-trigger sb-copy-trigger"
+            data-usage="var(--image-color-caption)"
+            type="button"
+          >
+            <code
+              class="sb-custom-property-name"
+            >
+              --image-color-caption
+            </code>
+          </button>
+          <strong>
+            Hook
+          </strong>
+          <p>
+            Adjusts the image color caption.
+          </p>
+          <code>
+            var(--clr-body)
+          </code>
+          <p>
+            Used by image.
           </p>
         </li>
         <li
