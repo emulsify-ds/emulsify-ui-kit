@@ -6250,7 +6250,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
         id="token-reference-status"
         role="status"
       >
-        260 tokens
+        264 tokens
       </p>
       <ul
         class="sb-token-grid"
@@ -14144,6 +14144,122 @@ exports[`Base/Token Reference TokenReference 1`] = `
           </code>
           <p>
             Used by callout.
+          </p>
+        </li>
+        <li
+          class="sb-token-card"
+          data-token-keywords="--code-background-color hook adjusts the code background color. code"
+        >
+          <button
+            aria-label="Copy --code-background-color"
+            class="js-copy-trigger sb-copy-trigger"
+            data-usage="var(--code-background-color)"
+            type="button"
+          >
+            <code
+              class="sb-custom-property-name"
+            >
+              --code-background-color
+            </code>
+          </button>
+          <strong>
+            Hook
+          </strong>
+          <p>
+            Adjusts the code background color.
+          </p>
+          <code>
+            var(--clr-layer)
+          </code>
+          <p>
+            Used by code.
+          </p>
+        </li>
+        <li
+          class="sb-token-card"
+          data-token-keywords="--code-border-color hook adjusts the code border color. code"
+        >
+          <button
+            aria-label="Copy --code-border-color"
+            class="js-copy-trigger sb-copy-trigger"
+            data-usage="var(--code-border-color)"
+            type="button"
+          >
+            <code
+              class="sb-custom-property-name"
+            >
+              --code-border-color
+            </code>
+          </button>
+          <strong>
+            Hook
+          </strong>
+          <p>
+            Adjusts the code border color.
+          </p>
+          <code>
+            var(--clr-border)
+          </code>
+          <p>
+            Used by code.
+          </p>
+        </li>
+        <li
+          class="sb-token-card"
+          data-token-keywords="--code-border-radius hook adjusts the code border radius. code"
+        >
+          <button
+            aria-label="Copy --code-border-radius"
+            class="js-copy-trigger sb-copy-trigger"
+            data-usage="var(--code-border-radius)"
+            type="button"
+          >
+            <code
+              class="sb-custom-property-name"
+            >
+              --code-border-radius
+            </code>
+          </button>
+          <strong>
+            Hook
+          </strong>
+          <p>
+            Adjusts the code border radius.
+          </p>
+          <code>
+            var(--r-sm)
+          </code>
+          <p>
+            Used by code.
+          </p>
+        </li>
+        <li
+          class="sb-token-card"
+          data-token-keywords="--code-color hook adjusts the code color. code"
+        >
+          <button
+            aria-label="Copy --code-color"
+            class="js-copy-trigger sb-copy-trigger"
+            data-usage="var(--code-color)"
+            type="button"
+          >
+            <code
+              class="sb-custom-property-name"
+            >
+              --code-color
+            </code>
+          </button>
+          <strong>
+            Hook
+          </strong>
+          <p>
+            Adjusts the code color.
+          </p>
+          <code>
+            var(--clr-body)
+          </code>
+          <p>
+            Used by code.
           </p>
         </li>
         <li

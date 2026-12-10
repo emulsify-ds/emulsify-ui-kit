@@ -2675,7 +2675,18 @@
           ],
           "data-code-expanded": []
         },
-        "customProperties": {},
+        "customProperties": {
+          "--code-background-color": "var(--clr-layer)",
+          "--code-border-color": "var(--clr-border)",
+          "--code-border-radius": "var(--r-sm)",
+          "--code-color": "var(--clr-body)"
+        },
+        "customPropertyLayers": {
+          "--code-background-color": "skin",
+          "--code-border-color": "skin",
+          "--code-border-radius": "skin",
+          "--code-color": "skin"
+        },
         "hooks": [
           "js-code",
           "js-code__copy",

@@ -6,7 +6,8 @@
     "container",
     "heading",
     "text",
-    "pull-quote"
+    "pull-quote",
+    "code"
   ],
   "legacyHooks": {
     "--accordion-rule-color": "Names the rule between accordion items rather than a single border property.",

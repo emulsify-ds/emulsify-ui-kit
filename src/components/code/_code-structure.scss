@@ -1,0 +1,78 @@
+@use '../../base' as *;
+
+@include structure {
+  .code {
+    min-inline-size: 0;
+    max-inline-size: 100%;
+    margin-block: 0;
+  }
+
+  .code__pre {
+    @include focus;
+
+    overflow: auto;
+    box-sizing: border-box;
+    max-inline-size: 100%;
+
+    // Allow glyph overhang inside the scrollport even without a skin.
+    padding-inline: 1px;
+
+    &:not([data-code-expanded]) {
+      max-block-size: calc(var(--code-max-lines) * 1lh);
+    }
+  }
+
+  .code__source {
+    display: block;
+  }
+
+  .code__toolbar:not([hidden]) {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-end;
+  }
+
+  .code__button:not([hidden]) {
+    @include focus;
+
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    min-inline-size: max(#{target-size(24)}, #{space(32)});
+    min-block-size: max(#{target-size(24)}, #{space(32)});
+
+    &.code__button--toggle {
+      margin-inline-end: auto;
+    }
+
+    &.code__button--copy {
+      order: 1;
+    }
+  }
+
+  .code__copy-icon,
+  .code__copied-icon {
+    --icon-size: #{space(16)};
+  }
+
+  .code__button:not([data-code-copy-state='copied']) .code__copied-icon,
+  .code__button[data-code-copy-state='copied'] .code__copy-icon {
+    display: none;
+  }
+
+  .code__status {
+    opacity: 0;
+
+    &:not(:empty) {
+      opacity: 1;
+    }
+  }
+
+  @media (hover: hover) {
+    .code:where(:has(~ .code), .code ~ .code):not(:hover, :focus-within)
+      .code__button--copy:not([data-code-copy-state]) {
+      opacity: 0;
+    }
+  }
+}

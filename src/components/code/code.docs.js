@@ -98,6 +98,7 @@ Pass the source as plain text. The component escapes it for display. Enqueue the
 
 The foreground and border use the surrounding color roles. The panel paints the current raised surface role.
 Pass an additional class when a particular panel needs local styling.
+Without the skin, structure keeps the keyboard-scrollable sample, height limit, copy feedback, and usable controls.
 
 ${componentStyling('code')}
 
