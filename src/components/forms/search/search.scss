@@ -48,11 +48,11 @@
   .search__input {
     @include form-control;
 
-    min-block-size: space(48);
+    min-block-size: target-size(48);
   }
 
   .search__toggle.cta {
-    min-block-size: space(48);
+    min-block-size: target-size(48);
   }
 
   @media (scripting: enabled) {

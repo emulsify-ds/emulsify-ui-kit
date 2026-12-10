@@ -165,6 +165,13 @@
   }
 }
 
+@include test.describe('target-size()') {
+  @include test.it('uses a literal minimum and scales with the root font') {
+    @include test.assert-equal(base.target-size(24), max(24px, 1.5rem));
+    @include test.assert-equal(base.target-size(48), max(48px, 3rem));
+  }
+}
+
 @include test.describe('Typography') {
   @include test.it('uses the font size property with a token fallback') {
     @include test.assert-equal(

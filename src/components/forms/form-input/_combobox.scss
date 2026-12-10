@@ -103,7 +103,7 @@
     }
 
     @media (pointer: coarse) {
-      min-block-size: space(48);
+      min-block-size: target-size(48);
     }
   }
 
@@ -112,7 +112,7 @@
     box-sizing: border-box;
     min-inline-size: min(space(64), 100%);
     max-inline-size: 100%;
-    min-block-size: space(24);
+    min-block-size: target-size(24);
     padding: space(2) space(4);
     border: 0;
     font: inherit;
@@ -243,7 +243,7 @@
     }
 
     @media (pointer: coarse) {
-      min-block-size: space(48);
+      min-block-size: target-size(48);
     }
   }
 

@@ -7,9 +7,9 @@
     align-items: center;
     justify-content: center;
     box-sizing: border-box;
-    min-inline-size: space(24);
+    min-inline-size: target-size(24);
     max-inline-size: 100%;
-    min-block-size: space(24);
+    min-block-size: target-size(24);
     padding: 0;
     border: 0 solid currentColor;
     font: inherit;

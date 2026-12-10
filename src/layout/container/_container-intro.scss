@@ -60,7 +60,7 @@
     display: inline-grid;
     align-items: center;
     justify-self: start;
-    min-block-size: space(24);
+    min-block-size: target-size(24);
     color: var(--clr-link);
     text-decoration: underline;
 

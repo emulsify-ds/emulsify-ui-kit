@@ -126,9 +126,9 @@
 
     display: inline-flex;
     align-items: center;
-    min-inline-size: space(24);
+    min-inline-size: target-size(24);
     max-inline-size: 100%;
-    min-block-size: space(24);
+    min-block-size: target-size(24);
     padding-block: space(4);
     border-radius: var(--r-sm);
 

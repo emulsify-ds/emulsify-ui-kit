@@ -43,7 +43,7 @@ describe('form-control()', () => {
     assert.match(css, /min-block-size: var\(--space-40, 2\.5rem\)/u);
     assert.match(
       css,
-      /@media \(pointer: coarse\) \{\s*\.field\s*\{\s*min-block-size: var\(--space-48, 3rem\)/u,
+      /@media \(pointer: coarse\) \{\s*\.field\s*\{\s*min-block-size: max\(48px, 3rem\)/u,
     );
     assert.match(
       css,
@@ -57,7 +57,7 @@ describe('form-control()', () => {
     );
     assert.match(
       css,
-      /\.field:focus-visible\s*\{\s*outline: [^;]+ solid var\(--clr-focus\)/u,
+      /\.field:focus-visible\s*\{\s*outline: max\(2px, var\(--bw-focus, 2px\)\)\s+var\(--focus-style, solid\)\s+var\(--clr-focus, currentcolor\) !important;\s*outline-offset: var\(--focus-offset, 0\.125rem\)/u,
     );
   });
 

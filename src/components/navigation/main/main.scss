@@ -45,8 +45,8 @@
     .base-menu__link {
       display: inline-flex;
       align-items: center;
-      min-inline-size: space(24);
-      min-block-size: space(24);
+      min-inline-size: target-size(24);
+      min-block-size: target-size(24);
       color: var(--clr-link);
 
       &[aria-current='page'] {
@@ -155,14 +155,14 @@
   @media (scripting: enabled) {
     .main-nav[data-menu-collapse-on-overflow] {
       // Reserve the same row for the inline links and the compact menu button.
-      min-block-size: space(48);
+      min-block-size: target-size(48);
 
       // A closed compact menu occupies the same row as the inline menu.
       &[data-menu-mode='compact']
         > .main-nav__toggle:is([aria-expanded='false'], [hidden]) {
         display: flex;
         inline-size: max-content;
-        min-block-size: space(48);
+        min-block-size: target-size(48);
         margin-block-end: 0;
       }
 

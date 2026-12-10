@@ -1,4 +1,5 @@
 @use 'sass:map';
+@use 'sass:math';
 @use '../tokens/maps' as *;
 
 @function space($px) {
@@ -7,4 +8,8 @@
   }
 
   @return var(--space-#{$px}, map.get($spacings, $px));
+}
+
+@function target-size($px) {
+  @return max($px * 1px, math.div($px, 16) * 1rem);
 }

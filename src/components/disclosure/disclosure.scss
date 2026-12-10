@@ -8,7 +8,7 @@
     align-items: center;
     inline-size: fit-content;
     max-inline-size: 100%;
-    min-block-size: space(24);
+    min-block-size: target-size(24);
     padding-block: space(4);
     color: var(--clr-link);
     overflow-wrap: anywhere;

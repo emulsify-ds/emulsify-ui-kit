@@ -96,8 +96,8 @@ $stretched-hover: ':has(.teaser__heading-link--stretched:hover)';
 
   .teaser__heading-link {
     display: inline-block;
-    min-inline-size: space(24);
-    min-block-size: space(24);
+    min-inline-size: target-size(24);
+    min-block-size: target-size(24);
     color: inherit;
     text-decoration: none;
 
@@ -192,9 +192,9 @@ $stretched-hover: ':has(.teaser__heading-link--stretched:hover)';
     display: inline-flex;
     gap: space(4);
     align-items: center;
-    min-inline-size: space(24);
+    min-inline-size: target-size(24);
     max-inline-size: 100%;
-    min-block-size: space(24);
+    min-block-size: target-size(24);
   }
 
   .teaser:has(.teaser__heading-link--stretched) {
@@ -222,7 +222,7 @@ $stretched-hover: ':has(.teaser__heading-link--stretched:hover)';
 
     &:focus-visible {
       // The containing card draws the focus outline.
-      outline: none !important;
+      --focus-style: none;
     }
   }
 

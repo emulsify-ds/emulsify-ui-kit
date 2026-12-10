@@ -12,7 +12,7 @@
     inset-inline-start: space(8);
     display: flex;
     align-items: center;
-    min-block-size: space(24);
+    min-block-size: target-size(24);
     padding: space(4) space(8);
     background-color: var(--clr-background);
 

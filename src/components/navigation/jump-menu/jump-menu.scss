@@ -87,7 +87,7 @@ $available-height: calc(
     display: flex;
     align-items: center;
     box-sizing: border-box;
-    min-inline-size: space(24);
+    min-inline-size: target-size(24);
     min-block-size: space(40);
     padding: space(8) space(12);
     border-radius: var(--r-sm);
@@ -140,7 +140,7 @@ $available-height: calc(
 
   [data-jump-menu-section-target]:focus-visible {
     // Replace the Base outline with the local marker below.
-    outline: none !important;
+    --focus-style: none;
 
     &::after {
       pointer-events: none;

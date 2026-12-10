@@ -10,7 +10,7 @@
   ) {
     @include form-control;
 
-    min-block-size: space(48);
+    min-block-size: target-size(48);
     padding-block: space(2);
     font-variant-numeric: tabular-nums;
 

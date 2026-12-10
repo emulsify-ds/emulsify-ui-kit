@@ -15,8 +15,8 @@
 
     > a {
       display: inline-block;
-      min-inline-size: space(24);
-      min-block-size: space(24);
+      min-inline-size: target-size(24);
+      min-block-size: target-size(24);
       color: var(--clr-heading);
       text-decoration-color: color-mix(in srgb, currentcolor 45%, transparent);
 
@@ -71,7 +71,7 @@
     flex: auto;
     align-items: center;
     box-sizing: border-box;
-    min-inline-size: space(24);
+    min-inline-size: target-size(24);
     min-block-size: space(40);
     padding: space(8) space(12);
     border-radius: var(--r-sm);

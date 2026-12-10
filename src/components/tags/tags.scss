@@ -20,8 +20,8 @@
 
     display: inline-flex;
     align-items: center;
-    min-inline-size: space(24);
-    min-block-size: space(24);
+    min-inline-size: target-size(24);
+    min-block-size: target-size(24);
     padding: space(4) space(12);
     border: var(--bw-sm) solid var(--tags-border-color, var(--clr-link));
     border-radius: space(24);

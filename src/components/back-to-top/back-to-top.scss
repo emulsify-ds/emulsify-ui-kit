@@ -19,7 +19,7 @@
     place-items: center;
     box-sizing: border-box;
     inline-size: space(48);
-    min-block-size: space(48);
+    min-block-size: target-size(48);
     margin-block-start: space(24);
     margin-inline-start: auto;
     border: var(--bw-sm) solid var(--clr-border);

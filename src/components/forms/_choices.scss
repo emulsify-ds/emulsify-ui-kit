@@ -213,8 +213,7 @@
       @include focus-styles;
 
       > input:focus-visible {
-        // stylelint-disable-next-line declaration-no-important -- The shared focus outline uses !important.
-        outline: none !important;
+        --focus-style: none;
       }
     }
   }

@@ -117,7 +117,7 @@
         }
 
         @media (pointer: coarse) {
-          min-block-size: space(48);
+          min-block-size: target-size(48);
         }
 
         @media (forced-colors: active) {

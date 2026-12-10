@@ -28,7 +28,7 @@
 
   .tabs__tab.cta {
     box-sizing: border-box;
-    min-block-size: space(48);
+    min-block-size: target-size(48);
     padding: space(8) space(12);
     border-block-end: space(4) solid transparent;
     border-radius: var(--r-sm) var(--r-sm) 0 0;

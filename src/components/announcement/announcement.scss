@@ -150,8 +150,8 @@
     grid-area: 1 / -2;
 
     // Keep the dismiss target's space while the button awaits enhancement.
-    min-inline-size: space(48);
-    min-block-size: space(48);
+    min-inline-size: target-size(48);
+    min-block-size: target-size(48);
 
     @include breakpoint('md') {
       margin-inline-start: space(16);
@@ -163,7 +163,7 @@
 
     gap: 0;
     inline-size: space(48);
-    min-block-size: space(48);
+    min-block-size: target-size(48);
 
     &[hidden] {
       display: none;

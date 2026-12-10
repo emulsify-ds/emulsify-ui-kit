@@ -57,8 +57,8 @@
     display: inline-flex;
     align-items: center;
     justify-self: start;
-    min-inline-size: space(24);
-    min-block-size: space(24);
+    min-inline-size: target-size(24);
+    min-block-size: target-size(24);
   }
 
   // Override the library's background-detected theme with the component's roles.
@@ -109,8 +109,8 @@
     }
 
     .waveform-ctrl {
-      min-inline-size: space(24);
-      min-block-size: space(24);
+      min-inline-size: target-size(24);
+      min-block-size: target-size(24);
       padding: space(4);
       border-radius: var(--r-sm);
 
@@ -125,7 +125,7 @@
 
     .waveform-volume-slider {
       inline-size: space(64);
-      min-block-size: space(24);
+      min-block-size: target-size(24);
     }
 
     .waveform-loading {

@@ -34,7 +34,7 @@
 
     > .js-forms__range {
       flex: 1;
-      min-inline-size: space(24);
+      min-inline-size: target-size(24);
     }
   }
 
@@ -51,7 +51,7 @@
     box-sizing: border-box;
     inline-size: 100%;
     max-inline-size: 100%;
-    min-block-size: space(48);
+    min-block-size: target-size(48);
     margin: 0;
     font: inherit;
     font-size: max(1rem, 1em);
@@ -133,7 +133,7 @@
     box-sizing: border-box;
     inline-size: 100%;
     max-inline-size: 100%;
-    min-block-size: space(48);
+    min-block-size: target-size(48);
     padding: space(8);
     border: var(--bw-md) dashed var(--forms-control-border, var(--clr-border));
     border-radius: var(--r-md);
@@ -169,7 +169,7 @@
       @include transition((background-color, color, scale));
 
       cursor: pointer;
-      min-block-size: space(48);
+      min-block-size: target-size(48);
       margin-inline-end: space(8);
       padding: space(8) space(16);
       border: var(--bw-sm) solid currentcolor;

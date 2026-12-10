@@ -178,7 +178,7 @@
       :is(input, textarea, select):focus-within,
       :is(input, textarea, select):is([aria-invalid='true'], :user-invalid) {
         // The outline encloses the label and control together.
-        outline: none !important;
+        --focus-style: none;
       }
     }
   }
