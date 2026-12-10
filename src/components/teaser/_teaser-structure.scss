@@ -1,0 +1,491 @@
+@use '../../base' as *;
+
+$plain-media: ".teaser__media[data-teaser-media='plain-image']";
+$stretched-hover: ':has(.teaser__heading-link--stretched:hover)';
+
+@mixin fill-media-column {
+  // Size the photo to the copy without stretching its intrinsic aspect ratio.
+  > picture,
+  > picture > .teaser__image,
+  > .teaser__image {
+    block-size: 100%;
+  }
+}
+
+@include structure {
+  // Follow the nearest explicit direction, including nested LTR inside RTL.
+  // The Storybook CSS build lowers :dir() to language selectors.
+  :where([dir='rtl' i]) {
+    --local-teaser-inline-sign: -1;
+    --local-teaser-inline-start: right;
+    --local-teaser-inline-end: left;
+  }
+
+  :where([dir='ltr' i]) {
+    --local-teaser-inline-sign: 1;
+    --local-teaser-inline-start: left;
+    --local-teaser-inline-end: right;
+  }
+
+  .teaser {
+    container-type: inline-size;
+    display: grid;
+    overflow-wrap: anywhere;
+  }
+
+  .slider__slide > .teaser {
+    // Keep browser font overhang inside the scrollport at a fractional snap point.
+    padding-inline: 1px;
+  }
+
+  .teaser__inner {
+    // Spotlight subtracts this gap when it overlaps the media.
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--teaser-gap, #{space(20)});
+    align-content: start;
+  }
+
+  .teaser__image {
+    display: block;
+    aspect-ratio: var(--teaser-media-ratio, 16 / 9);
+    inline-size: 100%;
+    block-size: auto;
+    object-fit: cover;
+
+    [data-teaser-media-shape='portrait'] & {
+      --teaser-media-ratio: 3 / 4;
+    }
+
+    [data-teaser-media-shape='square'] &,
+    [data-teaser-media-shape='circle'] & {
+      --teaser-media-ratio: 1;
+    }
+
+    [data-teaser-preset='publication'] & {
+      object-fit: contain;
+    }
+  }
+
+  .teaser__media[data-teaser-media='plain-image'] > picture {
+    display: block;
+  }
+
+  .teaser__content {
+    display: flex;
+    flex-direction: column;
+    gap: space(12);
+    min-inline-size: 0;
+
+    > :has(+ .teaser__actions) {
+      margin-block-end: calc(#{space(20)} - #{space(12)});
+    }
+  }
+
+  .teaser__heading-link {
+    display: inline-block;
+    min-inline-size: target-size(24);
+    min-block-size: target-size(24);
+  }
+
+  .teaser__overline,
+  .teaser__subheading,
+  .teaser__summary,
+  .teaser__meta,
+  .teaser__meta dd,
+  .teaser__display-url {
+    margin: 0;
+  }
+
+  .teaser__meta {
+    display: grid;
+  }
+
+  .teaser__meta-item,
+  .teaser__labels {
+    display: flex;
+    flex-wrap: wrap;
+  }
+
+  .teaser__actions {
+    display: grid;
+    gap: space(12);
+    justify-items: start;
+  }
+
+  .teaser__meta-icon,
+  .teaser__link-icon,
+  .teaser__file-icon {
+    --icon-size: #{space(16)};
+  }
+
+  .teaser__links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: space(8) space(16);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+
+    > li {
+      min-inline-size: 0;
+      max-inline-size: 100%;
+    }
+  }
+
+  .teaser__file,
+  .teaser__link {
+    display: inline-flex;
+    gap: space(4);
+    align-items: center;
+    min-inline-size: target-size(24);
+    max-inline-size: 100%;
+    min-block-size: target-size(24);
+  }
+
+  .teaser:has(.teaser__heading-link--stretched) {
+    position: relative;
+
+    &:has(.teaser__heading-link--stretched:focus-visible) {
+      @include focus-styles;
+    }
+
+    // A composed teaser may have a platform-supplied control above the card link.
+    :where(a:not(.teaser__heading-link--stretched), button) {
+      position: relative;
+      z-index: 2;
+    }
+  }
+
+  .teaser__heading-link--stretched {
+    &::after {
+      content: '';
+      position: absolute;
+      z-index: 1;
+      inset: 0;
+      inset-block-start: var(--local-teaser-link-start, 0);
+    }
+
+    &:focus-visible {
+      // The containing card draws the focus outline.
+      --focus-style: none;
+    }
+  }
+
+  .teaser__heading-arrow {
+    rotate: calc(90deg - 90deg * var(--local-teaser-inline-sign, 1));
+  }
+
+  .teaser[data-teaser-style='minimal'] {
+    .teaser__overline {
+      display: flex;
+      align-items: center;
+    }
+
+    &[data-teaser-preset='result'] > .teaser__inner {
+      padding-block-end: var(--teaser-padding, #{space(24)});
+    }
+  }
+
+  .teaser[data-teaser-style='framed'] {
+    // Keep the media bleed in step with the panel padding.
+    --local-teaser-mat-inset: calc(#{space(8)} + var(--bw-sm));
+    --local-teaser-frame-bleed: calc(
+      var(--local-teaser-mat-inset) - var(--teaser-padding, #{space(24)})
+    );
+
+    > .teaser__inner {
+      padding: var(--teaser-padding, #{space(24)});
+    }
+
+    &:not(
+        [data-teaser-media-shape='portrait'],
+        [data-teaser-media-shape='circle']
+      )
+      #{$plain-media} {
+      margin-block-start: var(--local-teaser-frame-bleed);
+      margin-inline: var(--local-teaser-frame-bleed);
+    }
+  }
+
+  .teaser[data-teaser-style='card'] {
+    > .teaser__inner {
+      overflow: clip;
+      gap: var(--teaser-gap, 0);
+      align-content: stretch;
+      margin-block: 0;
+
+      &:has(> .teaser__media) {
+        grid-template-rows: auto 1fr;
+      }
+    }
+
+    .teaser__content {
+      padding: var(--teaser-padding, #{space(24)});
+    }
+
+    .teaser__actions {
+      margin-block-start: auto;
+    }
+
+    &[data-teaser-media-shape='circle'] #{$plain-media} {
+      padding-block-start: space(32);
+      padding-inline: var(--teaser-padding, #{space(24)});
+    }
+  }
+
+  .teaser[data-teaser-style='postcard'] {
+    > .teaser__inner {
+      overflow: clip;
+      gap: var(--teaser-gap, 0);
+    }
+
+    .teaser__content {
+      padding: var(--teaser-padding, #{space(24)});
+      padding-block-start: var(--teaser-padding, #{space(8)});
+    }
+
+    > .teaser__inner:not(:has(> .teaser__media)) {
+      align-content: end;
+      min-block-size: 20rem;
+    }
+
+    &[data-teaser-media-shape='circle'] #{$plain-media} {
+      padding-block-start: var(--teaser-padding, #{space(24)});
+      padding-inline: var(--teaser-padding, #{space(24)});
+    }
+  }
+
+  .teaser[data-teaser-style='spotlight'] {
+    #{$plain-media} {
+      overflow: clip;
+    }
+
+    .teaser__content {
+      margin-block: calc(
+          var(--local-teaser-panel-start, 0px) - var(
+              --local-teaser-panel-lift,
+              0px
+            )
+        )
+        calc(
+          var(--local-teaser-panel-end, 0px) +
+            var(--local-teaser-panel-lift, 0px)
+        );
+      padding: var(--teaser-padding, #{space(24)});
+      padding-block-start: var(
+        --local-teaser-panel-padding-start,
+        var(--teaser-padding, #{space(20)})
+      );
+
+      // Keep copy readable over the overlap with the media.
+      color: CanvasText;
+      color-scheme: var(--clr-scheme);
+      background-color: Canvas;
+    }
+
+    &:not(
+        [data-teaser-preset='publication'],
+        [data-teaser-media-shape='circle']
+      )
+      #{$plain-media}
+      + .teaser__content {
+      --local-teaser-panel-start: calc(
+        0px - var(--teaser-gap, #{space(20)}) - #{space(56)}
+      );
+
+      margin-inline-start: space(20);
+    }
+
+    &[data-teaser-media-shape='circle']:not(
+        [data-teaser-preset='publication']
+      ) {
+      #{$plain-media} {
+        // The portrait sits above the panel, while the link stays above both.
+        z-index: 0;
+        overflow: visible;
+        margin-inline: var(--teaser-padding, #{space(24)});
+      }
+
+      #{$plain-media} + .teaser__content {
+        --local-teaser-panel-start: calc(
+          0px - var(--teaser-gap, #{space(20)}) - #{space(56)}
+        );
+        --local-teaser-panel-padding-start: calc(
+          #{space(56)} + var(--teaser-padding, #{space(20)})
+        );
+      }
+    }
+  }
+
+  // Measure the teaser before the treatment's inset padding is applied.
+  @container (inline-size >= 40rem) {
+    .teaser[data-teaser-layout='inline']
+      > .teaser__inner:has(> .teaser__media) {
+      --local-teaser-media-track: minmax(0, 2fr);
+      --local-teaser-copy-track: minmax(0, 3fr);
+
+      grid-template: 'media content' auto / var(--local-teaser-media-track) var(
+          --local-teaser-copy-track
+        );
+      align-items: center;
+
+      > .teaser__media {
+        grid-area: media;
+      }
+
+      > .teaser__content {
+        grid-area: content;
+      }
+    }
+
+    .teaser[data-teaser-layout='inline'][data-teaser-media-alignment='right']
+      > .teaser__inner:has(> .teaser__media) {
+      grid-template: 'content media' auto / var(--local-teaser-copy-track) var(
+          --local-teaser-media-track
+        );
+    }
+
+    .teaser[data-teaser-style='minimal'][data-teaser-layout='inline']
+      > .teaser__inner {
+      gap: var(--teaser-gap, #{space(24)});
+      padding-block-end: var(--teaser-padding, #{space(24)});
+
+      &:has(> .teaser__media) {
+        --local-teaser-media-track: minmax(0, 1fr);
+        --local-teaser-copy-track: minmax(0, 2fr);
+
+        align-items: start;
+      }
+    }
+
+    .teaser[data-teaser-style='framed'][data-teaser-layout='inline'] {
+      > .teaser__inner {
+        gap: var(--teaser-gap, #{space(24)});
+      }
+
+      &:not(
+          [data-teaser-media-shape='portrait'],
+          [data-teaser-media-shape='circle']
+        )
+        #{$plain-media} {
+        @include fill-media-column;
+
+        align-self: stretch;
+        margin-block: var(--local-teaser-frame-bleed);
+        margin-inline: var(--local-teaser-frame-bleed) 0;
+      }
+
+      &[data-teaser-media-alignment='right']:not(
+          [data-teaser-media-shape='portrait'],
+          [data-teaser-media-shape='circle']
+        )
+        #{$plain-media} {
+        margin-inline: 0 var(--local-teaser-frame-bleed);
+      }
+    }
+
+    .teaser[data-teaser-style='card'][data-teaser-layout='inline'] {
+      > .teaser__inner:has(> .teaser__media) {
+        align-items: stretch;
+      }
+
+      &:not(
+          [data-teaser-preset='publication'],
+          [data-teaser-media-shape='circle']
+        )
+        #{$plain-media} {
+        @include fill-media-column;
+      }
+
+      &[data-teaser-preset='publication'] .teaser__media {
+        align-self: center;
+      }
+
+      &[data-teaser-media-shape='circle'] #{$plain-media} {
+        display: grid;
+        place-items: center;
+        padding: var(--teaser-padding, #{space(24)});
+      }
+    }
+
+    .teaser[data-teaser-style='postcard'][data-teaser-layout='inline'] {
+      > .teaser__inner:has(> .teaser__media) {
+        --local-teaser-media-track: minmax(0, 1fr);
+        --local-teaser-copy-track: minmax(0, 1fr);
+
+        align-items: end;
+
+        > .teaser__content {
+          padding-block-start: var(--teaser-padding, #{space(24)});
+        }
+      }
+
+      &:not(
+        [data-teaser-preset='publication'],
+        [data-teaser-media-shape='circle']
+      ) {
+        #{$plain-media} {
+          @include fill-media-column;
+
+          align-self: stretch;
+        }
+      }
+
+      &[data-teaser-media-shape='circle'] #{$plain-media} {
+        align-self: center;
+        padding-block: var(--teaser-padding, #{space(24)});
+      }
+    }
+
+    .teaser[data-teaser-style='spotlight'][data-teaser-layout='inline'] {
+      &:not(
+          [data-teaser-preset='publication'],
+          [data-teaser-media-shape='circle']
+        )
+        > .teaser__inner:has(> #{$plain-media}) {
+        --local-teaser-panel-end: #{space(32)};
+
+        grid-template: auto / minmax(0, 3fr) space(56) minmax(0, 2fr);
+        gap: 0;
+
+        > #{$plain-media} {
+          @include fill-media-column;
+
+          grid-area: 1 / 1 / 2 / 3;
+          align-self: stretch;
+
+          + .teaser__content {
+            --local-teaser-panel-start: #{space(32)};
+
+            grid-area: 1 / 2 / 2 / 4;
+            margin-inline-start: 0;
+          }
+        }
+      }
+
+      &[data-teaser-media-alignment='right']:not(
+          [data-teaser-preset='publication'],
+          [data-teaser-media-shape='circle']
+        )
+        > .teaser__inner:has(> #{$plain-media}) {
+        grid-template-columns: minmax(0, 2fr) space(56) minmax(0, 3fr);
+
+        > #{$plain-media} {
+          grid-area: 1 / 2 / 2 / 4;
+
+          + .teaser__content {
+            grid-area: 1 / 1 / 2 / 3;
+          }
+        }
+      }
+
+      &[data-teaser-media-shape='circle']:not(
+          [data-teaser-preset='publication']
+        )
+        > .teaser__inner:has(> #{$plain-media}) {
+        grid-template: 'media' auto 'content' auto / minmax(0, 1fr);
+      }
+    }
+  }
+}

@@ -107,7 +107,14 @@ export function componentStyling(name, group = 'components') {
   }
   for (const [property, defaults] of Object.entries(styling.customProperties)) {
     const value = [defaults].flat().map(tableCode).join(', ');
-    lines.push(`| Custom property | ${tableCode(property)} | ${value} |`);
+    const layer = styling.customPropertyLayers?.[property];
+    const kind =
+      layer === 'structure'
+        ? 'Structure hook'
+        : layer === 'skin'
+          ? 'Skin hook'
+          : 'Custom property';
+    lines.push(`| ${kind} | ${tableCode(property)} | ${value} |`);
   }
   for (const hook of styling.hooks) {
     lines.push(`| Behavior hook | ${tableCode(`.${hook}`)} | |`);

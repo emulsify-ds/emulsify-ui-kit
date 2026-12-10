@@ -131,6 +131,24 @@ test('new components meet the contract after replacing scaffold placeholders', a
       assert.equal(entry.path, `src/components/${componentPath}`);
       assert.equal(entry.group, group);
       assert.deepEqual(entry.includes, parent === 'navigation' ? ['base'] : []);
+      const stylesheet = (file) =>
+        readFileSync(join(componentDirectory, file), 'utf8');
+      const baseImport = `@use '${parent ? '../../..' : '../..'}/base' as *;`;
+      assert.equal(
+        stylesheet(`${component}.scss`),
+        `@use '${component}-structure';\n@use '${component}-skin';\n`,
+      );
+      assert.ok(
+        stylesheet(`_${component}-structure.scss`).startsWith(
+          `${baseImport}\n\n@include structure {\n`,
+        ),
+      );
+      const header = `// emulsify-skin: The Emulsify UI Kit design for ${entry.title}. npm run skin:remove replaces this file with an empty one.`;
+      assert.ok(
+        stylesheet(`_${component}-skin.scss`).startsWith(
+          `${header}\n\n${baseImport}\n\n@include skin {\n`,
+        ),
+      );
       const manifest = JSON.parse(
         readFileSync(join(cwd, 'system.emulsify.json'), 'utf8'),
       );

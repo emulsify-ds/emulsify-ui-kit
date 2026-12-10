@@ -25,6 +25,7 @@ Install the kit with Emulsify CLI 2.5.1 or later. [Installation commands](README
 | `npm run components:index` | Regenerate the full and compact component indexes. |
 | `npm run a11y` | Build Storybook, verify the sidebar order, and audit stories, light and dark variants, and contrast in the manager and Docs. |
 | `npm run test:layout` | Check the built Storybook in Chromium for layout shift, browser errors and warnings, failed local requests, cross-origin requests, and overflow at 320 CSS pixels. |
+| `npm run skin:remove -- --dry-run` | List the Emulsify skin partials and bundled assets that removal would touch. [Skin workflow](docs/styling.md#splitting-a-component) |
 | `npm run tokens:build` | Build Base tokens and theme metadata from the DTCG source. |
 | `npm run tokens:check` | Check text, borders, and focus contrast in every generated theme variation. |
 | `npm run new:component -- <name>` | Scaffold a component, its render test, and its manifest entry. See the [scaffold options](docs/component-contract.md#refining-a-component). |

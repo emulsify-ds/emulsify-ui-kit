@@ -6250,7 +6250,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
         id="token-reference-status"
         role="status"
       >
-        245 tokens
+        258 tokens
       </p>
       <ul
         class="sb-token-grid"
@@ -13521,6 +13521,64 @@ exports[`Base/Token Reference TokenReference 1`] = `
         </li>
         <li
           class="sb-token-card"
+          data-token-keywords="--accordion-gap hook adjusts the accordion gap. accordion"
+        >
+          <button
+            aria-label="Copy --accordion-gap"
+            class="js-copy-trigger sb-copy-trigger"
+            data-usage="var(--accordion-gap)"
+            type="button"
+          >
+            <code
+              class="sb-custom-property-name"
+            >
+              --accordion-gap
+            </code>
+          </button>
+          <strong>
+            Hook
+          </strong>
+          <p>
+            Adjusts the accordion gap.
+          </p>
+          <code>
+            #{space(24)}
+          </code>
+          <p>
+            Used by accordion.
+          </p>
+        </li>
+        <li
+          class="sb-token-card"
+          data-token-keywords="--accordion-padding-block hook adjusts the accordion padding block. accordion"
+        >
+          <button
+            aria-label="Copy --accordion-padding-block"
+            class="js-copy-trigger sb-copy-trigger"
+            data-usage="var(--accordion-padding-block)"
+            type="button"
+          >
+            <code
+              class="sb-custom-property-name"
+            >
+              --accordion-padding-block
+            </code>
+          </button>
+          <strong>
+            Hook
+          </strong>
+          <p>
+            Adjusts the accordion padding block.
+          </p>
+          <code>
+            #{space(20)}
+          </code>
+          <p>
+            Used by accordion.
+          </p>
+        </li>
+        <li
+          class="sb-token-card"
           data-token-keywords="--accordion-rule-color hook adjusts the accordion rule color. accordion"
         >
           <button
@@ -13542,7 +13600,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
             Adjusts the accordion rule color.
           </p>
           <code>
-            color-mix(in srgb, var(--clr-primary) 25%, transparent)
+            var(--local-accordion-rule-color, #{$rule-color})
           </code>
           <p>
             Used by accordion.
@@ -14090,6 +14148,169 @@ exports[`Base/Token Reference TokenReference 1`] = `
         </li>
         <li
           class="sb-token-card"
+          data-token-keywords="--container-background-color hook adjusts the container background color. container"
+        >
+          <button
+            aria-label="Copy --container-background-color"
+            class="js-copy-trigger sb-copy-trigger"
+            data-usage="var(--container-background-color)"
+            type="button"
+          >
+            <code
+              class="sb-custom-property-name"
+            >
+              --container-background-color
+            </code>
+          </button>
+          <strong>
+            Hook
+          </strong>
+          <p>
+            Adjusts the container background color.
+          </p>
+          <ul>
+            <li>
+              <code>
+                var(--clr-background)
+              </code>
+            </li>
+            <li>
+              <code>
+                var(--clr-layer)
+              </code>
+            </li>
+          </ul>
+          <p>
+            Used by container.
+          </p>
+        </li>
+        <li
+          class="sb-token-card"
+          data-token-keywords="--container-border-color hook adjusts the container border color. container"
+        >
+          <button
+            aria-label="Copy --container-border-color"
+            class="js-copy-trigger sb-copy-trigger"
+            data-usage="var(--container-border-color)"
+            type="button"
+          >
+            <code
+              class="sb-custom-property-name"
+            >
+              --container-border-color
+            </code>
+          </button>
+          <strong>
+            Hook
+          </strong>
+          <p>
+            Adjusts the container border color.
+          </p>
+          <code>
+            var(--clr-border)
+          </code>
+          <p>
+            Used by container.
+          </p>
+        </li>
+        <li
+          class="sb-token-card"
+          data-token-keywords="--container-color hook adjusts the container color. container"
+        >
+          <button
+            aria-label="Copy --container-color"
+            class="js-copy-trigger sb-copy-trigger"
+            data-usage="var(--container-color)"
+            type="button"
+          >
+            <code
+              class="sb-custom-property-name"
+            >
+              --container-color
+            </code>
+          </button>
+          <strong>
+            Hook
+          </strong>
+          <p>
+            Adjusts the container color.
+          </p>
+          <code>
+            var(--clr-body)
+          </code>
+          <p>
+            Used by container.
+          </p>
+        </li>
+        <li
+          class="sb-token-card"
+          data-token-keywords="--container-gap hook adjusts the container gap. container"
+        >
+          <button
+            aria-label="Copy --container-gap"
+            class="js-copy-trigger sb-copy-trigger"
+            data-usage="var(--container-gap)"
+            type="button"
+          >
+            <code
+              class="sb-custom-property-name"
+            >
+              --container-gap
+            </code>
+          </button>
+          <strong>
+            Hook
+          </strong>
+          <p>
+            Adjusts the container gap.
+          </p>
+          <code>
+            #{space(48)}
+          </code>
+          <p>
+            Used by container.
+          </p>
+        </li>
+        <li
+          class="sb-token-card"
+          data-token-keywords="--container-padding hook adjusts the container padding. container"
+        >
+          <button
+            aria-label="Copy --container-padding"
+            class="js-copy-trigger sb-copy-trigger"
+            data-usage="var(--container-padding)"
+            type="button"
+          >
+            <code
+              class="sb-custom-property-name"
+            >
+              --container-padding
+            </code>
+          </button>
+          <strong>
+            Hook
+          </strong>
+          <p>
+            Adjusts the container padding.
+          </p>
+          <ul>
+            <li>
+              <code>
+                #{space(16)}
+              </code>
+            </li>
+            <li>
+              <code>
+                #{space(40)}
+              </code>
+            </li>
+          </ul>
+          <p>
+            Used by container.
+          </p>
+        </li>
+        <li
+          class="sb-token-card"
           data-token-keywords="--container-texture-color hook adjusts the container texture color. banner container"
         >
           <button
@@ -14149,7 +14370,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
             Adjusts the content width.
           </p>
           <code>
-            #{map.get($breakpoints, 'lg', 'min-width')}
+            #{$width-content}
           </code>
           <p>
             Used by container, jump-menu, offcanvas.
@@ -14207,7 +14428,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
             Adjusts the content width narrow.
           </p>
           <code>
-            #{map.get($breakpoints, 'md', 'min-width')}
+            #{$width-narrow}
           </code>
           <p>
             Used by container, jump-menu, offcanvas.
@@ -14236,7 +14457,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
             Adjusts the content width wide.
           </p>
           <code>
-            #{map.get($breakpoints, 'xl', 'min-width')}
+            #{$width-wide}
           </code>
           <p>
             Used by container, gallery, jump-menu, offcanvas.
@@ -14320,6 +14541,73 @@ exports[`Base/Token Reference TokenReference 1`] = `
         </li>
         <li
           class="sb-token-card"
+          data-token-keywords="--cta-border-color hook adjusts the cta border color. cta"
+        >
+          <button
+            aria-label="Copy --cta-border-color"
+            class="js-copy-trigger sb-copy-trigger"
+            data-usage="var(--cta-border-color)"
+            type="button"
+          >
+            <code
+              class="sb-custom-property-name"
+            >
+              --cta-border-color
+            </code>
+          </button>
+          <strong>
+            Hook
+          </strong>
+          <p>
+            Adjusts the cta border color.
+          </p>
+          <ul>
+            <li>
+              <code>
+                currentColor
+              </code>
+            </li>
+            <li>
+              <code>
+                transparent
+              </code>
+            </li>
+          </ul>
+          <p>
+            Used by cta.
+          </p>
+        </li>
+        <li
+          class="sb-token-card"
+          data-token-keywords="--cta-border-radius hook adjusts the cta border radius. cta"
+        >
+          <button
+            aria-label="Copy --cta-border-radius"
+            class="js-copy-trigger sb-copy-trigger"
+            data-usage="var(--cta-border-radius)"
+            type="button"
+          >
+            <code
+              class="sb-custom-property-name"
+            >
+              --cta-border-radius
+            </code>
+          </button>
+          <strong>
+            Hook
+          </strong>
+          <p>
+            Adjusts the cta border radius.
+          </p>
+          <code>
+            var(--r-sm)
+          </code>
+          <p>
+            Used by cta.
+          </p>
+        </li>
+        <li
+          class="sb-token-card"
           data-token-keywords="--cta-color hook adjusts the cta color. cta"
         >
           <button
@@ -14390,6 +14678,64 @@ exports[`Base/Token Reference TokenReference 1`] = `
               </code>
             </li>
           </ul>
+          <p>
+            Used by cta.
+          </p>
+        </li>
+        <li
+          class="sb-token-card"
+          data-token-keywords="--cta-gap hook adjusts the cta gap. cta"
+        >
+          <button
+            aria-label="Copy --cta-gap"
+            class="js-copy-trigger sb-copy-trigger"
+            data-usage="var(--cta-gap)"
+            type="button"
+          >
+            <code
+              class="sb-custom-property-name"
+            >
+              --cta-gap
+            </code>
+          </button>
+          <strong>
+            Hook
+          </strong>
+          <p>
+            Adjusts the cta gap.
+          </p>
+          <code>
+            #{space(8)}
+          </code>
+          <p>
+            Used by cta.
+          </p>
+        </li>
+        <li
+          class="sb-token-card"
+          data-token-keywords="--cta-padding hook adjusts the cta padding. cta"
+        >
+          <button
+            aria-label="Copy --cta-padding"
+            class="js-copy-trigger sb-copy-trigger"
+            data-usage="var(--cta-padding)"
+            type="button"
+          >
+            <code
+              class="sb-custom-property-name"
+            >
+              --cta-padding
+            </code>
+          </button>
+          <strong>
+            Hook
+          </strong>
+          <p>
+            Adjusts the cta padding.
+          </p>
+          <code>
+            #{space(8)} #{space(16)}
+          </code>
           <p>
             Used by cta.
           </p>
@@ -15621,6 +15967,82 @@ exports[`Base/Token Reference TokenReference 1`] = `
             <li>
               <code>
                 var(--clr-heading)
+              </code>
+            </li>
+          </ul>
+          <p>
+            Used by teaser.
+          </p>
+        </li>
+        <li
+          class="sb-token-card"
+          data-token-keywords="--teaser-box-shadow hook adjusts the teaser box shadow. teaser"
+        >
+          <button
+            aria-label="Copy --teaser-box-shadow"
+            class="js-copy-trigger sb-copy-trigger"
+            data-usage="var(--teaser-box-shadow)"
+            type="button"
+          >
+            <code
+              class="sb-custom-property-name"
+            >
+              --teaser-box-shadow
+            </code>
+          </button>
+          <strong>
+            Hook
+          </strong>
+          <p>
+            Adjusts the teaser box shadow.
+          </p>
+          <ul>
+            <li>
+              <code>
+                0 1px 2px color-mix(in oklab, black 8%, transparent), 0 8px 24px color-mix(in oklab, black 12%, transparent)
+              </code>
+            </li>
+            <li>
+              <code>
+                0 2px 4px color-mix(in oklab, black 12%, transparent), 0 16px 36px color-mix(in oklab, black 22%, transparent)
+              </code>
+            </li>
+          </ul>
+          <p>
+            Used by teaser.
+          </p>
+        </li>
+        <li
+          class="sb-token-card"
+          data-token-keywords="--teaser-box-shadow-hover hook adjusts the teaser box shadow hover. teaser"
+        >
+          <button
+            aria-label="Copy --teaser-box-shadow-hover"
+            class="js-copy-trigger sb-copy-trigger"
+            data-usage="var(--teaser-box-shadow-hover)"
+            type="button"
+          >
+            <code
+              class="sb-custom-property-name"
+            >
+              --teaser-box-shadow-hover
+            </code>
+          </button>
+          <strong>
+            Hook
+          </strong>
+          <p>
+            Adjusts the teaser box shadow hover.
+          </p>
+          <ul>
+            <li>
+              <code>
+                0 2px 4px color-mix(in oklab, black 12%, transparent), 0 12px 32px color-mix(in oklab, black 22%, transparent)
+              </code>
+            </li>
+            <li>
+              <code>
+                0 4px 8px color-mix(in oklab, black 14%, transparent), 0 20px 40px color-mix(in oklab, black 28%, transparent)
               </code>
             </li>
           </ul>

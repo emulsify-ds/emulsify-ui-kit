@@ -1,4 +1,5 @@
 @use '../../../base' as *;
+@use '../../../base/config';
 
 @mixin main-nav-inline-list {
   > .main-nav__menu-list-wrapper > .main-nav__menu-list {
@@ -202,6 +203,16 @@
           display: inline-flex;
         }
       }
+    }
+  }
+}
+
+// Keep this unsplit component’s CTA treatment at its existing layer.
+@if config.$layers {
+  @include skin {
+    :where(.js-main-nav) .base-menu__toggle.cta {
+      color: revert-layer;
+      background: revert-layer;
     }
   }
 }

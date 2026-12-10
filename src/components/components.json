@@ -324,7 +324,14 @@
           ]
         },
         "customProperties": {
-          "--accordion-rule-color": "color-mix(in srgb, var(--clr-primary) 25%, transparent)"
+          "--accordion-gap": "#{space(24)}",
+          "--accordion-padding-block": "#{space(20)}",
+          "--accordion-rule-color": "var(--local-accordion-rule-color, #{$rule-color})"
+        },
+        "customPropertyLayers": {
+          "--accordion-gap": "skin",
+          "--accordion-padding-block": "skin",
+          "--accordion-rule-color": "skin"
         },
         "hooks": [
           "js-accordion",
@@ -2946,6 +2953,11 @@
             "color-mix(in srgb, var(--clr-link) 8%, var(--clr-background))",
             "color-mix(in srgb, var(--clr-link), var(--clr-body))"
           ],
+          "--cta-border-color": [
+            "currentColor",
+            "transparent"
+          ],
+          "--cta-border-radius": "var(--r-sm)",
           "--cta-color": [
             "var(--clr-background)",
             "var(--clr-link)"
@@ -2953,7 +2965,19 @@
           "--cta-color-hover": [
             "var(--clr-background)",
             "var(--clr-link-hover)"
-          ]
+          ],
+          "--cta-gap": "#{space(8)}",
+          "--cta-padding": "#{space(8)} #{space(16)}"
+        },
+        "customPropertyLayers": {
+          "--cta-background-color": "skin",
+          "--cta-background-color-hover": "skin",
+          "--cta-border-color": "skin",
+          "--cta-border-radius": "skin",
+          "--cta-color": "skin",
+          "--cta-color-hover": "skin",
+          "--cta-gap": "skin",
+          "--cta-padding": "skin"
         },
         "hooks": [
           "js-cta"
@@ -12768,6 +12792,14 @@
             "var(--clr-border)",
             "var(--clr-heading)"
           ],
+          "--teaser-box-shadow": [
+            "0 1px 2px color-mix(in oklab, black 8%, transparent), 0 8px 24px color-mix(in oklab, black 12%, transparent)",
+            "0 2px 4px color-mix(in oklab, black 12%, transparent), 0 16px 36px color-mix(in oklab, black 22%, transparent)"
+          ],
+          "--teaser-box-shadow-hover": [
+            "0 2px 4px color-mix(in oklab, black 12%, transparent), 0 12px 32px color-mix(in oklab, black 22%, transparent)",
+            "0 4px 8px color-mix(in oklab, black 14%, transparent), 0 20px 40px color-mix(in oklab, black 28%, transparent)"
+          ],
           "--teaser-color": "var(--clr-body)",
           "--teaser-gap": [
             "#{space(20)}",
@@ -12785,6 +12817,18 @@
             "var(--r-md)",
             "var(--r-sm)"
           ]
+        },
+        "customPropertyLayers": {
+          "--teaser-accent-color": "skin",
+          "--teaser-background": "skin",
+          "--teaser-border-color": "skin",
+          "--teaser-box-shadow": "skin",
+          "--teaser-box-shadow-hover": "skin",
+          "--teaser-color": "skin",
+          "--teaser-gap": "structure",
+          "--teaser-glow": "skin",
+          "--teaser-padding": "structure",
+          "--teaser-radius": "skin"
         },
         "hooks": [],
         "sharedClasses": [
@@ -14338,11 +14382,34 @@
           ]
         },
         "customProperties": {
+          "--container-background-color": [
+            "var(--clr-background)",
+            "var(--clr-layer)"
+          ],
+          "--container-border-color": "var(--clr-border)",
+          "--container-color": "var(--clr-body)",
+          "--container-gap": "#{space(48)}",
+          "--container-padding": [
+            "#{space(16)}",
+            "#{space(40)}"
+          ],
           "--container-texture-color": "var(--clr-texture)",
-          "--content-width": "#{map.get($breakpoints, 'lg', 'min-width')}",
+          "--content-width": "#{$width-content}",
           "--content-width-full": "100%",
-          "--content-width-narrow": "#{map.get($breakpoints, 'md', 'min-width')}",
-          "--content-width-wide": "#{map.get($breakpoints, 'xl', 'min-width')}"
+          "--content-width-narrow": "#{$width-narrow}",
+          "--content-width-wide": "#{$width-wide}"
+        },
+        "customPropertyLayers": {
+          "--container-background-color": "skin",
+          "--container-border-color": "skin",
+          "--container-color": "skin",
+          "--container-gap": "skin",
+          "--container-padding": "skin",
+          "--container-texture-color": "skin",
+          "--content-width": "structure",
+          "--content-width-full": "structure",
+          "--content-width-narrow": "structure",
+          "--content-width-wide": "structure"
         },
         "hooks": [
           "js-container"

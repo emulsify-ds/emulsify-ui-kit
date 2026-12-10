@@ -134,7 +134,9 @@ Map editor fields to a list of stable IDs, headings, and rendered panel content.
 
 ## Theming
 
-Use the shared Container props to set width, spacing, and theme. Accordion defaults to \`content\` width and \`two\` spacing. Override \`--accordion-rule-color\` on \`.accordion\` to customize the rules above and between items. It defaults to the primary theme color mixed with transparency.
+Use the shared Container props to set width, spacing, and theme. Accordion defaults to \`content\` width and \`two\` spacing. Override \`--accordion-rule-color\` on the Accordion or an ancestor to customize the rules above and between items. It defaults to the primary theme color mixed with transparency. Set \`--accordion-padding-block\` to change heading padding or \`--accordion-gap\` to adjust the space between the toggle label and icon.
+
+Structure keeps the expandable panels, toggle layout and keyboard access, and the readable fallback without JavaScript.
 
 Target \`.accordion__items\` for the item group, \`.accordion__item__heading\` for both heading states, and \`.accordion__item__heading--static\` for the heading shown without JavaScript. Disclosure buttons use \`.accordion__item__cta\`. Use \`.accordion__item__panel\` for the collapsible panel, \`.accordion__item__panel__inner\` for its layout wrapper, and \`.accordion__item__panel__text\` for the content wrapper. Bulk buttons use \`.accordion__controls__cta\`.
 

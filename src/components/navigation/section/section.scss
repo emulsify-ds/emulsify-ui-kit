@@ -1,4 +1,5 @@
 @use '../../../base' as *;
+@use '../../../base/config';
 
 @include structure {
   .section {
@@ -145,6 +146,20 @@
     .section
       :where(.section__link, .section__placeholder)[aria-current='page'] {
       border-inline-start-color: Highlight;
+    }
+  }
+}
+
+// Keep this unsplit component’s CTA treatment at its existing layer.
+@if config.$layers {
+  @include skin {
+    .section__toggle.cta {
+      color: revert-layer;
+      transition: revert-layer;
+
+      &:where(:hover, :focus-visible) {
+        background-color: revert-layer;
+      }
     }
   }
 }

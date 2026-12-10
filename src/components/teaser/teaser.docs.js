@@ -143,7 +143,9 @@ Format an event timestamp in PHP with \`wp_date()\` in the event's time zone. Us
 
 Minimal inherits the containing surface. Framed paints the theme's background inside the frame. Card raises the whole teaser one layer, and Spotlight raises the copy panel. Postcard uses the theme's inverse roles while its outer focus ring uses the surrounding theme's focus color.
 
-Set \`--teaser-glow\` to customize the decorative gradient or set it to \`none\` to remove it. The glow takes its color from the primary role of the surface. Check contrast across the gradient when changing it. Use \`--teaser-accent-color\` for Spotlight's top band. Customize surfaces and edges with \`--teaser-background\`, \`--teaser-border-color\`, and \`--teaser-radius\`. Use \`--teaser-color\`, \`--teaser-padding\`, and \`--teaser-gap\` for text color, inset and spacing.
+Without the skin, Teaser keeps its responsive media and copy layout, stretched links, minimum targets, and visible focus treatment.
+
+Set \`--teaser-glow\` to customize the decorative gradient or set it to \`none\` to remove it. The glow takes its color from the primary role of the surface. Check contrast across the gradient when changing it. Use \`--teaser-accent-color\` for Spotlight's top band. Customize surfaces and edges with \`--teaser-background\`, \`--teaser-border-color\`, and \`--teaser-radius\`. Use \`--teaser-color\` for text color and \`--teaser-box-shadow\` and \`--teaser-box-shadow-hover\` for the Card and Spotlight shadows. Teaser uses the \`--teaser-padding\` and \`--teaser-gap\` structure hooks to align and overlap media with copy.
 
 ${componentStyling('teaser')}
 

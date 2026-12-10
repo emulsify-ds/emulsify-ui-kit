@@ -435,7 +435,22 @@ Drupal.behaviors.${behaviorName} = {
     files: {
       [`${name}.component.yml`]: metadata,
       [`${name}.twig`]: template,
-      [`${name}.scss`]: `@use '${sourcePath}/base' as *;
+      [`${name}.scss`]: `@use '${name}-structure';
+@use '${name}-skin';
+`,
+      [`_${name}-structure.scss`]: `@use '${sourcePath}/base' as *;
+
+@include structure {
+  // Add layout, behavior, and accessibility rules here.
+}
+`,
+      [`_${name}-skin.scss`]: `// emulsify-skin: The Emulsify UI Kit design for ${title}. npm run skin:remove replaces this file with an empty one.
+
+@use '${sourcePath}/base' as *;
+
+@include skin {
+  // Add color, typography, decorative spacing, shape, and motion here.
+}
 `,
       [`${name}.docs.js`]: docs,
       [`${name}.stories.js`]: story,

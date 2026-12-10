@@ -187,6 +187,17 @@ Add both scripts to the theme's `package.json`.
 
 Add `src/tokens/brand.tokens.json` for project overrides. Run `npm run tokens:build` to regenerate the Base token files and theme metadata, then run `npm run tokens:check` before rebuilding your stylesheets. [Token tiers and overlay format](docs/styling.md#token-tiers)
 
+### Start with structure only
+
+Preview **Structure only** in Storybook's Skin toolbar. In an installed theme, add `"skin:remove": "node ./scripts/emulsify-skin.mjs remove"` to `package.json` scripts.
+
+```sh
+npm run skin:remove -- --dry-run
+npm run skin:remove -- cta teaser
+```
+
+Pass component or layout names to replace their Emulsify skins with empty partials. `base` selects Navigation Base. `--global` selects the global Base skin. Without arguments, the command removes every installed Emulsify skin and the bundled fonts and textures. Use `--dry-run` to preview the exact files and directories. Keep your design in the partials after the tool replaces the Emulsify header. [Structure and skin guide](docs/styling.md#splitting-a-component)
+
 ### Use a licensed secondary font
 
 Source Serif 4 is the default secondary font. To use a font licensed for your site, serve its files from your theme, declare the available weights with `@font-face`, and set `--ff-secondary` after the Base stylesheet. This example uses a variable font that covers weights 500 and 700.

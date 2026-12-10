@@ -1,4 +1,5 @@
 @use '../../../base' as *;
+@use '../../../base/config';
 
 @include structure {
   .language__menu-list {
@@ -204,6 +205,15 @@
       &[href]:not(:hover, :focus-visible) {
         border-color: transparent;
       }
+    }
+  }
+}
+
+// Keep this unsplit component’s CTA treatment at its existing layer.
+@if config.$layers {
+  @include skin {
+    .language[data-language-display='dropdown'] > .language__toggle {
+      background-color: revert-layer;
     }
   }
 }

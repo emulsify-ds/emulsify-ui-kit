@@ -129,12 +129,32 @@ The Base Sass API supplies `structure($scope: components)`, `skin($scope: compon
 
 Base loads the vendored Normalize reset in `emulsify.components.structure` so its type selectors keep their existing precedence alongside component rules. The root query container and global focus treatment live in `emulsify.base.structure`.
 
-Choose **Structure only** from Storybook's **Skin** toolbar to preview without skin layers. Switch to **Emulsify** to restore them. The direct URL uses `?globals=skin:none`. At this stage the switch removes Base's skin, including its body font, surface defaults, plain links, font faces, and keyframes. Layout and accessibility rules remain. Run `npm run a11y -- --skin none` or `npm run test:layout -- --skin none` to check the same preview.
+Choose **Structure only** from Storybook's **Skin** toolbar to preview without skin layers. Switch to **Emulsify** to restore them. The direct URL uses `?globals=skin:none`. The preview removes the Base skin and the colors, typography, and decorative rules of split components. Run `npm run a11y -- --skin none` and `npm run test:layout -- --skin none` to check the same preview.
 
 ### Platform defaults
 
 - **Emulsify Drupal.** The parent theme's `dist/css/theme/global.css` sets Pager anchors to `inline-block` and 24px minimums. Kit Pager gives them `inline-flex` and 32px minimums. Drupal's Normalize sets a transparent background on CTA anchors and reduces the form submit CTA from 18px to 16px. Load the parent defaults and Normalize in `emulsify.platform` to restore Pager and CTA styles. The native status message and populated View kept their styles in the test page.
 - **Emulsify WordPress.** The parent theme's `theme.json` generates element styles and root spacing. In the test page, those styles underlined a primary CTA and removed a Container's 32px vertical padding where the Container also used WordPress's block layout classes. The `h1` grew from 32px to about 44px and its vertical margins grew from about 21px to 30px. The parent already set heading color and family and the visited link color in the baseline. Layer the generated default element and layout rules in `emulsify.platform` to restore the kit's spacing, heading dimensions, and CTA treatment. The kit then supplies heading color, font family, link colors, and underline thickness. Layering the block library separately produced no further change in the test page.
+
+## Splitting a component
+
+Keep layout, state, behavior hooks, and accessibility floors in structure. This includes a meaningful icon's box, a hit target's minimum size, a disclosure's hidden states, and the spacing used to position a full-card link. Keep color, typography, decorative spacing, shape, motion, and visual variants in skin. A variant can change both layers. For example, a framed Teaser uses structure to position media and skin to paint its frame. Keep keyboard focus, forced colors, and the view without JavaScript working in both modes.
+
+Check text that overlaps an image or comes up to a scrollport's edge. Where structure needs a surface for legibility, use `Canvas` and `CanvasText` together with the active color scheme. Keep enough inset for font overhang. In the Slider audit, recheck fully offscreen contrast findings with the slide in view so axe can measure the actual foreground and background.
+
+The Sass entry loads `_<name>-structure.scss` before `_<name>-skin.scss` with `@use`. Each partial imports the Base API and wraps its emitted CSS in `@include structure { … }` or `@include skin { … }`. Use hyphens in partial names. Container pairs its main, introduction, and texture partials. Its layout entry loads all three structure partials before their skin partners. Keep the selectors and their order wherever they affect the cascade.
+
+When an unsplit component already styles a CTA or Container it contains, a scoped `revert-layer` in the skin layer lets that existing rule win. Keep the guard conditional on `$layers` and remove it when the owner moves the rule into its own skin.
+
+Start each Emulsify skin partial with `// emulsify-skin: The Emulsify UI Kit design for <Name>. npm run skin:remove replaces this file with an empty one.` The command uses that header to identify the files it can replace. Run `npm run skin:remove -- --dry-run` to see the planned changes. [Installed-theme setup](../README.md#start-with-structure-only)
+
+Name new hooks `--<block>-<property>[-<state>]` using the CSS property name. Read skin hooks with role fallbacks. Read structure hooks, such as widths, offsets, display, and size, with usable defaults that work without a skin. Gap, padding, and margin hooks belong in skin when their purpose is visual. Use them in structure when layout math depends on them, as with Teaser's overlapping media and content. Skin may set `gap`, `row-gap`, and `column-gap`.
+
+A component reads its own hooks with a fallback so values set on an ancestor can win. Use a private `--local-<block>-<name>` when a variant supplies the default or several selectors share it. Read it as `var(--<hook>, var(--local-<block>-<name>, <fallback>))`. Accordion uses this pattern for its rule color. Container declares `--content-width-*` once on `:root` in structure, so any ancestor can rescope the widths. A parent can set a child's hook in the appropriate layer, such as Announcement setting CTA's colors in skin or a component sizing its Icon in structure. Preserve existing hook spellings. The split contract records their exceptions.
+
+Add the component to `tests/fixtures/split-components.json`. The contract checks its paired partials, entry order, layer wrappers, skin header, and hook names. Stylelint checks design declarations in structure and layout declarations in skin. Position decorative pseudo-elements in skin when needed. Avoid palette tokens and keep `!important` for the documented Base accessibility rules. Give any lint disable a reason. Run `npm run components:index` so the Styling API identifies each hook's layer. Update the component's Theming section with the behavior that structure preserves.
+
+Capture parity against the untouched build before splitting. Compare again after rebuilding, including hover and focus-visible. When moving a rule changes which declaration wins, restore the original result. Verify the physical removal in a disposable copy. Run `npm run validate` and exercise `npm run a11y` and `npm run test:layout` in both skin modes. [Parity workflow](#check-computed-style-parity)
 
 ## Token tiers
 

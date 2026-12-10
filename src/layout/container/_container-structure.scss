@@ -1,41 +1,55 @@
+@use 'sass:map';
 @use '../../base' as *;
-@use 'container-intro';
-@use 'container-textures';
+@use '../../base/tokens/maps' as *;
 @use 'container-utils';
 
+$width-narrow: map.get($breakpoints, 'md', 'min-width');
+$width-content: map.get($breakpoints, 'lg', 'min-width');
+$width-wide: map.get($breakpoints, 'xl', 'min-width');
+
 @include structure {
+  // Set the initial widths once so any ancestor can rescope the hooks.
+  :root {
+    --content-width-narrow: #{$width-narrow};
+    --content-width: #{$width-content};
+    --content-width-wide: #{$width-wide};
+    --content-width-full: 100%;
+  }
+
   .container {
     position: relative;
     container-type: inline-size;
     inline-size: 100%;
-    color: var(--clr-body);
 
-    // stylelint-disable-next-line order/order -- Keep the container declarations before the mixin's breakpoint rules.
+    // stylelint-disable-next-line order/order -- Keep the declarations before the mixin's breakpoint rules.
     @include container-utils.section-spacing;
+
+    &:where(
+      [data-component-bg='true']:not([data-component-style='contained'])
+    ) {
+      color: CanvasText;
+    }
 
     &[data-component-bg='true']:not([data-component-style='contained']) {
       color-scheme: var(--clr-scheme);
-      background-color: var(--clr-background);
+      background-color: Canvas;
     }
   }
-
-  // stylelint-disable-next-line order/order -- Preserve the texture rules after the container surface.
-  @include container-textures.styles;
 
   .container__inner {
     container-type: inline-size;
     box-sizing: border-box;
-    inline-size: min(92%, var(--content-width));
+    inline-size: min(92%, var(--content-width, #{$width-content}));
     min-inline-size: 0;
     max-inline-size: 100%;
     margin-inline: auto;
 
     .container[data-component-width='narrow'] > & {
-      inline-size: min(92%, var(--content-width-narrow));
+      inline-size: min(92%, var(--content-width-narrow, #{$width-narrow}));
     }
 
     .container[data-component-width='wide'] > & {
-      inline-size: min(92%, var(--content-width-wide));
+      inline-size: min(92%, var(--content-width-wide, #{$width-wide}));
     }
 
     .container[data-component-alignment='left'] > & {
@@ -47,25 +61,21 @@
     }
 
     .container[data-component-width='full'] > & {
-      inline-size: var(--content-width-full);
+      inline-size: var(--content-width-full, 100%);
       margin-inline: auto;
     }
 
     .container[data-component-style='contained'] > & {
-      @include layer-surface;
-
-      padding: space(16);
-      border: var(--bw-sm) solid var(--clr-border);
-
-      @include breakpoint('md') {
-        padding: space(40);
-      }
+      // Keep text inside the fallback surface even with browser font overhang.
+      padding-block-start: 1px;
+      color: CanvasText;
+      color-scheme: var(--clr-scheme);
+      background-color: Canvas;
     }
 
     .container[data-component-layout='inline'] > & {
       @include breakpoint('md') {
         display: flex;
-        gap: space(48);
       }
     }
   }
@@ -83,7 +93,4 @@
       flex: 1;
     }
   }
-
-  // stylelint-disable-next-line order/order -- Preserve the introduction rules after the container layout.
-  @include container-intro.styles;
 }

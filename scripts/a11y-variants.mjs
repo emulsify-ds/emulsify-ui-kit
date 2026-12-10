@@ -74,7 +74,8 @@ const footerTexture = {
   selector:
     '#storybook-root .footer > .container[data-component-texture="waves"]',
   backdrop: '.footer',
-  layers: ['::before', '::after'],
+  // The gradient belongs to Footer. Container's Waves mask belongs to its skin.
+  layers: skin === 'none' ? ['::after'] : ['::before', '::after'],
 };
 const bannerStory = 'components-banner--banner';
 const bannerTexture =
@@ -1010,6 +1011,81 @@ async function reviewNativeListboxContrast(page, issues) {
   return verified ? issues.filter((issue) => issue !== review) : issues;
 }
 
+async function reviewOffscreenSlideContrast(page, issues) {
+  const candidates = issues.filter(
+    ({ code, runnerExtras }) =>
+      code === 'color-contrast' && runnerExtras?.needsFurtherReview,
+  );
+  if (!candidates.length) return issues;
+
+  const verified = await page.evaluate(
+    async (selectors) => {
+      function textRects(element) {
+        const range = document.createRange();
+        range.selectNodeContents(element);
+        return [...range.getClientRects()].filter(({ width }) => width > 0);
+      }
+
+      // Axe may sample the clip instead of the background for fully scrolled-out text.
+      const offscreen = selectors.flatMap((selector) => {
+        const element = document.querySelector(selector);
+        const slide = element?.closest('.slider__slide');
+        const viewport = slide?.closest('.slider__viewport');
+        if (!viewport) return [];
+        const { left, right } = viewport.getBoundingClientRect();
+        const rects = textRects(element);
+        return rects.length &&
+          rects.every((rect) => rect.right <= left || rect.left >= right)
+          ? [{ selector, element, slide, viewport }]
+          : [];
+      });
+      const confirmed = [];
+      for (const { selector, element, slide, viewport } of offscreen) {
+        const original = viewport.scrollLeft;
+        const frame = viewport.getBoundingClientRect();
+        const bounds = slide.getBoundingClientRect();
+        const rtl = getComputedStyle(viewport).direction === 'rtl';
+        try {
+          viewport.scrollBy({
+            left: rtl ? bounds.right - frame.right : bounds.left - frame.left,
+            behavior: 'instant',
+          });
+          await new Promise((resolve) => requestAnimationFrame(resolve));
+          const rects = textRects(element);
+          if (
+            !rects.length ||
+            rects.some(
+              (rect) => rect.left < frame.left || rect.right > frame.right,
+            )
+          )
+            continue;
+          const { passes } = await window.axe.run(slide, {
+            runOnly: ['color-contrast'],
+          });
+          if (
+            passes.some(({ nodes }) =>
+              nodes.some(
+                ({ target }) =>
+                  typeof target[0] === 'string' &&
+                  document.querySelector(target[0]) === element,
+              ),
+            )
+          )
+            confirmed.push(selector);
+        } finally {
+          viewport.scrollTo({ left: original, behavior: 'instant' });
+        }
+      }
+      return confirmed;
+    },
+    candidates.map(({ selector }) => selector),
+  );
+  return issues.filter(
+    (issue) =>
+      !(candidates.includes(issue) && verified.includes(issue.selector)),
+  );
+}
+
 async function reviewTeaserGlowContrast(page, issues) {
   const candidates = issues.filter(
     ({ code, runnerExtras }) =>
@@ -1233,14 +1309,15 @@ async function audit(browser, page, baseUrl, { id, theme, state }, signal) {
     const variation = theme ? `[data-component-theme~="${theme}"]` : '';
     const expected = `#storybook-root ${variation}${state.expected}`;
     const rendered = await page.evaluate(
-      (selector, texture, surfaceSelector) => {
+      (selector, texture, surfaceSelector, expectMask) => {
         const container = document.querySelector(selector);
         if (!container || !texture) return Boolean(container);
 
         const surface = document.querySelector(surfaceSelector);
         return (
           surface &&
-          getComputedStyle(surface, '::before').maskImage !== 'none' &&
+          (getComputedStyle(surface, '::before').maskImage !== 'none') ===
+            expectMask &&
           (surface === container ||
             (surface.parentElement === container &&
               getComputedStyle(container, '::before').maskImage === 'none'))
@@ -1249,6 +1326,7 @@ async function audit(browser, page, baseUrl, { id, theme, state }, signal) {
       expected,
       state.texture,
       textureSurface,
+      skin !== 'none',
     );
     if (!rendered) {
       return [
@@ -1327,11 +1405,14 @@ async function audit(browser, page, baseUrl, { id, theme, state }, signal) {
   let findings = issues;
   if (footerTextureStories.includes(id)) {
     findings = await reviewTextureContrast(page, issues, footerTexture);
-  } else if (state?.texture) {
+  } else if (state?.texture && skin !== 'none') {
     findings = await reviewTextureContrast(page, issues);
   }
   if (id === kitchenSinkStory) {
     findings = await reviewNativeListboxContrast(page, findings);
+  }
+  if (id === 'components-slider--slider') {
+    findings = await reviewOffscreenSlideContrast(page, findings);
   }
   if (id === teaserStory || id === teaserResourcesStory) {
     findings = await reviewTeaserGlowContrast(page, findings);
