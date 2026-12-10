@@ -324,7 +324,14 @@
           ]
         },
         "customProperties": {
-          "--accordion-rule-color": "color-mix(in srgb, var(--clr-primary) 25%, transparent)"
+          "--accordion-gap": "#{space(24)}",
+          "--accordion-padding-block": "#{space(20)}",
+          "--accordion-rule-color": "var(--local-accordion-rule-color, #{$rule-color})"
+        },
+        "customPropertyLayers": {
+          "--accordion-gap": "skin",
+          "--accordion-padding-block": "skin",
+          "--accordion-rule-color": "skin"
         },
         "hooks": [
           "js-accordion",

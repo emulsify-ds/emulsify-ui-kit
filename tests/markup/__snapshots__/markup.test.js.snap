@@ -6250,7 +6250,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
         id="token-reference-status"
         role="status"
       >
-        251 tokens
+        253 tokens
       </p>
       <ul
         class="sb-token-grid"
@@ -13521,6 +13521,64 @@ exports[`Base/Token Reference TokenReference 1`] = `
         </li>
         <li
           class="sb-token-card"
+          data-token-keywords="--accordion-gap hook adjusts the accordion gap. accordion"
+        >
+          <button
+            aria-label="Copy --accordion-gap"
+            class="js-copy-trigger sb-copy-trigger"
+            data-usage="var(--accordion-gap)"
+            type="button"
+          >
+            <code
+              class="sb-custom-property-name"
+            >
+              --accordion-gap
+            </code>
+          </button>
+          <strong>
+            Hook
+          </strong>
+          <p>
+            Adjusts the accordion gap.
+          </p>
+          <code>
+            #{space(24)}
+          </code>
+          <p>
+            Used by accordion.
+          </p>
+        </li>
+        <li
+          class="sb-token-card"
+          data-token-keywords="--accordion-padding-block hook adjusts the accordion padding block. accordion"
+        >
+          <button
+            aria-label="Copy --accordion-padding-block"
+            class="js-copy-trigger sb-copy-trigger"
+            data-usage="var(--accordion-padding-block)"
+            type="button"
+          >
+            <code
+              class="sb-custom-property-name"
+            >
+              --accordion-padding-block
+            </code>
+          </button>
+          <strong>
+            Hook
+          </strong>
+          <p>
+            Adjusts the accordion padding block.
+          </p>
+          <code>
+            #{space(20)}
+          </code>
+          <p>
+            Used by accordion.
+          </p>
+        </li>
+        <li
+          class="sb-token-card"
           data-token-keywords="--accordion-rule-color hook adjusts the accordion rule color. accordion"
         >
           <button
@@ -13542,7 +13600,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
             Adjusts the accordion rule color.
           </p>
           <code>
-            color-mix(in srgb, var(--clr-primary) 25%, transparent)
+            var(--local-accordion-rule-color, #{$rule-color})
           </code>
           <p>
             Used by accordion.

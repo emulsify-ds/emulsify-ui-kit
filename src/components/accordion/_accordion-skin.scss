@@ -1,0 +1,95 @@
+// emulsify-skin: The Emulsify UI Kit design for Accordion. npm run skin:remove replaces this file with an empty one.
+
+@use '../../base' as *;
+
+$rule-color: color-mix(in srgb, var(--clr-primary) 25%, transparent);
+
+@include skin {
+  .accordion {
+    --local-accordion-rule-color: #{$rule-color};
+
+    color: var(--clr-body);
+  }
+
+  .accordion__items {
+    border-block-start: var(--bw-sm) solid
+      var(
+        --accordion-rule-color,
+        var(--local-accordion-rule-color, #{$rule-color})
+      );
+  }
+
+  .accordion__item {
+    border-block-end: var(--bw-sm) solid
+      var(
+        --accordion-rule-color,
+        var(--local-accordion-rule-color, #{$rule-color})
+      );
+  }
+
+  .accordion__item__heading {
+    @include h5;
+
+    color: var(--clr-heading);
+  }
+
+  .accordion__item__heading--static {
+    padding-block: var(--accordion-padding-block, #{space(20)});
+  }
+
+  .accordion__item .accordion__item__cta {
+    gap: var(--accordion-gap, #{space(24)});
+    padding-block: var(--accordion-padding-block, #{space(20)});
+    color: inherit;
+    letter-spacing: inherit;
+
+    &:is(:hover, :focus-visible) {
+      color: var(--clr-secondary);
+    }
+
+    &[data-cta-variant='clean']:is(:hover, :focus-visible) .cta__label {
+      text-decoration: none;
+    }
+
+    .cta__icon {
+      @include transition(transform);
+
+      color: var(--clr-secondary);
+    }
+  }
+
+  .accordion__item__panel__inner {
+    padding-block-end: space(24);
+  }
+
+  .accordion__controls {
+    margin-block-end: space(16);
+  }
+
+  .accordion__controls .accordion__controls__cta {
+    @include body-s;
+
+    padding-inline: space(16);
+    color: var(--clr-secondary);
+
+    &:first-child {
+      border-inline-end: var(--bw-sm) solid currentcolor;
+    }
+
+    &:last-child {
+      padding-inline-end: 0;
+    }
+
+    &:is(:hover, :focus-visible) .cta__label {
+      @include link-underline;
+    }
+
+    &:not([aria-disabled='true']):is(:hover, :focus-visible) {
+      color: var(--clr-link-hover);
+    }
+
+    &[aria-disabled='true'] {
+      opacity: 0.75;
+    }
+  }
+}
