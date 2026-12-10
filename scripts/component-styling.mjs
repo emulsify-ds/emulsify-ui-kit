@@ -267,9 +267,23 @@ function expandSelector(rule) {
   return selector.replaceAll('&', expandSelector(parent));
 }
 
-function stylesheetStyling(styles, classes, data, declarations, fallbacks) {
+function stylesheetStyling(
+  styles,
+  classes,
+  data,
+  declarations,
+  fallbacks,
+  sharedStyles,
+) {
   const parser = selectorParser();
   const hookLayers = new Map();
+  const sharedMixins = new Map(
+    sharedStyles.flatMap((root) =>
+      root.nodes
+        .filter((node) => node.type === 'atrule' && node.name === 'mixin')
+        .map((node) => [node.params.split(/[\s(]/u, 1)[0], node]),
+    ),
+  );
   for (const { source, layer } of styles) {
     const root = scss.parse(source);
     root.walkRules((rule) => {
@@ -283,6 +297,19 @@ function stylesheetStyling(styles, classes, data, declarations, fallbacks) {
     });
     const localFallbacks = new Map();
     stylesheetProperties(root, declarations, localFallbacks);
+    if (layer) {
+      const included = new Set();
+      function readMixins(scope) {
+        scope.walkAtRules('include', ({ params }) => {
+          const mixin = sharedMixins.get(params.split(/[\s(]/u, 1)[0]);
+          if (!mixin || included.has(mixin)) return;
+          included.add(mixin);
+          stylesheetProperties(mixin, declarations, localFallbacks);
+          readMixins(mixin);
+        });
+      }
+      readMixins(root);
+    }
     for (const [name, values] of localFallbacks) {
       add(fallbacks, name, values);
       if (layer) add(hookLayers, name, [layer]);
@@ -418,8 +445,8 @@ function propertyDefaults(
   const documented = new Set(theming.match(/--[a-z][\w-]*/g));
   const candidates = sorted([...fallbacks.keys(), ...documented]);
   const sharedFallbacks = new Map();
-  for (const source of sharedStyles) {
-    stylesheetProperties(scss.parse(source), new Map(), sharedFallbacks);
+  for (const stylesheet of sharedStyles) {
+    stylesheetProperties(stylesheet, new Map(), sharedFallbacks);
   }
   return Object.fromEntries(
     candidates.flatMap((property) => {
@@ -485,12 +512,14 @@ export function extractComponentStyling({
       drivenProperties,
     );
   }
+  const sharedStylesheets = sharedStyles.map((source) => scss.parse(source));
   const hookLayers = stylesheetStyling(
     styles,
     classes,
     data,
     declarations,
     fallbacks,
+    sharedStylesheets,
   );
   scriptStyling(scripts, recordClass, data, drivenProperties, block);
   const blocks = [block, name, ...sharedClasses].filter(
@@ -515,7 +544,7 @@ export function extractComponentStyling({
     fallbacks,
     drivenProperties,
     blocks,
-    sharedStyles,
+    sharedStylesheets,
   );
   const customPropertyLayers = Object.fromEntries(
     Object.keys(customProperties).flatMap((name) => {

@@ -13088,6 +13088,9 @@
         "customProperties": {
           "--formatted-text-color": "var(--clr-body)"
         },
+        "customPropertyLayers": {
+          "--formatted-text-color": "skin"
+        },
         "hooks": [],
         "sharedClasses": []
       }

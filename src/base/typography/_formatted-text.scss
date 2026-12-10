@@ -8,10 +8,87 @@ $editorial-table: 'table:not(.js-table__table, .embed *)';
 $editorial-figure: 'figure:not(.embed, .embed *, .image__figure, .pull-quote)';
 $editorial-media: '#{$editorial-figure}, :is(img, picture):not(.embed *, .image, .image__media *)';
 
-@mixin formatted-text {
+@mixin formatted-text-structure {
+  overflow-wrap: anywhere;
+
+  :where(ul, ol) {
+    padding-inline-start: space(24);
+  }
+
+  :where(pre:not(.code, .js-code__pre)) {
+    overflow: auto;
+    max-inline-size: 100%;
+  }
+
+  :where(#{$editorial-table}) {
+    @include table-structure;
+
+    overflow-wrap: normal;
+  }
+
+  // Drupal can output a bare table. Keep any overflow inside the text field.
+  &:where(:has(> #{$editorial-table})),
+  :where(#{$editorial-figure}, div):where(:has(> #{$editorial-table})) {
+    @include table-scroll;
+  }
+
+  :where(#{$editorial-figure}) {
+    max-inline-size: 100%;
+    margin-inline: 0;
+  }
+
+  :where(#{$editorial-figure})
+    > :where(img, picture > img, a > img, a > picture > img) {
+    display: block;
+    max-inline-size: 100%;
+    block-size: auto;
+  }
+
+  &:where(:has(> :is(.align-left, .alignleft, .align-right, .alignright))) {
+    display: flow-root;
+  }
+
+  :where(#{$editorial-media}):where(.align-center, .aligncenter) {
+    display: block;
+    inline-size: fit-content;
+    margin-inline: auto;
+  }
+
+  :where(#{$editorial-media}):where(
+    .align-left,
+    .alignleft,
+    .align-right,
+    .alignright
+  ) {
+    float: none;
+    display: block;
+    margin-inline: 0;
+
+    @include breakpoint('md') {
+      max-inline-size: 45%;
+    }
+  }
+
+  :where(#{$editorial-media}):where(.align-left, .alignleft) {
+    @include breakpoint('md') {
+      float: left;
+    }
+  }
+
+  :where(#{$editorial-media}):where(.align-right, .alignright) {
+    @include breakpoint('md') {
+      float: right;
+    }
+  }
+}
+
+@mixin formatted-text($include-structure: true) {
+  @if $include-structure {
+    @include formatted-text-structure;
+  }
+
   line-height: line-height('normal');
   color: var(--formatted-text-color, var(--clr-body));
-  overflow-wrap: anywhere;
 
   > * + * {
     margin-block-start: space(16);
@@ -35,10 +112,6 @@ $editorial-media: '#{$editorial-figure}, :is(img, picture):not(.embed *, .image,
     &:not(:first-child) {
       margin-block-start: space(24);
     }
-  }
-
-  :where(ul, ol) {
-    padding-inline-start: space(24);
   }
 
   :where(li + li) {
@@ -66,26 +139,11 @@ $editorial-media: '#{$editorial-figure}, :is(img, picture):not(.embed *, .image,
   :where(pre:not(.code, .js-code__pre)) {
     @include layer-surface;
 
-    overflow: auto;
-    max-inline-size: 100%;
     padding: space(12);
   }
 
   :where(#{$editorial-table}) {
-    @include table-styles;
-
-    overflow-wrap: normal;
-  }
-
-  // Drupal can output a bare table. Keep any overflow inside the text field.
-  &:where(:has(> #{$editorial-table})),
-  :where(#{$editorial-figure}, div):where(:has(> #{$editorial-table})) {
-    @include table-scroll;
-  }
-
-  :where(#{$editorial-figure}) {
-    max-inline-size: 100%;
-    margin-inline: 0;
+    @include table-styles($include-structure: false);
   }
 
   :where(#{$editorial-figure} > figcaption, #{$editorial-table} > caption) {
@@ -96,43 +154,14 @@ $editorial-media: '#{$editorial-figure}, :is(img, picture):not(.embed *, .image,
     margin-block-start: space(8);
   }
 
-  :where(#{$editorial-figure})
-    > :where(img, picture > img, a > img, a > picture > img) {
-    display: block;
-    max-inline-size: 100%;
-    block-size: auto;
-  }
-
-  &:where(:has(> :is(.align-left, .alignleft, .align-right, .alignright))) {
-    display: flow-root;
-  }
-
-  :where(#{$editorial-media}):where(.align-center, .aligncenter) {
-    display: block;
-    inline-size: fit-content;
-    margin-inline: auto;
-  }
-
   :where(#{$editorial-media}):where(.align-left, .alignleft) {
-    float: none;
-    display: block;
-    margin-inline: 0;
-
     @include breakpoint('md') {
-      float: left;
-      max-inline-size: 45%;
       margin: 0 space(16) space(16) 0;
     }
   }
 
   :where(#{$editorial-media}):where(.align-right, .alignright) {
-    float: none;
-    display: block;
-    margin-inline: 0;
-
     @include breakpoint('md') {
-      float: right;
-      max-inline-size: 45%;
       margin: 0 0 space(16) space(16);
     }
   }
