@@ -24,6 +24,10 @@ Review platform and parent theme defaults now that they can take precedence over
 
 The Base stylesheet retains the scoped box sizing from Core's previous build. If a standalone Sass build picked up the old universal border-box reset, add that reset to your project CSS to keep it. Use the Base directory import for the public Sass mixins and functions and the Base stylesheet entry to emit CSS.
 
+### Structure and skin partials
+
+Component stylesheets load `_<name>-structure.scss` and `_<name>-skin.scss`. Keep loading their Sass entries as before. For Container, import `src/layout/layout.scss` if your theme previously targeted the old Container partials directly. Move layout and interaction rules into structure and put project design in the skin partial. `npm run skin:remove` replaces the Emulsify skin partials with empty partials. Find the public hooks and their layers in each component's Styling API. [Splitting a component](styling.md#splitting-a-component)
+
 ### Storybook
 
 Emulsify Core 4.6.0 applies the project preview's named annotations automatically. If you added your project's `preview.js` to `previewAnnotations` in `extendConfig`, remove that registration so its decorators run once. Keep the exports in `preview.js`. [Core 4.6.0 release notes](https://github.com/emulsify-ds/emulsify-core/blob/v4.6.0/docs/releases/4.6.0.md)

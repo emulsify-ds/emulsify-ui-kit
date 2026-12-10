@@ -52,7 +52,7 @@ Structure reads custom properties with neutral fallbacks where layout math depen
 | --- | --- |
 | Palette | `--pal-brand-*`, `--pal-accent-*`, and `--pal-neutral-*` keep the existing steps, alongside `--pal-white`, `--pal-black`, and status colors. |
 | Roles | Keep short-named role tokens and set them per theme. |
-| Hooks | Use `--<block>-<property>[-<state>]`. Only skins read hooks, and the kit never declares them. |
+| Hooks | Use `--<block>-<property>[-<state>]`. Skin hooks carry design values, and the skin reads them with a role fallback. Structure hooks carry layout values, such as widths, sizes, offsets, z-index and display, and structure reads them with a fallback that works without the skin. A component never declares its own hooks, so a hook set on any ancestor wins. The Styling API marks each hook's layer. |
 
 Keep the existing short token names. Add `--space-section`, `--bw-focus`, and `--focus-offset`. A component can set `--focus-style` to opt out of the global outline when it supplies its own focus indicator.
 
@@ -75,7 +75,7 @@ The branch names for future steps are planned. Tick the matching item when its s
 - [x] 84 · Parity · `2.0/84-parity`
 - [x] 85 · Layers · `2.0/85-layers`
 - [x] 86 · Tokens · `2.0/86-tokens`
-- [ ] 87 · Pilot split · `2.0/87-pilot-split`
+- [x] 87 · Pilot split · `2.0/87-pilot-split`
 - [ ] 88 · Split wave A · `2.0/88-split-wave-a`
 - [ ] 89 · Split wave B1 · `2.0/89-split-wave-b1`
 - [ ] 90 · Split wave B2 · `2.0/90-split-wave-b2`
