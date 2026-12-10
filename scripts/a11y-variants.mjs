@@ -5,6 +5,7 @@
 import { once } from 'node:events';
 import { readFile } from 'node:fs/promises';
 import { join } from 'node:path';
+import { parseArgs } from 'node:util';
 import pa11y from 'pa11y';
 import { launch } from 'puppeteer';
 import projectConfig from '../config/emulsify-core/a11y.config.js';
@@ -22,6 +23,12 @@ const {
   resolveStorybookBuildDir,
   startStorybookServer,
 } = await import(new URL('./scripts/a11y.js', corePackage));
+
+const { values } = parseArgs({ options: { skin: { type: 'string' } } });
+const { skin } = values;
+if (skin !== undefined && skin !== 'none') {
+  throw new Error('--skin accepts only none.');
+}
 
 applyProjectA11yConfig(projectConfig);
 const options = {
@@ -138,6 +145,8 @@ const storyStates = {
   'components-back-to-top--back-to-top': [
     {
       label: 'back to top after scrolling',
+      // The article fits in a taller viewport with the browser's default font.
+      viewport: { width: 1280, height: 800 },
       scrollTop: 600,
       ready: '.js-back-to-top',
     },
@@ -1181,6 +1190,7 @@ async function audit(browser, page, baseUrl, { id, theme, state }, signal) {
     args: [theme && `themeVariation:${theme}`, state?.args]
       .filter(Boolean)
       .join(';'),
+    ...(skin === 'none' ? { globals: 'skin:none' } : {}),
   });
   const viewport =
     state?.viewport ?? options.viewport ?? pa11y.defaults.viewport;
@@ -1373,24 +1383,27 @@ try {
   // alongside their variants so axe can recheck their color contrast.
   // The catalogue and motion demos have their own default and interactive scans.
   await lintReportAndExit(
-    resolvePa11yStoryIds().filter(
-      (id) =>
-        ![
-          bannerStory,
-          kitchenSinkStory,
-          teaserResourcesStory,
-          ...footerTextureStories,
-          iconBrowserStory,
-          motionStory,
-        ].includes(id),
-    ),
+    resolvePa11yStoryIds()
+      .filter(
+        (id) =>
+          ![
+            bannerStory,
+            kitchenSinkStory,
+            teaserResourcesStory,
+            ...footerTextureStories,
+            iconBrowserStory,
+            motionStory,
+          ].includes(id),
+      )
+      // Core appends the story ID to its iframe URL as a query string.
+      .map((id) => (skin === 'none' ? `${id}&globals=skin%3Anone` : id)),
     { baseUrl: `${server.baseUrl}/iframe.html` },
   );
   const started = performance.now();
   browser = await launch({
     ...(options.chromeLaunchConfig ?? pa11y.defaults.chromeLaunchConfig),
   });
-  if (!(await auditStorybookInterface(browser, server.baseUrl))) {
+  if (!(await auditStorybookInterface(browser, server.baseUrl, { skin }))) {
     process.exitCode = 1;
   }
   const results = new Array(scans.length);
