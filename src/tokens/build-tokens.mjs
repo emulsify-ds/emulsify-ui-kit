@@ -55,14 +55,14 @@ const values = Object.fromEntries(
 const secondaryFontStack = values.fontFamilies.secondary;
 const secondaryFonts = secondaryFontStack.split(', ');
 
-function themeValues(theme, variation) {
+function themeValues(theme, variation, valueFor = cssValue) {
   return Object.fromEntries(
     allTokens
       .filter(
         ({ path }) =>
           path[0] === 'themes' && path[1] === theme && path[2] === variation,
       )
-      .map((token) => [token.path[3], cssValue(token)]),
+      .map((token) => [token.path[3], valueFor(token)]),
   );
 }
 
@@ -159,6 +159,25 @@ function customProperties(prefix, entries) {
   });
 }
 
+const paletteTokens = allTokens.filter(({ path }) => path[0] === 'palette');
+const paletteNames = new Map(
+  paletteTokens.map(({ path }) => [
+    `{${path.join('.')}}`,
+    path.slice(1).join('-'),
+  ]),
+);
+const palette = Object.fromEntries(
+  paletteTokens.map((token) => [
+    paletteNames.get(`{${token.path.join('.')}}`),
+    cssValue(token),
+  ]),
+);
+
+function roleValue(token) {
+  const name = paletteNames.get(token.original.$value);
+  return name ? `var(--pal-${name})` : cssValue(token);
+}
+
 function colorBlock(theme, variation) {
   const inverse = variation === 'light' ? 'dark' : 'light';
   const variationSelector = `[data-component-theme~='${variation}']`;
@@ -173,8 +192,8 @@ function colorBlock(theme, variation) {
     `${root}${selector} {`,
     `  --clr-scheme: ${variation};`,
     `  --clr-inverse-scheme: ${inverse};`,
-    ...customProperties('clr', themes[theme][variation]),
-    ...customProperties('clr-inverse', themes[theme][inverse]),
+    ...customProperties('clr', themeValues(theme, variation, roleValue)),
+    ...customProperties('clr-inverse', themeValues(theme, inverse, roleValue)),
     '}',
   ].join('\n');
 }
@@ -183,6 +202,7 @@ const css = [
   colorBlock(defaultTheme, 'light'),
   [
     ':root {',
+    ...customProperties('pal', palette),
     ...Object.entries(groups).flatMap(([name, { prefix }]) =>
       customProperties(prefix, values[name]),
     ),

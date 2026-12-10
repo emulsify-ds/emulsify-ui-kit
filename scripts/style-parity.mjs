@@ -2,7 +2,7 @@
  * @file Captures and compares computed styles in a built Storybook.
  */
 
-import { readFile, realpath, writeFile } from 'node:fs/promises';
+import { open, readFile, realpath } from 'node:fs/promises';
 import {
   basename,
   dirname,
@@ -12,7 +12,7 @@ import {
   sep,
 } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { parseArgs } from 'node:util';
+import { parseArgs, promisify } from 'node:util';
 
 import {
   decodeCase,
@@ -44,10 +44,9 @@ async function outputPath(file) {
   });
 }
 
-async function compareCapture(baselinePath, current, allow) {
+async function* compareCapture(baselinePath, current, allow) {
   const remaining = new Map(current.map(({ key, archive }) => [key, archive]));
   const previous = new Set();
-  const differences = [];
   for await (const entry of readCapture(baselinePath)) {
     validateCapture({ version: 1, cases: [entry] });
     const key = caseKey(entry);
@@ -56,21 +55,64 @@ async function compareCapture(baselinePath, current, allow) {
     previous.add(key);
     const archive = remaining.get(key);
     const fresh = archive && (await decodeCase(archive));
-    for (const difference of diffCase(entry, fresh, allow)) {
-      differences.push(difference);
-    }
+    yield diffCase(entry, fresh, allow);
     remaining.delete(key);
   }
   for (const archive of remaining.values()) {
-    for (const difference of diffCase(
-      undefined,
-      await decodeCase(archive),
-      allow,
-    )) {
-      differences.push(difference);
-    }
+    yield diffCase(undefined, await decodeCase(archive), allow);
   }
-  return differences;
+}
+
+async function reportComparison(
+  batches,
+  reportPath,
+  { cases, elapsedSeconds },
+) {
+  const report = reportPath && (await open(reportPath, 'w'));
+  const formatValue = (value) =>
+    value === null ? '(missing)' : JSON.stringify(value);
+  const writeOutput = promisify(process.stdout.write.bind(process.stdout));
+  let separator = '';
+  let allowed = 0;
+  let unexpected = 0;
+  try {
+    await report?.writeFile(
+      `{\n  "cases": ${cases},\n  "elapsedSeconds": ${elapsedSeconds},\n  "differences": [`,
+    );
+    for await (const batch of batches) {
+      const lines = [];
+      for (const {
+        story,
+        viewport,
+        variation,
+        state,
+        element,
+        property,
+        before: from,
+        after: to,
+        reason,
+      } of batch) {
+        if (reason) allowed += 1;
+        else unexpected += 1;
+        lines.push(
+          `${story} | ${viewport} | ${variation} | ${state} | ${element} | ${property} | ${formatValue(from)} → ${formatValue(to)}${reason ? ` (allowed: ${reason})` : ''}`,
+        );
+      }
+      if (lines.length) await writeOutput(`${lines.join('\n')}\n`);
+      if (report && batch.length) {
+        // Palette changes can produce millions of rows in a complete capture.
+        const rows = batch.map((difference) => JSON.stringify(difference));
+        await report.writeFile(`${separator}\n    ${rows.join(',\n    ')}`);
+        separator = ',';
+      }
+    }
+    await report?.writeFile(
+      `\n  ],\n  "unexpected": ${unexpected},\n  "allowed": ${allowed}\n}\n`,
+    );
+  } finally {
+    await report?.close();
+  }
+  return { allowed, unexpected };
 }
 
 async function run() {
@@ -150,49 +192,15 @@ async function run() {
   console.log(
     `Captured ${after.cases.length} story variations in ${elapsedSeconds}s.`,
   );
-  const differences = baselinePath
-    ? await compareCapture(baselinePath, after.cases, allow)
-    : [];
-  const formatValue = (value) =>
-    value === null ? '(missing)' : JSON.stringify(value);
-  for (const {
-    story,
-    viewport,
-    variation,
-    state,
-    element,
-    property,
-    before: from,
-    after: to,
-    reason,
-  } of differences) {
-    console.log(
-      `${story} | ${viewport} | ${variation} | ${state} | ${element} | ${property} | ${formatValue(from)} → ${formatValue(to)}${reason ? ` (allowed: ${reason})` : ''}`,
-    );
-  }
-
-  const allowed = differences.filter(({ reason }) => reason).length;
-  const unexpected = differences.length - allowed;
+  const { allowed, unexpected } = await reportComparison(
+    baselinePath ? compareCapture(baselinePath, after.cases, allow) : [],
+    reportPath,
+    { cases: after.cases.length, elapsedSeconds },
+  );
   if (baselinePath)
     console.log(
       `Style parity: ${unexpected} unexpected differences, ${allowed} allowed.`,
     );
-  if (reportPath) {
-    await writeFile(
-      reportPath,
-      `${JSON.stringify(
-        {
-          cases: after.cases.length,
-          elapsedSeconds,
-          differences,
-          unexpected,
-          allowed,
-        },
-        null,
-        2,
-      )}\n`,
-    );
-  }
   if (unexpected) process.exitCode = 1;
 }
 
