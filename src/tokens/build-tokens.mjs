@@ -22,6 +22,7 @@ const groups = {
   letterSpacings: { source: 'letter-spacing', prefix: 'ls' },
   radius: { source: 'radius', prefix: 'r' },
   borderWidths: { source: 'border', prefix: 'bw' },
+  focus: { source: 'focus', prefix: 'focus' },
   opacity: { source: 'opacity', prefix: 'op' },
   motion: { source: 'motion', prefix: 'mo' },
 };
@@ -38,11 +39,11 @@ function cssValue({ $value, path }) {
     : $value;
 }
 
-function groupValues(group) {
+function groupValues(group, valueFor = cssValue) {
   return Object.fromEntries(
     allTokens
       .filter(({ path }) => path[0] === group)
-      .map((token) => [token.path[1], cssValue(token)]),
+      .map((token) => [token.path[1], valueFor(token)]),
   );
 }
 
@@ -64,6 +65,11 @@ function referencedProperty(reference) {
   const prefix = prefixes.get(group);
   return prefix ? `--${prefix}-${name}` : undefined;
 }
+
+const spacingProperties = groupValues('space', (token) => {
+  const variable = referencedProperty(token.original.$value);
+  return variable ? `var(${variable})` : cssValue(token);
+});
 
 function themeValues(theme, variation, valueFor = cssValue) {
   return Object.fromEntries(
@@ -232,7 +238,10 @@ const css = [
     ':root {',
     ...customProperties('pal', palette),
     ...Object.entries(groups).flatMap(([name, { prefix }]) =>
-      customProperties(prefix, values[name]),
+      customProperties(
+        prefix,
+        name === 'spacing' ? spacingProperties : values[name],
+      ),
     ),
     '}',
   ].join('\n'),

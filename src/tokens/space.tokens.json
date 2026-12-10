@@ -74,6 +74,11 @@
       "$value": "7.5rem",
       "$type": "dimension",
       "$description": "Sets the 120 step of the spacing scale."
+    },
+    "section": {
+      "$value": "{space.32}",
+      "$type": "dimension",
+      "$description": "Sets the base vertical spacing around a section."
     }
   }
 }

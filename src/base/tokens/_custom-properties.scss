@@ -108,6 +108,7 @@
   --space-80: 5rem;
   --space-96: 6rem;
   --space-120: 7.5rem;
+  --space-section: var(--space-32);
   --ff-primary: Inter, system-ui, sans-serif;
   --ff-secondary: 'Source Serif 4', Georgia, serif;
   --ff-body: Inter, system-ui, sans-serif;
@@ -146,6 +147,8 @@
   --bw-sm: 1px;
   --bw-md: 2px;
   --bw-lg: 5px;
+  --bw-focus: 2px;
+  --focus-offset: 0.125rem;
   --op-0: 0;
   --op-10: 0.1;
   --op-20: 0.2;
