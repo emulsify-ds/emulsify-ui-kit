@@ -99,12 +99,6 @@
           "description": "Figma links for Base token and component stories."
         },
         {
-          "name": "sd.config",
-          "path": "./config/sd.config.json",
-          "destinationPath": "./config/sd.config.json",
-          "description": "Style Dictionary settings for generating the Base tokens."
-        },
-        {
           "name": "example-audio-chime",
           "path": "./assets/audio/waveform-demo.mp3",
           "destinationPath": "./assets/audio/waveform-demo.mp3",

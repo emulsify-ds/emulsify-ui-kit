@@ -1,0 +1,196 @@
+{
+  "light": {
+    "body": {
+      "$value": "{palette.brand.1000}",
+      "$type": "color",
+      "$description": "Sets the body color in Blue Plate light."
+    },
+    "heading": {
+      "$value": "{palette.brand.1000}",
+      "$type": "color",
+      "$description": "Sets the heading color in Blue Plate light."
+    },
+    "background": {
+      "$value": "{palette.brand.300}",
+      "$type": "color",
+      "$description": "Sets the background color in Blue Plate light."
+    },
+    "layer-1": {
+      "$value": "{palette.brand.200}",
+      "$type": "color",
+      "$description": "Sets the layer 1 color in Blue Plate light."
+    },
+    "layer-2": {
+      "$value": "{palette.brand.100}",
+      "$type": "color",
+      "$description": "Sets the layer 2 color in Blue Plate light."
+    },
+    "field-1": {
+      "$value": "{palette.brand.100}",
+      "$type": "color",
+      "$description": "Sets the field 1 color in Blue Plate light."
+    },
+    "field-2": {
+      "$value": "{palette.white}",
+      "$type": "color",
+      "$description": "Sets the field 2 color in Blue Plate light."
+    },
+    "border": {
+      "$value": "{palette.brand.800}",
+      "$type": "color",
+      "$description": "Sets the border color in Blue Plate light."
+    },
+    "primary": {
+      "$value": "{palette.brand.100}",
+      "$type": "color",
+      "$description": "Sets the primary color in Blue Plate light."
+    },
+    "secondary": {
+      "$value": "{palette.brand.1000}",
+      "$type": "color",
+      "$description": "Sets the secondary color in Blue Plate light."
+    },
+    "link": {
+      "$value": "{palette.brand.1000}",
+      "$type": "color",
+      "$description": "Sets the link color in Blue Plate light."
+    },
+    "link-hover": {
+      "$value": "{palette.brand.1000}",
+      "$type": "color",
+      "$description": "Sets the link hover color in Blue Plate light."
+    },
+    "focus": {
+      "$value": "{palette.brand.1000}",
+      "$type": "color",
+      "$description": "Sets the focus color in Blue Plate light."
+    },
+    "success": {
+      "$value": "{palette.success}",
+      "$type": "color",
+      "$description": "Sets the success color in Blue Plate light."
+    },
+    "info": {
+      "$value": "{palette.info}",
+      "$type": "color",
+      "$description": "Sets the info color in Blue Plate light."
+    },
+    "warning": {
+      "$value": "{palette.warning}",
+      "$type": "color",
+      "$description": "Sets the warning color in Blue Plate light."
+    },
+    "error": {
+      "$value": "{palette.error}",
+      "$type": "color",
+      "$description": "Sets the error color in Blue Plate light."
+    },
+    "on-error": {
+      "$value": "{palette.white}",
+      "$type": "color",
+      "$description": "Sets the on error color in Blue Plate light."
+    },
+    "texture": {
+      "$value": "rgb(90.196% 96.078% 98.824% / 0.2)",
+      "$type": "color",
+      "$description": "Sets the texture color in Blue Plate light."
+    }
+  },
+  "dark": {
+    "body": {
+      "$value": "{palette.white}",
+      "$type": "color",
+      "$description": "Sets the body color in Blue Plate dark."
+    },
+    "heading": {
+      "$value": "{palette.brand.100}",
+      "$type": "color",
+      "$description": "Sets the heading color in Blue Plate dark."
+    },
+    "background": {
+      "$value": "{palette.brand.800}",
+      "$type": "color",
+      "$description": "Sets the background color in Blue Plate dark."
+    },
+    "layer-1": {
+      "$value": "{palette.brand.900}",
+      "$type": "color",
+      "$description": "Sets the layer 1 color in Blue Plate dark."
+    },
+    "layer-2": {
+      "$value": "{palette.brand.1000}",
+      "$type": "color",
+      "$description": "Sets the layer 2 color in Blue Plate dark."
+    },
+    "field-1": {
+      "$value": "{palette.brand.900}",
+      "$type": "color",
+      "$description": "Sets the field 1 color in Blue Plate dark."
+    },
+    "field-2": {
+      "$value": "{palette.brand.950}",
+      "$type": "color",
+      "$description": "Sets the field 2 color in Blue Plate dark."
+    },
+    "border": {
+      "$value": "{palette.brand.400}",
+      "$type": "color",
+      "$description": "Sets the border color in Blue Plate dark."
+    },
+    "primary": {
+      "$value": "{palette.brand.300}",
+      "$type": "color",
+      "$description": "Sets the primary color in Blue Plate dark."
+    },
+    "secondary": {
+      "$value": "{palette.brand.100}",
+      "$type": "color",
+      "$description": "Sets the secondary color in Blue Plate dark."
+    },
+    "link": {
+      "$value": "{palette.brand.200}",
+      "$type": "color",
+      "$description": "Sets the link color in Blue Plate dark."
+    },
+    "link-hover": {
+      "$value": "{palette.white}",
+      "$type": "color",
+      "$description": "Sets the link hover color in Blue Plate dark."
+    },
+    "focus": {
+      "$value": "{palette.white}",
+      "$type": "color",
+      "$description": "Sets the focus color in Blue Plate dark."
+    },
+    "success": {
+      "$value": "{palette.success}",
+      "$type": "color",
+      "$description": "Sets the success color in Blue Plate dark."
+    },
+    "info": {
+      "$value": "{palette.info}",
+      "$type": "color",
+      "$description": "Sets the info color in Blue Plate dark."
+    },
+    "warning": {
+      "$value": "{palette.warning}",
+      "$type": "color",
+      "$description": "Sets the warning color in Blue Plate dark."
+    },
+    "error": {
+      "$value": "{palette.error-dark}",
+      "$type": "color",
+      "$description": "Sets the error color in Blue Plate dark."
+    },
+    "on-error": {
+      "$value": "{palette.white}",
+      "$type": "color",
+      "$description": "Sets the on error color in Blue Plate dark."
+    },
+    "texture": {
+      "$value": "rgb(60% 85.098% 95.686% / 0.12)",
+      "$type": "color",
+      "$description": "Sets the texture color in Blue Plate dark."
+    }
+  }
+}

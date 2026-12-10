@@ -1,0 +1,37 @@
+/**
+ * @file Reads the kit's DTCG files into one Style Dictionary source.
+ */
+
+import { readFile } from 'node:fs/promises';
+
+const sourceFiles = [
+  'type',
+  'space',
+  'shape',
+  'opacity',
+  'motion',
+  'breakpoints',
+];
+
+export async function readTokenSource(
+  sourceDir = new URL('./', import.meta.url),
+) {
+  const read = async (name) =>
+    JSON.parse(
+      await readFile(new URL(`${name}.tokens.json`, sourceDir), 'utf8'),
+    );
+  const { palette, $extensions } = await read('palette');
+  const { themes: themeNames, defaultTheme } = $extensions['org.emulsify'];
+  const themes = Object.fromEntries(
+    await Promise.all(
+      themeNames.map(async (name) => [name, await read(`themes/${name}`)]),
+    ),
+  );
+  const groups = await Promise.all(sourceFiles.map(read));
+
+  return {
+    tokens: Object.assign({ palette, themes }, ...groups),
+    themeNames,
+    defaultTheme,
+  };
+}

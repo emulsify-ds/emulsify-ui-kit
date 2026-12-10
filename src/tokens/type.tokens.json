@@ -1,0 +1,2740 @@
+{
+  "font-family": {
+    "primary": {
+      "$value": "Inter",
+      "$type": "fontFamily",
+      "$description": "Sets the primary font family."
+    },
+    "secondary": {
+      "$value": "'Source Serif 4', Georgia, serif",
+      "$type": "fontFamily",
+      "$description": "Sets the secondary font family."
+    },
+    "body": {
+      "$value": "{font-family.primary}",
+      "$type": "fontFamily",
+      "$description": "Sets the body font family."
+    },
+    "heading": {
+      "$value": "{font-family.primary}",
+      "$type": "fontFamily",
+      "$description": "Sets the heading font family."
+    }
+  },
+  "font-size": {
+    "tiny": {
+      "$value": "0.625rem",
+      "$type": "dimension",
+      "$description": "Sets the tiny font size."
+    },
+    "x-small": {
+      "$value": "0.75rem",
+      "$type": "dimension",
+      "$description": "Sets the x small font size."
+    },
+    "caption": {
+      "$value": "0.875rem",
+      "$type": "dimension",
+      "$description": "Sets the caption font size."
+    },
+    "small": {
+      "$value": "1rem",
+      "$type": "dimension",
+      "$description": "Sets the small font size."
+    },
+    "body": {
+      "$value": "1.125rem",
+      "$type": "dimension",
+      "$description": "Sets the body font size."
+    },
+    "lead": {
+      "$value": "1.5rem",
+      "$type": "dimension",
+      "$description": "Sets the lead font size."
+    },
+    "h5": {
+      "$value": "1.3125rem",
+      "$type": "dimension",
+      "$description": "Sets the h5 font size."
+    },
+    "h4": {
+      "$value": "1.625rem",
+      "$type": "dimension",
+      "$description": "Sets the h4 font size."
+    },
+    "h3": {
+      "$value": "1.9375rem",
+      "$type": "dimension",
+      "$description": "Sets the h3 font size."
+    },
+    "h2": {
+      "$value": "2.3125rem",
+      "$type": "dimension",
+      "$description": "Sets the h2 font size."
+    },
+    "h1": {
+      "$value": "3rem",
+      "$type": "dimension",
+      "$description": "Sets the h1 font size."
+    },
+    "display": {
+      "$value": "4rem",
+      "$type": "dimension",
+      "$description": "Sets the display font size."
+    },
+    "hero": {
+      "$value": "5rem",
+      "$type": "dimension",
+      "$description": "Sets the hero font size."
+    },
+    "uber": {
+      "$value": "7rem",
+      "$type": "dimension",
+      "$description": "Sets the uber font size."
+    },
+    "colossus": {
+      "$value": "8.75rem",
+      "$type": "dimension",
+      "$description": "Sets the colossus font size."
+    }
+  },
+  "font-weight": {
+    "primary-regular": {
+      "$value": "400",
+      "$type": "fontWeight",
+      "$description": "Sets the primary regular font weight."
+    },
+    "primary-bold": {
+      "$value": "700",
+      "$type": "fontWeight",
+      "$description": "Sets the primary bold font weight."
+    },
+    "secondary-regular": {
+      "$value": "500",
+      "$type": "fontWeight",
+      "$description": "Sets the secondary regular font weight."
+    },
+    "secondary-bold": {
+      "$value": "700",
+      "$type": "fontWeight",
+      "$description": "Sets the secondary bold font weight."
+    },
+    "secondary-normal": {
+      "$value": "400",
+      "$type": "fontWeight",
+      "$description": "Sets the secondary normal font weight."
+    }
+  },
+  "line-height": {
+    "none": {
+      "$value": "1",
+      "$type": "number",
+      "$description": "Sets the none line height."
+    },
+    "tight": {
+      "$value": "1.25",
+      "$type": "number",
+      "$description": "Sets the tight line height."
+    },
+    "snug": {
+      "$value": "1.37",
+      "$type": "number",
+      "$description": "Sets the snug line height."
+    },
+    "normal": {
+      "$value": "1.5",
+      "$type": "number",
+      "$description": "Sets the normal line height."
+    },
+    "relaxed": {
+      "$value": "1.75",
+      "$type": "number",
+      "$description": "Sets the relaxed line height."
+    },
+    "loose": {
+      "$value": "2",
+      "$type": "number",
+      "$description": "Sets the loose line height."
+    }
+  },
+  "letter-spacing": {
+    "0": {
+      "$value": "0",
+      "$type": "dimension",
+      "$description": "Keeps the font’s default letter spacing."
+    },
+    "tight": {
+      "$value": "-0.1875rem",
+      "$type": "dimension",
+      "$description": "Sets the tight letter spacing."
+    }
+  },
+  "typography": {
+    "primary-colossus-default": {
+      "font-family": {
+        "$value": "{font-family.primary}",
+        "$type": "fontFamily",
+        "$description": "Sets the font family for the primary colossus default type style."
+      },
+      "font-weight": {
+        "$value": "{font-weight.primary-regular}",
+        "$type": "fontWeight",
+        "$description": "Sets the font weight for the primary colossus default type style."
+      },
+      "line-height": {
+        "$value": "{line-height.normal}",
+        "$type": "number",
+        "$description": "Sets the line height for the primary colossus default type style."
+      },
+      "font-size": {
+        "$value": "{font-size.colossus}",
+        "$type": "dimension",
+        "$description": "Sets the font size for the primary colossus default type style."
+      },
+      "letter-spacing": {
+        "$value": "{letter-spacing.0}",
+        "$type": "dimension",
+        "$description": "Sets the letter spacing for the primary colossus default type style."
+      },
+      "text-transform": {
+        "$value": "none",
+        "$type": "string",
+        "$description": "Sets the text transform for the primary colossus default type style."
+      },
+      "text-decoration": {
+        "$value": "none",
+        "$type": "string",
+        "$description": "Sets the text decoration for the primary colossus default type style."
+      }
+    },
+    "primary-colossus-bold": {
+      "font-family": {
+        "$value": "{font-family.primary}",
+        "$type": "fontFamily",
+        "$description": "Sets the font family for the primary colossus bold type style."
+      },
+      "font-weight": {
+        "$value": "{font-weight.primary-bold}",
+        "$type": "fontWeight",
+        "$description": "Sets the font weight for the primary colossus bold type style."
+      },
+      "line-height": {
+        "$value": "{line-height.normal}",
+        "$type": "number",
+        "$description": "Sets the line height for the primary colossus bold type style."
+      },
+      "font-size": {
+        "$value": "{font-size.colossus}",
+        "$type": "dimension",
+        "$description": "Sets the font size for the primary colossus bold type style."
+      },
+      "letter-spacing": {
+        "$value": "{letter-spacing.0}",
+        "$type": "dimension",
+        "$description": "Sets the letter spacing for the primary colossus bold type style."
+      },
+      "text-transform": {
+        "$value": "none",
+        "$type": "string",
+        "$description": "Sets the text transform for the primary colossus bold type style."
+      },
+      "text-decoration": {
+        "$value": "none",
+        "$type": "string",
+        "$description": "Sets the text decoration for the primary colossus bold type style."
+      }
+    },
+    "primary-uber-default": {
+      "font-family": {
+        "$value": "{font-family.primary}",
+        "$type": "fontFamily",
+        "$description": "Sets the font family for the primary uber default type style."
+      },
+      "font-weight": {
+        "$value": "{font-weight.primary-regular}",
+        "$type": "fontWeight",
+        "$description": "Sets the font weight for the primary uber default type style."
+      },
+      "line-height": {
+        "$value": "{line-height.normal}",
+        "$type": "number",
+        "$description": "Sets the line height for the primary uber default type style."
+      },
+      "font-size": {
+        "$value": "{font-size.uber}",
+        "$type": "dimension",
+        "$description": "Sets the font size for the primary uber default type style."
+      },
+      "letter-spacing": {
+        "$value": "{letter-spacing.0}",
+        "$type": "dimension",
+        "$description": "Sets the letter spacing for the primary uber default type style."
+      },
+      "text-transform": {
+        "$value": "none",
+        "$type": "string",
+        "$description": "Sets the text transform for the primary uber default type style."
+      },
+      "text-decoration": {
+        "$value": "none",
+        "$type": "string",
+        "$description": "Sets the text decoration for the primary uber default type style."
+      }
+    },
+    "primary-uber-bold": {
+      "font-family": {
+        "$value": "{font-family.primary}",
+        "$type": "fontFamily",
+        "$description": "Sets the font family for the primary uber bold type style."
+      },
+      "font-weight": {
+        "$value": "{font-weight.primary-bold}",
+        "$type": "fontWeight",
+        "$description": "Sets the font weight for the primary uber bold type style."
+      },
+      "line-height": {
+        "$value": "{line-height.normal}",
+        "$type": "number",
+        "$description": "Sets the line height for the primary uber bold type style."
+      },
+      "font-size": {
+        "$value": "{font-size.uber}",
+        "$type": "dimension",
+        "$description": "Sets the font size for the primary uber bold type style."
+      },
+      "letter-spacing": {
+        "$value": "{letter-spacing.0}",
+        "$type": "dimension",
+        "$description": "Sets the letter spacing for the primary uber bold type style."
+      },
+      "text-transform": {
+        "$value": "none",
+        "$type": "string",
+        "$description": "Sets the text transform for the primary uber bold type style."
+      },
+      "text-decoration": {
+        "$value": "none",
+        "$type": "string",
+        "$description": "Sets the text decoration for the primary uber bold type style."
+      }
+    },
+    "primary-hero-default": {
+      "font-family": {
+        "$value": "{font-family.primary}",
+        "$type": "fontFamily",
+        "$description": "Sets the font family for the primary hero default type style."
+      },
+      "font-weight": {
+        "$value": "{font-weight.primary-regular}",
+        "$type": "fontWeight",
+        "$description": "Sets the font weight for the primary hero default type style."
+      },
+      "line-height": {
+        "$value": "{line-height.tight}",
+        "$type": "number",
+        "$description": "Sets the line height for the primary hero default type style."
+      },
+      "font-size": {
+        "$value": "{font-size.hero}",
+        "$type": "dimension",
+        "$description": "Sets the font size for the primary hero default type style."
+      },
+      "letter-spacing": {
+        "$value": "{letter-spacing.0}",
+        "$type": "dimension",
+        "$description": "Sets the letter spacing for the primary hero default type style."
+      },
+      "text-transform": {
+        "$value": "none",
+        "$type": "string",
+        "$description": "Sets the text transform for the primary hero default type style."
+      },
+      "text-decoration": {
+        "$value": "none",
+        "$type": "string",
+        "$description": "Sets the text decoration for the primary hero default type style."
+      }
+    },
+    "primary-hero-bold": {
+      "font-family": {
+        "$value": "{font-family.primary}",
+        "$type": "fontFamily",
+        "$description": "Sets the font family for the primary hero bold type style."
+      },
+      "font-weight": {
+        "$value": "{font-weight.primary-bold}",
+        "$type": "fontWeight",
+        "$description": "Sets the font weight for the primary hero bold type style."
+      },
+      "line-height": {
+        "$value": "{line-height.tight}",
+        "$type": "number",
+        "$description": "Sets the line height for the primary hero bold type style."
+      },
+      "font-size": {
+        "$value": "{font-size.hero}",
+        "$type": "dimension",
+        "$description": "Sets the font size for the primary hero bold type style."
+      },
+      "letter-spacing": {
+        "$value": "{letter-spacing.0}",
+        "$type": "dimension",
+        "$description": "Sets the letter spacing for the primary hero bold type style."
+      },
+      "text-transform": {
+        "$value": "none",
+        "$type": "string",
+        "$description": "Sets the text transform for the primary hero bold type style."
+      },
+      "text-decoration": {
+        "$value": "none",
+        "$type": "string",
+        "$description": "Sets the text decoration for the primary hero bold type style."
+      }
+    },
+    "primary-display-default": {
+      "font-family": {
+        "$value": "{font-family.primary}",
+        "$type": "fontFamily",
+        "$description": "Sets the font family for the primary display default type style."
+      },
+      "font-weight": {
+        "$value": "{font-weight.primary-regular}",
+        "$type": "fontWeight",
+        "$description": "Sets the font weight for the primary display default type style."
+      },
+      "line-height": {
+        "$value": "{line-height.normal}",
+        "$type": "number",
+        "$description": "Sets the line height for the primary display default type style."
+      },
+      "font-size": {
+        "$value": "{font-size.display}",
+        "$type": "dimension",
+        "$description": "Sets the font size for the primary display default type style."
+      },
+      "letter-spacing": {
+        "$value": "{letter-spacing.0}",
+        "$type": "dimension",
+        "$description": "Sets the letter spacing for the primary display default type style."
+      },
+      "text-transform": {
+        "$value": "none",
+        "$type": "string",
+        "$description": "Sets the text transform for the primary display default type style."
+      },
+      "text-decoration": {
+        "$value": "none",
+        "$type": "string",
+        "$description": "Sets the text decoration for the primary display default type style."
+      }
+    },
+    "primary-display-bold": {
+      "font-family": {
+        "$value": "{font-family.primary}",
+        "$type": "fontFamily",
+        "$description": "Sets the font family for the primary display bold type style."
+      },
+      "font-weight": {
+        "$value": "{font-weight.primary-bold}",
+        "$type": "fontWeight",
+        "$description": "Sets the font weight for the primary display bold type style."
+      },
+      "line-height": {
+        "$value": "{line-height.normal}",
+        "$type": "number",
+        "$description": "Sets the line height for the primary display bold type style."
+      },
+      "font-size": {
+        "$value": "{font-size.display}",
+        "$type": "dimension",
+        "$description": "Sets the font size for the primary display bold type style."
+      },
+      "letter-spacing": {
+        "$value": "{letter-spacing.0}",
+        "$type": "dimension",
+        "$description": "Sets the letter spacing for the primary display bold type style."
+      },
+      "text-transform": {
+        "$value": "none",
+        "$type": "string",
+        "$description": "Sets the text transform for the primary display bold type style."
+      },
+      "text-decoration": {
+        "$value": "none",
+        "$type": "string",
+        "$description": "Sets the text decoration for the primary display bold type style."
+      }
+    },
+    "primary-h1-default": {
+      "font-family": {
+        "$value": "{font-family.primary}",
+        "$type": "fontFamily",
+        "$description": "Sets the font family for the primary h1 default type style."
+      },
+      "font-weight": {
+        "$value": "{font-weight.primary-regular}",
+        "$type": "fontWeight",
+        "$description": "Sets the font weight for the primary h1 default type style."
+      },
+      "line-height": {
+        "$value": "{line-height.normal}",
+        "$type": "number",
+        "$description": "Sets the line height for the primary h1 default type style."
+      },
+      "font-size": {
+        "$value": "{font-size.h1}",
+        "$type": "dimension",
+        "$description": "Sets the font size for the primary h1 default type style."
+      },
+      "letter-spacing": {
+        "$value": "{letter-spacing.0}",
+        "$type": "dimension",
+        "$description": "Sets the letter spacing for the primary h1 default type style."
+      },
+      "text-transform": {
+        "$value": "none",
+        "$type": "string",
+        "$description": "Sets the text transform for the primary h1 default type style."
+      },
+      "text-decoration": {
+        "$value": "none",
+        "$type": "string",
+        "$description": "Sets the text decoration for the primary h1 default type style."
+      }
+    },
+    "primary-h1-bold": {
+      "font-family": {
+        "$value": "{font-family.primary}",
+        "$type": "fontFamily",
+        "$description": "Sets the font family for the primary h1 bold type style."
+      },
+      "font-weight": {
+        "$value": "{font-weight.primary-bold}",
+        "$type": "fontWeight",
+        "$description": "Sets the font weight for the primary h1 bold type style."
+      },
+      "line-height": {
+        "$value": "{line-height.normal}",
+        "$type": "number",
+        "$description": "Sets the line height for the primary h1 bold type style."
+      },
+      "font-size": {
+        "$value": "{font-size.h1}",
+        "$type": "dimension",
+        "$description": "Sets the font size for the primary h1 bold type style."
+      },
+      "letter-spacing": {
+        "$value": "{letter-spacing.0}",
+        "$type": "dimension",
+        "$description": "Sets the letter spacing for the primary h1 bold type style."
+      },
+      "text-transform": {
+        "$value": "none",
+        "$type": "string",
+        "$description": "Sets the text transform for the primary h1 bold type style."
+      },
+      "text-decoration": {
+        "$value": "none",
+        "$type": "string",
+        "$description": "Sets the text decoration for the primary h1 bold type style."
+      }
+    },
+    "primary-h2-default": {
+      "font-family": {
+        "$value": "{font-family.primary}",
+        "$type": "fontFamily",
+        "$description": "Sets the font family for the primary h2 default type style."
+      },
+      "font-weight": {
+        "$value": "{font-weight.primary-regular}",
+        "$type": "fontWeight",
+        "$description": "Sets the font weight for the primary h2 default type style."
+      },
+      "line-height": {
+        "$value": "{line-height.normal}",
+        "$type": "number",
+        "$description": "Sets the line height for the primary h2 default type style."
+      },
+      "font-size": {
+        "$value": "{font-size.h2}",
+        "$type": "dimension",
+        "$description": "Sets the font size for the primary h2 default type style."
+      },
+      "letter-spacing": {
+        "$value": "{letter-spacing.0}",
+        "$type": "dimension",
+        "$description": "Sets the letter spacing for the primary h2 default type style."
+      },
+      "text-transform": {
+        "$value": "none",
+        "$type": "string",
+        "$description": "Sets the text transform for the primary h2 default type style."
+      },
+      "text-decoration": {
+        "$value": "none",
+        "$type": "string",
+        "$description": "Sets the text decoration for the primary h2 default type style."
+      }
+    },
+    "primary-h2-bold": {
+      "font-family": {
+        "$value": "{font-family.primary}",
+        "$type": "fontFamily",
+        "$description": "Sets the font family for the primary h2 bold type style."
+      },
+      "font-weight": {
+        "$value": "{font-weight.primary-bold}",
+        "$type": "fontWeight",
+        "$description": "Sets the font weight for the primary h2 bold type style."
+      },
+      "line-height": {
+        "$value": "{line-height.normal}",
+        "$type": "number",
+        "$description": "Sets the line height for the primary h2 bold type style."
+      },
+      "font-size": {
+        "$value": "{font-size.h2}",
+        "$type": "dimension",
+        "$description": "Sets the font size for the primary h2 bold type style."
+      },
+      "letter-spacing": {
+        "$value": "{letter-spacing.0}",
+        "$type": "dimension",
+        "$description": "Sets the letter spacing for the primary h2 bold type style."
+      },
+      "text-transform": {
+        "$value": "none",
+        "$type": "string",
+        "$description": "Sets the text transform for the primary h2 bold type style."
+      },
+      "text-decoration": {
+        "$value": "none",
+        "$type": "string",
+        "$description": "Sets the text decoration for the primary h2 bold type style."
+      }
+    },
+    "primary-h3-default": {
+      "font-family": {
+        "$value": "{font-family.primary}",
+        "$type": "fontFamily",
+        "$description": "Sets the font family for the primary h3 default type style."
+      },
+      "font-weight": {
+        "$value": "{font-weight.primary-regular}",
+        "$type": "fontWeight",
+        "$description": "Sets the font weight for the primary h3 default type style."
+      },
+      "line-height": {
+        "$value": "{line-height.normal}",
+        "$type": "number",
+        "$description": "Sets the line height for the primary h3 default type style."
+      },
+      "font-size": {
+        "$value": "{font-size.h3}",
+        "$type": "dimension",
+        "$description": "Sets the font size for the primary h3 default type style."
+      },
+      "letter-spacing": {
+        "$value": "{letter-spacing.0}",
+        "$type": "dimension",
+        "$description": "Sets the letter spacing for the primary h3 default type style."
+      },
+      "text-transform": {
+        "$value": "none",
+        "$type": "string",
+        "$description": "Sets the text transform for the primary h3 default type style."
+      },
+      "text-decoration": {
+        "$value": "none",
+        "$type": "string",
+        "$description": "Sets the text decoration for the primary h3 default type style."
+      }
+    },
+    "primary-h3-bold": {
+      "font-family": {
+        "$value": "{font-family.primary}",
+        "$type": "fontFamily",
+        "$description": "Sets the font family for the primary h3 bold type style."
+      },
+      "font-weight": {
+        "$value": "{font-weight.primary-bold}",
+        "$type": "fontWeight",
+        "$description": "Sets the font weight for the primary h3 bold type style."
+      },
+      "line-height": {
+        "$value": "{line-height.normal}",
+        "$type": "number",
+        "$description": "Sets the line height for the primary h3 bold type style."
+      },
+      "font-size": {
+        "$value": "{font-size.h3}",
+        "$type": "dimension",
+        "$description": "Sets the font size for the primary h3 bold type style."
+      },
+      "letter-spacing": {
+        "$value": "{letter-spacing.0}",
+        "$type": "dimension",
+        "$description": "Sets the letter spacing for the primary h3 bold type style."
+      },
+      "text-transform": {
+        "$value": "none",
+        "$type": "string",
+        "$description": "Sets the text transform for the primary h3 bold type style."
+      },
+      "text-decoration": {
+        "$value": "none",
+        "$type": "string",
+        "$description": "Sets the text decoration for the primary h3 bold type style."
+      }
+    },
+    "primary-h4-default": {
+      "font-family": {
+        "$value": "{font-family.primary}",
+        "$type": "fontFamily",
+        "$description": "Sets the font family for the primary h4 default type style."
+      },
+      "font-weight": {
+        "$value": "{font-weight.primary-regular}",
+        "$type": "fontWeight",
+        "$description": "Sets the font weight for the primary h4 default type style."
+      },
+      "line-height": {
+        "$value": "{line-height.normal}",
+        "$type": "number",
+        "$description": "Sets the line height for the primary h4 default type style."
+      },
+      "font-size": {
+        "$value": "{font-size.h4}",
+        "$type": "dimension",
+        "$description": "Sets the font size for the primary h4 default type style."
+      },
+      "letter-spacing": {
+        "$value": "{letter-spacing.0}",
+        "$type": "dimension",
+        "$description": "Sets the letter spacing for the primary h4 default type style."
+      },
+      "text-transform": {
+        "$value": "none",
+        "$type": "string",
+        "$description": "Sets the text transform for the primary h4 default type style."
+      },
+      "text-decoration": {
+        "$value": "none",
+        "$type": "string",
+        "$description": "Sets the text decoration for the primary h4 default type style."
+      }
+    },
+    "primary-h4-bold": {
+      "font-family": {
+        "$value": "{font-family.primary}",
+        "$type": "fontFamily",
+        "$description": "Sets the font family for the primary h4 bold type style."
+      },
+      "font-weight": {
+        "$value": "{font-weight.primary-bold}",
+        "$type": "fontWeight",
+        "$description": "Sets the font weight for the primary h4 bold type style."
+      },
+      "line-height": {
+        "$value": "{line-height.normal}",
+        "$type": "number",
+        "$description": "Sets the line height for the primary h4 bold type style."
+      },
+      "font-size": {
+        "$value": "{font-size.h4}",
+        "$type": "dimension",
+        "$description": "Sets the font size for the primary h4 bold type style."
+      },
+      "letter-spacing": {
+        "$value": "{letter-spacing.0}",
+        "$type": "dimension",
+        "$description": "Sets the letter spacing for the primary h4 bold type style."
+      },
+      "text-transform": {
+        "$value": "none",
+        "$type": "string",
+        "$description": "Sets the text transform for the primary h4 bold type style."
+      },
+      "text-decoration": {
+        "$value": "none",
+        "$type": "string",
+        "$description": "Sets the text decoration for the primary h4 bold type style."
+      }
+    },
+    "primary-h5-default": {
+      "font-family": {
+        "$value": "{font-family.primary}",
+        "$type": "fontFamily",
+        "$description": "Sets the font family for the primary h5 default type style."
+      },
+      "font-weight": {
+        "$value": "{font-weight.primary-regular}",
+        "$type": "fontWeight",
+        "$description": "Sets the font weight for the primary h5 default type style."
+      },
+      "line-height": {
+        "$value": "{line-height.normal}",
+        "$type": "number",
+        "$description": "Sets the line height for the primary h5 default type style."
+      },
+      "font-size": {
+        "$value": "{font-size.h5}",
+        "$type": "dimension",
+        "$description": "Sets the font size for the primary h5 default type style."
+      },
+      "letter-spacing": {
+        "$value": "{letter-spacing.0}",
+        "$type": "dimension",
+        "$description": "Sets the letter spacing for the primary h5 default type style."
+      },
+      "text-transform": {
+        "$value": "none",
+        "$type": "string",
+        "$description": "Sets the text transform for the primary h5 default type style."
+      },
+      "text-decoration": {
+        "$value": "none",
+        "$type": "string",
+        "$description": "Sets the text decoration for the primary h5 default type style."
+      }
+    },
+    "primary-h5-bold": {
+      "font-family": {
+        "$value": "{font-family.primary}",
+        "$type": "fontFamily",
+        "$description": "Sets the font family for the primary h5 bold type style."
+      },
+      "font-weight": {
+        "$value": "{font-weight.primary-bold}",
+        "$type": "fontWeight",
+        "$description": "Sets the font weight for the primary h5 bold type style."
+      },
+      "line-height": {
+        "$value": "{line-height.normal}",
+        "$type": "number",
+        "$description": "Sets the line height for the primary h5 bold type style."
+      },
+      "font-size": {
+        "$value": "{font-size.h5}",
+        "$type": "dimension",
+        "$description": "Sets the font size for the primary h5 bold type style."
+      },
+      "letter-spacing": {
+        "$value": "{letter-spacing.0}",
+        "$type": "dimension",
+        "$description": "Sets the letter spacing for the primary h5 bold type style."
+      },
+      "text-transform": {
+        "$value": "none",
+        "$type": "string",
+        "$description": "Sets the text transform for the primary h5 bold type style."
+      },
+      "text-decoration": {
+        "$value": "none",
+        "$type": "string",
+        "$description": "Sets the text decoration for the primary h5 bold type style."
+      }
+    },
+    "primary-lead-default": {
+      "font-family": {
+        "$value": "{font-family.primary}",
+        "$type": "fontFamily",
+        "$description": "Sets the font family for the primary lead default type style."
+      },
+      "font-weight": {
+        "$value": "{font-weight.primary-regular}",
+        "$type": "fontWeight",
+        "$description": "Sets the font weight for the primary lead default type style."
+      },
+      "line-height": {
+        "$value": "{line-height.normal}",
+        "$type": "number",
+        "$description": "Sets the line height for the primary lead default type style."
+      },
+      "font-size": {
+        "$value": "{font-size.lead}",
+        "$type": "dimension",
+        "$description": "Sets the font size for the primary lead default type style."
+      },
+      "letter-spacing": {
+        "$value": "{letter-spacing.0}",
+        "$type": "dimension",
+        "$description": "Sets the letter spacing for the primary lead default type style."
+      },
+      "text-transform": {
+        "$value": "none",
+        "$type": "string",
+        "$description": "Sets the text transform for the primary lead default type style."
+      },
+      "text-decoration": {
+        "$value": "none",
+        "$type": "string",
+        "$description": "Sets the text decoration for the primary lead default type style."
+      }
+    },
+    "primary-lead-bold": {
+      "font-family": {
+        "$value": "{font-family.primary}",
+        "$type": "fontFamily",
+        "$description": "Sets the font family for the primary lead bold type style."
+      },
+      "font-weight": {
+        "$value": "{font-weight.primary-bold}",
+        "$type": "fontWeight",
+        "$description": "Sets the font weight for the primary lead bold type style."
+      },
+      "line-height": {
+        "$value": "{line-height.normal}",
+        "$type": "number",
+        "$description": "Sets the line height for the primary lead bold type style."
+      },
+      "font-size": {
+        "$value": "{font-size.lead}",
+        "$type": "dimension",
+        "$description": "Sets the font size for the primary lead bold type style."
+      },
+      "letter-spacing": {
+        "$value": "{letter-spacing.0}",
+        "$type": "dimension",
+        "$description": "Sets the letter spacing for the primary lead bold type style."
+      },
+      "text-transform": {
+        "$value": "none",
+        "$type": "string",
+        "$description": "Sets the text transform for the primary lead bold type style."
+      },
+      "text-decoration": {
+        "$value": "none",
+        "$type": "string",
+        "$description": "Sets the text decoration for the primary lead bold type style."
+      }
+    },
+    "primary-body-default": {
+      "font-family": {
+        "$value": "{font-family.primary}",
+        "$type": "fontFamily",
+        "$description": "Sets the font family for the primary body default type style."
+      },
+      "font-weight": {
+        "$value": "{font-weight.primary-regular}",
+        "$type": "fontWeight",
+        "$description": "Sets the font weight for the primary body default type style."
+      },
+      "line-height": {
+        "$value": "{line-height.normal}",
+        "$type": "number",
+        "$description": "Sets the line height for the primary body default type style."
+      },
+      "font-size": {
+        "$value": "{font-size.body}",
+        "$type": "dimension",
+        "$description": "Sets the font size for the primary body default type style."
+      },
+      "letter-spacing": {
+        "$value": "{letter-spacing.0}",
+        "$type": "dimension",
+        "$description": "Sets the letter spacing for the primary body default type style."
+      },
+      "text-transform": {
+        "$value": "none",
+        "$type": "string",
+        "$description": "Sets the text transform for the primary body default type style."
+      },
+      "text-decoration": {
+        "$value": "none",
+        "$type": "string",
+        "$description": "Sets the text decoration for the primary body default type style."
+      }
+    },
+    "primary-body-bold": {
+      "font-family": {
+        "$value": "{font-family.primary}",
+        "$type": "fontFamily",
+        "$description": "Sets the font family for the primary body bold type style."
+      },
+      "font-weight": {
+        "$value": "{font-weight.primary-bold}",
+        "$type": "fontWeight",
+        "$description": "Sets the font weight for the primary body bold type style."
+      },
+      "line-height": {
+        "$value": "{line-height.normal}",
+        "$type": "number",
+        "$description": "Sets the line height for the primary body bold type style."
+      },
+      "font-size": {
+        "$value": "{font-size.body}",
+        "$type": "dimension",
+        "$description": "Sets the font size for the primary body bold type style."
+      },
+      "letter-spacing": {
+        "$value": "{letter-spacing.0}",
+        "$type": "dimension",
+        "$description": "Sets the letter spacing for the primary body bold type style."
+      },
+      "text-transform": {
+        "$value": "none",
+        "$type": "string",
+        "$description": "Sets the text transform for the primary body bold type style."
+      },
+      "text-decoration": {
+        "$value": "none",
+        "$type": "string",
+        "$description": "Sets the text decoration for the primary body bold type style."
+      }
+    },
+    "primary-body-mobile-default": {
+      "font-family": {
+        "$value": "{font-family.primary}",
+        "$type": "fontFamily",
+        "$description": "Sets the font family for the primary body mobile default type style."
+      },
+      "font-weight": {
+        "$value": "{font-weight.primary-regular}",
+        "$type": "fontWeight",
+        "$description": "Sets the font weight for the primary body mobile default type style."
+      },
+      "line-height": {
+        "$value": "{line-height.normal}",
+        "$type": "number",
+        "$description": "Sets the line height for the primary body mobile default type style."
+      },
+      "font-size": {
+        "$value": "{font-size.caption}",
+        "$type": "dimension",
+        "$description": "Sets the font size for the primary body mobile default type style."
+      },
+      "letter-spacing": {
+        "$value": "{letter-spacing.0}",
+        "$type": "dimension",
+        "$description": "Sets the letter spacing for the primary body mobile default type style."
+      },
+      "text-transform": {
+        "$value": "none",
+        "$type": "string",
+        "$description": "Sets the text transform for the primary body mobile default type style."
+      },
+      "text-decoration": {
+        "$value": "none",
+        "$type": "string",
+        "$description": "Sets the text decoration for the primary body mobile default type style."
+      }
+    },
+    "primary-small-default": {
+      "font-family": {
+        "$value": "{font-family.primary}",
+        "$type": "fontFamily",
+        "$description": "Sets the font family for the primary small default type style."
+      },
+      "font-weight": {
+        "$value": "{font-weight.primary-regular}",
+        "$type": "fontWeight",
+        "$description": "Sets the font weight for the primary small default type style."
+      },
+      "line-height": {
+        "$value": "{line-height.normal}",
+        "$type": "number",
+        "$description": "Sets the line height for the primary small default type style."
+      },
+      "font-size": {
+        "$value": "{font-size.small}",
+        "$type": "dimension",
+        "$description": "Sets the font size for the primary small default type style."
+      },
+      "letter-spacing": {
+        "$value": "{letter-spacing.0}",
+        "$type": "dimension",
+        "$description": "Sets the letter spacing for the primary small default type style."
+      },
+      "text-transform": {
+        "$value": "none",
+        "$type": "string",
+        "$description": "Sets the text transform for the primary small default type style."
+      },
+      "text-decoration": {
+        "$value": "none",
+        "$type": "string",
+        "$description": "Sets the text decoration for the primary small default type style."
+      }
+    },
+    "primary-small-bold": {
+      "font-family": {
+        "$value": "{font-family.primary}",
+        "$type": "fontFamily",
+        "$description": "Sets the font family for the primary small bold type style."
+      },
+      "font-weight": {
+        "$value": "{font-weight.primary-bold}",
+        "$type": "fontWeight",
+        "$description": "Sets the font weight for the primary small bold type style."
+      },
+      "line-height": {
+        "$value": "{line-height.normal}",
+        "$type": "number",
+        "$description": "Sets the line height for the primary small bold type style."
+      },
+      "font-size": {
+        "$value": "{font-size.small}",
+        "$type": "dimension",
+        "$description": "Sets the font size for the primary small bold type style."
+      },
+      "letter-spacing": {
+        "$value": "{letter-spacing.0}",
+        "$type": "dimension",
+        "$description": "Sets the letter spacing for the primary small bold type style."
+      },
+      "text-transform": {
+        "$value": "none",
+        "$type": "string",
+        "$description": "Sets the text transform for the primary small bold type style."
+      },
+      "text-decoration": {
+        "$value": "none",
+        "$type": "string",
+        "$description": "Sets the text decoration for the primary small bold type style."
+      }
+    },
+    "primary-caption-default": {
+      "font-family": {
+        "$value": "{font-family.primary}",
+        "$type": "fontFamily",
+        "$description": "Sets the font family for the primary caption default type style."
+      },
+      "font-weight": {
+        "$value": "{font-weight.primary-regular}",
+        "$type": "fontWeight",
+        "$description": "Sets the font weight for the primary caption default type style."
+      },
+      "line-height": {
+        "$value": "{line-height.normal}",
+        "$type": "number",
+        "$description": "Sets the line height for the primary caption default type style."
+      },
+      "font-size": {
+        "$value": "{font-size.caption}",
+        "$type": "dimension",
+        "$description": "Sets the font size for the primary caption default type style."
+      },
+      "letter-spacing": {
+        "$value": "{letter-spacing.0}",
+        "$type": "dimension",
+        "$description": "Sets the letter spacing for the primary caption default type style."
+      },
+      "text-transform": {
+        "$value": "none",
+        "$type": "string",
+        "$description": "Sets the text transform for the primary caption default type style."
+      },
+      "text-decoration": {
+        "$value": "none",
+        "$type": "string",
+        "$description": "Sets the text decoration for the primary caption default type style."
+      }
+    },
+    "primary-caption-bold": {
+      "font-family": {
+        "$value": "{font-family.primary}",
+        "$type": "fontFamily",
+        "$description": "Sets the font family for the primary caption bold type style."
+      },
+      "font-weight": {
+        "$value": "{font-weight.primary-bold}",
+        "$type": "fontWeight",
+        "$description": "Sets the font weight for the primary caption bold type style."
+      },
+      "line-height": {
+        "$value": "{line-height.normal}",
+        "$type": "number",
+        "$description": "Sets the line height for the primary caption bold type style."
+      },
+      "font-size": {
+        "$value": "{font-size.caption}",
+        "$type": "dimension",
+        "$description": "Sets the font size for the primary caption bold type style."
+      },
+      "letter-spacing": {
+        "$value": "{letter-spacing.0}",
+        "$type": "dimension",
+        "$description": "Sets the letter spacing for the primary caption bold type style."
+      },
+      "text-transform": {
+        "$value": "none",
+        "$type": "string",
+        "$description": "Sets the text transform for the primary caption bold type style."
+      },
+      "text-decoration": {
+        "$value": "none",
+        "$type": "string",
+        "$description": "Sets the text decoration for the primary caption bold type style."
+      }
+    },
+    "primary-x-small-default": {
+      "font-family": {
+        "$value": "{font-family.primary}",
+        "$type": "fontFamily",
+        "$description": "Sets the font family for the primary x small default type style."
+      },
+      "font-weight": {
+        "$value": "{font-weight.primary-regular}",
+        "$type": "fontWeight",
+        "$description": "Sets the font weight for the primary x small default type style."
+      },
+      "line-height": {
+        "$value": "{line-height.normal}",
+        "$type": "number",
+        "$description": "Sets the line height for the primary x small default type style."
+      },
+      "font-size": {
+        "$value": "{font-size.x-small}",
+        "$type": "dimension",
+        "$description": "Sets the font size for the primary x small default type style."
+      },
+      "letter-spacing": {
+        "$value": "{letter-spacing.0}",
+        "$type": "dimension",
+        "$description": "Sets the letter spacing for the primary x small default type style."
+      },
+      "text-transform": {
+        "$value": "none",
+        "$type": "string",
+        "$description": "Sets the text transform for the primary x small default type style."
+      },
+      "text-decoration": {
+        "$value": "none",
+        "$type": "string",
+        "$description": "Sets the text decoration for the primary x small default type style."
+      }
+    },
+    "primary-x-small-bold": {
+      "font-family": {
+        "$value": "{font-family.primary}",
+        "$type": "fontFamily",
+        "$description": "Sets the font family for the primary x small bold type style."
+      },
+      "font-weight": {
+        "$value": "{font-weight.primary-bold}",
+        "$type": "fontWeight",
+        "$description": "Sets the font weight for the primary x small bold type style."
+      },
+      "line-height": {
+        "$value": "{line-height.normal}",
+        "$type": "number",
+        "$description": "Sets the line height for the primary x small bold type style."
+      },
+      "font-size": {
+        "$value": "{font-size.x-small}",
+        "$type": "dimension",
+        "$description": "Sets the font size for the primary x small bold type style."
+      },
+      "letter-spacing": {
+        "$value": "{letter-spacing.0}",
+        "$type": "dimension",
+        "$description": "Sets the letter spacing for the primary x small bold type style."
+      },
+      "text-transform": {
+        "$value": "none",
+        "$type": "string",
+        "$description": "Sets the text transform for the primary x small bold type style."
+      },
+      "text-decoration": {
+        "$value": "none",
+        "$type": "string",
+        "$description": "Sets the text decoration for the primary x small bold type style."
+      }
+    },
+    "primary-tiny-default": {
+      "font-family": {
+        "$value": "{font-family.primary}",
+        "$type": "fontFamily",
+        "$description": "Sets the font family for the primary tiny default type style."
+      },
+      "font-weight": {
+        "$value": "{font-weight.primary-regular}",
+        "$type": "fontWeight",
+        "$description": "Sets the font weight for the primary tiny default type style."
+      },
+      "line-height": {
+        "$value": "{line-height.normal}",
+        "$type": "number",
+        "$description": "Sets the line height for the primary tiny default type style."
+      },
+      "font-size": {
+        "$value": "{font-size.tiny}",
+        "$type": "dimension",
+        "$description": "Sets the font size for the primary tiny default type style."
+      },
+      "letter-spacing": {
+        "$value": "{letter-spacing.0}",
+        "$type": "dimension",
+        "$description": "Sets the letter spacing for the primary tiny default type style."
+      },
+      "text-transform": {
+        "$value": "none",
+        "$type": "string",
+        "$description": "Sets the text transform for the primary tiny default type style."
+      },
+      "text-decoration": {
+        "$value": "none",
+        "$type": "string",
+        "$description": "Sets the text decoration for the primary tiny default type style."
+      }
+    },
+    "primary-tiny-bold": {
+      "font-family": {
+        "$value": "{font-family.primary}",
+        "$type": "fontFamily",
+        "$description": "Sets the font family for the primary tiny bold type style."
+      },
+      "font-weight": {
+        "$value": "{font-weight.primary-bold}",
+        "$type": "fontWeight",
+        "$description": "Sets the font weight for the primary tiny bold type style."
+      },
+      "line-height": {
+        "$value": "{line-height.normal}",
+        "$type": "number",
+        "$description": "Sets the line height for the primary tiny bold type style."
+      },
+      "font-size": {
+        "$value": "{font-size.tiny}",
+        "$type": "dimension",
+        "$description": "Sets the font size for the primary tiny bold type style."
+      },
+      "letter-spacing": {
+        "$value": "{letter-spacing.0}",
+        "$type": "dimension",
+        "$description": "Sets the letter spacing for the primary tiny bold type style."
+      },
+      "text-transform": {
+        "$value": "none",
+        "$type": "string",
+        "$description": "Sets the text transform for the primary tiny bold type style."
+      },
+      "text-decoration": {
+        "$value": "none",
+        "$type": "string",
+        "$description": "Sets the text decoration for the primary tiny bold type style."
+      }
+    },
+    "secondary-colossus-default": {
+      "font-family": {
+        "$value": "{font-family.secondary}",
+        "$type": "fontFamily",
+        "$description": "Sets the font family for the secondary colossus default type style."
+      },
+      "font-weight": {
+        "$value": "{font-weight.secondary-regular}",
+        "$type": "fontWeight",
+        "$description": "Sets the font weight for the secondary colossus default type style."
+      },
+      "line-height": {
+        "$value": "{line-height.normal}",
+        "$type": "number",
+        "$description": "Sets the line height for the secondary colossus default type style."
+      },
+      "font-size": {
+        "$value": "{font-size.colossus}",
+        "$type": "dimension",
+        "$description": "Sets the font size for the secondary colossus default type style."
+      },
+      "letter-spacing": {
+        "$value": "{letter-spacing.0}",
+        "$type": "dimension",
+        "$description": "Sets the letter spacing for the secondary colossus default type style."
+      },
+      "text-transform": {
+        "$value": "none",
+        "$type": "string",
+        "$description": "Sets the text transform for the secondary colossus default type style."
+      },
+      "text-decoration": {
+        "$value": "none",
+        "$type": "string",
+        "$description": "Sets the text decoration for the secondary colossus default type style."
+      }
+    },
+    "secondary-colossus-bold": {
+      "font-family": {
+        "$value": "{font-family.secondary}",
+        "$type": "fontFamily",
+        "$description": "Sets the font family for the secondary colossus bold type style."
+      },
+      "font-weight": {
+        "$value": "{font-weight.secondary-bold}",
+        "$type": "fontWeight",
+        "$description": "Sets the font weight for the secondary colossus bold type style."
+      },
+      "line-height": {
+        "$value": "{line-height.normal}",
+        "$type": "number",
+        "$description": "Sets the line height for the secondary colossus bold type style."
+      },
+      "font-size": {
+        "$value": "{font-size.colossus}",
+        "$type": "dimension",
+        "$description": "Sets the font size for the secondary colossus bold type style."
+      },
+      "letter-spacing": {
+        "$value": "{letter-spacing.0}",
+        "$type": "dimension",
+        "$description": "Sets the letter spacing for the secondary colossus bold type style."
+      },
+      "text-transform": {
+        "$value": "none",
+        "$type": "string",
+        "$description": "Sets the text transform for the secondary colossus bold type style."
+      },
+      "text-decoration": {
+        "$value": "none",
+        "$type": "string",
+        "$description": "Sets the text decoration for the secondary colossus bold type style."
+      }
+    },
+    "secondary-uber-default": {
+      "font-family": {
+        "$value": "{font-family.secondary}",
+        "$type": "fontFamily",
+        "$description": "Sets the font family for the secondary uber default type style."
+      },
+      "font-weight": {
+        "$value": "{font-weight.secondary-regular}",
+        "$type": "fontWeight",
+        "$description": "Sets the font weight for the secondary uber default type style."
+      },
+      "line-height": {
+        "$value": "{line-height.normal}",
+        "$type": "number",
+        "$description": "Sets the line height for the secondary uber default type style."
+      },
+      "font-size": {
+        "$value": "{font-size.uber}",
+        "$type": "dimension",
+        "$description": "Sets the font size for the secondary uber default type style."
+      },
+      "letter-spacing": {
+        "$value": "{letter-spacing.0}",
+        "$type": "dimension",
+        "$description": "Sets the letter spacing for the secondary uber default type style."
+      },
+      "text-transform": {
+        "$value": "none",
+        "$type": "string",
+        "$description": "Sets the text transform for the secondary uber default type style."
+      },
+      "text-decoration": {
+        "$value": "none",
+        "$type": "string",
+        "$description": "Sets the text decoration for the secondary uber default type style."
+      }
+    },
+    "secondary-uber-bold": {
+      "font-family": {
+        "$value": "{font-family.secondary}",
+        "$type": "fontFamily",
+        "$description": "Sets the font family for the secondary uber bold type style."
+      },
+      "font-weight": {
+        "$value": "{font-weight.secondary-bold}",
+        "$type": "fontWeight",
+        "$description": "Sets the font weight for the secondary uber bold type style."
+      },
+      "line-height": {
+        "$value": "{line-height.normal}",
+        "$type": "number",
+        "$description": "Sets the line height for the secondary uber bold type style."
+      },
+      "font-size": {
+        "$value": "{font-size.uber}",
+        "$type": "dimension",
+        "$description": "Sets the font size for the secondary uber bold type style."
+      },
+      "letter-spacing": {
+        "$value": "{letter-spacing.0}",
+        "$type": "dimension",
+        "$description": "Sets the letter spacing for the secondary uber bold type style."
+      },
+      "text-transform": {
+        "$value": "none",
+        "$type": "string",
+        "$description": "Sets the text transform for the secondary uber bold type style."
+      },
+      "text-decoration": {
+        "$value": "none",
+        "$type": "string",
+        "$description": "Sets the text decoration for the secondary uber bold type style."
+      }
+    },
+    "secondary-hero-default": {
+      "font-family": {
+        "$value": "{font-family.secondary}",
+        "$type": "fontFamily",
+        "$description": "Sets the font family for the secondary hero default type style."
+      },
+      "font-weight": {
+        "$value": "{font-weight.secondary-regular}",
+        "$type": "fontWeight",
+        "$description": "Sets the font weight for the secondary hero default type style."
+      },
+      "line-height": {
+        "$value": "{line-height.tight}",
+        "$type": "number",
+        "$description": "Sets the line height for the secondary hero default type style."
+      },
+      "font-size": {
+        "$value": "{font-size.hero}",
+        "$type": "dimension",
+        "$description": "Sets the font size for the secondary hero default type style."
+      },
+      "letter-spacing": {
+        "$value": "{letter-spacing.0}",
+        "$type": "dimension",
+        "$description": "Sets the letter spacing for the secondary hero default type style."
+      },
+      "text-transform": {
+        "$value": "none",
+        "$type": "string",
+        "$description": "Sets the text transform for the secondary hero default type style."
+      },
+      "text-decoration": {
+        "$value": "none",
+        "$type": "string",
+        "$description": "Sets the text decoration for the secondary hero default type style."
+      }
+    },
+    "secondary-hero-bold": {
+      "font-family": {
+        "$value": "{font-family.secondary}",
+        "$type": "fontFamily",
+        "$description": "Sets the font family for the secondary hero bold type style."
+      },
+      "font-weight": {
+        "$value": "{font-weight.secondary-bold}",
+        "$type": "fontWeight",
+        "$description": "Sets the font weight for the secondary hero bold type style."
+      },
+      "line-height": {
+        "$value": "{line-height.tight}",
+        "$type": "number",
+        "$description": "Sets the line height for the secondary hero bold type style."
+      },
+      "font-size": {
+        "$value": "{font-size.hero}",
+        "$type": "dimension",
+        "$description": "Sets the font size for the secondary hero bold type style."
+      },
+      "letter-spacing": {
+        "$value": "{letter-spacing.0}",
+        "$type": "dimension",
+        "$description": "Sets the letter spacing for the secondary hero bold type style."
+      },
+      "text-transform": {
+        "$value": "none",
+        "$type": "string",
+        "$description": "Sets the text transform for the secondary hero bold type style."
+      },
+      "text-decoration": {
+        "$value": "none",
+        "$type": "string",
+        "$description": "Sets the text decoration for the secondary hero bold type style."
+      }
+    },
+    "secondary-display-default": {
+      "font-family": {
+        "$value": "{font-family.secondary}",
+        "$type": "fontFamily",
+        "$description": "Sets the font family for the secondary display default type style."
+      },
+      "font-weight": {
+        "$value": "{font-weight.secondary-regular}",
+        "$type": "fontWeight",
+        "$description": "Sets the font weight for the secondary display default type style."
+      },
+      "line-height": {
+        "$value": "{line-height.normal}",
+        "$type": "number",
+        "$description": "Sets the line height for the secondary display default type style."
+      },
+      "font-size": {
+        "$value": "{font-size.display}",
+        "$type": "dimension",
+        "$description": "Sets the font size for the secondary display default type style."
+      },
+      "letter-spacing": {
+        "$value": "{letter-spacing.0}",
+        "$type": "dimension",
+        "$description": "Sets the letter spacing for the secondary display default type style."
+      },
+      "text-transform": {
+        "$value": "none",
+        "$type": "string",
+        "$description": "Sets the text transform for the secondary display default type style."
+      },
+      "text-decoration": {
+        "$value": "none",
+        "$type": "string",
+        "$description": "Sets the text decoration for the secondary display default type style."
+      }
+    },
+    "secondary-display-bold": {
+      "font-family": {
+        "$value": "{font-family.secondary}",
+        "$type": "fontFamily",
+        "$description": "Sets the font family for the secondary display bold type style."
+      },
+      "font-weight": {
+        "$value": "{font-weight.secondary-bold}",
+        "$type": "fontWeight",
+        "$description": "Sets the font weight for the secondary display bold type style."
+      },
+      "line-height": {
+        "$value": "{line-height.normal}",
+        "$type": "number",
+        "$description": "Sets the line height for the secondary display bold type style."
+      },
+      "font-size": {
+        "$value": "{font-size.display}",
+        "$type": "dimension",
+        "$description": "Sets the font size for the secondary display bold type style."
+      },
+      "letter-spacing": {
+        "$value": "{letter-spacing.0}",
+        "$type": "dimension",
+        "$description": "Sets the letter spacing for the secondary display bold type style."
+      },
+      "text-transform": {
+        "$value": "none",
+        "$type": "string",
+        "$description": "Sets the text transform for the secondary display bold type style."
+      },
+      "text-decoration": {
+        "$value": "none",
+        "$type": "string",
+        "$description": "Sets the text decoration for the secondary display bold type style."
+      }
+    },
+    "secondary-h1-default": {
+      "font-family": {
+        "$value": "{font-family.secondary}",
+        "$type": "fontFamily",
+        "$description": "Sets the font family for the secondary h1 default type style."
+      },
+      "font-weight": {
+        "$value": "{font-weight.secondary-regular}",
+        "$type": "fontWeight",
+        "$description": "Sets the font weight for the secondary h1 default type style."
+      },
+      "line-height": {
+        "$value": "{line-height.normal}",
+        "$type": "number",
+        "$description": "Sets the line height for the secondary h1 default type style."
+      },
+      "font-size": {
+        "$value": "{font-size.h1}",
+        "$type": "dimension",
+        "$description": "Sets the font size for the secondary h1 default type style."
+      },
+      "letter-spacing": {
+        "$value": "{letter-spacing.0}",
+        "$type": "dimension",
+        "$description": "Sets the letter spacing for the secondary h1 default type style."
+      },
+      "text-transform": {
+        "$value": "none",
+        "$type": "string",
+        "$description": "Sets the text transform for the secondary h1 default type style."
+      },
+      "text-decoration": {
+        "$value": "none",
+        "$type": "string",
+        "$description": "Sets the text decoration for the secondary h1 default type style."
+      }
+    },
+    "secondary-h1-bold": {
+      "font-family": {
+        "$value": "{font-family.secondary}",
+        "$type": "fontFamily",
+        "$description": "Sets the font family for the secondary h1 bold type style."
+      },
+      "font-weight": {
+        "$value": "{font-weight.secondary-bold}",
+        "$type": "fontWeight",
+        "$description": "Sets the font weight for the secondary h1 bold type style."
+      },
+      "line-height": {
+        "$value": "{line-height.normal}",
+        "$type": "number",
+        "$description": "Sets the line height for the secondary h1 bold type style."
+      },
+      "font-size": {
+        "$value": "{font-size.h1}",
+        "$type": "dimension",
+        "$description": "Sets the font size for the secondary h1 bold type style."
+      },
+      "letter-spacing": {
+        "$value": "{letter-spacing.0}",
+        "$type": "dimension",
+        "$description": "Sets the letter spacing for the secondary h1 bold type style."
+      },
+      "text-transform": {
+        "$value": "none",
+        "$type": "string",
+        "$description": "Sets the text transform for the secondary h1 bold type style."
+      },
+      "text-decoration": {
+        "$value": "none",
+        "$type": "string",
+        "$description": "Sets the text decoration for the secondary h1 bold type style."
+      }
+    },
+    "secondary-h2-default": {
+      "font-family": {
+        "$value": "{font-family.secondary}",
+        "$type": "fontFamily",
+        "$description": "Sets the font family for the secondary h2 default type style."
+      },
+      "font-weight": {
+        "$value": "{font-weight.secondary-regular}",
+        "$type": "fontWeight",
+        "$description": "Sets the font weight for the secondary h2 default type style."
+      },
+      "line-height": {
+        "$value": "{line-height.normal}",
+        "$type": "number",
+        "$description": "Sets the line height for the secondary h2 default type style."
+      },
+      "font-size": {
+        "$value": "{font-size.h2}",
+        "$type": "dimension",
+        "$description": "Sets the font size for the secondary h2 default type style."
+      },
+      "letter-spacing": {
+        "$value": "{letter-spacing.0}",
+        "$type": "dimension",
+        "$description": "Sets the letter spacing for the secondary h2 default type style."
+      },
+      "text-transform": {
+        "$value": "none",
+        "$type": "string",
+        "$description": "Sets the text transform for the secondary h2 default type style."
+      },
+      "text-decoration": {
+        "$value": "none",
+        "$type": "string",
+        "$description": "Sets the text decoration for the secondary h2 default type style."
+      }
+    },
+    "secondary-h2-bold": {
+      "font-family": {
+        "$value": "{font-family.secondary}",
+        "$type": "fontFamily",
+        "$description": "Sets the font family for the secondary h2 bold type style."
+      },
+      "font-weight": {
+        "$value": "{font-weight.secondary-bold}",
+        "$type": "fontWeight",
+        "$description": "Sets the font weight for the secondary h2 bold type style."
+      },
+      "line-height": {
+        "$value": "{line-height.normal}",
+        "$type": "number",
+        "$description": "Sets the line height for the secondary h2 bold type style."
+      },
+      "font-size": {
+        "$value": "{font-size.h2}",
+        "$type": "dimension",
+        "$description": "Sets the font size for the secondary h2 bold type style."
+      },
+      "letter-spacing": {
+        "$value": "{letter-spacing.0}",
+        "$type": "dimension",
+        "$description": "Sets the letter spacing for the secondary h2 bold type style."
+      },
+      "text-transform": {
+        "$value": "none",
+        "$type": "string",
+        "$description": "Sets the text transform for the secondary h2 bold type style."
+      },
+      "text-decoration": {
+        "$value": "none",
+        "$type": "string",
+        "$description": "Sets the text decoration for the secondary h2 bold type style."
+      }
+    },
+    "secondary-h3-default": {
+      "font-family": {
+        "$value": "{font-family.secondary}",
+        "$type": "fontFamily",
+        "$description": "Sets the font family for the secondary h3 default type style."
+      },
+      "font-weight": {
+        "$value": "{font-weight.secondary-regular}",
+        "$type": "fontWeight",
+        "$description": "Sets the font weight for the secondary h3 default type style."
+      },
+      "line-height": {
+        "$value": "{line-height.normal}",
+        "$type": "number",
+        "$description": "Sets the line height for the secondary h3 default type style."
+      },
+      "font-size": {
+        "$value": "{font-size.h3}",
+        "$type": "dimension",
+        "$description": "Sets the font size for the secondary h3 default type style."
+      },
+      "letter-spacing": {
+        "$value": "{letter-spacing.0}",
+        "$type": "dimension",
+        "$description": "Sets the letter spacing for the secondary h3 default type style."
+      },
+      "text-transform": {
+        "$value": "none",
+        "$type": "string",
+        "$description": "Sets the text transform for the secondary h3 default type style."
+      },
+      "text-decoration": {
+        "$value": "none",
+        "$type": "string",
+        "$description": "Sets the text decoration for the secondary h3 default type style."
+      }
+    },
+    "secondary-h3-bold": {
+      "font-family": {
+        "$value": "{font-family.secondary}",
+        "$type": "fontFamily",
+        "$description": "Sets the font family for the secondary h3 bold type style."
+      },
+      "font-weight": {
+        "$value": "{font-weight.secondary-bold}",
+        "$type": "fontWeight",
+        "$description": "Sets the font weight for the secondary h3 bold type style."
+      },
+      "line-height": {
+        "$value": "{line-height.normal}",
+        "$type": "number",
+        "$description": "Sets the line height for the secondary h3 bold type style."
+      },
+      "font-size": {
+        "$value": "{font-size.h3}",
+        "$type": "dimension",
+        "$description": "Sets the font size for the secondary h3 bold type style."
+      },
+      "letter-spacing": {
+        "$value": "{letter-spacing.0}",
+        "$type": "dimension",
+        "$description": "Sets the letter spacing for the secondary h3 bold type style."
+      },
+      "text-transform": {
+        "$value": "none",
+        "$type": "string",
+        "$description": "Sets the text transform for the secondary h3 bold type style."
+      },
+      "text-decoration": {
+        "$value": "none",
+        "$type": "string",
+        "$description": "Sets the text decoration for the secondary h3 bold type style."
+      }
+    },
+    "secondary-h4-default": {
+      "font-family": {
+        "$value": "{font-family.secondary}",
+        "$type": "fontFamily",
+        "$description": "Sets the font family for the secondary h4 default type style."
+      },
+      "font-weight": {
+        "$value": "{font-weight.secondary-regular}",
+        "$type": "fontWeight",
+        "$description": "Sets the font weight for the secondary h4 default type style."
+      },
+      "line-height": {
+        "$value": "{line-height.normal}",
+        "$type": "number",
+        "$description": "Sets the line height for the secondary h4 default type style."
+      },
+      "font-size": {
+        "$value": "{font-size.h4}",
+        "$type": "dimension",
+        "$description": "Sets the font size for the secondary h4 default type style."
+      },
+      "letter-spacing": {
+        "$value": "{letter-spacing.0}",
+        "$type": "dimension",
+        "$description": "Sets the letter spacing for the secondary h4 default type style."
+      },
+      "text-transform": {
+        "$value": "none",
+        "$type": "string",
+        "$description": "Sets the text transform for the secondary h4 default type style."
+      },
+      "text-decoration": {
+        "$value": "none",
+        "$type": "string",
+        "$description": "Sets the text decoration for the secondary h4 default type style."
+      }
+    },
+    "secondary-h4-bold": {
+      "font-family": {
+        "$value": "{font-family.secondary}",
+        "$type": "fontFamily",
+        "$description": "Sets the font family for the secondary h4 bold type style."
+      },
+      "font-weight": {
+        "$value": "{font-weight.secondary-bold}",
+        "$type": "fontWeight",
+        "$description": "Sets the font weight for the secondary h4 bold type style."
+      },
+      "line-height": {
+        "$value": "{line-height.normal}",
+        "$type": "number",
+        "$description": "Sets the line height for the secondary h4 bold type style."
+      },
+      "font-size": {
+        "$value": "{font-size.h4}",
+        "$type": "dimension",
+        "$description": "Sets the font size for the secondary h4 bold type style."
+      },
+      "letter-spacing": {
+        "$value": "{letter-spacing.0}",
+        "$type": "dimension",
+        "$description": "Sets the letter spacing for the secondary h4 bold type style."
+      },
+      "text-transform": {
+        "$value": "none",
+        "$type": "string",
+        "$description": "Sets the text transform for the secondary h4 bold type style."
+      },
+      "text-decoration": {
+        "$value": "none",
+        "$type": "string",
+        "$description": "Sets the text decoration for the secondary h4 bold type style."
+      }
+    },
+    "secondary-h5-default": {
+      "font-family": {
+        "$value": "{font-family.secondary}",
+        "$type": "fontFamily",
+        "$description": "Sets the font family for the secondary h5 default type style."
+      },
+      "font-weight": {
+        "$value": "{font-weight.secondary-regular}",
+        "$type": "fontWeight",
+        "$description": "Sets the font weight for the secondary h5 default type style."
+      },
+      "line-height": {
+        "$value": "{line-height.normal}",
+        "$type": "number",
+        "$description": "Sets the line height for the secondary h5 default type style."
+      },
+      "font-size": {
+        "$value": "{font-size.h5}",
+        "$type": "dimension",
+        "$description": "Sets the font size for the secondary h5 default type style."
+      },
+      "letter-spacing": {
+        "$value": "{letter-spacing.0}",
+        "$type": "dimension",
+        "$description": "Sets the letter spacing for the secondary h5 default type style."
+      },
+      "text-transform": {
+        "$value": "none",
+        "$type": "string",
+        "$description": "Sets the text transform for the secondary h5 default type style."
+      },
+      "text-decoration": {
+        "$value": "none",
+        "$type": "string",
+        "$description": "Sets the text decoration for the secondary h5 default type style."
+      }
+    },
+    "secondary-h5-bold": {
+      "font-family": {
+        "$value": "{font-family.secondary}",
+        "$type": "fontFamily",
+        "$description": "Sets the font family for the secondary h5 bold type style."
+      },
+      "font-weight": {
+        "$value": "{font-weight.secondary-bold}",
+        "$type": "fontWeight",
+        "$description": "Sets the font weight for the secondary h5 bold type style."
+      },
+      "line-height": {
+        "$value": "{line-height.normal}",
+        "$type": "number",
+        "$description": "Sets the line height for the secondary h5 bold type style."
+      },
+      "font-size": {
+        "$value": "{font-size.h5}",
+        "$type": "dimension",
+        "$description": "Sets the font size for the secondary h5 bold type style."
+      },
+      "letter-spacing": {
+        "$value": "{letter-spacing.0}",
+        "$type": "dimension",
+        "$description": "Sets the letter spacing for the secondary h5 bold type style."
+      },
+      "text-transform": {
+        "$value": "none",
+        "$type": "string",
+        "$description": "Sets the text transform for the secondary h5 bold type style."
+      },
+      "text-decoration": {
+        "$value": "none",
+        "$type": "string",
+        "$description": "Sets the text decoration for the secondary h5 bold type style."
+      }
+    },
+    "secondary-lead-default": {
+      "font-family": {
+        "$value": "{font-family.secondary}",
+        "$type": "fontFamily",
+        "$description": "Sets the font family for the secondary lead default type style."
+      },
+      "font-weight": {
+        "$value": "{font-weight.secondary-regular}",
+        "$type": "fontWeight",
+        "$description": "Sets the font weight for the secondary lead default type style."
+      },
+      "line-height": {
+        "$value": "{line-height.normal}",
+        "$type": "number",
+        "$description": "Sets the line height for the secondary lead default type style."
+      },
+      "font-size": {
+        "$value": "{font-size.lead}",
+        "$type": "dimension",
+        "$description": "Sets the font size for the secondary lead default type style."
+      },
+      "letter-spacing": {
+        "$value": "{letter-spacing.0}",
+        "$type": "dimension",
+        "$description": "Sets the letter spacing for the secondary lead default type style."
+      },
+      "text-transform": {
+        "$value": "none",
+        "$type": "string",
+        "$description": "Sets the text transform for the secondary lead default type style."
+      },
+      "text-decoration": {
+        "$value": "none",
+        "$type": "string",
+        "$description": "Sets the text decoration for the secondary lead default type style."
+      }
+    },
+    "secondary-lead-bold": {
+      "font-family": {
+        "$value": "{font-family.secondary}",
+        "$type": "fontFamily",
+        "$description": "Sets the font family for the secondary lead bold type style."
+      },
+      "font-weight": {
+        "$value": "{font-weight.secondary-bold}",
+        "$type": "fontWeight",
+        "$description": "Sets the font weight for the secondary lead bold type style."
+      },
+      "line-height": {
+        "$value": "{line-height.normal}",
+        "$type": "number",
+        "$description": "Sets the line height for the secondary lead bold type style."
+      },
+      "font-size": {
+        "$value": "{font-size.lead}",
+        "$type": "dimension",
+        "$description": "Sets the font size for the secondary lead bold type style."
+      },
+      "letter-spacing": {
+        "$value": "{letter-spacing.0}",
+        "$type": "dimension",
+        "$description": "Sets the letter spacing for the secondary lead bold type style."
+      },
+      "text-transform": {
+        "$value": "none",
+        "$type": "string",
+        "$description": "Sets the text transform for the secondary lead bold type style."
+      },
+      "text-decoration": {
+        "$value": "none",
+        "$type": "string",
+        "$description": "Sets the text decoration for the secondary lead bold type style."
+      }
+    },
+    "secondary-body-default": {
+      "font-family": {
+        "$value": "{font-family.secondary}",
+        "$type": "fontFamily",
+        "$description": "Sets the font family for the secondary body default type style."
+      },
+      "font-weight": {
+        "$value": "{font-weight.secondary-regular}",
+        "$type": "fontWeight",
+        "$description": "Sets the font weight for the secondary body default type style."
+      },
+      "line-height": {
+        "$value": "{line-height.normal}",
+        "$type": "number",
+        "$description": "Sets the line height for the secondary body default type style."
+      },
+      "font-size": {
+        "$value": "{font-size.body}",
+        "$type": "dimension",
+        "$description": "Sets the font size for the secondary body default type style."
+      },
+      "letter-spacing": {
+        "$value": "{letter-spacing.0}",
+        "$type": "dimension",
+        "$description": "Sets the letter spacing for the secondary body default type style."
+      },
+      "text-transform": {
+        "$value": "none",
+        "$type": "string",
+        "$description": "Sets the text transform for the secondary body default type style."
+      },
+      "text-decoration": {
+        "$value": "none",
+        "$type": "string",
+        "$description": "Sets the text decoration for the secondary body default type style."
+      }
+    },
+    "secondary-body-bold": {
+      "font-family": {
+        "$value": "{font-family.secondary}",
+        "$type": "fontFamily",
+        "$description": "Sets the font family for the secondary body bold type style."
+      },
+      "font-weight": {
+        "$value": "{font-weight.secondary-bold}",
+        "$type": "fontWeight",
+        "$description": "Sets the font weight for the secondary body bold type style."
+      },
+      "line-height": {
+        "$value": "{line-height.normal}",
+        "$type": "number",
+        "$description": "Sets the line height for the secondary body bold type style."
+      },
+      "font-size": {
+        "$value": "{font-size.body}",
+        "$type": "dimension",
+        "$description": "Sets the font size for the secondary body bold type style."
+      },
+      "letter-spacing": {
+        "$value": "{letter-spacing.0}",
+        "$type": "dimension",
+        "$description": "Sets the letter spacing for the secondary body bold type style."
+      },
+      "text-transform": {
+        "$value": "none",
+        "$type": "string",
+        "$description": "Sets the text transform for the secondary body bold type style."
+      },
+      "text-decoration": {
+        "$value": "none",
+        "$type": "string",
+        "$description": "Sets the text decoration for the secondary body bold type style."
+      }
+    },
+    "secondary-body-mobile-default": {
+      "font-family": {
+        "$value": "{font-family.secondary}",
+        "$type": "fontFamily",
+        "$description": "Sets the font family for the secondary body mobile default type style."
+      },
+      "font-weight": {
+        "$value": "{font-weight.secondary-regular}",
+        "$type": "fontWeight",
+        "$description": "Sets the font weight for the secondary body mobile default type style."
+      },
+      "line-height": {
+        "$value": "{line-height.normal}",
+        "$type": "number",
+        "$description": "Sets the line height for the secondary body mobile default type style."
+      },
+      "font-size": {
+        "$value": "{font-size.caption}",
+        "$type": "dimension",
+        "$description": "Sets the font size for the secondary body mobile default type style."
+      },
+      "letter-spacing": {
+        "$value": "{letter-spacing.0}",
+        "$type": "dimension",
+        "$description": "Sets the letter spacing for the secondary body mobile default type style."
+      },
+      "text-transform": {
+        "$value": "none",
+        "$type": "string",
+        "$description": "Sets the text transform for the secondary body mobile default type style."
+      },
+      "text-decoration": {
+        "$value": "none",
+        "$type": "string",
+        "$description": "Sets the text decoration for the secondary body mobile default type style."
+      }
+    },
+    "secondary-small-default": {
+      "font-family": {
+        "$value": "{font-family.secondary}",
+        "$type": "fontFamily",
+        "$description": "Sets the font family for the secondary small default type style."
+      },
+      "font-weight": {
+        "$value": "{font-weight.secondary-regular}",
+        "$type": "fontWeight",
+        "$description": "Sets the font weight for the secondary small default type style."
+      },
+      "line-height": {
+        "$value": "{line-height.normal}",
+        "$type": "number",
+        "$description": "Sets the line height for the secondary small default type style."
+      },
+      "font-size": {
+        "$value": "{font-size.small}",
+        "$type": "dimension",
+        "$description": "Sets the font size for the secondary small default type style."
+      },
+      "letter-spacing": {
+        "$value": "{letter-spacing.0}",
+        "$type": "dimension",
+        "$description": "Sets the letter spacing for the secondary small default type style."
+      },
+      "text-transform": {
+        "$value": "none",
+        "$type": "string",
+        "$description": "Sets the text transform for the secondary small default type style."
+      },
+      "text-decoration": {
+        "$value": "none",
+        "$type": "string",
+        "$description": "Sets the text decoration for the secondary small default type style."
+      }
+    },
+    "secondary-small-bold": {
+      "font-family": {
+        "$value": "{font-family.secondary}",
+        "$type": "fontFamily",
+        "$description": "Sets the font family for the secondary small bold type style."
+      },
+      "font-weight": {
+        "$value": "{font-weight.secondary-bold}",
+        "$type": "fontWeight",
+        "$description": "Sets the font weight for the secondary small bold type style."
+      },
+      "line-height": {
+        "$value": "{line-height.normal}",
+        "$type": "number",
+        "$description": "Sets the line height for the secondary small bold type style."
+      },
+      "font-size": {
+        "$value": "{font-size.small}",
+        "$type": "dimension",
+        "$description": "Sets the font size for the secondary small bold type style."
+      },
+      "letter-spacing": {
+        "$value": "{letter-spacing.0}",
+        "$type": "dimension",
+        "$description": "Sets the letter spacing for the secondary small bold type style."
+      },
+      "text-transform": {
+        "$value": "none",
+        "$type": "string",
+        "$description": "Sets the text transform for the secondary small bold type style."
+      },
+      "text-decoration": {
+        "$value": "none",
+        "$type": "string",
+        "$description": "Sets the text decoration for the secondary small bold type style."
+      }
+    },
+    "secondary-caption-default": {
+      "font-family": {
+        "$value": "{font-family.secondary}",
+        "$type": "fontFamily",
+        "$description": "Sets the font family for the secondary caption default type style."
+      },
+      "font-weight": {
+        "$value": "{font-weight.secondary-regular}",
+        "$type": "fontWeight",
+        "$description": "Sets the font weight for the secondary caption default type style."
+      },
+      "line-height": {
+        "$value": "{line-height.normal}",
+        "$type": "number",
+        "$description": "Sets the line height for the secondary caption default type style."
+      },
+      "font-size": {
+        "$value": "{font-size.caption}",
+        "$type": "dimension",
+        "$description": "Sets the font size for the secondary caption default type style."
+      },
+      "letter-spacing": {
+        "$value": "{letter-spacing.0}",
+        "$type": "dimension",
+        "$description": "Sets the letter spacing for the secondary caption default type style."
+      },
+      "text-transform": {
+        "$value": "none",
+        "$type": "string",
+        "$description": "Sets the text transform for the secondary caption default type style."
+      },
+      "text-decoration": {
+        "$value": "none",
+        "$type": "string",
+        "$description": "Sets the text decoration for the secondary caption default type style."
+      }
+    },
+    "secondary-caption-bold": {
+      "font-family": {
+        "$value": "{font-family.secondary}",
+        "$type": "fontFamily",
+        "$description": "Sets the font family for the secondary caption bold type style."
+      },
+      "font-weight": {
+        "$value": "{font-weight.secondary-bold}",
+        "$type": "fontWeight",
+        "$description": "Sets the font weight for the secondary caption bold type style."
+      },
+      "line-height": {
+        "$value": "{line-height.normal}",
+        "$type": "number",
+        "$description": "Sets the line height for the secondary caption bold type style."
+      },
+      "font-size": {
+        "$value": "{font-size.caption}",
+        "$type": "dimension",
+        "$description": "Sets the font size for the secondary caption bold type style."
+      },
+      "letter-spacing": {
+        "$value": "{letter-spacing.0}",
+        "$type": "dimension",
+        "$description": "Sets the letter spacing for the secondary caption bold type style."
+      },
+      "text-transform": {
+        "$value": "none",
+        "$type": "string",
+        "$description": "Sets the text transform for the secondary caption bold type style."
+      },
+      "text-decoration": {
+        "$value": "none",
+        "$type": "string",
+        "$description": "Sets the text decoration for the secondary caption bold type style."
+      }
+    },
+    "secondary-x-small-default": {
+      "font-family": {
+        "$value": "{font-family.secondary}",
+        "$type": "fontFamily",
+        "$description": "Sets the font family for the secondary x small default type style."
+      },
+      "font-weight": {
+        "$value": "{font-weight.secondary-regular}",
+        "$type": "fontWeight",
+        "$description": "Sets the font weight for the secondary x small default type style."
+      },
+      "line-height": {
+        "$value": "{line-height.normal}",
+        "$type": "number",
+        "$description": "Sets the line height for the secondary x small default type style."
+      },
+      "font-size": {
+        "$value": "{font-size.x-small}",
+        "$type": "dimension",
+        "$description": "Sets the font size for the secondary x small default type style."
+      },
+      "letter-spacing": {
+        "$value": "{letter-spacing.0}",
+        "$type": "dimension",
+        "$description": "Sets the letter spacing for the secondary x small default type style."
+      },
+      "text-transform": {
+        "$value": "none",
+        "$type": "string",
+        "$description": "Sets the text transform for the secondary x small default type style."
+      },
+      "text-decoration": {
+        "$value": "none",
+        "$type": "string",
+        "$description": "Sets the text decoration for the secondary x small default type style."
+      }
+    },
+    "secondary-x-small-bold": {
+      "font-family": {
+        "$value": "{font-family.secondary}",
+        "$type": "fontFamily",
+        "$description": "Sets the font family for the secondary x small bold type style."
+      },
+      "font-weight": {
+        "$value": "{font-weight.secondary-bold}",
+        "$type": "fontWeight",
+        "$description": "Sets the font weight for the secondary x small bold type style."
+      },
+      "line-height": {
+        "$value": "{line-height.normal}",
+        "$type": "number",
+        "$description": "Sets the line height for the secondary x small bold type style."
+      },
+      "font-size": {
+        "$value": "{font-size.x-small}",
+        "$type": "dimension",
+        "$description": "Sets the font size for the secondary x small bold type style."
+      },
+      "letter-spacing": {
+        "$value": "{letter-spacing.0}",
+        "$type": "dimension",
+        "$description": "Sets the letter spacing for the secondary x small bold type style."
+      },
+      "text-transform": {
+        "$value": "none",
+        "$type": "string",
+        "$description": "Sets the text transform for the secondary x small bold type style."
+      },
+      "text-decoration": {
+        "$value": "none",
+        "$type": "string",
+        "$description": "Sets the text decoration for the secondary x small bold type style."
+      }
+    },
+    "secondary-tiny-default": {
+      "font-family": {
+        "$value": "{font-family.secondary}",
+        "$type": "fontFamily",
+        "$description": "Sets the font family for the secondary tiny default type style."
+      },
+      "font-weight": {
+        "$value": "{font-weight.secondary-regular}",
+        "$type": "fontWeight",
+        "$description": "Sets the font weight for the secondary tiny default type style."
+      },
+      "line-height": {
+        "$value": "{line-height.normal}",
+        "$type": "number",
+        "$description": "Sets the line height for the secondary tiny default type style."
+      },
+      "font-size": {
+        "$value": "{font-size.tiny}",
+        "$type": "dimension",
+        "$description": "Sets the font size for the secondary tiny default type style."
+      },
+      "letter-spacing": {
+        "$value": "{letter-spacing.0}",
+        "$type": "dimension",
+        "$description": "Sets the letter spacing for the secondary tiny default type style."
+      },
+      "text-transform": {
+        "$value": "none",
+        "$type": "string",
+        "$description": "Sets the text transform for the secondary tiny default type style."
+      },
+      "text-decoration": {
+        "$value": "none",
+        "$type": "string",
+        "$description": "Sets the text decoration for the secondary tiny default type style."
+      }
+    },
+    "secondary-tiny-bold": {
+      "font-family": {
+        "$value": "{font-family.secondary}",
+        "$type": "fontFamily",
+        "$description": "Sets the font family for the secondary tiny bold type style."
+      },
+      "font-weight": {
+        "$value": "{font-weight.secondary-bold}",
+        "$type": "fontWeight",
+        "$description": "Sets the font weight for the secondary tiny bold type style."
+      },
+      "line-height": {
+        "$value": "{line-height.normal}",
+        "$type": "number",
+        "$description": "Sets the line height for the secondary tiny bold type style."
+      },
+      "font-size": {
+        "$value": "{font-size.tiny}",
+        "$type": "dimension",
+        "$description": "Sets the font size for the secondary tiny bold type style."
+      },
+      "letter-spacing": {
+        "$value": "{letter-spacing.0}",
+        "$type": "dimension",
+        "$description": "Sets the letter spacing for the secondary tiny bold type style."
+      },
+      "text-transform": {
+        "$value": "none",
+        "$type": "string",
+        "$description": "Sets the text transform for the secondary tiny bold type style."
+      },
+      "text-decoration": {
+        "$value": "none",
+        "$type": "string",
+        "$description": "Sets the text decoration for the secondary tiny bold type style."
+      }
+    },
+    "h1": {
+      "font-family": {
+        "$value": "{font-family.heading}",
+        "$type": "fontFamily",
+        "$description": "Sets the font family for the h1 type style."
+      },
+      "font-weight": {
+        "$value": "{font-weight.primary-bold}",
+        "$type": "fontWeight",
+        "$description": "Sets the font weight for the h1 type style."
+      },
+      "line-height": {
+        "$value": "{line-height.none}",
+        "$type": "number",
+        "$description": "Sets the line height for the h1 type style."
+      },
+      "font-size": {
+        "$value": "{font-size.h1}",
+        "$type": "dimension",
+        "$description": "Sets the font size for the h1 type style."
+      },
+      "letter-spacing": {
+        "$value": "{letter-spacing.0}",
+        "$type": "dimension",
+        "$description": "Sets the letter spacing for the h1 type style."
+      }
+    },
+    "h2": {
+      "font-family": {
+        "$value": "{font-family.heading}",
+        "$type": "fontFamily",
+        "$description": "Sets the font family for the h2 type style."
+      },
+      "font-weight": {
+        "$value": "{font-weight.primary-bold}",
+        "$type": "fontWeight",
+        "$description": "Sets the font weight for the h2 type style."
+      },
+      "line-height": {
+        "$value": "{line-height.none}",
+        "$type": "number",
+        "$description": "Sets the line height for the h2 type style."
+      },
+      "font-size": {
+        "$value": "{font-size.h2}",
+        "$type": "dimension",
+        "$description": "Sets the font size for the h2 type style."
+      },
+      "letter-spacing": {
+        "$value": "{letter-spacing.0}",
+        "$type": "dimension",
+        "$description": "Sets the letter spacing for the h2 type style."
+      }
+    },
+    "h3": {
+      "font-family": {
+        "$value": "{font-family.heading}",
+        "$type": "fontFamily",
+        "$description": "Sets the font family for the h3 type style."
+      },
+      "font-weight": {
+        "$value": "{font-weight.primary-bold}",
+        "$type": "fontWeight",
+        "$description": "Sets the font weight for the h3 type style."
+      },
+      "line-height": {
+        "$value": "{line-height.none}",
+        "$type": "number",
+        "$description": "Sets the line height for the h3 type style."
+      },
+      "font-size": {
+        "$value": "{font-size.h3}",
+        "$type": "dimension",
+        "$description": "Sets the font size for the h3 type style."
+      },
+      "letter-spacing": {
+        "$value": "{letter-spacing.0}",
+        "$type": "dimension",
+        "$description": "Sets the letter spacing for the h3 type style."
+      }
+    },
+    "h4": {
+      "font-family": {
+        "$value": "{font-family.heading}",
+        "$type": "fontFamily",
+        "$description": "Sets the font family for the h4 type style."
+      },
+      "font-weight": {
+        "$value": "{font-weight.primary-bold}",
+        "$type": "fontWeight",
+        "$description": "Sets the font weight for the h4 type style."
+      },
+      "line-height": {
+        "$value": "{line-height.none}",
+        "$type": "number",
+        "$description": "Sets the line height for the h4 type style."
+      },
+      "font-size": {
+        "$value": "{font-size.h4}",
+        "$type": "dimension",
+        "$description": "Sets the font size for the h4 type style."
+      },
+      "letter-spacing": {
+        "$value": "{letter-spacing.0}",
+        "$type": "dimension",
+        "$description": "Sets the letter spacing for the h4 type style."
+      }
+    },
+    "h5": {
+      "font-family": {
+        "$value": "{font-family.heading}",
+        "$type": "fontFamily",
+        "$description": "Sets the font family for the h5 type style."
+      },
+      "font-weight": {
+        "$value": "{font-weight.primary-bold}",
+        "$type": "fontWeight",
+        "$description": "Sets the font weight for the h5 type style."
+      },
+      "line-height": {
+        "$value": "{line-height.none}",
+        "$type": "number",
+        "$description": "Sets the line height for the h5 type style."
+      },
+      "font-size": {
+        "$value": "{font-size.h5}",
+        "$type": "dimension",
+        "$description": "Sets the font size for the h5 type style."
+      },
+      "letter-spacing": {
+        "$value": "{letter-spacing.0}",
+        "$type": "dimension",
+        "$description": "Sets the letter spacing for the h5 type style."
+      }
+    },
+    "body-xl": {
+      "font-family": {
+        "$value": "{font-family.secondary}",
+        "$type": "fontFamily",
+        "$description": "Sets the font family for the body xl type style."
+      },
+      "font-weight": {
+        "$value": "{font-weight.secondary-normal}",
+        "$type": "fontWeight",
+        "$description": "Sets the font weight for the body xl type style."
+      },
+      "line-height": {
+        "$value": "{line-height.loose}",
+        "$type": "number",
+        "$description": "Sets the line height for the body xl type style."
+      },
+      "font-size": {
+        "$value": "{font-size.lead}",
+        "$type": "dimension",
+        "$description": "Sets the font size for the body xl type style."
+      }
+    },
+    "body-l": {
+      "font-family": {
+        "$value": "{font-family.secondary}",
+        "$type": "fontFamily",
+        "$description": "Sets the font family for the body l type style."
+      },
+      "font-weight": {
+        "$value": "{font-weight.secondary-normal}",
+        "$type": "fontWeight",
+        "$description": "Sets the font weight for the body l type style."
+      },
+      "line-height": {
+        "$value": "{line-height.loose}",
+        "$type": "number",
+        "$description": "Sets the line height for the body l type style."
+      },
+      "font-size": {
+        "$value": "{font-size.lead}",
+        "$type": "dimension",
+        "$description": "Sets the font size for the body l type style."
+      }
+    },
+    "body": {
+      "font-family": {
+        "$value": "{font-family.secondary}",
+        "$type": "fontFamily",
+        "$description": "Sets the font family for the body type style."
+      },
+      "font-weight": {
+        "$value": "{font-weight.secondary-normal}",
+        "$type": "fontWeight",
+        "$description": "Sets the font weight for the body type style."
+      },
+      "line-height": {
+        "$value": "{line-height.loose}",
+        "$type": "number",
+        "$description": "Sets the line height for the body type style."
+      },
+      "font-size": {
+        "$value": "{font-size.body}",
+        "$type": "dimension",
+        "$description": "Sets the font size for the body type style."
+      }
+    },
+    "body-s": {
+      "font-family": {
+        "$value": "{font-family.secondary}",
+        "$type": "fontFamily",
+        "$description": "Sets the font family for the body s type style."
+      },
+      "font-weight": {
+        "$value": "{font-weight.secondary-normal}",
+        "$type": "fontWeight",
+        "$description": "Sets the font weight for the body s type style."
+      },
+      "line-height": {
+        "$value": "{line-height.loose}",
+        "$type": "number",
+        "$description": "Sets the line height for the body s type style."
+      },
+      "font-size": {
+        "$value": "{font-size.small}",
+        "$type": "dimension",
+        "$description": "Sets the font size for the body s type style."
+      }
+    },
+    "body-xs": {
+      "font-family": {
+        "$value": "{font-family.secondary}",
+        "$type": "fontFamily",
+        "$description": "Sets the font family for the body xs type style."
+      },
+      "font-weight": {
+        "$value": "{font-weight.secondary-normal}",
+        "$type": "fontWeight",
+        "$description": "Sets the font weight for the body xs type style."
+      },
+      "line-height": {
+        "$value": "{line-height.loose}",
+        "$type": "number",
+        "$description": "Sets the line height for the body xs type style."
+      },
+      "font-size": {
+        "$value": "{font-size.x-small}",
+        "$type": "dimension",
+        "$description": "Sets the font size for the body xs type style."
+      }
+    },
+    "overline": {
+      "font-family": {
+        "$value": "{font-family.primary}",
+        "$type": "fontFamily",
+        "$description": "Sets the font family for the overline type style."
+      },
+      "font-weight": {
+        "$value": "{font-weight.primary-bold}",
+        "$type": "fontWeight",
+        "$description": "Sets the font weight for the overline type style."
+      },
+      "line-height": {
+        "$value": "{line-height.loose}",
+        "$type": "number",
+        "$description": "Sets the line height for the overline type style."
+      },
+      "font-size": {
+        "$value": "{font-size.caption}",
+        "$type": "dimension",
+        "$description": "Sets the font size for the overline type style."
+      },
+      "text-transform": {
+        "$value": "uppercase",
+        "$type": "string",
+        "$description": "Sets the text transform for the overline type style."
+      }
+    }
+  }
+}
