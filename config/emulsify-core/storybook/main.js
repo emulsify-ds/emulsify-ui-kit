@@ -33,10 +33,6 @@ export function extendConfig(config) {
       },
       { from: `${sourcePath}storybook/static/embed`, to: '/embed' },
     ],
-    previewAnnotations: [
-      ...(config.previewAnnotations ?? []),
-      fileURLToPath(new URL('./preview.js', import.meta.url)),
-    ],
     stories: [
       // Storybook builds the sidebar from story discovery order. Keep Welcome
       // first and discover example pages after the component stories.

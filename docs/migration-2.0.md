@@ -18,6 +18,8 @@ Base leaves page sizing and scrolling to the browser. This removes `height`, `ma
 
 ### Storybook
 
+Emulsify Core 4.6.0 applies the project preview's named annotations automatically. If you added your project's `preview.js` to `previewAnnotations` in `extendConfig`, remove that registration so its decorators run once. Keep the exports in `preview.js`. [Core 4.6.0 release notes](https://github.com/emulsify-ds/emulsify-core/blob/v4.6.0/docs/releases/4.6.0.md)
+
 Repository Jest suites that use Twig or other test tools now live under `tests/components/` and `tests/layout/`. Run them from the kit repository with `npm test`.
 
 Replace JSX decorators in `.stories.js` with Twig render callbacks. Sections map width and theme controls to their own props. For other components and layouts, pass a `withStorybookContainer()` callback to `renderTwig()` and map component args inside the callback. [Storybook conventions](storybook-conventions.md)
