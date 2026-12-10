@@ -1,14 +1,16 @@
 @use '../../base' as *;
 
-.placeholder {
-  padding: clamp(#{space(16)}, 5cqi, #{space(48)});
-  border: var(--bw-md) dashed currentColor;
-  color: var(--clr-body);
-  text-align: center;
+@include structure {
+  .placeholder {
+    padding: clamp(#{space(16)}, 5cqi, #{space(48)});
+    border: var(--bw-md) dashed currentColor;
+    color: var(--clr-body);
+    text-align: center;
 
-  &__content {
-    font-size: font-size('h4');
-    line-height: line-height('normal');
-    overflow-wrap: anywhere;
+    &__content {
+      font-size: font-size('h4');
+      line-height: line-height('normal');
+      overflow-wrap: anywhere;
+    }
   }
 }

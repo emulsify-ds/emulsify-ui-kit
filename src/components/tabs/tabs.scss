@@ -1,112 +1,114 @@
 @use '../../base' as *;
 
-.tabs {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: space(16);
-}
-
-.tabs__heading,
-.tabs__panel-heading {
-  margin: 0;
-}
-
-.tabs__nav {
-  display: flex;
-  flex-wrap: wrap;
-  gap: space(8);
-  margin: 0;
-  padding: 0 0 space(8);
-  border-block-end: var(--bw-sm) solid var(--clr-border);
-  list-style: none;
-}
-
-.tabs__item {
-  max-inline-size: 100%;
-}
-
-.tabs__tab.cta {
-  box-sizing: border-box;
-  min-block-size: space(48);
-  padding: space(8) space(12);
-  border-block-end: space(4) solid transparent;
-  border-radius: var(--r-sm) var(--r-sm) 0 0;
-  font-weight: font-weight('primary-bold');
-  color: var(--clr-body);
-  text-align: start;
-
-  &:hover {
-    background-color: color-mix(
-      in srgb,
-      var(--clr-link) 10%,
-      var(--clr-background)
-    );
-  }
-
-  &[aria-selected='true'] {
-    border-block-end-color: var(--clr-link);
-    background-color: color-mix(
-      in srgb,
-      var(--clr-link) 12%,
-      var(--clr-background)
-    );
-  }
-}
-
-.tabs__panels {
-  display: grid;
-  gap: space(16);
-  min-inline-size: 0;
-}
-
-.tabs__panel {
-  min-inline-size: 0;
-  overflow-wrap: anywhere;
-
-  // stylelint-disable-next-line order/order -- Keep generated focus selectors after the base panel rule.
-  @include focus;
-
-  &:not([hidden]) {
+@include structure {
+  .tabs {
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: space(16);
+  }
+
+  .tabs__heading,
+  .tabs__panel-heading {
+    margin: 0;
+  }
+
+  .tabs__nav {
+    display: flex;
+    flex-wrap: wrap;
     gap: space(8);
+    margin: 0;
+    padding: 0 0 space(8);
+    border-block-end: var(--bw-sm) solid var(--clr-border);
+    list-style: none;
   }
 
-  // Clip inactive content while leaving the panel available to find in page.
-  &[hidden='until-found' i] {
-    overflow: hidden;
+  .tabs__item {
+    max-inline-size: 100%;
   }
-}
 
-.tabs__nav[hidden],
-.tabs__panel[hidden]:not(:where([hidden='until-found' i])) {
-  display: none;
-}
+  .tabs__tab.cta {
+    box-sizing: border-box;
+    min-block-size: space(48);
+    padding: space(8) space(12);
+    border-block-end: space(4) solid transparent;
+    border-radius: var(--r-sm) var(--r-sm) 0 0;
+    font-weight: font-weight('primary-bold');
+    color: var(--clr-body);
+    text-align: start;
 
-@media (scripting: enabled) {
-  .tabs:has(> .tabs__nav:not([hidden])) > .tabs__panels {
-    gap: 0;
+    &:hover {
+      background-color: color-mix(
+        in srgb,
+        var(--clr-link) 10%,
+        var(--clr-background)
+      );
+    }
 
-    > .tabs__panel > .tabs__panel-heading {
-      display: none;
+    &[aria-selected='true'] {
+      border-block-end-color: var(--clr-link);
+      background-color: color-mix(
+        in srgb,
+        var(--clr-link) 12%,
+        var(--clr-background)
+      );
     }
   }
-}
 
-@media (scripting: none) {
-  .tabs__nav {
+  .tabs__panels {
+    display: grid;
+    gap: space(16);
+    min-inline-size: 0;
+  }
+
+  .tabs__panel {
+    min-inline-size: 0;
+    overflow-wrap: anywhere;
+
+    // stylelint-disable-next-line order/order -- Keep generated focus selectors after the base panel rule.
+    @include focus;
+
+    &:not([hidden]) {
+      display: grid;
+      gap: space(8);
+    }
+
+    // Clip inactive content while leaving the panel available to find in page.
+    &[hidden='until-found' i] {
+      overflow: hidden;
+    }
+  }
+
+  .tabs__nav[hidden],
+  .tabs__panel[hidden]:not(:where([hidden='until-found' i])) {
     display: none;
   }
 
-  .tabs__panel[hidden] {
-    content-visibility: visible;
-    overflow: visible;
-    display: grid;
-    gap: space(8);
-  }
-}
+  @media (scripting: enabled) {
+    .tabs:has(> .tabs__nav:not([hidden])) > .tabs__panels {
+      gap: 0;
 
-@media (forced-colors: active) {
-  .tabs__tab[aria-selected='true'] {
-    border-block-end-color: Highlight;
+      > .tabs__panel > .tabs__panel-heading {
+        display: none;
+      }
+    }
+  }
+
+  @media (scripting: none) {
+    .tabs__nav {
+      display: none;
+    }
+
+    .tabs__panel[hidden] {
+      content-visibility: visible;
+      overflow: visible;
+      display: grid;
+      gap: space(8);
+    }
+  }
+
+  @media (forced-colors: active) {
+    .tabs__tab[aria-selected='true'] {
+      border-block-end-color: Highlight;
+    }
   }
 }

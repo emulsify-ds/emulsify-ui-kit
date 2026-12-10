@@ -1,25 +1,27 @@
 @use '../../base' as *;
 
-:where(.heading) {
-  margin: 0;
-  color: var(--heading-color, var(--clr-heading));
-  overflow-wrap: anywhere;
-}
-
-@each $size in (h1, h2, h3, h4, h5) {
-  :where(.heading[data-heading-style='#{$size}']) {
-    @include typography($size);
+@include structure {
+  :where(.heading) {
+    margin: 0;
+    color: var(--heading-color, var(--clr-heading));
+    overflow-wrap: anywhere;
   }
-}
 
-:where(.heading[data-heading-style='h6']) {
-  @include h5;
-}
+  @each $size in (h1, h2, h3, h4, h5) {
+    :where(.heading[data-heading-style='#{$size}']) {
+      @include typography($size);
+    }
+  }
 
-:where(.heading[data-heading-style='display']) {
-  @include h1;
+  :where(.heading[data-heading-style='h6']) {
+    @include h5;
+  }
 
-  & {
-    font-size: font-size('display');
+  :where(.heading[data-heading-style='display']) {
+    @include h1;
+
+    & {
+      font-size: font-size('display');
+    }
   }
 }

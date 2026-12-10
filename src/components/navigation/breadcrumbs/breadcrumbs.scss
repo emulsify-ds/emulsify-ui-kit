@@ -1,32 +1,34 @@
 @use '../../../base' as *;
 
-.breadcrumbs__list {
-  gap: space(8);
-  align-items: center;
-  color: var(--clr-body);
-}
-
-.breadcrumbs__item {
-  display: flex;
-  gap: space(8);
-  align-items: center;
-  min-inline-size: 0;
-  overflow-wrap: anywhere;
-
-  [aria-current='page'] {
-    font-weight: font-weight('primary-bold');
+@include structure {
+  .breadcrumbs__list {
+    gap: space(8);
+    align-items: center;
+    color: var(--clr-body);
   }
-}
 
-.breadcrumbs__link {
-  @include focus;
+  .breadcrumbs__item {
+    display: flex;
+    gap: space(8);
+    align-items: center;
+    min-inline-size: 0;
+    overflow-wrap: anywhere;
 
-  display: inline-flex;
-  align-items: center;
-  min-inline-size: space(24);
-  min-block-size: space(24);
-}
+    [aria-current='page'] {
+      font-weight: font-weight('primary-bold');
+    }
+  }
 
-.breadcrumbs__separator {
-  flex: none;
+  .breadcrumbs__link {
+    @include focus;
+
+    display: inline-flex;
+    align-items: center;
+    min-inline-size: space(24);
+    min-block-size: space(24);
+  }
+
+  .breadcrumbs__separator {
+    flex: none;
+  }
 }

@@ -3,167 +3,169 @@
 $scroll-control-width: space(40);
 $scroll-surface: var(--base-scroll-control-background, var(--clr-background));
 
-.base-menu__list {
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.base-menu__toggle.cta[data-menu-icon-only='true'] .cta__label {
-  @include visually-hidden;
-}
-
-.base-menu__list[hidden],
-.base-menu__panel[hidden],
-.base-menu__label[hidden],
-.base-menu__toggle.cta[hidden] {
-  display: none;
-}
-
-.base-menu__scroll-area {
-  position: relative;
-  min-inline-size: 0;
-
-  // Clear a disappearing overlay immediately when a link gains focus.
-  &:has(> .base-menu__scroller:focus-within) > .base-menu__scroll-control {
-    transition: none;
-  }
-}
-
-.base-menu__scroller {
-  container-type: inline-size;
-  overflow-x: auto;
-  overscroll-behavior-inline: contain;
-
-  > .base-menu__list {
-    display: flex;
-    flex-flow: row nowrap;
-    inline-size: max-content;
-    min-inline-size: 100%;
-
-    > li {
-      flex: none;
-      max-inline-size: max(0px, calc(100cqi - 2 * #{$scroll-control-width}));
-      overflow-wrap: anywhere;
-    }
-
-    // Keep the focus outline inside the scroller's clipping area at either edge.
-    :focus-visible {
-      outline-offset: calc(#{space(2)} * -1);
-    }
-  }
-}
-
-.base-menu[data-menu-scroll-state] {
-  > .base-menu__scroll-area > .base-menu__scroller,
-  > .base-menu__panel > .base-menu__scroll-area > .base-menu__scroller {
-    scrollbar-width: none;
-  }
-}
-
-.base-menu[data-menu-scroll-state]:not([data-menu-scroll-state='none']) {
-  > .base-menu__scroll-area > .base-menu__scroller > .base-menu__list,
-  > .base-menu__panel
-    > .base-menu__scroll-area
-    > .base-menu__scroller
-    > .base-menu__list {
-    // Match the controls' surface behind links clipped by the scrollport.
-    background-color: $scroll-surface;
-  }
-}
-
-.base-menu[data-menu-scroll-state='none'] {
-  > .base-menu__scroll-area > .base-menu__scroller,
-  > .base-menu__panel > .base-menu__scroll-area > .base-menu__scroller {
-    overflow-x: visible;
-  }
-}
-
-.base-menu__scroll-control.cta {
-  --base-scroll-fade-direction: to right;
-
-  pointer-events: none;
-  position: absolute;
-  z-index: 1;
-  inset-block: 0;
-  inset-inline-start: 0;
-  inline-size: $scroll-control-width;
-  visibility: hidden;
-  opacity: 0;
-  background-image: linear-gradient(
-    var(--base-scroll-fade-direction),
-    $scroll-surface space(32),
-    transparent
-  );
-  transition: none;
-
-  &[data-menu-scroll='next'] {
-    --base-scroll-fade-direction: to left;
-
-    inset-inline: auto 0;
+@include structure {
+  .base-menu__list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
   }
 
-  [data-menu-scroll-direction='rtl'] > & {
-    --base-scroll-fade-direction: to left;
-
-    &[data-menu-scroll='next'] {
-      --base-scroll-fade-direction: to right;
-    }
-
-    .cta__icon {
-      scale: -1 1;
-    }
-  }
-
-  .cta__icon {
-    inline-size: space(24);
-    block-size: space(24);
-  }
-
-  .cta__label {
+  .base-menu__toggle.cta[data-menu-icon-only='true'] .cta__label {
     @include visually-hidden;
   }
 
-  &:focus {
-    pointer-events: auto;
-    visibility: visible;
-    opacity: 1;
-  }
-
-  &:focus-visible {
-    outline-offset: calc(#{space(4)} * -1);
-  }
-
-  &[aria-disabled='true'] {
-    cursor: default;
-  }
-
-  &[hidden] {
+  .base-menu__list[hidden],
+  .base-menu__panel[hidden],
+  .base-menu__label[hidden],
+  .base-menu__toggle.cta[hidden] {
     display: none;
   }
 
-  @include motion-safe {
-    @include transition((opacity, visibility));
+  .base-menu__scroll-area {
+    position: relative;
+    min-inline-size: 0;
+
+    // Clear a disappearing overlay immediately when a link gains focus.
+    &:has(> .base-menu__scroller:focus-within) > .base-menu__scroll-control {
+      transition: none;
+    }
   }
 
-  @media (forced-colors: active) {
-    border: var(--bw-sm) solid ButtonText;
-    color: ButtonText;
-    background: ButtonFace;
-  }
-}
+  .base-menu__scroller {
+    container-type: inline-size;
+    overflow-x: auto;
+    overscroll-behavior-inline: contain;
 
-@each $side, $direction in (start: previous, end: next) {
-  .base-menu:is(
-    [data-menu-scroll-state='#{$side}'],
-    [data-menu-scroll-state='both']
-  ) {
-    > .base-menu__scroll-area,
-    > .base-menu__panel > .base-menu__scroll-area {
-      > .base-menu__scroll-control[data-menu-scroll='#{$direction}'] {
-        pointer-events: auto;
-        visibility: visible;
-        opacity: 1;
+    > .base-menu__list {
+      display: flex;
+      flex-flow: row nowrap;
+      inline-size: max-content;
+      min-inline-size: 100%;
+
+      > li {
+        flex: none;
+        max-inline-size: max(0px, calc(100cqi - 2 * #{$scroll-control-width}));
+        overflow-wrap: anywhere;
+      }
+
+      // Keep the focus outline inside the scroller's clipping area at either edge.
+      :focus-visible {
+        outline-offset: calc(#{space(2)} * -1);
+      }
+    }
+  }
+
+  .base-menu[data-menu-scroll-state] {
+    > .base-menu__scroll-area > .base-menu__scroller,
+    > .base-menu__panel > .base-menu__scroll-area > .base-menu__scroller {
+      scrollbar-width: none;
+    }
+  }
+
+  .base-menu[data-menu-scroll-state]:not([data-menu-scroll-state='none']) {
+    > .base-menu__scroll-area > .base-menu__scroller > .base-menu__list,
+    > .base-menu__panel
+      > .base-menu__scroll-area
+      > .base-menu__scroller
+      > .base-menu__list {
+      // Match the controls' surface behind links clipped by the scrollport.
+      background-color: $scroll-surface;
+    }
+  }
+
+  .base-menu[data-menu-scroll-state='none'] {
+    > .base-menu__scroll-area > .base-menu__scroller,
+    > .base-menu__panel > .base-menu__scroll-area > .base-menu__scroller {
+      overflow-x: visible;
+    }
+  }
+
+  .base-menu__scroll-control.cta {
+    --base-scroll-fade-direction: to right;
+
+    pointer-events: none;
+    position: absolute;
+    z-index: 1;
+    inset-block: 0;
+    inset-inline-start: 0;
+    inline-size: $scroll-control-width;
+    visibility: hidden;
+    opacity: 0;
+    background-image: linear-gradient(
+      var(--base-scroll-fade-direction),
+      $scroll-surface space(32),
+      transparent
+    );
+    transition: none;
+
+    &[data-menu-scroll='next'] {
+      --base-scroll-fade-direction: to left;
+
+      inset-inline: auto 0;
+    }
+
+    [data-menu-scroll-direction='rtl'] > & {
+      --base-scroll-fade-direction: to left;
+
+      &[data-menu-scroll='next'] {
+        --base-scroll-fade-direction: to right;
+      }
+
+      .cta__icon {
+        scale: -1 1;
+      }
+    }
+
+    .cta__icon {
+      inline-size: space(24);
+      block-size: space(24);
+    }
+
+    .cta__label {
+      @include visually-hidden;
+    }
+
+    &:focus {
+      pointer-events: auto;
+      visibility: visible;
+      opacity: 1;
+    }
+
+    &:focus-visible {
+      outline-offset: calc(#{space(4)} * -1);
+    }
+
+    &[aria-disabled='true'] {
+      cursor: default;
+    }
+
+    &[hidden] {
+      display: none;
+    }
+
+    @include motion-safe {
+      @include transition((opacity, visibility));
+    }
+
+    @media (forced-colors: active) {
+      border: var(--bw-sm) solid ButtonText;
+      color: ButtonText;
+      background: ButtonFace;
+    }
+  }
+
+  @each $side, $direction in (start: previous, end: next) {
+    .base-menu:is(
+      [data-menu-scroll-state='#{$side}'],
+      [data-menu-scroll-state='both']
+    ) {
+      > .base-menu__scroll-area,
+      > .base-menu__panel > .base-menu__scroll-area {
+        > .base-menu__scroll-control[data-menu-scroll='#{$direction}'] {
+          pointer-events: auto;
+          visibility: visible;
+          opacity: 1;
+        }
       }
     }
   }

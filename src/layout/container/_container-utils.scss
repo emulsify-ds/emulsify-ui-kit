@@ -1,14 +1,7 @@
 @use 'sass:map';
 @use '../../base/spacing/spacing';
 @use '../../base/tokens/maps' as *;
-
-// Consumers can rescope these width limits on any ancestor.
-:root {
-  --content-width-narrow: #{map.get($breakpoints, 'md', 'min-width')};
-  --content-width: #{map.get($breakpoints, 'lg', 'min-width')};
-  --content-width-wide: #{map.get($breakpoints, 'xl', 'min-width')};
-  --content-width-full: 100%;
-}
+@use '../../base' as *;
 
 $container-spacings: (
   'none': 0,
@@ -35,5 +28,15 @@ $container-spacings: (
     &[data-component-spacing='#{$spacing}-bottom'] {
       @include spacing.section-padding-bottom($multiplier);
     }
+  }
+}
+
+@include structure {
+  // Consumers can rescope these width limits on any ancestor.
+  :root {
+    --content-width-narrow: #{map.get($breakpoints, 'md', 'min-width')};
+    --content-width: #{map.get($breakpoints, 'lg', 'min-width')};
+    --content-width-wide: #{map.get($breakpoints, 'xl', 'min-width')};
+    --content-width-full: 100%;
   }
 }

@@ -1,244 +1,246 @@
 @use '../../base' as *;
 
-.container--banner {
-  --container-texture-color: color-mix(
-    in srgb,
-    var(--clr-body) 12%,
-    transparent
-  );
+@include structure {
+  .container--banner {
+    --container-texture-color: color-mix(
+      in srgb,
+      var(--clr-body) 12%,
+      transparent
+    );
 
-  overflow: clip;
+    overflow: clip;
 
-  &:has(> .banner__background) {
-    isolation: isolate;
-    display: flow-root;
+    &:has(> .banner__background) {
+      isolation: isolate;
+      display: flow-root;
 
-    > .container__inner {
-      position: relative;
+      > .container__inner {
+        position: relative;
 
-      // Both backdrops reserve space for enhanced and fallback controls.
-      margin-block: space(64);
-    }
-  }
-}
-
-.banner {
-  display: grid;
-  grid-template-areas: 'content';
-  gap: var(--banner-gap, 0);
-  color: var(--clr-body);
-  overflow-wrap: anywhere;
-
-  &[data-banner-style='color-block']:has(> .banner__media) {
-    grid-template-areas: 'media' 'content';
-
-    @include breakpoint('md') {
-      grid-template: 'media content' auto / minmax(0, 2fr) minmax(0, 1fr);
+        // Both backdrops reserve space for enhanced and fallback controls.
+        margin-block: space(64);
+      }
     }
   }
 
-  &[data-banner-style='overlay'] {
-    grid-template-columns: minmax(0, 1fr);
-    grid-template-rows: minmax(max(#{space(120)}, 40cqi), auto);
-  }
-}
-
-.banner__content {
-  display: flex;
-  grid-area: content;
-  flex-direction: column;
-  justify-content: center;
-  min-inline-size: 0;
-  padding: space(32) space(12);
-  color: var(--clr-body);
-  color-scheme: var(--clr-scheme);
-  background-color: var(--banner-panel-background, var(--clr-background));
-
-  [data-banner-alignment='center'] > & {
-    text-align: center;
-  }
-
-  [data-banner-alignment='right'] > & {
-    text-align: right;
-  }
-
-  [data-banner-style='color-block'] > & {
-    --clr-background: var(--clr-inverse-background);
-    --clr-body: var(--clr-inverse-body);
-    --clr-border: var(--clr-inverse-border);
-    --clr-error: var(--clr-inverse-error);
-    --clr-field-1: var(--clr-inverse-field-1);
-    --clr-field-2: var(--clr-inverse-field-2);
-    --clr-field: var(--clr-field-1);
-    --clr-focus: var(--clr-inverse-focus);
-    --clr-heading: var(--clr-inverse-heading);
-    --clr-info: var(--clr-inverse-info);
-    --clr-layer-1: var(--clr-inverse-layer-1);
-    --clr-layer-2: var(--clr-inverse-layer-2);
-    --clr-layer: var(--clr-layer-1);
-    --clr-link: var(--clr-inverse-link);
-    --clr-link-hover: var(--clr-inverse-link-hover);
-    --clr-primary: var(--clr-inverse-primary);
-    --clr-scheme: var(--clr-inverse-scheme);
-    --clr-secondary: var(--clr-inverse-secondary);
-    --clr-success: var(--clr-inverse-success);
-    --clr-texture: var(--clr-inverse-texture);
-    --clr-warning: var(--clr-inverse-warning);
-    --heading-color: var(--clr-body);
-  }
-
-  [data-banner-style='overlay'] > & {
-    align-self: center;
-    margin-inline: space(12);
-
-    @include breakpoint('md') {
-      justify-self: start;
-      inline-size: 40%;
-      margin-inline: space(32);
-    }
-  }
-
-  [data-banner-style='overlay'][data-banner-alignment='center'] > & {
-    @include breakpoint('md') {
-      justify-self: center;
-    }
-  }
-
-  [data-banner-style='overlay'][data-banner-alignment='right'] > & {
-    @include breakpoint('md') {
-      justify-self: end;
-    }
-  }
-
-  @include breakpoint('md') {
-    padding-inline: space(40);
-  }
-}
-
-.banner__overline {
-  @include overline;
-
-  margin: 0 0 space(8);
-}
-
-.banner__heading {
-  margin: 0 0 space(16);
-
-  &:last-child {
-    margin-block-end: 0;
-  }
-}
-
-.banner__text > :where(:first-child) {
-  margin-block-start: 0;
-}
-
-.banner__text > :where(:last-child) {
-  margin-block-end: 0;
-}
-
-.banner__actions {
-  display: flex;
-  flex-direction: column;
-  gap: space(16);
-  align-items: start;
-
-  &:not(:first-child) {
-    margin-block-start: space(32);
-
-    @include breakpoint('md') {
-      margin-block-start: space(40);
-    }
-  }
-
-  [data-banner-alignment='center'] & {
-    align-items: center;
-  }
-
-  [data-banner-alignment='right'] & {
-    align-items: end;
-  }
-}
-
-.banner__background {
-  pointer-events: none;
-
-  // Media sits between the section fill and its texture at z-index: -1.
-  > :is(img, picture),
-  .video__media {
-    position: absolute;
-    z-index: -2;
-    inset: 0;
-  }
-
-  :is(img, picture) {
-    display: block;
-    inline-size: 100%;
-    block-size: 100%;
-  }
-
-  img,
-  .video__media {
-    object-fit: cover;
-    object-position: var(--banner-media-position, center top);
-  }
-
-  > .video > .video__player {
-    position: static;
-    overflow: visible;
-    aspect-ratio: auto;
-    background-color: transparent;
-  }
-
-  > .video .video__controls {
-    // Separate the enhanced toggle from the native controls at the bottom.
-    position: absolute;
-    z-index: 1;
-    inset-block: space(8) auto;
-    inset-inline: space(12) auto;
-    transform: none;
-  }
-
-  .video__toggle,
-  .video__media[controls] {
-    pointer-events: auto;
-  }
-}
-
-.banner__media {
-  grid-area: media;
-  min-inline-size: 0;
-  margin: 0;
-
-  &:has(> img.image, > .image__picture) {
+  .banner {
     display: grid;
-    grid-template-rows: minmax(#{space(120)}, 1fr) auto;
+    grid-template-areas: 'content';
+    gap: var(--banner-gap, 0);
+    color: var(--clr-body);
+    overflow-wrap: anywhere;
+
+    &[data-banner-style='color-block']:has(> .banner__media) {
+      grid-template-areas: 'media' 'content';
+
+      @include breakpoint('md') {
+        grid-template: 'media content' auto / minmax(0, 2fr) minmax(0, 1fr);
+      }
+    }
+
+    &[data-banner-style='overlay'] {
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-rows: minmax(max(#{space(120)}, 40cqi), auto);
+    }
   }
 
-  > .image__picture {
-    min-block-size: 0;
-  }
-
-  > img.image,
-  > .image__picture > img.image {
-    inline-size: 100%;
-    block-size: 100%;
-    border-radius: var(--banner-media-radius, var(--r-md));
-    object-fit: cover;
-    object-position: var(--banner-media-position, center top);
-  }
-}
-
-.banner__caption {
-  @include body-s;
-
-  margin-block-start: space(8);
-
-  [data-banner-style='overlay'] > & {
-    justify-self: start;
-    padding: space(4) space(8);
+  .banner__content {
+    display: flex;
+    grid-area: content;
+    flex-direction: column;
+    justify-content: center;
+    min-inline-size: 0;
+    padding: space(32) space(12);
     color: var(--clr-body);
     color-scheme: var(--clr-scheme);
-    background-color: var(--clr-background);
+    background-color: var(--banner-panel-background, var(--clr-background));
+
+    [data-banner-alignment='center'] > & {
+      text-align: center;
+    }
+
+    [data-banner-alignment='right'] > & {
+      text-align: right;
+    }
+
+    [data-banner-style='color-block'] > & {
+      --clr-background: var(--clr-inverse-background);
+      --clr-body: var(--clr-inverse-body);
+      --clr-border: var(--clr-inverse-border);
+      --clr-error: var(--clr-inverse-error);
+      --clr-field-1: var(--clr-inverse-field-1);
+      --clr-field-2: var(--clr-inverse-field-2);
+      --clr-field: var(--clr-field-1);
+      --clr-focus: var(--clr-inverse-focus);
+      --clr-heading: var(--clr-inverse-heading);
+      --clr-info: var(--clr-inverse-info);
+      --clr-layer-1: var(--clr-inverse-layer-1);
+      --clr-layer-2: var(--clr-inverse-layer-2);
+      --clr-layer: var(--clr-layer-1);
+      --clr-link: var(--clr-inverse-link);
+      --clr-link-hover: var(--clr-inverse-link-hover);
+      --clr-primary: var(--clr-inverse-primary);
+      --clr-scheme: var(--clr-inverse-scheme);
+      --clr-secondary: var(--clr-inverse-secondary);
+      --clr-success: var(--clr-inverse-success);
+      --clr-texture: var(--clr-inverse-texture);
+      --clr-warning: var(--clr-inverse-warning);
+      --heading-color: var(--clr-body);
+    }
+
+    [data-banner-style='overlay'] > & {
+      align-self: center;
+      margin-inline: space(12);
+
+      @include breakpoint('md') {
+        justify-self: start;
+        inline-size: 40%;
+        margin-inline: space(32);
+      }
+    }
+
+    [data-banner-style='overlay'][data-banner-alignment='center'] > & {
+      @include breakpoint('md') {
+        justify-self: center;
+      }
+    }
+
+    [data-banner-style='overlay'][data-banner-alignment='right'] > & {
+      @include breakpoint('md') {
+        justify-self: end;
+      }
+    }
+
+    @include breakpoint('md') {
+      padding-inline: space(40);
+    }
+  }
+
+  .banner__overline {
+    @include overline;
+
+    margin: 0 0 space(8);
+  }
+
+  .banner__heading {
+    margin: 0 0 space(16);
+
+    &:last-child {
+      margin-block-end: 0;
+    }
+  }
+
+  .banner__text > :where(:first-child) {
+    margin-block-start: 0;
+  }
+
+  .banner__text > :where(:last-child) {
+    margin-block-end: 0;
+  }
+
+  .banner__actions {
+    display: flex;
+    flex-direction: column;
+    gap: space(16);
+    align-items: start;
+
+    &:not(:first-child) {
+      margin-block-start: space(32);
+
+      @include breakpoint('md') {
+        margin-block-start: space(40);
+      }
+    }
+
+    [data-banner-alignment='center'] & {
+      align-items: center;
+    }
+
+    [data-banner-alignment='right'] & {
+      align-items: end;
+    }
+  }
+
+  .banner__background {
+    pointer-events: none;
+
+    // Media sits between the section fill and its texture at z-index: -1.
+    > :is(img, picture),
+    .video__media {
+      position: absolute;
+      z-index: -2;
+      inset: 0;
+    }
+
+    :is(img, picture) {
+      display: block;
+      inline-size: 100%;
+      block-size: 100%;
+    }
+
+    img,
+    .video__media {
+      object-fit: cover;
+      object-position: var(--banner-media-position, center top);
+    }
+
+    > .video > .video__player {
+      position: static;
+      overflow: visible;
+      aspect-ratio: auto;
+      background-color: transparent;
+    }
+
+    > .video .video__controls {
+      // Separate the enhanced toggle from the native controls at the bottom.
+      position: absolute;
+      z-index: 1;
+      inset-block: space(8) auto;
+      inset-inline: space(12) auto;
+      transform: none;
+    }
+
+    .video__toggle,
+    .video__media[controls] {
+      pointer-events: auto;
+    }
+  }
+
+  .banner__media {
+    grid-area: media;
+    min-inline-size: 0;
+    margin: 0;
+
+    &:has(> img.image, > .image__picture) {
+      display: grid;
+      grid-template-rows: minmax(#{space(120)}, 1fr) auto;
+    }
+
+    > .image__picture {
+      min-block-size: 0;
+    }
+
+    > img.image,
+    > .image__picture > img.image {
+      inline-size: 100%;
+      block-size: 100%;
+      border-radius: var(--banner-media-radius, var(--r-md));
+      object-fit: cover;
+      object-position: var(--banner-media-position, center top);
+    }
+  }
+
+  .banner__caption {
+    @include body-s;
+
+    margin-block-start: space(8);
+
+    [data-banner-style='overlay'] > & {
+      justify-self: start;
+      padding: space(4) space(8);
+      color: var(--clr-body);
+      color-scheme: var(--clr-scheme);
+      background-color: var(--clr-background);
+    }
   }
 }

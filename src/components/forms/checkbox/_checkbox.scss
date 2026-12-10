@@ -2,77 +2,79 @@
 
 $checkmark: polygon(0 53%, 13% 39%, 37% 63%, 87% 12%, 100% 26%, 37% 90%);
 
-:where(ul.form-item--checkboxes) {
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
+@include structure {
+  :where(ul.form-item--checkboxes) {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
 
-:where(.form-item--checkboxes, .form-checkboxes) {
-  display: grid;
-  gap: space(8);
-}
+  :where(.form-item--checkboxes, .form-checkboxes) {
+    display: grid;
+    gap: space(8);
+  }
 
-:where(
-  .form-item input[type='checkbox'],
-  .form-item--checkbox__item input[type='checkbox'],
-  input.form-checkbox
-):not(:where([switch], [role='switch'])) {
-  &::after {
-    @include transition((opacity, clip-path));
+  :where(
+    .form-item input[type='checkbox'],
+    .form-item--checkbox__item input[type='checkbox'],
+    input.form-checkbox
+  ):not(:where([switch], [role='switch'])) {
+    &::after {
+      @include transition((opacity, clip-path));
 
-    inline-size: space(12);
-    block-size: space(12);
-    opacity: 0;
-    background-color: var(--forms-choice-mark);
-    clip-path: $checkmark;
+      inline-size: space(12);
+      block-size: space(12);
+      opacity: 0;
+      background-color: var(--forms-choice-mark);
+      clip-path: $checkmark;
 
-    @include motion-safe {
-      clip-path: polygon(0 53%, 13% 39%, 37% 63%, 37% 63%, 49% 77%, 37% 90%);
+      @include motion-safe {
+        clip-path: polygon(0 53%, 13% 39%, 37% 63%, 37% 63%, 49% 77%, 37% 90%);
+      }
+    }
+
+    &:is(:checked, :indeterminate)::after {
+      opacity: 1;
+      clip-path: $checkmark;
+    }
+
+    &:indeterminate::after {
+      clip-path: inset(42% 10%);
     }
   }
 
-  &:is(:checked, :indeterminate)::after {
-    opacity: 1;
-    clip-path: $checkmark;
-  }
+  :where(
+    .form-item input[type='checkbox'],
+    .form-item--checkbox__item input[type='checkbox'],
+    input.form-checkbox
+  ):is(:where([switch], [role='switch'])) {
+    &::before {
+      inline-size: space(40);
+      block-size: space(24);
+      border-radius: space(24);
+    }
 
-  &:indeterminate::after {
-    clip-path: inset(42% 10%);
-  }
-}
+    &::after {
+      @include transition((background-color, color, inset-inline-start));
 
-:where(
-  .form-item input[type='checkbox'],
-  .form-item--checkbox__item input[type='checkbox'],
-  input.form-checkbox
-):is(:where([switch], [role='switch'])) {
-  &::before {
-    inline-size: space(40);
-    block-size: space(24);
-    border-radius: space(24);
-  }
+      content: '−' / '';
+      position: relative;
+      inset-inline-start: calc(-1 * space(8));
+      display: grid;
+      place-items: center;
+      inline-size: space(16);
+      block-size: space(16);
+      border-radius: 50%;
+      font-size: font-size('tiny');
+      font-weight: font-weight('primary-bold');
+      line-height: 1;
+      color: var(--forms-choice-surface);
+      background-color: var(--forms-choice-mark);
+    }
 
-  &::after {
-    @include transition((background-color, color, inset-inline-start));
-
-    content: '−' / '';
-    position: relative;
-    inset-inline-start: calc(-1 * space(8));
-    display: grid;
-    place-items: center;
-    inline-size: space(16);
-    block-size: space(16);
-    border-radius: 50%;
-    font-size: font-size('tiny');
-    font-weight: font-weight('primary-bold');
-    line-height: 1;
-    color: var(--forms-choice-surface);
-    background-color: var(--forms-choice-mark);
-  }
-
-  &:checked::after {
-    content: '✓' / '';
-    inset-inline-start: space(8);
+    &:checked::after {
+      content: '✓' / '';
+      inset-inline-start: space(8);
+    }
   }
 }

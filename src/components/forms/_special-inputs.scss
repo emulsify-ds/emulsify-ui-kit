@@ -26,239 +26,241 @@
   }
 }
 
-:where(.forms__range) {
-  display: flex;
-  gap: space(8);
-  align-items: center;
+@include structure {
+  :where(.forms__range) {
+    display: flex;
+    gap: space(8);
+    align-items: center;
 
-  > .js-forms__range {
-    flex: 1;
-    min-inline-size: space(24);
-  }
-}
-
-:where(.forms__range-value) {
-  max-inline-size: 40%;
-  font-size: font-size('small');
-  font-variant-numeric: tabular-nums;
-  color: var(--clr-secondary);
-  overflow-wrap: anywhere;
-}
-
-:where(.form-item input[type='range'], input.form-range) {
-  cursor: pointer;
-  box-sizing: border-box;
-  inline-size: 100%;
-  max-inline-size: 100%;
-  min-block-size: space(48);
-  margin: 0;
-  font: inherit;
-  font-size: max(1rem, 1em);
-  appearance: none;
-  color-scheme: var(--clr-scheme);
-  background-color: transparent;
-
-  // stylelint-disable-next-line order/order -- Emit focus rules after the control declarations.
-  @include focus;
-
-  &::-webkit-slider-runnable-track {
-    --forms-range-fill: var(--clr-link);
-
-    @include range-track;
-
-    background-image: linear-gradient(
-      var(--forms-range-direction, to right),
-      var(--forms-range-fill) 0 var(--forms-range-progress, 0%),
-      transparent var(--forms-range-progress, 0%)
-    );
-
-    @media (forced-colors: active) {
-      --forms-range-fill: Highlight;
-
-      border-color: CanvasText;
-      forced-color-adjust: none;
-      background-color: Canvas;
+    > .js-forms__range {
+      flex: 1;
+      min-inline-size: space(24);
     }
   }
 
-  &:dir(rtl) {
-    --forms-range-direction: to left;
-  }
-
-  &::-moz-range-track {
-    @include range-track;
-  }
-
-  &::-moz-range-progress {
-    block-size: space(8);
-    border-radius: var(--r-lg);
-    background-color: var(--clr-link);
-
-    @media (forced-colors: active) {
-      forced-color-adjust: none;
-      background-color: Highlight;
-    }
-  }
-
-  &::-webkit-slider-thumb {
-    @include range-thumb;
-
-    margin-block-start: calc(-1 * space(8) - var(--bw-sm));
-    appearance: none;
-  }
-
-  &::-moz-range-thumb {
-    @include range-thumb;
-  }
-
-  &:disabled {
-    cursor: not-allowed;
-  }
-
-  &:enabled:is(:hover, :focus-visible)::-webkit-slider-thumb {
-    @include motion-safe {
-      scale: 1.16;
-    }
-  }
-
-  &:enabled:is(:hover, :focus-visible)::-moz-range-thumb {
-    @include motion-safe {
-      scale: 1.16;
-    }
-  }
-}
-
-:where(.form-item input[type='file'], input.form-file) {
-  box-sizing: border-box;
-  inline-size: 100%;
-  max-inline-size: 100%;
-  min-block-size: space(48);
-  padding: space(8);
-  border: var(--bw-md) dashed var(--forms-control-border, var(--clr-border));
-  border-radius: var(--r-md);
-  font: inherit;
-  font-size: max(1rem, 1em);
-  color: var(--clr-body);
-  color-scheme: var(--clr-scheme);
-  background-color: var(--clr-field);
-
-  // stylelint-disable-next-line order/order -- Emit focus rules after the control declarations.
-  @include focus;
-  @include transition((background-color, border-color, box-shadow));
-
-  &:hover:enabled {
-    background-color: color-mix(
-      in srgb,
-      var(--clr-primary) 14%,
-      var(--clr-field)
-    );
-  }
-
-  &:enabled[data-forms-dragging] {
-    border-color: var(--clr-link);
-    border-style: solid;
-    background-color: color-mix(
-      in srgb,
-      var(--clr-primary) 18%,
-      var(--clr-field)
-    );
-  }
-
-  &::file-selector-button {
-    @include transition((background-color, color, scale));
-
-    cursor: pointer;
-    min-block-size: space(48);
-    margin-inline-end: space(8);
-    padding: space(8) space(16);
-    border: var(--bw-sm) solid currentcolor;
-    border-radius: var(--r-sm);
-    font: inherit;
-    font-weight: font-weight('primary-bold');
-    color: var(--clr-link);
-    background-color: var(--clr-background);
-  }
-
-  &:enabled:is(:hover, :focus-visible)::file-selector-button {
-    color: var(--clr-link-hover);
-    background-color: color-mix(
-      in srgb,
-      var(--clr-link) 8%,
-      var(--clr-background)
-    );
-  }
-
-  &:enabled:active::file-selector-button {
-    @include motion-safe {
-      scale: 0.96;
-    }
-  }
-
-  &:disabled::file-selector-button {
-    cursor: not-allowed;
+  :where(.forms__range-value) {
+    max-inline-size: 40%;
+    font-size: font-size('small');
+    font-variant-numeric: tabular-nums;
     color: var(--clr-secondary);
+    overflow-wrap: anywhere;
   }
 
-  &:is([aria-invalid='true'], .error, :user-invalid),
-  .form-item--error & {
-    --forms-file-error: color-mix(
-      in srgb,
-      var(--clr-error) 36%,
-      var(--clr-body)
-    );
+  :where(.form-item input[type='range'], input.form-range) {
+    cursor: pointer;
+    box-sizing: border-box;
+    inline-size: 100%;
+    max-inline-size: 100%;
+    min-block-size: space(48);
+    margin: 0;
+    font: inherit;
+    font-size: max(1rem, 1em);
+    appearance: none;
+    color-scheme: var(--clr-scheme);
+    background-color: transparent;
 
-    border-color: var(--forms-file-error);
-    box-shadow: inset 0 0 0 var(--bw-sm) var(--forms-file-error);
-  }
-}
+    // stylelint-disable-next-line order/order -- Emit focus rules after the control declarations.
+    @include focus;
 
-:where(.form-item input[type='color'], input.form-color) {
-  cursor: pointer;
-  box-sizing: border-box;
-  inline-size: space(48);
-  block-size: space(48);
-  padding: space(4);
-  border: var(--bw-md) solid var(--forms-control-border, var(--clr-border));
-  border-radius: 50%;
-  font: inherit;
-  font-size: max(1rem, 1em);
-  appearance: none;
-  color-scheme: var(--clr-scheme);
-  background-color: var(--clr-field);
+    &::-webkit-slider-runnable-track {
+      --forms-range-fill: var(--clr-link);
 
-  // stylelint-disable-next-line order/order -- Emit focus rules after the swatch declarations.
-  @include focus;
-  @include transition((border-color, box-shadow, scale));
+      @include range-track;
 
-  &:hover:enabled {
-    box-shadow: 0 0 0 var(--bw-md)
-      color-mix(in srgb, var(--clr-link) 24%, transparent);
-  }
+      background-image: linear-gradient(
+        var(--forms-range-direction, to right),
+        var(--forms-range-fill) 0 var(--forms-range-progress, 0%),
+        transparent var(--forms-range-progress, 0%)
+      );
 
-  &:active:enabled {
-    @include motion-safe {
-      scale: 0.95;
+      @media (forced-colors: active) {
+        --forms-range-fill: Highlight;
+
+        border-color: CanvasText;
+        forced-color-adjust: none;
+        background-color: Canvas;
+      }
+    }
+
+    &:dir(rtl) {
+      --forms-range-direction: to left;
+    }
+
+    &::-moz-range-track {
+      @include range-track;
+    }
+
+    &::-moz-range-progress {
+      block-size: space(8);
+      border-radius: var(--r-lg);
+      background-color: var(--clr-link);
+
+      @media (forced-colors: active) {
+        forced-color-adjust: none;
+        background-color: Highlight;
+      }
+    }
+
+    &::-webkit-slider-thumb {
+      @include range-thumb;
+
+      margin-block-start: calc(-1 * space(8) - var(--bw-sm));
+      appearance: none;
+    }
+
+    &::-moz-range-thumb {
+      @include range-thumb;
+    }
+
+    &:disabled {
+      cursor: not-allowed;
+    }
+
+    &:enabled:is(:hover, :focus-visible)::-webkit-slider-thumb {
+      @include motion-safe {
+        scale: 1.16;
+      }
+    }
+
+    &:enabled:is(:hover, :focus-visible)::-moz-range-thumb {
+      @include motion-safe {
+        scale: 1.16;
+      }
     }
   }
 
-  &:disabled {
-    cursor: not-allowed;
-    border-style: dashed;
+  :where(.form-item input[type='file'], input.form-file) {
+    box-sizing: border-box;
+    inline-size: 100%;
+    max-inline-size: 100%;
+    min-block-size: space(48);
+    padding: space(8);
+    border: var(--bw-md) dashed var(--forms-control-border, var(--clr-border));
+    border-radius: var(--r-md);
+    font: inherit;
+    font-size: max(1rem, 1em);
+    color: var(--clr-body);
+    color-scheme: var(--clr-scheme);
+    background-color: var(--clr-field);
+
+    // stylelint-disable-next-line order/order -- Emit focus rules after the control declarations.
+    @include focus;
+    @include transition((background-color, border-color, box-shadow));
+
+    &:hover:enabled {
+      background-color: color-mix(
+        in srgb,
+        var(--clr-primary) 14%,
+        var(--clr-field)
+      );
+    }
+
+    &:enabled[data-forms-dragging] {
+      border-color: var(--clr-link);
+      border-style: solid;
+      background-color: color-mix(
+        in srgb,
+        var(--clr-primary) 18%,
+        var(--clr-field)
+      );
+    }
+
+    &::file-selector-button {
+      @include transition((background-color, color, scale));
+
+      cursor: pointer;
+      min-block-size: space(48);
+      margin-inline-end: space(8);
+      padding: space(8) space(16);
+      border: var(--bw-sm) solid currentcolor;
+      border-radius: var(--r-sm);
+      font: inherit;
+      font-weight: font-weight('primary-bold');
+      color: var(--clr-link);
+      background-color: var(--clr-background);
+    }
+
+    &:enabled:is(:hover, :focus-visible)::file-selector-button {
+      color: var(--clr-link-hover);
+      background-color: color-mix(
+        in srgb,
+        var(--clr-link) 8%,
+        var(--clr-background)
+      );
+    }
+
+    &:enabled:active::file-selector-button {
+      @include motion-safe {
+        scale: 0.96;
+      }
+    }
+
+    &:disabled::file-selector-button {
+      cursor: not-allowed;
+      color: var(--clr-secondary);
+    }
+
+    &:is([aria-invalid='true'], .error, :user-invalid),
+    .form-item--error & {
+      --forms-file-error: color-mix(
+        in srgb,
+        var(--clr-error) 36%,
+        var(--clr-body)
+      );
+
+      border-color: var(--forms-file-error);
+      box-shadow: inset 0 0 0 var(--bw-sm) var(--forms-file-error);
+    }
   }
 
-  &::-webkit-color-swatch-wrapper {
-    padding: 0;
-  }
-
-  &::-webkit-color-swatch {
-    border: 0;
+  :where(.form-item input[type='color'], input.form-color) {
+    cursor: pointer;
+    box-sizing: border-box;
+    inline-size: space(48);
+    block-size: space(48);
+    padding: space(4);
+    border: var(--bw-md) solid var(--forms-control-border, var(--clr-border));
     border-radius: 50%;
-    forced-color-adjust: none;
-  }
+    font: inherit;
+    font-size: max(1rem, 1em);
+    appearance: none;
+    color-scheme: var(--clr-scheme);
+    background-color: var(--clr-field);
 
-  &::-moz-color-swatch {
-    border: 0;
-    border-radius: 50%;
-    forced-color-adjust: none;
+    // stylelint-disable-next-line order/order -- Emit focus rules after the swatch declarations.
+    @include focus;
+    @include transition((border-color, box-shadow, scale));
+
+    &:hover:enabled {
+      box-shadow: 0 0 0 var(--bw-md)
+        color-mix(in srgb, var(--clr-link) 24%, transparent);
+    }
+
+    &:active:enabled {
+      @include motion-safe {
+        scale: 0.95;
+      }
+    }
+
+    &:disabled {
+      cursor: not-allowed;
+      border-style: dashed;
+    }
+
+    &::-webkit-color-swatch-wrapper {
+      padding: 0;
+    }
+
+    &::-webkit-color-swatch {
+      border: 0;
+      border-radius: 50%;
+      forced-color-adjust: none;
+    }
+
+    &::-moz-color-swatch {
+      border: 0;
+      border-radius: 50%;
+      forced-color-adjust: none;
+    }
   }
 }

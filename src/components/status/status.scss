@@ -1,64 +1,66 @@
 @use '../../base' as *;
 
-.status {
-  @include focus;
+@include structure {
+  .status {
+    @include focus;
 
-  display: grid;
-  gap: space(12);
-}
+    display: grid;
+    gap: space(12);
+  }
 
-.status__message {
-  @include status-accent('info', '--status-accent');
+  .status__message {
+    @include status-accent('info', '--status-accent');
 
-  display: flex;
-  flex-wrap: wrap;
-  gap: space(12);
-  align-items: flex-start;
-  justify-content: space-between;
-  padding: space(16);
-  border-inline-start: var(--bw-lg) solid var(--status-accent);
-  border-radius: var(--r-sm);
-  color: var(--clr-body);
-  background: var(
-    --status-background,
-    color-mix(in srgb, var(--status-accent) 10%, var(--clr-background))
-  );
+    display: flex;
+    flex-wrap: wrap;
+    gap: space(12);
+    align-items: flex-start;
+    justify-content: space-between;
+    padding: space(16);
+    border-inline-start: var(--bw-lg) solid var(--status-accent);
+    border-radius: var(--r-sm);
+    color: var(--clr-body);
+    background: var(
+      --status-background,
+      color-mix(in srgb, var(--status-accent) 10%, var(--clr-background))
+    );
 
-  @each $type in 'success', 'warning', 'error' {
-    &[data-status-type='#{$type}'] {
-      @include status-accent($type, '--status-accent');
+    @each $type in 'success', 'warning', 'error' {
+      &[data-status-type='#{$type}'] {
+        @include status-accent($type, '--status-accent');
+      }
+    }
+
+    &[hidden] {
+      display: none;
     }
   }
 
-  &[hidden] {
+  .status__content {
+    min-inline-size: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .status__label {
+    display: flex;
+    gap: space(8);
+    align-items: center;
+    margin-block: 0 space(4);
+    font-weight: font-weight('primary-bold');
+  }
+
+  .status__icon {
+    flex: none;
+    inline-size: space(20);
+    block-size: space(20);
+  }
+
+  .status__list {
+    margin: 0;
+    padding-inline-start: space(24);
+  }
+
+  .status__dismiss[hidden] {
     display: none;
   }
-}
-
-.status__content {
-  min-inline-size: 0;
-  overflow-wrap: anywhere;
-}
-
-.status__label {
-  display: flex;
-  gap: space(8);
-  align-items: center;
-  margin-block: 0 space(4);
-  font-weight: font-weight('primary-bold');
-}
-
-.status__icon {
-  flex: none;
-  inline-size: space(20);
-  block-size: space(20);
-}
-
-.status__list {
-  margin: 0;
-  padding-inline-start: space(24);
-}
-
-.status__dismiss[hidden] {
-  display: none;
 }

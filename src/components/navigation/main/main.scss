@@ -12,193 +12,195 @@
   }
 }
 
-:where(.js-main-nav) {
-  .base-menu__list {
-    display: grid;
-    gap: space(4);
-
+@include structure {
+  :where(.js-main-nav) {
     .base-menu__list {
-      margin-inline-start: space(16);
-    }
-  }
+      display: grid;
+      gap: space(4);
 
-  .base-menu__item {
-    min-inline-size: 0;
-    margin: 0;
-  }
-
-  .base-menu__item-label {
-    display: flex;
-    gap: space(4);
-    align-items: center;
-  }
-
-  .base-menu__link,
-  .base-menu__label,
-  .base-menu__toggle.cta {
-    padding: space(4) space(8);
-    font: inherit;
-    text-align: start;
-  }
-
-  .base-menu__link {
-    display: inline-flex;
-    align-items: center;
-    min-inline-size: space(24);
-    min-block-size: space(24);
-    color: var(--clr-link);
-
-    &[aria-current='page'] {
-      font-weight: font-weight('primary-bold');
-    }
-  }
-
-  .base-menu__toggle.cta {
-    min-block-size: space(40);
-    border-radius: var(--r-sm);
-    color: var(--clr-link);
-    background: var(--base-menu-toggle-background, transparent);
-
-    &:is(:hover, :focus-visible) {
-      background: color-mix(
-        in srgb,
-        var(--clr-link) 10%,
-        var(--clr-background)
-      );
+      .base-menu__list {
+        margin-inline-start: space(16);
+      }
     }
 
-    &[data-menu-toggle='submenu'] .cta__icon {
-      --icon-size: #{space(32)};
-
-      inline-size: var(--icon-size);
-      block-size: var(--icon-size);
+    .base-menu__item {
+      min-inline-size: 0;
+      margin: 0;
     }
 
-    &[aria-expanded='true'][data-menu-toggle='submenu'] .cta__icon {
-      transform: rotate(180deg);
-    }
-  }
-}
-
-.main-nav__link,
-.main-nav__placeholder {
-  min-block-size: space(40);
-  overflow-wrap: anywhere;
-}
-
-.main-nav__link {
-  color: var(--clr-link);
-
-  &:where(:hover, :focus-visible) {
-    color: var(--clr-link-hover);
-  }
-}
-
-.main-nav {
-  position: relative;
-  inline-size: 100%;
-  min-inline-size: 0;
-
-  > .main-nav__toggle {
-    margin-block-end: space(8);
-  }
-
-  > .main-nav__menu-list-wrapper > .main-nav__menu-list {
-    gap: space(8);
-  }
-
-  &[data-menu-mode='inline'],
-  &[data-menu-measuring='true'] {
-    @include main-nav-inline-list;
-  }
-
-  &[data-menu-mode='inline'] .main-nav__item--level-0 > .main-nav__menu-list {
-    @include layer-surface($background-color: null);
-
-    position: absolute;
-    z-index: 2;
-    inset-block-start: 100%;
-    inset-inline-start: 0;
-    box-sizing: border-box;
-    inline-size: min(24rem, 100%);
-    margin: space(4) 0 0;
-    padding: space(8);
-    border: var(--bw-sm) solid var(--clr-border);
-    border-radius: var(--r-sm);
-    white-space: normal;
-    background: var(--main-nav-panel-background, var(--clr-layer));
-  }
-
-  &[data-menu-measuring='true'] > .main-nav__menu-list-wrapper {
-    position: absolute;
-    display: block;
-    inline-size: max-content;
-    visibility: hidden;
-
-    > .main-nav__menu-list {
-      inline-size: max-content;
-    }
-
-    .main-nav__item > .main-nav__menu-list {
-      display: none;
-    }
-  }
-
-  // Disclosures form a vertical list until there is room for the inline menu.
-  &:not([data-menu-mode='inline']) .main-nav__menu-list .main-nav__menu-list {
-    padding-inline-start: space(8);
-    border-inline-start: var(--bw-sm) solid var(--clr-border);
-  }
-}
-
-@media (scripting: enabled) {
-  .main-nav[data-menu-collapse-on-overflow] {
-    // Reserve the same row for the inline links and the compact menu button.
-    min-block-size: space(48);
-
-    // A closed compact menu occupies the same row as the inline menu.
-    &[data-menu-mode='compact']
-      > .main-nav__toggle:is([aria-expanded='false'], [hidden]) {
+    .base-menu__item-label {
       display: flex;
-      inline-size: max-content;
-      min-block-size: space(48);
-      margin-block-end: 0;
+      gap: space(4);
+      align-items: center;
     }
 
-    &[data-menu-mode='compact']:not([data-menu-measuring])
-      > .main-nav__toggle[hidden]
-      + .main-nav__menu-list-wrapper {
-      display: none;
+    .base-menu__link,
+    .base-menu__label,
+    .base-menu__toggle.cta {
+      padding: space(4) space(8);
+      font: inherit;
+      text-align: start;
     }
 
-    &:not([data-menu-mode]) {
-      @include main-nav-inline-list;
+    .base-menu__link {
+      display: inline-flex;
+      align-items: center;
+      min-inline-size: space(24);
+      min-block-size: space(24);
+      color: var(--clr-link);
 
-      &:not([data-menu-measuring]) > .main-nav__menu-list-wrapper {
-        overflow: clip;
-        display: block;
+      &[aria-current='page'] {
+        font-weight: font-weight('primary-bold');
+      }
+    }
+
+    .base-menu__toggle.cta {
+      min-block-size: space(40);
+      border-radius: var(--r-sm);
+      color: var(--clr-link);
+      background: var(--base-menu-toggle-background, transparent);
+
+      &:is(:hover, :focus-visible) {
+        background: color-mix(
+          in srgb,
+          var(--clr-link) 10%,
+          var(--clr-background)
+        );
       }
 
-      > .main-nav__toggle,
-      .main-nav__item--level-0 > .main-nav__menu-list {
-        display: none;
+      &[data-menu-toggle='submenu'] .cta__icon {
+        --icon-size: #{space(32)};
+
+        inline-size: var(--icon-size);
+        block-size: var(--icon-size);
+      }
+
+      &[aria-expanded='true'][data-menu-toggle='submenu'] .cta__icon {
+        transform: rotate(180deg);
       }
     }
+  }
 
-    &:not([data-menu-mode='compact']),
+  .main-nav__link,
+  .main-nav__placeholder {
+    min-block-size: space(40);
+    overflow-wrap: anywhere;
+  }
+
+  .main-nav__link {
+    color: var(--clr-link);
+
+    &:where(:hover, :focus-visible) {
+      color: var(--clr-link-hover);
+    }
+  }
+
+  .main-nav {
+    position: relative;
+    inline-size: 100%;
+    min-inline-size: 0;
+
+    > .main-nav__toggle {
+      margin-block-end: space(8);
+    }
+
+    > .main-nav__menu-list-wrapper > .main-nav__menu-list {
+      gap: space(8);
+    }
+
+    &[data-menu-mode='inline'],
     &[data-menu-measuring='true'] {
-      .main-nav__item--level-0
-        .js-menu__fallback-label:has(+ [data-menu-toggle='submenu']),
-      .main-nav__item--level-0:has(
-          > .main-nav__item-label > .main-nav__toggle[hidden]
-        )
-        > .main-nav__menu-list {
+      @include main-nav-inline-list;
+    }
+
+    &[data-menu-mode='inline'] .main-nav__item--level-0 > .main-nav__menu-list {
+      @include layer-surface($background-color: null);
+
+      position: absolute;
+      z-index: 2;
+      inset-block-start: 100%;
+      inset-inline-start: 0;
+      box-sizing: border-box;
+      inline-size: min(24rem, 100%);
+      margin: space(4) 0 0;
+      padding: space(8);
+      border: var(--bw-sm) solid var(--clr-border);
+      border-radius: var(--r-sm);
+      white-space: normal;
+      background: var(--main-nav-panel-background, var(--clr-layer));
+    }
+
+    &[data-menu-measuring='true'] > .main-nav__menu-list-wrapper {
+      position: absolute;
+      display: block;
+      inline-size: max-content;
+      visibility: hidden;
+
+      > .main-nav__menu-list {
+        inline-size: max-content;
+      }
+
+      .main-nav__item > .main-nav__menu-list {
+        display: none;
+      }
+    }
+
+    // Disclosures form a vertical list until there is room for the inline menu.
+    &:not([data-menu-mode='inline']) .main-nav__menu-list .main-nav__menu-list {
+      padding-inline-start: space(8);
+      border-inline-start: var(--bw-sm) solid var(--clr-border);
+    }
+  }
+
+  @media (scripting: enabled) {
+    .main-nav[data-menu-collapse-on-overflow] {
+      // Reserve the same row for the inline links and the compact menu button.
+      min-block-size: space(48);
+
+      // A closed compact menu occupies the same row as the inline menu.
+      &[data-menu-mode='compact']
+        > .main-nav__toggle:is([aria-expanded='false'], [hidden]) {
+        display: flex;
+        inline-size: max-content;
+        min-block-size: space(48);
+        margin-block-end: 0;
+      }
+
+      &[data-menu-mode='compact']:not([data-menu-measuring])
+        > .main-nav__toggle[hidden]
+        + .main-nav__menu-list-wrapper {
         display: none;
       }
 
-      .main-nav__item--level-0
-        .main-nav__toggle[data-menu-toggle='submenu'][hidden] {
-        display: inline-flex;
+      &:not([data-menu-mode]) {
+        @include main-nav-inline-list;
+
+        &:not([data-menu-measuring]) > .main-nav__menu-list-wrapper {
+          overflow: clip;
+          display: block;
+        }
+
+        > .main-nav__toggle,
+        .main-nav__item--level-0 > .main-nav__menu-list {
+          display: none;
+        }
+      }
+
+      &:not([data-menu-mode='compact']),
+      &[data-menu-measuring='true'] {
+        .main-nav__item--level-0
+          .js-menu__fallback-label:has(+ [data-menu-toggle='submenu']),
+        .main-nav__item--level-0:has(
+            > .main-nav__item-label > .main-nav__toggle[hidden]
+          )
+          > .main-nav__menu-list {
+          display: none;
+        }
+
+        .main-nav__item--level-0
+          .main-nav__toggle[data-menu-toggle='submenu'][hidden] {
+          display: inline-flex;
+        }
       }
     }
   }
