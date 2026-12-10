@@ -7635,7 +7635,19 @@
             "plain"
           ]
         },
-        "customProperties": {},
+        "customProperties": {
+          "--list-color": "var(--clr-body)",
+          "--list-color-marker": [
+            "color-mix(in srgb, var(--list-icon-status-color) 36%, var(--clr-body))",
+            "currentcolor"
+          ],
+          "--list-padding-inline-start": "#{space(24)}"
+        },
+        "customPropertyLayers": {
+          "--list-color": "skin",
+          "--list-color-marker": "skin",
+          "--list-padding-inline-start": "skin"
+        },
         "hooks": [],
         "sharedClasses": [
           "icon"

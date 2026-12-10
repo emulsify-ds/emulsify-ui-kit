@@ -1,0 +1,48 @@
+// emulsify-skin: The Emulsify UI Kit design for List. npm run skin:remove replaces this file with an empty one.
+@use '../../base' as *;
+
+@include skin {
+  :where(.list[data-list-style='default']) {
+    padding-inline-start: var(--list-padding-inline-start, #{space(24)});
+    color: var(--list-color, var(--clr-body));
+
+    > li::marker {
+      color: var(--list-color-marker, currentcolor);
+    }
+  }
+
+  :where(.list[data-list-style='default'], .list[data-list-style='icon'])
+    > li
+    + li {
+    margin-block-start: space(8);
+  }
+
+  :where(.list[data-list-style='default'], .list[data-list-style='icon'])
+    > li
+    > :where(.list[data-list-style]) {
+    margin-block-start: space(4);
+  }
+
+  :where(.list[data-list-style='icon']) {
+    --list-icon-status-color: var(--clr-body);
+
+    @each $type, $role in $status-accents {
+      @if $type != 'neutral' {
+        &[data-list-icon-status='#{$type}'] {
+          @include status-accent($type, '--list-icon-status-color');
+        }
+      }
+    }
+  }
+
+  :where(.list__item-icon) {
+    color: var(
+      --list-color-marker,
+      color-mix(in srgb, var(--list-icon-status-color) 36%, var(--clr-body))
+    );
+  }
+
+  :where(.list[data-list-style='inline']) {
+    gap: space(8) space(16);
+  }
+}

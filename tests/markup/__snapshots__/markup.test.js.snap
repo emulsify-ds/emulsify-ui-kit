@@ -6250,7 +6250,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
         id="token-reference-status"
         role="status"
       >
-        265 tokens
+        268 tokens
       </p>
       <ul
         class="sb-token-grid"
@@ -15326,6 +15326,102 @@ exports[`Base/Token Reference TokenReference 1`] = `
           </code>
           <p>
             Used by link-group.
+          </p>
+        </li>
+        <li
+          class="sb-token-card"
+          data-token-keywords="--list-color hook adjusts the list color. list"
+        >
+          <button
+            aria-label="Copy --list-color"
+            class="js-copy-trigger sb-copy-trigger"
+            data-usage="var(--list-color)"
+            type="button"
+          >
+            <code
+              class="sb-custom-property-name"
+            >
+              --list-color
+            </code>
+          </button>
+          <strong>
+            Hook
+          </strong>
+          <p>
+            Adjusts the list color.
+          </p>
+          <code>
+            var(--clr-body)
+          </code>
+          <p>
+            Used by list.
+          </p>
+        </li>
+        <li
+          class="sb-token-card"
+          data-token-keywords="--list-color-marker hook adjusts the list color marker. list"
+        >
+          <button
+            aria-label="Copy --list-color-marker"
+            class="js-copy-trigger sb-copy-trigger"
+            data-usage="var(--list-color-marker)"
+            type="button"
+          >
+            <code
+              class="sb-custom-property-name"
+            >
+              --list-color-marker
+            </code>
+          </button>
+          <strong>
+            Hook
+          </strong>
+          <p>
+            Adjusts the list color marker.
+          </p>
+          <ul>
+            <li>
+              <code>
+                color-mix(in srgb, var(--list-icon-status-color) 36%, var(--clr-body))
+              </code>
+            </li>
+            <li>
+              <code>
+                currentcolor
+              </code>
+            </li>
+          </ul>
+          <p>
+            Used by list.
+          </p>
+        </li>
+        <li
+          class="sb-token-card"
+          data-token-keywords="--list-padding-inline-start hook adjusts the list padding inline start. list"
+        >
+          <button
+            aria-label="Copy --list-padding-inline-start"
+            class="js-copy-trigger sb-copy-trigger"
+            data-usage="var(--list-padding-inline-start)"
+            type="button"
+          >
+            <code
+              class="sb-custom-property-name"
+            >
+              --list-padding-inline-start
+            </code>
+          </button>
+          <strong>
+            Hook
+          </strong>
+          <p>
+            Adjusts the list padding inline start.
+          </p>
+          <code>
+            #{space(24)}
+          </code>
+          <p>
+            Used by list.
           </p>
         </li>
         <li
