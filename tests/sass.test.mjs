@@ -8,12 +8,30 @@ import { describe, it } from 'node:test';
 import * as sass from 'sass';
 import sassTrue from 'sass-true';
 
-sassTrue.runSass(
-  { describe, it, sass },
-  join(import.meta.dirname, 'base.test.scss'),
-);
+for (const suite of ['base.test.scss', 'base-unlayered.test.scss']) {
+  sassTrue.runSass({ describe, it, sass }, join(import.meta.dirname, suite));
+}
 
 const sassOptions = { loadPaths: [join(import.meta.dirname, '../src')] };
+
+it('emits the full layer order once before the stylesheet rules', () => {
+  const { css } = sass.compileString(
+    "@use 'base'; @include base.structure { .probe { display: block; } }",
+    sassOptions,
+  );
+  const order = [
+    'platform',
+    'tokens',
+    'base.structure',
+    'base.skin',
+    'components.structure',
+    'components.skin',
+    'utilities',
+  ];
+  const declaration = `@layer ${order.map((name) => `emulsify.${name}`).join(', ')};`;
+  assert.equal(css.split('\n')[0], declaration);
+  assert.equal(css.split(declaration).length, 2);
+});
 
 describe('form-control()', () => {
   const { css } = sass.compileString(
