@@ -5903,10 +5903,16 @@
             "h4",
             "h5",
             "h6"
+          ],
+          "data-jump-menu-layout": [
+            "bar"
           ]
         },
         "customProperties": {
           "--heading-color": "var(--clr-heading)"
+        },
+        "customPropertyLayers": {
+          "--heading-color": "skin"
         },
         "hooks": [],
         "sharedClasses": []

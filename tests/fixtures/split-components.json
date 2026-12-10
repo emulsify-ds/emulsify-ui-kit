@@ -1,5 +1,5 @@
 {
-  "components": ["cta", "teaser", "accordion", "container"],
+  "components": ["cta", "teaser", "accordion", "container", "heading"],
   "legacyHooks": {
     "--accordion-rule-color": "Names the rule between accordion items rather than a single border property.",
     "--container-texture-color": "Names the tint of the decorative texture overlay.",

@@ -86,6 +86,8 @@ Use the content title and the heading level appropriate for the template. To lin
 
 Heading and link colors follow the local theme. Set \`--heading-color\` on a heading or its wrapper to customize its text color.
 
+Structure keeps the heading and optional link readable when long words wrap.
+
 ${componentStyling('heading')}
 
 ## Changes from 1.x
