@@ -1,0 +1,205 @@
+/**
+ * @file Exercises the stylesheet boundary through the kit's Stylelint config.
+ */
+
+import assert from 'node:assert/strict';
+import { resolve } from 'node:path';
+import { test } from 'node:test';
+import stylelint from 'stylelint';
+
+const root = resolve(import.meta.dirname, '..');
+const directory = 'src/components/fixture/';
+const ruleName = 'emulsify/structure-skin';
+
+async function check(code, filename) {
+  const { results } = await stylelint.lint({
+    code,
+    codeFilename: resolve(root, filename),
+    configFile: resolve(root, 'config/emulsify-core/stylelintrc.config.json'),
+  });
+  return results.flatMap(({ warnings }) =>
+    warnings.filter(({ rule }) =>
+      [ruleName, '--report-descriptionless-disables'].includes(rule),
+    ),
+  );
+}
+
+test('structure keeps neutral resets, focus roles, and forced-colors rules', async () => {
+  const warnings = await check(
+    `
+    .fixture {
+      display: grid;
+      color: inherit;
+      background: Canvas;
+      background-image: none;
+      border: var(--bw-sm) solid currentColor;
+      border-block-color: transparent ButtonText;
+      outline-color: var(--clr-focus, currentColor);
+      fill: currentColor;
+      font: inherit;
+      text-decoration: none;
+
+      @media (forced-colors: active) {
+        color: AccentColorText;
+        border-radius: 0;
+        text-decoration: underline;
+      }
+    }
+  `,
+    directory + '_fixture-structure.scss',
+  );
+  assert.deepEqual(warnings, []);
+});
+
+test('structure rejects design values and color-bearing shorthand', async () => {
+  const declarations = [
+    'color: var(--clr-body)',
+    'background-image: linear-gradient(red, blue)',
+    'border: 1px solid var(--clr-border)',
+    'border-inline-end: 2px solid red',
+    'border-inline-start-color: blue',
+    'outline-color: var(--clr-focus, red)',
+    'fill: var(--clr-body)',
+    'font-family: Inter',
+    'font: 1rem serif',
+    'font-size: 1rem',
+    'font-weight: 700',
+    'line-height: 1.5',
+    'letter-spacing: 0.05em',
+    'text-transform: uppercase',
+    'text-decoration: underline',
+    'box-shadow: 0 0 0 1px currentColor',
+    'text-shadow: 0 1px currentColor',
+    'border-start-start-radius: 4px',
+    'filter: blur(2px)',
+    'backdrop-filter: blur(2px)',
+    '-webkit-mask-image: none',
+    'transition-duration: 150ms',
+    'animation-name: fade',
+  ];
+  const warnings = await check(
+    `.fixture {\n${declarations.join(';\n')};\n}`,
+    directory + '_fixture-structure.scss',
+  );
+  assert.equal(warnings.length, declarations.length);
+  assert.ok(warnings.every(({ text }) => text.includes('design declaration')));
+});
+
+test('skin can paint, add spacing, and place decorative pseudo-elements', async () => {
+  const warnings = await check(
+    `
+    .fixture {
+      gap: 1rem;
+      row-gap: 0.5rem;
+      column-gap: 0.5rem;
+      padding: 1rem;
+      margin: 0.5rem;
+      color: var(--clr-body);
+
+      &:before,
+      &::after {
+        position: absolute;
+        inset-inline-start: 0;
+        z-index: 2;
+        pointer-events: none;
+        content: '';
+
+        @media (forced-colors: active) {
+          display: none;
+        }
+      }
+    }
+  `,
+    directory + '_fixture-skin.scss',
+  );
+  assert.deepEqual(warnings, []);
+});
+
+test('skin rejects layout properties and mixed pseudo selector lists', async () => {
+  const declarations = [
+    'display: grid',
+    'position: relative',
+    'inset-block-start: 0',
+    'top: 0',
+    'z-index: 1',
+    'float: left',
+    'flex-direction: column',
+    'align-items: start',
+    'grid-template-columns: 1fr',
+    'order: 1',
+    'overflow-x: auto',
+    'contain: layout',
+    'container-type: inline-size',
+    'visibility: hidden',
+    'pointer-events: none',
+  ];
+  const warnings = await check(
+    `
+    .fixture, .fixture::before {\n${declarations.join(';\n')};\n}
+    .fixture:has(.other::after) { display: block; }
+  `,
+    directory + '_fixture-skin.scss',
+  );
+  assert.equal(warnings.length, declarations.length + 1);
+  assert.ok(warnings.every(({ text }) => text.includes('layout declaration')));
+});
+
+test('both partials reject palette references and important declarations', async () => {
+  const code = `
+    @include example(var(--pal-brand-50));
+
+    .fixture {
+      --pal-local: Canvas;
+      --local-ink: color-mix(in srgb, var(--pal-brand-50), Canvas);
+      margin: 0 !important;
+    }
+  `;
+  for (const layer of ['structure', 'skin']) {
+    const warnings = await check(code, directory + `_fixture-${layer}.scss`);
+    assert.equal(
+      warnings.filter(({ text }) => text.includes('role tokens')).length,
+      3,
+    );
+    assert.equal(
+      warnings.filter(({ text }) => text.includes('!important')).length,
+      1,
+    );
+  }
+  assert.deepEqual(await check(code, directory + 'fixture.scss'), []);
+});
+
+test('only the Base structure file can declare important outline and hiding rules', async () => {
+  const code = `
+    :focus-visible {
+      outline: max(2px, var(--bw-focus, 2px)) solid var(--clr-focus, currentColor) !important;
+    }
+
+    .visually-hidden, .sr-only {
+      position: absolute !important;
+    }
+  `;
+  assert.deepEqual(await check(code, 'src/base/_base-structure.scss'), []);
+  assert.equal(
+    (await check(code, directory + '_base-structure.scss')).length,
+    2,
+  );
+});
+
+test('disabling the boundary requires a reason', async () => {
+  const filename = directory + '_fixture-skin.scss';
+  const code = (reason) => `
+    .fixture {
+      // stylelint-disable-next-line ${ruleName}${reason}
+      display: block;
+    }
+  `;
+  const warnings = await check(code(''), filename);
+  assert.deepEqual(
+    warnings.map(({ rule }) => rule),
+    ['--report-descriptionless-disables'],
+  );
+  assert.deepEqual(
+    await check(code(' -- Explain the verified exception.'), filename),
+    [],
+  );
+});

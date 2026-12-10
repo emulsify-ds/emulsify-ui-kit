@@ -3,6 +3,7 @@
     "../../node_modules/@emulsify/core/config/.stylelintrc.json",
     "./stylelint-clean-order.config.mjs"
   ],
+  "plugins": ["./stylelint-structure-skin.mjs"],
   "rules": {
     "at-rule-empty-line-before": null,
     "no-duplicate-selectors": null,
@@ -26,6 +27,20 @@
     ]
   },
   "overrides": [
+    {
+      "files": ["../../src/**/*-structure.scss"],
+      "reportDescriptionlessDisables": true,
+      "rules": {
+        "emulsify/structure-skin": "structure"
+      }
+    },
+    {
+      "files": ["../../src/**/*-skin.scss"],
+      "reportDescriptionlessDisables": true,
+      "rules": {
+        "emulsify/structure-skin": "skin"
+      }
+    },
     {
       "files": ["../../src/components/**/*.scss"],
       "rules": {
