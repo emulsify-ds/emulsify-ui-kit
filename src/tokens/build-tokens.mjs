@@ -53,7 +53,17 @@ const values = Object.fromEntries(
   ]),
 );
 const secondaryFontStack = values.fontFamilies.secondary;
-const secondaryFonts = secondaryFontStack.split(', ');
+const prefixes = new Map(
+  Object.values(groups).map(({ source, prefix }) => [source, prefix]),
+);
+
+function referencedProperty(reference) {
+  const match = /^\{([\w-]+)\.([\w-]+)\}$/u.exec(reference);
+  if (!match) return undefined;
+  const [, group, name] = match;
+  const prefix = prefixes.get(group);
+  return prefix ? `--${prefix}-${name}` : undefined;
+}
 
 function themeValues(theme, variation, valueFor = cssValue) {
   return Object.fromEntries(
@@ -105,14 +115,21 @@ for (const [name, value] of Object.entries(groupValues('breakpoint'))) {
 }
 
 const typography = {};
+const liveTypography = {};
 for (const token of allTokens) {
   const [group, style, property] = token.path;
   if (group !== 'typography') continue;
   typography[style] ??= {};
+  liveTypography[style] ??= {};
+  const variable = referencedProperty(token.original.$value);
+  const value = cssValue(token);
   typography[style][property] =
     token.original.$value === '{font-family.secondary}'
       ? `var(--ff-secondary, ${secondaryFontStack})`
-      : cssValue(token);
+      : value;
+  liveTypography[style][property] = variable
+    ? `var(${variable}, ${value})`
+    : value;
 }
 
 function sassMap(entries, indent = '', numericKeys = false) {
@@ -125,21 +142,32 @@ function sassMap(entries, indent = '', numericKeys = false) {
   return `(\n${body.join('\n')}\n${indent})`;
 }
 
+function sassFontFamily(value) {
+  // A quoted family name can contain a comma without separating the stack.
+  const families = value.match(
+    /(?:"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|[^,'"])+/gu,
+  );
+  if (!families || families.length < 2) return value;
+  return `(\n    ${families.map((family) => family.trim()).join(',\n    ')},\n  )`;
+}
+
 const maps = [
   ['spacings', values.spacing, true],
   ['breakpoints', breakpoints],
   [
     'font-families',
-    {
-      ...values.fontFamilies,
-      secondary: `(\n    ${secondaryFonts.join(',\n    ')},\n  )`,
-    },
+    Object.fromEntries(
+      Object.entries(values.fontFamilies).map(([name, value]) => [
+        name,
+        sassFontFamily(value),
+      ]),
+    ),
   ],
   ['font-sizes', values.fontSizes],
   ['font-weights', values.fontWeights],
   ['line-heights', values.lineHeights],
   ['letter-spacings', values.letterSpacings, true],
-  ['typography', typography],
+  ['typography', liveTypography],
 ].map(
   ([name, entries, numericKeys]) =>
     `$${name}: ${sassMap(entries, '', numericKeys)};`,

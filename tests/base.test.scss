@@ -194,11 +194,11 @@
       }
 
       @include test.expect {
-        font-family: Inter;
-        font-weight: 700;
-        line-height: 1;
-        font-size: 3rem;
-        letter-spacing: 0;
+        font-family: var(--ff-heading, Inter, system-ui, sans-serif);
+        font-weight: var(--fw-primary-bold, 700);
+        line-height: var(--lh-none, 1);
+        font-size: var(--fs-h1, 3rem);
+        letter-spacing: var(--ls-0, 0);
       }
     }
   }

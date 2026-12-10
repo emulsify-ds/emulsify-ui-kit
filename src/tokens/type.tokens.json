@@ -1,7 +1,7 @@
 {
   "font-family": {
     "primary": {
-      "$value": "Inter",
+      "$value": "Inter, system-ui, sans-serif",
       "$type": "fontFamily",
       "$description": "Sets the primary font family."
     },
