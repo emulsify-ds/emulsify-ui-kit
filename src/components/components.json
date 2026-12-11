@@ -12439,9 +12439,22 @@
           ]
         },
         "customProperties": {
-          "--tags-background": "color-mix(in srgb, var(--tags-accent, var(--clr-background)) 16%, var(--clr-background))",
+          "--tags-accent": "var(--local-tags-accent, var(--clr-background))",
+          "--tags-background": "color-mix(in srgb, var(--tags-accent, var(--local-tags-accent, var(--clr-background))) 16%, var(--clr-background))",
           "--tags-border-color": "var(--clr-link)",
-          "--tags-foreground": "var(--clr-body)"
+          "--tags-border-radius": "#{space(24)}",
+          "--tags-foreground": "var(--clr-body)",
+          "--tags-gap": "#{space(8)} #{space(12)}",
+          "--tags-padding": "#{space(4)} #{space(12)}"
+        },
+        "customPropertyLayers": {
+          "--tags-accent": "skin",
+          "--tags-background": "skin",
+          "--tags-border-color": "skin",
+          "--tags-border-radius": "skin",
+          "--tags-foreground": "skin",
+          "--tags-gap": "skin",
+          "--tags-padding": "skin"
         },
         "hooks": [
           "js-tags__link"

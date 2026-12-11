@@ -1,0 +1,37 @@
+@use '../../base' as *;
+
+@include structure {
+  .tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .tags__item {
+    display: flex;
+    min-inline-size: 0;
+  }
+
+  .tags__link {
+    display: inline-flex;
+    align-items: center;
+    min-inline-size: target-size(24);
+    min-block-size: target-size(24);
+    overflow-wrap: anywhere;
+
+    &[data-tag-status] {
+      gap: space(4);
+    }
+  }
+
+  .tags__icon {
+    --icon-size: #{space(16)};
+  }
+
+  .tags[data-tags-style='removable'] .tags__link {
+    gap: space(8);
+  }
+}

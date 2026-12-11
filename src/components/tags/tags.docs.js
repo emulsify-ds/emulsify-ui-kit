@@ -89,6 +89,8 @@ Map term names and links to title and URL pairs. Pass a rendered custom list thr
 
 The component inherits the theme and uses its body, background, and focus roles. A status icon uses the same foreground ink as its text. For local adjustments, scope \`--tags-foreground\`, \`--tags-background\`, or \`--tags-border-color\`. Verify contrast when overriding these values.
 
+Set \`--tags-accent\` to adjust the tint before it is mixed with the background. An individual custom color supplied in the tag data takes precedence. Without the skin, the list still wraps, retains its status and remove icons, and keeps removable links keyboard-focusable with a 24px minimum target.
+
 ${componentStyling('tags')}
 
 ## Changes from 1.x

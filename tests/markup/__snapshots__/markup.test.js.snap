@@ -6250,7 +6250,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
         id="token-reference-status"
         role="status"
       >
-        283 tokens
+        287 tokens
       </p>
       <ul
         class="sb-token-grid"
@@ -16312,6 +16312,35 @@ exports[`Base/Token Reference TokenReference 1`] = `
         </li>
         <li
           class="sb-token-card"
+          data-token-keywords="--tags-accent hook adjusts the tags accent. tags"
+        >
+          <button
+            aria-label="Copy --tags-accent"
+            class="js-copy-trigger sb-copy-trigger"
+            data-usage="var(--tags-accent)"
+            type="button"
+          >
+            <code
+              class="sb-custom-property-name"
+            >
+              --tags-accent
+            </code>
+          </button>
+          <strong>
+            Hook
+          </strong>
+          <p>
+            Adjusts the tags accent.
+          </p>
+          <code>
+            var(--local-tags-accent, var(--clr-background))
+          </code>
+          <p>
+            Used by tags.
+          </p>
+        </li>
+        <li
+          class="sb-token-card"
           data-token-keywords="--tags-background hook adjusts the tags background. tags"
         >
           <button
@@ -16333,7 +16362,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
             Adjusts the tags background.
           </p>
           <code>
-            color-mix(in srgb, var(--tags-accent, var(--clr-background)) 16%, var(--clr-background))
+            color-mix(in srgb, var(--tags-accent, var(--local-tags-accent, var(--clr-background))) 16%, var(--clr-background))
           </code>
           <p>
             Used by tags.
@@ -16370,6 +16399,35 @@ exports[`Base/Token Reference TokenReference 1`] = `
         </li>
         <li
           class="sb-token-card"
+          data-token-keywords="--tags-border-radius hook adjusts the tags border radius. tags"
+        >
+          <button
+            aria-label="Copy --tags-border-radius"
+            class="js-copy-trigger sb-copy-trigger"
+            data-usage="var(--tags-border-radius)"
+            type="button"
+          >
+            <code
+              class="sb-custom-property-name"
+            >
+              --tags-border-radius
+            </code>
+          </button>
+          <strong>
+            Hook
+          </strong>
+          <p>
+            Adjusts the tags border radius.
+          </p>
+          <code>
+            #{space(24)}
+          </code>
+          <p>
+            Used by tags.
+          </p>
+        </li>
+        <li
+          class="sb-token-card"
           data-token-keywords="--tags-foreground hook adjusts the tags foreground. tags"
         >
           <button
@@ -16392,6 +16450,64 @@ exports[`Base/Token Reference TokenReference 1`] = `
           </p>
           <code>
             var(--clr-body)
+          </code>
+          <p>
+            Used by tags.
+          </p>
+        </li>
+        <li
+          class="sb-token-card"
+          data-token-keywords="--tags-gap hook adjusts the tags gap. tags"
+        >
+          <button
+            aria-label="Copy --tags-gap"
+            class="js-copy-trigger sb-copy-trigger"
+            data-usage="var(--tags-gap)"
+            type="button"
+          >
+            <code
+              class="sb-custom-property-name"
+            >
+              --tags-gap
+            </code>
+          </button>
+          <strong>
+            Hook
+          </strong>
+          <p>
+            Adjusts the tags gap.
+          </p>
+          <code>
+            #{space(8)} #{space(12)}
+          </code>
+          <p>
+            Used by tags.
+          </p>
+        </li>
+        <li
+          class="sb-token-card"
+          data-token-keywords="--tags-padding hook adjusts the tags padding. tags"
+        >
+          <button
+            aria-label="Copy --tags-padding"
+            class="js-copy-trigger sb-copy-trigger"
+            data-usage="var(--tags-padding)"
+            type="button"
+          >
+            <code
+              class="sb-custom-property-name"
+            >
+              --tags-padding
+            </code>
+          </button>
+          <strong>
+            Hook
+          </strong>
+          <p>
+            Adjusts the tags padding.
+          </p>
+          <code>
+            #{space(4)} #{space(12)}
           </code>
           <p>
             Used by tags.
