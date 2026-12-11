@@ -96,6 +96,8 @@ Capture the rendered thumbnail markup with Twig. Pass the capture to the slot al
 
 Use the parent block and additional classes for placement. The figcaption inherits the theme's body color. The \`image__caption-text\` and \`image__credit\` classes apply to the default text spans.
 
+Structure keeps responsive media sized to its container and places the credit on its own line.
+
 ${componentStyling('image')}
 
 ## Changes from 1.x

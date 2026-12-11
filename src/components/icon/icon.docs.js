@@ -89,6 +89,7 @@ Expose the kit artwork as Twig's assets namespace in the child theme. Pass the i
 ## Theming
 
 The SVG inherits its text color. Set \`--icon-size\` on the icon or its context to change the default size.
+Without the skin, structure keeps the inline geometry and inherited fill, with a default size of 1em.
 
 ${componentStyling('icon')}
 

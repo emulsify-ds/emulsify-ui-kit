@@ -6250,7 +6250,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
         id="token-reference-status"
         role="status"
       >
-        258 tokens
+        276 tokens
       </p>
       <ul
         class="sb-token-grid"
@@ -14148,6 +14148,122 @@ exports[`Base/Token Reference TokenReference 1`] = `
         </li>
         <li
           class="sb-token-card"
+          data-token-keywords="--code-background-color hook adjusts the code background color. code"
+        >
+          <button
+            aria-label="Copy --code-background-color"
+            class="js-copy-trigger sb-copy-trigger"
+            data-usage="var(--code-background-color)"
+            type="button"
+          >
+            <code
+              class="sb-custom-property-name"
+            >
+              --code-background-color
+            </code>
+          </button>
+          <strong>
+            Hook
+          </strong>
+          <p>
+            Adjusts the code background color.
+          </p>
+          <code>
+            var(--clr-layer)
+          </code>
+          <p>
+            Used by code.
+          </p>
+        </li>
+        <li
+          class="sb-token-card"
+          data-token-keywords="--code-border-color hook adjusts the code border color. code"
+        >
+          <button
+            aria-label="Copy --code-border-color"
+            class="js-copy-trigger sb-copy-trigger"
+            data-usage="var(--code-border-color)"
+            type="button"
+          >
+            <code
+              class="sb-custom-property-name"
+            >
+              --code-border-color
+            </code>
+          </button>
+          <strong>
+            Hook
+          </strong>
+          <p>
+            Adjusts the code border color.
+          </p>
+          <code>
+            var(--clr-border)
+          </code>
+          <p>
+            Used by code.
+          </p>
+        </li>
+        <li
+          class="sb-token-card"
+          data-token-keywords="--code-border-radius hook adjusts the code border radius. code"
+        >
+          <button
+            aria-label="Copy --code-border-radius"
+            class="js-copy-trigger sb-copy-trigger"
+            data-usage="var(--code-border-radius)"
+            type="button"
+          >
+            <code
+              class="sb-custom-property-name"
+            >
+              --code-border-radius
+            </code>
+          </button>
+          <strong>
+            Hook
+          </strong>
+          <p>
+            Adjusts the code border radius.
+          </p>
+          <code>
+            var(--r-sm)
+          </code>
+          <p>
+            Used by code.
+          </p>
+        </li>
+        <li
+          class="sb-token-card"
+          data-token-keywords="--code-color hook adjusts the code color. code"
+        >
+          <button
+            aria-label="Copy --code-color"
+            class="js-copy-trigger sb-copy-trigger"
+            data-usage="var(--code-color)"
+            type="button"
+          >
+            <code
+              class="sb-custom-property-name"
+            >
+              --code-color
+            </code>
+          </button>
+          <strong>
+            Hook
+          </strong>
+          <p>
+            Adjusts the code color.
+          </p>
+          <code>
+            var(--clr-body)
+          </code>
+          <p>
+            Used by code.
+          </p>
+        </li>
+        <li
+          class="sb-token-card"
           data-token-keywords="--container-background-color hook adjusts the container background color. container"
         >
           <button
@@ -15047,10 +15163,39 @@ exports[`Base/Token Reference TokenReference 1`] = `
             Adjusts the icon size.
           </p>
           <code>
-            #{space(24)}
+            var(--local-icon-size, 1em)
           </code>
           <p>
             Used by accordion, icon, main.
+          </p>
+        </li>
+        <li
+          class="sb-token-card"
+          data-token-keywords="--image-color-caption hook adjusts the image color caption. image"
+        >
+          <button
+            aria-label="Copy --image-color-caption"
+            class="js-copy-trigger sb-copy-trigger"
+            data-usage="var(--image-color-caption)"
+            type="button"
+          >
+            <code
+              class="sb-custom-property-name"
+            >
+              --image-color-caption
+            </code>
+          </button>
+          <strong>
+            Hook
+          </strong>
+          <p>
+            Adjusts the image color caption.
+          </p>
+          <code>
+            var(--clr-body)
+          </code>
+          <p>
+            Used by image.
           </p>
         </li>
         <li
@@ -15185,6 +15330,102 @@ exports[`Base/Token Reference TokenReference 1`] = `
         </li>
         <li
           class="sb-token-card"
+          data-token-keywords="--list-color hook adjusts the list color. list"
+        >
+          <button
+            aria-label="Copy --list-color"
+            class="js-copy-trigger sb-copy-trigger"
+            data-usage="var(--list-color)"
+            type="button"
+          >
+            <code
+              class="sb-custom-property-name"
+            >
+              --list-color
+            </code>
+          </button>
+          <strong>
+            Hook
+          </strong>
+          <p>
+            Adjusts the list color.
+          </p>
+          <code>
+            var(--clr-body)
+          </code>
+          <p>
+            Used by list.
+          </p>
+        </li>
+        <li
+          class="sb-token-card"
+          data-token-keywords="--list-color-marker hook adjusts the list color marker. list"
+        >
+          <button
+            aria-label="Copy --list-color-marker"
+            class="js-copy-trigger sb-copy-trigger"
+            data-usage="var(--list-color-marker)"
+            type="button"
+          >
+            <code
+              class="sb-custom-property-name"
+            >
+              --list-color-marker
+            </code>
+          </button>
+          <strong>
+            Hook
+          </strong>
+          <p>
+            Adjusts the list color marker.
+          </p>
+          <ul>
+            <li>
+              <code>
+                color-mix(in srgb, var(--list-icon-status-color) 36%, var(--clr-body))
+              </code>
+            </li>
+            <li>
+              <code>
+                currentcolor
+              </code>
+            </li>
+          </ul>
+          <p>
+            Used by list.
+          </p>
+        </li>
+        <li
+          class="sb-token-card"
+          data-token-keywords="--list-padding-inline-start hook adjusts the list padding inline start. list"
+        >
+          <button
+            aria-label="Copy --list-padding-inline-start"
+            class="js-copy-trigger sb-copy-trigger"
+            data-usage="var(--list-padding-inline-start)"
+            type="button"
+          >
+            <code
+              class="sb-custom-property-name"
+            >
+              --list-padding-inline-start
+            </code>
+          </button>
+          <strong>
+            Hook
+          </strong>
+          <p>
+            Adjusts the list padding inline start.
+          </p>
+          <code>
+            #{space(24)}
+          </code>
+          <p>
+            Used by list.
+          </p>
+        </li>
+        <li
+          class="sb-token-card"
           data-token-keywords="--logo-max-width hook adjusts the logo max width. logo"
         >
           <button
@@ -15206,7 +15447,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
             Adjusts the logo max width.
           </p>
           <code>
-            100%
+            var(--local-logo-max-width, 100%)
           </code>
           <p>
             Used by logo.
@@ -15420,6 +15661,73 @@ exports[`Base/Token Reference TokenReference 1`] = `
           <code>
             var(--clr-primary)
           </code>
+          <p>
+            Used by pull-quote.
+          </p>
+        </li>
+        <li
+          class="sb-token-card"
+          data-token-keywords="--pull-quote-border-radius hook adjusts the pull quote border radius. pull-quote"
+        >
+          <button
+            aria-label="Copy --pull-quote-border-radius"
+            class="js-copy-trigger sb-copy-trigger"
+            data-usage="var(--pull-quote-border-radius)"
+            type="button"
+          >
+            <code
+              class="sb-custom-property-name"
+            >
+              --pull-quote-border-radius
+            </code>
+          </button>
+          <strong>
+            Hook
+          </strong>
+          <p>
+            Adjusts the pull quote border radius.
+          </p>
+          <code>
+            50%
+          </code>
+          <p>
+            Used by pull-quote.
+          </p>
+        </li>
+        <li
+          class="sb-token-card"
+          data-token-keywords="--pull-quote-column-gap hook adjusts the pull quote column gap. pull-quote"
+        >
+          <button
+            aria-label="Copy --pull-quote-column-gap"
+            class="js-copy-trigger sb-copy-trigger"
+            data-usage="var(--pull-quote-column-gap)"
+            type="button"
+          >
+            <code
+              class="sb-custom-property-name"
+            >
+              --pull-quote-column-gap
+            </code>
+          </button>
+          <strong>
+            Hook
+          </strong>
+          <p>
+            Adjusts the pull quote column gap.
+          </p>
+          <ul>
+            <li>
+              <code>
+                #{space(16)}
+              </code>
+            </li>
+            <li>
+              <code>
+                #{space(24)}
+              </code>
+            </li>
+          </ul>
           <p>
             Used by pull-quote.
           </p>
@@ -15716,6 +16024,35 @@ exports[`Base/Token Reference TokenReference 1`] = `
         </li>
         <li
           class="sb-token-card"
+          data-token-keywords="--table-border-color hook adjusts the table border color. disclosure offcanvas process-list summary-box table text"
+        >
+          <button
+            aria-label="Copy --table-border-color"
+            class="js-copy-trigger sb-copy-trigger"
+            data-usage="var(--table-border-color)"
+            type="button"
+          >
+            <code
+              class="sb-custom-property-name"
+            >
+              --table-border-color
+            </code>
+          </button>
+          <strong>
+            Hook
+          </strong>
+          <p>
+            Adjusts the table border color.
+          </p>
+          <code>
+            var(--clr-border)
+          </code>
+          <p>
+            Used by disclosure, offcanvas, process-list, summary-box, table, text.
+          </p>
+        </li>
+        <li
+          class="sb-token-card"
           data-token-keywords="--table-header-background hook adjusts the table header background. disclosure offcanvas process-list summary-box table text"
         >
           <button
@@ -15738,6 +16075,35 @@ exports[`Base/Token Reference TokenReference 1`] = `
           </p>
           <code>
             color-mix(in srgb, var(--clr-primary) 12%, var(--clr-background))
+          </code>
+          <p>
+            Used by disclosure, offcanvas, process-list, summary-box, table, text.
+          </p>
+        </li>
+        <li
+          class="sb-token-card"
+          data-token-keywords="--table-padding hook adjusts the table padding. disclosure offcanvas process-list summary-box table text"
+        >
+          <button
+            aria-label="Copy --table-padding"
+            class="js-copy-trigger sb-copy-trigger"
+            data-usage="var(--table-padding)"
+            type="button"
+          >
+            <code
+              class="sb-custom-property-name"
+            >
+              --table-padding
+            </code>
+          </button>
+          <strong>
+            Hook
+          </strong>
+          <p>
+            Adjusts the table padding.
+          </p>
+          <code>
+            #{space(12)}
           </code>
           <p>
             Used by disclosure, offcanvas, process-list, summary-box, table, text.
@@ -16348,6 +16714,180 @@ exports[`Base/Token Reference TokenReference 1`] = `
           </p>
           <code>
             black
+          </code>
+          <p>
+            Used by video.
+          </p>
+        </li>
+        <li
+          class="sb-token-card"
+          data-token-keywords="--video-background-color-play hook adjusts the video background color play. video"
+        >
+          <button
+            aria-label="Copy --video-background-color-play"
+            class="js-copy-trigger sb-copy-trigger"
+            data-usage="var(--video-background-color-play)"
+            type="button"
+          >
+            <code
+              class="sb-custom-property-name"
+            >
+              --video-background-color-play
+            </code>
+          </button>
+          <strong>
+            Hook
+          </strong>
+          <p>
+            Adjusts the video background color play.
+          </p>
+          <code>
+            var(--clr-secondary)
+          </code>
+          <p>
+            Used by video.
+          </p>
+        </li>
+        <li
+          class="sb-token-card"
+          data-token-keywords="--video-background-color-play-hover hook adjusts the video background color play hover. video"
+        >
+          <button
+            aria-label="Copy --video-background-color-play-hover"
+            class="js-copy-trigger sb-copy-trigger"
+            data-usage="var(--video-background-color-play-hover)"
+            type="button"
+          >
+            <code
+              class="sb-custom-property-name"
+            >
+              --video-background-color-play-hover
+            </code>
+          </button>
+          <strong>
+            Hook
+          </strong>
+          <p>
+            Adjusts the video background color play hover.
+          </p>
+          <code>
+            color-mix(in srgb, var(--clr-secondary) 85%, var(--clr-body))
+          </code>
+          <p>
+            Used by video.
+          </p>
+        </li>
+        <li
+          class="sb-token-card"
+          data-token-keywords="--video-border-radius-play hook adjusts the video border radius play. video"
+        >
+          <button
+            aria-label="Copy --video-border-radius-play"
+            class="js-copy-trigger sb-copy-trigger"
+            data-usage="var(--video-border-radius-play)"
+            type="button"
+          >
+            <code
+              class="sb-custom-property-name"
+            >
+              --video-border-radius-play
+            </code>
+          </button>
+          <strong>
+            Hook
+          </strong>
+          <p>
+            Adjusts the video border radius play.
+          </p>
+          <code>
+            50%
+          </code>
+          <p>
+            Used by video.
+          </p>
+        </li>
+        <li
+          class="sb-token-card"
+          data-token-keywords="--video-color-caption hook adjusts the video color caption. video"
+        >
+          <button
+            aria-label="Copy --video-color-caption"
+            class="js-copy-trigger sb-copy-trigger"
+            data-usage="var(--video-color-caption)"
+            type="button"
+          >
+            <code
+              class="sb-custom-property-name"
+            >
+              --video-color-caption
+            </code>
+          </button>
+          <strong>
+            Hook
+          </strong>
+          <p>
+            Adjusts the video color caption.
+          </p>
+          <code>
+            var(--clr-body)
+          </code>
+          <p>
+            Used by video.
+          </p>
+        </li>
+        <li
+          class="sb-token-card"
+          data-token-keywords="--video-color-credit hook adjusts the video color credit. video"
+        >
+          <button
+            aria-label="Copy --video-color-credit"
+            class="js-copy-trigger sb-copy-trigger"
+            data-usage="var(--video-color-credit)"
+            type="button"
+          >
+            <code
+              class="sb-custom-property-name"
+            >
+              --video-color-credit
+            </code>
+          </button>
+          <strong>
+            Hook
+          </strong>
+          <p>
+            Adjusts the video color credit.
+          </p>
+          <code>
+            var(--clr-secondary)
+          </code>
+          <p>
+            Used by video.
+          </p>
+        </li>
+        <li
+          class="sb-token-card"
+          data-token-keywords="--video-color-play hook adjusts the video color play. video"
+        >
+          <button
+            aria-label="Copy --video-color-play"
+            class="js-copy-trigger sb-copy-trigger"
+            data-usage="var(--video-color-play)"
+            type="button"
+          >
+            <code
+              class="sb-custom-property-name"
+            >
+              --video-color-play
+            </code>
+          </button>
+          <strong>
+            Hook
+          </strong>
+          <p>
+            Adjusts the video color play.
+          </p>
+          <code>
+            var(--clr-background)
           </code>
           <p>
             Used by video.

@@ -111,6 +111,7 @@ Map items in PHP. Supply a translated \`icon_label\` on an item if the icon conv
 ## Theming
 
 Default lists use the body color role and shared spacing scale. Set \`list__blockname\` to nest a marker-free list within a parent block. Set \`list__base_class\` to rename the list and its nested items and style them in your theme.
+Without the skin, structure preserves native numbering, marker and icon placement, nesting, and inline wrapping.
 
 ${componentStyling('list')}
 

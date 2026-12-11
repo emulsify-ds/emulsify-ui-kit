@@ -1,5 +1,20 @@
 {
-  "components": ["cta", "teaser", "accordion", "container"],
+  "components": [
+    "cta",
+    "teaser",
+    "accordion",
+    "container",
+    "heading",
+    "text",
+    "pull-quote",
+    "code",
+    "image",
+    "list",
+    "video",
+    "table",
+    "icon",
+    "logo"
+  ],
   "legacyHooks": {
     "--accordion-rule-color": "Names the rule between accordion items rather than a single border property.",
     "--container-texture-color": "Names the tint of the decorative texture overlay.",
@@ -9,6 +24,11 @@
     "--content-width-wide": "Shared wide Container width limit.",
     "--grid-spacing": "Public Grid gap shared by placement mixins and grid layout math.",
     "--teaser-glow": "Public override for the spotlight's decorative gradient.",
-    "--teaser-radius": "Shared radius for Teaser surfaces and media."
+    "--teaser-radius": "Shared radius for Teaser surfaces and media.",
+    "--formatted-text-color": "Shared prose color override used by Text and other formatted rich-text wrappers.",
+    "--pull-quote-text-color": "Public text color override for the quote, distinct from the byline.",
+    "--video-backdrop": "Public override for the surface behind video and its placeholder.",
+    "--table-header-background": "Public background override for the table header.",
+    "--table-stripe-background": "Public background override for striped body rows."
   }
 }

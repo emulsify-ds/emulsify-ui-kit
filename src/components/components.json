@@ -2675,7 +2675,18 @@
           ],
           "data-code-expanded": []
         },
-        "customProperties": {},
+        "customProperties": {
+          "--code-background-color": "var(--clr-layer)",
+          "--code-border-color": "var(--clr-border)",
+          "--code-border-radius": "var(--r-sm)",
+          "--code-color": "var(--clr-body)"
+        },
+        "customPropertyLayers": {
+          "--code-background-color": "skin",
+          "--code-border-color": "skin",
+          "--code-border-radius": "skin",
+          "--code-color": "skin"
+        },
         "hooks": [
           "js-code",
           "js-code__copy",
@@ -5903,10 +5914,16 @@
             "h4",
             "h5",
             "h6"
+          ],
+          "data-jump-menu-layout": [
+            "bar"
           ]
         },
         "customProperties": {
           "--heading-color": "var(--clr-heading)"
+        },
+        "customPropertyLayers": {
+          "--heading-color": "skin"
         },
         "hooks": [],
         "sharedClasses": []
@@ -6381,7 +6398,10 @@
         "modifiers": [],
         "dataAttributes": {},
         "customProperties": {
-          "--icon-size": "#{space(24)}"
+          "--icon-size": "var(--local-icon-size, 1em)"
+        },
+        "customPropertyLayers": {
+          "--icon-size": "structure"
         },
         "hooks": [],
         "sharedClasses": []
@@ -6664,7 +6684,12 @@
         ],
         "modifiers": [],
         "dataAttributes": {},
-        "customProperties": {},
+        "customProperties": {
+          "--image-color-caption": "var(--clr-body)"
+        },
+        "customPropertyLayers": {
+          "--image-color-caption": "skin"
+        },
         "hooks": [],
         "sharedClasses": []
       }
@@ -7613,7 +7638,19 @@
             "plain"
           ]
         },
-        "customProperties": {},
+        "customProperties": {
+          "--list-color": "var(--clr-body)",
+          "--list-color-marker": [
+            "color-mix(in srgb, var(--list-icon-status-color) 36%, var(--clr-body))",
+            "currentcolor"
+          ],
+          "--list-padding-inline-start": "#{space(24)}"
+        },
+        "customPropertyLayers": {
+          "--list-color": "skin",
+          "--list-color-marker": "skin",
+          "--list-padding-inline-start": "skin"
+        },
         "hooks": [],
         "sharedClasses": [
           "icon"
@@ -7744,7 +7781,10 @@
         ],
         "dataAttributes": {},
         "customProperties": {
-          "--logo-max-width": "100%"
+          "--logo-max-width": "var(--local-logo-max-width, 100%)"
+        },
+        "customPropertyLayers": {
+          "--logo-max-width": "structure"
         },
         "hooks": [],
         "sharedClasses": []
@@ -9762,7 +9802,18 @@
         },
         "customProperties": {
           "--pull-quote-accent-color": "var(--clr-primary)",
+          "--pull-quote-border-radius": "50%",
+          "--pull-quote-column-gap": [
+            "#{space(16)}",
+            "#{space(24)}"
+          ],
           "--pull-quote-text-color": "var(--clr-heading)"
+        },
+        "customPropertyLayers": {
+          "--pull-quote-accent-color": "skin",
+          "--pull-quote-border-radius": "skin",
+          "--pull-quote-column-gap": "skin",
+          "--pull-quote-text-color": "skin"
         },
         "hooks": [],
         "sharedClasses": []
@@ -11891,8 +11942,16 @@
           ]
         },
         "customProperties": {
+          "--table-border-color": "var(--clr-border)",
           "--table-header-background": "color-mix(in srgb, var(--clr-primary) 12%, var(--clr-background))",
+          "--table-padding": "#{space(12)}",
           "--table-stripe-background": "color-mix(in srgb, var(--clr-primary) 6%, var(--clr-background))"
+        },
+        "customPropertyLayers": {
+          "--table-border-color": "skin",
+          "--table-header-background": "skin",
+          "--table-padding": "skin",
+          "--table-stripe-background": "skin"
         },
         "hooks": [
           "js-table__scroll",
@@ -13082,6 +13141,9 @@
         "customProperties": {
           "--formatted-text-color": "var(--clr-body)"
         },
+        "customPropertyLayers": {
+          "--formatted-text-color": "skin"
+        },
         "hooks": [],
         "sharedClasses": []
       }
@@ -13830,7 +13892,22 @@
           ]
         },
         "customProperties": {
-          "--video-backdrop": "black"
+          "--video-backdrop": "black",
+          "--video-background-color-play": "var(--clr-secondary)",
+          "--video-background-color-play-hover": "color-mix(in srgb, var(--clr-secondary) 85%, var(--clr-body))",
+          "--video-border-radius-play": "50%",
+          "--video-color-caption": "var(--clr-body)",
+          "--video-color-credit": "var(--clr-secondary)",
+          "--video-color-play": "var(--clr-background)"
+        },
+        "customPropertyLayers": {
+          "--video-backdrop": "skin",
+          "--video-background-color-play": "skin",
+          "--video-background-color-play-hover": "skin",
+          "--video-border-radius-play": "skin",
+          "--video-color-caption": "skin",
+          "--video-color-credit": "skin",
+          "--video-color-play": "skin"
         },
         "hooks": [
           "js-video",

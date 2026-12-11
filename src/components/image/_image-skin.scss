@@ -1,0 +1,11 @@
+// emulsify-skin: The Emulsify UI Kit design for Image. npm run skin:remove replaces this file with an empty one.
+
+@use '../../base' as *;
+
+@include skin {
+  .image__caption {
+    margin-block-start: space(12);
+    font-size: font-size('small');
+    color: var(--image-color-caption, var(--clr-body));
+  }
+}

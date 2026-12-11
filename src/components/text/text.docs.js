@@ -110,6 +110,8 @@ An authored table wrapper can use the native table caption for its region name.
 
 The wrapper uses theme roles for body text and headings. The Base stylesheet supplies plain link styles. Set \`--formatted-text-color\` to customize the wrapper's body text color.
 
+Structure preserves word wrapping, editor media alignment, and scrolling for wide tables and code blocks.
+
 ${componentStyling('text')}
 
 ## Changes from 1.x

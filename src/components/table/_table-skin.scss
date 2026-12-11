@@ -1,0 +1,10 @@
+// emulsify-skin: The Emulsify UI Kit design for Table. npm run skin:remove replaces this file with an empty one.
+
+@use '../../base' as *;
+
+@include skin {
+  :where(table).table,
+  .text-field table {
+    @include table-styles($include-structure: false);
+  }
+}

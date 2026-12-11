@@ -99,6 +99,8 @@ With Timber, pass plain attribution values. Sanitize the quote in PHP with \`$co
 
 Scope \`--pull-quote-text-color\` and \`--pull-quote-accent-color\` to the figure or a wrapper. They default to \`--clr-heading\` and \`--clr-primary\`. The name uses the body color and the subtitle uses the secondary color. Use the shared Container props to set the section's width, theme, background, spacing, and anchor. Keep the accent decorative and verify text contrast when overriding color roles.
 
+Structure keeps the quotation, attribution, avatar, and portrait arranged and sized when the skin is removed.
+
 ${componentStyling('pull-quote')}
 
 ## Changes from 1.x
