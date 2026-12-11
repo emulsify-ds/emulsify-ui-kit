@@ -6250,7 +6250,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
         id="token-reference-status"
         role="status"
       >
-        287 tokens
+        291 tokens
       </p>
       <ul
         class="sb-token-grid"
@@ -16102,6 +16102,122 @@ exports[`Base/Token Reference TokenReference 1`] = `
           </p>
           <code>
             color-mix(in srgb, var(--status-accent) 10%, var(--clr-background))
+          </code>
+          <p>
+            Used by status.
+          </p>
+        </li>
+        <li
+          class="sb-token-card"
+          data-token-keywords="--status-border-inline-start-color hook adjusts the status border inline start color. status"
+        >
+          <button
+            aria-label="Copy --status-border-inline-start-color"
+            class="js-copy-trigger sb-copy-trigger"
+            data-usage="var(--status-border-inline-start-color)"
+            type="button"
+          >
+            <code
+              class="sb-custom-property-name"
+            >
+              --status-border-inline-start-color
+            </code>
+          </button>
+          <strong>
+            Hook
+          </strong>
+          <p>
+            Adjusts the status border inline start color.
+          </p>
+          <code>
+            var(--status-accent)
+          </code>
+          <p>
+            Used by status.
+          </p>
+        </li>
+        <li
+          class="sb-token-card"
+          data-token-keywords="--status-border-radius hook adjusts the status border radius. status"
+        >
+          <button
+            aria-label="Copy --status-border-radius"
+            class="js-copy-trigger sb-copy-trigger"
+            data-usage="var(--status-border-radius)"
+            type="button"
+          >
+            <code
+              class="sb-custom-property-name"
+            >
+              --status-border-radius
+            </code>
+          </button>
+          <strong>
+            Hook
+          </strong>
+          <p>
+            Adjusts the status border radius.
+          </p>
+          <code>
+            var(--r-sm)
+          </code>
+          <p>
+            Used by status.
+          </p>
+        </li>
+        <li
+          class="sb-token-card"
+          data-token-keywords="--status-color hook adjusts the status color. status"
+        >
+          <button
+            aria-label="Copy --status-color"
+            class="js-copy-trigger sb-copy-trigger"
+            data-usage="var(--status-color)"
+            type="button"
+          >
+            <code
+              class="sb-custom-property-name"
+            >
+              --status-color
+            </code>
+          </button>
+          <strong>
+            Hook
+          </strong>
+          <p>
+            Adjusts the status color.
+          </p>
+          <code>
+            var(--clr-body)
+          </code>
+          <p>
+            Used by status.
+          </p>
+        </li>
+        <li
+          class="sb-token-card"
+          data-token-keywords="--status-padding hook adjusts the status padding. status"
+        >
+          <button
+            aria-label="Copy --status-padding"
+            class="js-copy-trigger sb-copy-trigger"
+            data-usage="var(--status-padding)"
+            type="button"
+          >
+            <code
+              class="sb-custom-property-name"
+            >
+              --status-padding
+            </code>
+          </button>
+          <strong>
+            Hook
+          </strong>
+          <p>
+            Adjusts the status padding.
+          </p>
+          <code>
+            #{space(16)}
           </code>
           <p>
             Used by status.

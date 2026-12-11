@@ -1,0 +1,30 @@
+// emulsify-skin: The Emulsify UI Kit design for Status. npm run skin:remove replaces this file with an empty one.
+
+@use '../../base' as *;
+
+@include skin {
+  .status__message {
+    @include status-accent('info', '--status-accent');
+
+    padding: var(--status-padding, #{space(16)});
+    border-inline-start: var(--bw-lg) solid
+      var(--status-border-inline-start-color, var(--status-accent));
+    border-radius: var(--status-border-radius, var(--r-sm));
+    color: var(--status-color, var(--clr-body));
+    background: var(
+      --status-background,
+      color-mix(in srgb, var(--status-accent) 10%, var(--clr-background))
+    );
+
+    @each $type in 'success', 'warning', 'error' {
+      &[data-status-type='#{$type}'] {
+        @include status-accent($type, '--status-accent');
+      }
+    }
+  }
+
+  .status__label {
+    margin-block-end: space(4);
+    font-weight: font-weight('primary-bold');
+  }
+}

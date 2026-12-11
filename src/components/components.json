@@ -11660,7 +11660,18 @@
           ]
         },
         "customProperties": {
-          "--status-background": "color-mix(in srgb, var(--status-accent) 10%, var(--clr-background))"
+          "--status-background": "color-mix(in srgb, var(--status-accent) 10%, var(--clr-background))",
+          "--status-border-inline-start-color": "var(--status-accent)",
+          "--status-border-radius": "var(--r-sm)",
+          "--status-color": "var(--clr-body)",
+          "--status-padding": "#{space(16)}"
+        },
+        "customPropertyLayers": {
+          "--status-background": "skin",
+          "--status-border-inline-start-color": "skin",
+          "--status-border-radius": "skin",
+          "--status-color": "skin",
+          "--status-padding": "skin"
         },
         "hooks": [
           "js-status",
