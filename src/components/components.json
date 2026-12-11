@@ -7529,7 +7529,18 @@
           ]
         },
         "customProperties": {
-          "--link-group-box-background": "var(--clr-layer)"
+          "--link-group-border-color": "var(--clr-border)",
+          "--link-group-border-inline-start-color": "var(--clr-link)",
+          "--link-group-border-radius": "var(--r-sm)",
+          "--link-group-box-background": "var(--clr-layer)",
+          "--link-group-padding": "#{space(16)} #{space(24)}"
+        },
+        "customPropertyLayers": {
+          "--link-group-border-color": "skin",
+          "--link-group-border-inline-start-color": "skin",
+          "--link-group-border-radius": "skin",
+          "--link-group-box-background": "skin",
+          "--link-group-padding": "skin"
         },
         "hooks": [],
         "sharedClasses": []

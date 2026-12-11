@@ -6250,7 +6250,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
         id="token-reference-status"
         role="status"
       >
-        295 tokens
+        299 tokens
       </p>
       <ul
         class="sb-token-grid"
@@ -15531,6 +15531,93 @@ exports[`Base/Token Reference TokenReference 1`] = `
         </li>
         <li
           class="sb-token-card"
+          data-token-keywords="--link-group-border-color hook adjusts the link group border color. link-group"
+        >
+          <button
+            aria-label="Copy --link-group-border-color"
+            class="js-copy-trigger sb-copy-trigger"
+            data-usage="var(--link-group-border-color)"
+            type="button"
+          >
+            <code
+              class="sb-custom-property-name"
+            >
+              --link-group-border-color
+            </code>
+          </button>
+          <strong>
+            Hook
+          </strong>
+          <p>
+            Adjusts the link group border color.
+          </p>
+          <code>
+            var(--clr-border)
+          </code>
+          <p>
+            Used by link-group.
+          </p>
+        </li>
+        <li
+          class="sb-token-card"
+          data-token-keywords="--link-group-border-inline-start-color hook adjusts the link group border inline start color. link-group"
+        >
+          <button
+            aria-label="Copy --link-group-border-inline-start-color"
+            class="js-copy-trigger sb-copy-trigger"
+            data-usage="var(--link-group-border-inline-start-color)"
+            type="button"
+          >
+            <code
+              class="sb-custom-property-name"
+            >
+              --link-group-border-inline-start-color
+            </code>
+          </button>
+          <strong>
+            Hook
+          </strong>
+          <p>
+            Adjusts the link group border inline start color.
+          </p>
+          <code>
+            var(--clr-link)
+          </code>
+          <p>
+            Used by link-group.
+          </p>
+        </li>
+        <li
+          class="sb-token-card"
+          data-token-keywords="--link-group-border-radius hook adjusts the link group border radius. link-group"
+        >
+          <button
+            aria-label="Copy --link-group-border-radius"
+            class="js-copy-trigger sb-copy-trigger"
+            data-usage="var(--link-group-border-radius)"
+            type="button"
+          >
+            <code
+              class="sb-custom-property-name"
+            >
+              --link-group-border-radius
+            </code>
+          </button>
+          <strong>
+            Hook
+          </strong>
+          <p>
+            Adjusts the link group border radius.
+          </p>
+          <code>
+            var(--r-sm)
+          </code>
+          <p>
+            Used by link-group.
+          </p>
+        </li>
+        <li
+          class="sb-token-card"
           data-token-keywords="--link-group-box-background hook adjusts the link group box background. link-group"
         >
           <button
@@ -15553,6 +15640,35 @@ exports[`Base/Token Reference TokenReference 1`] = `
           </p>
           <code>
             var(--clr-layer)
+          </code>
+          <p>
+            Used by link-group.
+          </p>
+        </li>
+        <li
+          class="sb-token-card"
+          data-token-keywords="--link-group-padding hook adjusts the link group padding. link-group"
+        >
+          <button
+            aria-label="Copy --link-group-padding"
+            class="js-copy-trigger sb-copy-trigger"
+            data-usage="var(--link-group-padding)"
+            type="button"
+          >
+            <code
+              class="sb-custom-property-name"
+            >
+              --link-group-padding
+            </code>
+          </button>
+          <strong>
+            Hook
+          </strong>
+          <p>
+            Adjusts the link group padding.
+          </p>
+          <code>
+            #{space(16)} #{space(24)}
           </code>
           <p>
             Used by link-group.
