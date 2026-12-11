@@ -48,7 +48,15 @@ jobs:
         env:
           PERCY_TOKEN: ${{ secrets.PERCY_TOKEN }}
   a11y:
+    name: ${{ matrix.skin == 'none' && 'a11y (Structure only)' || 'a11y' }}
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        skin: [emulsify, none]
+    env:
+      PUPPETEER_SKIP_DOWNLOAD: 'true'
+      PUPPETEER_EXECUTABLE_PATH: /usr/bin/google-chrome
     steps:
       - name: Checkout
         uses: actions/checkout@v7.0.1
@@ -60,11 +68,17 @@ jobs:
       - name: Install dependencies
         run: npm ci
       - name: Check Storybook accessibility
-        run: npm run a11y
-        env:
-          PUPPETEER_EXECUTABLE_PATH: /usr/bin/google-chrome
+        run: npm run a11y ${{ matrix.skin == 'none' && '-- --skin none' || '' }}
   layout:
+    name: ${{ matrix.skin == 'none' && 'layout (Structure only)' || 'layout' }}
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        skin: [emulsify, none]
+    env:
+      PUPPETEER_SKIP_DOWNLOAD: 'true'
+      PUPPETEER_EXECUTABLE_PATH: /usr/bin/google-chrome
     steps:
       - name: Checkout
         uses: actions/checkout@v7.0.1
@@ -78,17 +92,72 @@ jobs:
       - name: Build Storybook
         run: npm run storybook-build
       - name: Check Storybook layout stability
-        run: npm run test:layout -- --report "$RUNNER_TEMP/layout-stability.json"
-        env:
-          PUPPETEER_EXECUTABLE_PATH: /usr/bin/google-chrome
+        run: npm run test:layout -- ${{ matrix.skin == 'none' && '--skin none' || '' }} --report "$RUNNER_TEMP/layout-stability.json"
       - name: Upload layout stability measurements
         if: ${{ !cancelled() }}
         uses: actions/upload-artifact@v4
         with:
-          name: storybook-layout-stability
+          name: ${{ matrix.skin == 'none' && 'storybook-layout-stability-structure' || 'storybook-layout-stability' }}
           path: ${{ runner.temp }}/layout-stability.json
           if-no-files-found: ignore
+  cascade-compatibility:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: unlayered-kit
+    env:
+      PUPPETEER_SKIP_DOWNLOAD: 'true'
+    steps:
+      - name: Checkout to a scratch directory
+        uses: actions/checkout@v7.0.1
+        with:
+          path: unlayered-kit
+      - name: Setup Node
+        uses: actions/setup-node@v7.1.0
+        with:
+          node-version-file: unlayered-kit/.nvmrc
+          cache: npm
+          cache-dependency-path: unlayered-kit/package-lock.json
+      - name: Install dependencies
+        run: npm ci
+      - name: Disable cascade layers
+        run: |
+          node --input-type=module <<'NODE'
+          import { readFileSync, writeFileSync } from 'node:fs';
+          const path = 'src/base/_config.scss';
+          const source = readFileSync(path, 'utf8');
+          const defaultSetting = /^\$layers:\s*true\s*!default;$/m;
+          if (!defaultSetting.test(source)) {
+            throw new Error('Missing default $layers setting in ' + path);
+          }
+          writeFileSync(path, source.replace(defaultSetting, '$layers: false !default;'));
+          NODE
+      - name: Build and verify unlayered CSS
+        run: |
+          check_unlayered_css() {
+            node --input-type=module - "$@" <<'NODE'
+          import { globSync, readFileSync } from 'node:fs';
+          import { parse } from 'postcss-scss';
+          const layered = [];
+          for (const directory of process.argv.slice(2)) {
+            const files = globSync(`${directory}/**/*.css`);
+            if (!files.length) throw new Error('No compiled CSS found in ' + directory);
+            for (const file of files) {
+              parse(readFileSync(file, 'utf8'), { from: file }).walkAtRules(/^layer$/i, (rule) => {
+                layered.push(`${file}:${rule.source.start.line}`);
+              });
+            }
+            console.log(`Scanned ${files.length} CSS files in ${directory}`);
+          }
+          if (layered.length) throw new Error('Unexpected @layer rules in ' + layered.join(', '));
+          NODE
+          }
+          npm run build
+          check_unlayered_css dist
+          npm run storybook-build
+          check_unlayered_css dist .out
   cli-verification:
+    name: ${{ matrix.skin == 'none' && 'cli-verification (Drupal, Structure only)' || format('cli-verification ({0}, {1}, {2})', matrix.platform, matrix.name, matrix.directory) }}
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
@@ -97,12 +166,19 @@ jobs:
           - platform: drupal
             name: Emulsify Drupal Starter
             directory: emulsify_drupal_starter
+            skin: emulsify
+          - platform: drupal
+            name: Emulsify Drupal Starter
+            directory: emulsify_drupal_starter
+            skin: none
           - platform: wordpress
             name: Emulsify WordPress Starter
             directory: emulsify-wordpress-starter
+            skin: emulsify
           - platform: none
             name: Emulsify Standalone Starter
             directory: emulsify-standalone-starter
+            skin: emulsify
     steps:
       - name: Checkout
         uses: actions/checkout@v7.0.1
@@ -196,10 +272,48 @@ jobs:
             throw new Error(`Starter package.json is missing declared packages: ${missing.join(', ')}`);
           }
           NODE
+      - name: Remove Emulsify skins and design assets
+        if: matrix.skin == 'none'
+        working-directory: ${{ matrix.directory }}
+        run: |
+          node --input-type=module <<'NODE'
+          import { execFileSync } from 'node:child_process';
+          import { existsSync, readFileSync, readdirSync } from 'node:fs';
+          import { join } from 'node:path';
+
+          const assets = ['assets/fonts', 'assets/textures'];
+          const header = Buffer.from('// emulsify-skin:');
+          const generated = new Set(['node_modules', '.git', '.out', 'dist', 'components']);
+          function themeFiles(directory = '.') {
+            return readdirSync(directory, { withFileTypes: true }).flatMap((entry) => {
+              if (directory === '.' && generated.has(entry.name)) return [];
+              const path = join(directory, entry.name);
+              if (entry.isDirectory()) return themeFiles(path);
+              return entry.isFile() ? [path] : [];
+            });
+          }
+          const skinFiles = () => themeFiles()
+            .filter((file) => readFileSync(file).subarray(0, header.length).equals(header));
+          const installed = skinFiles();
+          if (!installed.length || !assets.every((path) => existsSync(path))) {
+            throw new Error('Expected installed skin partials, fonts, and textures before removal.');
+          }
+          execFileSync(process.execPath, ['./scripts/emulsify-skin.mjs', 'remove'], { stdio: 'inherit' });
+          const remaining = [...skinFiles(), ...assets.filter((path) => existsSync(path))];
+          if (remaining.length) throw new Error('Emulsify design files remain: ' + remaining.join(', '));
+
+          for (const file of installed) {
+            if (!/^\/\/ Skin for [^\r\n]+\r?\n?$/.test(readFileSync(file, 'utf8'))) {
+              throw new Error('Expected an empty skin partial at ' + file);
+            }
+          }
+          console.log(`Verified ${installed.length} empty partials and removed fonts and textures`);
+          NODE
       - name: Build installed starter
         working-directory: ${{ matrix.directory }}
         env:
           STARTER_PLATFORM: ${{ matrix.platform }}
+          STARTER_SKIN: ${{ matrix.skin }}
         run: |
           if [ ! -d node_modules ]; then
             if [ -f package-lock.json ]; then
@@ -208,12 +322,17 @@ jobs:
               npm install
             fi
           fi
-          if [ "$STARTER_PLATFORM" = none ]; then
-            npm run build --if-present
+          if [ "$STARTER_SKIN" = none ]; then
+            # The Drupal starter's Storybook build includes the asset build.
+            npm run storybook-build
           else
-            npm run build
+            if [ "$STARTER_PLATFORM" = none ]; then
+              npm run build --if-present
+            else
+              npm run build
+            fi
+            npm run storybook-build --if-present
           fi
-          npm run storybook-build --if-present
       - name: Package built Drupal starter
         if: matrix.platform == 'drupal'
         run: |
@@ -224,16 +343,21 @@ jobs:
         if: matrix.platform == 'drupal'
         uses: actions/upload-artifact@v4
         with:
-          name: drupal-render-starter
+          name: ${{ matrix.skin == 'none' && 'drupal-render-starter-structure' || 'drupal-render-starter' }}
           path: ${{ runner.temp }}/drupal-starter.tgz
           if-no-files-found: error
           retention-days: 1
   drupal-render:
+    name: ${{ matrix.skin == 'none' && 'drupal-render (Structure only)' || 'drupal-render' }}
     needs: cli-verification
     # The independent WordPress starter can require separate GitHub access.
     if: ${{ !cancelled() }}
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        skin: [emulsify, none]
     env:
       COMPOSER_CACHE_DIR: ${{ github.workspace }}/.composer-cache
     steps:
@@ -259,7 +383,7 @@ jobs:
       - name: Download built Drupal starter
         uses: actions/download-artifact@v4
         with:
-          name: drupal-render-starter
+          name: ${{ matrix.skin == 'none' && 'drupal-render-starter-structure' || 'drupal-render-starter' }}
           path: ${{ runner.temp }}
       - name: Install Drupal and enable strict SDC schemas
         run: |

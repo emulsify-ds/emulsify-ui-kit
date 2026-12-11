@@ -81,7 +81,7 @@ The branch names for future steps are planned. Tick the matching item when its s
 - [x] 90 · Split wave B2 · `2.0/90-split-wave-b2`
 - [x] 91 · Split wave C · `2.0/91-split-wave-c`
 - [x] 92 · Split forms · `2.0/92-split-forms`
-- [ ] 93 · Split cleanup · `2.0/93-split-cleanup`
+- [x] 93 · Split cleanup · `2.0/93-split-cleanup`
 - [ ] 94 · Sample brands · `2.0/94-sample-brands`
 - [ ] 95 · Theme builder · `2.0/95-theme-builder`
 - [ ] 96 · Theme builder extras · `2.0/96-theme-builder-extras`

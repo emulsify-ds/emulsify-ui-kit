@@ -75,6 +75,7 @@ Include the layout primitive by path and translate the placeholder copy in the t
 ## Theming
 
 Placeholder uses the active theme's body color for its label and dashed border.
+Structure keeps the label readable and wraps it within the available space.
 
 ${componentStyling('placeholder', 'layouts')}
 
