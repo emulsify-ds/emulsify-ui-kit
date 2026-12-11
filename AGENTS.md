@@ -30,7 +30,7 @@ Install the kit with Emulsify CLI 2.5.1 or later. [Installation commands](README
 | `npm run tokens:check` | Check text, borders, and focus contrast in every generated theme variation. |
 | `npm run new:component -- <name>` | Scaffold a component, its render test, and its manifest entry. See the [scaffold options](docs/component-contract.md#refining-a-component). |
 
-The [Tests workflow](.github/workflows/tests.yml) runs validation, the WCAG 2.2 accessibility audit, the Storybook layout check, and CLI install checks for Drupal, WordPress, and standalone projects on pull requests. It builds starters with asset build scripts and renders the same component cases with Drupal's strict schema validation and with the Emulsify WordPress Twig runtime. It builds Storybook for Percy when the workflow detects relevant changes. GitHub Pages runs `npm run storybook-build`. Create tokens runs `npm run tokens:build`, and Release runs `npm run test:release`.
+The [Tests workflow](.github/workflows/tests.yml) runs validation, the WCAG 2.2 accessibility audit, the Storybook layout check, and CLI install checks for Drupal, WordPress, and standalone projects on pull requests. It audits Storybook with both the default skin and Structure only, checks unlayered builds with `$layers: false`, and builds and renders a Drupal starter after removing the skin. It renders the same component cases with Drupal's strict schema validation and with the Emulsify WordPress Twig runtime. It builds Storybook for Percy when the workflow detects relevant changes. GitHub Pages runs `npm run storybook-build`. Create tokens runs `npm run tokens:build`, and Release runs `npm run test:release`.
 
 ## Directory map
 
