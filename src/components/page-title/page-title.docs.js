@@ -87,6 +87,8 @@ Use the queried post title and optional rendered breadcrumb and description slot
 
 Page Title uses the active theme's body and heading roles. Set the shared Container props for section width, spacing, theme variation, and background.
 
+Structure keeps the breadcrumb, copy, actions, and media in their responsive layout, including either inline media alignment.
+
 ${componentStyling('page-title')}
 
 ## Changes from 1.x

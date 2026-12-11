@@ -9180,7 +9180,14 @@
             "stacked"
           ]
         },
-        "customProperties": {},
+        "customProperties": {
+          "--page-title-color": "var(--clr-body)",
+          "--page-title-gap": "#{space(24)}"
+        },
+        "customPropertyLayers": {
+          "--page-title-color": "skin",
+          "--page-title-gap": "skin"
+        },
         "hooks": [],
         "sharedClasses": []
       }

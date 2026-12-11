@@ -6250,7 +6250,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
         id="token-reference-status"
         role="status"
       >
-        365 tokens
+        367 tokens
       </p>
       <ul
         class="sb-token-grid"
@@ -17256,6 +17256,64 @@ exports[`Base/Token Reference TokenReference 1`] = `
           </code>
           <p>
             Used by gallery, offcanvas.
+          </p>
+        </li>
+        <li
+          class="sb-token-card"
+          data-token-keywords="--page-title-color hook adjusts the page title color. page-title"
+        >
+          <button
+            aria-label="Copy --page-title-color"
+            class="js-copy-trigger sb-copy-trigger"
+            data-usage="var(--page-title-color)"
+            type="button"
+          >
+            <code
+              class="sb-custom-property-name"
+            >
+              --page-title-color
+            </code>
+          </button>
+          <strong>
+            Hook
+          </strong>
+          <p>
+            Adjusts the page title color.
+          </p>
+          <code>
+            var(--clr-body)
+          </code>
+          <p>
+            Used by page-title.
+          </p>
+        </li>
+        <li
+          class="sb-token-card"
+          data-token-keywords="--page-title-gap hook adjusts the page title gap. page-title"
+        >
+          <button
+            aria-label="Copy --page-title-gap"
+            class="js-copy-trigger sb-copy-trigger"
+            data-usage="var(--page-title-gap)"
+            type="button"
+          >
+            <code
+              class="sb-custom-property-name"
+            >
+              --page-title-gap
+            </code>
+          </button>
+          <strong>
+            Hook
+          </strong>
+          <p>
+            Adjusts the page title gap.
+          </p>
+          <code>
+            #{space(24)}
+          </code>
+          <p>
+            Used by page-title.
           </p>
         </li>
         <li
