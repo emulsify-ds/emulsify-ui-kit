@@ -6250,7 +6250,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
         id="token-reference-status"
         role="status"
       >
-        373 tokens
+        376 tokens
       </p>
       <ul
         class="sb-token-grid"
@@ -17883,6 +17883,93 @@ exports[`Base/Token Reference TokenReference 1`] = `
           </code>
           <p>
             Used by resource-list.
+          </p>
+        </li>
+        <li
+          class="sb-token-card"
+          data-token-keywords="--search-background-color-panel hook adjusts the search background color panel. search"
+        >
+          <button
+            aria-label="Copy --search-background-color-panel"
+            class="js-copy-trigger sb-copy-trigger"
+            data-usage="var(--search-background-color-panel)"
+            type="button"
+          >
+            <code
+              class="sb-custom-property-name"
+            >
+              --search-background-color-panel
+            </code>
+          </button>
+          <strong>
+            Hook
+          </strong>
+          <p>
+            Adjusts the search background color panel.
+          </p>
+          <code>
+            var(--clr-layer)
+          </code>
+          <p>
+            Used by search.
+          </p>
+        </li>
+        <li
+          class="sb-token-card"
+          data-token-keywords="--search-border-color-panel hook adjusts the search border color panel. search"
+        >
+          <button
+            aria-label="Copy --search-border-color-panel"
+            class="js-copy-trigger sb-copy-trigger"
+            data-usage="var(--search-border-color-panel)"
+            type="button"
+          >
+            <code
+              class="sb-custom-property-name"
+            >
+              --search-border-color-panel
+            </code>
+          </button>
+          <strong>
+            Hook
+          </strong>
+          <p>
+            Adjusts the search border color panel.
+          </p>
+          <code>
+            var(--clr-border)
+          </code>
+          <p>
+            Used by search.
+          </p>
+        </li>
+        <li
+          class="sb-token-card"
+          data-token-keywords="--search-padding-panel hook adjusts the search padding panel. search"
+        >
+          <button
+            aria-label="Copy --search-padding-panel"
+            class="js-copy-trigger sb-copy-trigger"
+            data-usage="var(--search-padding-panel)"
+            type="button"
+          >
+            <code
+              class="sb-custom-property-name"
+            >
+              --search-padding-panel
+            </code>
+          </button>
+          <strong>
+            Hook
+          </strong>
+          <p>
+            Adjusts the search padding panel.
+          </p>
+          <code>
+            #{space(12)}
+          </code>
+          <p>
+            Used by search.
           </p>
         </li>
         <li

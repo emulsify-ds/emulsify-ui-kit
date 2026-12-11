@@ -10514,7 +10514,24 @@
             "true"
           ]
         },
-        "customProperties": {},
+        "customProperties": {
+          "--forms-background-color": "var(--clr-field)",
+          "--forms-border-radius": "var(--r-sm)",
+          "--forms-control-border": "var(--forms-control-edge)",
+          "--forms-padding": "#{space(4)} #{space(12)}",
+          "--search-background-color-panel": "var(--clr-layer)",
+          "--search-border-color-panel": "var(--clr-border)",
+          "--search-padding-panel": "#{space(12)}"
+        },
+        "customPropertyLayers": {
+          "--forms-background-color": "skin",
+          "--forms-border-radius": "skin",
+          "--forms-control-border": "skin",
+          "--forms-padding": "skin",
+          "--search-background-color-panel": "skin",
+          "--search-border-color-panel": "skin",
+          "--search-padding-panel": "skin"
+        },
         "hooks": [
           "js-search",
           "js-search__input",

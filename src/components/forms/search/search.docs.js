@@ -87,6 +87,10 @@ Use the WordPress home URL as the action and set the query parameter to s. Trans
 
 The input uses the contextual \`--clr-field\` fill and the same Base \`form-control\` outline as Forms. The disclosed panel paints \`--clr-layer\` and its input uses \`--clr-field-2\`. The disclosure fades and slides in when opened. Reduced motion keeps the fade and removes the slide.
 
+Use \`--forms-control-border\`, \`--forms-background-color\`, \`--forms-border-radius\`, and \`--forms-padding\` to style the shared input border, fill, corners, and spacing.
+
+Structure keeps the field and toggle targets, the keyboard focus ring, and a neutral surface for the open panel.
+
 ${componentStyling('search')}
 
 ## Changes from 1.x
