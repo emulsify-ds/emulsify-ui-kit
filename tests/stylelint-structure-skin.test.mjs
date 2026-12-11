@@ -144,6 +144,21 @@ test('skin rejects layout properties and mixed pseudo selector lists', async () 
   assert.ok(warnings.every(({ text }) => text.includes('layout declaration')));
 });
 
+test('layout partials follow the same structure and skin boundary', async () => {
+  const structure = await check(
+    '.fixture { font-size: 1rem; }',
+    'src/layout/fixture/_fixture-structure.scss',
+  );
+  const skin = await check(
+    '.fixture { display: grid; }',
+    'src/layout/fixture/_fixture-skin.scss',
+  );
+  assert.equal(structure.length, 1);
+  assert.match(structure[0].text, /Move the design declaration/u);
+  assert.equal(skin.length, 1);
+  assert.match(skin[0].text, /Move the layout declaration/u);
+});
+
 test('both partials reject palette references and important declarations', async () => {
   const code = `
     @include example(var(--pal-brand-50));
