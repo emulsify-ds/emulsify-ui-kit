@@ -11,6 +11,7 @@ import { launch } from 'puppeteer';
 import projectConfig from '../config/emulsify-core/a11y.config.js';
 import tokens from '../src/base/tokens/tokens.json' with { type: 'json' };
 import { auditStorybookInterface } from './a11y-storybook-interface.mjs';
+import { storybookGlobals, waitForPreviewBrand } from './storybook-globals.mjs';
 
 const corePackage = import.meta.resolve('@emulsify/core/package.json');
 const { default: coreConfig } = await import(
@@ -25,11 +26,11 @@ const {
   startStorybookServer,
 } = await import(new URL('./scripts/a11y.js', corePackage));
 
-const { values } = parseArgs({ options: { skin: { type: 'string' } } });
-const { skin } = values;
-if (skin !== undefined && skin !== 'none') {
-  throw new Error('--skin accepts only none.');
-}
+const { values } = parseArgs({
+  options: { skin: { type: 'string' }, brand: { type: 'string' } },
+});
+const { skin, brand } = values;
+const globals = storybookGlobals(values);
 
 applyProjectA11yConfig(projectConfig);
 const options = {
@@ -1086,6 +1087,175 @@ async function reviewOffscreenSlideContrast(page, issues) {
   );
 }
 
+async function reviewFlatSurfaceTextContrast(page, issues, surfaceRule) {
+  const candidates = issues.filter(
+    ({ code, runnerExtras }) =>
+      code === 'color-contrast' && runnerExtras?.needsFurtherReview,
+  );
+  if (!candidates.length) return issues;
+
+  const verified = await page.evaluate(
+    async (selectors, { target, surface, clip, reason }) => {
+      const { Color, getContrast } = window.axe.commons.color;
+      const reviewable = [];
+
+      for (const selector of selectors) {
+        const element = document.querySelector(selector);
+        if (!element?.matches(target) || element.childElementCount) continue;
+        const paper = element.closest(surface);
+        const scroller = element.closest(clip);
+        if (!paper || !scroller) continue;
+
+        const sameTarget = ({ target }) =>
+          target.length === 1 && document.querySelector(target[0]) === element;
+        const { incomplete, violations } = await window.axe.run(element, {
+          runOnly: ['color-contrast'],
+        });
+        if (violations.some(({ nodes }) => nodes.some(sameTarget))) continue;
+        const review = incomplete
+          .flatMap(({ nodes }) => nodes)
+          .find(sameTarget);
+        const expected = review?.any[0]?.data?.expectedContrastRatio;
+        if (
+          !['3:1', '4.5:1'].includes(expected) ||
+          !review.any.every(({ data }) => data?.messageKey === reason)
+        )
+          continue;
+
+        const foreground = getComputedStyle(element).color;
+        const background = getComputedStyle(paper).backgroundColor;
+        const rgba = /^rgba?\(/u;
+        if (![foreground, background].every((value) => rgba.test(value)))
+          continue;
+        const ink = new Color().parseString(foreground);
+        const fill = new Color().parseString(background);
+        if (
+          ink.alpha !== 1 ||
+          fill.alpha !== 1 ||
+          getContrast(fill, ink) < Number.parseFloat(expected)
+        )
+          continue;
+
+        // Reject intervening paint, effects, or a text fill different from color.
+        let flat = true;
+        let behindPaper = false;
+        for (
+          let ancestor = element;
+          ancestor;
+          ancestor = ancestor.parentElement
+        ) {
+          const style = getComputedStyle(ancestor);
+          flat &&=
+            style.visibility === 'visible' &&
+            style.opacity === '1' &&
+            style.clipPath === 'none' &&
+            style.maskImage === 'none' &&
+            style.filter === 'none' &&
+            style.backdropFilter === 'none' &&
+            style.mixBlendMode === 'normal' &&
+            style.textShadow === 'none';
+          if (!behindPaper) {
+            flat &&=
+              style.backgroundImage === 'none' &&
+              ['::before', '::after'].every((pseudo) =>
+                ['none', 'normal'].includes(
+                  getComputedStyle(ancestor, pseudo).content,
+                ),
+              );
+            if (ancestor === paper) {
+              // Its outer shadow paints behind the opaque surface.
+              flat &&= !style.boxShadow.includes('inset');
+              behindPaper = true;
+            } else {
+              flat &&=
+                style.boxShadow === 'none' &&
+                style.backgroundColor === 'rgba(0, 0, 0, 0)';
+            }
+          }
+        }
+        const text = getComputedStyle(element);
+        if (
+          !flat ||
+          text.webkitTextFillColor !== foreground ||
+          text.webkitTextStrokeWidth !== '0px'
+        )
+          continue;
+
+        const range = document.createRange();
+        range.selectNodeContents(element);
+        const lines = [...range.getClientRects()].filter(
+          ({ width, height }) => width && height,
+        );
+        const viewport = scroller.getBoundingClientRect();
+        const bounds = paper.getBoundingClientRect();
+        const left = Math.max(0, viewport.left, bounds.left);
+        const right = Math.min(innerWidth, viewport.right, bounds.right);
+        const top = Math.max(0, viewport.top, bounds.top);
+        const bottom = Math.min(innerHeight, viewport.bottom, bounds.bottom);
+        // Range boxes can extend slightly beyond the painted glyphs vertically.
+        if (
+          !lines.length ||
+          lines.some(
+            (rect) =>
+              rect.left < left ||
+              rect.right > right ||
+              rect.top < top - 2 ||
+              rect.bottom > bottom + 2,
+          )
+        )
+          continue;
+        reviewable.push({
+          selector,
+          element,
+          paper,
+          foreground,
+          background,
+          lines,
+        });
+      }
+
+      if (!reviewable.length) return [];
+
+      function textIsAtSamples(element, line) {
+        for (const x of [0.1, 0.5, 0.9]) {
+          for (const y of [0.25, 0.5, 0.75]) {
+            const hit = document.elementFromPoint(
+              line.left + line.width * x,
+              line.top + line.height * y,
+            );
+            if (hit !== element) return false;
+          }
+        }
+        return true;
+      }
+
+      // Include pointer-inactive overlays in the hit test without changing paint.
+      const hitTesting = document.createElement('style');
+      hitTesting.textContent =
+        '#storybook-root *, #storybook-root *::before, #storybook-root *::after { pointer-events: auto !important; }';
+      document.head.append(hitTesting);
+      try {
+        return reviewable
+          .filter(
+            ({ element, paper, foreground, background, lines }) =>
+              getComputedStyle(element).color === foreground &&
+              getComputedStyle(paper).backgroundColor === background &&
+              lines.every((line) => textIsAtSamples(element, line)),
+          )
+          .map(({ selector }) => selector);
+      } finally {
+        hitTesting.remove();
+      }
+    },
+    candidates.map(({ selector }) => selector),
+    surfaceRule,
+  );
+  return issues.filter(
+    (issue) =>
+      !(candidates.includes(issue) && verified.includes(issue.selector)),
+  );
+}
+
 async function reviewTeaserGlowContrast(page, issues) {
   const candidates = issues.filter(
     ({ code, runnerExtras }) =>
@@ -1267,7 +1437,7 @@ async function audit(browser, page, baseUrl, { id, theme, state }, signal) {
     args: [theme && `themeVariation:${theme}`, state?.args]
       .filter(Boolean)
       .join(';'),
-    ...(skin === 'none' ? { globals: 'skin:none' } : {}),
+    ...(globals ? { globals } : {}),
   });
   const viewport =
     state?.viewport ?? options.viewport ?? pa11y.defaults.viewport;
@@ -1277,6 +1447,7 @@ async function audit(browser, page, baseUrl, { id, theme, state }, signal) {
   ]);
   await page.goto(url.href, { waitUntil: 'networkidle2', timeout, signal });
   await waitForPreview(page, signal, true);
+  await waitForPreviewBrand(page, brand);
   if (state?.scrollTop) {
     await page.evaluate(
       (top) => window.scrollTo({ top, behavior: 'instant' }),
@@ -1414,6 +1585,36 @@ async function audit(browser, page, baseUrl, { id, theme, state }, signal) {
   if (id === 'components-slider--slider') {
     findings = await reviewOffscreenSlideContrast(page, findings);
   }
+  if (id === 'components-offcanvas--offcanvas' && state === dialog) {
+    findings = await reviewFlatSurfaceTextContrast(page, findings, {
+      target: '.offcanvas__heading',
+      surface: 'dialog.offcanvas__dialog:popover-open',
+      clip: '.offcanvas__header',
+      reason: 'elmPartiallyObscuring',
+    });
+  }
+  if (
+    id === 'components-gallery--gallery' &&
+    state?.label === 'larger image opened'
+  ) {
+    findings = await reviewFlatSurfaceTextContrast(page, findings, {
+      target: '.image__caption > :is(.image__caption-text, .image__credit)',
+      surface: '.gallery dialog.offcanvas__dialog:modal',
+      clip: '.offcanvas__content',
+      reason: 'bgOverlap',
+    });
+  }
+  if (
+    id === 'components-navigation-breadcrumbs--breadcrumbs' &&
+    state?.label === 'narrow trail with the previous button focused'
+  ) {
+    findings = await reviewFlatSurfaceTextContrast(page, findings, {
+      target: '.breadcrumbs [aria-current="page"]',
+      surface: '.base-menu__list',
+      clip: '.base-menu__scroller',
+      reason: 'elmPartiallyObscured',
+    });
+  }
   if (id === teaserStory || id === teaserResourcesStory) {
     findings = await reviewTeaserGlowContrast(page, findings);
   }
@@ -1478,14 +1679,16 @@ try {
           ].includes(id),
       )
       // Core appends the story ID to its iframe URL as a query string.
-      .map((id) => (skin === 'none' ? `${id}&globals=skin%3Anone` : id)),
+      .map((id) =>
+        globals ? `${id}&globals=${encodeURIComponent(globals)}` : id,
+      ),
     { baseUrl: `${server.baseUrl}/iframe.html` },
   );
   const started = performance.now();
   browser = await launch({
     ...(options.chromeLaunchConfig ?? pa11y.defaults.chromeLaunchConfig),
   });
-  if (!(await auditStorybookInterface(browser, server.baseUrl, { skin }))) {
+  if (!(await auditStorybookInterface(browser, server.baseUrl, { globals }))) {
     process.exitCode = 1;
   }
   const results = new Array(scans.length);

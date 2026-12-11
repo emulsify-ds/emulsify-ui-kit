@@ -34,6 +34,7 @@ const usage = `Usage: npm run test:parity -- [--capture <file>] [--compare <file
   --allow <file>          Match expected differences using rules in a JSON file.
   --report <file>         Save the run summary and all differences as JSON.
   --skin none            Request the Structure only Storybook global.
+  --brand <name>         Request a sample or project brand.
 `;
 
 async function outputPath(file) {
@@ -124,6 +125,7 @@ async function run() {
       allow: { type: 'string' },
       report: { type: 'string' },
       skin: { type: 'string' },
+      brand: { type: 'string' },
       help: { type: 'boolean', short: 'h' },
     },
   });
@@ -134,9 +136,6 @@ async function run() {
   if (!values.capture && !values.compare) throw new Error(usage);
   if (values.allow && !values.compare)
     throw new Error('--allow requires --compare.');
-  if (values.skin !== undefined && values.skin !== 'none') {
-    throw new Error('--skin accepts only none.');
-  }
 
   const [capturePath, baselinePath, reportPath, allowPath] = await Promise.all([
     values.capture && outputPath(values.capture),
@@ -174,6 +173,7 @@ async function run() {
   const start = performance.now();
   const after = await captureStyles(values['storybook-dir'], {
     skin: values.skin,
+    brand: values.brand,
     async mapCase(entry) {
       validateCapture({ version: 1, cases: [entry] });
       return { key: caseKey(entry), archive: await encodeCase(entry) };
