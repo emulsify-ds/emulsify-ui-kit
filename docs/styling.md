@@ -194,7 +194,7 @@ Use **Base → Token Reference** to filter by name, tier, or component and copy 
 
 ## Theme files
 
-A theme file is plain, unlayered CSS you can load alongside the kit in a site or a Storybook preview. Start with a comment in the form `/* Emulsify theme: Studio (UI Kit 2.0.0) */` using your brand name and the kit version. Set kit tokens and documented component hooks on `:root`. To remap a role for one theme variation, use its name and variation in the same exact two-attribute selector the kit uses. These are the supported forms. Use only custom property declarations and omit `!important`.
+A theme file is plain, unlayered CSS you can load alongside the kit in a site or a Storybook preview. Start with a comment in the form `/* Emulsify theme: Studio (UI Kit 2.0.0) */` using your brand name and the kit version. Set kit tokens and documented component hooks on `:root`. To remap a role or a hook for one theme variation, use its name and variation in the same exact two-attribute selector the kit uses. Use only custom property declarations and omit `!important`.
 
 ```css
 /* Emulsify theme: Studio (UI Kit 2.0.0) */
@@ -229,6 +229,28 @@ Use **Brand → Studio** to apply the file or **Brand → Emulsify** to restore 
 Open **Guides → Theme Builder** to edit brand, accent, and neutral ramps, status colors, type, shape, spacing, and motion. Start from Emulsify, Basil, or Plum. Each ramp follows the lightness and relative chroma of the Emulsify ramp, uses the seed's hue, and reduces chroma where a color would fall outside sRGB. The nearest lightness step can retain the seed exactly. Override individual steps to tune the result.
 
 Choose a theme and variation in the specimen and check the live contrast matrix. Select **Apply to Storybook**, then browse the stories in the same tab. The applied settings survive a reload in that tab. Apply again to preview later edits. **Clear Preview** restores the selected Brand and keeps your draft, and closing the tab ends the preview. Copy or download the CSS theme file for a site, or export `brand.tokens.json` and run the token build. Paste either export or load it from a file to continue editing. [Add the Storybook Brand control to an installed theme](../README.md#preview-a-brand-in-storybook)
+
+### Component hooks
+
+Open **Component Hooks** and filter by component or hook name. The editor shows each hook’s documented fallback and the layer that reads it. Choose **Everywhere** to set a root value or pick a named theme and variation. Empty a field to restore its default. Follow **View Component With Custom Brand** to see the draft on a component story. Both the CSS theme file and token overlay carry these edits.
+
+### Section themes
+
+Use **Section Themes** to copy, rename, or remove themes. Starting from a copy preserves the original light and dark mappings. Choose a variation and role, then map it to a palette step. The specimen and contrast matrix update with the draft, including newly named themes.
+
+Both exports include role remaps to existing themes. CSS remaps target wrappers that name the theme. Use the token overlay for additions, renames, and removals. Save or merge it into your project’s `src/tokens/brand.tokens.json` and run `npm run tokens:build` to update the generated theme styles, Twig macros, and schema enums. Bare light and dark wrappers follow the configured default after the rebuild. [Build tokens with a project overlay](#build-tokens-with-a-project-overlay)
+
+### Design tool exports
+
+**Download Figma ZIP** contains native Variables import files and a README. Import Palette before Roles so Figma can link the aliases by name. Each Roles file is one theme variation. Dimensions in pixels and rem export in px, using a 16 px root size for rem. Durations export in seconds and font stacks export their first family. CSS easing and relative lengths that need a layout context export as strings. [Figma Variables mode import](https://help.figma.com/hc/en-us/articles/15343816063383-Modes-for-variables)
+
+**Download Tokens Studio JSON** contains the foundation sets, the hook edits, and one set and theme entry for each variation. Select W3C DTCG as the plugin’s token format and import the JSON as a single file. [Tokens Studio token format](https://docs.tokens.studio/manage-settings/token-format)
+
+### Local fonts
+
+Under **Type → Local Font Preview**, select a WOFF2, WOFF, TTF, or OTF file for body or headings. The font renders in the specimen in the current page. **Use These Font Stacks** saves the family names and fallbacks in the draft. Reloading clears the selected files.
+
+Copy the generated `@font-face` rules with `font-display: swap`, the `--ff-*` stacks, and the preload markup. Serve the fonts from your theme’s `assets/fonts/` directory and use the same public URL in CSS and the preload. In Drupal, attach the CSS library after Base through `*.libraries.yml` and add preloads with an `html_head` attachment. In WordPress, enqueue the child theme CSS after Base and use the `wp_preload_resources` filter for preloads.
 
 ## Check computed style parity
 
