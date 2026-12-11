@@ -129,11 +129,11 @@ The kit leaves `emulsify.platform` empty. Put parent theme or third-party defaul
 @import url('platform-defaults.css') layer(emulsify.platform);
 ```
 
-The Base Sass API supplies `structure($scope: components)`, `skin($scope: components)`, and `layer($name)`. Pass `base` for Base's scope and use `layer(tokens)` or `layer(utilities)` for those shared rules. Keep Sass module loads and mixin definitions outside layer wrappers. Existing components and layout primitives use the structure layer while their styles are still together. Set `$layers: false` in `src/base/_config.scss` and rebuild to emit unlayered CSS in a project that needs the previous cascade behavior.
+The Base Sass API supplies `structure($scope: components)`, `skin($scope: components)`, and `layer($name)`. Pass `base` for Base's scope and use `layer(tokens)` or `layer(utilities)` for those shared rules. Keep Sass module loads and mixin definitions outside layer wrappers. Set `$layers: false` in `src/base/_config.scss` and rebuild to emit unlayered CSS in a project that needs the previous cascade behavior.
 
 Base loads the vendored Normalize reset in `emulsify.components.structure` so its type selectors keep their existing precedence alongside component rules. The root query container and global focus treatment live in `emulsify.base.structure`.
 
-Choose **Structure only** from Storybook's **Skin** toolbar to preview without skin layers. Switch to **Emulsify** to restore them. The direct URL uses `?globals=skin:none`. The preview removes the Base skin and the colors, typography, and decorative rules of split components. Run `npm run a11y -- --skin none` and `npm run test:layout -- --skin none` to check the same preview.
+Choose **Structure only** from Storybook's **Skin** toolbar to preview without skin layers. Switch to **Emulsify** to restore them. The direct URL uses `?globals=skin:none`. The preview removes the Base skin and component colors, typography, and decorative rules. Run `npm run a11y -- --skin none` and `npm run test:layout -- --skin none` to check the same preview.
 
 ### Platform defaults
 
@@ -192,6 +192,38 @@ Run `npm run tokens:check` after building. It checks the standard text and link 
 
 Use **Base → Token Reference** to filter by name, tier, or component and copy token references. The reference is also available in `tokens.json`. The usage list follows static Sass and CSS references, including Base functions and mixins. A style can also inherit values from its ancestors. [Rebuild tokens in an installed theme](../README.md#rebuild-tokens-in-an-installed-theme)
 
+## Theme files
+
+A theme file is plain, unlayered CSS you can load alongside the kit in a site or a Storybook preview. Start with a comment in the form `/* Emulsify theme: Studio (UI Kit 2.0.0) */` using your brand name and the kit version. Set kit tokens and documented component hooks on `:root`. To remap a role for one theme variation, use its name and variation in the same exact two-attribute selector the kit uses. These are the supported forms. Use only custom property declarations and omit `!important`.
+
+```css
+/* Emulsify theme: Studio (UI Kit 2.0.0) */
+:root {
+  --pal-brand-800: #265d2d;
+  --ff-heading: Georgia, serif;
+}
+
+[data-component-theme~='blue-plate'][data-component-theme~='dark'] {
+  --clr-link: var(--pal-brand-175);
+}
+```
+
+Run `npm run tokens:check -- --theme src/tokens/studio.css` to validate the file and check contrast with its overrides applied to the built tokens. Run `npm run tokens:check -- --overlay src/tokens/studio.tokens.json` to build and check the matching DTCG overlay in a temporary directory. To inspect the overlay's generated files, use `npm run tokens:build -- --overlay src/tokens/studio.tokens.json --out <directory>`. This writes the token output to that directory. Omit `--out` to update your theme's generated files, including its theme names.
+
+Basil and Plum provide matching CSS files and DTCG overlays. The repository tests check contrast in each format and compare their resolved values. [Basil CSS](../src/storybook/brands/basil.css) · [Basil overlay](../tests/fixtures/brands/basil.tokens.json) · [Plum CSS](../src/storybook/brands/plum.css) · [Plum overlay](../tests/fixtures/brands/plum.tokens.json)
+
+In an installed theme's `config/emulsify-core/storybook/preview.js`, import the CSS as text and call `createStorybookTheming()` with a map from brand names to theme CSS. If the preview already exports globals or decorators, merge in the returned values and include its decorators alongside yours.
+
+```js
+import Studio from '../../../src/tokens/studio.css?raw';
+import { createStorybookTheming } from '../../../src/util/storybook-theming.js';
+
+const theming = createStorybookTheming({ Studio });
+export const { globalTypes, initialGlobals, decorators } = theming;
+```
+
+Use **Brand → Studio** to apply the file or **Brand → Emulsify** to restore the kit defaults. The example brand's direct URL uses `?globals=brand:studio`. The **Skin** toolbar remains available in either brand. In this repository, use `--brand basil` or `--brand plum` with `npm run a11y --` and `npm run test:layout --` to exercise the corresponding preview. Run `npm run test:brand-reach -- --brand basil` to check for old palette colors still visible in built stories after the brand changes the palette.
+
 ## Check computed style parity
 
 Build Storybook and capture a baseline before changing styles. Save captures outside the repository. Rebuild after the change, then compare against that baseline. Use the same Chromium version and installed fonts for both runs.
@@ -206,7 +238,7 @@ npm run storybook-build
 npm run test:parity -- --compare "$parity_dir/before.json.gz" --report "$parity_dir/report.json"
 ```
 
-The check reads `.out` by default. Use `--storybook-dir` for a different build and add `--capture` to save the fresh capture during a comparison. It inspects computed styles under the story root in Components, Layout, and Examples at 1280 × 800 and 320 × 640, in light and dark, with reduced motion. The wide light run also forces hover and focus-visible on each focusable element and inspects that element and its descendants. `--skin none` requests the Storybook Structure only global.
+The check reads `.out` by default. Use `--storybook-dir` for a different build and add `--capture` to save the fresh capture during a comparison. It inspects computed styles under the story root in Components, Layout, and Examples at 1280 × 800 and 320 × 640, in light and dark, with reduced motion. The wide light run also forces hover and focus-visible on each focusable element and inspects that element and its descendants. Use `--skin none` to request Structure only or `--brand <name>` to select a preview brand. Use the same skin and brand for both captures.
 
 Treat any reported difference as a regression unless the step calls for it. Pass `--allow <file>` to accept specified changes. The file is a JSON array of entries with regular expressions for `story`, `element`, and `property`, and a short `reason`. All three patterns must match a difference. The report still includes allowed changes and their reasons. Add the comparison result and explain each expected change in the PR.
 

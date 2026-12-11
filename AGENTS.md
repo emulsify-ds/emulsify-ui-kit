@@ -25,9 +25,10 @@ Install the kit with Emulsify CLI 2.5.1 or later. [Installation commands](README
 | `npm run components:index` | Regenerate the full and compact component indexes. |
 | `npm run a11y` | Build Storybook, verify the sidebar order, and audit stories, light and dark variants, and contrast in the manager and Docs. |
 | `npm run test:layout` | Check the built Storybook in Chromium for layout shift, browser errors and warnings, failed local requests, cross-origin requests, and overflow at 320 CSS pixels. |
+| `npm run test:brand-reach -- --brand <name>` | Check that a registered brand's palette reaches the built Storybook stories. |
 | `npm run skin:remove -- --dry-run` | List the Emulsify skin partials and bundled assets that removal would touch. [Skin workflow](docs/styling.md#splitting-a-component) |
 | `npm run tokens:build` | Build Base tokens and theme metadata from the DTCG source. |
-| `npm run tokens:check` | Check text, borders, and focus contrast in every generated theme variation. |
+| `npm run tokens:check` | Check text, borders, and focus contrast in the generated theme variations or with a CSS theme file or DTCG overlay. [Theme files](docs/styling.md#theme-files) |
 | `npm run new:component -- <name>` | Scaffold a component, its render test, and its manifest entry. See the [scaffold options](docs/component-contract.md#refining-a-component). |
 
 The [Tests workflow](.github/workflows/tests.yml) runs validation, the WCAG 2.2 accessibility audit, the Storybook layout check, and CLI install checks for Drupal, WordPress, and standalone projects on pull requests. It audits Storybook with both the default skin and Structure only, checks unlayered builds with `$layers: false`, and builds and renders a Drupal starter after removing the skin. It renders the same component cases with Drupal's strict schema validation and with the Emulsify WordPress Twig runtime. It builds Storybook for Percy when the workflow detects relevant changes. GitHub Pages runs `npm run storybook-build`. Create tokens runs `npm run tokens:build`, and Release runs `npm run test:release`.
@@ -40,7 +41,7 @@ The [Tests workflow](.github/workflows/tests.yml) runs validation, the WCAG 2.2 
 | `src/base/` | Shared styles, Sass utilities, generated tokens, and Base stories. The Twig namespace is `@base`. |
 | `src/layout/` | The container, grid, and placeholder layout primitives. Include these by path. |
 | `src/tokens/` | DTCG token sources, overlay loading, and token build and contrast checks. |
-| `src/util/` | Storybook helpers, the behaviors shim for projects without Drupal, and runtime modules that one component's script imports, such as Form Input's date picker. Core doesn't build this directory by itself; a component's script bundles what it imports from here. |
+| `src/util/` | Storybook helpers, theme-file tools, the behaviors shim for projects without Drupal, and runtime modules that one component's script imports, such as Form Input's date picker. Core doesn't build this directory by itself. A component's script bundles what it imports from here. |
 | `src/storybook/` | Welcome, guides, and examples. The `examples` implementation provides the `@examples` Twig namespace. |
 | `assets/` | Fonts, icons, images, audio, and video. |
 | `config/` | Emulsify Core, Figma links, and Jest configuration. |

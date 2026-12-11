@@ -20,6 +20,12 @@ The dark variation changes the same role properties that the light variation use
 
 Base generates `--clr-scheme` from each theme's variation. Surfaces that paint the theme background apply `color-scheme: var(--clr-scheme)` so native controls and scrollbars match. A transparent theme wrapper inherits its ancestor's scheme.
 
+## Preview a brand
+
+Use the **Brand** toolbar to apply Basil or Plum across the preview while you switch themes and variations. Basil uses a green and gold palette with more space, square corners, and serif headings. Plum uses a purple and teal palette with tighter spacing and rounder corners. Select **Emulsify** to return to the default palette, typography, spacing, and shape. [Preview Basil](?path=/story/examples-home--home&globals=brand:basil) · [Preview Plum](?path=/story/examples-home--home&globals=brand:plum)
+
+A project can use its own theme file to set kit tokens and documented hooks. Validate its contrast with `npm run tokens:check -- --theme <file>` and register it with Storybook to preview the brand. [Theme file format and setup](https://github.com/emulsify-ds/emulsify-ui-kit/blob/main/docs/styling.md#theme-files)
+
 ## Use layers and fields
 
 Use `--clr-background` for the page or section. Use `layer-surface` for a raised surface such as a card or dialog and `--clr-field` for an input's fill. At the theme boundary, `--clr-layer` and `--clr-field` start at `--clr-layer-1` and `--clr-field-1`. The mixin paints the current layer and gives its contents the second layer and field roles. Further nesting stays at step 2. A new theme starts at step 1.
