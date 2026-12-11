@@ -1,0 +1,10 @@
+// emulsify-skin: The Emulsify UI Kit design for Gallery. npm run skin:remove replaces this file with an empty one.
+
+@use '../../base' as *;
+
+@include skin {
+  .gallery__heading,
+  .gallery__text {
+    margin-block: 0 space(16);
+  }
+}

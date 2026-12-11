@@ -6250,7 +6250,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
         id="token-reference-status"
         role="status"
       >
-        305 tokens
+        308 tokens
       </p>
       <ul
         class="sb-token-grid"
@@ -15276,6 +15276,93 @@ exports[`Base/Token Reference TokenReference 1`] = `
         </li>
         <li
           class="sb-token-card"
+          data-token-keywords="--gallery-background-color-expand hook adjusts the gallery background color expand. gallery"
+        >
+          <button
+            aria-label="Copy --gallery-background-color-expand"
+            class="js-copy-trigger sb-copy-trigger"
+            data-usage="var(--gallery-background-color-expand)"
+            type="button"
+          >
+            <code
+              class="sb-custom-property-name"
+            >
+              --gallery-background-color-expand
+            </code>
+          </button>
+          <strong>
+            Hook
+          </strong>
+          <p>
+            Adjusts the gallery background color expand.
+          </p>
+          <code>
+            var(--clr-background)
+          </code>
+          <p>
+            Used by gallery.
+          </p>
+        </li>
+        <li
+          class="sb-token-card"
+          data-token-keywords="--gallery-border-radius-expand hook adjusts the gallery border radius expand. gallery"
+        >
+          <button
+            aria-label="Copy --gallery-border-radius-expand"
+            class="js-copy-trigger sb-copy-trigger"
+            data-usage="var(--gallery-border-radius-expand)"
+            type="button"
+          >
+            <code
+              class="sb-custom-property-name"
+            >
+              --gallery-border-radius-expand
+            </code>
+          </button>
+          <strong>
+            Hook
+          </strong>
+          <p>
+            Adjusts the gallery border radius expand.
+          </p>
+          <code>
+            var(--r-sm)
+          </code>
+          <p>
+            Used by gallery.
+          </p>
+        </li>
+        <li
+          class="sb-token-card"
+          data-token-keywords="--gallery-color-expand hook adjusts the gallery color expand. gallery"
+        >
+          <button
+            aria-label="Copy --gallery-color-expand"
+            class="js-copy-trigger sb-copy-trigger"
+            data-usage="var(--gallery-color-expand)"
+            type="button"
+          >
+            <code
+              class="sb-custom-property-name"
+            >
+              --gallery-color-expand
+            </code>
+          </button>
+          <strong>
+            Hook
+          </strong>
+          <p>
+            Adjusts the gallery color expand.
+          </p>
+          <code>
+            var(--clr-link)
+          </code>
+          <p>
+            Used by gallery.
+          </p>
+        </li>
+        <li
+          class="sb-token-card"
           data-token-keywords="--grid-spacing hook adjusts the grid spacing. footer grid text-with-media"
         >
           <button
@@ -15917,7 +16004,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
         </li>
         <li
           class="sb-token-card"
-          data-token-keywords="--offcanvas-modal-width hook adjusts the offcanvas modal width. gallery offcanvas"
+          data-token-keywords="--offcanvas-modal-width hook adjusts the offcanvas modal width. offcanvas"
         >
           <button
             aria-label="Copy --offcanvas-modal-width"
@@ -15937,20 +16024,11 @@ exports[`Base/Token Reference TokenReference 1`] = `
           <p>
             Adjusts the offcanvas modal width.
           </p>
-          <ul>
-            <li>
-              <code>
-                var(--content-width-wide, 80rem)
-              </code>
-            </li>
-            <li>
-              <code>
-                48rem
-              </code>
-            </li>
-          </ul>
+          <code>
+            48rem
+          </code>
           <p>
-            Used by gallery, offcanvas.
+            Used by offcanvas.
           </p>
         </li>
         <li

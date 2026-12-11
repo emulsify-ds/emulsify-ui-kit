@@ -28,7 +28,8 @@
     "link-group",
     "detail-list",
     "resource-list",
-    "process-list"
+    "process-list",
+    "gallery"
   ],
   "legacyHooks": {
     "--accordion-rule-color": "Names the rule between accordion items rather than a single border property.",

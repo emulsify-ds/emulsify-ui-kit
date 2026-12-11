@@ -5457,7 +5457,14 @@
           ]
         },
         "customProperties": {
-          "--offcanvas-modal-width": "var(--content-width-wide, 80rem)"
+          "--gallery-background-color-expand": "var(--clr-background)",
+          "--gallery-border-radius-expand": "var(--r-sm)",
+          "--gallery-color-expand": "var(--clr-link)"
+        },
+        "customPropertyLayers": {
+          "--gallery-background-color-expand": "skin",
+          "--gallery-border-radius-expand": "skin",
+          "--gallery-color-expand": "skin"
         },
         "hooks": [
           "js-gallery"

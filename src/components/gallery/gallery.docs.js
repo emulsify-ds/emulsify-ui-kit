@@ -35,7 +35,7 @@ Gallery places its optional heading and introduction in a Container. Its Grid ho
 
 ## Variants
 
-Set \`gallery__columns\` to the maximum number of columns. The image ratio controls thumbnail cropping. The image in the modal keeps its original proportions.
+Set \`gallery__columns\` to the maximum number of columns. The image ratio controls thumbnail cropping. The image in the modal keeps its original proportions. Set \`--offcanvas-modal-width\` on the gallery’s Offcanvas root to adjust the larger view.
 
 ## Accessibility
 
@@ -85,7 +85,9 @@ Prepare the same item maps in PHP from the media attachments and pass them to Ti
 
 ## Theming
 
-Use the section width, spacing, background, theme, and variation props to place the gallery. Set \`--offcanvas-modal-width\` locally to adjust the larger view.
+Use the section width, spacing, background, theme, and variation props to place the gallery.
+
+Without the skin, structure keeps the thumbnail crop, grid, and larger views, including the expansion icon on focus, hover, and touch.
 
 ${componentStyling('gallery')}
 
