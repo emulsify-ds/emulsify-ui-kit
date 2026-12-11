@@ -88,6 +88,8 @@ Map the event fields to list terms and values. Use the suffix slot for a rendere
 
 Rows inherit the enclosing theme when the theme props are empty. Set \`--detail-list-rule\` on the containing element to override the rule color.
 
+Structure keeps the responsive label and value layout, the compact spacing, and the linked value targets.
+
 ${componentStyling('detail-list')}
 
 ## Changes from 1.x

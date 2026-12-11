@@ -1,0 +1,77 @@
+@use '../../base' as *;
+
+$marker-lane: var(--local-process-list-marker-lane, 2rem);
+$marker-size: var(--local-process-list-marker-size, #{$marker-lane});
+$marker-offset: var(--local-process-list-marker-offset, 0px);
+
+@include structure {
+  .process-list {
+    display: grid;
+    gap: space(20);
+    overflow-wrap: anywhere;
+  }
+
+  .process-list__list:has(> .process-list__item) {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .process-list__item {
+    position: relative;
+    min-block-size: $marker-lane;
+    padding-inline-start: calc(#{$marker-lane} + #{space(16)});
+
+    &:not(:last-child) {
+      min-block-size: calc(#{$marker-lane} + #{space(24)});
+      padding-block-end: space(24);
+
+      &::before {
+        content: '';
+        position: absolute;
+        inset-block: calc(#{$marker-offset} + #{$marker-size})
+          calc(0px - #{$marker-offset});
+        inset-inline-start: calc((#{$marker-lane} - var(--bw-md)) / 2);
+        border-inline-start: var(--bw-md) solid currentColor;
+      }
+    }
+  }
+
+  .process-list__list[data-process-list-style='numbered']
+    > .process-list__item
+    > .heading {
+    // Center against the first line even when the heading wraps.
+    padding-block-start: max(0px, calc((#{$marker-size} - 1lh) / 2));
+  }
+
+  .process-list__marker {
+    position: absolute;
+    inset-block-start: $marker-offset;
+    inset-inline-start: calc((#{$marker-lane} - #{$marker-size}) / 2);
+    display: grid;
+    place-items: center;
+    box-sizing: border-box;
+    inline-size: $marker-size;
+    block-size: $marker-size;
+    border: var(--bw-md) solid currentColor;
+  }
+
+  .process-list__list[data-process-list-style='numbered']
+    > .process-list__item
+    > .process-list__marker::before {
+    content: counter(list-item);
+  }
+
+  .process-list__date {
+    display: block;
+    margin-block-end: space(4);
+  }
+
+  .process-list__item > .process-list__text {
+    margin-block-start: space(8);
+  }
+
+  :where(.process-list__text) {
+    @include formatted-text-structure;
+  }
+}

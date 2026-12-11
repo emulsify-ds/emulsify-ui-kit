@@ -32,6 +32,8 @@ Logo's header and footer variants now honor `--logo-max-width` inherited from an
 
 Banner's `--container-texture-color`, Announcement's `--announcement-accent`, and Tags' `--tags-accent` now honor values inherited from an ancestor. Check the tint and contrast where your theme sets these on a broad wrapper. A custom color supplied in an individual tag's data still takes precedence.
 
+Audio Player's `--audio-player-control-color`, `--audio-player-progress-color`, and `--audio-player-waveform-color` and Slider's `--slider-gap` now also honor inherited values. Scope existing overrides to the players and sliders they should affect.
+
 ### Storybook
 
 Emulsify Core 4.6.0 applies the project preview's named annotations automatically. If you added your project's `preview.js` to `previewAnnotations` in `extendConfig`, remove that registration so its decorators run once. Keep the exports in `preview.js`. [Core 4.6.0 release notes](https://github.com/emulsify-ds/emulsify-core/blob/v4.6.0/docs/releases/4.6.0.md)

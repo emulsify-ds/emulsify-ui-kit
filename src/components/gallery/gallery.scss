@@ -1,27 +1,4 @@
-@use '../../base' as *;
-@use 'gallery-grid';
-
-@include structure {
-  .gallery__heading,
-  .gallery__text {
-    margin-block: 0 space(16);
-  }
-
-  .gallery {
-    --gallery-image-ratio: 4 / 3;
-
-    min-inline-size: 0;
-
-    &[data-gallery-image-ratio='1:1'] {
-      --gallery-image-ratio: 1;
-    }
-
-    &[data-gallery-image-ratio='16:9'] {
-      --gallery-image-ratio: 16 / 9;
-    }
-
-    &[data-gallery-image-ratio='original'] {
-      --gallery-image-ratio: auto;
-    }
-  }
-}
+@use 'gallery-structure';
+@use 'gallery-grid-structure';
+@use 'gallery-skin';
+@use 'gallery-grid-skin';

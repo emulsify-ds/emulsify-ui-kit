@@ -294,20 +294,19 @@ test('resolves local theme colors again and redraws each mounted waveform', asyn
   document.body.append(theme);
   theme.append(root);
   theme.dataset.componentTheme = 'cast-iron light';
+  const waveform =
+    'var(--audio-player-waveform-color, var(--local-audio-player-waveform-color, currentColor))';
+  const progress =
+    'var(--audio-player-progress-color, var(--local-audio-player-progress-color, currentColor))';
   jest.spyOn(window, 'getComputedStyle').mockImplementation((probe) => {
     const dark =
       probe.parentElement.parentElement === theme &&
       theme.dataset.componentTheme === 'cast-iron dark';
-    return {
-      color:
-        probe.style.color === 'var(--audio-player-waveform-color)'
-          ? dark
-            ? 'white'
-            : 'gray'
-          : dark
-            ? 'silver'
-            : 'black',
+    const colors = {
+      [waveform]: dark ? 'white' : 'gray',
+      [progress]: dark ? 'silver' : 'black',
     };
+    return { color: colors[probe.style.color] };
   });
 
   behavior.attach(root);

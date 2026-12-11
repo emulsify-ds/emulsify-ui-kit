@@ -92,6 +92,8 @@ Add the same focusable destination before Header in the Timber layout. To pair t
 
 The link uses inherited role colors and the Base focus style.
 
+Structure keeps the return link sticky and keyboard-reachable after scrolling, with a 48 CSS pixel target and a dismissible label.
+
 ${componentStyling('back-to-top')}
 
 ## Changes from 1.x

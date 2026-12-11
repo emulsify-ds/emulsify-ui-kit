@@ -1,0 +1,24 @@
+// emulsify-skin: The Emulsify UI Kit design for Link Group. npm run skin:remove replaces this file with an empty one.
+
+@use '../../base' as *;
+
+@include skin {
+  [data-link-group-display='boxes'] .link-group__link.cta {
+    @include layer-surface(var(--link-group-box-background, var(--clr-layer)));
+
+    padding: var(--link-group-padding, #{space(16)} #{space(24)});
+    border: var(--bw-sm) solid var(--link-group-border-color, var(--clr-border));
+    border-inline-start: space(4) solid
+      var(--link-group-border-inline-start-color, var(--clr-link));
+    border-radius: var(--link-group-border-radius, var(--r-sm));
+    font-weight: font-weight('primary-bold');
+
+    &:where(a[href]):is(:hover, :focus-visible) {
+      background-color: color-mix(
+        in srgb,
+        var(--clr-link) 8%,
+        var(--link-group-box-background, var(--clr-layer))
+      );
+    }
+  }
+}

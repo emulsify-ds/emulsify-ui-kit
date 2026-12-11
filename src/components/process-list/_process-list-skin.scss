@@ -1,0 +1,66 @@
+// emulsify-skin: The Emulsify UI Kit design for Process List. npm run skin:remove replaces this file with an empty one.
+
+@use '../../base' as *;
+
+@include skin {
+  .process-list__list:has(> .process-list__item) {
+    --local-process-list-marker-lane: #{space(32)};
+    --local-process-list-marker-size: var(--local-process-list-marker-lane);
+    --local-process-list-marker-offset: 0px;
+
+    @include slide-in('bottom', 4);
+  }
+
+  .process-list__list[data-process-list-style='timeline'] {
+    --local-process-list-marker-size: #{space(16)};
+    --local-process-list-marker-offset: #{space(4)};
+  }
+
+  .process-list__item:not(:last-child)::before {
+    @include transition((inset-block-start, inset-block-end));
+
+    border-inline-start-color: var(
+      --process-list-border-inline-start-color,
+      var(--clr-border)
+    );
+  }
+
+  .process-list__marker {
+    @include transition(
+      (
+        background-color,
+        inset-block-start,
+        inset-inline-start,
+        inline-size,
+        block-size
+      )
+    );
+
+    border-radius: 50%;
+    font-size: font-size('small');
+    font-weight: font-weight('primary-bold');
+    font-variant-numeric: tabular-nums;
+    line-height: 1;
+    color: var(--process-list-color-marker, var(--clr-link));
+
+    @media (forced-colors: active) {
+      color: CanvasText;
+    }
+  }
+
+  .process-list__list[data-process-list-style='timeline']
+    > .process-list__item
+    > .process-list__marker {
+    background-color: currentColor;
+  }
+
+  .process-list__date {
+    font-size: font-size('small');
+    line-height: space(24);
+    color: var(--clr-body);
+  }
+
+  :where(.process-list__text) {
+    @include formatted-text($include-structure: false);
+  }
+}

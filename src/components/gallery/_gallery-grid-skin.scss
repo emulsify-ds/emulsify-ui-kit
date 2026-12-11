@@ -1,0 +1,31 @@
+// emulsify-skin: The Emulsify UI Kit design for Gallery. npm run skin:remove replaces this file with an empty one.
+
+@use '../../base' as *;
+
+@include skin {
+  .gallery__thumbnail {
+    img {
+      @include transition((filter, scale));
+    }
+
+    .offcanvas__trigger:is(:hover, :focus-visible) & img {
+      filter: brightness(0.78);
+
+      @include motion-safe {
+        scale: 1.04;
+      }
+    }
+  }
+
+  .gallery__expand {
+    @include fade;
+
+    border-radius: var(--gallery-border-radius-expand, var(--r-sm));
+    color: var(--gallery-color-expand, var(--clr-link));
+    color-scheme: var(--clr-scheme);
+    background-color: var(
+      --gallery-background-color-expand,
+      var(--clr-background)
+    );
+  }
+}

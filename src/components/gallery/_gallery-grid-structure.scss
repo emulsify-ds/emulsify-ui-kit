@@ -32,8 +32,6 @@
     aspect-ratio: var(--gallery-image-ratio);
 
     img {
-      @include transition((filter, scale));
-
       block-size: 100%;
       object-fit: cover;
     }
@@ -41,20 +39,10 @@
     [data-gallery-image-ratio='original'] & img {
       block-size: auto;
     }
-
-    .offcanvas__trigger:is(:hover, :focus-visible) & img {
-      filter: brightness(0.78);
-
-      @include motion-safe {
-        scale: 1.04;
-      }
-    }
   }
 
   .gallery__expand {
     --icon-size: #{space(20)};
-
-    @include fade;
 
     position: absolute;
     inset-block-end: space(8);
@@ -63,11 +51,9 @@
     place-items: center;
     inline-size: space(40);
     block-size: space(40);
-    border-radius: var(--r-sm);
-    color: var(--clr-link);
-    color-scheme: var(--clr-scheme);
+    color: ButtonText;
     opacity: 0;
-    background-color: var(--clr-background);
+    background-color: ButtonFace;
 
     .offcanvas__trigger:is(:hover, :focus-visible) & {
       opacity: 1;

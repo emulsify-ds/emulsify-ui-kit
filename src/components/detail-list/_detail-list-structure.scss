@@ -1,0 +1,7 @@
+@use '../../base' as *;
+
+@include structure {
+  .detail-list__suffix {
+    margin-block-start: space(24);
+  }
+}

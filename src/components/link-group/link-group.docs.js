@@ -94,6 +94,8 @@ Map a link field or menu selection to label and URL pairs. The slot accepts comp
 
 The container forwards width, alignment, spacing, anchor, and theme. A button group with its background enabled uses the shared contained style. Boxes use the current raised surface role. Set \`--link-group-box-background\` on the list wrapper to override that fill and check the resulting contrast.
 
+Structure keeps the wrapping button layout, responsive box grid, and CTA targets and focus indicators.
+
 ${componentStyling('link-group')}
 
 ## Changes from 1.x

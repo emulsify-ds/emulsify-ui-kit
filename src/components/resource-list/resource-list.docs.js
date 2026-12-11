@@ -84,6 +84,8 @@ Map each media or link field to a resource record with at least title and URL.
 
 The section inherits its surrounding theme by default. Supply the shared theme props to choose a named theme and its light or dark variation. The Base stylesheet provides link underline and focus styles.
 
+Structure keeps the list and metadata layout, wraps long titles and metadata, and preserves the link target size.
+
 ${componentStyling('resource-list')}
 
 ## Changes from 1.x

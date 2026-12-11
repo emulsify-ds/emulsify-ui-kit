@@ -1,0 +1,51 @@
+// emulsify-skin: The Emulsify UI Kit design for Slider. npm run skin:remove replaces this file with an empty one.
+
+@use '../../base' as *;
+
+@include skin {
+  .slider__heading,
+  .slider__text {
+    margin-block: 0 space(16);
+  }
+
+  .slider {
+    .slider__slider {
+      --local-slider-gap: #{space(40)};
+
+      gap: space(16) space(8);
+    }
+
+    .slider__viewport {
+      color: inherit;
+      background-color: var(
+        --slider-viewport-background,
+        var(--clr-background)
+      );
+    }
+
+    .slider__control,
+    .slider__toggle {
+      border-radius: var(--slider-border-radius-control, var(--r-sm));
+    }
+
+    .slider__pager--current-total {
+      font-variant-numeric: tabular-nums;
+    }
+
+    .slider__pager-dot {
+      border-radius: 50%;
+      color: var(--slider-color-pager-dot, var(--clr-link));
+
+      &::before {
+        border-width: var(--bw-md);
+        border-radius: 50%;
+      }
+    }
+
+    @include motion-safe {
+      .slider__viewport:not([data-slider-parking]) {
+        scroll-behavior: smooth;
+      }
+    }
+  }
+}

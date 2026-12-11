@@ -1,0 +1,15 @@
+// emulsify-skin: The Emulsify UI Kit design for Embed. npm run skin:remove replaces this file with an empty one.
+
+@use '../../base' as *;
+
+@include skin {
+  .embed__media :is(iframe, embed, object) {
+    border-radius: var(--embed-border-radius, 0);
+  }
+
+  .embed__caption {
+    margin-block-start: space(16);
+    font-size: font-size('caption');
+    color: var(--embed-color-caption, var(--clr-body));
+  }
+}

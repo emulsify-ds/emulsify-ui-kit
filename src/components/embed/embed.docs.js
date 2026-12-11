@@ -121,6 +121,8 @@ $context['iframe_html'] = wp_kses($approved_provider_html, [
 
 Set the shared container width, spacing, background, and theme props. Captions use the active body color and the caption type scale.
 
+Without the skin, structure keeps the responsive aspect ratio, full-size media, and keyboard focus indicator.
+
 ${componentStyling('embed')}
 
 ## Changes from 1.x
