@@ -1,20 +1,2 @@
-@use '../../base' as *;
-
-@include structure {
-  .summary-box {
-    @include layer-surface(var(--summary-box-background, var(--clr-layer)));
-
-    display: grid;
-    gap: space(16);
-    min-inline-size: 0;
-    padding: var(--summary-box-padding, #{space(24)});
-    border-inline-start: space(4) solid
-      var(--summary-box-border-color, var(--clr-link));
-    color: var(--clr-body);
-    overflow-wrap: anywhere;
-  }
-
-  :where(.summary-box__text) {
-    @include formatted-text;
-  }
-}
+@use 'summary-box-structure';
+@use 'summary-box-skin';

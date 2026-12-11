@@ -11812,7 +11812,14 @@
         "customProperties": {
           "--summary-box-background": "var(--clr-layer)",
           "--summary-box-border-color": "var(--clr-link)",
+          "--summary-box-gap": "#{space(16)}",
           "--summary-box-padding": "#{space(24)}"
+        },
+        "customPropertyLayers": {
+          "--summary-box-background": "skin",
+          "--summary-box-border-color": "skin",
+          "--summary-box-gap": "skin",
+          "--summary-box-padding": "skin"
         },
         "hooks": [],
         "sharedClasses": []

@@ -20,7 +20,8 @@
     "announcement",
     "stats-group",
     "tags",
-    "status"
+    "status",
+    "summary-box"
   ],
   "legacyHooks": {
     "--accordion-rule-color": "Names the rule between accordion items rather than a single border property.",

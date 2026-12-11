@@ -6250,7 +6250,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
         id="token-reference-status"
         role="status"
       >
-        291 tokens
+        292 tokens
       </p>
       <ul
         class="sb-token-grid"
@@ -16276,6 +16276,35 @@ exports[`Base/Token Reference TokenReference 1`] = `
           </p>
           <code>
             var(--clr-link)
+          </code>
+          <p>
+            Used by summary-box.
+          </p>
+        </li>
+        <li
+          class="sb-token-card"
+          data-token-keywords="--summary-box-gap hook adjusts the summary box gap. summary-box"
+        >
+          <button
+            aria-label="Copy --summary-box-gap"
+            class="js-copy-trigger sb-copy-trigger"
+            data-usage="var(--summary-box-gap)"
+            type="button"
+          >
+            <code
+              class="sb-custom-property-name"
+            >
+              --summary-box-gap
+            </code>
+          </button>
+          <strong>
+            Hook
+          </strong>
+          <p>
+            Adjusts the summary box gap.
+          </p>
+          <code>
+            #{space(16)}
           </code>
           <p>
             Used by summary-box.
