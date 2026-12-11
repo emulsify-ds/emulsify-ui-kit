@@ -1,0 +1,83 @@
+// emulsify-skin: The Emulsify UI Kit design for Navigation Base. npm run skin:remove replaces this file with an empty one.
+
+@use '../../../base' as *;
+
+$scroll-surface: var(--base-scroll-control-background, var(--clr-background));
+
+@include skin {
+  // Clear a disappearing overlay immediately when a link gains focus.
+  .base-menu__scroll-area:has(> .base-menu__scroller:focus-within)
+    > .base-menu__scroll-control {
+    transition: none;
+  }
+
+  .base-menu[data-menu-scroll-state]:not([data-menu-scroll-state='none']) {
+    > .base-menu__scroll-area > .base-menu__scroller > .base-menu__list,
+    > .base-menu__panel
+      > .base-menu__scroll-area
+      > .base-menu__scroller
+      > .base-menu__list {
+      // Match the controls' surface behind links clipped by the scrollport.
+      background-color: $scroll-surface;
+    }
+  }
+
+  .base-menu__scroll-control.cta {
+    --base-scroll-fade-direction: to right;
+
+    opacity: 0;
+    background-color: var(--cta-background-color, transparent);
+    background-image: var(
+      --base-background-image-scroll-control,
+      linear-gradient(
+        var(--base-scroll-fade-direction),
+        $scroll-surface space(32),
+        transparent
+      )
+    );
+    transition: none;
+
+    &[data-menu-scroll='next'] {
+      --base-scroll-fade-direction: to left;
+    }
+
+    [data-menu-scroll-direction='rtl'] > & {
+      --base-scroll-fade-direction: to left;
+
+      &[data-menu-scroll='next'] {
+        --base-scroll-fade-direction: to right;
+      }
+    }
+
+    .cta__icon {
+      fill: currentColor;
+    }
+
+    &:focus {
+      opacity: 1;
+    }
+
+    @include motion-safe {
+      @include transition((opacity, visibility));
+    }
+
+    @media (forced-colors: active) {
+      color: ButtonText;
+      background: ButtonFace;
+    }
+  }
+
+  @each $side, $direction in (start: previous, end: next) {
+    .base-menu:is(
+      [data-menu-scroll-state='#{$side}'],
+      [data-menu-scroll-state='both']
+    ) {
+      > .base-menu__scroll-area,
+      > .base-menu__panel > .base-menu__scroll-area {
+        > .base-menu__scroll-control[data-menu-scroll='#{$direction}'] {
+          opacity: 1;
+        }
+      }
+    }
+  }
+}

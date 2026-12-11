@@ -1,0 +1,19 @@
+// emulsify-skin: The Emulsify UI Kit design for Social Navigation. npm run skin:remove replaces this file with an empty one.
+
+@use '../../../base' as *;
+
+@include skin {
+  .social-nav__link {
+    padding: space(8);
+    border-radius: var(--social-border-radius, var(--r-sm));
+    color: var(--social-color, var(--clr-link));
+
+    &:hover {
+      color: var(--social-color-hover, var(--clr-link-hover));
+      background: var(
+        --social-background-hover,
+        color-mix(in srgb, var(--clr-link) 12%, var(--clr-background))
+      );
+    }
+  }
+}

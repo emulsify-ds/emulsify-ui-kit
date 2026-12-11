@@ -127,6 +127,8 @@ Use the current section’s Timber menu subtree. Follow Base Navigation’s Timb
 
 Section Navigation inherits the surrounding theme. Place it within a themed Container to change the palette. Indentation and guide lines of different widths form an open rail, and a soft highlight and contrasting start bar mark the current page.
 
+Structure keeps the tree layout, rail widths, current-page marker, and disclosure targets.
+
 ${componentStyling('section')}
 
 ## Changes from 1.x

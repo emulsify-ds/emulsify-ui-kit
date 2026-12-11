@@ -1,0 +1,106 @@
+// emulsify-skin: The Emulsify UI Kit design for Section Navigation. npm run skin:remove replaces this file with an empty one.
+
+@use '../../../base' as *;
+
+@include skin {
+  .section {
+    color: var(--clr-body);
+  }
+
+  .section__heading {
+    border-block-end: var(--bw-sm) solid
+      color-mix(in srgb, var(--clr-border) 45%, transparent);
+
+    > a {
+      color: var(--clr-heading);
+      text-decoration-color: color-mix(in srgb, currentColor 45%, transparent);
+
+      &:where(:hover, :focus-visible) {
+        color: var(--clr-link-hover);
+        text-decoration-color: currentColor;
+      }
+    }
+  }
+
+  .section__menu-list:not(.section__menu-list--level-0) {
+    border-inline-start-color: color-mix(
+      in srgb,
+      var(--clr-border) 45%,
+      transparent
+    );
+  }
+
+  .section__item--active-trail > .section__menu-list {
+    border-inline-start-color: color-mix(
+      in srgb,
+      var(--clr-link) 72%,
+      transparent
+    );
+  }
+
+  .section__item-label {
+    border-radius: var(--r-sm);
+
+    &:has(> [aria-current='page']) {
+      background-color: var(
+        --section-background-color-current,
+        color-mix(in srgb, var(--clr-link) 10%, var(--clr-background))
+      );
+    }
+  }
+
+  .section__link,
+  .section__placeholder {
+    border-radius: var(--r-sm);
+
+    &[aria-current='page'] {
+      border-inline-start-color: var(
+        --section-border-inline-start-color-current,
+        var(--clr-link)
+      );
+      font-weight: font-weight('primary-bold');
+      color: var(--clr-heading);
+    }
+  }
+
+  .section__link {
+    @include transition((color, background-color, text-decoration-thickness));
+
+    color: var(--clr-link);
+    text-decoration: none;
+
+    &:where(:hover, :focus-visible) {
+      color: var(--clr-link-hover);
+      text-decoration: underline;
+      background-color: color-mix(in srgb, var(--clr-link) 6%, transparent);
+    }
+  }
+
+  .section__toggle.cta {
+    @include transition((color, background-color, border-color));
+
+    border-radius: var(--r-sm);
+    color: var(--clr-link);
+
+    &:where(:hover, :focus-visible) {
+      color: var(--clr-link-hover);
+      background-color: color-mix(in srgb, var(--clr-link) 8%, transparent);
+    }
+
+    &[data-menu-toggle='root'] {
+      border-block-end: var(--bw-sm) solid var(--clr-border);
+      font-weight: font-weight('primary-bold');
+    }
+
+    &[data-menu-toggle='submenu'] .cta__icon {
+      @include transition(rotate);
+    }
+  }
+
+  @media (forced-colors: active) {
+    .section
+      :where(.section__link, .section__placeholder)[aria-current='page'] {
+      border-inline-start-color: Highlight;
+    }
+  }
+}

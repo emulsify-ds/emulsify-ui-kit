@@ -6250,7 +6250,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
         id="token-reference-status"
         role="status"
       >
-        329 tokens
+        361 tokens
       </p>
       <ul
         class="sb-token-grid"
@@ -14369,6 +14369,35 @@ exports[`Base/Token Reference TokenReference 1`] = `
         </li>
         <li
           class="sb-token-card"
+          data-token-keywords="--base-background-image-scroll-control hook adjusts the base background image scroll control. base"
+        >
+          <button
+            aria-label="Copy --base-background-image-scroll-control"
+            class="js-copy-trigger sb-copy-trigger"
+            data-usage="var(--base-background-image-scroll-control)"
+            type="button"
+          >
+            <code
+              class="sb-custom-property-name"
+            >
+              --base-background-image-scroll-control
+            </code>
+          </button>
+          <strong>
+            Hook
+          </strong>
+          <p>
+            Adjusts the base background image scroll control.
+          </p>
+          <code>
+            linear-gradient(var(--base-scroll-fade-direction), $scroll-surface space(32), transparent)
+          </code>
+          <p>
+            Used by base.
+          </p>
+        </li>
+        <li
+          class="sb-token-card"
           data-token-keywords="--base-menu-toggle-background hook adjusts the base menu toggle background. main"
         >
           <button
@@ -14423,6 +14452,93 @@ exports[`Base/Token Reference TokenReference 1`] = `
           </code>
           <p>
             Used by base, jump-menu.
+          </p>
+        </li>
+        <li
+          class="sb-token-card"
+          data-token-keywords="--breadcrumbs-color hook adjusts the breadcrumbs color. breadcrumbs"
+        >
+          <button
+            aria-label="Copy --breadcrumbs-color"
+            class="js-copy-trigger sb-copy-trigger"
+            data-usage="var(--breadcrumbs-color)"
+            type="button"
+          >
+            <code
+              class="sb-custom-property-name"
+            >
+              --breadcrumbs-color
+            </code>
+          </button>
+          <strong>
+            Hook
+          </strong>
+          <p>
+            Adjusts the breadcrumbs color.
+          </p>
+          <code>
+            var(--clr-body)
+          </code>
+          <p>
+            Used by breadcrumbs.
+          </p>
+        </li>
+        <li
+          class="sb-token-card"
+          data-token-keywords="--breadcrumbs-font-weight-current hook adjusts the breadcrumbs font weight current. breadcrumbs"
+        >
+          <button
+            aria-label="Copy --breadcrumbs-font-weight-current"
+            class="js-copy-trigger sb-copy-trigger"
+            data-usage="var(--breadcrumbs-font-weight-current)"
+            type="button"
+          >
+            <code
+              class="sb-custom-property-name"
+            >
+              --breadcrumbs-font-weight-current
+            </code>
+          </button>
+          <strong>
+            Hook
+          </strong>
+          <p>
+            Adjusts the breadcrumbs font weight current.
+          </p>
+          <code>
+            #{font-weight('primary-bold')}
+          </code>
+          <p>
+            Used by breadcrumbs.
+          </p>
+        </li>
+        <li
+          class="sb-token-card"
+          data-token-keywords="--breadcrumbs-gap hook adjusts the breadcrumbs gap. breadcrumbs"
+        >
+          <button
+            aria-label="Copy --breadcrumbs-gap"
+            class="js-copy-trigger sb-copy-trigger"
+            data-usage="var(--breadcrumbs-gap)"
+            type="button"
+          >
+            <code
+              class="sb-custom-property-name"
+            >
+              --breadcrumbs-gap
+            </code>
+          </button>
+          <strong>
+            Hook
+          </strong>
+          <p>
+            Adjusts the breadcrumbs gap.
+          </p>
+          <code>
+            #{space(8)}
+          </code>
+          <p>
+            Used by breadcrumbs.
           </p>
         </li>
         <li
@@ -14985,7 +15101,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
         </li>
         <li
           class="sb-token-card"
-          data-token-keywords="--cta-background-color hook adjusts the cta background color. cta"
+          data-token-keywords="--cta-background-color hook adjusts the cta background color. base cta"
         >
           <button
             aria-label="Copy --cta-background-color"
@@ -15018,7 +15134,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
             </li>
           </ul>
           <p>
-            Used by cta.
+            Used by base, cta.
           </p>
         </li>
         <li
@@ -15865,6 +15981,35 @@ exports[`Base/Token Reference TokenReference 1`] = `
         </li>
         <li
           class="sb-token-card"
+          data-token-keywords="--jump-menu-background-color hook adjusts the jump menu background color. jump-menu"
+        >
+          <button
+            aria-label="Copy --jump-menu-background-color"
+            class="js-copy-trigger sb-copy-trigger"
+            data-usage="var(--jump-menu-background-color)"
+            type="button"
+          >
+            <code
+              class="sb-custom-property-name"
+            >
+              --jump-menu-background-color
+            </code>
+          </button>
+          <strong>
+            Hook
+          </strong>
+          <p>
+            Adjusts the jump menu background color.
+          </p>
+          <code>
+            var(--clr-background)
+          </code>
+          <p>
+            Used by jump-menu.
+          </p>
+        </li>
+        <li
+          class="sb-token-card"
           data-token-keywords="--jump-menu-bar-block-size hook adjusts the jump menu bar block size. jump-menu"
         >
           <button
@@ -15923,6 +16068,93 @@ exports[`Base/Token Reference TokenReference 1`] = `
         </li>
         <li
           class="sb-token-card"
+          data-token-keywords="--jump-menu-border-block-end-color-current hook adjusts the jump menu border block end color current. jump-menu"
+        >
+          <button
+            aria-label="Copy --jump-menu-border-block-end-color-current"
+            class="js-copy-trigger sb-copy-trigger"
+            data-usage="var(--jump-menu-border-block-end-color-current)"
+            type="button"
+          >
+            <code
+              class="sb-custom-property-name"
+            >
+              --jump-menu-border-block-end-color-current
+            </code>
+          </button>
+          <strong>
+            Hook
+          </strong>
+          <p>
+            Adjusts the jump menu border block end color current.
+          </p>
+          <code>
+            var(--clr-link)
+          </code>
+          <p>
+            Used by jump-menu.
+          </p>
+        </li>
+        <li
+          class="sb-token-card"
+          data-token-keywords="--jump-menu-border-inline-start-color-current hook adjusts the jump menu border inline start color current. jump-menu"
+        >
+          <button
+            aria-label="Copy --jump-menu-border-inline-start-color-current"
+            class="js-copy-trigger sb-copy-trigger"
+            data-usage="var(--jump-menu-border-inline-start-color-current)"
+            type="button"
+          >
+            <code
+              class="sb-custom-property-name"
+            >
+              --jump-menu-border-inline-start-color-current
+            </code>
+          </button>
+          <strong>
+            Hook
+          </strong>
+          <p>
+            Adjusts the jump menu border inline start color current.
+          </p>
+          <code>
+            var(--clr-link)
+          </code>
+          <p>
+            Used by jump-menu.
+          </p>
+        </li>
+        <li
+          class="sb-token-card"
+          data-token-keywords="--jump-menu-color hook adjusts the jump menu color. jump-menu"
+        >
+          <button
+            aria-label="Copy --jump-menu-color"
+            class="js-copy-trigger sb-copy-trigger"
+            data-usage="var(--jump-menu-color)"
+            type="button"
+          >
+            <code
+              class="sb-custom-property-name"
+            >
+              --jump-menu-color
+            </code>
+          </button>
+          <strong>
+            Hook
+          </strong>
+          <p>
+            Adjusts the jump menu color.
+          </p>
+          <code>
+            var(--clr-body)
+          </code>
+          <p>
+            Used by jump-menu.
+          </p>
+        </li>
+        <li
+          class="sb-token-card"
           data-token-keywords="--jump-menu-sticky-top hook adjusts the jump menu sticky top. jump-menu"
         >
           <button
@@ -15962,6 +16194,305 @@ exports[`Base/Token Reference TokenReference 1`] = `
           </ul>
           <p>
             Used by jump-menu.
+          </p>
+        </li>
+        <li
+          class="sb-token-card"
+          data-token-keywords="--language-background-color hook adjusts the language background color. language"
+        >
+          <button
+            aria-label="Copy --language-background-color"
+            class="js-copy-trigger sb-copy-trigger"
+            data-usage="var(--language-background-color)"
+            type="button"
+          >
+            <code
+              class="sb-custom-property-name"
+            >
+              --language-background-color
+            </code>
+          </button>
+          <strong>
+            Hook
+          </strong>
+          <p>
+            Adjusts the language background color.
+          </p>
+          <code>
+            var(--clr-background)
+          </code>
+          <p>
+            Used by language.
+          </p>
+        </li>
+        <li
+          class="sb-token-card"
+          data-token-keywords="--language-background-color-current hook adjusts the language background color current. language"
+        >
+          <button
+            aria-label="Copy --language-background-color-current"
+            class="js-copy-trigger sb-copy-trigger"
+            data-usage="var(--language-background-color-current)"
+            type="button"
+          >
+            <code
+              class="sb-custom-property-name"
+            >
+              --language-background-color-current
+            </code>
+          </button>
+          <strong>
+            Hook
+          </strong>
+          <p>
+            Adjusts the language background color current.
+          </p>
+          <code>
+            var(--clr-link)
+          </code>
+          <p>
+            Used by language.
+          </p>
+        </li>
+        <li
+          class="sb-token-card"
+          data-token-keywords="--language-background-color-hover hook adjusts the language background color hover. language"
+        >
+          <button
+            aria-label="Copy --language-background-color-hover"
+            class="js-copy-trigger sb-copy-trigger"
+            data-usage="var(--language-background-color-hover)"
+            type="button"
+          >
+            <code
+              class="sb-custom-property-name"
+            >
+              --language-background-color-hover
+            </code>
+          </button>
+          <strong>
+            Hook
+          </strong>
+          <p>
+            Adjusts the language background color hover.
+          </p>
+          <code>
+            var(--clr-layer)
+          </code>
+          <p>
+            Used by language.
+          </p>
+        </li>
+        <li
+          class="sb-token-card"
+          data-token-keywords="--language-background-color-panel hook adjusts the language background color panel. language"
+        >
+          <button
+            aria-label="Copy --language-background-color-panel"
+            class="js-copy-trigger sb-copy-trigger"
+            data-usage="var(--language-background-color-panel)"
+            type="button"
+          >
+            <code
+              class="sb-custom-property-name"
+            >
+              --language-background-color-panel
+            </code>
+          </button>
+          <strong>
+            Hook
+          </strong>
+          <p>
+            Adjusts the language background color panel.
+          </p>
+          <code>
+            var(--clr-layer)
+          </code>
+          <p>
+            Used by language.
+          </p>
+        </li>
+        <li
+          class="sb-token-card"
+          data-token-keywords="--language-border-color hook adjusts the language border color. language"
+        >
+          <button
+            aria-label="Copy --language-border-color"
+            class="js-copy-trigger sb-copy-trigger"
+            data-usage="var(--language-border-color)"
+            type="button"
+          >
+            <code
+              class="sb-custom-property-name"
+            >
+              --language-border-color
+            </code>
+          </button>
+          <strong>
+            Hook
+          </strong>
+          <p>
+            Adjusts the language border color.
+          </p>
+          <code>
+            var(--clr-border)
+          </code>
+          <p>
+            Used by language.
+          </p>
+        </li>
+        <li
+          class="sb-token-card"
+          data-token-keywords="--language-border-color-hover hook adjusts the language border color hover. language"
+        >
+          <button
+            aria-label="Copy --language-border-color-hover"
+            class="js-copy-trigger sb-copy-trigger"
+            data-usage="var(--language-border-color-hover)"
+            type="button"
+          >
+            <code
+              class="sb-custom-property-name"
+            >
+              --language-border-color-hover
+            </code>
+          </button>
+          <strong>
+            Hook
+          </strong>
+          <p>
+            Adjusts the language border color hover.
+          </p>
+          <code>
+            var(--clr-link)
+          </code>
+          <p>
+            Used by language.
+          </p>
+        </li>
+        <li
+          class="sb-token-card"
+          data-token-keywords="--language-border-radius hook adjusts the language border radius. language"
+        >
+          <button
+            aria-label="Copy --language-border-radius"
+            class="js-copy-trigger sb-copy-trigger"
+            data-usage="var(--language-border-radius)"
+            type="button"
+          >
+            <code
+              class="sb-custom-property-name"
+            >
+              --language-border-radius
+            </code>
+          </button>
+          <strong>
+            Hook
+          </strong>
+          <p>
+            Adjusts the language border radius.
+          </p>
+          <ul>
+            <li>
+              <code>
+                100vmax
+              </code>
+            </li>
+            <li>
+              <code>
+                var(--r-sm)
+              </code>
+            </li>
+          </ul>
+          <p>
+            Used by language.
+          </p>
+        </li>
+        <li
+          class="sb-token-card"
+          data-token-keywords="--language-color hook adjusts the language color. language"
+        >
+          <button
+            aria-label="Copy --language-color"
+            class="js-copy-trigger sb-copy-trigger"
+            data-usage="var(--language-color)"
+            type="button"
+          >
+            <code
+              class="sb-custom-property-name"
+            >
+              --language-color
+            </code>
+          </button>
+          <strong>
+            Hook
+          </strong>
+          <p>
+            Adjusts the language color.
+          </p>
+          <code>
+            var(--clr-link)
+          </code>
+          <p>
+            Used by language.
+          </p>
+        </li>
+        <li
+          class="sb-token-card"
+          data-token-keywords="--language-color-current hook adjusts the language color current. language"
+        >
+          <button
+            aria-label="Copy --language-color-current"
+            class="js-copy-trigger sb-copy-trigger"
+            data-usage="var(--language-color-current)"
+            type="button"
+          >
+            <code
+              class="sb-custom-property-name"
+            >
+              --language-color-current
+            </code>
+          </button>
+          <strong>
+            Hook
+          </strong>
+          <p>
+            Adjusts the language color current.
+          </p>
+          <code>
+            var(--clr-background)
+          </code>
+          <p>
+            Used by language.
+          </p>
+        </li>
+        <li
+          class="sb-token-card"
+          data-token-keywords="--language-color-hover hook adjusts the language color hover. language"
+        >
+          <button
+            aria-label="Copy --language-color-hover"
+            class="js-copy-trigger sb-copy-trigger"
+            data-usage="var(--language-color-hover)"
+            type="button"
+          >
+            <code
+              class="sb-custom-property-name"
+            >
+              --language-color-hover
+            </code>
+          </button>
+          <strong>
+            Hook
+          </strong>
+          <p>
+            Adjusts the language color hover.
+          </p>
+          <code>
+            var(--clr-link-hover)
+          </code>
+          <p>
+            Used by language.
           </p>
         </li>
         <li
@@ -16236,6 +16767,122 @@ exports[`Base/Token Reference TokenReference 1`] = `
         </li>
         <li
           class="sb-token-card"
+          data-token-keywords="--main-border-color-panel hook adjusts the main border color panel. main"
+        >
+          <button
+            aria-label="Copy --main-border-color-panel"
+            class="js-copy-trigger sb-copy-trigger"
+            data-usage="var(--main-border-color-panel)"
+            type="button"
+          >
+            <code
+              class="sb-custom-property-name"
+            >
+              --main-border-color-panel
+            </code>
+          </button>
+          <strong>
+            Hook
+          </strong>
+          <p>
+            Adjusts the main border color panel.
+          </p>
+          <code>
+            var(--clr-border)
+          </code>
+          <p>
+            Used by main.
+          </p>
+        </li>
+        <li
+          class="sb-token-card"
+          data-token-keywords="--main-border-radius-panel hook adjusts the main border radius panel. main"
+        >
+          <button
+            aria-label="Copy --main-border-radius-panel"
+            class="js-copy-trigger sb-copy-trigger"
+            data-usage="var(--main-border-radius-panel)"
+            type="button"
+          >
+            <code
+              class="sb-custom-property-name"
+            >
+              --main-border-radius-panel
+            </code>
+          </button>
+          <strong>
+            Hook
+          </strong>
+          <p>
+            Adjusts the main border radius panel.
+          </p>
+          <code>
+            var(--r-sm)
+          </code>
+          <p>
+            Used by main.
+          </p>
+        </li>
+        <li
+          class="sb-token-card"
+          data-token-keywords="--main-color-link hook adjusts the main color link. main"
+        >
+          <button
+            aria-label="Copy --main-color-link"
+            class="js-copy-trigger sb-copy-trigger"
+            data-usage="var(--main-color-link)"
+            type="button"
+          >
+            <code
+              class="sb-custom-property-name"
+            >
+              --main-color-link
+            </code>
+          </button>
+          <strong>
+            Hook
+          </strong>
+          <p>
+            Adjusts the main color link.
+          </p>
+          <code>
+            var(--clr-link)
+          </code>
+          <p>
+            Used by main.
+          </p>
+        </li>
+        <li
+          class="sb-token-card"
+          data-token-keywords="--main-color-link-hover hook adjusts the main color link hover. main"
+        >
+          <button
+            aria-label="Copy --main-color-link-hover"
+            class="js-copy-trigger sb-copy-trigger"
+            data-usage="var(--main-color-link-hover)"
+            type="button"
+          >
+            <code
+              class="sb-custom-property-name"
+            >
+              --main-color-link-hover
+            </code>
+          </button>
+          <strong>
+            Hook
+          </strong>
+          <p>
+            Adjusts the main color link hover.
+          </p>
+          <code>
+            var(--clr-link-hover)
+          </code>
+          <p>
+            Used by main.
+          </p>
+        </li>
+        <li
+          class="sb-token-card"
           data-token-keywords="--main-nav-panel-background hook adjusts the main nav panel background. main"
         >
           <button
@@ -16493,6 +17140,122 @@ exports[`Base/Token Reference TokenReference 1`] = `
           </code>
           <p>
             Used by gallery, offcanvas.
+          </p>
+        </li>
+        <li
+          class="sb-token-card"
+          data-token-keywords="--pager-border-color-current hook adjusts the pager border color current. pager"
+        >
+          <button
+            aria-label="Copy --pager-border-color-current"
+            class="js-copy-trigger sb-copy-trigger"
+            data-usage="var(--pager-border-color-current)"
+            type="button"
+          >
+            <code
+              class="sb-custom-property-name"
+            >
+              --pager-border-color-current
+            </code>
+          </button>
+          <strong>
+            Hook
+          </strong>
+          <p>
+            Adjusts the pager border color current.
+          </p>
+          <code>
+            var(--clr-link)
+          </code>
+          <p>
+            Used by pager.
+          </p>
+        </li>
+        <li
+          class="sb-token-card"
+          data-token-keywords="--pager-border-radius hook adjusts the pager border radius. pager"
+        >
+          <button
+            aria-label="Copy --pager-border-radius"
+            class="js-copy-trigger sb-copy-trigger"
+            data-usage="var(--pager-border-radius)"
+            type="button"
+          >
+            <code
+              class="sb-custom-property-name"
+            >
+              --pager-border-radius
+            </code>
+          </button>
+          <strong>
+            Hook
+          </strong>
+          <p>
+            Adjusts the pager border radius.
+          </p>
+          <code>
+            var(--r-sm)
+          </code>
+          <p>
+            Used by pager.
+          </p>
+        </li>
+        <li
+          class="sb-token-card"
+          data-token-keywords="--pager-color hook adjusts the pager color. pager"
+        >
+          <button
+            aria-label="Copy --pager-color"
+            class="js-copy-trigger sb-copy-trigger"
+            data-usage="var(--pager-color)"
+            type="button"
+          >
+            <code
+              class="sb-custom-property-name"
+            >
+              --pager-color
+            </code>
+          </button>
+          <strong>
+            Hook
+          </strong>
+          <p>
+            Adjusts the pager color.
+          </p>
+          <code>
+            var(--clr-body)
+          </code>
+          <p>
+            Used by pager.
+          </p>
+        </li>
+        <li
+          class="sb-token-card"
+          data-token-keywords="--pager-font-weight-current hook adjusts the pager font weight current. pager"
+        >
+          <button
+            aria-label="Copy --pager-font-weight-current"
+            class="js-copy-trigger sb-copy-trigger"
+            data-usage="var(--pager-font-weight-current)"
+            type="button"
+          >
+            <code
+              class="sb-custom-property-name"
+            >
+              --pager-font-weight-current
+            </code>
+          </button>
+          <strong>
+            Hook
+          </strong>
+          <p>
+            Adjusts the pager font weight current.
+          </p>
+          <code>
+            #{font-weight('primary-bold')}
+          </code>
+          <p>
+            Used by pager.
           </p>
         </li>
         <li
@@ -16767,6 +17530,64 @@ exports[`Base/Token Reference TokenReference 1`] = `
         </li>
         <li
           class="sb-token-card"
+          data-token-keywords="--section-background-color-current hook adjusts the section background color current. section"
+        >
+          <button
+            aria-label="Copy --section-background-color-current"
+            class="js-copy-trigger sb-copy-trigger"
+            data-usage="var(--section-background-color-current)"
+            type="button"
+          >
+            <code
+              class="sb-custom-property-name"
+            >
+              --section-background-color-current
+            </code>
+          </button>
+          <strong>
+            Hook
+          </strong>
+          <p>
+            Adjusts the section background color current.
+          </p>
+          <code>
+            color-mix(in srgb, var(--clr-link) 10%, var(--clr-background))
+          </code>
+          <p>
+            Used by section.
+          </p>
+        </li>
+        <li
+          class="sb-token-card"
+          data-token-keywords="--section-border-inline-start-color-current hook adjusts the section border inline start color current. section"
+        >
+          <button
+            aria-label="Copy --section-border-inline-start-color-current"
+            class="js-copy-trigger sb-copy-trigger"
+            data-usage="var(--section-border-inline-start-color-current)"
+            type="button"
+          >
+            <code
+              class="sb-custom-property-name"
+            >
+              --section-border-inline-start-color-current
+            </code>
+          </button>
+          <strong>
+            Hook
+          </strong>
+          <p>
+            Adjusts the section border inline start color current.
+          </p>
+          <code>
+            var(--clr-link)
+          </code>
+          <p>
+            Used by section.
+          </p>
+        </li>
+        <li
+          class="sb-token-card"
           data-token-keywords="--slider-border-radius-control hook adjusts the slider border radius control. slider"
         >
           <button
@@ -16879,6 +17700,122 @@ exports[`Base/Token Reference TokenReference 1`] = `
           </code>
           <p>
             Used by slider.
+          </p>
+        </li>
+        <li
+          class="sb-token-card"
+          data-token-keywords="--social-background-hover hook adjusts the social background hover. social"
+        >
+          <button
+            aria-label="Copy --social-background-hover"
+            class="js-copy-trigger sb-copy-trigger"
+            data-usage="var(--social-background-hover)"
+            type="button"
+          >
+            <code
+              class="sb-custom-property-name"
+            >
+              --social-background-hover
+            </code>
+          </button>
+          <strong>
+            Hook
+          </strong>
+          <p>
+            Adjusts the social background hover.
+          </p>
+          <code>
+            color-mix(in srgb, var(--clr-link) 12%, var(--clr-background))
+          </code>
+          <p>
+            Used by social.
+          </p>
+        </li>
+        <li
+          class="sb-token-card"
+          data-token-keywords="--social-border-radius hook adjusts the social border radius. social"
+        >
+          <button
+            aria-label="Copy --social-border-radius"
+            class="js-copy-trigger sb-copy-trigger"
+            data-usage="var(--social-border-radius)"
+            type="button"
+          >
+            <code
+              class="sb-custom-property-name"
+            >
+              --social-border-radius
+            </code>
+          </button>
+          <strong>
+            Hook
+          </strong>
+          <p>
+            Adjusts the social border radius.
+          </p>
+          <code>
+            var(--r-sm)
+          </code>
+          <p>
+            Used by social.
+          </p>
+        </li>
+        <li
+          class="sb-token-card"
+          data-token-keywords="--social-color hook adjusts the social color. social"
+        >
+          <button
+            aria-label="Copy --social-color"
+            class="js-copy-trigger sb-copy-trigger"
+            data-usage="var(--social-color)"
+            type="button"
+          >
+            <code
+              class="sb-custom-property-name"
+            >
+              --social-color
+            </code>
+          </button>
+          <strong>
+            Hook
+          </strong>
+          <p>
+            Adjusts the social color.
+          </p>
+          <code>
+            var(--clr-link)
+          </code>
+          <p>
+            Used by social.
+          </p>
+        </li>
+        <li
+          class="sb-token-card"
+          data-token-keywords="--social-color-hover hook adjusts the social color hover. social"
+        >
+          <button
+            aria-label="Copy --social-color-hover"
+            class="js-copy-trigger sb-copy-trigger"
+            data-usage="var(--social-color-hover)"
+            type="button"
+          >
+            <code
+              class="sb-custom-property-name"
+            >
+              --social-color-hover
+            </code>
+          </button>
+          <strong>
+            Hook
+          </strong>
+          <p>
+            Adjusts the social color hover.
+          </p>
+          <code>
+            var(--clr-link-hover)
+          </code>
+          <p>
+            Used by social.
           </p>
         </li>
         <li

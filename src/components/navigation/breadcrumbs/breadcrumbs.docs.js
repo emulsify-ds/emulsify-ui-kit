@@ -94,6 +94,8 @@ Build a plain list of ancestors with text and optional URL strings. Include the 
 
 The trail inherits text, link, and focus colors from the active theme. Use a shared Container around it when the page needs a width or background.
 
+Structure keeps the trail on a single scrolling row with separators, link targets, and a plain-text current page.
+
 ${componentStyling('breadcrumbs')}
 
 ## Changes from 1.x

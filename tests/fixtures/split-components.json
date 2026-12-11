@@ -34,7 +34,15 @@
     "back-to-top",
     "tabs",
     "disclosure",
-    "offcanvas"
+    "offcanvas",
+    "base",
+    "breadcrumbs",
+    "jump-menu",
+    "language",
+    "main",
+    "pager",
+    "section",
+    "social"
   ],
   "legacyHooks": {
     "--accordion-rule-color": "Names the rule between accordion items rather than a single border property.",
@@ -73,6 +81,17 @@
     "--offcanvas-backdrop": "Established background override for the modal backdrop.",
     "--offcanvas-modal-width": "Inline-size limit for Offcanvas modal variants.",
     "--offcanvas-pane-width": "Inline-size limit for side panes.",
-    "--offcanvas-trigger-display": "Display mode adjusted by a component that contains the trigger."
+    "--offcanvas-trigger-display": "Display mode adjusted by a component that contains the trigger.",
+    "--base-scroll-control-background": "Shared surface for the overflow row and its scroll controls.",
+    "--jump-menu-bar-block-size": "Block size of the sticky bar and its reserved link row.",
+    "--jump-menu-bar-z-index": "Stacking level for the sticky bar.",
+    "--jump-menu-sticky-top": "Offset shared by the pinned bar and its scroll targets.",
+    "--base-menu-toggle-background": "Established surface shared by the Main Navigation disclosure buttons.",
+    "--main-nav-panel-background": "Established surface for a Main Navigation panel."
+  },
+  "childHooks": {
+    "jump-menu": {
+      "--base-scroll-control-background": "base"
+    }
   }
 }

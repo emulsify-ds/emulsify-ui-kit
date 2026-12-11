@@ -1,0 +1,162 @@
+@use '../../../base' as *;
+
+@include structure {
+  .language__menu-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: space(8);
+  }
+
+  .language__item {
+    min-inline-size: 0;
+    max-inline-size: 100%;
+  }
+
+  .language__link {
+    @include focus;
+
+    display: inline-flex;
+    gap: space(12);
+    align-items: center;
+    box-sizing: border-box;
+    max-inline-size: 100%;
+    min-block-size: target-size(48);
+    border: var(--bw-sm) solid currentcolor;
+  }
+
+  .language__code {
+    display: inline-grid;
+    flex: none;
+    place-items: center;
+    box-sizing: border-box;
+    min-inline-size: space(32);
+    min-block-size: target-size(24);
+  }
+
+  .language__name {
+    flex: 1 1 auto;
+    min-inline-size: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .language__link--current::after,
+  .language[data-language-display='toggle'] .language__link::after,
+  .language__toggle::after {
+    content: '';
+    flex: none;
+    inline-size: space(16);
+    block-size: space(16);
+    margin-inline-start: space(4);
+    background-color: currentcolor;
+    /* stylelint-disable emulsify/structure-skin -- The glyph masks keep the current language and disclosure direction visible in both layers. */
+    mask-repeat: no-repeat;
+    mask-position: center;
+    mask-size: contain;
+    /* stylelint-enable emulsify/structure-skin */
+
+    @media (forced-colors: active) {
+      forced-color-adjust: none;
+      background-color: LinkText;
+    }
+  }
+
+  .language__link--current::after {
+    inline-size: space(24);
+    block-size: space(24);
+
+    // stylelint-disable-next-line emulsify/structure-skin -- Keep the check mark that identifies the selected language.
+    mask-image: url('../../../../assets/icons/circle-check.svg');
+
+    @media (forced-colors: active) {
+      background-color: CanvasText;
+    }
+  }
+
+  .language[data-language-display='toggle'] .language__link::after {
+    // stylelint-disable-next-line emulsify/structure-skin -- Keep the direction indicator on the switch to another language.
+    mask-image: url('../../../../assets/icons/chevron-right.svg');
+  }
+
+  .language[data-language-display='toggle']:dir(rtl) .language__link::after {
+    rotate: 180deg;
+  }
+
+  .language[data-language-display='dropdown'] {
+    position: relative;
+    inline-size: fit-content;
+    min-inline-size: min(14rem, 100%);
+    max-inline-size: 100%;
+
+    > .language__toggle {
+      gap: space(8);
+      justify-content: space-between;
+      inline-size: 100%;
+      min-block-size: target-size(48);
+      border-width: var(--bw-sm);
+
+      &::before {
+        content: '';
+        flex: none;
+        inline-size: space(20);
+        block-size: space(20);
+        background-color: currentcolor;
+
+        // stylelint-disable-next-line emulsify/structure-skin -- The globe identifies the language switcher in place of Base's menu glyph.
+        mask: url('../../../../assets/icons/language.svg') center / contain
+          no-repeat;
+
+        @media (forced-colors: active) {
+          forced-color-adjust: none;
+          background-color: ButtonText;
+        }
+      }
+
+      // Base supplies the disclosure and a decorative glyph. Use a globe here.
+      > .cta__icon {
+        display: none;
+      }
+
+      > .cta__label {
+        flex: 1;
+        text-align: start;
+      }
+
+      &::after {
+        // stylelint-disable-next-line emulsify/structure-skin -- Keep the dropdown's open or closed direction indicator.
+        mask-image: url('../../../../assets/icons/chevron-down.svg');
+
+        @media (forced-colors: active) {
+          background-color: ButtonText;
+        }
+      }
+
+      &[aria-expanded='true']::after {
+        rotate: 180deg;
+      }
+
+      &:not([hidden]) + .language__menu-list-wrapper {
+        position: absolute;
+        z-index: 2;
+        inset-block-start: calc(100% + #{space(8)});
+        inset-inline: 0;
+      }
+    }
+
+    > .language__menu-list-wrapper {
+      // Keep panel text and its border distinct from content underneath.
+      border: var(--bw-sm) solid currentcolor;
+      color: CanvasText;
+      color-scheme: var(--clr-scheme);
+      background-color: Canvas;
+    }
+
+    .language__menu-list {
+      flex-direction: column;
+      gap: space(4);
+    }
+
+    .language__link {
+      display: flex;
+    }
+  }
+}

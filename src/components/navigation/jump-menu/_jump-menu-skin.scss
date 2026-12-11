@@ -1,0 +1,130 @@
+// emulsify-skin: The Emulsify UI Kit design for Jump Menu. npm run skin:remove replaces this file with an empty one.
+
+@use '../../../base' as *;
+
+@include skin {
+  .jump-menu {
+    color: var(--jump-menu-color, var(--clr-body));
+
+    &[data-jump-menu-layout='list'][data-jump-menu-ready='true'] {
+      background-color: var(
+        --jump-menu-background-color,
+        var(--clr-background)
+      );
+    }
+
+    @media (scripting: enabled) {
+      &[data-jump-menu-layout='list']:not([hidden], [data-jump-menu-ready]) {
+        background-color: var(
+          --jump-menu-background-color,
+          var(--clr-background)
+        );
+      }
+    }
+  }
+
+  .jump-menu__heading {
+    border-block-end: var(--bw-sm) solid
+      color-mix(in srgb, var(--clr-border) 45%, transparent);
+  }
+
+  .jump-menu__menu-list.jump-menu__menu-list--level-1 {
+    border-inline-start-color: color-mix(
+      in srgb,
+      var(--clr-border) 45%,
+      transparent
+    );
+
+    &:has([aria-current='true']) {
+      border-inline-start-color: color-mix(
+        in srgb,
+        var(--clr-link) 72%,
+        transparent
+      );
+    }
+
+    .jump-menu__link {
+      font-size: font-size('caption');
+    }
+  }
+
+  .jump-menu__link {
+    @include transition((color, background-color, text-decoration-thickness));
+
+    border-radius: var(--r-sm);
+    color: var(--clr-link);
+    text-decoration: none;
+
+    &:where(:hover, :focus-visible) {
+      color: var(--clr-link-hover);
+      text-decoration: underline;
+      background-color: color-mix(in srgb, var(--clr-link) 6%, transparent);
+    }
+
+    /* stylelint-disable-next-line selector-pseudo-class-no-unknown -- :target-current is the native scroll marker. */
+    &:is(:target-current, [aria-current='true']) {
+      border-inline-start-color: var(
+        --jump-menu-border-inline-start-color-current,
+        var(--clr-link)
+      );
+      font-weight: font-weight('primary-bold');
+      color: var(--clr-heading);
+      background-color: color-mix(
+        in srgb,
+        var(--clr-link) 10%,
+        var(--clr-background)
+      );
+
+      @media (forced-colors: active) {
+        border-inline-start-color: Highlight;
+      }
+    }
+  }
+
+  .jump-menu[data-jump-menu-layout='bar'] {
+    --base-scroll-control-background: var(
+      --jump-menu-background-color,
+      var(--clr-background)
+    );
+
+    border-block-end: var(--bw-sm) solid var(--clr-border);
+    background-color: var(
+      --base-scroll-control-background,
+      var(--clr-background)
+    );
+
+    > .jump-menu__heading {
+      @include body-s;
+
+      border: 0;
+      font-weight: font-weight('primary-bold');
+    }
+
+    .jump-menu__link {
+      /* stylelint-disable-next-line selector-pseudo-class-no-unknown -- :target-current is the native scroll marker. */
+      &:is(:target-current, [aria-current='true']) {
+        border-block-end-color: var(
+          --jump-menu-border-block-end-color-current,
+          var(--clr-link)
+        );
+
+        @media (forced-colors: active) {
+          border-block-end-color: Highlight;
+        }
+      }
+    }
+
+    @media (min-height: 32rem) {
+      &[data-jump-menu-sticky='true'] {
+        @supports (container-type: inline-size scroll-state) {
+          &::after {
+            @include transition(opacity);
+
+            box-shadow: inset 0 space(4) space(8)
+              color-mix(in srgb, var(--clr-body) 18%, transparent);
+          }
+        }
+      }
+    }
+  }
+}

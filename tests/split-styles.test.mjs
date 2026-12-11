@@ -30,7 +30,7 @@ function isHookName(name, hook) {
   );
 }
 
-function checkPartial(path, layer, style, errors) {
+function checkPartial(path, layer, style, childHooks, errors) {
   const source = read(path);
   if (layer === 'skin' && !source.startsWith('// emulsify-skin: ')) {
     errors.push(`${path} needs its skin header on line one`);
@@ -49,7 +49,9 @@ function checkPartial(path, layer, style, errors) {
 
   sheet.walkDecls((declaration) => {
     const { prop, parent } = declaration;
-    if (!Object.hasOwn(style.customProperties, prop)) return;
+    if (!Object.hasOwn(style.customProperties, prop) || childHooks.has(prop)) {
+      return;
+    }
     if (
       path.endsWith('/_container-structure.scss') &&
       /^--content-width(?:-(?:full|wide|narrow))?$/u.test(prop) &&
@@ -70,6 +72,20 @@ for (const name of pilot.components) {
     );
     assert.ok(entry, `Missing component index entry for ${name}`);
     const { path, styling } = entry;
+    const childHooks = new Set();
+    for (const [hook, owner] of Object.entries(
+      pilot.childHooks?.[name] ?? {},
+    )) {
+      const child = index.components.find((item) => item.name === owner);
+      assert.ok(
+        owner !== name &&
+          hook.startsWith(`--${owner}-`) &&
+          child &&
+          Object.hasOwn(child.styling.customProperties, hook),
+        `${name} must use a hook owned by the referenced component: ${hook}`,
+      );
+      childHooks.add(hook);
+    }
     const files = readdirSync(new URL(path + '/', root)).filter(
       (file) => file.endsWith('.scss') && !file.startsWith('sb-'),
     );
@@ -84,7 +100,7 @@ for (const name of pilot.components) {
       if (match) {
         const [, stem, layer] = match;
         parts.add(stem);
-        checkPartial(join(path, file), layer, styling, errors);
+        checkPartial(join(path, file), layer, styling, childHooks, errors);
       } else {
         const sheet = scss.parse(read(join(path, file)));
         if (
