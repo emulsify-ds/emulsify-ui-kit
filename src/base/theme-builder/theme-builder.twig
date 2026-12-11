@@ -3,52 +3,76 @@
  # come from the installed kit's token reference.
  #}
 {% macro token_field(field, initial) %}
-  <label class="sb-theme-builder__field" for="{{ field.id }}">
+  {% set theme_builder__field_attributes = { class: bem('field', [], 'sb-theme-builder'), for: field.id } %}
+  <label {{ add_attributes(theme_builder__field_attributes) }}>
     <span>{{ field.label }}</span>
-    <input id="{{ field.id }}" data-token="{{ field.name }}" autocomplete="off" spellcheck="false"
-      {{ add_attributes({'value': initial, 'placeholder': field.value, 'aria-describedby': 'theme-builder-input-status'}) }}>
+    {% set theme_builder__input_attributes = {
+      id: field.id,
+      'data-token': field.name,
+      autocomplete: 'off',
+      spellcheck: 'false',
+      value: initial,
+      placeholder: field.value,
+      'aria-describedby': 'theme-builder-input-status',
+    } %}
+    <input {{ add_attributes(theme_builder__input_attributes) }}>
   </label>
 {% endmacro %}
 {% import _self as fields %}
+{% set theme_builder__base_class = 'sb-theme-builder' %}
 
-<section class="sb-theme-builder js-theme-builder" aria-labelledby="theme-builder-heading">
-  <header class="sb-theme-builder__header">
+{% set theme_builder__attributes = { class: bem(theme_builder__base_class, [], '', ['js-theme-builder']) } %}
+<section {{ add_attributes(theme_builder__attributes) }} aria-labelledby="theme-builder-heading">
+  {% set theme_builder__header_attributes = { class: bem('header', [], theme_builder__base_class) } %}
+  <header {{ add_attributes(theme_builder__header_attributes) }}>
     <h1 id="theme-builder-heading">Theme Builder</h1>
     <p>Build a palette, preview it on components, and check contrast across every theme.</p>
   </header>
 
-  <div class="sb-theme-builder__workspace">
-    <form class="sb-theme-builder__controls" data-theme-builder-controls>
+  {% set theme_builder__workspace_attributes = { class: bem('workspace', [], theme_builder__base_class) } %}
+  <div {{ add_attributes(theme_builder__workspace_attributes) }}>
+    {% set theme_builder__controls_attributes = { class: bem('controls', [], theme_builder__base_class) } %}
+    <form {{ add_attributes(theme_builder__controls_attributes) }} data-theme-builder-controls>
       <h2>Brand Settings</h2>
-      <div class="sb-theme-builder__fields">
-        <label class="sb-theme-builder__field" for="theme-builder-preset">
+      {% set theme_builder__fields_attributes = { class: bem('fields', [], theme_builder__base_class) } %}
+      <div {{ add_attributes(theme_builder__fields_attributes) }}>
+        {% set theme_builder__field_attributes = { class: bem('field', [], theme_builder__base_class) } %}
+        <label {{ add_attributes(theme_builder__field_attributes) }} for="theme-builder-preset">
           <span>Preset</span>
           <select id="theme-builder-preset"><option>Emulsify</option></select>
         </label>
-        <label class="sb-theme-builder__field" for="theme-builder-name">
+        {% set theme_builder__field_attributes = { class: bem('field', [], theme_builder__base_class) } %}
+        <label {{ add_attributes(theme_builder__field_attributes) }} for="theme-builder-name">
           <span>Theme Name</span>
           <input id="theme-builder-name" value="Emulsify" maxlength="100" autocomplete="off" aria-describedby="theme-builder-input-status">
         </label>
       </div>
-      <p id="theme-builder-input-status" class="sb-theme-builder__input-status" data-theme-builder-input-status role="status"></p>
+      {% set theme_builder__input_status_attributes = { class: bem('input-status', [], theme_builder__base_class) } %}
+      <p id="theme-builder-input-status" {{ add_attributes(theme_builder__input_status_attributes) }} data-theme-builder-input-status role="status"></p>
 
-      <details class="sb-theme-builder__group" open>
+      {% set theme_builder__group_attributes = { class: bem('group', [], theme_builder__base_class) } %}
+      <details {{ add_attributes(theme_builder__group_attributes) }} open>
         <summary>Colors</summary>
-        <p class="sb-theme-builder__help" id="theme-builder-color-help">Enter hex, RGB, HSL, or OKLCH. Editing a seed replaces that ramp. Leave a step blank to use its generated value.</p>
-        <label class="sb-theme-builder__check" for="theme-builder-exact-seed">
+        {% set theme_builder__help_attributes = { class: bem('help', [], theme_builder__base_class) } %}
+        <p {{ add_attributes(theme_builder__help_attributes) }} id="theme-builder-color-help">Enter hex, RGB, HSL, or OKLCH. Editing a seed replaces that ramp. Leave a step blank to use its generated value.</p>
+        {% set theme_builder__check_attributes = { class: bem('check', [], theme_builder__base_class) } %}
+        <label {{ add_attributes(theme_builder__check_attributes) }} for="theme-builder-exact-seed">
           <input id="theme-builder-exact-seed" type="checkbox" checked>
           Keep each seed at its nearest step
         </label>
         {% for ramp in palettes %}
-          <div class="sb-theme-builder__ramp">
-            <label class="sb-theme-builder__field" for="theme-builder-{{ ramp.family }}-seed">
+          {% set theme_builder__ramp_attributes = { class: bem('ramp', [], theme_builder__base_class) } %}
+          <div {{ add_attributes(theme_builder__ramp_attributes) }}>
+            {% set theme_builder__field_attributes = { class: bem('field', [], theme_builder__base_class) } %}
+            <label {{ add_attributes(theme_builder__field_attributes) }} for="theme-builder-{{ ramp.family }}-seed">
               <span>{{ ramp.label }} Seed</span>
               <input id="theme-builder-{{ ramp.family }}-seed" data-seed="{{ ramp.family }}" placeholder="{{ ramp.suggestedSeed }}"
                 autocomplete="off" spellcheck="false" aria-describedby="theme-builder-color-help theme-builder-input-status">
             </label>
             <details>
               <summary>{{ ramp.label }} Steps</summary>
-              <div class="sb-theme-builder__fields">
+              {% set theme_builder__fields_attributes = { class: bem('fields', [], theme_builder__base_class) } %}
+              <div {{ add_attributes(theme_builder__fields_attributes) }}>
                 {% for field in ramp.fields %}{{ fields.token_field(field, '') }}{% endfor %}
               </div>
             </details>
@@ -56,52 +80,67 @@
         {% endfor %}
         <details>
           <summary>Status Colors</summary>
-          <div class="sb-theme-builder__fields">
+          {% set theme_builder__fields_attributes = { class: bem('fields', [], theme_builder__base_class) } %}
+          <div {{ add_attributes(theme_builder__fields_attributes) }}>
             {% for field in status %}{{ fields.token_field(field, field.value) }}{% endfor %}
           </div>
         </details>
       </details>
-      <details class="sb-theme-builder__group">
+      {% set theme_builder__group_attributes = { class: bem('group', [], theme_builder__base_class) } %}
+      <details {{ add_attributes(theme_builder__group_attributes) }}>
         <summary>Type</summary>
-        <div class="sb-theme-builder__fields">
+        {% set theme_builder__fields_attributes = { class: bem('fields', [], theme_builder__base_class) } %}
+        <div {{ add_attributes(theme_builder__fields_attributes) }}>
           {% for field in type %}{{ fields.token_field(field, field.value) }}{% endfor %}
         </div>
       </details>
-      <details class="sb-theme-builder__group">
+      {% set theme_builder__group_attributes = { class: bem('group', [], theme_builder__base_class) } %}
+      <details {{ add_attributes(theme_builder__group_attributes) }}>
         <summary>Shape and Space</summary>
-        <p class="sb-theme-builder__help" id="theme-builder-space-help">Use CSS lengths such as 1rem or 24px. Section rhythm also accepts a spacing reference such as var(--space-32).</p>
-        <div class="sb-theme-builder__fields">
-          <label class="sb-theme-builder__field" for="theme-builder-spacing-scale">
+        {% set theme_builder__help_attributes = { class: bem('help', [], theme_builder__base_class) } %}
+        <p {{ add_attributes(theme_builder__help_attributes) }} id="theme-builder-space-help">Use CSS lengths such as 1rem or 24px. Section rhythm also accepts a spacing reference such as var(--space-32).</p>
+        {% set theme_builder__fields_attributes = { class: bem('fields', [], theme_builder__base_class) } %}
+        <div {{ add_attributes(theme_builder__fields_attributes) }}>
+          {% set theme_builder__field_attributes = { class: bem('field', [], theme_builder__base_class) } %}
+          <label {{ add_attributes(theme_builder__field_attributes) }} for="theme-builder-spacing-scale">
             <span>Spacing Factor</span>
             <input id="theme-builder-spacing-scale" type="number" min="0.25" max="4" step="any" value="1" aria-describedby="theme-builder-space-help theme-builder-input-status">
           </label>
           {% for field in shape %}{{ fields.token_field(field, field.value) }}{% endfor %}
         </div>
       </details>
-      <details class="sb-theme-builder__group">
+      {% set theme_builder__group_attributes = { class: bem('group', [], theme_builder__base_class) } %}
+      <details {{ add_attributes(theme_builder__group_attributes) }}>
         <summary>Motion</summary>
-        <div class="sb-theme-builder__fields">
+        {% set theme_builder__fields_attributes = { class: bem('fields', [], theme_builder__base_class) } %}
+        <div {{ add_attributes(theme_builder__fields_attributes) }}>
           {% for field in motion %}{{ fields.token_field(field, field.value) }}{% endfor %}
         </div>
       </details>
     </form>
 
-    <section class="sb-theme-builder__preview" aria-labelledby="theme-builder-specimen-heading">
+    {% set theme_builder__preview_attributes = { class: bem('preview', [], theme_builder__base_class) } %}
+    <section {{ add_attributes(theme_builder__preview_attributes) }} aria-labelledby="theme-builder-specimen-heading">
       <h2 id="theme-builder-specimen-heading">Component Preview</h2>
-      <div class="sb-theme-builder__preview-controls">
-        <label class="sb-theme-builder__field" for="theme-builder-theme">
+      {% set theme_builder__preview_controls_attributes = { class: bem('preview-controls', [], theme_builder__base_class) } %}
+      <div {{ add_attributes(theme_builder__preview_controls_attributes) }}>
+        {% set theme_builder__field_attributes = { class: bem('field', [], theme_builder__base_class) } %}
+        <label {{ add_attributes(theme_builder__field_attributes) }} for="theme-builder-theme">
           <span>Theme</span>
           <select id="theme-builder-theme">
             {% for theme in themes %}
-              <option value="{{ theme.name }}" {{ add_attributes({selected: theme.selected}) }}>{{ theme.label }}</option>
+              {% set theme_builder__theme_option_attributes = { value: theme.name, selected: theme.selected } %}
+              <option {{ add_attributes(theme_builder__theme_option_attributes) }}>{{ theme.label }}</option>
             {% endfor %}
           </select>
         </label>
-        <label class="sb-theme-builder__field" for="theme-builder-variation">
+        {% set theme_builder__field_attributes = { class: bem('field', [], theme_builder__base_class) } %}
+        <label {{ add_attributes(theme_builder__field_attributes) }} for="theme-builder-variation">
           <span>Variation</span>
           <select id="theme-builder-variation"><option value="light">Light</option><option value="dark">Dark</option></select>
         </label>
-        <label class="sb-theme-builder__field" for="theme-builder-preview-width">
+        {% set theme_builder__field_attributes = { class: bem('field', [], theme_builder__base_class) } %}
+        <label {{ add_attributes(theme_builder__field_attributes) }} for="theme-builder-preview-width">
           <span>Preview Width</span>
           <select id="theme-builder-preview-width">
             <option value="content">Content</option>
@@ -112,22 +151,27 @@
         </label>
       </div>
       <div data-theme-builder-stage>
-        <div class="sb-theme-builder__ramps">
+        {% set theme_builder__ramps_attributes = { class: bem('ramps', [], theme_builder__base_class) } %}
+        <div {{ add_attributes(theme_builder__ramps_attributes) }}>
           {% for ramp in palettes %}
             <div>
               <span>{{ ramp.label }}</span>
-              <div class="sb-theme-builder__swatches" aria-hidden="true">
+              {% set theme_builder__swatches_attributes = { class: bem('swatches', [], theme_builder__base_class) } %}
+              <div {{ add_attributes(theme_builder__swatches_attributes) }} aria-hidden="true">
                 {% for field in ramp.fields %}
-                  <span {{ add_attributes({style: 'background-color: var(' ~ field.name ~ ')'}) }}></span>
+                  {% set theme_builder__swatch_attributes = { style: 'background-color: var(' ~ field.name ~ ')' } %}
+                  <span {{ add_attributes(theme_builder__swatch_attributes) }}></span>
                 {% endfor %}
               </div>
             </div>
           {% endfor %}
         </div>
 
-        <div class="sb-theme-builder__specimen" data-theme-builder-specimen data-preview-width="content"
+        {% set theme_builder__specimen_attributes = { class: bem('specimen', [], theme_builder__base_class) } %}
+        <div {{ add_attributes(theme_builder__specimen_attributes) }} data-theme-builder-specimen data-preview-width="content"
           data-component-theme="{{ default_scope }}">
-          <div class="sb-theme-builder__specimen-inner" id="theme-builder-specimen">
+          {% set theme_builder__specimen_inner_attributes = { class: bem('specimen-inner', [], theme_builder__base_class) } %}
+          <div {{ add_attributes(theme_builder__specimen_inner_attributes) }} id="theme-builder-specimen">
             {{ include('emulsify-ui-kit:breadcrumbs', {
               breadcrumbs__items: [{text:'Collections', url:'#theme-builder-specimen'}, {text:'Modern Craft'}],
               breadcrumbs__label: 'Collection breadcrumb',
@@ -139,6 +183,19 @@
             {{ include('emulsify-ui-kit:heading', {
               heading__content: 'Objects for Everyday Life', heading__level: 4, heading__modifiers: ['h2'],
             }, {with_context: false, ignore_missing: true}) }}
+            {% set heading_scale %}
+              {% for style in ['h1', 'h2', 'h3', 'h4', 'h5', 'h6'] %}
+                {{ include('emulsify-ui-kit:heading', {
+                  heading__content: style|upper ~ ' Style', heading__level: 4, heading__modifiers: [style],
+                }, {with_context: false, ignore_missing: true}) }}
+              {% endfor %}
+            {% endset %}
+            {% if heading_scale|trim %}
+              <details>
+                <summary>Heading Scale</summary>
+                {{ heading_scale }}
+              </details>
+            {% endif %}
             {% set intro %}
               <p>Explore how useful objects take shape, from the makers’ tools to the colors and materials they choose.</p>
             {% endset %}
@@ -146,7 +203,8 @@
               text__formatted_content: intro, text__spacing: 'none', text__width: 'full',
             }, {with_context: false, ignore_missing: true}) %}
             {% if text is empty %}{{ intro }}{% else %}{{ text }}{% endif %}
-            <div class="sb-theme-builder__actions">
+            {% set theme_builder__actions_attributes = { class: bem('actions', [], theme_builder__base_class) } %}
+            <div {{ add_attributes(theme_builder__actions_attributes) }}>
               {% for variant in ['primary', 'secondary', 'link', 'clean'] %}
                 {{ include('emulsify-ui-kit:cta', {
                   cta__text: variant|capitalize, cta__element: 'a', cta__url: '#theme-builder-samples',
@@ -188,7 +246,8 @@
               form_input__value: 'visitor@', form_input__error: 'Enter a complete email address.',
             }, {with_context: false, ignore_missing: true}) %}
             {% if email is empty %}
-              <label class="sb-theme-builder__field">Email Address
+              {% set theme_builder__field_attributes = { class: bem('field', [], theme_builder__base_class) } %}
+              <label {{ add_attributes(theme_builder__field_attributes) }}>Email Address
                 <input type="email" value="visitor@" aria-invalid="true" aria-describedby="theme-builder-specimen-email-error">
               </label>
               <p id="theme-builder-specimen-email-error">Enter a complete email address.</p>
@@ -206,7 +265,11 @@
             {% for variation in ['light', 'dark'] %}
               <div data-theme-builder-probe-scheme data-component-theme="{{ theme.name }} {{ variation }}">
                 {% for role in roles %}
-                  <span {{ add_attributes({'data-theme-builder-probe': role, 'style': 'color: var(--clr-' ~ role ~ ')'}) }}></span>
+                  {% set theme_builder__probe_attributes = {
+                    'data-theme-builder-probe': role,
+                    style: 'color: var(--clr-' ~ role ~ ')',
+                  } %}
+                  <span {{ add_attributes(theme_builder__probe_attributes) }}></span>
                 {% endfor %}
               </div>
             {% endfor %}
@@ -216,13 +279,16 @@
     </section>
   </div>
 
-  <section class="sb-theme-builder__audit" aria-labelledby="theme-builder-contrast-heading">
+  {% set theme_builder__audit_attributes = { class: bem('audit', [], theme_builder__base_class) } %}
+  <section {{ add_attributes(theme_builder__audit_attributes) }} aria-labelledby="theme-builder-contrast-heading">
     <h2 id="theme-builder-contrast-heading">Contrast</h2>
     <p role="status" data-theme-builder-contrast-status>Checking contrast…</p>
     <details>
       <summary>Contrast Matrix</summary>
-      <div class="sb-theme-builder__table-scroll" role="region" aria-label="Contrast ratios by theme and variation" tabindex="0">
-        <table class="sb-theme-builder__table">
+      {% set theme_builder__table_scroll_attributes = { class: bem('table-scroll', [], theme_builder__base_class) } %}
+      <div {{ add_attributes(theme_builder__table_scroll_attributes) }} role="region" aria-label="Contrast ratios by theme and variation" tabindex="0">
+        {% set theme_builder__table_attributes = { class: bem('table', [], theme_builder__base_class) } %}
+        <table {{ add_attributes(theme_builder__table_attributes) }}>
           <caption>WCAG contrast ratios by theme and variation</caption>
           <thead>
             <tr><th scope="col">Pair</th>
@@ -242,5 +308,34 @@
       </div>
     </details>
   </section>
-  <section class="sb-theme-builder__transfer" data-theme-builder-transfer hidden></section>
+  {% set theme_builder__transfer_attributes = { class: bem('transfer', [], theme_builder__base_class) } %}
+  <section {{ add_attributes(theme_builder__transfer_attributes) }} aria-labelledby="theme-builder-transfer-heading" data-theme-builder-transfer hidden>
+    <h2 id="theme-builder-transfer-heading">Save and Share</h2>
+    <p>Choose Custom in Storybook’s Brand toolbar to use this theme on other stories.</p>
+    {% set theme_builder__actions_attributes = { class: bem('actions', [], theme_builder__base_class) } %}
+    <div {{ add_attributes(theme_builder__actions_attributes) }}>
+      {% set theme_builder__copy_attributes = { class: bem('js-copy-trigger') } %}
+      <button type="button" {{ add_attributes(theme_builder__copy_attributes) }} data-theme-builder-action="copy-css">Copy CSS</button>
+      <button type="button" data-theme-builder-action="download-css">Download CSS</button>
+      {% set theme_builder__copy_attributes = { class: bem('js-copy-trigger') } %}
+      <button type="button" {{ add_attributes(theme_builder__copy_attributes) }} data-theme-builder-action="copy-tokens">Copy Token Overlay</button>
+      <button type="button" data-theme-builder-action="download-tokens">Download Token Overlay</button>
+    </div>
+    <details>
+      <summary>Import a Theme</summary>
+      {% set theme_builder__field_attributes = { class: bem('field', [], theme_builder__base_class) } %}
+      <label {{ add_attributes(theme_builder__field_attributes) }}>
+        Choose a Theme File
+        <input type="file" accept=".css,.json,text/css,application/json" data-theme-builder-file>
+      </label>
+      {% set theme_builder__field_attributes = { class: bem('field', [], theme_builder__base_class) } %}
+      <label {{ add_attributes(theme_builder__field_attributes) }}>
+        Paste Theme CSS or Token Overlay
+        <textarea rows="4" data-theme-builder-paste></textarea>
+      </label>
+      <button type="button" data-theme-builder-action="import">Import Theme</button>
+    </details>
+    {% set theme_builder__input_status_attributes = { class: bem('input-status', [], theme_builder__base_class) } %}
+    <p role="status" {{ add_attributes(theme_builder__input_status_attributes) }} data-theme-builder-transfer-status></p>
+  </section>
 </section>

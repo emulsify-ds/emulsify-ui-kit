@@ -48,6 +48,23 @@
     display: none;
   }
 
+  &__transfer button {
+    cursor: pointer;
+    min-inline-size: target-size(24);
+    min-block-size: target-size(24);
+    padding: space(8) space(12);
+    border: 1px solid ButtonText;
+    border-radius: space(4);
+    font: inherit;
+    color: ButtonText;
+    background-color: ButtonFace;
+  }
+
+  &__transfer details,
+  &__transfer details > * + * {
+    margin-block-start: space(8);
+  }
+
   &__workspace h2,
   &__audit h2,
   &__transfer h2 {

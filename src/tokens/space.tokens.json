@@ -1,4 +1,26 @@
 {
+  "content-width": {
+    "narrow": {
+      "$value": "{breakpoint.md}",
+      "$type": "dimension",
+      "$description": "Sets the maximum width of a narrow container."
+    },
+    "default": {
+      "$value": "{breakpoint.lg}",
+      "$type": "dimension",
+      "$description": "Sets the maximum width of a standard container."
+    },
+    "wide": {
+      "$value": "{breakpoint.xl}",
+      "$type": "dimension",
+      "$description": "Sets the maximum width of a wide container."
+    },
+    "full": {
+      "$value": "100%",
+      "$type": "dimension",
+      "$description": "Sets the width of a full container."
+    }
+  },
   "space": {
     "2": {
       "$value": "0.125rem",

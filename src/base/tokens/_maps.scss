@@ -18,6 +18,12 @@ $spacings: (
   120: 7.5rem,
   'section': 2rem,
 );
+$content-widths: (
+  'narrow': 48rem,
+  'default': 64rem,
+  'wide': 80rem,
+  'full': 100%,
+);
 $breakpoints: (
   'sm': (
     'min-width': 22.5rem,

@@ -2,6 +2,14 @@
  * @file Shares Skin and Brand controls across Storybook previews.
  */
 
+import summary from '../components/components.summary.json' with { type: 'json' };
+import tokens from '../base/tokens/tokens.json' with { type: 'json' };
+import {
+  customThemeChange,
+  exportBuilderCss,
+  readBuilderSettings,
+} from './storybook-theme-file.js';
+
 const removedRules = [];
 let observer;
 
@@ -132,6 +140,37 @@ export function createStorybookTheming(brands = {}) {
     brandItems.push({ value, title });
   }
 
+  const customItem = brandItems.find(
+    /**
+     * Finds a configured brand that uses the builder slug.
+     * @param {object} item - Brand toolbar item.
+     * @returns {boolean} Whether it conflicts with the builder slug.
+     */
+    (item) => item.value === 'custom',
+  );
+  if (customItem) {
+    // Keep a project's existing Custom brand selectable beside the draft.
+    let slug = 'custom-project';
+    while (themes.has(slug)) slug += '-project';
+    themes.set(slug, themes.get('custom'));
+    customItem.value = slug;
+    customItem.title += ' (Project)';
+  }
+  brandItems.push({ value: 'custom', title: 'Custom' });
+
+  let selectedBrand;
+
+  /** Applies the active builder draft, including an empty delta for a new draft. */
+  function applyCustomBrand() {
+    if (selectedBrand !== 'custom') return;
+    const draft = readBuilderSettings(window, tokens);
+    const fallback = draft ? undefined : themes.get('custom');
+    setPreviewBrand(
+      'custom',
+      fallback ?? exportBuilderCss(draft ?? {}, tokens, summary.version),
+    );
+  }
+
   return {
     globalTypes: {
       skin: {
@@ -169,8 +208,12 @@ export function createStorybookTheming(brands = {}) {
        * @returns {React.ReactElement} The wrapped story.
        */
       (Story, { globals: { brand, skin } }) => {
+        if (selectedBrand === undefined)
+          window.addEventListener(customThemeChange, applyCustomBrand);
+        selectedBrand = brand ?? 'emulsify';
         setPreviewSkin(skin);
-        setPreviewBrand(brand, themes.get(brand));
+        if (selectedBrand === 'custom') applyCustomBrand();
+        else setPreviewBrand(selectedBrand, themes.get(selectedBrand));
         return Story();
       },
     ],
