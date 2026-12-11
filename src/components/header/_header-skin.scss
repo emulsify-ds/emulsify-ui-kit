@@ -1,0 +1,11 @@
+// emulsify-skin: The Emulsify UI Kit design for Header. npm run skin:remove replaces this file with an empty one.
+
+@use '../../base' as *;
+
+@include skin {
+  .header {
+    border-block-end-color: var(--header-border, var(--clr-border));
+    color: var(--header-color, var(--clr-body));
+    background-color: var(--header-background, var(--clr-background));
+  }
+}

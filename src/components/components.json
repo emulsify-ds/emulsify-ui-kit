@@ -5845,7 +5845,13 @@
         },
         "customProperties": {
           "--header-background": "var(--clr-background)",
-          "--header-border": "var(--clr-border)"
+          "--header-border": "var(--clr-border)",
+          "--header-color": "var(--clr-body)"
+        },
+        "customPropertyLayers": {
+          "--header-background": "skin",
+          "--header-border": "skin",
+          "--header-color": "skin"
         },
         "hooks": [
           "js-header",

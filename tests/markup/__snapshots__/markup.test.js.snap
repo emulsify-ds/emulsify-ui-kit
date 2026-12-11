@@ -6250,7 +6250,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
         id="token-reference-status"
         role="status"
       >
-        361 tokens
+        362 tokens
       </p>
       <ul
         class="sb-token-grid"
@@ -15887,6 +15887,35 @@ exports[`Base/Token Reference TokenReference 1`] = `
           </p>
           <code>
             var(--clr-border)
+          </code>
+          <p>
+            Used by header.
+          </p>
+        </li>
+        <li
+          class="sb-token-card"
+          data-token-keywords="--header-color hook adjusts the header color. header"
+        >
+          <button
+            aria-label="Copy --header-color"
+            class="js-copy-trigger sb-copy-trigger"
+            data-usage="var(--header-color)"
+            type="button"
+          >
+            <code
+              class="sb-custom-property-name"
+            >
+              --header-color
+            </code>
+          </button>
+          <strong>
+            Hook
+          </strong>
+          <p>
+            Adjusts the header color.
+          </p>
+          <code>
+            var(--clr-body)
           </code>
           <p>
             Used by header.

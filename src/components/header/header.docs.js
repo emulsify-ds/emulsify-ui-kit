@@ -102,6 +102,8 @@ Map the site logo URL and alt text and a plain nested menu tree in the Timber co
 
 The header and dialog inherit the current theme. Use \`header__theme__variation\` to set light or dark. The header applies \`color-scheme: var(--clr-scheme)\` to match native controls to its background. Choose a \`--header-background\` that suits the current scheme. Use \`--header-border\` for the separator.
 
+Structure keeps the responsive navigation and drawer, the Search panel placement, and the skip link available at first paint.
+
 ${componentStyling('header')}
 
 ## Changes from 1.x
