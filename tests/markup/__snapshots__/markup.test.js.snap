@@ -6250,7 +6250,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
         id="token-reference-status"
         role="status"
       >
-        323 tokens
+        326 tokens
       </p>
       <ul
         class="sb-token-grid"
@@ -15316,6 +15316,93 @@ exports[`Base/Token Reference TokenReference 1`] = `
           </code>
           <p>
             Used by detail-list.
+          </p>
+        </li>
+        <li
+          class="sb-token-card"
+          data-token-keywords="--disclosure-border-color hook adjusts the disclosure border color. disclosure"
+        >
+          <button
+            aria-label="Copy --disclosure-border-color"
+            class="js-copy-trigger sb-copy-trigger"
+            data-usage="var(--disclosure-border-color)"
+            type="button"
+          >
+            <code
+              class="sb-custom-property-name"
+            >
+              --disclosure-border-color
+            </code>
+          </button>
+          <strong>
+            Hook
+          </strong>
+          <p>
+            Adjusts the disclosure border color.
+          </p>
+          <code>
+            var(--clr-border)
+          </code>
+          <p>
+            Used by disclosure.
+          </p>
+        </li>
+        <li
+          class="sb-token-card"
+          data-token-keywords="--disclosure-color hook adjusts the disclosure color. disclosure"
+        >
+          <button
+            aria-label="Copy --disclosure-color"
+            class="js-copy-trigger sb-copy-trigger"
+            data-usage="var(--disclosure-color)"
+            type="button"
+          >
+            <code
+              class="sb-custom-property-name"
+            >
+              --disclosure-color
+            </code>
+          </button>
+          <strong>
+            Hook
+          </strong>
+          <p>
+            Adjusts the disclosure color.
+          </p>
+          <code>
+            var(--clr-link)
+          </code>
+          <p>
+            Used by disclosure.
+          </p>
+        </li>
+        <li
+          class="sb-token-card"
+          data-token-keywords="--disclosure-color-hover hook adjusts the disclosure color hover. disclosure"
+        >
+          <button
+            aria-label="Copy --disclosure-color-hover"
+            class="js-copy-trigger sb-copy-trigger"
+            data-usage="var(--disclosure-color-hover)"
+            type="button"
+          >
+            <code
+              class="sb-custom-property-name"
+            >
+              --disclosure-color-hover
+            </code>
+          </button>
+          <strong>
+            Hook
+          </strong>
+          <p>
+            Adjusts the disclosure color hover.
+          </p>
+          <code>
+            var(--clr-link-hover)
+          </code>
+          <p>
+            Used by disclosure.
           </p>
         </li>
         <li

@@ -3479,7 +3479,16 @@
             "show-more"
           ]
         },
-        "customProperties": {},
+        "customProperties": {
+          "--disclosure-border-color": "var(--clr-border)",
+          "--disclosure-color": "var(--clr-link)",
+          "--disclosure-color-hover": "var(--clr-link-hover)"
+        },
+        "customPropertyLayers": {
+          "--disclosure-border-color": "skin",
+          "--disclosure-color": "skin",
+          "--disclosure-color-hover": "skin"
+        },
         "hooks": [],
         "sharedClasses": []
       }
