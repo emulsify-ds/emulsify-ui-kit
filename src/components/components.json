@@ -13518,9 +13518,24 @@
         },
         "customProperties": {
           "--grid-spacing": "#{space(40)}",
+          "--text-with-media-gap-actions": "#{space(16)}",
+          "--text-with-media-padding-spotlight": [
+            "#{space(16)}",
+            "#{space(32)}",
+            "#{space(48)}",
+            "#{space(64)}"
+          ],
           "--text-with-media-spotlight-background": "var(--clr-layer)",
           "--text-with-media-spotlight-overlap": "var(--text-with-media-panel-size)",
           "--text-with-media-spotlight-shadow": "0 #{space(8)} #{space(24)} color-mix(in srgb, var(--clr-body) 20%, transparent)"
+        },
+        "customPropertyLayers": {
+          "--grid-spacing": "structure",
+          "--text-with-media-gap-actions": "skin",
+          "--text-with-media-padding-spotlight": "structure",
+          "--text-with-media-spotlight-background": "skin",
+          "--text-with-media-spotlight-overlap": "structure",
+          "--text-with-media-spotlight-shadow": "skin"
         },
         "hooks": [],
         "sharedClasses": []

@@ -6250,7 +6250,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
         id="token-reference-status"
         role="status"
       >
-        276 tokens
+        278 tokens
       </p>
       <ul
         class="sb-token-grid"
@@ -16601,6 +16601,83 @@ exports[`Base/Token Reference TokenReference 1`] = `
           </ul>
           <p>
             Used by teaser.
+          </p>
+        </li>
+        <li
+          class="sb-token-card"
+          data-token-keywords="--text-with-media-gap-actions hook adjusts the text with media gap actions. text-with-media"
+        >
+          <button
+            aria-label="Copy --text-with-media-gap-actions"
+            class="js-copy-trigger sb-copy-trigger"
+            data-usage="var(--text-with-media-gap-actions)"
+            type="button"
+          >
+            <code
+              class="sb-custom-property-name"
+            >
+              --text-with-media-gap-actions
+            </code>
+          </button>
+          <strong>
+            Hook
+          </strong>
+          <p>
+            Adjusts the text with media gap actions.
+          </p>
+          <code>
+            #{space(16)}
+          </code>
+          <p>
+            Used by text-with-media.
+          </p>
+        </li>
+        <li
+          class="sb-token-card"
+          data-token-keywords="--text-with-media-padding-spotlight hook adjusts the text with media padding spotlight. text-with-media"
+        >
+          <button
+            aria-label="Copy --text-with-media-padding-spotlight"
+            class="js-copy-trigger sb-copy-trigger"
+            data-usage="var(--text-with-media-padding-spotlight)"
+            type="button"
+          >
+            <code
+              class="sb-custom-property-name"
+            >
+              --text-with-media-padding-spotlight
+            </code>
+          </button>
+          <strong>
+            Hook
+          </strong>
+          <p>
+            Adjusts the text with media padding spotlight.
+          </p>
+          <ul>
+            <li>
+              <code>
+                #{space(16)}
+              </code>
+            </li>
+            <li>
+              <code>
+                #{space(32)}
+              </code>
+            </li>
+            <li>
+              <code>
+                #{space(48)}
+              </code>
+            </li>
+            <li>
+              <code>
+                #{space(64)}
+              </code>
+            </li>
+          </ul>
+          <p>
+            Used by text-with-media.
           </p>
         </li>
         <li

@@ -13,7 +13,8 @@
     "video",
     "table",
     "icon",
-    "logo"
+    "logo",
+    "text-with-media"
   ],
   "legacyHooks": {
     "--accordion-rule-color": "Names the rule between accordion items rather than a single border property.",
@@ -29,6 +30,9 @@
     "--pull-quote-text-color": "Public text color override for the quote, distinct from the byline.",
     "--video-backdrop": "Public override for the surface behind video and its placeholder.",
     "--table-header-background": "Public background override for the table header.",
-    "--table-stripe-background": "Public background override for striped body rows."
+    "--table-stripe-background": "Public background override for striped body rows.",
+    "--text-with-media-spotlight-background": "Public background override for the overlapping Spotlight panel.",
+    "--text-with-media-spotlight-overlap": "Public layout distance for the overlap between Spotlight media and its panel.",
+    "--text-with-media-spotlight-shadow": "Public shadow override for the Spotlight panel."
   }
 }
