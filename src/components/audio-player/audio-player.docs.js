@@ -119,6 +119,8 @@ Set the hooks on the player to override its theme defaults.
 
 The info row uses \`--clr-body\` for the title and \`--clr-secondary\` for the artist and time. The tooltip pairs \`--clr-background\` text with \`--clr-heading\`. Focus uses \`--clr-focus\`. The native controls follow the browser's appearance, and the transcript link inherits the theme's link styles.
 
+Without the skin, structure keeps the vendor stylesheet, waveform and playback controls, keyboard focus, and native audio fallback.
+
 ${componentStyling('audio-player')}
 
 ## Changes from 1.x

@@ -23,7 +23,8 @@
     "status",
     "summary-box",
     "aside",
-    "embed"
+    "embed",
+    "audio-player"
   ],
   "legacyHooks": {
     "--accordion-rule-color": "Names the rule between accordion items rather than a single border property.",
@@ -52,6 +53,9 @@
     "--stats-group-accent": "Public accent for the statistic cards.",
     "--stats-group-metric": "Public foreground override for metric text.",
     "--tags-accent": "Existing accent used for tag tint, including individual custom colors.",
-    "--tags-foreground": "Public foreground override shared by tag text and its status icon."
+    "--tags-foreground": "Public foreground override shared by tag text and its status icon.",
+    "--audio-player-control-color": "Public foreground override for the waveform library controls.",
+    "--audio-player-progress-color": "Public canvas color override for the portion of the waveform already played.",
+    "--audio-player-waveform-color": "Public canvas color override for the unplayed portion of the waveform."
   }
 }

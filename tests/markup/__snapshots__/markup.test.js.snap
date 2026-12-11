@@ -13917,7 +13917,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
             Adjusts the audio player control color.
           </p>
           <code>
-            var(--clr-heading)
+            var(--local-audio-player-control-color)
           </code>
           <p>
             Used by audio-player.

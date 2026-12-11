@@ -1273,9 +1273,14 @@
           ]
         },
         "customProperties": {
-          "--audio-player-control-color": "var(--clr-heading)",
+          "--audio-player-control-color": "var(--local-audio-player-control-color)",
           "--audio-player-progress-color": "var(--clr-body)",
           "--audio-player-waveform-color": "color-mix(in srgb, var(--clr-body), var(--clr-background))"
+        },
+        "customPropertyLayers": {
+          "--audio-player-control-color": "skin",
+          "--audio-player-progress-color": "skin",
+          "--audio-player-waveform-color": "skin"
         },
         "hooks": [
           "js-audio-player",

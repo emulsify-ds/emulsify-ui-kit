@@ -74,9 +74,11 @@ function canvasColors(root) {
 
   // CSS variables resolve on an element in the theme scope. The canvas
   // accepts the resulting color strings, including colors from color-mix().
-  probe.style.color = 'var(--audio-player-waveform-color)';
+  probe.style.color =
+    'var(--audio-player-waveform-color, var(--local-audio-player-waveform-color, currentColor))';
   const waveformColor = window.getComputedStyle(probe).color;
-  probe.style.color = 'var(--audio-player-progress-color)';
+  probe.style.color =
+    'var(--audio-player-progress-color, var(--local-audio-player-progress-color, currentColor))';
   const progressColor = window.getComputedStyle(probe).color;
   probe.remove();
   return { waveformColor, progressColor };
