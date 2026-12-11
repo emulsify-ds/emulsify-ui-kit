@@ -11461,7 +11461,14 @@
         "customProperties": {
           "--stats-group-accent": "var(--clr-link)",
           "--stats-group-background": "var(--clr-layer)",
-          "--stats-group-metric": "var(--clr-heading)"
+          "--stats-group-metric": "var(--clr-heading)",
+          "--stats-group-padding": "#{space(24)}"
+        },
+        "customPropertyLayers": {
+          "--stats-group-accent": "skin",
+          "--stats-group-background": "skin",
+          "--stats-group-metric": "skin",
+          "--stats-group-padding": "skin"
         },
         "hooks": [],
         "sharedClasses": []

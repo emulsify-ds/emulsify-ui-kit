@@ -103,7 +103,9 @@ Map the metric, description, and optional trend from a repeater field or pass re
 
 ## Theming
 
-The section accepts the shared container props. Each item paints the current raised surface role. Customize items with \`--stats-group-background\`, \`--stats-group-accent\`, and \`--stats-group-metric\`.
+The section accepts the shared container props. Each item paints the current raised surface role. Customize items with \`--stats-group-background\`, \`--stats-group-accent\`, \`--stats-group-metric\`, and \`--stats-group-padding\`.
+
+Structure keeps the description and metric paired and the trend icon beside its text.
 
 ${componentStyling('stats-group')}
 

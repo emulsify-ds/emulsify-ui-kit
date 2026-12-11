@@ -1,0 +1,31 @@
+@use '../../base' as *;
+
+@include structure {
+  .stats-group__item {
+    display: grid;
+    align-content: start;
+    min-inline-size: 0;
+    margin: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .stats-group__metric {
+    margin: 0;
+  }
+
+  .stats-group__trend {
+    display: flex;
+    gap: space(4);
+    align-items: baseline;
+    justify-content: center;
+    margin: 0;
+  }
+
+  .stats-group__trend-icon {
+    flex: none;
+    align-self: center;
+    inline-size: 1.25em;
+    block-size: 1.25em;
+    fill: currentcolor;
+  }
+}

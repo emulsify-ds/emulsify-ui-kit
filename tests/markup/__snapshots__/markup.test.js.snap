@@ -6250,7 +6250,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
         id="token-reference-status"
         role="status"
       >
-        282 tokens
+        283 tokens
       </p>
       <ul
         class="sb-token-grid"
@@ -16044,6 +16044,35 @@ exports[`Base/Token Reference TokenReference 1`] = `
           </p>
           <code>
             var(--clr-heading)
+          </code>
+          <p>
+            Used by stats-group.
+          </p>
+        </li>
+        <li
+          class="sb-token-card"
+          data-token-keywords="--stats-group-padding hook adjusts the stats group padding. stats-group"
+        >
+          <button
+            aria-label="Copy --stats-group-padding"
+            class="js-copy-trigger sb-copy-trigger"
+            data-usage="var(--stats-group-padding)"
+            type="button"
+          >
+            <code
+              class="sb-custom-property-name"
+            >
+              --stats-group-padding
+            </code>
+          </button>
+          <strong>
+            Hook
+          </strong>
+          <p>
+            Adjusts the stats group padding.
+          </p>
+          <code>
+            #{space(24)}
           </code>
           <p>
             Used by stats-group.

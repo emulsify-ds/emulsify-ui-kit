@@ -1,0 +1,50 @@
+// emulsify-skin: The Emulsify UI Kit design for Stats Group. npm run skin:remove replaces this file with an empty one.
+
+@use '../../base' as *;
+
+@include skin {
+  .stats-group__item {
+    @include layer-surface($background-color: null);
+
+    gap: space(8);
+    padding: var(--stats-group-padding, #{space(24)});
+    border-block-start: var(--bw-lg) solid
+      var(--stats-group-accent, var(--clr-link));
+    color: var(--clr-body);
+    text-align: center;
+    background: var(--stats-group-background, var(--clr-layer));
+
+    .stats-group[data-stats-group-animate='true'] & {
+      @include slide-in(
+        'bottom',
+        8,
+        $duration: var(--stats-group-duration, var(--mo-duration))
+      );
+    }
+  }
+
+  .stats-group__metric {
+    @include typography('h1');
+
+    color: var(--stats-group-metric, var(--clr-heading));
+  }
+
+  .stats-group__trend {
+    --stats-group-trend-accent: var(--clr-body);
+
+    font-size: font-size('small');
+    color: color-mix(
+      in srgb,
+      var(--stats-group-trend-accent) 36%,
+      var(--clr-body)
+    );
+
+    &[data-stats-group-trend-status='success'] {
+      @include status-accent('success', '--stats-group-trend-accent');
+    }
+
+    &[data-stats-group-trend-status='error'] {
+      @include status-accent('error', '--stats-group-trend-accent');
+    }
+  }
+}

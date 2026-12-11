@@ -17,7 +17,8 @@
     "text-with-media",
     "callout",
     "banner",
-    "announcement"
+    "announcement",
+    "stats-group"
   ],
   "legacyHooks": {
     "--accordion-rule-color": "Names the rule between accordion items rather than a single border property.",
@@ -42,6 +43,8 @@
     "--banner-media-radius": "Public corner radius for Color Block media.",
     "--banner-panel-background": "Public background override for the copy panel.",
     "--announcement-accent": "Public status accent used for the message stripe and related accents.",
-    "--announcement-icon-color": "Public foreground override for the status icon."
+    "--announcement-icon-color": "Public foreground override for the status icon.",
+    "--stats-group-accent": "Public accent for the statistic cards.",
+    "--stats-group-metric": "Public foreground override for metric text."
   }
 }
