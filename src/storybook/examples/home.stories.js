@@ -6,6 +6,7 @@ import { renderTwig } from '@emulsify/core/storybook';
 import { createContainerThemeControls } from '../../util/storybookContainerControls.js';
 import template from './home.twig';
 import data from './home.yml';
+import { brandSnapshots } from './brand-snapshots.component.js';
 import '../../components/cta/cta.js';
 import '../../components/navigation/base/base.js';
 import '../../components/navigation/main/main.js';
@@ -16,6 +17,7 @@ import '../../components/header/header.js';
 export default {
   title: 'Examples/Home',
   parameters: {
+    percy: brandSnapshots,
     layout: 'fullscreen',
     hasPageMain: true,
     controls: { include: ['themeVariation'] },

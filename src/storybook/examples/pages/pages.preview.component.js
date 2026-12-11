@@ -9,6 +9,7 @@ import '../../../components/offcanvas/offcanvas.js';
 import '../../../components/header/header.js';
 import { createContainerThemeControls } from '../../../util/storybookContainerControls.js';
 import { loadStorybookIcons } from '../../../util/storybookIcons.js';
+import { brandSnapshots } from '../brand-snapshots.component.js';
 
 const themeControls = createContainerThemeControls({ componentName: 'Page' });
 
@@ -17,6 +18,7 @@ export const pageArgTypes = {
   themeVariation: themeControls.argTypes.themeVariation,
 };
 export const pageParameters = {
+  percy: brandSnapshots,
   layout: 'fullscreen',
   hasPageMain: true,
   controls: { include: ['themeVariation'] },
