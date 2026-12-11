@@ -5,6 +5,7 @@
 import { renderTwig } from '@emulsify/core/storybook';
 import { loadStorybookIcons } from '../../util/storybookIcons.js';
 import { initThemeBuilderTransfer } from '../../util/storybook-theme-builder-transfer.js';
+import { themeBuilderPresets } from '../../util/storybook-theme-presets.js';
 import { themeBuilderContext } from '../../util/theme-builder.js';
 import template from './theme-builder.twig';
 
@@ -45,8 +46,14 @@ export default {
 };
 
 export const ThemeBuilder = {
-  play: ({ canvasElement }) => {
+  args: { preset: null },
+  play: ({ canvasElement, args }) => {
     window.Drupal?.attachBehaviors(canvasElement);
-    initThemeBuilderTransfer(canvasElement);
+    initThemeBuilderTransfer(canvasElement, {
+      presets: themeBuilderPresets,
+      initialSettings: Object.hasOwn(themeBuilderPresets, args.preset)
+        ? themeBuilderPresets[args.preset]
+        : undefined,
+    });
   },
 };
