@@ -8779,9 +8779,22 @@
         "customProperties": {
           "--offcanvas-backdrop": "color-mix(in srgb, var(--clr-background) 45%, transparent)",
           "--offcanvas-background": "var(--clr-layer)",
-          "--offcanvas-modal-width": "48rem",
+          "--offcanvas-border-color": "var(--clr-border)",
+          "--offcanvas-border-radius": "var(--r-md)",
+          "--offcanvas-color-heading": "var(--clr-heading)",
+          "--offcanvas-modal-width": "var(--local-offcanvas-modal-width, 48rem)",
           "--offcanvas-pane-width": "22.5rem",
           "--offcanvas-trigger-display": "inline-flex"
+        },
+        "customPropertyLayers": {
+          "--offcanvas-backdrop": "skin",
+          "--offcanvas-background": "skin",
+          "--offcanvas-border-color": "skin",
+          "--offcanvas-border-radius": "skin",
+          "--offcanvas-color-heading": "skin",
+          "--offcanvas-modal-width": "structure",
+          "--offcanvas-pane-width": "structure",
+          "--offcanvas-trigger-display": "structure"
         },
         "hooks": [
           "js-offcanvas",

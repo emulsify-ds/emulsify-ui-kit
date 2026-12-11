@@ -6250,7 +6250,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
         id="token-reference-status"
         role="status"
       >
-        326 tokens
+        329 tokens
       </p>
       <ul
         class="sb-token-grid"
@@ -16323,6 +16323,93 @@ exports[`Base/Token Reference TokenReference 1`] = `
         </li>
         <li
           class="sb-token-card"
+          data-token-keywords="--offcanvas-border-color hook adjusts the offcanvas border color. offcanvas"
+        >
+          <button
+            aria-label="Copy --offcanvas-border-color"
+            class="js-copy-trigger sb-copy-trigger"
+            data-usage="var(--offcanvas-border-color)"
+            type="button"
+          >
+            <code
+              class="sb-custom-property-name"
+            >
+              --offcanvas-border-color
+            </code>
+          </button>
+          <strong>
+            Hook
+          </strong>
+          <p>
+            Adjusts the offcanvas border color.
+          </p>
+          <code>
+            var(--clr-border)
+          </code>
+          <p>
+            Used by offcanvas.
+          </p>
+        </li>
+        <li
+          class="sb-token-card"
+          data-token-keywords="--offcanvas-border-radius hook adjusts the offcanvas border radius. offcanvas"
+        >
+          <button
+            aria-label="Copy --offcanvas-border-radius"
+            class="js-copy-trigger sb-copy-trigger"
+            data-usage="var(--offcanvas-border-radius)"
+            type="button"
+          >
+            <code
+              class="sb-custom-property-name"
+            >
+              --offcanvas-border-radius
+            </code>
+          </button>
+          <strong>
+            Hook
+          </strong>
+          <p>
+            Adjusts the offcanvas border radius.
+          </p>
+          <code>
+            var(--r-md)
+          </code>
+          <p>
+            Used by offcanvas.
+          </p>
+        </li>
+        <li
+          class="sb-token-card"
+          data-token-keywords="--offcanvas-color-heading hook adjusts the offcanvas color heading. offcanvas"
+        >
+          <button
+            aria-label="Copy --offcanvas-color-heading"
+            class="js-copy-trigger sb-copy-trigger"
+            data-usage="var(--offcanvas-color-heading)"
+            type="button"
+          >
+            <code
+              class="sb-custom-property-name"
+            >
+              --offcanvas-color-heading
+            </code>
+          </button>
+          <strong>
+            Hook
+          </strong>
+          <p>
+            Adjusts the offcanvas color heading.
+          </p>
+          <code>
+            var(--clr-heading)
+          </code>
+          <p>
+            Used by offcanvas.
+          </p>
+        </li>
+        <li
+          class="sb-token-card"
           data-token-keywords="--offcanvas-modal-width hook adjusts the offcanvas modal width. offcanvas"
         >
           <button
@@ -16344,7 +16431,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
             Adjusts the offcanvas modal width.
           </p>
           <code>
-            48rem
+            var(--local-offcanvas-modal-width, 48rem)
           </code>
           <p>
             Used by offcanvas.

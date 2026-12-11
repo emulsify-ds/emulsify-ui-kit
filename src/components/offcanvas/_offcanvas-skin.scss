@@ -1,0 +1,112 @@
+// emulsify-skin: The Emulsify UI Kit design for Offcanvas. npm run skin:remove replaces this file with an empty one.
+
+@use '../../base' as *;
+
+@include skin {
+  .offcanvas__dialog {
+    --offcanvas-enter-transform: scale(0.98);
+
+    @include layer-surface(var(--offcanvas-background, var(--clr-layer)));
+
+    border-color: var(--offcanvas-border-color, var(--clr-border));
+    border-radius: var(--offcanvas-border-radius, var(--r-md));
+    color: var(--clr-body);
+
+    &:is(:modal, :popover-open)::backdrop {
+      background-color: var(
+        --offcanvas-backdrop,
+        color-mix(in srgb, var(--clr-background) 45%, transparent)
+      );
+      backdrop-filter: blur(3px);
+
+      @include motion-safe {
+        animation: offcanvas-backdrop-enter var(--mo-duration)
+          var(--mo-easing-enter);
+      }
+    }
+  }
+
+  .offcanvas[data-offcanvas-ready]
+    > .offcanvas__dialog:is([open], :popover-open) {
+    box-shadow: 0 space(8) space(24)
+      color-mix(in srgb, var(--clr-background) 40%, transparent);
+
+    @include motion-safe {
+      animation: offcanvas-enter var(--mo-duration) var(--mo-easing-enter);
+    }
+
+    // stylelint-disable-next-line order/order -- Keep the pane border and animation variants together.
+    &[data-offcanvas-type='pane'] {
+      --offcanvas-enter-transform: translateX(100%);
+
+      border-color: currentColor;
+      border-left-color: var(--offcanvas-border-color, var(--clr-border));
+      border-radius: 0;
+
+      &[data-offcanvas-direction='left'] {
+        --offcanvas-enter-transform: translateX(-100%);
+
+        border-right-color: var(--offcanvas-border-color, var(--clr-border));
+        border-left-color: currentColor;
+      }
+
+      &[data-offcanvas-direction='top'],
+      &[data-offcanvas-direction='bottom'] {
+        border-left-color: currentColor;
+      }
+
+      &[data-offcanvas-direction='top'] {
+        --offcanvas-enter-transform: translateY(-100%);
+
+        border-bottom-color: var(--offcanvas-border-color, var(--clr-border));
+      }
+
+      &[data-offcanvas-direction='bottom'] {
+        --offcanvas-enter-transform: translateY(100%);
+
+        border-top-color: var(--offcanvas-border-color, var(--clr-border));
+      }
+    }
+  }
+
+  .offcanvas__header,
+  .offcanvas__content,
+  .offcanvas__suffix {
+    padding: space(24);
+  }
+
+  .offcanvas__heading {
+    @include h2;
+
+    color: var(--offcanvas-color-heading, var(--clr-heading));
+
+    .offcanvas__dialog[data-offcanvas-type='pane'] & {
+      @include h3;
+    }
+  }
+
+  .offcanvas__close {
+    padding: space(8);
+  }
+
+  :where(.offcanvas__text) {
+    @include formatted-text($include-structure: false);
+  }
+
+  .offcanvas__suffix {
+    border-block-start-color: var(--offcanvas-border-color, var(--clr-border));
+  }
+
+  @keyframes offcanvas-enter {
+    from {
+      transform: var(--offcanvas-enter-transform);
+      opacity: 0;
+    }
+  }
+
+  @keyframes offcanvas-backdrop-enter {
+    from {
+      backdrop-filter: blur(0);
+    }
+  }
+}

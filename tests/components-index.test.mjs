@@ -235,7 +235,14 @@ test('the index describes Offcanvas and Teaser styling', () => {
     'modal',
     'pane',
   ]);
-  assert.equal(offcanvas.customProperties['--offcanvas-modal-width'], '48rem');
+  assert.equal(
+    offcanvas.customProperties['--offcanvas-modal-width'],
+    'var(--local-offcanvas-modal-width, 48rem)',
+  );
+  assert.equal(
+    offcanvas.customPropertyLayers['--offcanvas-modal-width'],
+    'structure',
+  );
   assert.equal(
     offcanvas.customProperties['--offcanvas-background'],
     'var(--clr-layer)',

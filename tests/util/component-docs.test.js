@@ -85,7 +85,7 @@ test('groups the Offcanvas selectors, defaults, and fixed hooks', () => {
     '| Data attribute | `data-offcanvas-type` | `modal`, `pane` |',
   );
   expect(markdown).toContain(
-    '| Custom property | `--offcanvas-modal-width` | `48rem`',
+    '| Structure hook | `--offcanvas-modal-width` | `var(--local-offcanvas-modal-width, 48rem)`',
   );
   expect(markdown).toContain('| Behavior hook | `.js-offcanvas__dialog` |');
   expect(markdown.indexOf('| Custom property')).toBeLessThan(
