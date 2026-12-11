@@ -15447,7 +15447,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
             Adjusts the logo max width.
           </p>
           <code>
-            100%
+            var(--local-logo-max-width, 100%)
           </code>
           <p>
             Used by logo.

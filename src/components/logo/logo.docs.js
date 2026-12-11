@@ -79,6 +79,8 @@ Prepare the custom logo URL and alternative text in the context. Use the site's 
 
 Use \`--logo-max-width\` to constrain the mark. The link focus indicator uses the active theme.
 
+Structure keeps the artwork sized within its container and the linked mark keyboard-focusable.
+
 ${componentStyling('logo')}
 
 ## Changes from 1.x

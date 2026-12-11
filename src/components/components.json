@@ -7781,7 +7781,10 @@
         ],
         "dataAttributes": {},
         "customProperties": {
-          "--logo-max-width": "100%"
+          "--logo-max-width": "var(--local-logo-max-width, 100%)"
+        },
+        "customPropertyLayers": {
+          "--logo-max-width": "structure"
         },
         "hooks": [],
         "sharedClasses": []

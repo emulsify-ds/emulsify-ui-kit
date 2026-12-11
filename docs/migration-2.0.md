@@ -28,6 +28,8 @@ The Base stylesheet retains the scoped box sizing from Core's previous build. If
 
 Component stylesheets load `_<name>-structure.scss` and `_<name>-skin.scss`. Keep loading their Sass entries as before. For Container, import `src/layout/layout.scss` if your theme previously targeted the old Container partials directly. Move layout and interaction rules into structure and put project design in the skin partial. `npm run skin:remove` replaces the Emulsify skin partials with empty partials. Find the public hooks and their layers in each component's Styling API. [Splitting a component](styling.md#splitting-a-component)
 
+Logo's header and footer variants now honor `--logo-max-width` inherited from an ancestor. If you set it on a broad wrapper, check the Logo width in both variants and scope the value to the intended area.
+
 ### Storybook
 
 Emulsify Core 4.6.0 applies the project preview's named annotations automatically. If you added your project's `preview.js` to `previewAnnotations` in `extendConfig`, remove that registration so its decorators run once. Keep the exports in `preview.js`. [Core 4.6.0 release notes](https://github.com/emulsify-ds/emulsify-core/blob/v4.6.0/docs/releases/4.6.0.md)
