@@ -1,0 +1,21 @@
+@use '../../base' as *;
+@use '../detail-list/detail-list-list' as *;
+
+@include structure {
+  .aside {
+    display: grid;
+    gap: 0.5rem;
+    min-inline-size: 0;
+    padding: 0.5rem;
+    overflow-wrap: anywhere;
+
+    // stylelint-disable-next-line order/order -- Keep generated descendant rules after the aside declarations.
+    @include detail-list-list-structure;
+  }
+
+  .aside__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: space(12);
+  }
+}

@@ -857,8 +857,16 @@
         "customProperties": {
           "--aside-background": "var(--clr-layer)",
           "--aside-border-color": "var(--clr-border)",
+          "--aside-border-radius": "var(--r-md)",
           "--aside-gap": "#{space(24)}",
           "--aside-padding": "#{space(24)}"
+        },
+        "customPropertyLayers": {
+          "--aside-background": "skin",
+          "--aside-border-color": "skin",
+          "--aside-border-radius": "skin",
+          "--aside-gap": "skin",
+          "--aside-padding": "skin"
         },
         "hooks": [],
         "sharedClasses": []

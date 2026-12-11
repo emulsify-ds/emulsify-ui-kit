@@ -6250,7 +6250,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
         id="token-reference-status"
         role="status"
       >
-        292 tokens
+        293 tokens
       </p>
       <ul
         class="sb-token-grid"
@@ -13802,6 +13802,35 @@ exports[`Base/Token Reference TokenReference 1`] = `
           </p>
           <code>
             var(--clr-border)
+          </code>
+          <p>
+            Used by aside.
+          </p>
+        </li>
+        <li
+          class="sb-token-card"
+          data-token-keywords="--aside-border-radius hook adjusts the aside border radius. aside"
+        >
+          <button
+            aria-label="Copy --aside-border-radius"
+            class="js-copy-trigger sb-copy-trigger"
+            data-usage="var(--aside-border-radius)"
+            type="button"
+          >
+            <code
+              class="sb-custom-property-name"
+            >
+              --aside-border-radius
+            </code>
+          </button>
+          <strong>
+            Hook
+          </strong>
+          <p>
+            Adjusts the aside border radius.
+          </p>
+          <code>
+            var(--r-md)
           </code>
           <p>
             Used by aside.

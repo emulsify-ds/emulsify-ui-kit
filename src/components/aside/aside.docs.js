@@ -92,7 +92,9 @@ Map a custom fields group to plain items with a label and a list of values. Use 
 
 ## Theming
 
-The panel paints the current raised surface role from the enclosing theme. Set \`--aside-background\`, \`--aside-border-color\`, \`--aside-gap\`, or \`--aside-padding\` to adjust the panel.
+The panel paints the current raised surface role from the enclosing theme. Set \`--aside-background\`, \`--aside-border-color\`, \`--aside-border-radius\`, \`--aside-gap\`, or \`--aside-padding\` to adjust the panel.
+
+Structure keeps the compact detail list aligned and wraps the actions while retaining their keyboard focus indicators.
 
 ${componentStyling('aside')}
 
