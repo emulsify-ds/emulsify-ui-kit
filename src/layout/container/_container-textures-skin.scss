@@ -17,7 +17,10 @@ $texture-url: '/assets/textures';
         position: absolute;
         z-index: -1;
         inset: 0;
-        background-color: var(--container-texture-color, var(--clr-texture));
+        background-color: var(
+          --container-texture-color,
+          var(--local-container-texture-color, var(--clr-texture))
+        );
       }
 
       // Wave tile and blueprint grid from https://github.com/emulsify-ds/emulsify-website.

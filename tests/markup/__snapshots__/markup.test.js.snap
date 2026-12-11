@@ -6250,7 +6250,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
         id="token-reference-status"
         role="status"
       >
-        280 tokens
+        281 tokens
       </p>
       <ul
         class="sb-token-grid"
@@ -14003,6 +14003,44 @@ exports[`Base/Token Reference TokenReference 1`] = `
         </li>
         <li
           class="sb-token-card"
+          data-token-keywords="--banner-padding hook adjusts the banner padding. banner"
+        >
+          <button
+            aria-label="Copy --banner-padding"
+            class="js-copy-trigger sb-copy-trigger"
+            data-usage="var(--banner-padding)"
+            type="button"
+          >
+            <code
+              class="sb-custom-property-name"
+            >
+              --banner-padding
+            </code>
+          </button>
+          <strong>
+            Hook
+          </strong>
+          <p>
+            Adjusts the banner padding.
+          </p>
+          <ul>
+            <li>
+              <code>
+                #{space(32)} #{space(12)}
+              </code>
+            </li>
+            <li>
+              <code>
+                #{space(32)} #{space(40)}
+              </code>
+            </li>
+          </ul>
+          <p>
+            Used by banner.
+          </p>
+        </li>
+        <li
+          class="sb-token-card"
           data-token-keywords="--banner-panel-background hook adjusts the banner panel background. banner"
         >
           <button
@@ -14522,7 +14560,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
             </li>
             <li>
               <code>
-                var(--clr-texture)
+                var(--local-container-texture-color, var(--clr-texture))
               </code>
             </li>
           </ul>

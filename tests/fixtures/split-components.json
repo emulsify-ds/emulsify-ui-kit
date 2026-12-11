@@ -15,7 +15,8 @@
     "icon",
     "logo",
     "text-with-media",
-    "callout"
+    "callout",
+    "banner"
   ],
   "legacyHooks": {
     "--accordion-rule-color": "Names the rule between accordion items rather than a single border property.",
@@ -35,6 +36,9 @@
     "--text-with-media-spotlight-background": "Public background override for the overlapping Spotlight panel.",
     "--text-with-media-spotlight-overlap": "Public layout distance for the overlap between Spotlight media and its panel.",
     "--text-with-media-spotlight-shadow": "Public shadow override for the Spotlight panel.",
-    "--callout-radius": "Public radius override for the Callout surface."
+    "--callout-radius": "Public radius override for the Callout surface.",
+    "--banner-media-position": "Public crop position for Banner media.",
+    "--banner-media-radius": "Public corner radius for Color Block media.",
+    "--banner-panel-background": "Public background override for the copy panel."
   }
 }

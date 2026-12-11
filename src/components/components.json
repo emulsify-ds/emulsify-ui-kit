@@ -1735,8 +1735,20 @@
           "--banner-gap": "0",
           "--banner-media-position": "center top",
           "--banner-media-radius": "var(--r-md)",
+          "--banner-padding": [
+            "#{space(32)} #{space(12)}",
+            "#{space(32)} #{space(40)}"
+          ],
           "--banner-panel-background": "var(--clr-background)",
           "--container-texture-color": "color-mix(in srgb, var(--clr-body) 12%, transparent)"
+        },
+        "customPropertyLayers": {
+          "--banner-gap": "structure",
+          "--banner-media-position": "structure",
+          "--banner-media-radius": "skin",
+          "--banner-padding": "skin",
+          "--banner-panel-background": "skin",
+          "--container-texture-color": "skin"
         },
         "hooks": [],
         "sharedClasses": []
@@ -14496,7 +14508,7 @@
             "#{space(16)}",
             "#{space(40)}"
           ],
-          "--container-texture-color": "var(--clr-texture)",
+          "--container-texture-color": "var(--local-container-texture-color, var(--clr-texture))",
           "--content-width": "#{$width-content}",
           "--content-width-full": "100%",
           "--content-width-narrow": "#{$width-narrow}",
