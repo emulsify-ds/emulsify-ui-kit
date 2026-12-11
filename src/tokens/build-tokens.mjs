@@ -233,6 +233,16 @@ function roleValue(token) {
   return name ? `var(--pal-${name})` : cssValue(token);
 }
 
+const themeRoleValues = Object.fromEntries(
+  themeNames.map((theme) => [
+    theme,
+    {
+      light: themeValues(theme, 'light', roleValue),
+      dark: themeValues(theme, 'dark', roleValue),
+    },
+  ]),
+);
+
 function colorBlock(theme, variation) {
   const inverse = variation === 'light' ? 'dark' : 'light';
   const selectors = [
@@ -247,8 +257,8 @@ function colorBlock(theme, variation) {
     `${selectors.join(',\n')} {`,
     `  --clr-scheme: ${variation};`,
     `  --clr-inverse-scheme: ${inverse};`,
-    ...customProperties('clr', themeValues(theme, variation, roleValue)),
-    ...customProperties('clr-inverse', themeValues(theme, inverse, roleValue)),
+    ...customProperties('clr', themeRoleValues[theme][variation]),
+    ...customProperties('clr-inverse', themeRoleValues[theme][inverse]),
     '}',
   ].join('\n');
 }
@@ -414,7 +424,7 @@ await Promise.all([
   ),
   writeFile(
     new URL('tokens.json', output),
-    `${JSON.stringify({ $comment: generated, colors, themes, defaultTheme, ...values, breakpoints, contentWidths, typography, reference }, null, 2)}\n`,
+    `${JSON.stringify({ $comment: generated, colors, themes, defaultTheme, themeRoleValues, ...values, breakpoints, contentWidths, typography, reference }, null, 2)}\n`,
   ),
 ]);
 if (!args.out) await writeThemeMetadata(project, themeNames, defaultTheme);

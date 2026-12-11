@@ -5,6 +5,15 @@
 const themeNamePattern = /^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$/;
 const reservedThemeNames = ['light', 'dark', 'standard', 'inverse', 'default'];
 
+/** Checks the shared syntax and reserved names for a section theme slug. */
+export function isThemeName(name) {
+  return (
+    typeof name === 'string' &&
+    themeNamePattern.test(name) &&
+    !reservedThemeNames.includes(name)
+  );
+}
+
 function isGroup(value) {
   return value !== null && typeof value === 'object' && !Array.isArray(value);
 }
@@ -69,11 +78,7 @@ export function mergeBrandOverlay(source, overlay) {
   if (!isGroup(themes))
     throw new Error('The themes override must be an object.');
   for (const name of new Set([...themeNames, ...Object.keys(themes)])) {
-    if (
-      typeof name !== 'string' ||
-      !themeNamePattern.test(name) ||
-      reservedThemeNames.includes(name)
-    ) {
+    if (!isThemeName(name)) {
       throw new Error(
         `Invalid theme name "${name}". Use a lowercase slug distinct from theme variations and aliases.`,
       );

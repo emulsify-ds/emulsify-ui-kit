@@ -4,6 +4,7 @@
 
 import { buildRamp, parseColor, toHex } from './color.js';
 import { normalizeThemeHooks } from './theme-builder-hook-values.js';
+import { normalizeSectionThemes } from './theme-builder-section-themes.js';
 
 const rampFamilies = ['brand', 'accent', 'neutral'];
 const paletteToken =
@@ -212,7 +213,15 @@ export function normalizeThemeSettings(settings, tokens) {
       throw new Error(`Unknown Theme Builder token ${token}.`);
     canonicalOverrides[token] = normalizeValue(token, value, defaults);
   }
-  const hooks = normalizeThemeHooks(settings.hooks, tokens);
+  const sectionThemes = normalizeSectionThemes(settings.sectionThemes, tokens);
+  const themeNames = [];
+  for (const { name: themeName } of sectionThemes ?? [])
+    themeNames.push(themeName);
+  const hooks = normalizeThemeHooks(
+    settings.hooks,
+    tokens,
+    sectionThemes ? themeNames : undefined,
+  );
   return {
     name: name.trim(),
     seeds: canonicalSeeds,
@@ -220,6 +229,7 @@ export function normalizeThemeSettings(settings, tokens) {
     spacingScale,
     overrides: canonicalOverrides,
     ...(hooks && { hooks }),
+    ...(sectionThemes && { sectionThemes }),
   };
 }
 

@@ -54,7 +54,8 @@
     display: none;
   }
 
-  &__transfer button {
+  &__transfer button,
+  [data-theme-builder-section-themes] button {
     cursor: pointer;
     min-inline-size: target-size(24);
     min-block-size: target-size(24);

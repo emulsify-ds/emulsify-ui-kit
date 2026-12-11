@@ -117,6 +117,7 @@
           {% for field in motion %}{{ fields.token_field(field, field.value) }}{% endfor %}
         </div>
       </details>
+      {% include './_section-themes.twig' with { themes: themes } only %}
       {{ include('@base/theme-builder/_component-hooks.twig', {}, with_context: false) }}
     </form>
 
@@ -261,7 +262,7 @@
           </div>
         </div>
 
-        <div hidden>
+        <div data-theme-builder-probes data-theme-names="{{ theme_names }}" hidden>
           {% for theme in themes %}
             {% for variation in ['light', 'dark'] %}
               <div data-theme-builder-probe-scheme data-component-theme="{{ theme.name }} {{ variation }}">
@@ -292,7 +293,7 @@
         <table {{ add_attributes(theme_builder__table_attributes) }}>
           <caption>WCAG contrast ratios by theme and variation</caption>
           <thead>
-            <tr><th scope="col">Pair</th>
+            <tr data-theme-builder-matrix-header><th scope="col">Pair</th>
               {% for theme in themes %}
                 <th scope="col">{{ theme.label }} Light</th><th scope="col">{{ theme.label }} Dark</th>
               {% endfor %}
@@ -300,7 +301,7 @@
           </thead>
           <tbody>
             {% for pair in pairs %}
-              <tr><th scope="row">{{ pair }}</th>
+              <tr data-theme-builder-matrix-row><th scope="row">{{ pair }}</th>
                 {% for theme in themes %}<td data-theme-builder-result>—</td><td data-theme-builder-result>—</td>{% endfor %}
               </tr>
             {% endfor %}
@@ -319,6 +320,7 @@
       <button type="button" data-theme-builder-action="clear">Clear Preview</button>
     </div>
     <p role="status" data-theme-builder-preview-status></p>
+    <p data-theme-builder-overlay-only hidden>Added, renamed, or removed section themes need the token overlay and a token rebuild.</p>
     {% set theme_builder__actions_attributes = { class: bem('actions', [], theme_builder__base_class) } %}
     <div {{ add_attributes(theme_builder__actions_attributes) }}>
       {% set theme_builder__copy_attributes = { class: bem('js-copy-trigger') } %}

@@ -36104,6 +36104,142 @@ exports[`Guides/Theme Builder ThemeBuilder 1`] = `
           </details>
           <details
             class="sb-theme-builder__group"
+            data-theme-builder-section-themes=""
+          >
+            <summary>
+              Section Themes
+            </summary>
+            <p
+              class="sb-theme-builder__help"
+              id="theme-builder-section-theme-help"
+            >
+              Give a theme a lowercase name such as woodland-green. Add a copy to inherit the selected theme’s roles.
+            </p>
+            <div
+              class="sb-theme-builder__fields"
+            >
+              <label
+                class="sb-theme-builder__field"
+              >
+                <span>
+                  Section Theme
+                </span>
+                <select
+                  data-theme-builder-edit-theme=""
+                >
+                  <option
+                    selected=""
+                    value="cast-iron"
+                  >
+                    Cast Iron
+                  </option>
+                  <option
+                    value="sea-salt"
+                  >
+                    Sea Salt
+                  </option>
+                  <option
+                    value="blue-plate"
+                  >
+                    Blue Plate
+                  </option>
+                  <option
+                    value="pilot-light"
+                  >
+                    Pilot Light
+                  </option>
+                </select>
+              </label>
+              <label
+                class="sb-theme-builder__field"
+              >
+                <span>
+                  Section Theme Name
+                </span>
+                <input
+                  aria-describedby="theme-builder-section-theme-help theme-builder-section-theme-status"
+                  autocomplete="off"
+                  data-theme-builder-section-name=""
+                  spellcheck="false"
+                />
+              </label>
+            </div>
+            <div
+              class="sb-theme-builder__actions"
+            >
+              <button
+                data-section-theme-action="add"
+                type="button"
+              >
+                Add Copy
+              </button>
+              <button
+                data-section-theme-action="rename"
+                type="button"
+              >
+                Rename Theme
+              </button>
+              <button
+                data-section-theme-action="remove"
+                type="button"
+              >
+                Remove Theme
+              </button>
+            </div>
+            <div
+              class="sb-theme-builder__fields"
+            >
+              <label
+                class="sb-theme-builder__field"
+              >
+                <span>
+                  Section Theme Variation
+                </span>
+                <select
+                  data-theme-builder-edit-variation=""
+                >
+                  <option
+                    value="light"
+                  >
+                    Light
+                  </option>
+                  <option
+                    value="dark"
+                  >
+                    Dark
+                  </option>
+                </select>
+              </label>
+              <label
+                class="sb-theme-builder__field"
+              >
+                <span>
+                  Color Role
+                </span>
+                <select
+                  data-theme-builder-edit-role=""
+                />
+              </label>
+              <label
+                class="sb-theme-builder__field"
+              >
+                <span>
+                  Palette Mapping
+                </span>
+                <select
+                  data-theme-builder-edit-palette=""
+                />
+              </label>
+            </div>
+            <p
+              class="sb-theme-builder__input-status"
+              data-theme-builder-section-status=""
+              id="theme-builder-section-theme-status"
+              role="status"
+            />
+          </details>
+          <details
+            class="sb-theme-builder__group"
             data-theme-builder-hooks=""
           >
             <summary>
@@ -37144,6 +37280,8 @@ exports[`Guides/Theme Builder ThemeBuilder 1`] = `
               </div>
             </div>
             <div
+              data-theme-builder-probes=""
+              data-theme-names="cast-iron sea-salt blue-plate pilot-light"
               hidden=""
             >
               <div
@@ -37638,7 +37776,9 @@ exports[`Guides/Theme Builder ThemeBuilder 1`] = `
                 WCAG contrast ratios by theme and variation
               </caption>
               <thead>
-                <tr>
+                <tr
+                  data-theme-builder-matrix-header=""
+                >
                   <th
                     scope="col"
                   >
@@ -37687,7 +37827,9 @@ exports[`Guides/Theme Builder ThemeBuilder 1`] = `
                 </tr>
               </thead>
               <tbody>
-                <tr>
+                <tr
+                  data-theme-builder-matrix-row=""
+                >
                   <th
                     scope="row"
                   >
@@ -37735,7 +37877,9 @@ exports[`Guides/Theme Builder ThemeBuilder 1`] = `
                   </td>
                    
                 </tr>
-                <tr>
+                <tr
+                  data-theme-builder-matrix-row=""
+                >
                   <th
                     scope="row"
                   >
@@ -37783,7 +37927,9 @@ exports[`Guides/Theme Builder ThemeBuilder 1`] = `
                   </td>
                    
                 </tr>
-                <tr>
+                <tr
+                  data-theme-builder-matrix-row=""
+                >
                   <th
                     scope="row"
                   >
@@ -37831,7 +37977,9 @@ exports[`Guides/Theme Builder ThemeBuilder 1`] = `
                   </td>
                    
                 </tr>
-                <tr>
+                <tr
+                  data-theme-builder-matrix-row=""
+                >
                   <th
                     scope="row"
                   >
@@ -37879,7 +38027,9 @@ exports[`Guides/Theme Builder ThemeBuilder 1`] = `
                   </td>
                    
                 </tr>
-                <tr>
+                <tr
+                  data-theme-builder-matrix-row=""
+                >
                   <th
                     scope="row"
                   >
@@ -37927,7 +38077,9 @@ exports[`Guides/Theme Builder ThemeBuilder 1`] = `
                   </td>
                    
                 </tr>
-                <tr>
+                <tr
+                  data-theme-builder-matrix-row=""
+                >
                   <th
                     scope="row"
                   >
@@ -37975,7 +38127,9 @@ exports[`Guides/Theme Builder ThemeBuilder 1`] = `
                   </td>
                    
                 </tr>
-                <tr>
+                <tr
+                  data-theme-builder-matrix-row=""
+                >
                   <th
                     scope="row"
                   >
@@ -38023,7 +38177,9 @@ exports[`Guides/Theme Builder ThemeBuilder 1`] = `
                   </td>
                    
                 </tr>
-                <tr>
+                <tr
+                  data-theme-builder-matrix-row=""
+                >
                   <th
                     scope="row"
                   >
@@ -38071,7 +38227,9 @@ exports[`Guides/Theme Builder ThemeBuilder 1`] = `
                   </td>
                    
                 </tr>
-                <tr>
+                <tr
+                  data-theme-builder-matrix-row=""
+                >
                   <th
                     scope="row"
                   >
@@ -38119,7 +38277,9 @@ exports[`Guides/Theme Builder ThemeBuilder 1`] = `
                   </td>
                    
                 </tr>
-                <tr>
+                <tr
+                  data-theme-builder-matrix-row=""
+                >
                   <th
                     scope="row"
                   >
@@ -38167,7 +38327,9 @@ exports[`Guides/Theme Builder ThemeBuilder 1`] = `
                   </td>
                    
                 </tr>
-                <tr>
+                <tr
+                  data-theme-builder-matrix-row=""
+                >
                   <th
                     scope="row"
                   >
@@ -38215,7 +38377,9 @@ exports[`Guides/Theme Builder ThemeBuilder 1`] = `
                   </td>
                    
                 </tr>
-                <tr>
+                <tr
+                  data-theme-builder-matrix-row=""
+                >
                   <th
                     scope="row"
                   >
@@ -38263,7 +38427,9 @@ exports[`Guides/Theme Builder ThemeBuilder 1`] = `
                   </td>
                    
                 </tr>
-                <tr>
+                <tr
+                  data-theme-builder-matrix-row=""
+                >
                   <th
                     scope="row"
                   >
@@ -38311,7 +38477,9 @@ exports[`Guides/Theme Builder ThemeBuilder 1`] = `
                   </td>
                    
                 </tr>
-                <tr>
+                <tr
+                  data-theme-builder-matrix-row=""
+                >
                   <th
                     scope="row"
                   >
@@ -38359,7 +38527,9 @@ exports[`Guides/Theme Builder ThemeBuilder 1`] = `
                   </td>
                    
                 </tr>
-                <tr>
+                <tr
+                  data-theme-builder-matrix-row=""
+                >
                   <th
                     scope="row"
                   >
@@ -38407,7 +38577,9 @@ exports[`Guides/Theme Builder ThemeBuilder 1`] = `
                   </td>
                    
                 </tr>
-                <tr>
+                <tr
+                  data-theme-builder-matrix-row=""
+                >
                   <th
                     scope="row"
                   >
@@ -38455,7 +38627,9 @@ exports[`Guides/Theme Builder ThemeBuilder 1`] = `
                   </td>
                    
                 </tr>
-                <tr>
+                <tr
+                  data-theme-builder-matrix-row=""
+                >
                   <th
                     scope="row"
                   >
@@ -38503,7 +38677,9 @@ exports[`Guides/Theme Builder ThemeBuilder 1`] = `
                   </td>
                    
                 </tr>
-                <tr>
+                <tr
+                  data-theme-builder-matrix-row=""
+                >
                   <th
                     scope="row"
                   >
@@ -38551,7 +38727,9 @@ exports[`Guides/Theme Builder ThemeBuilder 1`] = `
                   </td>
                    
                 </tr>
-                <tr>
+                <tr
+                  data-theme-builder-matrix-row=""
+                >
                   <th
                     scope="row"
                   >
@@ -38599,7 +38777,9 @@ exports[`Guides/Theme Builder ThemeBuilder 1`] = `
                   </td>
                    
                 </tr>
-                <tr>
+                <tr
+                  data-theme-builder-matrix-row=""
+                >
                   <th
                     scope="row"
                   >
@@ -38647,7 +38827,9 @@ exports[`Guides/Theme Builder ThemeBuilder 1`] = `
                   </td>
                    
                 </tr>
-                <tr>
+                <tr
+                  data-theme-builder-matrix-row=""
+                >
                   <th
                     scope="row"
                   >
@@ -38695,7 +38877,9 @@ exports[`Guides/Theme Builder ThemeBuilder 1`] = `
                   </td>
                    
                 </tr>
-                <tr>
+                <tr
+                  data-theme-builder-matrix-row=""
+                >
                   <th
                     scope="row"
                   >
@@ -38743,7 +38927,9 @@ exports[`Guides/Theme Builder ThemeBuilder 1`] = `
                   </td>
                    
                 </tr>
-                <tr>
+                <tr
+                  data-theme-builder-matrix-row=""
+                >
                   <th
                     scope="row"
                   >
@@ -38791,7 +38977,9 @@ exports[`Guides/Theme Builder ThemeBuilder 1`] = `
                   </td>
                    
                 </tr>
-                <tr>
+                <tr
+                  data-theme-builder-matrix-row=""
+                >
                   <th
                     scope="row"
                   >
@@ -38839,7 +39027,9 @@ exports[`Guides/Theme Builder ThemeBuilder 1`] = `
                   </td>
                    
                 </tr>
-                <tr>
+                <tr
+                  data-theme-builder-matrix-row=""
+                >
                   <th
                     scope="row"
                   >
@@ -38887,7 +39077,9 @@ exports[`Guides/Theme Builder ThemeBuilder 1`] = `
                   </td>
                    
                 </tr>
-                <tr>
+                <tr
+                  data-theme-builder-matrix-row=""
+                >
                   <th
                     scope="row"
                   >
@@ -38935,7 +39127,9 @@ exports[`Guides/Theme Builder ThemeBuilder 1`] = `
                   </td>
                    
                 </tr>
-                <tr>
+                <tr
+                  data-theme-builder-matrix-row=""
+                >
                   <th
                     scope="row"
                   >
@@ -38983,7 +39177,9 @@ exports[`Guides/Theme Builder ThemeBuilder 1`] = `
                   </td>
                    
                 </tr>
-                <tr>
+                <tr
+                  data-theme-builder-matrix-row=""
+                >
                   <th
                     scope="row"
                   >
@@ -39031,7 +39227,9 @@ exports[`Guides/Theme Builder ThemeBuilder 1`] = `
                   </td>
                    
                 </tr>
-                <tr>
+                <tr
+                  data-theme-builder-matrix-row=""
+                >
                   <th
                     scope="row"
                   >
@@ -39118,6 +39316,12 @@ exports[`Guides/Theme Builder ThemeBuilder 1`] = `
           data-theme-builder-preview-status=""
           role="status"
         />
+        <p
+          data-theme-builder-overlay-only=""
+          hidden=""
+        >
+          Added, renamed, or removed section themes need the token overlay and a token rebuild.
+        </p>
         <div
           class="sb-theme-builder__actions"
         >

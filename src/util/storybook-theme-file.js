@@ -7,6 +7,11 @@ import {
   normalizeThemeSettings,
 } from './theme-builder-state.js';
 import { parseThemeFile, writeThemeFile } from './theme-file.js';
+import {
+  hasSectionThemeTopologyChange,
+  sectionThemeCss,
+  sectionThemeOverlay,
+} from './theme-builder-section-themes.js';
 
 const builderVersion = 1;
 const widthKeys = {
@@ -63,10 +68,30 @@ function overlayToken(name) {
  * @param {object} settings - Builder control values.
  * @param {object} tokens - Generated Base tokens.
  * @param {string} version - Installed UI Kit version.
+ * @param {object} [options] - CSS export mode.
+ * @param {boolean} [options.preview] - Preview compatible settings on installed themes.
  * @returns {string} CSS with serialized builder settings.
  */
-export function exportBuilderCss(settings, tokens, version) {
+export function exportBuilderCss(
+  settings,
+  tokens,
+  version,
+  { preview = false } = {},
+) {
   const canonical = normalizeThemeSettings(settings, tokens);
+  if (!preview && hasSectionThemeTopologyChange(canonical, tokens)) {
+    throw new Error(
+      'Export the token overlay to apply added, renamed, or removed section themes.',
+    );
+  }
+  const themes = sectionThemeCss(canonical, tokens);
+  for (const [name, scopes] of Object.entries(canonical.hooks?.themes ?? {})) {
+    if (!Object.hasOwn(tokens.themes, name)) continue;
+    if (!Object.hasOwn(themes, name)) themes[name] = {};
+    for (const [variation, values] of Object.entries(scopes)) {
+      themes[name][variation] = { ...themes[name][variation], ...values };
+    }
+  }
   const css = writeThemeFile(
     {
       name: canonical.name,
@@ -75,7 +100,7 @@ export function exportBuilderCss(settings, tokens, version) {
         ...buildThemeDeclarations(canonical, tokens),
         ...canonical.hooks?.root,
       },
-      themes: canonical.hooks?.themes,
+      themes,
     },
     tokens,
   );
@@ -110,9 +135,18 @@ export function exportBuilderOverlay(settings, tokens) {
       $type: type,
     };
   }
+  const sectionThemes =
+    canonical.sectionThemes && sectionThemeOverlay(canonical, tokens);
+  if (sectionThemes && Object.keys(sectionThemes.themes).length) {
+    overlay.themes = sectionThemes.themes;
+  }
   overlay.$extensions = {
     'org.emulsify': {
       ...(canonical.hooks && { hooks: canonical.hooks }),
+      ...(sectionThemes && {
+        themes: sectionThemes.themeNames,
+        defaultTheme: sectionThemes.defaultTheme,
+      }),
       builder: { version: builderVersion, ...canonical },
     },
   };

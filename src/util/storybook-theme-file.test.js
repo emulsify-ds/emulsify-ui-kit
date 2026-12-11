@@ -68,6 +68,33 @@ test('round-trips root and scoped component hooks in both formats', () => {
   );
 });
 
+test('exports role edits in CSS and reserves theme roster changes for the overlay', () => {
+  const sectionThemes = [];
+  for (const name of Object.keys(tokens.themes))
+    sectionThemes.push({ name, source: name });
+  sectionThemes[0].light = { focus: '--pal-brand-950' };
+  const edited = { name: 'Woodland', sectionThemes };
+  const css = exportBuilderCss(edited, tokens, '2.0.0');
+  expect(css).toContain('--clr-focus: var(--pal-brand-950);');
+  expect(css).toContain('--clr-inverse-focus: var(--pal-brand-950);');
+  expect(importBuilderTheme(css, tokens).sectionThemes).toEqual(sectionThemes);
+
+  sectionThemes[0].name = 'woodland';
+  expect(() => exportBuilderCss(edited, tokens, '2.0.0')).toThrow(
+    'Export the token overlay',
+  );
+  const overlay = exportBuilderOverlay(edited, tokens);
+  expect(JSON.parse(overlay).themes.woodland.light.focus.$value).toBe(
+    '{palette.brand.950}',
+  );
+  expect(importBuilderTheme(overlay, tokens).sectionThemes).toEqual(
+    sectionThemes,
+  );
+  expect(
+    exportBuilderCss(edited, tokens, '2.0.0', { preview: true }),
+  ).not.toContain('[data-component-theme~="woodland"]');
+});
+
 test('rejects unsafe settings and edited declarations before import', () => {
   const css = exportBuilderCss(settings, tokens, '2.0.0');
   expect(() =>

@@ -7,6 +7,7 @@ import tokens from '../base/tokens/tokens.json' with { type: 'json' };
 import './copy-usage.js';
 import { initThemeBuilder } from './theme-builder.js';
 import { initThemeBuilderHooks } from './theme-builder-hooks.js';
+import { hasSectionThemeTopologyChange } from './theme-builder-section-themes.js';
 import {
   exportBuilderCss,
   exportBuilderOverlay,
@@ -63,6 +64,7 @@ export function initThemeBuilderTransfer(
   const view = document.defaultView;
   const hooks = canvas.querySelector('[data-theme-builder-hooks]');
   let refreshHooks;
+  let updateExports;
   const builder = initThemeBuilder(canvas, {
     initialSettings: initialSettings ??
       readBuilderSettings(view, tokens) ?? { name: 'Emulsify' },
@@ -75,6 +77,7 @@ export function initThemeBuilderTransfer(
     onChange: (settings) => {
       saveBuilderSettings(view, settings, tokens);
       if (!hooks?.contains(document.activeElement)) refreshHooks?.();
+      updateExports?.(settings);
     },
   });
   /** Refresh the applied draft before opening the component story. */
@@ -94,6 +97,20 @@ export function initThemeBuilderTransfer(
   const previewStatus = panel.querySelector(
     '[data-theme-builder-preview-status]',
   );
+  const overlayOnly = panel.querySelector('[data-theme-builder-overlay-only]');
+  const cssButtons = panel.querySelectorAll(
+    '[data-theme-builder-action$="-css"]',
+  );
+  /**
+   * Keep the applicable export formats and note aligned with the draft.
+   * @param {object} settings - Current builder settings.
+   */
+  updateExports = (settings) => {
+    const needsOverlay = hasSectionThemeTopologyChange(settings, tokens);
+    overlayOnly.hidden = !needsOverlay;
+    for (const button of cssButtons) button.disabled = needsOverlay;
+  };
+  updateExports(builder.getSettings());
   transferListeners.get(panel)?.abort();
   const controller = new view.AbortController();
   transferListeners.set(panel, controller);
