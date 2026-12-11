@@ -110,7 +110,9 @@ Load the behavior shim first, then enqueue the built Form Input script as a modu
 
 ## Theming
 
-The field inherits color roles, color scheme, and \`--forms-control-border\` from Forms. The combobox and text field share the contextual \`--clr-field\` fill and focus outline. Suggestions and the date and time picker use \`--clr-layer\`. Number fields inside the time picker use \`--clr-field-2\`. Reduced motion keeps the final states, colors, and fades.
+The field inherits color roles, color scheme, and the \`--forms-background-color\`, \`--forms-border-radius\`, and \`--forms-control-border\` hooks from Forms. The combobox and text field share the contextual \`--clr-field\` fill and focus outline. Suggestions and the date and time picker use \`--clr-layer\`. Number fields inside the time picker use \`--clr-field-2\` and read \`--forms-padding\`. Reduced motion keeps the final states, colors, and fades.
+
+Without the skin, structure keeps the visible field boundary, label placement, keyboard focus, and working date picker and searchable select on opaque system-color surfaces.
 
 ${componentStyling('form-input')}
 

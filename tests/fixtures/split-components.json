@@ -47,7 +47,8 @@
     "footer",
     "page-title",
     "hero",
-    "forms"
+    "forms",
+    "form-input"
   ],
   "legacyHooks": {
     "--accordion-rule-color": "Names the rule between accordion items rather than a single border property.",
@@ -98,6 +99,14 @@
   "childHooks": {
     "jump-menu": {
       "--base-scroll-control-background": "base"
+    }
+  },
+  "sharedHooks": {
+    "form-input": {
+      "--forms-background-color": "forms",
+      "--forms-border-radius": "forms",
+      "--forms-control-border": "forms",
+      "--forms-padding": "forms"
     }
   }
 }

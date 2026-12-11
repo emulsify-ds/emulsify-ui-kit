@@ -28,7 +28,6 @@
 
   .form-input__picker-trigger:not([hidden]) {
     @include focus;
-    @include transition(background-color);
 
     cursor: pointer;
     position: absolute;
@@ -40,18 +39,8 @@
     block-size: space(40);
     padding: 0;
     border: 0;
-    border-radius: var(--r-sm);
-    color: var(--clr-link);
     background: transparent;
     outline-offset: calc(-1 * #{space(2)});
-
-    &:is(:hover, :focus-visible) {
-      background-color: color-mix(
-        in srgb,
-        var(--clr-link) 12%,
-        var(--clr-field)
-      );
-    }
 
     .form-input__control--contained & {
       inset-block-end: 0;
@@ -63,14 +52,6 @@
   }
 
   .form-input__picker {
-    --form-input-picker-hover: color-mix(
-      in srgb,
-      var(--clr-link) 12%,
-      var(--clr-layer)
-    );
-
-    @include layer-surface;
-
     position: fixed;
     inset: auto;
     top: var(--form-input-picker-top);
@@ -85,11 +66,10 @@
     );
     margin: 0;
     padding: space(12);
-    border: var(--bw-sm) solid var(--clr-secondary);
-    border-radius: var(--r-md);
-    color: var(--clr-body);
-    box-shadow: 0 space(8) space(24)
-      color-mix(in srgb, var(--clr-body) 22%, transparent);
+    border: var(--bw-sm) solid currentcolor;
+    color: CanvasText;
+    color-scheme: var(--clr-scheme);
+    background-color: Canvas;
 
     &::backdrop {
       overscroll-behavior: contain;
@@ -98,10 +78,7 @@
   }
 
   .form-input__picker-heading {
-    @include typography(h4);
-
     margin: 0 0 space(12);
-    color: var(--clr-heading);
   }
 
   .form-input__picker-nav {
@@ -113,7 +90,6 @@
 
   .form-input__picker-month {
     margin: 0;
-    font-size: font-size('small');
     text-align: center;
   }
 
@@ -121,26 +97,19 @@
   .form-input__picker-day,
   .form-input__picker-button {
     @include focus;
-    @include transition((color, background-color));
 
     cursor: pointer;
     min-inline-size: space(32);
     min-block-size: space(32);
     padding: space(4);
     border: var(--bw-sm) solid transparent;
-    border-radius: var(--r-sm);
     font: inherit;
-    color: var(--clr-body);
     background: transparent;
     outline-offset: 0;
 
-    &:is(:hover, :focus-visible):not([aria-disabled='true'], :disabled) {
-      background-color: var(--form-input-picker-hover);
-    }
-
     &:is([aria-disabled='true'], :disabled) {
       cursor: default;
-      color: var(--clr-secondary);
+      color: GrayText;
     }
   }
 
@@ -162,13 +131,10 @@
     border-spacing: 0;
     inline-size: 100%;
     margin-block: space(4);
-    font-size: font-size('small');
-    font-variant-numeric: tabular-nums;
     text-align: center;
 
     th {
       padding-block: space(4);
-      font-size: font-size('caption');
     }
 
     td {
@@ -180,19 +146,8 @@
     inline-size: 100%;
     padding: space(2);
 
-    &[aria-current='date'] {
-      text-decoration: underline;
-    }
-
     [aria-selected='true'] > & {
-      border-color: var(--clr-link);
-      font-weight: font-weight('primary-bold');
-      color: var(--clr-background);
-      background-color: var(--clr-link);
-
-      &:is(:hover, :focus-visible) {
-        background-color: var(--clr-link-hover);
-      }
+      border-color: currentcolor;
 
       @media (forced-colors: active) {
         border-color: Highlight;
@@ -221,11 +176,10 @@
   .form-input__picker-time-field:not([hidden]) {
     display: grid;
     gap: space(4);
-    font-size: font-size('caption');
   }
 
   .form-input__picker-number {
-    @include form-control;
+    @include form-control-structure;
   }
 
   .form-input__picker-actions {
@@ -237,22 +191,6 @@
 
   .form-input__picker-button {
     padding-inline: space(12);
-    border-color: var(--clr-link);
-  }
-
-  .form-input__picker-button.form-input__picker-button--apply {
-    color: var(--clr-background);
-    background-color: var(--clr-link);
-
-    &:is(:hover, :focus-visible) {
-      color: var(--clr-background);
-      background-color: var(--clr-link-hover);
-    }
-  }
-
-  .form-input__picker-status:not(:empty) {
-    margin-block-start: space(8);
-    font-size: font-size('small');
-    font-weight: font-weight('primary-bold');
+    border-color: currentcolor;
   }
 }

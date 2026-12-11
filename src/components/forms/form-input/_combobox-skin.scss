@@ -1,0 +1,196 @@
+// emulsify-skin: The Emulsify UI Kit design for Form Input Combobox. npm run skin:remove replaces this file with an empty one.
+
+@use '../../../base' as *;
+
+@include skin {
+  .form-input__combobox {
+    --form-input-value-fill: color-mix(
+      in srgb,
+      var(--clr-primary) 17%,
+      var(--clr-field)
+    );
+
+    color: var(--clr-body);
+
+    &:not(
+      :where(
+        .form-input__control--contained *,
+        .form-input__control--floating *
+      )
+    ) {
+      @include form-control-frame-skin;
+
+      // Keep the text on a solid fill while the inset focus accent fades in.
+      box-shadow: inset 0 calc(-1 * var(--bw-sm)) 0 transparent;
+
+      &:hover:not(:has(> input:is(:disabled, [readonly]))) {
+        background-color: var(--forms-control-hover-fill);
+      }
+
+      &:has(> input:disabled) {
+        color: var(--clr-secondary);
+        background-color: var(--clr-background);
+      }
+
+      &:focus-within {
+        border-color: var(--clr-link);
+        box-shadow: inset 0 calc(-1 * var(--bw-sm)) 0 var(--clr-link);
+      }
+
+      &:has(> input[aria-invalid='true']),
+      .form-item--error & {
+        border-color: var(--forms-control-error);
+        box-shadow: inset 0 0 0 var(--bw-sm) var(--forms-control-error);
+      }
+    }
+
+    &:not([data-form-input-multiple]) {
+      &::after {
+        border-color: var(--clr-link);
+      }
+    }
+  }
+
+  .form-input__combobox-input {
+    font-size: max(1rem, 1em);
+
+    &::placeholder {
+      color: var(--clr-secondary);
+      opacity: 1;
+    }
+  }
+
+  .form-input__combobox-value {
+    border-color: var(--forms-control-edge, var(--clr-secondary));
+    border-radius: space(24);
+    font-size: font-size('small');
+    background-color: var(--form-input-value-fill);
+
+    &[data-form-input-entering] {
+      @include animate-show($opacity: true);
+      @include expand-in($scale: 0.9, $opacity: true);
+    }
+
+    &[data-form-input-removing] {
+      @include transition((opacity, scale));
+
+      @include motion-safe {
+        scale: 0.9;
+      }
+    }
+
+    &[data-form-input-dragging] {
+      opacity: 0.65;
+    }
+  }
+
+  .form-input__combobox-handle,
+  .form-input__combobox-remove {
+    @include transition(background-color);
+
+    border-radius: 50%;
+
+    &:hover,
+    &[aria-expanded='true'] {
+      background-color: var(--forms-control-hover-fill);
+    }
+  }
+
+  .form-input__combobox-move {
+    @include transition(background-color);
+
+    border-color: var(--forms-control-edge, var(--clr-secondary));
+    border-radius: var(--r-sm);
+    font-size: font-size('small');
+    color: var(--clr-body);
+    background-color: var(--clr-background);
+
+    &:enabled:hover {
+      background-color: var(--forms-control-hover-fill);
+    }
+
+    &:disabled {
+      color: var(--clr-secondary);
+      background-color: var(--forms-control-fill);
+    }
+  }
+
+  .form-input__combobox-options {
+    --form-input-option-fill: color-mix(
+      in srgb,
+      var(--clr-primary) 17%,
+      var(--clr-layer)
+    );
+
+    @include layer-surface;
+
+    transform-origin: top;
+    border-color: var(--forms-control-edge, var(--clr-secondary));
+    border-radius: var(--r-md);
+    font-size: font-size('small');
+    color: var(--clr-body);
+    box-shadow: 0 space(8) space(24)
+      color-mix(in srgb, var(--clr-body) 22%, transparent);
+
+    &:not([hidden]) {
+      @include animate-show($opacity: true);
+      @include expand-in($scale: 0.96, $opacity: true);
+    }
+
+    [data-form-input-placement='up'] > & {
+      transform-origin: bottom;
+    }
+  }
+
+  .form-input__combobox-option-heading {
+    padding: space(4) space(8);
+    font-weight: font-weight('primary-bold');
+    color: var(--clr-secondary);
+  }
+
+  .form-input__combobox-option {
+    @include transition((background-color, border-color));
+
+    border-radius: var(--r-sm);
+
+    &:not([aria-disabled='true']):is(:hover, [aria-selected='true']) {
+      border-inline-start-color: var(--clr-link);
+      background-color: var(--form-input-option-fill);
+
+      @media (forced-colors: active) {
+        border-inline-start-color: Highlight;
+      }
+    }
+
+    &[aria-disabled='true'] {
+      color: var(--clr-secondary);
+    }
+  }
+
+  .form-input__combobox-contact-image {
+    border-radius: 50%;
+  }
+
+  .form-input__combobox-contact-name {
+    font-weight: font-weight('primary-bold');
+  }
+
+  .form-input__combobox-contact-description {
+    font-size: font-size('x-small');
+    color: var(--clr-secondary);
+  }
+
+  .form-input__combobox-validation {
+    border-inline-start-color: color-mix(
+      in srgb,
+      var(--clr-error) 36%,
+      var(--clr-body)
+    );
+    font-size: font-size('small');
+    font-weight: font-weight('primary-bold');
+
+    &:not([hidden]) {
+      margin-block: space(4);
+    }
+  }
+}
