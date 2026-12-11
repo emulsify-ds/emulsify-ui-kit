@@ -41,5 +41,8 @@ export async function readTokenSource(
     : await read('brand').catch((error) => {
         if (error.code !== 'ENOENT') throw error;
       });
-  return overlay === undefined ? source : mergeBrandOverlay(source, overlay);
+  if (overlay === undefined) return source;
+  const merged = mergeBrandOverlay(source, overlay);
+  const hookOverrides = overlay.$extensions?.['org.emulsify']?.hooks;
+  return hookOverrides === undefined ? merged : { ...merged, hookOverrides };
 }

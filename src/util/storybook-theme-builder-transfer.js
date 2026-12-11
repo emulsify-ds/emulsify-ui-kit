@@ -6,6 +6,7 @@ import summary from '../components/components.summary.json' with { type: 'json' 
 import tokens from '../base/tokens/tokens.json' with { type: 'json' };
 import './copy-usage.js';
 import { initThemeBuilder } from './theme-builder.js';
+import { initThemeBuilderHooks } from './theme-builder-hooks.js';
 import {
   exportBuilderCss,
   exportBuilderOverlay,
@@ -60,6 +61,8 @@ export function initThemeBuilderTransfer(
 ) {
   const document = canvas.ownerDocument;
   const view = document.defaultView;
+  const hooks = canvas.querySelector('[data-theme-builder-hooks]');
+  let refreshHooks;
   const builder = initThemeBuilder(canvas, {
     initialSettings: initialSettings ??
       readBuilderSettings(view, tokens) ?? { name: 'Emulsify' },
@@ -69,8 +72,21 @@ export function initThemeBuilderTransfer(
      * @param {object} settings - Updated settings.
      * @returns {void}
      */
-    onChange: (settings) => saveBuilderSettings(view, settings, tokens),
+    onChange: (settings) => {
+      saveBuilderSettings(view, settings, tokens);
+      if (!hooks?.contains(document.activeElement)) refreshHooks?.();
+    },
   });
+  /** Refresh the applied draft before opening the component story. */
+  function previewComponent() {
+    if (readThemePreview(view, tokens)) {
+      setThemePreview(view, builder.getSettings(), tokens);
+    }
+  }
+
+  if (hooks) {
+    refreshHooks = initThemeBuilderHooks(hooks, builder, previewComponent);
+  }
   const panel = canvas.querySelector('[data-theme-builder-transfer]');
   const file = panel.querySelector('[data-theme-builder-file]');
   const paste = panel.querySelector('[data-theme-builder-paste]');

@@ -10,6 +10,12 @@
   color: CanvasText;
   background-color: Canvas;
 
+  &__hook-info {
+    display: block;
+    margin-block-start: space(4);
+    overflow-wrap: anywhere;
+  }
+
   &__header {
     padding-block-end: space(16);
     border-block-end: 1px solid color-mix(in srgb, CanvasText 35%, Canvas);

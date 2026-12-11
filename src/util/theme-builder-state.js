@@ -3,6 +3,7 @@
  */
 
 import { buildRamp, parseColor, toHex } from './color.js';
+import { normalizeThemeHooks } from './theme-builder-hook-values.js';
 
 const rampFamilies = ['brand', 'accent', 'neutral'];
 const paletteToken =
@@ -211,12 +212,14 @@ export function normalizeThemeSettings(settings, tokens) {
       throw new Error(`Unknown Theme Builder token ${token}.`);
     canonicalOverrides[token] = normalizeValue(token, value, defaults);
   }
+  const hooks = normalizeThemeHooks(settings.hooks, tokens);
   return {
     name: name.trim(),
     seeds: canonicalSeeds,
     exactSeed,
     spacingScale,
     overrides: canonicalOverrides,
+    ...(hooks && { hooks }),
   };
 }
 

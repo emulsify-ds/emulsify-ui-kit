@@ -36102,6 +36102,64 @@ exports[`Guides/Theme Builder ThemeBuilder 1`] = `
               </label>
             </div>
           </details>
+          <details
+            class="sb-theme-builder__group"
+            data-theme-builder-hooks=""
+          >
+            <summary>
+              Component Hooks
+            </summary>
+            <p>
+              Choose a component and set a hook everywhere or in one theme variation.
+            </p>
+            <div
+              class="sb-theme-builder__fields"
+            >
+              <label>
+                Filter Components and Hooks 
+                <input
+                  autocomplete="off"
+                  data-hook-search=""
+                  type="search"
+                />
+              </label>
+              <label>
+                Component 
+                <select
+                  data-hook-component=""
+                />
+              </label>
+              <label>
+                Scope 
+                <select
+                  data-hook-scope=""
+                >
+                  <option
+                    value="root"
+                  >
+                    Everywhere
+                  </option>
+                </select>
+              </label>
+            </div>
+            <p>
+              <a
+                data-hook-story=""
+                hidden=""
+                target="_top"
+              >
+                View Component With Custom Brand
+              </a>
+            </p>
+            <div
+              class="sb-theme-builder__fields"
+              data-hook-fields=""
+            />
+            <p
+              data-hook-status=""
+              role="status"
+            />
+          </details>
         </form>
         <section
           aria-labelledby="theme-builder-specimen-heading"

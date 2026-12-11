@@ -231,6 +231,7 @@ export function initThemeBuilder(
   const tokenInputs = form.querySelectorAll('[data-token]');
   const base = previewDefaults(root);
   const changed = new Set();
+  const scopedHooks = new Set();
   let settings = normalizeThemeSettings(initialSettings, tokens);
   let declarations = buildThemeDeclarations(settings, tokens);
   let frame;
@@ -254,10 +255,22 @@ export function initThemeBuilder(
   function renderPreview() {
     for (const token of changed) stage.style.removeProperty(token);
     changed.clear();
-    for (const [token, value] of Object.entries({ ...base, ...declarations })) {
+    for (const [token, value] of Object.entries({
+      ...base,
+      ...declarations,
+      ...settings.hooks?.root,
+    })) {
       if (!value) continue;
       stage.style.setProperty(token, value);
       changed.add(token);
+    }
+    for (const hook of scopedHooks) specimen.style.removeProperty(hook);
+    scopedHooks.clear();
+    for (const [hook, value] of Object.entries(
+      settings.hooks?.themes?.[theme.value]?.[variation.value] ?? {},
+    )) {
+      specimen.style.setProperty(hook, value);
+      scopedHooks.add(hook);
     }
     specimen.dataset.componentTheme = `${theme.value} ${variation.value}`;
     specimen.dataset.previewWidth = previewWidth.value;

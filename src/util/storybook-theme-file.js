@@ -71,7 +71,11 @@ export function exportBuilderCss(settings, tokens, version) {
     {
       name: canonical.name,
       version,
-      root: buildThemeDeclarations(canonical, tokens),
+      root: {
+        ...buildThemeDeclarations(canonical, tokens),
+        ...canonical.hooks?.root,
+      },
+      themes: canonical.hooks?.themes,
     },
     tokens,
   );
@@ -107,7 +111,10 @@ export function exportBuilderOverlay(settings, tokens) {
     };
   }
   overlay.$extensions = {
-    'org.emulsify': { builder: { version: builderVersion, ...canonical } },
+    'org.emulsify': {
+      ...(canonical.hooks && { hooks: canonical.hooks }),
+      builder: { version: builderVersion, ...canonical },
+    },
   };
   return `${JSON.stringify(overlay, null, 2)}\n`;
 }
@@ -180,12 +187,11 @@ export function importBuilderTheme(text, tokens) {
       comment ? JSON.parse(comment[1]) : undefined,
       tokens,
     );
-    if (
-      theme.name === settings.name &&
-      !Object.keys(theme.themes).length &&
-      comparable(theme.root) ===
-        comparable(buildThemeDeclarations(settings, tokens))
-    ) {
+    const expected = parseThemeFile(
+      exportBuilderCss(settings, tokens, theme.version),
+      tokens,
+    );
+    if (comparable(theme) === comparable(expected)) {
       return settings;
     }
   }

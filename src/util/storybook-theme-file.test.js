@@ -43,6 +43,31 @@ test('restores edited builder settings from both exports', () => {
   expect(importBuilderTheme(json, tokens)).toEqual(expected);
 });
 
+test('round-trips root and scoped component hooks in both formats', () => {
+  const draft = {
+    name: 'Studio',
+    hooks: {
+      root: { '--cta-background-color': 'var(--pal-brand-800)' },
+      themes: { 'sea-salt': { dark: { '--cta-background-color': '#225544' } } },
+    },
+  };
+  const css = exportBuilderCss(draft, tokens, '2.0.0');
+  const overlay = exportBuilderOverlay(draft, tokens);
+  expect(css).toContain(
+    '[data-component-theme~="sea-salt"][data-component-theme~="dark"] {\n  --cta-background-color: #225544;',
+  );
+  expect(JSON.parse(overlay).$extensions['org.emulsify'].hooks).toEqual(
+    draft.hooks,
+  );
+  for (const output of [css, overlay])
+    expect(importBuilderTheme(output, tokens).hooks).toEqual(draft.hooks);
+  draft.hooks.root['--cta-background-color'] =
+    'url(https://example.invalid/demo)';
+  expect(() => exportBuilderCss(draft, tokens, '2.0.0')).toThrow(
+    'without asset URLs',
+  );
+});
+
 test('rejects unsafe settings and edited declarations before import', () => {
   const css = exportBuilderCss(settings, tokens, '2.0.0');
   expect(() =>

@@ -1,0 +1,21 @@
+{% set theme_builder__group_attributes = { class: bem('group', [], 'sb-theme-builder') } %}
+<details {{ add_attributes(theme_builder__group_attributes) }} data-theme-builder-hooks>
+  <summary>Component Hooks</summary>
+  <p>Choose a component and set a hook everywhere or in one theme variation.</p>
+  {% set theme_builder__fields_attributes = { class: bem('fields', [], 'sb-theme-builder') } %}
+  <div {{ add_attributes(theme_builder__fields_attributes) }}>
+    <label>Filter Components and Hooks
+      <input type="search" data-hook-search autocomplete="off">
+    </label>
+    <label>Component
+      <select data-hook-component></select>
+    </label>
+    <label>Scope
+      <select data-hook-scope><option value="root">Everywhere</option></select>
+    </label>
+  </div>
+  <p><a data-hook-story target="_top" hidden>View Component With Custom Brand</a></p>
+  {% set theme_builder__fields_attributes = { class: bem('fields', [], 'sb-theme-builder') } %}
+  <div {{ add_attributes(theme_builder__fields_attributes) }} data-hook-fields></div>
+  <p role="status" data-hook-status></p>
+</details>
