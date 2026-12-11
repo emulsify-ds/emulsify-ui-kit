@@ -12,6 +12,7 @@ import {
 import { resolveBuilderDesignTheme } from './theme-builder-design-model.js';
 import { initThemeBuilder } from './theme-builder.js';
 import { initThemeBuilderHooks } from './theme-builder-hooks.js';
+import { initThemeBuilderFonts } from './theme-builder-fonts.js';
 import { hasSectionThemeTopologyChange } from './theme-builder-section-themes.js';
 import {
   exportBuilderCss,
@@ -95,6 +96,7 @@ export function initThemeBuilderTransfer(
   if (hooks) {
     refreshHooks = initThemeBuilderHooks(hooks, builder, previewComponent);
   }
+  initThemeBuilderFonts(canvas, builder);
   const panel = canvas.querySelector('[data-theme-builder-transfer]');
   const file = panel.querySelector('[data-theme-builder-file]');
   const paste = panel.querySelector('[data-theme-builder-paste]');

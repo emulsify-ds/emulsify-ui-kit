@@ -35784,6 +35784,138 @@ exports[`Guides/Theme Builder ThemeBuilder 1`] = `
                 />
               </label>
             </div>
+            <details>
+              <summary>
+                Local Font Preview
+              </summary>
+              <p
+                id="theme-builder-font-help"
+              >
+                Select WOFF2, WOFF, TTF, or OTF fonts on this device. The specimen uses your selected files until you clear the preview or leave the story. Add the font stacks to your draft to keep their family names for export.
+              </p>
+              <div
+                class="sb-theme-builder__font-helper"
+                data-theme-builder-local-fonts=""
+              >
+                <div
+                  class="sb-theme-builder__fields"
+                >
+                  <label
+                    class="sb-theme-builder__field"
+                    for="theme-builder-body-font"
+                  >
+                    <span>
+                      Body Font File
+                    </span>
+                    <input
+                      accept=".woff2,.woff,.ttf,.otf"
+                      aria-describedby="theme-builder-font-help"
+                      data-font-token="--ff-body"
+                      id="theme-builder-body-font"
+                      type="file"
+                    />
+                  </label>
+                  <label
+                    class="sb-theme-builder__field"
+                    for="theme-builder-heading-font"
+                  >
+                    <span>
+                      Heading Font File
+                    </span>
+                    <input
+                      accept=".woff2,.woff,.ttf,.otf"
+                      aria-describedby="theme-builder-font-help"
+                      data-font-token="--ff-heading"
+                      id="theme-builder-heading-font"
+                      type="file"
+                    />
+                  </label>
+                </div>
+                <div
+                  data-theme-builder-font-actions=""
+                >
+                  <div
+                    class="sb-theme-builder__actions"
+                  >
+                    <button
+                      data-font-action="clear"
+                      type="button"
+                    >
+                      Clear Local Font Preview
+                    </button>
+                  </div>
+                  <div
+                    data-theme-builder-font-snippets=""
+                    hidden=""
+                  >
+                    <label
+                      class="sb-theme-builder__field"
+                      for="theme-builder-font-css"
+                    >
+                      <span>
+                        Font Face and Stacks CSS
+                      </span>
+                      <textarea
+                        data-theme-builder-font-css=""
+                        id="theme-builder-font-css"
+                        readonly=""
+                        rows="8"
+                      />
+                    </label>
+                    <label
+                      class="sb-theme-builder__field"
+                      for="theme-builder-font-preload"
+                    >
+                      <span>
+                        Font Preload HTML
+                      </span>
+                      <textarea
+                        data-theme-builder-font-preload=""
+                        id="theme-builder-font-preload"
+                        readonly=""
+                        rows="3"
+                      />
+                    </label>
+                    <div
+                      class="sb-theme-builder__actions"
+                    >
+                      <button
+                        class="js-copy-trigger"
+                        data-copy-font-css=""
+                        type="button"
+                      >
+                        Copy Font CSS
+                      </button>
+                      <button
+                        class="js-copy-trigger"
+                        data-copy-font-preload=""
+                        type="button"
+                      >
+                        Copy Font Preload HTML
+                      </button>
+                      <button
+                        data-font-action="use"
+                        type="button"
+                      >
+                        Use These Font Stacks
+                      </button>
+                    </div>
+                    <p>
+                      Serve the fonts from your theme’s 
+                      <code>
+                        assets/fonts/
+                      </code>
+                       directory. Use the same public URL in the CSS and preload. Preload only fonts needed on first paint.
+                    </p>
+                  </div>
+                </div>
+                <p
+                  class="sb-theme-builder__input-status"
+                  data-theme-builder-font-status=""
+                  role="status"
+                />
+              </div>
+            </details>
           </details>
           <details
             class="sb-theme-builder__group"

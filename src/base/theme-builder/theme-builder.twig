@@ -93,6 +93,7 @@
         <div {{ add_attributes(theme_builder__fields_attributes) }}>
           {% for field in type %}{{ fields.token_field(field, field.value) }}{% endfor %}
         </div>
+        {{ include('@base/theme-builder/_local-fonts.twig', {}, with_context: false) }}
       </details>
       {% set theme_builder__group_attributes = { class: bem('group', [], theme_builder__base_class) } %}
       <details {{ add_attributes(theme_builder__group_attributes) }}>
