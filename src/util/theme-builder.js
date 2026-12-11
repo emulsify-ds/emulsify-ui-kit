@@ -6,6 +6,13 @@ import tokens from '../base/tokens/tokens.json' with { type: 'json' };
 import { contrastRatio } from './color.js';
 import { contrastPairs, contrastRoles } from './contrast-rules.js';
 import {
+  initSectionThemeEditor,
+  paintSectionTheme,
+  syncSectionThemeContrast,
+  syncSectionThemeOptions,
+} from './theme-builder-section-editor.js';
+import { resolvedSectionThemes } from './theme-builder-section-themes.js';
+import {
   buildThemeDeclarations,
   normalizeThemeSettings,
   themeBuilderDefaults,
@@ -92,6 +99,7 @@ export function themeBuilderContext() {
     type,
     status,
     themes,
+    theme_names: Object.keys(tokens.themes).join(' '),
     pairs,
     roles: contrastRoles,
     default_scope: `${tokens.defaultTheme} light`,
@@ -231,10 +239,17 @@ export function initThemeBuilder(
   const tokenInputs = form.querySelectorAll('[data-token]');
   const base = previewDefaults(root);
   const changed = new Set();
+  const scopedHooks = new Set();
   let settings = normalizeThemeSettings(initialSettings, tokens);
   let declarations = buildThemeDeclarations(settings, tokens);
   let frame;
   let lastFailureCount;
+  const syncSectionThemeEditor = initSectionThemeEditor(
+    root,
+    tokens,
+    getSettings,
+    setSettings,
+  );
 
   const reset = preset.ownerDocument.createElement('option');
   reset.value = '';
@@ -252,15 +267,32 @@ export function initThemeBuilder(
    * Update local CSS and coalesce repeated contrast checks into the next frame.
    */
   function renderPreview() {
+    const resolved = resolvedSectionThemes(settings, tokens);
+    const { defaultTheme, themes, roleValues } = resolved;
+    syncSectionThemeOptions(theme, themes, theme.value, defaultTheme, tokens);
     for (const token of changed) stage.style.removeProperty(token);
     changed.clear();
-    for (const [token, value] of Object.entries({ ...base, ...declarations })) {
+    for (const [token, value] of Object.entries({
+      ...base,
+      ...declarations,
+      ...settings.hooks?.root,
+    })) {
       if (!value) continue;
       stage.style.setProperty(token, value);
       changed.add(token);
     }
+    for (const hook of scopedHooks) specimen.style.removeProperty(hook);
+    scopedHooks.clear();
+    for (const [hook, value] of Object.entries(
+      settings.hooks?.themes?.[theme.value]?.[variation.value] ?? {},
+    )) {
+      specimen.style.setProperty(hook, value);
+      scopedHooks.add(hook);
+    }
     specimen.dataset.componentTheme = `${theme.value} ${variation.value}`;
     specimen.dataset.previewWidth = previewWidth.value;
+    paintSectionTheme(specimen, roleValues[theme.value], variation.value);
+    syncSectionThemeContrast(root, resolved, tokens);
     // Commit and announce the audit only after browser style resolution.
     cancelAnimationFrame(frame);
     frame = requestAnimationFrame(
@@ -301,6 +333,7 @@ export function initThemeBuilder(
     ])
       markInvalid(input);
     notice.textContent = '';
+    syncSectionThemeEditor();
     preset.value = '';
     const current = JSON.stringify(settings);
     for (const [name, data] of Object.entries(presets)) {

@@ -10,6 +10,12 @@ import { themeBuilderContext } from '../../util/theme-builder.js';
 import template from './theme-builder.twig';
 
 const context = themeBuilderContext();
+const panelSelectors = {
+  hooks: '[data-theme-builder-hooks]',
+  sections: '[data-theme-builder-section-themes]',
+  exports: '[data-theme-builder-design-exports]',
+  fonts: '[data-theme-builder-local-fonts]',
+};
 
 export default {
   title: 'Guides/Theme Builder',
@@ -46,7 +52,7 @@ export default {
 };
 
 export const ThemeBuilder = {
-  args: { preset: null },
+  args: { preset: null, panel: null },
   parameters: {
     percy: {
       waitForSelector: '.js-theme-builder[data-ready]',
@@ -54,6 +60,10 @@ export const ThemeBuilder = {
       additionalSnapshots: [
         { suffix: ' (Basil)', args: { preset: 'Basil' } },
         { suffix: ' (Plum)', args: { preset: 'Plum' } },
+        { suffix: ' (Component Hooks)', args: { panel: 'hooks' } },
+        { suffix: ' (Section Themes)', args: { panel: 'sections' } },
+        { suffix: ' (Design Tool Exports)', args: { panel: 'exports' } },
+        { suffix: ' (Local Font Preview)', args: { panel: 'fonts' } },
       ],
     },
   },
@@ -65,5 +75,13 @@ export const ThemeBuilder = {
         ? themeBuilderPresets[args.preset]
         : undefined,
     });
+    if (!Object.hasOwn(panelSelectors, args.panel)) return;
+    let panel = canvasElement
+      .querySelector(panelSelectors[args.panel])
+      ?.closest('details');
+    while (panel) {
+      panel.open = true;
+      panel = panel.parentElement.closest('details');
+    }
   },
 };

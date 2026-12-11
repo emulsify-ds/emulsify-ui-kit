@@ -1,0 +1,52 @@
+{#
+ # Storybook font helper. File bytes stay in the browser’s local specimen.
+ #}
+{% set theme_builder_fonts__base_class = 'sb-theme-builder' %}
+<details>
+  <summary>Local Font Preview</summary>
+  <p id="theme-builder-font-help">Select WOFF2, WOFF, TTF, or OTF fonts on this device. The specimen uses your selected files until you clear the preview or leave the story. Add the font stacks to your draft to keep their family names for export.</p>
+  {% set theme_builder_fonts__helper_attributes = { class: bem('font-helper', [], theme_builder_fonts__base_class) } %}
+  <div {{ add_attributes(theme_builder_fonts__helper_attributes) }} data-theme-builder-local-fonts>
+    {% set theme_builder_fonts__fields_attributes = { class: bem('fields', [], theme_builder_fonts__base_class) } %}
+    <div {{ add_attributes(theme_builder_fonts__fields_attributes) }}>
+      {% set theme_builder_fonts__field_attributes = { class: bem('field', [], theme_builder_fonts__base_class), for: 'theme-builder-body-font' } %}
+      <label {{ add_attributes(theme_builder_fonts__field_attributes) }}>
+        <span>Body Font File</span>
+        <input id="theme-builder-body-font" type="file" accept=".woff2,.woff,.ttf,.otf" data-font-token="--ff-body" aria-describedby="theme-builder-font-help">
+      </label>
+      {% set theme_builder_fonts__field_attributes = { class: bem('field', [], theme_builder_fonts__base_class), for: 'theme-builder-heading-font' } %}
+      <label {{ add_attributes(theme_builder_fonts__field_attributes) }}>
+        <span>Heading Font File</span>
+        <input id="theme-builder-heading-font" type="file" accept=".woff2,.woff,.ttf,.otf" data-font-token="--ff-heading" aria-describedby="theme-builder-font-help">
+      </label>
+    </div>
+    <div data-theme-builder-font-actions>
+      {% set theme_builder_fonts__actions_attributes = { class: bem('actions', [], theme_builder_fonts__base_class) } %}
+      <div {{ add_attributes(theme_builder_fonts__actions_attributes) }}>
+        <button type="button" data-font-action="clear">Clear Local Font Preview</button>
+      </div>
+      <div data-theme-builder-font-snippets hidden>
+        {% set theme_builder_fonts__field_attributes = { class: bem('field', [], theme_builder_fonts__base_class), for: 'theme-builder-font-css' } %}
+        <label {{ add_attributes(theme_builder_fonts__field_attributes) }}>
+          <span>Font Face and Stacks CSS</span>
+          <textarea id="theme-builder-font-css" rows="8" readonly data-theme-builder-font-css></textarea>
+        </label>
+        {% set theme_builder_fonts__field_attributes = { class: bem('field', [], theme_builder_fonts__base_class), for: 'theme-builder-font-preload' } %}
+        <label {{ add_attributes(theme_builder_fonts__field_attributes) }}>
+          <span>Font Preload HTML</span>
+          <textarea id="theme-builder-font-preload" rows="3" readonly data-theme-builder-font-preload></textarea>
+        </label>
+        {% set theme_builder_fonts__actions_attributes = { class: bem('actions', [], theme_builder_fonts__base_class) } %}
+        <div {{ add_attributes(theme_builder_fonts__actions_attributes) }}>
+          {% set theme_builder_fonts__copy_attributes = { class: bem('js-copy-trigger') } %}
+          <button type="button" {{ add_attributes(theme_builder_fonts__copy_attributes) }} data-copy-font-css>Copy Font CSS</button>
+          <button type="button" {{ add_attributes(theme_builder_fonts__copy_attributes) }} data-copy-font-preload>Copy Font Preload HTML</button>
+          <button type="button" data-font-action="use">Use These Font Stacks</button>
+        </div>
+        <p>Serve the fonts from your theme’s <code>assets/fonts/</code> directory. Use the same public URL in the CSS and preload. Preload only fonts needed on first paint.</p>
+      </div>
+    </div>
+    {% set theme_builder_fonts__status_attributes = { class: bem('input-status', [], theme_builder_fonts__base_class) } %}
+    <p role="status" {{ add_attributes(theme_builder_fonts__status_attributes) }} data-theme-builder-font-status></p>
+  </div>
+</details>

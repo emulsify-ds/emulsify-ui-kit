@@ -196,6 +196,12 @@ const storyStates = {
       args: `preset:${preset}`,
       label: `theme builder with the ${preset} preset`,
     })),
+    ...['hooks', 'sections', 'exports', 'fonts'].map((panel) => ({
+      ...themeBuilderReady,
+      args: `panel:${panel}`,
+      viewport: { width: 320, height: 800 },
+      label: `theme builder with the ${panel} panel open`,
+    })),
   ],
   'layout-container--container': [
     ...themeNames.map((themeName) => ({

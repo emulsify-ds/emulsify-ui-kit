@@ -161,9 +161,9 @@ export function parseThemeFile(css, tokens) {
           'Unknown token or hook ' + key + '.' + suggestion(key, tiers.keys()),
         );
       }
-      if (scope && tiers.get(key) !== 'role') {
+      if (scope && !['role', 'hook'].includes(tiers.get(key))) {
         throw new Error(
-          'Only role tokens may be remapped on ' +
+          'Only role tokens and component hooks may be remapped on ' +
             selector +
             '. Found ' +
             key +
@@ -213,7 +213,7 @@ function writeRule(selector, declarations) {
  * @param {string} theme.name - Brand name for the theme header.
  * @param {string} theme.version - UI Kit version for the theme header.
  * @param {object} [theme.root] - Custom properties to set on :root.
- * @param {object} [theme.themes] - Optional role overrides by theme and variation.
+ * @param {object} [theme.themes] - Optional role and hook overrides by theme and variation.
  * @param {object} tokens - Generated tokens.json.
  * @returns {string} CSS with the standard header.
  */

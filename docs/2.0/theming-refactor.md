@@ -84,7 +84,7 @@ The branch names for future steps are planned. Tick the matching item when its s
 - [x] 93 · Split cleanup · `2.0/93-split-cleanup`
 - [x] 94 · Sample brands · `2.0/94-sample-brands`
 - [x] 95 · Theme builder · `2.0/95-theme-builder`
-- [ ] 96 · Theme builder extras · `2.0/96-theme-builder-extras`
+- [x] 96 · Theme builder extras · `2.0/96-theme-builder-extras`
 - [ ] 97 · CLI structure-only installs · `2.0/97-cli-structure-only`
 - [ ] 98 · Core lint preset · `2.0/98-core-lint-preset`
 - [ ] 99 · Docs · `2.0/99-docs`

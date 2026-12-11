@@ -4,7 +4,7 @@
 
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { copyFile, cp, mkdtemp, rm } from 'node:fs/promises';
+import { copyFile, cp, mkdtemp, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join, resolve, sep } from 'node:path';
 import test from 'node:test';
@@ -14,6 +14,7 @@ import StyleDictionary from 'style-dictionary';
 import { mergeBrandOverlay } from '../src/tokens/brand-overlay.mjs';
 import { readTokenSource } from '../src/tokens/read-token-source.mjs';
 import { writeThemeMetadata } from '../src/tokens/theme-metadata.mjs';
+import { exportBuilderOverlay } from '../src/util/storybook-theme-file.js';
 
 const root = resolve(import.meta.dirname, '..');
 const read = (path) => readFileSync(path, 'utf8');
@@ -90,4 +91,51 @@ test('the brand overlay reports unknown tokens, missing roles and an invalid def
     () => mergeBrandOverlay(source, overlay),
     /Default theme "unlisted" is not in org\.emulsify\.themes/,
   );
+});
+
+test('a Theme Builder overlay compiles renamed and added section themes into the Twig and schema names', async (t) => {
+  const project = await mkdtemp(join(tmpdir(), 'emulsify-builder-overlay-'));
+  t.after(() => rm(project, { recursive: true, force: true }));
+  const base = readJson(join(root, 'src/base/tokens/tokens.json'));
+  const settings = {
+    sectionThemes: [
+      { name: 'forge', source: 'cast-iron' },
+      {
+        name: 'grove',
+        source: 'blue-plate',
+        light: { body: '--pal-brand-1000' },
+      },
+    ],
+  };
+  const overlay = join(project, 'brand.tokens.json');
+  await writeFile(overlay, exportBuilderOverlay(settings, base));
+  const { tokens, themeNames, defaultTheme } = await readTokenSource(
+    undefined,
+    { overlay },
+  );
+  assert.deepEqual(themeNames, ['forge', 'grove']);
+  assert.equal(defaultTheme, 'forge');
+
+  const dictionary = new StyleDictionary({ tokens, platforms: { css: {} } });
+  const { allTokens } = await dictionary.getPlatformTokens('css');
+  assert.equal(
+    allTokens.find(({ path }) => path.join('.') === 'themes.grove.light.body')
+      .$value,
+    base.reference.find(({ name }) => name === '--pal-brand-1000').value,
+  );
+
+  const header = 'src/components/header/header.component.yml';
+  await Promise.all([
+    cp(join(root, header), join(project, header)),
+    cp(join(root, 'src/base/colors'), join(project, 'src/base/colors'), {
+      recursive: true,
+    }),
+  ]);
+  await writeThemeMetadata(project, themeNames, defaultTheme);
+  const { header__theme: theme } = parseYaml(read(join(project, header))).props
+    .properties;
+  assert.deepEqual(theme.enum, ['forge', 'grove', null]);
+  const twig = read(join(project, 'src/base/_themes.twig'));
+  assert.ok(twig.includes('{% macro default() %}forge{% endmacro %}'));
+  assert.ok(twig.includes('{% macro names() %}forge grove{% endmacro %}'));
 });

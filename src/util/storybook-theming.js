@@ -167,7 +167,7 @@ export function createStorybookTheming(brands = {}) {
     if (preview) {
       setPreviewBrand(
         'theme-builder-preview',
-        exportBuilderCss(preview, tokens, summary.version),
+        exportBuilderCss(preview, tokens, summary.version, { preview: true }),
       );
       return;
     }
@@ -179,7 +179,10 @@ export function createStorybookTheming(brands = {}) {
     const fallback = draft ? undefined : themes.get('custom');
     setPreviewBrand(
       'custom',
-      fallback ?? exportBuilderCss(draft ?? {}, tokens, summary.version),
+      fallback ??
+        exportBuilderCss(draft ?? {}, tokens, summary.version, {
+          preview: true,
+        }),
     );
   }
 
