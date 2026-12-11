@@ -6250,7 +6250,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
         id="token-reference-status"
         role="status"
       >
-        293 tokens
+        295 tokens
       </p>
       <ul
         class="sb-token-grid"
@@ -15055,6 +15055,64 @@ exports[`Base/Token Reference TokenReference 1`] = `
           </code>
           <p>
             Used by detail-list.
+          </p>
+        </li>
+        <li
+          class="sb-token-card"
+          data-token-keywords="--embed-border-radius hook adjusts the embed border radius. embed"
+        >
+          <button
+            aria-label="Copy --embed-border-radius"
+            class="js-copy-trigger sb-copy-trigger"
+            data-usage="var(--embed-border-radius)"
+            type="button"
+          >
+            <code
+              class="sb-custom-property-name"
+            >
+              --embed-border-radius
+            </code>
+          </button>
+          <strong>
+            Hook
+          </strong>
+          <p>
+            Adjusts the embed border radius.
+          </p>
+          <code>
+            0
+          </code>
+          <p>
+            Used by embed.
+          </p>
+        </li>
+        <li
+          class="sb-token-card"
+          data-token-keywords="--embed-color-caption hook adjusts the embed color caption. embed"
+        >
+          <button
+            aria-label="Copy --embed-color-caption"
+            class="js-copy-trigger sb-copy-trigger"
+            data-usage="var(--embed-color-caption)"
+            type="button"
+          >
+            <code
+              class="sb-custom-property-name"
+            >
+              --embed-color-caption
+            </code>
+          </button>
+          <strong>
+            Hook
+          </strong>
+          <p>
+            Adjusts the embed color caption.
+          </p>
+          <code>
+            var(--clr-body)
+          </code>
+          <p>
+            Used by embed.
           </p>
         </li>
         <li

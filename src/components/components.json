@@ -3772,7 +3772,14 @@
             "custom"
           ]
         },
-        "customProperties": {},
+        "customProperties": {
+          "--embed-border-radius": "0",
+          "--embed-color-caption": "var(--clr-body)"
+        },
+        "customPropertyLayers": {
+          "--embed-border-radius": "skin",
+          "--embed-color-caption": "skin"
+        },
         "hooks": [],
         "sharedClasses": []
       }
