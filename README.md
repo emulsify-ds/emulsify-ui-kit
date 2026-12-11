@@ -187,6 +187,20 @@ Add both scripts to the theme's `package.json`.
 
 Add `src/tokens/brand.tokens.json` for project overrides. Run `npm run tokens:build` to regenerate the Base token files and theme metadata, then run `npm run tokens:check` before rebuilding your stylesheets. [Token tiers and overlay format](docs/styling.md#token-tiers)
 
+### Preview a brand in Storybook
+
+Base installs **Guides → Theme Builder**. Use Emulsify Core 4.6.0 or later to load project preview annotations. Add the kit's Brand and Skin controls in `config/emulsify-core/storybook/preview.js`. Import an exported CSS theme as text to offer it as a named brand.
+
+```js
+import Studio from '../../../src/tokens/studio.css?raw';
+import { createStorybookTheming } from '../../../src/util/storybook-theming.js';
+
+export const { globalTypes, initialGlobals, decorators } =
+  createStorybookTheming({ Studio });
+```
+
+Merge these annotations with any globals and decorators you already export. Call `createStorybookTheming()` without a brand map if you only want the kit's defaults and the builder's Custom option. Select **Brand → Custom** to apply the builder's saved design to your stories. [Edit and export a theme](docs/styling.md#theme-builder)
+
 ### Start with structure only
 
 Preview **Structure only** in Storybook's Skin toolbar. In an installed theme, add `"skin:remove": "node ./scripts/emulsify-skin.mjs remove"` to `package.json` scripts.

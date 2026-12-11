@@ -224,6 +224,12 @@ export const { globalTypes, initialGlobals, decorators } = theming;
 
 Use **Brand → Studio** to apply the file or **Brand → Emulsify** to restore the kit defaults. The example brand's direct URL uses `?globals=brand:studio`. The **Skin** toolbar remains available in either brand. In this repository, use `--brand basil` or `--brand plum` with `npm run a11y --` and `npm run test:layout --` to exercise the corresponding preview. Run `npm run test:brand-reach -- --brand basil` to check for old palette colors still visible in built stories after the brand changes the palette.
 
+## Theme Builder
+
+Open **Guides → Theme Builder** to edit brand, accent, and neutral ramps, status colors, type, shape, spacing, and motion. Start from Emulsify, Basil, or Plum. Each ramp follows the lightness and relative chroma of the Emulsify ramp, uses the seed's hue, and reduces chroma where a color would fall outside sRGB. The nearest lightness step can retain the seed exactly. Override individual steps to tune the result.
+
+Choose a theme and variation in the specimen and check the live contrast matrix for all theme and variation pairs. Select **Brand → Custom** to use the same design in your other stories. Copy or download the CSS theme file for a site, or export `brand.tokens.json` and run the token build. Paste either export or load it from a file to continue editing the settings. [Add the Storybook Brand control to an installed theme](../README.md#preview-a-brand-in-storybook)
+
 ## Check computed style parity
 
 Build Storybook and capture a baseline before changing styles. Save captures outside the repository. Rebuild after the change, then compare against that baseline. Use the same Chromium version and installed fonts for both runs.
