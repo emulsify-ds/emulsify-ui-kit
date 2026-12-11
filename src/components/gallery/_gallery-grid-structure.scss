@@ -1,0 +1,66 @@
+@use '../../base' as *;
+
+@include structure {
+  .gallery__offcanvas {
+    --offcanvas-modal-width: var(--content-width-wide, 80rem);
+
+    > .offcanvas__trigger {
+      --offcanvas-trigger-display: block;
+
+      position: relative;
+      inline-size: 100%;
+
+      &:not([hidden]) {
+        display: var(--offcanvas-trigger-display);
+      }
+    }
+
+    .offcanvas__trigger > .cta__label {
+      display: block;
+    }
+
+    .offcanvas__dialog:modal .media-box img {
+      // Reserve room for the dialog controls, padding, and a short caption and credit.
+      max-block-size: calc(100dvh - #{space(120)} - #{space(56)});
+      object-fit: contain;
+    }
+  }
+
+  .gallery__thumbnail {
+    overflow: hidden;
+    display: block;
+    aspect-ratio: var(--gallery-image-ratio);
+
+    img {
+      block-size: 100%;
+      object-fit: cover;
+    }
+
+    [data-gallery-image-ratio='original'] & img {
+      block-size: auto;
+    }
+  }
+
+  .gallery__expand {
+    --icon-size: #{space(20)};
+
+    position: absolute;
+    inset-block-end: space(8);
+    inset-inline-end: space(8);
+    display: grid;
+    place-items: center;
+    inline-size: space(40);
+    block-size: space(40);
+    color: ButtonText;
+    opacity: 0;
+    background-color: ButtonFace;
+
+    .offcanvas__trigger:is(:hover, :focus-visible) & {
+      opacity: 1;
+    }
+
+    @media (hover: none) {
+      opacity: 1;
+    }
+  }
+}

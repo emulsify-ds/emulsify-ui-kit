@@ -1,0 +1,143 @@
+@use '../../base' as *;
+
+@include structure {
+  .footer {
+    color: CanvasText;
+    overflow-wrap: anywhere;
+    color-scheme: var(--clr-scheme);
+    background-color: Canvas;
+  }
+
+  .footer > .container[data-component-texture='waves'] {
+    isolation: isolate;
+  }
+
+  .footer__inner {
+    display: grid;
+    gap: 1rem;
+
+    .container[data-component-width='full'] > & {
+      padding-inline: space(16);
+    }
+  }
+
+  .footer__primary,
+  .footer__navigation-group,
+  .footer__menus,
+  .footer__link-list,
+  .footer__legal,
+  .footer__identifier {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+  }
+
+  .footer__primary,
+  .footer__navigation-group {
+    gap: space(24);
+    align-items: center;
+  }
+
+  .footer__primary,
+  .footer__legal,
+  .footer__identifier {
+    justify-content: space-between;
+  }
+
+  .footer__branding,
+  .footer__navigation-group {
+    min-inline-size: 0;
+  }
+
+  .footer__navigation-group > * {
+    min-inline-size: 0;
+  }
+
+  .footer__branding {
+    display: grid;
+    gap: space(12);
+    justify-items: start;
+    max-inline-size: min(100%, 34ch);
+  }
+
+  .footer__menus {
+    gap: space(8) space(24);
+  }
+
+  .footer__menu {
+    min-inline-size: 0;
+  }
+
+  .footer__link-list {
+    gap: space(4) space(16);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .footer__link {
+    display: inline-flex;
+    align-items: center;
+    min-inline-size: target-size(24);
+    max-inline-size: 100%;
+    min-block-size: target-size(24);
+    padding-block: space(4);
+  }
+
+  .footer__legal,
+  .footer__identifier {
+    gap: space(4) space(24);
+    align-items: center;
+  }
+
+  .footer__description,
+  .footer__legal > p,
+  .footer__identifier > p {
+    margin: 0;
+  }
+
+  .footer[data-footer-layout='row'] .footer__menu-heading {
+    @include visually-hidden;
+  }
+
+  .footer[data-footer-layout='columns'] {
+    .footer__primary {
+      @include grid-tracks(3);
+
+      align-items: start;
+    }
+
+    .footer__primary > :only-child {
+      grid-column: 1 / -1;
+    }
+
+    .footer__navigation-group {
+      @include grid-column(2);
+
+      display: grid;
+      gap: space(20);
+    }
+
+    .footer__menus {
+      display: grid;
+      gap: space(24);
+
+      @include breakpoint('md') {
+        grid-template-columns: repeat(
+          auto-fit,
+          minmax(min(100%, space(120)), 1fr)
+        );
+      }
+    }
+
+    .footer__menu-heading {
+      display: grid;
+      gap: space(8);
+      margin: 0;
+    }
+
+    .footer__menu .footer__link-list {
+      display: grid;
+    }
+  }
+}

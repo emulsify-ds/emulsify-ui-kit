@@ -1,0 +1,318 @@
+$schema: https://git.drupalcode.org/project/drupal/-/raw/HEAD/core/assets/schemas/v1/metadata.schema.json
+name: Teaser
+description: A compact summary with an optional heading link and related actions.
+group: Components
+status: stable
+props:
+  type: object
+  required: [teaser__heading]
+  properties:
+    teaser__heading:
+      type: string
+      title: Heading
+      description: Short, descriptive heading and link label.
+      minLength: 1
+      examples: ['Explore the workshop program']
+    teaser__heading_level:
+      type: [integer, 'null']
+      title: Heading level
+      description: Heading level that fits the surrounding content.
+      enum: [2, 3, 4, 5, 6, null]
+      default: 3
+    teaser__url:
+      type: [string, 'null']
+      title: Destination
+      description: Location linked from the heading. The first CTA URL can supply this when it is omitted.
+      default: null
+      examples: ['#workshops']
+    teaser__overline:
+      type: [string, 'null']
+      title: Overline
+      description: Short category or label above the heading.
+      default: null
+      examples: ['Learning']
+    teaser__subheading:
+      type: [string, 'null']
+      title: Subheading
+      description: Supporting text immediately below the heading.
+      default: null
+    teaser__content:
+      type: [string, 'null']
+      title: Summary
+      description: Plain-text summary of the destination.
+      default: null
+      examples: ['Find hands-on sessions for every experience level.']
+    teaser__preset:
+      type: [string, 'null']
+      title: Preset
+      description: Content and layout defaults for common teaser uses.
+      enum: [event, publication, navigation, profile, result, null]
+      default: null
+    teaser__date:
+      type: [object, 'null']
+      title: Event date
+      description: Event date with a machine-readable value and a visible localized label.
+      default: null
+      required: [datetime]
+      properties:
+        datetime:
+          type: string
+          description: Machine-readable date for the time element.
+        label:
+          type: [string, 'null']
+          description: Full localized date shown below the heading. Defaults to the datetime value.
+    teaser__file:
+      type: [object, 'null']
+      title: Download file
+      description: Independent download link with an optional file type and size.
+      default: null
+      required: [url]
+      properties:
+        url:
+          type: string
+        type:
+          type: [string, 'null']
+        size:
+          type: [string, 'null']
+    teaser__download_label:
+      type: [string, 'null']
+      title: Download label
+      description: Verb shown before the linked file name.
+      default: Download
+    teaser__links:
+      type: [array, 'null']
+      title: Related links
+      description: Independent links with optional decorative icons.
+      default: []
+      items:
+        type: object
+        required: [content, url]
+        properties:
+          content:
+            type: string
+          url:
+            type: string
+          icon:
+            type: [string, 'null']
+    teaser__display_url:
+      type: [string, 'null']
+      title: Result address
+      description: Address displayed as text in a search result.
+      default: null
+    teaser__meta:
+      type: [array, 'null']
+      title: Metadata
+      description: Pairs of descriptive labels and values with optional decorative icons.
+      default: []
+      items:
+        type: object
+        required: [label, value]
+        properties:
+          label:
+            type: string
+          value:
+            type: string
+          icon:
+            type: [string, 'null']
+      examples:
+        - - label: 'Format'
+            value: 'In person'
+    teaser__ctas:
+      type: [array, 'null']
+      title: CTA labels
+      description: Up to two optional visual labels for the heading destination.
+      default: []
+      maxItems: 2
+      items:
+        type: object
+        required: [content]
+        properties:
+          content:
+            type: string
+          url:
+            type: [string, 'null']
+            description: The heading destination, or omit it to inherit the heading URL.
+          icon:
+            type: [string, 'null']
+          icon_position:
+            type: [string, 'null']
+            enum: [left, right, null]
+      examples:
+        - - content: 'View workshops'
+            icon: 'arrow-right'
+    teaser__element:
+      type: [string, 'null']
+      title: Wrapper element
+      description: Use an article for a standalone summary or a div for generic grouping.
+      enum: [article, div, null]
+      default: article
+    teaser__id:
+      type: [string, 'null']
+      title: Teaser ID
+      description: Unique suffix used for the teaser wrapper ID.
+      default: null
+    teaser__layout:
+      type: [string, 'null']
+      title: Layout
+      description: Arrange media and text vertically or alongside one another when space permits.
+      enum: [stacked, inline, null]
+      default: stacked
+    teaser__style:
+      type: [string, 'null']
+      title: Style
+      description: Visual treatment for the teaser and its media.
+      enum: [minimal, framed, card, postcard, spotlight, null]
+      default: minimal
+    teaser__show_media:
+      type: [boolean, 'null']
+      title: Show media
+      description: Render the image or media slot when available.
+      default: true
+    teaser__media__shape:
+      type: [string, 'null']
+      title: Media shape
+      description: Crop applied to the image.
+      enum: [landscape, portrait, square, circle, null]
+      default: landscape
+    teaser__media__alignment:
+      type: [string, 'null']
+      title: Media alignment
+      description: Side occupied by media in the inline layout.
+      enum: [left, right, null]
+      default: right
+    teaser__image:
+      type: [object, 'null']
+      title: Image
+      description: Image data forwarded to Image.
+      default: null
+      examples:
+        - src: assets/images/example/basic-camera-image.png
+          alt: A film camera on a tripod
+          decorative: false
+          srcset: null
+          sizes: null
+          sources: null
+          width: null
+          height: null
+          loading: lazy
+          title: null
+          caption: null
+          credit: null
+      additionalProperties: false
+      properties:
+        src:
+          type: [string, 'null']
+          title: Image source
+          description: URL of the fallback image.
+          minLength: 1
+          examples: [assets/images/example/basic-camera-image.png]
+        alt:
+          type: [string, 'null']
+          title: Alternative text
+          description: Describe the meaningful content or link purpose. Use an empty string for a decorative image.
+          examples: ['A film camera on a tripod']
+        decorative:
+          type: [boolean, 'null']
+          title: Decorative image
+          description: Use empty alternative text and render the image without a link.
+          default: false
+        srcset:
+          type: [string, 'null']
+          title: Source set
+          description: Comma-separated candidates and their widths or pixel densities.
+          default: null
+        sizes:
+          type: [string, 'null']
+          title: Sizes
+          description: Browser slot sizes for width-based responsive candidates.
+          default: null
+        sources:
+          type: [array, 'null']
+          title: Picture sources
+          description: Ordered art-direction or format alternatives for a picture element.
+          default: []
+          items:
+            type: object
+            required: [srcset]
+            properties:
+              srcset:
+                type: string
+              sizes:
+                type: [string, 'null']
+              media:
+                type: [string, 'null']
+              type:
+                type: [string, 'null']
+        width:
+          type: [integer, 'null']
+          title: Width
+          description: Intrinsic width of the fallback image in pixels.
+          minimum: 1
+          default: null
+        height:
+          type: [integer, 'null']
+          title: Height
+          description: Intrinsic height of the fallback image in pixels.
+          minimum: 1
+          default: null
+        loading:
+          type: [string, 'null']
+          title: Loading behavior
+          description: Use eager for an image above the fold.
+          enum: [lazy, eager, null]
+          default: lazy
+        fetchpriority:
+          type: [string, 'null']
+          title: Image fetch priority
+          description: Browser fetch priority hint. High forces eager loading, and auto uses the browser default.
+          enum: [high, low, auto, null]
+          default: null
+        title:
+          type: [string, 'null']
+          title: Advisory title
+          description: Optional supplementary title for the image.
+          default: null
+        caption:
+          type: [string, 'null']
+          title: Caption
+          description: Visible caption. A shown caption or credit creates a figure.
+          default: null
+          examples: ['A camera set up for a location shoot.']
+        credit:
+          type: [string, 'null']
+          title: Credit
+          description: Visible attribution or copyright notice. A shown caption or credit creates a figure.
+          default: null
+          examples: ['UI Kit example image']
+    teaser__blockname:
+      type: [string, 'null']
+      title: Parent block
+      description: Parent block for the teaser BEM class.
+    teaser__modifiers:
+      type: [array, 'null']
+      title: BEM modifiers
+      description: Optional modifier classes for the wrapper.
+      items:
+        type: string
+    teaser__additional_classes:
+      type: [array, 'null']
+      title: Additional classes
+      description: Extra classes for the wrapper.
+      items:
+        type: string
+    teaser__base_class:
+      type: [string, 'null']
+      title: Base class
+      description: Optional BEM base class for the component.
+      default: teaser
+    teaser__attributes:
+      type: [object, 'null']
+      title: Attributes
+      description: Additional wrapper attributes.
+slots:
+  teaser__media_content:
+    title: Media
+    description: Rendered unlinked media that replaces the default image. Navigation presets use image props. Not formatted.
+  teaser__summary_content:
+    title: Summary
+    description: Rendered summary without links or controls. Navigation presets use the plain-text summary prop. Not formatted.

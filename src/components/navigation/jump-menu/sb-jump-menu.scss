@@ -1,0 +1,42 @@
+@use '../../../base' as *;
+
+.sb-jump-menu {
+  display: flex;
+  flex-wrap: wrap;
+  gap: space(24) space(40);
+  align-items: start;
+
+  > * {
+    flex-basis: 100%;
+  }
+
+  > .jump-menu[data-jump-menu-layout='list'] {
+    @include breakpoint('md') {
+      flex-basis: 24%;
+
+      @media (scripting: enabled) {
+        &[data-jump-menu-generate='true'][hidden] {
+          // Keep the sidebar's column while the list is being generated.
+          display: block;
+          visibility: hidden;
+
+          + main {
+            flex-basis: 65%;
+          }
+        }
+      }
+    }
+  }
+
+  > .jump-menu[data-jump-menu-layout='list']:not([hidden]) + main {
+    @include breakpoint('md') {
+      flex-basis: 65%;
+    }
+  }
+
+  > main {
+    flex-grow: 1;
+    min-inline-size: 0;
+    max-inline-size: 72ch;
+  }
+}

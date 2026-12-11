@@ -1,0 +1,67 @@
+{
+  "legacyHooks": {
+    "--accordion-rule-color": "Names the rule between accordion items rather than a single border property.",
+    "--container-texture-color": "Names the tint of the decorative texture overlay.",
+    "--content-width": "Shared Container width limit, also read by components that align to the page.",
+    "--content-width-full": "Shared full-width Container limit.",
+    "--content-width-narrow": "Shared narrow Container width limit.",
+    "--content-width-wide": "Shared wide Container width limit.",
+    "--grid-spacing": "Public Grid gap shared by placement mixins and grid layout math.",
+    "--teaser-glow": "Public override for the spotlight's decorative gradient.",
+    "--teaser-radius": "Shared radius for Teaser surfaces and media.",
+    "--formatted-text-color": "Shared prose color override used by Text and other formatted rich-text wrappers.",
+    "--pull-quote-text-color": "Public text color override for the quote, distinct from the byline.",
+    "--video-backdrop": "Public override for the surface behind video and its placeholder.",
+    "--table-header-background": "Public background override for the table header.",
+    "--table-stripe-background": "Public background override for striped body rows.",
+    "--text-with-media-spotlight-background": "Public background override for the overlapping Spotlight panel.",
+    "--text-with-media-spotlight-overlap": "Public layout distance for the overlap between Spotlight media and its panel.",
+    "--text-with-media-spotlight-shadow": "Public shadow override for the Spotlight panel.",
+    "--callout-radius": "Public radius override for the Callout surface.",
+    "--banner-media-position": "Public crop position for Banner media.",
+    "--banner-media-radius": "Public corner radius for Color Block media.",
+    "--banner-panel-background": "Public background override for the copy panel.",
+    "--announcement-accent": "Public status accent used for the message stripe and related accents.",
+    "--announcement-icon-color": "Public foreground override for the status icon.",
+    "--stats-group-accent": "Public accent for the statistic cards.",
+    "--stats-group-metric": "Public foreground override for metric text.",
+    "--tags-accent": "Existing accent used for tag tint, including individual custom colors.",
+    "--tags-foreground": "Public foreground override shared by tag text and its status icon.",
+    "--audio-player-control-color": "Public foreground override for the waveform library controls.",
+    "--audio-player-progress-color": "Public canvas color override for the portion of the waveform already played.",
+    "--audio-player-waveform-color": "Public canvas color override for the unplayed portion of the waveform.",
+    "--link-group-box-background": "Public background override for boxed links.",
+    "--detail-list-rule": "Public row rule color that Detail List shares with Aside.",
+    "--slider-viewport-background": "Public background override for the scrolling viewport.",
+    "--offcanvas-backdrop": "Established background override for the modal backdrop.",
+    "--offcanvas-modal-width": "Inline-size limit for Offcanvas modal variants.",
+    "--offcanvas-pane-width": "Inline-size limit for side panes.",
+    "--offcanvas-trigger-display": "Display mode adjusted by a component that contains the trigger.",
+    "--base-scroll-control-background": "Shared surface for the overflow row and its scroll controls.",
+    "--jump-menu-bar-block-size": "Block size of the sticky bar and its reserved link row.",
+    "--jump-menu-bar-z-index": "Stacking level for the sticky bar.",
+    "--jump-menu-sticky-top": "Offset shared by the pinned bar and its scroll targets.",
+    "--base-menu-toggle-background": "Established surface shared by the Main Navigation disclosure buttons.",
+    "--main-nav-panel-background": "Established surface for a Main Navigation panel.",
+    "--forms-control-border": "Established boundary color hook for Forms and the shared form control mixins."
+  },
+  "childHooks": {
+    "jump-menu": {
+      "--base-scroll-control-background": "base"
+    }
+  },
+  "sharedHooks": {
+    "form-input": {
+      "--forms-background-color": "forms",
+      "--forms-border-radius": "forms",
+      "--forms-control-border": "forms",
+      "--forms-padding": "forms"
+    },
+    "search": {
+      "--forms-background-color": "forms",
+      "--forms-border-radius": "forms",
+      "--forms-control-border": "forms",
+      "--forms-padding": "forms"
+    }
+  }
+}

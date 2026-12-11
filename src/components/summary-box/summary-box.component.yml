@@ -1,0 +1,74 @@
+$schema: https://git.drupalcode.org/project/drupal/-/raw/HEAD/core/assets/schemas/v1/metadata.schema.json
+name: Summary Box
+description: Highlights key points or next steps in the flow of a page.
+group: Components
+status: experimental
+props:
+  type: object
+  required: [summary_box__heading]
+  properties:
+    summary_box__heading:
+      type: string
+      title: Heading
+      description: Plain-text heading that names the region.
+      minLength: 1
+      examples:
+        - Before you borrow
+    summary_box__heading_level:
+      type: [integer, 'null']
+      title: Heading level
+      description: Semantic rank for the heading.
+      enum: [2, 3, 4, 5, 6, null]
+      default: 2
+    summary_box__content:
+      type: [string, object, 'null']
+      title: Content
+      description: Rich text, formatted like Text. Pass a render array or sanitized markup marked safe; plain strings are escaped.
+      contentMediaType: text/html
+      x-formatting-context: block
+      examples:
+        - <ul><li>Bring your library card and photo ID.</li><li>Pick up your kit at the branch you selected.</li><li>Return the kit within seven days.</li></ul>
+    summary_box__id:
+      type: [string, 'null']
+      title: ID
+      description: Stable page-unique ID for the region and its heading reference.
+      default: null
+    summary_box__base_class:
+      type:
+        - string
+        - 'null'
+      title: Base class
+      description: Replaces the component’s own BEM classes for theme styling.
+      default: summary-box
+    summary_box__blockname:
+      type:
+        - string
+        - 'null'
+      title: Parent block
+      description: Nests the component under a parent BEM block and retains its base class.
+    summary_box__modifiers:
+      type:
+        - array
+        - 'null'
+      title: Modifiers
+      description: BEM modifiers for the component.
+      items:
+        type: string
+    summary_box__additional_classes:
+      type:
+        - array
+        - 'null'
+      title: Additional classes
+      description: Extra class names for the component.
+      items:
+        type: string
+    summary_box__attributes:
+      type:
+        - object
+        - 'null'
+      title: Attributes
+      description: Plain map of caller attributes for the outermost element.
+slots:
+  summary_box__body_content:
+    title: Body content
+    description: Rendered content, such as other components; not formatted.

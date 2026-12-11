@@ -1,0 +1,178 @@
+{# A filterable museum event listing composed from kit components. #}
+{% set filter_fields %}
+  {% set filter_choices %}
+    {{ include('emulsify-ui-kit:form-input', {
+      form_input__type: 'select',
+      form_input__id: 'event-type',
+      form_input__name: 'type',
+      form_input__label: 'Event type',
+      form_input__value: 'workshop',
+      form_input__options: [
+        { value: '', label: 'Any event type' },
+        { value: 'workshop', label: 'Workshop' },
+        { value: 'talk', label: 'Talk' },
+      ],
+    }, with_context: false) }}
+    {{ include('emulsify-ui-kit:form-input', {
+      form_input__type: 'select',
+      form_input__id: 'event-format',
+      form_input__name: 'format',
+      form_input__label: 'Format',
+      form_input__value: 'in-person',
+      form_input__options: [
+        { value: '', label: 'Any format' },
+        { value: 'in-person', label: 'In person' },
+        { value: 'online', label: 'Online' },
+      ],
+    }, with_context: false) }}
+  {% endset %}
+  {{ include('@layout/grid/grid.twig', {
+    grid__columns: 2,
+    grid__spacing: 'quarter',
+    grid__content: filter_choices,
+  }, with_context: false) }}
+  {{ include('emulsify-ui-kit:cta', {
+    cta__element: 'button',
+    cta__button_type: 'submit',
+    cta__text: 'Apply filters',
+    cta__modifiers: ['primary'],
+  }, with_context: false) }}
+{% endset %}
+{% set filter_form %}
+  {{ include('emulsify-ui-kit:forms', {
+    forms__attributes: { action: '/events', method: 'get', 'aria-label': 'Filter events' },
+    forms__fields_content: filter_fields,
+  }, with_context: false) }}
+{% endset %}
+{% set filters %}
+  {{ include('emulsify-ui-kit:disclosure', {
+    disclosure__summary: 'Filters',
+    disclosure__open: true,
+    disclosure__body_content: filter_form,
+  }, with_context: false) }}
+{% endset %}
+{% set applied_filters %}
+  {{ include('emulsify-ui-kit:tags', {
+    tags__style: 'removable',
+    tags__attributes: { 'aria-label': 'Applied event filters' },
+    tags__items: [
+      { title: 'Workshop', url: '/events?format=in-person' },
+      { title: 'In person', url: '/events?type=workshop' },
+    ],
+  }, with_context: false) }}
+  {{ include('emulsify-ui-kit:text', {
+    text__content: '<p><a href="/events">Clear all</a></p>',
+    text__width: 'full',
+    text__spacing: 'quarter',
+  }, with_context: false) }}
+{% endset %}
+
+{% set events = [
+  {
+    title: 'Northern lights after hours',
+    date: { datetime: '2027-03-20', label: 'March 20, 2027' },
+    summary: 'Use astronaut photographs and a planetarium projection to trace the colors and shapes of an aurora.',
+    url: './iframe.html?id=examples-event-page--event-page&viewMode=story',
+    image: 'aurora',
+    alt: 'Green and purple aurora above Earth’s curved horizon',
+  },
+  {
+    title: 'Read a river from orbit',
+    date: { datetime: '2027-03-27', label: 'March 27, 2027' },
+    summary: 'Compare photographs of the Amazon to see how sunlight and changing river channels shape what astronauts can see.',
+    url: '/events/read-a-river-from-orbit',
+    image: 'amazon-river',
+    alt: 'Reflective bends of the Amazon River winding through forest',
+  },
+  {
+    title: 'Mapping the Southern Ice Field',
+    date: { datetime: '2027-04-10', label: 'April 10, 2027' },
+    summary: 'Use images of Patagonia to identify glaciers, lakes and a mountain range that spans two countries.',
+    url: '/events/mapping-the-southern-ice-field',
+    image: 'patagonia',
+    alt: 'Snow and ice above blue lakes in the Patagonian Andes',
+  },
+] %}
+{% set event_cards %}
+  {% for event in events %}
+    {{ include('emulsify-ui-kit:teaser', {
+      teaser__heading: event.title,
+      teaser__heading_level: 2,
+      teaser__url: event.url,
+      teaser__date: event.date,
+      teaser__content: event.summary,
+      teaser__preset: 'event',
+      teaser__style: 'card',
+      teaser__image: {
+        src: 'assets/images/example/gallery/' ~ event.image ~ '-thumb.webp',
+        alt: event.alt,
+      },
+    }, with_context: false) }}
+  {% endfor %}
+{% endset %}
+{% set results %}
+  {{ include('emulsify-ui-kit:text', {
+    text__content: '<p>Showing <strong>1–3 of 6</strong> events</p>',
+    text__width: 'full',
+    text__spacing: 'quarter-bottom',
+  }, with_context: false) }}
+  {{ include('@layout/grid/grid.twig', {
+    grid__columns: 3,
+    grid__spacing: 'half',
+    grid__content: event_cards,
+  }, with_context: false) }}
+{% endset %}
+{% set pagination %}
+  {{ include('emulsify-ui-kit:pager', {
+    pager__label: 'Event pages',
+    pager__current: 1,
+    pager__items: {
+      pages: {
+        '1': { href: '/events?type=workshop&format=in-person' },
+        '2': { href: '/events?type=workshop&format=in-person&page=2' },
+      },
+      next: { href: '/events?type=workshop&format=in-person&page=2' },
+    },
+  }, with_context: false) }}
+{% endset %}
+
+{% set page %}
+  {{ include('@examples/examples/pages/_page-header.twig', {}, with_context: false) }}
+  {% set example__main_attributes = { id: "main-content", tabindex: "-1" } %}
+  <main {{ add_attributes(example__main_attributes) }}>
+    {{ include('emulsify-ui-kit:page-title', {
+      page_title__heading: 'Museum events',
+      page_title__subheading: 'Find workshops, talks and evening programs about the view of Earth from orbit.',
+      page_title__width: 'wide',
+      page_title__spacing: 'one',
+    }, with_context: false) }}
+    {{ include('@layout/container/container.twig', {
+      container__width: 'wide',
+      container__spacing: 'none-top',
+      container__content: filters,
+    }, with_context: false) }}
+    {{ include('@layout/container/container.twig', {
+      container__width: 'wide',
+      container__spacing: 'none',
+      container__heading: 'Applied filters',
+      container__content: applied_filters,
+    }, with_context: false) }}
+    {{ include('@layout/container/container.twig', {
+      container__width: 'wide',
+      container__spacing: 'none',
+      container__content: results,
+    }, with_context: false) }}
+    {{ include('@layout/container/container.twig', {
+      container__width: 'wide',
+      container__content: pagination,
+    }, with_context: false) }}
+  </main>
+  {{ include('@examples/examples/pages/_page-footer.twig', {}, with_context: false) }}
+{% endset %}
+{{ include('@layout/container/container.twig', {
+  container__width: 'full',
+  container__spacing: 'none',
+  container__theme__variation: themeVariation|default('light'),
+  container__show_background: true,
+  container__content: page,
+}, with_context: false) }}

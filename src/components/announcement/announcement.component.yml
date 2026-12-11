@@ -1,98 +1,156 @@
-$schema: https://git.drupalcode.org/project/drupal/-/raw/10.1.x/core/modules/sdc/src/metadata.schema.json
-
+$schema: https://git.drupalcode.org/project/drupal/-/raw/HEAD/core/assets/schemas/v1/metadata.schema.json
 name: Announcement
+description: A full-width notice with a heading, short message, and optional actions and dismissal.
 group: Components
 status: stable
+libraryOverrides:
+  dependencies: [core/drupal, core/once]
 props:
   type: object
-  required:
-    - announcement__title
-    - announcement__content
   properties:
-    announcement__title:
+    announcement__heading:
       type: string
-      title: Title
-      description: 'Specifies the title of the announcement'
-      data: 'This is an announcement title'
+      title: Heading
+      description: The title of the announcement.
+      examples: ['Library hours are changing']
+    announcement__heading_level:
+      type: [integer, 'null']
+      title: Heading level
+      description: The level in the surrounding document outline.
+      enum: [2, 3, 4, 5, 6, null]
+      default: 4
     announcement__content:
       type: string
       title: Content
-      description: 'Specifies the main content of the announcement'
-      data: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nam nec vestibulum libero. Curabitur suscipit feugiat ipsum, vel auctor nunc.'
-    announcement__button_text:
-      type: string
-      title: Button Text
-      description: 'Specifies the text displayed on the button'
-      data: 'Go to site'
-    announcement__button_url:
-      type: string
-      title: Button URL
-      description: 'Specifies the URL the button will link to'
-      data: '#'
-    announcement__icon:
-      type: string
-      title: Icon
-      description: '(Optional) Specifies the URL of the icon image for the announcement'
-      data: 'https://placehold.co/60x60'
-    announcement__variant:
-      type: string
-      title: Variant
-      description: 'Specifies the style variant for the announcement component'
-      enum:
-        - default
-        - light
-        - dark
-      data: 'default'
-  example:
-    - announcement__title: 'This is an announcement title'
-      announcement__content: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nam nec vestibulum libero. Curabitur suscipit feugiat ipsum, vel auctor nunc.'
-      announcement__button_text: 'Go to site'
-      announcement__button_url: '#'
-      announcement__icon: 'icon-dark'
-    - announcement__title: 'This is an announcement title'
-      announcement__content: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nam nec vestibulum libero. Curabitur suscipit feugiat ipsum, vel auctor nunc.'
-      announcement__icon: 'icon-dark'
-    - announcement__title: 'This is an announcement title'
-      announcement__content: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nam nec vestibulum libero. Curabitur suscipit feugiat ipsum, vel auctor nunc.'
-      announcement__button_text: 'Go to site'
-      announcement__button_url: '#'
-    - announcement__title: 'This is an announcement title'
-      announcement__content: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nam nec vestibulum libero. Curabitur suscipit feugiat ipsum, vel auctor nunc.'
-
-    - announcement__title: 'This is an announcement title'
-      announcement__content: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nam nec vestibulum libero. Curabitur suscipit feugiat ipsum, vel auctor nunc.'
-      announcement__button_text: 'Go to site'
-      announcement__button_url: '#'
-      announcement__icon: 'icon-dark'
-      announcement__variant: 'light'
-    - announcement__title: 'This is an announcement title'
-      announcement__content: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nam nec vestibulum libero. Curabitur suscipit feugiat ipsum, vel auctor nunc.'
-      announcement__icon: 'icon-dark'
-      announcement__variant: 'light'
-    - announcement__title: 'This is an announcement title'
-      announcement__content: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nam nec vestibulum libero. Curabitur suscipit feugiat ipsum, vel auctor nunc.'
-      announcement__button_text: 'Go to site'
-      announcement__button_url: '#'
-      announcement__variant: 'light'
-    - announcement__title: 'This is an announcement title'
-      announcement__content: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nam nec vestibulum libero. Curabitur suscipit feugiat ipsum, vel auctor nunc.'
-      announcement__variant: 'light'
-
-    - announcement__title: 'This is an announcement title'
-      announcement__content: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nam nec vestibulum libero. Curabitur suscipit feugiat ipsum, vel auctor nunc.'
-      announcement__button_text: 'Go to site'
-      announcement__button_url: '#'
-      announcement__icon: 'icon-light'
-      announcement__variant: 'dark'
-    - announcement__title: 'This is an announcement title'
-      announcement__content: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nam nec vestibulum libero. Curabitur suscipit feugiat ipsum, vel auctor nunc.'
-      announcement__icon: 'icon-light'
-      announcement__variant: 'dark'
-    - announcement__title: 'This is an announcement title'
-      announcement__content: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nam nec vestibulum libero. Curabitur suscipit feugiat ipsum, vel auctor nunc.'
-      announcement__button_text: 'Go to site'
-      announcement__button_url: '#'
-      announcement__variant: 'dark'
-    - announcement__title: 'This is an announcement title'
-      announcement__content: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nam nec vestibulum libero. Curabitur suscipit feugiat ipsum, vel auctor nunc.'
-      announcement__variant: 'dark'
+      description: The plain text of the notice.
+      examples: ['Starting Monday, the library will close at 6 p.m.']
+    announcement__type:
+      type: [string, 'null']
+      title: Type
+      description: Normal notice, important notice with a warning tint, or an emergency alert on the error surface.
+      enum: [normal, important, emergency, null]
+      default: normal
+    announcement__important_label:
+      type: [string, 'null']
+      title: Important label
+      description: Visible label for an important announcement.
+      default: Important
+    announcement__emergency_label:
+      type: [string, 'null']
+      title: Emergency label
+      description: Visible label for an emergency announcement.
+      default: Emergency
+    announcement__ctas:
+      type: [array, 'null']
+      title: Actions
+      description: Up to two calls to action in priority order.
+      maxItems: 2
+      items:
+        type: object
+        required: [content, url]
+        properties:
+          content:
+            type: string
+            title: Label
+            description: Visible text for the action.
+          url:
+            type: string
+            title: Destination
+            description: The link URL for the action.
+          icon:
+            type: [string, 'null']
+            title: Icon
+            description: An optional decorative icon name.
+          icon_position:
+            type: [string, 'null']
+            title: Icon position
+            description: The side on which the icon appears.
+            enum: [left, right, null]
+      default: []
+      examples:
+        - - content: Check opening hours
+            url: /library/hours
+          - content: Contact the library
+            url: /library/contact
+    announcement__dismissible:
+      type: [boolean, 'null']
+      title: Dismissible
+      description: Offer a close button for a normal or important announcement when JavaScript is available.
+      default: false
+    announcement__dismiss_label:
+      type: [string, 'null']
+      title: Dismiss label
+      description: Accessible close button label, followed by the announcement heading.
+      default: 'Dismiss announcement'
+    announcement__remember_dismissal:
+      type: [string, 'null']
+      title: Remember dismissal
+      description: Store dismissal of a normal or important announcement for the session or across visits. Requires an announcement ID.
+      enum: [none, session, local, null]
+      default: none
+    announcement__width:
+      type: [string, 'null']
+      title: Width
+      description: Maximum inline size of the inner wrapper.
+      enum: [narrow, content, wide, full, null]
+      default: wide
+    announcement__theme:
+      type: [string, 'null']
+      title: Theme
+      description: Named theme. Omit both theme props to inherit the surrounding theme.
+      enum: [cast-iron, sea-salt, blue-plate, pilot-light, null]
+      default: null
+    announcement__theme__variation:
+      type: [string, 'null']
+      title: Theme variation
+      description: Color variation for the chosen theme. A named theme defaults to light, and a variation alone uses Cast Iron.
+      enum: [light, dark, null]
+      default: null
+    announcement__show_background:
+      type: [boolean, 'null']
+      title: Show background
+      description: Paint the active theme's background on a normal announcement.
+      default: true
+    announcement__spacing:
+      type: [string, 'null']
+      title: Spacing
+      description: Section spacing preset from Container.
+      default: half
+    announcement__id:
+      type: [string, integer, 'null']
+      title: Anchor suffix
+      description: Unique stable suffix for the section and heading IDs.
+      default: null
+    announcement__container__modifiers:
+      type: [array, 'null']
+      title: Container modifiers
+      description: Additional BEM modifiers applied to the section alongside the announcement modifier.
+      items:
+        type: string
+      default: []
+    announcement__blockname:
+      type: [string, 'null']
+      title: BEM block name
+      description: Optional parent block name for the announcement.
+    announcement__modifiers:
+      type: [array, 'null']
+      title: Modifiers
+      description: BEM modifiers on the inner announcement block.
+      items:
+        type: string
+    announcement__additional_classes:
+      type: [array, 'null']
+      title: Additional classes
+      description: Extra CSS classes on the inner announcement block.
+      items:
+        type: string
+    announcement__base_class:
+      type: [string, 'null']
+      title: Base class
+      description: Optional BEM base class for the component.
+      default: announcement
+    announcement__attributes:
+      type: [object, 'null']
+      title: Attributes
+      description: Extra HTML attributes for the outer section.
+  required: [announcement__heading, announcement__content]

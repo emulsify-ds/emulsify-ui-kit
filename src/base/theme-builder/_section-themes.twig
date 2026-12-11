@@ -1,0 +1,49 @@
+{# Section theme editor for the Storybook Theme Builder. #}
+{% set theme_builder__group_attributes = { class: bem('group', [], 'sb-theme-builder'), 'data-theme-builder-section-themes': true } %}
+{% set theme_builder__fields_attributes = { class: bem('fields', [], 'sb-theme-builder') } %}
+{% set theme_builder__field_attributes = { class: bem('field', [], 'sb-theme-builder') } %}
+{% set theme_builder__actions_attributes = { class: bem('actions', [], 'sb-theme-builder') } %}
+{% set theme_builder__help_attributes = { class: bem('help', [], 'sb-theme-builder') } %}
+{% set theme_builder__status_attributes = { class: bem('input-status', [], 'sb-theme-builder') } %}
+<details {{ add_attributes(theme_builder__group_attributes) }}>
+  <summary>Section Themes</summary>
+  <p id="theme-builder-section-theme-help" {{ add_attributes(theme_builder__help_attributes) }}>Give a theme a lowercase name such as woodland-green. Add a copy to inherit the selected theme’s roles.</p>
+  <div {{ add_attributes(theme_builder__fields_attributes) }}>
+    <label {{ add_attributes(theme_builder__field_attributes) }}>
+      <span>Section Theme</span>
+      <select data-theme-builder-edit-theme>
+        {% for theme in themes %}
+          {% set theme_builder__option_attributes = { value: theme.name, selected: theme.selected } %}
+          <option {{ add_attributes(theme_builder__option_attributes) }}>{{ theme.label }}</option>
+        {% endfor %}
+      </select>
+    </label>
+    <label {{ add_attributes(theme_builder__field_attributes) }}>
+      <span>Section Theme Name</span>
+      <input data-theme-builder-section-name autocomplete="off" spellcheck="false" aria-describedby="theme-builder-section-theme-help theme-builder-section-theme-status">
+    </label>
+  </div>
+  <div {{ add_attributes(theme_builder__actions_attributes) }}>
+    <button type="button" data-section-theme-action="add">Add Copy</button>
+    <button type="button" data-section-theme-action="rename">Rename Theme</button>
+    <button type="button" data-section-theme-action="remove">Remove Theme</button>
+  </div>
+  <div {{ add_attributes(theme_builder__fields_attributes) }}>
+    <label {{ add_attributes(theme_builder__field_attributes) }}>
+      <span>Section Theme Variation</span>
+      <select data-theme-builder-edit-variation>
+        <option value="light">Light</option>
+        <option value="dark">Dark</option>
+      </select>
+    </label>
+    <label {{ add_attributes(theme_builder__field_attributes) }}>
+      <span>Color Role</span>
+      <select data-theme-builder-edit-role></select>
+    </label>
+    <label {{ add_attributes(theme_builder__field_attributes) }}>
+      <span>Palette Mapping</span>
+      <select data-theme-builder-edit-palette></select>
+    </label>
+  </div>
+  <p id="theme-builder-section-theme-status" {{ add_attributes(theme_builder__status_attributes) }} data-theme-builder-section-status role="status"></p>
+</details>

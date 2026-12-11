@@ -6,55 +6,289 @@
     {
       "name": "components",
       "description": "Components commonly used in higher-level components"
+    },
+    {
+      "name": "base",
+      "description": "Global styles, generated tokens, and shared Sass utilities."
+    },
+    {
+      "name": "layout",
+      "description": "Container, grid, and placeholder layout primitives."
+    },
+    {
+      "name": "assets",
+      "description": "Twig namespace for bundled icons and other assets."
     }
   ],
   "variants": [
     {
-      "platform": "drupal",
+      "platform": "drupal || wordpress || none",
       "structureImplementations": [
         {
           "name": "components",
           "directory": "./src/components/"
+        },
+        {
+          "name": "base",
+          "directory": "./src/base/"
+        },
+        {
+          "name": "layout",
+          "directory": "./src/layout/"
+        },
+        {
+          "name": "assets",
+          "directory": "./assets/"
         }
       ],
       "directories": [
         {
-          "name": "foundation",
-          "path": "./src/foundation",
-          "destinationPath": "./src/foundation",
-          "description": "Contains foundational sass functions for all components."
+          "name": "base",
+          "path": "./src/base",
+          "destinationPath": "./src/base",
+          "description": "Shared Sass functions, mixins, base styles, and the Storybook Theme Builder."
         },
         {
           "name": "layout",
           "path": "./src/layout",
           "destinationPath": "./src/layout",
-          "description": "Contains base layout components"
+          "description": "Installs the container, grid, and placeholder layout primitives."
         },
         {
           "name": "tokens",
           "path": "./src/tokens",
           "destinationPath": "./src/tokens",
-          "description": "Contains all the token stories"
+          "description": "DTCG token sources and the Base token build and contrast scripts."
         },
         {
           "name": "util",
           "path": "./src/util",
           "destinationPath": "./src/util",
-          "description": "Various helper scripts for constructing stories"
+          "description": "Storybook helpers, theme-file tools, the behaviors shim for projects without Drupal, and runtime modules that one component's script imports, such as Form Input's date picker. Core doesn't build this directory by itself; a component's script bundles what it imports from here."
+        },
+        {
+          "name": "fonts",
+          "path": "./assets/fonts",
+          "destinationPath": "./assets/fonts",
+          "description": "Inter and Source Serif 4 font files and their license notices."
+        },
+        {
+          "name": "textures",
+          "path": "./assets/textures",
+          "destinationPath": "./assets/textures",
+          "description": "Decorative masks for Container background textures."
         }
       ],
       "files": [
         {
+          "name": "emulsify-skin",
+          "path": "./scripts/emulsify-skin.mjs",
+          "destinationPath": "./scripts/emulsify-skin.mjs",
+          "description": "Removes the Emulsify skin partials from an installed theme."
+        },
+        {
+          "name": "components-index",
+          "path": "./src/components/components.json",
+          "destinationPath": "./src/components/components.json",
+          "description": "Component index for integrators and coding agents."
+        },
+        {
+          "name": "components-summary",
+          "path": "./src/components/components.summary.json",
+          "destinationPath": "./src/components/components.summary.json",
+          "description": "Compact index for choosing components and layout primitives."
+        },
+        {
           "name": "configma",
           "path": "./config/configma.json",
           "destinationPath": "./config/configma.json",
-          "description": "Figma configuration file"
+          "description": "Figma links for Base token and component stories."
         },
         {
-          "name": "sd.config",
-          "path": "./config/sd.config.json",
-          "destinationPath": "./config/sd.config.json",
-          "description": "Style Dictionary configuration"
+          "name": "example-audio-chime",
+          "path": "./assets/audio/waveform-demo.mp3",
+          "destinationPath": "./assets/audio/waveform-demo.mp3",
+          "description": "Nine-second chime for the Audio Player stories."
+        },
+        {
+          "name": "example-audio-mp3",
+          "path": "./assets/audio/ball.mp3",
+          "destinationPath": "./assets/audio/ball.mp3",
+          "description": "Bouncing-ball audio sample in MP3 format."
+        },
+        {
+          "name": "example-audio-ogg",
+          "path": "./assets/audio/ball.ogg",
+          "destinationPath": "./assets/audio/ball.ogg",
+          "description": "Bouncing-ball audio sample in Ogg format."
+        },
+        {
+          "name": "example-flower-video-mp4",
+          "path": "./assets/video/flower.mp4",
+          "destinationPath": "./assets/video/flower.mp4",
+          "description": "Flower video sample in MP4 format."
+        },
+        {
+          "name": "example-flower-video-webm",
+          "path": "./assets/video/flower.webm",
+          "destinationPath": "./assets/video/flower.webm",
+          "description": "Flower video sample in WebM format."
+        },
+        {
+          "name": "example-flower-captions",
+          "path": "./assets/video/flower.en.vtt",
+          "destinationPath": "./assets/video/flower.en.vtt",
+          "description": "English WebVTT captions for the flower video examples."
+        },
+        {
+          "name": "example-camera-image",
+          "path": "./assets/images/example/basic-camera-image.png",
+          "destinationPath": "./assets/images/example/basic-camera-image.png",
+          "description": "Camera image for media examples."
+        },
+        {
+          "name": "example-contact-portrait-one",
+          "path": "./assets/images/example/watch-Image.png",
+          "destinationPath": "./assets/images/example/watch-Image.png",
+          "description": "Portrait for contact options in the Forms previews."
+        },
+        {
+          "name": "example-contact-portrait-two",
+          "path": "./assets/images/example/watch-Image-1.png",
+          "destinationPath": "./assets/images/example/watch-Image-1.png",
+          "description": "Portrait for contact options in the Forms previews."
+        },
+        {
+          "name": "example-contact-portrait-three",
+          "path": "./assets/images/example/watch-Image-2.png",
+          "destinationPath": "./assets/images/example/watch-Image-2.png",
+          "description": "Portrait for contact options in the Forms previews."
+        },
+        {
+          "name": "example-gallery-attribution",
+          "path": "./assets/images/example/gallery/README.md",
+          "destinationPath": "./assets/images/example/gallery/README.md",
+          "description": "Source, rights, and credits for the Gallery photos."
+        },
+        {
+          "name": "example-gallery-amazon-river-thumb",
+          "path": "./assets/images/example/gallery/amazon-river-thumb.webp",
+          "destinationPath": "./assets/images/example/gallery/amazon-river-thumb.webp",
+          "description": "Gallery example thumbnail."
+        },
+        {
+          "name": "example-gallery-amazon-river",
+          "path": "./assets/images/example/gallery/amazon-river.webp",
+          "destinationPath": "./assets/images/example/gallery/amazon-river.webp",
+          "description": "Gallery example photograph."
+        },
+        {
+          "name": "example-gallery-aurora-thumb",
+          "path": "./assets/images/example/gallery/aurora-thumb.webp",
+          "destinationPath": "./assets/images/example/gallery/aurora-thumb.webp",
+          "description": "Gallery example thumbnail."
+        },
+        {
+          "name": "example-gallery-aurora",
+          "path": "./assets/images/example/gallery/aurora.webp",
+          "destinationPath": "./assets/images/example/gallery/aurora.webp",
+          "description": "Gallery example photograph."
+        },
+        {
+          "name": "example-gallery-caribbean-thumb",
+          "path": "./assets/images/example/gallery/caribbean-thumb.webp",
+          "destinationPath": "./assets/images/example/gallery/caribbean-thumb.webp",
+          "description": "Gallery example thumbnail."
+        },
+        {
+          "name": "example-gallery-caribbean",
+          "path": "./assets/images/example/gallery/caribbean.webp",
+          "destinationPath": "./assets/images/example/gallery/caribbean.webp",
+          "description": "Gallery example photograph."
+        },
+        {
+          "name": "example-gallery-coatepeque-thumb",
+          "path": "./assets/images/example/gallery/coatepeque-thumb.webp",
+          "destinationPath": "./assets/images/example/gallery/coatepeque-thumb.webp",
+          "description": "Gallery example thumbnail."
+        },
+        {
+          "name": "example-gallery-coatepeque",
+          "path": "./assets/images/example/gallery/coatepeque.webp",
+          "destinationPath": "./assets/images/example/gallery/coatepeque.webp",
+          "description": "Gallery example photograph."
+        },
+        {
+          "name": "example-gallery-monterrey-thumb",
+          "path": "./assets/images/example/gallery/monterrey-thumb.webp",
+          "destinationPath": "./assets/images/example/gallery/monterrey-thumb.webp",
+          "description": "Gallery example thumbnail."
+        },
+        {
+          "name": "example-gallery-monterrey",
+          "path": "./assets/images/example/gallery/monterrey.webp",
+          "destinationPath": "./assets/images/example/gallery/monterrey.webp",
+          "description": "Gallery example photograph."
+        },
+        {
+          "name": "example-gallery-mount-st-helens-thumb",
+          "path": "./assets/images/example/gallery/mount-st-helens-thumb.webp",
+          "destinationPath": "./assets/images/example/gallery/mount-st-helens-thumb.webp",
+          "description": "Gallery example thumbnail."
+        },
+        {
+          "name": "example-gallery-mount-st-helens",
+          "path": "./assets/images/example/gallery/mount-st-helens.webp",
+          "destinationPath": "./assets/images/example/gallery/mount-st-helens.webp",
+          "description": "Gallery example photograph."
+        },
+        {
+          "name": "example-gallery-namib-dunes-thumb",
+          "path": "./assets/images/example/gallery/namib-dunes-thumb.webp",
+          "destinationPath": "./assets/images/example/gallery/namib-dunes-thumb.webp",
+          "description": "Gallery example thumbnail."
+        },
+        {
+          "name": "example-gallery-namib-dunes",
+          "path": "./assets/images/example/gallery/namib-dunes.webp",
+          "destinationPath": "./assets/images/example/gallery/namib-dunes.webp",
+          "description": "Gallery example photograph."
+        },
+        {
+          "name": "example-gallery-patagonia-thumb",
+          "path": "./assets/images/example/gallery/patagonia-thumb.webp",
+          "destinationPath": "./assets/images/example/gallery/patagonia-thumb.webp",
+          "description": "Gallery example thumbnail."
+        },
+        {
+          "name": "example-gallery-patagonia",
+          "path": "./assets/images/example/gallery/patagonia.webp",
+          "destinationPath": "./assets/images/example/gallery/patagonia.webp",
+          "description": "Gallery example photograph."
+        },
+        {
+          "name": "example-hero-image",
+          "path": "./assets/images/example/hero.jpg",
+          "destinationPath": "./assets/images/example/hero.jpg",
+          "description": "Image and video poster for Hero examples."
+        },
+        {
+          "name": "example-logo",
+          "path": "./assets/images/logo-text.svg",
+          "destinationPath": "./assets/images/logo-text.svg",
+          "description": "Default artwork for the Logo and Header examples."
+        },
+        {
+          "name": "icon-attribution",
+          "path": "./assets/icons/README.md",
+          "destinationPath": "./assets/icons/README.md",
+          "description": "Source and license information for the installed icons."
+        },
+        {
+          "name": "icon-material-symbols-license",
+          "path": "./assets/icons/LICENSE-Material-Symbols.txt",
+          "destinationPath": "./assets/icons/LICENSE-Material-Symbols.txt",
+          "description": "Apache License 2.0 text for the Material Symbols artwork."
         },
         {
           "name": "icon-angle-down",
@@ -75,6 +309,18 @@
           "description": "Icon - Arrow Right"
         },
         {
+          "name": "icon-arrow-up",
+          "path": "./assets/icons/arrow-up.svg",
+          "destinationPath": "./assets/icons/arrow-up.svg",
+          "description": "Icon - Arrow Up"
+        },
+        {
+          "name": "icon-calendar",
+          "path": "./assets/icons/calendar.svg",
+          "destinationPath": "./assets/icons/calendar.svg",
+          "description": "Icon - Calendar"
+        },
+        {
           "name": "icon-chevron-down",
           "path": "./assets/icons/chevron-down.svg",
           "destinationPath": "./assets/icons/chevron-down.svg",
@@ -93,10 +339,28 @@
           "description": "Icon - Chevron Right"
         },
         {
+          "name": "icon-circle-check",
+          "path": "./assets/icons/circle-check.svg",
+          "destinationPath": "./assets/icons/circle-check.svg",
+          "description": "Icon - Circle Check"
+        },
+        {
+          "name": "icon-circle-exclamation",
+          "path": "./assets/icons/circle-exclamation.svg",
+          "destinationPath": "./assets/icons/circle-exclamation.svg",
+          "description": "Icon - Circle Exclamation"
+        },
+        {
           "name": "icon-circle-info",
           "path": "./assets/icons/circle-info.svg",
           "destinationPath": "./assets/icons/circle-info.svg",
           "description": "Icon - Circle Info"
+        },
+        {
+          "name": "icon-clock",
+          "path": "./assets/icons/clock.svg",
+          "destinationPath": "./assets/icons/clock.svg",
+          "description": "Icon - Clock"
         },
         {
           "name": "icon-facebook",
@@ -141,53 +405,209 @@
           "description": "Icon - Triangle Exclamation"
         },
         {
-          "name": "icon-twitter",
-          "path": "./assets/icons/twitter.svg",
-          "destinationPath": "./assets/icons/twitter.svg",
-          "description": "Icon - Twitter"
+          "name": "icon-x",
+          "path": "./assets/icons/x.svg",
+          "destinationPath": "./assets/icons/x.svg",
+          "description": "Icon - X"
+        },
+        {
+          "name": "icon-close",
+          "path": "./assets/icons/close.svg",
+          "destinationPath": "./assets/icons/close.svg",
+          "description": "Icon - Close"
+        },
+        {
+          "name": "icon-open-in-full",
+          "path": "./assets/icons/open-in-full.svg",
+          "destinationPath": "./assets/icons/open-in-full.svg",
+          "description": "Larger-image action icon."
+        },
+        {
+          "name": "icon-pause",
+          "path": "./assets/icons/pause.svg",
+          "destinationPath": "./assets/icons/pause.svg",
+          "description": "Icon - Pause"
+        },
+        {
+          "name": "icon-play",
+          "path": "./assets/icons/play.svg",
+          "destinationPath": "./assets/icons/play.svg",
+          "description": "Icon - Play"
+        },
+        {
+          "name": "icon-search",
+          "path": "./assets/icons/search.svg",
+          "destinationPath": "./assets/icons/search.svg",
+          "description": "Icon - Search"
+        },
+        {
+          "name": "icon-xmark",
+          "path": "./assets/icons/xmark.svg",
+          "destinationPath": "./assets/icons/xmark.svg",
+          "description": "Icon - Xmark"
+        },
+        {
+          "name": "icon-call",
+          "path": "./assets/icons/call.svg",
+          "destinationPath": "./assets/icons/call.svg",
+          "description": "Icon - Call"
+        },
+        {
+          "name": "icon-download",
+          "path": "./assets/icons/download.svg",
+          "destinationPath": "./assets/icons/download.svg",
+          "description": "Icon - Download"
+        },
+        {
+          "name": "icon-language",
+          "path": "./assets/icons/language.svg",
+          "destinationPath": "./assets/icons/language.svg",
+          "description": "Icon - Language"
+        },
+        {
+          "name": "icon-link",
+          "path": "./assets/icons/link.svg",
+          "destinationPath": "./assets/icons/link.svg",
+          "description": "Icon - Link"
+        },
+        {
+          "name": "icon-location",
+          "path": "./assets/icons/location.svg",
+          "destinationPath": "./assets/icons/location.svg",
+          "description": "Icon - Location"
+        },
+        {
+          "name": "icon-lock",
+          "path": "./assets/icons/lock.svg",
+          "destinationPath": "./assets/icons/lock.svg",
+          "description": "Icon - Lock"
+        },
+        {
+          "name": "icon-mail",
+          "path": "./assets/icons/mail.svg",
+          "destinationPath": "./assets/icons/mail.svg",
+          "description": "Icon - Mail"
+        },
+        {
+          "name": "icon-tag",
+          "path": "./assets/icons/tag.svg",
+          "destinationPath": "./assets/icons/tag.svg",
+          "description": "Icon - Tag"
         }
       ],
       "components": [
         {
           "name": "accordion",
           "structure": "components",
-          "dependency": ["button", "container", "icons", "typography"]
+          "dependency": ["cta", "heading", "text"]
         },
         {
           "name": "announcement",
           "structure": "components",
-          "dependency": ["button", "icons", "typography"]
+          "dependency": ["cta", "icon", "heading"]
+        },
+        {
+          "name": "aside",
+          "structure": "components",
+          "dependency": ["cta", "detail-list"]
         },
         {
           "name": "audio-player",
           "structure": "components",
+          "dependency": [],
+          "npmDependencies": { "@arraypress/waveform-player": "2.1.0" }
+        },
+        {
+          "name": "back-to-top",
+          "structure": "components",
+          "dependency": ["icon"]
+        },
+        {
+          "name": "banner",
+          "structure": "components",
+          "dependency": ["cta", "heading", "image", "text", "video"]
+        },
+        {
+          "name": "callout",
+          "structure": "components",
+          "dependency": ["cta", "heading", "text"]
+        },
+        {
+          "name": "code",
+          "structure": "components",
+          "dependency": ["icon"]
+        },
+        {
+          "name": "cta",
+          "structure": "components",
+          "dependency": ["icon"]
+        },
+        {
+          "name": "detail-list",
+          "structure": "components",
+          "dependency": ["icon"]
+        },
+        {
+          "name": "disclosure",
+          "structure": "components",
+          "dependency": ["icon"]
+        },
+        {
+          "name": "embed",
+          "structure": "components",
           "dependency": []
         },
         {
-          "name": "blockquote",
+          "name": "footer",
           "structure": "components",
-          "dependency": ["typography"]
-        },
-        {
-          "name": "button",
-          "structure": "components",
-          "required": true,
-          "dependency": ["icons"]
-        },
-        {
-          "name": "card",
-          "structure": "components",
-          "required": true,
-          "dependency": ["link", "image", "typography"]
+          "dependency": ["logo", "navigation/base", "navigation/social"]
         },
         {
           "name": "forms",
           "structure": "components",
           "required": true,
+          "dependency": ["cta", "icon"],
+          "npmDependencies": { "@github/combobox-nav": "^3.0.2" }
+        },
+        {
+          "name": "forms/error-summary",
+          "structure": "components",
+          "dependency": ["heading", "icon"]
+        },
+        {
+          "name": "forms/form-input",
+          "structure": "components",
+          "dependency": ["forms", "icon"],
+          "npmDependencies": { "@github/combobox-nav": "^3.0.2" }
+        },
+        {
+          "name": "forms/search",
+          "structure": "components",
+          "dependency": ["cta"]
+        },
+        {
+          "name": "gallery",
+          "structure": "components",
+          "dependency": ["icon", "image", "media-box", "offcanvas"]
+        },
+        {
+          "name": "header",
+          "structure": "components",
+          "dependency": ["cta", "forms/search", "logo", "navigation/base", "navigation/main", "offcanvas"]
+        },
+        {
+          "name": "heading",
+          "structure": "components",
+          "required": true,
           "dependency": []
         },
         {
-          "name": "icons",
+          "name": "hero",
+          "structure": "components",
+          "dependency": ["cta", "heading", "image", "text", "video"]
+        },
+        {
+          "name": "icon",
           "structure": "components",
           "required": true,
           "dependency": []
@@ -199,41 +619,119 @@
           "dependency": []
         },
         {
-          "name": "link",
+          "name": "link-group",
           "structure": "components",
-          "required": true,
-          "dependency": []
+          "dependency": ["cta", "navigation/base"]
         },
         {
-          "name": "lists",
+          "name": "list",
           "structure": "components",
           "required": true,
-          "dependency": []
+          "dependency": ["icon"]
         },
         {
           "name": "logo",
           "structure": "components",
-          "dependency": ["link", "image"]
+          "dependency": ["image"]
         },
         {
           "name": "media-box",
           "structure": "components",
-          "dependency": ["container", "image", "video"]
+          "dependency": ["image", "video"]
         },
         {
-          "name": "navigation",
+          "name": "navigation/base",
           "structure": "components",
           "required": true,
-          "dependency": ["button", "link", "list", "icons"]
+          "dependency": ["cta"]
+        },
+        {
+          "name": "navigation/breadcrumbs",
+          "structure": "components",
+          "required": true,
+          "dependency": ["navigation/base"]
+        },
+        {
+          "name": "navigation/jump-menu",
+          "structure": "components",
+          "dependency": ["callout", "heading", "hero", "media-box", "navigation/base"]
+        },
+        {
+          "name": "navigation/language",
+          "structure": "components",
+          "dependency": ["navigation/base"]
+        },
+        {
+          "name": "navigation/main",
+          "structure": "components",
+          "required": true,
+          "dependency": ["navigation/base"]
+        },
+        {
+          "name": "navigation/pager",
+          "structure": "components",
+          "required": true,
+          "dependency": ["navigation/base"]
+        },
+        {
+          "name": "navigation/section",
+          "structure": "components",
+          "dependency": ["heading", "navigation/base"]
+        },
+        {
+          "name": "navigation/social",
+          "structure": "components",
+          "required": true,
+          "dependency": ["icon", "navigation/base"]
+        },
+        {
+          "name": "offcanvas",
+          "structure": "components",
+          "dependency": ["cta"]
+        },
+        {
+          "name": "page-title",
+          "structure": "components",
+          "dependency": ["cta", "heading", "image", "navigation/breadcrumbs"]
+        },
+        {
+          "name": "process-list",
+          "structure": "components",
+          "dependency": ["heading"]
+        },
+        {
+          "name": "pull-quote",
+          "structure": "components",
+          "dependency": ["image"]
+        },
+        {
+          "name": "resource-list",
+          "structure": "components",
+          "dependency": ["heading"]
+        },
+        {
+          "name": "slider",
+          "structure": "components",
+          "dependency": ["cta", "icon"]
+        },
+        {
+          "name": "stats-group",
+          "structure": "components",
+          "dependency": ["icon"]
         },
         {
           "name": "status",
           "structure": "components",
           "required": true,
-          "dependency": []
+          "dependency": ["cta", "icon"]
         },
         {
-          "name": "tables",
+          "name": "summary-box",
+          "structure": "components",
+          "dependency": ["heading", "tags"]
+        },
+        {
+          "name": "table",
           "structure": "components",
           "required": true,
           "dependency": []
@@ -241,30 +739,35 @@
         {
           "name": "tabs",
           "structure": "components",
-          "dependency": ["button", "container"]
+          "dependency": ["cta", "heading"]
+        },
+        {
+          "name": "tags",
+          "structure": "components",
+          "dependency": ["icon"]
+        },
+        {
+          "name": "teaser",
+          "structure": "components",
+          "required": true,
+          "dependency": ["cta", "heading", "icon", "image", "text"]
         },
         {
           "name": "text",
           "structure": "components",
           "required": true,
-          "dependency": ["container"]
-        },
-        {
-          "name": "text-with-image",
-          "structure": "components",
-          "dependency": ["container", "image", "link", "typography"]
-        },
-        {
-          "name": "typography",
-          "structure": "components",
-          "required": true,
           "dependency": []
+        },
+        {
+          "name": "text-with-media",
+          "structure": "components",
+          "dependency": ["cta", "heading", "image", "text", "video"]
         },
         {
           "name": "video",
           "structure": "components",
           "required": true,
-          "dependency": []
+          "dependency": ["icon", "image"]
         }
       ]
     }

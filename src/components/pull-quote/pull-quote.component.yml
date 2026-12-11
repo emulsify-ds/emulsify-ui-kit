@@ -1,0 +1,165 @@
+$schema: https://git.drupalcode.org/project/drupal/-/raw/HEAD/core/assets/schemas/v1/metadata.schema.json
+name: Pull Quote
+description: Highlights a short quotation in a section with optional attribution and an image.
+group: Components
+status: stable
+props:
+  type: object
+  properties:
+    pull_quote__quote:
+      type: [string, object, 'null']
+      title: Quotation
+      description: Markup, not formatted. Pass a render array or sanitized markup marked safe; plain strings are escaped.
+      contentMediaType: text/html
+      x-formatting-context: block
+      examples: ['Leave enough room for an idea to grow.']
+    pull_quote__source_url:
+      type: [string, 'null']
+      title: Source URL
+      description: URL of the quotation's source, stored in the quote's cite attribute.
+      default: null
+      examples: [https://example.com/workshop-notes]
+    pull_quote__name:
+      type: [string, 'null']
+      title: Name
+      description: The speaker or author of the quotation.
+      examples: [Dana Whitfield]
+    pull_quote__subtitle:
+      type: [string, 'null']
+      title: Subtitle
+      description: Optional role, source, or context shown after the name.
+      examples: [Workshop facilitator]
+    pull_quote__style:
+      type: [string, 'null']
+      title: Style
+      description: Show a decorative quotation mark or an inline-start bar.
+      enum: [quote-mark, bar, null]
+      default: quote-mark
+    pull_quote__image_layout:
+      type: [string, 'null']
+      title: Image layout
+      description: Show an avatar in the caption or a portrait beside the quote on wider sections.
+      enum: [avatar, portrait, null]
+      default: avatar
+    pull_quote__image:
+      type: [object, 'null']
+      title: Image
+      description: Image data forwarded to Image.
+      default: null
+      examples:
+        - src: assets/images/example/watch-Image.png
+          alt: ''
+          srcset: null
+          sizes: null
+          width: 300
+          height: 300
+      additionalProperties: false
+      properties:
+        src:
+          type: [string, 'null']
+          title: Image source
+          description: URL of the fallback image.
+          minLength: 1
+          examples: [assets/images/example/basic-camera-image.png]
+        alt:
+          type: [string, 'null']
+          title: Alternative text
+          description: Describe the meaningful content or link purpose. Use an empty string for a decorative image.
+          examples: ['A film camera on a tripod']
+        srcset:
+          type: [string, 'null']
+          title: Source set
+          description: Comma-separated candidates and their widths or pixel densities.
+          default: null
+        sizes:
+          type: [string, 'null']
+          title: Sizes
+          description: Browser slot sizes for width-based responsive candidates.
+          default: null
+        width:
+          type: [integer, 'null']
+          title: Width
+          description: Intrinsic width of the fallback image in pixels.
+          minimum: 1
+          default: null
+        height:
+          type: [integer, 'null']
+          title: Height
+          description: Intrinsic height of the fallback image in pixels.
+          minimum: 1
+          default: null
+    pull_quote__width:
+      type: [string, 'null']
+      title: Width
+      description: Maximum inline size of the inner wrapper.
+      enum: [narrow, content, wide, full, null]
+      default: content
+    pull_quote__theme:
+      type: [string, 'null']
+      title: Theme
+      description: Named theme. Omit both theme props to inherit the surrounding theme.
+      enum: [cast-iron, sea-salt, blue-plate, pilot-light, null]
+      default: null
+    pull_quote__theme__variation:
+      type: [string, 'null']
+      title: Theme variation
+      description: Color variation for the chosen theme. A named theme defaults to light, and a variation alone uses Cast Iron.
+      enum: [light, dark, null]
+      default: null
+    pull_quote__show_background:
+      type: [boolean, 'null']
+      title: Show background
+      description: Paint the active theme's background on the section.
+      default: false
+    pull_quote__spacing:
+      type: [string, 'null']
+      title: Spacing
+      description: Section spacing preset from Container.
+      default: one
+    pull_quote__id:
+      type: [string, integer, 'null']
+      title: Anchor suffix
+      description: Stable page-unique suffix for the section anchor.
+      default: null
+    pull_quote__container__modifiers:
+      type: [array, 'null']
+      title: Container modifiers
+      description: Additional BEM modifiers applied to the section alongside the pull-quote modifier.
+      items:
+        type: string
+      default: []
+    pull_quote__blockname:
+      type: [string, 'null']
+      title: Parent block
+      description: Optional parent BEM block for the figure.
+    pull_quote__modifiers:
+      type: [array, 'null']
+      title: Modifiers
+      description: BEM modifiers for the figure.
+      items:
+        type: string
+    pull_quote__additional_classes:
+      type: [array, 'null']
+      title: Additional classes
+      description: Extra classes for the figure.
+      items:
+        type: string
+    pull_quote__base_class:
+      type: [string, 'null']
+      title: Base class
+      description: Optional BEM base class for the component.
+      default: pull-quote
+    pull_quote__attributes:
+      type: [object, 'null']
+      title: Attributes
+      description: Additional attributes for the outer section.
+slots:
+  pull_quote__quote_content:
+    title: Quote content
+    description: Replaces the default quote with rendered markup. Not formatted.
+  pull_quote__attribution_content:
+    title: Attribution content
+    description: Replaces the name and subtitle with rendered markup while keeping an avatar. Not formatted.
+  pull_quote__image_content:
+    title: Image content
+    description: Replaces the image props with rendered image markup. Not formatted.

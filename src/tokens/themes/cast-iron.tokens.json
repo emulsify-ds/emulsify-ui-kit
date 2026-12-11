@@ -1,0 +1,196 @@
+{
+  "light": {
+    "body": {
+      "$value": "{palette.neutral.900}",
+      "$type": "color",
+      "$description": "Sets the body color in Cast Iron light."
+    },
+    "heading": {
+      "$value": "{palette.neutral.700}",
+      "$type": "color",
+      "$description": "Sets the heading color in Cast Iron light."
+    },
+    "background": {
+      "$value": "{palette.white}",
+      "$type": "color",
+      "$description": "Sets the background color in Cast Iron light."
+    },
+    "layer-1": {
+      "$value": "{palette.neutral.75}",
+      "$type": "color",
+      "$description": "Sets the layer 1 color in Cast Iron light."
+    },
+    "layer-2": {
+      "$value": "{palette.neutral.125}",
+      "$type": "color",
+      "$description": "Sets the layer 2 color in Cast Iron light."
+    },
+    "field-1": {
+      "$value": "{palette.neutral.100}",
+      "$type": "color",
+      "$description": "Sets the field 1 color in Cast Iron light."
+    },
+    "field-2": {
+      "$value": "{palette.white}",
+      "$type": "color",
+      "$description": "Sets the field 2 color in Cast Iron light."
+    },
+    "border": {
+      "$value": "{palette.neutral.500}",
+      "$type": "color",
+      "$description": "Sets the border color in Cast Iron light."
+    },
+    "primary": {
+      "$value": "{palette.brand.600}",
+      "$type": "color",
+      "$description": "Sets the primary color in Cast Iron light."
+    },
+    "secondary": {
+      "$value": "{palette.neutral.600}",
+      "$type": "color",
+      "$description": "Sets the secondary color in Cast Iron light."
+    },
+    "link": {
+      "$value": "{palette.brand.800}",
+      "$type": "color",
+      "$description": "Sets the link color in Cast Iron light."
+    },
+    "link-hover": {
+      "$value": "{palette.brand.1000}",
+      "$type": "color",
+      "$description": "Sets the link hover color in Cast Iron light."
+    },
+    "focus": {
+      "$value": "{palette.brand.900}",
+      "$type": "color",
+      "$description": "Sets the focus color in Cast Iron light."
+    },
+    "success": {
+      "$value": "{palette.success}",
+      "$type": "color",
+      "$description": "Sets the success color in Cast Iron light."
+    },
+    "info": {
+      "$value": "{palette.info}",
+      "$type": "color",
+      "$description": "Sets the info color in Cast Iron light."
+    },
+    "warning": {
+      "$value": "{palette.warning}",
+      "$type": "color",
+      "$description": "Sets the warning color in Cast Iron light."
+    },
+    "error": {
+      "$value": "{palette.error}",
+      "$type": "color",
+      "$description": "Sets the error color in Cast Iron light."
+    },
+    "on-error": {
+      "$value": "{palette.white}",
+      "$type": "color",
+      "$description": "Sets the on error color in Cast Iron light."
+    },
+    "texture": {
+      "$value": "rgb(0% 62.353% 89.412% / 0.2)",
+      "$type": "color",
+      "$description": "Sets the texture color in Cast Iron light."
+    }
+  },
+  "dark": {
+    "body": {
+      "$value": "{palette.white}",
+      "$type": "color",
+      "$description": "Sets the body color in Cast Iron dark."
+    },
+    "heading": {
+      "$value": "{palette.neutral.100}",
+      "$type": "color",
+      "$description": "Sets the heading color in Cast Iron dark."
+    },
+    "background": {
+      "$value": "{palette.neutral.700}",
+      "$type": "color",
+      "$description": "Sets the background color in Cast Iron dark."
+    },
+    "layer-1": {
+      "$value": "{palette.neutral.600}",
+      "$type": "color",
+      "$description": "Sets the layer 1 color in Cast Iron dark."
+    },
+    "layer-2": {
+      "$value": "{palette.neutral.575}",
+      "$type": "color",
+      "$description": "Sets the layer 2 color in Cast Iron dark."
+    },
+    "field-1": {
+      "$value": "{palette.neutral.600}",
+      "$type": "color",
+      "$description": "Sets the field 1 color in Cast Iron dark."
+    },
+    "field-2": {
+      "$value": "{palette.neutral.550}",
+      "$type": "color",
+      "$description": "Sets the field 2 color in Cast Iron dark."
+    },
+    "border": {
+      "$value": "{palette.neutral.300}",
+      "$type": "color",
+      "$description": "Sets the border color in Cast Iron dark."
+    },
+    "primary": {
+      "$value": "{palette.brand.400}",
+      "$type": "color",
+      "$description": "Sets the primary color in Cast Iron dark."
+    },
+    "secondary": {
+      "$value": "{palette.neutral.200}",
+      "$type": "color",
+      "$description": "Sets the secondary color in Cast Iron dark."
+    },
+    "link": {
+      "$value": "{palette.brand.300}",
+      "$type": "color",
+      "$description": "Sets the link color in Cast Iron dark."
+    },
+    "link-hover": {
+      "$value": "{palette.brand.100}",
+      "$type": "color",
+      "$description": "Sets the link hover color in Cast Iron dark."
+    },
+    "focus": {
+      "$value": "{palette.brand.400}",
+      "$type": "color",
+      "$description": "Sets the focus color in Cast Iron dark."
+    },
+    "success": {
+      "$value": "{palette.success}",
+      "$type": "color",
+      "$description": "Sets the success color in Cast Iron dark."
+    },
+    "info": {
+      "$value": "{palette.info}",
+      "$type": "color",
+      "$description": "Sets the info color in Cast Iron dark."
+    },
+    "warning": {
+      "$value": "{palette.warning}",
+      "$type": "color",
+      "$description": "Sets the warning color in Cast Iron dark."
+    },
+    "error": {
+      "$value": "{palette.error-dark}",
+      "$type": "color",
+      "$description": "Sets the error color in Cast Iron dark."
+    },
+    "on-error": {
+      "$value": "{palette.white}",
+      "$type": "color",
+      "$description": "Sets the on error color in Cast Iron dark."
+    },
+    "texture": {
+      "$value": "rgb(40% 77.255% 93.725% / 0.12)",
+      "$type": "color",
+      "$description": "Sets the texture color in Cast Iron dark."
+    }
+  }
+}

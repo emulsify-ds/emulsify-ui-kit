@@ -1,0 +1,8 @@
+@use '../../base' as *;
+
+@include structure {
+  :where(.heading) {
+    margin: 0;
+    overflow-wrap: anywhere;
+  }
+}

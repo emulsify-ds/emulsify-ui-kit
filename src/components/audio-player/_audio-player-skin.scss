@@ -1,0 +1,94 @@
+// emulsify-skin: The Emulsify UI Kit design for Audio Player. npm run skin:remove replaces this file with an empty one.
+
+@use '../../base' as *;
+
+@include skin {
+  .audio-player {
+    // Supply themed canvas defaults while the probe stays usable without this skin.
+    --local-audio-player-waveform-color: var(
+      --audio-player-waveform-color,
+      color-mix(in srgb, var(--clr-body), var(--clr-background))
+    );
+    --local-audio-player-progress-color: var(
+      --audio-player-progress-color,
+      var(--clr-body)
+    );
+    --local-audio-player-control-color: var(--clr-heading);
+
+    gap: space(8);
+  }
+
+  // Override the library's background-detected theme with the component's roles.
+  .audio-player .audio-player__waveform.waveform-player {
+    --wfp-button-color: var(
+      --audio-player-control-color,
+      var(--local-audio-player-control-color)
+    );
+    --wfp-text-color: var(--clr-body);
+    --wfp-text-secondary-color: var(--clr-secondary);
+    --wfp-accent: var(--clr-focus);
+    --waveform-line-height: #{line-height(normal)};
+    --waveform-body-gap: #{space(8)};
+    --waveform-track-gap: #{space(12)};
+
+    .waveform-btn {
+      opacity: 1;
+    }
+
+    .waveform-info {
+      gap: space(8);
+      font-size: font-size(caption);
+    }
+
+    .waveform-text,
+    .waveform-volume {
+      gap: space(2);
+    }
+
+    .waveform-artist,
+    .waveform-time,
+    .waveform-hover-time {
+      font-size: font-size(x-small);
+    }
+
+    .waveform-ctrl {
+      padding: space(4);
+      border-radius: var(--r-sm);
+
+      &[aria-pressed='true'] {
+        background-color: color-mix(
+          in srgb,
+          var(--clr-body) 12%,
+          var(--clr-background)
+        );
+      }
+    }
+
+    .waveform-loading {
+      background: color-mix(in srgb, var(--clr-body) 10%, transparent);
+    }
+
+    .waveform-error {
+      color: var(--clr-body);
+      background: var(--clr-background);
+    }
+
+    .waveform-error-text {
+      padding-inline: space(8);
+      font-size: font-size(caption);
+      opacity: 1;
+    }
+
+    .waveform-hover-time {
+      padding: space(2) space(8);
+      border-radius: var(--r-sm);
+      color: var(--clr-background);
+      background: var(--clr-heading);
+    }
+
+    .waveform-seek-handle {
+      background: var(--clr-background);
+      box-shadow: 0 0 0 var(--bw-sm) var(--clr-body);
+    }
+  }
+}

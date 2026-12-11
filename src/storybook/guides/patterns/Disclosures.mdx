@@ -1,0 +1,61 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import PatternCanvas from './PatternCanvas.component.js';
+
+<Meta title="Guides/Patterns/Disclosures" />
+
+<main className="sb-pattern-guide">
+
+# Disclosures
+
+Let readers open optional content when they need it. Keep required instructions, safety information, and the next step of a task visible in the main page flow.
+
+## Reveal short, optional details
+
+Use Disclosure for one or a few short expandable sections whose labels can stand on their own, such as “Where to find your reference number.” The native `<summary>` opens and closes `<details>` without JavaScript. For a group where only one item should open at a time, give the disclosures a shared `disclosure__name`. Where grouping is unsupported, each item opens independently. <a href="./?path=/docs/components-disclosure--docs" target="_top">Disclosure</a> · [HTML details element](https://html.spec.whatwg.org/multipage/interactive-elements.html#the-details-element)
+
+<PatternCanvas storyId="components-disclosure--disclosure" title="Native disclosure" height={180} />
+
+## Give each expandable section a heading
+
+Use Accordion when each section needs its own heading in the page outline, such as a set of topics in a reference page. Each heading holds its panel's button, and readers can open multiple panels. Offer Expand all and Collapse all when people may need to scan the whole set. Without JavaScript, the headings and panels stay visible. <a href="./?path=/docs/components-accordion--docs" target="_top">Accordion</a> · [WAI-ARIA Accordion Pattern](https://www.w3.org/WAI/ARIA/apg/patterns/accordion/)
+
+<PatternCanvas storyId="components-accordion--accordion" title="Accordion with expandable headings" height={450} args="accordion__show_controls:true" />
+
+## Switch between related views
+
+Use Tabs for related views that make sense independently, such as opening hours for different locations. The labels stay visible while one panel is selected. After tabbing into the tab list, use Left and Right Arrow to move between views. Keep instructions that readers must follow in order together in the page flow. <a href="./?path=/docs/components-tabs--docs" target="_top">Tabs</a> · [WAI-ARIA Tabs Pattern](https://www.w3.org/WAI/ARIA/apg/patterns/tabs/)
+
+<PatternCanvas storyId="components-tabs--tabs" title="Tabs for related views" height={330} />
+
+## Open a named dialog
+
+Use Offcanvas for a task or detail that belongs in a named dialog. Choose a pane when the reader can keep using the page. Choose a modal when the reader must attend to the dialog before returning to the page. Give the trigger a label that describes what opens and check that focus returns to it on close. <a href="./?path=/docs/components-offcanvas--docs" target="_top">Offcanvas</a> · [WAI-ARIA Modal Dialog Pattern](https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/)
+
+<PatternCanvas storyId="components-offcanvas--offcanvas" title="Offcanvas dialog trigger" height={430} args="offcanvas__type:modal" />
+
+## Place prose and components in the right area
+
+- **Disclosure** formats trusted prose in `disclosure__content` and the Show More excerpt in `disclosure__excerpt`. Pass rendered components through `disclosure__body_content`.
+- **Accordion** leaves panel content unformatted. Pass rendered content in each item's `content` or use `accordion__items_content` with the item partial's body slot.
+- **Tabs** leaves panel content unformatted. Pass rendered content in each item's `content`, or provide complete panels through `tabs__panels_content`.
+- **Offcanvas** formats trusted prose in `offcanvas__content`. The rendered body and footer slots keep the supplied content's styles.
+
+Rendered slots leave styling to their contents. Use Text for prose within an unformatted panel or slot. Set `text__spacing: 'none'` and `text__width: 'full'` for nested Text. <a href="./?path=/docs/components-text--docs" target="_top">Text</a>
+
+## Reveal navigation and filters where readers need them
+
+- **Section Navigation** uses disclosure buttons for branches and offers one compact control on narrow layouts. The current branch starts open, and the links stay available without JavaScript. <a href="./?path=/docs/components-navigation-section--docs" target="_top">Section Navigation</a>
+- **Language Navigation** uses a disclosure in its Dropdown display. It opens the list of translations, and Escape closes it and returns focus to the button. Its Toggle display links directly to the other language when two translations are available. <a href="./?path=/docs/components-navigation-language--docs" target="_top">Language Navigation</a>
+- **Listing pages** can wrap filter controls in a Disclosure labeled “Filters”. Start it open so people can see the fields and Apply button. <a href="./?path=/docs/examples-listing-page--docs" target="_top">Listing Page example</a> · <a href="./?path=/docs/guides-patterns-listing-pages--docs" target="_top">Listing Pages pattern</a>
+
+## Connect a CTA toggle to its region
+
+For a button-driven disclosure, pass `cta__element: 'button'` and the region's ID in `cta__controls`. The default markup shows the region until the behavior reveals the button and applies `cta__expanded` (closed by default). Accordion renders the toggle and its collapsed panel state in HTML and uses CSS to show every panel when scripting is disabled. Set `cta__close_on_escape: true` to close on Escape and return focus to the button.
+
+When coordinating another behavior, listen for the button's bubbling `emulsify:toggle` event with `detail: { expanded, region }`. CTA sends it on attachment and after each state change. To request a change, dispatch `emulsify:set-expanded` on the button with `detail: { expanded }` using a boolean. Let CTA update the button and region together. <a href="./?path=/docs/components-cta--docs" target="_top">CTA integration contract</a> · [WAI-ARIA Disclosure Pattern](https://www.w3.org/WAI/ARIA/apg/patterns/disclosure/)
+
+## Check Find in page and direct links
+
+Supporting browsers can reveal a match in a collapsed native `<details>`. Accordion and Tabs use `hidden="until-found"` and handle `beforematch` to synchronize their controls when a match opens a panel. For a custom CTA disclosure, opt in with `cta__collapse: 'until-found'`. Test browser search and a direct fragment link. Where automatic reveal is unavailable, people can open the panel with its control. <a href="./?path=/docs/guides-accessibility--docs" target="_top">Accessibility testing guide</a> · [HTML Find in page behavior](https://html.spec.whatwg.org/multipage/interaction.html#interaction-with-details-and-hidden=until-found)
+
+</main>

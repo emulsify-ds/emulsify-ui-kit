@@ -1,0 +1,29 @@
+{
+  "breakpoint": {
+    "sm": {
+      "$value": "22.5rem",
+      "$type": "dimension",
+      "$description": "Sets the sm breakpoint’s minimum width."
+    },
+    "md": {
+      "$value": "48rem",
+      "$type": "dimension",
+      "$description": "Sets the md breakpoint’s minimum width."
+    },
+    "lg": {
+      "$value": "64rem",
+      "$type": "dimension",
+      "$description": "Sets the lg breakpoint’s minimum width."
+    },
+    "xl": {
+      "$value": "80rem",
+      "$type": "dimension",
+      "$description": "Sets the xl breakpoint’s minimum width."
+    },
+    "xxl": {
+      "$value": "90rem",
+      "$type": "dimension",
+      "$description": "Sets the xxl breakpoint’s minimum width."
+    }
+  }
+}

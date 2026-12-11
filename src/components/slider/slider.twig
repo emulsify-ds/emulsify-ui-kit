@@ -1,0 +1,133 @@
+{#
+ # A carousel for a small set of related items.
+ #
+ # Props:
+ # - slider__heading: Optional heading that names the slider.
+ # - slider__heading_level: Semantic level of the slider heading.
+ # - slider__text: Optional text above the slides.
+ # - slider__label: Accessible name when the slider has no heading.
+ # - slider__items: Slides in reading order with content and optional IDs.
+ # - slider__items[].content: Markup, not formatted. Pass a render array or sanitized markup marked safe; plain strings are escaped.
+ # - slider__slides_per_view: Maximum visible slides on a wide slider. Narrower slider widths show one or two slides.
+ # - slider__controls: Place the previous and next buttons beside the slider or below it, or omit them.
+ # - slider__pager: Show a position fraction, a button for each slide, or no visible pager.
+ # - slider__loop: Wrap around the slider when there are enough slides to loop.
+ # - slider__autoplay: Advance automatically when motion is allowed, with a pause control and holds for hover, focus, and hidden tabs.
+ # - slider__autoplay_delay: Milliseconds between automatic slide changes.
+ # - slider__previous_label: Accessible name of the previous-slide button.
+ # - slider__next_label: Accessible name of the next-slide button.
+ # - slider__pause_label: Accessible name of the button that pauses automatic rotation.
+ # - slider__play_label: Accessible name of the button that starts automatic rotation.
+ # - slider__slide_label: Accessible slide name with @index for the position and @total for the number of slides.
+ # - slider__pager_label: Accessible name of an active-state pager button with @slide for the destination.
+ # - slider__status_label: Live status after a slide change with @current for the position and @total for the number of slides.
+ # - slider__keyboard_label: Accessible name and instructions for the focusable slider viewport.
+ # - slider__roledescription: Localized role description of the carousel region.
+ # - slider__slide_roledescription: Localized role description of each slide.
+ # - slider__width: Maximum width of the layout container.
+ # - slider__theme: Named theme. Omit both theme props to inherit the surrounding theme.
+ # - slider__theme__variation: Section theme variation. Omit to inherit.
+ # - slider__show_background: Paint the active theme's background on the section.
+ # - slider__spacing: Section padding multiplier. An edge variant applies that multiplier to the named edge, with normal padding on the opposite edge.
+ # - slider__id: Stable unique suffix for the section, heading, and slider controls.
+ # - slider__container__modifiers: BEM modifiers for the layout container.
+ # - slider__blockname: Optional parent BEM block name.
+ # - slider__modifiers: BEM modifiers for the slider wrapper.
+ # - slider__additional_classes: Additional classes for the slider wrapper.
+ # - slider__base_class: Optional BEM base class for the component.
+ # - slider__attributes: Additional HTML attributes for the outer container.
+ #
+ # Slots:
+ # - slider__slides_content: Rendered content, such as other components; not formatted. Supply slides composed with the Slider slide partial.
+ #}
+
+{% set slider__base_class = slider__base_class|default('slider') %}
+{% set slider__attributes = slider__attributes|default([]) %}
+{% set heading = slider__heading|default('')|trim %}
+{% set level = slider__heading_level in [2, 3, 4, 5, 6] ? slider__heading_level : 2 %}
+{% set label = slider__label|default('Slides') %}
+{% set slider_instance = 'slider-' ~ (slider__id|default((heading|default(label))|lower|replace({' ': '-', '_': '-'})|url_encode)) %}
+{% set heading_id = heading ? slider_instance ~ '-heading' : null %}
+{% set track_id = slider_instance ~ '-track' %}
+{% set width = slider__width in ['narrow', 'content', 'wide', 'full'] ? slider__width : 'wide' %}
+{% set items = slider__items|default([]) %}
+
+{% set composed_slides %}
+  {%- block slider__slides_content -%}
+    {{- slider__slides_content -}}
+  {%- endblock -%}
+{% endset %}
+{% set has_composed_slides = composed_slides|trim is not empty %}
+{% set has_multiple_slides = has_composed_slides or items|length > 1 %}
+
+{% set slides_markup %}
+  {% if has_composed_slides %}
+    {{ composed_slides }}
+  {% else %}
+    {% for item in items %}
+      {{ include('@components/slider/_slider-slide.twig', {
+        slider__base_class: slider__base_class,
+        slider__slide_content: item.content,
+        slider__slide_index: loop.index,
+        slider__slide_total: loop.length,
+        slider__slide_label: slider__slide_label,
+        slider__slide_roledescription: slider__slide_roledescription,
+      }, with_context: false) }}
+    {% endfor %}
+  {% endif %}
+{% endset %}
+
+{% set slider_markup %}
+  {% if heading %}
+    {% set slider__heading_attributes = { id: heading_id, class: bem('heading', [], slider__base_class) } %}
+    <h{{ level }} {{ add_attributes(slider__heading_attributes) }}>{{ heading|e('html', null, true) }}</h{{ level }}>
+  {% endif %}
+  {% if slider__text %}
+    {% set slider__text_attributes = { class: bem('text', [], slider__base_class) } %}
+    <p {{ add_attributes(slider__text_attributes) }}>{{ slider__text|e('html', null, true) }}</p>
+  {% endif %}
+  {% if slides_markup|trim is not empty %}
+    {% set slider__inner_attributes = {
+      class: bem(slider__base_class, slider__modifiers, slider__blockname, slider__additional_classes|default([])|merge(slider__blockname ? [slider__base_class] : [])|merge(['js-slider'])),
+      role: 'region',
+      'aria-roledescription': slider__roledescription|default('carousel'),
+      'aria-labelledby': heading_id,
+      'aria-label': heading_id ? null : label,
+    } %}
+    <div {{ add_attributes(slider__inner_attributes) }}>
+      {{ include('@components/slider/_slider-controls.twig', {
+        slider__base_class: slider__base_class,
+        slider__slides_per_view: slider__slides_per_view,
+        slider__controls: slider__controls,
+        slider__pager: slider__pager,
+        slider__loop: slider__loop,
+        slider__autoplay: slider__autoplay,
+        slider__autoplay_delay: slider__autoplay_delay,
+        slider__previous_label: slider__previous_label,
+        slider__next_label: slider__next_label,
+        slider__pause_label: slider__pause_label,
+        slider__play_label: slider__play_label,
+        slider__pager_label: slider__pager_label,
+        slider__status_label: slider__status_label,
+        slider__keyboard_label: slider__keyboard_label,
+        track_id: track_id,
+        slide_count: has_composed_slides ? null : items|length,
+        has_multiple_slides: has_multiple_slides,
+        slides_markup: slides_markup,
+      }, with_context: false) }}
+    </div>
+  {% endif %}
+{% endset %}
+
+{{ include('@layout/container/container.twig', {
+  container__element: 'section',
+  container__attributes: slider__attributes,
+  container__id: slider__id,
+  container__width: width,
+  container__theme: slider__theme,
+  container__theme__variation: slider__theme__variation,
+  container__show_background: slider__show_background,
+  container__spacing: slider__spacing|default('one'),
+  container__modifiers: slider__container__modifiers,
+  container__content: slider_markup,
+}, with_context: false) }}

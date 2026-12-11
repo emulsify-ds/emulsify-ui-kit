@@ -1,0 +1,42 @@
+{# Compose Pull Quotes as slides using Slider's rendered items. #}
+{% set testimonials = [
+  {
+    quote: 'My son recognised the coast where we live. Seeing it from orbit made the whole exhibition feel personal.',
+    name: 'Leah R.',
+    role: 'Family programme visitor',
+  },
+  {
+    quote: 'The gallery made space photography feel like something my class could read, question, and make sense of together.',
+    name: 'Devon M.',
+    role: 'Science teacher',
+  },
+  {
+    quote: 'We came for the photographs and stayed to compare how rivers change between missions.',
+    name: 'Sam T.',
+    role: 'Exhibition visitor',
+  },
+] %}
+{% set slides = [] %}
+{% for testimonial in testimonials %}
+  {% set quote %}
+    {{ include('emulsify-ui-kit:pull-quote', {
+      pull_quote__quote: testimonial.quote,
+      pull_quote__name: testimonial.name,
+      pull_quote__subtitle: testimonial.role,
+      pull_quote__style: 'bar',
+      pull_quote__width: 'full',
+      pull_quote__spacing: 'none',
+    }, with_context: false) }}
+  {% endset %}
+  {% set slides = slides|merge([{ content: quote }]) %}
+{% endfor %}
+{{ include('emulsify-ui-kit:slider', {
+  slider__id: 'museum-testimonials',
+  slider__heading: 'What visitors say',
+  slider__heading_level: 2,
+  slider__items: slides,
+  slider__slides_per_view: 2,
+  slider__controls: 'stacked',
+  slider__pager: 'current-total',
+  slider__width: 'wide',
+}, with_context: false) }}

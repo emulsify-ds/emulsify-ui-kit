@@ -1,0 +1,126 @@
+{% import '@base/_themes.twig' as themes %}
+{% set example__base_class = example__base_class|default('example') %}
+{% set breadcrumb_trail %}
+  {{ include('emulsify-ui-kit:breadcrumbs', {
+    breadcrumbs__items: breadcrumb,
+  }, with_context: false) }}
+{% endset %}
+
+{% set application_fields %}
+  {% set example__form_item_attributes = { class: bem('', [], example__base_class, ['form-item']) } %}
+  <div {{ add_attributes(example__form_item_attributes) }}>
+    {% set example__label_attributes = { class: bem('', [], example__base_class), for: 'application-name' } %}
+    <label {{ add_attributes(example__label_attributes) }}>Name <span>(required)</span></label>
+    {% set example__input_attributes = {
+      class: bem('', [], example__base_class),
+      id: 'application-name',
+      name: 'name',
+      type: 'text',
+      autocomplete: 'name',
+      required: true,
+    } %}
+    <input {{ add_attributes(example__input_attributes) }}>
+  </div>
+  {% set example__form_item_attributes = { class: bem('', [], example__base_class, ['form-item']) } %}
+  <div {{ add_attributes(example__form_item_attributes) }}>
+    {% set example__label_attributes = { class: bem('', [], example__base_class), for: 'application-email' } %}
+    <label {{ add_attributes(example__label_attributes) }}>Email address</label>
+    {% set example__input_attributes = {
+      class: bem('', [], example__base_class),
+      id: 'application-email',
+      name: 'email',
+      type: 'email',
+      autocomplete: 'email',
+    } %}
+    <input {{ add_attributes(example__input_attributes) }}>
+  </div>
+  {{ include('emulsify-ui-kit:cta', {
+    cta__text: 'Apply today',
+    cta__element: 'button',
+    cta__button_type: 'submit',
+    cta__modifiers: ['primary'],
+  }, with_context: false) }}
+{% endset %}
+
+{% set example__attributes = {
+  class: bem(example__base_class),
+  'data-component-theme': themeVariation ? themes.default() ~ ' ' ~ themeVariation : null,
+} %}
+<div {{ add_attributes(example__attributes) }}>
+  {{ include('@examples/examples/assets/_header.twig', {menu_items: menu_items}, with_context: false) }}
+  {% set example__main_attributes = {
+    class: bem('', [], example__base_class),
+    id: 'main-content',
+    tabindex: '-1',
+  } %}
+  <main {{ add_attributes(example__main_attributes) }}>
+    {{ include('emulsify-ui-kit:page-title', {
+      page_title__heading: 'Undergraduate Courses',
+      page_title__breadcrumbs_content: breadcrumb_trail,
+      page_title__width: 'content',
+      page_title__ctas: [{ content: 'Apply today', url: '#section-application' }],
+    }, with_context: false) }}
+
+    {% embed '@layout/container/container.twig' with {
+      container__element: 'article',
+      example__base_class: example__base_class,
+      container__spacing: 'one-bottom',
+      container__width: 'content',
+    } only %}
+      {% block container__content %}
+        {% set example__prose_attributes = { class: bem('prose', [], example__base_class) } %}
+        <div {{ add_attributes(example__prose_attributes) }}>
+          {{ include('emulsify-ui-kit:heading', {
+            heading__content: 'Unveiling the Rich Tapestry of Film History',
+            heading__level: 2,
+          }, with_context: false) }}
+          <p>In the first semester, students embark on a captivating journey through time, exploring the evolution of cinema from its early beginnings to the present day. They delve into the works of influential filmmakers, iconic films, and significant movements, cultivating a deep appreciation for the artistic, cultural, and social impact of cinema.</p>
+          {{ include('emulsify-ui-kit:image', {
+            image__src: 'assets/images/example/basic-camera-image.png',
+            image__alt: '',
+            image__decorative: true,
+            image__width: 847,
+            image__height: 451,
+          }, with_context: false) }}
+          {{ include('emulsify-ui-kit:heading', {
+            heading__content: 'Analyzing Films: Unraveling the Layers of Meaning',
+            heading__level: 2,
+          }, with_context: false) }}
+          <p>Diving into the realm of film theory, aesthetics, and analysis, students develop the skills to interpret films through multiple lenses. They delve into narrative structures, visual storytelling techniques, and the nuanced role of cinematography, sound, and editing. Through rigorous analysis and thought-provoking discussions, students gain a profound understanding of the intricate layers of meaning embedded within films.</p>
+          {{ include('emulsify-ui-kit:heading', {
+            heading__content: 'Hands-On Filmmaking Experience: From Vision to Creation',
+            heading__level: 2,
+          }, with_context: false) }}
+          <p>Empowering students with practical skills, our program offers hands-on production courses where they transform their creative visions into reality. From scriptwriting to directing, cinematography to editing, students master the technical aspects of filmmaking. Collaborating with fellow students, they navigate the complexities of teamwork, effective communication, and project organization.</p>
+          <p>Our program goes beyond the classroom, providing valuable industry insights and connections. Guest lectures, workshops, and internships offer students opportunities to learn from and network with professionals in the field. Through these engagements, students gain real-world perspectives, understand industry trends, and lay the foundation for future career opportunities.</p>
+          <p>In the final semesters, students have the freedom to specialize in areas of interest. Whether it's documentary filmmaking, film criticism, or screenwriting, advanced courses refine their skills and knowledge, empowering them to delve deeper into their chosen field. The program culminates in a capstone project, where students showcase their expertise through a comprehensive film analysis, research paper, or creative work.</p>
+          <p>Led by passionate faculty and supported by state-of-the-art facilities, our Film Studies program offers a transformative educational experience. Students emerge with a profound appreciation for cinema's artistic power, a strong foundation in critical thinking and analysis, and the practical skills required to succeed in the film industry or pursue further academic studies in the field. Join us on this remarkable journey of cinematic exploration and discovery.</p>
+        </div>
+      {% endblock %}
+    {% endembed %}
+
+    {% embed '@layout/container/container.twig' with {
+      container__element: 'section',
+      container__id: 'application',
+      container__heading: 'Fill out this form',
+      container__width: 'content',
+      application_fields: application_fields,
+    } only %}
+      {% block container__content %}
+        {{ include('emulsify-ui-kit:forms', {
+          forms__additional_classes: ['example__application'],
+          forms__attributes: { method: 'post' },
+          forms__fields_content: application_fields,
+        }, with_context: false) }}
+      {% endblock %}
+    {% endembed %}
+
+    {{ include('emulsify-ui-kit:callout', {
+      callout__width: 'content',
+      callout__heading: 'Explore more student stories',
+      callout__text: 'Hear how students put their learning into practice.',
+      callout__ctas: [{ content: 'Meet the students', url: './?path=/story/examples-home--home' }],
+    }, with_context: false) }}
+  </main>
+  {{ include('emulsify-ui-kit:footer', footer, with_context: false) }}
+</div>

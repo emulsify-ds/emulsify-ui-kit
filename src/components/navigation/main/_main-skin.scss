@@ -1,0 +1,53 @@
+// emulsify-skin: The Emulsify UI Kit design for Main Navigation. npm run skin:remove replaces this file with an empty one.
+
+@use '../../../base' as *;
+
+@include skin {
+  :where(.js-main-nav) {
+    .base-menu__link {
+      color: var(--main-color-link, var(--clr-link));
+
+      &[aria-current='page'] {
+        font-weight: font-weight('primary-bold');
+      }
+    }
+
+    .base-menu__toggle.cta {
+      border-radius: var(--r-sm);
+      color: var(--clr-link);
+      background: var(--base-menu-toggle-background, transparent);
+
+      &:is(:hover, :focus-visible) {
+        background: color-mix(
+          in srgb,
+          var(--clr-link) 10%,
+          var(--clr-background)
+        );
+      }
+    }
+  }
+
+  .main-nav__link {
+    color: var(--main-color-link, var(--clr-link));
+
+    &:where(:hover, :focus-visible) {
+      color: var(--main-color-link-hover, var(--clr-link-hover));
+    }
+  }
+
+  .main-nav {
+    &[data-menu-mode='inline'] .main-nav__item--level-0 > .main-nav__menu-list {
+      @include layer-surface($background-color: null);
+
+      border: var(--bw-sm) solid
+        var(--main-border-color-panel, var(--clr-border));
+      border-radius: var(--main-border-radius-panel, var(--r-sm));
+      color: inherit;
+      background: var(--main-nav-panel-background, var(--clr-layer));
+    }
+
+    &:not([data-menu-mode='inline']) .main-nav__menu-list .main-nav__menu-list {
+      border-inline-start: var(--bw-sm) solid var(--clr-border);
+    }
+  }
+}

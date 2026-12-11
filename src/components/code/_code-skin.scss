@@ -1,0 +1,53 @@
+// emulsify-skin: The Emulsify UI Kit design for Code. npm run skin:remove replaces this file with an empty one.
+@use '../../base' as *;
+
+@include skin {
+  .code {
+    @include layer-surface(var(--code-background-color, var(--clr-layer)));
+
+    border: thin solid var(--code-border-color, var(--clr-border));
+    border-radius: var(--code-border-radius, var(--r-sm));
+    color: var(--code-color, var(--clr-body));
+  }
+
+  .code__pre {
+    margin-block: space(16);
+    padding-inline: space(16);
+    line-height: line-height('normal');
+  }
+
+  .code__toolbar:not([hidden]) {
+    gap: space(8);
+    padding: space(8) space(12);
+    border-block-end: var(--bw-sm) solid var(--clr-border);
+  }
+
+  .code__button:not([hidden]) {
+    gap: space(4);
+    padding: space(4) space(8);
+    border: var(--bw-sm) solid var(--clr-border);
+    border-radius: var(--r-sm);
+    font-family: inherit;
+    font-size: font-size('small');
+    line-height: line-height('tight');
+    color: var(--clr-link);
+    background: var(--clr-layer);
+
+    &:hover {
+      border-color: currentcolor;
+      text-decoration: underline;
+    }
+  }
+
+  .code__status {
+    font-size: font-size('small');
+
+    &:not(:empty) {
+      padding: space(4) space(8);
+      border: var(--bw-sm) solid var(--clr-border);
+      border-radius: var(--r-sm);
+      color: var(--clr-body);
+      background: var(--clr-layer);
+    }
+  }
+}

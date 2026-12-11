@@ -1,0 +1,23 @@
+@use '../spacing/space' as *;
+
+.sb-token-reference {
+  &__filter {
+    display: block;
+    box-sizing: border-box;
+    inline-size: min(100%, 24rem);
+    min-block-size: target-size(24);
+    margin-block-start: space(8);
+    padding: space(4) space(8);
+    border: var(--bw-sm) solid var(--clr-border);
+    color: inherit;
+    background-color: var(--clr-field);
+  }
+
+  .sb-token-card[hidden] {
+    display: none;
+  }
+
+  .sb-token-card :is(p, dl, dd, ul) {
+    margin: 0;
+  }
+}

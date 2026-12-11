@@ -1,0 +1,7 @@
+@use './layers';
+
+// Base styles for Storybook previews.
+.sb-show-main {
+  color-scheme: var(--clr-scheme);
+  background: var(--clr-background);
+}

@@ -1,0 +1,196 @@
+{
+  "light": {
+    "body": {
+      "$value": "{palette.brand.1000}",
+      "$type": "color",
+      "$description": "Sets the body color in Sea Salt light."
+    },
+    "heading": {
+      "$value": "{palette.brand.900}",
+      "$type": "color",
+      "$description": "Sets the heading color in Sea Salt light."
+    },
+    "background": {
+      "$value": "{palette.brand.100}",
+      "$type": "color",
+      "$description": "Sets the background color in Sea Salt light."
+    },
+    "layer-1": {
+      "$value": "{palette.brand.175}",
+      "$type": "color",
+      "$description": "Sets the layer 1 color in Sea Salt light."
+    },
+    "layer-2": {
+      "$value": "{palette.brand.225}",
+      "$type": "color",
+      "$description": "Sets the layer 2 color in Sea Salt light."
+    },
+    "field-1": {
+      "$value": "{palette.white}",
+      "$type": "color",
+      "$description": "Sets the field 1 color in Sea Salt light."
+    },
+    "field-2": {
+      "$value": "{palette.brand.100}",
+      "$type": "color",
+      "$description": "Sets the field 2 color in Sea Salt light."
+    },
+    "border": {
+      "$value": "{palette.brand.800}",
+      "$type": "color",
+      "$description": "Sets the border color in Sea Salt light."
+    },
+    "primary": {
+      "$value": "{palette.brand.600}",
+      "$type": "color",
+      "$description": "Sets the primary color in Sea Salt light."
+    },
+    "secondary": {
+      "$value": "{palette.brand.900}",
+      "$type": "color",
+      "$description": "Sets the secondary color in Sea Salt light."
+    },
+    "link": {
+      "$value": "{palette.brand.800}",
+      "$type": "color",
+      "$description": "Sets the link color in Sea Salt light."
+    },
+    "link-hover": {
+      "$value": "{palette.brand.1000}",
+      "$type": "color",
+      "$description": "Sets the link hover color in Sea Salt light."
+    },
+    "focus": {
+      "$value": "{palette.brand.900}",
+      "$type": "color",
+      "$description": "Sets the focus color in Sea Salt light."
+    },
+    "success": {
+      "$value": "{palette.success}",
+      "$type": "color",
+      "$description": "Sets the success color in Sea Salt light."
+    },
+    "info": {
+      "$value": "{palette.info}",
+      "$type": "color",
+      "$description": "Sets the info color in Sea Salt light."
+    },
+    "warning": {
+      "$value": "{palette.warning}",
+      "$type": "color",
+      "$description": "Sets the warning color in Sea Salt light."
+    },
+    "error": {
+      "$value": "{palette.error}",
+      "$type": "color",
+      "$description": "Sets the error color in Sea Salt light."
+    },
+    "on-error": {
+      "$value": "{palette.white}",
+      "$type": "color",
+      "$description": "Sets the on error color in Sea Salt light."
+    },
+    "texture": {
+      "$value": "rgb(0% 62.353% 89.412% / 0.2)",
+      "$type": "color",
+      "$description": "Sets the texture color in Sea Salt light."
+    }
+  },
+  "dark": {
+    "body": {
+      "$value": "{palette.white}",
+      "$type": "color",
+      "$description": "Sets the body color in Sea Salt dark."
+    },
+    "heading": {
+      "$value": "{palette.brand.100}",
+      "$type": "color",
+      "$description": "Sets the heading color in Sea Salt dark."
+    },
+    "background": {
+      "$value": "{palette.brand.900}",
+      "$type": "color",
+      "$description": "Sets the background color in Sea Salt dark."
+    },
+    "layer-1": {
+      "$value": "{palette.brand.885}",
+      "$type": "color",
+      "$description": "Sets the layer 1 color in Sea Salt dark."
+    },
+    "layer-2": {
+      "$value": "{palette.brand.875}",
+      "$type": "color",
+      "$description": "Sets the layer 2 color in Sea Salt dark."
+    },
+    "field-1": {
+      "$value": "{palette.brand.885}",
+      "$type": "color",
+      "$description": "Sets the field 1 color in Sea Salt dark."
+    },
+    "field-2": {
+      "$value": "{palette.brand.850}",
+      "$type": "color",
+      "$description": "Sets the field 2 color in Sea Salt dark."
+    },
+    "border": {
+      "$value": "{palette.brand.400}",
+      "$type": "color",
+      "$description": "Sets the border color in Sea Salt dark."
+    },
+    "primary": {
+      "$value": "{palette.brand.400}",
+      "$type": "color",
+      "$description": "Sets the primary color in Sea Salt dark."
+    },
+    "secondary": {
+      "$value": "{palette.neutral.200}",
+      "$type": "color",
+      "$description": "Sets the secondary color in Sea Salt dark."
+    },
+    "link": {
+      "$value": "{palette.brand.300}",
+      "$type": "color",
+      "$description": "Sets the link color in Sea Salt dark."
+    },
+    "link-hover": {
+      "$value": "{palette.brand.100}",
+      "$type": "color",
+      "$description": "Sets the link hover color in Sea Salt dark."
+    },
+    "focus": {
+      "$value": "{palette.brand.400}",
+      "$type": "color",
+      "$description": "Sets the focus color in Sea Salt dark."
+    },
+    "success": {
+      "$value": "{palette.success}",
+      "$type": "color",
+      "$description": "Sets the success color in Sea Salt dark."
+    },
+    "info": {
+      "$value": "{palette.info}",
+      "$type": "color",
+      "$description": "Sets the info color in Sea Salt dark."
+    },
+    "warning": {
+      "$value": "{palette.warning}",
+      "$type": "color",
+      "$description": "Sets the warning color in Sea Salt dark."
+    },
+    "error": {
+      "$value": "{palette.error-dark}",
+      "$type": "color",
+      "$description": "Sets the error color in Sea Salt dark."
+    },
+    "on-error": {
+      "$value": "{palette.white}",
+      "$type": "color",
+      "$description": "Sets the on error color in Sea Salt dark."
+    },
+    "texture": {
+      "$value": "rgb(40% 77.255% 93.725% / 0.12)",
+      "$type": "color",
+      "$description": "Sets the texture color in Sea Salt dark."
+    }
+  }
+}

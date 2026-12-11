@@ -1,47 +1,140 @@
 {#
-/**
- * Available Variables:
- * - announcement__title: The title of the announcement.
- * - announcement__content: The main content of the announcement.
- * - announcement__button_text: The text displayed on the announcement button.
- * - announcement__button_url: The URL that the announcement button links to.
- * - announcement__icon: (Optional) The URL of the icon image for the announcement.
- * - announcement__modifiers: An array of modifier classes to apply to the announcement container.
- * - additional_attributes: Additional HTML attributes for the announcement container.
- */
-#}
+ # A full-width notice with a heading, short message, and optional actions and dismissal.
+ #
+ # Props:
+ # - announcement__heading: The title of the announcement.
+ # - announcement__heading_level: The level in the surrounding document outline.
+ # - announcement__content: The plain text of the notice.
+ # - announcement__type: Normal notice, important notice with a warning tint, or an emergency alert on the error surface.
+ # - announcement__important_label: Visible label for an important announcement.
+ # - announcement__emergency_label: Visible label for an emergency announcement.
+ # - announcement__ctas: Up to two calls to action in priority order.
+ # - announcement__dismissible: Offer a close button for a normal or important announcement when JavaScript is available.
+ # - announcement__dismiss_label: Accessible close button label, followed by the announcement heading.
+ # - announcement__remember_dismissal: Store dismissal of a normal or important announcement for the session or across visits. Requires an announcement ID.
+ # - announcement__width: Maximum inline size of the inner wrapper.
+ # - announcement__theme: Named theme. Omit both theme props to inherit the surrounding theme.
+ # - announcement__theme__variation: Color variation for the chosen theme. A named theme defaults to light, and a variation alone uses Cast Iron.
+ # - announcement__show_background: Paint the active theme's background on a normal announcement.
+ # - announcement__spacing: Section spacing preset from Container.
+ # - announcement__id: Unique stable suffix for the section and heading IDs.
+ # - announcement__container__modifiers: Additional BEM modifiers applied to the section alongside the announcement modifier.
+ # - announcement__blockname: Optional parent block name for the announcement.
+ # - announcement__modifiers: BEM modifiers on the inner announcement block.
+ # - announcement__additional_classes: Extra CSS classes on the inner announcement block.
+ # - announcement__base_class: Optional BEM base class for the component.
+ # - announcement__attributes: Extra HTML attributes for the outer section.
+ #}
 
-{% set announcement__base_class = 'announcement' %}
-{% set additional_attributes = additional_attributes|default() %}
-{% set announcement__variant = announcement__variant|default('default') %}
+{% import '@base/_status.twig' as status %}
+{% set type = announcement__type in ['important', 'emergency'] ? announcement__type : 'normal' %}
+{% set type_labels = {
+  important: announcement__important_label|default('Important'),
+  emergency: announcement__emergency_label|default('Emergency'),
+} %}
+{% set icon_types = { normal: 'info', important: 'warning', emergency: 'error' } %}
+{% set dismissible = type != 'emergency' and announcement__dismissible is same as(true) %}
+{% set remember_dismissal = dismissible and announcement__id is not empty and announcement__remember_dismissal in ['session', 'local'] ? announcement__remember_dismissal : null %}
+{% set announcement__base_class = announcement__base_class|default('announcement') %}
+{% set announcement__attributes = announcement__attributes|default([]) %}
+{% set announcement__classes = announcement__attributes.class|default([]) %}
+{% if announcement__classes is not iterable %}
+  {% set announcement__classes = [announcement__classes] %}
+{% endif %}
+{% set announcement__attributes = announcement__attributes|merge({
+  class: announcement__classes|merge(['js-announcement']),
+  'data-announcement-type': type,
+  'data-announcement-dismissible': dismissible ? 'true' : null,
+  'data-announcement-remember-dismissal': remember_dismissal,
+  'data-announcement-id': remember_dismissal ? announcement__id : null,
+}) %}
+{% set heading_id = announcement__heading and announcement__id is not empty ? 'announcement-heading-' ~ announcement__id : null %}
+{% if heading_id %}
+  {% set announcement__attributes = announcement__attributes|merge({ 'aria-labelledby': heading_id }) %}
+{% endif %}
+{% set heading_level = announcement__heading_level in [2, 3, 4, 5, 6, '2', '3', '4', '5', '6'] ? announcement__heading_level : 4 %}
 
-<div {{ bem(announcement__base_class, [announcement__variant]) }} {{ add_attributes(additional_attributes) }}>
-  {# Render the icon if provided #}
-  {% if announcement__icon %}
-    {% include "@components/icons/_icon.twig" with {
-      icon__name: 'star-solid',
-      icon__blockname: announcement__base_class,
-      icon__decorative: true,
-    } %}
-  {% endif %}
-  {# Render the main content #}
-  <div {{ bem('content', [announcement__variant], announcement__base_class) }}>
-    {% include "@components/typography/heading/heading.twig" with {
-      heading__level: announcement__heading__level|default('4'),
-      heading: announcement__title,
-    } %}
-    <p>{{ announcement__content }}</p>
-  </div>
-  {# Render the action button #}
-  {% if announcement__button_text and announcement__button_url %}
-    <div {{ bem('action', [announcement__variant], announcement__base_class) }}>
-      {% include "@components/button/button.twig" with {
-        button__content: announcement__button_text,
-        button__style: 'primary',
-        button__attributes: {
-          'href': announcement__button_url,
-        }
-      } %}
+{% set announcement_actions %}
+  {% set action_count = 0 %}
+  {% for action in announcement__ctas|default([])|slice(0, 2) %}
+    {% if action.content|default('')|trim and action.url|default('')|trim %}
+      {{ include('emulsify-ui-kit:cta', {
+        cta__text: action.content,
+        cta__url: action.url,
+        cta__icon: action.icon|default(null),
+        cta__icon_position: action.icon_position|default('right'),
+        cta__modifiers: [action_count == 0 ? 'primary' : 'secondary'],
+      }, with_context: false) }}
+      {% set action_count = action_count + 1 %}
+    {% endif %}
+  {% endfor %}
+{% endset %}
+
+{% set announcement_panel %}
+  {% set announcement__inner_attributes = {
+    class: bem(announcement__base_class, announcement__modifiers, announcement__blockname, announcement__additional_classes|default([])|merge(announcement__blockname ? [announcement__base_class] : [])),
+  } %}
+  <div {{ add_attributes(announcement__inner_attributes) }}>
+    {% set announcement__icon_tile_attributes = { class: bem('icon-tile', [], announcement__base_class) } %}
+    <div {{ add_attributes(announcement__icon_tile_attributes) }}>
+      {{ include('emulsify-ui-kit:icon', {
+        icon__name: status.icon(icon_types[type])|trim,
+        icon__blockname: announcement__base_class,
+        icon__decorative: true,
+      }, with_context: false) }}
     </div>
-  {% endif %}
-</div>
+    {% set announcement__text_attributes = { class: bem('text', [], announcement__base_class) } %}
+    <div {{ add_attributes(announcement__text_attributes) }}>
+      {% if type != 'normal' %}
+        {% set announcement__type_label_attributes = { class: bem('type-label', [], announcement__base_class) } %}
+        <p {{ add_attributes(announcement__type_label_attributes) }}>{{ type_labels[type]|e('html', null, true) }}</p>
+      {% endif %}
+      {{ include('emulsify-ui-kit:heading', {
+        heading__level: heading_level,
+        heading__content: announcement__heading|e('html', null, true),
+        heading__blockname: announcement__base_class,
+        heading__modifiers: ['h4'],
+        heading__attributes: heading_id ? { id: heading_id } : {},
+      }, with_context: false) }}
+      {% set announcement__content_attributes = { class: bem('content', [], announcement__base_class) } %}
+      <p {{ add_attributes(announcement__content_attributes) }}>{{ announcement__content|e('html', null, true) }}</p>
+    </div>
+    {% if announcement_actions|trim %}
+      {% set announcement__actions_attributes = { class: bem('actions', [], announcement__base_class) } %}
+      <div {{ add_attributes(announcement__actions_attributes) }}>{{ announcement_actions }}</div>
+    {% endif %}
+    {% if dismissible %}
+      {% set close_label %}
+        {%- set announcement__close_label_attributes = { class: bem('', [], announcement__base_class, ['visually-hidden']) } -%}
+        <span {{ add_attributes(announcement__close_label_attributes) }}>
+          {{- announcement__dismiss_label|default('Dismiss announcement')|e('html', null, true) }}: {{ announcement__heading|e('html', null, true) -}}
+        </span>
+      {% endset %}
+      {% set announcement__close_attributes = { class: bem('close', [], announcement__base_class) } %}
+      <div {{ add_attributes(announcement__close_attributes) }}>
+        {{ include('emulsify-ui-kit:cta', {
+          cta__element: 'button',
+          cta__button_type: 'button',
+          cta__content: close_label,
+          cta__icon: 'xmark',
+          cta__modifiers: ['clean'],
+          cta__additional_classes: ['js-announcement__dismiss'],
+          cta__attributes: { hidden: 'hidden' },
+        }, with_context: false) }}
+      </div>
+    {% endif %}
+  </div>
+{% endset %}
+
+{{ include('@layout/container/container.twig', {
+  container__element: 'section',
+  container__attributes: announcement__attributes,
+  container__width: announcement__width|default('wide'),
+  container__theme: announcement__theme,
+  container__theme__variation: announcement__theme__variation,
+  container__show_background: announcement__show_background is defined and announcement__show_background is not same as(null) ? announcement__show_background : true,
+  container__spacing: announcement__spacing|default('half'),
+  container__id: announcement__id,
+  container__modifiers: announcement__container__modifiers|default([])|merge(['announcement']),
+  container__content: announcement_panel,
+}, with_context: false) }}

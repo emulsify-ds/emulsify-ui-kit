@@ -1,0 +1,64 @@
+/* Emulsify theme: Plum (UI Kit 2.0.0) */
+/* emulsify-theme-builder: {"version":1,"name":"Plum","seeds":{"brand":"#8b60bb","accent":"#46ad9d","neutral":"#586479"},"exactSeed":true,"spacingScale":0.875,"overrides":{"--pal-brand-100":"#f6effd","--pal-brand-175":"#f1e4fb","--pal-brand-200":"#ecdcf9","--pal-brand-225":"#e5d8f9","--pal-brand-300":"#dec9f7","--pal-brand-400":"#c8a7eb","--pal-brand-500":"#af82dd","--pal-brand-600":"#8b60bb","--pal-brand-700":"#72499d","--pal-brand-800":"#57367d","--pal-brand-850":"#4f3072","--pal-brand-875":"#462b67","--pal-brand-885":"#3e275e","--pal-brand-900":"#382253","--pal-brand-950":"#2a1940","--pal-brand-1000":"#1c132a","--pal-accent-100":"#e5f8f4","--pal-accent-200":"#ccf0e9","--pal-accent-300":"#b2e6dc","--pal-accent-400":"#8ed6ca","--pal-accent-500":"#69c4b4","--pal-accent-600":"#46ad9d","--pal-accent-700":"#35897d","--pal-accent-800":"#2a665e","--pal-accent-900":"#1b473f","--pal-accent-1000":"#132d29","--pal-neutral-75":"#f5f6fa","--pal-neutral-100":"#eceef5","--pal-neutral-125":"#e4e8f0","--pal-neutral-200":"#d6dbea","--pal-neutral-300":"#a9b1c4","--pal-neutral-400":"#7e899f","--pal-neutral-500":"#586479","--pal-neutral-550":"#424b60","--pal-neutral-575":"#384459","--pal-neutral-600":"#2d384c","--pal-neutral-700":"#242d3e","--pal-neutral-800":"#1a2232","--pal-neutral-900":"#151b27","--pal-neutral-1000":"#0c1019","--r-sm":"0.5rem","--r-md":"1rem","--r-lg":"1.75rem","--space-section":"var(--space-24)"}} */
+
+:root {
+  --pal-accent-100: #e5f8f4;
+  --pal-accent-1000: #132d29;
+  --pal-accent-200: #ccf0e9;
+  --pal-accent-300: #b2e6dc;
+  --pal-accent-400: #8ed6ca;
+  --pal-accent-500: #69c4b4;
+  --pal-accent-600: #46ad9d;
+  --pal-accent-700: #35897d;
+  --pal-accent-800: #2a665e;
+  --pal-accent-900: #1b473f;
+  --pal-brand-100: #f6effd;
+  --pal-brand-1000: #1c132a;
+  --pal-brand-175: #f1e4fb;
+  --pal-brand-200: #ecdcf9;
+  --pal-brand-225: #e5d8f9;
+  --pal-brand-300: #dec9f7;
+  --pal-brand-400: #c8a7eb;
+  --pal-brand-500: #af82dd;
+  --pal-brand-600: #8b60bb;
+  --pal-brand-700: #72499d;
+  --pal-brand-800: #57367d;
+  --pal-brand-850: #4f3072;
+  --pal-brand-875: #462b67;
+  --pal-brand-885: #3e275e;
+  --pal-brand-900: #382253;
+  --pal-brand-950: #2a1940;
+  --pal-neutral-100: #eceef5;
+  --pal-neutral-1000: #0c1019;
+  --pal-neutral-125: #e4e8f0;
+  --pal-neutral-200: #d6dbea;
+  --pal-neutral-300: #a9b1c4;
+  --pal-neutral-400: #7e899f;
+  --pal-neutral-500: #586479;
+  --pal-neutral-550: #424b60;
+  --pal-neutral-575: #384459;
+  --pal-neutral-600: #2d384c;
+  --pal-neutral-700: #242d3e;
+  --pal-neutral-75: #f5f6fa;
+  --pal-neutral-800: #1a2232;
+  --pal-neutral-900: #151b27;
+  --r-lg: 1.75rem;
+  --r-md: 1rem;
+  --r-sm: 0.5rem;
+  --space-12: 0.65625rem;
+  --space-120: 6.5625rem;
+  --space-16: 0.875rem;
+  --space-2: 0.109375rem;
+  --space-20: 1.09375rem;
+  --space-24: 1.3125rem;
+  --space-32: 1.75rem;
+  --space-4: 0.21875rem;
+  --space-40: 2.1875rem;
+  --space-48: 2.625rem;
+  --space-56: 3.0625rem;
+  --space-64: 3.5rem;
+  --space-8: 0.4375rem;
+  --space-80: 4.375rem;
+  --space-96: 5.25rem;
+  --space-section: var(--space-24);
+}

@@ -1,0 +1,190 @@
+// emulsify-skin: The Emulsify UI Kit design for Forms. npm run skin:remove replaces this file with an empty one.
+
+@use '../../base' as *;
+
+@mixin range-track {
+  border-color: var(--forms-control-border, var(--clr-border));
+  border-width: var(--bw-sm);
+  border-radius: var(--r-lg);
+  background-color: var(--forms-background-color, var(--clr-field));
+}
+
+@mixin range-thumb {
+  @include transition((background-color, border-color, scale));
+
+  border-color: var(--clr-link);
+  border-width: var(--bw-md);
+  border-radius: 50%;
+  background-color: var(--forms-background-color, var(--clr-field));
+
+  @media (forced-colors: active) {
+    border-color: CanvasText;
+    background-color: Canvas;
+  }
+}
+
+@include skin {
+  :where(.forms__range-value) {
+    font-size: font-size('small');
+    font-variant-numeric: tabular-nums;
+    color: var(--clr-secondary);
+  }
+
+  :where(.form-item input[type='range'], input.form-range) {
+    font-size: max(1rem, 1em);
+
+    &::-webkit-slider-runnable-track {
+      --forms-range-fill: var(--clr-link);
+
+      @include range-track;
+
+      background-image: linear-gradient(
+        var(--forms-range-direction, to right),
+        var(--forms-range-fill) 0 var(--forms-range-progress, 0%),
+        transparent var(--forms-range-progress, 0%)
+      );
+
+      @media (forced-colors: active) {
+        --forms-range-fill: Highlight;
+
+        border-color: CanvasText;
+        background-color: Canvas;
+      }
+    }
+
+    &::-moz-range-track {
+      @include range-track;
+    }
+
+    &::-moz-range-progress {
+      border-radius: var(--r-lg);
+      background-color: var(--clr-link);
+
+      @media (forced-colors: active) {
+        background-color: Highlight;
+      }
+    }
+
+    &::-webkit-slider-thumb {
+      @include range-thumb;
+
+      margin-block-start: calc(-1 * space(8) - var(--bw-sm));
+    }
+
+    &::-moz-range-thumb {
+      @include range-thumb;
+    }
+
+    &:enabled:is(:hover, :focus-visible)::-webkit-slider-thumb {
+      @include motion-safe {
+        scale: 1.16;
+      }
+    }
+
+    &:enabled:is(:hover, :focus-visible)::-moz-range-thumb {
+      @include motion-safe {
+        scale: 1.16;
+      }
+    }
+  }
+
+  :where(.form-item input[type='file'], input.form-file) {
+    @include transition((background-color, border-color, box-shadow));
+
+    border-color: var(--forms-control-border, var(--clr-border));
+    border-width: var(--bw-md);
+    border-radius: var(--r-md);
+    font-size: max(1rem, 1em);
+    color: var(--clr-body);
+    color-scheme: var(--clr-scheme);
+    background-color: var(--forms-background-color, var(--clr-field));
+
+    &:hover:enabled {
+      background-color: color-mix(
+        in srgb,
+        var(--clr-primary) 14%,
+        var(--forms-background-color, var(--clr-field))
+      );
+    }
+
+    &:enabled[data-forms-dragging] {
+      border-color: var(--clr-link);
+      background-color: color-mix(
+        in srgb,
+        var(--clr-primary) 18%,
+        var(--forms-background-color, var(--clr-field))
+      );
+    }
+
+    &::file-selector-button {
+      @include transition((background-color, color, scale));
+
+      border-width: var(--bw-sm);
+      border-radius: var(--r-sm);
+      font-weight: font-weight('primary-bold');
+      color: var(--clr-link);
+      background-color: var(--clr-background);
+    }
+
+    &:enabled:is(:hover, :focus-visible)::file-selector-button {
+      color: var(--clr-link-hover);
+      background-color: color-mix(
+        in srgb,
+        var(--clr-link) 8%,
+        var(--clr-background)
+      );
+    }
+
+    &:enabled:active::file-selector-button {
+      @include motion-safe {
+        scale: 0.96;
+      }
+    }
+
+    &:disabled::file-selector-button {
+      color: var(--clr-secondary);
+    }
+
+    &:is([aria-invalid='true'], .error, :user-invalid),
+    .form-item--error & {
+      --forms-file-error: color-mix(
+        in srgb,
+        var(--clr-error) 36%,
+        var(--clr-body)
+      );
+
+      border-color: var(--forms-file-error);
+      box-shadow: inset 0 0 0 var(--bw-sm) var(--forms-file-error);
+    }
+  }
+
+  :where(.form-item input[type='color'], input.form-color) {
+    @include transition((border-color, box-shadow, scale));
+
+    border-color: var(--forms-control-border, var(--clr-border));
+    border-width: var(--bw-md);
+    border-radius: 50%;
+    font-size: max(1rem, 1em);
+    color-scheme: var(--clr-scheme);
+    background-color: var(--forms-background-color, var(--clr-field));
+
+    &:hover:enabled {
+      box-shadow: 0 0 0 var(--bw-md)
+        color-mix(in srgb, var(--clr-link) 24%, transparent);
+    }
+
+    &:active:enabled {
+      @include motion-safe {
+        scale: 0.95;
+      }
+    }
+
+    &::-webkit-color-swatch {
+      border-radius: 50%;
+    }
+
+    &::-moz-color-swatch {
+      border-radius: 50%;
+    }
+  }
+}

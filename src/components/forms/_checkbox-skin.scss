@@ -1,0 +1,44 @@
+// emulsify-skin: The Emulsify UI Kit design for Forms. npm run skin:remove replaces this file with an empty one.
+
+@use '../../base' as *;
+
+@include skin {
+  :where(
+    .form-item input[type='checkbox'],
+    .form-item--checkbox__item input[type='checkbox'],
+    input.form-checkbox
+  ):not(:where([switch], [role='switch'])) {
+    &::after {
+      @include transition((opacity, clip-path));
+
+      background-color: var(--forms-choice-mark);
+    }
+
+    &:not(:checked, :indeterminate)::after {
+      @include motion-safe {
+        clip-path: polygon(0 53%, 13% 39%, 37% 63%, 37% 63%, 49% 77%, 37% 90%);
+      }
+    }
+  }
+
+  :where(
+    .form-item input[type='checkbox'],
+    .form-item--checkbox__item input[type='checkbox'],
+    input.form-checkbox
+  ):is([switch], [role='switch']) {
+    &::before {
+      border-radius: space(24);
+    }
+
+    &::after {
+      @include transition((background-color, color, inset-inline-start));
+
+      border-radius: 50%;
+      font-size: font-size('tiny');
+      font-weight: font-weight('primary-bold');
+      line-height: 1;
+      color: var(--forms-choice-surface);
+      background-color: var(--forms-choice-mark);
+    }
+  }
+}

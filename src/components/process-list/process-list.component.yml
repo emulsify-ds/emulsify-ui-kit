@@ -1,0 +1,212 @@
+$schema: https://git.drupalcode.org/project/drupal/-/raw/HEAD/core/assets/schemas/v1/metadata.schema.json
+name: Process List
+description: Presents a sequence of numbered steps or a timeline of dated milestones.
+group: Components
+status: experimental
+props:
+  type: object
+  properties:
+    process_list__heading:
+      type: [string, 'null']
+      title: Heading
+      description: Optional heading above the process list.
+      examples: [How to apply]
+    process_list__heading_level:
+      type: [integer, 'null']
+      title: Heading level
+      description: Semantic heading level for the section heading.
+      enum: [2, 3, 4, 5, 6, null]
+      default: 2
+    process_list__text:
+      type: [string, object, 'null']
+      title: Introduction
+      description: Rich text, formatted like Text. Pass a render array or sanitized markup marked safe; plain strings are escaped.
+      contentMediaType: text/html
+      x-formatting-context: block
+      examples:
+        - <p>Follow these steps to apply for a community garden plot.</p>
+    process_list__items:
+      type: [array, 'null']
+      title: Steps
+      description: Steps or milestones in reading order with a heading, optional content, and optional dates.
+      items:
+        type: object
+        required: [heading]
+        properties:
+          heading:
+            type: string
+            title: Step heading
+            description: Plain text heading for the step or milestone.
+          content:
+            type: [string, object, 'null']
+            title: Step content
+            description: Rich text, formatted like Text. Pass a render array or sanitized markup marked safe; plain strings are escaped.
+            contentMediaType: text/html
+            x-formatting-context: block
+          date:
+            type: [string, 'null']
+            title: Date label
+            description: Human-readable date for the timeline.
+          datetime:
+            type: [string, 'null']
+            title: Machine-readable date
+            description: Date or time in a valid HTML datetime format.
+      examples:
+        - - heading: Check your eligibility
+            content: <p>Check that you can meet both requirements.</p><ul><li>Live within city limits.</li><li>Care for a plot through the growing season.</li></ul>
+            date: May 1
+            datetime: '2026-05-01'
+          - heading: Submit your application
+            content: <p>List your preferred gardens and share how we can reach you.</p><p>Apply by 5 p.m. on the closing date.</p>
+            date: May 15
+            datetime: '2026-05-15'
+          - heading: Accept your plot
+            content: <p>Check your email for an offer and reply within seven days to reserve your plot.</p>
+            date: June 1
+            datetime: '2026-06-01'
+    process_list__item__heading_level:
+      type: [integer, 'null']
+      title: Step heading level
+      description: Defaults to one level below the section heading (up to 6), or level 2 without a section heading.
+      enum: [2, 3, 4, 5, 6, null]
+      default: null
+    process_list__style:
+      type: [string, 'null']
+      title: Style
+      description: Chooses numbered markers or a timeline with dates and dots.
+      enum: [numbered, timeline, null]
+      default: numbered
+    process_list__start:
+      type: [integer, 'null']
+      title: Start
+      description: Starting number for the ordered list.
+      default: 1
+    process_list__base_class:
+      type:
+        - string
+        - 'null'
+      title: Base class
+      description: Replaces the component’s own BEM classes for theme styling.
+      default: process-list
+    process_list__blockname:
+      type:
+        - string
+        - 'null'
+      title: Parent block
+      description: Nests the component under a parent BEM block and retains its base class.
+    process_list__modifiers:
+      type:
+        - array
+        - 'null'
+      title: Modifiers
+      description: BEM modifiers for the component.
+      items:
+        type: string
+    process_list__additional_classes:
+      type:
+        - array
+        - 'null'
+      title: Additional classes
+      description: Extra class names for the component.
+      items:
+        type: string
+    process_list__attributes:
+      type:
+        - object
+        - 'null'
+      title: Attributes
+      description: Plain map of caller attributes for the outermost element.
+    process_list__width:
+      type:
+        - string
+        - 'null'
+      title: Width
+      description: Maximum inline size of the inner wrapper.
+      enum:
+        - narrow
+        - content
+        - wide
+        - full
+        - null
+      default: content
+    process_list__theme:
+      type:
+        - string
+        - 'null'
+      title: Theme
+      description: >-
+        Named theme such as cast-iron, sea-salt, blue-plate, or pilot-light.
+        Leaving both theme props unset inherits the surrounding theme.
+      default: null
+    process_list__theme__variation:
+      type:
+        - string
+        - 'null'
+      title: Theme variation
+      description: >-
+        Color variation for the chosen theme. A named theme defaults to light,
+        and a variation alone uses Cast Iron.
+      enum:
+        - light
+        - dark
+        - null
+      default: null
+    process_list__show_background:
+      type:
+        - boolean
+        - 'null'
+      title: Show background
+      description: Paint the active theme's background on the section.
+      default: false
+    process_list__spacing:
+      type:
+        - string
+        - 'null'
+      title: Spacing
+      description: >-
+        Section padding multiplier. An edge variant applies that multiplier to
+        the named edge, with normal padding on the opposite edge.
+      default: one
+      enum:
+        - none
+        - quarter
+        - half
+        - one
+        - two
+        - three
+        - four
+        - none-top
+        - quarter-top
+        - half-top
+        - one-top
+        - two-top
+        - three-top
+        - four-top
+        - none-bottom
+        - quarter-bottom
+        - half-bottom
+        - one-bottom
+        - two-bottom
+        - three-bottom
+        - four-bottom
+        - null
+    process_list__id:
+      type:
+        - string
+        - integer
+        - 'null'
+      title: Anchor suffix
+      description: Stable page-unique suffix for the section anchor.
+      default: null
+    process_list__container__modifiers:
+      type:
+        - array
+        - 'null'
+      title: Wrapper modifiers
+      description: BEM modifier names for the container.
+      items:
+        type: string
+slots:
+  process_list__items_content:
+    title: Composed steps
+    description: Rendered content, such as other components; not formatted. Supply list items to replace the generated steps.

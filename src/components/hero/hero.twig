@@ -1,0 +1,153 @@
+{#
+ # A page introduction with a display heading, links, and optional image or video.
+ #
+ # Props:
+ # - hero__heading: The title of the page or section.
+ # - hero__heading_level: Semantic heading level, independent of the display size.
+ # - hero__text: Markup, not formatted. Pass a render array or sanitized markup marked safe; plain strings are escaped.
+ # - hero__ctas: Up to two links to the next steps, ordered by priority.
+ # - hero__height: Tall adds a minimum height when there is room for the full layout.
+ # - hero__media_type: Show an image, video, or no media.
+ # - hero__media_alignment: Side occupied by the media when placed beside the copy.
+ # - hero__image: Image data forwarded to Image.
+ # - hero__video: Video data forwarded to Video.
+ # - hero__width: Maximum width of the section content.
+ # - hero__theme: Named theme such as cast-iron, sea-salt, blue-plate, or pilot-light. Omit both theme props to inherit the surrounding theme.
+ # - hero__theme__variation: Light or dark variation for the section.
+ # - hero__show_background: Paint the active theme's background on the section.
+ # - hero__spacing: Vertical spacing from the shared Container scale.
+ # - hero__id: Page-unique suffix for the section anchor and heading ID.
+ # - hero__container__modifiers: BEM modifiers for the section container.
+ # - hero__video_label: Accessible name when an inline video has no title.
+ # - hero__background_video_label: Accessible name when a background video has no title.
+ # - hero__blockname: Parent block for the Hero BEM class.
+ # - hero__modifiers: BEM modifiers for the Hero wrapper.
+ # - hero__additional_classes: Extra classes for the Hero wrapper.
+ # - hero__base_class: Optional BEM base class for the component.
+ # - hero__attributes: Extra HTML attributes for the Hero wrapper.
+ #
+ # Slots:
+ # - hero__media_content: Composed media replacing the built-in image or video. Not formatted.
+ #}
+
+{% set hero__base_class = hero__base_class|default('hero') %}
+{% set video = hero__video|default({}) %}
+{% set image = hero__image|default({}) %}
+{% set media_type = hero__media_type in ['video', 'none'] ? hero__media_type : 'image' %}
+{% set hero_heading_id = hero__id ? 'hero-heading-' ~ hero__id : null %}
+{% set hero__attributes = hero__attributes|default([]) %}
+{% set hero__attributes = hero__attributes|merge({
+  'aria-labelledby': hero_heading_id ?: hero__attributes['aria-labelledby']|default(null),
+}) %}
+
+{% set media %}
+  {% block hero__media_content %}
+    {% if media_type != 'none' %}
+      {% if hero__media_content is not empty %}
+        {{ hero__media_content }}
+      {% elseif media_type == 'image' and image.src is not empty %}
+        {% set decorative_image = image.decorative is defined and image.decorative is not same as(null) ? image.decorative : image.alt|default('')|trim is empty %}
+        {{ include('emulsify-ui-kit:image', {
+          image__src: image.src,
+          image__alt: image.alt|default(''),
+          image__decorative: decorative_image,
+          image__srcset: image.srcset,
+          image__sizes: image.sizes,
+          image__sources: image.sources,
+          image__width: image.width,
+          image__height: image.height,
+          image__caption: image.caption,
+          image__credit: image.credit,
+          image__loading: 'eager',
+          image__fetchpriority: image.fetchpriority|default('high'),
+        }, with_context: false) }}
+      {% elseif media_type == 'video' %}
+        {% set background_video = video.background is same as(true) and video.type != 'embed' %}
+        {{ include('emulsify-ui-kit:video', {
+          video__type: video.type,
+          video__title: video.title|default(background_video ? hero__background_video_label|default('Background video') : hero__video_label|default('Hero video')),
+          video__unsupported_text: video.unsupported_text|default('Your browser does not support HTML video.'),
+          video__play_label: video.play_label|default('Play video'),
+          video__pause_label: video.pause_label|default('Pause video'),
+          video__sources: video.sources,
+          video__tracks: background_video ? [] : video.tracks,
+          video__poster: video.poster,
+          video__embed_url: video.embed_url,
+          video__aspect_ratio: video.aspect_ratio,
+          video__autoplay: background_video,
+          video__loop: background_video,
+          video__decorative: background_video,
+          video__caption: video.caption,
+          video__credit: video.credit,
+          video__attributes: background_video ? { 'data-hero-background-video': 'true' } : {},
+        }, with_context: false) }}
+      {% endif %}
+    {% endif %}
+  {% endblock %}
+{% endset %}
+
+{% set actions %}
+  {% set action_count = 0 %}
+  {% for action in hero__ctas|default([])|slice(0, 2) %}
+    {% if action.content|default('')|trim and action.url|default('')|trim %}
+      {{ include('emulsify-ui-kit:cta', {
+        cta__text: action.content,
+        cta__url: action.url,
+        cta__icon: action.icon,
+        cta__icon_position: action.icon_position,
+        cta__modifiers: [action_count == 0 ? 'primary' : 'secondary'],
+      }, with_context: false) }}
+      {% set action_count = action_count + 1 %}
+    {% endif %}
+  {% endfor %}
+{% endset %}
+
+{% set content %}
+  {% set hero__inner_classes = hero__additional_classes|default([])|merge(hero__blockname ? [hero__base_class] : []) %}
+  {% set hero__inner_attributes = {
+    class: bem(hero__base_class, hero__modifiers, hero__blockname, hero__inner_classes),
+    'data-hero-height': hero__height == 'tall' ? 'tall' : 'auto',
+    'data-hero-media-type': media_type != 'none' and media|trim ? media_type : 'none',
+    'data-hero-media-alignment': hero__media_alignment == 'left' ? 'left' : 'right',
+  } %}
+  <div {{ add_attributes(hero__inner_attributes) }}>
+    {% set hero__content_attributes = { class: bem('content', [], hero__base_class) } %}
+    <div {{ add_attributes(hero__content_attributes) }}>
+      {{ include('emulsify-ui-kit:heading', {
+        heading__content: hero__heading,
+        heading__level: hero__heading_level,
+        heading__blockname: hero__base_class,
+        heading__modifiers: ['display'],
+        heading__attributes: hero_heading_id ? { id: hero_heading_id } : {},
+      }, with_context: false) }}
+      {% if hero__text %}
+        {{ include('@components/text/_text.twig', {
+          text__element: 'div',
+          text__content: hero__text,
+          text__blockname: hero__base_class,
+        }, with_context: false) }}
+      {% endif %}
+      {% if actions|trim %}
+        {% set hero__actions_attributes = { class: bem('actions', [], hero__base_class) } %}
+        <div {{ add_attributes(hero__actions_attributes) }}>{{ actions }}</div>
+      {% endif %}
+    </div>
+    {% if media_type != 'none' and media|trim %}
+      {% set hero__media_attributes = { class: bem('media', [], hero__base_class) } %}
+      <div {{ add_attributes(hero__media_attributes) }}>{{ media }}</div>
+    {% endif %}
+  </div>
+{% endset %}
+
+{{ include('@layout/container/container.twig', {
+  container__element: 'section',
+  container__width: hero__width|default('wide'),
+  container__theme: hero__theme,
+  container__theme__variation: hero__theme__variation,
+  container__show_background: hero__show_background is defined and hero__show_background is not same as(null) ? hero__show_background : true,
+  container__spacing: hero__spacing|default('two'),
+  container__id: hero__id,
+  container__modifiers: hero__container__modifiers,
+  container__attributes: hero__attributes,
+  container__content: content,
+}, with_context: false) }}

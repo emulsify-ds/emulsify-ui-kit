@@ -1,0 +1,9 @@
+// emulsify-skin: The Emulsify UI Kit design for Detail List. npm run skin:remove replaces this file with an empty one.
+
+@use '../../base' as *;
+
+@include skin {
+  .detail-list__suffix {
+    color: var(--detail-list-color-suffix, var(--clr-body));
+  }
+}

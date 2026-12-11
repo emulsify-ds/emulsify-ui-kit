@@ -1,0 +1,28 @@
+{#
+ # A native form with shared styles for fields and groups.
+ #
+ # Props:
+ # - forms__required_label: Text appended to the label or legend of a required field or group.
+ # - forms__blockname: An optional BEM parent block.
+ # - forms__modifiers: BEM modifiers applied to the form.
+ # - forms__additional_classes: Additional CSS classes applied to the form.
+ # - forms__base_class: Optional BEM base class for the component.
+ # - forms__attributes: Native form attributes such as action, method, id, and class.
+ #
+ # Slots:
+ # - forms__fields_content: Rendered form content, including labels, fields, and submit controls. Not formatted.
+ #}
+{% set forms__base_class = forms__base_class|default('forms') %}
+{% set forms__attributes = forms__attributes|default([]) %}
+{% set forms__classes = forms__attributes.class|default([]) %}
+{% if forms__classes is not iterable %}
+  {% set forms__classes = [forms__classes] %}
+{% endif %}
+{% set forms__classes = forms__additional_classes|default([])|merge(forms__classes)|merge(forms__blockname ? [forms__base_class] : []) %}
+{% set forms__attributes = forms__attributes|merge({
+  class: bem(forms__base_class, forms__modifiers, forms__blockname, forms__classes),
+}) %}
+
+<form {{ add_attributes(forms__attributes) }}>
+  {% block forms__fields_content %}{{ forms__fields_content }}{% endblock %}
+</form>

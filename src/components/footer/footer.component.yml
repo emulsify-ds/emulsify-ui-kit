@@ -1,0 +1,244 @@
+$schema: https://git.drupalcode.org/project/drupal/-/raw/HEAD/core/assets/schemas/v1/metadata.schema.json
+name: Footer
+description: Site branding, navigation, and policy information in a page footer.
+group: Components
+status: experimental
+props:
+  type: object
+  properties:
+    footer__layout:
+      type: [string, 'null']
+      title: Layout
+      description: Arrange the branding and links in a row or in menu columns.
+      enum: [row, columns, null]
+      default: row
+    footer__logo:
+      type: [object, 'null']
+      title: Logo
+      description: Logo data for the site branding.
+      additionalProperties: false
+      properties:
+        src:
+          type: string
+          title: Logo source
+          description: Public image URL for the logo.
+          format: uri-reference
+          pattern: '\S'
+          examples: [assets/images/logo-text.svg]
+        alt:
+          type: string
+          title: Alternative text
+          description: Brand name for a static logo or destination name for a linked logo.
+          pattern: '\S'
+          examples: ['Emulsify UI Kit']
+        url:
+          type: [string, 'null']
+          title: Destination
+          description: URL of the page the logo links to, when present.
+          format: uri-reference
+          default: null
+        width:
+          type: [integer, 'null']
+          title: Width
+          description: Intrinsic image width in pixels.
+          minimum: 1
+          default: null
+        height:
+          type: [integer, 'null']
+          title: Height
+          description: Intrinsic image height in pixels.
+          minimum: 1
+          default: null
+      examples:
+        - src: assets/images/logo-text.svg
+          alt: Emulsify UI Kit home
+          url: './?path=/story/examples-home--home'
+          width: 175
+          height: 60
+    footer__text:
+      type: [string, 'null']
+      title: Description
+      description: Short plain-text description or address.
+      examples: [Design resources for teams building with Emulsify.]
+    footer__menus:
+      type: [array, 'null']
+      title: Menus
+      description: Link groups with headings, in reading order.
+      items:
+        type: object
+        required: [heading, items]
+        properties:
+          heading:
+            type: string
+            title: Menu heading
+            description: Text identifying the group of links.
+          items:
+            type: array
+            title: Links
+            description: Links in the group.
+            items: &footer_link
+              type: object
+              required: [title, url]
+              properties:
+                title:
+                  type: string
+                  title: Link text
+                  description: Plain text describing the link destination.
+                url:
+                  type: [string, 'null']
+                  title: Link destination
+                  description: URL string or an empty value to show unlinked text.
+      examples:
+        - - heading: Explore
+            items:
+              - title: About
+                url: /about
+              - title: News
+                url: /news
+          - heading: Support
+            items:
+              - title: Documentation
+                url: /docs
+              - title: Contact
+                url: /contact
+    footer__nav_label:
+      type: [string, 'null']
+      title: Navigation label
+      description: Accessible name for the footer menu landmark.
+      default: Footer
+    footer__menu_heading_level:
+      type: [integer, 'null']
+      title: Menu heading level
+      description: Heading level for each menu in the page outline.
+      enum: [2, 3, 4, 5, 6, null]
+      default: 2
+    footer__social_items:
+      type: [array, 'null']
+      title: Social links
+      description: Social media links with a title, a URL, and an optional icon name.
+      items:
+        type: object
+        required: [title, url]
+        properties:
+          title:
+            type: string
+            title: Link title
+            description: Accessible name of the social profile link.
+          url:
+            type: [string, 'null']
+            title: Link destination
+            description: URL of the social profile.
+          icon:
+            type: [string, 'null']
+            title: Icon
+            description: Decorative icon name from the icon assets.
+      examples:
+        - - title: Instagram
+            url: https://www.instagram.com/
+            icon: instagram
+          - title: LinkedIn
+            url: https://www.linkedin.com/
+            icon: linkedin
+    footer__social_label:
+      type: [string, 'null']
+      title: Social links label
+      description: Accessible name for the social navigation landmark.
+      default: Social media
+    footer__legal_text:
+      type: [string, 'null']
+      title: Legal text
+      description: Plain text for copyright or licensing information.
+      examples: ['© 2026 Emulsify']
+    footer__legal_links:
+      type: [array, 'null']
+      title: Legal links
+      description: Links to site-wide policies and legal information.
+      items: *footer_link
+      examples:
+        - - title: Accessibility
+            url: /accessibility
+          - title: Privacy
+            url: /privacy
+    footer__identifier_text:
+      type: [string, 'null']
+      title: Parent organization text
+      description: Plain text identifying the parent organization.
+      examples: [An official website of the Example Design Foundation.]
+    footer__identifier_url:
+      type: [string, 'null']
+      title: Parent organization destination
+      description: Optional URL for the parent organization.
+      examples: [/organization]
+    footer__identifier_links:
+      type: [array, 'null']
+      title: Parent organization links
+      description: Related policy or resource links for the parent organization.
+      items: *footer_link
+      examples:
+        - - title: Organization accessibility
+            url: /organization/accessibility
+          - title: Organization privacy
+            url: /organization/privacy
+    footer__identifier_label:
+      type: [string, 'null']
+      title: Parent organization label
+      description: Accessible name for the identifier section.
+      default: Parent organization
+    footer__theme:
+      type: [string, 'null']
+      title: Theme
+      description: Named theme for the footer. Omit both theme props to inherit.
+      enum: [cast-iron, sea-salt, blue-plate, pilot-light, null]
+      default: null
+    footer__theme__variation:
+      type: [string, 'null']
+      title: Theme variation
+      description: Color variation for the chosen theme. A variation alone uses Cast Iron.
+      enum: [light, dark, null]
+      default: null
+    footer__width:
+      type: [string, 'null']
+      title: Width
+      description: Maximum width of the content inside the footer.
+      enum: [narrow, content, wide, full, null]
+      default: wide
+    footer__id:
+      type: [string, 'null']
+      title: ID
+      description: Optional stable page-unique ID for the footer.
+      default: null
+    footer__base_class:
+      type: [string, 'null']
+      title: Base class
+      description: Replaces the component’s own BEM classes for theme styling.
+      default: footer
+    footer__blockname:
+      type: [string, 'null']
+      title: Parent block
+      description: Nests the component under a parent BEM block and retains its base class.
+    footer__modifiers:
+      type: [array, 'null']
+      title: BEM modifiers
+      description: BEM modifiers for the component.
+      items:
+        type: string
+    footer__additional_classes:
+      type: [array, 'null']
+      title: Additional classes
+      description: Extra class names for the component.
+      items:
+        type: string
+    footer__attributes:
+      type: [object, 'null']
+      title: Attributes
+      description: Plain map of caller attributes for the outermost element.
+slots:
+  footer__branding_content:
+    title: Branding content
+    description: Rendered replacement for Logo. Not formatted.
+  footer__navigation_content:
+    title: Navigation content
+    description: Rendered replacement for the menu landmark. Not formatted.
+  footer__suffix_content:
+    title: Suffix content
+    description: Rendered content after the footer rows. Not formatted.

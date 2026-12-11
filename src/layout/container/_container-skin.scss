@@ -1,0 +1,34 @@
+// emulsify-skin: The Emulsify UI Kit design for Container. npm run skin:remove replaces this file with an empty one.
+
+@use '../../base' as *;
+
+@include skin {
+  .container {
+    color: var(--container-color, var(--clr-body));
+
+    &[data-component-bg='true']:not([data-component-style='contained']) {
+      background-color: var(
+        --container-background-color,
+        var(--clr-background)
+      );
+    }
+  }
+
+  .container[data-component-style='contained'] > .container__inner {
+    @include layer-surface(var(--container-background-color, var(--clr-layer)));
+
+    padding: var(--container-padding, #{space(16)});
+    border: var(--bw-sm) solid var(--container-border-color, var(--clr-border));
+    color: inherit;
+
+    @include breakpoint('md') {
+      padding: var(--container-padding, #{space(40)});
+    }
+  }
+
+  .container[data-component-layout='inline'] > .container__inner {
+    @include breakpoint('md') {
+      gap: var(--container-gap, #{space(48)});
+    }
+  }
+}

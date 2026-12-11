@@ -1,0 +1,132 @@
+{#
+ # Presents a sequence of numbered steps or a timeline of dated milestones.
+ #
+ # Props:
+ # - process_list__heading: Optional heading above the process list.
+ # - process_list__heading_level: Semantic heading level for the section heading.
+ # - process_list__text: Rich text, formatted like Text. Pass a render array or sanitized markup marked safe; plain strings are escaped.
+ # - process_list__items: Steps or milestones in reading order with a heading, optional content, and optional dates.
+ # - process_list__items[].content: Rich text, formatted like Text. Pass a render array or sanitized markup marked safe; plain strings are escaped.
+ # - process_list__item__heading_level: Defaults to one level below the section heading (up to 6), or level 2 without a section heading.
+ # - process_list__style: Chooses numbered markers or a timeline with dates and dots.
+ # - process_list__start: Starting number for the ordered list.
+ # - process_list__base_class: Replaces the component’s own BEM classes for theme styling.
+ # - process_list__blockname: Nests the component under a parent BEM block and retains its base class.
+ # - process_list__modifiers: BEM modifiers for the component.
+ # - process_list__additional_classes: Extra class names for the component.
+ # - process_list__attributes: Plain map of caller attributes for the outermost element.
+ # - process_list__width: Maximum inline size of the inner wrapper.
+ # - process_list__theme: Named theme such as cast-iron, sea-salt, blue-plate, or pilot-light. Leaving both theme props unset inherits the surrounding theme.
+ # - process_list__theme__variation: Color variation for the chosen theme. A named theme defaults to light, and a variation alone uses Cast Iron.
+ # - process_list__show_background: Paint the active theme's background on the section.
+ # - process_list__spacing: Section padding multiplier. An edge variant applies that multiplier to the named edge, with normal padding on the opposite edge.
+ # - process_list__id: Stable page-unique suffix for the section anchor.
+ # - process_list__container__modifiers: BEM modifier names for the container.
+ #
+ # Slots:
+ # - process_list__items_content: Rendered content, such as other components; not formatted. Supply list items to replace the generated steps.
+ #}
+
+{% set process_list__base_class = process_list__base_class|default('process-list') %}
+{% set process_list__attributes = process_list__attributes|default([]) %}
+{% set process_list_heading = process_list__heading|default('')|trim %}
+{% set process_list_level = process_list__heading_level in [2, 3, 4, 5, 6] ? process_list__heading_level : 2 %}
+{% set item_level = process_list__item__heading_level in [2, 3, 4, 5, 6] ? process_list__item__heading_level : (process_list_heading ? min(process_list_level + 1, 6) : 2) %}
+{% set process_list_heading_id = process_list_heading and process_list__id is not empty ? 'process-list-heading-' ~ process_list__id : null %}
+{% set process_list_style = process_list__style == 'timeline' ? 'timeline' : 'numbered' %}
+{% set process_list_start = process_list__start ?? 1 %}
+
+{% if process_list_heading_id %}
+  {% set process_list__attributes = process_list__attributes|merge({'aria-labelledby': process_list_heading_id}) %}
+{% endif %}
+
+{% set composed_items %}
+  {%- block process_list__items_content -%}
+    {{- process_list__items_content -}}
+  {%- endblock -%}
+{% endset %}
+
+{% set rendered_items %}
+  {% if composed_items|trim is not empty %}
+    {{ composed_items }}
+  {% else %}
+    {% for item in process_list__items|default([]) %}
+      {% set item_heading = item.heading|default('')|trim %}
+      {% if item_heading %}
+        {% set process_list__item_attributes = { class: bem('item', [], process_list__base_class) } %}
+        <li {{ add_attributes(process_list__item_attributes) }}>
+          {% set process_list__marker_attributes = { class: bem('marker', [], process_list__base_class), 'aria-hidden': 'true' } %}
+          <span {{ add_attributes(process_list__marker_attributes) }}></span>
+          {% if process_list_style == 'timeline' %}
+            {% set datetime = item.datetime|default('')|trim %}
+            {% set date = item.date|default('')|trim ?: datetime %}
+            {% if not datetime and date matches '/^[0-9]{4}-[0-9]{2}-[0-9]{2}$/' %}
+              {% set datetime = date %}
+            {% endif %}
+            {% if date %}
+              {% set date_element = datetime ? 'time' : 'span' %}
+              {% set process_list__date_attributes = { class: bem('date', [], process_list__base_class), datetime: datetime ?: null } %}
+              <{{ date_element }} {{ add_attributes(process_list__date_attributes) }}>{{ date|e('html', null, true) }}</{{ date_element }}>
+            {% endif %}
+          {% endif %}
+          {% set item_heading_content %}{{ item_heading|e('html', null, true) }}{% endset %}
+          {{ include('emulsify-ui-kit:heading', {
+            heading__content: item_heading_content,
+            heading__level: item_level,
+            heading__modifiers: ['h4'],
+          }, with_context: false) }}
+          {% if item.content is not empty %}
+            {% set process_list__text_attributes = { class: bem('text', [], process_list__base_class) } %}
+            <div {{ add_attributes(process_list__text_attributes) }}>{{ item.content }}</div>
+          {% endif %}
+        </li>
+      {% endif %}
+    {% endfor %}
+  {% endif %}
+{% endset %}
+
+{% if process_list_heading or process_list__text is not empty or rendered_items|trim is not empty %}
+  {% set process_list__body_markup %}
+    {% set process_list__inner_attributes = {
+      class: bem(process_list__base_class, process_list__modifiers, process_list__blockname, process_list__additional_classes|default([])|merge(process_list__blockname ? [process_list__base_class] : [])),
+    } %}
+    <div {{ add_attributes(process_list__inner_attributes) }}>
+      {% if process_list_heading %}
+        {% set heading_content %}{{ process_list_heading|e('html', null, true) }}{% endset %}
+        {{ include('emulsify-ui-kit:heading', {
+          heading__content: heading_content,
+          heading__level: process_list_level,
+          heading__modifiers: ['h2'],
+          heading__attributes: { id: process_list_heading_id },
+        }, with_context: false) }}
+      {% endif %}
+      {% if process_list__text is not empty %}
+        {% set process_list__intro_attributes = { class: bem('text', [], process_list__base_class) } %}
+        <div {{ add_attributes(process_list__intro_attributes) }}>{{ process_list__text }}</div>
+      {% endif %}
+      {% if rendered_items|trim is not empty %}
+        {# Preserve Safari's list semantics when the visible markers use CSS counters. #}
+        {% set process_list__list_attributes = {
+          class: bem('list', [], process_list__base_class),
+          role: 'list',
+          start: process_list_start != 1 ? process_list_start : null,
+          'data-process-list-style': process_list_style,
+        } %}
+        <ol {{ add_attributes(process_list__list_attributes) }}>{{ rendered_items }}</ol>
+      {% endif %}
+    </div>
+  {% endset %}
+
+  {{ include('@layout/container/container.twig', {
+    container__element: 'section',
+    container__attributes: process_list__attributes,
+    container__width: process_list__width,
+    container__theme: process_list__theme,
+    container__theme__variation: process_list__theme__variation,
+    container__show_background: process_list__show_background,
+    container__spacing: process_list__spacing,
+    container__id: process_list__id,
+    container__modifiers: process_list__container__modifiers,
+    container__content: process_list__body_markup,
+  }, with_context: false) }}
+{% endif %}

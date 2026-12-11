@@ -1,0 +1,485 @@
+@use 'true' as test with (
+  $terminal-output: false
+);
+@use '../src/base' as base;
+
+@include test.describe('cascade layers') {
+  @include test.it('wraps shared and scoped rules in the named layers') {
+    @include test.assert {
+      @include test.output {
+        @include base.layer(tokens) {
+          :root {
+            --probe: 1;
+          }
+        }
+        @include base.layer(utilities) {
+          .utility {
+            display: block;
+          }
+        }
+        @include base.structure(base) {
+          body {
+            margin: 0;
+          }
+        }
+        @include base.skin(base) {
+          body {
+            color: currentcolor;
+          }
+        }
+        @include base.structure {
+          .probe {
+            display: block;
+          }
+        }
+        @include base.skin {
+          .probe {
+            color: currentcolor;
+          }
+        }
+      }
+
+      @include test.expect {
+        @media all {
+          @layer emulsify.tokens {
+            :root {
+              --probe: 1;
+            }
+          }
+        }
+        @media all {
+          @layer emulsify.utilities {
+            .utility {
+              display: block;
+            }
+          }
+        }
+        @media all {
+          @layer emulsify.base.structure {
+            body {
+              margin: 0;
+            }
+          }
+        }
+        @media all {
+          @layer emulsify.base.skin {
+            body {
+              color: currentcolor;
+            }
+          }
+        }
+        @media all {
+          @layer emulsify.components.structure {
+            .probe {
+              display: block;
+            }
+          }
+        }
+        @media all {
+          @layer emulsify.components.skin {
+            .probe {
+              color: currentcolor;
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
+@include test.describe('form control mixins') {
+  @include test.it('keeps the combined control API equivalent to both halves') {
+    @include test.assert {
+      @include test.output {
+        .field {
+          @include base.form-control;
+        }
+      }
+
+      @include test.expect {
+        .field {
+          @include base.form-control-structure;
+          @include base.form-control-skin;
+        }
+      }
+    }
+  }
+
+  @include test.it('keeps the combined frame API equivalent to both halves') {
+    @include test.assert {
+      @include test.output {
+        .frame {
+          @include base.form-control-frame;
+        }
+      }
+
+      @include test.expect {
+        .frame {
+          @include base.form-control-frame-structure;
+          @include base.form-control-frame-skin;
+        }
+      }
+    }
+  }
+}
+
+@include test.describe('layer-surface()') {
+  @include test.it('paints the current layer and advances unthemed children') {
+    @include test.assert {
+      @include test.output {
+        .surface {
+          @include base.layer-surface;
+        }
+      }
+
+      @include test.expect {
+        .surface {
+          color-scheme: var(--clr-scheme);
+          background-color: var(--clr-layer);
+
+          > :where(:not([data-component-theme])) {
+            --clr-layer: var(--clr-layer-2);
+            --clr-field: var(--clr-field-2);
+          }
+        }
+      }
+    }
+  }
+
+  @include test.it(
+    'accepts a local fill override without changing child roles'
+  ) {
+    @include test.assert {
+      @include test.output {
+        .surface {
+          @include base.layer-surface(var(--surface-fill, var(--clr-layer)));
+        }
+      }
+
+      @include test.expect {
+        .surface {
+          color-scheme: var(--clr-scheme);
+          background-color: var(--surface-fill, var(--clr-layer));
+
+          > :where(:not([data-component-theme])) {
+            --clr-layer: var(--clr-layer-2);
+            --clr-field: var(--clr-field-2);
+          }
+        }
+      }
+    }
+  }
+}
+
+@include test.describe('status-accent()') {
+  @include test.it('uses the Base vocabulary and sets the named property') {
+    @include test.assert {
+      @include test.output {
+        @include base.status-accent('neutral', '--neutral');
+        @include base.status-accent('info', '--info');
+        @include base.status-accent('success', '--success');
+        @include base.status-accent('warning', '--warning');
+        @include base.status-accent('error', '--error');
+      }
+
+      @include test.expect {
+        --neutral: transparent;
+        --info: var(--clr-info);
+        --success: var(--clr-success);
+        --warning: var(--clr-warning);
+        --error: var(--clr-error);
+      }
+    }
+  }
+}
+
+@include test.describe('space()') {
+  @include test.it('uses the spacing property with a rem fallback') {
+    @include test.assert-equal(base.space(2), var(--space-2, 0.125rem));
+    @include test.assert-equal(base.space(40), var(--space-40, 2.5rem));
+    @include test.assert-equal(base.space(120), var(--space-120, 7.5rem));
+  }
+}
+
+@include test.describe('target-size()') {
+  @include test.it('uses a literal minimum and scales with the root font') {
+    @include test.assert-equal(base.target-size(24), max(24px, 1.5rem));
+    @include test.assert-equal(base.target-size(48), max(48px, 3rem));
+  }
+}
+
+@include test.describe('Typography') {
+  @include test.it('uses the font size property with a token fallback') {
+    @include test.assert-equal(
+      base.font-size('body'),
+      var(--fs-body, 1.125rem)
+    );
+  }
+
+  @include test.it('scales fluid type between the sm and xl breakpoints') {
+    @include test.assert-equal(
+      base.fluid-type(20, 66),
+      clamp(1.25rem, 0.125rem + 5vw, 4.125rem)
+    );
+  }
+
+  @include test.it('applies the heading style without setting its color') {
+    @include test.assert {
+      @include test.output {
+        @include base.h1;
+      }
+
+      @include test.expect {
+        font-family: var(--ff-heading, Inter, system-ui, sans-serif);
+        font-weight: var(--fw-primary-bold, 700);
+        line-height: var(--lh-none, 1);
+        font-size: var(--fs-h1, 3rem);
+        letter-spacing: var(--ls-0, 0);
+      }
+    }
+  }
+}
+
+@include test.describe('breakpoint()') {
+  @include test.it('uses a container query by default') {
+    @include test.assert {
+      @include test.output {
+        @include base.breakpoint('md') {
+          display: block;
+        }
+      }
+
+      @include test.expect {
+        @container (min-width: 48rem) {
+          display: block;
+        }
+      }
+    }
+  }
+
+  @include test.it('uses a viewport query when requested') {
+    @include test.assert {
+      @include test.output {
+        @include base.breakpoint('lg-down', $media: true) {
+          display: block;
+        }
+      }
+
+      @include test.expect {
+        @media (max-width: 63.95rem) {
+          display: block;
+        }
+      }
+    }
+  }
+}
+
+@include test.describe('grid-column()') {
+  @include test.it('uses the default container query for automatic placement') {
+    @include test.assert {
+      @include test.output {
+        @include base.grid-column(5);
+      }
+
+      @include test.expect {
+        @container (min-width: 48rem) {
+          grid-column: auto / span 5;
+        }
+      }
+    }
+  }
+
+  @include test.it('uses an explicit grid start and breakpoint') {
+    @include test.assert {
+      @include test.output {
+        @include base.grid-column(7, $start: 6, $from: 'lg');
+      }
+
+      @include test.expect {
+        @container (min-width: 64rem) {
+          grid-column: 6 / span 7;
+        }
+      }
+    }
+  }
+
+  @include test.it('writes an unconditional declaration with no breakpoint') {
+    @include test.assert {
+      @include test.output {
+        @include base.grid-column(12, $from: none);
+      }
+
+      @include test.expect {
+        grid-column: auto / span 12;
+      }
+    }
+  }
+}
+
+@include test.describe('safe-map-get()') {
+  @include test.it('retrieves values including false and null') {
+    $values: (
+      focus: black,
+      enabled: false,
+      override: null,
+    );
+    @include test.assert-equal(base.safe-map-get($values, focus), black);
+    @include test.assert-equal(base.safe-map-get($values, enabled), false);
+    @include test.assert-equal(base.safe-map-get($values, override), null);
+  }
+}
+
+@include test.describe('Motion') {
+  @include test.it('keeps stationary transitions outside the movement query') {
+    @include test.assert {
+      @include test.output {
+        @include base.transition(
+          (background-color, border, translate, display, text-decoration),
+          $allow-discrete: true
+        );
+      }
+
+      @include test.expect {
+        transition:
+          background-color var(--mo-duration) var(--mo-easing) 0ms,
+          display var(--mo-duration) var(--mo-easing) 0ms,
+          text-decoration var(--mo-duration) var(--mo-easing) 0ms;
+        transition-behavior: allow-discrete;
+
+        @media (prefers-reduced-motion: no-preference) {
+          transition:
+            background-color var(--mo-duration) var(--mo-easing) 0ms,
+            border var(--mo-duration) var(--mo-easing) 0ms,
+            translate var(--mo-duration) var(--mo-easing) 0ms,
+            display var(--mo-duration) var(--mo-easing) 0ms,
+            text-decoration var(--mo-duration) var(--mo-easing) 0ms;
+          transition-behavior: allow-discrete;
+        }
+      }
+    }
+  }
+
+  @include test.it('gates only movement in the transition start state') {
+    @include test.assert {
+      @include test.output {
+        @include base.transition-start(0, 0 1rem, 0.9);
+      }
+
+      @include test.expect {
+        @starting-style {
+          opacity: 0;
+        }
+
+        @media (prefers-reduced-motion: no-preference) {
+          @starting-style {
+            translate: 0 1rem;
+            scale: 0.9;
+          }
+        }
+      }
+    }
+  }
+
+  @include test.it('uses the standard curve for fade and visibility effects') {
+    @include test.assert {
+      @include test.output {
+        .fade {
+          @include base.fade();
+        }
+
+        .show {
+          @include base.animate-show(true);
+        }
+
+        .hide {
+          @include base.animate-hidden(true);
+        }
+      }
+
+      @include test.expect {
+        .fade {
+          transition: opacity var(--mo-duration) var(--mo-easing) 0ms;
+        }
+
+        .show {
+          visibility: visible;
+          opacity: 1;
+          animation: motion-show var(--mo-duration) var(--mo-easing) 0ms both;
+        }
+
+        .hide {
+          visibility: hidden;
+          opacity: 0;
+          animation: motion-hide var(--mo-duration) var(--mo-easing) 0ms both;
+        }
+      }
+    }
+  }
+
+  @include test.it('gates the slide start state and entrance together') {
+    @include test.assert {
+      @include test.output {
+        @include base.slide-in('left', $opacity: true);
+      }
+
+      @include test.expect {
+        @media (prefers-reduced-motion: no-preference) {
+          --motion-slide-distance: var(--space-16, 1rem);
+          translate: calc(var(--motion-slide-distance) * -1);
+          opacity: 0;
+        }
+
+        @media (prefers-reduced-motion: no-preference) {
+          animation:
+            motion-slide-in-from-left var(--mo-duration) var(--mo-easing-enter)
+              0ms both,
+            motion-fade-in var(--mo-duration) var(--mo-easing-enter) 0ms both;
+        }
+      }
+    }
+  }
+
+  @include test.it('gates the expand start state and entrance together') {
+    @include test.assert {
+      @include test.output {
+        @include base.expand-in($duration: 150ms, $delay: 20ms);
+      }
+
+      @include test.expect {
+        @media (prefers-reduced-motion: no-preference) {
+          --motion-expand-scale: 0.9;
+          scale: var(--motion-expand-scale);
+        }
+
+        @media (prefers-reduced-motion: no-preference) {
+          animation: motion-expand-in 150ms var(--mo-easing-enter) 20ms both;
+        }
+      }
+    }
+  }
+
+  @include test.it(
+    'scales on hover and keyboard focus only when motion is allowed'
+  ) {
+    @include test.assert {
+      @include test.output {
+        @include base.interactive-scale();
+      }
+
+      @include test.expect {
+        @media (prefers-reduced-motion: no-preference) {
+          transition: scale var(--mo-duration) var(--mo-easing) 0ms;
+        }
+
+        @media (prefers-reduced-motion: no-preference) {
+          scale: 1;
+
+          &:hover,
+          &:focus-visible {
+            scale: 1.1;
+          }
+        }
+      }
+    }
+  }
+}

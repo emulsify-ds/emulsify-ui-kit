@@ -1,0 +1,29 @@
+@use '../../../base' as *;
+
+@include structure {
+  .pager__items {
+    display: flex;
+    flex-wrap: wrap;
+    gap: space(4);
+    align-items: center;
+  }
+
+  .pager__link {
+    @include focus;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-inline-size: max(#{space(32)}, #{target-size(24)});
+    min-block-size: max(#{space(32)}, #{target-size(24)});
+    overflow-wrap: anywhere;
+
+    &[aria-current='page'] {
+      border: var(--bw-sm) solid currentcolor;
+    }
+  }
+
+  :where([dir='rtl']) .pager__glyph {
+    transform: scaleX(-1);
+  }
+}

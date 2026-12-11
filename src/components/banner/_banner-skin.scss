@@ -1,0 +1,107 @@
+// emulsify-skin: The Emulsify UI Kit design for Banner. npm run skin:remove replaces this file with an empty one.
+@use '../../base' as *;
+
+@include skin {
+  .container--banner {
+    --local-container-texture-color: var(
+      --container-texture-color,
+      color-mix(in srgb, var(--clr-body) 12%, transparent)
+    );
+  }
+
+  .banner {
+    color: var(--clr-body);
+  }
+
+  .banner__content {
+    padding: var(--banner-padding, #{space(32)} #{space(12)});
+    color: var(--clr-body);
+    background-color: var(--banner-panel-background, var(--clr-background));
+
+    [data-banner-style='color-block'] > & {
+      --clr-background: var(--clr-inverse-background);
+      --clr-body: var(--clr-inverse-body);
+      --clr-border: var(--clr-inverse-border);
+      --clr-error: var(--clr-inverse-error);
+      --clr-field-1: var(--clr-inverse-field-1);
+      --clr-field-2: var(--clr-inverse-field-2);
+      --clr-field: var(--clr-field-1);
+      --clr-focus: var(--clr-inverse-focus);
+      --clr-heading: var(--clr-inverse-heading);
+      --clr-info: var(--clr-inverse-info);
+      --clr-layer-1: var(--clr-inverse-layer-1);
+      --clr-layer-2: var(--clr-inverse-layer-2);
+      --clr-layer: var(--clr-layer-1);
+      --clr-link: var(--clr-inverse-link);
+      --clr-link-hover: var(--clr-inverse-link-hover);
+      --clr-primary: var(--clr-inverse-primary);
+      --clr-scheme: var(--clr-inverse-scheme);
+      --clr-secondary: var(--clr-inverse-secondary);
+      --clr-success: var(--clr-inverse-success);
+      --clr-texture: var(--clr-inverse-texture);
+      --clr-warning: var(--clr-inverse-warning);
+      --heading-color: var(--clr-body);
+    }
+
+    @include breakpoint('md') {
+      padding: var(--banner-padding, #{space(32)} #{space(40)});
+    }
+  }
+
+  .banner__overline {
+    @include overline;
+
+    margin: 0 0 space(8);
+  }
+
+  .banner__heading {
+    margin: 0 0 space(16);
+
+    &:last-child {
+      margin-block-end: 0;
+    }
+  }
+
+  .banner__text > :where(:first-child) {
+    margin-block-start: 0;
+  }
+
+  .banner__text > :where(:last-child) {
+    margin-block-end: 0;
+  }
+
+  .banner__actions {
+    gap: space(16);
+
+    &:not(:first-child) {
+      margin-block-start: space(32);
+
+      @include breakpoint('md') {
+        margin-block-start: space(40);
+      }
+    }
+  }
+
+  .banner__background > .video > .video__player {
+    background-color: transparent;
+  }
+
+  .banner__media {
+    > img.image,
+    > .image__picture > img.image {
+      border-radius: var(--banner-media-radius, var(--r-md));
+    }
+  }
+
+  .banner__caption {
+    @include body-s;
+
+    margin-block-start: space(8);
+
+    [data-banner-style='overlay'] > & {
+      padding: space(4) space(8);
+      color: var(--clr-body);
+      background-color: var(--clr-background);
+    }
+  }
+}

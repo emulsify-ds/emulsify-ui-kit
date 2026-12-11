@@ -1,31 +1,53 @@
 {#
- # Available Variables:
- # - text__content - string with formatted HTML.
+ # Renders a complete formatted text field inside a themed section.
  #
- # Available Blocks:
- # - text_content
+ # Props:
+ # - text__content: Rich text, formatted like Text. Pass a render array or sanitized markup marked safe; plain strings are escaped.
+ # - text__heading: Markup, not formatted. Pass a render array or sanitized markup marked safe; plain strings are escaped.
+ # - text__heading_level: Semantic rank for the optional introduction heading.
+ # - text__width: Maximum width of the section.
+ # - text__alignment: Alignment of the container within the available space.
+ # - text__theme: Named theme such as cast-iron, sea-salt, blue-plate, or pilot-light. Omit both theme props to inherit the surrounding theme.
+ # - text__theme__variation: Optional light or dark container theme variation.
+ # - text__show_background: Paint the active theme's background on the section.
+ # - text__spacing: Container spacing around the formatted text.
+ # - text__id: Optional stable suffix for the container's section ID.
+ # - text__container__modifiers: BEM modifiers for the containing section.
+ # - text__blockname: Optional parent BEM block for the formatted text wrapper.
+ # - text__modifiers: BEM modifiers for the formatted text wrapper.
+ # - text__additional_classes: Extra classes for the formatted text wrapper.
+ # - text__base_class: Optional BEM base class for the component.
+ # - text__attributes: Additional attributes for the formatted text wrapper.
+ #
+ # Slots:
+ # - text__formatted_content: Rendered rich text that replaces text__content; formatted like Text.
  #}
+{% set text__base_class = text__base_class|default('text') %}
+{% set text__attributes = text__attributes|default([]) %}
+{% set text__classes = text__additional_classes|default([])|merge(text__blockname ? [text__base_class] : []) %}
+{% set text__inner_attributes = {
+  class: bem(text__base_class, text__modifiers, text__blockname, text__classes),
+} %}
 
-{% set text_field__base_class = 'text' %}
-
-{% set text %}
-	{% block text_content %}
-		{{ text__content }}
-	{% endblock %}
+{% set text__rendered %}
+  <div {{ add_attributes(text__inner_attributes) }}>
+    {%- block text__formatted_content -%}
+      {{- text__formatted_content|default(text__content) -}}
+    {%- endblock -%}
+  </div>
 {% endset %}
 
-{# Render the text within a generic container #}
-{% embed "@layout/container/container.twig" with {
-  container__component_width: text__width|default('compact'),
-  container__component_alignment: text__alignment|default('center'),
-  container__heading: text_field__heading,
-  container__text: text__text,
-	container__bg_color: text__bg_color,
-	container__modifiers: text_field__container_modifiers,
-}%}
-	{% block container__content %}
-		<div {{ bem('text', text__modifiers, text__block_name ) }}>
-			{{ text }}
-		</div>
-	{% endblock %}
-{% endembed %}
+{{ include('@layout/container/container.twig', {
+  container__attributes: text__attributes,
+  container__width: text__width|default('narrow'),
+  container__alignment: text__alignment,
+  container__theme: text__theme,
+  container__theme__variation: text__theme__variation,
+  container__show_background: text__show_background,
+  container__spacing: text__spacing,
+  container__id: text__id,
+  container__modifiers: text__container__modifiers,
+  container__heading: text__heading,
+  container__heading_level: text__heading_level,
+  container__content: text__rendered,
+}, with_context: false) }}

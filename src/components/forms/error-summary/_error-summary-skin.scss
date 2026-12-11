@@ -1,0 +1,30 @@
+// emulsify-skin: The Emulsify UI Kit design for Error Summary. npm run skin:remove replaces this file with an empty one.
+
+@use '../../../base' as *;
+
+@include skin {
+  .error-summary {
+    --error-summary-accent: color-mix(
+      in srgb,
+      var(--error-summary-status-color) 36%,
+      var(--clr-body)
+    );
+
+    @include layer-surface(var(--error-summary-background, var(--clr-layer)));
+    @include status-accent('error', '--error-summary-status-color');
+
+    margin-block-end: space(24);
+    padding: var(--error-summary-padding, #{space(24)});
+    border-inline-start: var(--bw-lg) solid
+      var(
+        --error-summary-border-inline-start-color,
+        var(--error-summary-accent)
+      );
+    border-radius: var(--error-summary-border-radius, var(--r-sm));
+    color: var(--clr-body);
+  }
+
+  .error-summary__icon {
+    color: var(--error-summary-accent);
+  }
+}

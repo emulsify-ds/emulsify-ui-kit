@@ -1,0 +1,13 @@
+@use '../../base' as *;
+
+@include structure {
+  .summary-box {
+    display: grid;
+    min-inline-size: 0;
+    overflow-wrap: anywhere;
+  }
+
+  :where(.summary-box__text) {
+    @include formatted-text-structure;
+  }
+}

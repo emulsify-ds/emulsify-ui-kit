@@ -1,0 +1,102 @@
+{% import '@base/_themes.twig' as themes %}
+{% set motion__attributes = {
+  class: bem('sb-motion', [], null, ['sb-token-story', 'js-motion-demo']),
+  'data-component-theme': themes.default() ~ ' light',
+} %}
+{% set motion__feedback = [
+  {
+    heading: 'Transition',
+    description: 'Hover over each preview or focus it with Tab to see its transition.',
+    demos: [
+      { title: 'Border and movement', effect: 'transition', usage: 'transition((border-color, translate))' },
+      { title: 'Fade', effect: 'fade', usage: 'fade()' },
+    ],
+  },
+  {
+    heading: 'Interactive feedback',
+    description: 'Scaling gives the same feedback on hover and keyboard focus.',
+    demos: [{ title: 'Scale', effect: 'scale', usage: 'interactive-scale()' }],
+  },
+] %}
+{% set motion__entrances = [
+  { title: 'Slide from bottom', effect: 'bottom', usage: "slide-in('bottom', $opacity: true)", label: 'slide from bottom' },
+  { title: 'Slide from top', effect: 'top', usage: "slide-in('top', $opacity: true)", label: 'slide from top' },
+  { title: 'Slide from left', effect: 'left', usage: "slide-in('left', $opacity: true)", label: 'slide from left' },
+  { title: 'Slide from right', effect: 'right', usage: "slide-in('right', $opacity: true)", label: 'slide from right' },
+  { title: 'Expand', effect: 'expand', usage: 'expand-in()', label: 'expansion' },
+] %}
+{% set motion__demos_attributes = { class: bem('demos', [], 'sb-motion') } %}
+{% set motion__card_attributes = { class: bem('card', [], 'sb-motion') } %}
+{% set motion__stage_attributes = { class: bem('stage', [], 'sb-motion') } %}
+{% set motion__box_attributes = { class: bem('box', [], 'sb-motion'), 'aria-hidden': 'true' } %}
+<section {{ add_attributes(motion__attributes) }}>
+  <h1>Motion</h1>
+  <p>The mixins use the motion tokens by default. With reduced motion enabled, colors and fades still change, and elements stay in place at their final size.</p>
+
+  {% include '../../util/_token-groups.twig' with { sections: sections } only %}
+
+  {% for section in motion__feedback %}
+    <h2>{{ section.heading }}</h2>
+    <p>{{ section.description }}</p>
+    <div {{ add_attributes(motion__demos_attributes) }}>
+      {% for demo in section.demos %}
+        {% set motion__title_attributes = { id: 'motion-' ~ demo.effect ~ '-title' } %}
+        {% set motion__preview_attributes = {
+          class: bem('stage', [demo.effect], 'sb-motion'),
+          tabindex: 0,
+          role: 'group',
+          'aria-labelledby': motion__title_attributes.id,
+        } %}
+        <div {{ add_attributes(motion__card_attributes) }}>
+          <h3 {{ add_attributes(motion__title_attributes) }}>{{ demo.title }}</h3>
+          <div {{ add_attributes(motion__preview_attributes) }}>
+            <span {{ add_attributes(motion__box_attributes) }}></span>
+          </div>
+          <code>{{ demo.usage }}</code>
+        </div>
+      {% endfor %}
+    </div>
+  {% endfor %}
+
+  <h2>Show and hide</h2>
+  <p>Use <code>animate-show($opacity: true)</code> and <code>animate-hidden($opacity: true)</code> to fade a panel in and out.</p>
+  {% set motion__toggle_attributes = {
+    class: bem('button', [], 'sb-motion', ['js-motion-toggle']),
+    type: 'button',
+    'aria-expanded': 'false',
+    'aria-controls': 'motion-show-hide-panel',
+  } %}
+  <button {{ add_attributes(motion__toggle_attributes) }}>Show content</button>
+  {% set motion__panel_attributes = {
+    id: 'motion-show-hide-panel',
+    class: bem('panel', [], 'sb-motion', ['js-motion-panel']),
+  } %}
+  <p {{ add_attributes(motion__panel_attributes) }}>This panel fades in when opened and becomes hidden after it fades out.</p>
+
+  <h2>Entrance effects</h2>
+  <p>Play each entrance to see it reach its final state. Reset returns it to the start set by <code>slide-in-start()</code> or <code>expand-in-start()</code>.</p>
+  <div {{ add_attributes(motion__demos_attributes) }}>
+    {% for demo in motion__entrances %}
+      {% set motion__target_id = 'motion-entrance-' ~ demo.effect %}
+      {% set motion__target_attributes = {
+        id: motion__target_id,
+        class: bem('box', [demo.effect], 'sb-motion', ['js-motion-entrance']),
+        'aria-hidden': 'true',
+      } %}
+      {% set motion__play_attributes = {
+        class: bem('button', [], 'sb-motion', ['js-motion-entrance-button']),
+        type: 'button',
+        'aria-controls': motion__target_id,
+        'data-motion-label': demo.label,
+      } %}
+      <div {{ add_attributes(motion__card_attributes) }}>
+        <h3>{{ demo.title }}</h3>
+        <div {{ add_attributes(motion__stage_attributes) }}>
+          <span {{ add_attributes(motion__target_attributes) }}></span>
+        </div>
+        <button {{ add_attributes(motion__play_attributes) }}>Play {{ demo.label }}</button>
+        <code>{{ demo.usage }}</code>
+      </div>
+    {% endfor %}
+  </div>
+</section>

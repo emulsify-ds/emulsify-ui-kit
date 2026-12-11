@@ -1,0 +1,60 @@
+// emulsify-skin: The Emulsify UI Kit design for Text with Media. npm run skin:remove replaces this file with an empty one.
+
+@use '../../base' as *;
+
+@include skin {
+  .text-with-media[data-component-display='spotlight'] {
+    --text-with-media-panel-background: var(
+      --text-with-media-spotlight-background,
+      var(--clr-layer)
+    );
+    --text-with-media-panel-shadow: var(
+      --text-with-media-spotlight-shadow,
+      0 #{space(8)} #{space(24)}
+        color-mix(in srgb, var(--clr-body) 20%, transparent)
+    );
+
+    > .text-with-media__body {
+      @include layer-surface(var(--text-with-media-panel-background));
+
+      color: inherit;
+      box-shadow: var(--text-with-media-panel-shadow);
+    }
+
+    &:has(> .text-with-media__media:not(:only-child)) {
+      @include breakpoint('md') {
+        &::before {
+          color-scheme: inherit;
+          background-color: var(--text-with-media-panel-background);
+          box-shadow: var(--text-with-media-panel-shadow);
+        }
+
+        > .text-with-media__header {
+          color: inherit;
+          color-scheme: inherit;
+        }
+
+        > .text-with-media__body {
+          background-color: transparent;
+          box-shadow: none;
+        }
+      }
+    }
+  }
+
+  .text-with-media__header {
+    gap: space(16);
+  }
+
+  .text-with-media__overline {
+    @include typography('overline');
+  }
+
+  .text-with-media__actions {
+    gap: var(--text-with-media-gap-actions, #{space(16)});
+
+    .text-with-media__text + & {
+      margin-block-start: space(16);
+    }
+  }
+}

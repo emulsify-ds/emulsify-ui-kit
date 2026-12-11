@@ -1,0 +1,26 @@
+// emulsify-skin: The Emulsify UI Kit design for Pager. npm run skin:remove replaces this file with an empty one.
+
+@use '../../../base' as *;
+
+@include skin {
+  .pager__items {
+    color: var(--pager-color, var(--clr-body));
+  }
+
+  .pager__item--ellipsis {
+    padding-inline: space(8);
+  }
+
+  .pager__link {
+    padding-inline: space(4);
+    border-radius: var(--pager-border-radius, var(--r-sm));
+
+    &[aria-current='page'] {
+      border-color: var(--pager-border-color-current, var(--clr-link));
+      font-weight: var(
+        --pager-font-weight-current,
+        #{font-weight('primary-bold')}
+      );
+    }
+  }
+}

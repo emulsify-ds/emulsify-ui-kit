@@ -1,0 +1,319 @@
+$schema: https://git.drupalcode.org/project/drupal/-/raw/HEAD/core/assets/schemas/v1/metadata.schema.json
+name: Form Input
+description: A labeled native form control or choice group with optional help and validation.
+group: Components/Forms
+status: experimental
+libraryOverrides:
+  js:
+    form-input.js:
+      attributes:
+        type: module
+  dependencies: [core/drupal, core/once]
+props:
+  type: object
+  required: [form_input__label]
+  properties:
+    form_input__type:
+      type: [string, 'null']
+      title: Input type
+      description: Native control or choice group to render.
+      enum:
+        - text
+        - email
+        - password
+        - tel
+        - url
+        - search
+        - number
+        - date
+        - time
+        - datetime-local
+        - month
+        - week
+        - color
+        - range
+        - file
+        - textarea
+        - select
+        - tags
+        - checkbox
+        - switch
+        - checkboxes
+        - radios
+        - null
+      default: text
+    form_input__style:
+      type: [string, 'null']
+      title: Choice style
+      description: Display style for checkbox and radio groups.
+      enum: [default, tiles, null]
+      default: default
+    form_input__label:
+      type: string
+      title: Label
+      description: Text that identifies the control or choice group.
+      minLength: 1
+      examples: ['Full name']
+    form_input__label_style:
+      type: [string, 'null']
+      title: Label style
+      description: Placement of a visible label. Floating supports text-like inputs and textareas. Contained also supports date and time inputs and selects.
+      enum: [above, floating, contained, null]
+      default: above
+    form_input__show_label:
+      type: [boolean, 'null']
+      title: Show label
+      description: Whether the label or legend is visible.
+      default: true
+    form_input__name:
+      type: [string, 'null']
+      title: Name
+      description: Name submitted with the field.
+      default: field
+    form_input__id:
+      type: [string, 'null']
+      title: ID
+      description: Unique control ID. Omit to derive it from the name.
+      default: null
+    form_input__value:
+      type: [string, number, 'null']
+      title: Value
+      description: Initial field value or value submitted by a checkbox or switch. Use a comma-separated string for tags.
+      default: null
+    form_input__checked:
+      type: [boolean, 'null']
+      title: Checked
+      description: Whether a single checkbox or switch starts checked.
+      default: false
+    form_input__placeholder:
+      type: [string, 'null']
+      title: Placeholder
+      description: Example text for fields that accept a placeholder.
+      default: null
+    form_input__help:
+      type: [string, 'null']
+      title: Help
+      description: Optional instructions associated with the field.
+      default: null
+    form_input__error:
+      type: [string, 'null']
+      title: Error
+      description: Optional validation message associated with the field.
+      default: null
+    form_input__required:
+      type: [boolean, 'null']
+      title: Required
+      description: Whether the field is required.
+      default: false
+    form_input__disabled:
+      type: [boolean, 'null']
+      title: Disabled
+      description: Whether the field is disabled.
+      default: false
+    form_input__readonly:
+      type: [boolean, 'null']
+      title: Read only
+      description: Whether supported inputs can be read and submitted without editing.
+      default: false
+    form_input__multiple:
+      type: [boolean, 'null']
+      title: Multiple values
+      description: Whether a select or file field accepts multiple values.
+      default: false
+    form_input__searchable:
+      type: [boolean, 'null']
+      title: Searchable select
+      description: Whether JavaScript adds search to a select without changing its submitted values.
+      default: false
+    form_input__options:
+      type: [array, 'null']
+      title: Options
+      description: Choices for selects, checkboxes, and radios, or suggestions for tags.
+      items:
+        type: object
+        required: [value, label]
+        properties:
+          value:
+            type: [string, number]
+            title: Value
+            description: Name of the choice in the submitted data.
+          label:
+            type: string
+            title: Label
+            description: Name presented to the user.
+          description:
+            type: [string, 'null']
+            title: Description
+            description: Supplemental description for a choice tile or searchable select option.
+          image_src:
+            type: [string, 'null']
+            title: Option image URL
+            description: Optional decorative thumbnail for a searchable select option.
+          selected:
+            type: [boolean, 'null']
+            title: Selected
+            description: Whether a select option starts selected.
+          checked:
+            type: [boolean, 'null']
+            title: Checked
+            description: Whether a checkbox or radio option starts checked.
+          disabled:
+            type: [boolean, 'null']
+            title: Disabled
+            description: Whether the option can be chosen.
+          group:
+            type: [string, 'null']
+            title: Group
+            description: Optional optgroup label for a select option.
+      default: []
+    form_input__suggestions_label:
+      type: [string, 'null']
+      title: Suggestions label
+      description: Name of the suggestions list. Use @label for the field label.
+      default: 'Suggestions for @label'
+    form_input__remove_label:
+      type: [string, 'null']
+      title: Remove value label
+      description: Name of a remove button. Use @value for the value label.
+      default: 'Remove @value'
+    form_input__added_label:
+      type: [string, 'null']
+      title: Value added announcement
+      description: Announcement after a value is added. Use @value for the value label.
+      default: 'Added @value.'
+    form_input__removed_label:
+      type: [string, 'null']
+      title: Value removed announcement
+      description: Announcement after a value is removed. Use @value for the value label.
+      default: 'Removed @value.'
+    form_input__reorder_label:
+      type: [string, 'null']
+      title: Reorder tag label
+      description: Name of a reorder handle. Use @value for the tag.
+      default: 'Reorder @value'
+    form_input__reorder_group_label:
+      type: [string, 'null']
+      title: Reorder group label
+      description: Name of the group of tag reorder buttons.
+      default: Reorder tags
+    form_input__move_earlier_label:
+      type: [string, 'null']
+      title: Move earlier label
+      description: Label for the button that moves a tag earlier.
+      default: Move earlier
+    form_input__move_later_label:
+      type: [string, 'null']
+      title: Move later label
+      description: Label for the button that moves a tag later.
+      default: Move later
+    form_input__moved_label:
+      type: [string, 'null']
+      title: Tag moved announcement
+      description: Announcement after reordering a tag. Use @value, @position, and @total for the tag, new position, and total.
+      default: '@value moved to position @position of @total.'
+    form_input__autocomplete:
+      type: [string, 'null']
+      title: Autocomplete
+      description: Native autocomplete tokens for the control.
+      default: null
+    form_input__min:
+      type: [string, number, 'null']
+      title: Minimum
+      description: Minimum value for an input that supports bounds.
+      default: null
+    form_input__max:
+      type: [string, number, 'null']
+      title: Maximum
+      description: Maximum value for an input that supports bounds.
+      default: null
+    form_input__step:
+      type: [string, number, 'null']
+      title: Step
+      description: Step increment or any for an input that supports steps.
+      default: null
+    form_input__rows:
+      type: [integer, 'null']
+      title: Rows
+      description: Initial height of a textarea in lines.
+      minimum: 1
+      default: null
+    form_input__accept:
+      type: [string, 'null']
+      title: Accepted files
+      description: File extensions and media types accepted by a file input.
+      default: null
+    form_input__picker_label:
+      type: [string, 'null']
+      title: Date and time picker label
+      description: Name of the picker trigger and dialog. Use @label for the field label.
+      default: 'Choose @label'
+    form_input__picker_previous_label:
+      type: [string, 'null']
+      title: Previous month label
+      description: Name of the previous-month button.
+      default: Previous month
+    form_input__picker_next_label:
+      type: [string, 'null']
+      title: Next month label
+      description: Name of the next-month button.
+      default: Next month
+    form_input__picker_hour_label:
+      type: [string, 'null']
+      title: Hour label
+      description: Label for the 24-hour time field.
+      default: Hour (0–23)
+    form_input__picker_minute_label:
+      type: [string, 'null']
+      title: Minute label
+      description: Label for the minute field.
+      default: Minute
+    form_input__picker_second_label:
+      type: [string, 'null']
+      title: Second label
+      description: Label for the second field.
+      default: Second
+    form_input__picker_apply_label:
+      type: [string, 'null']
+      title: Apply label
+      description: Label for the button that applies the selected value.
+      default: Apply
+    form_input__picker_cancel_label:
+      type: [string, 'null']
+      title: Cancel label
+      description: Label for the button that closes the picker.
+      default: Cancel
+    form_input__picker_invalid_label:
+      type: [string, 'null']
+      title: Invalid selection message
+      description: Message shown when the selected value does not meet the field constraints.
+      default: Choose a value within the allowed range and interval.
+    form_input__required_label:
+      type: [string, 'null']
+      title: Required field label
+      description: Text appended to the label or legend when the field is required.
+      default: '(required)'
+    form_input__blockname:
+      type: [string, 'null']
+      title: Parent block
+      description: An optional BEM parent block.
+    form_input__modifiers:
+      type: [array, 'null']
+      title: Modifiers
+      description: BEM modifiers applied to the field wrapper.
+      items:
+        type: string
+    form_input__additional_classes:
+      type: [array, 'null']
+      title: Additional classes
+      description: CSS classes applied to the field wrapper.
+      items:
+        type: string
+    form_input__base_class:
+      type: [string, 'null']
+      title: Base class
+      description: Optional BEM base class for the field wrapper.
+      default: form-input
+    form_input__attributes:
+      type: [object, 'null']
+      title: Wrapper attributes
+      description: HTML attributes applied to the field wrapper.

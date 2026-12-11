@@ -1,0 +1,79 @@
+// emulsify-skin: The Emulsify UI Kit design for Back to Top. npm run skin:remove replaces this file with an empty one.
+
+@use '../../base' as *;
+
+@include skin {
+  .back-to-top {
+    @include transition(
+      (color, background-color, border-color, box-shadow, translate)
+    );
+
+    border-color: var(--back-to-top-border-color, var(--clr-border));
+    border-radius: var(--back-to-top-border-radius, 50%);
+    color: var(--back-to-top-color, var(--clr-link));
+    background-color: var(--back-to-top-background-color, var(--clr-layer));
+    box-shadow: 0 space(2) space(8)
+      color-mix(in srgb, var(--clr-body) 12%, transparent);
+
+    &:where(:hover, :focus-visible) {
+      border-color: var(--back-to-top-border-color-hover, var(--clr-link));
+      color: var(--back-to-top-color-hover, var(--clr-link-hover));
+      background-color: var(
+        --back-to-top-background-color-hover,
+        var(--clr-layer-2)
+      );
+    }
+
+    @supports (container-type: scroll-state) {
+      &:not(:focus) {
+        @include motion-safe {
+          translate: 0 space(8);
+        }
+      }
+
+      @container scroll-state(scrollable: top) {
+        &:not(:focus) {
+          @include motion-safe {
+            translate: none;
+          }
+        }
+      }
+    }
+
+    &[data-back-to-top-visible='false']:not(:focus) {
+      @include motion-safe {
+        translate: 0 space(8);
+      }
+    }
+  }
+
+  .back-to-top__arrow {
+    @include transition(translate);
+
+    @include motion-safe {
+      .back-to-top:where(:hover, :focus-visible) & {
+        translate: 0 calc(-1 * space(2));
+      }
+    }
+  }
+
+  .back-to-top__label {
+    @include transition(opacity);
+
+    padding: space(4) space(12);
+    border-color: var(--clr-border);
+    border-radius: var(--r-sm);
+    font-family: font-family('primary');
+    font-size: font-size('caption');
+    font-weight: font-weight('primary-bold');
+    line-height: line-height('relaxed');
+    color: var(--clr-body);
+    background-color: var(--clr-layer);
+  }
+
+  @include motion-safe {
+    :root[data-back-to-top-smooth] {
+      scroll-behavior: smooth;
+    }
+  }
+}

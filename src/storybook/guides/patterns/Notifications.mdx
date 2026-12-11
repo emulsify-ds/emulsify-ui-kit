@@ -1,0 +1,50 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import PatternCanvas from './PatternCanvas.component.js';
+
+<Meta title="Guides/Patterns/Notifications" />
+
+<main className="sb-pattern-guide">
+
+# Notifications
+
+Choose the component by what prompts the message. An operation can produce feedback, an editor can publish a notice, and a form can identify fields that need correction.
+
+## Report the outcome of an operation
+
+Use Status to confirm a save, explain a failure, or show other feedback from the platform. Say what happened and give the reader a next step when one is needed, such as “The reservation could not be saved. Try again.”
+
+When feedback changes in place, use a live region so it can be announced without moving focus. Status uses the polite `role="status"` for Info and Success and the assertive `role="alert"` for Warning and Error. Reserve those assertive states for feedback that needs timely attention. A message present at page load stays in the document reading order. <a href="./?path=/docs/components-status--docs" target="_top">Status</a> · [WCAG status messages](https://www.w3.org/WAI/WCAG22/Understanding/status-messages.html)
+
+<PatternCanvas storyId="components-status--status" title="Status feedback" height={410} />
+
+## Publish a time-sensitive notice
+
+Use Announcement for an editorial band, such as a temporary change to opening hours. Place a site alert before Header, or place a local notice beside the affected content. Publish one site alert at a time and avoid stacking notice bands. If several updates apply, publish the highest-priority message and link to the relevant details. Keep editorial notices in reading order without a live region. <a href="./?path=/docs/components-announcement--docs" target="_top">Announcement</a> · <a href="./?path=/docs/components-header--docs" target="_top">Header</a>
+
+- **Normal** for a routine change, such as seasonal opening hours.
+- **Important** for a disruption or deadline readers may need to act on.
+- **Emergency** for a safety issue or urgent disruption that requires immediate action. State the action first and keep the notice visible until it expires or an editor removes it.
+
+Allow dismissal for Normal or Important only when readers can safely hide the notice. Keep the notice short and include a link if readers need more detail.
+
+<PatternCanvas storyId="components-announcement--announcement" title="Important site alert" height={260} args="announcement__type:important" />
+
+<PatternCanvas storyId="components-announcement--announcement" title="Emergency site alert" height={260} args="announcement__type:emergency;announcement__heading:Leave the library now;announcement__content:Use the nearest marked exit and follow instructions from staff;showPrimaryCta:false" />
+
+## Help people correct a form
+
+After a failed submission, put Error Summary before the fields and let it take focus. List errors in form order and link each message to its field. Repeat the same actionable wording beside the corresponding field with Form Input. Preserve the answers people already entered. Route unrelated platform messages through Status so each validation error appears in its summary and beside its field. <a href="./?path=/docs/components-forms-error-summary--docs" target="_top">Error Summary</a> · <a href="./?path=/docs/components-forms-form-inputs--docs" target="_top">Form Inputs</a> · [GOV.UK Error Summary](https://design-system.service.gov.uk/components/error-summary/)
+
+<PatternCanvas storyId="components-forms-error-summary--error-summary" title="Error summary and inline errors" height={720} args="error_summary__autofocus:false" />
+
+## Promote a next step
+
+Use Callout for a promotion or ongoing action, such as applying for a library card. Give the action its own section with a heading, a short explanation, and a primary CTA. Add a second CTA when it offers a distinct route. <a href="./?path=/docs/components-callout--docs" target="_top">Callout</a>
+
+<PatternCanvas storyId="components-callout--callout" title="Callout with a primary and secondary action" height={300} />
+
+## Use the shared status vocabulary
+
+Use Neutral for an ordinary state, Info for context, Success for a completed operation, Warning for a risk or approaching limit, and Error for a failure that needs correction. Neutral describes a state across the kit. Status itself shows the four feedback types from Info through Error. Pair the accent with words and an icon where the component provides one, and use as few messages as the situation needs. <a href="./?path=/docs/guides-accessibility--docs" target="_top">Accessibility guidelines for status</a>
+
+</main>

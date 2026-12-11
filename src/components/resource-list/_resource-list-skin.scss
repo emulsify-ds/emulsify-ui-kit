@@ -1,0 +1,22 @@
+// emulsify-skin: The Emulsify UI Kit design for Resource List. npm run skin:remove replaces this file with an empty one.
+
+@use '../../base' as *;
+
+@include skin {
+  .resource-list__heading {
+    margin-block-end: space(24);
+  }
+
+  .resource-list__meta {
+    color: var(--resource-list-color-meta, var(--clr-body));
+  }
+
+  .resource-list__type {
+    padding: space(2) space(8);
+    border-radius: var(--resource-list-border-radius-type, var(--r-sm));
+    background: var(
+      --resource-list-background-type,
+      color-mix(in srgb, var(--clr-body) 8%, var(--clr-background))
+    );
+  }
+}

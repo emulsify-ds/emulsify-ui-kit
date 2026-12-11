@@ -1,29 +1,29 @@
 {#
-/**
- * @file
- * Theme override for an individual form element.
- *
- * Available variables for all fields:
- * - multiple: Whether there are multiple instances of the field.
- *
- * Available variables for single cardinality fields:
- * - elements: Form elements to be rendered.
- *
- * Available variables when there are multiple fields.
- * - table: Table of field items.
- * - description: The description element containing the following properties:
- *   - content: The description content of the form element.
- *   - attributes: HTML attributes to apply to the description container.
- * - button: "Add another item" button.
- *
- * @see template_preprocess_field_multiple_value_form()
- */
-#}
+ # Renders one or more values for a repeatable field.
+ # - multiple: Whether to render the grouped field wrapper.
+ # - multi_value__attributes: Plain attribute map for that wrapper.
+ # - elements: Rendered controls for a single-value field.
+ # - table: Rendered field table shown for multiple values.
+ # - description: Map with optional content and attributes for the description.
+ # - button: Rendered control for adding another field.
+ #}
 {% if multiple %}
-  <div class="js-form-item form-item">
+  {% set multi_value__attributes = multi_value__attributes|default([]) %}
+  {% set multi_value__classes = multi_value__attributes.class|default([]) %}
+  {% if multi_value__classes is not iterable %}
+    {% set multi_value__classes = [multi_value__classes] %}
+  {% endif %}
+  {% set multi_value__attributes = multi_value__attributes|merge({class: bem('form-item', [], null, multi_value__classes|merge(['js-form-item']))}) %}
+  <div {{ add_attributes(multi_value__attributes) }}>
     {{ table }}
     {% if description.content %}
-      <div{{ description.attributes.addClass('form-item__description') }} >{{ description.content }}</div>
+      {% set multi_value__description_attributes = description['attributes']|default([]) %}
+      {% set multi_value__description_classes = multi_value__description_attributes.class|default([]) %}
+      {% if multi_value__description_classes is not iterable %}
+        {% set multi_value__description_classes = [multi_value__description_classes] %}
+      {% endif %}
+      {% set multi_value__description_attributes = multi_value__description_attributes|merge({class: bem('form-item__description', [], null, multi_value__description_classes)}) %}
+      <div {{ add_attributes(multi_value__description_attributes) }}>{{ description.content }}</div>
     {% endif %}
     {% if button %}
       {{ button }}

@@ -1,0 +1,94 @@
+# Emulsify UI Kit contributor guide
+
+## What this is
+
+Emulsify UI Kit is a public Twig component library with Storybook and Drupal Single Directory Component metadata, built with Emulsify Core and installable through the Emulsify CLI for Drupal, WordPress, and experimental standalone Twig projects. [System manifest](system.emulsify.json) · [Standalone Twig requirements](README.md#standalone-twig)
+
+## Setup and commands
+
+Run commands from the repository root. `nvm use` selects Node 24 LTS from `.nvmrc`. The minimum version is 24.13.0. Run `npm ci` to install the locked dependencies.
+
+Install the kit with Emulsify CLI 2.5.1 or later. [Installation commands](README.md#use-the-emulsify-cli)
+
+| Command | Use |
+| --- | --- |
+| `npm run develop` | Start the asset watcher and Storybook together. |
+| `npm run build` | Build Drupal components and assets with Vite. |
+| `npm run storybook` | Start the Storybook development server on port 6006. |
+| `npm run storybook-build` | Build Drupal assets and export static Storybook to `.out/`. |
+| `npm run lint` | Run ESLint and Stylelint. |
+| `npm test` | Run the Jest suite with coverage. |
+| `npm run test:contract` | Check component contracts, guide links, and the two file size budgets. |
+| `npm run test:sass` | Run Sass True assertions and check Sass compilation errors. |
+| `npm run validate` | Run lint, component contract checks, release and Sass tests, token contrast checks, and Jest. |
+| `npm run inspect:components` | Inspect components with Emulsify Core. |
+| `npm run components:index` | Regenerate the full and compact component indexes. |
+| `npm run a11y` | Build Storybook, verify the sidebar order, and audit stories, light and dark variants, and contrast in the manager and Docs. |
+| `npm run test:layout` | Check the built Storybook in Chromium for layout shift, browser errors and warnings, failed local requests, cross-origin requests, and overflow at 320 CSS pixels. |
+| `npm run test:brand-reach -- --brand <name>` | Check that a registered brand's palette reaches the built Storybook stories. |
+| `npm run skin:remove -- --dry-run` | List the Emulsify skin partials and bundled assets that removal would touch. [Skin workflow](docs/styling.md#splitting-a-component) |
+| `npm run tokens:build` | Build Base tokens and theme metadata from the DTCG source. |
+| `npm run tokens:check` | Check text, borders, and focus contrast in the generated theme variations or with a CSS theme file or DTCG overlay. [Theme files](docs/styling.md#theme-files) |
+| `npm run new:component -- <name>` | Scaffold a component, its render test, and its manifest entry. See the [scaffold options](docs/component-contract.md#refining-a-component). |
+
+The [Tests workflow](.github/workflows/tests.yml) runs validation, the WCAG 2.2 accessibility audit, the Storybook layout check, and CLI install checks for Drupal, WordPress, and standalone projects on pull requests. It audits Storybook with both the default skin and Structure only, checks unlayered builds with `$layers: false`, and builds and renders a Drupal starter after removing the skin. It renders the same component cases with Drupal's strict schema validation and with the Emulsify WordPress Twig runtime. It builds Storybook for Percy when the workflow detects relevant changes. GitHub Pages runs `npm run storybook-build`. Create tokens runs `npm run tokens:build`, and Release runs `npm run test:release`.
+
+## Directory map
+
+| Path | Purpose |
+| --- | --- |
+| `src/components/` | Component source, metadata, templates, styles, scripts, docs, stories, and the full and compact component indexes. |
+| `src/base/` | Shared styles, Sass utilities, generated tokens, and Base stories. `src/base/theme-builder/` contains the Storybook Theme Builder. The Twig namespace is `@base`. |
+| `src/layout/` | The container, grid, and placeholder layout primitives. Include these by path. |
+| `src/tokens/` | DTCG token sources, overlay loading, and token build and contrast checks. |
+| `src/util/` | Storybook helpers, theme-file tools, the behaviors shim for projects without Drupal, and runtime modules that one component's script imports, such as Form Input's date picker. Core doesn't build this directory by itself. A component's script bundles what it imports from here. |
+| `src/storybook/` | Welcome, guides, and examples. The `examples` implementation provides the `@examples` Twig namespace. |
+| `assets/` | Fonts, icons, images, audio, and video. |
+| `config/` | Emulsify Core, Figma links, and Jest configuration. |
+| `scripts/` | Component scaffold and repository scripts. |
+| `tests/` | Repository-wide contracts, component and layout render tests, markup snapshots, Sass tests, and release checks. |
+| `docs/` | [Design decisions](docs/design-decisions.md), [component npm package guide](docs/component-npm-packages.md), and [migration guide](docs/migration-2.0.md). |
+
+Edit source files and regenerate output with the appropriate build. Leave `components/` and the generated `dist/` and `.out/` directories untouched by hand.
+
+In an installed theme, read `src/components/components.summary.json` to choose a component or layout. Look up only its entry in `src/components/components.json` for its props, slots, styling API, and docs. For example, run `jq '.components[] | select(.name == "teaser")' src/components/components.json`. Check that the component is installed locally. Form its ID as `<theme machine name>:<name>`.
+
+## Component contract
+
+Component changes span the source, schema, docs, stories, and install manifest. Read the [component contract](docs/component-contract.md) before adding, refining, or changing the status of a component.
+
+## Context pointers
+
+- Twig. Read the [Twig conventions](docs/twig-conventions.md) before changing a template or wiring a component into a theme.
+- Props and slots. Read the [shared prop contracts](docs/prop-contracts.md) before defining inputs, rendering markup, or composing components.
+- JavaScript. Read the [JavaScript documentation](docs/javascript.md) before editing behavior files, runtime helpers, or asset attachments.
+- Styling. Read the [styling conventions and Base API](docs/styling.md) before changing Sass, design tokens, or the public styling API.
+- Theming refactor. Read the [2.0 theming roadmap](docs/2.0/theming-refactor.md) before starting a structure or skin refactor step.
+- Storybook. Read the [Storybook conventions](docs/storybook-conventions.md) before editing stories, previews, interface themes, or icons.
+- Packages. Read the [component npm package guide](docs/component-npm-packages.md) before adding, updating, or removing a component dependency.
+- Design decisions. Read the [design decisions and reuse index](docs/design-decisions.md) before choosing a component, layout, or platform feature.
+- Upgrades. Read the [migration guide](docs/migration-2.0.md) before porting a theme from 1.x or changing a public API.
+- Workflow facts: Read [the agent workflow facts](docs/agents/workflow-facts.md) when deciding whether to stop or ask, or diagnosing renderer and build differences.
+
+## Accessibility baseline
+
+Meet WCAG 2.2 AA and follow the WAI-ARIA Authoring Practices for interactive patterns. [WCAG 2.2](https://www.w3.org/TR/WCAG22/) · [ARIA Authoring Practices Guide](https://www.w3.org/WAI/ARIA/apg/)
+
+- Provide a visible focus indicator with at least 3:1 contrast. Keep Base's important focus ring in `emulsify.base.structure` with a 2px minimum. Use `--focus-style: none` on a control whose wrapper draws the ring. [Focus ring policy](docs/styling.md#cascade-layers)
+- Gate movement and resizing with `prefers-reduced-motion`. Keep the final state available with reduced motion enabled. Color changes and fades can still run.
+- Size interactive targets to at least 24 × 24 CSS pixels with `target-size(24)` or the larger `target-size(48)`. [Base API](docs/styling.md#base-api)
+- Keep content readable without JavaScript. Preserve the inline and expanded views for `@media (scripting: none)`.
+- With scripting enabled, use HTML and CSS to paint the state the behavior will set. Attach listeners and update state without moving the layout. Where CSS targets an unattached state, select it by the behavior’s data attribute, such as `data-offcanvas-ready` or `data-menu-mode`. Accordion and Tabs render their initial interactive state in HTML and use `@media (scripting: none)` to show all panels under their headings. Controls that paint early stay inert until their scripts load.
+- Build Storybook and run `npm run test:layout` to check the first paint of all component, layout, and example stories at 1280 and 320 CSS pixels. Keep CLS at or below 0.1. Record the component and planned removal step for a known CLS exception.
+- Use the Testing checklist under Accessibility in each component's Docs tab. Check keyboard operation, screen-reader names and states, reflow at 400% zoom, and contrast in light and dark.
+- Run `npm run a11y` to check the Storybook stories. The variants audit checks the dark variation of Components, Layout, and Examples stories, selected control configurations and interactive states in light and dark, and both variations of every named theme for textured Container and Banner and Announcement's Important and Emergency types. It retries a variant scan once in a fresh browser page after an execution error or timeout. A completed scan with findings fails immediately. Keep `themeVariation` available as a story arg. Exercise interactive states and Drupal integrations with manual tests as well.
+
+Use `npm run test:layout -- --report <file>` to save per-story measurements and the elements that moved. The layout job attaches the same report to its workflow run.
+
+## Browser support
+
+Target Baseline Widely available. Use newer features as progressive enhancements that preserve today's behavior where support is missing, without polyfills. [Baseline](https://web.dev/baseline) · [Platform features and fallbacks](docs/design-decisions.md#enhance-with-platform-features)
+
+## Git
+
+Use Conventional Commits. Husky runs `lint-staged` and `commitlint`. Keep hooks enabled and never use `--no-verify`.

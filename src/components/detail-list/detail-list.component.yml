@@ -1,0 +1,178 @@
+$schema: https://git.drupalcode.org/project/drupal/-/raw/HEAD/core/assets/schemas/v1/metadata.schema.json
+name: Detail List
+description: Presents related facts in a ruled description list.
+group: Components
+status: stable
+props:
+  type: object
+  properties:
+    detail_list__items:
+      type: [array, 'null']
+      title: Facts
+      description: Labels with one or more values and an optional decorative icon.
+      default: []
+      items:
+        type: object
+        required: [label, values]
+        properties:
+          icon:
+            type: [string, 'null']
+          label:
+            type: string
+          values:
+            type: array
+            items:
+              oneOf:
+                - type: [string, number]
+                - type: object
+                  required: [content]
+                  properties:
+                    content:
+                      type: [string, number]
+                    url:
+                      type: [string, 'null']
+      examples:
+        - - icon: circle-info
+            label: Date
+            values: ['Saturday, May 15, 2027']
+          - label: Location
+            values:
+              - Community Learning Center
+              - 14 Orchard Lane
+          - label: Cost
+            values: ['Free']
+          - label: Schedule
+            values:
+              [
+                {
+                  content: View the workshop schedule,
+                  url: /workshops/schedule,
+                },
+              ]
+    detail_list__base_class:
+      type:
+        - string
+        - 'null'
+      title: Base class
+      description: BEM base class for the component.
+      default: detail-list
+    detail_list__blockname:
+      type:
+        - string
+        - 'null'
+      title: Parent block
+      description: Optional parent BEM block name.
+    detail_list__modifiers:
+      type:
+        - array
+        - 'null'
+      title: Modifiers
+      description: BEM modifiers for the component.
+      items:
+        type: string
+    detail_list__additional_classes:
+      type:
+        - array
+        - 'null'
+      title: Additional classes
+      description: Extra class names for the component.
+      items:
+        type: string
+    detail_list__attributes:
+      type:
+        - object
+        - 'null'
+      title: Attributes
+      description: Caller attributes for the outermost element.
+    detail_list__width:
+      type:
+        - string
+        - 'null'
+      title: Width
+      description: Maximum inline size of the inner wrapper.
+      enum:
+        - narrow
+        - content
+        - wide
+        - full
+        - null
+      default: content
+    detail_list__theme:
+      type:
+        - string
+        - 'null'
+      title: Theme
+      description: Named theme such as cast-iron, sea-salt, blue-plate, or pilot-light. Omit both theme props to inherit the surrounding theme.
+      default: null
+    detail_list__theme__variation:
+      type:
+        - string
+        - 'null'
+      title: Theme variation
+      description: >-
+        Color variation for the chosen theme. Defaults to light when a theme is
+        set.
+      enum:
+        - light
+        - dark
+        - null
+      default: null
+    detail_list__show_background:
+      type:
+        - boolean
+        - 'null'
+      title: Show background
+      description: Paint the active theme's background on the section.
+      default: false
+    detail_list__spacing:
+      type:
+        - string
+        - 'null'
+      title: Spacing
+      description: >-
+        Section padding multiplier. An edge variant applies that multiplier to
+        the named edge, with normal padding on the opposite edge.
+      default: one
+      enum:
+        - none
+        - quarter
+        - half
+        - one
+        - two
+        - three
+        - four
+        - none-top
+        - quarter-top
+        - half-top
+        - one-top
+        - two-top
+        - three-top
+        - four-top
+        - none-bottom
+        - quarter-bottom
+        - half-bottom
+        - one-bottom
+        - two-bottom
+        - three-bottom
+        - four-bottom
+        - null
+    detail_list__id:
+      type:
+        - string
+        - integer
+        - 'null'
+      title: Anchor suffix
+      description: Stable page-unique suffix for the section anchor.
+      default: null
+    detail_list__container__modifiers:
+      type:
+        - array
+        - 'null'
+      title: Wrapper modifiers
+      description: BEM modifier names for the container.
+      items:
+        type: string
+slots:
+  detail_list__suffix_content:
+    title: Suffix
+    description: Optional rendered content after the list inside the container. Not formatted.

@@ -1,46 +1,161 @@
 {#
- # Header Component Template
- # Available Variables:
- # - header__base_class: (string) base BEM class, default 'header'
- # - header__search__placeholder: (string) placeholder text for search input
- # - header__search__label: (string) label for search toggle button
- # - header__menu_label: (string) label for mobile menu toggle
- # - additional_attributes: (array) HTML attributes for the header element
- # - search_form: (string) rendered search form markup
+ # A page banner with branding, primary navigation, and optional search.
  #
- # Available Blocks (Slots):
- # - header__branding
- # - header__menu
+ # Props:
+ # - header__id: Stable page-unique ID and prefix for the navigation and dialog.
+ # - header__items: Nested navigation items accepted by Main Navigation.
+ # - header__nav_label: Accessible name for the primary navigation landmark.
+ # - header__menu_label: Visible label for the compact menu and its dialog.
+ # - header__logo: Logo data for the default branding.
+ # - header__skip_target: ID of the main content landmark without the leading hash.
+ # - header__skip_label: Visible label on keyboard focus.
+ # - header__show_search: Render the site's search disclosure.
+ # - header__search__placeholder: Optional input hint for the built-in Search form.
+ # - header__search__label: Accessible name for the Search input.
+ # - header__search__action: Destination for the built-in GET form.
+ # - header__search__input_name: Query parameter submitted by the built-in form.
+ # - header__theme: Named theme. Omit both theme props to inherit the surrounding theme.
+ # - header__theme__variation: Inherit the surrounding theme or set a light or dark appearance.
+ # - header__submenu_label: Text following an item title in its submenu disclosure label.
+ # - header__close_label: Text on the compact menu close button.
+ # - header__search__submit_label: Text on the search submit button.
+ # - header__search__toggle_label: Text on the search disclosure button.
+ # - header__search__landmark_label: Accessible name for the search region.
+ # - header__blockname: Optional parent block for the header.
+ # - header__modifiers: Optional BEM modifiers for the header.
+ # - header__additional_classes: Extra classes for the header.
+ # - header__base_class: Optional BEM base class for the component.
+ # - header__attributes: Additional attributes for the header landmark.
+ #
+ # Slots:
+ # - header__branding_content: Supply custom branding markup in place of Logo. Not formatted.
+ # - header__navigation_content: Supply a complete navigation landmark to be moved into the compact dialog. Not formatted.
+ # - header__search_content: Replace the whole search region, including its toggle. Not formatted.
+ # - header__search_form_content: Replace the built-in GET form while retaining the Search disclosure. Not formatted.
  #}
+{% import '@base/_themes.twig' as themes %}
 
-{% set header__base_class = 'header' %}
+{% set header__base_class = header__base_class|default('header') %}
+{% set header_id = header__id|default('site-header')|trim ?: 'site-header' %}
+{% set menu_label = header__menu_label|default('Menu') %}
+{% set header__attributes = header__attributes|default([]) %}
+{% set header__classes = header__attributes.class|default([]) %}
+{% if header__classes is not iterable %}
+  {% set header__classes = [header__classes] %}
+{% endif %}
+{% set header__classes = header__additional_classes|default([])|merge(header__classes)|merge(header__blockname ? [header__base_class] : [])|merge(['js-header']) %}
+{% set header__attributes = header__attributes|merge({
+  class: bem(header__base_class, header__modifiers, header__blockname, header__classes),
+  id: header__attributes.id|default(header_id),
+}) %}
+{% if header__theme or header__theme__variation %}
+  {% set header__attributes = header__attributes|merge({
+    'data-component-theme': header__theme|default(themes.default()) ~ ' ' ~ (header__theme__variation == 'dark' ? 'dark' : 'light'),
+  }) %}
+{% endif %}
 
-<header {{ bem(header__base_class) }} {{ add_attributes(additional_attributes) }}>
-  {# Branding #}
-  <div {{ bem('branding', [], header__base_class) }}>
-    {% block header__branding %}
-      {% include "@components/logo/logo.twig" with {
-        image_src: '/assets/images/logo-text.svg',
-      } %}
-    {% endblock %}
-  </div>
-  {# Main navigation #}
-  <div {{ bem('menu', [], header__base_class) }}>
-    {% block header__menu %}
-      {% include "@components/navigation/main/main.twig" with {
-        items: header__menu,
-      } %}
-    {% endblock %}
-  </div>
-  {# Search form #}
-  {% if header__show_search %}
-    <div {{ bem('search', [], header__base_class) }}>
-      {% block header__search %}
-        {% include '@components/search/search.twig' with {
-          search__placeholder: header__search__placeholder,
-          search__label: header__search__label,
-        } %}
-      {% endblock %}
-  </div>
+{% set logo = header__logo|default({}) %}
+{% set logo_markup %}
+  {% if logo.src|default('')|trim and logo.alt|default('')|trim %}
+    {{ include('emulsify-ui-kit:logo', {
+      logo__src: logo.src,
+      logo__alt: logo.alt,
+      logo__url: logo.url,
+      logo__width: logo.width,
+      logo__height: logo.height,
+    }, with_context: false) }}
   {% endif %}
+{% endset %}
+{% set branding %}
+  {% block header__branding_content %}{{ header__branding_content ?? logo_markup }}{% endblock %}
+{% endset %}
+
+{% set main_navigation %}
+  {{ include('emulsify-ui-kit:main', {
+    main__id: header_id ~ '-navigation',
+    main__items: header__items ?? [],
+    main__label: header__nav_label|default('Main navigation'),
+    main__toggle_label: menu_label,
+    main__submenu_label: header__submenu_label|default('submenu'),
+  }, with_context: false) }}
+{% endset %}
+{% set navigation %}
+  {% block header__navigation_content %}{{ header__navigation_content ?? main_navigation }}{% endblock %}
+{% endset %}
+
+{% set search_form_content %}
+  {% block header__search_form_content %}{{ header__search_form_content }}{% endblock %}
+{% endset %}
+{% set site_search %}
+  {% if header__show_search is same as(true) %}
+    {{ include('emulsify-ui-kit:search', {
+      search__id: header_id ~ '-search',
+      search__show_toggle: true,
+      search__show_label: false,
+      search__placeholder: header__search__placeholder,
+      search__label: header__search__label|default('Search this site'),
+      search__submit_label: header__search__submit_label|default('Search'),
+      search__toggle_label: header__search__toggle_label|default('Search'),
+      search__landmark_label: header__search__landmark_label|default('Site search'),
+      search__action: header__search__action,
+      search__input_name: header__search__input_name,
+      search__form_content: search_form_content|trim ? search_form_content : null,
+    }, with_context: false) }}
+  {% endif %}
+{% endset %}
+{% set search %}
+  {% block header__search_content %}{{ header__search_content ?? site_search }}{% endblock %}
+{% endset %}
+
+{% set skip_target = header__skip_target|default('')|trim %}
+{% set drawer_content -%}
+  {% set header__nav_drawer_attributes = {
+    class: bem('', [], header__base_class, ['js-header__nav-drawer']),
+  } -%}
+  <div {{ add_attributes(header__nav_drawer_attributes) }}></div>
+{%- endset %}
+<header {{ add_attributes(header__attributes) }}>
+  {% if skip_target %}
+    {{ include('emulsify-ui-kit:cta', {
+      cta__text: header__skip_label|default('Skip to main content'),
+      cta__url: '#' ~ skip_target|url_encode,
+      cta__modifiers: ['primary'],
+      cta__additional_classes: [header__base_class ~ '__skip-link'],
+    }, with_context: false) }}
+  {% endif %}
+  {% set header__bar_attributes = {
+    class: bem('bar', [], header__base_class, ['js-header__bar']),
+  } %}
+  <div {{ add_attributes(header__bar_attributes) }}>
+    {% if branding|trim %}
+      {% set header__branding_attributes = { class: bem('branding', [], header__base_class) } %}
+      <div {{ add_attributes(header__branding_attributes) }}>{{ branding }}</div>
+    {% endif %}
+    {% if navigation|trim %}
+      {% set header__navigation_attributes = {
+        class: bem('navigation', [], header__base_class, ['js-header__nav-home']),
+      } %}
+      <div {{ add_attributes(header__navigation_attributes) }}>
+        {% set header__menu_attributes = {
+          class: bem('', [], header__base_class, ['js-header__menu']),
+        } %}
+        <div {{ add_attributes(header__menu_attributes) }}>{{ navigation }}</div>
+      </div>
+    {% endif %}
+    {% if search|trim %}
+      {% set header__search_attributes = { class: bem('search', [], header__base_class) } %}
+      <div {{ add_attributes(header__search_attributes) }}>{{ search }}</div>
+    {% endif %}
+    {% if navigation|trim %}
+      {{ include('emulsify-ui-kit:offcanvas', {
+        offcanvas__id: header_id ~ '-dialog',
+        offcanvas__heading: menu_label,
+        offcanvas__close_label: header__close_label|default('Close'),
+        offcanvas__type: 'modal',
+        offcanvas__body_content: drawer_content,
+        offcanvas__additional_classes: [header__base_class ~ '__drawer', 'js-header__drawer'],
+        offcanvas__attributes: {hidden: true, inert: true},
+      }, with_context: false) }}
+    {% endif %}
+  </div>
 </header>

@@ -1,0 +1,58 @@
+@use '../../base' as *;
+
+@include structure {
+  .disclosure__summary {
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    inline-size: fit-content;
+    max-inline-size: 100%;
+    min-block-size: target-size(24);
+    overflow-wrap: anywhere;
+    list-style: none;
+
+    // stylelint-disable-next-line order/order -- Keep the focus states after the summary declarations.
+    @include focus;
+
+    &::-webkit-details-marker {
+      display: none;
+    }
+  }
+
+  .disclosure__icon {
+    --icon-size: #{space(20)};
+
+    .disclosure__details[open] > .disclosure__summary > & {
+      rotate: 180deg;
+    }
+  }
+
+  .disclosure__details:not([open]) > .disclosure__summary > .disclosure__less,
+  .disclosure__details[open] > .disclosure__summary > .disclosure__more {
+    display: none;
+  }
+
+  .disclosure__context {
+    @include visually-hidden;
+  }
+
+  :where(.disclosure__text, .disclosure__excerpt) {
+    @include formatted-text-structure;
+  }
+
+  @supports selector(details::details-content) and
+    (interpolate-size: allow-keywords) {
+    @include motion-safe {
+      .disclosure__details {
+        &::details-content {
+          overflow: clip;
+          block-size: 0;
+        }
+
+        &[open]::details-content {
+          block-size: auto;
+        }
+      }
+    }
+  }
+}

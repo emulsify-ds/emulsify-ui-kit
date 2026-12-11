@@ -1,0 +1,15 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import * as Sections from '../sections.stories.js';
+import { RecipeIndex } from '../section-source-panel.component.js';
+
+<Meta of={Sections} name="Docs" />
+
+# Section recipes
+
+Start with a section that fits your content. Each recipe includes its component links and the exact Twig used in the preview.
+
+1. Open a recipe's Docs page and choose **Copy Twig**.
+2. Paste the Twig into your theme and replace the sample text, media, and links with real data. Connect example forms and search to their site endpoints.
+3. Replace the `emulsify-ui-kit:` prefix with your installed theme's machine name. Keep layout includes on their `@layout/` paths.
+
+<RecipeIndex />

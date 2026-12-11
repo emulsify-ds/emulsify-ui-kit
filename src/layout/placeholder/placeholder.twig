@@ -1,7 +1,28 @@
-{% set place_holder__base_class = 'place-holder' %}
+{#
+ # A labeled sample area for demonstrating a layout.
+ #
+ # Props:
+ # - placeholder__text: Visible label for the sample area.
+ # - placeholder__modifiers: BEM modifiers for the placeholder.
+ # - placeholder__additional_classes: CSS classes to add to the outer element.
+ # - placeholder__base_class: Optional BEM base class for the component.
+ # - placeholder__blockname: Parent BEM block to nest the placeholder under.
+ # - placeholder__attributes: HTML attributes to add to the outer element.
+ #}
+{% set placeholder__base_class = placeholder__base_class|default('placeholder') %}
+{% set placeholder__attributes = placeholder__attributes|default([]) %}
+{% set placeholder__classes = placeholder__attributes.class|default([]) %}
+{% if placeholder__classes is not iterable %}
+  {% set placeholder__classes = [placeholder__classes] %}
+{% endif %}
+{% set placeholder__classes = placeholder__additional_classes|default([])|merge(placeholder__classes)|merge(placeholder__blockname ? [placeholder__base_class] : []) %}
+{% set placeholder__attributes = placeholder__attributes|merge({
+  class: bem(placeholder__base_class, placeholder__modifiers, placeholder__blockname, placeholder__classes),
+}) %}
 
-<section {{ bem(place_holder__base_class) }}>
-  <div {{ bem('content', place_holder__modifiers, place_holder__base_class) }}>
-    {{ place_holder|default('Place holder'|t) }}
-  </div>
-</section>
+<div {{ add_attributes(placeholder__attributes) }}>
+  {% set placeholder__content_attributes = { class: bem('content', [], placeholder__base_class) } %}
+  <span {{ add_attributes(placeholder__content_attributes) }}>
+    {{ placeholder__text|default('Placeholder')|escape }}
+  </span>
+</div>

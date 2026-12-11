@@ -1,0 +1,63 @@
+// emulsify-skin: The Emulsify UI Kit design for Disclosure. npm run skin:remove replaces this file with an empty one.
+
+@use '../../base' as *;
+
+@include skin {
+  .disclosure__summary {
+    gap: space(4);
+    padding-block: space(4);
+    color: var(--disclosure-color, var(--clr-link));
+
+    // stylelint-disable-next-line order/order -- Keep the link states after the summary declarations.
+    @include link-underline;
+
+    &:where(:hover, :focus-visible) {
+      color: var(--disclosure-color-hover, var(--clr-link-hover));
+    }
+  }
+
+  .disclosure__icon {
+    @include transition(rotate);
+  }
+
+  :where(.disclosure__text, .disclosure__excerpt) {
+    @include formatted-text($include-structure: false);
+  }
+
+  .disclosure__body {
+    margin-block-start: space(8);
+    padding-block: space(4);
+    padding-inline-start: space(16);
+    border-inline-start: var(--bw-md) solid
+      var(--disclosure-border-color, var(--clr-border));
+
+    @media (forced-colors: active) {
+      border-inline-start-color: CanvasText;
+    }
+  }
+
+  .disclosure__excerpt {
+    margin-block-end: space(4);
+
+    @media (forced-colors: none) {
+      .disclosure:has(> .disclosure__details:not([open]))
+        > &:not(:focus-within) {
+        mask-image: linear-gradient(to top, transparent, black 1.5lh);
+      }
+    }
+  }
+
+  @supports selector(details::details-content) and
+    (interpolate-size: allow-keywords) {
+    @include motion-safe {
+      .disclosure__details {
+        interpolate-size: allow-keywords;
+
+        &[open]::details-content {
+          // Animate the open state so closing remains instant.
+          transition: block-size var(--mo-duration) var(--mo-easing);
+        }
+      }
+    }
+  }
+}

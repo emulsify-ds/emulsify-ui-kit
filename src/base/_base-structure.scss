@@ -1,0 +1,36 @@
+@use 'sass:meta';
+@use './utility/accessibility' as *;
+@use './utility/layers' as *;
+
+@include layer(tokens) {
+  @include meta.load-css('./tokens/custom-properties');
+
+  :root,
+  [data-component-theme] {
+    --clr-layer: var(--clr-layer-1);
+    --clr-field: var(--clr-field-1);
+  }
+}
+
+// Keep Normalize at the same priority as component rules so existing
+// specificity and source order still apply to their element defaults.
+@include structure {
+  @include meta.load-css('./utility/normalize-reset');
+
+  // Keep the keyboard ring outside search inputs after Normalize insets it.
+  :where([type='search']):focus-visible {
+    outline-offset: var(--focus-offset, 0.125rem);
+  }
+}
+
+@include structure(base) {
+  :root {
+    container-type: inline-size;
+    /* stylelint-disable-next-line declaration-block-no-duplicate-properties -- Preserve width queries in browsers without scroll-state containers. */
+    container-type: inline-size scroll-state;
+  }
+
+  * {
+    @include focus;
+  }
+}

@@ -1,0 +1,239 @@
+@use '../spacing/space' as *;
+
+.sb-theme-builder {
+  display: grid;
+  gap: space(24);
+  max-inline-size: 88rem;
+  margin-inline: auto;
+  padding: clamp(space(12), 3vw, space(40));
+  font-family: system-ui, sans-serif;
+  color: CanvasText;
+  background-color: Canvas;
+
+  &__hook-info {
+    display: block;
+    margin-block-start: space(4);
+    overflow-wrap: anywhere;
+  }
+
+  &__header {
+    padding-block-end: space(16);
+    border-block-end: 1px solid color-mix(in srgb, CanvasText 35%, Canvas);
+  }
+
+  &__header :is(h1, p) {
+    margin-block: 0 space(4);
+  }
+
+  &__header h1 {
+    font-size: clamp(1.75rem, 4vw, 3rem);
+  }
+
+  &__workspace {
+    display: grid;
+    gap: space(24);
+    align-items: start;
+
+    @media (min-width: 58rem) {
+      grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+    }
+  }
+
+  &__controls,
+  &__preview,
+  &__audit,
+  &__transfer {
+    min-inline-size: 0;
+    padding: clamp(space(12), 2vw, space(24));
+    border: 1px solid color-mix(in srgb, CanvasText 35%, Canvas);
+    border-radius: space(8);
+    background-color: Canvas;
+  }
+
+  &__transfer[hidden] {
+    display: none;
+  }
+
+  &__font-helper button,
+  &__transfer button,
+  [data-theme-builder-section-themes] button {
+    cursor: pointer;
+    min-inline-size: target-size(24);
+    min-block-size: target-size(24);
+    padding: space(8) space(12);
+    border: 1px solid ButtonText;
+    border-radius: space(4);
+    font: inherit;
+    color: ButtonText;
+    background-color: ButtonFace;
+  }
+
+  &__transfer details,
+  &__transfer details > * + * {
+    margin-block-start: space(8);
+  }
+
+  &__workspace h2,
+  &__audit h2,
+  &__transfer h2 {
+    margin-block: 0 space(8);
+    font-size: 1.25rem;
+  }
+
+  &__fields,
+  &__preview-controls {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 9.5rem), 1fr));
+    gap: space(8);
+  }
+
+  &__preview-controls {
+    margin-block-end: space(16);
+  }
+
+  &__field {
+    display: grid;
+    gap: space(4);
+    min-inline-size: 0;
+    font-size: 0.875rem;
+    font-weight: 650;
+  }
+
+  &__field :is(input, select, textarea) {
+    box-sizing: border-box;
+    inline-size: 100%;
+    min-inline-size: 0;
+    min-block-size: target-size(24);
+    padding: space(8);
+    border: 1px solid color-mix(in srgb, CanvasText 55%, Canvas);
+    border-radius: space(4);
+    font: inherit;
+    font-weight: 400;
+    color: CanvasText;
+    background-color: Canvas;
+  }
+
+  &__check {
+    display: flex;
+    gap: space(8);
+    align-items: center;
+    min-block-size: target-size(24);
+    font-size: 0.875rem;
+  }
+
+  &__check input {
+    inline-size: 1.125rem;
+    block-size: 1.125rem;
+  }
+
+  &__ramp {
+    margin-block: space(8);
+  }
+
+  &__group {
+    padding-block: space(4);
+    border-block-start: 1px solid color-mix(in srgb, CanvasText 35%, Canvas);
+  }
+
+  summary {
+    cursor: pointer;
+    display: list-item;
+    min-block-size: target-size(24);
+    padding-block: space(4);
+    font-weight: 650;
+  }
+
+  &__help,
+  &__input-status {
+    margin-block: space(4);
+    font-size: 0.875rem;
+  }
+
+  &__input-status {
+    min-block-size: 1.25em;
+    overflow-wrap: anywhere;
+  }
+
+  &__ramps {
+    display: grid;
+    gap: space(8);
+    margin-block-end: space(16);
+    font-size: 0.875rem;
+    font-weight: 650;
+  }
+
+  &__swatches {
+    overflow: hidden;
+    display: flex;
+    gap: 1px;
+    margin-block-start: space(4);
+    border: 1px solid color-mix(in srgb, CanvasText 35%, Canvas);
+    border-radius: space(4);
+    background-color: Canvas;
+  }
+
+  &__swatches span {
+    flex: 1 1 0;
+    block-size: space(24);
+  }
+
+  &__specimen {
+    container-type: inline-size;
+    padding: space(12);
+    border: 1px solid var(--clr-border);
+    border-radius: var(--r-md, 0.625rem);
+    font-family: var(--ff-body, system-ui);
+    color: var(--clr-body);
+    color-scheme: var(--clr-scheme);
+    background-color: var(--clr-background);
+  }
+
+  &__specimen-inner {
+    display: grid;
+    gap: space(16);
+    max-inline-size: var(--content-width, 100%);
+    margin-inline: auto;
+    overflow-wrap: anywhere;
+  }
+
+  &__specimen[data-preview-width='narrow'] &__specimen-inner {
+    max-inline-size: var(--content-width-narrow, 100%);
+  }
+
+  &__specimen[data-preview-width='wide'] &__specimen-inner {
+    max-inline-size: var(--content-width-wide, 100%);
+  }
+
+  &__specimen[data-preview-width='full'] &__specimen-inner {
+    max-inline-size: var(--content-width-full, 100%);
+  }
+
+  &__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: space(8);
+  }
+
+  &__table-scroll {
+    overflow: auto;
+    max-block-size: 28rem;
+  }
+
+  &__table {
+    border-collapse: collapse;
+    inline-size: 100%;
+    min-inline-size: 64rem;
+    font-size: 0.875rem;
+    font-variant-numeric: tabular-nums;
+  }
+
+  &__table :is(th, td, caption) {
+    padding: space(8);
+    border-block-end: 1px solid color-mix(in srgb, CanvasText 35%, Canvas);
+    text-align: start;
+  }
+
+  &__table td[data-fail='true'] {
+    font-weight: 750;
+  }
+}

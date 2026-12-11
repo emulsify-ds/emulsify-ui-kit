@@ -1,0 +1,30 @@
+{
+  "tags": [
+    { "value": "Bookbinding", "label": "Bookbinding" },
+    { "value": "Letterpress", "label": "Letterpress" },
+    { "value": "Photography", "label": "Photography" },
+    { "value": "Printmaking", "label": "Printmaking" },
+    { "value": "Typography", "label": "Typography" }
+  ],
+  "contacts": [
+    {
+      "value": "avery-morgan",
+      "label": "Avery Morgan",
+      "description": "Collections archivist",
+      "image_src": "./assets/images/example/watch-Image.png"
+    },
+    {
+      "value": "jordan-lee",
+      "label": "Jordan Lee",
+      "description": "Community programs coordinator",
+      "image_src": "./assets/images/example/watch-Image-1.png",
+      "selected": true
+    },
+    {
+      "value": "sam-rivera",
+      "label": "Sam Rivera",
+      "description": "Book arts instructor",
+      "image_src": "./assets/images/example/watch-Image-2.png"
+    }
+  ]
+}

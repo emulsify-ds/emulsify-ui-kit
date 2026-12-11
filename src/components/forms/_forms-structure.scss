@@ -1,0 +1,28 @@
+@use '../../base' as *;
+
+@include structure {
+  :where(.form-fieldset, fieldset.form-wrapper) {
+    box-sizing: border-box;
+    min-inline-size: 0;
+    margin: 0 0 space(24);
+    padding: space(16);
+    border: var(--bw-sm) solid currentColor;
+
+    > legend {
+      max-inline-size: 100%;
+      padding-inline: space(8);
+      overflow-wrap: anywhere;
+
+      > span:first-child {
+        display: inline-block;
+        padding-block-end: space(4);
+      }
+    }
+
+    &:has(> :is(.form-item--checkboxes, .form-item--radio))
+      > legend
+      > span:first-child {
+      padding-block-end: 0;
+    }
+  }
+}

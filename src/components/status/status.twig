@@ -1,44 +1,95 @@
 {#
-/**
- * @file
- * Theme override for status messages.
- *
- * Displays status, error, and warning messages, grouped by type.
- *
- * An invisible heading identifies the messages for assistive technology.
- * Sighted users see a colored box. See http://www.w3.org/TR/WCAG-TECHS/H69.html
- * for info.
- *
- * Add an ARIA label to the contentinfo area so that assistive technology
- * user agents will better describe this landmark.
- *
- * Available variables:
- * - message_list: List of messages to be displayed, grouped by type.
- * - status_headings: List of all status types.
- * - display: (optional) May have a value of 'status' or 'error' when only
- *   displaying messages of that specific type.
- * - attributes: HTML attributes for the element, including:
- *   - class: HTML classes.
- */
-#}
-{% set status__base_class = 'status' %}
-<div {{ bem('wrapper', [], status__base_class) }}>
-  {% for type, messages in message_list %}
-    <div aria-label="{{ type }}"{{ attributes|without('aria-label') }}>
-      {% if type == 'error' %}
-        <div role="alert">
-      {% endif %}
-        {% if type %}
-          <h2 class="visually-hidden">{{ type }}</h2>
-        {% endif %}
-        <ul {{ bem('list', [], status__base_class)}}>
-          {% for message in messages %}
-            <li {{ bem(status__base_class, [type])}}>{{ message }}</li>
-          {% endfor %}
-        </ul>
-      {% if type == 'error' %}
+ # Feedback messages with visible type labels and live-region roles.
+ #
+ # Props:
+ # - status__messages: Messages grouped by type.
+ # - status__messages.*[]: Markup, not formatted. Pass a render array or sanitized markup marked safe; plain strings are escaped.
+ # - status__labels: Optional translated labels keyed by message type.
+ # - status__dismissible: Show a separate dismiss button for each message group when JavaScript is active.
+ # - status__info_label: Label for informational messages.
+ # - status__success_label: Label for success messages.
+ # - status__warning_label: Label for warnings.
+ # - status__error_label: Label for errors.
+ # - status__dismiss_label: Text on the message dismissal button.
+ # - status__landmark_label: Accessible name for the group of status messages.
+ # - status__blockname: Optional parent BEM block name.
+ # - status__modifiers: BEM modifiers for the message wrapper.
+ # - status__additional_classes: Additional classes for the message wrapper.
+ # - status__base_class: Optional BEM base class for the component.
+ # - status__attributes: Attributes for the message wrapper.
+ #}
+{% import '@base/_status.twig' as status_vocabulary %}
+{% set status__base_class = status__base_class|default('status') %}
+{% set type_labels = {
+  info: status__info_label|default('Information'),
+  success: status__success_label|default('Success'),
+  warning: status__warning_label|default('Warning'),
+  error: status__error_label|default('Error'),
+} %}
+{% set type_aliases = { status: 'success', danger: 'error' } %}
+{% set groups %}
+  {% for type, messages in status__messages|default({}) %}
+    {% if messages is iterable and messages is not empty %}
+      {% set variant = type_aliases[type]|default(type) %}
+      {% set variant = type_labels[variant] is defined ? variant : 'info' %}
+      {% set urgent = variant in ['warning', 'error'] %}
+      {% set status__message_attributes = {
+        class: bem('message', [], status__base_class, ['js-status__message']),
+        'data-status-type': variant,
+      } %}
+      <div {{ add_attributes(status__message_attributes) }}>
+        {% set status__content_attributes = {
+          class: bem('content', [], status__base_class),
+          role: urgent ? 'alert' : 'status',
+        } %}
+        <div {{ add_attributes(status__content_attributes) }}>
+          {% set status__label_attributes = { class: bem('label', [], status__base_class) } %}
+          <p {{ add_attributes(status__label_attributes) }}>
+            {{ include('emulsify-ui-kit:icon', {
+              icon__name: status_vocabulary.icon(variant)|trim,
+              icon__decorative: true,
+              icon__blockname: status__base_class,
+            }, with_context: false) }}
+            {{ status__labels[type]|default(type_labels[variant]) }}
+          </p>
+          {% if messages|length > 1 %}
+            {% set status__list_attributes = { class: bem('list', [], status__base_class) } %}
+            <ul {{ add_attributes(status__list_attributes) }}>
+              {% for message in messages %}
+                <li>{{ message }}</li>
+              {% endfor %}
+            </ul>
+          {% else %}
+            <div>{{ messages|first }}</div>
+          {% endif %}
         </div>
-      {% endif %}
-    </div>
+        {% if status__dismissible is same as(true) %}
+          {{ include('emulsify-ui-kit:cta', {
+            cta__element: 'button',
+            cta__button_type: 'button',
+            cta__text: status__dismiss_label|default('Dismiss'),
+            cta__modifiers: ['clean'],
+            cta__additional_classes: [status__base_class ~ '__dismiss', 'js-status__dismiss'],
+            cta__attributes: { hidden: 'hidden' },
+          }, with_context: false) }}
+        {% endif %}
+      </div>
+    {% endif %}
   {% endfor %}
-</div>
+{% endset %}
+
+{% if groups|trim %}
+  {% set status__attributes = status__attributes|default([]) %}
+  {% set status__classes = status__attributes.class|default([]) %}
+  {% if status__classes is not iterable %}
+    {% set status__classes = [status__classes] %}
+  {% endif %}
+  {% set status__classes = status__additional_classes|default([])|merge(status__classes)|merge(status__blockname ? [status__base_class] : [])|merge(['js-status']) %}
+  {% set status__attributes = status__attributes|merge({
+    class: bem(status__base_class, status__modifiers, status__blockname, status__classes),
+    role: 'group',
+    'aria-label': status__attributes['aria-label']|default(status__landmark_label|default('Status messages')),
+    tabindex: status__dismissible is same as(true) ? '-1' : status__attributes.tabindex|default(null),
+  }) %}
+  <div {{ add_attributes(status__attributes) }}>{{ groups }}</div>
+{% endif %}

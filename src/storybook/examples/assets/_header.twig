@@ -1,0 +1,14 @@
+{# Shared header for the composed page examples. #}
+{{ include('emulsify-ui-kit:header', {
+  header__id: 'example-header',
+  header__items: menu_items,
+  header__logo: {
+    src: 'assets/images/logo-text.svg',
+    alt: 'Emulsify UI Kit home',
+    url: './?path=/story/examples-home--home',
+    width: 175,
+    height: 60,
+  },
+  header__skip_target: 'main-content',
+  header__show_search: true,
+}, with_context: false) }}

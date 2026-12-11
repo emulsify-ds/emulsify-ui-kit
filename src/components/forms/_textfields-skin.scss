@@ -1,0 +1,103 @@
+// emulsify-skin: The Emulsify UI Kit design for Forms. npm run skin:remove replaces this file with an empty one.
+
+@use '../../base' as *;
+
+@include skin {
+  :where(.form-item) {
+    color: var(--clr-body);
+  }
+
+  :where(.form-item__label, .form-item > label) {
+    font-size: font-size('caption');
+    font-weight: font-weight('primary-regular');
+    line-height: line-height('normal');
+  }
+
+  :where(.form-item > label.option) {
+    font-weight: font-weight('primary-regular');
+  }
+
+  :where(
+    .form-item__textfield:not([type]),
+    .form-item__textfield:is(
+      [type='text'],
+      [type='email'],
+      [type='password'],
+      [type='search'],
+      [type='number'],
+      [type='url'],
+      [type='tel']
+    ),
+    .form-text,
+    .form-email,
+    .form-number,
+    .form-search,
+    .form-tel,
+    .form-url,
+    .form-item textarea
+  ) {
+    @include form-control-skin;
+  }
+
+  :where(.form-item__description, .form-item .description) {
+    font-size: font-size('small');
+    color: var(--clr-secondary);
+  }
+
+  :where(.form-item--error-message) {
+    @include status-accent('error', '--forms-error-accent');
+    @include slide-in('top', 4, $opacity: true);
+
+    border-inline-start-color: color-mix(
+      in srgb,
+      var(--forms-error-accent) 36%,
+      var(--clr-body)
+    );
+    font-size: font-size('small');
+    font-weight: font-weight('primary-bold');
+    color: var(--clr-body);
+  }
+
+  :where(.form-item--warning-message) {
+    border-inline-start-color: color-mix(
+      in srgb,
+      var(--clr-warning) 36%,
+      var(--clr-body)
+    );
+    font-size: font-size('small');
+    color: var(--clr-body);
+    color-scheme: var(--clr-scheme);
+    background-color: color-mix(
+      in srgb,
+      var(--clr-warning) 10%,
+      var(--clr-background)
+    );
+  }
+
+  :where(.forms__required) {
+    --forms-required-ink: color-mix(
+      in srgb,
+      var(--clr-error) 18%,
+      var(--clr-body)
+    );
+
+    border-radius: var(--r-sm);
+    font-size: font-size('x-small');
+    font-weight: font-weight('primary-regular');
+    color: var(--forms-required-ink);
+    color-scheme: var(--clr-scheme);
+    background-color: color-mix(
+      in srgb,
+      var(--clr-error) 8%,
+      var(--clr-background)
+    );
+
+    // Keep the browser's color-scheme resolution when the theme varies by wrapper.
+    @supports (color: light-dark(black, white)) {
+      color: light-dark(
+        color-mix(in srgb, var(--clr-error) 78%, var(--clr-body)),
+        var(--forms-required-ink)
+      );
+    }
+  }
+}

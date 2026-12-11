@@ -1,0 +1,145 @@
+// emulsify-skin: The Emulsify UI Kit design for Forms. npm run skin:remove replaces this file with an empty one.
+
+@use '../../base' as *;
+
+@include skin {
+  :where(
+    .form-item input:is([type='checkbox'], [type='radio']),
+    .form-item--checkbox__item input[type='checkbox'],
+    .form-item--radio__item input[type='radio'],
+    input.form-checkbox,
+    input.form-radio
+  ) {
+    --forms-choice-edge: var(--forms-control-border, var(--clr-border));
+    --forms-choice-accent: var(--clr-link);
+    --forms-choice-surface: var(--forms-background-color, var(--clr-field));
+    --forms-choice-fill: color-mix(
+      in srgb,
+      var(--clr-primary) 20%,
+      var(--forms-background-color, var(--clr-field))
+    );
+    --forms-choice-hover: color-mix(
+      in srgb,
+      var(--clr-primary) 8%,
+      var(--forms-background-color, var(--clr-field))
+    );
+    --forms-choice-mark: var(
+      --forms-background-color-choice-mark,
+      var(--clr-body)
+    );
+    --forms-choice-error: color-mix(
+      in srgb,
+      var(--clr-error) 24%,
+      var(--clr-body)
+    );
+
+    @include transition(outline-offset);
+
+    border-radius: var(--r-sm);
+
+    &::before {
+      @include transition((background-color, border-color, box-shadow));
+
+      border-color: var(--forms-choice-edge);
+      border-width: var(--bw-sm);
+      border-radius: var(--r-sm);
+      background-color: var(--forms-choice-surface);
+    }
+
+    &:hover:enabled:not(:checked, [type='checkbox']:indeterminate) {
+      --forms-choice-surface: var(--forms-choice-hover);
+    }
+
+    &:is(:checked, [type='checkbox']:indeterminate) {
+      --forms-choice-edge: var(--forms-choice-accent);
+      --forms-choice-surface: var(--forms-choice-fill);
+    }
+
+    &:is([aria-invalid='true'], .error, :user-invalid)::before,
+    .form-item--error &::before {
+      border-color: var(--forms-choice-error);
+      box-shadow: inset 0 0 0 var(--bw-sm) var(--forms-choice-error);
+    }
+
+    @media (forced-colors: active) {
+      --forms-choice-edge: CanvasText;
+      --forms-choice-accent: Highlight;
+      --forms-choice-surface: Canvas;
+      --forms-choice-hover: Canvas;
+      --forms-choice-fill: Highlight;
+      --forms-choice-mark: CanvasText;
+      --forms-choice-error: CanvasText;
+
+      &:is(:checked, [type='checkbox']:indeterminate) {
+        --forms-choice-mark: HighlightText;
+
+        &::before {
+          border-color: var(--forms-choice-edge);
+          background-color: var(--forms-choice-surface);
+        }
+      }
+
+      &:disabled:not(:checked, [type='checkbox']:indeterminate) {
+        --forms-choice-edge: GrayText;
+      }
+
+      &:is([aria-invalid='true'], .error, :user-invalid)::before,
+      .form-item--error &::before {
+        border-width: var(--bw-md);
+      }
+    }
+  }
+
+  :where(
+      .form-type-checkbox,
+      .js-form-type-checkbox,
+      .form-item--checkbox__item,
+      .form-type-radio,
+      .js-form-type-radio,
+      .form-item--radio__item
+    )
+    > label:not(.visually-hidden) {
+    font-size: font-size('caption');
+    font-weight: font-weight('primary-regular');
+  }
+
+  :where(.form-item--tiles)
+    :where(
+      .form-item--checkbox__item,
+      .form-item--radio__item,
+      .form-type-checkbox,
+      .js-form-type-checkbox,
+      .form-type-radio,
+      .js-form-type-radio
+    ) {
+    @include transition(
+      (background-color, border-color, box-shadow, outline-offset, translate)
+    );
+    @include layer-surface;
+
+    border-color: var(--forms-control-border, var(--clr-secondary));
+    border-radius: var(--r-md);
+
+    &:hover:has(> input:enabled) {
+      box-shadow: 0 space(4) space(12)
+        color-mix(in srgb, var(--clr-secondary) 18%, transparent);
+
+      @include motion-safe {
+        translate: 0 calc(-1 * space(2));
+      }
+    }
+
+    &:has(> input:checked) {
+      border-color: color-mix(
+        in srgb,
+        var(--clr-primary) 35%,
+        var(--clr-secondary)
+      );
+      background-color: color-mix(
+        in srgb,
+        var(--clr-primary) 12%,
+        var(--clr-layer)
+      );
+    }
+  }
+}

@@ -1,17 +1,17 @@
-{% set picture__base_class = picture__base_class|default('picture') %}
-
-<div {{ bem(picture__base_class, picture__modifiers, picture__blockname) }}>
-{% block picture__content %}
-  <picture {{ bem(picture__base_class, picture__modifiers, picture__blockname) }}>
-    {% if sources %}
-      {% for source_attributes in sources %}
-        <source{{ source_attributes }}/>
-      {% endfor %}
-    {% endif %}
-    {# The controlling image, with the fallback image in srcset. #}
-    {% include "@components/image/_image.twig" with {
-      image__blockname: picture__image__blockname|default(picture__blockname),
+{# Wrap art-direction sources and the rendered fallback image. #}
+{% set image__picture_attributes = image__attributes|merge({
+  class: bem('picture', [], image__base_class, image__classes),
+}) %}
+<picture {{ add_attributes(image__picture_attributes) }}>
+  {% for source in image__sources %}
+    {% set image__source_attributes = {
+      class: bem('', [], image__base_class),
+      srcset: source.srcset,
+      sizes: source.sizes|default(null),
+      media: source.media|default(null),
+      type: source.type|default(null),
     } %}
-  </picture>
-{% endblock %}
-</div>
+    <source {{ add_attributes(image__source_attributes) }}>
+  {% endfor %}
+  {{ image__img }}
+</picture>

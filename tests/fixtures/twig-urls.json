@@ -1,0 +1,64 @@
+[
+  {
+    "name": "rejects copied scheme checks",
+    "source": "{% set prefix = link|split(':')|first %}",
+    "issues": ["split URL schemes only in @base/_url.twig"]
+  },
+  {
+    "name": "only the canonical macro file can split schemes",
+    "file": "src/components/example/_url.twig",
+    "source": "{{ link|split(\":\", 2)|first }}",
+    "issues": ["split URL schemes only in @base/_url.twig"]
+  },
+  {
+    "name": "allows the scheme check in the macro file",
+    "file": "src/base/_url.twig",
+    "source": "{% macro is_safe(value, schemes) %}{{ value|split(':')|first in schemes ? 'safe' : '' }}{% endmacro %}",
+    "issues": []
+  },
+  {
+    "name": "rejects unfiltered href maps",
+    "source": "{% set example__link_attributes = {href: url} %}{{ add_attributes(example__link_attributes) }}",
+    "issues": ["import @base/_url.twig in templates that set href or src"]
+  },
+  {
+    "name": "requires an import for src in a merged map",
+    "source": "{% set example__attributes = example__attributes|merge({'src': media}) %}{{ add_attributes(example__attributes) }}",
+    "issues": ["import @base/_url.twig in templates that set href or src"]
+  },
+  {
+    "name": "checks the map sent to the attribute helper",
+    "source": "{% set attrs = {href: url} %}{{ add_attributes(attrs) }}",
+    "issues": ["import @base/_url.twig in templates that set href or src"]
+  },
+  {
+    "name": "checks inline attribute maps",
+    "source": "{{ add_attributes({src: image}) }}",
+    "issues": ["import @base/_url.twig in templates that set href or src"]
+  },
+  {
+    "name": "ignores an import in a comment",
+    "source": "{# {% import '@base/_url.twig' as urls %} #}{% set example__attributes = {href: url} %}",
+    "issues": ["import @base/_url.twig in templates that set href or src"]
+  },
+  {
+    "name": "ignores a different macro file",
+    "source": "{% import '@layout/_url.twig' as urls %}{% set example__attributes = {href: url} %}",
+    "issues": ["import @base/_url.twig in templates that set href or src"]
+  },
+  {
+    "name": "allows a shared macro import",
+    "source": "{% import '@base/_url.twig' as urls %}{% set example__attributes = {href: urls.is_safe(url, ['http', 'https']) ? url : null} %}",
+    "issues": []
+  },
+  {
+    "name": "allows a direct import of the shared macro",
+    "source": "{% from \"@base/_url.twig\" import is_safe %}{% set example__attributes = {src: is_safe(image, ['http', 'https']) ? image : null} %}",
+    "issues": []
+  },
+  {
+    "name": "ignores forwarded data, comments, literals and other delimiters",
+    "source": "{# {{ value|split(':') }} #}{% set sources = [{src: media}] %}{% set parts = content|split('/') %}{% set example__attributes = {title: 'href: sample'} %}{{ add_attributes(example__attributes) }}{{ include('example:video', {video__sources: sources}, with_context: false) }}",
+    "issues": []
+  }
+]

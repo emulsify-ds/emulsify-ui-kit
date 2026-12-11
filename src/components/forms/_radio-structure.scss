@@ -1,0 +1,32 @@
+@use '../../base' as *;
+
+@include structure {
+  :where(ul.form-item--radios) {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  :where(.form-item--radio, .form-item--radios, .form-radios) {
+    display: grid;
+    gap: space(8);
+  }
+
+  :where(
+    .form-item input[type='radio'],
+    .form-item--radio__item input[type='radio'],
+    input.form-radio
+  ) {
+    &::after {
+      inline-size: space(8);
+      block-size: space(8);
+      opacity: 0;
+      background-color: ButtonText;
+    }
+
+    &:checked::after {
+      scale: 1;
+      opacity: 1;
+    }
+  }
+}

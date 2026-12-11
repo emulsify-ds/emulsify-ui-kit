@@ -1,0 +1,10 @@
+// Paint the inherited layer before advancing the roles for its contents.
+@mixin layer-surface($background-color: var(--clr-layer)) {
+  color-scheme: var(--clr-scheme);
+  background-color: $background-color;
+
+  > :where(:not([data-component-theme])) {
+    --clr-layer: var(--clr-layer-2);
+    --clr-field: var(--clr-field-2);
+  }
+}

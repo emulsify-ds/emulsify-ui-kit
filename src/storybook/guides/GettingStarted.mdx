@@ -1,0 +1,64 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+
+<Meta title="Guides/Getting Started" />
+
+# Getting Started
+
+Browse the Components group, including its Forms and Navigation subgroups. Container, Grid, and Placeholder are in Layout. Use a component's Controls panel to preview its options and open its Docs tab for props, slots, integration, and maturity.
+
+Use the pattern guides to choose and combine components for common tasks. <a href="./?path=/docs/guides-patterns-notifications--docs" target="_top">Notifications</a> · <a href="./?path=/docs/guides-patterns-disclosures--docs" target="_top">Disclosures</a> · <a href="./?path=/docs/guides-patterns-empty-states--docs" target="_top">Empty States</a> · <a href="./?path=/docs/guides-patterns-listing-pages--docs" target="_top">Listing Pages</a>
+
+In Examples, open a section recipe's Docs page to copy its Twig and see which components it uses. Replace the sample data with content from your site. <a href="./?path=/docs/examples-sections--docs" target="_top">Section recipes</a>
+
+Use the page templates to see how the kit's navigation, content, and forms fit together. <a href="./?path=/docs/examples-documentation-page--docs" target="_top">Documentation Page</a> · <a href="./?path=/docs/examples-listing-page--docs" target="_top">Listing Page</a> · <a href="./?path=/docs/examples-search-results--docs" target="_top">Search Results</a> · <a href="./?path=/docs/examples-event-page--docs" target="_top">Event Page</a> · <a href="./?path=/docs/examples-locations-page--docs" target="_top">Locations Page</a>
+
+## Install the system
+
+Use Node.js 24.13.0 or later and Emulsify CLI 2.5.1 or later. Follow the README to initialize the target project and install the kit. The CLI copies the component templates and their dependencies and rewrites component IDs to the project's machine name. Build the project's assets after installing. [Installation commands](https://github.com/emulsify-ds/emulsify-ui-kit#use-the-emulsify-cli)
+
+To run the kit's Storybook locally, use the [repository setup commands](https://github.com/emulsify-ds/emulsify-ui-kit/blob/main/AGENTS.md#setup-and-commands).
+
+## Wire a component from a Drupal template
+
+Convert Drupal's Attribute object to a plain map with `attributes.toArray()`. Pass it through the component's own `<block>__attributes` prop and use an isolated Twig context.
+
+```twig
+{{ include('emulsify-ui-kit:callout', {
+  callout__attributes: attributes.toArray(),
+  callout__id: 'library-visit',
+  callout__heading: 'Visit the library'|t,
+  callout__heading_level: 2,
+  callout__text: content.field_summary|render,
+}, with_context: false) }}
+```
+
+In your installed theme, use its component ID, such as `'my_theme:callout'`. The same prop map works in a PHP SDC render array. Put `$attributes->toArray()` in the prefixed prop under `#props`.
+
+Use a stable, page-unique ID when a component needs an anchor or label relationship. Callout passes the attributes to Container so the CMS ID, data, and classes are on the outermost element. Verify contextual links and Layout Builder in the installed theme.
+
+## Wire a component from Timber
+
+Pass plain data and translate fixed labels using your theme's text domain. Replace the source prefix in the example with your installed project's machine name.
+
+```twig
+{% include 'emulsify-ui-kit:cta' with {
+  cta__text: __('Visit the library', 'textdomain'),
+  cta__url: post.link,
+  cta__attributes: { id: 'library-visit' },
+} only %}
+```
+
+Load the kit's behavior shim in the head before the component scripts. [WordPress enqueue example](https://github.com/emulsify-ds/emulsify-ui-kit#load-component-behaviors-outside-drupal)
+
+## Use standalone Twig
+
+Standalone Twig support is experimental in 2.0. Initialize with `--platform none` and install the kit. Your project supplies these pieces until a reference loader is available in 2.1.
+
+- Twig 3 with namespaces `components` for `src/components`, `layout` for `src/layout`, `base` for `src/base`, and `assets` for `assets`.
+- A loader for IDs in the form `<machine-name>:<name>`. Resolve each ID to the template beside `<name>.component.yml`, including nested components such as `src/components/navigation/main/main.twig`.
+- Core-compatible `bem()` and `add_attributes()`. The BEM helper generates block, element, and modifier classes, adds extra classes, and normalizes and deduplicates the resulting tokens. The attribute helper merges classes, validates attribute names, and escapes values. It omits `null` and empty class lists and prints `''` and `[]` as empty quoted values for other attributes. Return that escaped attribute markup as safe HTML. [BEM helper](https://github.com/emulsify-ds/emulsify-core/blob/v4.5.2/src/extensions/twig/functions/bem.js) · [Attribute helper](https://github.com/emulsify-ds/emulsify-core/blob/v4.5.2/src/extensions/twig/functions/add-attributes.js) · [Attribute serialization](https://github.com/emulsify-ds/emulsify-core/blob/v4.5.2/src/extensions/shared/attributes.js)
+- The kit's behavior shim loaded in the head before the built component and layout scripts. [Standalone script tag](https://github.com/emulsify-ds/emulsify-ui-kit#on-a-standalone-page)
+
+## Check the result
+
+Verify your wiring in the consuming theme. See the [Twig renderer differences](https://github.com/emulsify-ds/emulsify-ui-kit/blob/main/docs/twig-conventions.md#renderer-differences) when Storybook and Drupal render the same component differently.

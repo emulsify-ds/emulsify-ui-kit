@@ -1,0 +1,196 @@
+{
+  "light": {
+    "body": {
+      "$value": "{palette.brand.1000}",
+      "$type": "color",
+      "$description": "Sets the body color in Pilot Light light."
+    },
+    "heading": {
+      "$value": "{palette.brand.900}",
+      "$type": "color",
+      "$description": "Sets the heading color in Pilot Light light."
+    },
+    "background": {
+      "$value": "{palette.accent.100}",
+      "$type": "color",
+      "$description": "Sets the background color in Pilot Light light."
+    },
+    "layer-1": {
+      "$value": "{palette.accent.200}",
+      "$type": "color",
+      "$description": "Sets the layer 1 color in Pilot Light light."
+    },
+    "layer-2": {
+      "$value": "{palette.accent.300}",
+      "$type": "color",
+      "$description": "Sets the layer 2 color in Pilot Light light."
+    },
+    "field-1": {
+      "$value": "{palette.white}",
+      "$type": "color",
+      "$description": "Sets the field 1 color in Pilot Light light."
+    },
+    "field-2": {
+      "$value": "{palette.accent.100}",
+      "$type": "color",
+      "$description": "Sets the field 2 color in Pilot Light light."
+    },
+    "border": {
+      "$value": "{palette.accent.800}",
+      "$type": "color",
+      "$description": "Sets the border color in Pilot Light light."
+    },
+    "primary": {
+      "$value": "{palette.accent.600}",
+      "$type": "color",
+      "$description": "Sets the primary color in Pilot Light light."
+    },
+    "secondary": {
+      "$value": "{palette.accent.900}",
+      "$type": "color",
+      "$description": "Sets the secondary color in Pilot Light light."
+    },
+    "link": {
+      "$value": "{palette.brand.800}",
+      "$type": "color",
+      "$description": "Sets the link color in Pilot Light light."
+    },
+    "link-hover": {
+      "$value": "{palette.brand.1000}",
+      "$type": "color",
+      "$description": "Sets the link hover color in Pilot Light light."
+    },
+    "focus": {
+      "$value": "{palette.brand.900}",
+      "$type": "color",
+      "$description": "Sets the focus color in Pilot Light light."
+    },
+    "success": {
+      "$value": "{palette.success}",
+      "$type": "color",
+      "$description": "Sets the success color in Pilot Light light."
+    },
+    "info": {
+      "$value": "{palette.info}",
+      "$type": "color",
+      "$description": "Sets the info color in Pilot Light light."
+    },
+    "warning": {
+      "$value": "{palette.warning}",
+      "$type": "color",
+      "$description": "Sets the warning color in Pilot Light light."
+    },
+    "error": {
+      "$value": "{palette.error}",
+      "$type": "color",
+      "$description": "Sets the error color in Pilot Light light."
+    },
+    "on-error": {
+      "$value": "{palette.white}",
+      "$type": "color",
+      "$description": "Sets the on error color in Pilot Light light."
+    },
+    "texture": {
+      "$value": "rgb(100% 65.49% 1.9608% / 0.2)",
+      "$type": "color",
+      "$description": "Sets the texture color in Pilot Light light."
+    }
+  },
+  "dark": {
+    "body": {
+      "$value": "{palette.white}",
+      "$type": "color",
+      "$description": "Sets the body color in Pilot Light dark."
+    },
+    "heading": {
+      "$value": "{palette.accent.300}",
+      "$type": "color",
+      "$description": "Sets the heading color in Pilot Light dark."
+    },
+    "background": {
+      "$value": "{palette.brand.1000}",
+      "$type": "color",
+      "$description": "Sets the background color in Pilot Light dark."
+    },
+    "layer-1": {
+      "$value": "{palette.brand.950}",
+      "$type": "color",
+      "$description": "Sets the layer 1 color in Pilot Light dark."
+    },
+    "layer-2": {
+      "$value": "{palette.brand.900}",
+      "$type": "color",
+      "$description": "Sets the layer 2 color in Pilot Light dark."
+    },
+    "field-1": {
+      "$value": "{palette.brand.900}",
+      "$type": "color",
+      "$description": "Sets the field 1 color in Pilot Light dark."
+    },
+    "field-2": {
+      "$value": "{palette.brand.875}",
+      "$type": "color",
+      "$description": "Sets the field 2 color in Pilot Light dark."
+    },
+    "border": {
+      "$value": "{palette.brand.500}",
+      "$type": "color",
+      "$description": "Sets the border color in Pilot Light dark."
+    },
+    "primary": {
+      "$value": "{palette.accent.600}",
+      "$type": "color",
+      "$description": "Sets the primary color in Pilot Light dark."
+    },
+    "secondary": {
+      "$value": "{palette.brand.200}",
+      "$type": "color",
+      "$description": "Sets the secondary color in Pilot Light dark."
+    },
+    "link": {
+      "$value": "{palette.accent.400}",
+      "$type": "color",
+      "$description": "Sets the link color in Pilot Light dark."
+    },
+    "link-hover": {
+      "$value": "{palette.accent.100}",
+      "$type": "color",
+      "$description": "Sets the link hover color in Pilot Light dark."
+    },
+    "focus": {
+      "$value": "{palette.accent.500}",
+      "$type": "color",
+      "$description": "Sets the focus color in Pilot Light dark."
+    },
+    "success": {
+      "$value": "{palette.success}",
+      "$type": "color",
+      "$description": "Sets the success color in Pilot Light dark."
+    },
+    "info": {
+      "$value": "{palette.info}",
+      "$type": "color",
+      "$description": "Sets the info color in Pilot Light dark."
+    },
+    "warning": {
+      "$value": "{palette.warning}",
+      "$type": "color",
+      "$description": "Sets the warning color in Pilot Light dark."
+    },
+    "error": {
+      "$value": "{palette.error-dark}",
+      "$type": "color",
+      "$description": "Sets the error color in Pilot Light dark."
+    },
+    "on-error": {
+      "$value": "{palette.white}",
+      "$type": "color",
+      "$description": "Sets the on error color in Pilot Light dark."
+    },
+    "texture": {
+      "$value": "rgb(100% 65.49% 1.9608% / 0.12)",
+      "$type": "color",
+      "$description": "Sets the texture color in Pilot Light dark."
+    }
+  }
+}

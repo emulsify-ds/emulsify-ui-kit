@@ -1,0 +1,57 @@
+@use '../../base' as *;
+
+@include structure {
+  .page-title {
+    display: grid;
+    gap: 1rem;
+    overflow-wrap: anywhere;
+  }
+
+  .page-title__body {
+    display: grid;
+    gap: 1rem;
+
+    @include breakpoint('md') {
+      .page-title[data-page-title-layout='inline'] &:has(.page-title__media) {
+        grid-template-areas: 'copy media';
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        align-items: center;
+
+        .page-title__copy {
+          grid-area: copy;
+        }
+
+        .page-title__media {
+          grid-area: media;
+        }
+      }
+
+      .page-title[data-page-title-layout='inline'][data-media-alignment='left']
+        &:has(.page-title__media) {
+        grid-template-areas: 'media copy';
+      }
+    }
+  }
+
+  .page-title__copy {
+    display: grid;
+    gap: 0.75rem;
+    min-inline-size: 0;
+  }
+
+  .page-title__heading,
+  .page-title__subheading,
+  .page-title__overline {
+    margin: 0;
+  }
+
+  .page-title__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: space(12);
+  }
+
+  .page-title__media {
+    min-inline-size: 0;
+  }
+}

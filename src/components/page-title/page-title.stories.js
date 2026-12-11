@@ -1,168 +1,190 @@
-// Twig templates
-import pageTitleTwig from './page-title.twig';
-
-// Data files
-import imageData from '../image/image.yml';
-import { props } from './page-title.component.yml';
-
-const pageTitleData = props.properties;
-
 /**
- * Storybook Definition.
+ * @file Presents the Page Title component controls in Storybook.
  */
+
+import { renderTwig } from '@emulsify/core/storybook';
+import { argsFromSchema } from '../../util/argsFromSchema.js';
+import {
+  createContainerThemeControls,
+  createContainerWidthControls,
+} from '../../util/storybookContainerControls.js';
+import imageSchema from '../image/image.component.yml';
+import image from '../image/image.twig';
+import breadcrumbs from '../navigation/breadcrumbs/breadcrumbs.twig';
+import schema from './page-title.component.yml';
+import docs from './page-title.docs.js';
+import template from './page-title.twig';
+
+const widthControls = createContainerWidthControls({
+  componentName: 'Page Title',
+  defaultWidth: schema.props.properties.page_title__width.default,
+});
+const themeControls = createContainerThemeControls({
+  componentName: 'Page Title',
+});
+const {
+  page_title__layout,
+  page_title__alignment,
+  page_title__media_alignment,
+  ...fixture
+} = argsFromSchema(schema.props);
+const actions = [
+  { content: 'Browse titles', url: '/collections/film/titles' },
+  { content: 'Plan a visit', url: '/visit' },
+];
+const breadcrumbsItems = [
+  { text: 'Home', url: '/' },
+  { text: 'Collections', url: '/collections' },
+  { text: 'Explore the film collection' },
+];
+const mediaImage = {
+  ...argsFromSchema(imageSchema.props),
+  image__caption: 'A camera from the collection.',
+  image__credit: null,
+};
+
 export default {
-  title: 'Components/Headers/Page Title',
-  argTypes: {
-    pageTitleHeading: {
-      name: 'Heading',
-      type: 'string',
-    },
-    pageTitleSubHeading: {
-      name: 'Subheading',
-      type: 'string',
-    },
-    pageTitlePrimaryLinkLabel: {
-      name: 'Primary Link Label',
-      type: 'string',
-    },
-    pageTitleSecondaryLinkLabel: {
-      name: 'Secondary Link Label',
-      type: 'string',
-    },
-    pageTitleTertiaryLinkLabel: {
-      name: 'Tertiary Link Label',
-      type: 'string',
-    },
-    pageTitleOverline: {
-      name: 'Content',
-      type: 'string',
-    },
-    pageTitleShowMedia: {
-      name: 'Show Media',
-      type: 'boolean',
-    },
-    pageTitleMediaShowCaption: {
-      name: 'Show Media Caption',
-      type: 'boolean',
-      if: {
-        arg: 'pageTitleShowMedia',
-        truthy: true,
-      },
-    },
-    pageTitleMediaCaption: {
-      name: 'Media Caption',
-      type: 'string',
-      if: {
-        arg: 'pageTitleMediaShowCaption',
-        truthy: true,
-      },
-    },
-    pageTitleMediaShowCopyright: {
-      name: 'Show Media Copyright',
-      type: 'boolean',
-      if: {
-        arg: 'pageTitleShowMedia',
-        truthy: true,
-      },
-    },
-    pageTitleMediaCopyright: {
-      name: 'Media Copyright',
-      type: 'string',
-      if: {
-        arg: 'pageTitleMediaShowCopyright',
-        truthy: true,
-      },
-    },
-    backgroundColor: {
-      name: 'Background Color',
-      control: {
-        type: 'boolean',
-      },
-      defaultValue: false,
-    },
-    spacing: {
-      name: 'Container Spacing',
-      control: { type: 'select' },
-      options: {
-        '0x Spacing': 'no-spacing',
-        '1x Spacing': '',
-        '2x Spacing': 'two-spacing',
-        '3x Spacing': 'three-spacing',
-      },
-      table: {
-        category: 'Container Controls',
-      },
-    },
-    layout: {
-      name: 'Container Layout',
-      control: { type: 'select' },
-      options: {
-        Stacked: 'stacked',
-        Inline: 'inline',
-      },
-      table: {
-        category: 'Container Controls',
-      },
+  title: 'Components/Page Title',
+  tags: ['autodocs'],
+  parameters: {
+    docs,
+    percy: {
+      additionalSnapshots: [
+        {
+          name: 'Components/Page Title: With Breadcrumbs',
+          args: {
+            showBreadcrumbs: true,
+            showOverline: false,
+            showSubheading: false,
+            showPrimaryCta: false,
+          },
+        },
+        {
+          name: 'Components/Page Title: With Media',
+          args: {
+            showMedia: true,
+            showOverline: false,
+            showPrimaryCta: false,
+            themeVariation: 'dark',
+          },
+        },
+      ],
     },
   },
+  render: renderTwig(
+    ({
+      width,
+      theme,
+      themeVariation,
+      showOverline,
+      showBreadcrumbs,
+      showSubheading,
+      showMedia,
+      showPrimaryCta,
+      showSecondaryCta,
+      ...args
+    }) =>
+      template({
+        ...fixture,
+        ...args,
+        page_title__width: width,
+        page_title__theme: theme,
+        page_title__theme__variation: themeVariation,
+        page_title__show_background: true,
+        page_title__overline: showOverline ? 'Collections' : null,
+        page_title__overline__url: showOverline ? '/collections' : null,
+        page_title__subheading: showSubheading
+          ? showMedia
+            ? 'Discover how recording technology has changed.'
+            : 'Find films, recordings, and production materials.'
+          : null,
+        page_title__description_content: showMedia
+          ? '<p>The collection includes equipment from the first century of filmmaking.</p>'
+          : null,
+        page_title__ctas: showPrimaryCta
+          ? actions.slice(0, showSecondaryCta ? 2 : 1)
+          : [],
+        page_title__breadcrumbs_content: showBreadcrumbs
+          ? breadcrumbs({ breadcrumbs__items: breadcrumbsItems })
+          : null,
+        page_title__media_content: showMedia ? image(mediaImage) : null,
+      }),
+  ),
   args: {
-    pageTitleHeading: pageTitleData.page_title__heading.data,
-    pageTitleSubHeading: pageTitleData.page_title__subheading.data,
-    pageTitlePrimaryLinkLabel: '',
-    pageTitleSecondaryLinkLabel: '',
-    pageTitleTertiaryLinkLabel: '',
-    pageTitleOverline: pageTitleData.page_title__overline.data,
-    pageTitleShowMedia: false,
-    pageTitleMediaShowCaption: false,
-    pageTitleMediaCaption: pageTitleData.page_title__media__caption.data,
-    pageTitleMediaShowCopyright: false,
-    pageTitleMediaCopyright: pageTitleData.page_title__media__copyright.data,
-    backgroundColor: false,
-    spacing: 'two-spacing',
-    layout: 'stacked',
+    ...widthControls.args,
+    ...themeControls.args,
+    page_title__layout,
+    page_title__alignment,
+    page_title__media_alignment,
+    showOverline: true,
+    showBreadcrumbs: false,
+    showSubheading: true,
+    showMedia: false,
+    showPrimaryCta: true,
+    showSecondaryCta: true,
+  },
+  argTypes: {
+    ...widthControls.argTypes,
+    ...themeControls.argTypes,
+    page_title__layout: {
+      name: 'Page Title Layout',
+      control: {
+        type: 'select',
+        labels: { inline: 'Inline', stacked: 'Stacked' },
+      },
+      options: ['inline', 'stacked'],
+      if: { arg: 'showMedia', truthy: true },
+      table: { category: 'Appearance' },
+    },
+    page_title__alignment: {
+      name: 'Page Title Alignment',
+      control: {
+        type: 'select',
+        labels: { left: 'Left', center: 'Center', right: 'Right' },
+      },
+      options: ['left', 'center', 'right'],
+      table: { category: 'Appearance' },
+    },
+    page_title__media_alignment: {
+      name: 'Media Alignment',
+      description: 'Positions the image beside the copy in the inline layout.',
+      control: { type: 'select', labels: { left: 'Left', right: 'Right' } },
+      options: ['left', 'right'],
+      if: { arg: 'showMedia', truthy: true },
+      table: { category: 'Appearance' },
+    },
+    showOverline: {
+      name: 'Show Overline',
+      control: 'boolean',
+      table: { category: 'Content' },
+    },
+    showBreadcrumbs: {
+      name: 'Show Breadcrumbs',
+      control: 'boolean',
+      table: { category: 'Content' },
+    },
+    showSubheading: {
+      name: 'Show Subheading',
+      control: 'boolean',
+      table: { category: 'Content' },
+    },
+    showMedia: {
+      name: 'Show Media',
+      control: 'boolean',
+      table: { category: 'Content' },
+    },
+    showPrimaryCta: {
+      name: 'Show Primary CTA',
+      control: 'boolean',
+      table: { category: 'Content' },
+    },
+    showSecondaryCta: {
+      name: 'Show Secondary CTA',
+      control: 'boolean',
+      if: { arg: 'showPrimaryCta', truthy: true },
+      table: { category: 'Content' },
+    },
   },
 };
 
-export const pageTitle = ({
-  pageTitleHeading,
-  pageTitleSubHeading,
-  pageTitlePrimaryLinkLabel,
-  pageTitleSecondaryLinkLabel,
-  pageTitleTertiaryLinkLabel,
-  pageTitleOverline,
-  pageTitleShowMedia,
-  pageTitleMediaShowCaption,
-  pageTitleMediaCaption,
-  pageTitleMediaShowCopyright,
-  pageTitleMediaCopyright,
-  backgroundColor,
-  spacing,
-  layout,
-}) => {
-  const mediaProps = pageTitleShowMedia
-    ? {
-        ...imageData.responsive_images['3x2'],
-      }
-    : {};
-
-  return pageTitleTwig({
-    ...mediaProps,
-    page_title__heading: pageTitleHeading,
-    page_title__subheading: pageTitleSubHeading,
-    page_title__link_primary__label: pageTitlePrimaryLinkLabel,
-    page_title__link_primary__url: '#',
-    page_title__link_secondary__label: pageTitleSecondaryLinkLabel,
-    page_title__link_secondary__url: '#',
-    page_title__link_tertiary__label: pageTitleTertiaryLinkLabel,
-    page_title__link_tertiary__url: '#',
-    page_title__overline: pageTitleOverline,
-    page_title__show_media: pageTitleShowMedia,
-    page_title__media__show_caption: pageTitleMediaShowCaption,
-    page_title__media__caption: pageTitleMediaCaption,
-    page_title__media__show_copyright: pageTitleMediaShowCopyright,
-    page_title__media__copyright: pageTitleMediaCopyright,
-    page_title__bg_color: backgroundColor,
-    page_title__container__modifiers: spacing ? [spacing] : [],
-    page_title__layout: layout,
-  });
-};
+export const PageTitle = {};

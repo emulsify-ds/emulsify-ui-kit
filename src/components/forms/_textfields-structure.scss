@@ -1,0 +1,89 @@
+@use '../../base' as *;
+
+@include structure {
+  :where(.form-item):not(:where(.form-fieldset, fieldset.form-wrapper)) {
+    min-inline-size: 0;
+    margin-block-end: space(16);
+  }
+
+  :where(.form-item__label, .form-item > label) {
+    display: block;
+    margin-block-end: space(4);
+    overflow-wrap: anywhere;
+  }
+
+  :where(.form-item > label.option) {
+    margin: 0;
+  }
+
+  :where(
+    .form-item__textfield:not([type]),
+    .form-item__textfield:is(
+      [type='text'],
+      [type='email'],
+      [type='password'],
+      [type='search'],
+      [type='number'],
+      [type='url'],
+      [type='tel']
+    ),
+    .form-text,
+    .form-email,
+    .form-number,
+    .form-search,
+    .form-tel,
+    .form-url,
+    .form-item textarea
+  ) {
+    @include form-control-structure;
+
+    min-block-size: target-size(48);
+  }
+
+  :where(.form-item textarea) {
+    resize: vertical;
+    field-sizing: content;
+    min-block-size: space(96);
+    max-block-size: calc(3 * space(120));
+  }
+
+  :where(.form-item__description, .form-item .description) {
+    margin-block: space(4);
+    overflow-wrap: anywhere;
+  }
+
+  :where(.form-item--error-message) {
+    --icon-size: #{space(20)};
+
+    display: flex;
+    gap: space(8);
+    align-items: flex-start;
+    margin-block: space(8);
+    padding-block: space(4);
+    padding-inline-start: space(8);
+    border-inline-start: var(--bw-md) solid currentColor;
+    overflow-wrap: anywhere;
+
+    > .icon {
+      margin-block-start: space(2);
+    }
+  }
+
+  :where(.form-item--warning-message) {
+    margin-block: space(8);
+    padding: space(8) space(12);
+    border-inline-start: var(--bw-md) solid currentColor;
+    overflow-wrap: anywhere;
+  }
+
+  :where(.forms__required) {
+    padding-inline: space(4);
+    border: var(--bw-sm) solid currentColor;
+  }
+
+  :where(label.form-required, legend.form-required):has(
+      .forms__required
+    )::after {
+    display: none;
+  }
+}

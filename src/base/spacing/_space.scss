@@ -1,0 +1,15 @@
+@use 'sass:map';
+@use 'sass:math';
+@use '../tokens/maps' as *;
+
+@function space($px) {
+  @if not map.has-key($spacings, $px) {
+    @error 'Unknown spacing "#{$px}". Available steps: #{map.keys($spacings)}.';
+  }
+
+  @return var(--space-#{$px}, map.get($spacings, $px));
+}
+
+@function target-size($px) {
+  @return max($px * 1px, math.div($px, 16) * 1rem);
+}

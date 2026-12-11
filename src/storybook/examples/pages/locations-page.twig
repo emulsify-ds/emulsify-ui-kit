@@ -1,0 +1,105 @@
+{# Four photographs connected by a sticky bar of section links. #}
+{% import '@base/_themes.twig' as themes %}
+{% set image_credit = 'Earth Science and Remote Sensing Unit, NASA Johnson Space Center' %}
+{% set locations = [
+  {
+    id: 'mount-st-helens',
+    title: 'Mount St. Helens',
+    text: '<p>The horseshoe-shaped crater opens north toward the valley. Light gray volcanic deposits trace the route of the blast down the mountain.</p>',
+    alt: 'A horseshoe-shaped volcanic crater above a pale, sparsely forested valley',
+    height: 1067,
+  },
+  {
+    id: 'coatepeque',
+    title: 'Lake Coatepeque',
+    text: '<p>The lake occupies a caldera in western El Salvador. Its steep rim separates the dark water from a patchwork of farms and settlements.</p>',
+    alt: 'A dark blue crater lake surrounded by towns and small fields',
+    height: 1116,
+  },
+  {
+    id: 'patagonia',
+    title: 'Patagonia Ice Field',
+    text: '<p>Glaciers flow out of the Southern Patagonia Ice Field into valleys on both sides of the Andes. Bright ice from the high plateau gives way to dark ridges and glacial lakes below.</p>',
+    alt: 'White glaciers extending from an ice field between dark mountain ridges',
+    height: 1065,
+  },
+  {
+    id: 'namib-dunes',
+    title: 'Namib Sand Sea',
+    text: '<p>Long dunes run in nearly parallel lines across Namibia’s coastal desert. Low-angle sunlight catches one side of each ridge and casts the other into shadow.</p>',
+    alt: 'Long parallel ridges of orange sand crossed by dark dune shadows',
+    height: 1065,
+  },
+] %}
+{% set jump_items = [] %}
+{% for location in locations %}
+  {% set jump_items = jump_items|merge([{ title: location.title, url: '#section-' ~ location.id }]) %}
+{% endfor %}
+
+{% set page %}
+  {{ include('@examples/examples/pages/_page-header.twig', {}, with_context: false) }}
+  {% set locations_page__main_attributes = { id: 'main-content', tabindex: '-1' } %}
+  <main {{ add_attributes(locations_page__main_attributes) }}>
+    {{ include('emulsify-ui-kit:hero', {
+      hero__id: 'landscapes-introduction',
+      hero__heading: 'Landscapes from orbit',
+      hero__heading_level: 1,
+      hero__text: 'Explore four places photographed from the International Space Station. Look for the marks left by ice, wind, and volcanic eruptions.',
+      hero__width: 'wide',
+      hero__theme: 'blue-plate' in themes.names()|split(' ') ? 'blue-plate' : null,
+      hero__theme__variation: themeVariation|default('light'),
+      hero__image: {
+        src: 'assets/images/example/gallery/caribbean.webp',
+        alt: 'Turquoise Caribbean waters and islands seen through the space station’s cupola',
+        width: 1600,
+        height: 1067,
+        credit: image_credit,
+      },
+    }, with_context: false) }}
+
+    {{ include('emulsify-ui-kit:jump-menu', {
+      jump_menu__id: 'locations-contents',
+      jump_menu__layout: 'bar',
+      jump_menu__targets: 'sections',
+      jump_menu__items: jump_items,
+      jump_menu__heading: 'On this page',
+      jump_menu__width: 'wide',
+    }, with_context: false) }}
+
+    {% for location in locations %}
+      {{ include('emulsify-ui-kit:text-with-media', {
+        text_with_media__id: location.id,
+        text_with_media__heading: location.title,
+        text_with_media__heading_level: 2,
+        text_with_media__text: location.text,
+        text_with_media__width: 'wide',
+        text_with_media__spacing: 'two',
+        text_with_media__media_alignment: loop.index is odd ? 'left' : 'right',
+        text_with_media__attributes: { 'data-jump-menu-label': location.title, tabindex: '-1' },
+        text_with_media__image: {
+          src: 'assets/images/example/gallery/' ~ location.id ~ '.webp',
+          alt: location.alt,
+          width: 1600,
+          height: location.height,
+          credit: image_credit,
+        },
+      }, with_context: false) }}
+    {% endfor %}
+
+    {{ include('emulsify-ui-kit:callout', {
+      callout__heading: 'Get in touch',
+      callout__text: 'Ask us about an image or bring a group to explore the museum’s photograph collection.',
+      callout__width: 'wide',
+      callout__ctas: [{ content: 'Email the museum', url: 'mailto:visits@example.org' }],
+    }, with_context: false) }}
+  </main>
+  {{ include('@examples/examples/pages/_page-footer.twig', {}, with_context: false) }}
+{% endset %}
+
+{{ include('@layout/container/container.twig', {
+  container__width: 'full',
+  container__spacing: 'none',
+  container__theme__variation: themeVariation|default('light'),
+  container__show_background: true,
+  container__content: page,
+}, with_context: false) }}

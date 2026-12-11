@@ -1,0 +1,43 @@
+{% set token_reference__attributes = { class: ['sb-token-story', 'sb-token-reference'] } %}
+{% set token_reference__filter_attributes = { class: ['sb-token-reference__filter'] } %}
+{% set token_reference__list_attributes = { class: ['sb-token-grid'], role: 'list' } %}
+<section {{ add_attributes(token_reference__attributes) }}>
+  <h1>Token Reference</h1>
+  <label for="token-reference-filter">Filter by token name, tier, or component</label>
+  <input id="token-reference-filter" type="search" {{ add_attributes(token_reference__filter_attributes) }}>
+  <p id="token-reference-status" role="status">{{ rows|length }} tokens</p>
+
+  <ul {{ add_attributes(token_reference__list_attributes) }}>
+    {% for row in rows %}
+      {% set token_reference__card_attributes = {
+        class: ['sb-token-card'],
+        'data-token-keywords': row.keywords,
+      } %}
+      <li {{ add_attributes(token_reference__card_attributes) }}>
+        {% include '../../util/_copy-usage.twig' with { label: row.name, usage: row.usage } only %}
+        <strong>{{ row.tier|capitalize }}</strong>
+        <p>{{ row.description|e }}</p>
+        {% if row.values %}
+          <dl>
+            {% for theme in row.values %}
+              <dt>{{ theme.label|e }}</dt>
+              <dd>Light <code>{{ theme.light|e }}</code></dd>
+              <dd>Dark <code>{{ theme.dark|e }}</code></dd>
+            {% endfor %}
+          </dl>
+        {% elseif row.fallbacks %}
+          <ul>
+            {% for fallback in row.fallbacks %}
+              <li><code>{{ fallback|e }}</code></li>
+            {% endfor %}
+          </ul>
+        {% elseif row.value is defined %}
+          <code>{{ row.value|e }}</code>
+        {% endif %}
+        {% if row.components|length %}
+          <p>Used by {{ row.components|join(', ')|e }}.</p>
+        {% endif %}
+      </li>
+    {% endfor %}
+  </ul>
+</section>

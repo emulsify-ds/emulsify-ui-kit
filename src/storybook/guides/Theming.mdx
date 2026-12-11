@@ -1,0 +1,92 @@
+import { TwigStory } from '@emulsify/core/storybook';
+import { Meta, Unstyled } from '@storybook/addon-docs/blocks';
+import tokens from '../../base/tokens/tokens.json';
+import '../../components/offcanvas/offcanvas.js';
+import layersPreview from './layers-preview.twig';
+
+<Meta title="Guides/Theming" />
+
+# Theming
+
+Base supplies shared spacing, type, and color tokens. Load its compiled stylesheet in the theme and use semantic roles such as `--clr-body`, `--clr-background`, and `--clr-focus`. A component inherits the roles at its location.
+
+## Choose a built-in theme
+
+Base uses Cast Iron light on the page root, with a white surface. Set `data-component-theme="cast-iron dark"` on a containing element for the dark variation. Use Sea Salt (`sea-salt`) for a quieter blue section and Blue Plate (`blue-plate`) for a feature with a soft blue surface in light mode or deep blue in dark mode. Pilot Light (`pilot-light`) pairs a warm cream surface with orange accents in light and a navy surface with orange text in dark. Each theme supplies light and dark variations.
+
+Section components can set a theme and variation through props. Omit both props to inherit the theme. Enable the section's background prop to paint the active background role. Set `container__texture` to add a decorative mask tinted with `--clr-texture`.
+
+The dark variation changes the same role properties that the light variation uses. A component should use the role for its text, links, outlines, and background in both variations. Use the theme and theme variation controls in Appearance to preview a component in a different color scheme.
+
+Base generates `--clr-scheme` from each theme's variation. Surfaces that paint the theme background apply `color-scheme: var(--clr-scheme)` so native controls and scrollbars match. A transparent theme wrapper inherits its ancestor's scheme.
+
+## Preview a brand
+
+Use the **Brand** toolbar to apply Basil or Plum across the preview while you switch themes and variations. Basil uses a green and gold palette with more space, square corners, and serif headings. Plum uses a purple and teal palette with tighter spacing and rounder corners. Select **Emulsify** to return to the default palette, typography, spacing, and shape. [Preview Basil](?path=/story/examples-home--home&globals=brand:basil) · [Preview Plum](?path=/story/examples-home--home&globals=brand:plum)
+
+A project can use its own theme file to set kit tokens and documented hooks. Validate its contrast with `npm run tokens:check -- --theme <file>` and register it with Storybook to preview the brand. [Theme file format and setup](https://github.com/emulsify-ds/emulsify-ui-kit/blob/main/docs/styling.md#theme-files)
+
+## Use layers and fields
+
+Use `--clr-background` for the page or section. Use `layer-surface` for a raised surface such as a card or dialog and `--clr-field` for an input's fill. At the theme boundary, `--clr-layer` and `--clr-field` start at `--clr-layer-1` and `--clr-field-1`. The mixin paints the current layer and gives its contents the second layer and field roles. Further nesting stays at step 2. A new theme starts at step 1.
+
+Use `--clr-body` and `--clr-heading` for text. Keep an edge such as a `--clr-border` border on a control or surface that needs a visible boundary.
+
+```scss
+.contact-card {
+  @include layer-surface;
+  border: var(--bw-sm) solid var(--clr-border);
+}
+```
+
+Open a theme variation to compare a Teaser card, a text field, and an Offcanvas dialog on its background and inside a contained Container.
+
+<Unstyled>
+  <TwigStory
+    template={layersPreview}
+    args={{ themes: Object.entries(tokens.themes).map(([name, { label }]) => ({ name, label })) }}
+  />
+</Unstyled>
+
+## Add a named theme
+
+Add the theme's light and dark role groups to `src/tokens/brand.tokens.json` and include its name in `$extensions["org.emulsify"].themes`. Run `npm run tokens:build` to generate the selectors, Storybook choices, and schema enums. Set `defaultTheme` in the same extension to change which theme bare `light` and `dark` wrappers use.
+
+Use a name-qualified selector to adjust roles locally in a consuming theme.
+
+```css
+[data-component-theme~='studio'][data-component-theme~='light'] {
+  --clr-link: var(--studio-link-light);
+  --clr-link-hover: var(--studio-link-hover-light);
+  --clr-layer-1: var(--studio-layer-1-light);
+  --clr-layer-2: var(--studio-layer-2-light);
+  --clr-field-1: var(--studio-field-1-light);
+  --clr-field-2: var(--studio-field-2-light);
+}
+
+[data-component-theme~='studio'][data-component-theme~='dark'] {
+  --clr-link: var(--studio-link-dark);
+  --clr-link-hover: var(--studio-link-hover-dark);
+  --clr-layer-1: var(--studio-layer-1-dark);
+  --clr-layer-2: var(--studio-layer-2-dark);
+  --clr-field-1: var(--studio-field-1-dark);
+  --clr-field-2: var(--studio-field-2-dark);
+}
+```
+
+Define the `--studio-*` values in your theme's tokens. Set `data-component-theme="studio dark"` on the containing element and let the component inherit. Run `npm run tokens:check` to verify contrast in the generated theme variations. Review local overrides and textured surfaces in Storybook.
+
+## Override one component
+
+Open the component’s Docs page and find **Styling API** at the end of Theming. It lists the available classes, modifiers, data attributes, and custom properties with their defaults. Use a documented custom property on a wrapper to scope an override to that instance.
+
+```css
+.newsletter-actions {
+  --cta-background-color: var(--clr-body);
+  --cta-color: var(--clr-background);
+  --cta-background-color-hover: var(--clr-link);
+  --cta-color-hover: var(--clr-background);
+}
+```
+
+Override palette steps on `:root` to rebrand all roles that reference them. Use **Base → Token Reference** to find values and component usage. Use the installed-theme setup to rebuild an overlay in a consumer. [Token build instructions](https://github.com/emulsify-ds/emulsify-ui-kit#rebuild-tokens-in-an-installed-theme)

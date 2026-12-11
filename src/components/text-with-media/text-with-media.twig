@@ -1,0 +1,153 @@
+{#
+ # Pairs a section heading and formatted copy with an image, video, or composed media.
+ #
+ # Props:
+ # - text_with_media__overline: Short label displayed above the heading.
+ # - text_with_media__heading: Markup, not formatted. Pass a render array or sanitized markup marked safe; plain strings are escaped.
+ # - text_with_media__heading_level: Semantic heading level within the page outline.
+ # - text_with_media__text: Markup, not formatted. Pass a render array or sanitized markup marked safe; plain strings are escaped.
+ # - text_with_media__ctas: Up to two links with labels and optional decorative icons.
+ # - text_with_media__media_alignment: Side of the media on wider containers.
+ # - text_with_media__focus: Use equal proportions or give the media or text more width.
+ # - text_with_media__display: Arrange the copy beside the media, wrap the copy around it, or give the copy a spotlight panel.
+ # - text_with_media__media_type: Select an image or a video when the media slot is empty.
+ # - text_with_media__image: Image data forwarded to Image.
+ # - text_with_media__video: Video data forwarded to Video.
+ # - text_with_media__width: Width of the section container.
+ # - text_with_media__theme: Named theme such as cast-iron, sea-salt, blue-plate, or pilot-light. Omit both theme props to inherit the surrounding theme.
+ # - text_with_media__theme__variation: Color variation for the section theme.
+ # - text_with_media__show_background: Paint the active theme's background on the section.
+ # - text_with_media__spacing: Vertical padding option from the shared container.
+ # - text_with_media__id: Stable page-unique suffix for the section anchor.
+ # - text_with_media__container__modifiers: BEM modifiers applied to the shared container.
+ # - text_with_media__blockname: Parent BEM block name for the component wrapper.
+ # - text_with_media__modifiers: BEM modifiers for the component wrapper.
+ # - text_with_media__additional_classes: Extra class names for the component wrapper.
+ # - text_with_media__base_class: Optional BEM base class for the component.
+ # - text_with_media__attributes: Additional HTML attributes for the outer container.
+ #
+ # Slots:
+ # - text_with_media__media_content: Rendered media to use in place of the generated image or video. Not formatted.
+ #}
+{% set text_with_media__base_class = text_with_media__base_class|default('text-with-media') %}
+{% set video = text_with_media__video|default({}) %}
+{% set image = text_with_media__image|default({}) %}
+{% set text_with_media__attributes = text_with_media__attributes|default([]) %}
+{% set text_with_media__heading_level = text_with_media__heading_level in [2, 3, 4, 5, 6, '2', '3', '4', '5', '6'] ? text_with_media__heading_level : 2 %}
+{% set text_with_media__media_type = text_with_media__media_type == 'video' ? 'video' : 'image' %}
+{% set image_src = image.src|default('')|trim %}
+{% set image_alt = image.alt|default('') %}
+{% set image_decorative = image.decorative is same as(true) %}
+
+{% set media %}
+  {% block text_with_media__media_content %}
+    {% if text_with_media__media_content is not empty %}
+      {{ text_with_media__media_content }}
+    {% elseif text_with_media__media_type == 'video' %}
+      {{ include('emulsify-ui-kit:video', {
+        video__type: video.type|default('html5'),
+        video__title: video.title|default('')|trim|default('Video player'),
+        video__sources: video.sources|default([]),
+        video__tracks: video.tracks|default([]),
+        video__poster: video.poster|default(null),
+        video__embed_url: video.embed_url|default(null),
+        video__aspect_ratio: video.aspect_ratio|default('16:9'),
+        video__autoplay: video.autoplay is same as(true),
+        video__loop: video.loop is same as(true),
+        video__caption: video.caption|default(null),
+        video__credit: video.credit|default(null),
+        video__unsupported_text: video.unsupported_text|default('Your browser does not support HTML video.'),
+        video__play_label: video.play_label|default('Play video'),
+        video__pause_label: video.pause_label|default('Pause video'),
+      }, with_context: false) }}
+    {% elseif image_src is not empty and (image_decorative or image_alt|trim is not empty) %}
+      {{ include('emulsify-ui-kit:image', {
+        image__src: image_src,
+        image__alt: image_alt,
+        image__decorative: image_decorative,
+        image__srcset: image.srcset,
+        image__sizes: image.sizes,
+        image__width: image.width,
+        image__height: image.height,
+        image__fetchpriority: image.fetchpriority,
+        image__caption: image.caption,
+        image__credit: image.credit,
+      }, with_context: false) }}
+    {% endif %}
+  {% endblock %}
+{% endset %}
+
+{% set actions %}
+  {% for action in text_with_media__ctas|default([])|slice(0, 2) %}
+    {% if action.content|default('')|trim and action.url|default('')|trim %}
+      {{ include('emulsify-ui-kit:cta', {
+        cta__text: action.content,
+        cta__url: action.url,
+        cta__icon: action.icon,
+        cta__icon_position: action.icon_position,
+        cta__modifiers: loop.first ? ['primary'] : ['secondary'],
+      }, with_context: false) }}
+    {% endif %}
+  {% endfor %}
+{% endset %}
+
+{% set content %}
+  {% set text_with_media__inner_attributes = {
+    class: bem(text_with_media__base_class, text_with_media__modifiers, text_with_media__blockname, text_with_media__additional_classes|default([])|merge(text_with_media__blockname ? [text_with_media__base_class] : [])),
+    'data-component-display': text_with_media__display in ['text-wrap', 'spotlight'] ? text_with_media__display : 'side-by-side',
+    'data-media-type': text_with_media__media_type,
+    'data-media-alignment': text_with_media__media_alignment == 'right' ? 'right' : 'left',
+    'data-component-focus': text_with_media__focus in ['media', 'text'] ? text_with_media__focus : 'equal',
+  } %}
+  <div {{ add_attributes(text_with_media__inner_attributes) }}>
+    {% if text_with_media__heading is not empty or text_with_media__overline is not empty %}
+      {% set text_with_media__header_attributes = { class: bem('header', [], text_with_media__base_class) } %}
+      <div {{ add_attributes(text_with_media__header_attributes) }}>
+        {% if text_with_media__overline is not empty %}
+          {% set text_with_media__overline_attributes = { class: bem('overline', [], text_with_media__base_class) } %}
+          <div {{ add_attributes(text_with_media__overline_attributes) }}>{{ text_with_media__overline }}</div>
+        {% endif %}
+        {% if text_with_media__heading is not empty %}
+          {{ include('emulsify-ui-kit:heading', {
+            heading__content: text_with_media__heading,
+            heading__level: text_with_media__heading_level,
+            heading__blockname: text_with_media__base_class,
+            heading__modifiers: ['h2'],
+          }, with_context: false) }}
+        {% endif %}
+      </div>
+    {% endif %}
+    {% if media|trim is not empty %}
+      {% set text_with_media__media_attributes = { class: bem('media', [], text_with_media__base_class) } %}
+      <div {{ add_attributes(text_with_media__media_attributes) }}>{{ media }}</div>
+    {% endif %}
+    {% if text_with_media__text is not empty or actions|trim is not empty %}
+      {% set text_with_media__body_attributes = { class: bem('body', [], text_with_media__base_class) } %}
+      <div {{ add_attributes(text_with_media__body_attributes) }}>
+        {% if text_with_media__text is not empty %}
+          {{ include('@components/text/_text.twig', {
+            text__element: 'div',
+            text__content: text_with_media__text,
+            text__blockname: text_with_media__base_class,
+          }, with_context: false) }}
+        {% endif %}
+        {% if actions|trim is not empty %}
+          {% set text_with_media__actions_attributes = { class: bem('actions', [], text_with_media__base_class) } %}
+          <div {{ add_attributes(text_with_media__actions_attributes) }}>{{ actions }}</div>
+        {% endif %}
+      </div>
+    {% endif %}
+  </div>
+{% endset %}
+
+{{ include('@layout/container/container.twig', {
+  container__attributes: text_with_media__attributes,
+  container__width: text_with_media__width,
+  container__theme: text_with_media__theme,
+  container__theme__variation: text_with_media__theme__variation,
+  container__show_background: text_with_media__show_background,
+  container__spacing: text_with_media__spacing,
+  container__id: text_with_media__id,
+  container__modifiers: text_with_media__container__modifiers,
+  container__content: content,
+}, with_context: false) }}

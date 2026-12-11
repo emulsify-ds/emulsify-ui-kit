@@ -1,0 +1,69 @@
+{# A museum workshop with an image, practical details and registration. #}
+{% set event_image %}
+  {{ include('emulsify-ui-kit:image', {
+    image__src: 'assets/images/example/gallery/aurora.webp',
+    image__srcset: 'assets/images/example/gallery/aurora-thumb.webp 600w, assets/images/example/gallery/aurora.webp 1600w',
+    image__sizes: '(max-width: 72rem) 92vw, 72rem',
+    image__alt: 'Green and purple aurora above the curved horizon and scattered city lights',
+    image__width: 1600,
+    image__height: 1067,
+    image__caption: 'An aurora seen from the International Space Station above Central Asia.',
+    image__credit: 'Earth Science and Remote Sensing Unit, NASA Johnson Space Center',
+  }, with_context: false) }}
+{% endset %}
+{% set event_text %}
+  <p>See how auroras look from orbit. Inside the planetarium, a museum educator will use astronaut photographs to show where auroras form and why they change color.</p>
+  <p>After the projection, compare two images from the museum’s collection and sketch what you see. Materials are provided. The workshop is designed for visitors ages 12 and up.</p>
+{% endset %}
+
+{% set page %}
+  {{ include('@examples/examples/pages/_page-header.twig', {}, with_context: false) }}
+  {% set example__main_attributes = { id: "main-content", tabindex: "-1" } %}
+  <main {{ add_attributes(example__main_attributes) }}>
+    {{ include('emulsify-ui-kit:page-title', {
+      page_title__overline: 'In-person workshop',
+      page_title__heading: 'Northern lights after hours',
+      page_title__subheading: 'Follow the colors of an aurora from the ground to the International Space Station.',
+      page_title__width: 'content',
+      page_title__spacing: 'one',
+    }, with_context: false) }}
+    {{ include('@layout/container/container.twig', {
+      container__width: 'content',
+      container__spacing: 'none-top',
+      container__content: event_image,
+    }, with_context: false) }}
+    {{ include('emulsify-ui-kit:detail-list', {
+      detail_list__width: 'content',
+      detail_list__spacing: 'none',
+      detail_list__attributes: { 'aria-label': 'Event details' },
+      detail_list__items: [
+        { label: 'Date', values: ['Saturday, March 20, 2027'], icon: 'calendar' },
+        { label: 'Time', values: ['6:30–8:00 p.m.'], icon: 'clock' },
+        { label: 'Place', values: ['Planetarium, Earth From Orbit Museum'], icon: 'location' },
+      ],
+    }, with_context: false) }}
+    {{ include('emulsify-ui-kit:text', {
+      text__heading: 'What to expect',
+      text__content: event_text,
+      text__width: 'content',
+      text__spacing: 'one',
+    }, with_context: false) }}
+    {{ include('emulsify-ui-kit:callout', {
+      callout__heading: 'Reserve your seat',
+      callout__text: 'The workshop is free with advance registration. Space is limited to 24 visitors.',
+      callout__width: 'content',
+      callout__spacing: 'none-top',
+      callout__ctas: [
+        { content: 'Register for the workshop', url: '/events/northern-lights-after-hours/register' },
+      ],
+    }, with_context: false) }}
+  </main>
+  {{ include('@examples/examples/pages/_page-footer.twig', {}, with_context: false) }}
+{% endset %}
+{{ include('@layout/container/container.twig', {
+  container__width: 'full',
+  container__spacing: 'none',
+  container__theme__variation: themeVariation|default('light'),
+  container__show_background: true,
+  container__content: page,
+}, with_context: false) }}

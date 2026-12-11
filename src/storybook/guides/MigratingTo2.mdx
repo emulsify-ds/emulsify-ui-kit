@@ -1,0 +1,16 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+
+<Meta title="Guides/Migrating to 2.0" />
+
+# Migrating to 2.0
+
+Use Node.js 24.13.0 or later and Emulsify CLI 2.5.1 or later. Review the migration guide before upgrading a theme. It maps tokens, layout values, component names, and inputs from 1.x. [2.0 migration guide](https://github.com/emulsify-ds/emulsify-ui-kit/blob/main/docs/migration-2.0.md)
+
+- Move shared source imports from `src/foundation` to `src/base` and Twig paths from `@foundation` to `@base`. Load the Base stylesheet and replace the former token names with the new roles and spacing API.
+- Update breakpoint names and choose container queries or explicit viewport queries. Map container and grid width, spacing, and layout settings to the 2.0 vocabulary.
+- Replace Button and Link components with CTA or a plain text link. Use Callout for the former Call to Action section and Teaser for Card. See the migration guide for the remaining renames and prop and slot mappings.
+- Explore the new Hero, Teaser, Detail List, Resource List, and Aside docs. Use the labelled controls to preview display options and the Form Inputs stories to browse individual fields. Use the story ID table in the migration guide to update links. Use the shared component scaffold for your own additions.
+- Include component main templates by ID, such as `'emulsify-ui-kit:cta'` in the kit source. The installer rewrites the prefix to the project's machine name. Keep layout primitives and partials on their Twig paths.
+- Pass `attributes.toArray()` through `<block>__attributes` from the Drupal template. A section places these attributes on its outer container.
+- Resolve links to URL strings and translate label props in the integration. Look under Integration in each component's Docs tab for Drupal and WordPress examples.
+- Update behavior selectors to stable `js-` classes. Data attributes continue to carry values and state. Verify custom integrations and accessibility in the consuming Drupal theme.

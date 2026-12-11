@@ -1,0 +1,35 @@
+// emulsify-skin: The Emulsify UI Kit design for Heading. npm run skin:remove replaces this file with an empty one.
+
+@use '../../base' as *;
+@use '../../base/config';
+
+@include skin {
+  :where(.heading) {
+    color: var(--heading-color, var(--clr-heading));
+  }
+
+  @each $size in (h1, h2, h3, h4, h5) {
+    :where(.heading[data-heading-style='#{$size}']) {
+      @include typography($size);
+    }
+  }
+
+  :where(.heading[data-heading-style='h6']) {
+    @include h5;
+  }
+
+  :where(.heading[data-heading-style='display']) {
+    @include h1;
+
+    & {
+      font-size: font-size('display');
+    }
+  }
+
+  @if config.$layers {
+    // Normalize's type selector previously won over the Heading size.
+    h1:where(.heading) {
+      font-size: revert-layer;
+    }
+  }
+}

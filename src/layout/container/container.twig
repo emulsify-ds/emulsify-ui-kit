@@ -1,149 +1,175 @@
 {#
- # Available Variables:
- # - container__id
- # - container__modifiers: content, space, tight to control vertical padding.
- # - container__heading
- # - container__subheading
- # - container__link__url - (optional)
- # - container__link__content - (optional)
- # - container__show_link
- # - container__layout: 'inline' | 'stacked'
+ # Constrains section content and applies a theme and vertical spacing.
  #
- # Available blocks:
- # - container__content
- # - container__suffix
+ # Props:
+ # - container__element: Semantic HTML element for the outer wrapper.
+ # - container__id: Stable page-unique suffix for the section anchor.
+ # - container__width: Maximum inline size of the inner wrapper.
+ # - container__alignment: Horizontal placement of the inner wrapper.
+ # - container__theme: Named theme such as cast-iron, sea-salt, blue-plate, or pilot-light. Leaving both theme props unset inherits the surrounding theme.
+ # - container__theme__variation: Color variation for the chosen theme. A named theme defaults to light, and a variation alone uses the default theme.
+ # - container__show_background: Paint the active theme's background on the outer wrapper.
+ # - container__texture: Decorative pattern on the container's background surface.
+ # - container__spacing: Section padding multiplier. An edge variant applies that multiplier to the named edge, with normal padding on the opposite edge.
+ # - container__layout: Stack the introduction and content or lay them out side by side at the medium container breakpoint.
+ # - container__style: The contained style gives the inner wrapper a themed background and inset padding.
+ # - container__align_intro: Text alignment inside the introduction.
+ # - container__overline: Short lead-in above the heading.
+ # - container__heading: Markup, not formatted. Pass a render array or sanitized markup marked safe; plain strings are escaped.
+ # - container__heading_level: Level of the heading in the page outline.
+ # - container__subheading: Markup, not formatted. Pass a render array or sanitized markup marked safe; plain strings are escaped.
+ # - container__text: Markup, not formatted. Pass a render array or sanitized markup marked safe; plain strings are escaped.
+ # - container__link__url: Destination for the optional introduction link.
+ # - container__link__content: Descriptive label for the optional introduction link.
+ # - container__intro__position: Position of the introduction relative to the main content in reading order.
+ # - container__placeholder_text: Text displayed when the main content slot is empty.
+ # - container__blockname: Parent BEM block name for the wrapper class.
+ # - container__modifiers: BEM modifier names for the container.
+ # - container__additional_classes: Extra class names on the wrapper.
+ # - container__base_class: Optional BEM base class for the component.
+ # - container__attributes: Additional HTML attributes on the outer wrapper.
+ # - container__inner_modifiers: BEM modifier names for the inner wrapper.
+ # - container__inner__additional_classes: Extra class names on the inner wrapper.
+ # - container__inner__attributes: Additional HTML attributes on the inner wrapper.
+ # - container__heading__modifiers: BEM modifier names for the intro heading.
+ # - container__heading__additional_classes: Extra class names on the intro heading.
+ #
+ # Slots:
+ # - container__prefix: Content before the inner wrapper. Not formatted.
+ # - container__content: Main content inside the inner wrapper. Not formatted.
+ # - container__suffix: Content after the inner wrapper. Not formatted.
+ # - container__intro__link: Custom link markup inside the introduction. Not formatted.
  #}
+{% import '@base/_url.twig' as urls %}
+{% import '@base/_themes.twig' as themes %}
 
-{% set container__base_class = 'container' %}
-{% set container__element = container__element|default('div') %}
+{% set container__base_class = container__base_class|default('container') %}
+{% set wrapper_elements = ['div', 'section', 'article', 'aside', 'header', 'footer', 'main', 'nav'] %}
+{% set container__element = container__element in wrapper_elements ? container__element : 'div' %}
+{% set container__heading_level = container__heading_level in ['2', '3', '4', '5', '6', 2, 3, 4, 5, 6] ? container__heading_level : 2 %}
+
+{# Legacy field values can still be present in installed themes. #}
+{% set legacy_widths = {
+  'compressed': 'narrow',
+  'compact': 'narrow',
+  'standard': 'content',
+  'extended': 'wide',
+  'max': 'wide',
+  'page': 'full',
+} %}
+{% set container__width = container__width|default('content') %}
+{% set container__width = legacy_widths[container__width]|default(container__width) %}
+{% set container__width = container__width in ['narrow', 'content', 'wide', 'full'] ? container__width : 'content' %}
+
+{% set theme_tokens = container__theme|default('')|trim|split(' ') %}
+{% set theme_name = theme_tokens|first %}
+{% set theme_variation = theme_tokens|last %}
+{% if theme_name in ['standard', 'inverse'] %}
+  {% set theme_variation = theme_name == 'inverse' ? 'dark' : 'light' %}
+  {% set theme_name = themes.default() %}
+{% elseif theme_name in ['default', 'light', 'dark'] %}
+  {% set theme_name = themes.default() %}
+{% endif %}
+{% set theme_variation = container__theme__variation|default(theme_variation) %}
+
 {% set container__modifiers = container__modifiers|default([]) %}
-{% set container__inner_modifiers = container__inner_modifiers|default([]) %}
 {% set container__attributes = container__attributes|default([]) %}
-{% set container__additional_classes = container__additional_classes|default([]) %}
-{% set container__inner__attributes = container__inner__attributes|default([]) %}
-{% set container__component_width = container__component_width|default('content') %}
-{% set container__intro__after = container__intro__after|default(false) %}
-{% set container__inner__additional_classes = container__inner__additional_classes|default([]) %}
-{% set container__id = container__id|default('') %}
-
-{% if container__theme %}
-	{% set container__attributes = container__attributes|merge({
-    'data-component-theme': container__theme,
+{% if container__show_background is same as(true) or container__show_background is same as('true') %}
+  {% set container__modifiers = container__modifiers|merge(['with-bg']) %}
+  {% set container__attributes = container__attributes|merge({'data-component-bg': 'true'}) %}
+{% endif %}
+{% if theme_name or container__theme__variation %}
+  {% set theme_variation = theme_variation == 'dark' ? 'dark' : 'light' %}
+  {% set container__attributes = container__attributes|merge({
+    'data-component-theme': theme_name|default(themes.default()) ~ ' ' ~ theme_variation,
   }) %}
 {% endif %}
-
-{% if container__bg_color is defined
-  and container__bg_color is not same as(false)
-  and container__bg_color is not same as(null)
-  and container__bg_color is not empty
-  and container__bg_color|trim|lower not in ['default', 'default light'] %}
-	{% set container__modifiers = container__modifiers|merge(['with-bg']) %}
+{% if container__id is not empty and container__attributes.id is empty %}
+  {% set container__attributes = container__attributes|merge({'id': 'section-' ~ container__id}) %}
 {% endif %}
 
-{% if container__component_width %}
-	{% set container__attributes = container__attributes|merge({
-    'data-component-width': container__component_width,
-  }) %}
+{% set container__classes = container__attributes.class|default([]) %}
+{% if container__classes is not iterable %}
+  {% set container__classes = [container__classes] %}
 {% endif %}
-
-{% if container__show_bg_texture %}
-	{% set container__attributes = container__attributes|merge({
-    'data-texture-alignment': container__bg_texture,
-  }) %}
-{% endif %}
-
-{% if container__layout %}
-	{% set container__attributes = container__attributes|merge({
-    'data-component-layout': container__layout,
-  }) %}
-{% endif %}
+{% set container__classes = container__additional_classes|default([])|merge(container__classes)|merge(container__blockname ? [container__base_class] : [])|merge(['js-container']) %}
 
 {% set container__attributes = container__attributes|merge({
-  'class': bem(container__base_class, container__modifiers, container__blockname, container__additional_classes),
-  'data-component-alignment': container__component_alignment|default('center'),
+  'class': bem(container__base_class, container__modifiers, container__blockname, container__classes),
+  'data-component-width': container__width,
+  'data-component-alignment': container__alignment|default('center'),
   'data-align-container-intro': container__align_intro|default('left'),
+  'data-component-layout': container__layout|default('stacked'),
+  'data-component-style': container__style|default('none'),
+  'data-component-spacing': container__spacing|default('one'),
+  'data-component-texture': container__texture in ['waves', 'blueprint', 'dot-grid', 'contour'] ? container__texture : null,
 }) %}
 
-{% set container__inner__attributes = container__inner__attributes|merge({
-  'class': bem('inner', container__inner_modifiers, container__base_class, container__inner_additional_classes),
-}) %}
+{% set intro_link_url = container__link__url|default('')|trim %}
+{% set intro_link %}
+  {% block container__intro__link %}
+    {% if container__intro__link is not empty %}
+      {{ container__intro__link }}
+    {% elseif container__link__content and urls.is_safe(intro_link_url, ['http', 'https', 'mailto', 'tel']) == 'safe' %}
+      {% set container__link_attributes = {'class': bem('link', [], container__base_class), 'href': intro_link_url} %}
+      <a {{ add_attributes(container__link_attributes) }}>{{ container__link__content }}</a>
+    {% endif %}
+  {% endblock %}
+{% endset %}
 
-{% if container__id %}
-	{% set container__attributes = container__attributes|merge({
-    'id': 'section-' ~ container__id,
+{% set intro_after = container__intro__position is same as('after') %}
+{% set intro %}
+  {% if container__overline or container__heading or container__subheading or container__text or intro_link|trim is not empty %}
+    {% set container__intro_attributes = { class: bem('intro', [], container__base_class) } %}
+    <div {{ add_attributes(container__intro_attributes) }}>
+      {% if container__overline %}
+        {% set container__overline_attributes = { class: bem('overline', [], container__base_class) } %}
+        <div {{ add_attributes(container__overline_attributes) }}>{{ container__overline }}</div>
+      {% endif %}
+      {% if container__heading %}
+        {% set container__intro_heading_attributes = { class: bem('heading', container__heading__modifiers, container__base_class, container__heading__additional_classes) } %}
+        <h{{ container__heading_level }} {{ add_attributes(container__intro_heading_attributes) }}>{{ container__heading }}</h{{ container__heading_level }}>
+      {% endif %}
+      {% if container__subheading %}
+        {% set container__subheading_attributes = { class: bem('subheading', [], container__base_class) } %}
+        <div {{ add_attributes(container__subheading_attributes) }}>{{ container__subheading }}</div>
+      {% endif %}
+      {% if container__text %}
+        {% set container__text_attributes = { class: bem('text', [], container__base_class) } %}
+        <div {{ add_attributes(container__text_attributes) }}>{{ container__text }}</div>
+      {% endif %}
+      {{ intro_link }}
+    </div>
+  {% endif %}
+{% endset %}
+
+<{{ container__element }} {{ add_attributes(container__attributes) }}>
+  {% block container__prefix %}{{ container__prefix }}{% endblock %}
+  {% set container__inner__attributes = container__inner__attributes|default([]) %}
+  {% set container__inner_classes = container__inner__attributes.class|default([]) %}
+  {% if container__inner_classes is not iterable %}
+    {% set container__inner_classes = [container__inner_classes] %}
+  {% endif %}
+  {% set container__inner_classes = container__inner__additional_classes|default([])|merge(container__inner_classes) %}
+  {% set container__inner_attributes = container__inner__attributes|merge({
+    class: bem('inner', container__inner_modifiers, container__base_class, container__inner_classes),
   }) %}
-{% endif %}
+  <div {{ add_attributes(container__inner_attributes) }}>
+    {% if not intro_after %}
+      {{ intro }}
+    {% endif %}
 
-{% set container__intro__content %}
-{% if container__heading or container__text or container__show_link or container__overline %}
-	<div {{ bem('intro', container__inner_modifiers, container__base_class, container__inner__additional_classes) }}>
-		{% if container__overline %}
-			<div {{ bem('overline', [], container__base_class) }}>
-				{{ container__overline }}
-			</div>
-		{% endif %}
-		{% if container__heading %}
-			{% include "@components/typography/heading/heading.twig" with {
-          heading__level: container__heading_level|default('2'),
-          heading: container__heading,
-          heading__blockname: container__base_class,
-          heading__modifiers: container__heading__modifiers,
-          heading__additional_classes: container__heading__additional_classes,
-        } %}
-		{% endif %}
-		{% if container__text %}
-			{% include "@components/typography/text/text.twig" with {
-          text__blockname: container__base_class,
-          text__content: container__text,
-        } %}
-		{% endif %}
-		{% if container__show_link %}
-			{% block container__intro__link %}
-				{% include "@components/link/link.twig" with {
-            link__content: container__link__content,
-            link__url: container__link__url,
-            link__style: 'icon-right',
-          } %}
-			{% endblock %}
-		{% endif %}
-	</div>
-{% endif %}
-{% endset %}
+    {% block container__content %}
+      {% if container__content is not empty %}
+        {{ container__content }}
+      {% else %}
+        {{ include('@layout/placeholder/placeholder.twig', { placeholder__text: container__placeholder_text|default('Placeholder content') }, with_context: false) }}
+      {% endif %}
+    {% endblock %}
 
-{% set container__prefix__content %}
-{% block container__prefix %}{% endblock %}
-{% endset %}
-
-<{{container__element}} {{ add_attributes(container__attributes) }}>
-
-	{% if container__prefix__intro == false %}
-		{{ container__prefix__content }}
-	{% endif %}
-
-	<div {{ add_attributes(container__inner__attributes) }}>
-		{% if container__prefix__intro == true %}
-			{{ container__prefix__content }}
-		{% endif %}
-
-		{% if container__intro__after == false %}
-			{{ container__intro__content }}
-		{% endif %}
-
-		{% block container__content %}
-			{% include "@layout/placeholder/placeholder.twig" with { place_holder: "Placeholder Content" } %}
-		{% endblock %}
-
-		{% if container__intro__after == true %}
-			{{ container__intro__content }}
-		{% endif %}
-	</div>
-
-	{% block container__suffix %}{% endblock %}
-
-	{# {% if container__show_bg_texture %}
-		{% include "@components/textures/_texture.twig" with {
-      texture__name: container__bg_texture,
-      texture__decorative: true,
-    } %}
-	{% endif %} #}
-</{{container__element}}>
+    {% if intro_after %}
+      {{ intro }}
+    {% endif %}
+  </div>
+  {% block container__suffix %}{{ container__suffix }}{% endblock %}
+</{{ container__element }}>

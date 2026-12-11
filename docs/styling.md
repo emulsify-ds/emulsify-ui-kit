@@ -1,0 +1,273 @@
+# Styling conventions
+
+The classes, modifiers, data attributes, and custom properties in a component's **Styling API** are its public selectors and theme hooks. Find them at the end of Theming in Storybook Docs or under `styling` in `src/components/components.json`. For stable components and layout primitives, removing or renaming any of these requires a major release and migration notes. Keep `js-` behavior hooks intact and style through the documented CSS API. Describe theme hooks with a default declaration in the Theming prose so they are included. Run `npm run components:index` and review the index diff after changing these sources.
+
+- Set colors with `var(--clr-*)` and use `color-mix()` for alpha. Avoid hex and 1.x token names.
+- Set `color-scheme: var(--clr-scheme)` when painting a themed surface. Transparent wrappers inherit their ancestor's color scheme.
+- Use `space()` for spacing with pixel keys from its scale. Avoid off-scale pixel values.
+- Use `breakpoint()` inside the selector it styles. Prefer putting declarations directly inside the mixin call. Repeat the call inside each selector when several selectors need the same breakpoint.
+- Put Sass variables, custom properties, and blockless includes before CSS declarations. Group declarations by positioning, layout and box model, typography, visual properties, and animation. Put nested selectors and includes with blocks after declarations. Run `npm run lint-styles -- --fix` to apply the order.
+- Keep fallbacks, shorthand overrides, and mixins that emit nested CSS in cascade order. If sorting would change the output, use a scoped Stylelint exception that explains the dependency.
+
+```scss
+.example {
+  position: relative;
+  display: grid;
+  padding: space(16);
+  color: var(--clr-body);
+  background-color: var(--clr-background);
+
+  @include breakpoint('md') {
+    padding: space(24);
+  }
+}
+```
+
+## Base API
+
+Import the API with `@use '../../base' as *;`, adjusting the relative path for nested components. Load `src/base/base.scss` as the global stylesheet to provide the token properties. Set `data-component-theme="cast-iron light"` or `data-component-theme="cast-iron dark"` on the wrapper. Sea Salt (`sea-salt`), Blue Plate (`blue-plate`), and Pilot Light (`pilot-light`) work with the same two variations. Without a wrapper, the root uses Cast Iron light.
+
+The global stylesheet establishes a root query container for standalone components. Add `container-type: inline-size` to a closer wrapper when a component should respond to that wrapper's width. The root also enables scroll-state queries where supported and keeps the inline-size fallback. A query styles descendants of the container that establishes it. Use `$media: true` for viewport rules.
+
+| API | Use |
+| --- | --- |
+| `space($px)` | Use the unitless keys 2, 4, 8, 12, 16, 20, 24, 32, 40, 48, 56, 64, 80, 96, and 120. The function returns `var(--space-N, <rem>)` and raises a Sass error for an off-scale key. |
+| `target-size($px)` | Enforce a literal CSS pixel minimum that also scales with the root font. Use `target-size(24)` for `max(24px, 1.5rem)` or `target-size(48)` for `max(48px, 3rem)`. |
+| `breakpoint($breakpoint, $media: false)` | Use `sm` 360, `md` 768, `lg` 1024, `xl` 1280, or `xxl` 1440. The `md-down`, `lg-down`, and `xl-down` queries cap width 0.05rem below their named cutoff. Use `$media: true` for viewport queries. Unknown names raise a Sass error. |
+| `font-size($key)`, `font-family($key)`, `font-weight($key)`, `line-height($key)`, `letter-spacing($key)` | Use the keys from the generated maps. Each function returns the relevant custom property with a resolved fallback. |
+| `fluid-type($min-px, $max-px)` | Return a clamped size between two pixel values, interpolating from the `sm` to the `xl` viewport width. |
+| `typography($style)` | Emit a type style through the `--ff-*`, `--fs-*`, `--fw-*`, `--lh-*`, and `--ls-*` properties with resolved fallbacks. Text transform and decoration stay literal. Set color separately with a color role. |
+| `formatted-text`, `formatted-text-structure` | Apply shared prose styles in `.text`, `.text-long`, `.ck-content`, and the scoped rich-text wrappers `.disclosure__text`, `.disclosure__excerpt`, `.offcanvas__text`, `.process-list__text`, and `.summary-box__text`. For split styles, use `formatted-text-structure` in structure and `formatted-text($include-structure: false)` in skin. The default call includes both. [Content area contract](prop-contracts.md#markup-props) |
+| `table-scroll`, `table-structure`, `table-styles` | Use `table-scroll` for a scroll wrapper and `table-structure` for table geometry. Both belong in structure. Use `table-styles($include-structure: false)` in skin for cells, borders, and stripes. The default `table-styles` call includes table geometry. |
+| `link-underline` | Apply the Base underline and its hover and focus treatment to a custom link style. |
+| `grid-tracks($tracks: 12)` | Set up a one-column grid that expands at the `md` container breakpoint, with a `--grid-spacing` gutter that falls back to `space(40)`. |
+| `grid-column($span, $start: auto, $from: 'md')` | Place an item on the tracks at the selected container breakpoint. Use `$from: none` for unconditional placement. |
+| `str-replace($string, $search, $replace: '')` | Replace all occurrences of a substring. |
+| `safe-map-get($map, $key, $label: 'value', $fn-name: 'safe-map-get')` | Look up a Sass map entry and raise a Sass error for a missing key or invalid map. |
+| `focus`, `focus-styles`, `visually-hidden` | Apply the shared solid focus outline, reuse its outline declarations, or hide content visually while keeping it available to assistive technology. |
+| `layer-surface($background: var(--clr-layer))` | Paint a raised surface with the current layer or a component hook. Its contents use the second layer and field roles until a new theme starts. |
+| `form-control-structure`, `form-control-skin` | Use the structure mixin for field sizing, the boundary and focus ring, and readonly and disabled states. Use the skin mixin for type, padding, the surface, and visual state cues. `form-control` applies both to text fields, textareas, and selects. |
+| `form-control-frame-structure`, `form-control-frame-skin` | Use these for an integrated label and field that share a boundary. Structure draws the 1px boundary. Skin sets its visual treatment and the shared fill and transition. `form-control-frame` applies both. |
+| `status-accent($type, $property)`, `$status-accents` | Assign a status accent to a component custom property. Use neutral, info, success, warning, and error. Neutral uses a transparent accent. |
+| `@base/_status.twig` → `icon(type)` | Resolve a status icon in Twig. Info uses `circle-info`, success `circle-check`, warning `triangle-exclamation`, and error `circle-exclamation`. Neutral emits an empty string. |
+| `motion-safe` | Apply movement or resizing only when the user expresses no reduced-motion preference. |
+| `transition($properties, $duration, $delay, $allow-discrete: false)` | Transition the listed properties with the standard curve. Only the properties that change geometry are gated by `motion-safe`. |
+| `transition-start($opacity: null, $translate: null, $scale: null)` | Set the first frame with `@starting-style`. Translation and scaling are gated by `motion-safe`. |
+| `fade($duration, $delay)` | Transition opacity with the standard curve. |
+| `animate-show($opacity: false, $duration, $delay)` | Reveal content with an optional opacity fade. |
+| `animate-hidden($opacity: false, $duration, $delay)` | Hide content with an optional opacity fade. |
+| `slide-in-start($direction: 'bottom', $distance: 16, $opacity: false)` | Set a waiting slide position. Use `bottom`, `top`, `left`, or `right` and a `space()` key for distance. |
+| `slide-in($direction: 'bottom', $distance: 16, $opacity: false, $duration, $delay)` | Slide into place with the entrance curve and optional fade. |
+| `expand-in-start($scale: 0.9, $opacity: false)` | Set a waiting scale and optional opacity. |
+| `expand-in($scale: 0.9, $opacity: false, $duration, $delay)` | Grow to full size with the entrance curve and optional fade. |
+| `interactive-scale($scale: 1.1, $duration, $delay)` | Scale on hover and keyboard focus when motion is allowed. |
+
+Motion timing defaults to `var(--mo-duration)` and a zero delay. `--mo-easing` supplies the standard curve and `--mo-easing-enter` supplies the entrance curve. Waiting entrance states apply only when motion is allowed.
+
+Each theme defines `--clr-layer-1`, `--clr-layer-2`, `--clr-field-1`, and `--clr-field-2`. Use `layer-surface` to paint raised surfaces and `--clr-field` to paint form fields. The contextual roles start at step 1 on the page root and at each explicit theme, and stop at step 2 inside raised surfaces. Use the body and heading roles for text and keep a visible border where a surface or control needs one.
+
+Set `--forms-control-border`, `--forms-background-color`, or `--forms-border-radius` on an ancestor to adjust the shared form frame skin. Use `--forms-padding` for padding within the field. Keep at least 3:1 contrast between the field boundary and the adjacent colors.
+
+Use the status vocabulary for platform messages, Tags, and form feedback. Pair status icons with readable text, keep labels translatable through component props, and draw the icon and text with the body or heading role. Use the status accent for decoration. [Status vocabulary](../src/storybook/guides/Accessibility.mdx#show-status-without-relying-on-color)
+
+Use Announcement for published editorial notices. Normal, Important, and Emergency have fixed icons. Important and Emergency display translatable labels. Use `--clr-on-error` for text and icons on the Emergency surface. Emergency stays visible until the publisher removes it. [Announcement guidance](../src/storybook/guides/Accessibility.mdx#publish-editorial-announcements)
+
+The generated token maps supply spacing, breakpoints, and typography. The global focus treatment uses `--clr-focus`. Container and Grid establish query containers on their outer and inner wrappers. Set `--content-width-narrow`, `--content-width`, `--content-width-wide`, or `--content-width-full` on a wrapper to scope Container's width. Scope `--grid-spacing` for a custom gap. [Base/Placement guide](../src/storybook/guides/Placement.mdx)
+
+```scss
+@use '../../base' as *;
+
+.feature {
+  container-type: inline-size;
+  padding: space(24);
+  color: var(--clr-body);
+}
+
+.feature__tracks {
+  @include grid-tracks;
+}
+
+.feature__description {
+  @include grid-column(5);
+}
+
+.feature__media {
+  @include grid-column(7, $start: 6);
+}
+
+.feature__heading {
+  @include typography(h2);
+  color: var(--clr-heading);
+}
+
+.feature__link {
+  @include focus;
+  @include link-underline;
+}
+```
+
+## Page layout
+
+Keep overflow, fixed sizes, and `position: fixed` off `html`, `:root`, and `body`. Contain modal scroll gestures on the dialog and backdrop as Offcanvas does.
+
+## Cascade layers
+
+Every kit stylesheet declares the same layer order. The order runs from lowest to highest priority for normal declarations.
+
+```css
+@layer emulsify.platform, emulsify.tokens, emulsify.base.structure, emulsify.base.skin,
+  emulsify.components.structure, emulsify.components.skin, emulsify.utilities;
+```
+
+Unlayered project CSS wins over normal kit declarations regardless of selector specificity. Important declarations reverse layer priority. A layered `!important` wins over an unlayered `!important`. Base puts its important focus ring in `emulsify.base.structure` so it survives platform resets. The ring uses `--clr-focus`, `--bw-focus` with a 2px floor, and `--focus-offset`. Set `--focus-style: none` on a control when its wrapper draws the indicator.
+
+The kit leaves `emulsify.platform` empty. Put parent theme or third-party defaults there when the kit should take precedence. To layer an external stylesheet with CSS, declare the order first and import the stylesheet into `emulsify.platform`.
+
+```css
+@layer emulsify.platform, emulsify.tokens, emulsify.base.structure, emulsify.base.skin,
+  emulsify.components.structure, emulsify.components.skin, emulsify.utilities;
+@import url('platform-defaults.css') layer(emulsify.platform);
+```
+
+The Base Sass API supplies `structure($scope: components)`, `skin($scope: components)`, and `layer($name)`. Pass `base` for Base's scope and use `layer(tokens)` or `layer(utilities)` for those shared rules. Keep Sass module loads and mixin definitions outside layer wrappers. Set `$layers: false` in `src/base/_config.scss` and rebuild to emit unlayered CSS in a project that needs the previous cascade behavior.
+
+Base loads the vendored Normalize reset in `emulsify.components.structure` so its type selectors keep their existing precedence alongside component rules. The root query container and global focus treatment live in `emulsify.base.structure`.
+
+Choose **Structure only** from Storybook's **Skin** toolbar to preview without skin layers. Switch to **Emulsify** to restore them. The direct URL uses `?globals=skin:none`. The preview removes the Base skin and component colors, typography, and decorative rules. Run `npm run a11y -- --skin none` and `npm run test:layout -- --skin none` to check the same preview.
+
+### Platform defaults
+
+- **Emulsify Drupal.** The parent theme's `dist/css/theme/global.css` sets Pager anchors to `inline-block` and 24px minimums. Kit Pager gives them `inline-flex` and 32px minimums. Drupal's Normalize sets a transparent background on CTA anchors and reduces the form submit CTA from 18px to 16px. Load the parent defaults and Normalize in `emulsify.platform` to restore Pager and CTA styles. The native status message and populated View kept their styles in the test page.
+- **Emulsify WordPress.** The parent theme's `theme.json` generates element styles and root spacing. In the test page, those styles underlined a primary CTA and removed a Container's 32px vertical padding where the Container also used WordPress's block layout classes. The `h1` grew from 32px to about 44px and its vertical margins grew from about 21px to 30px. The parent already set heading color and family and the visited link color in the baseline. Layer the generated default element and layout rules in `emulsify.platform` to restore the kit's spacing, heading dimensions, and CTA treatment. The kit then supplies heading color, font family, link colors, and underline thickness. Layering the block library separately produced no further change in the test page.
+
+## Splitting a component
+
+Keep layout, state, behavior hooks, and accessibility floors in structure. This includes a meaningful icon's box, a hit target's minimum size, a disclosure's hidden states, and the spacing used to position a full-card link. Keep color, typography, decorative spacing, shape, motion, and visual variants in skin. A variant can change both layers. For example, a framed Teaser uses structure to position media and skin to paint its frame. Keep keyboard focus, forced colors, and the view without JavaScript working in both modes.
+
+Check text that overlaps an image or comes up to a scrollport's edge. Where structure needs a surface for legibility, use `Canvas` and `CanvasText` together with the active color scheme. Keep enough inset for font overhang. In the Slider audit, recheck fully offscreen contrast findings with the slide in view so axe can measure the actual foreground and background.
+
+The Sass entry loads `_<name>-structure.scss` before `_<name>-skin.scss` with `@use`. Each partial imports the Base API and wraps its emitted CSS in `@include structure { … }` or `@include skin { … }`. Use hyphens in partial names. Container pairs its main, introduction, and texture partials. Its layout entry loads all three structure partials before their skin partners. Keep the selectors and their order wherever they affect the cascade.
+
+Start each Emulsify skin partial with `// emulsify-skin: The Emulsify UI Kit design for <Name>. npm run skin:remove replaces this file with an empty one.` The command uses that header to identify the files it can replace. Run `npm run skin:remove -- --dry-run` to see the planned changes. [Installed-theme setup](../README.md#start-with-structure-only)
+
+Name new hooks `--<block>-<property>[-<state>]` using the CSS property name. Read skin hooks with role fallbacks. Read structure hooks, such as widths, offsets, display, and size, with usable defaults that work without a skin. Gap, padding, and margin hooks belong in skin when their purpose is visual. Use them in structure when layout math depends on them, as with Teaser's overlapping media and content. Skin may set `gap`, `row-gap`, and `column-gap`.
+
+A component reads its own hooks with a fallback so values set on an ancestor can win. Use a private `--local-<block>-<name>` when a variant supplies the default or several selectors share it. Read it as `var(--<hook>, var(--local-<block>-<name>, <fallback>))`. Accordion uses this pattern for its rule color. Container declares `--content-width-*` once on `:root` in structure, so any ancestor can rescope the widths. A parent can set a child's hook in the appropriate layer, such as Announcement setting CTA's colors in skin or a component sizing its Icon in structure. Preserve existing hook spellings. The split contract records their exceptions.
+
+The contract checks paired partials, entry order, layer wrappers, skin headers, and hook names across all components and layouts. It also compiles the kit stylesheets and checks that their rules stay within the kit's layers, with `emulsify.platform` reserved for projects and `sb-` styles free to style Storybook directly. Stylelint checks design declarations in structure and layout declarations in skin. Position decorative pseudo-elements in skin when needed. Avoid palette tokens and keep `!important` for the documented Base accessibility rules. Give any lint disable a reason. Run `npm run components:index` so the Styling API identifies each hook's layer. Update the component's Theming section with the behavior that structure preserves.
+
+Capture parity against the untouched build before splitting. Compare again after rebuilding, including hover and focus-visible. When moving a rule changes which declaration wins, restore the original result. Verify the physical removal in a disposable copy. Run `npm run validate` and exercise `npm run a11y` and `npm run test:layout` in both skin modes. [Parity workflow](#check-computed-style-parity)
+
+## Token tiers
+
+| Tier | Use |
+| --- | --- |
+| Palette | Set the brand, accent, or neutral steps, white and black, and the status colors. Palette properties begin with `--pal-` and are declared on `:root`. |
+| Roles | Choose the color a theme uses for each purpose with `--clr-*`. Light and dark theme blocks reference the palette for their normal and inverse roles. Texture tints stay literal because their translucent colors have no palette step. Shared type, spacing, border, opacity, and motion values also keep their short names. |
+| Hooks | Override a documented component property such as `--heading-color` on the component or an ancestor. The kit reads the hook with a fallback. |
+
+Set `--pal-brand-800` on `:root` to replace that step wherever a normal or inverse role uses it. Set `--ff-heading` to change heading type styles or `--ff-body` to change the inherited body font. Set `--space-section` to control section rhythm. It defaults to `--space-32`, with smaller section spacing below `md`. The focus ring uses `--bw-focus` and `--focus-offset` with the policy above.
+
+### Build tokens with a project overlay
+
+The DTCG sources in `src/tokens/` hold the palette, theme variations, typography, spacing, shape, opacity, motion, and breakpoints. Style Dictionary resolves their references. Run `npm run tokens:build` to regenerate the Base Sass maps and CSS, `tokens.json`, the schema theme enums, and `src/base/_themes.twig`.
+
+Keep project changes in `src/tokens/brand.tokens.json` so updates to the kit's sources can be applied independently. Override an existing token by its path and supply a complete light and dark role set when adding a theme. Use `$extensions["org.emulsify"].themes` to select the ordered theme names and `defaultTheme` to choose one of them. Theme names are lowercase slugs. The names `light`, `dark`, `standard`, `inverse`, and `default` are reserved. Remove a name from the list to omit the theme from the build. Bare `light` and `dark` wrappers use the configured default.
+
+```json
+{
+  "palette": {
+    "brand": {
+      "800": {
+        "$type": "color",
+        "$value": "#00577c",
+        "$description": "The darker brand blue used by links and borders."
+      }
+    }
+  }
+}
+```
+
+Run `npm run tokens:check` after building. It checks the standard text and link roles at 4.5:1 against the background, layers, and fields. It also checks text on error and the 3:1 border and focus pairs. Review textured surfaces and component states in Storybook too.
+
+Use **Base → Token Reference** to filter by name, tier, or component and copy token references. The reference is also available in `tokens.json`. The usage list follows static Sass and CSS references, including Base functions and mixins. A style can also inherit values from its ancestors. [Rebuild tokens in an installed theme](../README.md#rebuild-tokens-in-an-installed-theme)
+
+## Theme files
+
+A theme file is plain, unlayered CSS you can load alongside the kit in a site or a Storybook preview. Start with a comment in the form `/* Emulsify theme: Studio (UI Kit 2.0.0) */` using your brand name and the kit version. Set kit tokens and documented component hooks on `:root`. To remap a role or a hook for one theme variation, use its name and variation in the same exact two-attribute selector the kit uses. Use only custom property declarations and omit `!important`.
+
+```css
+/* Emulsify theme: Studio (UI Kit 2.0.0) */
+:root {
+  --pal-brand-800: #265d2d;
+  --ff-heading: Georgia, serif;
+}
+
+[data-component-theme~='blue-plate'][data-component-theme~='dark'] {
+  --clr-link: var(--pal-brand-175);
+}
+```
+
+Run `npm run tokens:check -- --theme src/tokens/studio.css` to validate the file and check contrast with its overrides applied to the built tokens. Run `npm run tokens:check -- --overlay src/tokens/studio.tokens.json` to build and check the matching DTCG overlay in a temporary directory. To inspect the overlay's generated files, use `npm run tokens:build -- --overlay src/tokens/studio.tokens.json --out <directory>`. This writes the token output to that directory. Omit `--out` to update your theme's generated files, including its theme names.
+
+Basil and Plum provide matching CSS files and DTCG overlays. The repository tests check contrast in each format and compare their resolved values. [Basil CSS](../src/storybook/brands/basil.css) · [Basil overlay](../tests/fixtures/brands/basil.tokens.json) · [Plum CSS](../src/storybook/brands/plum.css) · [Plum overlay](../tests/fixtures/brands/plum.tokens.json)
+
+In an installed theme's `config/emulsify-core/storybook/preview.js`, import the CSS as text and call `createStorybookTheming()` with a map from brand names to theme CSS. If the preview already exports globals or decorators, merge in the returned values and include its decorators alongside yours.
+
+```js
+import Studio from '../../../src/tokens/studio.css?raw';
+import { createStorybookTheming } from '../../../src/util/storybook-theming.js';
+
+const theming = createStorybookTheming({ Studio });
+export const { globalTypes, initialGlobals, decorators } = theming;
+```
+
+Use **Brand → Studio** to apply the file or **Brand → Emulsify** to restore the kit defaults. The example brand's direct URL uses `?globals=brand:studio`. The **Skin** toolbar remains available in either brand. In this repository, use `--brand basil` or `--brand plum` with `npm run a11y --` and `npm run test:layout --` to exercise the corresponding preview. Run `npm run test:brand-reach -- --brand basil` to check for old palette colors still visible in built stories after the brand changes the palette.
+
+## Theme Builder
+
+Open **Guides → Theme Builder** to edit brand, accent, and neutral ramps, status colors, type, shape, spacing, and motion. Start from Emulsify, Basil, or Plum. Each ramp follows the lightness and relative chroma of the Emulsify ramp, uses the seed's hue, and reduces chroma where a color would fall outside sRGB. The nearest lightness step can retain the seed exactly. Override individual steps to tune the result.
+
+Choose a theme and variation in the specimen and check the live contrast matrix. Select **Apply to Storybook**, then browse the stories in the same tab. The applied settings survive a reload in that tab. Apply again to preview later edits. **Clear Preview** restores the selected Brand and keeps your draft, and closing the tab ends the preview. Copy or download the CSS theme file for a site, or export `brand.tokens.json` and run the token build. Paste either export or load it from a file to continue editing. [Add the Storybook Brand control to an installed theme](../README.md#preview-a-brand-in-storybook)
+
+### Component hooks
+
+Open **Component Hooks** and filter by component or hook name. The editor shows each hook’s documented fallback and the layer that reads it. Choose **Everywhere** to set a root value or pick a named theme and variation. Empty a field to restore its default. Follow **View Component With Custom Brand** to see the draft on a component story. Both the CSS theme file and token overlay carry these edits.
+
+### Section themes
+
+Use **Section Themes** to copy, rename, or remove themes. Starting from a copy preserves the original light and dark mappings. Choose a variation and role, then map it to a palette step. The specimen and contrast matrix update with the draft, including newly named themes.
+
+Both exports include role remaps to existing themes. CSS remaps target wrappers that name the theme. Use the token overlay for additions, renames, and removals. Save or merge it into your project’s `src/tokens/brand.tokens.json` and run `npm run tokens:build` to update the generated theme styles, Twig macros, and schema enums. Bare light and dark wrappers follow the configured default after the rebuild. [Build tokens with a project overlay](#build-tokens-with-a-project-overlay)
+
+### Design tool exports
+
+**Download Figma ZIP** contains native Variables import files and a README. Import Palette before Roles so Figma can link the aliases by name. Each Roles file is one theme variation. Dimensions in pixels and rem export in px, using a 16 px root size for rem. Durations export in seconds and font stacks export their first family. CSS easing and relative lengths that need a layout context export as strings. [Figma Variables mode import](https://help.figma.com/hc/en-us/articles/15343816063383-Modes-for-variables)
+
+**Download Tokens Studio JSON** contains the foundation sets, the hook edits, and one set and theme entry for each variation. Select W3C DTCG as the plugin’s token format and import the JSON as a single file. [Tokens Studio token format](https://docs.tokens.studio/manage-settings/token-format)
+
+### Local fonts
+
+Under **Type → Local Font Preview**, select a WOFF2, WOFF, TTF, or OTF file for body or headings. The font renders in the specimen in the current page. **Use These Font Stacks** saves the family names and fallbacks in the draft. Reloading clears the selected files.
+
+Copy the generated `@font-face` rules with `font-display: swap`, the `--ff-*` stacks, and the preload markup. Serve the fonts from your theme’s `assets/fonts/` directory and use the same public URL in CSS and the preload. In Drupal, attach the CSS library after Base through `*.libraries.yml` and add preloads with an `html_head` attachment. In WordPress, enqueue the child theme CSS after Base and use the `wp_preload_resources` filter for preloads.
+
+## Check computed style parity
+
+Build Storybook and capture a baseline before changing styles. Save captures outside the repository. Rebuild after the change, then compare against that baseline. Use the same Chromium version and installed fonts for both runs.
+
+```sh
+parity_dir=$(mktemp -d)
+npm run storybook-build
+npm run test:parity -- --capture "$parity_dir/before.json.gz"
+
+# Make the styling change and rebuild Storybook, then compare.
+npm run storybook-build
+npm run test:parity -- --compare "$parity_dir/before.json.gz" --report "$parity_dir/report.json"
+```
+
+The check reads `.out` by default. Use `--storybook-dir` for a different build and add `--capture` to save the fresh capture during a comparison. It inspects computed styles under the story root in Components, Layout, and Examples at 1280 × 800 and 320 × 640, in light and dark, with reduced motion. The wide light run also forces hover and focus-visible on each focusable element and inspects that element and its descendants. Use `--skin none` to request Structure only or `--brand <name>` to select a preview brand. Use the same skin and brand for both captures.
+
+Treat any reported difference as a regression unless the step calls for it. Pass `--allow <file>` to accept specified changes. The file is a JSON array of entries with regular expressions for `story`, `element`, and `property`, and a short `reason`. All three patterns must match a difference. The report still includes allowed changes and their reasons. Add the comparison result and explain each expected change in the PR.
+
+This check compares resolved CSS in the sampled views. Use visual review and the layout and accessibility checks to evaluate pixels, linked resources, wider interaction sequences, and other browser or theme combinations.

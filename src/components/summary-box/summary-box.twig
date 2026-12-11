@@ -1,0 +1,59 @@
+{#
+ # Highlights key points or next steps in the flow of a page.
+ #
+ # Props:
+ # - summary_box__heading: Plain-text heading that names the region.
+ # - summary_box__heading_level: Semantic rank for the heading.
+ # - summary_box__content: Rich text, formatted like Text. Pass a render array or sanitized markup marked safe; plain strings are escaped.
+ # - summary_box__id: Stable page-unique ID for the region and its heading reference.
+ # - summary_box__base_class: Replaces the component’s own BEM classes for theme styling.
+ # - summary_box__blockname: Nests the component under a parent BEM block and retains its base class.
+ # - summary_box__modifiers: BEM modifiers for the component.
+ # - summary_box__additional_classes: Extra class names for the component.
+ # - summary_box__attributes: Plain map of caller attributes for the outermost element.
+ #
+ # Slots:
+ # - summary_box__body_content: Rendered content, such as other components; not formatted.
+ #}
+
+{% set summary_box__base_class = summary_box__base_class|default('summary-box') %}
+{% set summary_box__attributes = summary_box__attributes|default([]) %}
+{% set summary_box_heading = summary_box__heading|default('')|trim %}
+{% set summary_box_heading_level = summary_box__heading_level in [2, 3, 4, 5, 6] ? summary_box__heading_level : 2 %}
+{% set summary_box_id = summary_box__attributes.id|default(summary_box__id|default(null)) %}
+{% set summary_box_heading_id = summary_box_id ? summary_box_id ~ '-heading' : null %}
+
+{% set summary_box__classes = summary_box__attributes.class|default([]) %}
+{% if summary_box__classes is not iterable %}
+  {% set summary_box__classes = [summary_box__classes] %}
+{% endif %}
+{% set summary_box__classes = summary_box__additional_classes|default([])|merge(summary_box__classes)|merge(summary_box__blockname ? [summary_box__base_class] : []) %}
+{% set summary_box__attributes = summary_box__attributes|merge({
+  class: bem(summary_box__base_class, summary_box__modifiers, summary_box__blockname, summary_box__classes),
+  id: summary_box_id,
+  'aria-labelledby': summary_box_heading_id,
+  'aria-label': summary_box_heading_id ? null : summary_box_heading,
+}) %}
+
+{% if summary_box_heading is not empty %}
+  <section {{ add_attributes(summary_box__attributes) }}>
+    {{ include('emulsify-ui-kit:heading', {
+      heading__content: summary_box_heading|e('html', null, true),
+      heading__level: summary_box_heading_level,
+      heading__blockname: summary_box__base_class,
+      heading__attributes: {id: summary_box_heading_id},
+      heading__modifiers: ['h3'],
+    }, with_context: false) }}
+    {% if summary_box__content is not empty %}
+      {% set summary_box__text_attributes = {class: bem('text', [], summary_box__base_class)} %}
+      <div {{ add_attributes(summary_box__text_attributes) }}>{{ summary_box__content }}</div>
+    {% endif %}
+    {% set summary_box_body_markup %}
+      {% block summary_box__body_content %}{{ summary_box__body_content }}{% endblock %}
+    {% endset %}
+    {% if summary_box_body_markup|trim %}
+      {% set summary_box__body_attributes = {class: bem('body', [], summary_box__base_class)} %}
+      <div {{ add_attributes(summary_box__body_attributes) }}>{{ summary_box_body_markup }}</div>
+    {% endif %}
+  </section>
+{% endif %}

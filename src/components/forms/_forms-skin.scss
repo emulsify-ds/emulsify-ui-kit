@@ -1,0 +1,29 @@
+// emulsify-skin: The Emulsify UI Kit design for Forms. npm run skin:remove replaces this file with an empty one.
+
+@use '../../base' as *;
+
+@include skin {
+  :where(.form-fieldset, fieldset.form-wrapper) {
+    border-color: var(--clr-border);
+    border-radius: var(--r-sm);
+
+    > legend {
+      @include typography('h5');
+
+      > span:first-child {
+        border-block-end: var(--bw-sm) solid var(--clr-secondary);
+      }
+    }
+
+    &:has(> :is(.form-item--checkboxes, .form-item--radio)) > legend {
+      font-size: font-size('caption');
+      font-weight: font-weight('primary-regular');
+      line-height: line-height('normal');
+      color: var(--clr-body);
+
+      > span:first-child {
+        border-block-end: 0;
+      }
+    }
+  }
+}

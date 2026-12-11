@@ -1,0 +1,129 @@
+// emulsify-skin: The Emulsify UI Kit design for Footer. npm run skin:remove replaces this file with an empty one.
+
+@use '../../base' as *;
+
+@include skin {
+  .footer {
+    border-block-start: space(4) solid var(--clr-border);
+    border-image: linear-gradient(
+        to right,
+        var(--clr-link),
+        var(--clr-texture) 60%,
+        transparent
+      )
+      1;
+    color: var(--footer-color, var(--clr-body));
+    background-color: var(--footer-background-color, var(--clr-background));
+  }
+
+  // Pair the link colors with the Footer surface when Base's skin is absent.
+  :where(.footer a:not(.cta, [class*='__cta'])) {
+    color: var(--clr-link);
+
+    &:where(:hover, :focus-visible) {
+      color: var(--clr-link-hover);
+    }
+  }
+
+  .footer > .container[data-component-texture='waves'] {
+    // Keep link contrast when the Waves tint and gradient overlap.
+    &::before {
+      opacity: 0.45;
+    }
+
+    @media screen and (forced-colors: none) {
+      &::after {
+        pointer-events: none;
+        content: '';
+        position: absolute;
+        z-index: -1;
+        inset: 0;
+        background-color: color-mix(
+          in srgb,
+          var(--clr-texture) 55%,
+          transparent
+        );
+        mask-image: radial-gradient(
+          ellipse at top left,
+          black,
+          transparent 68%
+        );
+      }
+    }
+  }
+
+  .footer__inner {
+    gap: space(24);
+
+    @include breakpoint('md') {
+      gap: space(32);
+    }
+  }
+
+  .footer__link {
+    @include transition((color, text-decoration-thickness, box-shadow));
+
+    border-radius: var(--r-sm);
+
+    &:hover {
+      box-shadow: 0 0 0 space(4)
+        color-mix(in srgb, var(--clr-link) 8%, transparent);
+    }
+  }
+
+  .footer .social-nav__link {
+    @include transition((background-color, border-color, color));
+
+    padding-inline: space(12);
+    border: var(--bw-sm) solid
+      color-mix(in srgb, var(--clr-border) 45%, transparent);
+    border-radius: var(--r-lg);
+    background-color: var(--clr-layer);
+
+    &:where(:hover, :focus-visible) {
+      border-color: var(--clr-link);
+      background-color: var(--clr-layer-2);
+    }
+  }
+
+  .footer__legal,
+  .footer__identifier {
+    font-family: font-family('primary');
+    font-size: font-size('caption');
+    line-height: line-height('normal');
+  }
+
+  .footer__legal {
+    padding-block-start: space(16);
+    border-block-start: var(--bw-sm) solid
+      color-mix(in srgb, var(--clr-border) 55%, transparent);
+  }
+
+  .footer__identifier {
+    @include layer-surface(
+      var(--footer-background-color-identifier, var(--clr-layer))
+    );
+
+    padding: space(12) space(16);
+    border: var(--bw-sm) solid
+      color-mix(in srgb, var(--clr-border) 30%, transparent);
+    border-inline-start: var(--bw-md) solid var(--clr-link);
+    border-radius: var(--r-md);
+  }
+
+  .footer[data-footer-layout='columns'] .footer__menu-heading {
+    @include typography(h5);
+
+    margin: 0 0 space(12);
+    color: var(--clr-heading);
+
+    &::after {
+      content: '';
+      display: block;
+      inline-size: space(24);
+      block-size: var(--bw-md);
+      border-radius: var(--r-sm);
+      background-color: var(--clr-link);
+    }
+  }
+}

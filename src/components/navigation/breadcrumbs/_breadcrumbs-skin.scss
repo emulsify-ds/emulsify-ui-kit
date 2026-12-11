@@ -1,0 +1,17 @@
+// emulsify-skin: The Emulsify UI Kit design for Breadcrumbs. npm run skin:remove replaces this file with an empty one.
+
+@use '../../../base' as *;
+
+@include skin {
+  .breadcrumbs__list {
+    gap: var(--breadcrumbs-gap, #{space(8)});
+    color: var(--breadcrumbs-color, var(--clr-body));
+  }
+
+  .breadcrumbs__item [aria-current='page'] {
+    font-weight: var(
+      --breadcrumbs-font-weight-current,
+      #{font-weight('primary-bold')}
+    );
+  }
+}

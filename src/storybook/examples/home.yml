@@ -1,0 +1,150 @@
+menu_items:
+  - title: 'Academics'
+    url: '#'
+    below:
+      - title: 'Menu Item 1 Sub 1'
+        url: '#'
+      - title: 'Menu Item 1 Sub 2'
+        url: '#'
+        below:
+          - title: 'Menu Item 1 Sub Sub 1'
+            url: '#'
+          - title: 'Menu Item 1 Sub Sub 2'
+            url: '#'
+      - title: 'Menu Item 1 Sub 3'
+        url: '#'
+      - title: 'Menu Item 1 Sub 4'
+        url: '#'
+  - title: 'Admissions'
+    url: '#'
+    below:
+      - title: 'Menu Item 2 Sub 1'
+        url: '#'
+      - title: 'Menu Item 2 Sub 2'
+        url: '#'
+      - title: 'Menu Item 2 Sub 3'
+        url: '#'
+  - title: 'Research'
+    url: '#'
+    below:
+      - title: 'Menu Item 3 Sub 1'
+        url: '#'
+      - title: 'Menu Item 3 Sub 2'
+        url: '#'
+      - title: 'Menu Item 3 Sub 3'
+        url: '#'
+      - title: 'Menu Item 3 Sub 4'
+        url: '#'
+  - title: 'About'
+    url: '#'
+teasers:
+  - teaser__style: card
+    teaser__image:
+      src: 'assets/images/example/watch-Image.png'
+      alt: ''
+      decorative: true
+    teaser__subheading: 'social science ‘23'
+    teaser__heading: 'Eara Mclusky'
+    teaser__content: 'This nationally lauded scholar is helping Spanish speakers learn complex science.'
+    teaser__ctas:
+      - content: 'Read profile'
+    teaser__url: '#'
+    teaser__layout: inline
+  - teaser__style: card
+    teaser__image:
+      src: 'assets/images/example/watch-Image-1.png'
+      alt: ''
+      decorative: true
+    teaser__subheading: 'Medicine ‘24'
+    teaser__heading: 'Tyler Weber'
+    teaser__content: 'Studying trauma and its impact.'
+    teaser__ctas:
+      - content: 'Read profile'
+    teaser__url: '#'
+  - teaser__style: card
+    teaser__image:
+      src: 'assets/images/example/watch-Image-2.png'
+      alt: ''
+      decorative: true
+    teaser__subheading: 'Engineering ‘25'
+    teaser__heading: 'Jewell Riddle'
+    teaser__content: 'An engineering student who leads by example'
+    teaser__ctas:
+      - content: 'Read profile'
+    teaser__url: '#'
+celebratingTeasers:
+  - teaser__style: card
+    teaser__image:
+      src: 'assets/images/example/celebrating-Image-1.png'
+      alt: ''
+      decorative: true
+    teaser__subheading: 'Student Opportunities'
+    teaser__heading: 'Recent Honors College Graduate Selected for Fulbright English Teaching Award to Spain'
+    teaser__content: 'May 09, 2023'
+    teaser__layout: inline
+  - teaser__style: card
+    teaser__image:
+      src: 'assets/images/example/celebrating-Image-2.png'
+      alt: ''
+      decorative: true
+    teaser__subheading: 'University News'
+    teaser__heading: 'Council of Trustees approved three naming resolutions'
+    teaser__content: 'May 09, 2023'
+    teaser__layout: inline
+  - teaser__style: card
+    teaser__image:
+      src: 'assets/images/example/celebrating-Image-3.png'
+      alt: ''
+      decorative: true
+    teaser__subheading: 'Research'
+    teaser__heading: 'WUP is set to "level up" its quantum capabilities with an $11.6 million investment'
+    teaser__content: 'May 01, 2023'
+    teaser__layout: inline
+  - teaser__style: card
+    teaser__image:
+      src: 'assets/images/example/celebrating-Image-4.png'
+      alt: ''
+      decorative: true
+    teaser__subheading: 'Arts and Humanities'
+    teaser__heading: 'How to live more creatively, according to a faculty poet'
+    teaser__content: 'May 01, 2023'
+    teaser__layout: inline
+footer:
+  footer__id: example-footer
+  footer__layout: columns
+  footer__theme__variation: dark
+  footer__logo:
+    src: assets/images/logo-text-white.svg
+    alt: Emulsify UI Kit home
+    url: './?path=/story/examples-home--home'
+    width: 140
+    height: 48
+  footer__nav_label: Quick links and resources
+  footer__menus:
+    - heading: About the site
+      items:
+        - { title: About, url: /about }
+        - { title: Contact, url: /contact }
+    - heading: "What's on"
+      items:
+        - { title: Events, url: /events }
+        - { title: News, url: /news }
+    - heading: Site policies
+      items:
+        - { title: Accessibility, url: /accessibility }
+        - { title: Privacy policy, url: /privacy }
+        - { title: Terms of use, url: /terms }
+  footer__legal_text: © 2026 Emulsify
+  footer__social_items:
+    - title: 'Instagram'
+      url: '#'
+      icon: 'instagram'
+    - title: 'Mastodon'
+      url: '#'
+      icon: 'mastodon'
+    - title: 'Slack'
+      url: '#'
+      icon: 'slack'
+    - title: 'YouTube'
+      url: '#'
+      icon: 'youtube'

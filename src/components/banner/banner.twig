@@ -1,114 +1,178 @@
 {#
- # Available Variables:
- # - banner__heading: The title of the banner.
- # - banner__text: The main content of the banner.
- # - banner__link_items: links or buttons below the main content.
+ # Pairs copy and actions with media beside a contrasting panel or behind it.
  #
- # - banner__image: Decorative background image.
- # - banner__video: The URL of the video to be displayed. If provided, background_image will be ignored.
+ # Props:
+ # - banner__overline: Short label above the heading.
+ # - banner__heading: Main heading for the section.
+ # - banner__heading_level: Semantic level of the heading in the page outline.
+ # - banner__text: Markup, not formatted. Pass a render array or sanitized markup marked safe; plain strings are escaped.
+ # - banner__ctas: Up to two destinations. One renders as a primary action. Two render as links, each with an icon on the right.
+ # - banner__alignment: Alignment of the copy and actions. Also positions the Overlay panel at wider widths.
+ # - banner__style: Color Block places media beside the panel. Overlay fills the section background with a decorative image or muted, looping video.
+ # - banner__media_type: Show an image, video, or no media. A supplied media slot takes precedence.
+ # - banner__image: Image data forwarded to Image.
+ # - banner__video: Video data forwarded to Video.
+ # - banner__id: Unique stable suffix for the section and heading IDs.
+ # - banner__width: Maximum width of the section content.
+ # - banner__theme: Cast Iron, Sea Salt, Blue Plate, or Pilot Light. Omit both theme props to inherit the surrounding theme.
+ # - banner__theme__variation: Light or dark color roles for the section.
+ # - banner__show_background: Paint the active theme's background on the section.
+ # - banner__texture: Decorative pattern on the section background. Use none for a plain background.
+ # - banner__spacing: Section spacing preset from Container.
+ # - banner__container__modifiers: Additional BEM modifiers applied to the section alongside the banner modifier.
+ # - banner__blockname: Optional parent BEM block name.
+ # - banner__modifiers: BEM modifiers applied to the banner.
+ # - banner__additional_classes: Additional classes for the banner wrapper.
+ # - banner__base_class: Optional BEM base class for the component.
+ # - banner__attributes: Additional HTML attributes for the outer container.
  #
- # - banner__alignment: Specifies the alignment of the content within the banner. Options include 'left', 'center'.
- # - banner__variant: Specifies the style variant for the banner component (e.g., default, light, dark).
- # - banner__attributes: HTML attributes for the banner container.
- #
- # Available Blocks:
- # - banner_media
- # - banner__media_caption
-#}
+ # Slots:
+ # - banner__media_content: Media markup that replaces the built-in media regardless of the selected type. Not formatted.
+ # - banner__media_caption_content: Optional visible caption related to the rendered media. Not formatted.
+ #}
 
-{% set banner__base_class = 'banner' %}
-{% set banner__modifiers = banner__modifiers|default([]) %}
-{% set banner__attributes = banner__attributes|default({}) %}
+{% set banner__base_class = banner__base_class|default('banner') %}
+{% set video = banner__video|default({}) %}
+{% set image = banner__image|default({}) %}
+{% set banner_alignment = banner__alignment in ['center', 'right'] ? banner__alignment : 'left' %}
+{% set banner_media_type = banner__media_type in ['video', 'none'] ? banner__media_type : 'image' %}
+{% set banner_heading_level = banner__heading_level in [2, 3, 4, 5, 6] ? banner__heading_level : 2 %}
+{% set banner_heading_id = banner__id is not empty and banner__heading ? 'banner-heading-' ~ banner__id : null %}
+{% set banner__attributes = banner__attributes|default([]) %}
+{% if banner_heading_id %}
+  {% set banner__attributes = banner__attributes|merge({ 'aria-labelledby': banner_heading_id }) %}
+{% endif %}
 
-{% set banner__attributes = banner__attributes|merge({
-  'class': bem(banner__base_class, banner__modifiers, banner__blockname),
-  'data-banner-alignment': banner__alignment|default('left'),
-}) %}
-
+{% set banner_media_slot %}
+  {% block banner__media_content %}{{ banner__media_content }}{% endblock %}
+{% endset %}
+{% set banner_wants_overlay = banner__style == 'overlay' and banner_media_slot|trim is empty %}
 {% set banner_media %}
-<div {{ bem('media', [], banner__base_class) }}>
-  {% block banner__media %}
-    {% if banner__media == 'image' %}
-      <img src="{{banner__image}}" alt="This is the banner image alt text"/>
-    {% else %}
-      {% set video_id = 'video-' ~ random('1234567890') ~ random('1234567890') ~ random('1234567890') ~ random('1234567890') %}
-
-      {% include "@components/video/video.twig" with {
-        video__type: 'html5',
-        video__urls: banner__video,
-        video__show_placeholder: false,
-        video__blockname: banner__base_class,
-        video_object__attributes: {
-          'id': video_id,
-          'preload': 'true',
-          'muted': 'true',
-          'playsinline': 'true',
-          'webkit-playsinline': 'true',
-          'aria-hidden': 'true',
-          'loop': 'true',
-          'autoplay': 'true',
-        },
-      } %}
-
-      {% include "@components/video/playback-button.twig" with {
-        playback__blockname: banner__base_class,
-        playback__video_id: video_id,
-      } %}
-    {% endif %}
+  {% if banner_media_slot|trim is not empty %}
+    {{ banner_media_slot }}
+  {% elseif banner_media_type == 'video' and video.sources is not empty %}
+    {{ include('emulsify-ui-kit:video', {
+      video__sources: video.sources,
+      video__title: video.title|default('Banner video'),
+      video__unsupported_text: video.unsupported_text|default('Your browser does not support HTML video.'),
+      video__play_label: video.play_label|default('Play video'),
+      video__pause_label: video.pause_label|default('Pause video'),
+      video__tracks: banner_wants_overlay ? [] : video.tracks|default([]),
+      video__poster: video.poster|default(null),
+      video__show_placeholder: video.show_placeholder|default(false),
+      video__autoplay: banner_wants_overlay,
+      video__loop: banner_wants_overlay,
+      video__decorative: banner_wants_overlay,
+    }, with_context: false) }}
+  {% elseif banner_media_type == 'image' and image.src %}
+    {{ include('emulsify-ui-kit:image', {
+      image__src: image.src,
+      image__alt: image.alt|default(''),
+      image__decorative: banner_wants_overlay or image.decorative is same as(true),
+      image__srcset: image.srcset|default(null),
+      image__sizes: image.sizes|default(image.srcset ? '100vw' : null),
+      image__width: image.width|default(null),
+      image__height: image.height|default(null),
+      image__loading: 'eager',
+      image__fetchpriority: image.fetchpriority|default(null),
+    }, with_context: false) }}
+  {% endif %}
+{% endset %}
+{% set banner_overlay = banner_wants_overlay and banner_media|trim is not empty %}
+{% set banner_background %}
+  {% if banner_overlay %}
+    {% set banner__background_attributes = { class: bem('background', [], banner__base_class) } %}
+    <div {{ add_attributes(banner__background_attributes) }}>{{ banner_media }}</div>
+  {% endif %}
+{% endset %}
+{% set banner_caption %}
+  {% block banner__media_caption_content %}
+    {{ banner__media_caption_content }}
   {% endblock %}
-</div>
-{% block banner__media_caption %}{% endblock %}
 {% endset %}
 
-{% set banner %}
-<div {{ add_attributes(banner__attributes) }}>
-  <div {{ bem('content', [], banner__base_class) }}>
-    {% if banner__heading %}
-      {% include "@components/typography/heading/heading.twig" with {
-        heading: banner__heading,
-        heading__level: banner__heading__level|default('4'),
-        heading__blockname: banner__base_class,
-      } %}
-    {% endif %}
+{% set banner_actions = [] %}
+{% for action in banner__ctas|default([])|slice(0, 2) %}
+  {% if action.content|default('')|trim and action.url|default('')|trim %}
+    {% set banner_actions = banner_actions|merge([action]) %}
+  {% endif %}
+{% endfor %}
+{% set banner_action_links = banner_actions|length > 1 %}
 
-    {% if banner__text %}
-      {% include "@components/typography/text/text.twig" with {
-        text__content: banner__text,
-        text__blockname: banner__base_class,
-      } %}
-    {% endif %}
-
-    {% if banner__link_items|length > 0 %}
-      <div {{ bem('links', [], banner__base_class) }}>
-        {% for item in banner__link_items %}
-          {% include "@components/button/button.twig" with {
-            button__element: 'a',
-            button__style: 'primary',
-            button__content: item.content,
-            button__attributes: {
-              'href': item.url,
-            }
-          } %}
-        {% endfor %}
-      </div>
+{% set banner_panel %}
+  {% set banner__inner_attributes = {
+    class: bem(banner__base_class, banner__modifiers, banner__blockname, banner__additional_classes|default([])|merge(banner__blockname ? [banner__base_class] : [])),
+    'data-banner-style': banner_overlay ? 'overlay' : 'color-block',
+    'data-banner-alignment': banner_alignment,
+  } %}
+  <div {{ add_attributes(banner__inner_attributes) }}>
+    {% set banner__content_attributes = { class: bem('content', [], banner__base_class) } %}
+    <div {{ add_attributes(banner__content_attributes) }}>
+      {% if banner__overline %}
+        {% set banner__overline_attributes = { class: bem('overline', [], banner__base_class) } %}
+        <p {{ add_attributes(banner__overline_attributes) }}>{{ banner__overline }}</p>
+      {% endif %}
+      {% if banner__heading %}
+        {{ include('emulsify-ui-kit:heading', {
+          heading__content: banner__heading,
+          heading__level: banner_heading_level,
+          heading__blockname: banner__base_class,
+          heading__modifiers: ['h2'],
+          heading__attributes: banner_heading_id ? { id: banner_heading_id } : {},
+        }, with_context: false) }}
+      {% endif %}
+      {% if banner__text %}
+        {{ include('@components/text/_text.twig', {
+          text__element: 'div',
+          text__content: banner__text,
+          text__blockname: banner__base_class,
+        }, with_context: false) }}
+      {% endif %}
+      {% if banner_actions is not empty %}
+        {% set banner__actions_attributes = { class: bem('actions', [], banner__base_class) } %}
+        <div {{ add_attributes(banner__actions_attributes) }}>
+          {% for action in banner_actions %}
+            {{ include('emulsify-ui-kit:cta', {
+              cta__text: action.content,
+              cta__url: action.url,
+              cta__icon: action.icon|default(banner_action_links ? 'arrow-right' : null),
+              cta__icon_position: banner_action_links ? 'right' : action.icon_position|default(null),
+              cta__modifiers: [banner_action_links ? 'link' : 'primary'],
+            }, with_context: false) }}
+          {% endfor %}
+        </div>
+      {% endif %}
+    </div>
+    {% if banner_overlay %}
+      {% if banner_caption|trim %}
+        {% set banner__caption_attributes = { class: bem('caption', [], banner__base_class) } %}
+        <div {{ add_attributes(banner__caption_attributes) }}>{{ banner_caption }}</div>
+      {% endif %}
+    {% elseif banner_media|trim %}
+      {% set media_element = banner_caption|trim ? 'figure' : 'div' %}
+      {% set banner__media_attributes = { class: bem('media', [], banner__base_class) } %}
+      <{{ media_element }} {{ add_attributes(banner__media_attributes) }}>
+        {{ banner_media }}
+        {% if banner_caption|trim %}
+          {% set banner__caption_attributes = { class: bem('caption', [], banner__base_class) } %}
+          <figcaption {{ add_attributes(banner__caption_attributes) }}>{{ banner_caption }}</figcaption>
+        {% endif %}
+      </{{ media_element }}>
     {% endif %}
   </div>
-</div>
 {% endset %}
 
-{# Render the banner within a generic container #}
-{% embed "@layout/container/container.twig" with {
-  container__component_width: banner__width|default('compact'),
-	container__modifiers: banner__container_modifiers,
-  container__component_alignment: 'center',
-  container__theme: banner__theme|default('inverse'),
-}%}
-	{% block container__content %}
-		{{ banner }}
-	{% endblock %}
-
-  {% block container__suffix %}
-    {{ banner_media }}
-  {% endblock %}
-{% endembed %}
-
+{{ include('@layout/container/container.twig', {
+  container__element: 'section',
+  container__width: banner__width|default('wide'),
+  container__theme: banner__theme,
+  container__theme__variation: banner__theme__variation,
+  container__show_background: banner__show_background is defined and banner__show_background is not same as(null) ? banner__show_background : true,
+  container__spacing: banner__spacing|default('two'),
+  container__texture: banner__texture|default('dot-grid'),
+  container__id: banner__id,
+  container__modifiers: banner__container__modifiers|default([])|merge(['banner']),
+  container__attributes: banner__attributes,
+  container__prefix: banner_background,
+  container__content: banner_panel,
+}, with_context: false) }}

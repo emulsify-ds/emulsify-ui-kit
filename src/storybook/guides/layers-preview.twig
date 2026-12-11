@@ -1,0 +1,66 @@
+{% set layers__base_class = 'sb-layers' %}
+{% set layers__attributes = { class: bem(layers__base_class) } %}
+<div {{ add_attributes(layers__attributes) }}>
+  {% for theme in themes %}
+    {% for variation in ['light', 'dark'] %}
+      {% set id = 'layer-preview-' ~ theme.name ~ '-' ~ variation %}
+      <details{% if loop.parent.loop.first and loop.first %} open{% endif %}>
+        <summary>{{ theme.label }} · {{ variation|capitalize }}</summary>
+        {% set examples %}
+          {% for context in ['page', 'contained'] %}
+            {% set example_id = id ~ '-' ~ context %}
+            {% set example %}
+              <h3>{{ context == 'page' ? 'Theme background' : 'Contained section' }}</h3>
+              {% set layers__items_attributes = { class: bem('items', [], layers__base_class) } %}
+              <div {{ add_attributes(layers__items_attributes) }}>
+                {{ include('emulsify-ui-kit:teaser', {
+                  teaser__style: 'card',
+                  teaser__heading: 'Repair workshop',
+                  teaser__heading_level: 4,
+                  teaser__content: 'Learn how to mend a book.',
+                  teaser__show_media: false,
+                }, with_context: false) }}
+                {{ include('emulsify-ui-kit:form-input', {
+                  form_input__id: example_id ~ '-name',
+                  form_input__label: 'Workshop name',
+                  form_input__name: 'workshop',
+                  form_input__value: 'Book repair',
+                }, with_context: false) }}
+                {{ include('emulsify-ui-kit:offcanvas', {
+                  offcanvas__id: example_id ~ '-dialog',
+                  offcanvas__type: 'modal',
+                  offcanvas__heading: 'Workshop details',
+                  offcanvas__trigger__text: 'Open workshop details',
+                  offcanvas__content: '<p>Bring a book you would like to mend.</p>',
+                }, with_context: false) }}
+              </div>
+            {% endset %}
+            {% if context == 'contained' %}
+              {{ include('@layout/container/container.twig', {
+                container__width: 'full',
+                container__style: 'contained',
+                container__spacing: 'none',
+                container__attributes: { 'data-layer-preview': 'contained' },
+                container__content: example,
+              }, with_context: false) }}
+            {% else %}
+              {% set layers__page_attributes = { 'data-layer-preview': 'page' } %}
+              <div {{ add_attributes(layers__page_attributes) }}>
+                {{ example }}
+              </div>
+            {% endif %}
+          {% endfor %}
+        {% endset %}
+        {{ include('@layout/container/container.twig', {
+          container__theme: theme.name,
+          container__theme__variation: variation,
+          container__width: 'full',
+          container__show_background: true,
+          container__spacing: 'none',
+          container__inner__additional_classes: ['sb-layers__surface'],
+          container__content: examples,
+        }, with_context: false) }}
+      </details>
+    {% endfor %}
+  {% endfor %}
+</div>
