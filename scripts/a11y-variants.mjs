@@ -191,6 +191,11 @@ const storyStates = {
       label: 'theme builder at 320 CSS pixels',
       viewport: { width: 320, height: 800 },
     },
+    ...['Basil', 'Plum'].map((preset) => ({
+      ...themeBuilderReady,
+      args: `preset:${preset}`,
+      label: `theme builder with the ${preset} preset`,
+    })),
   ],
   'layout-container--container': [
     ...themeNames.map((themeName) => ({

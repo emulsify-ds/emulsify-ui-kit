@@ -47,6 +47,16 @@ export default {
 
 export const ThemeBuilder = {
   args: { preset: null },
+  parameters: {
+    percy: {
+      waitForSelector: '.js-theme-builder[data-ready]',
+      args: { preset: 'Emulsify' },
+      additionalSnapshots: [
+        { suffix: ' (Basil)', args: { preset: 'Basil' } },
+        { suffix: ' (Plum)', args: { preset: 'Plum' } },
+      ],
+    },
+  },
   play: ({ canvasElement, args }) => {
     window.Drupal?.attachBehaviors(canvasElement);
     initThemeBuilderTransfer(canvasElement, {
