@@ -1,6 +1,8 @@
+// emulsify-skin: The Emulsify UI Kit design for Forms. npm run skin:remove replaces this file with an empty one.
+
 @use '../../base' as *;
 
-@include structure {
+@include skin {
   :where(
     .form-item input:is([type='checkbox'], [type='radio']),
     .form-item--checkbox__item input[type='checkbox'],
@@ -10,57 +12,36 @@
   ) {
     --forms-choice-edge: var(--forms-control-border, var(--clr-border));
     --forms-choice-accent: var(--clr-link);
-    --forms-choice-surface: var(--clr-field);
+    --forms-choice-surface: var(--forms-background-color, var(--clr-field));
     --forms-choice-fill: color-mix(
       in srgb,
       var(--clr-primary) 20%,
-      var(--clr-field)
+      var(--forms-background-color, var(--clr-field))
     );
     --forms-choice-hover: color-mix(
       in srgb,
       var(--clr-primary) 8%,
-      var(--clr-field)
+      var(--forms-background-color, var(--clr-field))
     );
-    --forms-choice-mark: var(--clr-body);
+    --forms-choice-mark: var(
+      --forms-background-color-choice-mark,
+      var(--clr-body)
+    );
     --forms-choice-error: color-mix(
       in srgb,
       var(--clr-error) 24%,
       var(--clr-body)
     );
 
-    cursor: pointer;
-    display: inline-grid;
-    flex: none;
-    place-items: center;
-    box-sizing: border-box;
-    inline-size: calc(space(40) + space(4));
-    block-size: calc(space(40) + space(4));
-    margin: 0;
-    padding: 0;
-    border: 0;
-    border-radius: var(--r-sm);
-    appearance: none;
-    background-color: transparent;
-    outline-offset: 0;
-
-    // stylelint-disable-next-line order/order -- Emit focus rules after the choice declarations.
-    @include focus;
     @include transition(outline-offset);
 
-    // Draw the mark inside the full-size input so padding remains tappable.
-    &::before,
-    &::after {
-      content: '';
-      grid-area: 1 / 1;
-      box-sizing: border-box;
-    }
+    border-radius: var(--r-sm);
 
     &::before {
       @include transition((background-color, border-color, box-shadow));
 
-      inline-size: space(20);
-      block-size: space(20);
-      border: var(--bw-sm) solid var(--forms-choice-edge);
+      border-color: var(--forms-choice-edge);
+      border-width: var(--bw-sm);
       border-radius: var(--r-sm);
       background-color: var(--forms-choice-surface);
     }
@@ -74,14 +55,6 @@
       --forms-choice-surface: var(--forms-choice-fill);
     }
 
-    &:disabled {
-      cursor: not-allowed;
-
-      &::before {
-        border-style: dashed;
-      }
-    }
-
     &:is([aria-invalid='true'], .error, :user-invalid)::before,
     .form-item--error &::before {
       border-color: var(--forms-choice-error);
@@ -89,7 +62,6 @@
     }
 
     @media (forced-colors: active) {
-      --clr-focus: Highlight;
       --forms-choice-edge: CanvasText;
       --forms-choice-accent: Highlight;
       --forms-choice-surface: Canvas;
@@ -98,10 +70,13 @@
       --forms-choice-mark: CanvasText;
       --forms-choice-error: CanvasText;
 
-      forced-color-adjust: none;
-
       &:is(:checked, [type='checkbox']:indeterminate) {
         --forms-choice-mark: HighlightText;
+
+        &::before {
+          border-color: var(--forms-choice-edge);
+          background-color: var(--forms-choice-surface);
+        }
       }
 
       &:disabled:not(:checked, [type='checkbox']:indeterminate) {
@@ -116,40 +91,16 @@
   }
 
   :where(
-    .form-type-checkbox,
-    .js-form-type-checkbox,
-    .form-item--checkbox__item,
-    .form-type-radio,
-    .js-form-type-radio,
-    .form-item--radio__item
-  ) {
-    display: flex;
-    flex-wrap: wrap;
-    gap: space(8);
-    align-items: center;
-
-    > label:not(.visually-hidden) {
-      cursor: pointer;
-      min-inline-size: 0;
-      margin: 0;
-      font-size: font-size('caption');
-      font-weight: font-weight('primary-regular');
-    }
-
-    > input:disabled + label {
-      cursor: not-allowed;
-    }
-  }
-
-  :where(
-      .form-item--checkboxes,
-      .form-checkboxes,
-      .form-item--radio,
-      .form-item--radios,
-      .form-radios
+      .form-type-checkbox,
+      .js-form-type-checkbox,
+      .form-item--checkbox__item,
+      .form-type-radio,
+      .js-form-type-radio,
+      .form-item--radio__item
     )
-    > .form-item {
-    margin-block-end: 0;
+    > label:not(.visually-hidden) {
+    font-size: font-size('caption');
+    font-weight: font-weight('primary-regular');
   }
 
   :where(.form-item--tiles)
@@ -161,31 +112,13 @@
       .form-type-radio,
       .js-form-type-radio
     ) {
-    display: grid;
-    grid-template-columns: auto minmax(0, 1fr);
-    gap: 0 space(8);
-    align-items: center;
-    min-inline-size: 0;
-    margin: 0;
-    padding: space(8);
-    border: var(--bw-sm) solid var(--forms-control-border, var(--clr-secondary));
-    border-radius: var(--r-md);
-    outline-offset: 0;
-
-    // stylelint-disable-next-line order/order -- Transitions follow the tile declarations.
     @include transition(
       (background-color, border-color, box-shadow, outline-offset, translate)
     );
     @include layer-surface;
 
-    > label:not(.visually-hidden) {
-      padding-block: space(4);
-    }
-
-    > :where(.description, .form-item__description) {
-      grid-column: 2;
-      margin-block: 0 space(4);
-    }
+    border-color: var(--forms-control-border, var(--clr-secondary));
+    border-radius: var(--r-md);
 
     &:hover:has(> input:enabled) {
       box-shadow: 0 space(4) space(12)
@@ -207,14 +140,6 @@
         var(--clr-primary) 12%,
         var(--clr-layer)
       );
-    }
-
-    &:has(> input:focus-visible) {
-      @include focus-styles;
-
-      > input:focus-visible {
-        --focus-style: none;
-      }
     }
   }
 }

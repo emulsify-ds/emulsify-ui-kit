@@ -1,0 +1,75 @@
+// emulsify-skin: The Emulsify UI Kit design for Forms. npm run skin:remove replaces this file with an empty one.
+
+@use '../../base' as *;
+
+@include skin {
+  :where(.form-item input, .form-item__textfield, .form-date, .form-time):where(
+    [type='date'],
+    [type='time'],
+    [type='datetime-local'],
+    [type='month'],
+    [type='week']
+  ) {
+    @include form-control-skin;
+
+    padding-block: space(2);
+    font-variant-numeric: tabular-nums;
+
+    // Keep empty native date and time segments legible on their themed surface.
+    @supports (font: -apple-system-body) {
+      &:enabled::-webkit-datetime-edit {
+        -webkit-text-fill-color: var(--clr-body);
+
+        @media (forced-colors: active) {
+          -webkit-text-fill-color: CanvasText;
+        }
+      }
+    }
+
+    &::-webkit-calendar-picker-indicator {
+      @include transition((background-color, outline-offset));
+
+      border-radius: var(--r-sm);
+    }
+
+    &[type='datetime-local'] {
+      padding-inline-end: space(4);
+
+      @include breakpoint('sm') {
+        padding-inline-end: space(12);
+      }
+    }
+
+    &:enabled:not([readonly]) {
+      &::-webkit-calendar-picker-indicator:hover,
+      &::-webkit-calendar-picker-indicator:focus-visible {
+        background-color: color-mix(
+          in srgb,
+          var(--clr-primary) 16%,
+          var(--clr-field)
+        );
+      }
+
+      // Browser engines expose different sets of date and time segments.
+      @each $part in year, month, week, day, hour, minute, second, millisecond,
+        ampm, meridiem
+      {
+        &::-webkit-datetime-edit-#{$part}-field {
+          border-radius: space(2);
+
+          &:focus {
+            color: var(--clr-background);
+            background-color: var(--clr-link);
+            -webkit-text-fill-color: var(--clr-background);
+
+            @media (forced-colors: active) {
+              color: HighlightText;
+              background-color: Highlight;
+              -webkit-text-fill-color: HighlightText;
+            }
+          }
+        }
+      }
+    }
+  }
+}

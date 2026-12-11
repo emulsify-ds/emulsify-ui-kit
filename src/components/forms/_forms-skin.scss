@@ -1,25 +1,16 @@
+// emulsify-skin: The Emulsify UI Kit design for Forms. npm run skin:remove replaces this file with an empty one.
+
 @use '../../base' as *;
 
-@include structure {
+@include skin {
   :where(.form-fieldset, fieldset.form-wrapper) {
-    box-sizing: border-box;
-    min-inline-size: 0;
-    margin: 0 0 space(24);
-    padding: space(16);
-    border: var(--bw-sm) solid var(--clr-border);
+    border-color: var(--clr-border);
     border-radius: var(--r-sm);
 
     > legend {
       @include typography('h5');
 
-      max-inline-size: 100%;
-      padding-inline: space(8);
-      color: var(--clr-heading);
-      overflow-wrap: anywhere;
-
       > span:first-child {
-        display: inline-block;
-        padding-block-end: space(4);
         border-block-end: var(--bw-sm) solid var(--clr-secondary);
       }
     }
@@ -31,7 +22,6 @@
       color: var(--clr-body);
 
       > span:first-child {
-        padding-block-end: 0;
         border-block-end: 0;
       }
     }

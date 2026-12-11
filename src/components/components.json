@@ -5148,10 +5148,22 @@
           "data-forms-dragging": []
         },
         "customProperties": {
+          "--forms-background-color": "var(--clr-field)",
+          "--forms-background-color-choice-mark": "var(--clr-body)",
+          "--forms-border-radius": "var(--r-sm)",
           "--forms-control-border": [
             "var(--clr-border)",
-            "var(--clr-secondary)"
-          ]
+            "var(--clr-secondary)",
+            "var(--forms-control-edge)"
+          ],
+          "--forms-padding": "#{space(4)} #{space(12)}"
+        },
+        "customPropertyLayers": {
+          "--forms-background-color": "skin",
+          "--forms-background-color-choice-mark": "skin",
+          "--forms-border-radius": "skin",
+          "--forms-control-border": "skin",
+          "--forms-padding": "skin"
         },
         "hooks": [
           "js-form-item",

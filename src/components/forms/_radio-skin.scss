@@ -1,0 +1,28 @@
+// emulsify-skin: The Emulsify UI Kit design for Forms. npm run skin:remove replaces this file with an empty one.
+
+@use '../../base' as *;
+
+@include skin {
+  :where(
+    .form-item input[type='radio'],
+    .form-item--radio__item input[type='radio'],
+    input.form-radio
+  ) {
+    &::before {
+      border-radius: 50%;
+    }
+
+    &::after {
+      @include transition((opacity, scale));
+
+      border-radius: 50%;
+      background-color: var(--forms-choice-mark);
+    }
+
+    &:not(:checked)::after {
+      @include motion-safe {
+        scale: 0;
+      }
+    }
+  }
+}

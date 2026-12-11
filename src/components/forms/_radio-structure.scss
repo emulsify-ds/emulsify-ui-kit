@@ -1,4 +1,4 @@
-@use '../../../base' as *;
+@use '../../base' as *;
 
 @include structure {
   :where(ul.form-item--radios) {
@@ -17,22 +17,11 @@
     .form-item--radio__item input[type='radio'],
     input.form-radio
   ) {
-    &::before {
-      border-radius: 50%;
-    }
-
     &::after {
-      @include transition((opacity, scale));
-
       inline-size: space(8);
       block-size: space(8);
-      border-radius: 50%;
       opacity: 0;
-      background-color: var(--forms-choice-mark);
-
-      @include motion-safe {
-        scale: 0;
-      }
+      background-color: ButtonText;
     }
 
     &:checked::after {

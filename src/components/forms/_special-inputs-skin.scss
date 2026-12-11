@@ -1,66 +1,37 @@
+// emulsify-skin: The Emulsify UI Kit design for Forms. npm run skin:remove replaces this file with an empty one.
+
 @use '../../base' as *;
 
 @mixin range-track {
-  box-sizing: border-box;
-  block-size: space(8);
-  border: var(--bw-sm) solid var(--forms-control-border, var(--clr-border));
+  border-color: var(--forms-control-border, var(--clr-border));
+  border-width: var(--bw-sm);
   border-radius: var(--r-lg);
-  background-color: var(--clr-field);
+  background-color: var(--forms-background-color, var(--clr-field));
 }
 
 @mixin range-thumb {
-  box-sizing: border-box;
-  inline-size: space(24);
-  block-size: space(24);
-  border: var(--bw-md) solid var(--clr-link);
-  border-radius: 50%;
-  background-color: var(--clr-field);
-
-  // stylelint-disable-next-line order/order -- Preserve the separate motion query.
   @include transition((background-color, border-color, scale));
+
+  border-color: var(--clr-link);
+  border-width: var(--bw-md);
+  border-radius: 50%;
+  background-color: var(--forms-background-color, var(--clr-field));
 
   @media (forced-colors: active) {
     border-color: CanvasText;
-    forced-color-adjust: none;
     background-color: Canvas;
   }
 }
 
-@include structure {
-  :where(.forms__range) {
-    display: flex;
-    gap: space(8);
-    align-items: center;
-
-    > .js-forms__range {
-      flex: 1;
-      min-inline-size: target-size(24);
-    }
-  }
-
+@include skin {
   :where(.forms__range-value) {
-    max-inline-size: 40%;
     font-size: font-size('small');
     font-variant-numeric: tabular-nums;
     color: var(--clr-secondary);
-    overflow-wrap: anywhere;
   }
 
   :where(.form-item input[type='range'], input.form-range) {
-    cursor: pointer;
-    box-sizing: border-box;
-    inline-size: 100%;
-    max-inline-size: 100%;
-    min-block-size: target-size(48);
-    margin: 0;
-    font: inherit;
     font-size: max(1rem, 1em);
-    appearance: none;
-    color-scheme: var(--clr-scheme);
-    background-color: transparent;
-
-    // stylelint-disable-next-line order/order -- Emit focus rules after the control declarations.
-    @include focus;
 
     &::-webkit-slider-runnable-track {
       --forms-range-fill: var(--clr-link);
@@ -77,13 +48,8 @@
         --forms-range-fill: Highlight;
 
         border-color: CanvasText;
-        forced-color-adjust: none;
         background-color: Canvas;
       }
-    }
-
-    &:dir(rtl) {
-      --forms-range-direction: to left;
     }
 
     &::-moz-range-track {
@@ -91,12 +57,10 @@
     }
 
     &::-moz-range-progress {
-      block-size: space(8);
       border-radius: var(--r-lg);
       background-color: var(--clr-link);
 
       @media (forced-colors: active) {
-        forced-color-adjust: none;
         background-color: Highlight;
       }
     }
@@ -105,15 +69,10 @@
       @include range-thumb;
 
       margin-block-start: calc(-1 * space(8) - var(--bw-sm));
-      appearance: none;
     }
 
     &::-moz-range-thumb {
       @include range-thumb;
-    }
-
-    &:disabled {
-      cursor: not-allowed;
     }
 
     &:enabled:is(:hover, :focus-visible)::-webkit-slider-thumb {
@@ -130,51 +89,38 @@
   }
 
   :where(.form-item input[type='file'], input.form-file) {
-    box-sizing: border-box;
-    inline-size: 100%;
-    max-inline-size: 100%;
-    min-block-size: target-size(48);
-    padding: space(8);
-    border: var(--bw-md) dashed var(--forms-control-border, var(--clr-border));
+    @include transition((background-color, border-color, box-shadow));
+
+    border-color: var(--forms-control-border, var(--clr-border));
+    border-width: var(--bw-md);
     border-radius: var(--r-md);
-    font: inherit;
     font-size: max(1rem, 1em);
     color: var(--clr-body);
     color-scheme: var(--clr-scheme);
-    background-color: var(--clr-field);
-
-    // stylelint-disable-next-line order/order -- Emit focus rules after the control declarations.
-    @include focus;
-    @include transition((background-color, border-color, box-shadow));
+    background-color: var(--forms-background-color, var(--clr-field));
 
     &:hover:enabled {
       background-color: color-mix(
         in srgb,
         var(--clr-primary) 14%,
-        var(--clr-field)
+        var(--forms-background-color, var(--clr-field))
       );
     }
 
     &:enabled[data-forms-dragging] {
       border-color: var(--clr-link);
-      border-style: solid;
       background-color: color-mix(
         in srgb,
         var(--clr-primary) 18%,
-        var(--clr-field)
+        var(--forms-background-color, var(--clr-field))
       );
     }
 
     &::file-selector-button {
       @include transition((background-color, color, scale));
 
-      cursor: pointer;
-      min-block-size: target-size(48);
-      margin-inline-end: space(8);
-      padding: space(8) space(16);
-      border: var(--bw-sm) solid currentcolor;
+      border-width: var(--bw-sm);
       border-radius: var(--r-sm);
-      font: inherit;
       font-weight: font-weight('primary-bold');
       color: var(--clr-link);
       background-color: var(--clr-background);
@@ -196,7 +142,6 @@
     }
 
     &:disabled::file-selector-button {
-      cursor: not-allowed;
       color: var(--clr-secondary);
     }
 
@@ -214,22 +159,14 @@
   }
 
   :where(.form-item input[type='color'], input.form-color) {
-    cursor: pointer;
-    box-sizing: border-box;
-    inline-size: space(48);
-    block-size: space(48);
-    padding: space(4);
-    border: var(--bw-md) solid var(--forms-control-border, var(--clr-border));
-    border-radius: 50%;
-    font: inherit;
-    font-size: max(1rem, 1em);
-    appearance: none;
-    color-scheme: var(--clr-scheme);
-    background-color: var(--clr-field);
-
-    // stylelint-disable-next-line order/order -- Emit focus rules after the swatch declarations.
-    @include focus;
     @include transition((border-color, box-shadow, scale));
+
+    border-color: var(--forms-control-border, var(--clr-border));
+    border-width: var(--bw-md);
+    border-radius: 50%;
+    font-size: max(1rem, 1em);
+    color-scheme: var(--clr-scheme);
+    background-color: var(--forms-background-color, var(--clr-field));
 
     &:hover:enabled {
       box-shadow: 0 0 0 var(--bw-md)
@@ -242,25 +179,12 @@
       }
     }
 
-    &:disabled {
-      cursor: not-allowed;
-      border-style: dashed;
-    }
-
-    &::-webkit-color-swatch-wrapper {
-      padding: 0;
-    }
-
     &::-webkit-color-swatch {
-      border: 0;
       border-radius: 50%;
-      forced-color-adjust: none;
     }
 
     &::-moz-color-swatch {
-      border: 0;
       border-radius: 50%;
-      forced-color-adjust: none;
     }
   }
 }

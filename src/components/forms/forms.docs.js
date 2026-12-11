@@ -176,6 +176,8 @@ Date and time fields use the active Container palette for their surface and the 
 
 The field fill deepens on hover. Errors have a thicker validation edge. Keyboard focus shows a solid ring immediately. Its offset eases outward when motion is allowed and reaches its final position immediately under reduced motion. Choice marks, switch thumb, tiles, picker, and range thumb follow the same preference. The stylesheet recognizes Drupal's \`.form-item\`, \`.description\`, and error classes.
 
+Structure keeps visible control boundaries, choice marks and field states, native pickers, and usable keyboard focus and target sizes.
+
 ${componentStyling('forms')}
 
 ## Changes from 1.x
