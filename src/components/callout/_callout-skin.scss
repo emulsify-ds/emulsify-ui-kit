@@ -1,0 +1,35 @@
+// emulsify-skin: The Emulsify UI Kit design for Callout. npm run skin:remove replaces this file with an empty one.
+@use '../../base' as *;
+
+@include skin {
+  .callout {
+    @include layer-surface($background-color: null);
+
+    gap: var(--callout-gap, #{space(24)});
+    padding: var(--callout-padding, #{space(24)});
+    border-radius: var(--callout-radius, var(--r-md));
+    color: var(--clr-body);
+    background: var(--callout-background, var(--clr-layer));
+
+    @include breakpoint('md') {
+      padding: var(--callout-padding, #{space(40)});
+    }
+  }
+
+  .callout__copy {
+    gap: space(8);
+  }
+
+  .callout__overline {
+    @include overline;
+  }
+
+  .callout__overline,
+  .callout__heading {
+    margin: 0;
+  }
+
+  .callout__actions {
+    gap: space(12);
+  }
+}

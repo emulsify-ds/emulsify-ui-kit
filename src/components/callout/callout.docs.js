@@ -113,6 +113,10 @@ Map an editor's heading, copy, and CTA destination. The section's attributes app
 
 Inherit the surrounding theme or set \`callout__theme\` and \`callout__theme__variation\`. The panel paints the current raised surface role. Use the local \`--callout-background\` and \`--callout-radius\` properties to customize it.
 
+Use \`--callout-gap\` and \`--callout-padding\` to tune the panel spacing.
+
+Structure preserves the responsive layout, text wrapping, and separation between action targets.
+
 ${componentStyling('callout')}
 
 ## Changes from 1.x

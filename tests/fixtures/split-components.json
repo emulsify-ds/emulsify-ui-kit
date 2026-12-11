@@ -14,7 +14,8 @@
     "table",
     "icon",
     "logo",
-    "text-with-media"
+    "text-with-media",
+    "callout"
   ],
   "legacyHooks": {
     "--accordion-rule-color": "Names the rule between accordion items rather than a single border property.",
@@ -33,6 +34,7 @@
     "--table-stripe-background": "Public background override for striped body rows.",
     "--text-with-media-spotlight-background": "Public background override for the overlapping Spotlight panel.",
     "--text-with-media-spotlight-overlap": "Public layout distance for the overlap between Spotlight media and its panel.",
-    "--text-with-media-spotlight-shadow": "Public shadow override for the Spotlight panel."
+    "--text-with-media-spotlight-shadow": "Public shadow override for the Spotlight panel.",
+    "--callout-radius": "Public radius override for the Callout surface."
   }
 }

@@ -6250,7 +6250,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
         id="token-reference-status"
         role="status"
       >
-        278 tokens
+        280 tokens
       </p>
       <ul
         class="sb-token-grid"
@@ -8536,7 +8536,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
         </li>
         <li
           class="sb-token-card"
-          data-token-keywords="--space-4 role sets the 4 step of the spacing scale. accordion audio-player back-to-top banner base code detail-list disclosure error-summary footer form-input forms jump-menu language link-group list main offcanvas pager process-list pull-quote resource-list search section slider stats-group status summary-box tabs tags teaser text video"
+          data-token-keywords="--space-4 role sets the 4 step of the spacing scale. accordion audio-player back-to-top banner base callout code detail-list disclosure error-summary footer form-input forms jump-menu language link-group list main offcanvas pager process-list pull-quote resource-list search section slider stats-group status summary-box tabs tags teaser text video"
         >
           <button
             aria-label="Copy --space-4"
@@ -8560,7 +8560,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
             0.25rem
           </code>
           <p>
-            Used by accordion, audio-player, back-to-top, banner, base, code, detail-list, disclosure, error-summary, footer, form-input, forms, jump-menu, language, link-group, list, main, offcanvas, pager, process-list, pull-quote, resource-list, search, section, slider, stats-group, status, summary-box, tabs, tags, teaser, text, video.
+            Used by accordion, audio-player, back-to-top, banner, base, callout, code, detail-list, disclosure, error-summary, footer, form-input, forms, jump-menu, language, link-group, list, main, offcanvas, pager, process-list, pull-quote, resource-list, search, section, slider, stats-group, status, summary-box, tabs, tags, teaser, text, video.
           </p>
         </li>
         <li
@@ -14113,6 +14113,73 @@ exports[`Base/Token Reference TokenReference 1`] = `
           <code>
             var(--clr-layer)
           </code>
+          <p>
+            Used by callout.
+          </p>
+        </li>
+        <li
+          class="sb-token-card"
+          data-token-keywords="--callout-gap hook adjusts the callout gap. callout"
+        >
+          <button
+            aria-label="Copy --callout-gap"
+            class="js-copy-trigger sb-copy-trigger"
+            data-usage="var(--callout-gap)"
+            type="button"
+          >
+            <code
+              class="sb-custom-property-name"
+            >
+              --callout-gap
+            </code>
+          </button>
+          <strong>
+            Hook
+          </strong>
+          <p>
+            Adjusts the callout gap.
+          </p>
+          <code>
+            #{space(24)}
+          </code>
+          <p>
+            Used by callout.
+          </p>
+        </li>
+        <li
+          class="sb-token-card"
+          data-token-keywords="--callout-padding hook adjusts the callout padding. callout"
+        >
+          <button
+            aria-label="Copy --callout-padding"
+            class="js-copy-trigger sb-copy-trigger"
+            data-usage="var(--callout-padding)"
+            type="button"
+          >
+            <code
+              class="sb-custom-property-name"
+            >
+              --callout-padding
+            </code>
+          </button>
+          <strong>
+            Hook
+          </strong>
+          <p>
+            Adjusts the callout padding.
+          </p>
+          <ul>
+            <li>
+              <code>
+                #{space(24)}
+              </code>
+            </li>
+            <li>
+              <code>
+                #{space(40)}
+              </code>
+            </li>
+          </ul>
           <p>
             Used by callout.
           </p>

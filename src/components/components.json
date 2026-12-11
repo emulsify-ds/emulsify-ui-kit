@@ -2464,7 +2464,18 @@
         "dataAttributes": {},
         "customProperties": {
           "--callout-background": "var(--clr-layer)",
+          "--callout-gap": "#{space(24)}",
+          "--callout-padding": [
+            "#{space(24)}",
+            "#{space(40)}"
+          ],
           "--callout-radius": "var(--r-md)"
+        },
+        "customPropertyLayers": {
+          "--callout-background": "skin",
+          "--callout-gap": "skin",
+          "--callout-padding": "skin",
+          "--callout-radius": "skin"
         },
         "hooks": [],
         "sharedClasses": []
