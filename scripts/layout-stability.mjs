@@ -6,6 +6,7 @@ import { readFile, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { parseArgs } from 'node:util';
 import { launch } from 'puppeteer';
+import { storybookGlobals, waitForPreviewBrand } from './storybook-globals.mjs';
 
 const corePackage = import.meta.resolve('@emulsify/core/package.json');
 const { startStorybookServer } = await import(
@@ -16,11 +17,10 @@ const { values } = parseArgs({
     'storybook-dir': { type: 'string', default: '.out' },
     report: { type: 'string' },
     skin: { type: 'string' },
+    brand: { type: 'string' },
   },
 });
-if (values.skin !== undefined && values.skin !== 'none') {
-  throw new Error('--skin accepts only none.');
-}
+const globals = storybookGlobals(values);
 
 const buildDir = values['storybook-dir'];
 const { entries } = JSON.parse(
@@ -152,7 +152,7 @@ async function measure(browser, baseUrl, { id, viewport }) {
     url.search = new URLSearchParams({
       id,
       viewMode: 'story',
-      ...(values.skin === 'none' ? { globals: 'skin:none' } : {}),
+      ...(globals ? { globals } : {}),
     });
     await page.goto(url.href, { waitUntil: 'domcontentloaded' });
     await page.waitForFunction(
@@ -167,6 +167,7 @@ async function measure(browser, baseUrl, { id, viewport }) {
           ?.textContent,
     );
     if (storyError) throw new Error(`Storybook preview error: ${storyError}`);
+    await waitForPreviewBrand(page, values.brand);
     const measurements = await page.evaluate(() =>
       window.storybookLayoutResult(),
     );

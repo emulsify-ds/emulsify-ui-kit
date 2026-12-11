@@ -16,6 +16,7 @@ const sourceFiles = [
 
 export async function readTokenSource(
   sourceDir = new URL('./', import.meta.url),
+  { overlay: overlayPath } = {},
 ) {
   const read = async (name) =>
     JSON.parse(
@@ -35,8 +36,10 @@ export async function readTokenSource(
     themeNames,
     defaultTheme,
   };
-  const overlay = await read('brand').catch((error) => {
-    if (error.code !== 'ENOENT') throw error;
-  });
+  const overlay = overlayPath
+    ? JSON.parse(await readFile(overlayPath, 'utf8'))
+    : await read('brand').catch((error) => {
+        if (error.code !== 'ENOENT') throw error;
+      });
   return overlay === undefined ? source : mergeBrandOverlay(source, overlay);
 }

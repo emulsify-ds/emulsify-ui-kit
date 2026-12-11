@@ -33,6 +33,10 @@ const kitLayers = new Set([
 ]);
 const stylesheetSources = globSync('src/**/*.{scss,css}', { cwd: root })
   .map((path) => path.replaceAll('\\', '/'))
+  // These exported project theme examples are checked by sample-brands.test.mjs.
+  .filter(
+    (path) => !/^src\/storybook\/brands\/(?:basil|plum)\.css$/u.test(path),
+  )
   .sort();
 const isStorybookStyle = (path) => basename(path).startsWith('sb-');
 const partials = new Map(

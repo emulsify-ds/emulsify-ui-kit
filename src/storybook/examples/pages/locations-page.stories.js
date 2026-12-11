@@ -30,7 +30,10 @@ export default {
         'container',
       ],
     ),
-    percy: { waitForSelector: '.js-jump-menu[data-jump-menu-ready="true"]' },
+    percy: {
+      ...pageParameters.percy,
+      waitForSelector: '.js-jump-menu[data-jump-menu-ready="true"]',
+    },
   },
   args: pageArgs,
   argTypes: pageArgTypes,

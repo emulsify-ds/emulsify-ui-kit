@@ -6,6 +6,7 @@ import { readFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { launch } from 'puppeteer';
 import { elementKey } from './style-parity-model.mjs';
+import { storybookGlobals, waitForPreviewBrand } from './storybook-globals.mjs';
 
 const corePackage = import.meta.resolve('@emulsify/core/package.json');
 const { startStorybookServer } = await import(
@@ -278,7 +279,7 @@ async function captureStory(
   browser,
   baseUrl,
   { story, viewport, variation },
-  skin,
+  { globals, brand },
 ) {
   const page = await browser.newPage({ type: 'window' });
   const size = `${viewport.width}x${viewport.height}`;
@@ -288,7 +289,7 @@ async function captureStory(
       id: story,
       viewMode: 'story',
       args: `themeVariation:${variation}`,
-      ...(skin === 'none' ? { globals: 'skin:none' } : {}),
+      ...(globals ? { globals } : {}),
     });
     await page.setViewport(viewport);
     await page.emulateMediaFeatures([
@@ -308,6 +309,7 @@ async function captureStory(
           ?.textContent,
     );
     if (storyError) throw new Error(`Storybook preview error: ${storyError}`);
+    await waitForPreviewBrand(page, brand);
     await page.waitForFunction(prepareMedia, { timeout });
     await page.waitForNetworkIdle({ idleTime: 250, timeout });
     await page.evaluate(settlePreview);
@@ -327,8 +329,9 @@ async function captureStory(
 
 export async function captureStyles(
   storybookDir,
-  { skin, mapCase = (entry) => entry } = {},
+  { skin, brand, mapCase = (entry) => entry } = {},
 ) {
+  const globals = storybookGlobals({ skin, brand });
   const { entries } = JSON.parse(
     await readFile(join(storybookDir, 'index.json'), 'utf8'),
   );
@@ -362,7 +365,7 @@ export async function captureStyles(
           browser,
           server.baseUrl,
           checks[index],
-          skin,
+          { globals, brand },
         );
         cases[index] = await mapCase(captured, index);
       }
