@@ -25,7 +25,8 @@
     "aside",
     "embed",
     "audio-player",
-    "link-group"
+    "link-group",
+    "detail-list"
   ],
   "legacyHooks": {
     "--accordion-rule-color": "Names the rule between accordion items rather than a single border property.",
@@ -58,6 +59,7 @@
     "--audio-player-control-color": "Public foreground override for the waveform library controls.",
     "--audio-player-progress-color": "Public canvas color override for the portion of the waveform already played.",
     "--audio-player-waveform-color": "Public canvas color override for the unplayed portion of the waveform.",
-    "--link-group-box-background": "Public background override for boxed links."
+    "--link-group-box-background": "Public background override for boxed links.",
+    "--detail-list-rule": "Public row rule color that Detail List shares with Aside."
   }
 }

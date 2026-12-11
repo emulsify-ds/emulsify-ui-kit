@@ -94,6 +94,7 @@ export function generateComponentIndexes(root = process.cwd()) {
     'src/base/typography/_table.scss',
     'src/base/utility/_form-control.scss',
     'src/base/utility/_placement.scss',
+    'src/components/detail-list/_detail-list-list.scss',
   ]).map(read);
   for (const file of schemas) {
     const isLayout = file.startsWith(`${layoutRoot}/`);

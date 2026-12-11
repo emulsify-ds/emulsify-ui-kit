@@ -6250,7 +6250,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
         id="token-reference-status"
         role="status"
       >
-        299 tokens
+        300 tokens
       </p>
       <ul
         class="sb-token-grid"
@@ -15026,6 +15026,35 @@ exports[`Base/Token Reference TokenReference 1`] = `
           </code>
           <p>
             Used by cta.
+          </p>
+        </li>
+        <li
+          class="sb-token-card"
+          data-token-keywords="--detail-list-color-suffix hook adjusts the detail list color suffix. detail-list"
+        >
+          <button
+            aria-label="Copy --detail-list-color-suffix"
+            class="js-copy-trigger sb-copy-trigger"
+            data-usage="var(--detail-list-color-suffix)"
+            type="button"
+          >
+            <code
+              class="sb-custom-property-name"
+            >
+              --detail-list-color-suffix
+            </code>
+          </button>
+          <strong>
+            Hook
+          </strong>
+          <p>
+            Adjusts the detail list color suffix.
+          </p>
+          <code>
+            var(--clr-body)
+          </code>
+          <p>
+            Used by detail-list.
           </p>
         </li>
         <li

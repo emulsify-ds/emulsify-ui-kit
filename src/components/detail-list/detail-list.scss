@@ -1,11 +1,4 @@
-@use '../../base' as *;
-@use 'detail-list-list' as *;
-
-@include structure {
-  @include detail-list-list;
-
-  .detail-list__suffix {
-    margin-block-start: space(24);
-    color: var(--clr-body);
-  }
-}
+@use 'detail-list-structure';
+@use 'detail-list-list-structure';
+@use 'detail-list-skin';
+@use 'detail-list-list-skin';

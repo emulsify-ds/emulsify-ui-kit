@@ -3258,7 +3258,12 @@
           ]
         },
         "customProperties": {
+          "--detail-list-color-suffix": "var(--clr-body)",
           "--detail-list-rule": "var(--clr-border)"
+        },
+        "customPropertyLayers": {
+          "--detail-list-color-suffix": "skin",
+          "--detail-list-rule": "skin"
         },
         "hooks": [],
         "sharedClasses": []
