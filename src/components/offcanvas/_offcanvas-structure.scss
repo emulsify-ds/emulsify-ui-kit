@@ -24,7 +24,12 @@
     margin: 0;
     padding: 0;
     border: var(--bw-sm) solid currentColor;
+
+    // Pair the system colors with the dialog theme so its focus ring stays legible.
+    color: CanvasText;
     overflow-wrap: anywhere;
+    color-scheme: var(--clr-scheme);
+    background-color: Canvas;
 
     &:modal {
       overscroll-behavior: contain;
