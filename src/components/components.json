@@ -12393,7 +12393,20 @@
             "horizontal-plain"
           ]
         },
-        "customProperties": {},
+        "customProperties": {
+          "--tabs-background-color-hover": "color-mix(in srgb, var(--clr-link) 10%, var(--clr-background))",
+          "--tabs-background-color-selected": "color-mix(in srgb, var(--clr-link) 12%, var(--clr-background))",
+          "--tabs-border-color": "var(--clr-border)",
+          "--tabs-border-color-selected": "var(--clr-link)",
+          "--tabs-color": "var(--clr-body)"
+        },
+        "customPropertyLayers": {
+          "--tabs-background-color-hover": "skin",
+          "--tabs-background-color-selected": "skin",
+          "--tabs-border-color": "skin",
+          "--tabs-border-color-selected": "skin",
+          "--tabs-color": "skin"
+        },
         "hooks": [
           "js-tabs",
           "js-tabs__nav",

@@ -1,0 +1,97 @@
+@use '../../base' as *;
+
+@include structure {
+  .tabs {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: space(16);
+  }
+
+  .tabs__heading,
+  .tabs__panel-heading {
+    margin: 0;
+  }
+
+  .tabs__nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: space(8);
+    margin: 0;
+    padding: 0 0 space(8);
+    border-block-end: var(--bw-sm) solid transparent;
+    list-style: none;
+  }
+
+  .tabs__item {
+    max-inline-size: 100%;
+  }
+
+  .tabs__tab.cta {
+    box-sizing: border-box;
+    min-block-size: target-size(48);
+    border-block-end: calc(#{space(4)}) solid transparent;
+    text-align: start;
+
+    &[aria-selected='true'] {
+      border-block-end-color: currentColor;
+    }
+  }
+
+  .tabs__panels {
+    display: grid;
+    gap: space(16);
+    min-inline-size: 0;
+  }
+
+  .tabs__panel {
+    min-inline-size: 0;
+    overflow-wrap: anywhere;
+
+    // stylelint-disable-next-line order/order -- Keep generated focus selectors after the base panel rule.
+    @include focus;
+
+    &:not([hidden]) {
+      display: grid;
+      gap: space(8);
+    }
+
+    // Clip inactive content while leaving the panel available to find in page.
+    &[hidden='until-found' i] {
+      overflow: hidden;
+    }
+  }
+
+  .tabs__nav[hidden],
+  .tabs__panel[hidden]:not(:where([hidden='until-found' i])) {
+    display: none;
+  }
+
+  @media (scripting: enabled) {
+    .tabs:has(> .tabs__nav:not([hidden])) > .tabs__panels {
+      gap: 0;
+
+      > .tabs__panel > .tabs__panel-heading {
+        display: none;
+      }
+    }
+  }
+
+  @media (scripting: none) {
+    .tabs__nav {
+      display: none;
+    }
+
+    .tabs__panel[hidden] {
+      content-visibility: visible;
+      overflow: visible;
+      display: grid;
+      gap: space(8);
+    }
+  }
+
+  @media (forced-colors: active) {
+    .tabs__tab.cta[aria-selected='true'] {
+      border-block-end-color: Highlight;
+    }
+  }
+}

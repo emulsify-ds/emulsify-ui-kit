@@ -6250,7 +6250,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
         id="token-reference-status"
         role="status"
       >
-        318 tokens
+        323 tokens
       </p>
       <ul
         class="sb-token-grid"
@@ -17198,6 +17198,151 @@ exports[`Base/Token Reference TokenReference 1`] = `
           </code>
           <p>
             Used by disclosure, offcanvas, process-list, summary-box, table, text.
+          </p>
+        </li>
+        <li
+          class="sb-token-card"
+          data-token-keywords="--tabs-background-color-hover hook adjusts the tabs background color hover. tabs"
+        >
+          <button
+            aria-label="Copy --tabs-background-color-hover"
+            class="js-copy-trigger sb-copy-trigger"
+            data-usage="var(--tabs-background-color-hover)"
+            type="button"
+          >
+            <code
+              class="sb-custom-property-name"
+            >
+              --tabs-background-color-hover
+            </code>
+          </button>
+          <strong>
+            Hook
+          </strong>
+          <p>
+            Adjusts the tabs background color hover.
+          </p>
+          <code>
+            color-mix(in srgb, var(--clr-link) 10%, var(--clr-background))
+          </code>
+          <p>
+            Used by tabs.
+          </p>
+        </li>
+        <li
+          class="sb-token-card"
+          data-token-keywords="--tabs-background-color-selected hook adjusts the tabs background color selected. tabs"
+        >
+          <button
+            aria-label="Copy --tabs-background-color-selected"
+            class="js-copy-trigger sb-copy-trigger"
+            data-usage="var(--tabs-background-color-selected)"
+            type="button"
+          >
+            <code
+              class="sb-custom-property-name"
+            >
+              --tabs-background-color-selected
+            </code>
+          </button>
+          <strong>
+            Hook
+          </strong>
+          <p>
+            Adjusts the tabs background color selected.
+          </p>
+          <code>
+            color-mix(in srgb, var(--clr-link) 12%, var(--clr-background))
+          </code>
+          <p>
+            Used by tabs.
+          </p>
+        </li>
+        <li
+          class="sb-token-card"
+          data-token-keywords="--tabs-border-color hook adjusts the tabs border color. tabs"
+        >
+          <button
+            aria-label="Copy --tabs-border-color"
+            class="js-copy-trigger sb-copy-trigger"
+            data-usage="var(--tabs-border-color)"
+            type="button"
+          >
+            <code
+              class="sb-custom-property-name"
+            >
+              --tabs-border-color
+            </code>
+          </button>
+          <strong>
+            Hook
+          </strong>
+          <p>
+            Adjusts the tabs border color.
+          </p>
+          <code>
+            var(--clr-border)
+          </code>
+          <p>
+            Used by tabs.
+          </p>
+        </li>
+        <li
+          class="sb-token-card"
+          data-token-keywords="--tabs-border-color-selected hook adjusts the tabs border color selected. tabs"
+        >
+          <button
+            aria-label="Copy --tabs-border-color-selected"
+            class="js-copy-trigger sb-copy-trigger"
+            data-usage="var(--tabs-border-color-selected)"
+            type="button"
+          >
+            <code
+              class="sb-custom-property-name"
+            >
+              --tabs-border-color-selected
+            </code>
+          </button>
+          <strong>
+            Hook
+          </strong>
+          <p>
+            Adjusts the tabs border color selected.
+          </p>
+          <code>
+            var(--clr-link)
+          </code>
+          <p>
+            Used by tabs.
+          </p>
+        </li>
+        <li
+          class="sb-token-card"
+          data-token-keywords="--tabs-color hook adjusts the tabs color. tabs"
+        >
+          <button
+            aria-label="Copy --tabs-color"
+            class="js-copy-trigger sb-copy-trigger"
+            data-usage="var(--tabs-color)"
+            type="button"
+          >
+            <code
+              class="sb-custom-property-name"
+            >
+              --tabs-color
+            </code>
+          </button>
+          <strong>
+            Hook
+          </strong>
+          <p>
+            Adjusts the tabs color.
+          </p>
+          <code>
+            var(--clr-body)
+          </code>
+          <p>
+            Used by tabs.
           </p>
         </li>
         <li
