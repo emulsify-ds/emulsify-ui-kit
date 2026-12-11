@@ -1,5 +1,53 @@
 {
+  "font-family": {
+    "heading": {
+      "$value": "'Source Serif 4', Georgia, serif",
+      "$type": "fontFamily"
+    }
+  },
   "palette": {
+    "accent": {
+      "100": {
+        "$value": "#fff8e8",
+        "$type": "color"
+      },
+      "200": {
+        "$value": "#ffecd0",
+        "$type": "color"
+      },
+      "300": {
+        "$value": "#f8e1ae",
+        "$type": "color"
+      },
+      "400": {
+        "$value": "#f0cd79",
+        "$type": "color"
+      },
+      "500": {
+        "$value": "#e8bb50",
+        "$type": "color"
+      },
+      "600": {
+        "$value": "#d7a42c",
+        "$type": "color"
+      },
+      "700": {
+        "$value": "#ad7a18",
+        "$type": "color"
+      },
+      "800": {
+        "$value": "#80551a",
+        "$type": "color"
+      },
+      "900": {
+        "$value": "#573915",
+        "$type": "color"
+      },
+      "1000": {
+        "$value": "#2b1e0d",
+        "$type": "color"
+      }
+    },
     "brand": {
       "100": {
         "$value": "#f0f9ed",
@@ -66,48 +114,6 @@
         "$type": "color"
       }
     },
-    "accent": {
-      "100": {
-        "$value": "#fff8e8",
-        "$type": "color"
-      },
-      "200": {
-        "$value": "#ffecd0",
-        "$type": "color"
-      },
-      "300": {
-        "$value": "#f8e1ae",
-        "$type": "color"
-      },
-      "400": {
-        "$value": "#f0cd79",
-        "$type": "color"
-      },
-      "500": {
-        "$value": "#e8bb50",
-        "$type": "color"
-      },
-      "600": {
-        "$value": "#d7a42c",
-        "$type": "color"
-      },
-      "700": {
-        "$value": "#ad7a18",
-        "$type": "color"
-      },
-      "800": {
-        "$value": "#80551a",
-        "$type": "color"
-      },
-      "900": {
-        "$value": "#573915",
-        "$type": "color"
-      },
-      "1000": {
-        "$value": "#2b1e0d",
-        "$type": "color"
-      }
-    },
     "neutral": {
       "75": {
         "$value": "#faf8f3",
@@ -168,7 +174,7 @@
     }
   },
   "radius": {
-    "sm": {
+    "lg": {
       "$value": "0",
       "$type": "dimension"
     },
@@ -176,7 +182,7 @@
       "$value": "0",
       "$type": "dimension"
     },
-    "lg": {
+    "sm": {
       "$value": "0",
       "$type": "dimension"
     }
@@ -247,10 +253,66 @@
       "$type": "dimension"
     }
   },
-  "font-family": {
-    "heading": {
-      "$value": "{font-family.secondary}",
-      "$type": "fontFamily"
+  "$extensions": {
+    "org.emulsify": {
+      "builder": {
+        "version": 1,
+        "name": "Basil",
+        "seeds": {
+          "brand": "#4f9b4f",
+          "accent": "#d7a42c",
+          "neutral": "#625b4e"
+        },
+        "exactSeed": true,
+        "spacingScale": 1.25,
+        "overrides": {
+          "--pal-brand-100": "#f0f9ed",
+          "--pal-brand-175": "#e1f5dc",
+          "--pal-brand-200": "#daf1d4",
+          "--pal-brand-225": "#d2edca",
+          "--pal-brand-300": "#ace0a9",
+          "--pal-brand-400": "#8ccb88",
+          "--pal-brand-500": "#6bb66a",
+          "--pal-brand-600": "#4f9b4f",
+          "--pal-brand-700": "#387c3b",
+          "--pal-brand-800": "#265d2d",
+          "--pal-brand-850": "#235628",
+          "--pal-brand-875": "#204d28",
+          "--pal-brand-885": "#1c4725",
+          "--pal-brand-900": "#184121",
+          "--pal-brand-950": "#122f19",
+          "--pal-brand-1000": "#0c2010",
+          "--pal-accent-100": "#fff8e8",
+          "--pal-accent-200": "#ffecd0",
+          "--pal-accent-300": "#f8e1ae",
+          "--pal-accent-400": "#f0cd79",
+          "--pal-accent-500": "#e8bb50",
+          "--pal-accent-600": "#d7a42c",
+          "--pal-accent-700": "#ad7a18",
+          "--pal-accent-800": "#80551a",
+          "--pal-accent-900": "#573915",
+          "--pal-accent-1000": "#2b1e0d",
+          "--pal-neutral-75": "#faf8f3",
+          "--pal-neutral-100": "#f3f0e8",
+          "--pal-neutral-125": "#ede9de",
+          "--pal-neutral-200": "#e1d9ca",
+          "--pal-neutral-300": "#b8b09a",
+          "--pal-neutral-400": "#8d8574",
+          "--pal-neutral-500": "#625b4e",
+          "--pal-neutral-550": "#514f45",
+          "--pal-neutral-575": "#44443a",
+          "--pal-neutral-600": "#36382e",
+          "--pal-neutral-700": "#292e25",
+          "--pal-neutral-800": "#202318",
+          "--pal-neutral-900": "#181912",
+          "--pal-neutral-1000": "#0f100b",
+          "--ff-heading": "'Source Serif 4', Georgia, serif",
+          "--r-sm": "0",
+          "--r-md": "0",
+          "--r-lg": "0",
+          "--space-section": "var(--space-48)"
+        }
+      }
     }
   }
 }

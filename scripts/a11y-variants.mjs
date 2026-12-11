@@ -100,6 +100,11 @@ const iconBrowserReady = {
   variations: [null],
   ready: '.js-material-symbols-browser[data-ready]',
 };
+const themeBuilderStory = 'guides-theme-builder--theme-builder';
+const themeBuilderReady = {
+  variations: [null],
+  ready: '.js-theme-builder[data-ready]',
+};
 const motionStory = 'base-motion--motion';
 const motionPreview = { variations: [null] };
 const motionPanelOpen = '.js-motion-panel[data-motion-state="open"]';
@@ -178,6 +183,19 @@ const storyStates = {
       trigger: '.js-material-symbols-next',
       target: '.js-material-symbols-browser[data-material-symbols-page="2"]',
     },
+  ],
+  [themeBuilderStory]: [
+    { ...themeBuilderReady, label: 'theme builder loaded' },
+    {
+      ...themeBuilderReady,
+      label: 'theme builder at 320 CSS pixels',
+      viewport: { width: 320, height: 800 },
+    },
+    ...['Basil', 'Plum'].map((preset) => ({
+      ...themeBuilderReady,
+      args: `preset:${preset}`,
+      label: `theme builder with the ${preset} preset`,
+    })),
   ],
   'layout-container--container': [
     ...themeNames.map((themeName) => ({
@@ -1675,6 +1693,7 @@ try {
             teaserResourcesStory,
             ...footerTextureStories,
             iconBrowserStory,
+            themeBuilderStory,
             motionStory,
           ].includes(id),
       )

@@ -9,6 +9,11 @@ import { mkdtemp, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import test from 'node:test';
+import {
+  exportBuilderCss,
+  exportBuilderOverlay,
+} from '../src/util/storybook-theme-file.js';
+import { themeBuilderPresets } from '../src/util/storybook-theme-presets.js';
 import { parseThemeFile, resolveThemeFile } from '../src/util/theme-file.js';
 
 const root = resolve(import.meta.dirname, '..');
@@ -16,6 +21,7 @@ const read = (path) => readFileSync(path, 'utf8');
 const readJson = (path) => JSON.parse(read(path));
 const baseCss = read(join(root, 'src/base/tokens/_custom-properties.scss'));
 const baseTokens = readJson(join(root, 'src/base/tokens/tokens.json'));
+const summary = readJson(join(root, 'src/components/components.summary.json'));
 const tokenSource = join(root, 'src/tokens');
 const cli = join(tokenSource, 'check-tokens.mjs');
 const build = join(tokenSource, 'build-tokens.mjs');
@@ -23,14 +29,21 @@ const baseRampNames = baseTokens.reference
   .map(({ name }) => name)
   .filter((name) => /^--pal-(brand|accent|neutral)-\d+$/u.test(name));
 
-for (const name of ['basil', 'plum']) {
-  test(`${name} CSS and DTCG overlays match and pass token contrast`, async (t) => {
+for (const title of ['Basil', 'Plum']) {
+  const name = title.toLowerCase();
+  test(`${title} export matches its CSS and DTCG files and passes token contrast`, async (t) => {
     const css = join(root, 'src/storybook/brands', `${name}.css`);
     const dtcg = join(
       import.meta.dirname,
       'fixtures/brands',
       `${name}.tokens.json`,
     );
+    const settings = themeBuilderPresets[title];
+    assert.equal(
+      exportBuilderCss(settings, baseTokens, summary.version),
+      read(css),
+    );
+    assert.equal(exportBuilderOverlay(settings, baseTokens), read(dtcg));
     for (const [option, file] of [
       ['--theme', css],
       ['--overlay', dtcg],

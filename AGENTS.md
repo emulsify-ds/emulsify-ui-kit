@@ -38,7 +38,7 @@ The [Tests workflow](.github/workflows/tests.yml) runs validation, the WCAG 2.2 
 | Path | Purpose |
 | --- | --- |
 | `src/components/` | Component source, metadata, templates, styles, scripts, docs, stories, and the full and compact component indexes. |
-| `src/base/` | Shared styles, Sass utilities, generated tokens, and Base stories. The Twig namespace is `@base`. |
+| `src/base/` | Shared styles, Sass utilities, generated tokens, and Base stories. `src/base/theme-builder/` contains the Storybook Theme Builder. The Twig namespace is `@base`. |
 | `src/layout/` | The container, grid, and placeholder layout primitives. Include these by path. |
 | `src/tokens/` | DTCG token sources, overlay loading, and token build and contrast checks. |
 | `src/util/` | Storybook helpers, theme-file tools, the behaviors shim for projects without Drupal, and runtime modules that one component's script imports, such as Form Input's date picker. Core doesn't build this directory by itself. A component's script bundles what it imports from here. |

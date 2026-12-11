@@ -1,5 +1,47 @@
 {
   "palette": {
+    "accent": {
+      "100": {
+        "$value": "#e5f8f4",
+        "$type": "color"
+      },
+      "200": {
+        "$value": "#ccf0e9",
+        "$type": "color"
+      },
+      "300": {
+        "$value": "#b2e6dc",
+        "$type": "color"
+      },
+      "400": {
+        "$value": "#8ed6ca",
+        "$type": "color"
+      },
+      "500": {
+        "$value": "#69c4b4",
+        "$type": "color"
+      },
+      "600": {
+        "$value": "#46ad9d",
+        "$type": "color"
+      },
+      "700": {
+        "$value": "#35897d",
+        "$type": "color"
+      },
+      "800": {
+        "$value": "#2a665e",
+        "$type": "color"
+      },
+      "900": {
+        "$value": "#1b473f",
+        "$type": "color"
+      },
+      "1000": {
+        "$value": "#132d29",
+        "$type": "color"
+      }
+    },
     "brand": {
       "100": {
         "$value": "#f6effd",
@@ -66,48 +108,6 @@
         "$type": "color"
       }
     },
-    "accent": {
-      "100": {
-        "$value": "#e5f8f4",
-        "$type": "color"
-      },
-      "200": {
-        "$value": "#ccf0e9",
-        "$type": "color"
-      },
-      "300": {
-        "$value": "#b2e6dc",
-        "$type": "color"
-      },
-      "400": {
-        "$value": "#8ed6ca",
-        "$type": "color"
-      },
-      "500": {
-        "$value": "#69c4b4",
-        "$type": "color"
-      },
-      "600": {
-        "$value": "#46ad9d",
-        "$type": "color"
-      },
-      "700": {
-        "$value": "#35897d",
-        "$type": "color"
-      },
-      "800": {
-        "$value": "#2a665e",
-        "$type": "color"
-      },
-      "900": {
-        "$value": "#1b473f",
-        "$type": "color"
-      },
-      "1000": {
-        "$value": "#132d29",
-        "$type": "color"
-      }
-    },
     "neutral": {
       "75": {
         "$value": "#f5f6fa",
@@ -168,16 +168,16 @@
     }
   },
   "radius": {
-    "sm": {
-      "$value": "0.5rem",
+    "lg": {
+      "$value": "1.75rem",
       "$type": "dimension"
     },
     "md": {
       "$value": "1rem",
       "$type": "dimension"
     },
-    "lg": {
-      "$value": "1.75rem",
+    "sm": {
+      "$value": "0.5rem",
       "$type": "dimension"
     }
   },
@@ -245,6 +245,67 @@
     "section": {
       "$value": "{space.24}",
       "$type": "dimension"
+    }
+  },
+  "$extensions": {
+    "org.emulsify": {
+      "builder": {
+        "version": 1,
+        "name": "Plum",
+        "seeds": {
+          "brand": "#8b60bb",
+          "accent": "#46ad9d",
+          "neutral": "#586479"
+        },
+        "exactSeed": true,
+        "spacingScale": 0.875,
+        "overrides": {
+          "--pal-brand-100": "#f6effd",
+          "--pal-brand-175": "#f1e4fb",
+          "--pal-brand-200": "#ecdcf9",
+          "--pal-brand-225": "#e5d8f9",
+          "--pal-brand-300": "#dec9f7",
+          "--pal-brand-400": "#c8a7eb",
+          "--pal-brand-500": "#af82dd",
+          "--pal-brand-600": "#8b60bb",
+          "--pal-brand-700": "#72499d",
+          "--pal-brand-800": "#57367d",
+          "--pal-brand-850": "#4f3072",
+          "--pal-brand-875": "#462b67",
+          "--pal-brand-885": "#3e275e",
+          "--pal-brand-900": "#382253",
+          "--pal-brand-950": "#2a1940",
+          "--pal-brand-1000": "#1c132a",
+          "--pal-accent-100": "#e5f8f4",
+          "--pal-accent-200": "#ccf0e9",
+          "--pal-accent-300": "#b2e6dc",
+          "--pal-accent-400": "#8ed6ca",
+          "--pal-accent-500": "#69c4b4",
+          "--pal-accent-600": "#46ad9d",
+          "--pal-accent-700": "#35897d",
+          "--pal-accent-800": "#2a665e",
+          "--pal-accent-900": "#1b473f",
+          "--pal-accent-1000": "#132d29",
+          "--pal-neutral-75": "#f5f6fa",
+          "--pal-neutral-100": "#eceef5",
+          "--pal-neutral-125": "#e4e8f0",
+          "--pal-neutral-200": "#d6dbea",
+          "--pal-neutral-300": "#a9b1c4",
+          "--pal-neutral-400": "#7e899f",
+          "--pal-neutral-500": "#586479",
+          "--pal-neutral-550": "#424b60",
+          "--pal-neutral-575": "#384459",
+          "--pal-neutral-600": "#2d384c",
+          "--pal-neutral-700": "#242d3e",
+          "--pal-neutral-800": "#1a2232",
+          "--pal-neutral-900": "#151b27",
+          "--pal-neutral-1000": "#0c1019",
+          "--r-sm": "0.5rem",
+          "--r-md": "1rem",
+          "--r-lg": "1.75rem",
+          "--space-section": "var(--space-24)"
+        }
+      }
     }
   }
 }

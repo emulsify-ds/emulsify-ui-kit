@@ -84,6 +84,7 @@ const spacingProperties = groupValues('space', (token) => {
   const variable = referencedProperty(token.original.$value);
   return variable ? `var(${variable})` : cssValue(token);
 });
+const contentWidths = groupValues('content-width');
 
 function themeValues(theme, variation, valueFor = cssValue) {
   return Object.fromEntries(
@@ -173,6 +174,7 @@ function sassFontFamily(value) {
 
 const maps = [
   ['spacings', values.spacing, true],
+  ['content-widths', contentWidths],
   ['breakpoints', breakpoints],
   [
     'font-families',
@@ -274,13 +276,16 @@ const tokenReference = allTokens.flatMap((token) => {
   let name;
   if (group === 'palette') name = `--pal-${token.path.slice(1).join('-')}`;
   else if (group === 'breakpoint') name = `breakpoint.${key}`;
+  else if (group === 'content-width')
+    name = key === 'default' ? '--content-width' : `--content-width-${key}`;
   else if (prefix) name = `--${prefix}-${key}`;
   if (!name) return [];
+  const tier = { palette: 'palette', 'content-width': 'hook' }[group] ?? 'role';
 
   return [
     {
       name,
-      tier: group === 'palette' ? 'palette' : 'role',
+      tier,
       description: token.$description,
       value: cssValue(token),
       components: [],
@@ -394,7 +399,7 @@ await Promise.all([
   ),
   writeFile(
     new URL('tokens.json', output),
-    `${JSON.stringify({ $comment: generated, colors, themes, defaultTheme, ...values, breakpoints, typography, reference }, null, 2)}\n`,
+    `${JSON.stringify({ $comment: generated, colors, themes, defaultTheme, ...values, breakpoints, contentWidths, typography, reference }, null, 2)}\n`,
   ),
 ]);
 if (!args.out) await writeThemeMetadata(project, themeNames, defaultTheme);

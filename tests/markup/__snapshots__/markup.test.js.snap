@@ -8507,6 +8507,122 @@ exports[`Base/Token Reference TokenReference 1`] = `
         </li>
         <li
           class="sb-token-card"
+          data-token-keywords="--content-width-narrow hook sets the maximum width of a narrow container. container jump-menu offcanvas"
+        >
+          <button
+            aria-label="Copy --content-width-narrow"
+            class="js-copy-trigger sb-copy-trigger"
+            data-usage="var(--content-width-narrow)"
+            type="button"
+          >
+            <code
+              class="sb-custom-property-name"
+            >
+              --content-width-narrow
+            </code>
+          </button>
+          <strong>
+            Hook
+          </strong>
+          <p>
+            Sets the maximum width of a narrow container.
+          </p>
+          <code>
+            48rem
+          </code>
+          <p>
+            Used by container, jump-menu, offcanvas.
+          </p>
+        </li>
+        <li
+          class="sb-token-card"
+          data-token-keywords="--content-width hook sets the maximum width of a standard container. container jump-menu offcanvas"
+        >
+          <button
+            aria-label="Copy --content-width"
+            class="js-copy-trigger sb-copy-trigger"
+            data-usage="var(--content-width)"
+            type="button"
+          >
+            <code
+              class="sb-custom-property-name"
+            >
+              --content-width
+            </code>
+          </button>
+          <strong>
+            Hook
+          </strong>
+          <p>
+            Sets the maximum width of a standard container.
+          </p>
+          <code>
+            64rem
+          </code>
+          <p>
+            Used by container, jump-menu, offcanvas.
+          </p>
+        </li>
+        <li
+          class="sb-token-card"
+          data-token-keywords="--content-width-wide hook sets the maximum width of a wide container. container gallery jump-menu offcanvas"
+        >
+          <button
+            aria-label="Copy --content-width-wide"
+            class="js-copy-trigger sb-copy-trigger"
+            data-usage="var(--content-width-wide)"
+            type="button"
+          >
+            <code
+              class="sb-custom-property-name"
+            >
+              --content-width-wide
+            </code>
+          </button>
+          <strong>
+            Hook
+          </strong>
+          <p>
+            Sets the maximum width of a wide container.
+          </p>
+          <code>
+            80rem
+          </code>
+          <p>
+            Used by container, gallery, jump-menu, offcanvas.
+          </p>
+        </li>
+        <li
+          class="sb-token-card"
+          data-token-keywords="--content-width-full hook sets the width of a full container. container jump-menu offcanvas"
+        >
+          <button
+            aria-label="Copy --content-width-full"
+            class="js-copy-trigger sb-copy-trigger"
+            data-usage="var(--content-width-full)"
+            type="button"
+          >
+            <code
+              class="sb-custom-property-name"
+            >
+              --content-width-full
+            </code>
+          </button>
+          <strong>
+            Hook
+          </strong>
+          <p>
+            Sets the width of a full container.
+          </p>
+          <code>
+            100%
+          </code>
+          <p>
+            Used by container, jump-menu, offcanvas.
+          </p>
+        </li>
+        <li
+          class="sb-token-card"
           data-token-keywords="--space-2 role sets the 2 step of the spacing scale. audio-player back-to-top base disclosure form-input forms jump-menu list offcanvas process-list resource-list section summary-box table text video"
         >
           <button
@@ -14981,122 +15097,6 @@ exports[`Base/Token Reference TokenReference 1`] = `
           </ul>
           <p>
             Used by banner, container.
-          </p>
-        </li>
-        <li
-          class="sb-token-card"
-          data-token-keywords="--content-width hook adjusts the content width. container jump-menu offcanvas"
-        >
-          <button
-            aria-label="Copy --content-width"
-            class="js-copy-trigger sb-copy-trigger"
-            data-usage="var(--content-width)"
-            type="button"
-          >
-            <code
-              class="sb-custom-property-name"
-            >
-              --content-width
-            </code>
-          </button>
-          <strong>
-            Hook
-          </strong>
-          <p>
-            Adjusts the content width.
-          </p>
-          <code>
-            #{$width-content}
-          </code>
-          <p>
-            Used by container, jump-menu, offcanvas.
-          </p>
-        </li>
-        <li
-          class="sb-token-card"
-          data-token-keywords="--content-width-full hook adjusts the content width full. container jump-menu offcanvas"
-        >
-          <button
-            aria-label="Copy --content-width-full"
-            class="js-copy-trigger sb-copy-trigger"
-            data-usage="var(--content-width-full)"
-            type="button"
-          >
-            <code
-              class="sb-custom-property-name"
-            >
-              --content-width-full
-            </code>
-          </button>
-          <strong>
-            Hook
-          </strong>
-          <p>
-            Adjusts the content width full.
-          </p>
-          <code>
-            100%
-          </code>
-          <p>
-            Used by container, jump-menu, offcanvas.
-          </p>
-        </li>
-        <li
-          class="sb-token-card"
-          data-token-keywords="--content-width-narrow hook adjusts the content width narrow. container jump-menu offcanvas"
-        >
-          <button
-            aria-label="Copy --content-width-narrow"
-            class="js-copy-trigger sb-copy-trigger"
-            data-usage="var(--content-width-narrow)"
-            type="button"
-          >
-            <code
-              class="sb-custom-property-name"
-            >
-              --content-width-narrow
-            </code>
-          </button>
-          <strong>
-            Hook
-          </strong>
-          <p>
-            Adjusts the content width narrow.
-          </p>
-          <code>
-            #{$width-narrow}
-          </code>
-          <p>
-            Used by container, jump-menu, offcanvas.
-          </p>
-        </li>
-        <li
-          class="sb-token-card"
-          data-token-keywords="--content-width-wide hook adjusts the content width wide. container gallery jump-menu offcanvas"
-        >
-          <button
-            aria-label="Copy --content-width-wide"
-            class="js-copy-trigger sb-copy-trigger"
-            data-usage="var(--content-width-wide)"
-            type="button"
-          >
-            <code
-              class="sb-custom-property-name"
-            >
-              --content-width-wide
-            </code>
-          </button>
-          <strong>
-            Hook
-          </strong>
-          <p>
-            Adjusts the content width wide.
-          </p>
-          <code>
-            #{$width-wide}
-          </code>
-          <p>
-            Used by container, gallery, jump-menu, offcanvas.
           </p>
         </li>
         <li
@@ -34693,6 +34693,4439 @@ exports[`Guides/Icon Browser IconBrowser 1`] = `
           class="js-material-symbols-template"
         />
       </div>
+    </section>
+  </div>
+</DocumentFragment>
+`;
+
+exports[`Guides/Theme Builder ThemeBuilder 1`] = `
+<DocumentFragment>
+  <div
+    data-emulsify-twig-story=""
+  >
+    <section
+      aria-labelledby="theme-builder-heading"
+      class="js-theme-builder sb-theme-builder"
+    >
+      <header
+        class="sb-theme-builder__header"
+      >
+        <h1
+          id="theme-builder-heading"
+        >
+          Theme Builder
+        </h1>
+        <p>
+          Build a palette, preview it on components, and check contrast across every theme.
+        </p>
+      </header>
+      <div
+        class="sb-theme-builder__workspace"
+      >
+        <form
+          class="sb-theme-builder__controls"
+          data-theme-builder-controls=""
+        >
+          <h2>
+            Brand Settings
+          </h2>
+          <div
+            class="sb-theme-builder__fields"
+          >
+            <label
+              class="sb-theme-builder__field"
+              for="theme-builder-preset"
+            >
+              <span>
+                Preset
+              </span>
+              <select
+                id="theme-builder-preset"
+              >
+                <option>
+                  Emulsify
+                </option>
+              </select>
+            </label>
+            <label
+              class="sb-theme-builder__field"
+              for="theme-builder-name"
+            >
+              <span>
+                Theme Name
+              </span>
+              <input
+                aria-describedby="theme-builder-input-status"
+                autocomplete="off"
+                id="theme-builder-name"
+                maxlength="100"
+                value="Emulsify"
+              />
+            </label>
+          </div>
+          <p
+            class="sb-theme-builder__input-status"
+            data-theme-builder-input-status=""
+            id="theme-builder-input-status"
+            role="status"
+          />
+          <details
+            class="sb-theme-builder__group"
+            open=""
+          >
+            <summary>
+              Colors
+            </summary>
+            <p
+              class="sb-theme-builder__help"
+              id="theme-builder-color-help"
+            >
+              Enter hex, RGB, HSL, or OKLCH. Editing a seed replaces that ramp. Leave a step blank to use its generated value.
+            </p>
+            <label
+              class="sb-theme-builder__check"
+              for="theme-builder-exact-seed"
+            >
+              <input
+                checked=""
+                id="theme-builder-exact-seed"
+                type="checkbox"
+              />
+               Keep each seed at its nearest step 
+            </label>
+            <div
+              class="sb-theme-builder__ramp"
+            >
+              <label
+                class="sb-theme-builder__field"
+                for="theme-builder-brand-seed"
+              >
+                <span>
+                  Brand Seed
+                </span>
+                <input
+                  aria-describedby="theme-builder-color-help theme-builder-input-status"
+                  autocomplete="off"
+                  data-seed="brand"
+                  id="theme-builder-brand-seed"
+                  placeholder="#007fb6"
+                  spellcheck="false"
+                />
+              </label>
+              <details>
+                <summary>
+                  Brand Steps
+                </summary>
+                <div
+                  class="sb-theme-builder__fields"
+                >
+                  <label
+                    class="sb-theme-builder__field"
+                    for="theme-builder-pal-brand-100"
+                  >
+                    <span>
+                      Brand 100
+                    </span>
+                    <input
+                      aria-describedby="theme-builder-input-status"
+                      autocomplete="off"
+                      data-token="--pal-brand-100"
+                      id="theme-builder-pal-brand-100"
+                      placeholder="#e6f5fc"
+                      spellcheck="false"
+                      value=""
+                    />
+                  </label>
+                  <label
+                    class="sb-theme-builder__field"
+                    for="theme-builder-pal-brand-175"
+                  >
+                    <span>
+                      Brand 175
+                    </span>
+                    <input
+                      aria-describedby="theme-builder-input-status"
+                      autocomplete="off"
+                      data-token="--pal-brand-175"
+                      id="theme-builder-pal-brand-175"
+                      placeholder="#d3effb"
+                      spellcheck="false"
+                      value=""
+                    />
+                  </label>
+                  <label
+                    class="sb-theme-builder__field"
+                    for="theme-builder-pal-brand-200"
+                  >
+                    <span>
+                      Brand 200
+                    </span>
+                    <input
+                      aria-describedby="theme-builder-input-status"
+                      autocomplete="off"
+                      data-token="--pal-brand-200"
+                      id="theme-builder-pal-brand-200"
+                      placeholder="#ccecfa"
+                      spellcheck="false"
+                      value=""
+                    />
+                  </label>
+                  <label
+                    class="sb-theme-builder__field"
+                    for="theme-builder-pal-brand-225"
+                  >
+                    <span>
+                      Brand 225
+                    </span>
+                    <input
+                      aria-describedby="theme-builder-input-status"
+                      autocomplete="off"
+                      data-token="--pal-brand-225"
+                      id="theme-builder-pal-brand-225"
+                      placeholder="#c4e8f9"
+                      spellcheck="false"
+                      value=""
+                    />
+                  </label>
+                  <label
+                    class="sb-theme-builder__field"
+                    for="theme-builder-pal-brand-300"
+                  >
+                    <span>
+                      Brand 300
+                    </span>
+                    <input
+                      aria-describedby="theme-builder-input-status"
+                      autocomplete="off"
+                      data-token="--pal-brand-300"
+                      id="theme-builder-pal-brand-300"
+                      placeholder="#99d9f4"
+                      spellcheck="false"
+                      value=""
+                    />
+                  </label>
+                  <label
+                    class="sb-theme-builder__field"
+                    for="theme-builder-pal-brand-400"
+                  >
+                    <span>
+                      Brand 400
+                    </span>
+                    <input
+                      aria-describedby="theme-builder-input-status"
+                      autocomplete="off"
+                      data-token="--pal-brand-400"
+                      id="theme-builder-pal-brand-400"
+                      placeholder="#66c5ef"
+                      spellcheck="false"
+                      value=""
+                    />
+                  </label>
+                  <label
+                    class="sb-theme-builder__field"
+                    for="theme-builder-pal-brand-500"
+                  >
+                    <span>
+                      Brand 500
+                    </span>
+                    <input
+                      aria-describedby="theme-builder-input-status"
+                      autocomplete="off"
+                      data-token="--pal-brand-500"
+                      id="theme-builder-pal-brand-500"
+                      placeholder="#33b2e9"
+                      spellcheck="false"
+                      value=""
+                    />
+                  </label>
+                  <label
+                    class="sb-theme-builder__field"
+                    for="theme-builder-pal-brand-600"
+                  >
+                    <span>
+                      Brand 600
+                    </span>
+                    <input
+                      aria-describedby="theme-builder-input-status"
+                      autocomplete="off"
+                      data-token="--pal-brand-600"
+                      id="theme-builder-pal-brand-600"
+                      placeholder="#009fe4"
+                      spellcheck="false"
+                      value=""
+                    />
+                  </label>
+                  <label
+                    class="sb-theme-builder__field"
+                    for="theme-builder-pal-brand-700"
+                  >
+                    <span>
+                      Brand 700
+                    </span>
+                    <input
+                      aria-describedby="theme-builder-input-status"
+                      autocomplete="off"
+                      data-token="--pal-brand-700"
+                      id="theme-builder-pal-brand-700"
+                      placeholder="#007fb6"
+                      spellcheck="false"
+                      value=""
+                    />
+                  </label>
+                  <label
+                    class="sb-theme-builder__field"
+                    for="theme-builder-pal-brand-800"
+                  >
+                    <span>
+                      Brand 800
+                    </span>
+                    <input
+                      aria-describedby="theme-builder-input-status"
+                      autocomplete="off"
+                      data-token="--pal-brand-800"
+                      id="theme-builder-pal-brand-800"
+                      placeholder="#005f89"
+                      spellcheck="false"
+                      value=""
+                    />
+                  </label>
+                  <label
+                    class="sb-theme-builder__field"
+                    for="theme-builder-pal-brand-850"
+                  >
+                    <span>
+                      Brand 850
+                    </span>
+                    <input
+                      aria-describedby="theme-builder-input-status"
+                      autocomplete="off"
+                      data-token="--pal-brand-850"
+                      id="theme-builder-pal-brand-850"
+                      placeholder="#005885"
+                      spellcheck="false"
+                      value=""
+                    />
+                  </label>
+                  <label
+                    class="sb-theme-builder__field"
+                    for="theme-builder-pal-brand-875"
+                  >
+                    <span>
+                      Brand 875
+                    </span>
+                    <input
+                      aria-describedby="theme-builder-input-status"
+                      autocomplete="off"
+                      data-token="--pal-brand-875"
+                      id="theme-builder-pal-brand-875"
+                      placeholder="#005073"
+                      spellcheck="false"
+                      value=""
+                    />
+                  </label>
+                  <label
+                    class="sb-theme-builder__field"
+                    for="theme-builder-pal-brand-885"
+                  >
+                    <span>
+                      Brand 885
+                    </span>
+                    <input
+                      aria-describedby="theme-builder-input-status"
+                      autocomplete="off"
+                      data-token="--pal-brand-885"
+                      id="theme-builder-pal-brand-885"
+                      placeholder="#004969"
+                      spellcheck="false"
+                      value=""
+                    />
+                  </label>
+                  <label
+                    class="sb-theme-builder__field"
+                    for="theme-builder-pal-brand-900"
+                  >
+                    <span>
+                      Brand 900
+                    </span>
+                    <input
+                      aria-describedby="theme-builder-input-status"
+                      autocomplete="off"
+                      data-token="--pal-brand-900"
+                      id="theme-builder-pal-brand-900"
+                      placeholder="#00405b"
+                      spellcheck="false"
+                      value=""
+                    />
+                  </label>
+                  <label
+                    class="sb-theme-builder__field"
+                    for="theme-builder-pal-brand-950"
+                  >
+                    <span>
+                      Brand 950
+                    </span>
+                    <input
+                      aria-describedby="theme-builder-input-status"
+                      autocomplete="off"
+                      data-token="--pal-brand-950"
+                      id="theme-builder-pal-brand-950"
+                      placeholder="#003046"
+                      spellcheck="false"
+                      value=""
+                    />
+                  </label>
+                  <label
+                    class="sb-theme-builder__field"
+                    for="theme-builder-pal-brand-1000"
+                  >
+                    <span>
+                      Brand 1000
+                    </span>
+                    <input
+                      aria-describedby="theme-builder-input-status"
+                      autocomplete="off"
+                      data-token="--pal-brand-1000"
+                      id="theme-builder-pal-brand-1000"
+                      placeholder="#00202e"
+                      spellcheck="false"
+                      value=""
+                    />
+                  </label>
+                </div>
+              </details>
+            </div>
+            <div
+              class="sb-theme-builder__ramp"
+            >
+              <label
+                class="sb-theme-builder__field"
+                for="theme-builder-accent-seed"
+              >
+                <span>
+                  Accent Seed
+                </span>
+                <input
+                  aria-describedby="theme-builder-color-help theme-builder-input-status"
+                  autocomplete="off"
+                  data-seed="accent"
+                  id="theme-builder-accent-seed"
+                  placeholder="#ffa705"
+                  spellcheck="false"
+                />
+              </label>
+              <details>
+                <summary>
+                  Accent Steps
+                </summary>
+                <div
+                  class="sb-theme-builder__fields"
+                >
+                  <label
+                    class="sb-theme-builder__field"
+                    for="theme-builder-pal-accent-100"
+                  >
+                    <span>
+                      Accent 100
+                    </span>
+                    <input
+                      aria-describedby="theme-builder-input-status"
+                      autocomplete="off"
+                      data-token="--pal-accent-100"
+                      id="theme-builder-pal-accent-100"
+                      placeholder="#fff6e6"
+                      spellcheck="false"
+                      value=""
+                    />
+                  </label>
+                  <label
+                    class="sb-theme-builder__field"
+                    for="theme-builder-pal-accent-200"
+                  >
+                    <span>
+                      Accent 200
+                    </span>
+                    <input
+                      aria-describedby="theme-builder-input-status"
+                      autocomplete="off"
+                      data-token="--pal-accent-200"
+                      id="theme-builder-pal-accent-200"
+                      placeholder="#ffedcd"
+                      spellcheck="false"
+                      value=""
+                    />
+                  </label>
+                  <label
+                    class="sb-theme-builder__field"
+                    for="theme-builder-pal-accent-300"
+                  >
+                    <span>
+                      Accent 300
+                    </span>
+                    <input
+                      aria-describedby="theme-builder-input-status"
+                      autocomplete="off"
+                      data-token="--pal-accent-300"
+                      id="theme-builder-pal-accent-300"
+                      placeholder="#ffdc9b"
+                      spellcheck="false"
+                      value=""
+                    />
+                  </label>
+                  <label
+                    class="sb-theme-builder__field"
+                    for="theme-builder-pal-accent-400"
+                  >
+                    <span>
+                      Accent 400
+                    </span>
+                    <input
+                      aria-describedby="theme-builder-input-status"
+                      autocomplete="off"
+                      data-token="--pal-accent-400"
+                      id="theme-builder-pal-accent-400"
+                      placeholder="#ffca69"
+                      spellcheck="false"
+                      value=""
+                    />
+                  </label>
+                  <label
+                    class="sb-theme-builder__field"
+                    for="theme-builder-pal-accent-500"
+                  >
+                    <span>
+                      Accent 500
+                    </span>
+                    <input
+                      aria-describedby="theme-builder-input-status"
+                      autocomplete="off"
+                      data-token="--pal-accent-500"
+                      id="theme-builder-pal-accent-500"
+                      placeholder="#ffb937"
+                      spellcheck="false"
+                      value=""
+                    />
+                  </label>
+                  <label
+                    class="sb-theme-builder__field"
+                    for="theme-builder-pal-accent-600"
+                  >
+                    <span>
+                      Accent 600
+                    </span>
+                    <input
+                      aria-describedby="theme-builder-input-status"
+                      autocomplete="off"
+                      data-token="--pal-accent-600"
+                      id="theme-builder-pal-accent-600"
+                      placeholder="#ffa705"
+                      spellcheck="false"
+                      value=""
+                    />
+                  </label>
+                  <label
+                    class="sb-theme-builder__field"
+                    for="theme-builder-pal-accent-700"
+                  >
+                    <span>
+                      Accent 700
+                    </span>
+                    <input
+                      aria-describedby="theme-builder-input-status"
+                      autocomplete="off"
+                      data-token="--pal-accent-700"
+                      id="theme-builder-pal-accent-700"
+                      placeholder="#cc8604"
+                      spellcheck="false"
+                      value=""
+                    />
+                  </label>
+                  <label
+                    class="sb-theme-builder__field"
+                    for="theme-builder-pal-accent-800"
+                  >
+                    <span>
+                      Accent 800
+                    </span>
+                    <input
+                      aria-describedby="theme-builder-input-status"
+                      autocomplete="off"
+                      data-token="--pal-accent-800"
+                      id="theme-builder-pal-accent-800"
+                      placeholder="#996403"
+                      spellcheck="false"
+                      value=""
+                    />
+                  </label>
+                  <label
+                    class="sb-theme-builder__field"
+                    for="theme-builder-pal-accent-900"
+                  >
+                    <span>
+                      Accent 900
+                    </span>
+                    <input
+                      aria-describedby="theme-builder-input-status"
+                      autocomplete="off"
+                      data-token="--pal-accent-900"
+                      id="theme-builder-pal-accent-900"
+                      placeholder="#664302"
+                      spellcheck="false"
+                      value=""
+                    />
+                  </label>
+                  <label
+                    class="sb-theme-builder__field"
+                    for="theme-builder-pal-accent-1000"
+                  >
+                    <span>
+                      Accent 1000
+                    </span>
+                    <input
+                      aria-describedby="theme-builder-input-status"
+                      autocomplete="off"
+                      data-token="--pal-accent-1000"
+                      id="theme-builder-pal-accent-1000"
+                      placeholder="#332101"
+                      spellcheck="false"
+                      value=""
+                    />
+                  </label>
+                </div>
+              </details>
+            </div>
+            <div
+              class="sb-theme-builder__ramp"
+            >
+              <label
+                class="sb-theme-builder__field"
+                for="theme-builder-neutral-seed"
+              >
+                <span>
+                  Neutral Seed
+                </span>
+                <input
+                  aria-describedby="theme-builder-color-help theme-builder-input-status"
+                  autocomplete="off"
+                  data-seed="neutral"
+                  id="theme-builder-neutral-seed"
+                  placeholder="#3e525b"
+                  spellcheck="false"
+                />
+              </label>
+              <details>
+                <summary>
+                  Neutral Steps
+                </summary>
+                <div
+                  class="sb-theme-builder__fields"
+                >
+                  <label
+                    class="sb-theme-builder__field"
+                    for="theme-builder-pal-neutral-75"
+                  >
+                    <span>
+                      Neutral 75
+                    </span>
+                    <input
+                      aria-describedby="theme-builder-input-status"
+                      autocomplete="off"
+                      data-token="--pal-neutral-75"
+                      id="theme-builder-pal-neutral-75"
+                      placeholder="#f0f1f2"
+                      spellcheck="false"
+                      value=""
+                    />
+                  </label>
+                  <label
+                    class="sb-theme-builder__field"
+                    for="theme-builder-pal-neutral-100"
+                  >
+                    <span>
+                      Neutral 100
+                    </span>
+                    <input
+                      aria-describedby="theme-builder-input-status"
+                      autocomplete="off"
+                      data-token="--pal-neutral-100"
+                      id="theme-builder-pal-neutral-100"
+                      placeholder="#eaebec"
+                      spellcheck="false"
+                      value=""
+                    />
+                  </label>
+                  <label
+                    class="sb-theme-builder__field"
+                    for="theme-builder-pal-neutral-125"
+                  >
+                    <span>
+                      Neutral 125
+                    </span>
+                    <input
+                      aria-describedby="theme-builder-input-status"
+                      autocomplete="off"
+                      data-token="--pal-neutral-125"
+                      id="theme-builder-pal-neutral-125"
+                      placeholder="#e4e5e6"
+                      spellcheck="false"
+                      value=""
+                    />
+                  </label>
+                  <label
+                    class="sb-theme-builder__field"
+                    for="theme-builder-pal-neutral-200"
+                  >
+                    <span>
+                      Neutral 200
+                    </span>
+                    <input
+                      aria-describedby="theme-builder-input-status"
+                      autocomplete="off"
+                      data-token="--pal-neutral-200"
+                      id="theme-builder-pal-neutral-200"
+                      placeholder="#d4d7d8"
+                      spellcheck="false"
+                      value=""
+                    />
+                  </label>
+                  <label
+                    class="sb-theme-builder__field"
+                    for="theme-builder-pal-neutral-300"
+                  >
+                    <span>
+                      Neutral 300
+                    </span>
+                    <input
+                      aria-describedby="theme-builder-input-status"
+                      autocomplete="off"
+                      data-token="--pal-neutral-300"
+                      id="theme-builder-pal-neutral-300"
+                      placeholder="#a9afb1"
+                      spellcheck="false"
+                      value=""
+                    />
+                  </label>
+                  <label
+                    class="sb-theme-builder__field"
+                    for="theme-builder-pal-neutral-400"
+                  >
+                    <span>
+                      Neutral 400
+                    </span>
+                    <input
+                      aria-describedby="theme-builder-input-status"
+                      autocomplete="off"
+                      data-token="--pal-neutral-400"
+                      id="theme-builder-pal-neutral-400"
+                      placeholder="#7f878b"
+                      spellcheck="false"
+                      value=""
+                    />
+                  </label>
+                  <label
+                    class="sb-theme-builder__field"
+                    for="theme-builder-pal-neutral-500"
+                  >
+                    <span>
+                      Neutral 500
+                    </span>
+                    <input
+                      aria-describedby="theme-builder-input-status"
+                      autocomplete="off"
+                      data-token="--pal-neutral-500"
+                      id="theme-builder-pal-neutral-500"
+                      placeholder="#545f64"
+                      spellcheck="false"
+                      value=""
+                    />
+                  </label>
+                  <label
+                    class="sb-theme-builder__field"
+                    for="theme-builder-pal-neutral-550"
+                  >
+                    <span>
+                      Neutral 550
+                    </span>
+                    <input
+                      aria-describedby="theme-builder-input-status"
+                      autocomplete="off"
+                      data-token="--pal-neutral-550"
+                      id="theme-builder-pal-neutral-550"
+                      placeholder="#3e525b"
+                      spellcheck="false"
+                      value=""
+                    />
+                  </label>
+                  <label
+                    class="sb-theme-builder__field"
+                    for="theme-builder-pal-neutral-575"
+                  >
+                    <span>
+                      Neutral 575
+                    </span>
+                    <input
+                      aria-describedby="theme-builder-input-status"
+                      autocomplete="off"
+                      data-token="--pal-neutral-575"
+                      id="theme-builder-pal-neutral-575"
+                      placeholder="#33444c"
+                      spellcheck="false"
+                      value=""
+                    />
+                  </label>
+                  <label
+                    class="sb-theme-builder__field"
+                    for="theme-builder-pal-neutral-600"
+                  >
+                    <span>
+                      Neutral 600
+                    </span>
+                    <input
+                      aria-describedby="theme-builder-input-status"
+                      autocomplete="off"
+                      data-token="--pal-neutral-600"
+                      id="theme-builder-pal-neutral-600"
+                      placeholder="#29373d"
+                      spellcheck="false"
+                      value=""
+                    />
+                  </label>
+                  <label
+                    class="sb-theme-builder__field"
+                    for="theme-builder-pal-neutral-700"
+                  >
+                    <span>
+                      Neutral 700
+                    </span>
+                    <input
+                      aria-describedby="theme-builder-input-status"
+                      autocomplete="off"
+                      data-token="--pal-neutral-700"
+                      id="theme-builder-pal-neutral-700"
+                      placeholder="#212c31"
+                      spellcheck="false"
+                      value=""
+                    />
+                  </label>
+                  <label
+                    class="sb-theme-builder__field"
+                    for="theme-builder-pal-neutral-800"
+                  >
+                    <span>
+                      Neutral 800
+                    </span>
+                    <input
+                      aria-describedby="theme-builder-input-status"
+                      autocomplete="off"
+                      data-token="--pal-neutral-800"
+                      id="theme-builder-pal-neutral-800"
+                      placeholder="#192125"
+                      spellcheck="false"
+                      value=""
+                    />
+                  </label>
+                  <label
+                    class="sb-theme-builder__field"
+                    for="theme-builder-pal-neutral-900"
+                  >
+                    <span>
+                      Neutral 900
+                    </span>
+                    <input
+                      aria-describedby="theme-builder-input-status"
+                      autocomplete="off"
+                      data-token="--pal-neutral-900"
+                      id="theme-builder-pal-neutral-900"
+                      placeholder="#101618"
+                      spellcheck="false"
+                      value=""
+                    />
+                  </label>
+                  <label
+                    class="sb-theme-builder__field"
+                    for="theme-builder-pal-neutral-1000"
+                  >
+                    <span>
+                      Neutral 1000
+                    </span>
+                    <input
+                      aria-describedby="theme-builder-input-status"
+                      autocomplete="off"
+                      data-token="--pal-neutral-1000"
+                      id="theme-builder-pal-neutral-1000"
+                      placeholder="#080b0c"
+                      spellcheck="false"
+                      value=""
+                    />
+                  </label>
+                </div>
+              </details>
+            </div>
+            <details>
+              <summary>
+                Status Colors
+              </summary>
+              <div
+                class="sb-theme-builder__fields"
+              >
+                <label
+                  class="sb-theme-builder__field"
+                  for="theme-builder-pal-success"
+                >
+                  <span>
+                    Success
+                  </span>
+                  <input
+                    aria-describedby="theme-builder-input-status"
+                    autocomplete="off"
+                    data-token="--pal-success"
+                    id="theme-builder-pal-success"
+                    placeholder="#337b32"
+                    spellcheck="false"
+                    value="#337b32"
+                  />
+                </label>
+                <label
+                  class="sb-theme-builder__field"
+                  for="theme-builder-pal-info"
+                >
+                  <span>
+                    Info
+                  </span>
+                  <input
+                    aria-describedby="theme-builder-input-status"
+                    autocomplete="off"
+                    data-token="--pal-info"
+                    id="theme-builder-pal-info"
+                    placeholder="#16bdde"
+                    spellcheck="false"
+                    value="#16bdde"
+                  />
+                </label>
+                <label
+                  class="sb-theme-builder__field"
+                  for="theme-builder-pal-warning"
+                >
+                  <span>
+                    Warning
+                  </span>
+                  <input
+                    aria-describedby="theme-builder-input-status"
+                    autocomplete="off"
+                    data-token="--pal-warning"
+                    id="theme-builder-pal-warning"
+                    placeholder="#f6c40f"
+                    spellcheck="false"
+                    value="#f6c40f"
+                  />
+                </label>
+                <label
+                  class="sb-theme-builder__field"
+                  for="theme-builder-pal-error"
+                >
+                  <span>
+                    Error
+                  </span>
+                  <input
+                    aria-describedby="theme-builder-input-status"
+                    autocomplete="off"
+                    data-token="--pal-error"
+                    id="theme-builder-pal-error"
+                    placeholder="#bd1919"
+                    spellcheck="false"
+                    value="#bd1919"
+                  />
+                </label>
+                <label
+                  class="sb-theme-builder__field"
+                  for="theme-builder-pal-error-dark"
+                >
+                  <span>
+                    Error Dark
+                  </span>
+                  <input
+                    aria-describedby="theme-builder-input-status"
+                    autocomplete="off"
+                    data-token="--pal-error-dark"
+                    id="theme-builder-pal-error-dark"
+                    placeholder="#d80f0f"
+                    spellcheck="false"
+                    value="#d80f0f"
+                  />
+                </label>
+              </div>
+            </details>
+          </details>
+          <details
+            class="sb-theme-builder__group"
+          >
+            <summary>
+              Type
+            </summary>
+            <div
+              class="sb-theme-builder__fields"
+            >
+              <label
+                class="sb-theme-builder__field"
+                for="theme-builder-ff-body"
+              >
+                <span>
+                  Body Font Stack
+                </span>
+                <input
+                  aria-describedby="theme-builder-input-status"
+                  autocomplete="off"
+                  data-token="--ff-body"
+                  id="theme-builder-ff-body"
+                  placeholder="Inter, system-ui, sans-serif"
+                  spellcheck="false"
+                  value="Inter, system-ui, sans-serif"
+                />
+              </label>
+              <label
+                class="sb-theme-builder__field"
+                for="theme-builder-ff-heading"
+              >
+                <span>
+                  Heading Font Stack
+                </span>
+                <input
+                  aria-describedby="theme-builder-input-status"
+                  autocomplete="off"
+                  data-token="--ff-heading"
+                  id="theme-builder-ff-heading"
+                  placeholder="Inter, system-ui, sans-serif"
+                  spellcheck="false"
+                  value="Inter, system-ui, sans-serif"
+                />
+              </label>
+              <label
+                class="sb-theme-builder__field"
+                for="theme-builder-fw-primary-regular"
+              >
+                <span>
+                  Primary Regular Weight
+                </span>
+                <input
+                  aria-describedby="theme-builder-input-status"
+                  autocomplete="off"
+                  data-token="--fw-primary-regular"
+                  id="theme-builder-fw-primary-regular"
+                  placeholder="400"
+                  spellcheck="false"
+                  value="400"
+                />
+              </label>
+              <label
+                class="sb-theme-builder__field"
+                for="theme-builder-fw-primary-bold"
+              >
+                <span>
+                  Primary Bold Weight
+                </span>
+                <input
+                  aria-describedby="theme-builder-input-status"
+                  autocomplete="off"
+                  data-token="--fw-primary-bold"
+                  id="theme-builder-fw-primary-bold"
+                  placeholder="700"
+                  spellcheck="false"
+                  value="700"
+                />
+              </label>
+              <label
+                class="sb-theme-builder__field"
+                for="theme-builder-fw-secondary-regular"
+              >
+                <span>
+                  Secondary Regular Weight
+                </span>
+                <input
+                  aria-describedby="theme-builder-input-status"
+                  autocomplete="off"
+                  data-token="--fw-secondary-regular"
+                  id="theme-builder-fw-secondary-regular"
+                  placeholder="500"
+                  spellcheck="false"
+                  value="500"
+                />
+              </label>
+              <label
+                class="sb-theme-builder__field"
+                for="theme-builder-fw-secondary-bold"
+              >
+                <span>
+                  Secondary Bold Weight
+                </span>
+                <input
+                  aria-describedby="theme-builder-input-status"
+                  autocomplete="off"
+                  data-token="--fw-secondary-bold"
+                  id="theme-builder-fw-secondary-bold"
+                  placeholder="700"
+                  spellcheck="false"
+                  value="700"
+                />
+              </label>
+              <label
+                class="sb-theme-builder__field"
+                for="theme-builder-fw-secondary-normal"
+              >
+                <span>
+                  Secondary Normal Weight
+                </span>
+                <input
+                  aria-describedby="theme-builder-input-status"
+                  autocomplete="off"
+                  data-token="--fw-secondary-normal"
+                  id="theme-builder-fw-secondary-normal"
+                  placeholder="400"
+                  spellcheck="false"
+                  value="400"
+                />
+              </label>
+            </div>
+          </details>
+          <details
+            class="sb-theme-builder__group"
+          >
+            <summary>
+              Shape and Space
+            </summary>
+            <p
+              class="sb-theme-builder__help"
+              id="theme-builder-space-help"
+            >
+              Use CSS lengths such as 1rem or 24px. Section rhythm also accepts a spacing reference such as var(--space-32).
+            </p>
+            <div
+              class="sb-theme-builder__fields"
+            >
+              <label
+                class="sb-theme-builder__field"
+                for="theme-builder-spacing-scale"
+              >
+                <span>
+                  Spacing Factor
+                </span>
+                <input
+                  aria-describedby="theme-builder-space-help theme-builder-input-status"
+                  id="theme-builder-spacing-scale"
+                  max="4"
+                  min="0.25"
+                  step="any"
+                  type="number"
+                  value="1"
+                />
+              </label>
+              <label
+                class="sb-theme-builder__field"
+                for="theme-builder-r-sm"
+              >
+                <span>
+                  Small Radius
+                </span>
+                <input
+                  aria-describedby="theme-builder-input-status"
+                  autocomplete="off"
+                  data-token="--r-sm"
+                  id="theme-builder-r-sm"
+                  placeholder="0.25rem"
+                  spellcheck="false"
+                  value="0.25rem"
+                />
+              </label>
+              <label
+                class="sb-theme-builder__field"
+                for="theme-builder-r-md"
+              >
+                <span>
+                  Medium Radius
+                </span>
+                <input
+                  aria-describedby="theme-builder-input-status"
+                  autocomplete="off"
+                  data-token="--r-md"
+                  id="theme-builder-r-md"
+                  placeholder="0.625rem"
+                  spellcheck="false"
+                  value="0.625rem"
+                />
+              </label>
+              <label
+                class="sb-theme-builder__field"
+                for="theme-builder-r-lg"
+              >
+                <span>
+                  Large Radius
+                </span>
+                <input
+                  aria-describedby="theme-builder-input-status"
+                  autocomplete="off"
+                  data-token="--r-lg"
+                  id="theme-builder-r-lg"
+                  placeholder="1.25rem"
+                  spellcheck="false"
+                  value="1.25rem"
+                />
+              </label>
+              <label
+                class="sb-theme-builder__field"
+                for="theme-builder-bw-sm"
+              >
+                <span>
+                  Small Border Width
+                </span>
+                <input
+                  aria-describedby="theme-builder-input-status"
+                  autocomplete="off"
+                  data-token="--bw-sm"
+                  id="theme-builder-bw-sm"
+                  placeholder="1px"
+                  spellcheck="false"
+                  value="1px"
+                />
+              </label>
+              <label
+                class="sb-theme-builder__field"
+                for="theme-builder-bw-md"
+              >
+                <span>
+                  Medium Border Width
+                </span>
+                <input
+                  aria-describedby="theme-builder-input-status"
+                  autocomplete="off"
+                  data-token="--bw-md"
+                  id="theme-builder-bw-md"
+                  placeholder="2px"
+                  spellcheck="false"
+                  value="2px"
+                />
+              </label>
+              <label
+                class="sb-theme-builder__field"
+                for="theme-builder-bw-lg"
+              >
+                <span>
+                  Large Border Width
+                </span>
+                <input
+                  aria-describedby="theme-builder-input-status"
+                  autocomplete="off"
+                  data-token="--bw-lg"
+                  id="theme-builder-bw-lg"
+                  placeholder="5px"
+                  spellcheck="false"
+                  value="5px"
+                />
+              </label>
+              <label
+                class="sb-theme-builder__field"
+                for="theme-builder-bw-focus"
+              >
+                <span>
+                  Focus Ring Width
+                </span>
+                <input
+                  aria-describedby="theme-builder-input-status"
+                  autocomplete="off"
+                  data-token="--bw-focus"
+                  id="theme-builder-bw-focus"
+                  placeholder="2px"
+                  spellcheck="false"
+                  value="2px"
+                />
+              </label>
+              <label
+                class="sb-theme-builder__field"
+                for="theme-builder-focus-offset"
+              >
+                <span>
+                  Focus Ring Offset
+                </span>
+                <input
+                  aria-describedby="theme-builder-input-status"
+                  autocomplete="off"
+                  data-token="--focus-offset"
+                  id="theme-builder-focus-offset"
+                  placeholder="0.125rem"
+                  spellcheck="false"
+                  value="0.125rem"
+                />
+              </label>
+              <label
+                class="sb-theme-builder__field"
+                for="theme-builder-space-section"
+              >
+                <span>
+                  Section Rhythm
+                </span>
+                <input
+                  aria-describedby="theme-builder-input-status"
+                  autocomplete="off"
+                  data-token="--space-section"
+                  id="theme-builder-space-section"
+                  placeholder="2rem"
+                  spellcheck="false"
+                  value="2rem"
+                />
+              </label>
+              <label
+                class="sb-theme-builder__field"
+                for="theme-builder-content-width-narrow"
+              >
+                <span>
+                  Narrow Content Width
+                </span>
+                <input
+                  aria-describedby="theme-builder-input-status"
+                  autocomplete="off"
+                  data-token="--content-width-narrow"
+                  id="theme-builder-content-width-narrow"
+                  placeholder="48rem"
+                  spellcheck="false"
+                  value="48rem"
+                />
+              </label>
+              <label
+                class="sb-theme-builder__field"
+                for="theme-builder-content-width"
+              >
+                <span>
+                  Content Width
+                </span>
+                <input
+                  aria-describedby="theme-builder-input-status"
+                  autocomplete="off"
+                  data-token="--content-width"
+                  id="theme-builder-content-width"
+                  placeholder="64rem"
+                  spellcheck="false"
+                  value="64rem"
+                />
+              </label>
+              <label
+                class="sb-theme-builder__field"
+                for="theme-builder-content-width-wide"
+              >
+                <span>
+                  Wide Content Width
+                </span>
+                <input
+                  aria-describedby="theme-builder-input-status"
+                  autocomplete="off"
+                  data-token="--content-width-wide"
+                  id="theme-builder-content-width-wide"
+                  placeholder="80rem"
+                  spellcheck="false"
+                  value="80rem"
+                />
+              </label>
+              <label
+                class="sb-theme-builder__field"
+                for="theme-builder-content-width-full"
+              >
+                <span>
+                  Full Content Width
+                </span>
+                <input
+                  aria-describedby="theme-builder-input-status"
+                  autocomplete="off"
+                  data-token="--content-width-full"
+                  id="theme-builder-content-width-full"
+                  placeholder="100%"
+                  spellcheck="false"
+                  value="100%"
+                />
+              </label>
+            </div>
+          </details>
+          <details
+            class="sb-theme-builder__group"
+          >
+            <summary>
+              Motion
+            </summary>
+            <div
+              class="sb-theme-builder__fields"
+            >
+              <label
+                class="sb-theme-builder__field"
+                for="theme-builder-mo-duration"
+              >
+                <span>
+                  Duration
+                </span>
+                <input
+                  aria-describedby="theme-builder-input-status"
+                  autocomplete="off"
+                  data-token="--mo-duration"
+                  id="theme-builder-mo-duration"
+                  placeholder="0.333s"
+                  spellcheck="false"
+                  value="0.333s"
+                />
+              </label>
+              <label
+                class="sb-theme-builder__field"
+                for="theme-builder-mo-easing"
+              >
+                <span>
+                  Easing
+                </span>
+                <input
+                  aria-describedby="theme-builder-input-status"
+                  autocomplete="off"
+                  data-token="--mo-easing"
+                  id="theme-builder-mo-easing"
+                  placeholder="cubic-bezier(0.4, 0, 0.2, 1)"
+                  spellcheck="false"
+                  value="cubic-bezier(0.4, 0, 0.2, 1)"
+                />
+              </label>
+              <label
+                class="sb-theme-builder__field"
+                for="theme-builder-mo-easing-enter"
+              >
+                <span>
+                  Entrance Easing
+                </span>
+                <input
+                  aria-describedby="theme-builder-input-status"
+                  autocomplete="off"
+                  data-token="--mo-easing-enter"
+                  id="theme-builder-mo-easing-enter"
+                  placeholder="cubic-bezier(0, 0, 0.2, 1)"
+                  spellcheck="false"
+                  value="cubic-bezier(0, 0, 0.2, 1)"
+                />
+              </label>
+            </div>
+          </details>
+        </form>
+        <section
+          aria-labelledby="theme-builder-specimen-heading"
+          class="sb-theme-builder__preview"
+        >
+          <h2
+            id="theme-builder-specimen-heading"
+          >
+            Component Preview
+          </h2>
+          <div
+            class="sb-theme-builder__preview-controls"
+          >
+            <label
+              class="sb-theme-builder__field"
+              for="theme-builder-theme"
+            >
+              <span>
+                Theme
+              </span>
+              <select
+                id="theme-builder-theme"
+              >
+                <option
+                  selected=""
+                  value="cast-iron"
+                >
+                  Cast Iron
+                </option>
+                <option
+                  value="sea-salt"
+                >
+                  Sea Salt
+                </option>
+                <option
+                  value="blue-plate"
+                >
+                  Blue Plate
+                </option>
+                <option
+                  value="pilot-light"
+                >
+                  Pilot Light
+                </option>
+              </select>
+            </label>
+            <label
+              class="sb-theme-builder__field"
+              for="theme-builder-variation"
+            >
+              <span>
+                Variation
+              </span>
+              <select
+                id="theme-builder-variation"
+              >
+                <option
+                  value="light"
+                >
+                  Light
+                </option>
+                <option
+                  value="dark"
+                >
+                  Dark
+                </option>
+              </select>
+            </label>
+            <label
+              class="sb-theme-builder__field"
+              for="theme-builder-preview-width"
+            >
+              <span>
+                Preview Width
+              </span>
+              <select
+                id="theme-builder-preview-width"
+              >
+                <option
+                  value="content"
+                >
+                  Content
+                </option>
+                <option
+                  value="narrow"
+                >
+                  Narrow
+                </option>
+                <option
+                  value="wide"
+                >
+                  Wide
+                </option>
+                <option
+                  value="full"
+                >
+                  Full
+                </option>
+              </select>
+            </label>
+          </div>
+          <div
+            data-theme-builder-stage=""
+          >
+            <div
+              class="sb-theme-builder__ramps"
+            >
+              <div>
+                <span>
+                  Brand
+                </span>
+                <div
+                  aria-hidden="true"
+                  class="sb-theme-builder__swatches"
+                >
+                  <span
+                    style="background-color: var(--pal-brand-100)"
+                  />
+                  <span
+                    style="background-color: var(--pal-brand-175)"
+                  />
+                  <span
+                    style="background-color: var(--pal-brand-200)"
+                  />
+                  <span
+                    style="background-color: var(--pal-brand-225)"
+                  />
+                  <span
+                    style="background-color: var(--pal-brand-300)"
+                  />
+                  <span
+                    style="background-color: var(--pal-brand-400)"
+                  />
+                  <span
+                    style="background-color: var(--pal-brand-500)"
+                  />
+                  <span
+                    style="background-color: var(--pal-brand-600)"
+                  />
+                  <span
+                    style="background-color: var(--pal-brand-700)"
+                  />
+                  <span
+                    style="background-color: var(--pal-brand-800)"
+                  />
+                  <span
+                    style="background-color: var(--pal-brand-850)"
+                  />
+                  <span
+                    style="background-color: var(--pal-brand-875)"
+                  />
+                  <span
+                    style="background-color: var(--pal-brand-885)"
+                  />
+                  <span
+                    style="background-color: var(--pal-brand-900)"
+                  />
+                  <span
+                    style="background-color: var(--pal-brand-950)"
+                  />
+                  <span
+                    style="background-color: var(--pal-brand-1000)"
+                  />
+                </div>
+              </div>
+              <div>
+                <span>
+                  Accent
+                </span>
+                <div
+                  aria-hidden="true"
+                  class="sb-theme-builder__swatches"
+                >
+                  <span
+                    style="background-color: var(--pal-accent-100)"
+                  />
+                  <span
+                    style="background-color: var(--pal-accent-200)"
+                  />
+                  <span
+                    style="background-color: var(--pal-accent-300)"
+                  />
+                  <span
+                    style="background-color: var(--pal-accent-400)"
+                  />
+                  <span
+                    style="background-color: var(--pal-accent-500)"
+                  />
+                  <span
+                    style="background-color: var(--pal-accent-600)"
+                  />
+                  <span
+                    style="background-color: var(--pal-accent-700)"
+                  />
+                  <span
+                    style="background-color: var(--pal-accent-800)"
+                  />
+                  <span
+                    style="background-color: var(--pal-accent-900)"
+                  />
+                  <span
+                    style="background-color: var(--pal-accent-1000)"
+                  />
+                </div>
+              </div>
+              <div>
+                <span>
+                  Neutral
+                </span>
+                <div
+                  aria-hidden="true"
+                  class="sb-theme-builder__swatches"
+                >
+                  <span
+                    style="background-color: var(--pal-neutral-75)"
+                  />
+                  <span
+                    style="background-color: var(--pal-neutral-100)"
+                  />
+                  <span
+                    style="background-color: var(--pal-neutral-125)"
+                  />
+                  <span
+                    style="background-color: var(--pal-neutral-200)"
+                  />
+                  <span
+                    style="background-color: var(--pal-neutral-300)"
+                  />
+                  <span
+                    style="background-color: var(--pal-neutral-400)"
+                  />
+                  <span
+                    style="background-color: var(--pal-neutral-500)"
+                  />
+                  <span
+                    style="background-color: var(--pal-neutral-550)"
+                  />
+                  <span
+                    style="background-color: var(--pal-neutral-575)"
+                  />
+                  <span
+                    style="background-color: var(--pal-neutral-600)"
+                  />
+                  <span
+                    style="background-color: var(--pal-neutral-700)"
+                  />
+                  <span
+                    style="background-color: var(--pal-neutral-800)"
+                  />
+                  <span
+                    style="background-color: var(--pal-neutral-900)"
+                  />
+                  <span
+                    style="background-color: var(--pal-neutral-1000)"
+                  />
+                </div>
+              </div>
+            </div>
+            <div
+              class="sb-theme-builder__specimen"
+              data-component-theme="cast-iron light"
+              data-preview-width="content"
+              data-theme-builder-specimen=""
+            >
+              <div
+                class="sb-theme-builder__specimen-inner"
+                id="theme-builder-specimen"
+              >
+                <nav
+                  aria-label="Collection breadcrumb"
+                  class="base-menu breadcrumbs js-menu"
+                  data-menu-scroll-start="end"
+                >
+                  <div
+                    class="base-menu__scroll-area breadcrumbs__scroll-area"
+                  >
+                    <button
+                      aria-disabled="true"
+                      class="base-menu__scroll-control breadcrumbs__scroll-control cta cta--clean js-menu__scroll"
+                      data-cta-variant="clean"
+                      data-menu-scroll="previous"
+                      disabled=""
+                      hidden=""
+                      type="button"
+                    >
+                      <span
+                        class="cta__label"
+                      >
+                        Show previous menu items
+                      </span>
+                      <svg
+                        aria-hidden="true"
+                        class="cta__icon icon"
+                        focusable="false"
+                        viewBox="0 -960 960 960"
+                      >
+                        <path
+                          d="M560-240 320-480l240-240 56 56-184 184 184 184-56 56Z"
+                        />
+                      </svg>
+                    </button>
+                    <div
+                      class="base-menu__scroller breadcrumbs__scroller js-menu__scroller"
+                    >
+                      <ol
+                        class="base-menu__list breadcrumbs__list breadcrumbs__menu-list breadcrumbs__menu-list--level-0 js-menu__list"
+                        role="list"
+                      >
+                        <li
+                          class="breadcrumbs__item"
+                        >
+                          <a
+                            class="breadcrumbs__link"
+                            href="#theme-builder-specimen"
+                          >
+                            Collections
+                          </a>
+                        </li>
+                        <li
+                          class="breadcrumbs__item"
+                        >
+                          <span
+                            aria-hidden="true"
+                            class="breadcrumbs__separator"
+                          >
+                            /
+                          </span>
+                          <span
+                            aria-current="page"
+                          >
+                            Modern Craft
+                          </span>
+                        </li>
+                      </ol>
+                    </div>
+                    <button
+                      aria-disabled="true"
+                      class="base-menu__scroll-control breadcrumbs__scroll-control cta cta--clean js-menu__scroll"
+                      data-cta-variant="clean"
+                      data-menu-scroll="next"
+                      disabled=""
+                      hidden=""
+                      type="button"
+                    >
+                      <span
+                        class="cta__label"
+                      >
+                        Show next menu items
+                      </span>
+                      <svg
+                        aria-hidden="true"
+                        class="cta__icon icon"
+                        focusable="false"
+                        viewBox="0 -960 960 960"
+                      >
+                        <path
+                          d="M504-480 320-664l56-56 240 240-240 240-56-56 184-184Z"
+                        />
+                      </svg>
+                    </button>
+                  </div>
+                </nav>
+                <h3
+                  class="heading heading--h1"
+                  data-heading-style="h1"
+                >
+                  Modern Craft
+                </h3>
+                <h4
+                  class="heading heading--h2"
+                  data-heading-style="h2"
+                >
+                  Objects for Everyday Life
+                </h4>
+                <details>
+                  <summary>
+                    Heading Scale
+                  </summary>
+                  <h4
+                    class="heading heading--h1"
+                    data-heading-style="h1"
+                  >
+                    H1 Style
+                  </h4>
+                  <h4
+                    class="heading heading--h2"
+                    data-heading-style="h2"
+                  >
+                    H2 Style
+                  </h4>
+                  <h4
+                    class="heading heading--h3"
+                    data-heading-style="h3"
+                  >
+                    H3 Style
+                  </h4>
+                  <h4
+                    class="heading heading--h4"
+                    data-heading-style="h4"
+                  >
+                    H4 Style
+                  </h4>
+                  <h4
+                    class="heading heading--h5"
+                    data-heading-style="h5"
+                  >
+                    H5 Style
+                  </h4>
+                  <h4
+                    class="heading heading--h6"
+                    data-heading-style="h6"
+                  >
+                    H6 Style
+                  </h4>
+                </details>
+                <div
+                  class="container js-container"
+                  data-align-container-intro="left"
+                  data-component-alignment="center"
+                  data-component-layout="stacked"
+                  data-component-spacing="none"
+                  data-component-style="none"
+                  data-component-width="full"
+                >
+                  <div
+                    class="container__inner"
+                  >
+                    <div
+                      class="text"
+                    >
+                       
+                      <p>
+                        Explore how useful objects take shape, from the makers’ tools to the colors and materials they choose.
+                      </p>
+                    </div>
+                  </div>
+                </div>
+                <div
+                  class="sb-theme-builder__actions"
+                >
+                  <a
+                    class="cta cta--primary"
+                    data-cta-variant="primary"
+                    href="#theme-builder-samples"
+                  >
+                    <span
+                      class="cta__label"
+                    >
+                      Primary
+                    </span>
+                  </a>
+                  <a
+                    class="cta cta--secondary"
+                    data-cta-variant="secondary"
+                    href="#theme-builder-samples"
+                  >
+                    <span
+                      class="cta__label"
+                    >
+                      Secondary
+                    </span>
+                  </a>
+                  <a
+                    class="cta cta--link"
+                    data-cta-variant="link"
+                    href="#theme-builder-samples"
+                  >
+                    <span
+                      class="cta__label"
+                    >
+                      Link
+                    </span>
+                  </a>
+                  <a
+                    class="cta cta--clean"
+                    data-cta-variant="clean"
+                    href="#theme-builder-samples"
+                  >
+                    <span
+                      class="cta__label"
+                    >
+                      Clean
+                    </span>
+                  </a>
+                </div>
+                <section
+                  aria-labelledby="announcement-heading-theme-builder"
+                  class="container container--announcement container--with-bg js-announcement js-container"
+                  data-align-container-intro="left"
+                  data-announcement-type="normal"
+                  data-component-alignment="center"
+                  data-component-bg="true"
+                  data-component-layout="stacked"
+                  data-component-spacing="half"
+                  data-component-style="none"
+                  data-component-width="full"
+                  id="section-theme-builder"
+                >
+                  <div
+                    class="container__inner"
+                  >
+                    <div
+                      class="announcement"
+                    >
+                      <div
+                        class="announcement__icon-tile"
+                      >
+                        <svg
+                          aria-hidden="true"
+                          class="announcement__icon icon"
+                          focusable="false"
+                          viewBox="0 -960 960 960"
+                        >
+                          <path
+                            d="M440-280h80v-240h-80v240Zm40-320q17 0 28.5-11.5T520-640q0-17-11.5-28.5T480-680q-17 0-28.5 11.5T440-640q0 17 11.5 28.5T480-600Zm0 520q-83 0-156-31.5T197-197q-54-54-85.5-127T80-480q0-83 31.5-156T197-763q54-54 127-85.5T480-880q83 0 156 31.5T763-763q54 54 85.5 127T880-480q0 83-31.5 156T763-197q-54 54-127 85.5T480-80Zm0-80q134 0 227-93t93-227q0-134-93-227t-227-93q-134 0-227 93t-93 227q0 134 93 227t227 93Zm0-320Z"
+                          />
+                        </svg>
+                      </div>
+                      <div
+                        class="announcement__text"
+                      >
+                        <h4
+                          class="announcement__heading announcement__heading--h4 heading"
+                          data-heading-style="h4"
+                          id="announcement-heading-theme-builder"
+                        >
+                          New This Season
+                        </h4>
+                        <p
+                          class="announcement__content"
+                        >
+                          The studio is open for tours on Saturday.
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+                </section>
+                <div
+                  id="theme-builder-samples"
+                >
+                  <article
+                    class="teaser"
+                    data-teaser-layout="stacked"
+                    data-teaser-media-alignment="right"
+                    data-teaser-media-shape="landscape"
+                    data-teaser-style="card"
+                    id="teaser-theme-builder"
+                  >
+                    <div
+                      class="teaser__inner"
+                    >
+                      <div
+                        class="teaser__content"
+                      >
+                        <h4
+                          class="heading teaser__heading teaser__heading--h4"
+                          data-heading-style="h4"
+                        >
+                           
+                          <a
+                            class="teaser__heading-link"
+                            href="#theme-builder-visit"
+                          >
+                            Inside the Studio
+                          </a>
+                        </h4>
+                        <div
+                          class="teaser__summary-wrapper"
+                        >
+                          <p
+                            class="teaser__summary"
+                          >
+                            Meet the makers working in clay, wood, and glass.
+                          </p>
+                        </div>
+                      </div>
+                    </div>
+                  </article>
+                </div>
+                <ul
+                  class="tags"
+                  role="list"
+                >
+                   
+                  <li
+                    class="tags__item"
+                  >
+                    <span
+                      class="js-tags__link tags__link"
+                    >
+                      Ceramics
+                    </span>
+                  </li>
+                  <li
+                    class="tags__item"
+                  >
+                    <span
+                      class="js-tags__link tags__link"
+                    >
+                      Woodwork
+                    </span>
+                  </li>
+                  <li
+                    class="tags__item"
+                  >
+                    <span
+                      class="js-tags__link tags__link"
+                    >
+                      Glass
+                    </span>
+                  </li>
+                </ul>
+                <section
+                  aria-label="Visit Details"
+                  id="theme-builder-visit"
+                >
+                  <div
+                    class="container js-container"
+                    data-align-container-intro="left"
+                    data-component-alignment="center"
+                    data-component-layout="stacked"
+                    data-component-spacing="none"
+                    data-component-style="none"
+                    data-component-width="full"
+                    id="section-theme-builder"
+                  >
+                    <div
+                      class="container__inner"
+                    >
+                      <div
+                        class="js-tabs tabs"
+                        data-tabs-display="horizontal-plain"
+                        id="tabs-theme-builder"
+                      >
+                        <h4
+                          class="heading tabs__heading"
+                          data-heading-style="h4"
+                          id="tabs-theme-builder:heading"
+                        >
+                          Plan a Visit
+                        </h4>
+                        <ul
+                          aria-labelledby="tabs-theme-builder:heading"
+                          class="js-tabs__nav tabs__nav"
+                          role="tablist"
+                        >
+                          <li
+                            class="tabs__item"
+                            role="presentation"
+                          >
+                            <button
+                              aria-controls="tabs-theme-builder:panel:hours"
+                              aria-selected="true"
+                              class="cta cta--clean js-tabs__tab tabs__tab"
+                              data-cta-variant="clean"
+                              id="tabs-theme-builder:tab:hours"
+                              role="tab"
+                              tabindex="0"
+                              type="button"
+                            >
+                              <span
+                                class="cta__label"
+                              >
+                                Hours
+                              </span>
+                            </button>
+                          </li>
+                          <li
+                            class="tabs__item"
+                            role="presentation"
+                          >
+                            <button
+                              aria-controls="tabs-theme-builder:panel:access"
+                              aria-selected="false"
+                              class="cta cta--clean js-tabs__tab tabs__tab"
+                              data-cta-variant="clean"
+                              id="tabs-theme-builder:tab:access"
+                              role="tab"
+                              tabindex="-1"
+                              type="button"
+                            >
+                              <span
+                                class="cta__label"
+                              >
+                                Access
+                              </span>
+                            </button>
+                          </li>
+                        </ul>
+                        <div
+                          class="js-tabs__panels tabs__panels"
+                        >
+                           
+                          <div
+                            aria-labelledby="tabs-theme-builder:tab:hours"
+                            class="js-tabs__panel tabs__panel"
+                            id="tabs-theme-builder:panel:hours"
+                            role="tabpanel"
+                            tabindex="0"
+                          >
+                            <h5
+                              class="tabs__panel-heading"
+                            >
+                              Hours
+                            </h5>
+                             Open 10 a.m. to 4 p.m. 
+                          </div>
+                          <div
+                            aria-labelledby="tabs-theme-builder:tab:access"
+                            class="js-tabs__panel tabs__panel"
+                            hidden="until-found"
+                            id="tabs-theme-builder:panel:access"
+                            role="tabpanel"
+                          >
+                            <h5
+                              class="tabs__panel-heading"
+                            >
+                              Access
+                            </h5>
+                             The studio has step-free access. 
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  <section
+                    class="container js-container"
+                    data-align-container-intro="left"
+                    data-component-alignment="center"
+                    data-component-layout="stacked"
+                    data-component-spacing="none"
+                    data-component-style="none"
+                    data-component-width="full"
+                    id="section-theme-builder"
+                  >
+                    <div
+                      class="container__inner"
+                    >
+                      <div
+                        class="container__intro"
+                      >
+                        <h4
+                          class="container__heading"
+                        >
+                          Studio Tours
+                        </h4>
+                      </div>
+                      <div
+                        class="accordion js-accordion"
+                      >
+                        <div
+                          class="accordion__items"
+                        >
+                          <div
+                            class="accordion__item js-accordion__item"
+                            id="accordion-theme-builder--booking"
+                          >
+                            <h5
+                              class="accordion__item__heading accordion__item__heading--h5 accordion__item__heading--static heading js-accordion__static-heading"
+                              data-heading-style="h5"
+                            >
+                              How Do I Book?
+                            </h5>
+                            <h5
+                              class="accordion__item__heading accordion__item__heading--h5 heading js-accordion__toggle-heading"
+                              data-heading-style="h5"
+                            >
+                              <button
+                                aria-controls="accordion-theme-builder--booking--panel"
+                                aria-expanded="false"
+                                class="accordion__item__cta accordion__item__cta--clean cta js-accordion__toggle js-cta"
+                                data-cta-close-on-escape="false"
+                                data-cta-collapse="until-found"
+                                data-cta-expanded="false"
+                                data-cta-variant="clean"
+                                type="button"
+                              >
+                                <span
+                                  class="cta__label"
+                                >
+                                  How Do I Book?
+                                </span>
+                                <svg
+                                  aria-hidden="true"
+                                  class="cta__icon icon"
+                                  focusable="false"
+                                  viewBox="0 -960 960 960"
+                                >
+                                  <path
+                                    d="M480-345 240-585l56-56 184 184 184-184 56 56-240 240Z"
+                                  />
+                                </svg>
+                              </button>
+                            </h5>
+                            <div
+                              class="accordion__item__panel js-accordion__panel"
+                              hidden="until-found"
+                              id="accordion-theme-builder--booking--panel"
+                            >
+                              <div
+                                class="accordion__item__panel__inner"
+                              >
+                                <div
+                                  class="accordion__item__panel__text"
+                                >
+                                  Reserve a time online or at the front desk.
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+                          <div
+                            class="accordion__item js-accordion__item"
+                            id="accordion-theme-builder--groups"
+                          >
+                            <h5
+                              class="accordion__item__heading accordion__item__heading--h5 accordion__item__heading--static heading js-accordion__static-heading"
+                              data-heading-style="h5"
+                            >
+                              Can Groups Visit?
+                            </h5>
+                            <h5
+                              class="accordion__item__heading accordion__item__heading--h5 heading js-accordion__toggle-heading"
+                              data-heading-style="h5"
+                            >
+                              <button
+                                aria-controls="accordion-theme-builder--groups--panel"
+                                aria-expanded="false"
+                                class="accordion__item__cta accordion__item__cta--clean cta js-accordion__toggle js-cta"
+                                data-cta-close-on-escape="false"
+                                data-cta-collapse="until-found"
+                                data-cta-expanded="false"
+                                data-cta-variant="clean"
+                                type="button"
+                              >
+                                <span
+                                  class="cta__label"
+                                >
+                                  Can Groups Visit?
+                                </span>
+                                <svg
+                                  aria-hidden="true"
+                                  class="cta__icon icon"
+                                  focusable="false"
+                                  viewBox="0 -960 960 960"
+                                >
+                                  <path
+                                    d="M480-345 240-585l56-56 184 184 184-184 56 56-240 240Z"
+                                  />
+                                </svg>
+                              </button>
+                            </h5>
+                            <div
+                              class="accordion__item__panel js-accordion__panel"
+                              hidden="until-found"
+                              id="accordion-theme-builder--groups--panel"
+                            >
+                              <div
+                                class="accordion__item__panel__inner"
+                              >
+                                <div
+                                  class="accordion__item__panel__text"
+                                >
+                                  Ask about tours for groups of ten or more.
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </section>
+                </section>
+                <div
+                  class="form-input"
+                >
+                  <div
+                    class="form-item form-item--error form-type-email js-form-item js-form-type-email"
+                  >
+                    <label
+                      class="form-item__label"
+                      for="theme-builder-specimen-email"
+                    >
+                      Email Address
+                    </label>
+                    <div
+                      class="form-input__control"
+                    >
+                      <input
+                        aria-describedby="theme-builder-specimen-email--error"
+                        aria-invalid="true"
+                        class="form-item__textfield"
+                        id="theme-builder-specimen-email"
+                        name="preview-email"
+                        type="email"
+                        value="visitor@"
+                      />
+                      <svg
+                        aria-hidden="true"
+                        class="icon"
+                        focusable="false"
+                        viewBox="0 -960 960 960"
+                      >
+                        <path
+                          d="M160-160q-33 0-56.5-23.5T80-240v-480q0-33 23.5-56.5T160-800h640q33 0 56.5 23.5T880-720v480q0 33-23.5 56.5T800-160H160Zm320-280L160-640v400h640v-400L480-440Zm0-80 320-200H160l320 200ZM160-640v-80 480-400Z"
+                        />
+                      </svg>
+                    </div>
+                    <div
+                      class="form-item--error-message"
+                      id="theme-builder-specimen-email--error"
+                    >
+                      <svg
+                        aria-hidden="true"
+                        class="icon"
+                        focusable="false"
+                        viewBox="0 -960 960 960"
+                      >
+                        <path
+                          d="M480-280q17 0 28.5-11.5T520-320q0-17-11.5-28.5T480-360q-17 0-28.5 11.5T440-320q0 17 11.5 28.5T480-280Zm-40-160h80v-240h-80v240Zm40 360q-83 0-156-31.5T197-197q-54-54-85.5-127T80-480q0-83 31.5-156T197-763q54-54 127-85.5T480-880q83 0 156 31.5T763-763q54 54 85.5 127T880-480q0 83-31.5 156T763-197q-54 54-127 85.5T480-80Zm0-80q134 0 227-93t93-227q0-134-93-227t-227-93q-134 0-227 93t-93 227q0 134 93 227t227 93Zm0-320Z"
+                        />
+                      </svg>
+                      <div>
+                        Enter a complete email address.
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div
+                  class="js-table__scroll table__scroll"
+                  data-table-scroll-label="Saturday Workshops"
+                >
+                  <table
+                    class="js-table__table table"
+                  >
+                    <caption>
+                      Saturday Workshops
+                    </caption>
+                    <thead>
+                      <tr>
+                        <th
+                          class="table__cell"
+                          scope="col"
+                        >
+                          Workshop
+                        </th>
+                        <th
+                          class="table__cell"
+                          scope="col"
+                        >
+                          Duration
+                        </th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td
+                          class="table__cell"
+                        >
+                          Make a Cup
+                        </td>
+                        <td
+                          class="table__cell"
+                        >
+                          45 minutes
+                        </td>
+                      </tr>
+                      <tr>
+                        <td
+                          class="table__cell"
+                        >
+                          Carve a Spoon
+                        </td>
+                        <td
+                          class="table__cell"
+                        >
+                          60 minutes
+                        </td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+            <div
+              hidden=""
+            >
+              <div
+                data-component-theme="cast-iron light"
+                data-theme-builder-probe-scheme=""
+              >
+                <span
+                  data-theme-builder-probe="body"
+                  style="color: var(--clr-body)"
+                />
+                <span
+                  data-theme-builder-probe="background"
+                  style="color: var(--clr-background)"
+                />
+                <span
+                  data-theme-builder-probe="layer-1"
+                  style="color: var(--clr-layer-1)"
+                />
+                <span
+                  data-theme-builder-probe="layer-2"
+                  style="color: var(--clr-layer-2)"
+                />
+                <span
+                  data-theme-builder-probe="field-1"
+                  style="color: var(--clr-field-1)"
+                />
+                <span
+                  data-theme-builder-probe="field-2"
+                  style="color: var(--clr-field-2)"
+                />
+                <span
+                  data-theme-builder-probe="heading"
+                  style="color: var(--clr-heading)"
+                />
+                <span
+                  data-theme-builder-probe="link"
+                  style="color: var(--clr-link)"
+                />
+                <span
+                  data-theme-builder-probe="link-hover"
+                  style="color: var(--clr-link-hover)"
+                />
+                <span
+                  data-theme-builder-probe="on-error"
+                  style="color: var(--clr-on-error)"
+                />
+                <span
+                  data-theme-builder-probe="error"
+                  style="color: var(--clr-error)"
+                />
+                <span
+                  data-theme-builder-probe="border"
+                  style="color: var(--clr-border)"
+                />
+                <span
+                  data-theme-builder-probe="focus"
+                  style="color: var(--clr-focus)"
+                />
+              </div>
+              <div
+                data-component-theme="cast-iron dark"
+                data-theme-builder-probe-scheme=""
+              >
+                <span
+                  data-theme-builder-probe="body"
+                  style="color: var(--clr-body)"
+                />
+                <span
+                  data-theme-builder-probe="background"
+                  style="color: var(--clr-background)"
+                />
+                <span
+                  data-theme-builder-probe="layer-1"
+                  style="color: var(--clr-layer-1)"
+                />
+                <span
+                  data-theme-builder-probe="layer-2"
+                  style="color: var(--clr-layer-2)"
+                />
+                <span
+                  data-theme-builder-probe="field-1"
+                  style="color: var(--clr-field-1)"
+                />
+                <span
+                  data-theme-builder-probe="field-2"
+                  style="color: var(--clr-field-2)"
+                />
+                <span
+                  data-theme-builder-probe="heading"
+                  style="color: var(--clr-heading)"
+                />
+                <span
+                  data-theme-builder-probe="link"
+                  style="color: var(--clr-link)"
+                />
+                <span
+                  data-theme-builder-probe="link-hover"
+                  style="color: var(--clr-link-hover)"
+                />
+                <span
+                  data-theme-builder-probe="on-error"
+                  style="color: var(--clr-on-error)"
+                />
+                <span
+                  data-theme-builder-probe="error"
+                  style="color: var(--clr-error)"
+                />
+                <span
+                  data-theme-builder-probe="border"
+                  style="color: var(--clr-border)"
+                />
+                <span
+                  data-theme-builder-probe="focus"
+                  style="color: var(--clr-focus)"
+                />
+              </div>
+              <div
+                data-component-theme="sea-salt light"
+                data-theme-builder-probe-scheme=""
+              >
+                <span
+                  data-theme-builder-probe="body"
+                  style="color: var(--clr-body)"
+                />
+                <span
+                  data-theme-builder-probe="background"
+                  style="color: var(--clr-background)"
+                />
+                <span
+                  data-theme-builder-probe="layer-1"
+                  style="color: var(--clr-layer-1)"
+                />
+                <span
+                  data-theme-builder-probe="layer-2"
+                  style="color: var(--clr-layer-2)"
+                />
+                <span
+                  data-theme-builder-probe="field-1"
+                  style="color: var(--clr-field-1)"
+                />
+                <span
+                  data-theme-builder-probe="field-2"
+                  style="color: var(--clr-field-2)"
+                />
+                <span
+                  data-theme-builder-probe="heading"
+                  style="color: var(--clr-heading)"
+                />
+                <span
+                  data-theme-builder-probe="link"
+                  style="color: var(--clr-link)"
+                />
+                <span
+                  data-theme-builder-probe="link-hover"
+                  style="color: var(--clr-link-hover)"
+                />
+                <span
+                  data-theme-builder-probe="on-error"
+                  style="color: var(--clr-on-error)"
+                />
+                <span
+                  data-theme-builder-probe="error"
+                  style="color: var(--clr-error)"
+                />
+                <span
+                  data-theme-builder-probe="border"
+                  style="color: var(--clr-border)"
+                />
+                <span
+                  data-theme-builder-probe="focus"
+                  style="color: var(--clr-focus)"
+                />
+              </div>
+              <div
+                data-component-theme="sea-salt dark"
+                data-theme-builder-probe-scheme=""
+              >
+                <span
+                  data-theme-builder-probe="body"
+                  style="color: var(--clr-body)"
+                />
+                <span
+                  data-theme-builder-probe="background"
+                  style="color: var(--clr-background)"
+                />
+                <span
+                  data-theme-builder-probe="layer-1"
+                  style="color: var(--clr-layer-1)"
+                />
+                <span
+                  data-theme-builder-probe="layer-2"
+                  style="color: var(--clr-layer-2)"
+                />
+                <span
+                  data-theme-builder-probe="field-1"
+                  style="color: var(--clr-field-1)"
+                />
+                <span
+                  data-theme-builder-probe="field-2"
+                  style="color: var(--clr-field-2)"
+                />
+                <span
+                  data-theme-builder-probe="heading"
+                  style="color: var(--clr-heading)"
+                />
+                <span
+                  data-theme-builder-probe="link"
+                  style="color: var(--clr-link)"
+                />
+                <span
+                  data-theme-builder-probe="link-hover"
+                  style="color: var(--clr-link-hover)"
+                />
+                <span
+                  data-theme-builder-probe="on-error"
+                  style="color: var(--clr-on-error)"
+                />
+                <span
+                  data-theme-builder-probe="error"
+                  style="color: var(--clr-error)"
+                />
+                <span
+                  data-theme-builder-probe="border"
+                  style="color: var(--clr-border)"
+                />
+                <span
+                  data-theme-builder-probe="focus"
+                  style="color: var(--clr-focus)"
+                />
+              </div>
+              <div
+                data-component-theme="blue-plate light"
+                data-theme-builder-probe-scheme=""
+              >
+                <span
+                  data-theme-builder-probe="body"
+                  style="color: var(--clr-body)"
+                />
+                <span
+                  data-theme-builder-probe="background"
+                  style="color: var(--clr-background)"
+                />
+                <span
+                  data-theme-builder-probe="layer-1"
+                  style="color: var(--clr-layer-1)"
+                />
+                <span
+                  data-theme-builder-probe="layer-2"
+                  style="color: var(--clr-layer-2)"
+                />
+                <span
+                  data-theme-builder-probe="field-1"
+                  style="color: var(--clr-field-1)"
+                />
+                <span
+                  data-theme-builder-probe="field-2"
+                  style="color: var(--clr-field-2)"
+                />
+                <span
+                  data-theme-builder-probe="heading"
+                  style="color: var(--clr-heading)"
+                />
+                <span
+                  data-theme-builder-probe="link"
+                  style="color: var(--clr-link)"
+                />
+                <span
+                  data-theme-builder-probe="link-hover"
+                  style="color: var(--clr-link-hover)"
+                />
+                <span
+                  data-theme-builder-probe="on-error"
+                  style="color: var(--clr-on-error)"
+                />
+                <span
+                  data-theme-builder-probe="error"
+                  style="color: var(--clr-error)"
+                />
+                <span
+                  data-theme-builder-probe="border"
+                  style="color: var(--clr-border)"
+                />
+                <span
+                  data-theme-builder-probe="focus"
+                  style="color: var(--clr-focus)"
+                />
+              </div>
+              <div
+                data-component-theme="blue-plate dark"
+                data-theme-builder-probe-scheme=""
+              >
+                <span
+                  data-theme-builder-probe="body"
+                  style="color: var(--clr-body)"
+                />
+                <span
+                  data-theme-builder-probe="background"
+                  style="color: var(--clr-background)"
+                />
+                <span
+                  data-theme-builder-probe="layer-1"
+                  style="color: var(--clr-layer-1)"
+                />
+                <span
+                  data-theme-builder-probe="layer-2"
+                  style="color: var(--clr-layer-2)"
+                />
+                <span
+                  data-theme-builder-probe="field-1"
+                  style="color: var(--clr-field-1)"
+                />
+                <span
+                  data-theme-builder-probe="field-2"
+                  style="color: var(--clr-field-2)"
+                />
+                <span
+                  data-theme-builder-probe="heading"
+                  style="color: var(--clr-heading)"
+                />
+                <span
+                  data-theme-builder-probe="link"
+                  style="color: var(--clr-link)"
+                />
+                <span
+                  data-theme-builder-probe="link-hover"
+                  style="color: var(--clr-link-hover)"
+                />
+                <span
+                  data-theme-builder-probe="on-error"
+                  style="color: var(--clr-on-error)"
+                />
+                <span
+                  data-theme-builder-probe="error"
+                  style="color: var(--clr-error)"
+                />
+                <span
+                  data-theme-builder-probe="border"
+                  style="color: var(--clr-border)"
+                />
+                <span
+                  data-theme-builder-probe="focus"
+                  style="color: var(--clr-focus)"
+                />
+              </div>
+              <div
+                data-component-theme="pilot-light light"
+                data-theme-builder-probe-scheme=""
+              >
+                <span
+                  data-theme-builder-probe="body"
+                  style="color: var(--clr-body)"
+                />
+                <span
+                  data-theme-builder-probe="background"
+                  style="color: var(--clr-background)"
+                />
+                <span
+                  data-theme-builder-probe="layer-1"
+                  style="color: var(--clr-layer-1)"
+                />
+                <span
+                  data-theme-builder-probe="layer-2"
+                  style="color: var(--clr-layer-2)"
+                />
+                <span
+                  data-theme-builder-probe="field-1"
+                  style="color: var(--clr-field-1)"
+                />
+                <span
+                  data-theme-builder-probe="field-2"
+                  style="color: var(--clr-field-2)"
+                />
+                <span
+                  data-theme-builder-probe="heading"
+                  style="color: var(--clr-heading)"
+                />
+                <span
+                  data-theme-builder-probe="link"
+                  style="color: var(--clr-link)"
+                />
+                <span
+                  data-theme-builder-probe="link-hover"
+                  style="color: var(--clr-link-hover)"
+                />
+                <span
+                  data-theme-builder-probe="on-error"
+                  style="color: var(--clr-on-error)"
+                />
+                <span
+                  data-theme-builder-probe="error"
+                  style="color: var(--clr-error)"
+                />
+                <span
+                  data-theme-builder-probe="border"
+                  style="color: var(--clr-border)"
+                />
+                <span
+                  data-theme-builder-probe="focus"
+                  style="color: var(--clr-focus)"
+                />
+              </div>
+              <div
+                data-component-theme="pilot-light dark"
+                data-theme-builder-probe-scheme=""
+              >
+                <span
+                  data-theme-builder-probe="body"
+                  style="color: var(--clr-body)"
+                />
+                <span
+                  data-theme-builder-probe="background"
+                  style="color: var(--clr-background)"
+                />
+                <span
+                  data-theme-builder-probe="layer-1"
+                  style="color: var(--clr-layer-1)"
+                />
+                <span
+                  data-theme-builder-probe="layer-2"
+                  style="color: var(--clr-layer-2)"
+                />
+                <span
+                  data-theme-builder-probe="field-1"
+                  style="color: var(--clr-field-1)"
+                />
+                <span
+                  data-theme-builder-probe="field-2"
+                  style="color: var(--clr-field-2)"
+                />
+                <span
+                  data-theme-builder-probe="heading"
+                  style="color: var(--clr-heading)"
+                />
+                <span
+                  data-theme-builder-probe="link"
+                  style="color: var(--clr-link)"
+                />
+                <span
+                  data-theme-builder-probe="link-hover"
+                  style="color: var(--clr-link-hover)"
+                />
+                <span
+                  data-theme-builder-probe="on-error"
+                  style="color: var(--clr-on-error)"
+                />
+                <span
+                  data-theme-builder-probe="error"
+                  style="color: var(--clr-error)"
+                />
+                <span
+                  data-theme-builder-probe="border"
+                  style="color: var(--clr-border)"
+                />
+                <span
+                  data-theme-builder-probe="focus"
+                  style="color: var(--clr-focus)"
+                />
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+      <section
+        aria-labelledby="theme-builder-contrast-heading"
+        class="sb-theme-builder__audit"
+      >
+        <h2
+          id="theme-builder-contrast-heading"
+        >
+          Contrast
+        </h2>
+        <p
+          data-theme-builder-contrast-status=""
+          role="status"
+        >
+          Checking contrast…
+        </p>
+        <details>
+          <summary>
+            Contrast Matrix
+          </summary>
+          <div
+            aria-label="Contrast ratios by theme and variation"
+            class="sb-theme-builder__table-scroll"
+            role="region"
+            tabindex="0"
+          >
+            <table
+              class="sb-theme-builder__table"
+            >
+              <caption>
+                WCAG contrast ratios by theme and variation
+              </caption>
+              <thead>
+                <tr>
+                  <th
+                    scope="col"
+                  >
+                    Pair
+                  </th>
+                  <th
+                    scope="col"
+                  >
+                    Cast Iron Light
+                  </th>
+                  <th
+                    scope="col"
+                  >
+                    Cast Iron Dark
+                  </th>
+                  <th
+                    scope="col"
+                  >
+                    Sea Salt Light
+                  </th>
+                  <th
+                    scope="col"
+                  >
+                    Sea Salt Dark
+                  </th>
+                  <th
+                    scope="col"
+                  >
+                    Blue Plate Light
+                  </th>
+                  <th
+                    scope="col"
+                  >
+                    Blue Plate Dark
+                  </th>
+                  <th
+                    scope="col"
+                  >
+                    Pilot Light Light
+                  </th>
+                  <th
+                    scope="col"
+                  >
+                    Pilot Light Dark
+                  </th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th
+                    scope="row"
+                  >
+                    Body on Background
+                  </th>
+                  <td
+                    data-theme-builder-result=""
+                  >
+                    —
+                  </td>
+                  <td
+                    data-theme-builder-result=""
+                  >
+                    —
+                  </td>
+                  <td
+                    data-theme-builder-result=""
+                  >
+                    —
+                  </td>
+                  <td
+                    data-theme-builder-result=""
+                  >
+                    —
+                  </td>
+                  <td
+                    data-theme-builder-result=""
+                  >
+                    —
+                  </td>
+                  <td
+                    data-theme-builder-result=""
+                  >
+                    —
+                  </td>
+                  <td
+                    data-theme-builder-result=""
+                  >
+                    —
+                  </td>
+                  <td
+                    data-theme-builder-result=""
+                  >
+                    —
+                  </td>
+                   
+                </tr>
+                <tr>
+                  <th
+                    scope="row"
+                  >
+                    Body on Layer 1
+                  </th>
+                  <td
+                    data-theme-builder-result=""
+                  >
+                    —
+                  </td>
+                  <td
+                    data-theme-builder-result=""
+                  >
+                    —
+                  </td>
+                  <td
+                    data-theme-builder-result=""
+                  >
+                    —
+                  </td>
+                  <td
+                    data-theme-builder-result=""
+                  >
+                    —
+                  </td>
+                  <td
+                    data-theme-builder-result=""
+                  >
+                    —
+                  </td>
+                  <td
+                    data-theme-builder-result=""
+                  >
+                    —
+                  </td>
+                  <td
+                    data-theme-builder-result=""
+                  >
+                    —
+                  </td>
+                  <td
+                    data-theme-builder-result=""
+                  >
+                    —
+                  </td>
+                   
+                </tr>
+                <tr>
+                  <th
+                    scope="row"
+                  >
+                    Body on Layer 2
+                  </th>
+                  <td
+                    data-theme-builder-result=""
+                  >
+                    —
+                  </td>
+                  <td
+                    data-theme-builder-result=""
+                  >
+                    —
+                  </td>
+                  <td
+                    data-theme-builder-result=""
+                  >
+                    —
+                  </td>
+                  <td
+                    data-theme-builder-result=""
+                  >
+                    —
+                  </td>
+                  <td
+                    data-theme-builder-result=""
+                  >
+                    —
+                  </td>
+                  <td
+                    data-theme-builder-result=""
+                  >
+                    —
+                  </td>
+                  <td
+                    data-theme-builder-result=""
+                  >
+                    —
+                  </td>
+                  <td
+                    data-theme-builder-result=""
+                  >
+                    —
+                  </td>
+                   
+                </tr>
+                <tr>
+                  <th
+                    scope="row"
+                  >
+                    Body on Field 1
+                  </th>
+                  <td
+                    data-theme-builder-result=""
+                  >
+                    —
+                  </td>
+                  <td
+                    data-theme-builder-result=""
+                  >
+                    —
+                  </td>
+                  <td
+                    data-theme-builder-result=""
+                  >
+                    —
+                  </td>
+                  <td
+                    data-theme-builder-result=""
+                  >
+                    —
+                  </td>
+                  <td
+                    data-theme-builder-result=""
+                  >
+                    —
+                  </td>
+                  <td
+                    data-theme-builder-result=""
+                  >
+                    —
+                  </td>
+                  <td
+                    data-theme-builder-result=""
+                  >
+                    —
+                  </td>
+                  <td
+                    data-theme-builder-result=""
+                  >
+                    —
+                  </td>
+                   
+                </tr>
+                <tr>
+                  <th
+                    scope="row"
+                  >
+                    Body on Field 2
+                  </th>
+                  <td
+                    data-theme-builder-result=""
+                  >
+                    —
+                  </td>
+                  <td
+                    data-theme-builder-result=""
+                  >
+                    —
+                  </td>
+                  <td
+                    data-theme-builder-result=""
+                  >
+                    —
+                  </td>
+                  <td
+                    data-theme-builder-result=""
+                  >
+                    —
+                  </td>
+                  <td
+                    data-theme-builder-result=""
+                  >
+                    —
+                  </td>
+                  <td
+                    data-theme-builder-result=""
+                  >
+                    —
+                  </td>
+                  <td
+                    data-theme-builder-result=""
+                  >
+                    —
+                  </td>
+                  <td
+                    data-theme-builder-result=""
+                  >
+                    —
+                  </td>
+                   
+                </tr>
+                <tr>
+                  <th
+                    scope="row"
+                  >
+                    Heading on Background
+                  </th>
+                  <td
+                    data-theme-builder-result=""
+                  >
+                    —
+                  </td>
+                  <td
+                    data-theme-builder-result=""
+                  >
+                    —
+                  </td>
+                  <td
+                    data-theme-builder-result=""
+                  >
+                    —
+                  </td>
+                  <td
+                    data-theme-builder-result=""
+                  >
+                    —
+                  </td>
+                  <td
+                    data-theme-builder-result=""
+                  >
+                    —
+                  </td>
+                  <td
+                    data-theme-builder-result=""
+                  >
+                    —
+                  </td>
+                  <td
+                    data-theme-builder-result=""
+                  >
+                    —
+                  </td>
+                  <td
+                    data-theme-builder-result=""
+                  >
+                    —
+                  </td>
+                   
+                </tr>
+                <tr>
+                  <th
+                    scope="row"
+                  >
+                    Heading on Layer 1
+                  </th>
+                  <td
+                    data-theme-builder-result=""
+                  >
+                    —
+                  </td>
+                  <td
+                    data-theme-builder-result=""
+                  >
+                    —
+                  </td>
+                  <td
+                    data-theme-builder-result=""
+                  >
+                    —
+                  </td>
+                  <td
+                    data-theme-builder-result=""
+                  >
+                    —
+                  </td>
+                  <td
+                    data-theme-builder-result=""
+                  >
+                    —
+                  </td>
+                  <td
+                    data-theme-builder-result=""
+                  >
+                    —
+                  </td>
+                  <td
+                    data-theme-builder-result=""
+                  >
+                    —
+                  </td>
+                  <td
+                    data-theme-builder-result=""
+                  >
+                    —
+                  </td>
+                   
+                </tr>
+                <tr>
+                  <th
+                    scope="row"
+                  >
+                    Heading on Layer 2
+                  </th>
+                  <td
+                    data-theme-builder-result=""
+                  >
+                    —
+                  </td>
+                  <td
+                    data-theme-builder-result=""
+                  >
+                    —
+                  </td>
+                  <td
+                    data-theme-builder-result=""
+                  >
+                    —
+                  </td>
+                  <td
+                    data-theme-builder-result=""
+                  >
+                    —
+                  </td>
+                  <td
+                    data-theme-builder-result=""
+                  >
+                    —
+                  </td>
+                  <td
+                    data-theme-builder-result=""
+                  >
+                    —
+                  </td>
+                  <td
+                    data-theme-builder-result=""
+                  >
+                    —
+                  </td>
+                  <td
+                    data-theme-builder-result=""
+                  >
+                    —
+                  </td>
+                   
+                </tr>
+                <tr>
+                  <th
+                    scope="row"
+                  >
+                    Heading on Field 1
+                  </th>
+                  <td
+                    data-theme-builder-result=""
+                  >
+                    —
+                  </td>
+                  <td
+                    data-theme-builder-result=""
+                  >
+                    —
+                  </td>
+                  <td
+                    data-theme-builder-result=""
+                  >
+                    —
+                  </td>
+                  <td
+                    data-theme-builder-result=""
+                  >
+                    —
+                  </td>
+                  <td
+                    data-theme-builder-result=""
+                  >
+                    —
+                  </td>
+                  <td
+                    data-theme-builder-result=""
+                  >
+                    —
+                  </td>
+                  <td
+                    data-theme-builder-result=""
+                  >
+                    —
+                  </td>
+                  <td
+                    data-theme-builder-result=""
+                  >
+                    —
+                  </td>
+                   
+                </tr>
+                <tr>
+                  <th
+                    scope="row"
+                  >
+                    Heading on Field 2
+                  </th>
+                  <td
+                    data-theme-builder-result=""
+                  >
+                    —
+                  </td>
+                  <td
+                    data-theme-builder-result=""
+                  >
+                    —
+                  </td>
+                  <td
+                    data-theme-builder-result=""
+                  >
+                    —
+                  </td>
+                  <td
+                    data-theme-builder-result=""
+                  >
+                    —
+                  </td>
+                  <td
+                    data-theme-builder-result=""
+                  >
+                    —
+                  </td>
+                  <td
+                    data-theme-builder-result=""
+                  >
+                    —
+                  </td>
+                  <td
+                    data-theme-builder-result=""
+                  >
+                    —
+                  </td>
+                  <td
+                    data-theme-builder-result=""
+                  >
+                    —
+                  </td>
+                   
+                </tr>
+                <tr>
+                  <th
+                    scope="row"
+                  >
+                    Link on Background
+                  </th>
+                  <td
+                    data-theme-builder-result=""
+                  >
+                    —
+                  </td>
+                  <td
+                    data-theme-builder-result=""
+                  >
+                    —
+                  </td>
+                  <td
+                    data-theme-builder-result=""
+                  >
+                    —
+                  </td>
+                  <td
+                    data-theme-builder-result=""
+                  >
+                    —
+                  </td>
+                  <td
+                    data-theme-builder-result=""
+                  >
+                    —
+                  </td>
+                  <td
+                    data-theme-builder-result=""
+                  >
+                    —
+                  </td>
+                  <td
+                    data-theme-builder-result=""
+                  >
+                    —
+                  </td>
+                  <td
+                    data-theme-builder-result=""
+                  >
+                    —
+                  </td>
+                   
+                </tr>
+                <tr>
+                  <th
+                    scope="row"
+                  >
+                    Link on Layer 1
+                  </th>
+                  <td
+                    data-theme-builder-result=""
+                  >
+                    —
+                  </td>
+                  <td
+                    data-theme-builder-result=""
+                  >
+                    —
+                  </td>
+                  <td
+                    data-theme-builder-result=""
+                  >
+                    —
+                  </td>
+                  <td
+                    data-theme-builder-result=""
+                  >
+                    —
+                  </td>
+                  <td
+                    data-theme-builder-result=""
+                  >
+                    —
+                  </td>
+                  <td
+                    data-theme-builder-result=""
+                  >
+                    —
+                  </td>
+                  <td
+                    data-theme-builder-result=""
+                  >
+                    —
+                  </td>
+                  <td
+                    data-theme-builder-result=""
+                  >
+                    —
+                  </td>
+                   
+                </tr>
+                <tr>
+                  <th
+                    scope="row"
+                  >
+                    Link on Layer 2
+                  </th>
+                  <td
+                    data-theme-builder-result=""
+                  >
+                    —
+                  </td>
+                  <td
+                    data-theme-builder-result=""
+                  >
+                    —
+                  </td>
+                  <td
+                    data-theme-builder-result=""
+                  >
+                    —
+                  </td>
+                  <td
+                    data-theme-builder-result=""
+                  >
+                    —
+                  </td>
+                  <td
+                    data-theme-builder-result=""
+                  >
+                    —
+                  </td>
+                  <td
+                    data-theme-builder-result=""
+                  >
+                    —
+                  </td>
+                  <td
+                    data-theme-builder-result=""
+                  >
+                    —
+                  </td>
+                  <td
+                    data-theme-builder-result=""
+                  >
+                    —
+                  </td>
+                   
+                </tr>
+                <tr>
+                  <th
+                    scope="row"
+                  >
+                    Link on Field 1
+                  </th>
+                  <td
+                    data-theme-builder-result=""
+                  >
+                    —
+                  </td>
+                  <td
+                    data-theme-builder-result=""
+                  >
+                    —
+                  </td>
+                  <td
+                    data-theme-builder-result=""
+                  >
+                    —
+                  </td>
+                  <td
+                    data-theme-builder-result=""
+                  >
+                    —
+                  </td>
+                  <td
+                    data-theme-builder-result=""
+                  >
+                    —
+                  </td>
+                  <td
+                    data-theme-builder-result=""
+                  >
+                    —
+                  </td>
+                  <td
+                    data-theme-builder-result=""
+                  >
+                    —
+                  </td>
+                  <td
+                    data-theme-builder-result=""
+                  >
+                    —
+                  </td>
+                   
+                </tr>
+                <tr>
+                  <th
+                    scope="row"
+                  >
+                    Link on Field 2
+                  </th>
+                  <td
+                    data-theme-builder-result=""
+                  >
+                    —
+                  </td>
+                  <td
+                    data-theme-builder-result=""
+                  >
+                    —
+                  </td>
+                  <td
+                    data-theme-builder-result=""
+                  >
+                    —
+                  </td>
+                  <td
+                    data-theme-builder-result=""
+                  >
+                    —
+                  </td>
+                  <td
+                    data-theme-builder-result=""
+                  >
+                    —
+                  </td>
+                  <td
+                    data-theme-builder-result=""
+                  >
+                    —
+                  </td>
+                  <td
+                    data-theme-builder-result=""
+                  >
+                    —
+                  </td>
+                  <td
+                    data-theme-builder-result=""
+                  >
+                    —
+                  </td>
+                   
+                </tr>
+                <tr>
+                  <th
+                    scope="row"
+                  >
+                    Link Hover on Background
+                  </th>
+                  <td
+                    data-theme-builder-result=""
+                  >
+                    —
+                  </td>
+                  <td
+                    data-theme-builder-result=""
+                  >
+                    —
+                  </td>
+                  <td
+                    data-theme-builder-result=""
+                  >
+                    —
+                  </td>
+                  <td
+                    data-theme-builder-result=""
+                  >
+                    —
+                  </td>
+                  <td
+                    data-theme-builder-result=""
+                  >
+                    —
+                  </td>
+                  <td
+                    data-theme-builder-result=""
+                  >
+                    —
+                  </td>
+                  <td
+                    data-theme-builder-result=""
+                  >
+                    —
+                  </td>
+                  <td
+                    data-theme-builder-result=""
+                  >
+                    —
+                  </td>
+                   
+                </tr>
+                <tr>
+                  <th
+                    scope="row"
+                  >
+                    Link Hover on Layer 1
+                  </th>
+                  <td
+                    data-theme-builder-result=""
+                  >
+                    —
+                  </td>
+                  <td
+                    data-theme-builder-result=""
+                  >
+                    —
+                  </td>
+                  <td
+                    data-theme-builder-result=""
+                  >
+                    —
+                  </td>
+                  <td
+                    data-theme-builder-result=""
+                  >
+                    —
+                  </td>
+                  <td
+                    data-theme-builder-result=""
+                  >
+                    —
+                  </td>
+                  <td
+                    data-theme-builder-result=""
+                  >
+                    —
+                  </td>
+                  <td
+                    data-theme-builder-result=""
+                  >
+                    —
+                  </td>
+                  <td
+                    data-theme-builder-result=""
+                  >
+                    —
+                  </td>
+                   
+                </tr>
+                <tr>
+                  <th
+                    scope="row"
+                  >
+                    Link Hover on Layer 2
+                  </th>
+                  <td
+                    data-theme-builder-result=""
+                  >
+                    —
+                  </td>
+                  <td
+                    data-theme-builder-result=""
+                  >
+                    —
+                  </td>
+                  <td
+                    data-theme-builder-result=""
+                  >
+                    —
+                  </td>
+                  <td
+                    data-theme-builder-result=""
+                  >
+                    —
+                  </td>
+                  <td
+                    data-theme-builder-result=""
+                  >
+                    —
+                  </td>
+                  <td
+                    data-theme-builder-result=""
+                  >
+                    —
+                  </td>
+                  <td
+                    data-theme-builder-result=""
+                  >
+                    —
+                  </td>
+                  <td
+                    data-theme-builder-result=""
+                  >
+                    —
+                  </td>
+                   
+                </tr>
+                <tr>
+                  <th
+                    scope="row"
+                  >
+                    Link Hover on Field 1
+                  </th>
+                  <td
+                    data-theme-builder-result=""
+                  >
+                    —
+                  </td>
+                  <td
+                    data-theme-builder-result=""
+                  >
+                    —
+                  </td>
+                  <td
+                    data-theme-builder-result=""
+                  >
+                    —
+                  </td>
+                  <td
+                    data-theme-builder-result=""
+                  >
+                    —
+                  </td>
+                  <td
+                    data-theme-builder-result=""
+                  >
+                    —
+                  </td>
+                  <td
+                    data-theme-builder-result=""
+                  >
+                    —
+                  </td>
+                  <td
+                    data-theme-builder-result=""
+                  >
+                    —
+                  </td>
+                  <td
+                    data-theme-builder-result=""
+                  >
+                    —
+                  </td>
+                   
+                </tr>
+                <tr>
+                  <th
+                    scope="row"
+                  >
+                    Link Hover on Field 2
+                  </th>
+                  <td
+                    data-theme-builder-result=""
+                  >
+                    —
+                  </td>
+                  <td
+                    data-theme-builder-result=""
+                  >
+                    —
+                  </td>
+                  <td
+                    data-theme-builder-result=""
+                  >
+                    —
+                  </td>
+                  <td
+                    data-theme-builder-result=""
+                  >
+                    —
+                  </td>
+                  <td
+                    data-theme-builder-result=""
+                  >
+                    —
+                  </td>
+                  <td
+                    data-theme-builder-result=""
+                  >
+                    —
+                  </td>
+                  <td
+                    data-theme-builder-result=""
+                  >
+                    —
+                  </td>
+                  <td
+                    data-theme-builder-result=""
+                  >
+                    —
+                  </td>
+                   
+                </tr>
+                <tr>
+                  <th
+                    scope="row"
+                  >
+                    On Error on Error
+                  </th>
+                  <td
+                    data-theme-builder-result=""
+                  >
+                    —
+                  </td>
+                  <td
+                    data-theme-builder-result=""
+                  >
+                    —
+                  </td>
+                  <td
+                    data-theme-builder-result=""
+                  >
+                    —
+                  </td>
+                  <td
+                    data-theme-builder-result=""
+                  >
+                    —
+                  </td>
+                  <td
+                    data-theme-builder-result=""
+                  >
+                    —
+                  </td>
+                  <td
+                    data-theme-builder-result=""
+                  >
+                    —
+                  </td>
+                  <td
+                    data-theme-builder-result=""
+                  >
+                    —
+                  </td>
+                  <td
+                    data-theme-builder-result=""
+                  >
+                    —
+                  </td>
+                   
+                </tr>
+                <tr>
+                  <th
+                    scope="row"
+                  >
+                    Border on Background
+                  </th>
+                  <td
+                    data-theme-builder-result=""
+                  >
+                    —
+                  </td>
+                  <td
+                    data-theme-builder-result=""
+                  >
+                    —
+                  </td>
+                  <td
+                    data-theme-builder-result=""
+                  >
+                    —
+                  </td>
+                  <td
+                    data-theme-builder-result=""
+                  >
+                    —
+                  </td>
+                  <td
+                    data-theme-builder-result=""
+                  >
+                    —
+                  </td>
+                  <td
+                    data-theme-builder-result=""
+                  >
+                    —
+                  </td>
+                  <td
+                    data-theme-builder-result=""
+                  >
+                    —
+                  </td>
+                  <td
+                    data-theme-builder-result=""
+                  >
+                    —
+                  </td>
+                   
+                </tr>
+                <tr>
+                  <th
+                    scope="row"
+                  >
+                    Border on Layer 1
+                  </th>
+                  <td
+                    data-theme-builder-result=""
+                  >
+                    —
+                  </td>
+                  <td
+                    data-theme-builder-result=""
+                  >
+                    —
+                  </td>
+                  <td
+                    data-theme-builder-result=""
+                  >
+                    —
+                  </td>
+                  <td
+                    data-theme-builder-result=""
+                  >
+                    —
+                  </td>
+                  <td
+                    data-theme-builder-result=""
+                  >
+                    —
+                  </td>
+                  <td
+                    data-theme-builder-result=""
+                  >
+                    —
+                  </td>
+                  <td
+                    data-theme-builder-result=""
+                  >
+                    —
+                  </td>
+                  <td
+                    data-theme-builder-result=""
+                  >
+                    —
+                  </td>
+                   
+                </tr>
+                <tr>
+                  <th
+                    scope="row"
+                  >
+                    Border on Layer 2
+                  </th>
+                  <td
+                    data-theme-builder-result=""
+                  >
+                    —
+                  </td>
+                  <td
+                    data-theme-builder-result=""
+                  >
+                    —
+                  </td>
+                  <td
+                    data-theme-builder-result=""
+                  >
+                    —
+                  </td>
+                  <td
+                    data-theme-builder-result=""
+                  >
+                    —
+                  </td>
+                  <td
+                    data-theme-builder-result=""
+                  >
+                    —
+                  </td>
+                  <td
+                    data-theme-builder-result=""
+                  >
+                    —
+                  </td>
+                  <td
+                    data-theme-builder-result=""
+                  >
+                    —
+                  </td>
+                  <td
+                    data-theme-builder-result=""
+                  >
+                    —
+                  </td>
+                   
+                </tr>
+                <tr>
+                  <th
+                    scope="row"
+                  >
+                    Border on Field 1
+                  </th>
+                  <td
+                    data-theme-builder-result=""
+                  >
+                    —
+                  </td>
+                  <td
+                    data-theme-builder-result=""
+                  >
+                    —
+                  </td>
+                  <td
+                    data-theme-builder-result=""
+                  >
+                    —
+                  </td>
+                  <td
+                    data-theme-builder-result=""
+                  >
+                    —
+                  </td>
+                  <td
+                    data-theme-builder-result=""
+                  >
+                    —
+                  </td>
+                  <td
+                    data-theme-builder-result=""
+                  >
+                    —
+                  </td>
+                  <td
+                    data-theme-builder-result=""
+                  >
+                    —
+                  </td>
+                  <td
+                    data-theme-builder-result=""
+                  >
+                    —
+                  </td>
+                   
+                </tr>
+                <tr>
+                  <th
+                    scope="row"
+                  >
+                    Border on Field 2
+                  </th>
+                  <td
+                    data-theme-builder-result=""
+                  >
+                    —
+                  </td>
+                  <td
+                    data-theme-builder-result=""
+                  >
+                    —
+                  </td>
+                  <td
+                    data-theme-builder-result=""
+                  >
+                    —
+                  </td>
+                  <td
+                    data-theme-builder-result=""
+                  >
+                    —
+                  </td>
+                  <td
+                    data-theme-builder-result=""
+                  >
+                    —
+                  </td>
+                  <td
+                    data-theme-builder-result=""
+                  >
+                    —
+                  </td>
+                  <td
+                    data-theme-builder-result=""
+                  >
+                    —
+                  </td>
+                  <td
+                    data-theme-builder-result=""
+                  >
+                    —
+                  </td>
+                   
+                </tr>
+                <tr>
+                  <th
+                    scope="row"
+                  >
+                    Focus on Background
+                  </th>
+                  <td
+                    data-theme-builder-result=""
+                  >
+                    —
+                  </td>
+                  <td
+                    data-theme-builder-result=""
+                  >
+                    —
+                  </td>
+                  <td
+                    data-theme-builder-result=""
+                  >
+                    —
+                  </td>
+                  <td
+                    data-theme-builder-result=""
+                  >
+                    —
+                  </td>
+                  <td
+                    data-theme-builder-result=""
+                  >
+                    —
+                  </td>
+                  <td
+                    data-theme-builder-result=""
+                  >
+                    —
+                  </td>
+                  <td
+                    data-theme-builder-result=""
+                  >
+                    —
+                  </td>
+                  <td
+                    data-theme-builder-result=""
+                  >
+                    —
+                  </td>
+                   
+                </tr>
+                <tr>
+                  <th
+                    scope="row"
+                  >
+                    Focus on Layer 1
+                  </th>
+                  <td
+                    data-theme-builder-result=""
+                  >
+                    —
+                  </td>
+                  <td
+                    data-theme-builder-result=""
+                  >
+                    —
+                  </td>
+                  <td
+                    data-theme-builder-result=""
+                  >
+                    —
+                  </td>
+                  <td
+                    data-theme-builder-result=""
+                  >
+                    —
+                  </td>
+                  <td
+                    data-theme-builder-result=""
+                  >
+                    —
+                  </td>
+                  <td
+                    data-theme-builder-result=""
+                  >
+                    —
+                  </td>
+                  <td
+                    data-theme-builder-result=""
+                  >
+                    —
+                  </td>
+                  <td
+                    data-theme-builder-result=""
+                  >
+                    —
+                  </td>
+                   
+                </tr>
+                <tr>
+                  <th
+                    scope="row"
+                  >
+                    Focus on Layer 2
+                  </th>
+                  <td
+                    data-theme-builder-result=""
+                  >
+                    —
+                  </td>
+                  <td
+                    data-theme-builder-result=""
+                  >
+                    —
+                  </td>
+                  <td
+                    data-theme-builder-result=""
+                  >
+                    —
+                  </td>
+                  <td
+                    data-theme-builder-result=""
+                  >
+                    —
+                  </td>
+                  <td
+                    data-theme-builder-result=""
+                  >
+                    —
+                  </td>
+                  <td
+                    data-theme-builder-result=""
+                  >
+                    —
+                  </td>
+                  <td
+                    data-theme-builder-result=""
+                  >
+                    —
+                  </td>
+                  <td
+                    data-theme-builder-result=""
+                  >
+                    —
+                  </td>
+                   
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </details>
+      </section>
+      <section
+        aria-labelledby="theme-builder-transfer-heading"
+        class="sb-theme-builder__transfer"
+        data-theme-builder-transfer=""
+        hidden=""
+      >
+        <h2
+          id="theme-builder-transfer-heading"
+        >
+          Save and Share
+        </h2>
+        <p>
+          Try your theme on stories in this tab. Apply again after editing, or clear the preview to restore the Brand toolbar selection.
+        </p>
+        <div
+          class="sb-theme-builder__actions"
+        >
+          <button
+            data-theme-builder-action="apply"
+            type="button"
+          >
+            Apply to Storybook
+          </button>
+          <button
+            data-theme-builder-action="clear"
+            type="button"
+          >
+            Clear Preview
+          </button>
+        </div>
+        <p
+          data-theme-builder-preview-status=""
+          role="status"
+        />
+        <div
+          class="sb-theme-builder__actions"
+        >
+          <button
+            class="js-copy-trigger"
+            data-theme-builder-action="copy-css"
+            type="button"
+          >
+            Copy CSS
+          </button>
+          <button
+            data-theme-builder-action="download-css"
+            type="button"
+          >
+            Download CSS
+          </button>
+          <button
+            class="js-copy-trigger"
+            data-theme-builder-action="copy-tokens"
+            type="button"
+          >
+            Copy Token Overlay
+          </button>
+          <button
+            data-theme-builder-action="download-tokens"
+            type="button"
+          >
+            Download Token Overlay
+          </button>
+        </div>
+        <details>
+          <summary>
+            Import a Theme
+          </summary>
+          <label
+            class="sb-theme-builder__field"
+          >
+             Choose a Theme File 
+            <input
+              accept=".css,.json,text/css,application/json"
+              data-theme-builder-file=""
+              type="file"
+            />
+          </label>
+          <label
+            class="sb-theme-builder__field"
+          >
+             Paste Theme CSS or Token Overlay 
+            <textarea
+              data-theme-builder-paste=""
+              rows="4"
+            />
+          </label>
+          <button
+            data-theme-builder-action="import"
+            type="button"
+          >
+            Import Theme
+          </button>
+        </details>
+        <p
+          class="sb-theme-builder__input-status"
+          data-theme-builder-transfer-status=""
+          role="status"
+        />
+      </section>
     </section>
   </div>
 </DocumentFragment>

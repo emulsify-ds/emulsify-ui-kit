@@ -8,26 +8,15 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parseArgs, promisify } from 'node:util';
+import { contrastRatio } from '../util/color.js';
+import { contrastPairs, contrastRoles } from '../util/contrast-rules.js';
 import { parseThemeFile, resolveThemeFile } from '../util/theme-file.js';
-import { contrastRatio } from '../util/token-story.js';
 
 const { values: args } = parseArgs({
   options: { theme: { type: 'string' }, overlay: { type: 'string' } },
 });
 if (args.theme && args.overlay)
   throw new Error('Use either --theme or --overlay.');
-const surfaces = ['background', 'layer-1', 'layer-2', 'field-1', 'field-2'];
-const pairs = [
-  ...['body', 'heading', 'link', 'link-hover'].flatMap((foreground) =>
-    surfaces.map((surface) => [foreground, surface, 4.5]),
-  ),
-  ['on-error', 'error', 4.5],
-  ...surfaces.map((surface) => ['border', surface, 3]),
-  ...surfaces.slice(0, 3).map((surface) => ['focus', surface, 3]),
-];
-const roles = new Set(
-  pairs.flatMap(([foreground, surface]) => [foreground, surface]),
-);
 const tokensDir = new URL('../base/tokens/', import.meta.url);
 
 async function readAuditThemes() {
@@ -64,7 +53,7 @@ async function readAuditThemes() {
   );
   const palette = (values) =>
     Object.fromEntries(
-      Array.from(roles, (role) => [role, values['--clr-' + role]]),
+      Array.from(contrastRoles, (role) => [role, values['--clr-' + role]]),
     );
   const themes = Object.fromEntries(
     Object.entries(resolved.themes).map(([name, { light, dark }]) => [
@@ -119,7 +108,7 @@ for (const [theme, values] of themeEntries) {
   for (const variation of ['light', 'dark']) {
     const palette = values[variation];
     if (!palette) continue;
-    for (const [foreground, surface, minimum] of pairs) {
+    for (const [foreground, surface, minimum] of contrastPairs) {
       total += 1;
       const ink = color(palette, foreground, theme, variation);
       const backdrop = color(palette, surface, theme, variation);
