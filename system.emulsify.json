@@ -64,7 +64,7 @@
           "name": "util",
           "path": "./src/util",
           "destinationPath": "./src/util",
-          "description": "Storybook helpers, the behaviors shim for projects without Drupal, and runtime modules that one component's script imports, such as Form Input's date picker. Core doesn't build this directory by itself; a component's script bundles what it imports from here."
+          "description": "Storybook helpers, theme-file tools, the behaviors shim for projects without Drupal, and runtime modules that one component's script imports, such as Form Input's date picker. Core doesn't build this directory by itself; a component's script bundles what it imports from here."
         },
         {
           "name": "fonts",
