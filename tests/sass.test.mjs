@@ -47,9 +47,13 @@ describe('form-control()', () => {
     );
     assert.match(
       css,
-      /border: var\(--bw-sm\) solid\s+var\(--forms-control-border, var\(--forms-control-edge\)\)/u,
+      /border-color: var\(--forms-control-border, var\(--forms-control-edge\)\)/u,
     );
-    assert.match(css, /border-radius: var\(--r-sm\)/u);
+    assert.match(css, /border-width: var\(--bw-sm\)/u);
+    assert.match(
+      css,
+      /border-radius: var\(--forms-border-radius, var\(--r-sm\)\)/u,
+    );
     assert.match(css, /color-scheme: var\(--clr-scheme\)/u);
     assert.match(
       css,
@@ -63,7 +67,10 @@ describe('form-control()', () => {
 
   it('uses contextual fields for the frame and its hover tint', () => {
     assert.match(css, /--forms-control-edge: var\(--clr-border\)/u);
-    assert.match(css, /--forms-control-fill: var\(--clr-field\)/u);
+    assert.match(
+      css,
+      /--forms-control-fill: var\(--forms-background-color, var\(--clr-field\)\)/u,
+    );
     assert.match(
       css,
       /--forms-control-hover-fill: color-mix\(\s*in srgb,\s*var\(--clr-body\) 4%,\s*var\(--forms-control-fill\)\s*\)/u,
@@ -85,6 +92,50 @@ describe('form-control()', () => {
     assert.match(css, /\.field:focus\s*\{\s*border-color: var\(--clr-link\)/u);
     assert.match(css, /:user-invalid\)[\s\S]*?box-shadow: inset/u);
     assert.match(css, /:autofill[^{}]*\{\s*box-shadow: 0 0 0/u);
+  });
+});
+
+describe('form control structure and skin', () => {
+  const compile = (mixin) =>
+    sass.compileString(
+      `@use 'base'; .field { @include base.${mixin}; }`,
+      sassOptions,
+    ).css;
+
+  it('keeps a neutral boundary without the skin on both controls and frames', () => {
+    const frame = compile('form-control-frame-structure');
+    const control = compile('form-control-structure');
+    for (const css of [frame, control]) {
+      assert.match(css, /border: 1px solid currentcolor/u);
+      assert.doesNotMatch(
+        css,
+        /--forms-control-|border-radius|background-color|transition:/u,
+      );
+    }
+    assert.match(control, /font: inherit/u);
+    assert.match(control, /:focus-visible/u);
+    assert.match(control, /\[readonly\][^{}]*\{\s*border-style: dashed/u);
+    assert.match(control, /:disabled[^{}]*\{\s*cursor: not-allowed/u);
+    assert.match(
+      control,
+      /@media \(forced-colors: active\)[\s\S]*outline: 1px solid CanvasText/u,
+    );
+  });
+
+  it('lets the skin replace the look while preserving structure', () => {
+    const frame = compile('form-control-frame-skin');
+    const control = compile('form-control-skin');
+    for (const css of [frame, control]) {
+      assert.match(css, /border-width: var\(--bw-sm\)/u);
+      assert.match(css, /background-color: var\(--forms-control-fill\)/u);
+      assert.doesNotMatch(
+        css,
+        /border-style|box-sizing|min-block-size|cursor:/u,
+      );
+    }
+    assert.match(control, /padding: var\(--forms-padding,/u);
+    assert.match(control, /::placeholder/u);
+    assert.match(control, /:autofill/u);
   });
 });
 

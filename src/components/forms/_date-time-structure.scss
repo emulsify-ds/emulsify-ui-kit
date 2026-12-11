@@ -8,11 +8,10 @@
     [type='month'],
     [type='week']
   ) {
-    @include form-control;
+    @include form-control-structure;
 
     min-block-size: target-size(48);
     padding-block: space(2);
-    font-variant-numeric: tabular-nums;
 
     // Keyboard focus in a native segment does not always match :focus-visible.
     &:focus-within {
@@ -23,15 +22,10 @@
       padding: 0;
     }
 
-    // WebKit uses a low-contrast system fill for empty date and time segments.
-    // Chromium supplies its own contrasting highlight and ink while editing.
+    // WebKit supplies a low-contrast native label for empty date and time segments.
     @supports (font: -apple-system-body) {
       &:enabled::-webkit-datetime-edit {
-        -webkit-text-fill-color: var(--clr-body);
-
-        @media (forced-colors: active) {
-          -webkit-text-fill-color: CanvasText;
-        }
+        -webkit-text-fill-color: CanvasText;
       }
     }
 
@@ -41,14 +35,11 @@
     }
 
     &::-webkit-calendar-picker-indicator {
-      @include transition((background-color, outline-offset));
-
       box-sizing: border-box;
       inline-size: space(40);
       block-size: space(40);
       margin-inline-start: space(4);
       padding: space(12);
-      border-radius: var(--r-sm);
       background-color: transparent;
       outline-offset: calc(-1 * space(4));
     }
@@ -79,15 +70,6 @@
         cursor: pointer;
       }
 
-      &::-webkit-calendar-picker-indicator:hover,
-      &::-webkit-calendar-picker-indicator:focus-visible {
-        background-color: color-mix(
-          in srgb,
-          var(--clr-primary) 16%,
-          var(--clr-field)
-        );
-      }
-
       &::-webkit-calendar-picker-indicator:focus-visible {
         @include focus-styles;
 
@@ -99,19 +81,13 @@
         ampm, meridiem
       {
         &::-webkit-datetime-edit-#{$part}-field {
-          border-radius: space(2);
-
           &:focus {
-            // Switch the text and highlight together so the contrast holds during focus.
-            color: var(--clr-background);
-            background-color: var(--clr-link);
-            -webkit-text-fill-color: var(--clr-background);
+            color: HighlightText;
+            background-color: Highlight;
+            -webkit-text-fill-color: HighlightText;
 
             @media (forced-colors: active) {
-              color: HighlightText;
               forced-color-adjust: none;
-              background-color: Highlight;
-              -webkit-text-fill-color: HighlightText;
             }
           }
         }

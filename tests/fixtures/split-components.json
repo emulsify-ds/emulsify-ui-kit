@@ -46,7 +46,11 @@
     "header",
     "footer",
     "page-title",
-    "hero"
+    "hero",
+    "forms",
+    "form-input",
+    "search",
+    "error-summary"
   ],
   "legacyHooks": {
     "--accordion-rule-color": "Names the rule between accordion items rather than a single border property.",
@@ -91,11 +95,26 @@
     "--jump-menu-bar-z-index": "Stacking level for the sticky bar.",
     "--jump-menu-sticky-top": "Offset shared by the pinned bar and its scroll targets.",
     "--base-menu-toggle-background": "Established surface shared by the Main Navigation disclosure buttons.",
-    "--main-nav-panel-background": "Established surface for a Main Navigation panel."
+    "--main-nav-panel-background": "Established surface for a Main Navigation panel.",
+    "--forms-control-border": "Established boundary color hook for Forms and the shared form control mixins."
   },
   "childHooks": {
     "jump-menu": {
       "--base-scroll-control-background": "base"
+    }
+  },
+  "sharedHooks": {
+    "form-input": {
+      "--forms-background-color": "forms",
+      "--forms-border-radius": "forms",
+      "--forms-control-border": "forms",
+      "--forms-padding": "forms"
+    },
+    "search": {
+      "--forms-background-color": "forms",
+      "--forms-border-radius": "forms",
+      "--forms-control-border": "forms",
+      "--forms-padding": "forms"
     }
   }
 }

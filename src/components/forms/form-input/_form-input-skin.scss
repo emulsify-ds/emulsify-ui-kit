@@ -1,0 +1,104 @@
+// emulsify-skin: The Emulsify UI Kit design for Form Input. npm run skin:remove replaces this file with an empty one.
+
+@use '../../../base' as *;
+
+@include skin {
+  :where(.form-input__control) {
+    > input {
+      // Preserve icon clearance over the shared field padding in this layer.
+      padding-inline-start: var(--form-input-icon-text-inset);
+    }
+
+    > .icon {
+      color: var(--clr-link);
+
+      @media (forced-colors: active) {
+        color: CanvasText;
+      }
+    }
+  }
+
+  :is(.form-input__control--contained, .form-input__control--floating) {
+    @include form-control-frame-skin;
+
+    &:has(:is(input, textarea, select):hover:enabled:not([readonly])) {
+      background-color: var(--forms-control-hover-fill);
+    }
+
+    &:has(:is(input, textarea, select):disabled) {
+      background-color: var(--clr-background);
+    }
+
+    &:focus-within {
+      border-color: var(--clr-link);
+
+      > .form-item__label {
+        color: var(--clr-link);
+
+        @supports (color: light-dark(black, white)) {
+          color: light-dark(
+            var(--clr-link),
+            color-mix(in srgb, var(--clr-link) 60%, var(--clr-body))
+          );
+        }
+      }
+    }
+
+    &:has(:is(input, textarea, select):is(:autofill, :-webkit-autofill)) {
+      box-shadow: 0 0 0 var(--bw-md)
+        color-mix(in srgb, var(--clr-info) 48%, var(--clr-body));
+    }
+
+    &:has(
+      :is(input, textarea, select):is([aria-invalid='true'], :user-invalid)
+    ) {
+      border-color: var(--forms-control-error);
+      box-shadow: inset 0 0 0 var(--bw-sm) var(--forms-control-error);
+    }
+
+    > .form-item__label {
+      color: var(--clr-body);
+    }
+
+    > input:not(:has(+ .icon)) {
+      padding-inline-start: space(12);
+    }
+
+    > input,
+    > div > :is(textarea, select) {
+      // The integrated frame supplies the boundary and fill for its child field.
+      padding-block: space(4);
+      border-color: currentcolor;
+      border-width: 0;
+      border-radius: 0 0 var(--r-sm) var(--r-sm);
+      background-color: transparent;
+      box-shadow: none;
+    }
+
+    > input:where(
+        [type='date'],
+        [type='time'],
+        [type='datetime-local'],
+        [type='month'],
+        [type='week']
+      ) {
+      padding-block: 0;
+    }
+  }
+
+  @supports selector(:has(input:placeholder-shown)) {
+    .form-input__control--floating:not(
+        :focus-within,
+        :has(.form-input__combobox)
+      ):has(
+        :is(input, textarea):placeholder-shown:enabled:not(
+            :is([readonly], [aria-invalid='true'], :user-invalid, :autofill)
+          )
+      ) {
+      // Animate the return after blur so the label never crosses a visible value.
+      > :is(.form-item__label, .icon) {
+        @include transition(translate);
+      }
+    }
+  }
+}

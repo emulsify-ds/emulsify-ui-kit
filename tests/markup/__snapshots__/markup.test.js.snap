@@ -6250,7 +6250,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
         id="token-reference-status"
         role="status"
       >
-        369 tokens
+        378 tokens
       </p>
       <ul
         class="sb-token-grid"
@@ -9975,7 +9975,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
         </li>
         <li
           class="sb-token-card"
-          data-token-keywords="--clr-heading role sets the heading color in the active theme variation. accordion audio-player container disclosure footer form-input forms heading jump-menu offcanvas process-list pull-quote section stats-group summary-box teaser text"
+          data-token-keywords="--clr-heading role sets the heading color in the active theme variation. accordion audio-player container disclosure footer form-input heading jump-menu offcanvas process-list pull-quote section stats-group summary-box teaser text"
         >
           <button
             aria-label="Copy --clr-heading"
@@ -10058,7 +10058,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
             </dd>
           </dl>
           <p>
-            Used by accordion, audio-player, container, disclosure, footer, form-input, forms, heading, jump-menu, offcanvas, process-list, pull-quote, section, stats-group, summary-box, teaser, text.
+            Used by accordion, audio-player, container, disclosure, footer, form-input, heading, jump-menu, offcanvas, process-list, pull-quote, section, stats-group, summary-box, teaser, text.
           </p>
         </li>
         <li
@@ -15610,6 +15610,64 @@ exports[`Base/Token Reference TokenReference 1`] = `
         </li>
         <li
           class="sb-token-card"
+          data-token-keywords="--error-summary-border-inline-start-color hook adjusts the error summary border inline start color. error-summary"
+        >
+          <button
+            aria-label="Copy --error-summary-border-inline-start-color"
+            class="js-copy-trigger sb-copy-trigger"
+            data-usage="var(--error-summary-border-inline-start-color)"
+            type="button"
+          >
+            <code
+              class="sb-custom-property-name"
+            >
+              --error-summary-border-inline-start-color
+            </code>
+          </button>
+          <strong>
+            Hook
+          </strong>
+          <p>
+            Adjusts the error summary border inline start color.
+          </p>
+          <code>
+            var(--error-summary-accent)
+          </code>
+          <p>
+            Used by error-summary.
+          </p>
+        </li>
+        <li
+          class="sb-token-card"
+          data-token-keywords="--error-summary-border-radius hook adjusts the error summary border radius. error-summary"
+        >
+          <button
+            aria-label="Copy --error-summary-border-radius"
+            class="js-copy-trigger sb-copy-trigger"
+            data-usage="var(--error-summary-border-radius)"
+            type="button"
+          >
+            <code
+              class="sb-custom-property-name"
+            >
+              --error-summary-border-radius
+            </code>
+          </button>
+          <strong>
+            Hook
+          </strong>
+          <p>
+            Adjusts the error summary border radius.
+          </p>
+          <code>
+            var(--r-sm)
+          </code>
+          <p>
+            Used by error-summary.
+          </p>
+        </li>
+        <li
+          class="sb-token-card"
           data-token-keywords="--error-summary-padding hook adjusts the error summary padding. error-summary"
         >
           <button
@@ -15755,6 +15813,93 @@ exports[`Base/Token Reference TokenReference 1`] = `
         </li>
         <li
           class="sb-token-card"
+          data-token-keywords="--forms-background-color hook adjusts the forms background color. form-input forms search"
+        >
+          <button
+            aria-label="Copy --forms-background-color"
+            class="js-copy-trigger sb-copy-trigger"
+            data-usage="var(--forms-background-color)"
+            type="button"
+          >
+            <code
+              class="sb-custom-property-name"
+            >
+              --forms-background-color
+            </code>
+          </button>
+          <strong>
+            Hook
+          </strong>
+          <p>
+            Adjusts the forms background color.
+          </p>
+          <code>
+            var(--clr-field)
+          </code>
+          <p>
+            Used by form-input, forms, search.
+          </p>
+        </li>
+        <li
+          class="sb-token-card"
+          data-token-keywords="--forms-background-color-choice-mark hook adjusts the forms background color choice mark. forms"
+        >
+          <button
+            aria-label="Copy --forms-background-color-choice-mark"
+            class="js-copy-trigger sb-copy-trigger"
+            data-usage="var(--forms-background-color-choice-mark)"
+            type="button"
+          >
+            <code
+              class="sb-custom-property-name"
+            >
+              --forms-background-color-choice-mark
+            </code>
+          </button>
+          <strong>
+            Hook
+          </strong>
+          <p>
+            Adjusts the forms background color choice mark.
+          </p>
+          <code>
+            var(--clr-body)
+          </code>
+          <p>
+            Used by forms.
+          </p>
+        </li>
+        <li
+          class="sb-token-card"
+          data-token-keywords="--forms-border-radius hook adjusts the forms border radius. form-input forms search"
+        >
+          <button
+            aria-label="Copy --forms-border-radius"
+            class="js-copy-trigger sb-copy-trigger"
+            data-usage="var(--forms-border-radius)"
+            type="button"
+          >
+            <code
+              class="sb-custom-property-name"
+            >
+              --forms-border-radius
+            </code>
+          </button>
+          <strong>
+            Hook
+          </strong>
+          <p>
+            Adjusts the forms border radius.
+          </p>
+          <code>
+            var(--r-sm)
+          </code>
+          <p>
+            Used by form-input, forms, search.
+          </p>
+        </li>
+        <li
+          class="sb-token-card"
           data-token-keywords="--forms-control-border hook adjusts the forms control border. form-input forms search"
         >
           <button
@@ -15792,6 +15937,35 @@ exports[`Base/Token Reference TokenReference 1`] = `
               </code>
             </li>
           </ul>
+          <p>
+            Used by form-input, forms, search.
+          </p>
+        </li>
+        <li
+          class="sb-token-card"
+          data-token-keywords="--forms-padding hook adjusts the forms padding. form-input forms search"
+        >
+          <button
+            aria-label="Copy --forms-padding"
+            class="js-copy-trigger sb-copy-trigger"
+            data-usage="var(--forms-padding)"
+            type="button"
+          >
+            <code
+              class="sb-custom-property-name"
+            >
+              --forms-padding
+            </code>
+          </button>
+          <strong>
+            Hook
+          </strong>
+          <p>
+            Adjusts the forms padding.
+          </p>
+          <code>
+            #{space(4)} #{space(12)}
+          </code>
           <p>
             Used by form-input, forms, search.
           </p>
@@ -17767,6 +17941,93 @@ exports[`Base/Token Reference TokenReference 1`] = `
           </code>
           <p>
             Used by resource-list.
+          </p>
+        </li>
+        <li
+          class="sb-token-card"
+          data-token-keywords="--search-background-color-panel hook adjusts the search background color panel. search"
+        >
+          <button
+            aria-label="Copy --search-background-color-panel"
+            class="js-copy-trigger sb-copy-trigger"
+            data-usage="var(--search-background-color-panel)"
+            type="button"
+          >
+            <code
+              class="sb-custom-property-name"
+            >
+              --search-background-color-panel
+            </code>
+          </button>
+          <strong>
+            Hook
+          </strong>
+          <p>
+            Adjusts the search background color panel.
+          </p>
+          <code>
+            var(--clr-layer)
+          </code>
+          <p>
+            Used by search.
+          </p>
+        </li>
+        <li
+          class="sb-token-card"
+          data-token-keywords="--search-border-color-panel hook adjusts the search border color panel. search"
+        >
+          <button
+            aria-label="Copy --search-border-color-panel"
+            class="js-copy-trigger sb-copy-trigger"
+            data-usage="var(--search-border-color-panel)"
+            type="button"
+          >
+            <code
+              class="sb-custom-property-name"
+            >
+              --search-border-color-panel
+            </code>
+          </button>
+          <strong>
+            Hook
+          </strong>
+          <p>
+            Adjusts the search border color panel.
+          </p>
+          <code>
+            var(--clr-border)
+          </code>
+          <p>
+            Used by search.
+          </p>
+        </li>
+        <li
+          class="sb-token-card"
+          data-token-keywords="--search-padding-panel hook adjusts the search padding panel. search"
+        >
+          <button
+            aria-label="Copy --search-padding-panel"
+            class="js-copy-trigger sb-copy-trigger"
+            data-usage="var(--search-padding-panel)"
+            type="button"
+          >
+            <code
+              class="sb-custom-property-name"
+            >
+              --search-padding-panel
+            </code>
+          </button>
+          <strong>
+            Hook
+          </strong>
+          <p>
+            Adjusts the search padding panel.
+          </p>
+          <code>
+            #{space(12)}
+          </code>
+          <p>
+            Used by search.
           </p>
         </li>
         <li

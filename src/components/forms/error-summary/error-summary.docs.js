@@ -189,6 +189,8 @@ Timber::render( 'registration.twig', $context );
 
 The summary uses the layer surface and its text and link roles. The error accent and icon identify the status. Check the links and the focus indicator when changing the surrounding theme.
 
+Structure keeps the heading and error icon together, the links spaced, and the focus indicator visible when the summary receives focus.
+
 ${componentStyling('error-summary')}
 
 ## Changes from 1.x

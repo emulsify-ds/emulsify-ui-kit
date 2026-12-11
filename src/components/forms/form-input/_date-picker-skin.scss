@@ -1,0 +1,139 @@
+// emulsify-skin: The Emulsify UI Kit design for Form Input Date and Time Picker. npm run skin:remove replaces this file with an empty one.
+
+@use '../../../base' as *;
+
+@include skin {
+  [data-form-input-picker-ready] {
+    > .js-form-input__picker-source {
+      // Preserve trigger clearance over the shared field padding in this layer.
+      padding-inline-end: var(--form-input-picker-target);
+    }
+  }
+
+  .form-input__picker-trigger:not([hidden]) {
+    @include transition(background-color);
+
+    border-radius: var(--r-sm);
+    color: var(--clr-link);
+
+    &:is(:hover, :focus-visible) {
+      background-color: color-mix(
+        in srgb,
+        var(--clr-link) 12%,
+        var(--clr-field)
+      );
+    }
+  }
+
+  .form-input__picker {
+    --form-input-picker-hover: color-mix(
+      in srgb,
+      var(--clr-link) 12%,
+      var(--clr-layer)
+    );
+
+    @include layer-surface;
+
+    border-color: var(--clr-secondary);
+    border-radius: var(--r-md);
+    color: var(--clr-body);
+    box-shadow: 0 space(8) space(24)
+      color-mix(in srgb, var(--clr-body) 22%, transparent);
+  }
+
+  .form-input__picker-heading {
+    @include typography(h4);
+
+    color: var(--clr-heading);
+  }
+
+  .form-input__picker-month {
+    font-size: font-size('small');
+  }
+
+  .form-input__picker-arrow,
+  .form-input__picker-day,
+  .form-input__picker-button {
+    @include transition((color, background-color));
+
+    border-radius: var(--r-sm);
+    color: var(--clr-body);
+
+    &:is(:hover, :focus-visible):not([aria-disabled='true'], :disabled) {
+      background-color: var(--form-input-picker-hover);
+    }
+
+    &:is([aria-disabled='true'], :disabled) {
+      color: var(--clr-secondary);
+    }
+  }
+
+  .form-input__picker-grid {
+    font-size: font-size('small');
+    font-variant-numeric: tabular-nums;
+
+    th {
+      font-size: font-size('caption');
+    }
+  }
+
+  .form-input__picker-day {
+    &[aria-current='date'] {
+      text-decoration: underline;
+    }
+
+    [aria-selected='true'] > & {
+      border-color: var(--clr-link);
+      font-weight: font-weight('primary-bold');
+      color: var(--clr-background);
+      background-color: var(--clr-link);
+
+      &:is(:hover, :focus-visible) {
+        background-color: var(--clr-link-hover);
+      }
+
+      @media (forced-colors: active) {
+        border-color: Highlight;
+        color: HighlightText;
+        forced-color-adjust: none;
+        background-color: Highlight;
+
+        &:is(:hover, :focus-visible) {
+          background-color: Highlight;
+        }
+
+        &:focus-visible {
+          outline-color: CanvasText;
+        }
+      }
+    }
+  }
+
+  .form-input__picker-time-field:not([hidden]) {
+    font-size: font-size('caption');
+  }
+
+  .form-input__picker-number {
+    @include form-control-skin;
+  }
+
+  .form-input__picker-button {
+    border-color: var(--clr-link);
+  }
+
+  .form-input__picker-button.form-input__picker-button--apply {
+    color: var(--clr-background);
+    background-color: var(--clr-link);
+
+    &:is(:hover, :focus-visible) {
+      color: var(--clr-background);
+      background-color: var(--clr-link-hover);
+    }
+  }
+
+  .form-input__picker-status:not(:empty) {
+    margin-block-start: space(8);
+    font-size: font-size('small');
+    font-weight: font-weight('primary-bold');
+  }
+}

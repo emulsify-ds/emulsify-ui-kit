@@ -2,27 +2,34 @@
 @use '../spacing/space' as *;
 @use './accessibility' as *;
 
+// Keep a visible boundary on a field or an integrated label frame.
+@mixin form-control-frame-structure {
+  border: 1px solid currentcolor;
+  outline-offset: 0;
+}
+
 // Paint the surface on the input or on a frame shared with its label.
-@mixin form-control-frame {
+@mixin form-control-frame-skin {
   --forms-control-edge: var(--clr-border);
   --forms-control-error: color-mix(
     in srgb,
     var(--clr-error) 36%,
     var(--clr-body)
   );
-  --forms-control-fill: var(--clr-field);
+  --forms-control-fill: var(--forms-background-color, var(--clr-field));
   --forms-control-hover-fill: color-mix(
     in srgb,
     var(--clr-body) 4%,
     var(--forms-control-fill)
   );
 
-  border: var(--bw-sm) solid
-    var(--forms-control-border, var(--forms-control-edge));
-  border-radius: var(--r-sm);
+  border-color: var(--forms-control-border, var(--forms-control-edge));
+
+  // Let structure retain the solid or readonly dashed boundary.
+  border-width: var(--bw-sm);
+  border-radius: var(--forms-border-radius, var(--r-sm));
   color-scheme: var(--clr-scheme);
   background-color: var(--forms-control-fill);
-  outline-offset: 0;
 
   // stylelint-disable-next-line order/order -- Emit the transition after the frame declarations.
   @include transition(
@@ -38,19 +45,16 @@
   }
 }
 
-// Shared outlined surface for text fields, textareas, and selects.
-@mixin form-control {
-  @include form-control-frame;
+// Size, focus, and state mechanics for text fields, textareas, and selects.
+@mixin form-control-structure {
+  @include form-control-frame-structure;
 
   box-sizing: border-box;
   inline-size: 100%;
   min-inline-size: 0;
   max-inline-size: 100%;
   min-block-size: space(40);
-  padding: space(4) space(12);
   font: inherit;
-  font-size: max(1rem, 1em);
-  color: var(--clr-body);
 
   // stylelint-disable-next-line order/order -- Emit focus rules after the field declarations.
   @include focus;
@@ -59,6 +63,34 @@
   &[type='search']:not(:focus-visible) {
     outline-offset: 0;
   }
+
+  &[readonly] {
+    border-style: dashed;
+  }
+
+  &:disabled {
+    cursor: not-allowed;
+  }
+
+  @media (forced-colors: active) {
+    &:is([aria-invalid='true'], .error, :user-invalid),
+    .form-item--error & {
+      outline: 1px solid CanvasText;
+    }
+  }
+
+  @media (pointer: coarse) {
+    min-block-size: target-size(48);
+  }
+}
+
+// Emulsify's shared text field, textarea, and select design.
+@mixin form-control-skin {
+  @include form-control-frame-skin;
+
+  padding: var(--forms-padding, #{space(4)} #{space(12)});
+  font-size: max(1rem, 1em);
+  color: var(--clr-body);
 
   &::placeholder {
     color: var(--clr-secondary);
@@ -73,12 +105,7 @@
     border-color: var(--clr-link);
   }
 
-  &[readonly] {
-    border-style: dashed;
-  }
-
   &:disabled {
-    cursor: not-allowed;
     color: var(--clr-secondary);
     opacity: 1;
     background-color: var(--clr-background);
@@ -98,8 +125,15 @@
       outline: var(--bw-sm) solid CanvasText;
     }
   }
+}
 
-  @media (pointer: coarse) {
-    min-block-size: target-size(48);
-  }
+// The combined APIs remain available to themes using both halves.
+@mixin form-control-frame {
+  @include form-control-frame-structure;
+  @include form-control-frame-skin;
+}
+
+@mixin form-control {
+  @include form-control-structure;
+  @include form-control-skin;
 }

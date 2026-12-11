@@ -1,0 +1,56 @@
+@use '../../../base' as *;
+
+@include structure {
+  .search__panel {
+    display: block;
+
+    // Keep the field and its focus ring inset from the panel's edge.
+    padding: 4px;
+    color: CanvasText;
+    color-scheme: var(--clr-scheme);
+  }
+
+  .search__toggle:not([hidden]) + .search__panel:not([hidden]) {
+    border: var(--bw-sm) solid currentcolor;
+    background-color: Canvas;
+  }
+
+  .search__panel[hidden],
+  .search__toggle[hidden] {
+    display: none;
+  }
+
+  .search__form {
+    display: flex;
+    flex-wrap: wrap;
+    gap: space(8);
+    align-items: flex-end;
+  }
+
+  .search__field {
+    display: grid;
+    flex: 1 1 space(120);
+    gap: space(4);
+    min-inline-size: 0;
+  }
+
+  .search__input {
+    @include form-control-structure;
+
+    min-block-size: target-size(48);
+  }
+
+  .search__toggle.cta {
+    min-block-size: target-size(48);
+  }
+
+  @media (scripting: enabled) {
+    .js-search:not([data-search-ready]) > .js-search__toggle[hidden] {
+      display: inline-flex;
+
+      + .js-search__panel {
+        display: none;
+      }
+    }
+  }
+}

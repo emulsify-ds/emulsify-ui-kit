@@ -46,7 +46,8 @@ The global stylesheet establishes a root query container for standalone componen
 | `safe-map-get($map, $key, $label: 'value', $fn-name: 'safe-map-get')` | Look up a Sass map entry and raise a Sass error for a missing key or invalid map. |
 | `focus`, `focus-styles`, `visually-hidden` | Apply the shared solid focus outline, reuse its outline declarations, or hide content visually while keeping it available to assistive technology. |
 | `layer-surface($background: var(--clr-layer))` | Paint a raised surface with the current layer or a component hook. Its contents use the second layer and field roles until a new theme starts. |
-| `form-control`, `form-control-frame` | Style text fields, textareas, and selects. Use the frame mixin for an integrated label and its field to share the same fill, boundary, and outline transition. Use `--forms-control-border` to tune the boundary. |
+| `form-control-structure`, `form-control-skin` | Use the structure mixin for field sizing, the boundary and focus ring, and readonly and disabled states. Use the skin mixin for type, padding, the surface, and visual state cues. `form-control` applies both to text fields, textareas, and selects. |
+| `form-control-frame-structure`, `form-control-frame-skin` | Use these for an integrated label and field that share a boundary. Structure draws the 1px boundary. Skin sets its visual treatment and the shared fill and transition. `form-control-frame` applies both. |
 | `status-accent($type, $property)`, `$status-accents` | Assign a status accent to a component custom property. Use neutral, info, success, warning, and error. Neutral uses a transparent accent. |
 | `@base/_status.twig` → `icon(type)` | Resolve a status icon in Twig. Info uses `circle-info`, success `circle-check`, warning `triangle-exclamation`, and error `circle-exclamation`. Neutral emits an empty string. |
 | `motion-safe` | Apply movement or resizing only when the user expresses no reduced-motion preference. |
@@ -64,6 +65,8 @@ The global stylesheet establishes a root query container for standalone componen
 Motion timing defaults to `var(--mo-duration)` and a zero delay. `--mo-easing` supplies the standard curve and `--mo-easing-enter` supplies the entrance curve. Waiting entrance states apply only when motion is allowed.
 
 Each theme defines `--clr-layer-1`, `--clr-layer-2`, `--clr-field-1`, and `--clr-field-2`. Use `layer-surface` to paint raised surfaces and `--clr-field` to paint form fields. The contextual roles start at step 1 on the page root and at each explicit theme, and stop at step 2 inside raised surfaces. Use the body and heading roles for text and keep a visible border where a surface or control needs one.
+
+Set `--forms-control-border`, `--forms-background-color`, or `--forms-border-radius` on an ancestor to adjust the shared form frame skin. Use `--forms-padding` for padding within the field. Keep at least 3:1 contrast between the field boundary and the adjacent colors.
 
 Use the status vocabulary for platform messages, Tags, and form feedback. Pair status icons with readable text, keep labels translatable through component props, and draw the icon and text with the body or heading role. Use the status accent for decoration. [Status vocabulary](../src/storybook/guides/Accessibility.mdx#show-status-without-relying-on-color)
 

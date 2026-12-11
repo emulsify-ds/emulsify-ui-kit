@@ -87,6 +87,42 @@
   }
 }
 
+@include test.describe('form control mixins') {
+  @include test.it('keeps the combined control API equivalent to both halves') {
+    @include test.assert {
+      @include test.output {
+        .field {
+          @include base.form-control;
+        }
+      }
+
+      @include test.expect {
+        .field {
+          @include base.form-control-structure;
+          @include base.form-control-skin;
+        }
+      }
+    }
+  }
+
+  @include test.it('keeps the combined frame API equivalent to both halves') {
+    @include test.assert {
+      @include test.output {
+        .frame {
+          @include base.form-control-frame;
+        }
+      }
+
+      @include test.expect {
+        .frame {
+          @include base.form-control-frame-structure;
+          @include base.form-control-frame-skin;
+        }
+      }
+    }
+  }
+}
+
 @include test.describe('layer-surface()') {
   @include test.it('paints the current layer and advances unthemed children') {
     @include test.assert {

@@ -3991,7 +3991,15 @@
         },
         "customProperties": {
           "--error-summary-background": "var(--clr-layer)",
+          "--error-summary-border-inline-start-color": "var(--error-summary-accent)",
+          "--error-summary-border-radius": "var(--r-sm)",
           "--error-summary-padding": "#{space(24)}"
+        },
+        "customPropertyLayers": {
+          "--error-summary-background": "skin",
+          "--error-summary-border-inline-start-color": "skin",
+          "--error-summary-border-radius": "skin",
+          "--error-summary-padding": "skin"
         },
         "hooks": [
           "js-error-summary",
@@ -5017,7 +5025,16 @@
           "data-option-label": []
         },
         "customProperties": {
-          "--forms-control-border": "var(--forms-control-edge)"
+          "--forms-background-color": "var(--clr-field)",
+          "--forms-border-radius": "var(--r-sm)",
+          "--forms-control-border": "var(--forms-control-edge)",
+          "--forms-padding": "#{space(4)} #{space(12)}"
+        },
+        "customPropertyLayers": {
+          "--forms-background-color": "skin",
+          "--forms-border-radius": "skin",
+          "--forms-control-border": "skin",
+          "--forms-padding": "skin"
         },
         "hooks": [
           "js-form-input__combobox",
@@ -5148,10 +5165,22 @@
           "data-forms-dragging": []
         },
         "customProperties": {
+          "--forms-background-color": "var(--clr-field)",
+          "--forms-background-color-choice-mark": "var(--clr-body)",
+          "--forms-border-radius": "var(--r-sm)",
           "--forms-control-border": [
             "var(--clr-border)",
-            "var(--clr-secondary)"
-          ]
+            "var(--clr-secondary)",
+            "var(--forms-control-edge)"
+          ],
+          "--forms-padding": "#{space(4)} #{space(12)}"
+        },
+        "customPropertyLayers": {
+          "--forms-background-color": "skin",
+          "--forms-background-color-choice-mark": "skin",
+          "--forms-border-radius": "skin",
+          "--forms-control-border": "skin",
+          "--forms-padding": "skin"
         },
         "hooks": [
           "js-form-item",
@@ -10493,7 +10522,24 @@
             "true"
           ]
         },
-        "customProperties": {},
+        "customProperties": {
+          "--forms-background-color": "var(--clr-field)",
+          "--forms-border-radius": "var(--r-sm)",
+          "--forms-control-border": "var(--forms-control-edge)",
+          "--forms-padding": "#{space(4)} #{space(12)}",
+          "--search-background-color-panel": "var(--clr-layer)",
+          "--search-border-color-panel": "var(--clr-border)",
+          "--search-padding-panel": "#{space(12)}"
+        },
+        "customPropertyLayers": {
+          "--forms-background-color": "skin",
+          "--forms-border-radius": "skin",
+          "--forms-control-border": "skin",
+          "--forms-padding": "skin",
+          "--search-background-color-panel": "skin",
+          "--search-border-color-panel": "skin",
+          "--search-padding-panel": "skin"
+        },
         "hooks": [
           "js-search",
           "js-search__input",

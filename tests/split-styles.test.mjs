@@ -86,6 +86,22 @@ for (const name of pilot.components) {
       );
       childHooks.add(hook);
     }
+    const sharedHooks = new Set();
+    for (const [hook, owner] of Object.entries(
+      pilot.sharedHooks?.[name] ?? {},
+    )) {
+      const other = index.components.find((item) => item.name === owner);
+      assert.ok(
+        owner !== name &&
+          hook.startsWith(`--${owner}-`) &&
+          Object.hasOwn(other?.styling.customProperties ?? {}, hook) &&
+          Object.hasOwn(styling.customProperties, hook) &&
+          other.styling.customPropertyLayers?.[hook] ===
+            styling.customPropertyLayers?.[hook],
+        `${name} must use the same layer as the owner of its shared hook: ${hook}`,
+      );
+      sharedHooks.add(hook);
+    }
     const files = readdirSync(new URL(path + '/', root)).filter(
       (file) => file.endsWith('.scss') && !file.startsWith('sb-'),
     );
@@ -146,7 +162,11 @@ for (const name of pilot.components) {
           `${hook} needs a structure or skin layer in the Styling API`,
         );
       }
-      if (!isHookName(name, hook) && !pilot.legacyHooks[hook]) {
+      if (
+        !isHookName(name, hook) &&
+        !pilot.legacyHooks[hook] &&
+        !sharedHooks.has(hook)
+      ) {
         errors.push(`${hook} must use --${name}-<property>[-<state>]`);
       }
     }

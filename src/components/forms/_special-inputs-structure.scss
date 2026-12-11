@@ -1,0 +1,158 @@
+@use '../../base' as *;
+
+@mixin range-track {
+  box-sizing: border-box;
+  block-size: space(8);
+  border: 1px solid ButtonText;
+  background-color: Canvas;
+}
+
+@mixin range-thumb {
+  box-sizing: border-box;
+  inline-size: target-size(24);
+  block-size: target-size(24);
+  border: 2px solid ButtonText;
+  background-color: Canvas;
+
+  @media (forced-colors: active) {
+    forced-color-adjust: none;
+  }
+}
+
+@include structure {
+  :where(.forms__range) {
+    display: flex;
+    gap: space(8);
+    align-items: center;
+
+    > .js-forms__range {
+      flex: 1;
+      min-inline-size: target-size(24);
+    }
+  }
+
+  :where(.forms__range-value) {
+    max-inline-size: 40%;
+    overflow-wrap: anywhere;
+  }
+
+  :where(.form-item input[type='range'], input.form-range) {
+    cursor: pointer;
+    box-sizing: border-box;
+    inline-size: 100%;
+    max-inline-size: 100%;
+    min-block-size: target-size(48);
+    margin: 0;
+    font: inherit;
+    appearance: none;
+    color-scheme: var(--clr-scheme);
+    background-color: transparent;
+
+    // stylelint-disable-next-line order/order -- Emit focus rules after the control declarations.
+    @include focus;
+
+    &::-webkit-slider-runnable-track {
+      @include range-track;
+
+      @media (forced-colors: active) {
+        forced-color-adjust: none;
+      }
+    }
+
+    &:dir(rtl) {
+      --forms-range-direction: to left;
+    }
+
+    &::-moz-range-track {
+      @include range-track;
+    }
+
+    &::-moz-range-progress {
+      block-size: space(8);
+      background-color: ButtonText;
+
+      @media (forced-colors: active) {
+        forced-color-adjust: none;
+        background-color: Highlight;
+      }
+    }
+
+    &::-webkit-slider-thumb {
+      @include range-thumb;
+
+      margin-block-start: calc(-1 * space(8) - 1px);
+      appearance: none;
+    }
+
+    &::-moz-range-thumb {
+      @include range-thumb;
+    }
+
+    &:disabled {
+      cursor: not-allowed;
+    }
+  }
+
+  :where(.form-item input[type='file'], input.form-file) {
+    box-sizing: border-box;
+    inline-size: 100%;
+    max-inline-size: 100%;
+    min-block-size: target-size(48);
+    padding: space(8);
+    border: 2px dashed currentColor;
+    font: inherit;
+
+    // stylelint-disable-next-line order/order -- Emit focus rules after the control declarations.
+    @include focus;
+
+    &:enabled[data-forms-dragging] {
+      border-style: solid;
+    }
+
+    &::file-selector-button {
+      cursor: pointer;
+      min-block-size: target-size(48);
+      margin-inline-end: space(8);
+      padding: space(8) space(16);
+      border: 1px solid currentColor;
+      font: inherit;
+    }
+
+    &:disabled::file-selector-button {
+      cursor: not-allowed;
+    }
+  }
+
+  :where(.form-item input[type='color'], input.form-color) {
+    cursor: pointer;
+    box-sizing: border-box;
+    inline-size: space(48);
+    block-size: space(48);
+    padding: space(4);
+    border: 2px solid currentColor;
+    font: inherit;
+    appearance: none;
+
+    // stylelint-disable-next-line order/order -- Emit focus rules after the swatch declarations.
+    @include focus;
+
+    &:disabled {
+      cursor: not-allowed;
+      border-style: dashed;
+    }
+
+    &::-webkit-color-swatch-wrapper {
+      padding: 0;
+    }
+
+    &::-webkit-color-swatch {
+      border: 0;
+      forced-color-adjust: none;
+    }
+
+    &::-moz-color-swatch {
+      border: 0;
+      forced-color-adjust: none;
+    }
+  }
+}
