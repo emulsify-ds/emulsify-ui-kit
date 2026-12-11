@@ -1,0 +1,7 @@
+@use '../../base' as *;
+
+@include structure {
+  .placeholder__content {
+    overflow-wrap: anywhere;
+  }
+}

@@ -101,6 +101,8 @@ Spacing defaults to \`one\` (40 px). The gap choices are \`none\`, \`quarter\`,
 \`half\`, \`one\`, \`two\`, \`three\`, and \`four\`. Scope \`--grid-spacing\` on a
 grid or its ancestor to override the gap.
 
+Structure keeps the responsive tracks, gap choices, and alignment.
+
 ${componentStyling('grid', 'layouts')}
 
 ## Changes from 1.x

@@ -1,6 +1,8 @@
+// emulsify-skin: The Emulsify UI Kit design for Placeholder. npm run skin:remove replaces this file with an empty one.
+
 @use '../../base' as *;
 
-@include structure {
+@include skin {
   .placeholder {
     padding: clamp(#{space(16)}, 5cqi, #{space(48)});
     border: var(--bw-md) dashed currentColor;
@@ -10,7 +12,6 @@
     &__content {
       font-size: font-size('h4');
       line-height: line-height('normal');
-      overflow-wrap: anywhere;
     }
   }
 }

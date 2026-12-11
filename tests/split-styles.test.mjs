@@ -135,16 +135,22 @@ for (const name of pilot.components) {
       }
     }
     assert.ok(parts.has(name), `Missing ${name} partials`);
-    const imports = layers.flatMap((layer) =>
-      [...parts].sort().map((stem) => {
+    const imports = layers.flatMap((layer) => {
+      const partials = [...parts].sort().map((stem) => {
         assert.ok(
           files.includes(`_${stem}-${layer}.scss`),
           `Missing ${stem}-${layer}`,
         );
         return `'${isLayout ? 'container/' : ''}${stem}-${layer}'`;
-      }),
-    );
-    if (isLayout) imports.push("'grid/grid'", "'placeholder/placeholder'");
+      });
+      if (isLayout) {
+        partials.push(
+          `'grid/grid-${layer}'`,
+          `'placeholder/placeholder-${layer}'`,
+        );
+      }
+      return partials;
+    });
 
     const rules = scss.parse(read(entryPath)).nodes;
     assert.ok(

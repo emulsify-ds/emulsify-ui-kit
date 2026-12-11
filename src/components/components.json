@@ -15163,6 +15163,9 @@
             "#{space(40)}"
           ]
         },
+        "customPropertyLayers": {
+          "--grid-spacing": "structure"
+        },
         "hooks": [],
         "sharedClasses": []
       }
