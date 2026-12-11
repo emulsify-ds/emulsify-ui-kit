@@ -6250,7 +6250,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
         id="token-reference-status"
         role="status"
       >
-        300 tokens
+        303 tokens
       </p>
       <ul
         class="sb-token-grid"
@@ -16134,6 +16134,93 @@ exports[`Base/Token Reference TokenReference 1`] = `
           </code>
           <p>
             Used by pull-quote.
+          </p>
+        </li>
+        <li
+          class="sb-token-card"
+          data-token-keywords="--resource-list-background-type hook adjusts the resource list background type. resource-list"
+        >
+          <button
+            aria-label="Copy --resource-list-background-type"
+            class="js-copy-trigger sb-copy-trigger"
+            data-usage="var(--resource-list-background-type)"
+            type="button"
+          >
+            <code
+              class="sb-custom-property-name"
+            >
+              --resource-list-background-type
+            </code>
+          </button>
+          <strong>
+            Hook
+          </strong>
+          <p>
+            Adjusts the resource list background type.
+          </p>
+          <code>
+            color-mix(in srgb, var(--clr-body) 8%, var(--clr-background))
+          </code>
+          <p>
+            Used by resource-list.
+          </p>
+        </li>
+        <li
+          class="sb-token-card"
+          data-token-keywords="--resource-list-border-radius-type hook adjusts the resource list border radius type. resource-list"
+        >
+          <button
+            aria-label="Copy --resource-list-border-radius-type"
+            class="js-copy-trigger sb-copy-trigger"
+            data-usage="var(--resource-list-border-radius-type)"
+            type="button"
+          >
+            <code
+              class="sb-custom-property-name"
+            >
+              --resource-list-border-radius-type
+            </code>
+          </button>
+          <strong>
+            Hook
+          </strong>
+          <p>
+            Adjusts the resource list border radius type.
+          </p>
+          <code>
+            var(--r-sm)
+          </code>
+          <p>
+            Used by resource-list.
+          </p>
+        </li>
+        <li
+          class="sb-token-card"
+          data-token-keywords="--resource-list-color-meta hook adjusts the resource list color meta. resource-list"
+        >
+          <button
+            aria-label="Copy --resource-list-color-meta"
+            class="js-copy-trigger sb-copy-trigger"
+            data-usage="var(--resource-list-color-meta)"
+            type="button"
+          >
+            <code
+              class="sb-custom-property-name"
+            >
+              --resource-list-color-meta
+            </code>
+          </button>
+          <strong>
+            Hook
+          </strong>
+          <p>
+            Adjusts the resource list color meta.
+          </p>
+          <code>
+            var(--clr-body)
+          </code>
+          <p>
+            Used by resource-list.
           </p>
         </li>
         <li

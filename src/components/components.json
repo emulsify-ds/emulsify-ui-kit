@@ -10119,7 +10119,16 @@
         ],
         "modifiers": [],
         "dataAttributes": {},
-        "customProperties": {},
+        "customProperties": {
+          "--resource-list-background-type": "color-mix(in srgb, var(--clr-body) 8%, var(--clr-background))",
+          "--resource-list-border-radius-type": "var(--r-sm)",
+          "--resource-list-color-meta": "var(--clr-body)"
+        },
+        "customPropertyLayers": {
+          "--resource-list-background-type": "skin",
+          "--resource-list-border-radius-type": "skin",
+          "--resource-list-color-meta": "skin"
+        },
         "hooks": [],
         "sharedClasses": []
       }
