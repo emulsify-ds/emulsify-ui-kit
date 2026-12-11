@@ -8,6 +8,7 @@ import {
   customThemeChange,
   exportBuilderCss,
   readBuilderSettings,
+  readThemePreview,
 } from './storybook-theme-file.js';
 
 const removedRules = [];
@@ -160,9 +161,20 @@ export function createStorybookTheming(brands = {}) {
 
   let selectedBrand;
 
-  /** Applies the active builder draft, including an empty delta for a new draft. */
-  function applyCustomBrand() {
-    if (selectedBrand !== 'custom') return;
+  /** Uses the tab's temporary preview or the Brand toolbar selection. */
+  function applyBrand() {
+    const preview = readThemePreview(window, tokens);
+    if (preview) {
+      setPreviewBrand(
+        'theme-builder-preview',
+        exportBuilderCss(preview, tokens, summary.version),
+      );
+      return;
+    }
+    if (selectedBrand !== 'custom') {
+      setPreviewBrand(selectedBrand, themes.get(selectedBrand));
+      return;
+    }
     const draft = readBuilderSettings(window, tokens);
     const fallback = draft ? undefined : themes.get('custom');
     setPreviewBrand(
@@ -187,7 +199,8 @@ export function createStorybookTheming(brands = {}) {
       },
       brand: {
         name: 'Brand',
-        description: 'Apply a theme file across the preview.',
+        description:
+          'Choose a brand to use when a Theme Builder preview is inactive.',
         toolbar: {
           icon: 'circlehollow',
           dynamicTitle: true,
@@ -209,11 +222,10 @@ export function createStorybookTheming(brands = {}) {
        */
       (Story, { globals: { brand, skin } }) => {
         if (selectedBrand === undefined)
-          window.addEventListener(customThemeChange, applyCustomBrand);
+          window.addEventListener(customThemeChange, applyBrand);
         selectedBrand = brand ?? 'emulsify';
         setPreviewSkin(skin);
-        if (selectedBrand === 'custom') applyCustomBrand();
-        else setPreviewBrand(selectedBrand, themes.get(selectedBrand));
+        applyBrand();
         return Story();
       },
     ],

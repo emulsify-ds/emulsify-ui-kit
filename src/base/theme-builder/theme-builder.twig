@@ -311,7 +311,13 @@
   {% set theme_builder__transfer_attributes = { class: bem('transfer', [], theme_builder__base_class) } %}
   <section {{ add_attributes(theme_builder__transfer_attributes) }} aria-labelledby="theme-builder-transfer-heading" data-theme-builder-transfer hidden>
     <h2 id="theme-builder-transfer-heading">Save and Share</h2>
-    <p>Choose Custom in Storybook’s Brand toolbar to use this theme on other stories.</p>
+    <p>Try your theme on stories in this tab. Apply again after editing, or clear the preview to restore the Brand toolbar selection.</p>
+    {% set theme_builder__actions_attributes = { class: bem('actions', [], theme_builder__base_class) } %}
+    <div {{ add_attributes(theme_builder__actions_attributes) }}>
+      <button type="button" data-theme-builder-action="apply">Apply to Storybook</button>
+      <button type="button" data-theme-builder-action="clear">Clear Preview</button>
+    </div>
+    <p role="status" data-theme-builder-preview-status></p>
     {% set theme_builder__actions_attributes = { class: bem('actions', [], theme_builder__base_class) } %}
     <div {{ add_attributes(theme_builder__actions_attributes) }}>
       {% set theme_builder__copy_attributes = { class: bem('js-copy-trigger') } %}

@@ -228,7 +228,7 @@ Use **Brand → Studio** to apply the file or **Brand → Emulsify** to restore 
 
 Open **Guides → Theme Builder** to edit brand, accent, and neutral ramps, status colors, type, shape, spacing, and motion. Start from Emulsify, Basil, or Plum. Each ramp follows the lightness and relative chroma of the Emulsify ramp, uses the seed's hue, and reduces chroma where a color would fall outside sRGB. The nearest lightness step can retain the seed exactly. Override individual steps to tune the result.
 
-Choose a theme and variation in the specimen and check the live contrast matrix for all theme and variation pairs. Select **Brand → Custom** to use the same design in your other stories. Copy or download the CSS theme file for a site, or export `brand.tokens.json` and run the token build. Paste either export or load it from a file to continue editing the settings. [Add the Storybook Brand control to an installed theme](../README.md#preview-a-brand-in-storybook)
+Choose a theme and variation in the specimen and check the live contrast matrix. Select **Apply to Storybook**, then browse the stories in the same tab. The applied settings survive a reload in that tab. Apply again to preview later edits. **Clear Preview** restores the selected Brand and keeps your draft, and closing the tab ends the preview. Copy or download the CSS theme file for a site, or export `brand.tokens.json` and run the token build. Paste either export or load it from a file to continue editing. [Add the Storybook Brand control to an installed theme](../README.md#preview-a-brand-in-storybook)
 
 ## Check computed style parity
 

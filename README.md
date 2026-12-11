@@ -199,7 +199,7 @@ export const { globalTypes, initialGlobals, decorators } =
   createStorybookTheming({ Studio });
 ```
 
-Merge these annotations with any globals and decorators you already export. Call `createStorybookTheming()` without a brand map if you only want the kit's defaults and the builder's Custom option. Select **Brand → Custom** to apply the builder's saved design to your stories. [Edit and export a theme](docs/styling.md#theme-builder)
+Merge these annotations with any globals and decorators you already export. Call `createStorybookTheming()` without a brand map if you only want the kit's defaults and the builder's Custom option. In Theme Builder, use **Apply to Storybook** to try a draft in the current tab and **Clear Preview** to restore the selected Brand. **Brand → Custom** continues to use the saved draft. [Edit and export a theme](docs/styling.md#theme-builder)
 
 ### Start with structure only
 

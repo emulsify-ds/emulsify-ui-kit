@@ -39038,8 +39038,28 @@ exports[`Guides/Theme Builder ThemeBuilder 1`] = `
           Save and Share
         </h2>
         <p>
-          Choose Custom in Storybook’s Brand toolbar to use this theme on other stories.
+          Try your theme on stories in this tab. Apply again after editing, or clear the preview to restore the Brand toolbar selection.
         </p>
+        <div
+          class="sb-theme-builder__actions"
+        >
+          <button
+            data-theme-builder-action="apply"
+            type="button"
+          >
+            Apply to Storybook
+          </button>
+          <button
+            data-theme-builder-action="clear"
+            type="button"
+          >
+            Clear Preview
+          </button>
+        </div>
+        <p
+          data-theme-builder-preview-status=""
+          role="status"
+        />
         <div
           class="sb-theme-builder__actions"
         >

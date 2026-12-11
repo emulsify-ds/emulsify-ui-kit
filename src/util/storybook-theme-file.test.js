@@ -8,7 +8,9 @@ import {
   exportBuilderOverlay,
   importBuilderTheme,
   readBuilderSettings,
+  readThemePreview,
   saveBuilderSettings,
+  setThemePreview,
 } from './storybook-theme-file.js';
 import { createStorybookTheming } from './storybook-theming.js';
 import { normalizeThemeSettings } from './theme-builder-state.js';
@@ -100,4 +102,40 @@ test('updates the Custom toolbar brand and retains a configured project brand', 
     document.head.querySelector('[data-emulsify-brand="custom-project"]')
       .textContent,
   ).toBe(project);
+});
+
+test('applies a tab snapshot across stories and clears it without resetting the draft', () => {
+  const basil = ':root { --pal-brand-400: #252525; }';
+  const {
+    decorators: [decorate],
+  } = createStorybookTheming({ Basil: basil });
+  const context = { globals: { brand: 'basil', skin: 'emulsify' } };
+  /** Returns a fixture without additional preview markup. @returns {null} Empty story. */
+  const story = () => null;
+  const reopenedPreview = {
+    location: window.location,
+    sessionStorage: window.sessionStorage,
+  };
+
+  decorate(story, context);
+  setThemePreview(window, settings, tokens);
+  expect(readThemePreview(reopenedPreview, tokens)).toEqual(
+    normalizeThemeSettings(settings, tokens),
+  );
+  const edited = { ...settings, overrides: { '--content-width': '60rem' } };
+  saveBuilderSettings(window, edited, tokens);
+  decorate(story, context);
+  expect(
+    document.head.querySelector('[data-emulsify-brand="theme-builder-preview"]')
+      .textContent,
+  ).toContain('--content-width: 56rem');
+
+  setThemePreview(window, undefined, tokens);
+  expect(readThemePreview(reopenedPreview, tokens)).toBeUndefined();
+  expect(readBuilderSettings(window, tokens)).toEqual(
+    normalizeThemeSettings(edited, tokens),
+  );
+  expect(
+    document.head.querySelector('[data-emulsify-brand="basil"]').textContent,
+  ).toBe(basil);
 });

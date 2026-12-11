@@ -25,6 +25,7 @@ const groups = [
   ['--mo-', 'motion', 'cubicBezier'],
 ];
 const previewSettings = new WeakMap();
+const appliedSettings = new WeakMap();
 export const customThemeChange = 'emulsify:custom-theme-change';
 
 /**
@@ -234,6 +235,47 @@ export function saveBuilderSettings(view, settings, tokens) {
     );
   } catch {
     // Keep the draft available in the current preview even without storage.
+  }
+  view.dispatchEvent(new view.Event(customThemeChange));
+}
+
+/**
+ * Reads the theme explicitly applied to this Storybook tab.
+ * @param {Window} view - Storybook preview window.
+ * @param {object} tokens - Generated Base tokens.
+ * @returns {object|undefined} Applied settings, if any.
+ */
+export function readThemePreview(view, tokens) {
+  if (appliedSettings.has(view)) return appliedSettings.get(view);
+  try {
+    const value = view.sessionStorage.getItem(`${storageKey(view)}:preview`);
+    return value ? readMetadata(JSON.parse(value), tokens) : undefined;
+  } catch {
+    return undefined;
+  }
+}
+
+/**
+ * Applies or clears a snapshot for this tab without changing the saved draft.
+ * @param {Window} view - Storybook preview window.
+ * @param {object|undefined} settings - Builder settings, or undefined to clear.
+ * @param {object} tokens - Generated Base tokens.
+ */
+export function setThemePreview(view, settings, tokens) {
+  const applied = settings && normalizeThemeSettings(settings, tokens);
+  const key = `${storageKey(view)}:preview`;
+  appliedSettings.set(view, applied);
+  try {
+    if (applied) {
+      view.sessionStorage.setItem(
+        key,
+        JSON.stringify({ version: builderVersion, ...applied }),
+      );
+    } else {
+      view.sessionStorage.removeItem(key);
+    }
+  } catch {
+    // The current preview window can still apply and clear the theme.
   }
   view.dispatchEvent(new view.Event(customThemeChange));
 }

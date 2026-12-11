@@ -11,7 +11,9 @@ import {
   exportBuilderOverlay,
   importBuilderTheme,
   readBuilderSettings,
+  readThemePreview,
   saveBuilderSettings,
+  setThemePreview,
 } from './storybook-theme-file.js';
 
 const transferListeners = new WeakMap();
@@ -73,11 +75,26 @@ export function initThemeBuilderTransfer(
   const file = panel.querySelector('[data-theme-builder-file]');
   const paste = panel.querySelector('[data-theme-builder-paste]');
   const status = panel.querySelector('[data-theme-builder-transfer-status]');
+  const previewStatus = panel.querySelector(
+    '[data-theme-builder-preview-status]',
+  );
   transferListeners.get(panel)?.abort();
   const controller = new view.AbortController();
   transferListeners.set(panel, controller);
   const { signal } = controller;
   let sequence = 0;
+
+  /** Announces the applied snapshot when the reader returns to the builder. */
+  function announcePreview() {
+    const preview = readThemePreview(view, tokens);
+    previewStatus.textContent =
+      preview &&
+      document.head.querySelector(
+        '[data-emulsify-brand="theme-builder-preview"]',
+      )
+        ? `${preview.name} is applied in this tab.`
+        : '';
+  }
 
   /**
    * Applies a complete imported draft after all file and setting checks pass.
@@ -100,6 +117,21 @@ export function initThemeBuilderTransfer(
       if (!button) return;
       const [action, format] = button.dataset.themeBuilderAction.split('-');
       try {
+        if (action === 'apply') {
+          setThemePreview(view, builder.getSettings(), tokens);
+          announcePreview();
+          if (!previewStatus.textContent) {
+            previewStatus.textContent =
+              'Enable the kit’s Storybook theming controls to apply a preview.';
+          }
+          return;
+        }
+        if (action === 'clear') {
+          setThemePreview(view, undefined, tokens);
+          previewStatus.textContent =
+            'Preview cleared. Your draft is still available.';
+          return;
+        }
         if (action === 'import') {
           sequence += 1;
           importTheme(paste.value);
@@ -155,5 +187,6 @@ export function initThemeBuilderTransfer(
   );
 
   panel.hidden = false;
+  announcePreview();
   return builder;
 }
