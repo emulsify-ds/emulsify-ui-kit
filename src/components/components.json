@@ -9581,7 +9581,14 @@
             "timeline"
           ]
         },
-        "customProperties": {},
+        "customProperties": {
+          "--process-list-border-inline-start-color": "var(--clr-border)",
+          "--process-list-color-marker": "var(--clr-link)"
+        },
+        "customPropertyLayers": {
+          "--process-list-border-inline-start-color": "skin",
+          "--process-list-color-marker": "skin"
+        },
         "hooks": [],
         "sharedClasses": []
       }

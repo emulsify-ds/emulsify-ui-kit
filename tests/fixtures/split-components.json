@@ -27,7 +27,8 @@
     "audio-player",
     "link-group",
     "detail-list",
-    "resource-list"
+    "resource-list",
+    "process-list"
   ],
   "legacyHooks": {
     "--accordion-rule-color": "Names the rule between accordion items rather than a single border property.",

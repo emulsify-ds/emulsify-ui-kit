@@ -112,6 +112,8 @@ Process List uses the shared Container props and the active theme's color roles.
 
 Generated steps slide in briefly as a group, and marker geometry transitions when the style changes in place. Both motions respect the reader's reduced-motion preference.
 
+Structure keeps the markers, connectors, dates, and step order readable with the skin removed.
+
 ${componentStyling('process-list')}
 
 ## Changes from 1.x

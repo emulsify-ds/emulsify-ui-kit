@@ -6250,7 +6250,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
         id="token-reference-status"
         role="status"
       >
-        303 tokens
+        305 tokens
       </p>
       <ul
         class="sb-token-grid"
@@ -16009,6 +16009,64 @@ exports[`Base/Token Reference TokenReference 1`] = `
           </code>
           <p>
             Used by gallery, offcanvas.
+          </p>
+        </li>
+        <li
+          class="sb-token-card"
+          data-token-keywords="--process-list-border-inline-start-color hook adjusts the process list border inline start color. process-list"
+        >
+          <button
+            aria-label="Copy --process-list-border-inline-start-color"
+            class="js-copy-trigger sb-copy-trigger"
+            data-usage="var(--process-list-border-inline-start-color)"
+            type="button"
+          >
+            <code
+              class="sb-custom-property-name"
+            >
+              --process-list-border-inline-start-color
+            </code>
+          </button>
+          <strong>
+            Hook
+          </strong>
+          <p>
+            Adjusts the process list border inline start color.
+          </p>
+          <code>
+            var(--clr-border)
+          </code>
+          <p>
+            Used by process-list.
+          </p>
+        </li>
+        <li
+          class="sb-token-card"
+          data-token-keywords="--process-list-color-marker hook adjusts the process list color marker. process-list"
+        >
+          <button
+            aria-label="Copy --process-list-color-marker"
+            class="js-copy-trigger sb-copy-trigger"
+            data-usage="var(--process-list-color-marker)"
+            type="button"
+          >
+            <code
+              class="sb-custom-property-name"
+            >
+              --process-list-color-marker
+            </code>
+          </button>
+          <strong>
+            Hook
+          </strong>
+          <p>
+            Adjusts the process list color marker.
+          </p>
+          <code>
+            var(--clr-link)
+          </code>
+          <p>
+            Used by process-list.
           </p>
         </li>
         <li
