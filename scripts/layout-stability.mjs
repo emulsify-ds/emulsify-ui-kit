@@ -28,7 +28,10 @@ const { entries } = JSON.parse(
 );
 const groups = new Set(['Components', 'Layout', 'Examples']);
 const stories = Object.values(entries).filter(
-  ({ title, type }) => type === 'story' && groups.has(title.split('/')[0]),
+  ({ id, title, type }) =>
+    type === 'story' &&
+    (groups.has(title.split('/')[0]) ||
+      id === 'guides-theme-builder--theme-builder'),
 );
 if (!stories.length)
   throw new Error('No stories found in the Storybook index.');
