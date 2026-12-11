@@ -86,6 +86,8 @@ Create a plain list of profile titles and URL strings from theme options. Pass a
 
 Social Navigation inherits the active theme's link, background, and focus roles.
 
+Structure keeps a wrapping row of keyboard-reachable link targets and icons that follow the surrounding text color.
+
 ${componentStyling('social')}
 
 ## Changes from 1.x

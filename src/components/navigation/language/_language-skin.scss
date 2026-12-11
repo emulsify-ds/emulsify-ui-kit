@@ -1,0 +1,96 @@
+// emulsify-skin: The Emulsify UI Kit design for Language Navigation. npm run skin:remove replaces this file with an empty one.
+
+@use '../../../base' as *;
+
+@include skin {
+  .language__link {
+    @include transition((color, background-color, border-color));
+
+    padding-block: space(4);
+    padding-inline: space(12);
+    border-color: var(--language-border-color, var(--clr-border));
+    border-radius: var(--language-border-radius, 100vmax);
+    color: var(--language-color, var(--clr-link));
+    text-decoration: none;
+    background-color: var(--language-background-color, var(--clr-background));
+
+    &[href]:is(:hover, :focus-visible) {
+      border-color: var(--language-border-color-hover, var(--clr-link));
+      color: var(--language-color-hover, var(--clr-link-hover));
+      background-color: var(
+        --language-background-color-hover,
+        var(--clr-layer)
+      );
+
+      .language__name {
+        text-decoration: underline;
+        text-underline-offset: 0.2em;
+      }
+    }
+  }
+
+  .language__code {
+    padding-inline: space(4);
+    border-radius: var(--r-sm);
+    font-size: font-size('x-small');
+    font-weight: font-weight('primary-bold');
+    line-height: 1;
+    color: var(--clr-link);
+    text-align: center;
+    background-color: var(--clr-layer);
+  }
+
+  .language__link--current {
+    border-color: var(--clr-link);
+    font-weight: font-weight('primary-bold');
+    color: var(--language-color-current, var(--clr-background));
+    background-color: var(--language-background-color-current, var(--clr-link));
+
+    .language__code {
+      background-color: var(--clr-background);
+    }
+  }
+
+  .language[data-language-display='dropdown'] {
+    > .language__toggle {
+      padding: space(8) space(12);
+      border-color: var(--language-border-color, var(--clr-border));
+      border-radius: var(--language-border-radius, 100vmax);
+      font-weight: font-weight('primary-bold');
+      background-color: var(--language-background-color, var(--clr-background));
+
+      &:is(:hover, :focus-visible, [aria-expanded='true']) {
+        border-color: var(--language-border-color-hover, var(--clr-link));
+        background-color: var(
+          --language-background-color-hover,
+          var(--clr-layer)
+        );
+      }
+
+      &::after {
+        @include transition(rotate);
+      }
+    }
+
+    > .language__menu-list-wrapper {
+      @include layer-surface(
+        var(--language-background-color-panel, var(--clr-layer))
+      );
+
+      padding: space(8);
+      border-color: var(--language-border-color, var(--clr-border));
+      border-radius: var(--r-md);
+      color: inherit;
+      box-shadow: 0 space(8) space(20)
+        color-mix(in srgb, var(--clr-body) 12%, transparent);
+    }
+
+    .language__link {
+      border-radius: var(--language-border-radius, var(--r-sm));
+
+      &[href]:not(:hover, :focus-visible) {
+        border-color: transparent;
+      }
+    }
+  }
+}

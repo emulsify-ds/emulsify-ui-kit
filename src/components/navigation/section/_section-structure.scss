@@ -1,0 +1,95 @@
+@use '../../../base' as *;
+
+@include structure {
+  .section {
+    min-inline-size: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .section__heading {
+    margin: 0 0 space(12);
+    padding-block-end: space(12);
+
+    > a {
+      display: inline-block;
+      min-inline-size: target-size(24);
+      min-block-size: target-size(24);
+    }
+  }
+
+  .section__menu-list {
+    display: grid;
+    gap: space(2);
+  }
+
+  .section__menu-list:not(.section__menu-list--level-0) {
+    margin-block: space(2) space(8);
+    margin-inline-start: space(12);
+    padding-inline-start: calc(#{space(8)} + var(--bw-md) - var(--bw-sm));
+    border-inline-start: var(--bw-sm) solid currentColor;
+  }
+
+  .section__item--active-trail > .section__menu-list {
+    padding-inline-start: space(8);
+    border-inline-start-width: var(--bw-md);
+  }
+
+  .section__item-label {
+    display: flex;
+    gap: space(4);
+    align-items: center;
+  }
+
+  .section__link,
+  .section__placeholder {
+    display: flex;
+    flex: auto;
+    align-items: center;
+    box-sizing: border-box;
+    min-inline-size: target-size(24);
+    min-block-size: space(40);
+    padding: space(8) space(12);
+
+    &[aria-current='page'] {
+      padding-inline-start: space(8);
+      border-inline-start: solid currentColor;
+      border-inline-start-width: space(4);
+    }
+  }
+
+  .section__toggle.cta {
+    box-sizing: border-box;
+    min-inline-size: space(40);
+    min-block-size: space(40);
+    text-align: start;
+
+    &[data-menu-toggle='root'] {
+      justify-content: flex-start;
+      inline-size: 100%;
+      margin-block-end: space(8);
+      padding: space(8) space(12);
+    }
+
+    &[data-menu-toggle='submenu'] {
+      flex: none;
+      padding: space(8);
+
+      &[aria-expanded='true'] .cta__icon {
+        rotate: 180deg;
+      }
+    }
+
+    &[data-menu-toggle='submenu']:not([data-menu-icon-only='true']) {
+      flex: auto;
+      justify-content: space-between;
+      padding-inline: space(12);
+    }
+  }
+
+  @media (forced-colors: active) {
+    .section
+      :where(.section__link, .section__placeholder)[aria-current='page'] {
+      border-inline-start-color: Highlight;
+    }
+  }
+}

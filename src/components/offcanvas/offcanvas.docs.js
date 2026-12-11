@@ -116,9 +116,11 @@ For \`offcanvas__suffix\`, pass a rendered field in Drupal or a captured, saniti
 
 ## Theming
 
-Dialogs inherit the surrounding theme, paint its current raised surface role, and apply its color scheme to native controls. Set \`offcanvas__theme__variation\` to choose light or dark. Use \`offcanvas__width\` with \`narrow\`, \`content\`, \`wide\`, or \`full\` for a modal. The width is capped at the viewport minus its gutters. Leave the prop null to use an inherited \`--offcanvas-modal-width\` or the 48rem default. Change \`--offcanvas-pane-width\` to size a left or right pane, and use \`--offcanvas-background\` to override the dialog surface.
+Dialogs inherit the surrounding theme, paint its current raised surface role, and apply its color scheme to native controls. Set \`offcanvas__theme__variation\` to choose light or dark. Use \`offcanvas__width\` with \`narrow\`, \`content\`, \`wide\`, or \`full\` for a modal. The width is capped at the viewport minus its gutters. Set \`--offcanvas-modal-width\` on an ancestor to override the preset. When the prop and hook are unset, the modal defaults to 48rem. Change \`--offcanvas-pane-width\` to size a left or right pane, and use \`--offcanvas-background\` to override the dialog surface.
 
 The backdrop uses the active theme’s \`--clr-background\` at 45% opacity and blurs the page behind it by 3px. Use \`--offcanvas-backdrop\` to override its color. The dialog’s shadow uses the same theme role at 40% opacity. The blur animates on opening when the reader allows motion and is applied immediately with reduced motion.
+
+Without the skin, structure keeps the pane and modal sizes, scroll containment, keyboard-operable controls, and inline content when JavaScript is unavailable.
 
 ${componentStyling('offcanvas')}
 

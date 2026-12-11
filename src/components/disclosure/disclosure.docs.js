@@ -107,6 +107,8 @@ Pass a plain map for HTML attributes. Translate fixed text with the theme's text
 
 Disclosure inherits the surrounding theme. The summary uses the link color and Base focus treatment. The body has an inset border in the theme’s border color. The content and excerpt props use Base prose formatting. Opening animates only when the browser supports both \`::details-content\` and \`interpolate-size: allow-keywords\` and the reader allows motion.
 
+Without the skin, structure keeps the native summary target, keyboard focus indicator, open and closed labels, and chevron direction.
+
 ${componentStyling('disclosure')}
 
 ## Changes from 1.x

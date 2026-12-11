@@ -189,6 +189,8 @@ Render the data with the component include above. If using Dropdown, load the bu
 
 Language Navigation inherits the surrounding theme. The dropdown panel matches the button’s width and uses the layer roles for its raised surface. Leave space under the trigger for the panel, and keep it clear of ancestors that clip overflow.
 
+Structure keeps the link targets, the dropdown layout, and the check mark for the current language.
+
 ${componentStyling('language')}
 
 ## Changes from 1.x

@@ -34,6 +34,8 @@ Banner's `--container-texture-color`, Announcement's `--announcement-accent`, an
 
 Audio Player's `--audio-player-control-color`, `--audio-player-progress-color`, and `--audio-player-waveform-color` and Slider's `--slider-gap` now also honor inherited values. Scope existing overrides to the players and sliders they should affect.
 
+An inherited `--offcanvas-modal-width` now overrides the width preset selected with `offcanvas__width`. Scope shared width overrides to the modals that should use them.
+
 ### Storybook
 
 Emulsify Core 4.6.0 applies the project preview's named annotations automatically. If you added your project's `preview.js` to `previewAnnotations` in `extendConfig`, remove that registration so its decorators run once. Keep the exports in `preview.js`. [Core 4.6.0 release notes](https://github.com/emulsify-ds/emulsify-core/blob/v4.6.0/docs/releases/4.6.0.md)

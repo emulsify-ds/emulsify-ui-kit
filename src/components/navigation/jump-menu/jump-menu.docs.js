@@ -206,6 +206,8 @@ The bar uses an opaque themed surface so links stay legible while the page scrol
 
 The bar uses its surface for Base's \`--base-scroll-control-background\` so the edge of each button fades into the row.
 
+Structure keeps both sticky layouts, the generated bar's reserved row, scroll tracking and focus clearance, and an opaque system surface over the page content.
+
 ${componentStyling('jump-menu')}
 
 ## Changes from 1.x

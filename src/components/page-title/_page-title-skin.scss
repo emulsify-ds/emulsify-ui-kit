@@ -1,0 +1,36 @@
+// emulsify-skin: The Emulsify UI Kit design for Page Title. npm run skin:remove replaces this file with an empty one.
+
+@use '../../base' as *;
+
+@include skin {
+  .page-title {
+    gap: var(--page-title-gap, #{space(24)});
+    color: var(--page-title-color, var(--clr-body));
+  }
+
+  .page-title__body {
+    gap: space(24);
+
+    @include breakpoint('md') {
+      .page-title[data-page-title-layout='inline'] &:has(.page-title__media) {
+        gap: space(48);
+      }
+    }
+  }
+
+  .page-title__copy {
+    gap: space(16);
+  }
+
+  .page-title__overline {
+    @include overline;
+
+    .cta {
+      font: inherit;
+    }
+  }
+
+  .page-title__subheading {
+    @include body-l;
+  }
+}

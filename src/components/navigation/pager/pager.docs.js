@@ -86,6 +86,8 @@ Map your query's pagination to a current page and a page-number-to-link map. Map
 
 Pager uses the active theme's text, link, and focus roles. The links wrap at narrow widths.
 
+Structure keeps the links large enough to activate, marks the current page with a border, and mirrors the directional glyphs in right-to-left layouts.
+
 ${componentStyling('pager')}
 
 ## Changes from 1.x

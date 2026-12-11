@@ -1,0 +1,20 @@
+// emulsify-skin: The Emulsify UI Kit design for Hero. npm run skin:remove replaces this file with an empty one.
+
+@use '../../base' as *;
+
+@include skin {
+  .hero {
+    gap: var(--hero-gap, #{space(32)});
+    color: var(--hero-color, var(--clr-body));
+
+    @include breakpoint('md') {
+      &:not([data-hero-media-type='none']) {
+        gap: var(--hero-gap, #{space(48)});
+      }
+    }
+  }
+
+  .hero__content {
+    gap: space(20);
+  }
+}

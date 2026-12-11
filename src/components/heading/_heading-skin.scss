@@ -31,14 +31,5 @@
     h1:where(.heading) {
       font-size: revert-layer;
     }
-
-    // Keep the bar's typography until Jump Menu moves it to its skin.
-    .jump-menu[data-jump-menu-layout='bar']
-      > .jump-menu__heading:where(.heading) {
-      font-family: revert-layer;
-      font-size: revert-layer;
-      font-weight: revert-layer;
-      line-height: revert-layer;
-    }
   }
 }

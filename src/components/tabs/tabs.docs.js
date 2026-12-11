@@ -119,6 +119,8 @@ Prepare the panels as items with stable IDs, labels, and rendered content, or fi
 
 Tabs inherit the active light or dark theme. The shared Container props set the width, alignment, theme, and spacing.
 
+Without the skin, structure keeps the wrapping tablist, 48-pixel targets, selected-tab underline, and panel visibility, including the view without JavaScript.
+
 ${componentStyling('tabs')}
 
 ## Changes from 1.x

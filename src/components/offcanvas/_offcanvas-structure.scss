@@ -1,0 +1,166 @@
+@use '../../base' as *;
+
+@mixin offcanvas-first-paint {
+  > .js-offcanvas__trigger[hidden] {
+    display: var(--offcanvas-trigger-display, inline-flex);
+  }
+
+  > .js-offcanvas__dialog {
+    display: none;
+  }
+}
+
+@include structure {
+  .offcanvas__trigger[hidden],
+  .offcanvas__close[hidden] {
+    display: none;
+  }
+
+  .offcanvas__dialog {
+    position: static;
+    box-sizing: border-box;
+    inline-size: 100%;
+    max-inline-size: 100%;
+    margin: 0;
+    padding: 0;
+    border: var(--bw-sm) solid currentColor;
+
+    // Pair the system colors with the dialog theme so its focus ring stays legible.
+    color: CanvasText;
+    overflow-wrap: anywhere;
+    color-scheme: var(--clr-scheme);
+    background-color: Canvas;
+
+    &:modal {
+      overscroll-behavior: contain;
+    }
+
+    &:is(:modal, :popover-open)::backdrop {
+      overflow: hidden;
+      overscroll-behavior: contain;
+    }
+  }
+
+  .offcanvas[data-offcanvas-ready]
+    > .offcanvas__dialog:is([open], :popover-open) {
+    position: fixed;
+    display: flex;
+    flex-direction: column;
+    max-block-size: calc(100dvh - #{space(32)});
+
+    &[data-offcanvas-type='modal'] {
+      inset: 0;
+      inline-size: min(
+        var(--offcanvas-modal-width, var(--local-offcanvas-modal-width, 48rem)),
+        calc(100% - #{space(32)})
+      );
+      margin: auto;
+
+      &[data-offcanvas-width='narrow'] {
+        --local-offcanvas-modal-width: var(--content-width-narrow, 48rem);
+      }
+
+      &[data-offcanvas-width='content'] {
+        --local-offcanvas-modal-width: var(--content-width, 64rem);
+      }
+
+      &[data-offcanvas-width='wide'] {
+        --local-offcanvas-modal-width: var(--content-width-wide, 80rem);
+      }
+
+      &[data-offcanvas-width='full'] {
+        --local-offcanvas-modal-width: var(--content-width-full, 100%);
+      }
+    }
+
+    &[data-offcanvas-type='pane'] {
+      inset: 0 0 0 auto;
+      overflow: auto;
+      inline-size: min(var(--offcanvas-pane-width, 22.5rem), 100%);
+      block-size: 100dvh;
+      max-block-size: 100dvh;
+      border: 0;
+      border-left: var(--bw-sm) solid currentColor;
+
+      &[data-offcanvas-direction='left'] {
+        inset: 0 auto 0 0;
+        border-right: var(--bw-sm) solid currentColor;
+        border-left: 0;
+      }
+
+      &[data-offcanvas-direction='top'],
+      &[data-offcanvas-direction='bottom'] {
+        inline-size: auto;
+        block-size: fit-content;
+        border-left: 0;
+      }
+
+      &[data-offcanvas-direction='top'] {
+        inset: 0 0 auto;
+        border-bottom: var(--bw-sm) solid currentColor;
+      }
+
+      &[data-offcanvas-direction='bottom'] {
+        inset: auto 0 0;
+        border-top: var(--bw-sm) solid currentColor;
+      }
+    }
+  }
+
+  .offcanvas__header {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    flex: none;
+    gap: space(12);
+    align-items: start;
+
+    // Leave room for the focus indicator at the scrollport edge.
+    padding: 4px;
+  }
+
+  .offcanvas__heading {
+    margin: 0;
+  }
+
+  .offcanvas__close {
+    grid-area: 1 / 2;
+  }
+
+  :where(.offcanvas__text) {
+    @include formatted-text-structure;
+  }
+
+  .offcanvas__content {
+    overflow-y: auto;
+    flex: 1 1 auto;
+    min-block-size: 0;
+    padding: 4px;
+
+    .offcanvas__dialog:modal & {
+      overscroll-behavior: contain;
+    }
+  }
+
+  .offcanvas__suffix {
+    flex: none;
+    padding: 4px;
+    border-block-start: var(--bw-sm) solid currentColor;
+  }
+
+  @media (scripting: enabled) {
+    .js-offcanvas:not([data-offcanvas-ready]):has(
+        > [data-offcanvas-type='modal']
+      ) {
+      @include offcanvas-first-paint;
+    }
+
+    // Keep panes inline when the Popover API cannot enhance them.
+    @supports selector(:popover-open) {
+      .js-offcanvas:not([data-offcanvas-ready]):has(
+          > [data-offcanvas-type='pane']
+        ) {
+        @include offcanvas-first-paint;
+      }
+    }
+  }
+}
