@@ -39352,6 +39352,32 @@ exports[`Guides/Theme Builder ThemeBuilder 1`] = `
             Download Token Overlay
           </button>
         </div>
+        <details
+          data-theme-builder-design-exports=""
+        >
+          <summary>
+            Design Tool Exports
+          </summary>
+          <p>
+            Import the Figma variables from the ZIP, starting with Palette. For Tokens Studio, set the token format to W3C DTCG and import the JSON as a single file.
+          </p>
+          <div
+            class="sb-theme-builder__actions"
+          >
+            <button
+              data-theme-builder-action="design-figma"
+              type="button"
+            >
+              Download Figma ZIP
+            </button>
+            <button
+              data-theme-builder-action="design-studio"
+              type="button"
+            >
+              Download Tokens Studio JSON
+            </button>
+          </div>
+        </details>
         <details>
           <summary>
             Import a Theme

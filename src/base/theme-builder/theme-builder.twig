@@ -330,6 +330,7 @@
       <button type="button" {{ add_attributes(theme_builder__copy_attributes) }} data-theme-builder-action="copy-tokens">Copy Token Overlay</button>
       <button type="button" data-theme-builder-action="download-tokens">Download Token Overlay</button>
     </div>
+    {{ include('@base/theme-builder/_design-exports.twig', {}, with_context: false) }}
     <details>
       <summary>Import a Theme</summary>
       {% set theme_builder__field_attributes = { class: bem('field', [], theme_builder__base_class) } %}

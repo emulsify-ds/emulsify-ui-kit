@@ -5,6 +5,11 @@
 import summary from '../components/components.summary.json' with { type: 'json' };
 import tokens from '../base/tokens/tokens.json' with { type: 'json' };
 import './copy-usage.js';
+import {
+  exportFigmaVariables,
+  exportTokensStudio,
+} from './theme-builder-design-exports.js';
+import { resolveBuilderDesignTheme } from './theme-builder-design-model.js';
 import { initThemeBuilder } from './theme-builder.js';
 import { initThemeBuilderHooks } from './theme-builder-hooks.js';
 import { hasSectionThemeTopologyChange } from './theme-builder-section-themes.js';
@@ -23,7 +28,7 @@ const transferListeners = new WeakMap();
 /**
  * Downloads a theme export directly from the preview.
  * @param {Document} document - Storybook preview document.
- * @param {string} content - CSS or JSON export.
+ * @param {string|Uint8Array} content - CSS, JSON, or ZIP export.
  * @param {string} name - Filename proposed by the browser.
  * @param {string} type - Export MIME type.
  */
@@ -171,6 +176,21 @@ export function initThemeBuilderTransfer(
           return;
         }
         const settings = builder.getSettings();
+        if (action === 'design') {
+          const resolved = resolveBuilderDesignTheme(settings, tokens);
+          const figma = format === 'figma';
+          const name = figma ? 'figma-variables.zip' : 'tokens-studio.json';
+          downloadTheme(
+            document,
+            figma
+              ? exportFigmaVariables(tokens, resolved)
+              : exportTokensStudio(tokens, resolved),
+            name,
+            figma ? 'application/zip' : 'application/json',
+          );
+          status.textContent = `Downloaded ${name}.`;
+          return;
+        }
         const css = format === 'css';
         const content = css
           ? exportBuilderCss(settings, tokens, summary.version)
