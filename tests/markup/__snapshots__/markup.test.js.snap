@@ -6250,7 +6250,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
         id="token-reference-status"
         role="status"
       >
-        376 tokens
+        378 tokens
       </p>
       <ul
         class="sb-token-grid"
@@ -15603,6 +15603,64 @@ exports[`Base/Token Reference TokenReference 1`] = `
           </p>
           <code>
             var(--clr-layer)
+          </code>
+          <p>
+            Used by error-summary.
+          </p>
+        </li>
+        <li
+          class="sb-token-card"
+          data-token-keywords="--error-summary-border-inline-start-color hook adjusts the error summary border inline start color. error-summary"
+        >
+          <button
+            aria-label="Copy --error-summary-border-inline-start-color"
+            class="js-copy-trigger sb-copy-trigger"
+            data-usage="var(--error-summary-border-inline-start-color)"
+            type="button"
+          >
+            <code
+              class="sb-custom-property-name"
+            >
+              --error-summary-border-inline-start-color
+            </code>
+          </button>
+          <strong>
+            Hook
+          </strong>
+          <p>
+            Adjusts the error summary border inline start color.
+          </p>
+          <code>
+            var(--error-summary-accent)
+          </code>
+          <p>
+            Used by error-summary.
+          </p>
+        </li>
+        <li
+          class="sb-token-card"
+          data-token-keywords="--error-summary-border-radius hook adjusts the error summary border radius. error-summary"
+        >
+          <button
+            aria-label="Copy --error-summary-border-radius"
+            class="js-copy-trigger sb-copy-trigger"
+            data-usage="var(--error-summary-border-radius)"
+            type="button"
+          >
+            <code
+              class="sb-custom-property-name"
+            >
+              --error-summary-border-radius
+            </code>
+          </button>
+          <strong>
+            Hook
+          </strong>
+          <p>
+            Adjusts the error summary border radius.
+          </p>
+          <code>
+            var(--r-sm)
           </code>
           <p>
             Used by error-summary.

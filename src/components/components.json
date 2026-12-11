@@ -3991,7 +3991,15 @@
         },
         "customProperties": {
           "--error-summary-background": "var(--clr-layer)",
+          "--error-summary-border-inline-start-color": "var(--error-summary-accent)",
+          "--error-summary-border-radius": "var(--r-sm)",
           "--error-summary-padding": "#{space(24)}"
+        },
+        "customPropertyLayers": {
+          "--error-summary-background": "skin",
+          "--error-summary-border-inline-start-color": "skin",
+          "--error-summary-border-radius": "skin",
+          "--error-summary-padding": "skin"
         },
         "hooks": [
           "js-error-summary",
