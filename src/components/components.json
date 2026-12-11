@@ -4335,7 +4335,16 @@
             "row"
           ]
         },
-        "customProperties": {},
+        "customProperties": {
+          "--footer-background-color": "var(--clr-background)",
+          "--footer-background-color-identifier": "var(--clr-layer)",
+          "--footer-color": "var(--clr-body)"
+        },
+        "customPropertyLayers": {
+          "--footer-background-color": "skin",
+          "--footer-background-color-identifier": "skin",
+          "--footer-color": "skin"
+        },
         "hooks": [],
         "sharedClasses": []
       }

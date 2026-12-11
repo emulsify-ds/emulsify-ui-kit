@@ -127,6 +127,8 @@ Render the Footer outside the page's main element. Pass the logo and other optio
 
 Footer inherits the surrounding theme when both theme props are omitted. Set \`footer__theme\` and \`footer__theme__variation\` to apply a theme on the landmark. The width controls the inner layout and defaults to wide. The background layers a subtle gradient over Container’s Waves texture. Both use the active theme’s texture color.
 
+Structure keeps the responsive link groups, wrapping, and keyboard target sizes on a neutral surface.
+
 ${componentStyling('footer')}
 
 ## Changes from 1.x

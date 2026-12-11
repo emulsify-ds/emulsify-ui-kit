@@ -6250,7 +6250,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
         id="token-reference-status"
         role="status"
       >
-        362 tokens
+        365 tokens
       </p>
       <ul
         class="sb-token-grid"
@@ -15635,6 +15635,93 @@ exports[`Base/Token Reference TokenReference 1`] = `
           </code>
           <p>
             Used by error-summary.
+          </p>
+        </li>
+        <li
+          class="sb-token-card"
+          data-token-keywords="--footer-background-color hook adjusts the footer background color. footer"
+        >
+          <button
+            aria-label="Copy --footer-background-color"
+            class="js-copy-trigger sb-copy-trigger"
+            data-usage="var(--footer-background-color)"
+            type="button"
+          >
+            <code
+              class="sb-custom-property-name"
+            >
+              --footer-background-color
+            </code>
+          </button>
+          <strong>
+            Hook
+          </strong>
+          <p>
+            Adjusts the footer background color.
+          </p>
+          <code>
+            var(--clr-background)
+          </code>
+          <p>
+            Used by footer.
+          </p>
+        </li>
+        <li
+          class="sb-token-card"
+          data-token-keywords="--footer-background-color-identifier hook adjusts the footer background color identifier. footer"
+        >
+          <button
+            aria-label="Copy --footer-background-color-identifier"
+            class="js-copy-trigger sb-copy-trigger"
+            data-usage="var(--footer-background-color-identifier)"
+            type="button"
+          >
+            <code
+              class="sb-custom-property-name"
+            >
+              --footer-background-color-identifier
+            </code>
+          </button>
+          <strong>
+            Hook
+          </strong>
+          <p>
+            Adjusts the footer background color identifier.
+          </p>
+          <code>
+            var(--clr-layer)
+          </code>
+          <p>
+            Used by footer.
+          </p>
+        </li>
+        <li
+          class="sb-token-card"
+          data-token-keywords="--footer-color hook adjusts the footer color. footer"
+        >
+          <button
+            aria-label="Copy --footer-color"
+            class="js-copy-trigger sb-copy-trigger"
+            data-usage="var(--footer-color)"
+            type="button"
+          >
+            <code
+              class="sb-custom-property-name"
+            >
+              --footer-color
+            </code>
+          </button>
+          <strong>
+            Hook
+          </strong>
+          <p>
+            Adjusts the footer color.
+          </p>
+          <code>
+            var(--clr-body)
+          </code>
+          <p>
+            Used by footer.
           </p>
         </li>
         <li
