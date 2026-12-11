@@ -30,7 +30,8 @@
     "resource-list",
     "process-list",
     "gallery",
-    "slider"
+    "slider",
+    "back-to-top"
   ],
   "legacyHooks": {
     "--accordion-rule-color": "Names the rule between accordion items rather than a single border property.",

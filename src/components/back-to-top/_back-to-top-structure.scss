@@ -1,0 +1,97 @@
+@use '../../base' as *;
+
+@include structure {
+  .back-to-top {
+    @include focus;
+
+    position: relative;
+    display: grid;
+    place-items: center;
+    box-sizing: border-box;
+    inline-size: max(#{target-size(48)}, #{space(48)});
+    min-block-size: target-size(48);
+    margin-block-start: space(24);
+    margin-inline-start: auto;
+
+    // Keep the floating link legible over the content behind it.
+    border: var(--bw-sm) solid currentcolor;
+    color: CanvasText;
+    text-decoration: none;
+    color-scheme: var(--clr-scheme);
+    background-color: Canvas;
+
+    @supports (container-type: scroll-state) {
+      position: sticky;
+      z-index: 1;
+      inset-block-end: var(--back-to-top-inset-block-end, #{space(16)});
+
+      // CSS preserves the focused link until the reader moves on.
+      &:not(:focus) {
+        visibility: hidden;
+        opacity: 0;
+      }
+
+      @container scroll-state(scrollable: top) {
+        &:not(:focus) {
+          visibility: visible;
+          opacity: 1;
+        }
+      }
+    }
+
+    &[data-back-to-top-visible] {
+      position: sticky;
+      z-index: 1;
+      inset-block-end: var(--back-to-top-inset-block-end, #{space(16)});
+    }
+
+    &[data-back-to-top-visible='false']:not(:focus) {
+      visibility: hidden;
+      opacity: 0;
+    }
+  }
+
+  .back-to-top__badge {
+    display: grid;
+    place-items: center;
+  }
+
+  .back-to-top__arrow {
+    inline-size: space(24);
+    block-size: space(24);
+    fill: currentcolor;
+  }
+
+  .back-to-top__label {
+    pointer-events: none;
+
+    // Keep the label on the link's hover surface and in its accessible name.
+    position: absolute;
+    inset-block-start: 50%;
+    inset-inline-end: calc(100% - space(4));
+    translate: 0 -50%;
+    inline-size: max-content;
+    max-inline-size: calc(100vi - space(64));
+    padding: 1px 2px;
+    border: var(--bw-sm) solid currentcolor;
+    color: CanvasText;
+    overflow-wrap: anywhere;
+    opacity: 0;
+    background-color: Canvas;
+
+    .back-to-top:where(:hover, :focus):not([data-back-to-top-label-dismissed])
+      & {
+      pointer-events: auto;
+      opacity: 1;
+    }
+  }
+
+  // A page-top observation point in engines without scroll-state queries.
+  .back-to-top__sentinel {
+    position: absolute;
+    inset-block-start: 0;
+    inset-inline-start: 0;
+    inline-size: 1px;
+    block-size: 1px;
+  }
+}

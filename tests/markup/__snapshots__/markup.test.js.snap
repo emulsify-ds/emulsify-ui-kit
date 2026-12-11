@@ -6250,7 +6250,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
         id="token-reference-status"
         role="status"
       >
-        310 tokens
+        318 tokens
       </p>
       <ul
         class="sb-token-grid"
@@ -13979,6 +13979,238 @@ exports[`Base/Token Reference TokenReference 1`] = `
           </code>
           <p>
             Used by audio-player.
+          </p>
+        </li>
+        <li
+          class="sb-token-card"
+          data-token-keywords="--back-to-top-background-color hook adjusts the back to top background color. back-to-top"
+        >
+          <button
+            aria-label="Copy --back-to-top-background-color"
+            class="js-copy-trigger sb-copy-trigger"
+            data-usage="var(--back-to-top-background-color)"
+            type="button"
+          >
+            <code
+              class="sb-custom-property-name"
+            >
+              --back-to-top-background-color
+            </code>
+          </button>
+          <strong>
+            Hook
+          </strong>
+          <p>
+            Adjusts the back to top background color.
+          </p>
+          <code>
+            var(--clr-layer)
+          </code>
+          <p>
+            Used by back-to-top.
+          </p>
+        </li>
+        <li
+          class="sb-token-card"
+          data-token-keywords="--back-to-top-background-color-hover hook adjusts the back to top background color hover. back-to-top"
+        >
+          <button
+            aria-label="Copy --back-to-top-background-color-hover"
+            class="js-copy-trigger sb-copy-trigger"
+            data-usage="var(--back-to-top-background-color-hover)"
+            type="button"
+          >
+            <code
+              class="sb-custom-property-name"
+            >
+              --back-to-top-background-color-hover
+            </code>
+          </button>
+          <strong>
+            Hook
+          </strong>
+          <p>
+            Adjusts the back to top background color hover.
+          </p>
+          <code>
+            var(--clr-layer-2)
+          </code>
+          <p>
+            Used by back-to-top.
+          </p>
+        </li>
+        <li
+          class="sb-token-card"
+          data-token-keywords="--back-to-top-border-color hook adjusts the back to top border color. back-to-top"
+        >
+          <button
+            aria-label="Copy --back-to-top-border-color"
+            class="js-copy-trigger sb-copy-trigger"
+            data-usage="var(--back-to-top-border-color)"
+            type="button"
+          >
+            <code
+              class="sb-custom-property-name"
+            >
+              --back-to-top-border-color
+            </code>
+          </button>
+          <strong>
+            Hook
+          </strong>
+          <p>
+            Adjusts the back to top border color.
+          </p>
+          <code>
+            var(--clr-border)
+          </code>
+          <p>
+            Used by back-to-top.
+          </p>
+        </li>
+        <li
+          class="sb-token-card"
+          data-token-keywords="--back-to-top-border-color-hover hook adjusts the back to top border color hover. back-to-top"
+        >
+          <button
+            aria-label="Copy --back-to-top-border-color-hover"
+            class="js-copy-trigger sb-copy-trigger"
+            data-usage="var(--back-to-top-border-color-hover)"
+            type="button"
+          >
+            <code
+              class="sb-custom-property-name"
+            >
+              --back-to-top-border-color-hover
+            </code>
+          </button>
+          <strong>
+            Hook
+          </strong>
+          <p>
+            Adjusts the back to top border color hover.
+          </p>
+          <code>
+            var(--clr-link)
+          </code>
+          <p>
+            Used by back-to-top.
+          </p>
+        </li>
+        <li
+          class="sb-token-card"
+          data-token-keywords="--back-to-top-border-radius hook adjusts the back to top border radius. back-to-top"
+        >
+          <button
+            aria-label="Copy --back-to-top-border-radius"
+            class="js-copy-trigger sb-copy-trigger"
+            data-usage="var(--back-to-top-border-radius)"
+            type="button"
+          >
+            <code
+              class="sb-custom-property-name"
+            >
+              --back-to-top-border-radius
+            </code>
+          </button>
+          <strong>
+            Hook
+          </strong>
+          <p>
+            Adjusts the back to top border radius.
+          </p>
+          <code>
+            50%
+          </code>
+          <p>
+            Used by back-to-top.
+          </p>
+        </li>
+        <li
+          class="sb-token-card"
+          data-token-keywords="--back-to-top-color hook adjusts the back to top color. back-to-top"
+        >
+          <button
+            aria-label="Copy --back-to-top-color"
+            class="js-copy-trigger sb-copy-trigger"
+            data-usage="var(--back-to-top-color)"
+            type="button"
+          >
+            <code
+              class="sb-custom-property-name"
+            >
+              --back-to-top-color
+            </code>
+          </button>
+          <strong>
+            Hook
+          </strong>
+          <p>
+            Adjusts the back to top color.
+          </p>
+          <code>
+            var(--clr-link)
+          </code>
+          <p>
+            Used by back-to-top.
+          </p>
+        </li>
+        <li
+          class="sb-token-card"
+          data-token-keywords="--back-to-top-color-hover hook adjusts the back to top color hover. back-to-top"
+        >
+          <button
+            aria-label="Copy --back-to-top-color-hover"
+            class="js-copy-trigger sb-copy-trigger"
+            data-usage="var(--back-to-top-color-hover)"
+            type="button"
+          >
+            <code
+              class="sb-custom-property-name"
+            >
+              --back-to-top-color-hover
+            </code>
+          </button>
+          <strong>
+            Hook
+          </strong>
+          <p>
+            Adjusts the back to top color hover.
+          </p>
+          <code>
+            var(--clr-link-hover)
+          </code>
+          <p>
+            Used by back-to-top.
+          </p>
+        </li>
+        <li
+          class="sb-token-card"
+          data-token-keywords="--back-to-top-inset-block-end hook adjusts the back to top inset block end. back-to-top"
+        >
+          <button
+            aria-label="Copy --back-to-top-inset-block-end"
+            class="js-copy-trigger sb-copy-trigger"
+            data-usage="var(--back-to-top-inset-block-end)"
+            type="button"
+          >
+            <code
+              class="sb-custom-property-name"
+            >
+              --back-to-top-inset-block-end
+            </code>
+          </button>
+          <strong>
+            Hook
+          </strong>
+          <p>
+            Adjusts the back to top inset block end.
+          </p>
+          <code>
+            #{space(16)}
+          </code>
+          <p>
+            Used by back-to-top.
           </p>
         </li>
         <li

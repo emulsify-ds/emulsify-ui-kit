@@ -1395,7 +1395,26 @@
             "false"
           ]
         },
-        "customProperties": {},
+        "customProperties": {
+          "--back-to-top-background-color": "var(--clr-layer)",
+          "--back-to-top-background-color-hover": "var(--clr-layer-2)",
+          "--back-to-top-border-color": "var(--clr-border)",
+          "--back-to-top-border-color-hover": "var(--clr-link)",
+          "--back-to-top-border-radius": "50%",
+          "--back-to-top-color": "var(--clr-link)",
+          "--back-to-top-color-hover": "var(--clr-link-hover)",
+          "--back-to-top-inset-block-end": "#{space(16)}"
+        },
+        "customPropertyLayers": {
+          "--back-to-top-background-color": "skin",
+          "--back-to-top-background-color-hover": "skin",
+          "--back-to-top-border-color": "skin",
+          "--back-to-top-border-color-hover": "skin",
+          "--back-to-top-border-radius": "skin",
+          "--back-to-top-color": "skin",
+          "--back-to-top-color-hover": "skin",
+          "--back-to-top-inset-block-end": "structure"
+        },
         "hooks": [
           "js-back-to-top"
         ],
