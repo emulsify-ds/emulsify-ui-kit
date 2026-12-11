@@ -6250,7 +6250,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
         id="token-reference-status"
         role="status"
       >
-        367 tokens
+        369 tokens
       </p>
       <ul
         class="sb-token-grid"
@@ -16035,6 +16035,73 @@ exports[`Base/Token Reference TokenReference 1`] = `
           </code>
           <p>
             Used by heading.
+          </p>
+        </li>
+        <li
+          class="sb-token-card"
+          data-token-keywords="--hero-color hook adjusts the hero color. hero"
+        >
+          <button
+            aria-label="Copy --hero-color"
+            class="js-copy-trigger sb-copy-trigger"
+            data-usage="var(--hero-color)"
+            type="button"
+          >
+            <code
+              class="sb-custom-property-name"
+            >
+              --hero-color
+            </code>
+          </button>
+          <strong>
+            Hook
+          </strong>
+          <p>
+            Adjusts the hero color.
+          </p>
+          <code>
+            var(--clr-body)
+          </code>
+          <p>
+            Used by hero.
+          </p>
+        </li>
+        <li
+          class="sb-token-card"
+          data-token-keywords="--hero-gap hook adjusts the hero gap. hero"
+        >
+          <button
+            aria-label="Copy --hero-gap"
+            class="js-copy-trigger sb-copy-trigger"
+            data-usage="var(--hero-gap)"
+            type="button"
+          >
+            <code
+              class="sb-custom-property-name"
+            >
+              --hero-gap
+            </code>
+          </button>
+          <strong>
+            Hook
+          </strong>
+          <p>
+            Adjusts the hero gap.
+          </p>
+          <ul>
+            <li>
+              <code>
+                #{space(32)}
+              </code>
+            </li>
+            <li>
+              <code>
+                #{space(48)}
+              </code>
+            </li>
+          </ul>
+          <p>
+            Used by hero.
           </p>
         </li>
         <li

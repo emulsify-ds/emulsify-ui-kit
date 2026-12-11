@@ -45,7 +45,8 @@
     "social",
     "header",
     "footer",
-    "page-title"
+    "page-title",
+    "hero"
   ],
   "legacyHooks": {
     "--accordion-rule-color": "Names the rule between accordion items rather than a single border property.",

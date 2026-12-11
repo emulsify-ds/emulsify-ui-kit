@@ -108,6 +108,8 @@ Map the post title and featured image to props. Use the media slot when another 
 
 Pass the shared Container width, spacing, and theme props. The copy and controls use inherited theme roles.
 
+Structure keeps the responsive media placement and the background video’s reachable pause control.
+
 ${componentStyling('hero')}
 
 ## Changes from 1.x

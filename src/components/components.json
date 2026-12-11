@@ -6379,7 +6379,17 @@
             "video"
           ]
         },
-        "customProperties": {},
+        "customProperties": {
+          "--hero-color": "var(--clr-body)",
+          "--hero-gap": [
+            "#{space(32)}",
+            "#{space(48)}"
+          ]
+        },
+        "customPropertyLayers": {
+          "--hero-color": "skin",
+          "--hero-gap": "skin"
+        },
         "hooks": [],
         "sharedClasses": []
       }
