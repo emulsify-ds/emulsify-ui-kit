@@ -11096,8 +11096,16 @@
           ]
         },
         "customProperties": {
-          "--slider-gap": "#{space(40)}",
+          "--slider-border-radius-control": "var(--r-sm)",
+          "--slider-color-pager-dot": "var(--clr-link)",
+          "--slider-gap": "var(--local-slider-gap, 1rem)",
           "--slider-viewport-background": "var(--clr-background)"
+        },
+        "customPropertyLayers": {
+          "--slider-border-radius-control": "skin",
+          "--slider-color-pager-dot": "skin",
+          "--slider-gap": "structure",
+          "--slider-viewport-background": "skin"
         },
         "hooks": [
           "js-slider",

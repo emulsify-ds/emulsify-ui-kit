@@ -6250,7 +6250,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
         id="token-reference-status"
         role="status"
       >
-        308 tokens
+        310 tokens
       </p>
       <ul
         class="sb-token-grid"
@@ -16361,6 +16361,64 @@ exports[`Base/Token Reference TokenReference 1`] = `
         </li>
         <li
           class="sb-token-card"
+          data-token-keywords="--slider-border-radius-control hook adjusts the slider border radius control. slider"
+        >
+          <button
+            aria-label="Copy --slider-border-radius-control"
+            class="js-copy-trigger sb-copy-trigger"
+            data-usage="var(--slider-border-radius-control)"
+            type="button"
+          >
+            <code
+              class="sb-custom-property-name"
+            >
+              --slider-border-radius-control
+            </code>
+          </button>
+          <strong>
+            Hook
+          </strong>
+          <p>
+            Adjusts the slider border radius control.
+          </p>
+          <code>
+            var(--r-sm)
+          </code>
+          <p>
+            Used by slider.
+          </p>
+        </li>
+        <li
+          class="sb-token-card"
+          data-token-keywords="--slider-color-pager-dot hook adjusts the slider color pager dot. slider"
+        >
+          <button
+            aria-label="Copy --slider-color-pager-dot"
+            class="js-copy-trigger sb-copy-trigger"
+            data-usage="var(--slider-color-pager-dot)"
+            type="button"
+          >
+            <code
+              class="sb-custom-property-name"
+            >
+              --slider-color-pager-dot
+            </code>
+          </button>
+          <strong>
+            Hook
+          </strong>
+          <p>
+            Adjusts the slider color pager dot.
+          </p>
+          <code>
+            var(--clr-link)
+          </code>
+          <p>
+            Used by slider.
+          </p>
+        </li>
+        <li
+          class="sb-token-card"
           data-token-keywords="--slider-gap hook adjusts the slider gap. slider"
         >
           <button
@@ -16382,7 +16440,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
             Adjusts the slider gap.
           </p>
           <code>
-            #{space(40)}
+            var(--local-slider-gap, 1rem)
           </code>
           <p>
             Used by slider.

@@ -118,7 +118,9 @@ Enqueue the built \`slider.js\` with \`wp_enqueue_script()\` after the Emulsify 
 
 ## Theming
 
-Use the Container props to set width, theme, and section spacing. Set \`--slider-gap\` to adjust the spacing between slides. The scrolling viewport uses the theme background role. Set \`--slider-viewport-background\` to match a surrounding surface when the Slider sits on a different background. Controls and pager indicators use the active theme's roles. Style media, teasers, and other slide contents through their own styling APIs.
+Use the Container props to set width, theme, and section spacing. Set \`--slider-gap\` to adjust the spacing between slides. The scrolling viewport uses the theme background role. Set \`--slider-viewport-background\` to match a surrounding surface when the Slider sits on a different background. Set \`--slider-border-radius-control\` for the arrow and playback buttons and \`--slider-color-pager-dot\` for the markers. Style media, teasers, and other slide contents through their own styling APIs.
+
+Structure keeps the snap track, control placement and minimum target sizes, and the current slide indicator working without the Emulsify skin.
 
 ${componentStyling('slider')}
 
