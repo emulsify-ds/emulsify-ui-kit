@@ -138,7 +138,9 @@ Supply the notice title and message from a published post or block. Resolve sche
 
 ## Theming
 
-Normal uses the active theme's background when \`announcement__show_background\` is enabled. Important paints a warning tint and adds a stripe. Scope \`--announcement-background\` to the section to override either painted surface. The Normal and Important icon tiles use \`--announcement-accent\` and \`--announcement-icon-color\`. Emergency uses \`--clr-error\` for its surface and \`--clr-on-error\` for text and icons. Verify text, icon, and focus contrast when overriding colors. Keep the fixed icon shapes and descriptive labels.
+Normal uses the active theme's background when \`announcement__show_background\` is enabled. Important paints a warning tint and adds a stripe. Scope \`--announcement-background\` to the section to override either painted surface. The Normal and Important icon tiles use \`--announcement-accent\` and \`--announcement-icon-color\`. Emergency uses \`--clr-error\` for its surface and \`--clr-on-error\` for text and icons. Use \`--announcement-border-color\` for the Normal and Important divider. Verify text, icon, and focus contrast when overriding colors. Keep the fixed icon shapes and descriptive labels.
+
+Structure keeps the type label and icon in the reading flow, the actions apart, and the dismiss button reachable by keyboard.
 
 Container merges \`announcement\` with the values in \`announcement__container__modifiers\`. The outer section carries \`.js-announcement\`, \`data-announcement-type\`, and \`data-announcement-dismissible="true"\` when dismissal is enabled. The close button carries \`.js-announcement__dismiss\`. Keep styling on the Container modifier or the inner Announcement BEM classes.
 

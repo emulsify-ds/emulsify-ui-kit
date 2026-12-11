@@ -669,15 +669,25 @@
           ]
         },
         "customProperties": {
-          "--announcement-accent": "var(--clr-link)",
+          "--announcement-accent": [
+            "var(--clr-link)",
+            "var(--local-announcement-accent, var(--clr-warning))"
+          ],
           "--announcement-background": [
-            "color-mix(in srgb, var(--announcement-accent) 8%, var(--clr-background))",
+            "color-mix(in srgb, var(--announcement-accent, var(--local-announcement-accent, var(--clr-warning))) 8%, var(--clr-background))",
             "var(--clr-background)"
           ],
+          "--announcement-border-color": "var(--clr-border)",
           "--announcement-icon-color": [
             "var(--clr-background)",
             "var(--clr-body)"
           ]
+        },
+        "customPropertyLayers": {
+          "--announcement-accent": "skin",
+          "--announcement-background": "skin",
+          "--announcement-border-color": "skin",
+          "--announcement-icon-color": "skin"
         },
         "hooks": [
           "js-announcement",

@@ -1,0 +1,105 @@
+// emulsify-skin: The Emulsify UI Kit design for Announcement. npm run skin:remove replaces this file with an empty one.
+
+@use '../../base' as *;
+
+@include skin {
+  .container.container--announcement[data-announcement-type] {
+    border-block-end: var(--bw-sm) solid
+      var(--announcement-border-color, var(--clr-border));
+
+    &[data-component-bg='true'][data-announcement-type='normal'] {
+      color-scheme: var(--clr-scheme);
+      background-color: var(--announcement-background, var(--clr-background));
+    }
+
+    &[data-announcement-type='important'] {
+      @include status-accent('warning', '--local-announcement-accent');
+
+      border-block-start: var(--bw-lg) solid
+        var(
+          --announcement-accent,
+          var(--local-announcement-accent, var(--clr-warning))
+        );
+      color-scheme: var(--clr-scheme);
+      background-color: var(
+        --announcement-background,
+        color-mix(
+          in srgb,
+          var(
+              --announcement-accent,
+              var(--local-announcement-accent, var(--clr-warning))
+            )
+            8%,
+          var(--clr-background)
+        )
+      );
+
+      .announcement__icon-tile {
+        color: var(--announcement-icon-color, var(--clr-body));
+        background-color: color-mix(
+          in srgb,
+          var(
+              --announcement-accent,
+              var(--local-announcement-accent, var(--clr-warning))
+            )
+            20%,
+          var(--clr-background)
+        );
+      }
+    }
+
+    &[data-announcement-type='emergency'] {
+      --clr-body: var(--clr-on-error);
+      --clr-heading: var(--clr-on-error);
+      --clr-link: var(--clr-on-error);
+      --clr-link-hover: var(--clr-on-error);
+      --clr-focus: var(--clr-on-error);
+
+      border-block-end-color: var(--clr-on-error);
+      color: var(--clr-on-error);
+      color-scheme: var(--clr-scheme);
+      background-color: var(--clr-error);
+
+      .announcement__icon-tile {
+        border: var(--bw-sm) solid currentcolor;
+        color: var(--clr-on-error);
+        background-color: transparent;
+      }
+
+      .cta[data-cta-variant='primary'] {
+        --cta-color: var(--clr-error);
+        --cta-background-color: var(--clr-on-error);
+        --cta-color-hover: var(--clr-on-error);
+        --cta-background-color-hover: var(--clr-error);
+
+        border-color: var(--clr-on-error);
+      }
+
+      .cta[data-cta-variant='secondary'] {
+        --cta-color: var(--clr-on-error);
+        --cta-color-hover: var(--clr-error);
+        --cta-background-color-hover: var(--clr-on-error);
+      }
+    }
+  }
+
+  .announcement__icon-tile {
+    border-radius: 50%;
+    color: var(--announcement-icon-color, var(--clr-background));
+    background-color: var(--announcement-accent, var(--clr-link));
+  }
+
+  .announcement__text {
+    gap: space(8);
+  }
+
+  .announcement__type-label {
+    font-size: font-size('caption');
+    font-weight: font-weight('primary-bold');
+    color: var(--clr-body);
+  }
+
+  .announcement__close > .cta {
+    gap: 0;
+  }
+}

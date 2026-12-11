@@ -6250,7 +6250,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
         id="token-reference-status"
         role="status"
       >
-        281 tokens
+        282 tokens
       </p>
       <ul
         class="sb-token-grid"
@@ -7513,7 +7513,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
         </li>
         <li
           class="sb-token-card"
-          data-token-keywords="--pal-warning palette sets the warning palette color. banner forms tags"
+          data-token-keywords="--pal-warning palette sets the warning palette color. announcement banner forms tags"
         >
           <button
             aria-label="Copy --pal-warning"
@@ -7537,7 +7537,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
             #f6c40f
           </code>
           <p>
-            Used by banner, forms, tags.
+            Used by announcement, banner, forms, tags.
           </p>
         </li>
         <li
@@ -12439,7 +12439,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
         </li>
         <li
           class="sb-token-card"
-          data-token-keywords="--clr-warning role sets the warning color in the active theme variation. forms tags"
+          data-token-keywords="--clr-warning role sets the warning color in the active theme variation. announcement forms tags"
         >
           <button
             aria-label="Copy --clr-warning"
@@ -12522,7 +12522,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
             </dd>
           </dl>
           <p>
-            Used by forms, tags.
+            Used by announcement, forms, tags.
           </p>
         </li>
         <li
@@ -13628,9 +13628,18 @@ exports[`Base/Token Reference TokenReference 1`] = `
           <p>
             Adjusts the announcement accent.
           </p>
-          <code>
-            var(--clr-link)
-          </code>
+          <ul>
+            <li>
+              <code>
+                var(--clr-link)
+              </code>
+            </li>
+            <li>
+              <code>
+                var(--local-announcement-accent, var(--clr-warning))
+              </code>
+            </li>
+          </ul>
           <p>
             Used by announcement.
           </p>
@@ -13660,7 +13669,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
           <ul>
             <li>
               <code>
-                color-mix(in srgb, var(--announcement-accent) 8%, var(--clr-background))
+                color-mix(in srgb, var(--announcement-accent, var(--local-announcement-accent, var(--clr-warning))) 8%, var(--clr-background))
               </code>
             </li>
             <li>
@@ -13669,6 +13678,35 @@ exports[`Base/Token Reference TokenReference 1`] = `
               </code>
             </li>
           </ul>
+          <p>
+            Used by announcement.
+          </p>
+        </li>
+        <li
+          class="sb-token-card"
+          data-token-keywords="--announcement-border-color hook adjusts the announcement border color. announcement"
+        >
+          <button
+            aria-label="Copy --announcement-border-color"
+            class="js-copy-trigger sb-copy-trigger"
+            data-usage="var(--announcement-border-color)"
+            type="button"
+          >
+            <code
+              class="sb-custom-property-name"
+            >
+              --announcement-border-color
+            </code>
+          </button>
+          <strong>
+            Hook
+          </strong>
+          <p>
+            Adjusts the announcement border color.
+          </p>
+          <code>
+            var(--clr-border)
+          </code>
           <p>
             Used by announcement.
           </p>

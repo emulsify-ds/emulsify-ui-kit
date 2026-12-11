@@ -16,7 +16,8 @@
     "logo",
     "text-with-media",
     "callout",
-    "banner"
+    "banner",
+    "announcement"
   ],
   "legacyHooks": {
     "--accordion-rule-color": "Names the rule between accordion items rather than a single border property.",
@@ -39,6 +40,8 @@
     "--callout-radius": "Public radius override for the Callout surface.",
     "--banner-media-position": "Public crop position for Banner media.",
     "--banner-media-radius": "Public corner radius for Color Block media.",
-    "--banner-panel-background": "Public background override for the copy panel."
+    "--banner-panel-background": "Public background override for the copy panel.",
+    "--announcement-accent": "Public status accent used for the message stripe and related accents.",
+    "--announcement-icon-color": "Public foreground override for the status icon."
   }
 }
