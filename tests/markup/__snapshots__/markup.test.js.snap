@@ -15163,7 +15163,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
             Adjusts the icon size.
           </p>
           <code>
-            #{space(24)}
+            var(--local-icon-size, 1em)
           </code>
           <p>
             Used by accordion, icon, main.

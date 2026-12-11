@@ -6398,7 +6398,10 @@
         "modifiers": [],
         "dataAttributes": {},
         "customProperties": {
-          "--icon-size": "#{space(24)}"
+          "--icon-size": "var(--local-icon-size, 1em)"
+        },
+        "customPropertyLayers": {
+          "--icon-size": "structure"
         },
         "hooks": [],
         "sharedClasses": []
