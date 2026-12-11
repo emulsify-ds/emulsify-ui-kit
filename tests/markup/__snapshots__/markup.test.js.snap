@@ -6250,7 +6250,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
         id="token-reference-status"
         role="status"
       >
-        276 tokens
+        293 tokens
       </p>
       <ul
         class="sb-token-grid"
@@ -7513,7 +7513,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
         </li>
         <li
           class="sb-token-card"
-          data-token-keywords="--pal-warning palette sets the warning palette color. banner forms tags"
+          data-token-keywords="--pal-warning palette sets the warning palette color. announcement banner forms tags"
         >
           <button
             aria-label="Copy --pal-warning"
@@ -7537,7 +7537,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
             #f6c40f
           </code>
           <p>
-            Used by banner, forms, tags.
+            Used by announcement, banner, forms, tags.
           </p>
         </li>
         <li
@@ -8536,7 +8536,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
         </li>
         <li
           class="sb-token-card"
-          data-token-keywords="--space-4 role sets the 4 step of the spacing scale. accordion audio-player back-to-top banner base code detail-list disclosure error-summary footer form-input forms jump-menu language link-group list main offcanvas pager process-list pull-quote resource-list search section slider stats-group status summary-box tabs tags teaser text video"
+          data-token-keywords="--space-4 role sets the 4 step of the spacing scale. accordion audio-player back-to-top banner base callout code detail-list disclosure error-summary footer form-input forms jump-menu language link-group list main offcanvas pager process-list pull-quote resource-list search section slider stats-group status summary-box tabs tags teaser text video"
         >
           <button
             aria-label="Copy --space-4"
@@ -8560,7 +8560,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
             0.25rem
           </code>
           <p>
-            Used by accordion, audio-player, back-to-top, banner, base, code, detail-list, disclosure, error-summary, footer, form-input, forms, jump-menu, language, link-group, list, main, offcanvas, pager, process-list, pull-quote, resource-list, search, section, slider, stats-group, status, summary-box, tabs, tags, teaser, text, video.
+            Used by accordion, audio-player, back-to-top, banner, base, callout, code, detail-list, disclosure, error-summary, footer, form-input, forms, jump-menu, language, link-group, list, main, offcanvas, pager, process-list, pull-quote, resource-list, search, section, slider, stats-group, status, summary-box, tabs, tags, teaser, text, video.
           </p>
         </li>
         <li
@@ -12439,7 +12439,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
         </li>
         <li
           class="sb-token-card"
-          data-token-keywords="--clr-warning role sets the warning color in the active theme variation. forms tags"
+          data-token-keywords="--clr-warning role sets the warning color in the active theme variation. announcement forms tags"
         >
           <button
             aria-label="Copy --clr-warning"
@@ -12522,7 +12522,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
             </dd>
           </dl>
           <p>
-            Used by forms, tags.
+            Used by announcement, forms, tags.
           </p>
         </li>
         <li
@@ -13628,9 +13628,18 @@ exports[`Base/Token Reference TokenReference 1`] = `
           <p>
             Adjusts the announcement accent.
           </p>
-          <code>
-            var(--clr-link)
-          </code>
+          <ul>
+            <li>
+              <code>
+                var(--clr-link)
+              </code>
+            </li>
+            <li>
+              <code>
+                var(--local-announcement-accent, var(--clr-warning))
+              </code>
+            </li>
+          </ul>
           <p>
             Used by announcement.
           </p>
@@ -13660,7 +13669,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
           <ul>
             <li>
               <code>
-                color-mix(in srgb, var(--announcement-accent) 8%, var(--clr-background))
+                color-mix(in srgb, var(--announcement-accent, var(--local-announcement-accent, var(--clr-warning))) 8%, var(--clr-background))
               </code>
             </li>
             <li>
@@ -13669,6 +13678,35 @@ exports[`Base/Token Reference TokenReference 1`] = `
               </code>
             </li>
           </ul>
+          <p>
+            Used by announcement.
+          </p>
+        </li>
+        <li
+          class="sb-token-card"
+          data-token-keywords="--announcement-border-color hook adjusts the announcement border color. announcement"
+        >
+          <button
+            aria-label="Copy --announcement-border-color"
+            class="js-copy-trigger sb-copy-trigger"
+            data-usage="var(--announcement-border-color)"
+            type="button"
+          >
+            <code
+              class="sb-custom-property-name"
+            >
+              --announcement-border-color
+            </code>
+          </button>
+          <strong>
+            Hook
+          </strong>
+          <p>
+            Adjusts the announcement border color.
+          </p>
+          <code>
+            var(--clr-border)
+          </code>
           <p>
             Used by announcement.
           </p>
@@ -13764,6 +13802,35 @@ exports[`Base/Token Reference TokenReference 1`] = `
           </p>
           <code>
             var(--clr-border)
+          </code>
+          <p>
+            Used by aside.
+          </p>
+        </li>
+        <li
+          class="sb-token-card"
+          data-token-keywords="--aside-border-radius hook adjusts the aside border radius. aside"
+        >
+          <button
+            aria-label="Copy --aside-border-radius"
+            class="js-copy-trigger sb-copy-trigger"
+            data-usage="var(--aside-border-radius)"
+            type="button"
+          >
+            <code
+              class="sb-custom-property-name"
+            >
+              --aside-border-radius
+            </code>
+          </button>
+          <strong>
+            Hook
+          </strong>
+          <p>
+            Adjusts the aside border radius.
+          </p>
+          <code>
+            var(--r-md)
           </code>
           <p>
             Used by aside.
@@ -14003,6 +14070,44 @@ exports[`Base/Token Reference TokenReference 1`] = `
         </li>
         <li
           class="sb-token-card"
+          data-token-keywords="--banner-padding hook adjusts the banner padding. banner"
+        >
+          <button
+            aria-label="Copy --banner-padding"
+            class="js-copy-trigger sb-copy-trigger"
+            data-usage="var(--banner-padding)"
+            type="button"
+          >
+            <code
+              class="sb-custom-property-name"
+            >
+              --banner-padding
+            </code>
+          </button>
+          <strong>
+            Hook
+          </strong>
+          <p>
+            Adjusts the banner padding.
+          </p>
+          <ul>
+            <li>
+              <code>
+                #{space(32)} #{space(12)}
+              </code>
+            </li>
+            <li>
+              <code>
+                #{space(32)} #{space(40)}
+              </code>
+            </li>
+          </ul>
+          <p>
+            Used by banner.
+          </p>
+        </li>
+        <li
+          class="sb-token-card"
           data-token-keywords="--banner-panel-background hook adjusts the banner panel background. banner"
         >
           <button
@@ -14113,6 +14218,73 @@ exports[`Base/Token Reference TokenReference 1`] = `
           <code>
             var(--clr-layer)
           </code>
+          <p>
+            Used by callout.
+          </p>
+        </li>
+        <li
+          class="sb-token-card"
+          data-token-keywords="--callout-gap hook adjusts the callout gap. callout"
+        >
+          <button
+            aria-label="Copy --callout-gap"
+            class="js-copy-trigger sb-copy-trigger"
+            data-usage="var(--callout-gap)"
+            type="button"
+          >
+            <code
+              class="sb-custom-property-name"
+            >
+              --callout-gap
+            </code>
+          </button>
+          <strong>
+            Hook
+          </strong>
+          <p>
+            Adjusts the callout gap.
+          </p>
+          <code>
+            #{space(24)}
+          </code>
+          <p>
+            Used by callout.
+          </p>
+        </li>
+        <li
+          class="sb-token-card"
+          data-token-keywords="--callout-padding hook adjusts the callout padding. callout"
+        >
+          <button
+            aria-label="Copy --callout-padding"
+            class="js-copy-trigger sb-copy-trigger"
+            data-usage="var(--callout-padding)"
+            type="button"
+          >
+            <code
+              class="sb-custom-property-name"
+            >
+              --callout-padding
+            </code>
+          </button>
+          <strong>
+            Hook
+          </strong>
+          <p>
+            Adjusts the callout padding.
+          </p>
+          <ul>
+            <li>
+              <code>
+                #{space(24)}
+              </code>
+            </li>
+            <li>
+              <code>
+                #{space(40)}
+              </code>
+            </li>
+          </ul>
           <p>
             Used by callout.
           </p>
@@ -14455,7 +14627,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
             </li>
             <li>
               <code>
-                var(--clr-texture)
+                var(--local-container-texture-color, var(--clr-texture))
               </code>
             </li>
           </ul>
@@ -15908,6 +16080,35 @@ exports[`Base/Token Reference TokenReference 1`] = `
         </li>
         <li
           class="sb-token-card"
+          data-token-keywords="--stats-group-padding hook adjusts the stats group padding. stats-group"
+        >
+          <button
+            aria-label="Copy --stats-group-padding"
+            class="js-copy-trigger sb-copy-trigger"
+            data-usage="var(--stats-group-padding)"
+            type="button"
+          >
+            <code
+              class="sb-custom-property-name"
+            >
+              --stats-group-padding
+            </code>
+          </button>
+          <strong>
+            Hook
+          </strong>
+          <p>
+            Adjusts the stats group padding.
+          </p>
+          <code>
+            #{space(24)}
+          </code>
+          <p>
+            Used by stats-group.
+          </p>
+        </li>
+        <li
+          class="sb-token-card"
           data-token-keywords="--status-background hook adjusts the status background. status"
         >
           <button
@@ -15930,6 +16131,122 @@ exports[`Base/Token Reference TokenReference 1`] = `
           </p>
           <code>
             color-mix(in srgb, var(--status-accent) 10%, var(--clr-background))
+          </code>
+          <p>
+            Used by status.
+          </p>
+        </li>
+        <li
+          class="sb-token-card"
+          data-token-keywords="--status-border-inline-start-color hook adjusts the status border inline start color. status"
+        >
+          <button
+            aria-label="Copy --status-border-inline-start-color"
+            class="js-copy-trigger sb-copy-trigger"
+            data-usage="var(--status-border-inline-start-color)"
+            type="button"
+          >
+            <code
+              class="sb-custom-property-name"
+            >
+              --status-border-inline-start-color
+            </code>
+          </button>
+          <strong>
+            Hook
+          </strong>
+          <p>
+            Adjusts the status border inline start color.
+          </p>
+          <code>
+            var(--status-accent)
+          </code>
+          <p>
+            Used by status.
+          </p>
+        </li>
+        <li
+          class="sb-token-card"
+          data-token-keywords="--status-border-radius hook adjusts the status border radius. status"
+        >
+          <button
+            aria-label="Copy --status-border-radius"
+            class="js-copy-trigger sb-copy-trigger"
+            data-usage="var(--status-border-radius)"
+            type="button"
+          >
+            <code
+              class="sb-custom-property-name"
+            >
+              --status-border-radius
+            </code>
+          </button>
+          <strong>
+            Hook
+          </strong>
+          <p>
+            Adjusts the status border radius.
+          </p>
+          <code>
+            var(--r-sm)
+          </code>
+          <p>
+            Used by status.
+          </p>
+        </li>
+        <li
+          class="sb-token-card"
+          data-token-keywords="--status-color hook adjusts the status color. status"
+        >
+          <button
+            aria-label="Copy --status-color"
+            class="js-copy-trigger sb-copy-trigger"
+            data-usage="var(--status-color)"
+            type="button"
+          >
+            <code
+              class="sb-custom-property-name"
+            >
+              --status-color
+            </code>
+          </button>
+          <strong>
+            Hook
+          </strong>
+          <p>
+            Adjusts the status color.
+          </p>
+          <code>
+            var(--clr-body)
+          </code>
+          <p>
+            Used by status.
+          </p>
+        </li>
+        <li
+          class="sb-token-card"
+          data-token-keywords="--status-padding hook adjusts the status padding. status"
+        >
+          <button
+            aria-label="Copy --status-padding"
+            class="js-copy-trigger sb-copy-trigger"
+            data-usage="var(--status-padding)"
+            type="button"
+          >
+            <code
+              class="sb-custom-property-name"
+            >
+              --status-padding
+            </code>
+          </button>
+          <strong>
+            Hook
+          </strong>
+          <p>
+            Adjusts the status padding.
+          </p>
+          <code>
+            #{space(16)}
           </code>
           <p>
             Used by status.
@@ -15988,6 +16305,35 @@ exports[`Base/Token Reference TokenReference 1`] = `
           </p>
           <code>
             var(--clr-link)
+          </code>
+          <p>
+            Used by summary-box.
+          </p>
+        </li>
+        <li
+          class="sb-token-card"
+          data-token-keywords="--summary-box-gap hook adjusts the summary box gap. summary-box"
+        >
+          <button
+            aria-label="Copy --summary-box-gap"
+            class="js-copy-trigger sb-copy-trigger"
+            data-usage="var(--summary-box-gap)"
+            type="button"
+          >
+            <code
+              class="sb-custom-property-name"
+            >
+              --summary-box-gap
+            </code>
+          </button>
+          <strong>
+            Hook
+          </strong>
+          <p>
+            Adjusts the summary box gap.
+          </p>
+          <code>
+            #{space(16)}
           </code>
           <p>
             Used by summary-box.
@@ -16140,6 +16486,35 @@ exports[`Base/Token Reference TokenReference 1`] = `
         </li>
         <li
           class="sb-token-card"
+          data-token-keywords="--tags-accent hook adjusts the tags accent. tags"
+        >
+          <button
+            aria-label="Copy --tags-accent"
+            class="js-copy-trigger sb-copy-trigger"
+            data-usage="var(--tags-accent)"
+            type="button"
+          >
+            <code
+              class="sb-custom-property-name"
+            >
+              --tags-accent
+            </code>
+          </button>
+          <strong>
+            Hook
+          </strong>
+          <p>
+            Adjusts the tags accent.
+          </p>
+          <code>
+            var(--local-tags-accent, var(--clr-background))
+          </code>
+          <p>
+            Used by tags.
+          </p>
+        </li>
+        <li
+          class="sb-token-card"
           data-token-keywords="--tags-background hook adjusts the tags background. tags"
         >
           <button
@@ -16161,7 +16536,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
             Adjusts the tags background.
           </p>
           <code>
-            color-mix(in srgb, var(--tags-accent, var(--clr-background)) 16%, var(--clr-background))
+            color-mix(in srgb, var(--tags-accent, var(--local-tags-accent, var(--clr-background))) 16%, var(--clr-background))
           </code>
           <p>
             Used by tags.
@@ -16198,6 +16573,35 @@ exports[`Base/Token Reference TokenReference 1`] = `
         </li>
         <li
           class="sb-token-card"
+          data-token-keywords="--tags-border-radius hook adjusts the tags border radius. tags"
+        >
+          <button
+            aria-label="Copy --tags-border-radius"
+            class="js-copy-trigger sb-copy-trigger"
+            data-usage="var(--tags-border-radius)"
+            type="button"
+          >
+            <code
+              class="sb-custom-property-name"
+            >
+              --tags-border-radius
+            </code>
+          </button>
+          <strong>
+            Hook
+          </strong>
+          <p>
+            Adjusts the tags border radius.
+          </p>
+          <code>
+            #{space(24)}
+          </code>
+          <p>
+            Used by tags.
+          </p>
+        </li>
+        <li
+          class="sb-token-card"
           data-token-keywords="--tags-foreground hook adjusts the tags foreground. tags"
         >
           <button
@@ -16220,6 +16624,64 @@ exports[`Base/Token Reference TokenReference 1`] = `
           </p>
           <code>
             var(--clr-body)
+          </code>
+          <p>
+            Used by tags.
+          </p>
+        </li>
+        <li
+          class="sb-token-card"
+          data-token-keywords="--tags-gap hook adjusts the tags gap. tags"
+        >
+          <button
+            aria-label="Copy --tags-gap"
+            class="js-copy-trigger sb-copy-trigger"
+            data-usage="var(--tags-gap)"
+            type="button"
+          >
+            <code
+              class="sb-custom-property-name"
+            >
+              --tags-gap
+            </code>
+          </button>
+          <strong>
+            Hook
+          </strong>
+          <p>
+            Adjusts the tags gap.
+          </p>
+          <code>
+            #{space(8)} #{space(12)}
+          </code>
+          <p>
+            Used by tags.
+          </p>
+        </li>
+        <li
+          class="sb-token-card"
+          data-token-keywords="--tags-padding hook adjusts the tags padding. tags"
+        >
+          <button
+            aria-label="Copy --tags-padding"
+            class="js-copy-trigger sb-copy-trigger"
+            data-usage="var(--tags-padding)"
+            type="button"
+          >
+            <code
+              class="sb-custom-property-name"
+            >
+              --tags-padding
+            </code>
+          </button>
+          <strong>
+            Hook
+          </strong>
+          <p>
+            Adjusts the tags padding.
+          </p>
+          <code>
+            #{space(4)} #{space(12)}
           </code>
           <p>
             Used by tags.
@@ -16601,6 +17063,83 @@ exports[`Base/Token Reference TokenReference 1`] = `
           </ul>
           <p>
             Used by teaser.
+          </p>
+        </li>
+        <li
+          class="sb-token-card"
+          data-token-keywords="--text-with-media-gap-actions hook adjusts the text with media gap actions. text-with-media"
+        >
+          <button
+            aria-label="Copy --text-with-media-gap-actions"
+            class="js-copy-trigger sb-copy-trigger"
+            data-usage="var(--text-with-media-gap-actions)"
+            type="button"
+          >
+            <code
+              class="sb-custom-property-name"
+            >
+              --text-with-media-gap-actions
+            </code>
+          </button>
+          <strong>
+            Hook
+          </strong>
+          <p>
+            Adjusts the text with media gap actions.
+          </p>
+          <code>
+            #{space(16)}
+          </code>
+          <p>
+            Used by text-with-media.
+          </p>
+        </li>
+        <li
+          class="sb-token-card"
+          data-token-keywords="--text-with-media-padding-spotlight hook adjusts the text with media padding spotlight. text-with-media"
+        >
+          <button
+            aria-label="Copy --text-with-media-padding-spotlight"
+            class="js-copy-trigger sb-copy-trigger"
+            data-usage="var(--text-with-media-padding-spotlight)"
+            type="button"
+          >
+            <code
+              class="sb-custom-property-name"
+            >
+              --text-with-media-padding-spotlight
+            </code>
+          </button>
+          <strong>
+            Hook
+          </strong>
+          <p>
+            Adjusts the text with media padding spotlight.
+          </p>
+          <ul>
+            <li>
+              <code>
+                #{space(16)}
+              </code>
+            </li>
+            <li>
+              <code>
+                #{space(32)}
+              </code>
+            </li>
+            <li>
+              <code>
+                #{space(48)}
+              </code>
+            </li>
+            <li>
+              <code>
+                #{space(64)}
+              </code>
+            </li>
+          </ul>
+          <p>
+            Used by text-with-media.
           </p>
         </li>
         <li

@@ -1,0 +1,49 @@
+@use '../../base' as *;
+
+@include structure {
+  .status {
+    @include focus;
+
+    display: grid;
+    gap: space(12);
+  }
+
+  .status__message {
+    display: flex;
+    flex-wrap: wrap;
+    gap: space(12);
+    align-items: flex-start;
+    justify-content: space-between;
+
+    &[hidden] {
+      display: none;
+    }
+  }
+
+  .status__content {
+    min-inline-size: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .status__label {
+    display: flex;
+    gap: space(8);
+    align-items: center;
+    margin-block: 0;
+  }
+
+  .status__icon {
+    flex: none;
+    inline-size: space(20);
+    block-size: space(20);
+  }
+
+  .status__list {
+    margin: 0;
+    padding-inline-start: space(24);
+  }
+
+  .status__dismiss[hidden] {
+    display: none;
+  }
+}

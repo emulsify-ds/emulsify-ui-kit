@@ -1,19 +1,11 @@
 // emulsify-skin: The Emulsify UI Kit design for Video. npm run skin:remove replaces this file with an empty one.
 
 @use '../../base' as *;
-@use '../../base/config';
 
 @include skin {
   .video__player,
   .video__placeholder {
     background-color: var(--video-backdrop, black);
-  }
-
-  // Keep the unsplit Banner background at its existing layer.
-  @if config.$layers {
-    .banner__background > .video > .video__player {
-      background-color: revert-layer;
-    }
   }
 
   .video__placeholder {

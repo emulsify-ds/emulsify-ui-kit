@@ -101,6 +101,8 @@ Organize outcome messages by type in PHP and pass localized labels from your the
 
 Status inherits the surrounding light or dark theme. The accent colors the stripe and tint. The message and icon use the body color. Override \`--status-background\` on the wrapper to customize its fill.
 
+Without the skin, messages keep their labels, icons, and wrapping layout, and dismiss controls retain keyboard access and focus recovery.
+
 ${componentStyling('status')}
 
 ## Changes from 1.x

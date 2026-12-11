@@ -1,0 +1,19 @@
+// emulsify-skin: The Emulsify UI Kit design for Aside. npm run skin:remove replaces this file with an empty one.
+
+@use '../../base' as *;
+@use '../detail-list/detail-list-list' as *;
+
+@include skin {
+  .aside {
+    @include layer-surface(var(--aside-background, var(--clr-layer)));
+
+    gap: var(--aside-gap, #{space(24)});
+    padding: var(--aside-padding, #{space(24)});
+    border: var(--bw-sm) solid var(--aside-border-color, var(--clr-border));
+    border-radius: var(--aside-border-radius, var(--r-md));
+    color: var(--clr-body);
+
+    // stylelint-disable-next-line order/order -- Keep generated descendant rules after the aside declarations.
+    @include detail-list-list-skin;
+  }
+}

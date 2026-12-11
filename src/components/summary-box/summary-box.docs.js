@@ -94,6 +94,10 @@ $context['summary_html'] = wp_kses_post((string) get_field('summary_body'));
 
 Summary Box inherits the surrounding theme and uses its raised layer role. A border on the inline start uses the theme's link role as a visual accent.
 
+Use \`--summary-box-gap\` to adjust the space between the heading, prose, and optional body.
+
+Structure preserves the reading order, text wrapping, and scroll boundaries for wide content.
+
 ${componentStyling('summary-box')}
 
 ## Changes from 1.x

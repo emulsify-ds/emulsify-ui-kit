@@ -119,8 +119,11 @@ The shared Container applies inherited color roles. Set \`--grid-spacing\` to cu
 - \`--text-with-media-spotlight-overlap\` sets the shared width of the media and panel. It defaults to spacing steps 32, 48, and 64 at the medium, large, and extra-large container breakpoints and is capped at 12% of the content width.
 - \`--text-with-media-spotlight-background\` defaults to the current raised surface role, \`--clr-layer\`.
 - \`--text-with-media-spotlight-shadow\` defaults to a shadow mixed from the theme's \`--clr-body\`.
+- \`--text-with-media-padding-spotlight\` adjusts the Spotlight panel padding and its default overlap. It follows the panel's responsive spacing when unset.
 
-Check the contrast of panel content after overriding the background.
+Set \`--text-with-media-gap-actions\` to adjust the space between actions. Check the contrast of panel content after overriding the background.
+
+Structure keeps the responsive media layout, Spotlight overlap, and a neutral reading surface for Spotlight copy.
 
 ${componentStyling('text-with-media')}
 

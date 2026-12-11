@@ -118,6 +118,10 @@ Set the shared section width, spacing, and theme props. The banner inherits surr
 
 In Color Block, the copy panel uses the opposite variation of the same named theme, and its heading uses that panel's body color. Overlay uses the Container's palette and its standard heading color. For example, in a Sea Salt dark section, Color Block uses a Sea Salt light panel and Overlay uses a Sea Salt dark panel. Both panels have an opaque fill by default. Scope \`--banner-panel-background\` to customize the copy panel fill, and check text contrast again whenever the panel fill or texture tint changes. Use \`--banner-gap\` for the layout gap, \`--banner-media-radius\` for Color Block media corners, and \`--banner-media-position\` for the crop position. The default crop position is center top.
 
+Set \`--banner-padding\` for the copy panel inset. The texture tint hook can be set on the section or an ancestor.
+
+Structure preserves the media crop and placement, action spacing, and an opaque reading surface over media.
+
 ${componentStyling('banner')}
 
 ## Changes from 1.x

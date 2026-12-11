@@ -1,0 +1,103 @@
+@use '../../base' as *;
+
+@include structure {
+  .container.container--announcement[data-announcement-type][hidden] {
+    display: none;
+  }
+
+  .announcement {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    row-gap: space(12);
+    align-items: center;
+    overflow-wrap: anywhere;
+
+    @include breakpoint('lg') {
+      grid-template-columns: auto minmax(0, 1fr) fit-content(45%) auto;
+    }
+  }
+
+  .announcement__icon-tile {
+    --icon-size: #{space(24)};
+
+    display: grid;
+    grid-area: 1 / 1;
+    place-items: center;
+    box-sizing: border-box;
+    inline-size: space(48);
+    block-size: space(48);
+
+    @include breakpoint('md') {
+      --icon-size: #{space(32)};
+
+      inline-size: space(64);
+      block-size: space(64);
+      margin-inline-end: space(16);
+    }
+
+    @media (forced-colors: active) {
+      border: var(--bw-sm) solid CanvasText;
+    }
+  }
+
+  .announcement__text {
+    display: grid;
+    grid-column: 1 / -1;
+    min-inline-size: 0;
+
+    @include breakpoint('md') {
+      grid-column: 2;
+    }
+  }
+
+  .announcement__heading,
+  .announcement__content,
+  .announcement__type-label {
+    margin: 0;
+  }
+
+  .announcement__actions {
+    display: flex;
+    grid-column: 1 / -1;
+    flex-wrap: wrap;
+    gap: space(12);
+    align-items: center;
+    min-inline-size: 0;
+
+    @include breakpoint('md') {
+      grid-column: 2;
+    }
+
+    @include breakpoint('lg') {
+      grid-column: 3;
+      margin-inline-start: space(16);
+    }
+  }
+
+  .announcement__close {
+    grid-area: 1 / -2;
+
+    // Keep the dismiss target's space while the button awaits enhancement.
+    min-inline-size: target-size(48);
+    min-block-size: target-size(48);
+
+    @include breakpoint('md') {
+      margin-inline-start: space(16);
+    }
+  }
+
+  .announcement__close > .cta {
+    @include focus;
+
+    inline-size: space(48);
+    min-block-size: target-size(48);
+
+    &[hidden] {
+      display: none;
+    }
+
+    @media (forced-colors: active) {
+      border-width: var(--bw-sm);
+    }
+  }
+}

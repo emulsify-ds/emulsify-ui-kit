@@ -1,0 +1,58 @@
+// emulsify-skin: The Emulsify UI Kit design for Tags. npm run skin:remove replaces this file with an empty one.
+
+@use '../../base' as *;
+
+@include skin {
+  .tags {
+    gap: var(--tags-gap, #{space(8)} #{space(12)});
+  }
+
+  .tags__link {
+    @include body-s;
+
+    padding: var(--tags-padding, #{space(4)} #{space(12)});
+    border: var(--bw-sm) solid var(--tags-border-color, var(--clr-link));
+    border-radius: var(--tags-border-radius, #{space(24)});
+    color: var(--tags-foreground, var(--clr-body));
+    background-color: var(
+      --tags-background,
+      color-mix(
+        in srgb,
+        var(--tags-accent, var(--local-tags-accent, var(--clr-background))) 16%,
+        var(--clr-background)
+      )
+    );
+
+    &[data-tag-color='primary'] {
+      --local-tags-accent: var(--clr-primary);
+    }
+
+    &[data-tag-color='dark'] {
+      --local-tags-accent: var(--clr-secondary);
+    }
+
+    &[data-tag-color='yellow'] {
+      --local-tags-accent: var(--clr-warning);
+    }
+
+    &[data-tag-color='green'] {
+      --local-tags-accent: var(--clr-success);
+    }
+
+    @each $type, $role in $status-accents {
+      &[data-tag-status='#{$type}'] {
+        @include status-accent($type, '--local-tags-accent');
+      }
+    }
+
+    &:is(a) {
+      @include link-underline;
+    }
+  }
+
+  .tags[data-tags-style='removable'] .tags__link {
+    @media (forced-colors: active) {
+      border-color: LinkText;
+    }
+  }
+}

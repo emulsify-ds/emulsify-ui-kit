@@ -1,0 +1,176 @@
+@use '../../base' as *;
+
+@include structure {
+  .container--banner {
+    overflow: clip;
+
+    &:has(> .banner__background) {
+      isolation: isolate;
+      display: flow-root;
+
+      > .container__inner {
+        position: relative;
+
+        // Both backdrops reserve space for enhanced and fallback controls.
+        margin-block: space(64);
+      }
+    }
+  }
+
+  .banner {
+    display: grid;
+    grid-template-areas: 'content';
+    gap: var(--banner-gap, 0);
+    overflow-wrap: anywhere;
+
+    &[data-banner-style='color-block']:has(> .banner__media) {
+      grid-template-areas: 'media' 'content';
+
+      @include breakpoint('md') {
+        grid-template: 'media content' auto / minmax(0, 2fr) minmax(0, 1fr);
+      }
+    }
+
+    &[data-banner-style='overlay'] {
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-rows: minmax(max(#{space(120)}, 40cqi), auto);
+    }
+  }
+
+  .banner__content {
+    display: flex;
+    grid-area: content;
+    flex-direction: column;
+    justify-content: center;
+    min-inline-size: 0;
+
+    // Keep the text legible over the media, with an inset for glyph overhang.
+    padding: 1px;
+    color: CanvasText;
+    color-scheme: var(--clr-scheme);
+    background-color: Canvas;
+
+    [data-banner-alignment='center'] > & {
+      text-align: center;
+    }
+
+    [data-banner-alignment='right'] > & {
+      text-align: right;
+    }
+
+    [data-banner-style='overlay'] > & {
+      align-self: center;
+      margin-inline: space(12);
+
+      @include breakpoint('md') {
+        justify-self: start;
+        inline-size: 40%;
+        margin-inline: space(32);
+      }
+    }
+
+    [data-banner-style='overlay'][data-banner-alignment='center'] > & {
+      @include breakpoint('md') {
+        justify-self: center;
+      }
+    }
+
+    [data-banner-style='overlay'][data-banner-alignment='right'] > & {
+      @include breakpoint('md') {
+        justify-self: end;
+      }
+    }
+  }
+
+  .banner__actions {
+    display: flex;
+    flex-direction: column;
+    gap: space(4);
+    align-items: start;
+
+    [data-banner-alignment='center'] & {
+      align-items: center;
+    }
+
+    [data-banner-alignment='right'] & {
+      align-items: end;
+    }
+  }
+
+  .banner__background {
+    pointer-events: none;
+
+    // Media sits between the section fill and its texture at z-index: -1.
+    > :is(img, picture),
+    .video__media {
+      position: absolute;
+      z-index: -2;
+      inset: 0;
+    }
+
+    :is(img, picture) {
+      display: block;
+      inline-size: 100%;
+      block-size: 100%;
+    }
+
+    img,
+    .video__media {
+      object-fit: cover;
+      object-position: var(--banner-media-position, center top);
+    }
+
+    > .video > .video__player {
+      position: static;
+      overflow: visible;
+      aspect-ratio: auto;
+    }
+
+    > .video .video__controls {
+      // Separate the enhanced toggle from the native controls at the bottom.
+      position: absolute;
+      z-index: 1;
+      inset-block: space(8) auto;
+      inset-inline: space(12) auto;
+      transform: none;
+    }
+
+    .video__toggle,
+    .video__media[controls] {
+      pointer-events: auto;
+    }
+  }
+
+  .banner__media {
+    grid-area: media;
+    min-inline-size: 0;
+    margin: 0;
+
+    &:has(> img.image, > .image__picture) {
+      display: grid;
+      grid-template-rows: minmax(#{space(120)}, 1fr) auto;
+    }
+
+    > .image__picture {
+      min-block-size: 0;
+    }
+
+    > img.image,
+    > .image__picture > img.image {
+      inline-size: 100%;
+      block-size: 100%;
+      object-fit: cover;
+      object-position: var(--banner-media-position, center top);
+    }
+  }
+
+  .banner__caption {
+    [data-banner-style='overlay'] > & {
+      justify-self: start;
+      padding: 1px;
+      color: CanvasText;
+      color-scheme: var(--clr-scheme);
+      background-color: Canvas;
+    }
+  }
+}
