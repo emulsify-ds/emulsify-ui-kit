@@ -67,6 +67,8 @@ for (const title of ['Basil', 'Plum']) {
     );
     for (const token of baseRampNames)
       assert.ok(Object.hasOwn(theme.root, token));
+    assert.deepEqual(Object.keys(theme.root).sort(), [...baseRampNames].sort());
+    assert.deepEqual(Object.keys(readJson(dtcg)), ['palette', '$extensions']);
 
     const output = await mkdtemp(join(tmpdir(), 'emulsify-sample-brand-'));
     t.after(() => rm(output, { recursive: true, force: true }));

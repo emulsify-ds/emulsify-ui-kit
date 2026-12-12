@@ -39454,6 +39454,9 @@ exports[`Guides/Theme Builder ThemeBuilder 1`] = `
         >
           Added, renamed, or removed section themes need the token overlay and a token rebuild.
         </p>
+        <p>
+          Exports include palette colours and colour roles. Keep previewing type, shape, spacing, motion, fonts, and component hooks here until they move to Skin Settings.
+        </p>
         <div
           class="sb-theme-builder__actions"
         >
@@ -39491,7 +39494,7 @@ exports[`Guides/Theme Builder ThemeBuilder 1`] = `
             Design Tool Exports
           </summary>
           <p>
-            Import the Figma variables from the ZIP, starting with Palette. For Tokens Studio, set the token format to W3C DTCG and import the JSON as a single file.
+            Export palette colours and colour roles. In Figma, import Palette first. In Tokens Studio, select W3C DTCG and import the JSON as a single file.
           </p>
           <div
             class="sb-theme-builder__actions"

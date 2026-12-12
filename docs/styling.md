@@ -25,7 +25,7 @@ The classes, modifiers, data attributes, and custom properties in a component's 
 
 ## Base API
 
-Import the API with `@use '../../base' as *;`, adjusting the relative path for nested components. Load `src/base/base.scss` as the global stylesheet to provide the token properties. Set `data-component-theme="cast-iron light"` or `data-component-theme="cast-iron dark"` on the wrapper. Sea Salt (`sea-salt`), Blue Plate (`blue-plate`), and Pilot Light (`pilot-light`) work with the same two variations. Without a wrapper, the root uses Cast Iron light.
+Import the API with `@use '../../base' as *;`, adjusting the relative path for nested components. Load `src/base/base.scss` as the global stylesheet to provide the token properties. Set `data-component-theme="cast-iron light"` or `data-component-theme="cast-iron dark"` on the wrapper. Sea Salt (`sea-salt`), Blue Plate (`blue-plate`), and Pilot Light (`pilot-light`) work with the same two variations. Without a wrapper, the root uses Cast Iron light in the bundled kit. Base supplies the System theme whenever no named theme is installed.
 
 The global stylesheet establishes a root query container for standalone components. Add `container-type: inline-size` to a closer wrapper when a component should respond to that wrapper's width. The root also enables scroll-state queries where supported and keeps the inline-size fallback. A query styles descendants of the container that establishes it. Use `$media: true` for viewport rules.
 
@@ -115,8 +115,8 @@ Keep overflow, fixed sizes, and `position: fixed` off `html`, `:root`, and `body
 Every kit stylesheet declares the same layer order. The order runs from lowest to highest priority for normal declarations.
 
 ```css
-@layer emulsify.platform, emulsify.tokens, emulsify.base.structure, emulsify.base.skin,
-  emulsify.components.structure, emulsify.components.skin, emulsify.utilities;
+@layer emulsify.platform, emulsify.tokens, emulsify.themes, emulsify.base.structure,
+  emulsify.base.skin, emulsify.components.structure, emulsify.components.skin, emulsify.utilities;
 ```
 
 Unlayered project CSS wins over normal kit declarations regardless of selector specificity. Important declarations reverse layer priority. A layered `!important` wins over an unlayered `!important`. Base puts its important focus ring in `emulsify.base.structure` so it survives platform resets. The ring uses `--clr-focus`, `--bw-focus` with a 2px floor, and `--focus-offset`. Set `--focus-style: none` on a control when its wrapper draws the indicator.
@@ -124,12 +124,12 @@ Unlayered project CSS wins over normal kit declarations regardless of selector s
 The kit leaves `emulsify.platform` empty. Put parent theme or third-party defaults there when the kit should take precedence. To layer an external stylesheet with CSS, declare the order first and import the stylesheet into `emulsify.platform`.
 
 ```css
-@layer emulsify.platform, emulsify.tokens, emulsify.base.structure, emulsify.base.skin,
-  emulsify.components.structure, emulsify.components.skin, emulsify.utilities;
+@layer emulsify.platform, emulsify.tokens, emulsify.themes, emulsify.base.structure,
+  emulsify.base.skin, emulsify.components.structure, emulsify.components.skin, emulsify.utilities;
 @import url('platform-defaults.css') layer(emulsify.platform);
 ```
 
-The Base Sass API supplies `structure($scope: components)`, `skin($scope: components)`, and `layer($name)`. Pass `base` for Base's scope and use `layer(tokens)` or `layer(utilities)` for those shared rules. Keep Sass module loads and mixin definitions outside layer wrappers. Set `$layers: false` in `src/base/_config.scss` and rebuild to emit unlayered CSS in a project that needs the previous cascade behavior.
+The Base Sass API supplies `structure($scope: components)`, `skin($scope: components)`, and `layer($name)`. Pass `base` for Base's scope and use `layer(tokens)` for foundation, `layer(themes)` for the palette and named color roles, and `layer(utilities)` for utilities. Keep Sass module loads and mixin definitions outside layer wrappers. Set `$layers: false` in `src/base/_config.scss` and rebuild to emit unlayered CSS in a project that needs the previous cascade behavior.
 
 Base loads the vendored Normalize reset in `emulsify.components.structure` so its type selectors keep their existing precedence alongside component rules. The root query container and global focus treatment live in `emulsify.base.structure`.
 
@@ -170,9 +170,9 @@ Set `--pal-brand-800` on `:root` to replace that step wherever a normal or inver
 
 ### Build tokens with a project overlay
 
-The DTCG sources in `src/tokens/` hold the palette, theme variations, typography, spacing, shape, opacity, motion, and breakpoints. Style Dictionary resolves their references. Run `npm run tokens:build` to regenerate the Base Sass maps and CSS, `tokens.json`, the schema theme enums, and `src/base/_themes.twig`.
+The DTCG sources in `src/themes/` hold the palette and light and dark theme variations. Typography, spacing, shape, opacity, motion, and breakpoints live in `src/tokens/`. Style Dictionary resolves their references. Run `npm run tokens:build` to regenerate the Base Sass maps and CSS, `tokens.json`, the schema theme enums, and `src/base/_themes.twig`.
 
-Keep project changes in `src/tokens/brand.tokens.json` so updates to the kit's sources can be applied independently. Override an existing token by its path and supply a complete light and dark role set when adding a theme. Use `$extensions["org.emulsify"].themes` to select the ordered theme names and `defaultTheme` to choose one of them. Theme names are lowercase slugs. The names `light`, `dark`, `standard`, `inverse`, and `default` are reserved. Remove a name from the list to omit the theme from the build. Bare `light` and `dark` wrappers use the configured default.
+Keep project changes in `src/tokens/brand.tokens.json` so updates to the kit's sources can be applied independently. Override an existing token by its path and supply a complete light and dark role set when adding a theme. Use `$extensions["org.emulsify"].themes` to select the ordered theme names and `defaultTheme` to choose one of them. Theme names are lowercase slugs. The names `light`, `dark`, `standard`, `inverse`, and `default` are reserved. Remove a name from the list to omit the theme from the build. Bare `light` and `dark` wrappers use the configured default when one is installed.
 
 ```json
 {
@@ -192,15 +192,24 @@ Run `npm run tokens:check` after building. It checks the standard text and link 
 
 Use **Base → Token Reference** to filter by name, tier, or component and copy token references. The reference is also available in `tokens.json`. The usage list follows static Sass and CSS references, including Base functions and mixins. A style can also inherit values from its ancestors. [Rebuild tokens in an installed theme](../README.md#rebuild-tokens-in-an-installed-theme)
 
+## Installed themes and the System fallback
+
+Put a shared palette in `src/themes/palette.tokens.json` and one `<name>.tokens.json` file per named theme. Each theme defines the full set of light and dark roles. Use `src/themes/themes.json` to set their order with `themes` and name the `defaultTheme`. The build skips missing names, appends unlisted installed themes alphabetically, and uses the first installed theme if the configured default is missing.
+
+Base supplies System colors and their inverse roles in `emulsify.tokens`, before `emulsify.themes`. System follows the user's color scheme at the root and uses light or dark within an explicitly marked section. Named themes override System. With `$layers: false`, the fallback still precedes the named theme rules.
+
+Use **Brand → No theme** in Storybook to see System with the current skin, or combine it with **Skin → Structure only** to see System without the bundled skin. The direct URL uses `?globals=brand:none`. Use `npm run a11y -- --brand none` and `npm run test:layout -- --brand none` to check this mode.
+
+Run `npm run theme:new -- <name> [--from <theme>]` to copy the role mapping from an installed theme. Omitting `--from` uses the default. If needed, the command generates a starter palette from the Theme Builder's default seeds. Run `npm run theme:remove -- <names…>` to remove selected themes. Omitting the names removes all installed themes and the palette, leaving System. Both commands rebuild the tokens and component theme metadata. Add `--dry-run` to see the planned changes. [Scripts for an installed theme](../README.md#rebuild-tokens-in-an-installed-theme)
+
 ## Theme files
 
-A theme file is plain, unlayered CSS you can load alongside the kit in a site or a Storybook preview. Start with a comment in the form `/* Emulsify theme: Studio (UI Kit 2.0.0) */` using your brand name and the kit version. Set kit tokens and documented component hooks on `:root`. To remap a role or a hook for one theme variation, use its name and variation in the same exact two-attribute selector the kit uses. Use only custom property declarations and omit `!important`.
+A theme file is plain, unlayered CSS you can load alongside the kit in a site or a Storybook preview. Start with a comment in the form `/* Emulsify theme: Studio (UI Kit 2.0.0) */` using your brand name and the kit version. Set palette steps on `:root`. Remap color roles on an exact two-attribute selector that names the theme and variation. Use only custom property declarations and omit `!important`. Use the project DTCG overlay for non-color tokens today. Skin settings files take those values and hooks starting in step 96c.
 
 ```css
 /* Emulsify theme: Studio (UI Kit 2.0.0) */
 :root {
   --pal-brand-800: #265d2d;
-  --ff-heading: Georgia, serif;
 }
 
 [data-component-theme~='blue-plate'][data-component-theme~='dark'] {
@@ -210,7 +219,7 @@ A theme file is plain, unlayered CSS you can load alongside the kit in a site or
 
 Run `npm run tokens:check -- --theme src/tokens/studio.css` to validate the file and check contrast with its overrides applied to the built tokens. Run `npm run tokens:check -- --overlay src/tokens/studio.tokens.json` to build and check the matching DTCG overlay in a temporary directory. To inspect the overlay's generated files, use `npm run tokens:build -- --overlay src/tokens/studio.tokens.json --out <directory>`. This writes the token output to that directory. Omit `--out` to update your theme's generated files, including its theme names.
 
-Basil and Plum provide matching CSS files and DTCG overlays. The repository tests check contrast in each format and compare their resolved values. [Basil CSS](../src/storybook/brands/basil.css) · [Basil overlay](../tests/fixtures/brands/basil.tokens.json) · [Plum CSS](../src/storybook/brands/plum.css) · [Plum overlay](../tests/fixtures/brands/plum.tokens.json)
+Basil and Plum provide matching color-only CSS files and DTCG overlays. The repository tests check contrast in each format and compare their resolved values. [Basil CSS](../src/storybook/brands/basil.css) · [Basil overlay](../tests/fixtures/brands/basil.tokens.json) · [Plum CSS](../src/storybook/brands/plum.css) · [Plum overlay](../tests/fixtures/brands/plum.tokens.json)
 
 In an installed theme's `config/emulsify-core/storybook/preview.js`, import the CSS as text and call `createStorybookTheming()` with a map from brand names to theme CSS. If the preview already exports globals or decorators, merge in the returned values and include its decorators alongside yours.
 
@@ -226,13 +235,13 @@ Use **Brand → Studio** to apply the file or **Brand → Emulsify** to restore 
 
 ## Theme Builder
 
-Open **Guides → Theme Builder** to edit brand, accent, and neutral ramps, status colors, type, shape, spacing, and motion. Start from Emulsify, Basil, or Plum. Each ramp follows the lightness and relative chroma of the Emulsify ramp, uses the seed's hue, and reduces chroma where a color would fall outside sRGB. The nearest lightness step can retain the seed exactly. Override individual steps to tune the result.
+Open **Guides → Theme Builder** to edit brand, accent, and neutral ramps, status colors, and section theme roles. The type, shape, spacing, motion, local font, and hook panels still affect preview and will move to Skin Settings in step 96c. Start from Emulsify, Basil, or Plum. Each ramp follows the lightness and relative chroma of the Emulsify ramp, uses the seed's hue, and reduces chroma where a color would fall outside sRGB. The nearest lightness step can retain the seed exactly. Override individual steps to tune the result.
 
-Choose a theme and variation in the specimen and check the live contrast matrix. Select **Apply to Storybook**, then browse the stories in the same tab. The applied settings survive a reload in that tab. Apply again to preview later edits. **Clear Preview** restores the selected Brand and keeps your draft, and closing the tab ends the preview. Copy or download the CSS theme file for a site, or export `brand.tokens.json` and run the token build. Paste either export or load it from a file to continue editing. [Add the Storybook Brand control to an installed theme](../README.md#preview-a-brand-in-storybook)
+Choose a theme and variation in the specimen and check the live contrast matrix. Select **Apply to Storybook**, then browse the stories in the same tab. The applied settings survive a reload in that tab. Apply again to preview later edits. **Clear Preview** restores the selected Brand and keeps your draft, and closing the tab ends the preview. Copy or download the CSS theme file for a site, or export `brand.tokens.json` and run the token build. Color exports carry only color settings. Paste either export or load it from a file to continue editing. [Add the Storybook Brand control to an installed theme](../README.md#preview-a-brand-in-storybook)
 
 ### Component hooks
 
-Open **Component Hooks** and filter by component or hook name. The editor shows each hook’s documented fallback and the layer that reads it. Choose **Everywhere** to set a root value or pick a named theme and variation. Empty a field to restore its default. Follow **View Component With Custom Brand** to see the draft on a component story. Both the CSS theme file and token overlay carry these edits.
+Open **Component Hooks** and filter by component or hook name. The editor shows each hook’s documented fallback and the layer that reads it. Choose **Everywhere** to set a root value or pick a named theme and variation. Empty a field to restore its default. Follow **View Component With Custom Brand** to see the draft on a component story. These edits stay available in the current preview. Skin Settings will export them from step 96c.
 
 ### Section themes
 
@@ -242,9 +251,9 @@ Both exports include role remaps to existing themes. CSS remaps target wrappers 
 
 ### Design tool exports
 
-**Download Figma ZIP** contains native Variables import files and a README. Import Palette before Roles so Figma can link the aliases by name. Each Roles file is one theme variation. Dimensions in pixels and rem export in px, using a 16 px root size for rem. Durations export in seconds and font stacks export their first family. CSS easing and relative lengths that need a layout context export as strings. [Figma Variables mode import](https://help.figma.com/hc/en-us/articles/15343816063383-Modes-for-variables)
+**Download Figma ZIP** contains native Variables import files and a README. Import Palette before Roles so Figma can link the aliases by name. Each Roles file is one theme variation. The export contains the palette and color roles. [Figma Variables mode import](https://help.figma.com/hc/en-us/articles/15343816063383-Modes-for-variables)
 
-**Download Tokens Studio JSON** contains the foundation sets, the hook edits, and one set and theme entry for each variation. Select W3C DTCG as the plugin’s token format and import the JSON as a single file. [Tokens Studio token format](https://docs.tokens.studio/manage-settings/token-format)
+**Download Tokens Studio JSON** contains the palette set and one color role set and theme entry for each variation. Select W3C DTCG as the plugin’s token format and import the JSON as a single file. [Tokens Studio token format](https://docs.tokens.studio/manage-settings/token-format)
 
 ### Local fonts
 

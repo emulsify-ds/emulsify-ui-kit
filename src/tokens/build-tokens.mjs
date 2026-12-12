@@ -9,7 +9,7 @@ import { parseArgs } from 'node:util';
 
 import StyleDictionary from 'style-dictionary';
 import { normalizeThemeHooks } from '../util/theme-builder-hook-values.js';
-import { writeThemeFile } from '../util/theme-file.js';
+import { writeThemeRules } from '../util/theme-file.js';
 import { readTokenSource } from './read-token-source.mjs';
 import { writeThemeMetadata } from './theme-metadata.mjs';
 import { addTokenReaders, readPublicTokenHooks } from './token-readers.mjs';
@@ -427,21 +427,13 @@ const reference = await addTokenReaders(
   { typography: liveTypography, paletteRoles },
 );
 const scopedHooks = normalizeThemeHooks(hookOverrides, { reference, themes });
-const hookCss = scopedHooks
-  ? writeThemeFile(
-      { name: 'Component hooks', version: '2.0.0', ...scopedHooks },
-      { reference, themes },
-    )
-      .split('\n')
-      .slice(2)
-      .join('\n')
-  : '';
+const hookCss = scopedHooks ? writeThemeRules(scopedHooks) : '';
 
 await mkdir(output, { recursive: true });
 await Promise.all([
   writeFile(
     new URL('_maps.scss', output),
-    `// ${generated}\n\n$has-named-themes: ${Boolean(defaultTheme)};\n\n${maps.join('\n')}\n`,
+    `// ${generated}\n\n$has-named-themes: ${Boolean(defaultTheme)};\n${maps.join('\n')}\n`,
   ),
   writeFile(
     new URL('_custom-properties.scss', output),

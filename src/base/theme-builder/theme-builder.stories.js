@@ -68,6 +68,7 @@ export const ThemeBuilder = {
     },
   },
   play: ({ canvasElement, args }) => {
+    if (!context.themes.length) return;
     window.Drupal?.attachBehaviors(canvasElement);
     initThemeBuilderTransfer(canvasElement, {
       presets: themeBuilderPresets,

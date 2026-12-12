@@ -70,14 +70,11 @@ function storedFiles(bytes) {
   return files;
 }
 
-test('Figma exports compatible files for each collection and role mode', () => {
+test('Figma exports only the palette and each colour role mode', () => {
   const files = storedFiles(exportFigmaVariables(tokens, sampleTheme()));
   expect(files['README.md']).toContain('Import Palette before Roles');
-  expect(Object.keys(files)).toHaveLength(13);
+  expect(Object.keys(files)).toHaveLength(10);
   const palette = JSON.parse(files['Palette/Default.json']);
-  const type = JSON.parse(files['Type/Default.json']);
-  const shape = JSON.parse(files['Shape and Space/Default.json']);
-  const motion = JSON.parse(files['Motion/Default.json']);
   const light = JSON.parse(files['Roles/cast-iron-light.json']);
   const dark = JSON.parse(files['Roles/cast-iron-dark.json']);
   expect(palette['pal-brand-800'].$value).toEqual({
@@ -100,28 +97,19 @@ test('Figma exports compatible files for each collection and role mode', () => {
   expect(light['clr-layer'].$value).toEqual(light['clr-layer-1'].$value);
   expect(light['clr-field'].$value).toEqual(light['clr-field-1'].$value);
   expect(light['clr-inverse-link'].$value).toEqual(dark['clr-link'].$value);
-  expect(light['clr-scheme'].$value).toBe('light');
-  expect(light['clr-inverse-scheme'].$value).toBe('dark');
+  expect(light).not.toHaveProperty('clr-scheme');
+  expect(light).not.toHaveProperty('clr-inverse-scheme');
   expect(light['clr-texture'].$value).toMatchObject({
     alpha: 0.2,
     hex: '#009fe4',
   });
   expect(light['clr-texture']).not.toHaveProperty('$extensions');
-  expect(type['ff-heading']).toMatchObject({
-    $type: 'fontFamily',
-    $value: 'Source Serif 4',
-  });
-  expect(type['fw-primary-bold']).toMatchObject({
-    $type: 'number',
-    $value: 700,
-  });
-  expect(shape['space-section'].$value).toEqual({ value: 48, unit: 'px' });
-  expect(shape['content-width-full']).toMatchObject({
-    $type: 'string',
-    $value: '100%',
-  });
-  expect(motion['mo-duration'].$value).toEqual({ value: 0.15, unit: 's' });
-  expect(motion['mo-easing'].$type).toBe('string');
+  expect(Object.values(palette).every(({ $type }) => $type === 'color')).toBe(
+    true,
+  );
+  expect(Object.values(light).every(({ $type }) => $type === 'color')).toBe(
+    true,
+  );
 
   const namesAndTypes = Object.entries(light).map(([name, token]) => [
     name,
@@ -138,7 +126,7 @@ test('Figma exports compatible files for each collection and role mode', () => {
   }
 });
 
-test('Tokens Studio exports the active design values and role sets in lookup order', () => {
+test('Tokens Studio exports only palette and colour role sets in lookup order', () => {
   const { $themes, $metadata, ...sets } = JSON.parse(
     exportTokensStudio(tokens, sampleTheme()),
   );
@@ -146,21 +134,16 @@ test('Tokens Studio exports the active design values and role sets in lookup ord
   expect($themes).toHaveLength(8);
   for (const theme of $themes) {
     const set = `roles/${theme.id}`;
-    expect(theme.selectedTokenSets).toMatchObject({
+    expect(theme.selectedTokenSets).toEqual({
       palette: 'source',
-      type: 'enabled',
-      'shape-and-space': 'enabled',
-      motion: 'enabled',
-      hooks: 'enabled',
       [set]: 'enabled',
     });
-    expect(
-      Object.keys(theme.selectedTokenSets).filter((name) =>
-        name.startsWith('roles/'),
-      ),
-    ).toEqual([set]);
     expect(sets[set]['clr-link'].$type).toBe('color');
   }
+  expect(Object.keys(sets)).toEqual([
+    'palette',
+    ...$themes.map(({ id }) => `roles/${id}`),
+  ]);
   expect(sets.palette['pal-brand-800'].$value).toBe('#265d2d');
   expect(sets['roles/cast-iron-light']['clr-link'].$value).toBe(
     '{pal-brand-850}',
@@ -171,30 +154,13 @@ test('Tokens Studio exports the active design values and role sets in lookup ord
   expect(sets['roles/cast-iron-light']['clr-field'].$value).toBe(
     sets['roles/cast-iron-light']['clr-field-1'].$value,
   );
-  expect(sets['roles/cast-iron-light']['clr-inverse-scheme'].$value).toBe(
-    'dark',
+  expect(sets['roles/cast-iron-light']).not.toHaveProperty(
+    'clr-inverse-scheme',
   );
   expect(sets['roles/cast-iron-light']['clr-texture'].$value).toBe(
     'rgba(0, 159, 228, 0.2)',
   );
-  expect(sets.type['fw-primary-bold']).toMatchObject({
-    $type: 'fontWeight',
-    $value: 700,
-  });
-  expect(sets['shape-and-space']['space-section'].$value).toBe('3rem');
-  expect(sets.motion['mo-easing']).toMatchObject({
-    $type: 'cubicBezier',
-    $value: [0.4, 0, 0.2, 1],
-  });
-  expect(sets.motion['mo-duration']).toMatchObject({
-    $type: 'duration',
-    $value: { value: 0.15, unit: 's' },
-  });
-  expect(sets.hooks['cta-background-color'].$value).toBe('#265d2d');
-  expect(sets['roles/cast-iron-light']).not.toHaveProperty(
+  expect(sets['roles/cast-iron-dark']).not.toHaveProperty(
     'cta-background-color',
-  );
-  expect(sets['roles/cast-iron-dark']['cta-background-color'].$value).toBe(
-    '#8cd29c',
   );
 });

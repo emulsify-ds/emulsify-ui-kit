@@ -108,6 +108,14 @@ Update bookmarks, embeds, and other links to renamed Storybook entries. Use labe
 | `components-typography--code`, `components-typography--preformatted` | `components-code--code` |
 | `components-media-video--video-embed`, `components-media-video--video-html-5`, `components-video--video-embed`, `components-video--video-html-5` | `components-video--video` with Video Type set to Embed or HTML5 |
 
+## Themes and skins
+
+Move the DTCG palette and named color sources from `src/tokens/` to `src/themes/`. Name each theme `<name>.tokens.json` and put its palette in `palette.tokens.json`. Move the source theme order and default from the palette extension into `src/themes/themes.json` if you configure them at source. Project DTCG overlays in `src/tokens/brand.tokens.json` continue to use their existing extension settings.
+
+The color sources build into `emulsify.themes`, after `emulsify.tokens` and before `emulsify.base.structure`. Update any layer order statement copied into project stylesheets. With no named theme installed, the System theme supplies light and dark roles from CSS system colors.
+
+Theme files and Theme Builder exports now carry color only. Keep palette overrides on the root and color role remaps on named theme variations. Use your project DTCG overlay for existing type, shape, spacing, motion, opacity, and hook overrides until skin settings files are available in step 96c. Basil and Plum keep their palettes and use the active skin's typography, corners, and spacing. [Installed themes and System fallback](styling.md#installed-themes-and-the-system-fallback) · [Theme file format](styling.md#theme-files)
+
 ## Tokens
 
 Move token changes to the DTCG source in `src/tokens/` or to a project-owned `brand.tokens.json` overlay. Run `npm run tokens:build` to regenerate the Sass maps, theme properties, preview data, and theme metadata with Style Dictionary. Remove `figma.tokens.json`, `config/sd.config.json`, and `@tokens-studio/sd-transforms` from integrations that used the former build. The old `tokens:transform` and `style-dictionary:build` commands are replaced by `tokens:build`.
@@ -163,7 +171,7 @@ Replace the 1.x `default` theme value in props and wrappers with `cast-iron`. Ba
 | Blue Plate | `blue-plate` | `#99d9f4` | `#005f89` |
 | Pilot Light | `pilot-light` | `#fff6e6` | `#00202e` |
 
-Theme files contain light and dark role groups. Use the overlay to add, rename, or remove themes and select the default. The build checks the role sets and regenerates the theme enums and Twig defaults. After 2.0, update Figma and Tokens Studio from the repository's DTCG files. [Token tiers and overlay format](styling.md#token-tiers)
+Each DTCG theme source contains light and dark role groups. Manage installed names and the default with the theme scripts and `themes.json`, or use the project overlay to select, add, or rename themes. The build checks the role sets and regenerates the theme enums and Twig defaults. After 2.0, update Figma and Tokens Studio from the repository's DTCG files. [Token tiers and overlay format](styling.md#token-tiers)
 
 ### Raised surfaces and fields
 

@@ -29,12 +29,11 @@ const base = (
 const header = '/* Emulsify theme: Custom Brand (UI Kit 2.0.0) */\n';
 const css = (source) => parseThemeFile(header + source, tokens);
 
-test('theme CSS round trips root tokens, documented hooks and scoped role remaps', () => {
-  const theme = css(String.raw`
+test('theme CSS round trips root palette tokens and scoped colour role remaps', () => {
+  const theme = css(`
     :root {
-      /* Strings can contain CSS punctuation. */
-      --ff-heading: "A font; { }", system-ui, sans-serif;
-      --cta-background-color: var(--clr-primary)
+      /* Replace only the darker end of the brand ramp. */
+      --pal-brand-800: #265d2d;
     }
     [data-component-theme~='blue-plate'][data-component-theme~="dark"] {
       --clr-link: var(--pal-brand-100);
@@ -43,8 +42,7 @@ test('theme CSS round trips root tokens, documented hooks and scoped role remaps
   assert.equal(theme.name, 'Custom Brand');
   assert.equal(theme.version, '2.0.0');
   assert.deepEqual(theme.root, {
-    '--ff-heading': '"A font; { }", system-ui, sans-serif',
-    '--cta-background-color': 'var(--clr-primary)',
+    '--pal-brand-800': '#265d2d',
   });
   assert.deepEqual(theme.themes, {
     'blue-plate': { dark: { '--clr-link': 'var(--pal-brand-100)' } },
@@ -52,6 +50,40 @@ test('theme CSS round trips root tokens, documented hooks and scoped role remaps
   assert.deepEqual(
     parseThemeFile(writeThemeFile(theme, tokens), tokens),
     theme,
+  );
+});
+
+test('theme CSS directs noncolour tokens and hooks to skin settings', () => {
+  for (const [name, value] of Object.entries({
+    '--ff-heading': 'Georgia, serif',
+    '--r-md': '5px',
+    '--space-24': '2rem',
+    '--mo-duration': '100ms',
+    '--op-10': '0.25',
+    '--cta-color': '#111',
+  })) {
+    assert.throws(
+      () => css(`:root { ${name}: ${value}; }`),
+      /skin settings file \(step 96c\)/iu,
+    );
+  }
+  assert.throws(
+    () =>
+      css(
+        '[data-component-theme~="blue-plate"][data-component-theme~="light"] { --cta-color: #111; }',
+      ),
+    /skin settings/iu,
+  );
+  assert.throws(
+    () => css(':root { --clr-link: #111; }'),
+    /only palette tokens/iu,
+  );
+  assert.throws(
+    () =>
+      css(
+        '[data-component-theme~="blue-plate"][data-component-theme~="light"] { --clr-scheme: dark; }',
+      ),
+    /selected theme variation/iu,
   );
 });
 
@@ -121,13 +153,13 @@ test('theme CSS suggests corrections for unknown token and theme names', () => {
 test('a theme override resolves palette chains, fallbacks, and scope-specific color roles', () => {
   const theme = css(
     ':root { --pal-brand-800: var(--pal-brand-700); --pal-brand-700: #111;' +
-      ' --space-section: var(--cta-border-color, calc(2 * var(--space-24))); }' +
+      ' --pal-brand-600: var(--absent, var(--pal-brand-700)); }' +
       ' [data-component-theme~="cast-iron"][data-component-theme~="dark"] { --clr-link: var(--pal-brand-800); }',
   );
   const built = resolveThemeFile(base, tokens);
   const result = resolveThemeFile(base, tokens, theme);
   assert.equal(result.root['--clr-link'], '#111111');
-  assert.equal(result.root['--space-section'], 'calc(2 * 1.5rem)');
+  assert.equal(result.root['--pal-brand-600'], '#111111');
   assert.equal(result.themes['cast-iron'].dark['--clr-link'], '#111111');
   assert.equal(result.bare.dark['--clr-link'], built.bare.dark['--clr-link']);
   assert.equal(
@@ -164,14 +196,18 @@ test('tokens:check rejects a CSS theme when a resolved foreground fails contrast
   const directory = await mkdtemp(join(tmpdir(), 'emulsify-theme-check-test-'));
   const file = join(directory, 'poor-contrast.css');
   try {
-    await writeFile(file, header + ':root { --clr-link: var(--pal-white); }\n');
+    await writeFile(
+      file,
+      header +
+        '[data-component-theme~="cast-iron"][data-component-theme~="light"] { --clr-link: var(--pal-white); }\n',
+    );
     const result = spawnSync(
       process.execPath,
       ['src/tokens/check-tokens.mjs', '--theme', file],
       { encoding: 'utf8' },
     );
     assert.equal(result.status, 1, result.stderr);
-    assert.match(result.stdout, /:root/u);
+    assert.match(result.stdout, /cast-iron/u);
     assert.match(result.stderr, /token contrast checks failed/u);
   } finally {
     await rm(directory, { recursive: true, force: true });

@@ -161,13 +161,24 @@ export function parseThemeFile(css, tokens) {
           'Unknown token or hook ' + key + '.' + suggestion(key, tiers.keys()),
         );
       }
-      if (scope && !['role', 'hook'].includes(tiers.get(key))) {
+      const tier = tiers.get(key);
+      const isRole = tier === 'role' && key.startsWith('--clr-');
+      if (tier !== 'palette' && !isRole) {
         throw new Error(
-          'Only role tokens and component hooks may be remapped on ' +
-            selector +
-            '. Found ' +
-            key +
-            '.',
+          `${key} belongs in a skin settings file (step 96c). Theme files set colour only.`,
+        );
+      }
+      if (isRole && key.endsWith('-scheme')) {
+        throw new Error(`The selected theme variation sets ${key}.`);
+      }
+      if (scope && !isRole) {
+        throw new Error(
+          `Only role tokens may be remapped on ${selector}. Found ${key}.`,
+        );
+      }
+      if (!scope && tier !== 'palette') {
+        throw new Error(
+          `Only palette tokens may be set on :root. Move ${key} to a theme variation.`,
         );
       }
     }
@@ -207,25 +218,14 @@ function writeRule(selector, declarations) {
 }
 
 /**
- * Serialize portable theme CSS using the same validation as imports.
+ * Serialize validated preview declarations or project overlay hooks.
  *
- * @param {object} theme - Brand name, version and declarations by scope.
- * @param {string} theme.name - Brand name for the theme header.
- * @param {string} theme.version - UI Kit version for the theme header.
+ * @param {object} theme - Declarations by scope.
  * @param {object} [theme.root] - Custom properties to set on :root.
- * @param {object} [theme.themes] - Optional role and hook overrides by theme and variation.
- * @param {object} tokens - Generated tokens.json.
- * @returns {string} CSS with the standard header.
+ * @param {object} [theme.themes] - Custom properties by theme and variation.
+ * @returns {string} CSS declarations ending in a newline.
  */
-export function writeThemeFile(
-  { name, version, root = {}, themes = {} },
-  tokens,
-) {
-  const comment = '/* Emulsify theme: ' + name + ' (UI Kit ' + version + ') */';
-  if (comment.match(header)?.[0] !== comment || name.includes('*/')) {
-    throw new Error('Invalid brand name or UI Kit version.');
-  }
-
+export function writeThemeRules({ root = {}, themes = {} }) {
   const rules = [writeRule(':root', root)];
   for (const [slug, variations] of Object.entries(themes).sort()) {
     for (const [variation, declarations] of Object.entries(variations).sort()) {
@@ -240,8 +240,27 @@ export function writeThemeFile(
       rules.push(writeRule(selector, declarations));
     }
   }
+  return rules.join('\n\n') + '\n';
+}
 
-  const output = [comment, ...rules].join('\n\n') + '\n';
+/**
+ * Serialize portable theme CSS using the same validation as imports.
+ *
+ * @param {object} theme - Brand name, version and declarations by scope.
+ * @param {string} theme.name - Brand name for the theme header.
+ * @param {string} theme.version - UI Kit version for the theme header.
+ * @param {object} [theme.root] - Palette properties to set on :root.
+ * @param {object} [theme.themes] - Optional colour role overrides by theme and variation.
+ * @param {object} tokens - Generated tokens.json.
+ * @returns {string} CSS with the standard header.
+ */
+export function writeThemeFile({ name, version, root, themes }, tokens) {
+  const comment = '/* Emulsify theme: ' + name + ' (UI Kit ' + version + ') */';
+  if (comment.match(header)?.[0] !== comment || name.includes('*/')) {
+    throw new Error('Invalid brand name or UI Kit version.');
+  }
+
+  const output = `${comment}\n\n${writeThemeRules({ root, themes })}`;
   parseThemeFile(output, tokens);
   return output;
 }
