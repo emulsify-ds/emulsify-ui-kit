@@ -247,6 +247,13 @@ test('the index describes Offcanvas and Teaser styling', () => {
     offcanvas.customProperties['--offcanvas-background'],
     'var(--clr-layer)',
   );
+  assert.deepEqual(offcanvas.customPropertySkins['--offcanvas-background'], [
+    'classic',
+  ]);
+  assert.equal(
+    offcanvas.customPropertySkins['--offcanvas-modal-width'],
+    undefined,
+  );
 
   const { styling: teaser } = components.find(({ name }) => name === 'teaser');
   assert.ok(teaser.elements.includes('teaser__heading-link'));

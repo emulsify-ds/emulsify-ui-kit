@@ -6,6 +6,7 @@ import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
 import {
   cpSync,
+  mkdirSync,
   mkdtempSync,
   readdirSync,
   readFileSync,
@@ -50,6 +51,9 @@ test('new components meet the contract after replacing scaffold placeholders', a
     cpSync(join(root, path), join(cwd, path), { recursive: true });
   }
   symlinkSync(join(root, 'node_modules'), join(cwd, 'node_modules'), 'dir');
+  const secondSkin = join(cwd, 'src/skins/second');
+  mkdirSync(secondSkin);
+  writeFileSync(join(secondSkin, 'skin.json'), '{"name":"second"}');
 
   const contract = [
     '--test',
@@ -143,12 +147,26 @@ test('new components meet the contract after replacing scaffold placeholders', a
           `${baseImport}\n\n@include structure {\n`,
         ),
       );
-      const header = `// emulsify-skin: The Emulsify UI Kit design for ${entry.title}. npm run skin:remove replaces this file with an empty one.`;
-      assert.ok(
-        stylesheet(`_${component}-skin.scss`).startsWith(
-          `${header}\n\n${baseImport}\n\n@include skin {\n`,
-        ),
+      assert.equal(
+        stylesheet(`_${component}-skin.scss`),
+        `// The active skin styles ${entry.title}.\n@forward 'emulsify-skin:components/${componentPath}/${component}-skin';\n`,
       );
+      for (const skin of ['classic', 'second']) {
+        assert.equal(
+          readFileSync(
+            join(
+              cwd,
+              'src/skins',
+              skin,
+              'components',
+              componentPath,
+              `_${component}-skin.scss`,
+            ),
+            'utf8',
+          ),
+          `// Add the skin styles for ${entry.title} here.\n`,
+        );
+      }
       const manifest = JSON.parse(
         readFileSync(join(cwd, 'system.emulsify.json'), 'utf8'),
       );

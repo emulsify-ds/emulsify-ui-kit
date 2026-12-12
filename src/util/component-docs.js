@@ -107,6 +107,10 @@ export function componentStyling(name, group = 'components') {
   }
   for (const [property, defaults] of Object.entries(styling.customProperties)) {
     const value = [defaults].flat().map(tableCode).join(', ');
+    const skins = styling.customPropertySkins?.[property] ?? [];
+    const readers = skins.length
+      ? ` · Skins ${skins.map(tableCode).join(', ')}`
+      : '';
     const layer = styling.customPropertyLayers?.[property];
     const kind =
       layer === 'structure'
@@ -114,7 +118,7 @@ export function componentStyling(name, group = 'components') {
         : layer === 'skin'
           ? 'Skin hook'
           : 'Custom property';
-    lines.push(`| ${kind} | ${tableCode(property)} | ${value} |`);
+    lines.push(`| ${kind} | ${tableCode(property)} | ${value}${readers} |`);
   }
   for (const hook of styling.hooks) {
     lines.push(`| Behavior hook | ${tableCode(`.${hook}`)} | |`);

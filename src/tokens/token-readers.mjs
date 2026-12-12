@@ -162,6 +162,11 @@ export async function addTokenReaders(
     entries.map(({ name, components }) => [name, new Set(components)]),
   );
   const base = fileURLToPath(new URL('src/base/', project));
+  const skins = fileURLToPath(new URL('src/skins/', project));
+  const packages = (await filesIn(skins))
+    .filter((file) => basename(file) === 'skin.json')
+    .map(dirname)
+    .filter((path) => path !== '.' && path === basename(path));
   const mixins = new Map();
   for (const file of await filesIn(base)) {
     if (!file.endsWith('.scss') || !basename(file).startsWith('_')) continue;
@@ -182,13 +187,19 @@ export async function addTokenReaders(
         .filter((file) => file.endsWith(schemaSuffix))
         .map((file) => [dirname(file), basename(file, schemaSuffix)]),
     );
-    for (const file of files) {
-      if (!file.endsWith('.scss') || basename(file).startsWith('sb-')) continue;
-      const id = componentFor(file, ids);
-      if (!id) continue;
-      const source = await readFile(join(root, file), 'utf8');
-      for (const name of styleReferences(source, typography, mixins)) {
-        readers.get(name)?.add(id);
+    const skinRoots = packages.map((name) => join(skins, name, group));
+    for (const directory of [root, ...skinRoots]) {
+      for (const file of directory === root
+        ? files
+        : await filesIn(directory)) {
+        if (!file.endsWith('.scss') || basename(file).startsWith('sb-'))
+          continue;
+        const id = componentFor(file, ids);
+        if (!id) continue;
+        const source = await readFile(join(directory, file), 'utf8');
+        for (const name of styleReferences(source, typography, mixins)) {
+          readers.get(name)?.add(id);
+        }
       }
     }
   }

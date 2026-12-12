@@ -213,6 +213,25 @@ export function generateComponentIndexes(root = process.cwd()) {
     }
   }
 
+  for (const manifest of sourcesIn(['src/skins/*/skin.json'])) {
+    const folder = dirname(manifest);
+    const skin = basename(folder);
+    for (const file of sourcesIn([
+      `${folder}/{components,layout}/**/_*-skin.scss`,
+    ])) {
+      const path = `src/${file.slice(folder.length + 1)}`;
+      const owners = path.startsWith(`${layoutRoot}/`) ? layouts : components;
+      const component = findComponent(path, owners);
+      if (component) {
+        stylingSources.get(component.path).styles.push({
+          source: read(file),
+          layer: 'skin',
+          skin,
+        });
+      }
+    }
+  }
+
   const withStyling = (component) => {
     const styling = stylingSources.get(component.path);
     const baseTemplates = styling.templates.some(

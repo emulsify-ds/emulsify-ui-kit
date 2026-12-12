@@ -12,7 +12,7 @@ import {
   rmSync,
   writeFileSync,
 } from 'node:fs';
-import { basename, join, resolve } from 'node:path';
+import { basename, dirname, join, resolve } from 'node:path';
 import { parseArgs } from 'node:util';
 
 import { dump, load } from 'js-yaml';
@@ -32,7 +32,7 @@ const sectionPropNames = [
   'container__modifiers',
 ];
 
-function scaffold({ name, group, section, behavior }) {
+function scaffold({ name, componentPath, group, section, behavior }) {
   const navigation = group === 'Navigation';
   const sourcePath = group ? '../../..' : '../..';
   const block = name.replaceAll('-', '_');
@@ -444,19 +444,15 @@ Drupal.behaviors.${behaviorName} = {
   // Add layout, behavior, and accessibility rules here.
 }
 `,
-      [`_${name}-skin.scss`]: `// emulsify-skin: The Emulsify UI Kit design for ${title}. npm run skin:remove replaces this file with an empty one.
-
-@use '${sourcePath}/base' as *;
-
-@include skin {
-  // Add color, typography, decorative spacing, shape, and motion here.
-}
+      [`_${name}-skin.scss`]: `// The active skin styles ${title}.
+@forward 'emulsify-skin:components/${componentPath}/${name}-skin';
 `,
       [`${name}.docs.js`]: docs,
       [`${name}.stories.js`]: story,
       ...(behavior && { [`${name}.js`]: behaviorSource }),
     },
     test,
+    skinModule: `// Add the skin styles for ${title} here.\n`,
   };
 }
 
@@ -492,7 +488,13 @@ function writeScaffold(componentPath, section, behavior) {
       );
     }
 
-    const { files, test } = scaffold({ name, group, section, behavior });
+    const { files, test, skinModule } = scaffold({
+      name,
+      componentPath,
+      group,
+      section,
+      behavior,
+    });
     for (const directory of [componentDirectory, testDirectory]) {
       mkdirSync(directory, { recursive: Boolean(parent) });
       created.push(directory);
@@ -501,6 +503,15 @@ function writeScaffold(componentPath, section, behavior) {
       writeFileSync(join(componentDirectory, filename), source);
     }
     writeFileSync(join(testDirectory, `${name}.test.js`), test);
+    for (const manifest of globSync('*/skin.json', { cwd: 'src/skins' })) {
+      const skinDirectory = join('src/skins', dirname(manifest));
+      const directory = join(skinDirectory, 'components', componentPath);
+      const firstCreated = mkdirSync(directory, { recursive: true });
+      if (firstCreated) created.push(firstCreated);
+      const module = join(directory, `_${name}-skin.scss`);
+      writeFileSync(module, skinModule, { flag: 'wx' });
+      created.push(module);
+    }
 
     components.push({
       name: componentPath,
@@ -536,7 +547,7 @@ function writeScaffold(componentPath, section, behavior) {
       throw error;
     }
   } catch (error) {
-    for (const directory of created) rmSync(directory, { recursive: true });
+    for (const path of created.reverse()) rmSync(path, { recursive: true });
     throw error;
   } finally {
     rmSync(lock, { recursive: true });

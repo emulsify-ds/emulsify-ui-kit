@@ -333,6 +333,17 @@
           "--accordion-padding-block": "skin",
           "--accordion-rule-color": "skin"
         },
+        "customPropertySkins": {
+          "--accordion-gap": [
+            "classic"
+          ],
+          "--accordion-padding-block": [
+            "classic"
+          ],
+          "--accordion-rule-color": [
+            "classic"
+          ]
+        },
         "hooks": [
           "js-accordion",
           "js-accordion__bulk",
@@ -689,6 +700,20 @@
           "--announcement-border-color": "skin",
           "--announcement-icon-color": "skin"
         },
+        "customPropertySkins": {
+          "--announcement-accent": [
+            "classic"
+          ],
+          "--announcement-background": [
+            "classic"
+          ],
+          "--announcement-border-color": [
+            "classic"
+          ],
+          "--announcement-icon-color": [
+            "classic"
+          ]
+        },
         "hooks": [
           "js-announcement",
           "js-announcement__dismiss"
@@ -867,6 +892,23 @@
           "--aside-border-radius": "skin",
           "--aside-gap": "skin",
           "--aside-padding": "skin"
+        },
+        "customPropertySkins": {
+          "--aside-background": [
+            "classic"
+          ],
+          "--aside-border-color": [
+            "classic"
+          ],
+          "--aside-border-radius": [
+            "classic"
+          ],
+          "--aside-gap": [
+            "classic"
+          ],
+          "--aside-padding": [
+            "classic"
+          ]
         },
         "hooks": [],
         "sharedClasses": []
@@ -1282,6 +1324,17 @@
           "--audio-player-progress-color": "skin",
           "--audio-player-waveform-color": "skin"
         },
+        "customPropertySkins": {
+          "--audio-player-control-color": [
+            "classic"
+          ],
+          "--audio-player-progress-color": [
+            "classic"
+          ],
+          "--audio-player-waveform-color": [
+            "classic"
+          ]
+        },
         "hooks": [
           "js-audio-player",
           "js-audio-player__audio",
@@ -1414,6 +1467,29 @@
           "--back-to-top-color": "skin",
           "--back-to-top-color-hover": "skin",
           "--back-to-top-inset-block-end": "structure"
+        },
+        "customPropertySkins": {
+          "--back-to-top-background-color": [
+            "classic"
+          ],
+          "--back-to-top-background-color-hover": [
+            "classic"
+          ],
+          "--back-to-top-border-color": [
+            "classic"
+          ],
+          "--back-to-top-border-color-hover": [
+            "classic"
+          ],
+          "--back-to-top-border-radius": [
+            "classic"
+          ],
+          "--back-to-top-color": [
+            "classic"
+          ],
+          "--back-to-top-color-hover": [
+            "classic"
+          ]
         },
         "hooks": [
           "js-back-to-top"
@@ -1792,6 +1868,20 @@
           "--banner-panel-background": "skin",
           "--container-texture-color": "skin"
         },
+        "customPropertySkins": {
+          "--banner-media-radius": [
+            "classic"
+          ],
+          "--banner-padding": [
+            "classic"
+          ],
+          "--banner-panel-background": [
+            "classic"
+          ],
+          "--container-texture-color": [
+            "classic"
+          ]
+        },
         "hooks": [],
         "sharedClasses": []
       }
@@ -2123,6 +2213,14 @@
           "--base-background-image-scroll-control": "skin",
           "--base-scroll-control-background": "skin"
         },
+        "customPropertySkins": {
+          "--base-background-image-scroll-control": [
+            "classic"
+          ],
+          "--base-scroll-control-background": [
+            "classic"
+          ]
+        },
         "hooks": [
           "js-menu",
           "js-menu__fallback-label",
@@ -2253,6 +2351,17 @@
           "--breadcrumbs-color": "skin",
           "--breadcrumbs-font-weight-current": "skin",
           "--breadcrumbs-gap": "skin"
+        },
+        "customPropertySkins": {
+          "--breadcrumbs-color": [
+            "classic"
+          ],
+          "--breadcrumbs-font-weight-current": [
+            "classic"
+          ],
+          "--breadcrumbs-gap": [
+            "classic"
+          ]
         },
         "hooks": [],
         "sharedClasses": []
@@ -2545,6 +2654,20 @@
           "--callout-padding": "skin",
           "--callout-radius": "skin"
         },
+        "customPropertySkins": {
+          "--callout-background": [
+            "classic"
+          ],
+          "--callout-gap": [
+            "classic"
+          ],
+          "--callout-padding": [
+            "classic"
+          ],
+          "--callout-radius": [
+            "classic"
+          ]
+        },
         "hooks": [],
         "sharedClasses": []
       }
@@ -2765,6 +2888,20 @@
           "--code-border-color": "skin",
           "--code-border-radius": "skin",
           "--code-color": "skin"
+        },
+        "customPropertySkins": {
+          "--code-background-color": [
+            "classic"
+          ],
+          "--code-border-color": [
+            "classic"
+          ],
+          "--code-border-radius": [
+            "classic"
+          ],
+          "--code-color": [
+            "classic"
+          ]
         },
         "hooks": [
           "js-code",
@@ -3069,6 +3206,32 @@
           "--cta-gap": "skin",
           "--cta-padding": "skin"
         },
+        "customPropertySkins": {
+          "--cta-background-color": [
+            "classic"
+          ],
+          "--cta-background-color-hover": [
+            "classic"
+          ],
+          "--cta-border-color": [
+            "classic"
+          ],
+          "--cta-border-radius": [
+            "classic"
+          ],
+          "--cta-color": [
+            "classic"
+          ],
+          "--cta-color-hover": [
+            "classic"
+          ],
+          "--cta-gap": [
+            "classic"
+          ],
+          "--cta-padding": [
+            "classic"
+          ]
+        },
         "hooks": [
           "js-cta"
         ],
@@ -3298,6 +3461,14 @@
           "--detail-list-color-suffix": "skin",
           "--detail-list-rule": "skin"
         },
+        "customPropertySkins": {
+          "--detail-list-color-suffix": [
+            "classic"
+          ],
+          "--detail-list-rule": [
+            "classic"
+          ]
+        },
         "hooks": [],
         "sharedClasses": []
       }
@@ -3502,6 +3673,17 @@
           "--disclosure-border-color": "skin",
           "--disclosure-color": "skin",
           "--disclosure-color-hover": "skin"
+        },
+        "customPropertySkins": {
+          "--disclosure-border-color": [
+            "classic"
+          ],
+          "--disclosure-color": [
+            "classic"
+          ],
+          "--disclosure-color-hover": [
+            "classic"
+          ]
         },
         "hooks": [],
         "sharedClasses": []
@@ -3832,6 +4014,14 @@
           "--embed-border-radius": "skin",
           "--embed-color-caption": "skin"
         },
+        "customPropertySkins": {
+          "--embed-border-radius": [
+            "classic"
+          ],
+          "--embed-color-caption": [
+            "classic"
+          ]
+        },
         "hooks": [],
         "sharedClasses": []
       }
@@ -4000,6 +4190,20 @@
           "--error-summary-border-inline-start-color": "skin",
           "--error-summary-border-radius": "skin",
           "--error-summary-padding": "skin"
+        },
+        "customPropertySkins": {
+          "--error-summary-background": [
+            "classic"
+          ],
+          "--error-summary-border-inline-start-color": [
+            "classic"
+          ],
+          "--error-summary-border-radius": [
+            "classic"
+          ],
+          "--error-summary-padding": [
+            "classic"
+          ]
         },
         "hooks": [
           "js-error-summary",
@@ -4352,6 +4556,17 @@
           "--footer-background-color": "skin",
           "--footer-background-color-identifier": "skin",
           "--footer-color": "skin"
+        },
+        "customPropertySkins": {
+          "--footer-background-color": [
+            "classic"
+          ],
+          "--footer-background-color-identifier": [
+            "classic"
+          ],
+          "--footer-color": [
+            "classic"
+          ]
         },
         "hooks": [],
         "sharedClasses": []
@@ -5036,6 +5251,20 @@
           "--forms-control-border": "skin",
           "--forms-padding": "skin"
         },
+        "customPropertySkins": {
+          "--forms-background-color": [
+            "classic"
+          ],
+          "--forms-border-radius": [
+            "classic"
+          ],
+          "--forms-control-border": [
+            "classic"
+          ],
+          "--forms-padding": [
+            "classic"
+          ]
+        },
         "hooks": [
           "js-form-input__combobox",
           "js-form-input__editor",
@@ -5181,6 +5410,23 @@
           "--forms-border-radius": "skin",
           "--forms-control-border": "skin",
           "--forms-padding": "skin"
+        },
+        "customPropertySkins": {
+          "--forms-background-color": [
+            "classic"
+          ],
+          "--forms-background-color-choice-mark": [
+            "classic"
+          ],
+          "--forms-border-radius": [
+            "classic"
+          ],
+          "--forms-control-border": [
+            "classic"
+          ],
+          "--forms-padding": [
+            "classic"
+          ]
         },
         "hooks": [
           "js-form-item",
@@ -5546,6 +5792,17 @@
           "--gallery-border-radius-expand": "skin",
           "--gallery-color-expand": "skin"
         },
+        "customPropertySkins": {
+          "--gallery-background-color-expand": [
+            "classic"
+          ],
+          "--gallery-border-radius-expand": [
+            "classic"
+          ],
+          "--gallery-color-expand": [
+            "classic"
+          ]
+        },
         "hooks": [
           "js-gallery"
         ],
@@ -5891,6 +6148,17 @@
           "--header-border": "skin",
           "--header-color": "skin"
         },
+        "customPropertySkins": {
+          "--header-background": [
+            "classic"
+          ],
+          "--header-border": [
+            "classic"
+          ],
+          "--header-color": [
+            "classic"
+          ]
+        },
         "hooks": [
           "js-header",
           "js-header__bar",
@@ -6072,6 +6340,11 @@
         },
         "customPropertyLayers": {
           "--heading-color": "skin"
+        },
+        "customPropertySkins": {
+          "--heading-color": [
+            "classic"
+          ]
         },
         "hooks": [],
         "sharedClasses": []
@@ -6418,6 +6691,14 @@
         "customPropertyLayers": {
           "--hero-color": "skin",
           "--hero-gap": "skin"
+        },
+        "customPropertySkins": {
+          "--hero-color": [
+            "classic"
+          ],
+          "--hero-gap": [
+            "classic"
+          ]
         },
         "hooks": [],
         "sharedClasses": []
@@ -6848,6 +7129,11 @@
         "customPropertyLayers": {
           "--image-color-caption": "skin"
         },
+        "customPropertySkins": {
+          "--image-color-caption": [
+            "classic"
+          ]
+        },
         "hooks": [],
         "sharedClasses": []
       }
@@ -7190,6 +7476,23 @@
           "--jump-menu-color": "skin",
           "--jump-menu-sticky-top": "structure"
         },
+        "customPropertySkins": {
+          "--base-scroll-control-background": [
+            "classic"
+          ],
+          "--jump-menu-background-color": [
+            "classic"
+          ],
+          "--jump-menu-border-block-end-color-current": [
+            "classic"
+          ],
+          "--jump-menu-border-inline-start-color-current": [
+            "classic"
+          ],
+          "--jump-menu-color": [
+            "classic"
+          ]
+        },
         "hooks": [
           "js-jump-menu",
           "js-jump-menu__list",
@@ -7389,6 +7692,38 @@
           "--language-color": "skin",
           "--language-color-current": "skin",
           "--language-color-hover": "skin"
+        },
+        "customPropertySkins": {
+          "--language-background-color": [
+            "classic"
+          ],
+          "--language-background-color-current": [
+            "classic"
+          ],
+          "--language-background-color-hover": [
+            "classic"
+          ],
+          "--language-background-color-panel": [
+            "classic"
+          ],
+          "--language-border-color": [
+            "classic"
+          ],
+          "--language-border-color-hover": [
+            "classic"
+          ],
+          "--language-border-radius": [
+            "classic"
+          ],
+          "--language-color": [
+            "classic"
+          ],
+          "--language-color-current": [
+            "classic"
+          ],
+          "--language-color-hover": [
+            "classic"
+          ]
         },
         "hooks": [],
         "sharedClasses": []
@@ -7687,6 +8022,23 @@
           "--link-group-box-background": "skin",
           "--link-group-padding": "skin"
         },
+        "customPropertySkins": {
+          "--link-group-border-color": [
+            "classic"
+          ],
+          "--link-group-border-inline-start-color": [
+            "classic"
+          ],
+          "--link-group-border-radius": [
+            "classic"
+          ],
+          "--link-group-box-background": [
+            "classic"
+          ],
+          "--link-group-padding": [
+            "classic"
+          ]
+        },
         "hooks": [],
         "sharedClasses": []
       }
@@ -7859,6 +8211,17 @@
           "--list-color": "skin",
           "--list-color-marker": "skin",
           "--list-padding-inline-start": "skin"
+        },
+        "customPropertySkins": {
+          "--list-color": [
+            "classic"
+          ],
+          "--list-color-marker": [
+            "classic"
+          ],
+          "--list-padding-inline-start": [
+            "classic"
+          ]
         },
         "hooks": [],
         "sharedClasses": [
@@ -8192,6 +8555,26 @@
           "--main-color-link": "skin",
           "--main-color-link-hover": "skin",
           "--main-nav-panel-background": "skin"
+        },
+        "customPropertySkins": {
+          "--base-menu-toggle-background": [
+            "classic"
+          ],
+          "--main-border-color-panel": [
+            "classic"
+          ],
+          "--main-border-radius-panel": [
+            "classic"
+          ],
+          "--main-color-link": [
+            "classic"
+          ],
+          "--main-color-link-hover": [
+            "classic"
+          ],
+          "--main-nav-panel-background": [
+            "classic"
+          ]
         },
         "hooks": [
           "js-main-nav",
@@ -8913,6 +9296,23 @@
           "--offcanvas-pane-width": "structure",
           "--offcanvas-trigger-display": "structure"
         },
+        "customPropertySkins": {
+          "--offcanvas-backdrop": [
+            "classic"
+          ],
+          "--offcanvas-background": [
+            "classic"
+          ],
+          "--offcanvas-border-color": [
+            "classic"
+          ],
+          "--offcanvas-border-radius": [
+            "classic"
+          ],
+          "--offcanvas-color-heading": [
+            "classic"
+          ]
+        },
         "hooks": [
           "js-offcanvas",
           "js-offcanvas__close",
@@ -9227,6 +9627,14 @@
           "--page-title-color": "skin",
           "--page-title-gap": "skin"
         },
+        "customPropertySkins": {
+          "--page-title-color": [
+            "classic"
+          ],
+          "--page-title-gap": [
+            "classic"
+          ]
+        },
         "hooks": [],
         "sharedClasses": []
       }
@@ -9461,6 +9869,20 @@
           "--pager-border-radius": "skin",
           "--pager-color": "skin",
           "--pager-font-weight-current": "skin"
+        },
+        "customPropertySkins": {
+          "--pager-border-color-current": [
+            "classic"
+          ],
+          "--pager-border-radius": [
+            "classic"
+          ],
+          "--pager-color": [
+            "classic"
+          ],
+          "--pager-font-weight-current": [
+            "classic"
+          ]
         },
         "hooks": [],
         "sharedClasses": [
@@ -9772,6 +10194,14 @@
           "--process-list-border-inline-start-color": "skin",
           "--process-list-color-marker": "skin"
         },
+        "customPropertySkins": {
+          "--process-list-border-inline-start-color": [
+            "classic"
+          ],
+          "--process-list-color-marker": [
+            "classic"
+          ]
+        },
         "hooks": [],
         "sharedClasses": []
       }
@@ -10074,6 +10504,20 @@
           "--pull-quote-column-gap": "skin",
           "--pull-quote-text-color": "skin"
         },
+        "customPropertySkins": {
+          "--pull-quote-accent-color": [
+            "classic"
+          ],
+          "--pull-quote-border-radius": [
+            "classic"
+          ],
+          "--pull-quote-column-gap": [
+            "classic"
+          ],
+          "--pull-quote-text-color": [
+            "classic"
+          ]
+        },
         "hooks": [],
         "sharedClasses": []
       }
@@ -10319,6 +10763,17 @@
           "--resource-list-border-radius-type": "skin",
           "--resource-list-color-meta": "skin"
         },
+        "customPropertySkins": {
+          "--resource-list-background-type": [
+            "classic"
+          ],
+          "--resource-list-border-radius-type": [
+            "classic"
+          ],
+          "--resource-list-color-meta": [
+            "classic"
+          ]
+        },
         "hooks": [],
         "sharedClasses": []
       }
@@ -10540,6 +10995,29 @@
           "--search-border-color-panel": "skin",
           "--search-padding-panel": "skin"
         },
+        "customPropertySkins": {
+          "--forms-background-color": [
+            "classic"
+          ],
+          "--forms-border-radius": [
+            "classic"
+          ],
+          "--forms-control-border": [
+            "classic"
+          ],
+          "--forms-padding": [
+            "classic"
+          ],
+          "--search-background-color-panel": [
+            "classic"
+          ],
+          "--search-border-color-panel": [
+            "classic"
+          ],
+          "--search-padding-panel": [
+            "classic"
+          ]
+        },
         "hooks": [
           "js-search",
           "js-search__input",
@@ -10743,6 +11221,14 @@
         "customPropertyLayers": {
           "--section-background-color-current": "skin",
           "--section-border-inline-start-color-current": "skin"
+        },
+        "customPropertySkins": {
+          "--section-background-color-current": [
+            "classic"
+          ],
+          "--section-border-inline-start-color-current": [
+            "classic"
+          ]
         },
         "hooks": [
           "js-menu",
@@ -11307,6 +11793,17 @@
           "--slider-gap": "structure",
           "--slider-viewport-background": "skin"
         },
+        "customPropertySkins": {
+          "--slider-border-radius-control": [
+            "classic"
+          ],
+          "--slider-color-pager-dot": [
+            "classic"
+          ],
+          "--slider-viewport-background": [
+            "classic"
+          ]
+        },
         "hooks": [
           "js-slider",
           "js-slider__dot",
@@ -11443,6 +11940,20 @@
           "--social-border-radius": "skin",
           "--social-color": "skin",
           "--social-color-hover": "skin"
+        },
+        "customPropertySkins": {
+          "--social-background-hover": [
+            "classic"
+          ],
+          "--social-border-radius": [
+            "classic"
+          ],
+          "--social-color": [
+            "classic"
+          ],
+          "--social-color-hover": [
+            "classic"
+          ]
         },
         "hooks": [],
         "sharedClasses": [
@@ -11748,6 +12259,20 @@
           "--stats-group-metric": "skin",
           "--stats-group-padding": "skin"
         },
+        "customPropertySkins": {
+          "--stats-group-accent": [
+            "classic"
+          ],
+          "--stats-group-background": [
+            "classic"
+          ],
+          "--stats-group-metric": [
+            "classic"
+          ],
+          "--stats-group-padding": [
+            "classic"
+          ]
+        },
         "hooks": [],
         "sharedClasses": []
       }
@@ -11951,6 +12476,23 @@
           "--status-color": "skin",
           "--status-padding": "skin"
         },
+        "customPropertySkins": {
+          "--status-background": [
+            "classic"
+          ],
+          "--status-border-inline-start-color": [
+            "classic"
+          ],
+          "--status-border-radius": [
+            "classic"
+          ],
+          "--status-color": [
+            "classic"
+          ],
+          "--status-padding": [
+            "classic"
+          ]
+        },
         "hooks": [
           "js-status",
           "js-status__dismiss",
@@ -12098,6 +12640,20 @@
           "--summary-box-border-color": "skin",
           "--summary-box-gap": "skin",
           "--summary-box-padding": "skin"
+        },
+        "customPropertySkins": {
+          "--summary-box-background": [
+            "classic"
+          ],
+          "--summary-box-border-color": [
+            "classic"
+          ],
+          "--summary-box-gap": [
+            "classic"
+          ],
+          "--summary-box-padding": [
+            "classic"
+          ]
         },
         "hooks": [],
         "sharedClasses": []
@@ -12288,6 +12844,20 @@
           "--table-header-background": "skin",
           "--table-padding": "skin",
           "--table-stripe-background": "skin"
+        },
+        "customPropertySkins": {
+          "--table-border-color": [
+            "classic"
+          ],
+          "--table-header-background": [
+            "classic"
+          ],
+          "--table-padding": [
+            "classic"
+          ],
+          "--table-stripe-background": [
+            "classic"
+          ]
         },
         "hooks": [
           "js-table__scroll",
@@ -12599,6 +13169,23 @@
           "--tabs-border-color-selected": "skin",
           "--tabs-color": "skin"
         },
+        "customPropertySkins": {
+          "--tabs-background-color-hover": [
+            "classic"
+          ],
+          "--tabs-background-color-selected": [
+            "classic"
+          ],
+          "--tabs-border-color": [
+            "classic"
+          ],
+          "--tabs-border-color-selected": [
+            "classic"
+          ],
+          "--tabs-color": [
+            "classic"
+          ]
+        },
         "hooks": [
           "js-tabs",
           "js-tabs__nav",
@@ -12764,6 +13351,29 @@
           "--tags-foreground": "skin",
           "--tags-gap": "skin",
           "--tags-padding": "skin"
+        },
+        "customPropertySkins": {
+          "--tags-accent": [
+            "classic"
+          ],
+          "--tags-background": [
+            "classic"
+          ],
+          "--tags-border-color": [
+            "classic"
+          ],
+          "--tags-border-radius": [
+            "classic"
+          ],
+          "--tags-foreground": [
+            "classic"
+          ],
+          "--tags-gap": [
+            "classic"
+          ],
+          "--tags-padding": [
+            "classic"
+          ]
         },
         "hooks": [
           "js-tags__link"
@@ -13251,6 +13861,32 @@
           "--teaser-padding": "structure",
           "--teaser-radius": "skin"
         },
+        "customPropertySkins": {
+          "--teaser-accent-color": [
+            "classic"
+          ],
+          "--teaser-background": [
+            "classic"
+          ],
+          "--teaser-border-color": [
+            "classic"
+          ],
+          "--teaser-box-shadow": [
+            "classic"
+          ],
+          "--teaser-box-shadow-hover": [
+            "classic"
+          ],
+          "--teaser-color": [
+            "classic"
+          ],
+          "--teaser-glow": [
+            "classic"
+          ],
+          "--teaser-radius": [
+            "classic"
+          ]
+        },
         "hooks": [],
         "sharedClasses": [
           "icon",
@@ -13505,6 +14141,11 @@
         },
         "customPropertyLayers": {
           "--formatted-text-color": "skin"
+        },
+        "customPropertySkins": {
+          "--formatted-text-color": [
+            "classic"
+          ]
         },
         "hooks": [],
         "sharedClasses": []
@@ -13899,6 +14540,17 @@
           "--text-with-media-spotlight-overlap": "structure",
           "--text-with-media-spotlight-shadow": "skin"
         },
+        "customPropertySkins": {
+          "--text-with-media-gap-actions": [
+            "classic"
+          ],
+          "--text-with-media-spotlight-background": [
+            "classic"
+          ],
+          "--text-with-media-spotlight-shadow": [
+            "classic"
+          ]
+        },
         "hooks": [],
         "sharedClasses": []
       }
@@ -14285,6 +14937,29 @@
           "--video-color-caption": "skin",
           "--video-color-credit": "skin",
           "--video-color-play": "skin"
+        },
+        "customPropertySkins": {
+          "--video-backdrop": [
+            "classic"
+          ],
+          "--video-background-color-play": [
+            "classic"
+          ],
+          "--video-background-color-play-hover": [
+            "classic"
+          ],
+          "--video-border-radius-play": [
+            "classic"
+          ],
+          "--video-color-caption": [
+            "classic"
+          ],
+          "--video-color-credit": [
+            "classic"
+          ],
+          "--video-color-play": [
+            "classic"
+          ]
         },
         "hooks": [
           "js-video",
@@ -14864,6 +15539,26 @@
           "--content-width-full": "structure",
           "--content-width-narrow": "structure",
           "--content-width-wide": "structure"
+        },
+        "customPropertySkins": {
+          "--container-background-color": [
+            "classic"
+          ],
+          "--container-border-color": [
+            "classic"
+          ],
+          "--container-color": [
+            "classic"
+          ],
+          "--container-gap": [
+            "classic"
+          ],
+          "--container-padding": [
+            "classic"
+          ],
+          "--container-texture-color": [
+            "classic"
+          ]
         },
         "hooks": [
           "js-container"
