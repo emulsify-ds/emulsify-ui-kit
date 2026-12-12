@@ -78,10 +78,10 @@
   {% set container__modifiers = container__modifiers|merge(['with-bg']) %}
   {% set container__attributes = container__attributes|merge({'data-component-bg': 'true'}) %}
 {% endif %}
-{% if theme_name or container__theme__variation %}
+{% if theme_tokens|first or container__theme__variation %}
   {% set theme_variation = theme_variation == 'dark' ? 'dark' : 'light' %}
   {% set container__attributes = container__attributes|merge({
-    'data-component-theme': theme_name|default(themes.default()) ~ ' ' ~ theme_variation,
+    'data-component-theme': (theme_name|default(themes.default()) ~ ' ' ~ theme_variation)|trim,
   }) %}
 {% endif %}
 {% if container__id is not empty and container__attributes.id is empty %}

@@ -1,8 +1,10 @@
 @use 'sass:meta';
+@use './tokens/maps';
 @use './utility/accessibility' as *;
 @use './utility/layers' as *;
 
 @include layer(tokens) {
+  @include meta.load-css('./tokens/system-theme');
   @include meta.load-css('./tokens/custom-properties');
 
   :root,
@@ -13,6 +15,17 @@
 }
 
 @include layer(themes) {
+  @if maps.$has-named-themes {
+    // Preserve the theme's existing scheme inheritance on unpainted scopes.
+    :root,
+    :where([data-component-theme]) {
+      --clr-scheme: inherit;
+      --clr-inverse-scheme: inherit;
+
+      color-scheme: inherit;
+    }
+  }
+
   @include meta.load-css('./tokens/theme-properties');
 }
 

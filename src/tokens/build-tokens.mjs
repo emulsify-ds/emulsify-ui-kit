@@ -441,7 +441,7 @@ await mkdir(output, { recursive: true });
 await Promise.all([
   writeFile(
     new URL('_maps.scss', output),
-    `// ${generated}\n\n${maps.join('\n')}\n`,
+    `// ${generated}\n\n$has-named-themes: ${Boolean(defaultTheme)};\n\n${maps.join('\n')}\n`,
   ),
   writeFile(
     new URL('_custom-properties.scss', output),
