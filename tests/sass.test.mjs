@@ -14,7 +14,7 @@ const projectDir = join(import.meta.dirname, '..');
 const loadPaths = [join(projectDir, 'src')];
 const sassOptions = {
   loadPaths,
-  importers: [createSkinImporter({ projectDir })],
+  importers: [createSkinImporter({ projectDir, skin: 'classic' })],
 };
 
 for (const suite of ['base.test.scss', 'base-unlayered.test.scss']) {
