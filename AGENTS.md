@@ -10,6 +10,8 @@ Run commands from the repository root. `nvm use` selects Node 24 LTS from `.nvmr
 
 Install the kit with Emulsify CLI 2.5.1 or later. [Installation commands](README.md#use-the-emulsify-cli)
 
+The kit requires Emulsify Core 5.0 or later at release. Until then, it installs `@emulsify/core` from `feat/skins` over HTTPS at the commit pinned in `package-lock.json`. Move the pin intentionally with `npm update @emulsify/core` and verify that the lockfile retains the HTTPS URL.
+
 | Command | Use |
 | --- | --- |
 | `npm run develop` | Start the asset watcher and Storybook together. |
@@ -20,20 +22,22 @@ Install the kit with Emulsify CLI 2.5.1 or later. [Installation commands](README
 | `npm test` | Run the Jest suite with coverage. |
 | `npm run test:contract` | Check component contracts, guide links, and the two file size budgets. |
 | `npm run test:sass` | Run Sass True assertions and check Sass compilation errors. |
-| `npm run validate` | Run lint, component contract checks, release and Sass tests, token contrast checks, and Jest. |
+| `npm run validate` | Run lint, skin and component contract checks, release and Sass tests, token contrast checks, and Jest. |
 | `npm run inspect:components` | Inspect components with Emulsify Core. |
 | `npm run components:index` | Regenerate the full and compact component indexes. |
 | `npm run a11y` | Build Storybook, verify the sidebar order, and audit stories, light and dark variants, and contrast in the manager and Docs. |
 | `npm run test:layout` | Check the built Storybook in Chromium for layout shift, browser errors and warnings, failed local requests, cross-origin requests, and overflow at 320 CSS pixels. |
 | `npm run test:brand-reach -- --brand <name>` | Check that a registered brand's palette reaches the built Storybook stories. |
-| `npm run skin:remove -- --dry-run` | List the Emulsify skin partials and bundled assets that removal would touch. [Skin workflow](docs/styling.md#splitting-a-component) |
+| `npm run skin:list` | List installed skins and how the active skin was selected. |
+| `npm run skin:check` | Check package metadata, inheritance, modules, and assets. |
+| `npm run skin:use none` | Set the configured skin to Structure only. [Skin commands](docs/styling.md#skins) |
 | `npm run theme:new -- <name>` | Add a DTCG theme and rebuild the tokens. Use `--from <theme>` for a specific source theme. |
 | `npm run theme:remove -- --dry-run` | Preview removal of the named themes or of all themes and the palette. [Theme scripts](docs/styling.md#installed-themes-and-the-system-fallback) |
 | `npm run tokens:build` | Build Base tokens and theme metadata from the DTCG source. |
 | `npm run tokens:check` | Check text, borders, and focus contrast in the generated theme variations or with a CSS theme file or DTCG overlay. [Theme files](docs/styling.md#theme-files) |
 | `npm run new:component -- <name>` | Scaffold a component, its render test, and its manifest entry. See the [scaffold options](docs/component-contract.md#refining-a-component). |
 
-The [Tests workflow](.github/workflows/tests.yml) runs validation, the WCAG 2.2 accessibility audit, the Storybook layout check, and CLI install checks for Drupal, WordPress, and standalone projects on pull requests. It audits Storybook with both the default skin and Structure only, checks unlayered builds with `$layers: false`, and builds and renders a Drupal starter after removing the skin. It renders the same component cases with Drupal's strict schema validation and with the Emulsify WordPress Twig runtime. It builds Storybook for Percy when the workflow detects relevant changes. GitHub Pages runs `npm run storybook-build`. Create tokens runs `npm run tokens:build`, and Release runs `npm run test:release`.
+The [Tests workflow](.github/workflows/tests.yml) runs validation, the WCAG 2.2 accessibility audit, the Storybook layout check, and CLI install checks for Drupal, WordPress, and standalone projects on pull requests. It audits Storybook with both Classic and Structure only, checks unlayered builds with `$layers: false`, and builds and renders a Drupal starter with `skin:use none`. It renders the same component cases with Drupal's strict schema validation and with the Emulsify WordPress Twig runtime. It builds Storybook for Percy when the workflow detects relevant changes. GitHub Pages runs `npm run storybook-build`. Create tokens runs `npm run tokens:build`, and Release runs `npm run test:release`.
 
 ## Directory map
 
@@ -44,6 +48,7 @@ The [Tests workflow](.github/workflows/tests.yml) runs validation, the WCAG 2.2 
 | `src/layout/` | The container, grid, and placeholder layout primitives. Include these by path. |
 | `src/tokens/` | DTCG foundation token sources, overlay loading, and token build and contrast checks. |
 | `src/themes/` | The DTCG palette, named color role mappings, and their order and default. |
+| `src/skins/` | Skin packages. Each component's design is a module in Classic, loaded through the slot in the source component. |
 | `src/util/` | Storybook helpers, theme-file tools, the behaviors shim for projects without Drupal, and runtime modules that one component's script imports, such as Form Input's date picker. Core doesn't build this directory by itself. A component's script bundles what it imports from here. |
 | `src/storybook/` | Welcome, guides, and examples. The `examples` implementation provides the `@examples` Twig namespace. |
 | `assets/` | Fonts, icons, images, audio, and video. |

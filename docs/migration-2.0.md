@@ -26,7 +26,7 @@ The Base stylesheet retains the scoped box sizing from Core's previous build. If
 
 ### Structure and skin partials
 
-Component stylesheets load `_<name>-structure.scss` and `_<name>-skin.scss`. Keep loading their Sass entries as before. Import `src/layout/layout.scss` if your theme previously targeted Container's, Grid's, or Placeholder's old partials directly. Move layout and interaction rules into structure and put project design in the skin partial. `npm run skin:remove` replaces the Emulsify skin partials with empty partials. Find the public hooks and their layers in each component's Styling API. [Splitting a component](styling.md#splitting-a-component)
+Component stylesheets load `_<name>-structure.scss` and a `_<name>-skin.scss` slot. Keep loading their Sass entries as before. Import `src/layout/layout.scss` if your theme previously targeted Container's, Grid's, or Placeholder's old partials directly. Move layout and interaction rules into structure and project design into your skin package. Find the public hooks and their layers in each component's Styling API. [Splitting a component](styling.md#splitting-a-component)
 
 Logo's header and footer variants now honor `--logo-max-width` inherited from an ancestor. If you set it on a broad wrapper, check the Logo width in both variants and scope the value to the intended area.
 
@@ -115,6 +115,10 @@ Move the DTCG palette and named color sources from `src/tokens/` to `src/themes/
 The color sources build into `emulsify.themes`, after `emulsify.tokens` and before `emulsify.base.structure`. Update any layer order statement copied into project stylesheets. With no named theme installed, the System theme supplies light and dark roles from CSS system colors.
 
 Theme files and Theme Builder exports now carry color only. Keep palette overrides on the root and color role remaps on named theme variations. Use your project DTCG overlay for existing type, shape, spacing, motion, opacity, and hook overrides until skin settings files are available in step 96c. Basil and Plum keep their palettes and use the active skin's typography, corners, and spacing. [Installed themes and System fallback](styling.md#installed-themes-and-the-system-fallback) · [Theme file format](styling.md#theme-files)
+
+Component designs live in skin packages under `src/skins`, and each component's `_<name>-skin.scss` is a slot that Emulsify Core 5.0 or later fills from the active skin. The 1.x design is the Classic skin. Move local design changes into the corresponding modules in your own skin, and make it extend Classic when you want to keep its other styles.
+
+The former `skin:remove` command is replaced by `skin:use none`, `skin:clear`, and `skin:remove <skin>`. Select `none` to build without skin CSS, clear individual modules to leave components unstyled, or remove an inactive package. In Storybook, pass `{ brands, skins }` to `createStorybookTheming()` using the `virtual:emulsify-skins` export. [Skin packages and commands](styling.md#skins)
 
 ## Tokens
 
