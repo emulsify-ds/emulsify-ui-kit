@@ -1,0 +1,55 @@
+:root {
+  --clr-scheme: light dark;
+  --clr-inverse-scheme: light dark;
+  --clr-body: CanvasText;
+  --clr-heading: CanvasText;
+  --clr-background: Canvas;
+  --clr-layer-1: color-mix(in srgb, Canvas 95%, CanvasText);
+  --clr-layer-2: color-mix(in srgb, Canvas 90%, CanvasText);
+  --clr-field-1: Field;
+  --clr-field-2: color-mix(in srgb, Field 70%, Canvas);
+  --clr-border: color-mix(in srgb, CanvasText 35%, GrayText);
+  --clr-primary: LinkText;
+  --clr-secondary: color-mix(in srgb, CanvasText 82%, GrayText);
+  --clr-link: LinkText;
+  --clr-link-hover: color-mix(in srgb, LinkText 65%, CanvasText);
+  --clr-focus: CanvasText;
+  --clr-success: color-mix(in srgb, CanvasText 55%, seagreen);
+  --clr-info: color-mix(in srgb, CanvasText 55%, dodgerblue);
+  --clr-warning: color-mix(in srgb, CanvasText 70%, darkorange);
+  --clr-error: color-mix(in srgb, CanvasText 75%, crimson);
+  --clr-on-error: Canvas;
+  --clr-texture: color-mix(in srgb, CanvasText 12%, transparent);
+
+  // Keep native controls in the active scheme when inverting the role colors.
+  --clr-inverse-body: Canvas;
+  --clr-inverse-heading: Canvas;
+  --clr-inverse-background: CanvasText;
+  --clr-inverse-layer-1: color-mix(in srgb, CanvasText 95%, Canvas);
+  --clr-inverse-layer-2: color-mix(in srgb, CanvasText 90%, Canvas);
+  --clr-inverse-field-1: color-mix(in srgb, CanvasText 96%, Canvas);
+  --clr-inverse-field-2: color-mix(in srgb, CanvasText 92%, Canvas);
+  --clr-inverse-border: color-mix(in srgb, Canvas 35%, GrayText);
+  --clr-inverse-primary: color-mix(in srgb, Canvas 85%, LinkText);
+  --clr-inverse-secondary: color-mix(in srgb, Canvas 82%, GrayText);
+  --clr-inverse-link: color-mix(in srgb, Canvas 85%, LinkText);
+  --clr-inverse-link-hover: Canvas;
+  --clr-inverse-focus: Canvas;
+  --clr-inverse-success: color-mix(in srgb, Canvas 55%, seagreen);
+  --clr-inverse-info: color-mix(in srgb, Canvas 55%, dodgerblue);
+  --clr-inverse-warning: color-mix(in srgb, Canvas 70%, darkorange);
+  --clr-inverse-error: color-mix(in srgb, Canvas 75%, crimson);
+  --clr-inverse-on-error: CanvasText;
+  --clr-inverse-texture: color-mix(in srgb, Canvas 12%, transparent);
+
+  color-scheme: var(--clr-scheme);
+}
+
+@each $scheme in light, dark {
+  [data-component-theme~='#{$scheme}'] {
+    --clr-scheme: #{$scheme};
+    --clr-inverse-scheme: #{$scheme};
+
+    color-scheme: var(--clr-scheme);
+  }
+}

@@ -12,6 +12,7 @@ import { pathToFileURL } from 'node:url';
 import { load as parseYaml } from 'js-yaml';
 import StyleDictionary from 'style-dictionary';
 import { mergeBrandOverlay } from '../src/tokens/brand-overlay.mjs';
+import { readThemeSources } from '../src/tokens/read-theme-sources.mjs';
 import { readTokenSource } from '../src/tokens/read-token-source.mjs';
 import { writeThemeMetadata } from '../src/tokens/theme-metadata.mjs';
 import { exportBuilderOverlay } from '../src/util/storybook-theme-file.js';
@@ -20,11 +21,46 @@ const root = resolve(import.meta.dirname, '..');
 const read = (path) => readFileSync(path, 'utf8');
 const readJson = (path) => JSON.parse(read(path));
 
+test('discovers installed themes and falls back from a missing configured default', async (t) => {
+  const project = await mkdtemp(join(tmpdir(), 'emulsify-themes-'));
+  t.after(() => rm(project, { recursive: true, force: true }));
+  const themeDir = pathToFileURL(project + sep);
+  const { themeNames, defaultTheme, palette } =
+    await readThemeSources(themeDir);
+  assert.deepEqual(
+    { themeNames, defaultTheme, palette },
+    {
+      themeNames: [],
+      defaultTheme: '',
+      palette: {},
+    },
+  );
+  for (const name of ['sea-salt', 'blue-plate']) {
+    await copyFile(
+      join(root, 'src/themes', `${name}.tokens.json`),
+      join(project, `${name}.tokens.json`),
+    );
+  }
+  await writeFile(
+    join(project, 'themes.json'),
+    JSON.stringify({
+      themes: ['cast-iron', 'sea-salt'],
+      defaultTheme: 'cast-iron',
+    }),
+  );
+  const selected = await readThemeSources(themeDir);
+  assert.deepEqual(selected.themeNames, ['sea-salt', 'blue-plate']);
+  assert.equal(selected.defaultTheme, 'sea-salt');
+});
+
 test('a brand overlay can rename, add and remove themes and change their palette', async (t) => {
   const project = await mkdtemp(join(tmpdir(), 'emulsify-brand-'));
   t.after(() => rm(project, { recursive: true, force: true }));
   const sourceDir = join(project, 'src/tokens');
   await cp(join(root, 'src/tokens'), sourceDir, { recursive: true });
+  await cp(join(root, 'src/themes'), join(project, 'src/themes'), {
+    recursive: true,
+  });
   await copyFile(
     join(import.meta.dirname, 'fixtures/tokens/brand.tokens.json'),
     join(sourceDir, 'brand.tokens.json'),

@@ -4,6 +4,7 @@
 
 import { readFile } from 'node:fs/promises';
 import { mergeBrandOverlay } from './brand-overlay.mjs';
+import { readThemeSources } from './read-theme-sources.mjs';
 
 const sourceFiles = [
   'type',
@@ -22,14 +23,11 @@ export async function readTokenSource(
     JSON.parse(
       await readFile(new URL(`${name}.tokens.json`, sourceDir), 'utf8'),
     );
-  const { palette, $extensions } = await read('palette');
-  const { themes: themeNames, defaultTheme } = $extensions['org.emulsify'];
-  const themes = Object.fromEntries(
-    await Promise.all(
-      themeNames.map(async (name) => [name, await read(`themes/${name}`)]),
-    ),
-  );
-  const groups = await Promise.all(sourceFiles.map(read));
+  const [{ palette, themes, themeNames, defaultTheme }, groups] =
+    await Promise.all([
+      readThemeSources(new URL('../themes/', sourceDir)),
+      Promise.all(sourceFiles.map(read)),
+    ]);
 
   const source = {
     tokens: Object.assign({ palette, themes }, ...groups),

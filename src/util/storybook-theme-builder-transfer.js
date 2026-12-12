@@ -127,6 +127,10 @@ export function initThemeBuilderTransfer(
   /** Announces the applied snapshot when the reader returns to the builder. */
   function announcePreview() {
     const preview = readThemePreview(view, tokens);
+    if (preview && document.head.hasAttribute('data-emulsify-theme-none')) {
+      previewStatus.textContent = `${preview.name} will appear in this tab when you leave No theme.`;
+      return;
+    }
     previewStatus.textContent =
       preview &&
       document.head.querySelector(

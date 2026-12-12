@@ -13,14 +13,16 @@ import {
 
 const removedRules = [];
 let observer;
+let hideSkin = false;
+let hideThemes = false;
 
 /**
- * Removes skin blocks while keeping their original rule positions.
+ * Removes hidden layer blocks while keeping their original rule positions.
  *
  * @param {CSSStyleSheet|CSSGroupingRule} container - Stylesheet or rule group.
  * @param {Set<CSSStyleSheet|CSSGroupingRule>} visited - Containers already read.
  */
-function removeSkinRules(container, visited) {
+function removeHiddenRules(container, visited) {
   if (visited.has(container)) return;
   visited.add(container);
 
@@ -35,13 +37,17 @@ function removeSkinRules(container, visited) {
 
   for (let index = rules.length - 1; index >= 0; index -= 1) {
     const rule = rules[index];
-    if (rule instanceof CSSLayerBlockRule && rule.name.endsWith('.skin')) {
+    if (
+      rule instanceof CSSLayerBlockRule &&
+      ((hideSkin && rule.name.endsWith('.skin')) ||
+        (hideThemes && rule.name === 'emulsify.themes'))
+    ) {
       removedRules.push({ container, index, css: rule.cssText });
       container.deleteRule(index);
     } else if (rule instanceof CSSImportRule) {
-      removeSkinFromSheet(rule.styleSheet, visited);
+      removeHiddenLayersFromSheet(rule.styleSheet, visited);
     } else if (rule.cssRules) {
-      removeSkinRules(rule, visited);
+      removeHiddenRules(rule, visited);
     }
   }
 }
@@ -52,49 +58,59 @@ function removeSkinRules(container, visited) {
  * @param {CSSStyleSheet|null} sheet - A document or imported stylesheet.
  * @param {Set<CSSStyleSheet|CSSGroupingRule>} visited - Containers already read.
  */
-function removeSkinFromSheet(sheet, visited) {
+function removeHiddenLayersFromSheet(sheet, visited) {
   if (
     sheet &&
     (!sheet.href || new URL(sheet.href).origin === location.origin)
   ) {
-    removeSkinRules(sheet, visited);
+    removeHiddenRules(sheet, visited);
   }
 }
 
 /**
- * Clears skin blocks from the stylesheets currently loaded in the preview.
+ * Clears hidden layer blocks from the stylesheets loaded in the preview.
  */
-function removePreviewSkin() {
+function removeHiddenLayers() {
   const visited = new Set();
-  for (const sheet of document.styleSheets) removeSkinFromSheet(sheet, visited);
+  for (const sheet of document.styleSheets)
+    removeHiddenLayersFromSheet(sheet, visited);
 }
 
 /**
- * Applies the selected skin and watches for styles that Vite adds or reloads.
+ * Applies the selected layers and watches for styles that Vite adds or reloads.
  *
  * @param {string} skin - The current Storybook Skin global.
+ * @param {string} brand - The current Storybook Brand global.
  */
-function setPreviewSkin(skin) {
-  if (skin === 'none') {
-    if (observer) return;
-    removePreviewSkin();
-    observer = new MutationObserver(removePreviewSkin);
-    observer.observe(document.head, {
-      childList: true,
-      characterData: true,
-      subtree: true,
-    });
-    document.head.addEventListener('load', removePreviewSkin, true);
-  } else if (observer) {
+function setPreviewLayers(skin, brand) {
+  const nextHideSkin = skin === 'none';
+  const nextHideThemes = brand === 'none';
+  if (hideSkin === nextHideSkin && hideThemes === nextHideThemes) return;
+
+  if (observer) {
     observer.disconnect();
     observer = undefined;
-    document.head.removeEventListener('load', removePreviewSkin, true);
+    document.head.removeEventListener('load', removeHiddenLayers, true);
     // Reverse deletion order to restore adjacent blocks at the original indices.
     for (const { container, index, css } of removedRules.reverse()) {
       container.insertRule(css, index);
     }
     removedRules.length = 0;
   }
+
+  hideSkin = nextHideSkin;
+  hideThemes = nextHideThemes;
+  if (hideSkin || hideThemes) {
+    removeHiddenLayers();
+    observer = new MutationObserver(removeHiddenLayers);
+    observer.observe(document.head, {
+      childList: true,
+      characterData: true,
+      subtree: true,
+    });
+    document.head.addEventListener('load', removeHiddenLayers, true);
+  }
+  document.head.toggleAttribute('data-emulsify-theme-none', hideThemes);
 }
 
 /**
@@ -133,6 +149,7 @@ export function createStorybookTheming(brands = {}) {
     if (
       !/^[a-z0-9-]+$/u.test(value) ||
       value === 'emulsify' ||
+      value === 'none' ||
       themes.has(value)
     ) {
       throw new Error(`Invalid or duplicate Storybook brand name: ${title}`);
@@ -158,11 +175,16 @@ export function createStorybookTheming(brands = {}) {
     customItem.title += ' (Project)';
   }
   brandItems.push({ value: 'custom', title: 'Custom' });
+  brandItems.push({ value: 'none', title: 'No theme' });
 
   let selectedBrand;
 
   /** Uses the tab's temporary preview or the Brand toolbar selection. */
   function applyBrand() {
+    if (selectedBrand === 'none') {
+      setPreviewBrand(selectedBrand);
+      return;
+    }
     const preview = readThemePreview(window, tokens);
     if (preview) {
       setPreviewBrand(
@@ -203,7 +225,7 @@ export function createStorybookTheming(brands = {}) {
       brand: {
         name: 'Brand',
         description:
-          'Choose a brand to use when a Theme Builder preview is inactive.',
+          'Choose a brand for the preview or use the System theme without a brand.',
         toolbar: {
           icon: 'circlehollow',
           dynamicTitle: true,
@@ -227,7 +249,7 @@ export function createStorybookTheming(brands = {}) {
         if (selectedBrand === undefined)
           window.addEventListener(customThemeChange, applyBrand);
         selectedBrand = brand ?? 'emulsify';
-        setPreviewSkin(skin);
+        setPreviewLayers(skin, selectedBrand);
         applyBrand();
         return Story();
       },

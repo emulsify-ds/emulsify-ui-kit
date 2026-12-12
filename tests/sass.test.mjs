@@ -7,6 +7,7 @@ import { join } from 'node:path';
 import { describe, it } from 'node:test';
 import * as sass from 'sass';
 import sassTrue from 'sass-true';
+import tokens from '../src/base/tokens/tokens.json' with { type: 'json' };
 
 for (const suite of ['base.test.scss', 'base-unlayered.test.scss']) {
   sassTrue.runSass({ describe, it, sass }, join(import.meta.dirname, suite));
@@ -22,6 +23,7 @@ it('emits the full layer order once before the stylesheet rules', () => {
   const order = [
     'platform',
     'tokens',
+    'themes',
     'base.structure',
     'base.skin',
     'components.structure',
@@ -31,6 +33,33 @@ it('emits the full layer order once before the stylesheet rules', () => {
   const declaration = `@layer ${order.map((name) => `emulsify.${name}`).join(', ')};`;
   assert.equal(css.split('\n')[0], declaration);
   assert.equal(css.split(declaration).length, 2);
+});
+
+it('defines every System color role before the named themes', () => {
+  for (const layers of [true, false]) {
+    const { css } = sass.compileString(
+      `@use 'base/config' with ($layers: ${layers}); @use 'base/base';`,
+      sassOptions,
+    );
+    const system = /:root\s*\{([^}]*--clr-scheme: light dark;[^}]+)\}/u.exec(
+      css,
+    );
+    assert.ok(system);
+    const names = new Set(
+      [...system[1].matchAll(/(--clr-[a-z0-9-]+):/gu)].map((match) => match[1]),
+    );
+    for (const role of Object.keys(
+      tokens.themeRoleValues[tokens.defaultTheme].light,
+    )) {
+      assert.ok(names.has(`--clr-${role}`), `System ${role}`);
+      assert.ok(names.has(`--clr-inverse-${role}`), `System inverse ${role}`);
+    }
+    const named = css.indexOf('--clr-body: var(--pal-neutral-900);');
+    assert.ok(named > system.index);
+    if (layers)
+      assert.ok(css.indexOf('@layer emulsify.themes {') > system.index);
+    else assert.doesNotMatch(css, /@layer /u);
+  }
 });
 
 describe('form-control()', () => {

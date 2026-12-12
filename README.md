@@ -164,7 +164,7 @@ This will make your own copy of the repo and push the code to Netlify, where you
 
 First, get your own copy of the [Emulsify UI kit](https://www.figma.com/community/file/1141071510618977331) from the Figma community.
 
-The kit's Design Tokens Community Group (DTCG) files in `src/tokens/` are the source of truth. After 2.0, Figma and Tokens Studio will be updated from those files.
+The kit's Design Tokens Community Group (DTCG) files are the source of truth. Color lives in `src/themes/` and the shared foundation and design tokens live in `src/tokens/`. After 2.0, Figma and Tokens Studio will be updated from those files.
 
 ### Rebuild tokens in an installed theme
 
@@ -174,11 +174,13 @@ Install Style Dictionary in the theme root to run the shared token build.
 npm install -D 'style-dictionary@^5.8.0'
 ```
 
-Add both scripts to the theme's `package.json`.
+Add these scripts to the theme's `package.json`.
 
 ```json
 {
   "scripts": {
+    "theme:new": "node ./scripts/emulsify-theme.mjs new",
+    "theme:remove": "node ./scripts/emulsify-theme.mjs remove",
     "tokens:build": "node ./src/tokens/build-tokens.mjs",
     "tokens:check": "node ./src/tokens/check-tokens.mjs"
   }

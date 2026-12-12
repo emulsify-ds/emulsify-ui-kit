@@ -1,5 +1,5 @@
 /**
- * @file Names the built-in Theme Builder palettes and token adjustments.
+ * @file Names the built-in Theme Builder palettes.
  */
 
 /**
@@ -26,7 +26,6 @@ export const themeBuilderPresets = {
       accent: '#d7a42c',
       neutral: '#625b4e',
     },
-    spacingScale: 1.25,
     overrides: {
       // Preserve the hand-tuned sample palette at every step.
       ...paletteOverrides({
@@ -77,11 +76,6 @@ export const themeBuilderPresets = {
           1000: '#0f100b',
         },
       }),
-      '--ff-heading': '\u0027Source Serif 4\u0027, Georgia, serif',
-      '--r-sm': '0',
-      '--r-md': '0',
-      '--r-lg': '0',
-      '--space-section': 'var(--space-48)',
     },
   },
   Plum: {
@@ -91,7 +85,6 @@ export const themeBuilderPresets = {
       accent: '#46ad9d',
       neutral: '#586479',
     },
-    spacingScale: 0.875,
     overrides: {
       // Preserve the hand-tuned sample palette at every step.
       ...paletteOverrides({
@@ -142,10 +135,6 @@ export const themeBuilderPresets = {
           1000: '#0c1019',
         },
       }),
-      '--r-sm': '0.5rem',
-      '--r-md': '1rem',
-      '--r-lg': '1.75rem',
-      '--space-section': 'var(--space-24)',
     },
   },
 };

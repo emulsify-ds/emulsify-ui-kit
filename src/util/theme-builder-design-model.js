@@ -19,36 +19,15 @@ import {
  */
 export function resolveBuilderDesignTheme(settings, tokens) {
   const draft = normalizeThemeSettings(settings, tokens);
-  const defaults = {};
+  const root = {};
   for (const { name, value, tier } of tokens.reference) {
-    if (tier === 'hook' && !name.startsWith('--content-width')) continue;
-    if (typeof value === 'string' || typeof value === 'number')
-      defaults[name] = value;
+    if (tier === 'palette') root[name] = value;
   }
-  const root = {
-    ...defaults,
-    ...buildThemeDeclarations(draft, tokens),
-    ...draft.hooks?.root,
-  };
-  if (!Object.hasOwn(draft.overrides, '--space-section')) {
-    for (const [step, value] of Object.entries(tokens.spacing)) {
-      if (step !== 'section' && value === tokens.spacing.section) {
-        root['--space-section'] = `var(--space-${step})`;
-        break;
-      }
-    }
+  for (const [name, value] of Object.entries(
+    buildThemeDeclarations(draft, tokens),
+  )) {
+    if (Object.hasOwn(root, name)) root[name] = value;
   }
-
-  /**
-   * Resolves a direct root reference, including a shared spacing token.
-   * @param {string} value - CSS value or a direct custom property reference.
-   * @returns {string|number} The effective value.
-   */
-  function dereference(value) {
-    const name = /^var\((--[a-z0-9-]+)\)$/u.exec(value)?.[1];
-    return root[name] ?? value;
-  }
-  root['--space-section'] = dereference(root['--space-section']);
 
   const {
     defaultTheme,
@@ -64,8 +43,6 @@ export function resolveBuilderDesignTheme(settings, tokens) {
       const inverse = themeVariations[1 - index];
       const roles = roleValues[name];
       const declarations = {
-        '--clr-scheme': variation,
-        '--clr-inverse-scheme': inverse,
         '--clr-layer': roles[variation]['layer-1'],
         '--clr-field': roles[variation]['field-1'],
       };
@@ -74,11 +51,11 @@ export function resolveBuilderDesignTheme(settings, tokens) {
       for (const [role, value] of Object.entries(roles[inverse]))
         declarations[`--clr-inverse-${role}`] = value;
       const aliases = {};
-      const resolved = { ...draft.hooks?.themes?.[name]?.[variation] };
+      const resolved = {};
       for (const [role, value] of Object.entries(declarations)) {
         const alias = /^var\((--pal-[a-z0-9-]+)\)$/u.exec(value)?.[1];
         if (alias) aliases[role] = alias;
-        resolved[role] = dereference(value);
+        resolved[role] = root[alias] ?? value;
       }
       themes[name][variation] = resolved;
       paletteAliases[name][variation] = aliases;

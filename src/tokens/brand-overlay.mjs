@@ -67,7 +67,10 @@ export function mergeBrandOverlay(source, overlay) {
     defaultTheme = source.defaultTheme,
   } = settings ?? {};
 
-  if (!Array.isArray(themeNames) || themeNames.length === 0) {
+  if (
+    !Array.isArray(themeNames) ||
+    (settings?.themes !== undefined && themeNames.length === 0)
+  ) {
     throw new Error(
       'org.emulsify.themes must be a nonempty list of theme names.',
     );
@@ -84,7 +87,10 @@ export function mergeBrandOverlay(source, overlay) {
       );
     }
   }
-  if (!themeNames.includes(defaultTheme)) {
+  if (
+    (themeNames.length || defaultTheme) &&
+    !themeNames.includes(defaultTheme)
+  ) {
     throw new Error(
       `Default theme "${defaultTheme}" is not in org.emulsify.themes.`,
     );
@@ -95,6 +101,11 @@ export function mergeBrandOverlay(source, overlay) {
     const base = exists
       ? configured[name]
       : source.tokens.themes[source.defaultTheme];
+    if (!base) {
+      throw new Error(
+        `Create a starter theme with npm run theme:new before adding "${name}" in an overlay.`,
+      );
+    }
     configured[name] = mergeTokens(base, overrides, `themes.${name}`, !exists);
   }
   const selected = themeNames.map((name) => {

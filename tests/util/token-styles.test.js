@@ -5,7 +5,7 @@
 import { readFileSync } from 'node:fs';
 
 const css = readFileSync(
-  new URL('../../src/base/tokens/_custom-properties.scss', import.meta.url),
+  new URL('../../src/base/tokens/_theme-properties.scss', import.meta.url),
   'utf8',
 ).replace(/^\/\/.*\n/u, '');
 

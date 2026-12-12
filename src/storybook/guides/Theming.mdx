@@ -22,9 +22,9 @@ Base generates `--clr-scheme` from each theme's variation. Surfaces that paint t
 
 ## Preview a brand
 
-Use the **Brand** toolbar to apply Basil or Plum across the preview while you switch themes and variations. Basil uses a green and gold palette with more space, square corners, and serif headings. Plum uses a purple and teal palette with tighter spacing and rounder corners. Select **Emulsify** to return to the default palette, typography, spacing, and shape. [Preview Basil](?path=/story/examples-home--home&globals=brand:basil) · [Preview Plum](?path=/story/examples-home--home&globals=brand:plum)
+Use the **Brand** toolbar to apply Basil or Plum across the preview while you switch themes and variations. Basil uses a green and gold palette. Plum uses a purple and teal palette. Select **Emulsify** to restore the default palette, or **No theme** to see the System colours. [Preview Basil](?path=/story/examples-home--home&globals=brand:basil) · [Preview Plum](?path=/story/examples-home--home&globals=brand:plum) · [Preview the System theme](?path=/story/examples-home--home&globals=brand:none)
 
-A project can use its own theme file to set kit tokens and documented hooks. Validate its contrast with `npm run tokens:check -- --theme <file>` and register it with Storybook to preview the brand. [Theme file format and setup](https://github.com/emulsify-ds/emulsify-ui-kit/blob/main/docs/styling.md#theme-files)
+A theme file sets palette colours and colour role remaps. Validate its contrast with `npm run tokens:check -- --theme <file>` and register it with Storybook to preview the brand. The Theme Builder's type, shape, spacing, motion, fonts, and hook controls apply to its Storybook preview. [Theme file format and setup](https://github.com/emulsify-ds/emulsify-ui-kit/blob/main/docs/styling.md#theme-files)
 
 ## Use layers and fields
 
@@ -50,7 +50,7 @@ Open a theme variation to compare a Teaser card, a text field, and an Offcanvas 
 
 ## Add a named theme
 
-Add the theme's light and dark role groups to `src/tokens/brand.tokens.json` and include its name in `$extensions["org.emulsify"].themes`. Run `npm run tokens:build` to generate the selectors, Storybook choices, and schema enums. Set `defaultTheme` in the same extension to change which theme bare `light` and `dark` wrappers use.
+Run `npm run theme:new -- studio` to start a theme with the default role mappings. Edit its light and dark roles in `src/themes/studio.tokens.json`. Set the order and default in `src/themes/themes.json`, then run `npm run tokens:build` to regenerate the selectors, Storybook choices, and schema enums. A project overlay can also add themes and choose the default through `$extensions["org.emulsify"]`.
 
 Use a name-qualified selector to adjust roles locally in a consuming theme.
 

@@ -33,7 +33,9 @@ export function storybookGlobals({ skin, brand }) {
  * @returns {Promise<void>} Resolves when the brand has been applied.
  */
 export async function waitForPreviewBrand(page, brand) {
-  if (brand && brand !== 'emulsify') {
+  if (brand === 'none') {
+    await page.waitForSelector('head[data-emulsify-theme-none]');
+  } else if (brand && brand !== 'emulsify') {
     await page.waitForSelector(`style[data-emulsify-brand="${brand}"]`);
   }
 }

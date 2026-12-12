@@ -61,6 +61,12 @@
           "description": "DTCG token sources and the Base token build and contrast scripts."
         },
         {
+          "name": "themes",
+          "path": "./src/themes",
+          "destinationPath": "./src/themes",
+          "description": "The DTCG palette and light and dark themes."
+        },
+        {
           "name": "util",
           "path": "./src/util",
           "destinationPath": "./src/util",
@@ -85,6 +91,12 @@
           "path": "./scripts/emulsify-skin.mjs",
           "destinationPath": "./scripts/emulsify-skin.mjs",
           "description": "Removes the Emulsify skin partials from an installed theme."
+        },
+        {
+          "name": "emulsify-theme",
+          "path": "./scripts/emulsify-theme.mjs",
+          "destinationPath": "./scripts/emulsify-theme.mjs",
+          "description": "Adds and removes color themes and rebuilds the tokens."
         },
         {
           "name": "components-index",

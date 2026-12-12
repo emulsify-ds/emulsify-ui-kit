@@ -135,6 +135,13 @@ export function themeBuilderContext() {
 function previewDefaults(root) {
   const values = {};
   const style = root.ownerDocument.defaultView.getComputedStyle(root);
+  // The specimen and contrast probes need the draft's palette even when the
+  // preview has removed the themes layer. Include the non-editable colors.
+  for (const { name, tier, value } of tokens.reference) {
+    if (tier === 'palette' && !Object.hasOwn(defaults, name)) {
+      values[name] = style.getPropertyValue(name).trim() || String(value);
+    }
+  }
   for (const [token, value] of Object.entries(defaults)) {
     values[token] = value.startsWith('#{')
       ? style.getPropertyValue(token).trim()

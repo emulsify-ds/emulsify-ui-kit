@@ -29,21 +29,33 @@ const settings = {
   },
 };
 
-test('restores edited builder settings from both exports', () => {
-  const expected = normalizeThemeSettings(settings, tokens);
+test('exports and restores only the builder’s colour settings', () => {
+  const expected = normalizeThemeSettings(
+    { name: settings.name, seeds: settings.seeds },
+    tokens,
+  );
   const css = exportBuilderCss(settings, tokens, '2.0.0');
   const json = exportBuilderOverlay(settings, tokens);
   expect(css).toContain('/* Emulsify theme: River $& (UI Kit 2.0.0) */');
-  expect(css).toContain('--content-width: 56rem;');
-  expect(css).not.toContain('--r-sm:');
+  for (const token of [
+    '--content-width',
+    '--ff-heading',
+    '--mo-duration',
+    '--mo-easing',
+    '--r-md',
+    '--space-section',
+    'spacingScale',
+  ]) {
+    expect(css).not.toContain(token);
+    expect(json).not.toContain(token);
+  }
   const overlay = JSON.parse(json);
-  expect(overlay['content-width'].default.$value).toBe('56rem');
-  expect(overlay.space.section.$value).toBe('{space.48}');
+  expect(Object.keys(overlay)).toEqual(['palette', '$extensions']);
   expect(importBuilderTheme(css, tokens)).toEqual(expected);
   expect(importBuilderTheme(json, tokens)).toEqual(expected);
 });
 
-test('round-trips root and scoped component hooks in both formats', () => {
+test('previews root and scoped component hooks without exporting them', () => {
   const draft = {
     name: 'Studio',
     hooks: {
@@ -53,14 +65,15 @@ test('round-trips root and scoped component hooks in both formats', () => {
   };
   const css = exportBuilderCss(draft, tokens, '2.0.0');
   const overlay = exportBuilderOverlay(draft, tokens);
-  expect(css).toContain(
+  const preview = exportBuilderCss(draft, tokens, '2.0.0', { preview: true });
+  expect(preview).toContain('--cta-background-color: var(--pal-brand-800);');
+  expect(preview).toContain(
     '[data-component-theme~="sea-salt"][data-component-theme~="dark"] {\n  --cta-background-color: #225544;',
   );
-  expect(JSON.parse(overlay).$extensions['org.emulsify'].hooks).toEqual(
-    draft.hooks,
-  );
-  for (const output of [css, overlay])
-    expect(importBuilderTheme(output, tokens).hooks).toEqual(draft.hooks);
+  for (const output of [css, overlay]) {
+    expect(output).not.toContain('--cta-background-color');
+    expect(importBuilderTheme(output, tokens).hooks).toBeUndefined();
+  }
   draft.hooks.root['--cta-background-color'] =
     'url(https://example.invalid/demo)';
   expect(() => exportBuilderCss(draft, tokens, '2.0.0')).toThrow(
@@ -98,7 +111,10 @@ test('exports role edits in CSS and reserves theme roster changes for the overla
 test('rejects unsafe settings and edited declarations before import', () => {
   const css = exportBuilderCss(settings, tokens, '2.0.0');
   expect(() =>
-    importBuilderTheme(css.replace('56rem;', '20rem;'), tokens),
+    importBuilderTheme(
+      css.replace(/(--pal-brand-\d+: )#[\da-f]{6}/u, '$1#010203'),
+      tokens,
+    ),
   ).toThrow('The theme declarations differ from the saved builder settings.');
   const overlay = JSON.parse(exportBuilderOverlay(settings, tokens));
   overlay.$extensions['org.emulsify'].builder.overrides['--ff-heading'] =

@@ -18,8 +18,8 @@ The kit is a pre-styled, accessible component library that teams can use with li
 Every stylesheet repeats the same order statement so loading order cannot change layer precedence. The list runs from lowest to highest priority for normal declarations.
 
 ```css
-@layer emulsify.platform, emulsify.tokens, emulsify.base.structure, emulsify.base.skin,
-  emulsify.components.structure, emulsify.components.skin, emulsify.utilities;
+@layer emulsify.platform, emulsify.tokens, emulsify.themes, emulsify.base.structure,
+  emulsify.base.skin, emulsify.components.structure, emulsify.components.skin, emulsify.utilities;
 ```
 
 The kit leaves `emulsify.platform` empty. Platforms and third parties can put their defaults there so they lose to every kit layer. Layout primitives use the component layers.
@@ -31,7 +31,7 @@ Unlayered project CSS takes precedence over all kit layers for normal declaratio
 Ask whether a wholly different brand would keep the rule. Rules a different brand would keep belong in structure. Rules it would change belong in skin.
 
 - **Structure** covers layout and the box model, states, behavior hooks, accessibility floors, and spacing that serves a function, such as target size, scroll padding, or keeping targets apart.
-- **Skin** covers color, typography, decorative spacing, shape, motion, and visual variants.
+- **Skin** covers typography, decorative spacing, shape, motion, visual variants, and how it paints with theme roles.
 
 Structure reads custom properties with neutral fallbacks where layout math depends on a design value. It never sets a design value. Accessibility floors are literal values. Skins mirror the structure selectors and never use `!important`.
 
@@ -57,6 +57,72 @@ Structure reads custom properties with neutral fallbacks where layout math depen
 Keep the existing short token names. Add `--space-section`, `--bw-focus`, and `--focus-offset`. A component can set `--focus-style` to opt out of the global outline when it supplies its own focus indicator.
 
 The repository owns the tokens in Design Tokens Community Group (DTCG) files. After 2.0, update Figma and Tokens Studio from those files.
+
+## Themes and skins
+
+### Model
+
+| Part | Responsibility |
+| --- | --- |
+| Structure | Layout, states, behavior, and accessibility floors. Structure remains unchanged and is always installed. |
+| Theme | Color. The brand palette supplies ramps. Named themes map those ramps to light and dark roles. Cast Iron, Sea Salt, Blue Plate, and Pilot Light ship with the kit. Projects can add, rename, remove, or replace themes. |
+| Skin | The design, including fonts and type treatment, corners, shadows and effects, gradients drawn from theme colors, hover treatments, and how each component is drawn. Skin packages live in `src/skins/<skin>` from step 96b. |
+| Foundation | Space, section rhythm, breakpoints, content widths, and the focus ring, shared by every skin and theme. |
+
+Skins get colors from theme roles. Themes have no dependency on skins, so every theme works with every skin.
+
+### Terms and files
+
+- A **theme** is a named set of light and dark role mappings. Components keep their theme props and use them to choose an installed theme.
+- A **brand** swaps the palette, as Basil and Plum do.
+- A **skin** is a package of styles. **Skin settings** customize its type, shape, space, motion, effects, and component hooks. The Skin Settings tool arrives in step 96c.
+- A **slot** is a component's `_<name>-skin.scss` partial. A **module** is a skin's stylesheet for that slot. Slots stay in the component folders so the entry files remain stable.
+
+```text
+src/themes/
+  palette.tokens.json
+  <theme>.tokens.json
+  themes.json                 optional order and default
+src/skins/
+  skins.json                  optional default skin
+  <skin>/
+    skin.json                 name, label, description, extends, assets, hooks
+    base/                     mirrors src/base/
+    components/               mirrors src/components/
+    layout/                   mirrors src/layout/
+    lib/                      optional skin-specific Sass
+    tokens/                   added in step 96c
+```
+
+### Resolving a skin
+
+Emulsify Core 4.7.0 resolves slots from step 96b. Each slot contains one Sass line, `@forward 'emulsify-skin:<path>/<name>-skin';`, where `<path>` is the slot's folder relative to `src`. Core looks for `src/skins/<skin>/<path>/_<name>-skin.scss` in the active skin and follows its `extends` chain when a module is missing. The slot is empty when the chain has no matching module or the active skin is `none`.
+
+Core takes the first available setting in this order.
+
+1. The `EMULSIFY_SKIN` environment variable.
+2. `system.skin` in `project.emulsify.json`.
+3. The default in `skins.json`.
+4. The only installed skin.
+5. `none`.
+
+Keep `emulsify-skin:` URLs in slots. Skin modules load Base and each other with relative paths. Each component loads its own module. In a test with 60 entries, a shared skin index took 30 times as long to build. Storybook builds a stylesheet for each installed skin and switches between them live.
+
+**Classic** moves today's design unchanged in step 96b. **Air** adds the approved glass design in steps 96d–96i. Step 96j makes Air the default and keeps Classic installable.
+
+### Contracts and token ownership
+
+- A theme sets every role in both variations and passes `npm run tokens:check`. Palette and role sources live in `src/themes`. With no installed theme, Base's System theme supplies every color role.
+- A skin reads colors from roles and may remap one role to another. It honors documented component hooks, uses the shared token names, meets WCAG AA contrast with every bundled theme and brand, and passes the boundary lint.
+- Foundation tokens live in `src/tokens`. Step 96c puts skin token names, including type, shape, motion, and opacity, in a shared contract in `src/tokens` and their values in each skin. Component hooks keep their existing ownership.
+
+A project's **theme file** is plain, unlayered CSS that overrides palette steps and role mappings. From step 96c, a **skin settings file** is plain, unlayered CSS that sets skin tokens, density, and component hooks. Both formats work with every skin and theme. Use the Theme Builder for color and, from step 96c, Skin Settings for the look.
+
+### Scripts and installation
+
+- Step 96a adds `theme:new` and `theme:remove`.
+- Step 96b adds `skin:list`, `skin:new`, `skin:use`, `skin:override`, `skin:clear`, `skin:remove`, and `skin:check`.
+- Step 97 brings Emulsify CLI 2.6.0. At install time, use `--skin <name|none>` and `--themes <all|none|names>`. After installation, use `emulsify skin list|use|add|remove` and `emulsify theme list|add|remove`. Reinstalls use a lock file of hashes to keep every file a project changed. Use `--skin none --themes none` for structure only.
 
 ## Accessibility invariants
 
@@ -85,13 +151,23 @@ The branch names for future steps are planned. Tick the matching item when its s
 - [x] 94 · Sample brands · `2.0/94-sample-brands`
 - [x] 95 · Theme builder · `2.0/95-theme-builder`
 - [x] 96 · Theme builder extras · `2.0/96-theme-builder-extras`
-- [ ] 97 · CLI structure-only installs · `2.0/97-cli-structure-only`
-- [ ] 98 · Core lint preset · `2.0/98-core-lint-preset`
+- [x] 96a · Themes · `2.0/96a-themes`
+- [ ] 96b · Skin packages · `2.0/96b-skin-packages`
+- [ ] 96c · Skin tokens · `2.0/96c-skin-tokens`
+- [ ] 96d · Air tokens · `2.0/96d-air-tokens`
+- [ ] 96e · Air glass · `2.0/96e-air-glass`
+- [ ] 96f · Air forms · `2.0/96f-air-forms`
+- [ ] 96g · Air teasers · `2.0/96g-air-teasers`
+- [ ] 96h · Air sections · `2.0/96h-air-sections`
+- [ ] 96i · Air navigation · `2.0/96i-air-navigation`
+- [ ] 96j · Air default · `2.0/96j-air-default`
+- [ ] 97 · Skins and themes through the CLI · `2.0/97-cli-skins-themes`
+- [x] 98 · Core lint preset, folded into 96b
 - [ ] 99 · Docs · `2.0/99-docs`
 - [ ] 100 · Release · `2.0/100-release`
 
 ### Companion work
 
-- Add structure-only installs to Emulsify CLI.
-- Add the Stylelint preset to Emulsify Core.
+- Emulsify Core 4.7.0 supplies the skin importer, Storybook stylesheets, and the lint preset.
+- Emulsify CLI 2.6.0 installs and manages skins and themes and tracks files in a lock file.
 - Document the new theming options in the Drupal and WordPress starters.

@@ -1,7 +1,7 @@
 @use '../config';
 
 @if config.$layers {
-  @layer emulsify.platform, emulsify.tokens, emulsify.base.structure, emulsify.base.skin, emulsify.components.structure, emulsify.components.skin, emulsify.utilities;
+  @layer emulsify.platform, emulsify.tokens, emulsify.themes, emulsify.base.structure, emulsify.base.skin, emulsify.components.structure, emulsify.components.skin, emulsify.utilities;
 }
 
 @mixin layer($name) {

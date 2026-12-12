@@ -61,7 +61,7 @@ test.each(['light', 'dark'])(
 
 test('emits the scheme of every generated theme variation', () => {
   const css = readFileSync(
-    new URL('../../src/base/tokens/_custom-properties.scss', import.meta.url),
+    new URL('../../src/base/tokens/_theme-properties.scss', import.meta.url),
     'utf8',
   );
   const blocks = [

@@ -6,7 +6,11 @@ import {
   buildThemeDeclarations,
   normalizeThemeSettings,
 } from './theme-builder-state.js';
-import { parseThemeFile, writeThemeFile } from './theme-file.js';
+import {
+  parseThemeFile,
+  writeThemeFile,
+  writeThemeRules,
+} from './theme-file.js';
 import {
   hasSectionThemeTopologyChange,
   sectionThemeCss,
@@ -14,53 +18,28 @@ import {
 } from './theme-builder-section-themes.js';
 
 const builderVersion = 1;
-const widthKeys = {
-  '--content-width': 'default',
-  '--content-width-narrow': 'narrow',
-  '--content-width-wide': 'wide',
-  '--content-width-full': 'full',
-};
-const groups = [
-  ['--ff-', 'font-family', 'fontFamily'],
-  ['--fw-', 'font-weight', 'fontWeight'],
-  ['--r-', 'radius', 'dimension'],
-  ['--bw-', 'border', 'dimension'],
-  ['--focus-', 'focus', 'dimension'],
-  ['--space-', 'space', 'dimension'],
-  ['--mo-', 'motion', 'cubicBezier'],
-];
 const previewSettings = new WeakMap();
 const appliedSettings = new WeakMap();
 export const customThemeChange = 'emulsify:custom-theme-change';
 
 /**
- * Maps a builder declaration to the corresponding DTCG group, key, and type.
- * @param {string} name - CSS custom property.
- * @returns {string[]} DTCG path followed by the token type.
+ * Keeps the settings that belong in a portable colour export.
+ * @param {object} settings - Normalized builder draft.
+ * @returns {object} Palette and section theme settings.
  */
-function overlayToken(name) {
-  const palette = /^--pal-(?:(brand|accent|neutral)-(\d+)|([a-z-]+))$/u.exec(
+function portableSettings(settings) {
+  const { name, seeds, exactSeed, overrides, sectionThemes } = settings;
+  const colors = {};
+  for (const [token, value] of Object.entries(overrides)) {
+    if (token.startsWith('--pal-')) colors[token] = value;
+  }
+  return {
     name,
-  );
-  if (palette) {
-    const [, ramp, step, role] = palette;
-    return ramp ? ['palette', ramp, step, 'color'] : ['palette', role, 'color'];
-  }
-  if (Object.hasOwn(widthKeys, name)) {
-    return ['content-width', widthKeys[name], 'dimension'];
-  }
-  if (name === '--mo-duration') return ['motion', 'duration', 'duration'];
-  const mapping = groups.find(
-    /**
-     * Finds the token group with the matching CSS prefix.
-     * @param {string[]} group - CSS prefix, DTCG group, and token type.
-     * @returns {boolean} Whether the group matches this token.
-     */
-    (group) => name.startsWith(group[0]),
-  );
-  if (!mapping) throw new Error(`Cannot export the token ${name}.`);
-  const [prefix, group, type] = mapping;
-  return [group, name.slice(prefix.length), type];
+    seeds,
+    exactSeed,
+    overrides: colors,
+    ...(sectionThemes && { sectionThemes }),
+  };
 }
 
 /**
@@ -70,7 +49,7 @@ function overlayToken(name) {
  * @param {string} version - Installed UI Kit version.
  * @param {object} [options] - CSS export mode.
  * @param {boolean} [options.preview] - Preview compatible settings on installed themes.
- * @returns {string} CSS with serialized builder settings.
+ * @returns {string} Exported theme CSS or ephemeral preview rules.
  */
 export function exportBuilderCss(
   settings,
@@ -79,27 +58,36 @@ export function exportBuilderCss(
   { preview = false } = {},
 ) {
   const canonical = normalizeThemeSettings(settings, tokens);
-  if (!preview && hasSectionThemeTopologyChange(canonical, tokens)) {
-    throw new Error(
-      'Export the token overlay to apply added, renamed, or removed section themes.',
-    );
-  }
   const themes = sectionThemeCss(canonical, tokens);
-  for (const [name, scopes] of Object.entries(canonical.hooks?.themes ?? {})) {
-    if (!Object.hasOwn(tokens.themes, name)) continue;
-    if (!Object.hasOwn(themes, name)) themes[name] = {};
-    for (const [variation, values] of Object.entries(scopes)) {
-      themes[name][variation] = { ...themes[name][variation], ...values };
+  if (preview) {
+    for (const [name, scopes] of Object.entries(
+      canonical.hooks?.themes ?? {},
+    )) {
+      if (!Object.hasOwn(tokens.themes, name)) continue;
+      if (!Object.hasOwn(themes, name)) themes[name] = {};
+      for (const [variation, values] of Object.entries(scopes)) {
+        themes[name][variation] = { ...themes[name][variation], ...values };
+      }
     }
-  }
-  const css = writeThemeFile(
-    {
-      name: canonical.name,
-      version,
+    return writeThemeRules({
       root: {
         ...buildThemeDeclarations(canonical, tokens),
         ...canonical.hooks?.root,
       },
+      themes,
+    });
+  }
+  if (hasSectionThemeTopologyChange(canonical, tokens)) {
+    throw new Error(
+      'Export the token overlay to apply added, renamed, or removed section themes.',
+    );
+  }
+  const portable = portableSettings(canonical);
+  const css = writeThemeFile(
+    {
+      name: portable.name,
+      version,
+      root: buildThemeDeclarations(portable, tokens),
       themes,
     },
     tokens,
@@ -107,7 +95,7 @@ export function exportBuilderCss(
   // The comment can contain a literal slash in a string without closing early.
   const metadata = JSON.stringify({
     version: builderVersion,
-    ...canonical,
+    ...portable,
   }).replaceAll('*/', '*\\u002f');
   const end = css.indexOf('\n');
   return `${css.slice(0, end)}\n/* emulsify-theme-builder: ${metadata} */${css.slice(end)}`;
@@ -120,34 +108,27 @@ export function exportBuilderCss(
  * @returns {string} Project overlay with serialized builder settings.
  */
 export function exportBuilderOverlay(settings, tokens) {
-  const canonical = normalizeThemeSettings(settings, tokens);
-  const declarations = buildThemeDeclarations(canonical, tokens);
+  const portable = portableSettings(normalizeThemeSettings(settings, tokens));
+  const declarations = buildThemeDeclarations(portable, tokens);
   const overlay = {};
   for (const [name, value] of Object.entries(declarations).sort()) {
-    const path = overlayToken(name);
-    const type = path.pop();
-    const key = path.pop();
-    let group = overlay;
-    for (const segment of path) group = group[segment] ??= {};
-    const spacing = /^var\(--space-(\d+)\)$/u.exec(value)?.[1];
-    group[key] = {
-      $value: spacing ? `{space.${spacing}}` : value,
-      $type: type,
-    };
+    const [key, step] = name.slice('--pal-'.length).split(/-(?=\d+$)/u);
+    const palette = (overlay.palette ??= {});
+    const group = step ? (palette[key] ??= {}) : palette;
+    group[step ?? key] = { $value: value, $type: 'color' };
   }
   const sectionThemes =
-    canonical.sectionThemes && sectionThemeOverlay(canonical, tokens);
+    portable.sectionThemes && sectionThemeOverlay(portable, tokens);
   if (sectionThemes && Object.keys(sectionThemes.themes).length) {
     overlay.themes = sectionThemes.themes;
   }
   overlay.$extensions = {
     'org.emulsify': {
-      ...(canonical.hooks && { hooks: canonical.hooks }),
       ...(sectionThemes && {
         themes: sectionThemes.themeNames,
         defaultTheme: sectionThemes.defaultTheme,
       }),
-      builder: { version: builderVersion, ...canonical },
+      builder: { version: builderVersion, ...portable },
     },
   };
   return `${JSON.stringify(overlay, null, 2)}\n`;
@@ -226,7 +207,7 @@ export function importBuilderTheme(text, tokens) {
       tokens,
     );
     if (comparable(theme) === comparable(expected)) {
-      return settings;
+      return normalizeThemeSettings(portableSettings(settings), tokens);
     }
   }
   throw new Error(

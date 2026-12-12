@@ -167,86 +167,6 @@
       }
     }
   },
-  "radius": {
-    "lg": {
-      "$value": "1.75rem",
-      "$type": "dimension"
-    },
-    "md": {
-      "$value": "1rem",
-      "$type": "dimension"
-    },
-    "sm": {
-      "$value": "0.5rem",
-      "$type": "dimension"
-    }
-  },
-  "space": {
-    "2": {
-      "$value": "0.109375rem",
-      "$type": "dimension"
-    },
-    "4": {
-      "$value": "0.21875rem",
-      "$type": "dimension"
-    },
-    "8": {
-      "$value": "0.4375rem",
-      "$type": "dimension"
-    },
-    "12": {
-      "$value": "0.65625rem",
-      "$type": "dimension"
-    },
-    "16": {
-      "$value": "0.875rem",
-      "$type": "dimension"
-    },
-    "20": {
-      "$value": "1.09375rem",
-      "$type": "dimension"
-    },
-    "24": {
-      "$value": "1.3125rem",
-      "$type": "dimension"
-    },
-    "32": {
-      "$value": "1.75rem",
-      "$type": "dimension"
-    },
-    "40": {
-      "$value": "2.1875rem",
-      "$type": "dimension"
-    },
-    "48": {
-      "$value": "2.625rem",
-      "$type": "dimension"
-    },
-    "56": {
-      "$value": "3.0625rem",
-      "$type": "dimension"
-    },
-    "64": {
-      "$value": "3.5rem",
-      "$type": "dimension"
-    },
-    "80": {
-      "$value": "4.375rem",
-      "$type": "dimension"
-    },
-    "96": {
-      "$value": "5.25rem",
-      "$type": "dimension"
-    },
-    "120": {
-      "$value": "6.5625rem",
-      "$type": "dimension"
-    },
-    "section": {
-      "$value": "{space.24}",
-      "$type": "dimension"
-    }
-  },
   "$extensions": {
     "org.emulsify": {
       "builder": {
@@ -258,7 +178,6 @@
           "neutral": "#586479"
         },
         "exactSeed": true,
-        "spacingScale": 0.875,
         "overrides": {
           "--pal-brand-100": "#f6effd",
           "--pal-brand-175": "#f1e4fb",
@@ -299,11 +218,7 @@
           "--pal-neutral-700": "#242d3e",
           "--pal-neutral-800": "#1a2232",
           "--pal-neutral-900": "#151b27",
-          "--pal-neutral-1000": "#0c1019",
-          "--r-sm": "0.5rem",
-          "--r-md": "1rem",
-          "--r-lg": "1.75rem",
-          "--space-section": "var(--space-24)"
+          "--pal-neutral-1000": "#0c1019"
         }
       }
     }

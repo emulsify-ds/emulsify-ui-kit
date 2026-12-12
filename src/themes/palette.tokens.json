@@ -1,15 +1,4 @@
 {
-  "$extensions": {
-    "org.emulsify": {
-      "themes": [
-        "cast-iron",
-        "sea-salt",
-        "blue-plate",
-        "pilot-light"
-      ],
-      "defaultTheme": "cast-iron"
-    }
-  },
   "palette": {
     "brand": {
       "100": {

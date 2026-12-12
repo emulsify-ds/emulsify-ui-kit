@@ -2,10 +2,11 @@
  * @file Verifies Container rendering and supported inputs.
  */
 
+import { readFileSync } from 'node:fs';
 import { createTwigTestRenderer } from '../../helpers/twig.js';
 
 const { jest } = import.meta;
-const { loadTemplate } = createTwigTestRenderer();
+const { compileTemplate, loadTemplate } = createTwigTestRenderer();
 const template = loadTemplate('@layout/container/container.twig');
 
 function renderContainer(props) {
@@ -79,6 +80,25 @@ test.each([
 ])('maps the legacy theme %s to %s', (theme, expected) => {
   const container = renderContainer({ container__theme: theme });
   expect(container.dataset.componentTheme).toBe(expected);
+});
+
+test('keeps an explicitly requested variation without an installed theme', () => {
+  const source = readFileSync(template.path, 'utf8').replace(
+    /\{% import '@base\/_themes\.twig' as themes %\}/u,
+    '{% macro default() %}{% endmacro %}{% import _self as themes %}',
+  );
+  const unthemed = compileTemplate(source);
+  for (const [props, variation] of [
+    [{ container__theme: 'inverse' }, 'dark'],
+    [{ container__theme: 'default' }, 'light'],
+    [{ container__theme__variation: 'dark' }, 'dark'],
+    [{}, undefined],
+  ]) {
+    document.body.innerHTML = unthemed.render(props);
+    expect(document.body.firstElementChild.dataset.componentTheme).toBe(
+      variation,
+    );
+  }
 });
 
 test.each([

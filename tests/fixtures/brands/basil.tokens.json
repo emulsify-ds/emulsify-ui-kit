@@ -1,10 +1,4 @@
 {
-  "font-family": {
-    "heading": {
-      "$value": "'Source Serif 4', Georgia, serif",
-      "$type": "fontFamily"
-    }
-  },
   "palette": {
     "accent": {
       "100": {
@@ -173,86 +167,6 @@
       }
     }
   },
-  "radius": {
-    "lg": {
-      "$value": "0",
-      "$type": "dimension"
-    },
-    "md": {
-      "$value": "0",
-      "$type": "dimension"
-    },
-    "sm": {
-      "$value": "0",
-      "$type": "dimension"
-    }
-  },
-  "space": {
-    "2": {
-      "$value": "0.15625rem",
-      "$type": "dimension"
-    },
-    "4": {
-      "$value": "0.3125rem",
-      "$type": "dimension"
-    },
-    "8": {
-      "$value": "0.625rem",
-      "$type": "dimension"
-    },
-    "12": {
-      "$value": "0.9375rem",
-      "$type": "dimension"
-    },
-    "16": {
-      "$value": "1.25rem",
-      "$type": "dimension"
-    },
-    "20": {
-      "$value": "1.5625rem",
-      "$type": "dimension"
-    },
-    "24": {
-      "$value": "1.875rem",
-      "$type": "dimension"
-    },
-    "32": {
-      "$value": "2.5rem",
-      "$type": "dimension"
-    },
-    "40": {
-      "$value": "3.125rem",
-      "$type": "dimension"
-    },
-    "48": {
-      "$value": "3.75rem",
-      "$type": "dimension"
-    },
-    "56": {
-      "$value": "4.375rem",
-      "$type": "dimension"
-    },
-    "64": {
-      "$value": "5rem",
-      "$type": "dimension"
-    },
-    "80": {
-      "$value": "6.25rem",
-      "$type": "dimension"
-    },
-    "96": {
-      "$value": "7.5rem",
-      "$type": "dimension"
-    },
-    "120": {
-      "$value": "9.375rem",
-      "$type": "dimension"
-    },
-    "section": {
-      "$value": "{space.48}",
-      "$type": "dimension"
-    }
-  },
   "$extensions": {
     "org.emulsify": {
       "builder": {
@@ -264,7 +178,6 @@
           "neutral": "#625b4e"
         },
         "exactSeed": true,
-        "spacingScale": 1.25,
         "overrides": {
           "--pal-brand-100": "#f0f9ed",
           "--pal-brand-175": "#e1f5dc",
@@ -305,12 +218,7 @@
           "--pal-neutral-700": "#292e25",
           "--pal-neutral-800": "#202318",
           "--pal-neutral-900": "#181912",
-          "--pal-neutral-1000": "#0f100b",
-          "--ff-heading": "'Source Serif 4', Georgia, serif",
-          "--r-sm": "0",
-          "--r-md": "0",
-          "--r-lg": "0",
-          "--space-section": "var(--space-48)"
+          "--pal-neutral-1000": "#0f100b"
         }
       }
     }
