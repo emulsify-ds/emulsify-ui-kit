@@ -33,7 +33,7 @@ const usage = `Usage: npm run test:parity -- [--capture <file>] [--compare <file
   --storybook-dir <dir>   Built Storybook directory (default: .out).
   --allow <file>          Match expected differences using rules in a JSON file.
   --report <file>         Save the run summary and all differences as JSON.
-  --skin none            Request the Structure only Storybook global.
+  --skin <name|none>     Request an installed skin or Structure only.
   --brand <name>         Request a sample or project brand.
 `;
 
