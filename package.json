@@ -74,7 +74,7 @@
   },
   "dependencies": {
     "@arraypress/waveform-player": "2.1.0",
-    "@emulsify/core": "^4.6.0",
+    "@emulsify/core": "git+https://github.com/emulsify-ds/emulsify-core.git#feat/skins",
     "@github/combobox-nav": "^3.0.2"
   },
   "devDependencies": {

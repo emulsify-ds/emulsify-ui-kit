@@ -7,6 +7,7 @@ import { globSync, readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { basename, posix, resolve } from 'node:path';
 import test from 'node:test';
+import { createSkinImporter } from '@emulsify/core/skins';
 import scss from 'postcss-scss';
 import parseValue from 'postcss-value-parser';
 import { compile } from 'sass';
@@ -339,8 +340,9 @@ test('the compiled layer check rejects unlayered, unnamed, and reserved rules', 
 
 test('compiled kit styles emit rules only in Emulsify layers', () => {
   const options = {
-    loadPaths: [resolve(root, 'node_modules')],
+    loadPaths: [resolve(root, 'src'), resolve(root, 'node_modules')],
     importers: [
+      createSkinImporter({ projectDir: root }),
       {
         findFileUrl(specifier) {
           try {

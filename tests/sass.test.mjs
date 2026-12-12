@@ -5,15 +5,25 @@
 import assert from 'node:assert/strict';
 import { join } from 'node:path';
 import { describe, it } from 'node:test';
+import { createSkinImporter } from '@emulsify/core/skins';
 import * as sass from 'sass';
 import sassTrue from 'sass-true';
 import tokens from '../src/base/tokens/tokens.json' with { type: 'json' };
 
-for (const suite of ['base.test.scss', 'base-unlayered.test.scss']) {
-  sassTrue.runSass({ describe, it, sass }, join(import.meta.dirname, suite));
-}
+const projectDir = join(import.meta.dirname, '..');
+const loadPaths = [join(projectDir, 'src')];
+const sassOptions = {
+  loadPaths,
+  importers: [createSkinImporter({ projectDir })],
+};
 
-const sassOptions = { loadPaths: [join(import.meta.dirname, '../src')] };
+for (const suite of ['base.test.scss', 'base-unlayered.test.scss']) {
+  sassTrue.runSass(
+    { describe, it, sass },
+    join(import.meta.dirname, suite),
+    sassOptions,
+  );
+}
 
 it('emits the full layer order once before the stylesheet rules', () => {
   const { css } = sass.compileString(
@@ -125,15 +135,19 @@ describe('form-control()', () => {
 });
 
 describe('form control structure and skin', () => {
-  const compile = (mixin) =>
+  const compile = (mixin, options = sassOptions) =>
     sass.compileString(
       `@use 'base'; .field { @include base.${mixin}; }`,
-      sassOptions,
+      options,
     ).css;
 
   it('keeps a neutral boundary without the skin on both controls and frames', () => {
-    const frame = compile('form-control-frame-structure');
-    const control = compile('form-control-structure');
+    const options = {
+      loadPaths,
+      importers: [createSkinImporter({ projectDir, skin: 'none' })],
+    };
+    const frame = compile('form-control-frame-structure', options);
+    const control = compile('form-control-structure', options);
     for (const css of [frame, control]) {
       assert.match(css, /border: 1px solid currentcolor/u);
       assert.doesNotMatch(
