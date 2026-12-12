@@ -7,7 +7,7 @@ import { globSync, readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { basename, posix, resolve } from 'node:path';
 import test from 'node:test';
-import { createSkinImporter } from '@emulsify/core/skins';
+import { createSkinImporter, listSkins } from '@emulsify/core/skins';
 import scss from 'postcss-scss';
 import parseValue from 'postcss-value-parser';
 import { compile } from 'sass';
@@ -41,13 +41,31 @@ const stylesheetSources = globSync('src/**/*.{scss,css}', { cwd: root })
   )
   .sort();
 const isStorybookStyle = (path) => basename(path).startsWith('sb-');
+const skinDirectory = 'src/skins/';
+const kitSkins = listSkins(root).map(({ name }) => name);
+const skinStyles = stylesheetSources.filter((path) =>
+  path.startsWith(skinDirectory),
+);
+const skinModules = skinStyles
+  .filter((path) => /-skin\.(?:scss|css)$/u.test(path))
+  .map((path) => {
+    const [, , skin, ...parts] = path.split('/');
+    return { path, skin, slot: 'src/' + parts.join('/') };
+  });
 const partials = new Map(
-  stylesheetSources.flatMap((path) => {
-    const match = /^_(.+)-(structure|skin)\.scss$/u.exec(basename(path));
-    if (!match) return [];
-    const [, name, layer] = match;
-    return [[path, { stem: `${posix.dirname(path)}/${name}`, layer }]];
-  }),
+  stylesheetSources
+    .filter((path) => !path.startsWith(skinDirectory))
+    .flatMap((path) => {
+      const match = /^_(.+)-(structure|skin)\.scss$/u.exec(basename(path));
+      if (!match) return [];
+      const [, name, layer] = match;
+      return [[path, { stem: `${posix.dirname(path)}/${name}`, layer }]];
+    }),
+);
+const slots = new Set(
+  [...partials]
+    .filter(([, { layer }]) => layer === 'skin')
+    .map(([path]) => path),
 );
 
 function isHookName(name, hook) {
@@ -200,7 +218,15 @@ for (const entry of entries) {
       if (partial) {
         const { stem, layer } = partial;
         parts.add(stem);
-        checkPartial(file, layer, styling, childHooks, errors);
+        if (layer === 'structure') {
+          checkPartial(file, layer, styling, childHooks, errors);
+        } else {
+          for (const module of skinModules.filter(
+            ({ slot }) => slot === file,
+          )) {
+            checkPartial(module.path, layer, styling, childHooks, errors);
+          }
+        }
       } else if (
         !basename(file).startsWith('_') ||
         !file.endsWith('.scss') ||
@@ -244,19 +270,49 @@ test('Layout loads each structure partial before the skins', () => {
   checkEntry(layoutEntry, partialImports(parts, layoutEntry));
 });
 
-test('structure and skin partials are paired and every skin has its header', () => {
-  const paths = new Set(stylesheetSources);
+test('each source skin slot forwards only its own path', () => {
   const errors = [];
-  for (const [path, { layer }] of partials) {
-    const counterpart = path.replace(
-      /-(structure|skin)\.scss$/u,
-      layer === 'structure' ? '-skin.scss' : '-structure.scss',
-    );
-    if (!paths.has(counterpart))
-      errors.push(`${path} is missing ${counterpart}`);
-    if (layer === 'skin' && !read(path).startsWith('// emulsify-skin: ')) {
-      errors.push(`${path} needs its skin header on line one`);
+  for (const path of slots) {
+    const url = path.slice('src/'.length).replace(/\/_([^/]+)\.scss$/u, '/$1');
+    const [comment, forward, ...rest] = read(path).trimEnd().split(/\r?\n/u);
+    if (
+      !/^\/\/ .+active skin\b/iu.test(comment) ||
+      forward !== `@forward 'emulsify-skin:${url}';` ||
+      rest.length
+    ) {
+      errors.push(
+        `${path} needs an active skin comment and must forward ${url}`,
+      );
     }
+  }
+  assert.deepEqual(errors, []);
+});
+
+test('each kit skin supplies a module for every slot', () => {
+  assert.ok(kitSkins.length, 'The kit must ship a skin package');
+  const errors = [];
+  const modules = new Set(skinModules.map(({ path }) => path));
+  for (const skin of kitSkins) {
+    for (const slot of slots) {
+      const path = `${skinDirectory}${skin}/${slot.slice('src/'.length)}`;
+      if (!modules.has(path)) errors.push(`${skin} is missing ${path}`);
+    }
+  }
+  for (const { path, skin, slot } of skinModules) {
+    if (!kitSkins.includes(skin)) errors.push(`${path} needs a skin package`);
+    if (!slots.has(slot)) errors.push(`${path} has no slot at ${slot}`);
+  }
+  assert.deepEqual(errors, []);
+});
+
+test('skin styles do not load slots', () => {
+  const errors = [];
+  for (const path of skinStyles) {
+    scss.parse(read(path), { from: path }).walkAtRules((rule) => {
+      if (/['"]emulsify-skin:/u.test(rule.params)) {
+        errors.push(`${path} must use relative paths rather than skin URLs`);
+      }
+    });
   }
   assert.deepEqual(errors, []);
 });
@@ -338,40 +394,44 @@ test('the compiled layer check rejects unlayered, unnamed, and reserved rules', 
   );
 });
 
-test('compiled kit styles emit rules only in Emulsify layers', () => {
-  const options = {
-    loadPaths: [resolve(root, 'src'), resolve(root, 'node_modules')],
-    importers: [
-      createSkinImporter({ projectDir: root }),
-      {
-        findFileUrl(specifier) {
-          try {
-            return new URL(import.meta.resolve(specifier));
-          } catch (error) {
-            if (
-              ![
-                'ERR_MODULE_NOT_FOUND',
-                'ERR_PACKAGE_PATH_NOT_EXPORTED',
-              ].includes(error.code)
-            )
-              throw error;
-            return null;
-          }
+for (const skin of [...kitSkins, 'none']) {
+  test(`compiled kit styles emit rules only in Emulsify layers with ${skin} selected`, () => {
+    const options = {
+      loadPaths: [resolve(root, 'src'), resolve(root, 'node_modules')],
+      importers: [
+        createSkinImporter({ projectDir: root, skin }),
+        {
+          findFileUrl(specifier) {
+            try {
+              return new URL(import.meta.resolve(specifier));
+            } catch (error) {
+              if (
+                ![
+                  'ERR_MODULE_NOT_FOUND',
+                  'ERR_PACKAGE_PATH_NOT_EXPORTED',
+                ].includes(error.code)
+              )
+                throw error;
+              return null;
+            }
+          },
         },
-      },
-    ],
-  };
-  const errors = stylesheetSources
-    .filter(
-      (path) => !path.endsWith('.scss') || !basename(path).startsWith('_'),
-    )
-    .flatMap((path) => {
-      const css = path.endsWith('.scss')
-        ? compile(resolve(root, path), options).css
-        : read(path);
-      return cssLayerViolations(css, isStorybookStyle(path)).map(
-        (violation) => `${path} ${violation}`,
-      );
-    });
-  assert.deepEqual(errors, []);
-});
+      ],
+    };
+    const errors = stylesheetSources
+      .filter(
+        (path) =>
+          !path.startsWith(skinDirectory) &&
+          (!path.endsWith('.scss') || !basename(path).startsWith('_')),
+      )
+      .flatMap((path) => {
+        const css = path.endsWith('.scss')
+          ? compile(resolve(root, path), options).css
+          : read(path);
+        return cssLayerViolations(css, isStorybookStyle(path)).map(
+          (violation) => `${path} ${violation}`,
+        );
+      });
+    assert.deepEqual(errors, []);
+  });
+}

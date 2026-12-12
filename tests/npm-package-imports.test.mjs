@@ -29,6 +29,7 @@ test('Sass package scans resolve local styles and ignore plain CSS imports', () 
       ['container/container', 'local', null],
       ['literal.sass', 'local', null],
       ['collection', 'local', null],
+      ['emulsify-skin:components/cta/cta-skin', 'local', null],
       ['plain.css', 'local', null],
       ['sass:map', 'local', null],
       ['pkg:swiper/css', 'package', 'swiper'],

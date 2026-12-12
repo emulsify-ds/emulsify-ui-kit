@@ -1,6 +1,7 @@
 @use 'container/container';
 @use 'literal.sass';
 @forward 'collection';
+@forward 'emulsify-skin:components/cta/cta-skin';
 @use 'plain.css';
 @use 'sass:map';
 @use 'pkg:swiper/css';

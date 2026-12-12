@@ -19,7 +19,9 @@ async function check(code, filename) {
   });
   return results.flatMap(({ warnings }) =>
     warnings.filter(({ rule }) =>
-      [ruleName, '--report-descriptionless-disables'].includes(rule),
+      [ruleName, '--report-descriptionless-disables', 'color-no-hex'].includes(
+        rule,
+      ),
     ),
   );
 }
@@ -59,6 +61,7 @@ test('structure rejects design values and color-bearing shorthand', async () => 
     'border-inline-end: 2px solid red',
     'border-inline-start-color: blue',
     'outline-color: var(--clr-focus, red)',
+    'outline-color: var(--clr-focus-muted)',
     'fill: var(--clr-body)',
     'font-family: Inter',
     'font: 1rem serif',
@@ -157,6 +160,30 @@ test('layout partials follow the same structure and skin boundary', async () => 
   assert.match(structure[0].text, /Move the design declaration/u);
   assert.equal(skin.length, 1);
   assert.match(skin[0].text, /Move the layout declaration/u);
+});
+
+test('all Sass under a skin package uses the skin boundary', async () => {
+  const warnings = await check(
+    '.fixture { font-size: 1rem; display: grid; }',
+    'src/skins/classic/lib/_fixture-structure.scss',
+  );
+  assert.equal(warnings.length, 1);
+  assert.match(warnings[0].text, /Move the layout declaration/u);
+});
+
+test('skin modules remap color roles and keep the component ban on hex colors', async () => {
+  const warnings = await check(
+    '.fixture { --clr-body: red; --clr-link: var(--clr-primary); color: #123; }',
+    'src/skins/classic/components/fixture/_fixture-skin.scss',
+  );
+  assert.deepEqual(warnings.map(({ rule }) => rule).sort(), [
+    'color-no-hex',
+    ruleName,
+  ]);
+  assert.match(
+    warnings.find(({ rule }) => rule === ruleName).text,
+    /skin roles only remap existing values/u,
+  );
 });
 
 test('both partials reject palette references and important declarations', async () => {
