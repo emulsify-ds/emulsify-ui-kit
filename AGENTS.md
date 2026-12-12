@@ -27,6 +27,8 @@ Install the kit with Emulsify CLI 2.5.1 or later. [Installation commands](README
 | `npm run test:layout` | Check the built Storybook in Chromium for layout shift, browser errors and warnings, failed local requests, cross-origin requests, and overflow at 320 CSS pixels. |
 | `npm run test:brand-reach -- --brand <name>` | Check that a registered brand's palette reaches the built Storybook stories. |
 | `npm run skin:remove -- --dry-run` | List the Emulsify skin partials and bundled assets that removal would touch. [Skin workflow](docs/styling.md#splitting-a-component) |
+| `npm run theme:new -- <name>` | Add a DTCG theme and rebuild the tokens. Use `--from <theme>` for a specific source theme. |
+| `npm run theme:remove -- --dry-run` | Preview removal of the named themes or of all themes and the palette. [Theme scripts](docs/styling.md#installed-themes-and-the-system-fallback) |
 | `npm run tokens:build` | Build Base tokens and theme metadata from the DTCG source. |
 | `npm run tokens:check` | Check text, borders, and focus contrast in the generated theme variations or with a CSS theme file or DTCG overlay. [Theme files](docs/styling.md#theme-files) |
 | `npm run new:component -- <name>` | Scaffold a component, its render test, and its manifest entry. See the [scaffold options](docs/component-contract.md#refining-a-component). |
@@ -40,7 +42,8 @@ The [Tests workflow](.github/workflows/tests.yml) runs validation, the WCAG 2.2 
 | `src/components/` | Component source, metadata, templates, styles, scripts, docs, stories, and the full and compact component indexes. |
 | `src/base/` | Shared styles, Sass utilities, generated tokens, and Base stories. `src/base/theme-builder/` contains the Storybook Theme Builder. The Twig namespace is `@base`. |
 | `src/layout/` | The container, grid, and placeholder layout primitives. Include these by path. |
-| `src/tokens/` | DTCG token sources, overlay loading, and token build and contrast checks. |
+| `src/tokens/` | DTCG foundation token sources, overlay loading, and token build and contrast checks. |
+| `src/themes/` | The DTCG palette, named color role mappings, and their order and default. |
 | `src/util/` | Storybook helpers, theme-file tools, the behaviors shim for projects without Drupal, and runtime modules that one component's script imports, such as Form Input's date picker. Core doesn't build this directory by itself. A component's script bundles what it imports from here. |
 | `src/storybook/` | Welcome, guides, and examples. The `examples` implementation provides the `@examples` Twig namespace. |
 | `assets/` | Fonts, icons, images, audio, and video. |

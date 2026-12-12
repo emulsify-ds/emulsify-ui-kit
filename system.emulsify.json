@@ -93,6 +93,12 @@
           "description": "Removes the Emulsify skin partials from an installed theme."
         },
         {
+          "name": "emulsify-theme",
+          "path": "./scripts/emulsify-theme.mjs",
+          "destinationPath": "./scripts/emulsify-theme.mjs",
+          "description": "Adds and removes color themes and rebuilds the tokens."
+        },
+        {
           "name": "components-index",
           "path": "./src/components/components.json",
           "destinationPath": "./src/components/components.json",
