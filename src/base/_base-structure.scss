@@ -12,6 +12,10 @@
   }
 }
 
+@include layer(themes) {
+  @include meta.load-css('./tokens/theme-properties');
+}
+
 // Keep Normalize at the same priority as component rules so existing
 // specificity and source order still apply to their element defaults.
 @include structure {

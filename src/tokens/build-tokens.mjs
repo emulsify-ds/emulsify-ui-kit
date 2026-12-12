@@ -115,16 +115,37 @@ const themes = Object.fromEntries(
     },
   ]),
 );
-const colors = {
-  light: themes[defaultTheme].light,
-  dark: themes[defaultTheme].dark,
-};
-const roles = Object.keys(colors.light).sort().join();
+const defaultColors = themes[defaultTheme];
+const colors = defaultColors
+  ? { light: defaultColors.light, dark: defaultColors.dark }
+  : {};
+const themeRoles = [
+  'body',
+  'heading',
+  'background',
+  'layer-1',
+  'layer-2',
+  'field-1',
+  'field-2',
+  'border',
+  'primary',
+  'secondary',
+  'link',
+  'link-hover',
+  'focus',
+  'success',
+  'info',
+  'warning',
+  'error',
+  'on-error',
+  'texture',
+];
+const roles = [...themeRoles].sort().join();
 for (const [theme, { light, dark }] of Object.entries(themes)) {
   for (const [variation, palette] of Object.entries({ light, dark })) {
-    if (!roles || Object.keys(palette).sort().join() !== roles) {
+    if (Object.keys(palette).sort().join() !== roles) {
       throw new Error(
-        `"${theme}-${variation}" must define the same color roles as "${defaultTheme}-light".`,
+        `"${theme}-${variation}" must define the supported color roles (${themeRoles.join(', ')}).`,
       );
     }
   }
@@ -263,27 +284,31 @@ function colorBlock(theme, variation) {
   ].join('\n');
 }
 
-const css = [
-  colorBlock(defaultTheme, 'light'),
-  [
-    ':root {',
-    ...customProperties('pal', palette),
-    ...Object.entries(groups).flatMap(([name, { prefix }]) =>
-      customProperties(
-        prefix,
-        name === 'spacing' ? spacingProperties : values[name],
-      ),
+const foundationCss = [
+  ':root {',
+  ...Object.entries(groups).flatMap(([name, { prefix }]) =>
+    customProperties(
+      prefix,
+      name === 'spacing' ? spacingProperties : values[name],
     ),
-    '}',
-  ].join('\n'),
-  colorBlock(defaultTheme, 'dark'),
+  ),
+  '}',
+].join('\n');
+
+const themeCss = [
+  Object.keys(palette).length &&
+    [':root {', ...customProperties('pal', palette), '}'].join('\n'),
+  defaultTheme && colorBlock(defaultTheme, 'light'),
+  defaultTheme && colorBlock(defaultTheme, 'dark'),
   ...[...themeNames]
     .filter((theme) => theme !== defaultTheme)
     .flatMap((theme) => [
       colorBlock(theme, 'light'),
       colorBlock(theme, 'dark'),
     ]),
-].join('\n\n');
+]
+  .filter(Boolean)
+  .join('\n\n');
 
 const tokenReference = allTokens.flatMap((token) => {
   const [group, key] = token.path;
@@ -334,7 +359,7 @@ function colorReference(name, description, valueFor) {
 }
 
 const opposite = (variation) => (variation === 'light' ? 'dark' : 'light');
-for (const role of Object.keys(colors.light)) {
+for (const role of themeRoles) {
   const label = role.replaceAll('-', ' ');
   tokenReference.push(
     colorReference(
@@ -420,7 +445,11 @@ await Promise.all([
   ),
   writeFile(
     new URL('_custom-properties.scss', output),
-    `// ${generated}\n\n${css}\n${hookCss ? `\n${hookCss}` : ''}`,
+    `// ${generated}\n\n${foundationCss}\n${hookCss ? `\n${hookCss}` : ''}`,
+  ),
+  writeFile(
+    new URL('_theme-properties.scss', output),
+    `// ${generated}\n\n${themeCss ? `${themeCss}\n` : ''}`,
   ),
   writeFile(
     new URL('tokens.json', output),

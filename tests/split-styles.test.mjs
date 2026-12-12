@@ -25,6 +25,7 @@ const layoutEntry = 'src/layout/layout.scss';
 const platformLayer = 'emulsify.platform';
 const kitLayers = new Set([
   'emulsify.tokens',
+  'emulsify.themes',
   'emulsify.base.structure',
   'emulsify.base.skin',
   'emulsify.components.structure',

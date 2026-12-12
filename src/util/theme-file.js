@@ -344,7 +344,7 @@ function resolveScope(values) {
  * Compute the overrides in each of the kit's theme scopes using the generated Sass
  * declarations. Preserve their palette aliases and the inheritance of computed values.
  *
- * @param {string} baseCss - Generated _custom-properties.scss.
+ * @param {string} baseCss - Generated foundation and theme declarations.
  * @param {object} tokens - Generated tokens.json.
  * @param {object} [theme] - Parsed project theme file.
  * @returns {object} Effective root, name-qualified theme and bare variation values.
@@ -352,7 +352,7 @@ function resolveScope(values) {
 export function resolveThemeFile(baseCss, tokens, theme = {}) {
   const scopes = new Map();
   for (const [selectors, declarations] of blocks(
-    baseCss.replace(/^\/\/[^\n]*\n/u, ''),
+    baseCss.replace(/^\/\/[^\n]*\n/gmu, ''),
   )) {
     for (const part of selectors.split(',')) {
       const selector = part.trim();

@@ -61,6 +61,12 @@
           "description": "DTCG token sources and the Base token build and contrast scripts."
         },
         {
+          "name": "themes",
+          "path": "./src/themes",
+          "destinationPath": "./src/themes",
+          "description": "The DTCG palette and light and dark themes."
+        },
+        {
           "name": "util",
           "path": "./src/util",
           "destinationPath": "./src/util",

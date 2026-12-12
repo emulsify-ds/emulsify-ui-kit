@@ -22,6 +22,7 @@ it('emits the full layer order once before the stylesheet rules', () => {
   const order = [
     'platform',
     'tokens',
+    'themes',
     'base.structure',
     'base.skin',
     'components.structure',

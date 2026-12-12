@@ -1,0 +1,9 @@
+{
+  "themes": [
+    "cast-iron",
+    "sea-salt",
+    "blue-plate",
+    "pilot-light"
+  ],
+  "defaultTheme": "cast-iron"
+}

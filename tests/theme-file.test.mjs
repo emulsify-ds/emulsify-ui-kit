@@ -19,10 +19,13 @@ const generated = new URL('../src/base/tokens/', import.meta.url);
 const tokens = JSON.parse(
   await readFile(new URL('tokens.json', generated), 'utf8'),
 );
-const base = await readFile(
-  new URL('_custom-properties.scss', generated),
-  'utf8',
-);
+const base = (
+  await Promise.all(
+    ['_custom-properties.scss', '_theme-properties.scss'].map((file) =>
+      readFile(new URL(file, generated), 'utf8'),
+    ),
+  )
+).join('');
 const header = '/* Emulsify theme: Custom Brand (UI Kit 2.0.0) */\n';
 const css = (source) => parseThemeFile(header + source, tokens);
 

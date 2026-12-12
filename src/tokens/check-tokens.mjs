@@ -42,15 +42,14 @@ async function readAuditThemes() {
   );
   if (!args.theme) return tokens.themes;
 
-  const [base, source] = await Promise.all([
+  const [foundation, theme, source] = await Promise.all([
     readFile(new URL('_custom-properties.scss', tokensDir), 'utf8'),
+    readFile(new URL('_theme-properties.scss', tokensDir), 'utf8'),
     readFile(args.theme, 'utf8'),
   ]);
-  const resolved = resolveThemeFile(
-    base,
-    tokens,
-    parseThemeFile(source, tokens),
-  );
+  const overrides = parseThemeFile(source, tokens);
+  if (!Object.keys(tokens.themes).length) return {};
+  const resolved = resolveThemeFile(foundation + theme, tokens, overrides);
   const palette = (values) =>
     Object.fromEntries(
       Array.from(contrastRoles, (role) => [role, values['--clr-' + role]]),
@@ -97,9 +96,10 @@ function color(palette, role, theme, variation) {
 
 const themeEntries = Object.entries((await readAuditThemes()) ?? {});
 if (themeEntries.length === 0) {
-  throw new Error(
-    'No built theme values found. Run npm run tokens:build first.',
+  console.log(
+    'No named themes are installed. Use the browser audit for the System theme.',
   );
+  process.exit(0);
 }
 
 const failures = [];

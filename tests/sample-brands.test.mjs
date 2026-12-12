@@ -19,7 +19,11 @@ import { parseThemeFile, resolveThemeFile } from '../src/util/theme-file.js';
 const root = resolve(import.meta.dirname, '..');
 const read = (path) => readFileSync(path, 'utf8');
 const readJson = (path) => JSON.parse(read(path));
-const baseCss = read(join(root, 'src/base/tokens/_custom-properties.scss'));
+const builtCss = (directory) =>
+  ['_custom-properties.scss', '_theme-properties.scss']
+    .map((file) => read(join(directory, file)))
+    .join('');
+const baseCss = builtCss(join(root, 'src/base/tokens'));
 const baseTokens = readJson(join(root, 'src/base/tokens/tokens.json'));
 const summary = readJson(join(root, 'src/components/components.summary.json'));
 const tokenSource = join(root, 'src/tokens');
@@ -73,7 +77,7 @@ for (const title of ['Basil', 'Plum']) {
     );
 
     const builtDtcg = resolveThemeFile(
-      read(join(output, '_custom-properties.scss')),
+      builtCss(output),
       readJson(join(output, 'tokens.json')),
     );
     assert.deepEqual(resolveThemeFile(baseCss, baseTokens, theme), builtDtcg);
