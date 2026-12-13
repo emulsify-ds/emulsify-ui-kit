@@ -2,6 +2,17 @@
 
 @use '../../../../base' as *;
 
+@mixin -identifier-current-ink {
+  .footer__identifier {
+    --local-footer-identifier-body: var(--clr-body);
+    --local-footer-identifier-link: var(--clr-link);
+
+    a {
+      --clr-focus: var(--clr-link);
+    }
+  }
+}
+
 @include skin {
   .footer {
     border-block-start: space(4) solid var(--clr-border);
@@ -18,6 +29,7 @@
 
   // Pair the link colors with the Footer surface when Base's skin is absent.
   :where(.footer a:not(.cta, [class*='__cta'])) {
+    font-weight: font-weight('primary-medium');
     color: var(--clr-link);
 
     &:where(:hover, :focus-visible) {
@@ -71,21 +83,6 @@
     }
   }
 
-  .footer .social-nav__link {
-    @include transition((background-color, border-color, color));
-
-    padding-inline: space(12);
-    border: var(--bw-sm) solid
-      color-mix(in srgb, var(--clr-border) 45%, transparent);
-    border-radius: var(--r-lg);
-    background-color: var(--clr-layer);
-
-    &:where(:hover, :focus-visible) {
-      border-color: var(--clr-link);
-      background-color: var(--clr-layer-2);
-    }
-  }
-
   .footer__legal,
   .footer__identifier {
     font-family: font-family('primary');
@@ -100,15 +97,25 @@
   }
 
   .footer__identifier {
-    @include layer-surface(
-      var(--footer-background-color-identifier, var(--clr-layer))
-    );
+    --local-footer-identifier-background: var(--clr-deep);
+    --local-footer-identifier-body: var(--clr-inverse-body);
+    --local-footer-identifier-link: var(--clr-inverse-link);
 
     padding: space(12) space(16);
     border: var(--bw-sm) solid
-      color-mix(in srgb, var(--clr-border) 30%, transparent);
-    border-inline-start: var(--bw-md) solid var(--clr-link);
+      color-mix(in srgb, var(--local-footer-identifier-body) 18%, transparent);
     border-radius: var(--r-md);
+    color: var(--footer-color, var(--local-footer-identifier-body));
+    background-color: var(
+      --footer-background-color-identifier,
+      var(--local-footer-identifier-background)
+    );
+
+    a {
+      --clr-focus: var(--clr-inverse-link);
+
+      color: var(--local-footer-identifier-link);
+    }
   }
 
   .footer[data-footer-layout='columns'] .footer__menu-heading {
@@ -124,6 +131,18 @@
       block-size: var(--bw-md);
       border-radius: var(--r-sm);
       background-color: var(--clr-link);
+    }
+  }
+
+  // The deep strip always needs dark-variation ink, including when Footer
+  // inherits its theme from a page shell or the System color scheme.
+  @scope ([data-component-theme~='dark']) to ([data-component-theme~='light']) {
+    @include -identifier-current-ink;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    @scope (:root) to ([data-component-theme~='light']) {
+      @include -identifier-current-ink;
     }
   }
 }
