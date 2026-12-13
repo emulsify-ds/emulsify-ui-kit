@@ -72,6 +72,10 @@ const kitchenSinkBackgroundsStory =
   'components-forms-kitchen-sink-form--kitchen-sink-on-backgrounds';
 const kitchenSinkBackgrounds =
   '#section-kitchen-sink-texture, #section-kitchen-sink-gradient';
+const kitchenSinkTexture = {
+  selector: '#section-kitchen-sink-texture > .container__inner',
+  target: 'legend > span',
+};
 const measuredDefaults = [
   ...gradientStories,
   kitchenSinkBackgroundsStory,
@@ -551,7 +555,8 @@ const storyStates = {
     },
     {
       label: 'autoplay paused with stacked controls and a current/total pager',
-      args: 'slider__controls:stacked;slider__pager:current-total;slider__autoplay:!true',
+      // Let the audit pause autoplay before the finite slider can reach its end.
+      args: `slider__controls:stacked;slider__pager:current-total;slider__autoplay:!true;slider__autoplay_delay:${timeout}`,
       reducedMotion: 'no-preference',
       trigger:
         '[data-slider-ready] .js-slider__toggle[data-slider-playing="true"]',
@@ -1038,7 +1043,7 @@ async function reviewRenderedSurfaceContrast(
 async function reviewTextureContrast(
   page,
   issues,
-  { selector = textureSurface, backdrop, layers = ['::before'] } = {},
+  { selector = textureSurface, backdrop, layers = ['::before'], target } = {},
 ) {
   // Axe leaves masked backgrounds for manual review. Re-run its contrast rule
   // against solid bounds of the actual texture blend to resolve these findings.
@@ -1049,12 +1054,19 @@ async function reviewTextureContrast(
   if (!candidates.length) return issues;
 
   const verified = await page.evaluate(
-    async (selector, backdrop, layers, candidates) => {
+    async (selector, backdrop, layers, candidates, target) => {
       const scope = document.querySelector(selector);
       if (!scope) throw new Error('Container texture surface is missing.');
-      const { backgroundColor } = getComputedStyle(
+      const targets = candidates.filter((candidate) => {
+        const element = document.querySelector(candidate);
+        return scope.contains(element) && (!target || element.matches(target));
+      });
+      if (!targets.length) return [];
+
+      const { backgroundColor, backgroundImage } = getComputedStyle(
         backdrop ? scope.closest(backdrop) : scope,
       );
+      if (target && backgroundImage !== 'none') return [];
       const masks = layers.map((layer) => getComputedStyle(scope, layer));
       if (masks.some(({ maskImage }) => maskImage === 'none')) {
         throw new Error('Container texture mask is missing.');
@@ -1092,6 +1104,9 @@ async function reviewTextureContrast(
 
       const style = document.createElement('style');
       document.head.append(style);
+      const auditScopes = target
+        ? targets.map((candidate) => document.querySelector(candidate))
+        : [scope];
       try {
         for (const bound of [Math.min, Math.max]) {
           const surface = [0, 1, 2].map((i) =>
@@ -1104,14 +1119,24 @@ async function reviewTextureContrast(
                 `:is(${selector})${layer} { content: none !important; }`,
             ),
           ].join(' ');
-          const { violations, incomplete } = await window.axe.run(scope, {
-            runOnly: ['color-contrast'],
-          });
-          if (violations.length || incomplete.length) return [];
+          for (const auditScope of auditScopes) {
+            const { violations, incomplete, passes } = await window.axe.run(
+              auditScope,
+              { runOnly: ['color-contrast'] },
+            );
+            if (violations.length || incomplete.length) return [];
+            if (target) {
+              const audited = passes
+                .flatMap(({ nodes }) => nodes)
+                .some(
+                  ({ target: [selector] }) =>
+                    document.querySelector(selector) === auditScope,
+                );
+              if (!audited) return [];
+            }
+          }
         }
-        return candidates.filter((candidate) =>
-          scope.contains(document.querySelector(candidate)),
-        );
+        return targets;
       } finally {
         style.remove();
       }
@@ -1120,6 +1145,7 @@ async function reviewTextureContrast(
     backdrop,
     layers,
     candidates.map((issue) => issue.selector),
+    target,
   );
 
   // Preserve original violations and findings from all other rules.
@@ -1795,6 +1821,8 @@ async function audit(browser, page, baseUrl, { id, theme, state }, signal) {
     );
   if (footerTextureStories.includes(id)) {
     findings = await reviewTextureContrast(page, findings, footerTexture);
+  } else if (backgroundsStory && (skin ?? 'classic') === 'classic') {
+    findings = await reviewTextureContrast(page, findings, kitchenSinkTexture);
   } else if (state?.texture && skin !== 'none' && skin !== 'air') {
     findings = await reviewTextureContrast(page, findings);
   }
