@@ -294,7 +294,13 @@
           "name": "example-logo",
           "path": "./assets/images/logo-text.svg",
           "destinationPath": "./assets/images/logo-text.svg",
-          "description": "Default artwork for the Logo and Header examples."
+          "description": "Default artwork for the Logo example."
+        },
+        {
+          "name": "example-logo-monochrome",
+          "path": "./assets/images/logo-text-monochrome.svg",
+          "destinationPath": "./assets/images/logo-text-monochrome.svg",
+          "description": "Scheme-aware artwork for the Header and Footer examples."
         },
         {
           "name": "icon-attribution",
