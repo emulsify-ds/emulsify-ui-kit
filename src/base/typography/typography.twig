@@ -20,7 +20,8 @@
           class: bem('', [], typography__base_class),
           'data-type-style': name,
         } %}
-        <p {{ add_attributes(typography__sample_attributes) }}>{{ name starts with 'primary-colossus-' ? 'Aa' : 'Emulsify UI Kit' }}</p>
+        {% set large_sample = name|split('-')[1] in ['colossus', 'uber', 'hero', 'display'] %}
+        <p {{ add_attributes(typography__sample_attributes) }}>{{ large_sample ? 'Aa' : 'Emulsify UI Kit' }}</p>
         {% include '../../util/_copy-usage.twig' with { usage: "@include typography('" ~ name ~ "');" } only %}
       </li>
     {% endfor %}
