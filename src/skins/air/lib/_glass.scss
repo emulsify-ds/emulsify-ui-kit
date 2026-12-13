@@ -164,9 +164,12 @@ $surfaces: (
     -webkit-backdrop-filter: $context $filter;
     backdrop-filter: $context $filter;
 
-    // Keep the board's WebKit and Gecko exclusions after CSS minification.
-    // Lightning CSS normalizes -moz-appearance to unprefixed appearance.
-    @supports not ((-webkit-touch-callout: none) or (-moz-orient: inline)) {
+    // Desktop WebKit can parse the lens URL without supporting the effect.
+    // Its system font shorthand complements the mobile and Gecko checks.
+    @supports not (
+      (font: -apple-system-body) or (-webkit-touch-callout: none) or
+        (-moz-orient: inline)
+    ) {
       backdrop-filter: $context $lens $filter;
     }
   }
