@@ -1,6 +1,7 @@
 // Air skin for Back to Top.
 
 @use '../../../../base' as *;
+@use '../../lib/glass';
 
 @include skin {
   .back-to-top {
@@ -8,20 +9,35 @@
       (color, background-color, border-color, box-shadow, translate)
     );
 
+    @include glass.glass(
+      control,
+      always,
+      $paint: var(--back-to-top-background-color, #{glass.paint(control)}),
+      $solid-paint: var(--back-to-top-background-color, var(--clr-background))
+    );
+
     border-color: var(--back-to-top-border-color, var(--clr-border));
-    border-radius: var(--back-to-top-border-radius, 50%);
-    color: var(--back-to-top-color, var(--clr-link));
-    background-color: var(--back-to-top-background-color, var(--clr-layer));
-    box-shadow: 0 space(2) space(8)
-      color-mix(in srgb, var(--clr-body) 12%, transparent);
+    border-radius: var(--back-to-top-border-radius, var(--r-md));
+    color: var(--back-to-top-color, var(--clr-heading));
 
     &:where(:hover, :focus-visible) {
-      border-color: var(--back-to-top-border-color-hover, var(--clr-link));
-      color: var(--back-to-top-color-hover, var(--clr-link-hover));
-      background-color: var(
-        --back-to-top-background-color-hover,
-        var(--clr-layer-2)
+      @include glass.glass-hover(
+        control,
+        $paint: var(
+            --back-to-top-background-color-hover,
+            var(
+              --back-to-top-background-color,
+              #{glass.paint(control, $hover: true)}
+            )
+          ),
+        $solid-paint: var(
+            --back-to-top-background-color-hover,
+            var(--back-to-top-background-color, var(--clr-background))
+          )
       );
+
+      border-color: var(--back-to-top-border-color-hover, var(--clr-link));
+      color: var(--back-to-top-color-hover, var(--clr-heading));
     }
 
     @supports (container-type: scroll-state) {
