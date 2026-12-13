@@ -30,7 +30,19 @@
     }
   }
 
+  .page-title__heading {
+    @include h1;
+
+    @include breakpoint('md') {
+      @include typography('primary-display-bold');
+    }
+  }
+
   .page-title__subheading {
     @include body-l;
+  }
+
+  .page-title__media :is(img.image, .image__media img, .video__player) {
+    border-radius: var(--r-xl);
   }
 }
