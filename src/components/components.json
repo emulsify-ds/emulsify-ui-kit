@@ -2669,15 +2669,26 @@
           "callout__overline"
         ],
         "modifiers": [],
-        "dataAttributes": {},
+        "dataAttributes": {
+          "data-component-bg": [
+            "true"
+          ]
+        },
         "customProperties": {
-          "--callout-background": "var(--clr-layer)",
+          "--callout-background": [
+            "#{glass.paint(regular)}",
+            "var(--clr-background)",
+            "var(--clr-layer)"
+          ],
           "--callout-gap": "#{space(24)}",
           "--callout-padding": [
             "#{space(24)}",
             "#{space(40)}"
           ],
-          "--callout-radius": "var(--r-md)"
+          "--callout-radius": [
+            "var(--r-lg)",
+            "var(--r-md)"
+          ]
         },
         "customPropertyLayers": {
           "--callout-background": "skin",
