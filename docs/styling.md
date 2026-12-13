@@ -158,7 +158,7 @@ Capture parity against the untouched build before splitting. Compare again after
 
 ## Skins
 
-Classic supplies the kit's original design, including Inter, Source Serif 4, and Container textures. Its `skin.json` lists the assets it owns. Each kit skin has a module for every slot. Project skins can supply only the modules they change and inherit the rest.
+Classic supplies the kit's original design, including Inter, Source Serif 4, and Container textures. Air ships separately with Mona Sans for body and headings and its own type and radius scales. Air's local Arial and Liberation Sans fallback uses matched metrics while Mona Sans loads. Each skin's `skin.json` lists the assets it owns. Each kit skin has a module for every slot. Project skins can supply only the modules they change and inherit the rest.
 
 Source slots stay beside their structure partials. For example, `src/components/cta/_cta-skin.scss` forwards `emulsify-skin:components/cta/cta-skin`. Core fills it with `src/skins/<skin>/components/cta/_cta-skin.scss`. Put `emulsify-skin:` URLs only in slots. Load shared Base and other Sass from modules using relative paths. With a partial skin, Core checks the active package first and follows its `extends` chain. An empty module ends that lookup without emitting CSS.
 
@@ -180,7 +180,9 @@ The Storybook **Skin** toolbar shows installed packages by label and offers **St
 
 ### Skin tokens
 
-The DTCG contract in `src/tokens/skin.tokens.json` defines the type, shape, motion, and opacity tokens, their types and descriptions, and neutral fallbacks. The shared typography styles reference the contract's type tokens. For example, `primary-h1-bold` uses `--ff-primary`, `--fw-primary-bold`, `--lh-normal`, `--fs-h1`, and `--ls-0`. Change the referenced values in the skin to update the style.
+The DTCG contract in `src/tokens/skin.tokens.json` defines the type, shape, motion, and opacity tokens, their types and descriptions, and neutral fallbacks. The shared typography styles reference the contract's type tokens. For example, `primary-h1-bold` uses `--ff-primary`, `--fw-primary-bold`, `--lh-h1`, `--fs-h1`, and `--ls-h1`. Change the referenced values in the skin to update the style.
+
+Primary colossus, uber, hero, display, and h1–h5 styles each have a `--lh-*` and `--ls-*` token. The semantic h1–h5 styles use `--lh-heading-h1` through `--lh-heading-h5` and share the heading spacing tokens. This lets Classic keep its tighter semantic leading and Air use the same treatment in both style sets. Use `--fw-primary-medium` for a medium weight. Use `--r-xl` for the largest corners. Base color, radius, and typography stories show the new tokens and the skin values where they differ.
 
 Put overrides in `src/skins/<skin>/tokens/*.tokens.json`. Resolution starts with the neutral defaults, applies ancestor overrides from the oldest parent forward, and finishes with the selected skin's own overrides. Use existing token paths and types. The build rejects unknown names, invalid values, and inheritance cycles.
 
@@ -200,7 +202,7 @@ Run `npm run tokens:build` after editing the sources. It writes each installed s
 
 | Tier | Use |
 | --- | --- |
-| Palette | Set the brand, accent, or neutral steps, white and black, and the status colors. Palette properties begin with `--pal-` and are declared on `:root`. |
+| Palette | Set the brand, accent, neutral, or support steps, white and black, and the status colors. Palette properties begin with `--pal-` and are declared on `:root`. |
 | Roles | Choose the color a theme uses for each purpose with `--clr-*`. Light and dark theme blocks reference the palette for their normal and inverse roles. Texture tints stay literal because their translucent colors have no palette step. |
 | Foundation | Share spacing and section rhythm, breakpoints, content widths, and focus ring measurements across skins and themes. |
 | Skin | Set typography, radii, border widths, opacity, and motion for each skin. [Skin token contract](#skin-tokens) |
@@ -212,7 +214,7 @@ Set `--pal-brand-800` on `:root` to replace that step wherever a normal or inver
 
 The DTCG sources in `src/themes/` hold the palette and light and dark theme variations. Base's foundation sources and the neutral skin contract live in `src/tokens/`. Style Dictionary resolves their references. Run `npm run tokens:build` to regenerate the Base Sass maps and CSS, each skin's token module, `tokens.json`, the schema theme enums, and `src/base/_themes.twig`.
 
-Keep project changes in `src/tokens/brand.tokens.json` so updates to the kit's sources can be applied independently. Override an existing token by its path and supply a complete light and dark role set when adding a theme. Use `$extensions["org.emulsify"].themes` to select the ordered theme names and `defaultTheme` to choose one of them. Theme names are lowercase slugs. The names `light`, `dark`, `standard`, `inverse`, and `default` are reserved. Remove a name from the list to omit the theme from the build. Bare `light` and `dark` wrappers use the configured default when one is installed.
+Keep project changes in `src/tokens/brand.tokens.json` so updates to the kit's sources can be applied independently. Override an existing token by its path and supply the original light and dark roles when adding a theme. You can define the six [Air color roles](#air-color-roles) or use the derived defaults. Use `$extensions["org.emulsify"].themes` to select the ordered theme names and `defaultTheme` to choose one of them. Theme names are lowercase slugs. The names `light`, `dark`, `standard`, `inverse`, and `default` are reserved. Remove a name from the list to omit the theme from the build. Bare `light` and `dark` wrappers use the configured default when one is installed.
 
 ```json
 {
@@ -234,13 +236,28 @@ Use **Base → Token Reference** to filter by name, tier, or component and copy 
 
 ## Installed themes and the System fallback
 
-Put a shared palette in `src/themes/palette.tokens.json` and one `<name>.tokens.json` file per named theme. Each theme defines the full set of light and dark roles. Use `src/themes/themes.json` to set their order with `themes` and name the `defaultTheme`. The build skips missing names, appends unlisted installed themes alphabetically, and uses the first installed theme if the configured default is missing.
+Put a shared palette in `src/themes/palette.tokens.json` and one `<name>.tokens.json` file per named theme. Each bundled theme defines the full set of light and dark roles. Use `src/themes/themes.json` to set their order with `themes` and name the `defaultTheme`. The build skips missing names, appends unlisted installed themes alphabetically, and uses the first installed theme if the configured default is missing.
 
 Base supplies System colors and their inverse roles in `emulsify.tokens`, before `emulsify.themes`. System follows the user's color scheme at the root and uses light or dark within an explicitly marked section. Named themes override System. With `$layers: false`, the fallback still precedes the named theme rules.
 
 Use **Brand → No theme** in Storybook to see System with the current skin, or combine it with **Skin → Structure only** to see System without the bundled skin. The direct URL uses `?globals=brand:none`. Use `npm run a11y -- --brand none` and `npm run test:layout -- --brand none` to check this mode.
 
 Run `npm run theme:new -- <name> [--from <theme>]` to copy the role mapping from an installed theme. Omitting `--from` uses the default. If needed, the command generates a starter palette from the Theme Builder's default seeds. Run `npm run theme:remove -- <names…>` to remove selected themes. Omitting the names removes all installed themes and the palette, leaving System. Both commands rebuild the tokens and component theme metadata. Add `--dry-run` to see the planned changes. [Scripts for an installed theme](../README.md#rebuild-tokens-in-an-installed-theme)
+
+### Air color roles
+
+The support ramp provides ten violet steps, `--pal-support-100` through `--pal-support-1000`. Air uses semantic roles so brands can replace the ramp without changing the skin.
+
+| Role | Use | Default when omitted |
+| --- | --- | --- |
+| `--clr-highlight` | Glows, accent bars, and gradient stops | The variation's link |
+| `--clr-highlight-text` | Overlines and other highlight text | The variation's link |
+| `--clr-signal` | Decorative gold badges or icons | The variation's primary |
+| `--clr-signal-text` | Gold-family text | The variation's heading |
+| `--clr-deep` | Gradient and Postcard surfaces | Dark background |
+| `--clr-deep-highlight` | The middle of a gradient | Dark layer-2 |
+
+`tokens:build` reports each derived role and emits its inverse twin. System supplies all six from CSS system colors. Text on both deep surfaces uses the dark variation's body, heading, or link. The contrast check applies that foreground in both variations. It also checks highlight and signal text against background and both layers, and decorative highlight against background and layer-1.
 
 ## Theme files
 
@@ -269,14 +286,14 @@ import { createStorybookTheming } from '../../../src/util/storybook-theming.js';
 import * as skins from 'virtual:emulsify-skins';
 
 const theming = createStorybookTheming({ brands: { Studio }, skins });
-export const { globalTypes, initialGlobals, decorators } = theming;
+export const { globalTypes, initialGlobals, loaders, decorators } = theming;
 ```
 
 Use **Brand → Studio** to apply the file or **Brand → Emulsify** to restore the kit defaults. The example brand's direct URL uses `?globals=brand:studio`. The **Skin** toolbar remains available in either brand. In this repository, use `--brand basil` or `--brand plum` with `npm run a11y --` and `npm run test:layout --` to exercise the corresponding preview. Run `npm run test:brand-reach -- --brand basil` to check for old palette colors still visible in built stories after the brand changes the palette.
 
 ## Theme Builder
 
-Open **Guides → Theme Builder** to edit brand, accent, and neutral ramps, status colors, and section theme roles. Start from Emulsify, Basil, or Plum. Each ramp follows the lightness and relative chroma of the Emulsify ramp, uses the seed's hue, and reduces chroma where a color would fall outside sRGB. The nearest lightness step can retain the seed exactly. Override individual steps to tune the result.
+Open **Guides → Theme Builder** to edit brand, accent, neutral, and support ramps, status colors, and section theme roles. Start from Emulsify, Basil, or Plum. Each ramp follows the lightness and relative chroma of the Emulsify ramp, uses the seed's hue, and reduces chroma where a color would fall outside sRGB. The nearest lightness step can retain the seed exactly. Override individual steps to tune the result.
 
 Choose a theme and variation in the specimen and check the live contrast matrix. Select **Apply to Storybook**, then browse the stories in the same tab. The applied settings survive a reload in that tab. Apply again to preview later edits. **Clear Preview** restores the selected Brand and keeps your draft, and closing the tab ends the preview. Copy or download the CSS theme file for a site, or export `brand.tokens.json` and run the token build. Color exports carry only color settings. Paste either export or load it from a file to continue editing. [Add the Storybook Brand control to an installed theme](../README.md#preview-a-brand-in-storybook)
 

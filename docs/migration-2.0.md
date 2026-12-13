@@ -122,6 +122,10 @@ The former `skin:remove` command is replaced by `skin:use none`, `skin:clear`, a
 
 Type, shape, motion, and opacity tokens belong to the skin. Their names, neutral fallbacks, and shared type style definitions are in `src/tokens/skin.tokens.json`. Move existing skin token values from `src/tokens/brand.tokens.json` to `src/skins/<skin>/tokens/*.tokens.json`, keeping their DTCG paths and types. Spacing, breakpoints, content widths, and focus ring measurements remain foundation tokens. Run `npm run tokens:build` to regenerate every skin's token module. Use **Guides → Skin Settings** to carry adjustments between a skin and a settings file. [Skin token overrides](styling.md#skin-tokens) · [Skin Settings](styling.md#skin-settings)
 
+Air is an independent skin with Mona Sans and its own type and corner values. The support ramp and six roles are available to every skin. Existing custom themes can keep their original 19 roles. The token build derives highlight and highlight-text from link, signal from primary, signal-text from heading, deep from dark background, and deep-highlight from dark layer-2. Override those six roles when a theme needs different colors. [Air color roles](styling.md#air-color-roles)
+
+If a typography override relied on `--lh-normal`, `--lh-tight`, or `--ls-0` to change a primary heading or display style, set that style's own `--lh-*` or `--ls-*` token. Semantic h1–h5 styles take their leading from `--lh-heading-h1` through `--lh-heading-h5`. Classic keeps its existing leading and tracking values.
+
 ## Tokens
 
 Move project color and foundation token changes into a project-owned `brand.tokens.json` overlay. Put design values in your own skin as described in [Themes and skins](#themes-and-skins). Run `npm run tokens:build` to regenerate the Sass maps, theme properties, skin token modules, preview data, and theme metadata with Style Dictionary. Remove `figma.tokens.json`, `config/sd.config.json`, and `@tokens-studio/sd-transforms` from integrations that used the former build. The old `tokens:transform` and `style-dictionary:build` commands are replaced by `tokens:build`.
