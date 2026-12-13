@@ -1,10 +1,24 @@
 // Air skin for Table.
 
 @use '../../../../base' as *;
+@use '../../lib/glass';
 
 @include skin {
+  .table__scroll {
+    border-radius: var(--r-md);
+  }
+
   :where(table).table,
   .text-field table {
     @include table-styles($include-structure: false);
+
+    > :where(thead, tbody, tfoot) > tr > :is(td, th),
+    > tfoot {
+      border-color: var(--table-border-color, #{glass.hairline()});
+    }
+
+    > thead {
+      background-color: var(--table-header-background, var(--clr-layer-1));
+    }
   }
 }

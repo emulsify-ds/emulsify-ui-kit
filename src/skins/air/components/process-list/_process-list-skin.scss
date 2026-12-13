@@ -1,6 +1,7 @@
 // Air skin for Process List.
 
 @use '../../../../base' as *;
+@use '../../lib/glass';
 
 @include skin {
   .process-list__list:has(> .process-list__item) {
@@ -21,8 +22,21 @@
 
     border-inline-start-color: var(
       --process-list-border-inline-start-color,
-      var(--clr-border)
+      #{glass.hairline()}
     );
+  }
+
+  .process-list__list[data-process-list-style='numbered']
+    > .process-list__item
+    > .process-list__marker {
+    @include glass.glass(control);
+
+    border-radius: var(--r-sm);
+    color: var(--process-list-color-marker, var(--clr-heading));
+
+    @media (forced-colors: active) {
+      color: CanvasText;
+    }
   }
 
   .process-list__marker {

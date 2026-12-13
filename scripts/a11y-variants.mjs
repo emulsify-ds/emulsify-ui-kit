@@ -10,6 +10,7 @@ import pa11y from 'pa11y';
 import { launch } from 'puppeteer';
 import projectConfig from '../config/emulsify-core/a11y.config.js';
 import tokens from '../src/base/tokens/tokens.json' with { type: 'json' };
+import { measureRenderedContrast } from './a11y-rendered-contrast.mjs';
 import { auditStorybookInterface } from './a11y-storybook-interface.mjs';
 import {
   storybookGlobals,
@@ -58,6 +59,25 @@ const darkTheme = '#storybook-root [data-component-theme~="dark"]';
 const textureSurface = [
   '#storybook-root .container[data-component-texture]:not([data-component-style="contained"])',
   '#storybook-root .container[data-component-texture][data-component-style="contained"] > .container__inner',
+].join(', ');
+const gradientStories = [
+  'examples-container--gradient',
+  'examples-container--gradient-with-texture',
+  'examples-container--gradient-contained',
+];
+const gradientSurface = '#section-sky[data-component-gradient="true"]';
+const linkGroupStory = 'components-link-group--link-group';
+const measuredDefaults = [
+  ...gradientStories,
+  ...(skin === 'air' ? [linkGroupStory] : []),
+];
+const airPaintSurfaces = [
+  gradientSurface,
+  textureSurface,
+  '.container[data-component-style="contained"] > .container__inner',
+  '.cta:is([data-cta-variant="primary"], [data-cta-variant="secondary"])',
+  '.process-list__marker',
+  '.code__button--copy',
 ].join(', ');
 const compact = { width: 480, height: 800 };
 const dialog = {
@@ -124,6 +144,22 @@ const teaserStory = 'components-teaser--teaser';
 const teaserResourcesStory = 'examples-teaser-grid--resources';
 const teaserStyles = ['minimal', 'framed', 'card', 'postcard', 'spotlight'];
 const storyStates = {
+  ...Object.fromEntries(
+    gradientStories.map((id) => [
+      id,
+      themeNames.map((themeName) => ({
+        label: `${themeName} gradient on a light preview`,
+        args: `theme:${themeName}`,
+        expected: `${gradientSurface}[data-component-theme~="${themeName}"][data-component-theme~="dark"]`,
+        variations: [null],
+      })),
+    ]),
+  ),
+  'examples-tags--highlight': themeNames.map((themeName) => ({
+    label: `${themeName} highlight tag`,
+    args: `theme:${themeName}`,
+    expected: `[data-component-theme~="${themeName}"]:has([data-tag-color="highlight"])`,
+  })),
   'components-code--code': [
     {
       label: 'code copy feedback',
@@ -507,6 +543,7 @@ const storyStates = {
         '[data-slider-ready] .js-slider__toggle[data-slider-playing="true"]',
       updated: '[data-slider-playing="false"]',
       ready: '[data-slider-ready] .js-slider__fraction-current',
+      settledScroll: '[data-slider-ready] .js-slider__viewport',
     },
     {
       label: 'focused native scroller without buttons',
@@ -891,6 +928,7 @@ for (const id of Object.keys(storyStates)) {
 const scans = [
   { id: kitchenSinkStory },
   { id: teaserResourcesStory },
+  ...measuredDefaults.map((id) => ({ id })),
   ...footerTextureStories.map((id) => ({ id })),
   {
     id: bannerStory,
@@ -914,6 +952,63 @@ const scans = [
     ),
   ),
 ];
+
+/**
+ * Resolves Axe's review findings with actual painted backgrounds. Explicit
+ * gradient stories also measure every visible text run in the section.
+ * @param {import('puppeteer').Page} page - The audited story.
+ * @param {object[]} issues - Findings from the normal Axe scan.
+ * @param {boolean} gradientStory - Whether to check the dedicated gradient.
+ * @returns {Promise<object[]>} Unresolved contrast reviews and other findings.
+ */
+async function reviewRenderedSurfaceContrast(page, issues, gradientStory) {
+  const candidates = issues.filter(
+    ({ code, runnerExtras }) =>
+      code === 'color-contrast' && runnerExtras?.needsFurtherReview,
+  );
+  const scope = skin === 'air' ? airPaintSurfaces : gradientSurface;
+  const selections = await page.evaluate(
+    (selectors, surface) =>
+      selectors.filter((selector) =>
+        document.querySelector(selector)?.closest(surface),
+      ),
+    candidates.map(({ selector }) => selector),
+    scope,
+  );
+  if (gradientStory) selections.push(gradientSurface);
+  if (!selections.length) return issues;
+  const measurements = new Map(
+    (await measureRenderedContrast(page, [...new Set(selections)])).map(
+      (item) => [item.selector, item],
+    ),
+  );
+  const result = issues.filter((issue) => {
+    if (!candidates.includes(issue)) return true;
+    const measured = measurements.get(issue.selector);
+    return !(
+      measured?.complete &&
+      measured.ratios.length &&
+      measured.ratios.every(({ ratio, minimum }) => ratio >= minimum)
+    );
+  });
+
+  if (gradientStory) {
+    const measured = measurements.get(gradientSurface);
+    const failed = measured?.ratios.find(
+      ({ ratio, minimum }) => ratio < minimum,
+    );
+    if (failed || !measured?.complete || !measured.ratios.length)
+      result.push({
+        code: 'color-contrast',
+        type: 'error',
+        selector: gradientSurface,
+        message: failed
+          ? `Painted gradient contrast for “${failed.text}” was ${failed.ratio.toFixed(2)}:1, below ${failed.minimum}:1.`
+          : 'Could not measure all painted gradient text.',
+      });
+  }
+  return result;
+}
 
 async function reviewTextureContrast(
   page,
@@ -1613,6 +1708,26 @@ async function audit(browser, page, baseUrl, { id, theme, state }, signal) {
         ),
       );
     }
+    if (state.settledScroll) {
+      // Pausing stops future rotation. Let an in-flight snap finish before Axe
+      // samples the captions, using the Slider's scrollend fallback window.
+      await page.$eval(state.settledScroll, (scroller) => {
+        return new Promise((resolve) => {
+          let timer;
+          function waitForQuietScroll() {
+            clearTimeout(timer);
+            timer = setTimeout(() => {
+              scroller.removeEventListener('scroll', waitForQuietScroll);
+              resolve();
+            }, 120);
+          }
+          scroller.addEventListener('scroll', waitForQuietScroll, {
+            passive: true,
+          });
+          waitForQuietScroll();
+        });
+      });
+    }
   }
 
   // Controls can rerender or hide the story. Axe still needs its root child.
@@ -1632,10 +1747,17 @@ async function audit(browser, page, baseUrl, { id, theme, state }, signal) {
 
   // Axe reports these landmark rules at lower severities than Core retains.
   let findings = issues;
+  const gradientStory = gradientStories.includes(id);
+  if (skin !== 'none' && (skin === 'air' || gradientStory))
+    findings = await reviewRenderedSurfaceContrast(
+      page,
+      findings,
+      gradientStory,
+    );
   if (footerTextureStories.includes(id)) {
-    findings = await reviewTextureContrast(page, issues, footerTexture);
-  } else if (state?.texture && skin !== 'none') {
-    findings = await reviewTextureContrast(page, issues);
+    findings = await reviewTextureContrast(page, findings, footerTexture);
+  } else if (state?.texture && skin !== 'none' && skin !== 'air') {
+    findings = await reviewTextureContrast(page, findings);
   }
   if (id === kitchenSinkStory) {
     findings = await reviewNativeListboxContrast(page, findings);
@@ -1720,8 +1842,8 @@ async function auditAttempt(browser, baseUrl, scan) {
 const server = await startStorybookServer();
 let browser;
 try {
-  // Audit defaults with textured surfaces, teaser glows, or native listboxes
-  // alongside their variants so axe can recheck their color contrast.
+  // Audit painted defaults, teaser glows, and native listboxes alongside
+  // their variants so the contrast checks run against the rendered surfaces.
   // The catalogue and motion demos have their own default and interactive scans.
   await lintReportAndExit(
     resolvePa11yStoryIds()
@@ -1731,6 +1853,7 @@ try {
             bannerStory,
             kitchenSinkStory,
             teaserResourcesStory,
+            ...measuredDefaults,
             ...footerTextureStories,
             iconBrowserStory,
             themeBuilderStory,

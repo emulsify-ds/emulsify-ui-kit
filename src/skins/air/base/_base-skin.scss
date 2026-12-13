@@ -58,5 +58,7 @@
 
   :where(a:not(.cta, [class*='__cta'])) {
     @include plain-link;
+
+    text-underline-offset: 0.2em;
   }
 }

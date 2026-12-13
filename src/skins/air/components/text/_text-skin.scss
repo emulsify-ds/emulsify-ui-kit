@@ -7,5 +7,9 @@
   .text-long,
   .ck-content {
     @include formatted-text($include-structure: false);
+
+    :where(ul, ol):not([data-list-style]) > li::marker {
+      color: var(--clr-highlight);
+    }
   }
 }
