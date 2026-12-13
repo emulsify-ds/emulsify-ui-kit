@@ -199,7 +199,7 @@ The branch names for future steps are planned. Tick the matching item when its s
 - [x] 96b · Skin packages · `2.0/96b-skin-packages`
 - [x] 96c · Skin tokens · `2.0/96c-skin-tokens`
 - [x] 96d · Air tokens · `2.0/96d-air-tokens`
-- [ ] 96e · Air glass · `2.0/96e-air-glass`
+- [x] 96e · Air glass · `2.0/96e-air-glass`
 - [ ] 96f · Air forms · `2.0/96f-air-forms`
 - [ ] 96g · Air teasers · `2.0/96g-air-teasers`
 - [ ] 96h · Air sections · `2.0/96h-air-sections`

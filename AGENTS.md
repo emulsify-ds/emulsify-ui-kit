@@ -48,7 +48,7 @@ The [Tests workflow](.github/workflows/tests.yml) runs validation, the WCAG 2.2 
 | `src/layout/` | The container, grid, and placeholder layout primitives. Include these by path. |
 | `src/tokens/` | DTCG foundation sources, the neutral skin contract in `skin.tokens.json`, overlay loading, and the token build and checks. |
 | `src/themes/` | The DTCG palette, named color role mappings, and their order and default. |
-| `src/skins/` | The Classic and Air skin packages, with component modules and skin-specific values under `<skin>/tokens/`. |
+| `src/skins/` | The Classic and Air skin packages, with component modules and skin-specific values under `<skin>/tokens/`. Air's glass recipes live in `air/lib/` and its optional filters in `air/lens/`. |
 | `src/util/` | Storybook helpers, theme-file tools, the behaviors shim for projects without Drupal, and runtime modules that one component's script imports, such as Form Input's date picker. Core doesn't build this directory by itself. A component's script bundles what it imports from here. |
 | `src/storybook/` | Welcome, guides, and examples. The `examples` implementation provides the `@examples` Twig namespace. |
 | `assets/` | Fonts (Inter for Classic, Mona Sans for Air, and Source Serif 4), icons, images, audio, and video. |
