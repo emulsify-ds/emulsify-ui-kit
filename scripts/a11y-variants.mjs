@@ -109,6 +109,7 @@ const airPaintSurfaces = [
   '.main-nav[data-menu-mode="compact"] > .main-nav__menu-list-wrapper',
   '.language[data-language-display="dropdown"] > .language__menu-list-wrapper',
   '.jump-menu[data-jump-menu-layout="bar"] > .jump-menu__heading',
+  '.social-nav__link',
   'dialog.offcanvas__dialog:is(:modal, :popover-open)',
   '.accordion__items',
   '.disclosure[data-disclosure-style="default"] > .disclosure__details',

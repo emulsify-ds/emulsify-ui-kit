@@ -8569,7 +8569,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
         </li>
         <li
           class="sb-token-card"
-          data-token-keywords="--pal-accent-400 palette sets the 400 step of the accent orange ramp. accordion announcement audio-player back-to-top banner code container cta disclosure footer form-input forms gallery jump-menu language link-group main pager process-list search section slider social stats-group summary-box tabs tags teaser video"
+          data-token-keywords="--pal-accent-400 palette sets the 400 step of the accent orange ramp. accordion announcement audio-player back-to-top banner code container cta disclosure footer form-input forms gallery jump-menu language link-group main offcanvas pager process-list search section slider social stats-group summary-box tabs tags teaser video"
         >
           <button
             aria-label="Copy --pal-accent-400"
@@ -8593,7 +8593,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
             #ffca69
           </code>
           <p>
-            Used by accordion, announcement, audio-player, back-to-top, banner, code, container, cta, disclosure, footer, form-input, forms, gallery, jump-menu, language, link-group, main, pager, process-list, search, section, slider, social, stats-group, summary-box, tabs, tags, teaser, video.
+            Used by accordion, announcement, audio-player, back-to-top, banner, code, container, cta, disclosure, footer, form-input, forms, gallery, jump-menu, language, link-group, main, offcanvas, pager, process-list, search, section, slider, social, stats-group, summary-box, tabs, tags, teaser, video.
           </p>
         </li>
         <li
@@ -19783,7 +19783,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
         </li>
         <li
           class="sb-token-card"
-          data-token-keywords="--clr-link role sets the link color in the active theme variation. accordion announcement audio-player back-to-top banner code container cta disclosure footer form-input forms gallery jump-menu language link-group main pager process-list search section slider social stats-group summary-box tabs tags teaser video"
+          data-token-keywords="--clr-link role sets the link color in the active theme variation. accordion announcement audio-player back-to-top banner code container cta disclosure footer form-input forms gallery jump-menu language link-group main offcanvas pager process-list search section slider social stats-group summary-box tabs tags teaser video"
         >
           <button
             aria-label="Copy --clr-link"
@@ -19866,7 +19866,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
             </dd>
           </dl>
           <p>
-            Used by accordion, announcement, audio-player, back-to-top, banner, code, container, cta, disclosure, footer, form-input, forms, gallery, jump-menu, language, link-group, main, pager, process-list, search, section, slider, social, stats-group, summary-box, tabs, tags, teaser, video.
+            Used by accordion, announcement, audio-player, back-to-top, banner, code, container, cta, disclosure, footer, form-input, forms, gallery, jump-menu, language, link-group, main, offcanvas, pager, process-list, search, section, slider, social, stats-group, summary-box, tabs, tags, teaser, video.
           </p>
         </li>
         <li
@@ -19959,7 +19959,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
         </li>
         <li
           class="sb-token-card"
-          data-token-keywords="--clr-link-hover role sets the link hover color in the active theme variation. accordion back-to-top container cta disclosure footer form-input forms jump-menu language main section social"
+          data-token-keywords="--clr-link-hover role sets the link hover color in the active theme variation. accordion back-to-top container cta disclosure footer form-input forms jump-menu language main offcanvas section social"
         >
           <button
             aria-label="Copy --clr-link-hover"
@@ -20042,7 +20042,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
             </dd>
           </dl>
           <p>
-            Used by accordion, back-to-top, container, cta, disclosure, footer, form-input, forms, jump-menu, language, main, section, social.
+            Used by accordion, back-to-top, container, cta, disclosure, footer, form-input, forms, jump-menu, language, main, offcanvas, section, social.
           </p>
         </li>
         <li

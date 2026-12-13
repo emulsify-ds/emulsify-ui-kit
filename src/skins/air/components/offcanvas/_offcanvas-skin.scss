@@ -25,6 +25,28 @@
         $solid-paint: var(--offcanvas-background, var(--clr-background))
       );
 
+      // Keep small links legible on light glass over a dark page.
+      :where(.offcanvas__text a[href]:not(.cta, [class*='__cta'])) {
+        --local-offcanvas-link-color: var(--clr-link);
+
+        @supports (color: light-dark(white, black)) {
+          --local-offcanvas-link-ink: light-dark(
+            color-mix(
+              in srgb,
+              var(--local-offcanvas-link-color) 80%,
+              var(--clr-heading)
+            ),
+            var(--local-offcanvas-link-color)
+          );
+
+          color: var(--local-offcanvas-link-ink);
+        }
+
+        &:where(:hover, :focus-visible) {
+          --local-offcanvas-link-color: var(--clr-link-hover);
+        }
+      }
+
       &::backdrop {
         background-color: var(
           --offcanvas-backdrop,
