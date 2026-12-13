@@ -99,6 +99,10 @@
     "secondary-normal": {
       "$value": "400",
       "$type": "fontWeight"
+    },
+    "primary-medium": {
+      "$value": "500",
+      "$type": "fontWeight"
     }
   },
   "line-height": {
@@ -125,6 +129,62 @@
     "loose": {
       "$value": "2",
       "$type": "number"
+    },
+    "colossus": {
+      "$value": "{line-height.normal}",
+      "$type": "number"
+    },
+    "uber": {
+      "$value": "{line-height.normal}",
+      "$type": "number"
+    },
+    "hero": {
+      "$value": "{line-height.tight}",
+      "$type": "number"
+    },
+    "display": {
+      "$value": "{line-height.normal}",
+      "$type": "number"
+    },
+    "h1": {
+      "$value": "{line-height.normal}",
+      "$type": "number"
+    },
+    "h2": {
+      "$value": "{line-height.normal}",
+      "$type": "number"
+    },
+    "h3": {
+      "$value": "{line-height.normal}",
+      "$type": "number"
+    },
+    "h4": {
+      "$value": "{line-height.normal}",
+      "$type": "number"
+    },
+    "h5": {
+      "$value": "{line-height.normal}",
+      "$type": "number"
+    },
+    "heading-h1": {
+      "$value": "{line-height.none}",
+      "$type": "number"
+    },
+    "heading-h2": {
+      "$value": "{line-height.none}",
+      "$type": "number"
+    },
+    "heading-h3": {
+      "$value": "{line-height.none}",
+      "$type": "number"
+    },
+    "heading-h4": {
+      "$value": "{line-height.none}",
+      "$type": "number"
+    },
+    "heading-h5": {
+      "$value": "{line-height.none}",
+      "$type": "number"
     }
   },
   "letter-spacing": {
@@ -134,6 +194,42 @@
     },
     "tight": {
       "$value": "-0.1875rem",
+      "$type": "dimension"
+    },
+    "colossus": {
+      "$value": "{letter-spacing.0}",
+      "$type": "dimension"
+    },
+    "uber": {
+      "$value": "{letter-spacing.0}",
+      "$type": "dimension"
+    },
+    "hero": {
+      "$value": "{letter-spacing.0}",
+      "$type": "dimension"
+    },
+    "display": {
+      "$value": "{letter-spacing.0}",
+      "$type": "dimension"
+    },
+    "h1": {
+      "$value": "{letter-spacing.0}",
+      "$type": "dimension"
+    },
+    "h2": {
+      "$value": "{letter-spacing.0}",
+      "$type": "dimension"
+    },
+    "h3": {
+      "$value": "{letter-spacing.0}",
+      "$type": "dimension"
+    },
+    "h4": {
+      "$value": "{letter-spacing.0}",
+      "$type": "dimension"
+    },
+    "h5": {
+      "$value": "{letter-spacing.0}",
       "$type": "dimension"
     }
   }

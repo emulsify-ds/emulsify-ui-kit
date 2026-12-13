@@ -123,6 +123,11 @@
       "$value": "400",
       "$type": "fontWeight",
       "$description": "Sets the secondary normal font weight."
+    },
+    "primary-medium": {
+      "$value": "500",
+      "$type": "fontWeight",
+      "$description": "Sets the primary medium font weight."
     }
   },
   "line-height": {
@@ -155,6 +160,76 @@
       "$value": "1.5",
       "$type": "number",
       "$description": "Sets the loose line height."
+    },
+    "colossus": {
+      "$value": "{line-height.normal}",
+      "$type": "number",
+      "$description": "Sets the line height for the primary colossus type styles."
+    },
+    "uber": {
+      "$value": "{line-height.normal}",
+      "$type": "number",
+      "$description": "Sets the line height for the primary uber type styles."
+    },
+    "hero": {
+      "$value": "{line-height.tight}",
+      "$type": "number",
+      "$description": "Sets the line height for the primary hero type styles."
+    },
+    "display": {
+      "$value": "{line-height.normal}",
+      "$type": "number",
+      "$description": "Sets the line height for the primary display type styles."
+    },
+    "h1": {
+      "$value": "{line-height.normal}",
+      "$type": "number",
+      "$description": "Sets the line height for the primary h1 type styles."
+    },
+    "h2": {
+      "$value": "{line-height.normal}",
+      "$type": "number",
+      "$description": "Sets the line height for the primary h2 type styles."
+    },
+    "h3": {
+      "$value": "{line-height.normal}",
+      "$type": "number",
+      "$description": "Sets the line height for the primary h3 type styles."
+    },
+    "h4": {
+      "$value": "{line-height.normal}",
+      "$type": "number",
+      "$description": "Sets the line height for the primary h4 type styles."
+    },
+    "h5": {
+      "$value": "{line-height.normal}",
+      "$type": "number",
+      "$description": "Sets the line height for the primary h5 type styles."
+    },
+    "heading-h1": {
+      "$value": "{line-height.none}",
+      "$type": "number",
+      "$description": "Sets the line height for the semantic h1 type style."
+    },
+    "heading-h2": {
+      "$value": "{line-height.none}",
+      "$type": "number",
+      "$description": "Sets the line height for the semantic h2 type style."
+    },
+    "heading-h3": {
+      "$value": "{line-height.none}",
+      "$type": "number",
+      "$description": "Sets the line height for the semantic h3 type style."
+    },
+    "heading-h4": {
+      "$value": "{line-height.none}",
+      "$type": "number",
+      "$description": "Sets the line height for the semantic h4 type style."
+    },
+    "heading-h5": {
+      "$value": "{line-height.none}",
+      "$type": "number",
+      "$description": "Sets the line height for the semantic h5 type style."
     }
   },
   "letter-spacing": {
@@ -167,6 +242,51 @@
       "$value": "0",
       "$type": "dimension",
       "$description": "Sets the tight letter spacing."
+    },
+    "colossus": {
+      "$value": "{letter-spacing.0}",
+      "$type": "dimension",
+      "$description": "Sets the letter spacing for the primary colossus type styles."
+    },
+    "uber": {
+      "$value": "{letter-spacing.0}",
+      "$type": "dimension",
+      "$description": "Sets the letter spacing for the primary uber type styles."
+    },
+    "hero": {
+      "$value": "{letter-spacing.0}",
+      "$type": "dimension",
+      "$description": "Sets the letter spacing for the primary hero type styles."
+    },
+    "display": {
+      "$value": "{letter-spacing.0}",
+      "$type": "dimension",
+      "$description": "Sets the letter spacing for the primary display type styles."
+    },
+    "h1": {
+      "$value": "{letter-spacing.0}",
+      "$type": "dimension",
+      "$description": "Sets the letter spacing for the primary h1 type styles."
+    },
+    "h2": {
+      "$value": "{letter-spacing.0}",
+      "$type": "dimension",
+      "$description": "Sets the letter spacing for the primary h2 type styles."
+    },
+    "h3": {
+      "$value": "{letter-spacing.0}",
+      "$type": "dimension",
+      "$description": "Sets the letter spacing for the primary h3 type styles."
+    },
+    "h4": {
+      "$value": "{letter-spacing.0}",
+      "$type": "dimension",
+      "$description": "Sets the letter spacing for the primary h4 type styles."
+    },
+    "h5": {
+      "$value": "{letter-spacing.0}",
+      "$type": "dimension",
+      "$description": "Sets the letter spacing for the primary h5 type styles."
     }
   },
   "typography": {
@@ -182,7 +302,7 @@
         "$description": "Sets the font weight for the primary colossus default type style."
       },
       "line-height": {
-        "$value": "{line-height.normal}",
+        "$value": "{line-height.colossus}",
         "$type": "number",
         "$description": "Sets the line height for the primary colossus default type style."
       },
@@ -192,7 +312,7 @@
         "$description": "Sets the font size for the primary colossus default type style."
       },
       "letter-spacing": {
-        "$value": "{letter-spacing.0}",
+        "$value": "{letter-spacing.colossus}",
         "$type": "dimension",
         "$description": "Sets the letter spacing for the primary colossus default type style."
       },
@@ -219,7 +339,7 @@
         "$description": "Sets the font weight for the primary colossus bold type style."
       },
       "line-height": {
-        "$value": "{line-height.normal}",
+        "$value": "{line-height.colossus}",
         "$type": "number",
         "$description": "Sets the line height for the primary colossus bold type style."
       },
@@ -229,7 +349,7 @@
         "$description": "Sets the font size for the primary colossus bold type style."
       },
       "letter-spacing": {
-        "$value": "{letter-spacing.0}",
+        "$value": "{letter-spacing.colossus}",
         "$type": "dimension",
         "$description": "Sets the letter spacing for the primary colossus bold type style."
       },
@@ -256,7 +376,7 @@
         "$description": "Sets the font weight for the primary uber default type style."
       },
       "line-height": {
-        "$value": "{line-height.normal}",
+        "$value": "{line-height.uber}",
         "$type": "number",
         "$description": "Sets the line height for the primary uber default type style."
       },
@@ -266,7 +386,7 @@
         "$description": "Sets the font size for the primary uber default type style."
       },
       "letter-spacing": {
-        "$value": "{letter-spacing.0}",
+        "$value": "{letter-spacing.uber}",
         "$type": "dimension",
         "$description": "Sets the letter spacing for the primary uber default type style."
       },
@@ -293,7 +413,7 @@
         "$description": "Sets the font weight for the primary uber bold type style."
       },
       "line-height": {
-        "$value": "{line-height.normal}",
+        "$value": "{line-height.uber}",
         "$type": "number",
         "$description": "Sets the line height for the primary uber bold type style."
       },
@@ -303,7 +423,7 @@
         "$description": "Sets the font size for the primary uber bold type style."
       },
       "letter-spacing": {
-        "$value": "{letter-spacing.0}",
+        "$value": "{letter-spacing.uber}",
         "$type": "dimension",
         "$description": "Sets the letter spacing for the primary uber bold type style."
       },
@@ -330,7 +450,7 @@
         "$description": "Sets the font weight for the primary hero default type style."
       },
       "line-height": {
-        "$value": "{line-height.tight}",
+        "$value": "{line-height.hero}",
         "$type": "number",
         "$description": "Sets the line height for the primary hero default type style."
       },
@@ -340,7 +460,7 @@
         "$description": "Sets the font size for the primary hero default type style."
       },
       "letter-spacing": {
-        "$value": "{letter-spacing.0}",
+        "$value": "{letter-spacing.hero}",
         "$type": "dimension",
         "$description": "Sets the letter spacing for the primary hero default type style."
       },
@@ -367,7 +487,7 @@
         "$description": "Sets the font weight for the primary hero bold type style."
       },
       "line-height": {
-        "$value": "{line-height.tight}",
+        "$value": "{line-height.hero}",
         "$type": "number",
         "$description": "Sets the line height for the primary hero bold type style."
       },
@@ -377,7 +497,7 @@
         "$description": "Sets the font size for the primary hero bold type style."
       },
       "letter-spacing": {
-        "$value": "{letter-spacing.0}",
+        "$value": "{letter-spacing.hero}",
         "$type": "dimension",
         "$description": "Sets the letter spacing for the primary hero bold type style."
       },
@@ -404,7 +524,7 @@
         "$description": "Sets the font weight for the primary display default type style."
       },
       "line-height": {
-        "$value": "{line-height.normal}",
+        "$value": "{line-height.display}",
         "$type": "number",
         "$description": "Sets the line height for the primary display default type style."
       },
@@ -414,7 +534,7 @@
         "$description": "Sets the font size for the primary display default type style."
       },
       "letter-spacing": {
-        "$value": "{letter-spacing.0}",
+        "$value": "{letter-spacing.display}",
         "$type": "dimension",
         "$description": "Sets the letter spacing for the primary display default type style."
       },
@@ -441,7 +561,7 @@
         "$description": "Sets the font weight for the primary display bold type style."
       },
       "line-height": {
-        "$value": "{line-height.normal}",
+        "$value": "{line-height.display}",
         "$type": "number",
         "$description": "Sets the line height for the primary display bold type style."
       },
@@ -451,7 +571,7 @@
         "$description": "Sets the font size for the primary display bold type style."
       },
       "letter-spacing": {
-        "$value": "{letter-spacing.0}",
+        "$value": "{letter-spacing.display}",
         "$type": "dimension",
         "$description": "Sets the letter spacing for the primary display bold type style."
       },
@@ -478,7 +598,7 @@
         "$description": "Sets the font weight for the primary h1 default type style."
       },
       "line-height": {
-        "$value": "{line-height.normal}",
+        "$value": "{line-height.h1}",
         "$type": "number",
         "$description": "Sets the line height for the primary h1 default type style."
       },
@@ -488,7 +608,7 @@
         "$description": "Sets the font size for the primary h1 default type style."
       },
       "letter-spacing": {
-        "$value": "{letter-spacing.0}",
+        "$value": "{letter-spacing.h1}",
         "$type": "dimension",
         "$description": "Sets the letter spacing for the primary h1 default type style."
       },
@@ -515,7 +635,7 @@
         "$description": "Sets the font weight for the primary h1 bold type style."
       },
       "line-height": {
-        "$value": "{line-height.normal}",
+        "$value": "{line-height.h1}",
         "$type": "number",
         "$description": "Sets the line height for the primary h1 bold type style."
       },
@@ -525,7 +645,7 @@
         "$description": "Sets the font size for the primary h1 bold type style."
       },
       "letter-spacing": {
-        "$value": "{letter-spacing.0}",
+        "$value": "{letter-spacing.h1}",
         "$type": "dimension",
         "$description": "Sets the letter spacing for the primary h1 bold type style."
       },
@@ -552,7 +672,7 @@
         "$description": "Sets the font weight for the primary h2 default type style."
       },
       "line-height": {
-        "$value": "{line-height.normal}",
+        "$value": "{line-height.h2}",
         "$type": "number",
         "$description": "Sets the line height for the primary h2 default type style."
       },
@@ -562,7 +682,7 @@
         "$description": "Sets the font size for the primary h2 default type style."
       },
       "letter-spacing": {
-        "$value": "{letter-spacing.0}",
+        "$value": "{letter-spacing.h2}",
         "$type": "dimension",
         "$description": "Sets the letter spacing for the primary h2 default type style."
       },
@@ -589,7 +709,7 @@
         "$description": "Sets the font weight for the primary h2 bold type style."
       },
       "line-height": {
-        "$value": "{line-height.normal}",
+        "$value": "{line-height.h2}",
         "$type": "number",
         "$description": "Sets the line height for the primary h2 bold type style."
       },
@@ -599,7 +719,7 @@
         "$description": "Sets the font size for the primary h2 bold type style."
       },
       "letter-spacing": {
-        "$value": "{letter-spacing.0}",
+        "$value": "{letter-spacing.h2}",
         "$type": "dimension",
         "$description": "Sets the letter spacing for the primary h2 bold type style."
       },
@@ -626,7 +746,7 @@
         "$description": "Sets the font weight for the primary h3 default type style."
       },
       "line-height": {
-        "$value": "{line-height.normal}",
+        "$value": "{line-height.h3}",
         "$type": "number",
         "$description": "Sets the line height for the primary h3 default type style."
       },
@@ -636,7 +756,7 @@
         "$description": "Sets the font size for the primary h3 default type style."
       },
       "letter-spacing": {
-        "$value": "{letter-spacing.0}",
+        "$value": "{letter-spacing.h3}",
         "$type": "dimension",
         "$description": "Sets the letter spacing for the primary h3 default type style."
       },
@@ -663,7 +783,7 @@
         "$description": "Sets the font weight for the primary h3 bold type style."
       },
       "line-height": {
-        "$value": "{line-height.normal}",
+        "$value": "{line-height.h3}",
         "$type": "number",
         "$description": "Sets the line height for the primary h3 bold type style."
       },
@@ -673,7 +793,7 @@
         "$description": "Sets the font size for the primary h3 bold type style."
       },
       "letter-spacing": {
-        "$value": "{letter-spacing.0}",
+        "$value": "{letter-spacing.h3}",
         "$type": "dimension",
         "$description": "Sets the letter spacing for the primary h3 bold type style."
       },
@@ -700,7 +820,7 @@
         "$description": "Sets the font weight for the primary h4 default type style."
       },
       "line-height": {
-        "$value": "{line-height.normal}",
+        "$value": "{line-height.h4}",
         "$type": "number",
         "$description": "Sets the line height for the primary h4 default type style."
       },
@@ -710,7 +830,7 @@
         "$description": "Sets the font size for the primary h4 default type style."
       },
       "letter-spacing": {
-        "$value": "{letter-spacing.0}",
+        "$value": "{letter-spacing.h4}",
         "$type": "dimension",
         "$description": "Sets the letter spacing for the primary h4 default type style."
       },
@@ -737,7 +857,7 @@
         "$description": "Sets the font weight for the primary h4 bold type style."
       },
       "line-height": {
-        "$value": "{line-height.normal}",
+        "$value": "{line-height.h4}",
         "$type": "number",
         "$description": "Sets the line height for the primary h4 bold type style."
       },
@@ -747,7 +867,7 @@
         "$description": "Sets the font size for the primary h4 bold type style."
       },
       "letter-spacing": {
-        "$value": "{letter-spacing.0}",
+        "$value": "{letter-spacing.h4}",
         "$type": "dimension",
         "$description": "Sets the letter spacing for the primary h4 bold type style."
       },
@@ -774,7 +894,7 @@
         "$description": "Sets the font weight for the primary h5 default type style."
       },
       "line-height": {
-        "$value": "{line-height.normal}",
+        "$value": "{line-height.h5}",
         "$type": "number",
         "$description": "Sets the line height for the primary h5 default type style."
       },
@@ -784,7 +904,7 @@
         "$description": "Sets the font size for the primary h5 default type style."
       },
       "letter-spacing": {
-        "$value": "{letter-spacing.0}",
+        "$value": "{letter-spacing.h5}",
         "$type": "dimension",
         "$description": "Sets the letter spacing for the primary h5 default type style."
       },
@@ -811,7 +931,7 @@
         "$description": "Sets the font weight for the primary h5 bold type style."
       },
       "line-height": {
-        "$value": "{line-height.normal}",
+        "$value": "{line-height.h5}",
         "$type": "number",
         "$description": "Sets the line height for the primary h5 bold type style."
       },
@@ -821,7 +941,7 @@
         "$description": "Sets the font size for the primary h5 bold type style."
       },
       "letter-spacing": {
-        "$value": "{letter-spacing.0}",
+        "$value": "{letter-spacing.h5}",
         "$type": "dimension",
         "$description": "Sets the letter spacing for the primary h5 bold type style."
       },
@@ -2476,7 +2596,7 @@
         "$description": "Sets the font weight for the h1 type style."
       },
       "line-height": {
-        "$value": "{line-height.none}",
+        "$value": "{line-height.heading-h1}",
         "$type": "number",
         "$description": "Sets the line height for the h1 type style."
       },
@@ -2486,7 +2606,7 @@
         "$description": "Sets the font size for the h1 type style."
       },
       "letter-spacing": {
-        "$value": "{letter-spacing.0}",
+        "$value": "{letter-spacing.h1}",
         "$type": "dimension",
         "$description": "Sets the letter spacing for the h1 type style."
       }
@@ -2503,7 +2623,7 @@
         "$description": "Sets the font weight for the h2 type style."
       },
       "line-height": {
-        "$value": "{line-height.none}",
+        "$value": "{line-height.heading-h2}",
         "$type": "number",
         "$description": "Sets the line height for the h2 type style."
       },
@@ -2513,7 +2633,7 @@
         "$description": "Sets the font size for the h2 type style."
       },
       "letter-spacing": {
-        "$value": "{letter-spacing.0}",
+        "$value": "{letter-spacing.h2}",
         "$type": "dimension",
         "$description": "Sets the letter spacing for the h2 type style."
       }
@@ -2530,7 +2650,7 @@
         "$description": "Sets the font weight for the h3 type style."
       },
       "line-height": {
-        "$value": "{line-height.none}",
+        "$value": "{line-height.heading-h3}",
         "$type": "number",
         "$description": "Sets the line height for the h3 type style."
       },
@@ -2540,7 +2660,7 @@
         "$description": "Sets the font size for the h3 type style."
       },
       "letter-spacing": {
-        "$value": "{letter-spacing.0}",
+        "$value": "{letter-spacing.h3}",
         "$type": "dimension",
         "$description": "Sets the letter spacing for the h3 type style."
       }
@@ -2557,7 +2677,7 @@
         "$description": "Sets the font weight for the h4 type style."
       },
       "line-height": {
-        "$value": "{line-height.none}",
+        "$value": "{line-height.heading-h4}",
         "$type": "number",
         "$description": "Sets the line height for the h4 type style."
       },
@@ -2567,7 +2687,7 @@
         "$description": "Sets the font size for the h4 type style."
       },
       "letter-spacing": {
-        "$value": "{letter-spacing.0}",
+        "$value": "{letter-spacing.h4}",
         "$type": "dimension",
         "$description": "Sets the letter spacing for the h4 type style."
       }
@@ -2584,7 +2704,7 @@
         "$description": "Sets the font weight for the h5 type style."
       },
       "line-height": {
-        "$value": "{line-height.none}",
+        "$value": "{line-height.heading-h5}",
         "$type": "number",
         "$description": "Sets the line height for the h5 type style."
       },
@@ -2594,7 +2714,7 @@
         "$description": "Sets the font size for the h5 type style."
       },
       "letter-spacing": {
-        "$value": "{letter-spacing.0}",
+        "$value": "{letter-spacing.h5}",
         "$type": "dimension",
         "$description": "Sets the letter spacing for the h5 type style."
       }
@@ -2752,6 +2872,11 @@
       "$value": "0",
       "$type": "dimension",
       "$description": "Sets the lg corner radius."
+    },
+    "xl": {
+      "$value": "0",
+      "$type": "dimension",
+      "$description": "Sets the extra-large corner radius for panels, banners, and dialogs."
     }
   },
   "border": {

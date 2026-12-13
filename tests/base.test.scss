@@ -232,9 +232,9 @@
       @include test.expect {
         font-family: var(--ff-heading, system-ui, sans-serif);
         font-weight: var(--fw-primary-bold, 700);
-        line-height: var(--lh-none, 1.5);
+        line-height: var(--lh-heading-h1, 1.5);
         font-size: var(--fs-h1, 2rem);
-        letter-spacing: var(--ls-0, 0);
+        letter-spacing: var(--ls-h1, 0);
       }
     }
   }
