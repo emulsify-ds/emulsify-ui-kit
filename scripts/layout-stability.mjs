@@ -3,7 +3,9 @@
  */
 
 import { readFile, writeFile } from 'node:fs/promises';
-import { join } from 'node:path';
+import { createRequire } from 'node:module';
+import { join, resolve } from 'node:path';
+import { pathToFileURL } from 'node:url';
 import { parseArgs } from 'node:util';
 import { launch } from 'puppeteer';
 import {
@@ -11,10 +13,10 @@ import {
   waitForPreviewGlobals,
 } from './storybook-globals.mjs';
 
-const corePackage = import.meta.resolve('@emulsify/core/package.json');
-const { startStorybookServer } = await import(
-  new URL('./scripts/a11y.js', corePackage)
+const coreRequire = createRequire(
+  import.meta.resolve('@emulsify/core/package.json'),
 );
+const { preview } = await import(pathToFileURL(coreRequire.resolve('vite')));
 const { values } = parseArgs({
   options: {
     'storybook-dir': { type: 'string', default: '.out' },
@@ -53,6 +55,7 @@ const clsAllowlist = {};
 
 function startLayoutObserver() {
   const shifts = [];
+  const mediaErrors = new Set();
   let renderedAt;
   const label = (node) => {
     const element = node instanceof Element ? node : node?.parentElement;
@@ -67,6 +70,20 @@ function startLayoutObserver() {
     mutationObserver.disconnect();
   });
   mutationObserver.observe(document, { childList: true, subtree: true });
+  document.addEventListener(
+    'error',
+    ({ target }) => {
+      if (target instanceof HTMLMediaElement) {
+        mediaErrors.add(target.currentSrc || target.src);
+      } else if (
+        target instanceof HTMLSourceElement &&
+        target.parentElement instanceof HTMLMediaElement
+      ) {
+        mediaErrors.add(target.src);
+      }
+    },
+    true,
+  );
 
   function record(entries) {
     for (const entry of entries) {
@@ -89,6 +106,14 @@ function startLayoutObserver() {
   layoutObserver.observe({ type: 'layout-shift', buffered: true });
   window.storybookLayoutReady = () =>
     renderedAt !== undefined && performance.now() - renderedAt >= 2000;
+  window.storybookLayoutMedia = () => ({
+    errors: [...mediaErrors],
+    loaded: [...document.querySelectorAll('audio, video')]
+      .filter(
+        (media) => !media.error && media.readyState >= media.HAVE_METADATA,
+      )
+      .map(({ currentSrc }) => currentSrc),
+  });
   window.storybookLayoutResult = () => {
     record(layoutObserver.takeRecords());
     const withinWindow = shifts.filter(({ time }) => time <= renderedAt + 2000);
@@ -114,6 +139,8 @@ function startLayoutObserver() {
 }
 
 function watchErrors(page, baseUrl, issues) {
+  const interruptedMedia = new Set();
+  const servedMedia = new Set();
   page.on('request', (request) => {
     const url = new URL(request.url());
     if (url.origin === baseUrl || url.protocol === 'data:') {
@@ -135,26 +162,50 @@ function watchErrors(page, baseUrl, issues) {
     issues.add(`console ${level}: ${content}${url ? ` (${url})` : ''}`);
   });
   page.on('requestfailed', (request) => {
-    if (new URL(request.url()).origin !== baseUrl) return;
-    issues.add(
-      `failed request: ${request.url()} (${request.failure()?.errorText})`,
-    );
-  });
-  page.on('response', (response) => {
-    if (response.status() < 400 || new URL(response.url()).origin !== baseUrl) {
+    const url = request.url();
+    if (new URL(url).origin !== baseUrl) return;
+    const error = request.failure()?.errorText;
+    if (request.resourceType() === 'media' && error === 'net::ERR_ABORTED') {
+      interruptedMedia.add(url);
       return;
     }
-    issues.add(`failed request: ${response.url()} (HTTP ${response.status()})`);
+    issues.add(`failed request: ${url} (${error})`);
   });
+  page.on('response', (response) => {
+    const url = response.url();
+    if (new URL(url).origin !== baseUrl) return;
+    const status = response.status();
+    if (
+      response.request().resourceType() === 'media' &&
+      [200, 206].includes(status)
+    ) {
+      servedMedia.add(url);
+    }
+    if (status >= 400) issues.add(`failed request: ${url} (HTTP ${status})`);
+  });
+  return ({ errors = [], loaded = [] } = {}) => {
+    for (const url of errors) issues.add(`media source error: ${url}`);
+    // Native media can cancel a range after loading enough bytes. Require
+    // metadata from the same served URL, since a fallback can hide a bad source.
+    for (const url of interruptedMedia) {
+      if (
+        !servedMedia.has(url) ||
+        !loaded.includes(url) ||
+        errors.includes(url)
+      ) {
+        issues.add(`failed request: ${url} (net::ERR_ABORTED)`);
+      }
+    }
+  };
 }
 
 async function measure(browser, baseUrl, { id, viewport }) {
   const issues = new Set();
   const page = await browser.newPage({ type: 'window' });
+  const checkMedia = watchErrors(page, baseUrl, issues);
   try {
     await page.setViewport(viewport);
     await page.evaluateOnNewDocument(startLayoutObserver);
-    watchErrors(page, baseUrl, issues);
     await page.setRequestInterception(true);
     const url = new URL('/iframe.html', baseUrl);
     url.search = new URLSearchParams({
@@ -176,9 +227,19 @@ async function measure(browser, baseUrl, { id, viewport }) {
     );
     if (storyError) throw new Error(`Storybook preview error: ${storyError}`);
     await waitForPreviewGlobals(page, values);
-    const measurements = await page.evaluate(() =>
-      window.storybookLayoutResult(),
-    );
+    const localFrames = page
+      .frames()
+      .filter((frame) => frame.url().startsWith(`${baseUrl}/`));
+    const [measurements, ...media] = await Promise.all([
+      page.evaluate(() => window.storybookLayoutResult()),
+      ...localFrames.map((frame) =>
+        frame.evaluate(() => window.storybookLayoutMedia?.()),
+      ),
+    ]);
+    checkMedia({
+      errors: media.flatMap((frame) => frame?.errors ?? []),
+      loaded: media.flatMap((frame) => frame?.loaded ?? []),
+    });
     if (viewport.width === 320 && measurements.overflow > 0) {
       issues.add(
         `horizontal overflow: ${measurements.overflow}px (${measurements.overflowingElements.join(', ')})`,
@@ -186,6 +247,7 @@ async function measure(browser, baseUrl, { id, viewport }) {
     }
     return { id, ...viewport, ...measurements, issues: [...issues] };
   } catch (error) {
+    checkMedia();
     return {
       id,
       ...viewport,
@@ -237,7 +299,19 @@ function report(results) {
   if (failed) process.exitCode = 1;
 }
 
-const server = await startStorybookServer(buildDir);
+const server = await preview({
+  configFile: false,
+  appType: 'mpa',
+  build: { outDir: resolve(buildDir) },
+  preview: {
+    host: '127.0.0.1',
+    port: 0,
+    strictPort: true,
+    headers: { 'Cache-Control': 'no-store' },
+  },
+});
+const { port } = server.httpServer.address();
+const baseUrl = `http://127.0.0.1:${port}`;
 let browser;
 try {
   browser = await launch({
@@ -249,7 +323,7 @@ try {
     while (nextCheck < checks.length) {
       const index = nextCheck;
       nextCheck += 1;
-      results[index] = await measure(browser, server.baseUrl, checks[index]);
+      results[index] = await measure(browser, baseUrl, checks[index]);
     }
   }
   await Promise.all(Array.from({ length: 4 }, worker));
