@@ -114,7 +114,7 @@ footer:
   footer__layout: columns
   footer__theme__variation: dark
   footer__logo:
-    src: assets/images/logo-text-monochrome.svg
+    src: assets/images/logo-text-white.svg
     alt: Emulsify UI Kit home
     url: './?path=/story/examples-home--home'
     width: 140

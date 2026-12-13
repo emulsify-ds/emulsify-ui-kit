@@ -41422,7 +41422,7 @@ exports[`Examples/Basic basic 1`] = `
                   class="image logo__image"
                   height="60"
                   loading="eager"
-                  src="assets/images/logo-text-monochrome.svg"
+                  src="assets/images/example/logo-text-black.svg"
                   width="175"
                 />
               </a>
@@ -42394,7 +42394,7 @@ exports[`Examples/Basic basic 1`] = `
                       class="image logo__image"
                       height="48"
                       loading="eager"
-                      src="assets/images/logo-text-monochrome.svg"
+                      src="assets/images/logo-text-white.svg"
                       width="140"
                     />
                   </a>
@@ -44475,7 +44475,7 @@ exports[`Examples/Home home 1`] = `
                   class="image logo__image"
                   height="60"
                   loading="eager"
-                  src="assets/images/logo-text-monochrome.svg"
+                  src="assets/images/example/logo-text-black.svg"
                   width="175"
                 />
               </a>
@@ -45709,7 +45709,7 @@ exports[`Examples/Home home 1`] = `
                       class="image logo__image"
                       height="48"
                       loading="eager"
-                      src="assets/images/logo-text-monochrome.svg"
+                      src="assets/images/logo-text-white.svg"
                       width="140"
                     />
                   </a>
