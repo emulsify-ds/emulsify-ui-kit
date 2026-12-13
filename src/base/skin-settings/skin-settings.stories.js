@@ -22,6 +22,16 @@ export default {
 
 export const SkinSettings = {
   args: { preset: null, panel: null },
+  parameters: {
+    percy: {
+      waitForSelector: '.js-skin-settings[data-ready]',
+      args: { preset: 'None' },
+      additionalSnapshots: [
+        { suffix: ' (Serif)', args: { preset: 'Serif' } },
+        { suffix: ' (Rounded)', args: { preset: 'Rounded' } },
+      ],
+    },
+  },
   play: ({ canvasElement, args, globals }) => {
     window.Drupal?.attachBehaviors(canvasElement);
     initSkinSettings(canvasElement, {
