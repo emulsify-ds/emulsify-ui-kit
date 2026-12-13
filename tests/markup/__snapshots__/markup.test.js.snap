@@ -40569,6 +40569,205 @@ exports[`Guides/Theme Builder ThemeBuilder 1`] = `
                 </div>
               </details>
             </div>
+            <div
+              class="sb-theme-builder__ramp"
+            >
+              <label
+                class="sb-theme-builder__field"
+                for="theme-builder-support-seed"
+              >
+                <span>
+                  Support Seed
+                </span>
+                <input
+                  aria-describedby="theme-builder-color-help theme-builder-input-status"
+                  autocomplete="off"
+                  data-seed="support"
+                  id="theme-builder-support-seed"
+                  placeholder="#ae259e"
+                  spellcheck="false"
+                />
+              </label>
+              <details>
+                <summary>
+                  Support Steps
+                </summary>
+                <div
+                  class="sb-theme-builder__fields"
+                >
+                  <label
+                    class="sb-theme-builder__field"
+                    for="theme-builder-pal-support-100"
+                  >
+                    <span>
+                      Support 100
+                    </span>
+                    <input
+                      aria-describedby="theme-builder-input-status"
+                      autocomplete="off"
+                      data-token="--pal-support-100"
+                      id="theme-builder-pal-support-100"
+                      placeholder="#f7e9f5"
+                      spellcheck="false"
+                      value=""
+                    />
+                  </label>
+                  <label
+                    class="sb-theme-builder__field"
+                    for="theme-builder-pal-support-200"
+                  >
+                    <span>
+                      Support 200
+                    </span>
+                    <input
+                      aria-describedby="theme-builder-input-status"
+                      autocomplete="off"
+                      data-token="--pal-support-200"
+                      id="theme-builder-pal-support-200"
+                      placeholder="#efd3ec"
+                      spellcheck="false"
+                      value=""
+                    />
+                  </label>
+                  <label
+                    class="sb-theme-builder__field"
+                    for="theme-builder-pal-support-300"
+                  >
+                    <span>
+                      Support 300
+                    </span>
+                    <input
+                      aria-describedby="theme-builder-input-status"
+                      autocomplete="off"
+                      data-token="--pal-support-300"
+                      id="theme-builder-pal-support-300"
+                      placeholder="#dfa8d8"
+                      spellcheck="false"
+                      value=""
+                    />
+                  </label>
+                  <label
+                    class="sb-theme-builder__field"
+                    for="theme-builder-pal-support-400"
+                  >
+                    <span>
+                      Support 400
+                    </span>
+                    <input
+                      aria-describedby="theme-builder-input-status"
+                      autocomplete="off"
+                      data-token="--pal-support-400"
+                      id="theme-builder-pal-support-400"
+                      placeholder="#ce7cc5"
+                      spellcheck="false"
+                      value=""
+                    />
+                  </label>
+                  <label
+                    class="sb-theme-builder__field"
+                    for="theme-builder-pal-support-500"
+                  >
+                    <span>
+                      Support 500
+                    </span>
+                    <input
+                      aria-describedby="theme-builder-input-status"
+                      autocomplete="off"
+                      data-token="--pal-support-500"
+                      id="theme-builder-pal-support-500"
+                      placeholder="#be51b1"
+                      spellcheck="false"
+                      value=""
+                    />
+                  </label>
+                  <label
+                    class="sb-theme-builder__field"
+                    for="theme-builder-pal-support-600"
+                  >
+                    <span>
+                      Support 600
+                    </span>
+                    <input
+                      aria-describedby="theme-builder-input-status"
+                      autocomplete="off"
+                      data-token="--pal-support-600"
+                      id="theme-builder-pal-support-600"
+                      placeholder="#ae259e"
+                      spellcheck="false"
+                      value=""
+                    />
+                  </label>
+                  <label
+                    class="sb-theme-builder__field"
+                    for="theme-builder-pal-support-700"
+                  >
+                    <span>
+                      Support 700
+                    </span>
+                    <input
+                      aria-describedby="theme-builder-input-status"
+                      autocomplete="off"
+                      data-token="--pal-support-700"
+                      id="theme-builder-pal-support-700"
+                      placeholder="#8b1e7e"
+                      spellcheck="false"
+                      value=""
+                    />
+                  </label>
+                  <label
+                    class="sb-theme-builder__field"
+                    for="theme-builder-pal-support-800"
+                  >
+                    <span>
+                      Support 800
+                    </span>
+                    <input
+                      aria-describedby="theme-builder-input-status"
+                      autocomplete="off"
+                      data-token="--pal-support-800"
+                      id="theme-builder-pal-support-800"
+                      placeholder="#68165f"
+                      spellcheck="false"
+                      value=""
+                    />
+                  </label>
+                  <label
+                    class="sb-theme-builder__field"
+                    for="theme-builder-pal-support-900"
+                  >
+                    <span>
+                      Support 900
+                    </span>
+                    <input
+                      aria-describedby="theme-builder-input-status"
+                      autocomplete="off"
+                      data-token="--pal-support-900"
+                      id="theme-builder-pal-support-900"
+                      placeholder="#460f3f"
+                      spellcheck="false"
+                      value=""
+                    />
+                  </label>
+                  <label
+                    class="sb-theme-builder__field"
+                    for="theme-builder-pal-support-1000"
+                  >
+                    <span>
+                      Support 1000
+                    </span>
+                    <input
+                      aria-describedby="theme-builder-input-status"
+                      autocomplete="off"
+                      data-token="--pal-support-1000"
+                      id="theme-builder-pal-support-1000"
+                      placeholder="#230720"
+                      spellcheck="false"
+                      value=""
+                    />
+                  </label>
+                </div>
+              </details>
+            </div>
             <details>
               <summary>
                 Status Colors
@@ -41054,6 +41253,46 @@ exports[`Guides/Theme Builder ThemeBuilder 1`] = `
                   />
                   <span
                     style="background-color: var(--pal-neutral-1000)"
+                  />
+                </div>
+              </div>
+              <div>
+                <span>
+                  Support
+                </span>
+                <div
+                  aria-hidden="true"
+                  class="sb-theme-builder__swatches"
+                >
+                  <span
+                    style="background-color: var(--pal-support-100)"
+                  />
+                  <span
+                    style="background-color: var(--pal-support-200)"
+                  />
+                  <span
+                    style="background-color: var(--pal-support-300)"
+                  />
+                  <span
+                    style="background-color: var(--pal-support-400)"
+                  />
+                  <span
+                    style="background-color: var(--pal-support-500)"
+                  />
+                  <span
+                    style="background-color: var(--pal-support-600)"
+                  />
+                  <span
+                    style="background-color: var(--pal-support-700)"
+                  />
+                  <span
+                    style="background-color: var(--pal-support-800)"
+                  />
+                  <span
+                    style="background-color: var(--pal-support-900)"
+                  />
+                  <span
+                    style="background-color: var(--pal-support-1000)"
                   />
                 </div>
               </div>
@@ -41844,6 +42083,26 @@ exports[`Guides/Theme Builder ThemeBuilder 1`] = `
                   data-theme-builder-probe="focus"
                   style="color: var(--clr-focus)"
                 />
+                <span
+                  data-theme-builder-probe="highlight-text"
+                  style="color: var(--clr-highlight-text)"
+                />
+                <span
+                  data-theme-builder-probe="signal-text"
+                  style="color: var(--clr-signal-text)"
+                />
+                <span
+                  data-theme-builder-probe="highlight"
+                  style="color: var(--clr-highlight)"
+                />
+                <span
+                  data-theme-builder-probe="deep"
+                  style="color: var(--clr-deep)"
+                />
+                <span
+                  data-theme-builder-probe="deep-highlight"
+                  style="color: var(--clr-deep-highlight)"
+                />
               </div>
               <div
                 data-component-theme="cast-iron dark"
@@ -41900,6 +42159,26 @@ exports[`Guides/Theme Builder ThemeBuilder 1`] = `
                 <span
                   data-theme-builder-probe="focus"
                   style="color: var(--clr-focus)"
+                />
+                <span
+                  data-theme-builder-probe="highlight-text"
+                  style="color: var(--clr-highlight-text)"
+                />
+                <span
+                  data-theme-builder-probe="signal-text"
+                  style="color: var(--clr-signal-text)"
+                />
+                <span
+                  data-theme-builder-probe="highlight"
+                  style="color: var(--clr-highlight)"
+                />
+                <span
+                  data-theme-builder-probe="deep"
+                  style="color: var(--clr-deep)"
+                />
+                <span
+                  data-theme-builder-probe="deep-highlight"
+                  style="color: var(--clr-deep-highlight)"
                 />
               </div>
               <div
@@ -41958,6 +42237,26 @@ exports[`Guides/Theme Builder ThemeBuilder 1`] = `
                   data-theme-builder-probe="focus"
                   style="color: var(--clr-focus)"
                 />
+                <span
+                  data-theme-builder-probe="highlight-text"
+                  style="color: var(--clr-highlight-text)"
+                />
+                <span
+                  data-theme-builder-probe="signal-text"
+                  style="color: var(--clr-signal-text)"
+                />
+                <span
+                  data-theme-builder-probe="highlight"
+                  style="color: var(--clr-highlight)"
+                />
+                <span
+                  data-theme-builder-probe="deep"
+                  style="color: var(--clr-deep)"
+                />
+                <span
+                  data-theme-builder-probe="deep-highlight"
+                  style="color: var(--clr-deep-highlight)"
+                />
               </div>
               <div
                 data-component-theme="sea-salt dark"
@@ -42014,6 +42313,26 @@ exports[`Guides/Theme Builder ThemeBuilder 1`] = `
                 <span
                   data-theme-builder-probe="focus"
                   style="color: var(--clr-focus)"
+                />
+                <span
+                  data-theme-builder-probe="highlight-text"
+                  style="color: var(--clr-highlight-text)"
+                />
+                <span
+                  data-theme-builder-probe="signal-text"
+                  style="color: var(--clr-signal-text)"
+                />
+                <span
+                  data-theme-builder-probe="highlight"
+                  style="color: var(--clr-highlight)"
+                />
+                <span
+                  data-theme-builder-probe="deep"
+                  style="color: var(--clr-deep)"
+                />
+                <span
+                  data-theme-builder-probe="deep-highlight"
+                  style="color: var(--clr-deep-highlight)"
                 />
               </div>
               <div
@@ -42072,6 +42391,26 @@ exports[`Guides/Theme Builder ThemeBuilder 1`] = `
                   data-theme-builder-probe="focus"
                   style="color: var(--clr-focus)"
                 />
+                <span
+                  data-theme-builder-probe="highlight-text"
+                  style="color: var(--clr-highlight-text)"
+                />
+                <span
+                  data-theme-builder-probe="signal-text"
+                  style="color: var(--clr-signal-text)"
+                />
+                <span
+                  data-theme-builder-probe="highlight"
+                  style="color: var(--clr-highlight)"
+                />
+                <span
+                  data-theme-builder-probe="deep"
+                  style="color: var(--clr-deep)"
+                />
+                <span
+                  data-theme-builder-probe="deep-highlight"
+                  style="color: var(--clr-deep-highlight)"
+                />
               </div>
               <div
                 data-component-theme="blue-plate dark"
@@ -42128,6 +42467,26 @@ exports[`Guides/Theme Builder ThemeBuilder 1`] = `
                 <span
                   data-theme-builder-probe="focus"
                   style="color: var(--clr-focus)"
+                />
+                <span
+                  data-theme-builder-probe="highlight-text"
+                  style="color: var(--clr-highlight-text)"
+                />
+                <span
+                  data-theme-builder-probe="signal-text"
+                  style="color: var(--clr-signal-text)"
+                />
+                <span
+                  data-theme-builder-probe="highlight"
+                  style="color: var(--clr-highlight)"
+                />
+                <span
+                  data-theme-builder-probe="deep"
+                  style="color: var(--clr-deep)"
+                />
+                <span
+                  data-theme-builder-probe="deep-highlight"
+                  style="color: var(--clr-deep-highlight)"
                 />
               </div>
               <div
@@ -42186,6 +42545,26 @@ exports[`Guides/Theme Builder ThemeBuilder 1`] = `
                   data-theme-builder-probe="focus"
                   style="color: var(--clr-focus)"
                 />
+                <span
+                  data-theme-builder-probe="highlight-text"
+                  style="color: var(--clr-highlight-text)"
+                />
+                <span
+                  data-theme-builder-probe="signal-text"
+                  style="color: var(--clr-signal-text)"
+                />
+                <span
+                  data-theme-builder-probe="highlight"
+                  style="color: var(--clr-highlight)"
+                />
+                <span
+                  data-theme-builder-probe="deep"
+                  style="color: var(--clr-deep)"
+                />
+                <span
+                  data-theme-builder-probe="deep-highlight"
+                  style="color: var(--clr-deep-highlight)"
+                />
               </div>
               <div
                 data-component-theme="pilot-light dark"
@@ -42242,6 +42621,26 @@ exports[`Guides/Theme Builder ThemeBuilder 1`] = `
                 <span
                   data-theme-builder-probe="focus"
                   style="color: var(--clr-focus)"
+                />
+                <span
+                  data-theme-builder-probe="highlight-text"
+                  style="color: var(--clr-highlight-text)"
+                />
+                <span
+                  data-theme-builder-probe="signal-text"
+                  style="color: var(--clr-signal-text)"
+                />
+                <span
+                  data-theme-builder-probe="highlight"
+                  style="color: var(--clr-highlight)"
+                />
+                <span
+                  data-theme-builder-probe="deep"
+                  style="color: var(--clr-deep)"
+                />
+                <span
+                  data-theme-builder-probe="deep-highlight"
+                  style="color: var(--clr-deep-highlight)"
                 />
               </div>
             </div>
@@ -43738,6 +44137,706 @@ exports[`Guides/Theme Builder ThemeBuilder 1`] = `
                     scope="row"
                   >
                     Focus on Layer 2
+                  </th>
+                  <td
+                    data-theme-builder-result=""
+                  >
+                    —
+                  </td>
+                  <td
+                    data-theme-builder-result=""
+                  >
+                    —
+                  </td>
+                  <td
+                    data-theme-builder-result=""
+                  >
+                    —
+                  </td>
+                  <td
+                    data-theme-builder-result=""
+                  >
+                    —
+                  </td>
+                  <td
+                    data-theme-builder-result=""
+                  >
+                    —
+                  </td>
+                  <td
+                    data-theme-builder-result=""
+                  >
+                    —
+                  </td>
+                  <td
+                    data-theme-builder-result=""
+                  >
+                    —
+                  </td>
+                  <td
+                    data-theme-builder-result=""
+                  >
+                    —
+                  </td>
+                   
+                </tr>
+                <tr
+                  data-theme-builder-matrix-row=""
+                >
+                  <th
+                    scope="row"
+                  >
+                    Highlight Text on Background
+                  </th>
+                  <td
+                    data-theme-builder-result=""
+                  >
+                    —
+                  </td>
+                  <td
+                    data-theme-builder-result=""
+                  >
+                    —
+                  </td>
+                  <td
+                    data-theme-builder-result=""
+                  >
+                    —
+                  </td>
+                  <td
+                    data-theme-builder-result=""
+                  >
+                    —
+                  </td>
+                  <td
+                    data-theme-builder-result=""
+                  >
+                    —
+                  </td>
+                  <td
+                    data-theme-builder-result=""
+                  >
+                    —
+                  </td>
+                  <td
+                    data-theme-builder-result=""
+                  >
+                    —
+                  </td>
+                  <td
+                    data-theme-builder-result=""
+                  >
+                    —
+                  </td>
+                   
+                </tr>
+                <tr
+                  data-theme-builder-matrix-row=""
+                >
+                  <th
+                    scope="row"
+                  >
+                    Signal Text on Background
+                  </th>
+                  <td
+                    data-theme-builder-result=""
+                  >
+                    —
+                  </td>
+                  <td
+                    data-theme-builder-result=""
+                  >
+                    —
+                  </td>
+                  <td
+                    data-theme-builder-result=""
+                  >
+                    —
+                  </td>
+                  <td
+                    data-theme-builder-result=""
+                  >
+                    —
+                  </td>
+                  <td
+                    data-theme-builder-result=""
+                  >
+                    —
+                  </td>
+                  <td
+                    data-theme-builder-result=""
+                  >
+                    —
+                  </td>
+                  <td
+                    data-theme-builder-result=""
+                  >
+                    —
+                  </td>
+                  <td
+                    data-theme-builder-result=""
+                  >
+                    —
+                  </td>
+                   
+                </tr>
+                <tr
+                  data-theme-builder-matrix-row=""
+                >
+                  <th
+                    scope="row"
+                  >
+                    Highlight Text on Layer 1
+                  </th>
+                  <td
+                    data-theme-builder-result=""
+                  >
+                    —
+                  </td>
+                  <td
+                    data-theme-builder-result=""
+                  >
+                    —
+                  </td>
+                  <td
+                    data-theme-builder-result=""
+                  >
+                    —
+                  </td>
+                  <td
+                    data-theme-builder-result=""
+                  >
+                    —
+                  </td>
+                  <td
+                    data-theme-builder-result=""
+                  >
+                    —
+                  </td>
+                  <td
+                    data-theme-builder-result=""
+                  >
+                    —
+                  </td>
+                  <td
+                    data-theme-builder-result=""
+                  >
+                    —
+                  </td>
+                  <td
+                    data-theme-builder-result=""
+                  >
+                    —
+                  </td>
+                   
+                </tr>
+                <tr
+                  data-theme-builder-matrix-row=""
+                >
+                  <th
+                    scope="row"
+                  >
+                    Signal Text on Layer 1
+                  </th>
+                  <td
+                    data-theme-builder-result=""
+                  >
+                    —
+                  </td>
+                  <td
+                    data-theme-builder-result=""
+                  >
+                    —
+                  </td>
+                  <td
+                    data-theme-builder-result=""
+                  >
+                    —
+                  </td>
+                  <td
+                    data-theme-builder-result=""
+                  >
+                    —
+                  </td>
+                  <td
+                    data-theme-builder-result=""
+                  >
+                    —
+                  </td>
+                  <td
+                    data-theme-builder-result=""
+                  >
+                    —
+                  </td>
+                  <td
+                    data-theme-builder-result=""
+                  >
+                    —
+                  </td>
+                  <td
+                    data-theme-builder-result=""
+                  >
+                    —
+                  </td>
+                   
+                </tr>
+                <tr
+                  data-theme-builder-matrix-row=""
+                >
+                  <th
+                    scope="row"
+                  >
+                    Highlight Text on Layer 2
+                  </th>
+                  <td
+                    data-theme-builder-result=""
+                  >
+                    —
+                  </td>
+                  <td
+                    data-theme-builder-result=""
+                  >
+                    —
+                  </td>
+                  <td
+                    data-theme-builder-result=""
+                  >
+                    —
+                  </td>
+                  <td
+                    data-theme-builder-result=""
+                  >
+                    —
+                  </td>
+                  <td
+                    data-theme-builder-result=""
+                  >
+                    —
+                  </td>
+                  <td
+                    data-theme-builder-result=""
+                  >
+                    —
+                  </td>
+                  <td
+                    data-theme-builder-result=""
+                  >
+                    —
+                  </td>
+                  <td
+                    data-theme-builder-result=""
+                  >
+                    —
+                  </td>
+                   
+                </tr>
+                <tr
+                  data-theme-builder-matrix-row=""
+                >
+                  <th
+                    scope="row"
+                  >
+                    Signal Text on Layer 2
+                  </th>
+                  <td
+                    data-theme-builder-result=""
+                  >
+                    —
+                  </td>
+                  <td
+                    data-theme-builder-result=""
+                  >
+                    —
+                  </td>
+                  <td
+                    data-theme-builder-result=""
+                  >
+                    —
+                  </td>
+                  <td
+                    data-theme-builder-result=""
+                  >
+                    —
+                  </td>
+                  <td
+                    data-theme-builder-result=""
+                  >
+                    —
+                  </td>
+                  <td
+                    data-theme-builder-result=""
+                  >
+                    —
+                  </td>
+                  <td
+                    data-theme-builder-result=""
+                  >
+                    —
+                  </td>
+                  <td
+                    data-theme-builder-result=""
+                  >
+                    —
+                  </td>
+                   
+                </tr>
+                <tr
+                  data-theme-builder-matrix-row=""
+                >
+                  <th
+                    scope="row"
+                  >
+                    Highlight on Background
+                  </th>
+                  <td
+                    data-theme-builder-result=""
+                  >
+                    —
+                  </td>
+                  <td
+                    data-theme-builder-result=""
+                  >
+                    —
+                  </td>
+                  <td
+                    data-theme-builder-result=""
+                  >
+                    —
+                  </td>
+                  <td
+                    data-theme-builder-result=""
+                  >
+                    —
+                  </td>
+                  <td
+                    data-theme-builder-result=""
+                  >
+                    —
+                  </td>
+                  <td
+                    data-theme-builder-result=""
+                  >
+                    —
+                  </td>
+                  <td
+                    data-theme-builder-result=""
+                  >
+                    —
+                  </td>
+                  <td
+                    data-theme-builder-result=""
+                  >
+                    —
+                  </td>
+                   
+                </tr>
+                <tr
+                  data-theme-builder-matrix-row=""
+                >
+                  <th
+                    scope="row"
+                  >
+                    Highlight on Layer 1
+                  </th>
+                  <td
+                    data-theme-builder-result=""
+                  >
+                    —
+                  </td>
+                  <td
+                    data-theme-builder-result=""
+                  >
+                    —
+                  </td>
+                  <td
+                    data-theme-builder-result=""
+                  >
+                    —
+                  </td>
+                  <td
+                    data-theme-builder-result=""
+                  >
+                    —
+                  </td>
+                  <td
+                    data-theme-builder-result=""
+                  >
+                    —
+                  </td>
+                  <td
+                    data-theme-builder-result=""
+                  >
+                    —
+                  </td>
+                  <td
+                    data-theme-builder-result=""
+                  >
+                    —
+                  </td>
+                  <td
+                    data-theme-builder-result=""
+                  >
+                    —
+                  </td>
+                   
+                </tr>
+                <tr
+                  data-theme-builder-matrix-row=""
+                >
+                  <th
+                    scope="row"
+                  >
+                    Dark Body on Deep
+                  </th>
+                  <td
+                    data-theme-builder-result=""
+                  >
+                    —
+                  </td>
+                  <td
+                    data-theme-builder-result=""
+                  >
+                    —
+                  </td>
+                  <td
+                    data-theme-builder-result=""
+                  >
+                    —
+                  </td>
+                  <td
+                    data-theme-builder-result=""
+                  >
+                    —
+                  </td>
+                  <td
+                    data-theme-builder-result=""
+                  >
+                    —
+                  </td>
+                  <td
+                    data-theme-builder-result=""
+                  >
+                    —
+                  </td>
+                  <td
+                    data-theme-builder-result=""
+                  >
+                    —
+                  </td>
+                  <td
+                    data-theme-builder-result=""
+                  >
+                    —
+                  </td>
+                   
+                </tr>
+                <tr
+                  data-theme-builder-matrix-row=""
+                >
+                  <th
+                    scope="row"
+                  >
+                    Dark Heading on Deep
+                  </th>
+                  <td
+                    data-theme-builder-result=""
+                  >
+                    —
+                  </td>
+                  <td
+                    data-theme-builder-result=""
+                  >
+                    —
+                  </td>
+                  <td
+                    data-theme-builder-result=""
+                  >
+                    —
+                  </td>
+                  <td
+                    data-theme-builder-result=""
+                  >
+                    —
+                  </td>
+                  <td
+                    data-theme-builder-result=""
+                  >
+                    —
+                  </td>
+                  <td
+                    data-theme-builder-result=""
+                  >
+                    —
+                  </td>
+                  <td
+                    data-theme-builder-result=""
+                  >
+                    —
+                  </td>
+                  <td
+                    data-theme-builder-result=""
+                  >
+                    —
+                  </td>
+                   
+                </tr>
+                <tr
+                  data-theme-builder-matrix-row=""
+                >
+                  <th
+                    scope="row"
+                  >
+                    Dark Link on Deep
+                  </th>
+                  <td
+                    data-theme-builder-result=""
+                  >
+                    —
+                  </td>
+                  <td
+                    data-theme-builder-result=""
+                  >
+                    —
+                  </td>
+                  <td
+                    data-theme-builder-result=""
+                  >
+                    —
+                  </td>
+                  <td
+                    data-theme-builder-result=""
+                  >
+                    —
+                  </td>
+                  <td
+                    data-theme-builder-result=""
+                  >
+                    —
+                  </td>
+                  <td
+                    data-theme-builder-result=""
+                  >
+                    —
+                  </td>
+                  <td
+                    data-theme-builder-result=""
+                  >
+                    —
+                  </td>
+                  <td
+                    data-theme-builder-result=""
+                  >
+                    —
+                  </td>
+                   
+                </tr>
+                <tr
+                  data-theme-builder-matrix-row=""
+                >
+                  <th
+                    scope="row"
+                  >
+                    Dark Body on Deep Highlight
+                  </th>
+                  <td
+                    data-theme-builder-result=""
+                  >
+                    —
+                  </td>
+                  <td
+                    data-theme-builder-result=""
+                  >
+                    —
+                  </td>
+                  <td
+                    data-theme-builder-result=""
+                  >
+                    —
+                  </td>
+                  <td
+                    data-theme-builder-result=""
+                  >
+                    —
+                  </td>
+                  <td
+                    data-theme-builder-result=""
+                  >
+                    —
+                  </td>
+                  <td
+                    data-theme-builder-result=""
+                  >
+                    —
+                  </td>
+                  <td
+                    data-theme-builder-result=""
+                  >
+                    —
+                  </td>
+                  <td
+                    data-theme-builder-result=""
+                  >
+                    —
+                  </td>
+                   
+                </tr>
+                <tr
+                  data-theme-builder-matrix-row=""
+                >
+                  <th
+                    scope="row"
+                  >
+                    Dark Heading on Deep Highlight
+                  </th>
+                  <td
+                    data-theme-builder-result=""
+                  >
+                    —
+                  </td>
+                  <td
+                    data-theme-builder-result=""
+                  >
+                    —
+                  </td>
+                  <td
+                    data-theme-builder-result=""
+                  >
+                    —
+                  </td>
+                  <td
+                    data-theme-builder-result=""
+                  >
+                    —
+                  </td>
+                  <td
+                    data-theme-builder-result=""
+                  >
+                    —
+                  </td>
+                  <td
+                    data-theme-builder-result=""
+                  >
+                    —
+                  </td>
+                  <td
+                    data-theme-builder-result=""
+                  >
+                    —
+                  </td>
+                  <td
+                    data-theme-builder-result=""
+                  >
+                    —
+                  </td>
+                   
+                </tr>
+                <tr
+                  data-theme-builder-matrix-row=""
+                >
+                  <th
+                    scope="row"
+                  >
+                    Dark Link on Deep Highlight
                   </th>
                   <td
                     data-theme-builder-result=""

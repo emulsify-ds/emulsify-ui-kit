@@ -46,6 +46,11 @@ const ramps = {
     steps: '75 100 125 200 300 400 500 550 575 600 700 800 900 1000',
     tones: 'f1 eb e5 d6 ae 85 5d 4e 41 34 2a 20 15 0a',
   },
+  support: {
+    seed: '#ae259e',
+    steps: '100 200 300 400 500 600 700 800 900 1000',
+    tones: 'ee dd bd 9e 82 6c 56 40 2a 14',
+  },
 };
 
 function color(value, description) {

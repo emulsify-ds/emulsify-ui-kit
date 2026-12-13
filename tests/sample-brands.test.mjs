@@ -31,7 +31,7 @@ const cli = join(tokenSource, 'check-tokens.mjs');
 const build = join(tokenSource, 'build-tokens.mjs');
 const baseRampNames = baseTokens.reference
   .map(({ name }) => name)
-  .filter((name) => /^--pal-(brand|accent|neutral)-\d+$/u.test(name));
+  .filter((name) => /^--pal-(brand|accent|neutral|support)-\d+$/u.test(name));
 
 for (const title of ['Basil', 'Plum']) {
   const name = title.toLowerCase();
@@ -64,6 +64,11 @@ for (const title of ['Basil', 'Plum']) {
       theme.themes,
       {},
       'Samples should only override root tokens',
+    );
+    assert.equal(
+      baseRampNames.filter((token) => token.startsWith('--pal-support-'))
+        .length,
+      10,
     );
     for (const token of baseRampNames)
       assert.ok(Object.hasOwn(theme.root, token));

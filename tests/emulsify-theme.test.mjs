@@ -148,14 +148,15 @@ test('removing every theme and creating the first one generates an accessible st
   );
   assert.ok(!exists(root, palette));
   run(root, ['new', 'spruce']);
-  const { brand, accent, neutral } = json(root, palette).palette;
+  const { brand, accent, neutral, support } = json(root, palette).palette;
   assert.equal(brand['700'].$value, '#007fb6');
   assert.equal(accent['600'].$value, '#ffa705');
   assert.equal(neutral['550'].$value, '#3e525b');
+  assert.equal(support['600'].$value, '#ae259e');
   names(root, ['spruce'], 'spruce');
   assert.match(
     run(root, [], { file: 'src/tokens/check-tokens.mjs' }),
-    /All 58 token contrast checks passed/,
+    /All 86 token contrast checks passed/,
   );
 });
 

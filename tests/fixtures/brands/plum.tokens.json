@@ -165,6 +165,48 @@
         "$value": "#0c1019",
         "$type": "color"
       }
+    },
+    "support": {
+      "100": {
+        "$value": "#f9ebe5",
+        "$type": "color"
+      },
+      "200": {
+        "$value": "#f3d6cb",
+        "$type": "color"
+      },
+      "300": {
+        "$value": "#e4af9a",
+        "$type": "color"
+      },
+      "400": {
+        "$value": "#d68768",
+        "$type": "color"
+      },
+      "500": {
+        "$value": "#c8643a",
+        "$type": "color"
+      },
+      "600": {
+        "$value": "#b44300",
+        "$type": "color"
+      },
+      "700": {
+        "$value": "#913400",
+        "$type": "color"
+      },
+      "800": {
+        "$value": "#6d2601",
+        "$type": "color"
+      },
+      "900": {
+        "$value": "#491903",
+        "$type": "color"
+      },
+      "1000": {
+        "$value": "#250b03",
+        "$type": "color"
+      }
     }
   },
   "$extensions": {
@@ -175,7 +217,8 @@
         "seeds": {
           "brand": "#8b60bb",
           "accent": "#46ad9d",
-          "neutral": "#586479"
+          "neutral": "#586479",
+          "support": "#c8643a"
         },
         "exactSeed": true,
         "overrides": {
@@ -218,7 +261,17 @@
           "--pal-neutral-700": "#242d3e",
           "--pal-neutral-800": "#1a2232",
           "--pal-neutral-900": "#151b27",
-          "--pal-neutral-1000": "#0c1019"
+          "--pal-neutral-1000": "#0c1019",
+          "--pal-support-100": "#f9ebe5",
+          "--pal-support-200": "#f3d6cb",
+          "--pal-support-300": "#e4af9a",
+          "--pal-support-400": "#d68768",
+          "--pal-support-500": "#c8643a",
+          "--pal-support-600": "#b44300",
+          "--pal-support-700": "#913400",
+          "--pal-support-800": "#6d2601",
+          "--pal-support-900": "#491903",
+          "--pal-support-1000": "#250b03"
         }
       }
     }

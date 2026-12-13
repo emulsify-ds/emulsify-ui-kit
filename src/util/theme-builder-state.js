@@ -5,9 +5,12 @@
 import { buildRamp, parseColor, toHex } from './color.js';
 import { normalizeSectionThemes } from './theme-builder-section-themes.js';
 
-const rampFamilies = ['brand', 'accent', 'neutral'];
-const paletteToken =
-  /^--pal-(?:(?:brand|accent|neutral)-\d+|success|info|warning|error(?:-dark)?)$/u;
+export const rampFamilies = ['brand', 'accent', 'neutral', 'support'];
+export const rampToken = new RegExp(
+  '^--pal-(?:' + rampFamilies.join('|') + ')-\\d+$',
+  'u',
+);
+const statusToken = /^--pal-(?:success|info|warning|error(?:-dark)?)$/u;
 
 /**
  * Return the editable root tokens and their default values.
@@ -18,7 +21,8 @@ const paletteToken =
 export function themeBuilderDefaults(tokens) {
   const defaults = {};
   for (const { name, value } of tokens.reference) {
-    if (paletteToken.test(name)) defaults[name] = String(value);
+    if (rampToken.test(name) || statusToken.test(name))
+      defaults[name] = String(value);
   }
   return defaults;
 }
@@ -27,7 +31,7 @@ export function themeBuilderDefaults(tokens) {
  * Read one ramp in step order from the generated token reference.
  *
  * @param {object} defaults - Editable token values keyed by CSS property.
- * @param {string} family - Brand, accent, or neutral ramp.
+ * @param {string} family - Palette ramp family.
  * @returns {object} CSS colors keyed by their numeric palette steps.
  */
 export function themeBuilderRamp(defaults, family) {
