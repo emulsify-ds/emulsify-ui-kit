@@ -13,7 +13,7 @@
       font-family: font-family('secondary');
       font-size: font-size('hero');
       line-height: 1;
-      color: var(--pull-quote-accent-color, var(--clr-primary));
+      color: var(--pull-quote-accent-color, var(--clr-highlight));
     }
 
     &[data-pull-quote-style='bar'] {
@@ -22,8 +22,9 @@
       &::before {
         content: '';
         grid-area: accent;
-        inline-size: space(4);
-        background-color: var(--pull-quote-accent-color, var(--clr-primary));
+        inline-size: 0.1875rem;
+        border-radius: var(--r-sm);
+        background-color: var(--pull-quote-accent-color, var(--clr-highlight));
       }
     }
   }
@@ -47,7 +48,7 @@
       inline-size: space(40);
       block-size: var(--bw-sm);
       margin-block-end: space(4);
-      background-color: var(--pull-quote-accent-color, var(--clr-primary));
+      background-color: var(--pull-quote-accent-color, var(--clr-highlight));
     }
   }
 
@@ -74,6 +75,7 @@
 
     .pull-quote__caption > & img {
       border-radius: var(--pull-quote-border-radius, 50%);
+      outline: 0.1875rem solid var(--clr-background);
     }
   }
 }
