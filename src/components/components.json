@@ -4242,6 +4242,7 @@
         "block": "error-summary",
         "elements": [
           "error-summary__header",
+          "error-summary__heading",
           "error-summary__icon",
           "error-summary__link",
           "error-summary__list",
@@ -4255,9 +4256,18 @@
           ]
         },
         "customProperties": {
-          "--error-summary-background": "var(--clr-layer)",
-          "--error-summary-border-inline-start-color": "var(--error-summary-accent)",
-          "--error-summary-border-radius": "var(--r-sm)",
+          "--error-summary-background": [
+            "color-mix(in srgb, var(--local-error-summary-ink) 6%, var(--clr-background))",
+            "var(--clr-layer)"
+          ],
+          "--error-summary-border-inline-start-color": [
+            "var(--error-summary-accent)",
+            "var(--local-error-summary-ink)"
+          ],
+          "--error-summary-border-radius": [
+            "var(--r-md)",
+            "var(--r-sm)"
+          ],
           "--error-summary-padding": "#{space(24)}"
         },
         "customPropertyLayers": {
@@ -4781,6 +4791,17 @@
           "default": null
         },
         {
+          "name": "form_input__hide_password_label",
+          "type": [
+            "string",
+            "null"
+          ],
+          "title": "Hide password label",
+          "description": "Accessible name of the password button when the password is visible.",
+          "required": false,
+          "default": "Hide password"
+        },
+        {
           "name": "form_input__id",
           "type": [
             "string",
@@ -5136,6 +5157,28 @@
           "default": true
         },
         {
+          "name": "form_input__show_password_label",
+          "type": [
+            "string",
+            "null"
+          ],
+          "title": "Show password label",
+          "description": "Accessible name of the password button when the password is concealed.",
+          "required": false,
+          "default": "Show password"
+        },
+        {
+          "name": "form_input__show_password_toggle",
+          "type": [
+            "boolean",
+            "null"
+          ],
+          "title": "Password reveal",
+          "description": "Whether to offer a button that reveals and conceals a password.",
+          "required": false,
+          "default": false
+        },
+        {
           "name": "form_input__step",
           "type": [
             "string",
@@ -5253,6 +5296,7 @@
           "form-input__combobox-value-label",
           "form-input__combobox-values",
           "form-input__control",
+          "form-input__password-toggle",
           "form-input__picker",
           "form-input__picker-actions",
           "form-input__picker-arrow",
@@ -5271,6 +5315,7 @@
         "modifiers": [
           "form-input__control--contained",
           "form-input__control--floating",
+          "form-input__control--password-reveal",
           "form-input__picker-arrow--next",
           "form-input__picker-arrow--previous",
           "form-input__picker-button--apply",
@@ -5285,6 +5330,7 @@
           "data-form-input-dragging": [],
           "data-form-input-drop-target": [],
           "data-form-input-entering": [],
+          "data-form-input-hide-password-label": [],
           "data-form-input-invalid-label": [],
           "data-form-input-move-earlier-label": [
             "Move earlier"
@@ -5296,6 +5342,8 @@
             "@value moved to position @position of @total."
           ],
           "data-form-input-multiple": [],
+          "data-form-input-option-current": [],
+          "data-form-input-password-visible": [],
           "data-form-input-picker-ready": [],
           "data-form-input-placement": [
             "down",
@@ -5322,10 +5370,22 @@
           "data-option-label": []
         },
         "customProperties": {
-          "--forms-background-color": "var(--clr-field)",
-          "--forms-border-radius": "var(--r-sm)",
-          "--forms-control-border": "var(--forms-control-edge)",
-          "--forms-padding": "#{space(4)} #{space(12)}"
+          "--forms-background-color": [
+            "var(--clr-field)",
+            "var(--clr-field-2)"
+          ],
+          "--forms-border-radius": [
+            "var(--r-md)",
+            "var(--r-sm)"
+          ],
+          "--forms-control-border": [
+            "var(--clr-border)",
+            "var(--forms-control-edge)"
+          ],
+          "--forms-padding": [
+            "#{space(4)} #{space(12)}",
+            "0 0.875rem"
+          ]
         },
         "customPropertyLayers": {
           "--forms-background-color": "skin",
@@ -5354,6 +5414,9 @@
         "hooks": [
           "js-form-input__combobox",
           "js-form-input__editor",
+          "js-form-input__password-field",
+          "js-form-input__password-source",
+          "js-form-input__password-toggle",
           "js-form-input__picker",
           "js-form-input__picker-apply",
           "js-form-input__picker-cancel",
@@ -5373,6 +5436,7 @@
         "sharedClasses": [
           "form-item--tiles",
           "form-radios",
+          "icon",
           "visually-hidden"
         ]
       }
@@ -5480,15 +5544,31 @@
           "data-forms-dragging": []
         },
         "customProperties": {
-          "--forms-background-color": "var(--clr-field)",
-          "--forms-background-color-choice-mark": "var(--clr-body)",
-          "--forms-border-radius": "var(--r-sm)",
+          "--forms-background-color": [
+            "var(--clr-field)",
+            "var(--clr-field-2)"
+          ],
+          "--forms-background-color-choice-mark": [
+            "var(--clr-background)",
+            "var(--clr-body)",
+            "var(--local-forms-choice-mark)"
+          ],
+          "--forms-border-radius": [
+            "var(--r-md)",
+            "var(--r-sm)"
+          ],
           "--forms-control-border": [
             "var(--clr-border)",
+            "var(--clr-link)",
             "var(--clr-secondary)",
             "var(--forms-control-edge)"
           ],
-          "--forms-padding": "#{space(4)} #{space(12)}"
+          "--forms-padding": [
+            "#{space(4)} #{space(12)}",
+            "0 0.875rem",
+            "0.625rem 0.875rem",
+            "0.75rem 0.875rem"
+          ]
         },
         "customPropertyLayers": {
           "--forms-background-color": "skin",
@@ -11135,10 +11215,22 @@
           ]
         },
         "customProperties": {
-          "--forms-background-color": "var(--clr-field)",
-          "--forms-border-radius": "var(--r-sm)",
-          "--forms-control-border": "var(--forms-control-edge)",
-          "--forms-padding": "#{space(4)} #{space(12)}",
+          "--forms-background-color": [
+            "var(--clr-field)",
+            "var(--clr-field-2)"
+          ],
+          "--forms-border-radius": [
+            "var(--r-md)",
+            "var(--r-sm)"
+          ],
+          "--forms-control-border": [
+            "var(--clr-border)",
+            "var(--forms-control-edge)"
+          ],
+          "--forms-padding": [
+            "#{space(4)} #{space(12)}",
+            "0 0.875rem"
+          ],
           "--search-background-color-panel": "var(--clr-layer)",
           "--search-border-color-panel": "var(--clr-border)",
           "--search-padding-panel": "#{space(12)}"

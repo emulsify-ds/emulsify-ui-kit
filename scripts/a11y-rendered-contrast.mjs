@@ -5,9 +5,10 @@
 /**
  * Finds the text runs used by the audit and prepares to hide only their ink.
  * @param {string[]} selectors - Text targets in the built story.
+ * @param {string|null} filePart - The filename or button on a native file input.
  * @returns {object} Text colors, document coordinates and their screenshot bounds.
  */
-function prepareMeasurements(selectors) {
+function prepareMeasurements(selectors, filePart) {
   const ink = document.createElement('canvas').getContext('2d');
   const range = document.createRange();
   const runs = [];
@@ -16,6 +17,35 @@ function prepareMeasurements(selectors) {
     const target = document.querySelector(selector);
     if (!target || target.closest(':disabled, [aria-disabled="true"]'))
       continue;
+    if (filePart) {
+      if (!target.matches('input[type="file"]')) continue;
+      const style = getComputedStyle(
+        target,
+        filePart === 'button' ? '::file-selector-button' : null,
+      );
+      const box = target.getBoundingClientRect();
+      if (!box.width || !box.height || style.webkitTextStrokeWidth !== '0px')
+        continue;
+      ink.clearRect(0, 0, 1, 1);
+      ink.fillStyle = style.webkitTextFillColor;
+      ink.fillRect(0, 0, 1, 1);
+      const foreground = [...ink.getImageData(0, 0, 1, 1).data];
+      if (foreground[3] === 0) continue;
+      const size = Number.parseFloat(style.fontSize);
+      const bold = Number.parseFloat(style.fontWeight) >= 700;
+      runs.push({
+        selector,
+        text: filePart === 'button' ? 'file button' : 'filename',
+        foreground,
+        minimum: size >= 24 || (size >= 56 / 3 && bold) ? 3 : 4.5,
+        left: box.left + scrollX,
+        top: box.top + scrollY,
+        right: box.right + scrollX,
+        bottom: box.bottom + scrollY,
+      });
+      marked.add(target);
+      continue;
+    }
     const walker = document.createTreeWalker(target, NodeFilter.SHOW_TEXT);
     for (let node = walker.nextNode(); node; node = walker.nextNode()) {
       if (!node.textContent.trim()) continue;
@@ -86,11 +116,20 @@ function prepareMeasurements(selectors) {
   const height = Math.ceil(Math.max(...boxes.map(({ bottom }) => bottom))) - y;
 
   for (const element of marked)
-    element.setAttribute('data-emulsify-contrast-ink', '');
+    element.setAttribute('data-emulsify-contrast-ink', filePart ?? '');
   const style = document.createElement('style');
   style.id = 'emulsify-contrast-mute';
   style.textContent = `
     :root[data-emulsify-contrast-paint] [data-emulsify-contrast-ink] {
+      -webkit-text-fill-color: var(--emulsify-contrast-paint) !important;
+      text-shadow: none !important;
+    }
+    :root[data-emulsify-contrast-paint] [data-emulsify-contrast-ink='button'],
+    :root[data-emulsify-contrast-paint] [data-emulsify-contrast-ink='filename']::file-selector-button {
+      -webkit-text-fill-color: transparent !important;
+      text-shadow: none !important;
+    }
+    :root[data-emulsify-contrast-paint] [data-emulsify-contrast-ink='button']::file-selector-button {
       -webkit-text-fill-color: var(--emulsify-contrast-paint) !important;
       text-shadow: none !important;
     }
@@ -207,43 +246,93 @@ async function comparePixels({ black, white, muted, clip, runs }) {
  * Measures ink against browser-painted backgrounds with the real layers intact.
  * @param {import('puppeteer').Page} page - A ready Storybook preview.
  * @param {string[]} selectors - Reported text targets.
+ * @param {string|null} [filePart=null] - A native filename or button to measure.
  * @returns {Promise<object[]>} Coverage and ratios for each target.
  */
-export async function measureRenderedContrast(page, selectors) {
-  const { runs, clip } = await page.evaluate(prepareMeasurements, selectors);
-  if (!clip) return [];
-  async function capture(paint) {
-    await page.evaluate((color) => {
-      document.documentElement.setAttribute(
-        'data-emulsify-contrast-paint',
-        color,
+export async function measureRenderedContrast(
+  page,
+  selectors,
+  filePart = null,
+) {
+  async function capture(paint, clip) {
+    await page.evaluate(
+      async (color, settle) => {
+        document.documentElement.setAttribute(
+          'data-emulsify-contrast-paint',
+          color,
+        );
+        if (settle) {
+          await new Promise((resolve) =>
+            requestAnimationFrame(() => requestAnimationFrame(resolve)),
+          );
+        }
+      },
+      paint,
+      Boolean(filePart),
+    );
+    return page.screenshot(
+      filePart
+        ? { encoding: 'base64' }
+        : {
+            clip,
+            encoding: 'base64',
+            captureBeyondViewport: true,
+          },
+    );
+  }
+
+  let viewport;
+  if (filePart) {
+    // Native input paint can shift when Chromium screenshots an off-screen clip
+    // deep in a scrolling story. Use a stable visible viewport for all three inks.
+    viewport = await page.$eval(selectors[0], async (element) => {
+      const scroll = { left: scrollX, top: scrollY, behavior: 'instant' };
+      await document.fonts.ready;
+      element.scrollIntoView({
+        block: 'center',
+        inline: 'nearest',
+        behavior: 'instant',
+      });
+      await new Promise((resolve) =>
+        requestAnimationFrame(() => requestAnimationFrame(resolve)),
       );
-    }, paint);
-    return page.screenshot({
-      clip,
-      encoding: 'base64',
-      captureBeyondViewport: true,
+      return {
+        scroll,
+        clip: {
+          x: scrollX,
+          y: scrollY,
+          width: innerWidth,
+          height: innerHeight,
+        },
+      };
     });
   }
   try {
-    const black = await capture('black');
-    const white = await capture('white');
-    const muted = await capture('muted');
+    const { runs, clip } = await page.evaluate(
+      prepareMeasurements,
+      selectors,
+      filePart,
+    );
+    if (!clip) return [];
+    const black = await capture('black', clip);
+    const white = await capture('white', clip);
+    const muted = await capture('muted', clip);
     return await page.evaluate(comparePixels, {
       black,
       white,
       muted,
-      clip,
+      clip: viewport?.clip ?? clip,
       runs,
     });
   } finally {
-    await page.evaluate(() => {
+    await page.evaluate((scroll) => {
       document.documentElement.removeAttribute('data-emulsify-contrast-paint');
-      document.getElementById('emulsify-contrast-mute').remove();
+      document.getElementById('emulsify-contrast-mute')?.remove();
       for (const element of document.querySelectorAll(
         '[data-emulsify-contrast-ink]',
       ))
         element.removeAttribute('data-emulsify-contrast-ink');
-    });
+      if (scroll) window.scrollTo(scroll);
+    }, viewport?.scroll);
   }
 }

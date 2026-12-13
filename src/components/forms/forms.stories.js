@@ -3,6 +3,7 @@
  */
 
 import { renderTwig } from '@emulsify/core/storybook';
+import containerTwig from '../../layout/container/container.twig';
 import { argsFromSchema } from '../../util/argsFromSchema.js';
 import { withStorybookContainer } from '../../util/storybookContainer.js';
 import {
@@ -21,6 +22,7 @@ import formInputTwig from './form-input/form-input.twig';
 import schema from './forms.component.yml';
 import docs from './forms.docs.js';
 import formsTwig from './forms.twig';
+import searchTwig from './search/search.twig';
 import './forms.js';
 import './error-summary/error-summary.js';
 import './form-input/form-input.js';
@@ -338,7 +340,7 @@ const validationErrors = [
   },
 ];
 
-function renderField(field) {
+function renderField(field, idPrefix) {
   return formInputTwig({
     form_input__required_label: fixture.forms__required_label,
     ...Object.fromEntries(
@@ -347,18 +349,25 @@ function renderField(field) {
         value,
       ]),
     ),
+    ...(idPrefix && {
+      form_input__id: idPrefix + field.name,
+      ...(field.type === 'password' && {
+        form_input__show_password_toggle: true,
+      }),
+    }),
   });
 }
 
-function renderFieldset({ legend, fields, after = '' }) {
+function renderFieldset({ legend, fields, after = '' }, idPrefix) {
   return fieldsetTwig({
     legend: { title: legend },
-    children: fields.map(renderField).join('') + after,
+    children:
+      fields.map((field) => renderField(field, idPrefix)).join('') + after,
   });
 }
 
-function renderFormatWarning() {
-  const fieldId = 'reference-format';
+function renderFormatWarning(idPrefix) {
+  const fieldId = idPrefix + 'reference-format';
   const messageId = fieldId + '--warning';
 
   return formElementTwig({
@@ -393,23 +402,35 @@ function renderAction(text, type, variant) {
   });
 }
 
-function renderKitchenSink({ showErrorSummary }) {
-  const heading = `<h2 id="${headingId}">The Kitchen Sink Form</h2>`;
+function renderKitchenSink({ showErrorSummary, idPrefix = '' }) {
+  const id = idPrefix + headingId;
+  const title =
+    {
+      'texture-': 'Kitchen Sink Form on a texture',
+      'gradient-': 'Kitchen Sink Form on a gradient',
+    }[idPrefix] ?? 'The Kitchen Sink Form';
+  const heading = `<h2 id="${id}">${title}</h2>`;
   const summary = showErrorSummary
     ? errorSummaryTwig({
-        error_summary__id: 'kitchen-sink-errors',
+        error_summary__id: idPrefix + 'kitchen-sink-errors',
+        ...(idPrefix && { error_summary__autofocus: false }),
         error_summary__items: validationErrors.map(({ name, error }) => ({
           message: error,
-          target: name,
+          target: idPrefix + name,
         })),
       })
     : '';
-  const fields = fieldsets.map(renderFieldset).join('');
-  const validation = renderFieldset({
-    legend: 'Validation messages',
-    fields: validationErrors,
-    after: renderFormatWarning(),
-  });
+  const fields = fieldsets
+    .map((fieldset) => renderFieldset(fieldset, idPrefix))
+    .join('');
+  const validation = renderFieldset(
+    {
+      legend: 'Validation messages',
+      fields: validationErrors,
+      after: renderFormatWarning(idPrefix),
+    },
+    idPrefix,
+  );
   const actions = [
     renderAction('Submit', 'submit', 'primary'),
     renderAction('Reset', 'reset', 'secondary'),
@@ -417,10 +438,38 @@ function renderKitchenSink({ showErrorSummary }) {
   ];
   return formsTwig({
     ...fixture,
-    forms__attributes: { method: 'post', 'aria-labelledby': headingId },
+    forms__attributes: { method: 'post', 'aria-labelledby': id },
     forms__fields_content:
       heading + summary + fields + validation + actions.join(' '),
   });
+}
+
+function renderKitchenSinkOnBackgrounds({
+  theme: themeName,
+  width,
+  showErrorSummary,
+}) {
+  return ['texture', 'gradient']
+    .map((background) => {
+      const gradient = background === 'gradient';
+      return containerTwig({
+        container__id: `kitchen-sink-${background}`,
+        container__theme: themeName,
+        container__theme__variation: gradient ? 'dark' : 'light',
+        container__gradient: gradient,
+        container__texture: gradient ? null : 'waves',
+        container__style: 'contained',
+        container__show_background: true,
+        container__width: width,
+        container__content:
+          searchTwig({
+            search__landmark_label: `Site search on ${background === 'texture' ? 'a texture' : 'a gradient'}`,
+            search__placeholder: 'Search resources…',
+          }) +
+          renderKitchenSink({ showErrorSummary, idPrefix: `${background}-` }),
+      });
+    })
+    .join('');
 }
 
 export default {
@@ -452,4 +501,15 @@ export default {
 
 export const KitchenSinkForm = {
   loaders: [loadFormInputIcons],
+};
+
+export const KitchenSinkOnBackgrounds = {
+  name: 'Kitchen sink on backgrounds',
+  loaders: [loadFormInputIcons],
+  render: renderTwig(renderKitchenSinkOnBackgrounds),
+  args: { showErrorSummary: true },
+  parameters: {
+    controls: { exclude: ['themeVariation'] },
+    percy: { additionalSnapshots: [] },
+  },
 };

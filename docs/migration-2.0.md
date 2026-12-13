@@ -128,6 +128,8 @@ If a typography override relied on `--lh-normal`, `--lh-tight`, or `--ls-0` to c
 
 Both kit skins now draw Container sections with `container__gradient: true` and Tags with `color: highlight`. The gradient selects the dark variation of the section's theme and can sit behind a texture. Highlight Tags use the theme's highlight and highlight-text roles.
 
+Air uses solid fields with visible boundaries and glass for floating option lists and the date picker. Preview form controls on both backgrounds in **Kitchen sink on backgrounds**. Form Input supports `form_input__show_password_toggle: true` on password fields in either skin. The reveal button has a 44px target in Air and appears when JavaScript attaches.
+
 ## Tokens
 
 Move project color and foundation token changes into a project-owned `brand.tokens.json` overlay. Put design values in your own skin as described in [Themes and skins](#themes-and-skins). Run `npm run tokens:build` to regenerate the Sass maps, theme properties, skin token modules, preview data, and theme metadata with Style Dictionary. Remove `figma.tokens.json`, `config/sd.config.json`, and `@tokens-studio/sd-transforms` from integrations that used the former build. The old `tokens:transform` and `style-dictionary:build` commands are replaced by `tokens:build`.
