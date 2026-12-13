@@ -1,53 +1,131 @@
 // Air skin for Main Navigation.
 
 @use '../../../../../base' as *;
+@use '../../../lib/glass';
+
+@mixin -menu-sheet {
+  --local-main-nav-panel-background: #{glass.paint(regular)};
+
+  @include layer-surface($background-color: null);
+  @include glass.glass(
+    regular,
+    always,
+    $paint: var(
+        --main-nav-panel-background,
+        var(--local-main-nav-panel-background)
+      ),
+    $solid-paint: var(--main-nav-panel-background, var(--clr-background)),
+    $background-property: background
+  );
+
+  padding: space(8);
+  border: var(--bw-sm) solid var(--main-border-color-panel, #{glass.hairline()});
+  border-radius: var(--main-border-radius-panel, var(--r-lg));
+  color: var(--clr-body);
+
+  @media (forced-colors: active) {
+    border-color: CanvasText;
+  }
+}
 
 @include skin {
   :where(.js-main-nav) {
+    .base-menu__link,
+    .base-menu__label,
+    .base-menu__toggle.cta {
+      min-block-size: max(44px, 2.75rem);
+      border-radius: var(--r-md);
+      font-size: font-size('small');
+      font-weight: font-weight('primary-medium');
+    }
+
     .base-menu__link {
-      color: var(--main-color-link, var(--clr-link));
+      --local-main-color-link: var(--clr-body);
+
+      color: var(--main-color-link, var(--local-main-color-link));
+      text-decoration: none;
 
       &[aria-current='page'] {
-        font-weight: font-weight('primary-bold');
+        --local-main-color-link: var(--clr-heading);
+
+        box-shadow: inset 0 -2px 0 var(--clr-highlight);
+
+        @media (forced-colors: active) {
+          text-decoration: underline 2px;
+        }
+      }
+
+      &:is(:hover, :focus-visible) {
+        color: var(--main-color-link-hover, var(--clr-heading));
+        background-color: var(--clr-layer);
       }
     }
 
     .base-menu__toggle.cta {
-      border-radius: var(--r-sm);
-      color: var(--clr-link);
+      color: var(--clr-heading);
       background: var(--base-menu-toggle-background, transparent);
 
-      &:is(:hover, :focus-visible) {
-        background: color-mix(
-          in srgb,
-          var(--clr-link) 10%,
-          var(--clr-background)
+      &[data-menu-toggle='submenu']:not([data-menu-icon-only='true']) {
+        color: var(--main-color-link, var(--clr-body));
+      }
+
+      &[data-menu-toggle='submenu']:is(:hover, :focus-visible) {
+        color: var(--main-color-link-hover, var(--clr-heading));
+        background: var(--base-menu-toggle-background, var(--clr-layer));
+      }
+
+      &[data-menu-toggle='root'] {
+        --local-base-menu-toggle-background: #{glass.paint(control)};
+
+        @include glass.glass(
+          control,
+          $paint: var(
+              --base-menu-toggle-background,
+              var(--local-base-menu-toggle-background)
+            ),
+          $solid-paint: var(
+              --base-menu-toggle-background,
+              var(--clr-background)
+            ),
+          $background-property: background
         );
+
+        padding: space(8) space(12);
+        border-color: glass.hairline();
+
+        &:is(:hover, :focus-visible) {
+          @include glass.glass-hover(
+            control,
+            $paint: var(
+                --base-menu-toggle-background,
+                #{glass.paint(control, $hover: true)}
+              )
+          );
+        }
+
+        @media (forced-colors: active) {
+          border-color: ButtonText;
+
+          &:is(:hover, :focus-visible) {
+            background: ButtonFace;
+          }
+        }
       }
     }
   }
 
-  .main-nav__link {
-    color: var(--main-color-link, var(--clr-link));
-
-    &:where(:hover, :focus-visible) {
-      color: var(--main-color-link-hover, var(--clr-link-hover));
-    }
-  }
-
   .main-nav {
-    &[data-menu-mode='inline'] .main-nav__item--level-0 > .main-nav__menu-list {
-      @include layer-surface($background-color: null);
-
-      border: var(--bw-sm) solid
-        var(--main-border-color-panel, var(--clr-border));
-      border-radius: var(--main-border-radius-panel, var(--r-sm));
-      color: inherit;
-      background: var(--main-nav-panel-background, var(--clr-layer));
+    // Header removes compact mode when it moves this navigation into its drawer.
+    &[data-menu-mode='inline'] .main-nav__item--level-0 > .main-nav__menu-list,
+    &[data-menu-mode='compact']
+      > .main-nav__toggle[aria-expanded='true']:not([hidden])
+      + .main-nav__menu-list-wrapper {
+      @include -menu-sheet;
     }
 
+    .main-nav__menu-list .main-nav__menu-list .main-nav__menu-list,
     &:not([data-menu-mode='inline']) .main-nav__menu-list .main-nav__menu-list {
-      border-inline-start: var(--bw-sm) solid var(--clr-border);
+      border-inline-start: var(--bw-sm) solid glass.hairline();
     }
   }
 }

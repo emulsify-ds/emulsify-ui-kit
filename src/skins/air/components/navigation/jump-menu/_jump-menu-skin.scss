@@ -1,6 +1,21 @@
 // Air skin for Jump Menu.
 
 @use '../../../../../base' as *;
+@use '../../../lib/glass';
+
+@mixin -bar-glass {
+  --local-jump-menu-background-color: #{glass.paint(regular)};
+
+  @include glass.glass(
+    regular,
+    always,
+    $paint: var(
+        --jump-menu-background-color,
+        var(--local-jump-menu-background-color)
+      ),
+    $solid-paint: var(--jump-menu-background-color, var(--clr-background))
+  );
+}
 
 @include skin {
   .jump-menu {
@@ -24,24 +39,15 @@
   }
 
   .jump-menu__heading {
-    border-block-end: var(--bw-sm) solid
-      color-mix(in srgb, var(--clr-border) 45%, transparent);
+    border-block-end: var(--bw-sm) solid glass.hairline();
+  }
+
+  .jump-menu[data-jump-menu-layout='list'] .jump-menu__item + .jump-menu__item {
+    border-block-start: var(--bw-sm) solid glass.hairline();
   }
 
   .jump-menu__menu-list.jump-menu__menu-list--level-1 {
-    border-inline-start-color: color-mix(
-      in srgb,
-      var(--clr-border) 45%,
-      transparent
-    );
-
-    &:has([aria-current='true']) {
-      border-inline-start-color: color-mix(
-        in srgb,
-        var(--clr-link) 72%,
-        transparent
-      );
-    }
+    border-inline-start-color: glass.hairline();
 
     .jump-menu__link {
       font-size: font-size('caption');
@@ -51,29 +57,30 @@
   .jump-menu__link {
     @include transition((color, background-color, text-decoration-thickness));
 
-    border-radius: var(--r-sm);
+    min-block-size: max(44px, 2.75rem);
+    border-radius: var(--r-md);
     color: var(--clr-link);
     text-decoration: none;
 
     &:where(:hover, :focus-visible) {
       color: var(--clr-link-hover);
       text-decoration: underline;
-      background-color: color-mix(in srgb, var(--clr-link) 6%, transparent);
+      background-color: var(--clr-layer);
     }
 
     /* stylelint-disable-next-line selector-pseudo-class-no-unknown -- :target-current is the native scroll marker. */
     &:is(:target-current, [aria-current='true']) {
+      --local-jump-menu-border-inline-start-color-current: var(--clr-highlight);
+
+      padding-inline-start: calc(#{space(12)} - 3px);
       border-inline-start-color: var(
         --jump-menu-border-inline-start-color-current,
-        var(--clr-link)
+        var(--local-jump-menu-border-inline-start-color-current)
       );
+      border-inline-start-width: 3px;
       font-weight: font-weight('primary-bold');
       color: var(--clr-heading);
-      background-color: color-mix(
-        in srgb,
-        var(--clr-link) 10%,
-        var(--clr-background)
-      );
+      background-color: var(--clr-layer);
 
       @media (forced-colors: active) {
         border-inline-start-color: Highlight;
@@ -82,16 +89,19 @@
   }
 
   .jump-menu[data-jump-menu-layout='bar'] {
-    --base-scroll-control-background: var(
+    --local-base-scroll-surface: var(
       --jump-menu-background-color,
       var(--clr-background)
     );
+    --local-base-scroll-list-surface: transparent;
 
-    border-block-end: var(--bw-sm) solid var(--clr-border);
-    background-color: var(
-      --base-scroll-control-background,
-      var(--clr-background)
-    );
+    @include -bar-glass;
+
+    border-block-end: var(--bw-sm) solid glass.hairline();
+
+    &:not([data-jump-menu-width='full']) {
+      border-radius: var(--r-lg);
+    }
 
     > .jump-menu__heading {
       @include body-s;
@@ -101,12 +111,25 @@
     }
 
     .jump-menu__link {
+      border-block-end-width: 2px;
+      color: var(--clr-heading);
+
+      &:where(:hover, :focus-visible) {
+        color: var(--clr-heading);
+      }
+
       /* stylelint-disable-next-line selector-pseudo-class-no-unknown -- :target-current is the native scroll marker. */
       &:is(:target-current, [aria-current='true']) {
+        padding-inline-start: space(12);
         border-block-end-color: var(
           --jump-menu-border-block-end-color-current,
           var(--clr-link)
         );
+        border-inline-start-width: 0;
+        color: var(--clr-link);
+
+        // Keep the link role legible when changing content moves behind the bar.
+        background-color: var(--clr-layer);
 
         @media (forced-colors: active) {
           border-block-end-color: Highlight;
@@ -117,11 +140,28 @@
     @media (min-height: 32rem) {
       &[data-jump-menu-sticky='true'] {
         @supports (container-type: inline-size scroll-state) {
-          &::after {
-            @include transition(opacity);
+          // Only the paint gets a filter, so the sticky bar keeps the existing
+          // containing blocks for the scroll buttons and the stuck-state query.
+          background-color: transparent;
+          -webkit-backdrop-filter: none;
+          backdrop-filter: none;
+          box-shadow: none;
 
-            box-shadow: inset 0 space(4) space(8)
-              color-mix(in srgb, var(--clr-body) 18%, transparent);
+          &::before {
+            --local-glass-ambient-shadow: 0 0 transparent;
+
+            @include -bar-glass;
+
+            pointer-events: none;
+            content: '';
+            position: absolute;
+            z-index: -1;
+            inset: 0;
+            border-radius: inherit;
+
+            @container jump-menu-bar scroll-state(stuck: block-start) {
+              --local-glass-ambient-shadow: inherit;
+            }
           }
         }
       }

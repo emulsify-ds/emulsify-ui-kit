@@ -5,7 +5,16 @@
 @include skin {
   .breadcrumbs__list {
     gap: var(--breadcrumbs-gap, #{space(8)});
+    font-size: font-size('caption');
     color: var(--breadcrumbs-color, var(--clr-body));
+  }
+
+  .breadcrumbs__link {
+    min-block-size: max(44px, 2.75rem);
+  }
+
+  .breadcrumbs__separator {
+    color: var(--breadcrumbs-color, var(--clr-border));
   }
 
   .breadcrumbs__item [aria-current='page'] {
@@ -13,5 +22,6 @@
       --breadcrumbs-font-weight-current,
       #{font-weight('primary-bold')}
     );
+    color: var(--breadcrumbs-color, var(--clr-heading));
   }
 }
