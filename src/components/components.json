@@ -12554,8 +12554,15 @@
           ]
         },
         "customProperties": {
-          "--stats-group-accent": "var(--clr-link)",
-          "--stats-group-background": "var(--clr-layer)",
+          "--stats-group-accent": [
+            "var(--clr-link)",
+            "var(--local-stats-group-accent)"
+          ],
+          "--stats-group-background": [
+            "#{glass.paint(regular)}",
+            "var(--clr-background)",
+            "var(--clr-layer)"
+          ],
           "--stats-group-metric": "var(--clr-heading)",
           "--stats-group-padding": "#{space(24)}"
         },
