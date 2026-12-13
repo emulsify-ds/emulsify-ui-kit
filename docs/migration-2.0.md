@@ -132,6 +132,8 @@ Air uses solid fields with visible boundaries and glass for floating option list
 
 Air uses contextual glass on Teaser and related card surfaces. Existing component hooks still work. Check their values on a plain page, a texture, and a brand gradient in [Teaser → Examples → On backgrounds](https://emulsify-ds.github.io/emulsify-ui-kit/?path=/story/components-teaser-examples--on-backgrounds).
 
+Both skins support `banner__gradient: true`. The gradient uses the Banner theme's dark variation and can be paired with a texture. Overlay uses it in place of decorative cover media. Color Block keeps its inline media.
+
 ## Tokens
 
 Move project color and foundation token changes into a project-owned `brand.tokens.json` overlay. Put design values in your own skin as described in [Themes and skins](#themes-and-skins). Run `npm run tokens:build` to regenerate the Sass maps, theme properties, skin token modules, preview data, and theme metadata with Style Dictionary. Remove `figma.tokens.json`, `config/sd.config.json`, and `@tokens-studio/sd-transforms` from integrations that used the former build. The old `tokens:transform` and `style-dictionary:build` commands are replaced by `tokens:build`.

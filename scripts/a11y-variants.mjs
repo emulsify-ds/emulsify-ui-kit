@@ -67,6 +67,14 @@ const gradientStories = [
   'examples-container--gradient-contained',
 ];
 const gradientSurface = '#section-sky[data-component-gradient="true"]';
+const bannerGradientStories = [
+  'examples-banner--color-block-gradient',
+  'examples-banner--color-block-gradient-with-texture',
+  'examples-banner--overlay-gradient',
+  'examples-banner--overlay-gradient-with-texture',
+];
+const bannerGradientSurface =
+  '.container--banner[data-component-gradient="true"] .banner__content';
 const linkGroupStory = 'components-link-group--link-group';
 const kitchenSinkBackgroundsStory =
   'components-forms-kitchen-sink-form--kitchen-sink-on-backgrounds';
@@ -81,6 +89,7 @@ const teaserProfileStory = 'components-teaser-examples--profile';
 const teaserBackgrounds = '#section-teasers-texture, #section-teasers-gradient';
 const measuredDefaults = [
   ...gradientStories,
+  ...bannerGradientStories,
   kitchenSinkBackgroundsStory,
   teaserBackgroundsStory,
   ...(skin === 'air' ? [linkGroupStory, teaserProfileStory] : []),
@@ -88,6 +97,8 @@ const measuredDefaults = [
 const airPaintSurfaces = [
   gradientSurface,
   textureSurface,
+  '.banner__content, .banner__caption',
+  '.announcement, .audio-player',
   '.container[data-component-style="contained"] > .container__inner',
   '.cta:is([data-cta-variant="primary"], [data-cta-variant="secondary"])',
   '.process-list__marker',
@@ -338,6 +349,18 @@ const storyStates = {
       target: '.js-video__placeholder[data-video-dismissed]',
     },
   ],
+  ...Object.fromEntries(
+    bannerGradientStories.map((id) => [
+      id,
+      themeNames.map((name) => ({
+        label: `${name} gradient banner`,
+        args: `theme:${name}`,
+        expected: `.container--banner[data-component-gradient="true"][data-component-theme~="${name}"][data-component-theme~="dark"]`,
+        // Gradient mode already chooses dark colors, even from a light preview.
+        variations: [null],
+      })),
+    ]),
+  ),
   'components-offcanvas--offcanvas': [
     dialog,
     ...['left', 'top'].map((direction) => ({
@@ -1005,14 +1028,14 @@ const scans = [
  * gradient stories also measure every visible text run in the section.
  * @param {import('puppeteer').Page} page - The audited story.
  * @param {object[]} issues - Findings from the normal Axe scan.
- * @param {boolean} gradientStory - Whether to check the dedicated gradient.
+ * @param {string} [requiredSurface] - Surface whose visible text must be measured.
  * @param {string} [extraScope] - Additional painted surfaces for this story.
  * @returns {Promise<object[]>} Unresolved contrast reviews and other findings.
  */
 async function reviewRenderedSurfaceContrast(
   page,
   issues,
-  gradientStory,
+  requiredSurface,
   extraScope,
 ) {
   const candidates = issues.filter(
@@ -1021,6 +1044,7 @@ async function reviewRenderedSurfaceContrast(
   );
   const scope = [
     skin === 'air' ? airPaintSurfaces : gradientSurface,
+    requiredSurface,
     extraScope,
   ]
     .filter(Boolean)
@@ -1033,7 +1057,7 @@ async function reviewRenderedSurfaceContrast(
     candidates.map(({ selector }) => selector),
     scope,
   );
-  if (gradientStory) selections.push(gradientSurface);
+  if (requiredSurface) selections.push(requiredSurface);
   if (!selections.length) return issues;
   const measurements = new Map(
     (await measureRenderedContrast(page, [...new Set(selections)])).map(
@@ -1050,8 +1074,8 @@ async function reviewRenderedSurfaceContrast(
     );
   });
 
-  if (gradientStory) {
-    const measured = measurements.get(gradientSurface);
+  if (requiredSurface) {
+    const measured = measurements.get(requiredSurface);
     const failed = measured?.ratios.find(
       ({ ratio, minimum }) => ratio < minimum,
     );
@@ -1059,7 +1083,7 @@ async function reviewRenderedSurfaceContrast(
       result.push({
         code: 'color-contrast',
         type: 'error',
-        selector: gradientSurface,
+        selector: requiredSurface,
         message: failed
           ? `Painted gradient contrast for “${failed.text}” was ${failed.ratio.toFixed(2)}:1, below ${failed.minimum}:1.`
           : 'Could not measure all painted gradient text.',
@@ -1831,7 +1855,11 @@ async function audit(browser, page, baseUrl, { id, theme, state }, signal) {
 
   // Axe reports these landmark rules at lower severities than Core retains.
   let findings = issues;
-  const gradientStory = gradientStories.includes(id);
+  const requiredSurface = bannerGradientStories.includes(id)
+    ? bannerGradientSurface
+    : gradientStories.includes(id)
+      ? gradientSurface
+      : undefined;
   const backgroundsStory = id === kitchenSinkBackgroundsStory;
   const teasersOnBackgrounds = id === teaserBackgroundsStory;
   if (backgroundsStory) {
@@ -1844,14 +1872,14 @@ async function audit(browser, page, baseUrl, { id, theme, state }, signal) {
   if (
     skin !== 'none' &&
     (skin === 'air' ||
-      gradientStory ||
+      requiredSurface ||
       backgroundsStory ||
       teasersOnBackgrounds)
   )
     findings = await reviewRenderedSurfaceContrast(
       page,
       findings,
-      gradientStory,
+      requiredSurface,
       backgroundsStory
         ? kitchenSinkBackgrounds
         : teasersOnBackgrounds
